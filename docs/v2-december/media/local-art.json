@@ -1,0 +1,760 @@
+[
+ {
+  "mediaId": "MED2-DEC-ART-COLLECTION-BEAD-10",
+  "version": 1,
+  "sha256": "9f47a594962fed8cad958d888f3b455e6a60e104df41ccb95607702e98626f1f",
+  "bytes": 30160,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+    "sha256": "de8ef4f5301a6e138ec5c19f0763bbb88bf096445f2b93849395cb92a93d7ba1",
+    "copies": 10
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-COLLECTION-FLOWER-9",
+  "version": 1,
+  "sha256": "a7bf0ca095f98c67b5dc03fd31d6dd73fa25378c69dfda585e24497235d6e14a",
+  "bytes": 129704,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-PILOT-ART-FLOWER",
+    "sha256": "dc830657b02dbe8da68a3ea5cd866719d8f93eb0c1a5eabfbf82e594a4965a8f",
+    "copies": 9
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-COLLECTION-MANGO-6",
+  "version": 1,
+  "sha256": "a2b795defc10c2edba5a6b25420515ae137bcbf6b709a816c4738f918881ffbe",
+  "bytes": 107372,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-PILOT-ART-MANGO",
+    "sha256": "878ca4c7e3e4c66a28ff27cbd24647b5ce37cae12ec4a539859f7b2f92bfcc6a",
+    "copies": 6
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-COLLECTION-SEED-8",
+  "version": 1,
+  "sha256": "6ca08cfdbb5d3c1ed120c8166af071e8bb18ecb8660e99a34cb6239d49bc6106",
+  "bytes": 38244,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-P04-ART-B2-GS-SEED",
+    "sha256": "35bca67ad7142ea277a809fe4252795521a88976b44d13577729286464905be6",
+    "copies": 8
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
+  "version": 1,
+  "sha256": "7665fba208810457ee8597b048c819f510ee6db3af455f349b44286e86eb1232",
+  "bytes": 538,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-HOUSE-ROOF-CIRCLE",
+  "version": 1,
+  "sha256": "6e4f6303cd415adcff9fdd71d809ada8126cb25e7e7154ae424f0858f2386241",
+  "bytes": 556,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-HOUSE-ROOF-SQUARE",
+  "version": 1,
+  "sha256": "33339d35859974ed57a547a6111ff1512bd03ee23bc15a486d2e474a442ed92a",
+  "bytes": 136,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+  "version": 1,
+  "sha256": "9ac886a045726921471d09a438ae54727df6895b0479ea2285f5e3db74420829",
+  "bytes": 710,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+  "version": 1,
+  "sha256": "171a59d466fc5439f1a5b2d7a730f62b957efb853f9f72ddf559b14c60bd3558",
+  "bytes": 2548,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+  "version": 1,
+  "sha256": "c368cb82cd2629dce9de08e3966ee9a2c5cdaec718d59a24acacb28bfc842805",
+  "bytes": 582,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
+  "version": 1,
+  "sha256": "691548c7e33326920c3a95838876a53079f27fe8f67cc67723816be83e48ccc7",
+  "bytes": 478,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-L-LOW",
+  "version": 1,
+  "sha256": "a1b016f05978e678a0419b732410c95c5f144c5caae25f652b9e9563215bda2f",
+  "bytes": 618,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+  "version": 1,
+  "sha256": "4ebc56a0cb69c2235bbf381bb237e7a4234e113b439769cb0249ec0b966d2622",
+  "bytes": 2348,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+  "version": 1,
+  "sha256": "23f5d064d234dda9a7df073a37053f48e1df56048f028fda917c86ad074cb5ce",
+  "bytes": 1636,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+  "version": 1,
+  "sha256": "e911161d7a72737a5ec7cafe1e22b70ea9c334903bb1fedbfe33dc86f64b7bb8",
+  "bytes": 3160,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+  "version": 1,
+  "sha256": "0ddffad38790cbfcfabf9496408716af1542190150cad2b7b67a16758a3743a6",
+  "bytes": 2356,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
+  "version": 1,
+  "sha256": "065ded1269c42b1eb9bbed35ec1a9cbebb2ea7ef9800b24938bf4f9d4722a3b1",
+  "bytes": 1708,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
+  "version": 1,
+  "sha256": "1a1305f720a1f5fc9505a61f955d3327103b8023c3d68781a5b9213fc192228f",
+  "bytes": 718,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+  "version": 1,
+  "sha256": "4ffb7b0673241745017d1636d1ed264bae6377878d07879d96138e4ab2c8bed1",
+  "bytes": 3152,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-LETTER-S-LOW",
+  "version": 1,
+  "sha256": "63fc27ed3579701d21cfbcd4507b84760969fb484adc6baaa0fcbc822597c3ce",
+  "bytes": 2452,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+  "version": 1,
+  "sha256": "d1f34b8fd596c7c65dd5f36af3011a536aa4bee6834e70d1e47c761dc3abd545",
+  "bytes": 640,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
+  "version": 1,
+  "sha256": "94847461a225b17d3b271843bbf51159ead8e28d877acab7ce7af005f188f57f",
+  "bytes": 3800,
+  "widthPx": 1024,
+  "heightPx": 440,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+  "version": 1,
+  "sha256": "e7231c167349bf6c11ce81b7a97f0fee80cc8befc29c205f4d58f2088477e4b0",
+  "bytes": 628,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-10",
+  "version": 1,
+  "sha256": "1cf9d2c7613d73faf9eb499a054e3d9b46236dbf2222b006dce6297f4f8e4202",
+  "bytes": 3366,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+  "version": 1,
+  "sha256": "57aaa5833a22e8b23acf7641a96a1f37b227c0e706d90f90634b3c8cc0e1887a",
+  "bytes": 2398,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+  "version": 1,
+  "sha256": "d3d271b7b64f8b055cbdedf34bd4d7a7b44ef54fc59667d50f51d69180cdebd4",
+  "bytes": 2734,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+  "version": 1,
+  "sha256": "60771a0e7933bccb69b1330104322d583e1a2625958d9460194c7292b4fcbca5",
+  "bytes": 1338,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+  "version": 1,
+  "sha256": "b0c1b60fcc47f0268c54c08a707dbf26b08aaa138257a29036d8b457f8182c8c",
+  "bytes": 2504,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+  "version": 1,
+  "sha256": "5ea545cbdc779d9ac82757dad5cd71f383be6aafe8bf8d5570ae7db2950c1e89",
+  "bytes": 3048,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-7",
+  "version": 1,
+  "sha256": "bd4da33fccd58f46da5ec024569a5e5f61c9cc8425392cebb0d600057c279720",
+  "bytes": 1612,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-8",
+  "version": 1,
+  "sha256": "eadbdfb3c20950c4096fd6fcb8b541b6b57ad7fe1da572df727cc814c9ae7fff",
+  "bytes": 3016,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-NUMERAL-9",
+  "version": 1,
+  "sha256": "867dbe75a9148f909b344acd8ea2325d3bfd3d9e64caa9fdbfa14e2851e2f6e1",
+  "bytes": 3052,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": {
+   "file": "Geist-Regular.ttf",
+   "sha256": "bde046ddd9f20be35b0bd56cc79eb752b967fb6661a3fe76cb067bb09f871d76",
+   "licence": "SIL OFL 1.1 (Geist)"
+  },
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+  "version": 1,
+  "sha256": "83e154dfe97c71336f7e42e161714f195787c171affc2e5cab3ba7da0b528bad",
+  "bytes": 108638,
+  "widthPx": 1024,
+  "heightPx": 440,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+    "sha256": "bb191ed14bffd23d6a378db6e37037cea6da542fb50aa9b564e87c72eedf40e3"
+   },
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+    "sha256": "a860862b50e7d9f5f9b93f4cdd63fdb847d08a5c69381dca7903b5824e77a76d"
+   },
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+    "sha256": "bb191ed14bffd23d6a378db6e37037cea6da542fb50aa9b564e87c72eedf40e3"
+   },
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+    "sha256": "a860862b50e7d9f5f9b93f4cdd63fdb847d08a5c69381dca7903b5824e77a76d"
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-PATTERN-FRUITS-ABB",
+  "version": 1,
+  "sha256": "f2c7c6b9b16004e1bc552d82cc8acf2930c19e8646da172d58861688436ffff1",
+  "bytes": 61796,
+  "widthPx": 1024,
+  "heightPx": 440,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-PILOT-ART-BANANA",
+    "sha256": "ede557227a441603e3453f7bcbe7a8dea98cfe1285f5e7e9a98181437ca5bc36"
+   },
+   {
+    "mediaId": "MED2-PILOT-ART-MANGO",
+    "sha256": "878ca4c7e3e4c66a28ff27cbd24647b5ce37cae12ec4a539859f7b2f92bfcc6a"
+   },
+   {
+    "mediaId": "MED2-PILOT-ART-MANGO",
+    "sha256": "878ca4c7e3e4c66a28ff27cbd24647b5ce37cae12ec4a539859f7b2f92bfcc6a"
+   },
+   {
+    "mediaId": "MED2-PILOT-ART-BANANA",
+    "sha256": "ede557227a441603e3453f7bcbe7a8dea98cfe1285f5e7e9a98181437ca5bc36"
+   },
+   {
+    "mediaId": "MED2-PILOT-ART-MANGO",
+    "sha256": "878ca4c7e3e4c66a28ff27cbd24647b5ce37cae12ec4a539859f7b2f92bfcc6a"
+   },
+   {
+    "mediaId": "MED2-PILOT-ART-MANGO",
+    "sha256": "878ca4c7e3e4c66a28ff27cbd24647b5ce37cae12ec4a539859f7b2f92bfcc6a"
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+  "version": 1,
+  "sha256": "30174c77ecd575379e5ba0a22e23486dc7ba603a3264795a2ea1ca5ba6c547b6",
+  "bytes": 94098,
+  "widthPx": 1024,
+  "heightPx": 440,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+    "sha256": "2f0a529756ca805d445919090d68f44f3b2fcdecd17b4f13b475a36ec495173f"
+   },
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+    "sha256": "15b507dac6e46be98d82e1fd964af972f90b41514ad4a16729dfc1883c77adfe"
+   },
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+    "sha256": "2f0a529756ca805d445919090d68f44f3b2fcdecd17b4f13b475a36ec495173f"
+   },
+   {
+    "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+    "sha256": "15b507dac6e46be98d82e1fd964af972f90b41514ad4a16729dfc1883c77adfe"
+   }
+  ]
+ },
+ {
+  "mediaId": "MED2-DEC-ART-PATTERN-SHAPES-ABC",
+  "version": 1,
+  "sha256": "53cbdbb5a1484cbb4dd559bda2279f9ecaf965813eaf65b10c5a21d34deef1f1",
+  "bytes": 1364,
+  "widthPx": 1024,
+  "heightPx": 440,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+  "version": 1,
+  "sha256": "09f2ee081dd1a1ee3721a4acf652f9bd7eed8ba21493609beb894c4498704bf2",
+  "bytes": 364,
+  "widthPx": 1024,
+  "heightPx": 440,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+  "version": 1,
+  "sha256": "53685dbde7d07eb78f32e9a174406920e49b9145262ff7427cd5ddcd8edd1e18",
+  "bytes": 524,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+  "version": 1,
+  "sha256": "f72542ae1740d8c500a9c73d56c88144d113b56ea65459fe072f57bbd7a63fba",
+  "bytes": 982,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+  "version": 1,
+  "sha256": "dea10cb1c98d8672658a49f94854b2af914ba29649206c9d0427af8e0e2cb03d",
+  "bytes": 764,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
+  "version": 1,
+  "sha256": "284ab7dcf2a3b6504714a52f6b5a0f53a9fbfd1f61185027d5dc63098f2cd536",
+  "bytes": 114,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+  "version": 1,
+  "sha256": "e604eb90e7a35d22403bd0e59e20e64b14fc7303f67540e757d84586326fc7cb",
+  "bytes": 122,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+  "version": 1,
+  "sha256": "614416ba832dc050347c1a2e77a93a2b514113c6ce2c751a3de786c782db5ce8",
+  "bytes": 894,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+  "version": 1,
+  "sha256": "bd5d4324be42e315a07ac2b2433ff429e571b2b3f232ef6f2e77d1ff8c68b86d",
+  "bytes": 114,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+  "version": 1,
+  "sha256": "2fa240615ebfb7695f38bd6c0f3a232b8b3431bd896ea8b69abd3feb606b4237",
+  "bytes": 122,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+  "version": 1,
+  "sha256": "6813603033d4226d9adc0a788badb88857b91bc691c468eaf94d104cc62ded6c",
+  "bytes": 942,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+  "version": 1,
+  "sha256": "059a8fd14d21a6ebf86bae03475286382c16d44577604ba4cc7bf3db020e7d12",
+  "bytes": 782,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+  "version": 1,
+  "sha256": "9fc6618fca0474c9d5634a2810013d74a33e7e9ea0b34bc65bf683029f72dc08",
+  "bytes": 730,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+  "version": 1,
+  "sha256": "1183245c493a27bf7cb8086416b4781ecb65987f7c8ee67fa0ad219faf19a01b",
+  "bytes": 498,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-TOWER-2",
+  "version": 1,
+  "sha256": "a67105575f08026c6a830987a1940b6dc247e4bb5d526a24a04fa2a2f0f35691",
+  "bytes": 142,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-TOWER-3",
+  "version": 1,
+  "sha256": "fd7d4dd060b700037e67bf302e2130878bad1028c2a23181f3362dd43081b8fa",
+  "bytes": 150,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-TOWER-4",
+  "version": 1,
+  "sha256": "7b5302b7c647cc1f95badc16657cf17ddc782389c9ed9bfe8f2a5be9f41a8e0e",
+  "bytes": 152,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-TOWER-5",
+  "version": 1,
+  "sha256": "fb60783fe1793b31fa6749b6dfda871d4783b5e436b623a61e604d0db0f407b9",
+  "bytes": 156,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ }
+]

@@ -147,9 +147,9 @@
           "key": "gs1211-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.GS.02",
-          "introFr": "Sur une bande de nombres, les nombres se suivent toujours dans le même ordre, un dans chaque case, comme les jours de la semaine.",
+          "introFr": "Voici une bande de nombres de un à dix. Les nombres se suivent toujours dans le même ordre, un dans chaque case. Une case est vide.",
           "introIllustration": {
-            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
             "version": 1
           },
           "promptFr": "Sur la bande, Oka lit : quatre, cinq, une case vide, puis sept. Touche le nombre qui manque.",
@@ -296,14 +296,14 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Ten equal cream cells in one row, navy numerals 1 to 10 in the numeral-card font; cell 6 empty with a dashed outline. No arrow, no highlight. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
           "GS:gs1211-3:intro_illustration"
         ]
@@ -477,7 +477,7 @@
         "usedBy": [
           "GS:gs1211-3:intro_audio"
         ],
-        "transcriptFr": "Sur une bande de nombres, les nombres se suivent toujours dans le même ordre, un dans chaque case, comme les jours de la semaine."
+        "transcriptFr": "Voici une bande de nombres de un à dix. Les nombres se suivent toujours dans le même ordre, un dans chaque case. Une case est vide."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1211-3-PROMPT",

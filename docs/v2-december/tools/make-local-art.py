@@ -117,6 +117,73 @@ def strip(media, ids):
     return im, used
 
 
+def collection(media, mid, n, cols):
+    """Exactly n copies of one library sprite, in rows of `cols`, no overlap (counting must be unambiguous)."""
+    im = canvas()
+    tile, sha = library_bytes(media, mid)
+    # Key out the tile's own paper colour (taken from its corner) so repeated tiles show no visible squares.
+    # Drop the tile's thin paper border, then flood-fill the textured paper from the edges (interior highlights kept).
+    tile = tile.crop((16, 16, tile.width - 16, tile.height - 16))
+    probe = tile.convert("RGB")
+    w, h, m = probe.width, probe.height, 14
+    seeds = [(x, y) for x in range(m, w - m, 32) for y in (m, h - 1 - m)] + [(x, y) for y in range(m, h - m, 32) for x in (m, w - 1 - m)]
+    seeds += [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
+    for xy in seeds:
+        if probe.getpixel(xy) != (255, 0, 255):
+            ImageDraw.floodfill(probe, xy, (255, 0, 255), thresh=34)
+    tile.putdata([(r, g, b, 0) if q == (255, 0, 255) else (r, g, b, a) for (r, g, b, a), q in zip(tile.getdata(), probe.getdata())])
+    rows = -(-n // cols)
+    cell = min((S - 40) // cols, (S - 40) // rows)
+    tile.thumbnail((cell - 14, cell - 14))
+    x0, y0 = (S - cols * cell) // 2, (S - rows * cell) // 2
+    for k in range(n):
+        r, c = divmod(k, cols)
+        in_row = min(cols, n - r * cols)
+        dx = (cols - in_row) * cell // 2
+        im.alpha_composite(tile, (x0 + dx + c * cell + (cell - tile.width) // 2, y0 + r * cell + (cell - tile.height) // 2))
+    return im, [{"mediaId": mid, "sha256": sha, "copies": n}]
+
+
+def number_strip(font_path, gap):
+    im = canvas(W, H)
+    d = ImageDraw.Draw(im)
+    cell = 96
+    top = (H - cell) // 2
+    x0 = (W - 10 * cell) // 2
+    font = ImageFont.truetype(font_path, 58)
+    for k in range(10):
+        box = (x0 + k * cell + 4, top, x0 + (k + 1) * cell - 4, top + cell)
+        if k + 1 == gap:
+            dashed_slot(d, box)
+            continue
+        d.rectangle(box, fill=(255, 252, 246, 255), outline=LINE, width=4)
+        t = str(k + 1)
+        b = d.textbbox((0, 0), t, font=font, stroke_width=2)
+        d.text(((box[0] + box[2] - (b[2] - b[0])) / 2 - b[0], (box[1] + box[3] - (b[3] - b[1])) / 2 - b[1]), t, font=font, fill=INK, stroke_width=2, stroke_fill=INK)
+    return im
+
+
+def marks(colour=(52, 112, 186, 255)):
+    im = canvas()
+    d = ImageDraw.Draw(im)
+    for i in range(3):
+        y0 = 60 + i * 140
+        d.rectangle([56, y0, 456, y0 + 110], fill=(255, 252, 246, 255), outline=LINE, width=4)
+        cy = y0 + 55
+        if i == 0:
+            for x in range(86, 440, 34):
+                d.line([(x, cy - 32), (x, cy + 32)], fill=colour, width=9)
+        elif i == 1:
+            for row in (-18, 18):
+                pts = [(x, cy + row + 14 * math.sin((x - 80) / 22)) for x in range(80, 434, 3)]
+                d.line(pts, fill=colour, width=8)
+        else:
+            for x in range(92, 440, 44):
+                for dy in (-20, 20):
+                    d.ellipse([x - 9, cy + dy - 9, x + 9, cy + dy + 9], fill=colour)
+    return im
+
+
 def build(media, font):
     out = {}
     sizes = {"BIG": 150, "SMALL": 70, None: 110}
@@ -149,6 +216,17 @@ def build(media, font):
             q = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n)
             d.line([p, q], fill=LINE, width=5)
     out["HOUSE-NO-ROOF"] = (im, [])
+    im = canvas()
+    d = ImageDraw.Draw(im)
+    d.rectangle([136, 230, 376, 450], fill=COL["YELLOW"], outline=LINE, width=6)
+    d.ellipse([186, 86, 326, 226], fill=COL["RED"], outline=LINE, width=6)
+    out["HOUSE-ROOF-CIRCLE"] = (im, [])
+    im = canvas()
+    d = ImageDraw.Draw(im)
+    d.rectangle([136, 230, 376, 450], fill=COL["YELLOW"], outline=LINE, width=6)
+    d.rectangle([191, 100, 321, 226], fill=COL["RED"], outline=LINE, width=6)
+    out["HOUSE-ROOF-SQUARE"] = (im, [])
+    out["MARKS-SAMPLES"] = (marks(), [])
     for n in (2, 3, 4, 5):
         im = canvas()
         tower(ImageDraw.Draw(im), S // 2, 470, n, size=80)
@@ -176,6 +254,11 @@ def build(media, font):
         out["LETTER-%s-LOW" % L] = (text_card(font, L.lower(), single_story_a=(L == "A")), [])
     for n in range(1, 11):
         out["NUMERAL-%d" % n] = (text_card(font, str(n)), [])
+    out["NUMBER-STRIP-GAP-6"] = (number_strip(font, 6), [])
+    out["COLLECTION-MANGO-6"] = collection(media, "MED2-PILOT-ART-MANGO", 6, 3)
+    out["COLLECTION-SEED-8"] = collection(media, "MED2-P04-ART-B2-GS-SEED", 8, 4)
+    out["COLLECTION-FLOWER-9"] = collection(media, "MED2-PILOT-ART-FLOWER", 9, 3)
+    out["COLLECTION-BEAD-10"] = collection(media, "MED2-P04-ART-B4-GS-BEAD", 10, 5)
     return out
 
 
@@ -196,7 +279,7 @@ def main():
         b = p.read_bytes()
         records.append({"mediaId": mid, "version": 1, "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b),
                         "widthPx": im.width, "heightPx": im.height, "renderer": "local Pillow %s" % PIL_VERSION,
-                        "font": {"file": Path(a.font).name, "sha256": font_sha, "licence": "SIL OFL 1.1 (Geist)"} if name.startswith(("LETTER", "NUMERAL")) else None,
+                        "font": {"file": Path(a.font).name, "sha256": font_sha, "licence": "SIL OFL 1.1 (Geist)"} if name.startswith(("LETTER", "NUMERAL", "NUMBER-STRIP")) else None,
                         "libraryInputs": inputs})
     (out / "local-art.json").write_text(json.dumps(records, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("rendered %d cards into %s" % (len(records), out))

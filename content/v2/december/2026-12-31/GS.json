@@ -160,78 +160,69 @@
           "key": "gs1231-3",
           "kind": "sort_by_group",
           "objectiveId": "MAT.CARD.GS.03",
-          "introFr": "Pour finir le mois, on relie les chiffres aux quantités. Un exemple : trois mangues en ligne. Le chiffre qui va avec, c’est le trois.",
+          "introFr": "Pour finir le mois, on relie les grands nombres aux chiffres. Un exemple : neuf fleurs. Je les compte une à une, de un à neuf. Le chiffre qui va avec, c’est le neuf.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-MANGO-3-LINE",
+            "mediaId": "MED2-DEC-ART-COLLECTION-FLOWER-9",
             "version": 1
           },
-          "promptFr": "Range chaque image sous le bon chiffre : deux, quatre ou cinq.",
-          "helpFr": "Prends une image, compte ses objets, puis cherche le chiffre qui dit ce nombre.",
-          "positiveFr": "Oui : deux mangues et deux fleurs, quatre tortues, et cinq cubes dans la tour.",
+          "promptFr": "Range chaque image sous le bon chiffre : six, huit ou dix.",
+          "helpFr": "Prends une image et compte ses objets un par un, en les touchant du doigt. Puis cherche le chiffre qui dit ce nombre.",
+          "positiveFr": "Oui : six mangues, huit graines et dix perles. Tu sais compter jusqu’à dix !",
           "retryFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre.",
           "params": {
             "groups": [
               {
-                "key": "deux",
-                "labelFr": "le chiffre deux",
+                "key": "six",
+                "labelFr": "le chiffre six",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
                   "version": 1
                 }
               },
               {
-                "key": "quatre",
-                "labelFr": "le chiffre quatre",
+                "key": "huit",
+                "labelFr": "le chiffre huit",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
                   "version": 1
                 }
               },
               {
-                "key": "cinq",
-                "labelFr": "le chiffre cinq",
+                "key": "dix",
+                "labelFr": "le chiffre dix",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-10",
                   "version": 1
                 }
               }
             ],
             "items": [
               {
-                "key": "fleurs",
-                "labelFr": "les fleurs",
+                "key": "perles",
+                "labelFr": "les perles",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE",
+                  "mediaId": "MED2-DEC-ART-COLLECTION-BEAD-10",
                   "version": 1
                 },
-                "groupKey": "deux"
-              },
-              {
-                "key": "tour",
-                "labelFr": "la tour de cubes",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-5",
-                  "version": 1
-                },
-                "groupKey": "cinq"
+                "groupKey": "dix"
               },
               {
                 "key": "mangues",
                 "labelFr": "les mangues",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+                  "mediaId": "MED2-DEC-ART-COLLECTION-MANGO-6",
                   "version": 1
                 },
-                "groupKey": "deux"
+                "groupKey": "six"
               },
               {
-                "key": "tortues",
-                "labelFr": "les tortues",
+                "key": "graines",
+                "labelFr": "les graines",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE",
+                  "mediaId": "MED2-DEC-ART-COLLECTION-SEED-8",
                   "version": 1
                 },
-                "groupKey": "quatre"
+                "groupKey": "huit"
               }
             ]
           },
@@ -572,107 +563,94 @@
         }
       },
       {
-        "mediaId": "MED2-P04-ART-MANGO-3-LINE",
+        "mediaId": "MED2-DEC-ART-COLLECTION-FLOWER-9",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Des mangues.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Neuf fleurs.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Exactly nine copies of the library flower MED2-PILOT-ART-FLOWER@2 in three rows of three, no overlap. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
           "GS:gs1231-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Le chiffre 2.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 6, navy ink on cream.",
         "usedBy": [
-          "GS:gs1231-3:group:deux"
+          "GS:gs1231-3:group:six"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "mediaId": "MED2-DEC-ART-NUMERAL-8",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Le chiffre 4.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "altFr": "Le chiffre 8.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 8, navy ink on cream.",
         "usedBy": [
-          "GS:gs1231-3:group:quatre"
+          "GS:gs1231-3:group:huit"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "mediaId": "MED2-DEC-ART-NUMERAL-10",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Le chiffre 5.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "altFr": "Le nombre 10.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 10, navy ink on cream.",
         "usedBy": [
-          "GS:gs1231-3:group:cinq"
+          "GS:gs1231-3:group:dix"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE",
+        "mediaId": "MED2-DEC-ART-COLLECTION-BEAD-10",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Des fleurs.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Dix perles rouges.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Exactly ten copies of the library bead MED2-P04-ART-B4-GS-BEAD@1 in two rows of five, not threaded, no overlap. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
-          "GS:gs1231-3:item:fleurs"
+          "GS:gs1231-3:item:perles"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "mediaId": "MED2-DEC-ART-COLLECTION-MANGO-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une tour de cinq cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
-        "usedBy": [
-          "GS:gs1231-3:item:tour"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-MANGO-2-LINE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Des mangues.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Six mangues.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Exactly six copies of the library mango MED2-PILOT-ART-MANGO@2 in two rows of three, no overlap, on the cream card. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
           "GS:gs1231-3:item:mangues"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE",
+        "mediaId": "MED2-DEC-ART-COLLECTION-SEED-8",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Des tortues au bord de l’eau.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Huit graines.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Exactly eight copies of the library seed MED2-P04-ART-B2-GS-SEED@1 in two rows of four, no overlap. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
-          "GS:gs1231-3:item:tortues"
+          "GS:gs1231-3:item:graines"
         ]
       },
       {
@@ -829,7 +807,7 @@
         "usedBy": [
           "GS:gs1231-3:intro_audio"
         ],
-        "transcriptFr": "Pour finir le mois, on relie les chiffres aux quantités. Un exemple : trois mangues en ligne. Le chiffre qui va avec, c’est le trois."
+        "transcriptFr": "Pour finir le mois, on relie les grands nombres aux chiffres. Un exemple : neuf fleurs. Je les compte une à une, de un à neuf. Le chiffre qui va avec, c’est le neuf."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-PROMPT",
@@ -841,7 +819,7 @@
         "usedBy": [
           "GS:gs1231-3:prompt_audio"
         ],
-        "transcriptFr": "Range chaque image sous le bon chiffre : deux, quatre ou cinq."
+        "transcriptFr": "Range chaque image sous le bon chiffre : six, huit ou dix."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-HELP",
@@ -853,7 +831,7 @@
         "usedBy": [
           "GS:gs1231-3:help_audio"
         ],
-        "transcriptFr": "Prends une image, compte ses objets, puis cherche le chiffre qui dit ce nombre."
+        "transcriptFr": "Prends une image et compte ses objets un par un, en les touchant du doigt. Puis cherche le chiffre qui dit ce nombre."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-POS",
@@ -865,7 +843,7 @@
         "usedBy": [
           "GS:gs1231-3:positive_audio"
         ],
-        "transcriptFr": "Oui : deux mangues et deux fleurs, quatre tortues, et cinq cubes dans la tour."
+        "transcriptFr": "Oui : six mangues, huit graines et dix perles. Tu sais compter jusqu’à dix !"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-RETRY",

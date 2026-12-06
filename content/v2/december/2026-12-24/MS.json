@@ -22,9 +22,9 @@
           "key": "ms1224-1",
           "kind": "guided_practice",
           "objectiveId": "ART.VIS.MS.01",
-          "introFr": "Sur une feuille, on peut tracer des traits, des ronds, des points. Chaque trace donne une impression différente. Regarde les décorations de ces objets.",
+          "introFr": "Sur une feuille, on peut tracer des traits droits, des vagues ou des points. Chaque trace donne une impression différente. Regarde ensuite les décorations de ces objets.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
             "version": 1
           },
           "promptFr": "Avec un adulte, compare les traits, les ronds et les étoiles. Touche « J’ai fini » quand c’est fait.",
@@ -217,17 +217,16 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une feuille de papier.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Trois bandes de papier : des traits droits, des vagues et des points.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Three paper strips, each filled with one kind of mark in the same blue: straight strokes, wavy lines, dots. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
-          "MS:ms1224-1:intro_illustration",
-          "MS:ms1224-3:item:dessin"
+          "MS:ms1224-1:intro_illustration"
         ]
       },
       {
@@ -361,6 +360,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une feuille de papier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-3:item:dessin"
+        ]
+      },
+      {
         "mediaId": "MED2-DEC-V-MS-1224-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -370,7 +382,7 @@
         "usedBy": [
           "MS:ms1224-1:intro_audio"
         ],
-        "transcriptFr": "Sur une feuille, on peut tracer des traits, des ronds, des points. Chaque trace donne une impression différente. Regarde les décorations de ces objets."
+        "transcriptFr": "Sur une feuille, on peut tracer des traits droits, des vagues ou des points. Chaque trace donne une impression différente. Regarde ensuite les décorations de ces objets."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1224-1-PROMPT",

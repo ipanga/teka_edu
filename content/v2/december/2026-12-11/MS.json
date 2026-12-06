@@ -26,8 +26,8 @@
             "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
             "version": 1
           },
-          "promptFr": "Il faut un toit pointu qui remplit la place vide. Touche la pièce qui va en haut de la maison.",
-          "helpFr": "Le toit a une pointe en haut, comme la place vide. Cherche la pièce qui a la même forme.",
+          "promptFr": "Il faut un toit pointu qui remplit la place vide. Touche la maison qui a le bon toit.",
+          "helpFr": "Le toit a une pointe en haut, comme la place vide. Regarde la pièce posée sur chaque maison.",
           "positiveFr": "Oui : le triangle fait un toit pointu.",
           "retryFr": "Pas encore. Un toit pointu a une pointe en haut.",
           "params": {
@@ -36,7 +36,7 @@
                 "key": "rond",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "mediaId": "MED2-DEC-ART-HOUSE-ROOF-CIRCLE",
                   "version": 1
                 }
               },
@@ -44,7 +44,7 @@
                 "key": "triangle",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
                   "version": 1
                 }
               },
@@ -52,7 +52,7 @@
                 "key": "carre",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "mediaId": "MED2-DEC-ART-HOUSE-ROOF-SQUARE",
                   "version": 1
                 }
               }
@@ -229,40 +229,41 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "mediaId": "MED2-DEC-ART-HOUSE-ROOF-CIRCLE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un grand rond rouge.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "altFr": "Un carré jaune avec un rond rouge posé dessus.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Same yellow square as HOUSE-SHAPES with a red circle on top instead of the triangle roof (wrong assembled choice). Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
           "MS:ms1211-1:choice:rond"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un triangle rouge.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
         "usedBy": [
-          "MS:ms1211-1:choice:triangle"
+          "MS:ms1211-1:choice:triangle",
+          "MS:ms1211-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+        "mediaId": "MED2-DEC-ART-HOUSE-ROOF-SQUARE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un petit carré rouge.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
+        "altFr": "Un carré jaune avec un petit carré rouge posé dessus.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Same yellow square as HOUSE-SHAPES with a small red square on top instead of the triangle roof (wrong assembled choice). Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
         "usedBy": [
           "MS:ms1211-1:choice:carre"
         ]
@@ -317,19 +318,6 @@
         "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
         "usedBy": [
           "MS:ms1211-2:choice:deux"
-        ]
-      },
-      {
-        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
-        "usedBy": [
-          "MS:ms1211-3:intro_illustration"
         ]
       },
       {
@@ -393,7 +381,7 @@
         "usedBy": [
           "MS:ms1211-1:prompt_audio"
         ],
-        "transcriptFr": "Il faut un toit pointu qui remplit la place vide. Touche la pièce qui va en haut de la maison."
+        "transcriptFr": "Il faut un toit pointu qui remplit la place vide. Touche la maison qui a le bon toit."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-1-HELP",
@@ -405,7 +393,7 @@
         "usedBy": [
           "MS:ms1211-1:help_audio"
         ],
-        "transcriptFr": "Le toit a une pointe en haut, comme la place vide. Cherche la pièce qui a la même forme."
+        "transcriptFr": "Le toit a une pointe en haut, comme la place vide. Regarde la pièce posée sur chaque maison."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-1-POS",

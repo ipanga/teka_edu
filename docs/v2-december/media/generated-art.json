@@ -1,0 +1,653 @@
+{
+ "records": [
+  {
+   "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+   "version": 1,
+   "sha256": "a7fd58c0197c716c9c748c7b6fb5914dd0182f60519ee52731dbea821aa8a4e8",
+   "bytes": 34450,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Une balle rouge dans le panier.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "The same red ball and the same empty woven basket as the library pictures; the ball sits inside the basket, clearly visible over the rim. Nothing else.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c75-486b-74c0-8406-2a058e7d905c/exec-5bfaf43b-a021-42e3-9695-23e986e40811.png",
+    "sha256": "f4b7cbb6b83fae92b73f09578ce57c046bb5f30b3bce1d9868a17493e66b51a9",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+   "version": 1,
+   "sha256": "ec83a60372bbcb48da17b292d762f68941e063772e9a0e7e28ad069113818076",
+   "bytes": 25282,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Une balle rouge à côté du panier.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Same red ball and same woven basket; the ball lies on the ground beside the basket, not touching it. Nothing else.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-7f6256d7-f485-4d8f-aa0a-d007953ef916.png",
+    "sha256": "456883969a9b65cdcbbe4f4fd913f94f16a7c9955cfbf075df1ae89c2d9e9a22",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BALL-UNDER-STOOL",
+   "version": 1,
+   "sha256": "8042ffe5b3baa4d3aa3ca67326ed888191ae2cdbe0defd2798e77d4228ad33b0",
+   "bytes": 22304,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Une balle rouge sous le tabouret.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Same red ball and the same wooden stool as MED2-P04-ART-BALL-ON-STOOL; the ball is on the floor under the stool. Nothing else.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-50ff7333-1ba3-427c-b1b9-0da2f17d9d2f.png",
+    "sha256": "0cafcadd427c0a070425c581ec8ff4b75e7121a525e0ef23082c251e406ccc3d",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+   "version": 1,
+   "sha256": "8ea393caf6a6dc2a2119d04621e43ee255c3c970f4833b1bf308957a669a7bd8",
+   "bytes": 27656,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un enfant regarde un oiseau avec ses yeux.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7a-d168-7e30-b447-2347c384cdd1/exec-21c05f2f-942e-4d5d-9791-e246e233b53d.png",
+    "sha256": "3ffda328c30a8b68adea57b320dfd73682203838dfe7f1e51361dd06ffcdc426",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+   "version": 1,
+   "sha256": "3a4d9ae300e246c447f0094456e57147676794bcdbff7ecbe4b5399efcadff94",
+   "bytes": 36364,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un enfant écoute, la main derrière l’oreille.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7a-d168-7e30-b447-2347c384cdd1/exec-c087190a-dab9-4b14-9cf4-3e4163a956db.png",
+    "sha256": "63285862a15667c84074de00b2ab2509cbbe3f8671419291de3bd9f01da44957",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+   "version": 1,
+   "sha256": "fc8a791c14148e9f4154b85cbe099022b5e304aaf4c413f420bbdbc00683497e",
+   "bytes": 31234,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un enfant sent une fleur.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "A preschool child bends to smell a pink flower; nose near the flower.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7a-d168-7e30-b447-2347c384cdd1/exec-41adf7f5-81e8-4d73-83a3-2e1db9dcf556.png",
+    "sha256": "2d9b1df46735e53a91f9d55209404bec3435c252ca46b7405fc61659fbc1422c",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+   "version": 1,
+   "sha256": "a14c9931e33c875987dd38d7f268baa5bde051bcc7909b43cff250466b7dca0a",
+   "bytes": 34306,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un enfant goûte un morceau de mangue.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "A preschool child tastes a piece of mango with a smile, mango in hand.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7a-d168-7e30-b447-2347c384cdd1/exec-39ae4d29-f7f0-468a-a36d-ec717437713d.png",
+    "sha256": "4c9f09bcd13767ff73e79608d545308f5eaf9f047cb2f9aebcf0ffbf7ca3985d",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
+   "version": 1,
+   "sha256": "e991dc51cac70f149d53bf7a5891675bede9650b6be9d13b5367e94f09c9b731",
+   "bytes": 37500,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un enfant touche doucement le pelage d’un chat.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "A preschool child gently strokes a sitting cat with an open hand.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7a-d168-7e30-b447-2347c384cdd1/exec-dc1430ac-f1dd-44b3-8bed-2c1f3e828bdc.png",
+    "sha256": "81febb738c1213c38d41f65d93a3ce72845306324ad1d50e8deb8b9eb665fdac",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+   "version": 1,
+   "sha256": "e74ccaff16e53604d9263205debc96a808f73131b8f7af70fb65518317ad4dbb",
+   "bytes": 28106,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Oka est content : il sourit.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7e-0823-7140-b11e-15ffbe685465/exec-6bb48be0-3b84-413f-a31b-b223e782dcf0.png",
+    "sha256": "0da6e75d5775b66763e1d3c221ad99fc250815ab34f5e28d3b8e2f20535da252",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-OKA-SAD",
+   "version": 1,
+   "sha256": "589e813adb9f34bbc97f37f66546d98ceef0879b0ac8958c8173a55587e4d31d",
+   "bytes": 26706,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Oka est triste.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Oka the okapi mascot, sad face, head slightly lowered, ears down; gentle and not distressing.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7e-0823-7140-b11e-15ffbe685465/exec-bdff1c06-a547-4104-9061-c7f4d23b6b83.png",
+    "sha256": "b63d51a2f5bd38443c3ffa68a664b575d1935c40ee3df03359e0810d0c661adc",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-OKA-SCARED",
+   "version": 1,
+   "sha256": "4479ac3bce57f869ba3e0e1a2dafdd4dea8fac05051b9785975d22e18cc8aa1e",
+   "bytes": 29288,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Oka a un peu peur.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Oka the okapi mascot looking a little frightened (wide eyes, stepping back) at a dark thundery sky in the corner; gentle, not distressing.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c7e-0823-7140-b11e-15ffbe685465/exec-d7483683-7ec6-4926-8631-e1c5d0d148dd.png",
+    "sha256": "9db430e72809cb1d8d016c8e24682e1e47ab3a2a0eae029dcaaa49e965a67fe5",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-MARKET",
+   "version": 1,
+   "sha256": "820dd8651a1289a4c2cd99be4ab7737aa01161046dca5c71cff6dfc4429d927e",
+   "bytes": 115310,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Malia et sa maman achètent des mangues au marché.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c80-040c-77f1-9858-c9624ca37e0d/exec-eec25664-91ac-4f97-b47c-9e146a10649a.png",
+    "sha256": "d2c10cd6e78405866c7d4656d945126cf360ff46e4384f106d52732a55b4063d",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-WASH",
+   "version": 1,
+   "sha256": "819b66a90e7f37491117ad0657e542c5eb4671c71c37ab17198b153a4a1f8f5f",
+   "bytes": 112092,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Malia lave les mangues dans une bassine.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c80-040c-77f1-9858-c9624ca37e0d/exec-71f82466-5240-4b64-b998-1f4b7b9478bb.png",
+    "sha256": "5861f93e7bd4c959b9a01a4fd81172af6ba478c1d565332659092186983afa92",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-SHARE",
+   "version": 1,
+   "sha256": "e6719d2837707d1b8282a9587682a01493ccce6cb0fc6dd3676ea4484547b078",
+   "bytes": 137392,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Malia partage les mangues avec sa famille.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c80-040c-77f1-9858-c9624ca37e0d/exec-b9c3ca65-d945-476e-aae8-abd9942925f3.png",
+    "sha256": "f25c0c8f51ac469f085a3a934138e9a48f5f026e5d5a50f7762d2bc3de6d831e",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-DANCE",
+   "version": 1,
+   "sha256": "79a7b2b5901eaf6289ba9cd5040e56bea9d8dcbff2ea4f985c55328a141a0f41",
+   "bytes": 135768,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "La famille chante et danse dans la cour.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c80-040c-77f1-9858-c9624ca37e0d/exec-9281ed13-0a40-4cba-be1f-36d862d8f0a5.png",
+    "sha256": "f5bff3fba84344b1b6a90f79543acce5ef39a6b06a2ef8a819a73645ec9efdc9",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+   "version": 1,
+   "sha256": "71849a76ec40733a402edfe099982bd9f23e8272b37467c750fa954ab2031ea2",
+   "bytes": 114556,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Il pleut : Malia court s’abriter sous le toit.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Story scene. Same Malia runs under the roof of the house as rain starts; her basket of mangoes in her arms.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c80-040c-77f1-9858-c9624ca37e0d/exec-18d99fc7-86e7-4c13-b3fc-cb55c56a3d80.png",
+    "sha256": "b701bb093643cace405e37016add47ee038647385c359c6fa7c3f34d8cdb4fa4",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-DRUM",
+   "version": 1,
+   "sha256": "04571c7e2bb2cb5e3c175b15adb0c817e99e1fc0792cba9904b68c39001a92fd",
+   "bytes": 27332,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un tam-tam.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "One traditional hand drum (tam-tam) with a skin top, alone.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-814a0377-70b7-41d4-836f-3a4c07163b23.png",
+    "sha256": "15fbf0496d58a9bdc99b1f8fa868ed6e4fe1d25f41d77d82d33b26d78be999cf",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BELL",
+   "version": 1,
+   "sha256": "b87e9a7f48cf175cbbcf5cec64a58f4e7d8c413c852fa605c2aacc74cf374a8b",
+   "bytes": 17656,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Une cloche.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "One small hand bell, alone.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-782d131a-4dcc-449c-9f3e-b0e4bbf8e5f8.png",
+    "sha256": "9cd821e56e63c328e0a5e8d8643d8448b4a3a4a5f3f73eead335181e35b5011c",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MARACAS",
+   "version": 1,
+   "sha256": "caaeb14188b89a315d417ed46995f76ef28e7525d07f2413614279a6fce2c13d",
+   "bytes": 24782,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Des maracas.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "A pair of maracas, alone.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-192197cc-006f-41bc-b633-add650e9d505.png",
+    "sha256": "acacf724de7ddbbdba6994882ac82340372414bf77f8537fb98cd528f52aac0d",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-WHISTLE",
+   "version": 1,
+   "sha256": "e88b6bc0d744cf696da4bcb88abd9f0a261b4b5316be8eaaf936f900b37435ae",
+   "bytes": 19114,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un sifflet.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "One plastic whistle, alone.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-74dc2ff9-e8ba-4d07-8c71-e1b962ced38d.png",
+    "sha256": "621545076ba515d6c5c9987c7f14cac87eb2365fd51998f8da62692cb35e2400",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+   "version": 1,
+   "sha256": "a167a58f4da2e335a65a85dc8a956d18f720a9aa1359396aa2f37ec244e241e7",
+   "bytes": 17632,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un cube en bois.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "One plain wooden cube in simple perspective so it reads as a solid.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-788c0129-638f-4350-9752-7b9b7b7ac2f1.png",
+    "sha256": "35cf73710794d5c78d1b81d527b1aad8ceac86feaabc93ab97a459e8b8f97aa0",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+   "version": 1,
+   "sha256": "bfcbefcaa0c59150e1c4b53a3e0c81912e26e1c7c6808ad002cee072b161185a",
+   "bytes": 13522,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un cylindre en bois.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "One plain wooden cylinder standing upright, simple perspective.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-e0de3dd3-5549-4d1b-99d2-ff9ef07d9321.png",
+    "sha256": "718e703882ffa642560a71b6f8f2224cb6dadcd23a8ab16c16d34ed65f467d90",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SOLID-CONE",
+   "version": 1,
+   "sha256": "faab1f17a83ae03f484ae9fb3b8fbfccde572f7b98db06717e410333ad1c802e",
+   "bytes": 13326,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Un cône en bois.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "One plain wooden cone standing on its base, simple perspective.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c76-b184-7e42-91ba-30faa8464e36/exec-37bd3e0e-339c-4fde-b32e-c7fefc86c184.png",
+    "sha256": "5b9e6942f7e613a3434580fdd03afb6cce126c6d56f8f4ae09fe81551861273f",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-GARDEN",
+   "version": 1,
+   "sha256": "11923b108e1073ca7103900b827bb23b899f3fafe5f3163cec18a9f37d5a1b30",
+   "bytes": 42058,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Le plan du jardin vu d’en haut : la maison, l’arbre, la mare et le portail.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Simple top-down plan of Oka's garden: house bottom left, big tree top left, pond top right, gate bottom right, light paths between them. No text, no arrows.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c85-475a-7b02-83c5-e4658a8c13d5/exec-f12148da-b10b-431c-8cc7-90aa811956a1.png",
+    "sha256": "7545b9ef2edfc4c4767ffbef67acdc9343cba66e0cddf79f48d195be7804423e",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-POND",
+   "version": 1,
+   "sha256": "2f0fdcb98784686f75e595d88b68eb671258d9b769f0e90541e06082858084fe",
+   "bytes": 34562,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Sur le plan, un chemin rouge va de la maison à la mare.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Same plan as MAP-GARDEN; one red dotted route from the house to the pond, passing by the tree.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c85-475a-7b02-83c5-e4658a8c13d5/exec-809278e3-3ff3-4a33-939d-dac80277ed3f.png",
+    "sha256": "3861094a39b0e4351cf85326ed0d8c7584b8dd1e6f590f52940d3905b1ab3011",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-GATE",
+   "version": 1,
+   "sha256": "28a88969cfbfa10c808a95ac4e499f1ba19dabbb07c98062f5d85cf8d89696ee",
+   "bytes": 33382,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Sur le plan, un chemin rouge va de la maison au portail.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Same plan; one red dotted route from the house straight to the gate.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c85-475a-7b02-83c5-e4658a8c13d5/exec-c1c7ed9b-d64f-4760-b568-fe8ee635fc7c.png",
+    "sha256": "2287d1784ad9622813433f91d80cf0e7882287fffb62bc30a8cd86a6eede57bb",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-ROUTE-TREE-GATE",
+   "version": 1,
+   "sha256": "226fc6f46018fa82bc0e785df379fb433f8142bcfec55b64d13bea23ccc3b8ec",
+   "bytes": 35010,
+   "widthPx": 768,
+   "heightPx": 512,
+   "altFr": "Sur le plan, un chemin rouge va de l’arbre au portail.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Same plan; one red dotted route from the tree to the gate, passing by the pond.",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c85-475a-7b02-83c5-e4658a8c13d5/exec-82822cf8-dc6d-4cc6-8a9d-4024066a9c9e.png",
+    "sha256": "0d99b80371e9ec4043817784f5ebdde33eb1d5ddd0bb3b04ab44555a49d52cf5",
+    "sizePx": [
+     1536,
+     1024
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  }
+ ],
+ "missing": []
+}
