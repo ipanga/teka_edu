@@ -1,0 +1,2 @@
+published rows: 66 statuses: ['published']
+content digests equal to the r2 receipts: 66 / 66

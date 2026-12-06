@@ -1,2 +1,2 @@
 [migrate] applied 1 new migration(s); 28 recorded in total
-exit=0 (runner printed the line above; exit status not captured by the shell pipeline)
+exit=0

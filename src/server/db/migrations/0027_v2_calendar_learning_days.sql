@@ -37,8 +37,11 @@ BEGIN
   IF pg_catalog.to_regnamespace('teka_v2_release') IS NULL OR pg_catalog.to_regclass('teka_v2_pilot.lesson_edition') IS NULL
      OR pg_catalog.to_regclass('teka_v2.daily_assignment') IS NULL OR pg_catalog.to_regclass('teka_v2.calendar_profile_version') IS NULL
      OR pg_catalog.to_regprocedure('public.teka_jsonb_sha256(jsonb)') IS NULL
-     OR NOT EXISTS (SELECT 1 FROM pg_catalog.pg_constraint WHERE conrelid = 'teka_v2_pilot.lesson_edition'::regclass AND conname = 'lesson_edition_pilot_window')
      OR pg_catalog.to_regprocedure('teka_v2.calendar_day_refusal(jsonb,date)') IS NOT NULL THEN
+    RAISE EXCEPTION 'migration 0027 applies on top of 0026 exactly once';
+  END IF;
+  -- Separate statement: the regclass cast below runs only once the relation is known to exist.
+  IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_constraint WHERE conrelid = pg_catalog.to_regclass('teka_v2_pilot.lesson_edition') AND conname = 'lesson_edition_pilot_window') THEN
     RAISE EXCEPTION 'migration 0027 applies on top of 0026 exactly once';
   END IF;
   IF public.teka_schema_release() IS DISTINCT FROM '0023_production_purpose' THEN
@@ -49,7 +52,9 @@ $$;
 --> statement-breakpoint
 
 -- 1. The learning-day rule over one calendar version's settings ---------------------------------------
--- Pure function of its arguments (IMMUTABLE). Fail-closed: an unknown schema or malformed settings refuse.
+-- Pure function of its arguments (IMMUTABLE: every date is checked to be strict ISO YYYY-MM-DD before its cast, so
+-- DateStyle and special inputs such as 'today' never matter). Fail-closed: an unknown schema, a missing or non-ISO date
+-- anywhere in the settings, a malformed holiday / vacation entry or weekday list refuses every day.
 CREATE FUNCTION teka_v2.calendar_day_refusal(p_settings jsonb, p_day date) RETURNS text
 LANGUAGE plpgsql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
 DECLARE
@@ -64,7 +69,20 @@ BEGIN
      OR pg_catalog.jsonb_typeof(p_settings->'eligibleWeekdays') IS DISTINCT FROM 'array'
      OR pg_catalog.jsonb_typeof(p_settings->'holidays') IS DISTINCT FROM 'array'
      OR pg_catalog.jsonb_typeof(p_settings->'vacations') IS DISTINCT FROM 'array'
-     OR (p_settings->>'defaultVacationPolicy') IS NULL OR (p_settings->>'defaultVacationPolicy') NOT IN ('recommend', 'exclude') THEN
+     OR (p_settings->>'defaultVacationPolicy') IS NULL OR (p_settings->>'defaultVacationPolicy') NOT IN ('recommend', 'exclude')
+     OR pg_catalog.jsonb_typeof(p_settings#>'{range,start}') IS DISTINCT FROM 'string'
+     OR pg_catalog.jsonb_typeof(p_settings#>'{range,end}') IS DISTINCT FROM 'string'
+     OR (p_settings#>>'{range,start}') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' OR (p_settings#>>'{range,end}') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+     OR pg_catalog.jsonb_array_length(p_settings->'eligibleWeekdays') = 0
+     OR EXISTS (SELECT 1 FROM pg_catalog.jsonb_array_elements(p_settings->'eligibleWeekdays') w
+                 WHERE pg_catalog.jsonb_typeof(w) IS DISTINCT FROM 'number' OR w::text !~ '^[1-7]$')
+     OR EXISTS (SELECT 1 FROM pg_catalog.jsonb_array_elements(p_settings->'holidays') h
+                 WHERE pg_catalog.jsonb_typeof(h) IS DISTINCT FROM 'object' OR h->>'kind' IS NULL OR h->>'kind' NOT IN ('statutory', 'observed')
+                    OR pg_catalog.jsonb_typeof(h->'date') IS DISTINCT FROM 'string' OR (h->>'date') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+     OR EXISTS (SELECT 1 FROM pg_catalog.jsonb_array_elements(p_settings->'vacations') v
+                 WHERE pg_catalog.jsonb_typeof(v) IS DISTINCT FROM 'object'
+                    OR pg_catalog.jsonb_typeof(v->'start') IS DISTINCT FROM 'string' OR (v->>'start') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+                    OR pg_catalog.jsonb_typeof(v->'end') IS DISTINCT FROM 'string' OR (v->>'end') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN
     RETURN 'calendar_settings_invalid';
   END IF;
   BEGIN
@@ -76,7 +94,7 @@ BEGIN
       RETURN CASE WHEN v_dow >= 6 THEN 'weekend' ELSE 'weekday_not_eligible' END;
     END IF;
     IF EXISTS (SELECT 1 FROM pg_catalog.jsonb_array_elements(p_settings->'holidays') h
-                WHERE h->>'kind' IS DISTINCT FROM 'observed' AND (h->>'date')::date = p_day) THEN
+                WHERE h->>'kind' = 'statutory' AND (h->>'date')::date = p_day) THEN
       RETURN 'statutory_holiday';
     END IF;
     IF EXISTS (SELECT 1 FROM pg_catalog.jsonb_array_elements(p_settings->'holidays') h
@@ -89,7 +107,7 @@ BEGIN
       RETURN 'vacation';
     END IF;
   EXCEPTION WHEN data_exception THEN
-    -- A missing or malformed date / weekday inside the settings: never a silent pass.
+    -- An ISO-shaped but impossible date (e.g. 2026-02-30) inside the settings: never a silent pass.
     RETURN 'calendar_settings_invalid';
   END;
   RETURN NULL;
@@ -105,9 +123,11 @@ DECLARE
   cal record;
   v_reason text;
 BEGIN
-  SELECT c.settings, c.settings_sha256 INTO cal FROM teka_v2.calendar_profile_version c WHERE c.id = NEW.calendar_profile_version_id;
+  SELECT c.settings, c.settings_sha256, c.academic_year_id INTO cal FROM teka_v2.calendar_profile_version c WHERE c.id = NEW.calendar_profile_version_id;
   IF NOT FOUND OR cal.settings_sha256 IS DISTINCT FROM public.teka_jsonb_sha256(cal.settings) THEN
     v_reason := 'calendar_unreadable';
+  ELSIF cal.settings->>'academicYear' IS DISTINCT FROM cal.academic_year_id THEN
+    v_reason := 'calendar_year_mismatch';
   ELSE
     v_reason := teka_v2.calendar_day_refusal(cal.settings, NEW.assignment_date);
   END IF;
@@ -129,9 +149,11 @@ DECLARE
   cal record;
   v_reason text;
 BEGIN
-  SELECT c.settings, c.settings_sha256 INTO cal FROM teka_v2.calendar_profile_version c WHERE c.id = NEW.calendar_profile_version_id;
+  SELECT c.settings, c.settings_sha256, c.academic_year_id INTO cal FROM teka_v2.calendar_profile_version c WHERE c.id = NEW.calendar_profile_version_id;
   IF NOT FOUND OR cal.settings_sha256 IS DISTINCT FROM public.teka_jsonb_sha256(cal.settings) THEN
     v_reason := 'calendar_unreadable';
+  ELSIF cal.settings->>'academicYear' IS DISTINCT FROM cal.academic_year_id THEN
+    v_reason := 'calendar_year_mismatch';
   ELSE
     v_reason := teka_v2.calendar_day_refusal(cal.settings, NEW.assignment_date);
   END IF;
@@ -158,10 +180,12 @@ BEGIN
   SELECT count(*) INTO bad_editions FROM teka_v2_pilot.lesson_edition e
     LEFT JOIN teka_v2.calendar_profile_version c ON c.id = e.calendar_profile_version_id
    WHERE c.id IS NULL OR c.settings_sha256 IS DISTINCT FROM public.teka_jsonb_sha256(c.settings)
+      OR c.settings->>'academicYear' IS DISTINCT FROM c.academic_year_id
       OR teka_v2.calendar_day_refusal(c.settings, e.assignment_date) IS NOT NULL;
   SELECT count(*) INTO bad_assignments FROM teka_v2.daily_assignment a
     LEFT JOIN teka_v2.calendar_profile_version c ON c.id = a.calendar_profile_version_id
    WHERE c.id IS NULL OR c.settings_sha256 IS DISTINCT FROM public.teka_jsonb_sha256(c.settings)
+      OR c.settings->>'academicYear' IS DISTINCT FROM c.academic_year_id
       OR teka_v2.calendar_day_refusal(c.settings, a.assignment_date) IS NOT NULL;
   IF bad_editions > 0 OR bad_assignments > 0 THEN
     RAISE EXCEPTION 'migration 0027 refused: % lesson edition(s) and % daily assignment(s) are not on a learning day of their calendar version',

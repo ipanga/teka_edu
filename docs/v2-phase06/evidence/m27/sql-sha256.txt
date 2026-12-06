@@ -1,0 +1,1 @@
+7aa41559104ddfeadf78e541fce8709dab9b8f2599ef62ff686bf2e79d38d34d  src/server/db/migrations/0027_v2_calendar_learning_days.sql

@@ -73,8 +73,8 @@
   },
   {
    "who": "family adult (no staff role)",
-   "status": 403,
-   "code": "forbidden"
+   "status": 401,
+   "code": "unauthenticated"
   },
   {
    "who": "editorial owner, wrong reviewed digest",

@@ -80,6 +80,18 @@ describe("teka_v2.calendar_day_refusal (0027) equals learningDayRefusal day by d
       { ...DRC, defaultVacationPolicy: "sometimes" },
       { ...DRC, range: { start: "2026-09-01", end: "pas une date" } },
       { ...DRC, holidays: [{ kind: "statutory", date: "2026-02-30", key: "x" }] },
+      // Missing or non-ISO dates never pass silently (fresh-context review finding 1 / 2).
+      { ...DRC, range: {} },
+      { ...DRC, range: { start: "2026-09-01" } },
+      { ...DRC, range: { start: "today", end: "2027-07-02" } },
+      { ...DRC, range: { start: "09/01/2026", end: "2027-07-02" } },
+      { ...DRC, holidays: [{ kind: "statutory", key: "sans-date" }] },
+      { ...DRC, holidays: [{ kind: "public", date: "2026-12-25", key: "x" }] },
+      { ...DRC, holidays: ["2026-12-25"] },
+      { ...DRC, vacations: [{ key: "sans-fin", start: "2026-12-01" }] },
+      { ...DRC, eligibleWeekdays: [] },
+      { ...DRC, eligibleWeekdays: [1, 2, 8] },
+      { ...DRC, eligibleWeekdays: ["1"] },
       [],
     ];
     for (const s of bad) expect((await sqlRefusals(s, day, day)).get(day)).toBe("calendar_settings_invalid");
