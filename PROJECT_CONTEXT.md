@@ -34,7 +34,9 @@ documents disagreed, the reconciliation is stated and nothing new is decided her
   corrected in Phase 05-B (`content/v2/phase05b/`). Local fixtures only: V2 is **disabled in production**.
   **December 2026** is the authorized content phase (owner 2026-12-06, local production only): branch
   `claude/v2-december-2026`, package `content/v2/december`, record `docs/v2-december/`. October, November, then
-  January 2027 onward follow, each only after its own authorization.
+  January 2027 onward follow, each only after its own authorization. Status 2026-12-06: 66/66 drafted, technically
+  validated (Chromium 66/66, WebKit sample) and AI-reviewed; no human review, rights open, nothing published. Real
+  databases need migration 0027 (pilot window) before holding December editions (owner-gated production migration).
 - **Architecture.** Same Next.js / PostgreSQL stack as V1; V2 server in `src/server/v2`, player and kinds in
   `src/components/v2/pilot*`; schema `teka_v2` (migrations 0024–0026, additive); default-closed release with two DB
   switches, a signed owner operator, a cap of five invited households and an exact V1 rollback image.

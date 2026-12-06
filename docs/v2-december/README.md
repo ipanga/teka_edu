@@ -9,7 +9,7 @@ Branch `claude/v2-december-2026` (from Phase 05-C checkpoint `99ceeb7`), worktre
 | Level | December state |
 | --- | --- |
 | Drafted | **66/66** lessons (22 eligible dates × PS/MS/GS), `content/v2/december/<date>/<grade>.json` |
-| Technically validated | **66/66** `authored_valid` (`tsx scripts/v2/december.ts full`); unit tests `tests/unit/v2-december.test.ts`; local fixture publish + browser probe — see `evidence/LOCAL-RUN.txt` |
+| Technically validated | **66/66** `authored_valid` (`tsx scripts/v2/december.ts full`); unit tests `tests/unit/v2-december.test.ts`; local fixture publish 66/66 and browser probe on the reviewed content (r2, `70a86db`): Chromium **66/66** (13 808 checks, 0 axe findings), WebKit sample **21/21** — `evidence/LOCAL-RUN.txt` |
 | AI-reviewed (fresh context, not human) | All 66 reviewed by a separate Claude session; 30 findings applied to 29 lessons (`47b1d2a`); TTS-notation items left for listening |
 | Human-reviewed | **None.** Educator review, French listening, illustration review, supervised child tests: not done (`REVUE-HUMAINE.md`) |
 | Rights | **Open** (`RIGHTS-ASSESSMENT.md`) |
@@ -46,6 +46,8 @@ Rebuild order: `make-local-art.py` → `import-generated-art.py` → `synth-dece
 2. **Player layout defects in the restored Phase 01 interface** (not lesson defects; details `evidence/LOCAL-RUN.txt`):
    D1 a tall sort board can overflow above the scroll area (card unreachable by mouse after « Réessayer » at
    1440×900); D2 hover lift jitter; D3 guided-practice cards clipped at 390 px; D4 WebKit 6 px overflow at 390 px.
+   D5 the label « les coquillages » (GS 12-31) is wider than its 128 px sort card (overlaps a neighbour; breaks
+   mid-word at 390 px) — fix by card width/hyphenation or a shorter label.
    The Phase 01 design is fixed by the owner: a fix (e.g. `justify-content: safe center`) needs design approval.
 3. **Unit-test environment.** Three `v2-pilot-media` tests pass only with `TEKA_V2_FOUNDATION=fixture TEKA_ENV=test
    DATABASE_URL=<disposable>` in the environment (as in the accepted 05-C run); the tests should stub it themselves.
