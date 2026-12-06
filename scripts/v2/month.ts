@@ -265,7 +265,7 @@ type LooseActivity = { kind: string; params: Record<string, unknown> };
  * Guided practice is never scored and has no signature.
  */
 export function scoredItemSignature(a: LooseActivity): string | null {
-  const p = a.params as Record<string, unknown>;
+  const p = a.params;
   const opts = (k: string) => ((p[k] as LooseOption[] | undefined) ?? []).map((o) => ({ ...o, ref: refKey(o.illustration) }));
   const sorted = (xs: string[]) => [...xs].sort().join(",");
   switch (a.kind) {

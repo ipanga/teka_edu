@@ -367,9 +367,9 @@ def render_map(plan, marks, p):
     at = lambda k: (marks["landmarks"][k][0] * sx, marks["landmarks"][k][1] * sy)  # noqa: E731
     red = (204, 40, 40, 255)
     if p["kind"] == "mapmark":
-        x, y = at(p["at"])
-        r = marks.get("ringRadius", 70) * sx
-        d.ellipse([x - r, y - r, x + r, y + r], outline=red, width=9)
+        cx, cy, r = marks["rings"][p["at"]]
+        x, y, r = cx * sx, cy * sy, r * sx
+        d.ellipse([x - r, y - r, x + r, y + r], outline=red, width=8)
     else:
         route = marks.get("routes", {}).get("%s-%s" % (p["src"], p["dst"]))
         pts = [at(p["src"])] + [(x * sx, y * sy) for x, y in (route or [])] + [at(p["dst"])]
