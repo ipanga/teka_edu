@@ -101,3 +101,10 @@ Reuse first (library, then December's new art). Then:
   sentences. Same picture may come back in a new question.
 - **Mix mechanics.** Use every kind listed for the slot; across your grade's month, keep listen_and_choose below about
   60 % of activities where the row allows other kinds.
+
+## December second review round (commit 2900ade on claude/v2-phase06-candidate): also avoid
+
+- An answer that is the only choice differing in colour or size.
+- Intros that use « il n’y en a plus ».
+- Help texts that count to the total instead of counting on.
+- A picture with a child as the only odd-one-out among object pictures.
