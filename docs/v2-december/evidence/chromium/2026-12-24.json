@@ -2,7 +2,7 @@
   "day": "2026-12-24",
   "batch": "4",
   "result": "passed",
-  "checks": 568,
+  "checks": 544,
   "grades": {
     "PS": {
       "result": "passed",
@@ -47,8 +47,8 @@
           "512x512": 8,
           "415x421": 1,
           "416x420": 1,
-          "415x420": 1,
-          "418x418": 1
+          "418x418": 1,
+          "415x420": 1
         }
       },
       "title": "Des traits et des couleurs",
@@ -64,7 +64,7 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 17,
+        "requests": 18,
         "audio": 5,
         "bad": 0
       }

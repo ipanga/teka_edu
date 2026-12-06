@@ -2,7 +2,7 @@
   "day": "2026-12-11",
   "batch": "2",
   "result": "passed",
-  "checks": 654,
+  "checks": 624,
   "grades": {
     "PS": {
       "result": "passed",
@@ -14,10 +14,10 @@
         "audio": 15,
         "maxAudioSeconds": 8.29,
         "sizes": {
-          "512x512": 3,
           "480x480": 1,
-          "418x418": 1,
+          "512x512": 3,
           "288x288": 2,
+          "418x418": 1,
           "421x415": 1
         }
       },
@@ -42,14 +42,14 @@
     "MS": {
       "result": "passed",
       "media": {
-        "illustrations": 11,
+        "illustrations": 10,
         "wide": 0,
-        "square": 11,
+        "square": 10,
         "other": 0,
         "audio": 15,
         "maxAudioSeconds": 8.16,
         "sizes": {
-          "512x512": 11
+          "512x512": 10
         }
       },
       "title": "Il manque le toit",
@@ -65,7 +65,7 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 16,
+        "requests": 15,
         "audio": 4,
         "bad": 0
       }

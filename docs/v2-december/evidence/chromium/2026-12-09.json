@@ -2,7 +2,7 @@
   "day": "2026-12-09",
   "batch": "2",
   "result": "passed",
-  "checks": 667,
+  "checks": 641,
   "grades": {
     "PS": {
       "result": "passed",
@@ -14,8 +14,8 @@
         "audio": 15,
         "maxAudioSeconds": 5.97,
         "sizes": {
-          "431x406": 1,
           "512x512": 7,
+          "431x406": 1,
           "438x400": 1
         }
       },
@@ -47,8 +47,8 @@
         "audio": 15,
         "maxAudioSeconds": 7.79,
         "sizes": {
-          "504x142": 4,
-          "504x288": 1
+          "504x288": 1,
+          "504x142": 4
         }
       },
       "title": "Oka avance sur la bande",
@@ -64,8 +64,8 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 9,
-        "audio": 3,
+        "requests": 7,
+        "audio": 2,
         "bad": 0
       }
     },
@@ -79,8 +79,8 @@
         "audio": 15,
         "maxAudioSeconds": 9.77,
         "sizes": {
-          "360x360": 5,
           "512x512": 7,
+          "360x360": 5,
           "512x362": 3,
           "512x360": 3
         }
@@ -102,7 +102,7 @@
       "groupsChecked": 0,
       "picturesChecked": 22,
       "playerMedia": {
-        "requests": 25,
+        "requests": 24,
         "audio": 5,
         "bad": 0
       }

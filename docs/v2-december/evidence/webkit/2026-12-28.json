@@ -66,8 +66,8 @@
       "groupsChecked": 0,
       "picturesChecked": 11,
       "playerMedia": {
-        "requests": 18,
-        "audio": 6,
+        "requests": 19,
+        "audio": 7,
         "bad": 0
       }
     },
@@ -81,9 +81,9 @@
         "audio": 15,
         "maxAudioSeconds": 15.19,
         "sizes": {
-          "504x142": 3,
+          "512x512": 5,
           "504x288": 1,
-          "512x512": 5
+          "504x142": 3
         }
       },
       "title": "Les jours de la semaine",
@@ -99,8 +99,8 @@
       "groupsChecked": 0,
       "picturesChecked": 13,
       "playerMedia": {
-        "requests": 14,
-        "audio": 5,
+        "requests": 16,
+        "audio": 6,
         "bad": 0
       }
     }
@@ -122,14 +122,6 @@
       "kind": "card_partly_above_scroll_area",
       "grade": "PS",
       "step": "practice:ps1228-3"
-    },
-    {
-      "kind": "horizontal_overflow",
-      "grade": "GS",
-      "step": "practice:gs1228-1",
-      "size": 390,
-      "stage": "listen_and_choose",
-      "px": 6
     }
   ],
   "screenshots": 28,

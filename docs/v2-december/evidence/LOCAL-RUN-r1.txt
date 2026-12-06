@@ -1,0 +1,107 @@
+December 2026 V2 lessons: local fixture publish and browser probe (2026-12-06)
+==============================================================================
+
+Scope: LOCAL fictional fixture only. No production, no real household, no signing key, no network beyond
+localhost, no paid service. Media are NOT human-approved; French listening, educator review and owner gates
+stay open. Release: none. Automated checks do not replace listening or educator review.
+
+Setup
+-----
+- App: standalone `next build` of branch claude/v2-december-2026 (build HEAD 46d117c plus the two src changes
+  below, uncommitted at build time), Node 24.23.0, served on http://localhost:4392, TEKA_ENV=ci,
+  TEKA_V2_FOUNDATION=fixture, TEKA_EDITORIAL_FEATURE=fixture, one server start per fixture day
+  (TEKA_V2_PILOT_FIXTURE_DAY=2026-12-DD).
+- Database: teka_test_v2_december on the local test Postgres (127.0.0.1:45530), a pg_dump/pg_restore clone of
+  teka_test_phase05b_candidate (purpose class fictional_fixture; per-table row counts matched). Same 0024-0026
+  migrations as the December worktree (identical SHA-256).
+- Media root: /private/tmp/teka-v2-december.4UZ7zd/media (teka-v2-pilot-media/1, 1261 assets), read-only.
+- Accounts: the existing fictional family fixture (PS/MS/GS children) from the cloned DB; a new fictional
+  editorial owner seeded through the normal sign-up, email verification (local Mailpit container, started for
+  this and stopped again) and TOTP enrollment flow.
+- Scripts and big logs: /private/tmp/teka-v2-december.4UZ7zd/run (not committed).
+
+Deviations needed for December (stated clearly)
+-----------------------------------------------
+The fixture path was September-only at three layers. To play December locally:
+1. src/server/v2/pilot/fixture-day.ts: the test/CI-only fixture day now accepts 2026-12-01..31 as well as
+   September (production and V2-off paths unchanged: they never read the variable).
+   Regression test: tests/unit/v2-pilot-fixture-day.test.ts (December accepted; Oct/Nov/Jan, padded and
+   malformed values still closed; production still ignores the variable).
+2. src/server/v2/pilot/editorial.ts: fixture editions may be assigned in September or December
+   (PILOT_WINDOW_MONTHS, inPilotWindow). Regression test: tests/unit/v2-pilot-window.test.ts.
+3. DB CHECK lesson_edition_pilot_window (migration 0026) still allows September only for fixture editions.
+   NO migration was written. On the disposable clone ONLY, the CHECK was widened to months (9, 12)
+   (local SQL in the run folder, guarded on database name + purpose class). Any standard migrated database
+   still refuses December fixture editions; making this permanent needs a reviewed migration (0027).
+   Observed before the change: the first plan receipt (publish-receipts/run-plan-1-1796580938.json, outcome
+   failed) stopped at 2026-12-01/PS:server_validation:assignmentDate=outside_pilot_window.
+- docs/v2-december/tools/publish-december.mjs: origin configurable via TEKA_V2_PUBLISH_ORIGIN
+  (http://localhost:<port> only; default 4368 unchanged). The September 3 baseline check was kept and held
+  (the clone has the 66 September editions; they were unchanged).
+src/server/v2/pilot/library.ts still lists past lessons for 2026-09 only (library page not exercised here).
+
+Publication (publish-receipts/)
+-------------------------------
+Plan then --publish per batch, all through the editorial API with server-side validation and calendar
+checks: batch 1 12/12, batch 2 15/15, batch 3 15/15, batch 4 12/12, batch 5 12/12 = 66/66 published and
+re-verified (exact canonical content, lesson key pilot.december.<lessonId>, slot 1, fictional_fixture).
+
+Browser probe (tools/probe-december-day.cjs)
+--------------------------------------------
+Per grade and date: server fixture day and single planned slot; lesson key, title, activity kinds and
+canonical content equal the candidate JSON (pin hashes excluded, checked separately); every pinned asset
+served at its pinned URL, 200, exact SHA-256, correct content type, decodes (image size, audio duration
+<= 17 s recorded); home, intro, each kind, completion screens with axe (WCAG 2.x A/AA) and decoded images;
+intro picture and every params picture actually drawn on screen; compare/match groups (and model) draw
+exactly `quantity` copies; for every scored activity a valid WRONG answer first (server stage practice +
+lastResult retry, « On essaie encore » shown, « Réessayer » closes it, local state undone), then the correct
+answer accepted; guided_practice « J’ai fini »; « Séance terminée »; the run was fresh; the player's own
+media requests all 200/206/304.
+
+Chromium 156.0.8078.4 (chromium/, browser-chromium-summary.*): 22/22 days, 66/66 assignments passed
+(PS 22/22, MS 22/22, GS 22/22), 14385 checks, 0 axe findings, 162 wrong-answer->retry checks, 32 quantity
+groups, 806 pictures on screen. Mixed-kind lessons 14/14, sort_by_group with 3 groups 6/6, 8 lessons with
+768x512 pictures, longest clip 16.49 s (2026-12-18 GS). In this pass horizontal overflow was still a hard
+check (none found). 2026-12-04 was re-run once: the first full pass resumed a run left unfinished by an
+earlier probe failure (by design not counted as fresh); the re-run passed.
+WebKit 27.2 sample (webkit/, browser-webkit-sample-summary.*): 2026-12-02, 10, 28, 30, 31 (mixed kinds,
+3-group sorts, order+sort, compare+sort): 5/5 days, 15/15 assignments played through, 3307 checks, 0 axe
+findings, but see horizontal overflow below.
+
+App defects found (not lesson defects; no src change made for them)
+-------------------------------------------------------------------
+D1 Board overflows ABOVE the scroll area (blocking for pointer users in one case).
+   .teka-phase01 .step is a column flexbox with justify-content: center inside the overflow:auto
+   section.stage (phase01.css lines 222-223). When the board is taller than the stage, it overflows upward
+   by the same amount as downward, and the upper part cannot be scrolled to (scrollTop 0).
+   Repro (Chromium 1440x900): 2026-12-09 GS, activity gs1209-1 (sort_by_group, 4 items, 2 groups): place
+   les mangues, les fleurs, les tortues in « le chiffre trois », press Vérifier, then « Réessayer »: the tray
+   (top -130 px, bottom 116 px, stage top 131 px) and its last card « la tour de cubes » are entirely out of
+   reach; only Tab + Enter reaches the card. Seen fully out of reach in 2 diagnostic re-runs, only partly
+   clipped in the final pass (the extent depends on the retry bubble height). Partial clipping (card top under the stage edge, still clickable)
+   on 7 Chromium lessons: 12-09 GS, 12-10 PS/MS, 12-28 PS, 12-30 PS/MS, 12-31 GS. Likely fix:
+   justify-content: safe center (or margin-block: auto on the content) - needs a design review because the
+   Phase 01 interface is fixed.
+D2 Hover lift loop: .option:hover:not(:disabled) translateY(-5px) and .discover-card:hover translateY(-4px)
+   (phase01.css 244, 261), also under prefers-reduced-motion. With the pointer resting on a card's bottom
+   edge the card flips hovered/unhovered every frame (y 337/342 px seen on 2026-12-21 GS, deuxième image).
+   Cosmetic flicker for mouse users; the probe parks the pointer before each interaction.
+D3 Guided practice at 390 px: three picture cards do not fit (2026-12-04 PS ps1204-3: the third card,
+   « l’arrosoir », is clipped at the right edge; « le parapluie » runs past its card). The page itself does
+   not scroll horizontally, so the clipped card is simply cut. Screenshot screenshots/2026-12-04-PS-390-
+   guided_practice.jpg.
+D4 WebKit only, 390 px: the player grid is 396 px wide (header.player-bar, section.stage and
+   footer.player-foot all end at 396; no child sticks out), a 6 px horizontal overflow, on 5 of 15 sampled
+   assignments, varying between runs (12-10 GS, 12-28 GS, 12-30 GS, 12-31 PS/MS in the final pass). Cause
+   not isolated; not seen in Chromium. Not checked whether September lessons show it too.
+Observation (human review): 768x512 pictures render at about 98x65 px in the 128 px order/sort cards.
+
+Unit tests: tests/unit/v2-pilot-fixture-day.test.ts and v2-pilot-window.test.ts pass (36). Full unit
+project: 1520 passed, 3 failed in tests/unit/v2-pilot-media.test.ts (media entitlement); the same 3 fail
+with the original fixture-day.ts and editorial.ts restored, so they are pre-existing and not caused here.
+eslint (src + tests touched) and tsc --noEmit: clean. Integration tests (need a DB) not run.
+
+Lesson defects: none found by these checks (content, pins, media bytes, answers and retries all as authored).
+
+Not covered: audio heard by a person (only decoded and fetched), touch devices, Firefox, keyboard-only play,
+the library page, real-household or production data. Human gates remain open.

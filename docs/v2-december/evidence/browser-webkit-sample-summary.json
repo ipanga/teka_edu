@@ -2,22 +2,22 @@
   "tool": "teka-v2-december-probe-summary/1",
   "scope": "local fictional fixture only; media not human-approved; release: none",
   "totals": {
-    "days": 5,
-    "daysPassed": 5,
-    "assignments": 15,
-    "assignmentsPassed": 15,
+    "days": 7,
+    "daysPassed": 7,
+    "assignments": 21,
+    "assignmentsPassed": 21,
     "perGrade": {
-      "PS": "5/5",
-      "MS": "5/5",
-      "GS": "5/5"
+      "PS": "7/7",
+      "MS": "7/7",
+      "GS": "7/7"
     },
-    "checks": 3307,
+    "checks": 4574,
     "axeFindings": 0,
-    "retriesChecked": 42,
-    "groupsChecked": 20,
-    "picturesChecked": 208,
-    "mixedKindLessons": 9,
-    "mixedKindLessonsPassed": 9,
+    "retriesChecked": 60,
+    "groupsChecked": 23,
+    "picturesChecked": 280,
+    "mixedKindLessons": 11,
+    "mixedKindLessonsPassed": 11,
     "sortWith3Groups": 5,
     "sortWith3GroupsPassed": 5,
     "lessonsWithWidePictures": 2,
@@ -42,10 +42,10 @@
         "2026-12-31/GS"
       ],
       "horizontal_overflow": [
-        "2026-12-10/GS",
-        "2026-12-28/GS",
+        "2026-12-02/MS",
+        "2026-12-08/PS",
+        "2026-12-17/MS",
         "2026-12-30/GS",
-        "2026-12-31/PS",
         "2026-12-31/MS"
       ]
     }
@@ -58,7 +58,36 @@
       "checks": 656,
       "failures": [],
       "axe": 0,
-      "defects": [],
+      "defects": [
+        {
+          "kind": "horizontal_overflow",
+          "grade": "MS",
+          "step": "practice:ms1202-1",
+          "size": 390,
+          "stage": "build_collection",
+          "px": 6
+        }
+      ],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-08",
+      "batch": "2",
+      "result": "passed",
+      "checks": 605,
+      "failures": [],
+      "axe": 0,
+      "defects": [
+        {
+          "kind": "horizontal_overflow",
+          "grade": "PS",
+          "step": "intro:ps1208-1",
+          "size": 390,
+          "stage": "intro",
+          "px": 6
+        }
+      ],
       "engine": "webkit",
       "browserVersion": "27.2"
     },
@@ -114,13 +143,25 @@
           "kind": "card_partly_above_scroll_area",
           "grade": "MS",
           "step": "practice:ms1210-2"
-        },
+        }
+      ],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "result": "passed",
+      "checks": 654,
+      "failures": [],
+      "axe": 0,
+      "defects": [
         {
           "kind": "horizontal_overflow",
-          "grade": "GS",
-          "step": "practice:gs1210-1",
+          "grade": "MS",
+          "step": "intro:ms1217-1",
           "size": 390,
-          "stage": "listen_and_choose",
+          "stage": "intro",
           "px": 6
         }
       ],
@@ -144,14 +185,6 @@
           "kind": "card_partly_above_scroll_area",
           "grade": "PS",
           "step": "practice:ps1228-3"
-        },
-        {
-          "kind": "horizontal_overflow",
-          "grade": "GS",
-          "step": "practice:gs1228-1",
-          "size": 390,
-          "stage": "listen_and_choose",
-          "px": 6
         }
       ],
       "engine": "webkit",
@@ -161,7 +194,7 @@
       "day": "2026-12-30",
       "batch": "5",
       "result": "passed",
-      "checks": 684,
+      "checks": 688,
       "failures": [],
       "axe": 0,
       "defects": [
@@ -191,18 +224,10 @@
       "day": "2026-12-31",
       "batch": "5",
       "result": "passed",
-      "checks": 679,
+      "checks": 683,
       "failures": [],
       "axe": 0,
       "defects": [
-        {
-          "kind": "horizontal_overflow",
-          "grade": "PS",
-          "step": "intro:ps1231-1",
-          "size": 390,
-          "stage": "intro",
-          "px": 6
-        },
         {
           "kind": "horizontal_overflow",
           "grade": "MS",
@@ -241,8 +266,8 @@
       "illustrations": 7,
       "widePictures768x512": 0,
       "audioClips": 15,
-      "maxAudioSeconds": 9.72,
-      "playerMediaRequests": 13,
+      "maxAudioSeconds": 10.35,
+      "playerMediaRequests": 15,
       "defects": [],
       "failure": null
     },
@@ -266,8 +291,10 @@
       "widePictures768x512": 0,
       "audioClips": 15,
       "maxAudioSeconds": 9.1,
-      "playerMediaRequests": 14,
-      "defects": [],
+      "playerMediaRequests": 17,
+      "defects": [
+        "horizontal_overflow"
+      ],
       "failure": null
     },
     {
@@ -291,6 +318,80 @@
       "audioClips": 15,
       "maxAudioSeconds": 11.01,
       "playerMediaRequests": 12,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-08",
+      "batch": "2",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Dans le panier ou à côté ?",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 7,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.66,
+      "playerMediaRequests": 12,
+      "defects": [
+        "horizontal_overflow"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-08",
+      "batch": "2",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Sur quelle case est Oka ?",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 5,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 11.98,
+      "playerMediaRequests": 10,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-08",
+      "batch": "2",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Le nombre d’après, le nombre d’avant",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.5,
+      "playerMediaRequests": 18,
       "defects": [],
       "failure": null
     },
@@ -374,9 +475,81 @@
       "audioClips": 15,
       "maxAudioSeconds": 13.33,
       "playerMediaRequests": 8,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Rouge, bleu, rouge, bleu",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.97,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Cinq, c’est trois et deux",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 13,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.33,
+      "playerMediaRequests": 18,
       "defects": [
         "horizontal_overflow"
       ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "grade": "GS",
+      "result": "passed",
+      "title": "La suite qui grandit",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.03,
+      "playerMediaRequests": 18,
+      "defects": [],
       "failure": null
     },
     {
@@ -427,7 +600,7 @@
       "widePictures768x512": 0,
       "audioClips": 15,
       "maxAudioSeconds": 8.7,
-      "playerMediaRequests": 18,
+      "playerMediaRequests": 19,
       "defects": [],
       "failure": null
     },
@@ -451,10 +624,8 @@
       "widePictures768x512": 0,
       "audioClips": 15,
       "maxAudioSeconds": 15.19,
-      "playerMediaRequests": 14,
-      "defects": [
-        "horizontal_overflow"
-      ],
+      "playerMediaRequests": 16,
+      "defects": [],
       "failure": null
     },
     {
@@ -475,11 +646,11 @@
       "retriesChecked": 3,
       "groupsChecked": 0,
       "picturesChecked": 16,
-      "illustrations": 14,
+      "illustrations": 15,
       "widePictures768x512": 0,
       "audioClips": 15,
       "maxAudioSeconds": 7.14,
-      "playerMediaRequests": 22,
+      "playerMediaRequests": 24,
       "defects": [
         "card_partly_above_scroll_area"
       ],
@@ -533,7 +704,7 @@
       "widePictures768x512": 0,
       "audioClips": 15,
       "maxAudioSeconds": 10.34,
-      "playerMediaRequests": 15,
+      "playerMediaRequests": 16,
       "defects": [
         "horizontal_overflow"
       ],
@@ -560,9 +731,7 @@
       "audioClips": 15,
       "maxAudioSeconds": 9.62,
       "playerMediaRequests": 18,
-      "defects": [
-        "horizontal_overflow"
-      ],
+      "defects": [],
       "failure": null
     },
     {
@@ -585,7 +754,7 @@
       "widePictures768x512": 3,
       "audioClips": 15,
       "maxAudioSeconds": 7.19,
-      "playerMediaRequests": 19,
+      "playerMediaRequests": 18,
       "defects": [
         "horizontal_overflow"
       ],
@@ -608,11 +777,11 @@
       ],
       "retriesChecked": 3,
       "groupsChecked": 6,
-      "picturesChecked": 15,
-      "illustrations": 15,
+      "picturesChecked": 16,
+      "illustrations": 16,
       "widePictures768x512": 0,
       "audioClips": 15,
-      "maxAudioSeconds": 10.86,
+      "maxAudioSeconds": 10.73,
       "playerMediaRequests": 18,
       "defects": [
         "card_partly_above_scroll_area"

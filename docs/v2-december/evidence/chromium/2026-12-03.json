@@ -2,7 +2,7 @@
   "day": "2026-12-03",
   "batch": "1",
   "result": "passed",
-  "checks": 682,
+  "checks": 658,
   "grades": {
     "PS": {
       "result": "passed",
@@ -12,14 +12,14 @@
         "square": 9,
         "other": 3,
         "audio": 15,
-        "maxAudioSeconds": 8.24,
+        "maxAudioSeconds": 8.16,
         "sizes": {
-          "288x288": 4,
           "418x418": 2,
+          "288x288": 4,
           "1024x683": 1,
           "480x480": 1,
-          "512x512": 2,
           "437x399": 1,
+          "512x512": 2,
           "430x407": 1
         }
       },
@@ -51,8 +51,8 @@
         "audio": 15,
         "maxAudioSeconds": 8.19,
         "sizes": {
-          "430x407": 1,
           "512x512": 5,
+          "430x407": 1,
           "288x288": 3,
           "416x420": 1,
           "418x418": 1,
@@ -72,7 +72,7 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 17,
+        "requests": 18,
         "audio": 5,
         "bad": 0
       }
@@ -85,15 +85,15 @@
         "square": 3,
         "other": 9,
         "audio": 15,
-        "maxAudioSeconds": 9.42,
+        "maxAudioSeconds": 8.87,
         "sizes": {
+          "437x399": 1,
           "512x512": 2,
           "416x420": 4,
           "431x406": 2,
-          "437x399": 1,
-          "415x421": 1,
           "415x420": 1,
-          "480x480": 1
+          "480x480": 1,
+          "415x421": 1
         }
       },
       "title": "Le son [s] au début du mot",

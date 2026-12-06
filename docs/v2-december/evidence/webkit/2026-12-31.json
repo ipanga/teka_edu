@@ -2,7 +2,7 @@
   "day": "2026-12-31",
   "batch": "5",
   "result": "passed",
-  "checks": 679,
+  "checks": 683,
   "grades": {
     "PS": {
       "result": "passed",
@@ -14,9 +14,9 @@
         "audio": 15,
         "maxAudioSeconds": 9.62,
         "sizes": {
-          "480x480": 1,
           "512x512": 5,
           "437x399": 1,
+          "480x480": 1,
           "288x288": 1,
           "768x512": 4
         }
@@ -49,10 +49,10 @@
         "audio": 15,
         "maxAudioSeconds": 7.19,
         "sizes": {
+          "288x288": 2,
           "480x480": 1,
           "512x512": 4,
           "418x418": 2,
-          "288x288": 2,
           "768x512": 3
         }
       },
@@ -69,7 +69,7 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 19,
+        "requests": 18,
         "audio": 6,
         "bad": 0
       }
@@ -77,15 +77,15 @@
     "GS": {
       "result": "passed",
       "media": {
-        "illustrations": 15,
+        "illustrations": 16,
         "wide": 0,
-        "square": 13,
+        "square": 14,
         "other": 2,
         "audio": 15,
-        "maxAudioSeconds": 10.86,
+        "maxAudioSeconds": 10.73,
         "sizes": {
           "620x286": 1,
-          "512x512": 13,
+          "512x512": 14,
           "512x350": 1
         }
       },
@@ -102,7 +102,7 @@
       ],
       "retries": 3,
       "groupsChecked": 6,
-      "picturesChecked": 15,
+      "picturesChecked": 16,
       "playerMedia": {
         "requests": 18,
         "audio": 6,
@@ -117,14 +117,6 @@
   ],
   "axe": [],
   "defects": [
-    {
-      "kind": "horizontal_overflow",
-      "grade": "PS",
-      "step": "intro:ps1231-1",
-      "size": 390,
-      "stage": "intro",
-      "px": 6
-    },
     {
       "kind": "horizontal_overflow",
       "grade": "MS",
@@ -143,5 +135,5 @@
   "failures": [],
   "engine": "webkit",
   "browserVersion": "27.2",
-  "clippedCardClicks": 2
+  "clippedCardClicks": 3
 }

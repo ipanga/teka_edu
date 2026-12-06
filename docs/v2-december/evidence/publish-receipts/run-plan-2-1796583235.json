@@ -10,7 +10,7 @@
     {
       "grade": "PS",
       "date": "2026-12-07",
-      "candidateSha256": "d8264803f09a4ad313abadc06a7cf6d5ed589809e8056c039a6741f72d40507e",
+      "candidateSha256": "fdf798406183598279114d9011b7860bce41047189527ccfb55a8e0f4cd78401",
       "contentSha256": null,
       "status": "to_create"
     },
@@ -31,7 +31,7 @@
     {
       "grade": "PS",
       "date": "2026-12-08",
-      "candidateSha256": "7dd5695cf039c9fa3902b763cb790d7aa4b1ce30c392cd112b49f6e0e033572f",
+      "candidateSha256": "3aebbd0e82ae433c4ae5483191b8d8c4fce3250e35e5f10a2def2dea8d1d582e",
       "contentSha256": null,
       "status": "to_create"
     },
@@ -87,7 +87,7 @@
     {
       "grade": "GS",
       "date": "2026-12-10",
-      "candidateSha256": "b21cd47ac75150dff22f065cf0e0d61cb5469311ff468df0bc127d1a749e8464",
+      "candidateSha256": "e7d355f5b89bae2d7d9d5e27c6cd14ab3789a54d536bd86ea899efc364aa4e69",
       "contentSha256": null,
       "status": "to_create"
     },
@@ -101,7 +101,7 @@
     {
       "grade": "MS",
       "date": "2026-12-11",
-      "candidateSha256": "0c475d340af9bce2346bcd54906b5b7bd328cea75da89584a5c327fb04cb428f",
+      "candidateSha256": "6c44e34b8745347637734961f43af550ed6e961645b5f3dfbfc42bb85d507ac7",
       "contentSha256": null,
       "status": "to_create"
     },

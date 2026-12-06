@@ -158,14 +158,6 @@
       "kind": "card_partly_above_scroll_area",
       "grade": "MS",
       "step": "practice:ms1210-2"
-    },
-    {
-      "kind": "horizontal_overflow",
-      "grade": "GS",
-      "step": "practice:gs1210-1",
-      "size": 390,
-      "stage": "listen_and_choose",
-      "px": 6
     }
   ],
   "screenshots": 26,

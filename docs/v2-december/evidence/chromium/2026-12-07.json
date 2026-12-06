@@ -2,7 +2,7 @@
   "day": "2026-12-07",
   "batch": "2",
   "result": "passed",
-  "checks": 689,
+  "checks": 663,
   "grades": {
     "PS": {
       "result": "passed",
@@ -12,7 +12,7 @@
         "square": 10,
         "other": 2,
         "audio": 15,
-        "maxAudioSeconds": 6.99,
+        "maxAudioSeconds": 7,
         "sizes": {
           "512x512": 5,
           "430x406": 2,
@@ -65,7 +65,7 @@
       "groupsChecked": 0,
       "picturesChecked": 14,
       "playerMedia": {
-        "requests": 20,
+        "requests": 19,
         "audio": 5,
         "bad": 0
       }
@@ -80,10 +80,10 @@
         "audio": 15,
         "maxAudioSeconds": 9.49,
         "sizes": {
-          "512x437": 1,
           "512x512": 4,
           "418x418": 3,
-          "512x260": 3
+          "512x260": 3,
+          "512x437": 1
         }
       },
       "title": "Le mot qui change tout",

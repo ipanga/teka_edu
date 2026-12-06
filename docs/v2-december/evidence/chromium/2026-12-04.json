@@ -2,7 +2,7 @@
   "day": "2026-12-04",
   "batch": "1",
   "result": "passed",
-  "checks": 662,
+  "checks": 634,
   "grades": {
     "PS": {
       "result": "passed",
@@ -17,8 +17,8 @@
           "430x406": 1,
           "512x512": 5,
           "288x288": 2,
-          "437x399": 1,
-          "480x480": 1
+          "480x480": 1,
+          "437x399": 1
         }
       },
       "title": "Je dis les mots de la pluie",
@@ -99,7 +99,7 @@
       "groupsChecked": 0,
       "picturesChecked": 14,
       "playerMedia": {
-        "requests": 11,
+        "requests": 10,
         "audio": 2,
         "bad": 0
       }

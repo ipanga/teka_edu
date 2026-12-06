@@ -2,7 +2,7 @@
   "day": "2026-12-21",
   "batch": "4",
   "result": "passed",
-  "checks": 642,
+  "checks": 620,
   "grades": {
     "PS": {
       "result": "passed",
@@ -15,8 +15,8 @@
         "maxAudioSeconds": 7.93,
         "sizes": {
           "512x512": 6,
-          "418x418": 3,
           "1024x683": 1,
+          "418x418": 3,
           "416x420": 1
         }
       },
@@ -41,14 +41,14 @@
     "MS": {
       "result": "passed",
       "media": {
-        "illustrations": 8,
+        "illustrations": 9,
         "wide": 0,
-        "square": 4,
+        "square": 5,
         "other": 4,
         "audio": 15,
         "maxAudioSeconds": 7.43,
         "sizes": {
-          "512x512": 4,
+          "512x512": 5,
           "416x421": 1,
           "421x415": 3
         }
@@ -66,8 +66,8 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 11,
-        "audio": 3,
+        "requests": 14,
+        "audio": 4,
         "bad": 0
       }
     },
@@ -98,7 +98,7 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 11,
+        "requests": 10,
         "audio": 3,
         "bad": 0
       }

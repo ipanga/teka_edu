@@ -2,19 +2,19 @@
   "day": "2026-12-30",
   "batch": "5",
   "result": "passed",
-  "checks": 712,
+  "checks": 688,
   "grades": {
     "PS": {
       "result": "passed",
       "media": {
-        "illustrations": 14,
+        "illustrations": 15,
         "wide": 0,
-        "square": 13,
+        "square": 14,
         "other": 1,
         "audio": 15,
         "maxAudioSeconds": 7.14,
         "sizes": {
-          "512x512": 12,
+          "512x512": 13,
           "1024x683": 1,
           "288x288": 1
         }
@@ -49,9 +49,10 @@
         "audio": 15,
         "maxAudioSeconds": 7.83,
         "sizes": {
-          "512x512": 13,
+          "512x512": 10,
+          "415x420": 1,
           "1024x440": 2,
-          "415x420": 1
+          "288x288": 3
         }
       },
       "title": "Revoir : formes et motifs",
@@ -101,7 +102,7 @@
       "groupsChecked": 0,
       "picturesChecked": 14,
       "playerMedia": {
-        "requests": 15,
+        "requests": 14,
         "audio": 3,
         "bad": 0
       }

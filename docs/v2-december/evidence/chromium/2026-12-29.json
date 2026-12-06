@@ -2,23 +2,23 @@
   "day": "2026-12-29",
   "batch": "5",
   "result": "passed",
-  "checks": 657,
+  "checks": 624,
   "grades": {
     "PS": {
       "result": "passed",
       "media": {
-        "illustrations": 8,
+        "illustrations": 7,
         "wide": 0,
-        "square": 6,
+        "square": 5,
         "other": 2,
         "audio": 15,
         "maxAudioSeconds": 10.2,
         "sizes": {
-          "470x318": 1,
           "418x418": 2,
           "288x288": 1,
           "512x260": 1,
-          "256x256": 3
+          "256x256": 2,
+          "470x318": 1
         }
       },
       "title": "Une mangue pour chaque bol",
@@ -31,8 +31,8 @@
       "mixedKinds": true,
       "sortGroups": [],
       "retries": 3,
-      "groupsChecked": 3,
-      "picturesChecked": 10,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
       "playerMedia": {
         "requests": 12,
         "audio": 5,
@@ -49,8 +49,8 @@
         "audio": 15,
         "maxAudioSeconds": 9.12,
         "sizes": {
-          "288x288": 3,
           "470x318": 1,
+          "288x288": 3,
           "512x350": 1,
           "512x512": 3,
           "504x142": 3,

@@ -2,7 +2,7 @@
   "day": "2026-12-08",
   "batch": "2",
   "result": "passed",
-  "checks": 631,
+  "checks": 605,
   "grades": {
     "PS": {
       "result": "passed",
@@ -15,8 +15,8 @@
         "maxAudioSeconds": 7.66,
         "sizes": {
           "512x512": 4,
-          "288x288": 1,
           "418x418": 1,
+          "288x288": 1,
           "1024x683": 1
         }
       },
@@ -65,8 +65,8 @@
       "groupsChecked": 0,
       "picturesChecked": 12,
       "playerMedia": {
-        "requests": 9,
-        "audio": 3,
+        "requests": 7,
+        "audio": 2,
         "bad": 0
       }
     },

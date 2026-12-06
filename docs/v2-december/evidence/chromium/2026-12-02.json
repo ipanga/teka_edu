@@ -2,7 +2,7 @@
   "day": "2026-12-02",
   "batch": "1",
   "result": "passed",
-  "checks": 686,
+  "checks": 656,
   "grades": {
     "PS": {
       "result": "passed",
@@ -12,12 +12,12 @@
         "square": 6,
         "other": 1,
         "audio": 15,
-        "maxAudioSeconds": 9.72,
+        "maxAudioSeconds": 10.35,
         "sizes": {
           "288x288": 2,
+          "512x512": 2,
           "470x318": 1,
-          "256x256": 2,
-          "512x512": 2
+          "256x256": 2
         }
       },
       "title": "Une feuille pour chaque tortue",
@@ -48,10 +48,10 @@
         "audio": 15,
         "maxAudioSeconds": 9.1,
         "sizes": {
-          "512x260": 1,
           "256x256": 5,
-          "288x288": 2,
           "512x350": 1,
+          "512x260": 1,
+          "288x288": 2,
           "438x400": 1
         }
       },
@@ -68,7 +68,7 @@
       "groupsChecked": 3,
       "picturesChecked": 11,
       "playerMedia": {
-        "requests": 14,
+        "requests": 13,
         "audio": 5,
         "bad": 0
       }
@@ -84,8 +84,8 @@
         "maxAudioSeconds": 11.01,
         "sizes": {
           "512x350": 2,
-          "620x286": 1,
-          "512x512": 9
+          "512x512": 9,
+          "620x286": 1
         }
       },
       "title": "Jusqu’à dix",
@@ -101,7 +101,7 @@
       "groupsChecked": 9,
       "picturesChecked": 13,
       "playerMedia": {
-        "requests": 10,
+        "requests": 11,
         "audio": 4,
         "bad": 0
       }

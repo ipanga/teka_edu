@@ -1,6 +1,6 @@
 December 2026 local fixture browser probe (chromium 156.0.8078.4)
-days passed 22/22; assignments passed 66/66 (PS 22/22, MS 22/22, GS 22/22); checks 14385; axe findings 0
-wrong answers -> retry checked 162; quantity groups drawn checked 32; pictures-on-screen checked 806
+days passed 22/22; assignments passed 66/66 (PS 22/22, MS 22/22, GS 22/22); checks 13808; axe findings 0
+wrong answers -> retry checked 162; quantity groups drawn checked 31; pictures-on-screen checked 806
 app layout defect observations (lesson still played): {"card_partly_above_scroll_area":["2026-12-09/GS","2026-12-10/PS","2026-12-10/MS","2026-12-28/PS","2026-12-30/PS","2026-12-30/MS","2026-12-31/GS"],"pictures_outside_viewport":["2026-12-04/PS"]}
 mixed-kind lessons 14/14; sort_by_group with 3 groups 6/6; lessons with 768x512 pictures 8; max audio 16.49 s (2 lessons > 15 s)
 
@@ -8,16 +8,16 @@ day        b gr result retry max s  kinds
 2026-12-01 1 PS passed 3     8.22   listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-01 1 MS passed 3     10.1   listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-01 1 GS passed 3     11.61  listen_and_choose,listen_and_choose,listen_and_choose
-2026-12-02 1 PS passed 3     9.72   build_collection,build_collection,compare_quantities
+2026-12-02 1 PS passed 3     10.35  build_collection,build_collection,compare_quantities
 2026-12-02 1 MS passed 3     9.1    build_collection,match_equal_sets,build_collection
 2026-12-02 1 GS passed 3     11.01  compare_quantities,compare_quantities,match_equal_sets
-2026-12-03 1 PS passed 3     8.24   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-03 1 PS passed 3     8.16   listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-03 1 MS passed 3     8.19   listen_and_choose,listen_and_choose,listen_and_choose
-2026-12-03 1 GS passed 3     9.42   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-03 1 GS passed 3     8.87   listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-04 1 PS passed 2     8.39   listen_and_choose,listen_and_choose,guided_practice  DEFECT pictures_outside_viewport
 2026-12-04 1 MS passed 2     9.59   listen_and_choose,listen_and_choose,guided_practice
 2026-12-04 1 GS passed 3     11.35  listen_and_choose,listen_and_choose,listen_and_choose
-2026-12-07 2 PS passed 3     6.99   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-07 2 PS passed 3     7      listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-07 2 MS passed 3     8.76   order_sequence,order_sequence,order_sequence
 2026-12-07 2 GS passed 2     9.49   listen_and_choose,listen_and_choose,guided_practice
 2026-12-08 2 PS passed 3     7.66   listen_and_choose,listen_and_choose,listen_and_choose
@@ -70,4 +70,4 @@ day        b gr result retry max s  kinds
 2026-12-30 5 GS passed 3     10.34  listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-31 5 PS passed 3     9.62   listen_and_choose,listen_and_choose,listen_and_choose
 2026-12-31 5 MS passed 3     7.19   listen_and_choose,listen_and_choose,listen_and_choose
-2026-12-31 5 GS passed 3     10.86  compare_quantities,compare_quantities,sort_by_group  DEFECT card_partly_above_scroll_area
+2026-12-31 5 GS passed 3     10.73  compare_quantities,compare_quantities,sort_by_group  DEFECT card_partly_above_scroll_area
