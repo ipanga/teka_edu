@@ -123,3 +123,20 @@ Counts: fake-Docker 723 → **815/815**; Python 165 → **168 OK**. `4476507` sc
 `/private/tmp/teka-v2-phase05c.P30Na8/postreview2-fake-release.log`, `postreview2-python.log`, exit codes
 `postreview2-exit.txt`. Emergency paths: `rollback` and `v2-disable` still never consult `.dbops-lock` (tested).
 Deterministic tests only; the fixes were not re-reviewed by a separate session.
+
+### 2026-12-06 — fresh-context review of 162138a (lock publication and recovery)
+
+Independent fresh-context reviewer (Claude Code subagent, read-only), reran `python3 -I -m unittest` (168 OK) and the
+offline fake-Docker suite (815 passed). **No correctness defect in the lock protocol.** Residual items, all fail
+closed (V2 never left wrongly open, no two operations run together), recorded and not fixed:
+
+| # | Severity | Item | Effect |
+| --- | --- | --- | --- |
+| 1 | minor | `audit()` write failure (disk full, file-size limit) inside `lock_recover_stale` exits under `set -e` right after the move-aside, before the message naming `.lock.stale-*` | `.lock` absent, V2 still open; rerun takes the lock. Fix: non-fatal audit in recovery + test |
+| 2 | minor | Non-directory `.lock` refusal says "inspect it (status)", but `status` only reports a directory | Operator sees no warning in `status`. Fix: report any `.lock` entry |
+| 3 | nit | Transient read-back failure after a successful publish leaves an own, ownerless-looking lock | Needs a v2-disable recovery; very unlikely |
+| 4 | nit | `.lock-recovery` being a directory: dry run says it would recover, real run fails with a bash redirection error | Both fail closed |
+| 5 | nit | `status` may label a crash temp "running" after PID reuse | Advisory only |
+
+Verdict unchanged (PASS WITH BLOCKERS; G4/G5/G6/G9 open). These are candidates for the next release-tool touch,
+before stage 1 of the Phase 06 package.
