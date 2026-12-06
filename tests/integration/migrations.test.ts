@@ -161,10 +161,12 @@ describe("the reviewed journal", () => {
       [24, "0024_v2_foundations", 1796336400000],
       // V2 Phase 03: exactly ONE additive 0025 (the separate pilot schema teka_v2_pilot).
       [25, "0025_v2_pilot", journal.entries[25]?.when],
+      // V2 Phase 05-B: the forward 0026 (canonical release track, closed by default).
+      [26, "0026_v2_release", journal.entries[26]?.when],
     ]);
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     // Every general upgrade / atomicity block below uses ALL, so it now applies the reviewed 0024 and 0025 too.
-    expect(ALL).toBe(26);
+    expect(ALL).toBe(27);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

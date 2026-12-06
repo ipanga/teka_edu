@@ -1,5 +1,5 @@
 import { json, problem } from "@/server/http/problem";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ type Params = { params: Promise<{ childId: string }> };
  * - POST /api/v2/pilot/children/{childId}: { type: "open", lessonVersionId[, replay: true, replayFromKey] } or
  *   { type: "transition", request } (strict JSON). A resent replay intent answers its one successor run with
  *   Idempotent-Replay: true.
- * Disabled (canUseV2Foundations false): the no-store JSON 404 of an unknown path, decided before the path
+ * Disabled (canUseV2 false): the no-store JSON 404 of an unknown path, decided before the path
  * parameters, the identity, the session, the database or any V2 module (dynamic imports on the enabled branch).
  * Enabled: withActor (session, request-context transaction, active verified non-staff adult; POST also the
  * exact Origin / Sec-Fetch-Site / application/json guard and the bounded strict body BEFORE any transaction),
@@ -23,7 +23,7 @@ function notFound(): Response {
 }
 
 export async function GET(req: Request, { params }: Params): Promise<Response> {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   const [{ withActor }, { learningAbort }, { lessonVersionParam, pilotAbort, pilotChildView }] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
@@ -44,7 +44,7 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
 }
 
 export async function POST(req: Request, { params }: Params): Promise<Response> {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   const [{ withActor }, { learningAbort }, { openPilotRun, pilotAbort, pilotProblem, pilotTransition }, { pilotAction }] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
@@ -76,7 +76,7 @@ export async function POST(req: Request, { params }: Params): Promise<Response> 
  * HEAD is not exported: Next delegates it to GET, which carries the gate.
  */
 function otherMethod(): Response {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   return problem(405, "method_not_allowed", { headers: { Allow: "GET, HEAD, POST" } });
 }
 

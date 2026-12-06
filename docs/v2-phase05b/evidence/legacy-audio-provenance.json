@@ -1,0 +1,544 @@
+{
+  "schema": "teka-phase05b-legacy-audio-provenance/1",
+  "source": "docs/v2-phase03/media-candidates/pilot-media-provenance.json",
+  "joins": "exact sha256",
+  "legacyHashes": 44,
+  "withProvenance": 44,
+  "voices": [
+    "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb"
+  ],
+  "encoder": [
+    "lameenc 1.8.1"
+  ],
+  "releaseRights": "pending",
+  "records": [
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-PROMPT",
+      "version": 1,
+      "sha256": "050d7ea700b2f94f562b2dd6818466c048d5b18d0504c0bb3bfacb4b75bc7854",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "a5b50be44d8d0e12d0bc7325e215d44776b4b891a4a5b80191ab5909b26c5e14",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-PROMPT",
+      "version": 1,
+      "sha256": "07b2d99625e7017fc9585256a716dede10612a37eecc1e80b749680a20380d0a",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "83b16e296558316dfaea30cc9b6850bcbe9a283274a99e9dd7a17643313bace2",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-RETRY",
+      "version": 1,
+      "sha256": "0a86227b6adbd6ea6757dc7feb29d7d3f7d2cc0eb9eff25f4f362e24b0891b15",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "d656afd5f90a4a6714cf007d58ed8af896661be0602eb76b2b2a56455f6604ce",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-INTRO",
+      "version": 1,
+      "sha256": "0bbf7e08781aa8d5b2cf195ed3823a29183c144fbf106c179ba3df2dcfcb0da2",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "9fd37068c6e67f78143c71c730df155adf9802ca9745827033c4bc9019e672ae",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-RETRY",
+      "version": 1,
+      "sha256": "0deaa75343afcd41d48a0c78f520628ff305130dd68f33ccf46be58baaf523b2",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "de9d1381a6817259b7c54c3ce2cf8b8713d6b521c8eeed457e35929db33d5a02",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-INTRO",
+      "version": 1,
+      "sha256": "10dcbf684acb54f3870b14fad11614f57d054a89d6ab0692054b91523bdffdb7",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "53f32bc622697ce7c148a06b53ddc3435d4ac4ee5f5bf3d52602833aa22ab778",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-RETRY",
+      "version": 1,
+      "sha256": "111a56e672f2b32a5700125fb82b3f09f835d8ebb2e4a2b2bf365c29c6ab325e",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "deb6e98724a976032ddbc02015f9fc299debf272d80f490df29b9b57a6922b94",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-HELP",
+      "version": 1,
+      "sha256": "11ea5d8385d4390a564bd759b9205b745df8aaf2c47a975e21e5e6b8860c9058",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "1d5301548e75c6fd2ca2332f28f2f79a14f93be5587a7aa11ff5f5a98b63b77e",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO",
+      "version": 1,
+      "sha256": "1a03be9163dc0282253cffb20def79f55c418021997a139462002796d893e204",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "3252ac0f3681131fd6e87a8e4ac519e6d3b4927f35c87ca2ac3dbea7c9a89e2d",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-HELP",
+      "version": 1,
+      "sha256": "205498740e4750b489e3221835bc0b31ad6bbd5da65dd240164b59d6973ac444",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "72ebc972de694584874059e4c599b4bdbdbbd817953d80407e2071d5c14df385",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-POS",
+      "version": 1,
+      "sha256": "20dd1ddf4e191b66ae298d31cfae02ddcd2a14b28b7c2fac36614c4020553e0d",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "31df286cda203fa18006472c606cb9abe13bef539ddf1aff678e5c211a9c429f",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY",
+      "version": 1,
+      "sha256": "22e1c2d02c1cd57eba2b4c8cf8d8f9446d54c0ca0716d2e8d40a4e9e3dfa060a",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "e3eea29411ed8c09d3629dc667211ad37bcaf092196e2ed5cdf56350bb6fdec6",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO",
+      "version": 1,
+      "sha256": "23c6c674f38fadb7d2273730da321de548899ea03c4db5b8298b8c306f2ab248",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "b40423a489e3bffc4f5f86ad3e69a5e6d8e4e3e66c076875bd73c76bc0ddd4b8",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-INTRO",
+      "version": 1,
+      "sha256": "2e0eb4565569ca5ef7e6c563359b8f8ec150e8101fc2d2554082f031f008693a",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "260e41bb47d31a44ecc87b31ee769d2671aaa7c447c38fb14674bfe450f305d3",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-POS",
+      "version": 1,
+      "sha256": "2fb5d578836487233da0dce854ac348a6cde563f70a3f2bcdbfed8af344df940",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "c23b0f511ca58c59a97a2b97a25375d56923b9f852a18ea9db32c186a987dfea",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-PROMPT",
+      "version": 1,
+      "sha256": "31983f1c4f037963c36ff503bcd16c9100516e816cfede912d286d6911787cfa",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "650fc8e5e9d2ca64d667d23131de2d6c28445d0c5a4464a67fa4836050ea2434",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-INTRO",
+      "version": 1,
+      "sha256": "353351d21b813519a4cc8f8bf881644a4fe88c2351ac5bd8d50d2d62de93f8c3",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "c6c66cb3263886c110807bb5d39abca3af4bbf1e523704a3f0e42f3174d62a3c",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-PROMPT",
+      "version": 1,
+      "sha256": "367b61e80765e62b1e4a2bee3d30f979e2a4d7529f8946edde7b78b4be933a17",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "1c0efeea5a405ca1dbf066636e3390457d1a7bc6daf043cfd52b423f68da8af2",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-RETRY",
+      "version": 1,
+      "sha256": "436e151dae634fdfcf0930186df338f0c69d9644921e5c879b7de9239a8b239c",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "6e6e31442da6670bdc1ef048667484318fa46ff03f0f25001b002895fee4619b",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-HELP",
+      "version": 1,
+      "sha256": "481862f549357f9148b8bb6ae004618cb1358d061febc7059600d847fbb691ef",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "1635e3172f3aea9b9548ecbd8b2b459c79dcd48a2530a988d0f9638ae8dba347",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-POS",
+      "version": 1,
+      "sha256": "4bbc59a52a90f745f75a41bb3a2a482eccad1c456c8794085c2fd9f50d38bed4",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "e1dd259a83584ecc8f6d418182087978a096222cc99173dbcd956460ea436ce5",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-INTRO",
+      "version": 1,
+      "sha256": "4c1b3aff72d8c897f466b9265d2f8f92d880fb329dee4c10cff91091b80ab306",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "4afcda6c3346deb8efee4f441daabf5497dd6b2cd85795395611e04531aeb8dc",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-HELP",
+      "version": 1,
+      "sha256": "4d7e76d0f67f0e7989165b0f98c9b34ceed848c74221c697b65b7b64f3df2c69",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "648dcbff5f6e7296ac6d73137ee0e2312998e2e0f2c95be95c47ac3bcbba5555",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO",
+      "version": 1,
+      "sha256": "4e7e3f366ab72ddb75458e8edabd2c0dcb0637e38d1c1e9fd96ec1037ab93f30",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "a8696b224c13985f9e87d8a838226e6ec60ed09280c41b0783873bc7d4727642",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-POS",
+      "version": 1,
+      "sha256": "5cb0a54cc4abf0dc8c72414e1c0e76051e6a756a47d0e3d95d8e168c863f7dc8",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "be62014f1459fb1fb7479248396dbbb88bd658400b03673ef54ac34b09ec1672",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-RETRY",
+      "version": 1,
+      "sha256": "67ef7328ba4f590c0a849920e62272e8f496736e5fbe5ff9c1ce993464fcccd6",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "ef117dca417d43e948eab35602456d154ed06eb717ccc80c76bfe5685e3ac27d",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO",
+      "version": 1,
+      "sha256": "6afeef48f08176fb50992d50203954bb8df3f3bfad3f11335e5ed7e483779dc3",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "bffdec5d9b5e503f0ee8e209cdd095b215ec4a0d14adbc124bb0543f8d37f877",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-PROMPT",
+      "version": 1,
+      "sha256": "7e8bd50663ca1b93a2b044bddec41b938c47eb455f043ef2d3d7397b7682337d",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "f62a96e0b3cf6d51d830a0aaabeb67f8ef182928afaa9e5f18d986c616940ffc",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-HELP",
+      "version": 1,
+      "sha256": "803d9a0366b9659566af681d7047b299993d6a5af7d70b530cf605c1ba707b4c",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "31ba5b8550f1a451fa3f0bc62feb9c8706105fc97390b4cb2490c145089ea5cf",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY",
+      "version": 1,
+      "sha256": "844e6a5d1c7fa74a4c564a122ac4dcceda6a4854f9658ee1a546b4ad57857436",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "7c9d86ea2324154737dac826124da2129355693c2580fb48a74d1be3adebe8d1",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS",
+      "version": 1,
+      "sha256": "887a829e0a5b5b53de3e35045a130601eb1055f377a77ecfd637c4609994092a",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "cce7be8c6608025f747e3b9c1b453b1e51f79fc57757eff1b17d848b1b899cc3",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-PROMPT",
+      "version": 1,
+      "sha256": "9554c620337223ce60199d2a5b487deacd7e68d87fb84c37889b15469f65d42a",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "ee548964c9ea991fe4765547f08bc10639e0ef4f59bbd938ad9c6379ec0adb9d",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-POS",
+      "version": 1,
+      "sha256": "958bf7970666bbd280659b57c65a985cc8b082153730aa6e00c52413646a09c8",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "fcf5537a6cc9b10ce658c91164adf257487af8e299c31f730dc04e563750703d",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-HELP",
+      "version": 1,
+      "sha256": "9647539b50afee233ad188f1bfc021379ec317c6feec1efbb71cb82c24dadb02",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "3c3018dcf994f712b0845320411a28332adf8d77785327a88031434e17fa4223",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-POS",
+      "version": 1,
+      "sha256": "98d3045b0b0101088fe4ff856fcafc3b1bf5fb1a62acfe0f0b32b7266d8ffeca",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "16023d7a81fef87192048e31381c02ada11f948ca0f8a44ce61135cfb6b26020",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-PROMPT",
+      "version": 1,
+      "sha256": "c09840b301eeaa8b37962f9241d9295836c0cbb41c82057fce86ac902721dce5",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "a103f12b028891bd5df8bb33f78fd88c58d44e1d4ac58745efefa63df0e7f12f",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS",
+      "version": 1,
+      "sha256": "c8261e17f8a6e4524e417a59922806452ff827f3f0a675d2bf9405b62215706c",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "6ea4a751efee94b3c2dbc7a60654240b86be230d0dd19806b0233df901267257",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-HELP",
+      "version": 1,
+      "sha256": "c8736e79a789599473f9cf2f0beb8215cdf0900e4cba443fbf4d641a7ae94c1b",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "8ff007f8e18149c87587d6955a7aa9186a436adf2ed9e788e448441dd97bd8d4",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP",
+      "version": 1,
+      "sha256": "c88cf096d58f2ba52965dcc5a0862920dcbe8330f35d345c9a1e711680191d6b",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "4800657b673c98a16185be6fd5ca4019eb3aa3a27a0a2f792926f814da7a8d60",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-POS",
+      "version": 1,
+      "sha256": "ca1b7a7d5875e1ad9e5b4b138ade2b31dd4d483ee006f9ef9e9f4e594bc07e60",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "8147d1f6412475adf0e222ba89f634bc2cc6f13754541ac13a6121bdf3e5c191",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP",
+      "version": 1,
+      "sha256": "ccec307caf454ac9179eb05aa867a219ef10b51472b4464c42b54349c59c89ff",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "97a3a57f236f9890696ec14c56852a1a5806bbcc22b63ebe0b9e28731fea4988",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-PROMPT",
+      "version": 1,
+      "sha256": "d51005c97ef6c2dc1c5dcaca653d073cde9742ce5885d0c3f339217585409895",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "4208de67e6317feeb7bd06e5e6a0d0783dd939d55ca5af42ef951eb7666c3b51",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-RETRY",
+      "version": 1,
+      "sha256": "ef6bdfd57b892dfa86ac04db9661a0e713cca060137a5ef2a1c9d4478265462b",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "d8d01f0aefd39eb86804afe0e3589f8ce146fb99842e9bb0bb0f04fcd513c91d",
+        "bitrateKbps": 64
+      }
+    },
+    {
+      "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY",
+      "version": 1,
+      "sha256": "f42edd9c1f9edd620d0317626eb86eb3fab8353021604fd386be758acef66b5b",
+      "provenance": {
+        "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+        "engine": "1.5.0",
+        "encoder": "lameenc 1.8.1",
+        "masterSha256": "c79db07a6426b67b89cf9653160040c0d87f996ddceeb0cb48d1a51ee4407770",
+        "bitrateKbps": 64
+      }
+    }
+  ]
+}

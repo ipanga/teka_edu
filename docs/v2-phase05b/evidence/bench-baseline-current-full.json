@@ -1,0 +1,402 @@
+{
+  "label": "baseline",
+  "startedAt": "2026-12-05T19:49:32.392Z",
+  "platform": "linux/arm64",
+  "config": {
+    "profile": "current",
+    "limits": {
+      "cpus": "0.75",
+      "memoryMiB": 512
+    },
+    "sizes": [
+      1,
+      5,
+      10
+    ],
+    "seconds": 35,
+    "scenario": {
+      "homeDwellMs": 8000,
+      "libraryDwellMs": 12000,
+      "rampMs": 10000,
+      "warmupVisits": 1,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "image": "node@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54",
+    "database": "teka_test_phase05b_candidate",
+    "fixtureDay": "2026-09-30",
+    "manifestBytes": 419389
+  },
+  "build": {
+    "buildId": "vIhqo8ka63FXn2Ben_nfb",
+    "nativeAddons": 1
+  },
+  "sizes": [
+    {
+      "activeChildren": 1,
+      "seconds": 44.2,
+      "requests": 162,
+      "dynamicRequests": 106,
+      "requestsPerSecond": 3.7,
+      "failedRequests": 0,
+      "httpErrorResponses": 0,
+      "rscCancelledAfter200": 57,
+      "rscCancelledAtContextStop": 0,
+      "requestFailures": {
+        "groups": [
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "rsc",
+            "status": 200,
+            "count": 51
+          },
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "other",
+            "status": 200,
+            "count": 6
+          }
+        ],
+        "omitted": 0
+      },
+      "nonGetRequests": 0,
+      "externalRequests": 0,
+      "screenErrors": {},
+      "screenReadyMs": {
+        "home": {
+          "n": 2,
+          "p50": 366.6,
+          "p95": 904.2,
+          "max": 904.2
+        },
+        "library": {
+          "n": 2,
+          "p50": 1364.5,
+          "p95": 1409.7,
+          "max": 1409.7
+        }
+      },
+      "requestMs": {
+        "api": {
+          "n": 4,
+          "p50": 155.7,
+          "p95": 277.7,
+          "max": 277.7
+        },
+        "libraryMedia": {
+          "n": 36,
+          "p50": 622.3,
+          "p95": 987.8,
+          "max": 988.3
+        },
+        "media": {
+          "n": 2,
+          "p50": 77.3,
+          "p95": 91.2,
+          "max": 91.2
+        },
+        "other": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "page": {
+          "n": 4,
+          "p50": 147.2,
+          "p95": 449.3,
+          "max": 449.3
+        },
+        "rsc": {
+          "n": 9,
+          "p50": 50.4,
+          "p95": 963.5,
+          "max": 963.5
+        },
+        "static": {
+          "n": 50,
+          "p50": 1,
+          "p95": 1,
+          "max": 1.1
+        }
+      },
+      "bodyBytes": 1094718,
+      "app": {
+        "cpuSeconds": 3.9,
+        "cpuCoresAverage": 0.09,
+        "throttledPeriodsPercent": 25.8,
+        "throttledSeconds": 6.7,
+        "anonMiBMax": 171.3,
+        "cgroupPeakMiBSinceStart": 203.4,
+        "cgroupCurrentMiBEnd": 154.9,
+        "oomKills": 0
+      },
+      "database": {
+        "webConnectionsMax": 6,
+        "deltas": {
+          "xact_commit": 732,
+          "xact_rollback": 0,
+          "blks_hit": 524565,
+          "blks_read": 0,
+          "tup_returned": 4910618,
+          "tup_fetched": 42662,
+          "tup_inserted": 0,
+          "tup_updated": 0,
+          "tup_deleted": 0,
+          "temp_bytes": 0
+        },
+        "blocksPerDynamicRequest": 4949,
+        "transactionsPerDynamicRequest": 6.9
+      }
+    },
+    {
+      "activeChildren": 5,
+      "seconds": 52.6,
+      "requests": 796,
+      "dynamicRequests": 516,
+      "requestsPerSecond": 15.1,
+      "failedRequests": 0,
+      "httpErrorResponses": 0,
+      "rscCancelledAfter200": 285,
+      "rscCancelledAtContextStop": 0,
+      "requestFailures": {
+        "groups": [
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "rsc",
+            "status": 200,
+            "count": 255
+          },
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "other",
+            "status": 200,
+            "count": 30
+          }
+        ],
+        "omitted": 0
+      },
+      "nonGetRequests": 0,
+      "externalRequests": 0,
+      "screenErrors": {},
+      "screenReadyMs": {
+        "home": {
+          "n": 10,
+          "p50": 594.1,
+          "p95": 876.6,
+          "max": 876.6
+        },
+        "library": {
+          "n": 10,
+          "p50": 1391.9,
+          "p95": 2462.5,
+          "max": 2462.5
+        }
+      },
+      "requestMs": {
+        "api": {
+          "n": 20,
+          "p50": 146.2,
+          "p95": 278,
+          "max": 395.7
+        },
+        "libraryMedia": {
+          "n": 192,
+          "p50": 773.2,
+          "p95": 1417.7,
+          "max": 1890.8
+        },
+        "media": {
+          "n": 10,
+          "p50": 78,
+          "p95": 109.2,
+          "max": 109.2
+        },
+        "other": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "page": {
+          "n": 20,
+          "p50": 272,
+          "p95": 474.9,
+          "max": 707
+        },
+        "rsc": {
+          "n": 19,
+          "p50": 18.7,
+          "p95": 1260,
+          "max": 1260
+        },
+        "static": {
+          "n": 250,
+          "p50": 1,
+          "p95": 60.2,
+          "max": 534.6
+        }
+      },
+      "bodyBytes": 6826383,
+      "app": {
+        "cpuSeconds": 15.3,
+        "cpuCoresAverage": 0.29,
+        "throttledPeriodsPercent": 47.9,
+        "throttledSeconds": 28.2,
+        "anonMiBMax": 185.4,
+        "cgroupPeakMiBSinceStart": 218.5,
+        "cgroupCurrentMiBEnd": 154.8,
+        "oomKills": 0
+      },
+      "database": {
+        "webConnectionsMax": 10,
+        "deltas": {
+          "xact_commit": 3302,
+          "xact_rollback": 0,
+          "blks_hit": 2297845,
+          "blks_read": 3,
+          "tup_returned": 20096099,
+          "tup_fetched": 283613,
+          "tup_inserted": 0,
+          "tup_updated": 0,
+          "tup_deleted": 0,
+          "temp_bytes": 0
+        },
+        "blocksPerDynamicRequest": 4453,
+        "transactionsPerDynamicRequest": 6.4
+      }
+    },
+    {
+      "activeChildren": 10,
+      "seconds": 56.5,
+      "requests": 1574,
+      "dynamicRequests": 1014,
+      "requestsPerSecond": 27.8,
+      "failedRequests": 0,
+      "httpErrorResponses": 0,
+      "rscCancelledAfter200": 582,
+      "rscCancelledAtContextStop": 0,
+      "requestFailures": {
+        "groups": [
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "rsc",
+            "status": 200,
+            "count": 522
+          },
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "other",
+            "status": 200,
+            "count": 60
+          }
+        ],
+        "omitted": 0
+      },
+      "nonGetRequests": 0,
+      "externalRequests": 0,
+      "screenErrors": {},
+      "screenReadyMs": {
+        "home": {
+          "n": 20,
+          "p50": 471.2,
+          "p95": 1178.4,
+          "max": 1378.9
+        },
+        "library": {
+          "n": 20,
+          "p50": 2581.8,
+          "p95": 4624.4,
+          "max": 5140.2
+        }
+      },
+      "requestMs": {
+        "api": {
+          "n": 40,
+          "p50": 140.4,
+          "p95": 436.4,
+          "max": 559.6
+        },
+        "libraryMedia": {
+          "n": 372,
+          "p50": 1108,
+          "p95": 3061.7,
+          "max": 3991.5
+        },
+        "media": {
+          "n": 20,
+          "p50": 84.5,
+          "p95": 519.1,
+          "max": 699
+        },
+        "other": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "page": {
+          "n": 40,
+          "p50": 304.8,
+          "p95": 1425.9,
+          "max": 1574.9
+        },
+        "rsc": {
+          "n": 20,
+          "p50": 22.4,
+          "p95": 1001,
+          "max": 1455.1
+        },
+        "static": {
+          "n": 500,
+          "p50": 1,
+          "p95": 74.4,
+          "max": 1374.4
+        }
+      },
+      "bodyBytes": 13458229,
+      "app": {
+        "cpuSeconds": 25.1,
+        "cpuCoresAverage": 0.44,
+        "throttledPeriodsPercent": 62.9,
+        "throttledSeconds": 44.4,
+        "anonMiBMax": 201.1,
+        "cgroupPeakMiBSinceStart": 235.2,
+        "cgroupCurrentMiBEnd": 169.1,
+        "oomKills": 0
+      },
+      "database": {
+        "webConnectionsMax": 10,
+        "deltas": {
+          "xact_commit": 6092,
+          "xact_rollback": 0,
+          "blks_hit": 4154126,
+          "blks_read": 0,
+          "tup_returned": 39093935,
+          "tup_fetched": 326023,
+          "tup_inserted": 0,
+          "tup_updated": 0,
+          "tup_deleted": 0,
+          "temp_bytes": 0
+        },
+        "blocksPerDynamicRequest": 4097,
+        "transactionsPerDynamicRequest": 6
+      }
+    }
+  ],
+  "result": "completed"
+}

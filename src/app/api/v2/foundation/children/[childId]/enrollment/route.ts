@@ -1,5 +1,5 @@
 import { json, problem } from "@/server/http/problem";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +22,7 @@ function notFound(): Response {
 }
 
 export async function POST(req: Request, { params }: Params): Promise<Response> {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   const [{ withActor }, { learningAbort }, { enrollChild, v2EnrollmentAbort, v2EnrollmentBody }] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
@@ -52,7 +52,7 @@ export async function POST(req: Request, { params }: Params): Promise<Response> 
  * generic 404 disabled) rather than left to Next's GET delegation.
  */
 function otherMethod(): Response {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   return problem(405, "method_not_allowed", { headers: { Allow: "POST" } });
 }
 

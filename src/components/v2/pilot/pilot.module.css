@@ -104,7 +104,8 @@ svg.quantityCanvas.quantityCanvas { display: block; width: 100%; max-width: 260p
 }
 
 /* Sorting: a tray of cards, then one option card per group with what was put in it. */
-.sortBoard { display: grid; gap: 18px; width: 100%; }
+.sortBoard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; width: 100%; min-width: 0; }
+.sortBoard > *, .tray, ul.list.list > li { min-width: 0; max-width: 100%; }
 .tray { display: grid; justify-items: center; gap: 10px; }
 ul.sortItems.sortItems { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 4px; list-style: none; }
 button.sortItem.sortItem { width: 128px; }
@@ -166,10 +167,11 @@ div.complete.complete { justify-content: flex-start; }
   button.sortItem.sortItem[aria-pressed] :global(.discover-card__label) {
     justify-self: stretch;
     min-width: 0;
-    margin-inline: -6px;
-    font-size: 20px;
+    margin-inline: -8px;
+    font-size: 18px;
     line-height: 1.3;
-    overflow-wrap: anywhere;
+    hyphens: none;
+    overflow-wrap: break-word; /* whole words first; only a truly unbreakable overflow splits */
   }
   .emptySlot, .guidedStep { width: 104px; }
 }

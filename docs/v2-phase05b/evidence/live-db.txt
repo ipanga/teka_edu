@@ -1,0 +1,25 @@
+2026-12-05T19:34:45Z
+cpu-count 2
+MemTotal:        3906248 kB
+MemAvailable:    2166736 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+load 0.69 0.55 0.44
+root-kib 39477372 11723700 27737288 30%
+pressure-cpu some avg10=5.68 avg60=3.60 avg300=2.78 total=113241801995
+pressure-cpu full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+pressure-memory some avg10=0.00 avg60=0.00 avg300=0.00 total=34987707
+pressure-memory full avg10=0.00 avg60=0.00 avg300=0.00 total=25494643
+pressure-io some avg10=1.00 avg60=0.51 avg300=0.15 total=4751523463
+pressure-io full avg10=0.74 avg60=0.40 avg300=0.11 total=3984301900
+alloy active
+ActiveState=active
+NRestarts=1
+MemoryCurrent=166686720
+CPUUsageNSec=8385925820000
+alloy-exports
+prometheus_remote_storage_samples_failed_total
+prometheus_remote_storage_samples_retried_total
+prometheus_remote_storage_samples_total
+
+mariadb-wp 20.32% 1.472GiB / 1.5GiB 98.15% 0B / 0B 402GB / 34.1GB 39

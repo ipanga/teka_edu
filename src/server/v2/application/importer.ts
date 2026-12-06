@@ -685,6 +685,55 @@ export async function importV2Package(migratorUrl: string, pkg: V2ImportPackage,
   }
 }
 
+export type FoundationsDraftExpect = {
+  /** The database the caller's own guard already proved (compared with the ACTUAL connection). */
+  database: string;
+  /** The ACTUAL sealed purpose class the connection must report (public.teka_database_purpose_class()). */
+  purpose: "canonical_production" | "canonical_rehearsal";
+};
+
+/**
+ * Reusable, existing-client, foundations-only DRAFT import. The caller owns the connection, the transaction and its
+ * guards (production: scripts/v2/release-lib withProduction); this makes no connection, never begins, commits or rolls
+ * back, and never publishes. It refuses unless the client is already inside a transaction, the ACTUAL role is the
+ * non-elevated teka_migrator (session and current), the ACTUAL database and sealed purpose equal `expect`, and the
+ * package is `foundations` with no lesson, assignment or media. It then takes V2_IMPORT_LOCK (transaction scoped) and
+ * runs the same importLocked flow as importV2Package with publish = false. The environment gate of importV2Package is
+ * deliberately not applied here: that is the caller's guard. importV2Package behaves exactly as before.
+ */
+export async function importFoundationsDraftInTransaction(c: Queryable, pkg: V2ImportPackage, expect: FoundationsDraftExpect): Promise<V2ImportResult> {
+  if (pkg.kind !== "foundations" || pkg.lessons.length > 0 || pkg.assignments.length > 0 || pkg.media.length > 0) {
+    fail("validation_failed", "only a foundations package (no lesson, assignment or media) may use the in-transaction draft import");
+  }
+  const issues = packageIssues(pkg);
+  if (issues.length > 0) fail("validation_failed", summarize(issues));
+  // SAVEPOINT is only legal inside a transaction block: proves the caller's transaction (and so the xact-scoped lock below).
+  try {
+    await c.query("savepoint teka_v2_foundations_draft");
+    await c.query("release savepoint teka_v2_foundations_draft");
+  } catch {
+    fail("connection_refused", "the draft import must run inside the caller's open transaction");
+  }
+  const r = await c.query<{ cu: string; su: string; db: string; cls: string | null; elevated: boolean | null; v2: boolean }>(
+    `select current_user::text as cu, session_user::text as su, current_database()::text as db, public.teka_database_purpose_class()::text as cls,
+            (select rolsuper or rolbypassrls from pg_catalog.pg_roles where rolname = current_user) as elevated,
+            exists (select 1 from pg_catalog.pg_namespace where nspname = 'teka_v2') as v2`,
+  );
+  const row = r.rows[0]!;
+  if (row.cu !== V2_MIGRATOR_ROLE || row.su !== V2_MIGRATOR_ROLE || row.elevated !== false) fail("connection_refused", `connected role is not the non-elevated ${V2_MIGRATOR_ROLE}`);
+  if (row.db !== expect.database) fail("connection_refused", "connected database differs from the expected one");
+  if (row.cls !== expect.purpose) fail("connection_refused", `database purpose is not ${expect.purpose}`);
+  if (!row.v2) fail("connection_refused", "schema teka_v2 is absent (migration 0024 not applied)");
+  await c.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [V2_IMPORT_LOCK]);
+  try {
+    return await importLocked(c, pkg, packageDigest(pkg), false);
+  } catch (e) {
+    if (e instanceof V2ImportError) throw e;
+    const pgCode = (e as { code?: unknown }).code;
+    throw new V2ImportError("import_failed", `${typeof pgCode === "string" ? `${pgCode} ` : ""}${e instanceof Error ? e.message : "unknown error"}`);
+  }
+}
+
 async function importLocked(c: Queryable, pkg: V2ImportPackage, digest: string, publish: boolean): Promise<V2ImportResult> {
   const releaseId = pkg.release.releaseId;
   const existing = (await c.query<{ status: "draft" | "published" }>("select status from teka_v2.curriculum_release where id = $1", [releaseId])).rows[0];

@@ -51,6 +51,8 @@ import type { ContextTx } from "../../db/context";
 import { problemBody, PRIVATE_HEADERS } from "../../http/problem";
 import { normalizeUuid } from "../../services/ids";
 import { authorizeRead, iso, pgError, requireLiveContext } from "../../services/learning";
+import { canUseV2Release } from "../feature";
+import { pilotClock } from "../release/clock";
 import { v2CatalogReadable } from "./lookup";
 import { calendarConfig } from "@/shared/contracts/v2/calendar";
 import { academicYearId, isoCivilDate, recordVersion } from "@/shared/contracts/v2/common";
@@ -355,6 +357,8 @@ export async function enrollChild(tx: ContextTx, actor: Identity, childId: strin
 
   const firstHid = await authorizeOwner(tx, actor, cid);
   if (!(await writesEnabled(tx))) unavailable();
+  // TEKA-V2-P05B: canonical requests need a current household invitation (migration 0026 enforces it too).
+  if (canUseV2Release() && !(await pilotClock(tx, firstHid, process.env, Date.now(), true))) unavailable();
 
   const locked = await lockChild(tx, firstHid, cid);
   if (!locked) return diagnose(tx, actor, cid, input);

@@ -72,6 +72,8 @@ export const FAMILY_COPY = {
   accessAllRecord: "Ces profils vous sont confiés en lecture et enregistrement.",
   accessAllRead: "Ces profils vous sont confiés en lecture seule.",
   backToChildren: "Mes enfants",
+  releaseLinkLabel: "Ouvrir les nouvelles leçons",
+  releaseLinkNote: "Votre foyer est invité à essayer les nouvelles leçons.",
   childLinkLabel: "Pilote V2 (démonstration)",
   childLinkNote: "Environnement de test : un essai des leçons pilotes « Le jardin d’Oka » est disponible.",
 
@@ -79,6 +81,7 @@ export const FAMILY_COPY = {
   childBack: "Pilote V2",
   childProfile: "Profil de l’enfant",
   fixtureDay: (day: string) => `Journée pilote fixe : ${day}.`,
+  plansEmptyRevise: "Tu peux revoir des activités dans la Bibliothèque.",
   fixtureDayNote:
     "Le pilote utilise toujours ce même jour de démonstration, quelle que soit la date réelle. Les leçons proposées sont choisies par le serveur selon le calendrier enregistré et le niveau pilote de l’enfant.",
   loading: "Chargement du pilote…",

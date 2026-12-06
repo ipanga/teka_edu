@@ -1,0 +1,223 @@
+{
+  "schema": "teka-v2-phase05b-overlay/1",
+  "status": "authoring_only",
+  "editions": [
+    {
+      "lessonId": "LSN2-PS-9001", "version": 2, "base": "content/v2/pilot/ps-les-mots-du-jardin.json", "reasons": ["A1"],
+      "leakTerms": { "ecoute-pomme": ["pomme"] },
+      "activities": {
+        "ecoute-pomme": {
+          "introFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+          "introIllustration": { "mediaId": "MED2-P04-ART-CHAIR", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9001", "version": 2, "base": "content/v2/pilot/ms-le-panier-d-oka.json", "reasons": ["A2"],
+      "leakTerms": { "tri-1": ["pomme", "chat"], "tri-2": ["banane"] },
+      "activities": {
+        "tri-1": {
+          "introFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-DEMO-MS-GROUPING", "version": 3 }
+        },
+        "tri-2": {
+          "introFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9005", "version": 2, "base": "content/v2/september/2026-09-07/MS.json", "reasons": ["A3"],
+      "leakTerms": { "ms0907-1": ["rentre", "couche"] },
+      "activities": {
+        "ms0907-1": {
+          "introFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+          "introIllustration": { "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9013", "version": 2, "base": "content/v2/september/2026-09-09/MS.json", "reasons": ["A4"],
+      "leakTerms": { "ms0909-1": ["dort", "dormir"] },
+      "activities": {
+        "ms0909-1": {
+          "introFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9016", "version": 2, "base": "content/v2/september/2026-09-14/MS.json", "reasons": ["A5"],
+      "leakTerms": { "ms0914-1": ["marmite"], "ms0914-2": ["robe"] },
+      "activities": {
+        "ms0914-1": {
+          "introFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+          "introIllustration": { "mediaId": "MED2-P05B-ART-MS-LADLE", "version": 1 }
+        },
+        "ms0914-2": {
+          "introFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+          "introIllustration": { "mediaId": "MED2-P04-ART-B5-GS-SOCKS", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9012", "version": 2, "base": "content/v2/september/2026-09-08/GS.json", "reasons": ["A6"],
+      "leakTerms": { "gs-b2-0908-1": ["mangue"] },
+      "activities": {
+        "gs-b2-0908-1": {
+          "introFr": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+          "introIllustration": { "mediaId": "MED2-P05B-ART-GS-BREAD", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-PS-9012", "version": 2, "base": "content/v2/september/2026-09-08/PS.json", "reasons": ["A7"],
+      "leakTerms": { "d0908-tomate-banane": ["pomme"], "d0908-poivron-citron": ["pomme"] },
+      "activities": {
+        "d0908-tomate-banane": {
+          "introFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+          "introIllustration": { "mediaId": "MED2-P05B-ART-PS-CLOTH-RED", "version": 1 }
+        },
+        "d0908-poivron-citron": {
+          "introFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+          "introIllustration": { "mediaId": "MED2-P05B-ART-PS-CLOTH-RED", "version": 1 }
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9022", "version": 2, "base": "content/v2/september/2026-09-22/MS.json", "reasons": ["B1"],
+      "activities": {
+        "ms0922-2": {
+          "choices": [
+            { "key": "garcon-arbre", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE", "version": 1 } },
+            { "key": "fille-arbre", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE", "version": 1 } },
+            { "key": "fille-maison", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE", "version": 1 } },
+            { "key": "garcon-maison", "labelFr": "quatrième image", "illustration": { "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE", "version": 1 } }
+          ]
+        },
+        "ms0922-3": {
+          "choices": [
+            { "key": "fille-arbre", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE", "version": 1 } },
+            { "key": "fille-maison", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE", "version": 1 } },
+            { "key": "garcon-arbre", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE", "version": 1 } },
+            { "key": "garcon-maison", "labelFr": "quatrième image", "illustration": { "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE", "version": 1 } }
+          ]
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9018", "version": 2, "base": "content/v2/september/2026-09-16/GS.json", "reasons": ["B2"],
+      "activities": {
+        "gs-b3-0916-1": {
+          "promptFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+          "helpFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?"
+        },
+        "gs-b3-0916-2": { "promptFr": "L’enfant range son bol après le repas. Touche la bonne suite." }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9014", "version": 2, "base": "content/v2/september/2026-09-10/GS.json", "reasons": ["B3"],
+      "activities": {
+        "gs-b2-0910-3": {
+          "promptFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+          "retryFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image."
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9014", "version": 2, "base": "content/v2/september/2026-09-10/MS.json", "reasons": ["C-MS10"],
+      "activities": { "ms0910-1": { "promptFr": "Touche l’objet qui est grand et rond." } }
+    },
+    {
+      "lessonId": "LSN2-MS-9004", "version": 2, "base": "content/v2/september/2026-09-04/MS.json", "reasons": ["C-MS04", "adult-led"],
+      "activities": {
+        "ms0904-1": {
+          "introIllustration": { "mediaId": "MED2-P04-ART-WAIT-TURN", "version": 1 },
+          "promptFr": "L’adulte prend le ballon : attends. Quand il dit « à toi », joue, puis rends-le. Ensuite, touche « J’ai fini »."
+        },
+        "ms0904-2": {
+          "introIllustration": { "mediaId": "MED2-P04-ART-ASK-PENCIL", "version": 1 },
+          "promptFr": "L’adulte tient le crayon. Demande-le, attends qu’il te le donne, puis échangez. Ensuite, touche « J’ai fini »."
+        }
+      }
+    },
+    {
+      "lessonId": "LSN2-PS-9015", "version": 2, "base": "content/v2/september/2026-09-11/PS.json", "reasons": ["adult-led"],
+      "activities": {
+        "d0911-marcher": { "promptFr": "Lève-toi si tu peux et marche avec le grand. Quand il dit « stop », arrête-toi. Après le jeu, touche « J’ai fini »." },
+        "d0911-taper": { "promptFr": "Tape dans tes mains avec le grand. Quand il dit « stop », tes mains se reposent. Après le jeu, touche « J’ai fini »." },
+        "d0911-melange": { "promptFr": "Avec le grand, marche, puis tape dans tes mains, puis stop. Un geste à la fois. Après, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-PS-9016", "version": 2, "base": "content/v2/september/2026-09-14/PS.json", "reasons": ["adult-led"],
+      "activities": {
+        "d0914-dort": { "promptFr": "Regarde une image. Écoute le grand, puis redis sa phrase. Fais l’autre image ensuite, puis touche « J’ai fini »." },
+        "d0914-enfant": { "promptFr": "Montre une image. Le grand dit ce que fait l’enfant, puis c’est à toi. Après les deux, touche « J’ai fini »." },
+        "d0914-ecoute": { "promptFr": "Écoute le grand et redis la phrase de chaque image, une à la fois. Ensuite, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-PS-9024", "version": 2, "base": "content/v2/september/2026-09-24/PS.json", "reasons": ["adult-led"],
+      "activities": {
+        "d0924-tasse": { "promptFr": "La tasse est trop haute. Ne grimpe pas : demande au grand de t’aider, puis dis merci. Après, touche « J’ai fini »." },
+        "d0924-livre": { "promptFr": "Le grand tient le livre. Demande-lui son aide avec un mot ou un geste. Après la scène, touche « J’ai fini »." },
+        "d0924-sandales": { "promptFr": "Essaie de mettre tes sandales, puis demande de l’aide au grand. Après la scène, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9019", "version": 2, "base": "content/v2/september/2026-09-17/MS.json", "reasons": ["adult-led"],
+      "activities": {
+        "ms0917-1": { "promptFr": "Regarde Oka. Dis à l’adulte où il est, avec le mot « dans ». Il redit ta phrase. Ensuite, touche « J’ai fini »." },
+        "ms0917-2": { "promptFr": "Montre la première image et raconte. Dis « puis », montre la deuxième et continue. Ensuite, touche « J’ai fini »." },
+        "ms0917-3": { "promptFr": "L’adulte demande pourquoi Oka rentre. Réponds avec « parce que », à ta façon. Ensuite, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9020", "version": 2, "base": "content/v2/september/2026-09-18/MS.json", "reasons": ["adult-led"],
+      "activities": {
+        "ms0918-1": { "promptFr": "Joue au ballon avec l’adulte. Quand il dit « le jeu est fini », range le ballon. Ensuite, touche « J’ai fini »." },
+        "ms0918-2": { "promptFr": "Regarde un livre avec l’adulte. Puis rangez ensemble, chacun son tour. Ensuite, touche « J’ai fini »." },
+        "ms0918-3": { "promptFr": "Après un repas pour de faux, range un objet et dis « à toi ». L’adulte fait pareil. Ensuite, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-MS-9027", "version": 2, "base": "content/v2/september/2026-09-29/MS.json", "reasons": ["adult-led"],
+      "activities": {
+        "ms0929-1": { "promptFr": "Montre une image à l’adulte. Dis « ce matin » et raconte. Fais l’autre image, puis touche « J’ai fini »." },
+        "ms0929-2": { "promptFr": "Dis « ce soir » et raconte à l’adulte ce que fait l’enfant, image par image. Ensuite, touche « J’ai fini »." },
+        "ms0929-3": { "promptFr": "Montre la première image : dis « d’abord ». Montre la deuxième : dis « après ». Ensuite, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9005", "version": 2, "base": "content/v2/september/2026-09-07/GS.json", "reasons": ["adult-led"],
+      "activities": {
+        "gs-b1-0907-1": { "promptFr": "Demande le crayon, prête-le, puis échangez les rôles. Dis une règle de classe qui aide. Ensuite, touche « J’ai fini »." },
+        "gs-b1-0907-2": { "promptFr": "Attends, joue, puis passe le ballon. Échangez et dis comment la règle aide. Ensuite, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9015", "version": 2, "base": "content/v2/september/2026-09-11/GS.json", "reasons": ["adult-led"],
+      "activities": {
+        "gs-b2-0911-1": { "promptFr": "Écoute l’adulte, puis répète : « J’ouvre mon parapluie parce qu’il pleut. » Ensuite, touche « J’ai fini »." },
+        "gs-b2-0911-2": { "promptFr": "Regarde Oka. Répète après l’adulte : « Oka dort parce qu’il fait nuit. » Ensuite, touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9022", "version": 2, "base": "content/v2/september/2026-09-22/GS.json", "reasons": ["adult-led"],
+      "activities": {
+        "gs-b4-0922-1": { "promptFr": "Montre le garçon au panier. Répète : « Le garçon qui porte le panier sourit. » Ensuite, touche « J’ai fini »." },
+        "gs-b4-0922-2": { "promptFr": "Montre l’enfant qui attend. Répète : « L’enfant qui attend regarde le ballon. » Ensuite, touche « J’ai fini »." },
+        "gs-b4-0922-3": { "promptFr": "Montre chaque image et répète : « L’enfant qui court va vite. L’enfant qui est assis se repose. » Puis touche « J’ai fini »." }
+      }
+    },
+    {
+      "lessonId": "LSN2-GS-9025", "version": 2, "base": "content/v2/september/2026-09-25/GS.json", "reasons": ["adult-led"],
+      "activities": {
+        "gs-b4-0925-1": { "promptFr": "Regarde les enfants. Dis à l’adulte quel jeu tu choisirais et pourquoi, puis écoute son choix. Après, touche « J’ai fini »." },
+        "gs-b4-0925-2": { "promptFr": "Propose une façon juste de choisir, écoute celle de l’adulte, puis essayez-en une. Ensuite, touche « J’ai fini »." },
+        "gs-b4-0925-3": { "promptFr": "Jouez à attendre et à passer un objet. Puis dis : « Chacun son tour, parce que… » Ensuite, touche « J’ai fini »." }
+      }
+    }
+  ]
+}

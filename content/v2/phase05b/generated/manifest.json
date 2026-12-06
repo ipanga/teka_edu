@@ -1,0 +1,1300 @@
+[
+  {
+    "mediaId": "MED2-PILOT-ART-DEMO-MS-GROUPING",
+    "version": 3,
+    "kind": "illustration",
+    "mime": "image/webp",
+    "sha256": "1116bcea4520cb1c4b54a7ae24232a2ffaba1717b6f3c6bb131a321b62b817d9",
+    "bytes": 8672,
+    "widthPx": 512,
+    "heightPx": 236,
+    "altFr": "Une orange à côté du panier et une chèvre à côté de la tortue.",
+    "releaseEligibility": "isolated_evaluation_only",
+    "provenance": {
+      "renderer": "OpenAI built-in image generation",
+      "imageSourceSha256": "f7be7aca3100bcb4d3eff7a3d7f305dfeaa814494675ef229e992273e0899f6f",
+      "brief": "Same layout and framing as the earlier demonstration (version 2 is the pinned runtime picture and shows the old answers): one whole orange by the basket, one goat by the turtle. No apple, banana, cat, bird, hen or mango anywhere.",
+      "review": "technical visual inspection, educator and rights pending"
+    }
+  },
+  {
+    "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+    "version": 1,
+    "kind": "illustration",
+    "mime": "image/webp",
+    "sha256": "8e5cf0db21662cf8f7cd848ac9a16a3c910c7ff6be3327bb6d54249c96fd6a76",
+    "bytes": 57158,
+    "widthPx": 512,
+    "heightPx": 512,
+    "altFr": "Un adulte allume une lampe. Il fait nuit dehors.",
+    "releaseEligibility": "isolated_evaluation_only",
+    "provenance": {
+      "renderer": "OpenAI built-in image generation",
+      "imageSourceSha256": "8aa2406b99edb3e70e0f664dafe5182d82edd0fd0adf57c1c6b304543758dbc5",
+      "brief": "One adult safely lights a lamp indoors; dark window with the moon. No child coming home, eating, dressing or sleeping.",
+      "review": "technical visual inspection, educator and rights pending"
+    }
+  },
+  {
+    "mediaId": "MED2-P05B-ART-MS-LADLE",
+    "version": 1,
+    "kind": "illustration",
+    "mime": "image/webp",
+    "sha256": "1be9d7db47e538a6cf91aaa84b275407562279fc3fab6a9c5400e3512661bbdd",
+    "bytes": 22906,
+    "widthPx": 512,
+    "heightPx": 512,
+    "altFr": "Une louche.",
+    "releaseEligibility": "isolated_evaluation_only",
+    "provenance": {
+      "renderer": "OpenAI built-in image generation",
+      "imageSourceSha256": "2169feac1d7d45c32379c29ff6403e5f953be671f38965e654a08348ff3c89d4",
+      "brief": "One kitchen ladle, whole and alone. No pot, spoon, bowl or cup.",
+      "review": "technical visual inspection, educator and rights pending"
+    }
+  },
+  {
+    "mediaId": "MED2-P05B-ART-GS-BREAD",
+    "version": 1,
+    "kind": "illustration",
+    "mime": "image/webp",
+    "sha256": "f6da0055937f12d26cd0c44b3dcd55655381b664d3099ef583bcde2544e75a96",
+    "bytes": 32582,
+    "widthPx": 512,
+    "heightPx": 512,
+    "altFr": "Un pain.",
+    "releaseEligibility": "isolated_evaluation_only",
+    "provenance": {
+      "renderer": "OpenAI built-in image generation",
+      "imageSourceSha256": "cb083e41ee29cb3663e0e3067a95a993e0a9f2f6ac0e7afb6c1bcbc3e7e2ca34",
+      "brief": "One whole loaf of bread, alone, nothing else.",
+      "review": "technical visual inspection, educator and rights pending"
+    }
+  },
+  {
+    "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+    "version": 1,
+    "kind": "illustration",
+    "mime": "image/webp",
+    "sha256": "edf13789956ea03c5c5efd7995cbd1ac839d4033bcd3c23a02d7ee56d6e91492",
+    "bytes": 18334,
+    "widthPx": 512,
+    "heightPx": 512,
+    "altFr": "Un tissu rouge.",
+    "releaseEligibility": "isolated_evaluation_only",
+    "provenance": {
+      "renderer": "OpenAI built-in image generation",
+      "imageSourceSha256": "f7e2d1ac9eb5e5aaf50c7d5a3050fc9b0d1e4eafad6f47ec7c6737e4c0f52b60",
+      "brief": "One plain piece of cloth, clearly and entirely red, no pattern, alone.",
+      "review": "technical visual inspection, educator and rights pending"
+    }
+  },
+  {
+    "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+    "version": 1,
+    "kind": "illustration",
+    "mime": "image/webp",
+    "sha256": "690721658c00a5ec1225d8375a475fac13dc3e9efa270f38adb14f5c3b46cdfb",
+    "bytes": 85994,
+    "widthPx": 512,
+    "heightPx": 512,
+    "altFr": "Un garçon court près de la maison.",
+    "releaseEligibility": "isolated_evaluation_only",
+    "provenance": {
+      "renderer": "OpenAI built-in image generation",
+      "imageSourceSha256": "41490649d297f5def4e5e0d4c91648e7c4c9cf4c1509800cd1bbd168a7c1671b",
+      "brief": "Same boy and running pose as MED2-P04-ART-B4-MS-BOY-RUN-TREE; same house and framing as MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE. No tree.",
+      "review": "technical visual inspection, educator and rights pending"
+    }
+  },
+  {
+    "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "6dc446669c82333abf909f7869052002d36e4abdcfc87e5adf31599bde9e59fe",
+    "bytes": 494306,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+    "durationMs": 11208,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "bjɛ̃vnˈy dɑ̃ lə- ʒaʁdˈɛ̃ dokˈa!",
+        "ekˈut lə- mˈo, pyˈi tˈuʃ limˈaʒ ki vˈa avˈɛk.",
+        "œ̃n ɛɡzˈɑ̃pl: ʒɑ̃tˈɑ̃ la- ʃˈɛz.",
+        "vwalˌa la- ʃˈɛz.",
+        "mɛ̃tnˈɑ̃, ekˈut bjˈɛ̃."
+      ],
+      "defaultPhonemes": [
+        "bjɛ̃vnˈy dɑ̃ lə- ʒaʁdˈɛ̃ dokˈa!",
+        "ekˈut lə- mˈo, pyˈi tˈuʃ limˈaʒ ki vˈa avˈɛk.",
+        "œ̃n ɛɡzˈɑ̃pl: ʒɑ̃tˈɑ̃ la- ʃˈɛz.",
+        "vwalˌa la- ʃˈɛz.",
+        "mɛ̃tnˈɑ̃, ekˈut bjˈɛ̃."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "bbc41fb4eda6485e188708ad5907c477182267250bb81175b361f64a381d3a9a",
+    "bytes": 597982,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+    "durationMs": 13559,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "okˈa ʁˈɑ̃ʒ se-z imˈaʒ.",
+        "le- fʁyˈi vˈɔ̃ dɑ̃ lə- panjˈe.",
+        "le-z animˈo vˈɔ̃ avˌɛk la- tɔʁtˈy.",
+        "ʁəɡˈaʁd: loʁˈɑ̃ʒ ɛt œ̃ fʁyˈi, ʒə- la- mˈɛ dɑ̃ lə- panjˈe.",
+        "la- ʃˈɛvʁ ɛt œ̃n animˈal, ʒə- la- mˈɛ avˌɛk la- tɔʁtˈy.",
+        "a twˌa də- ʁɑ̃ʒˈe!"
+      ],
+      "defaultPhonemes": [
+        "okˈa ʁˈɑ̃ʒ se-z imˈaʒ.",
+        "le- fʁyˈi vˈɔ̃ dɑ̃ lə- panjˈe.",
+        "le-z animˈo vˈɔ̃ avˌɛk la- tɔʁtˈy.",
+        "ʁəɡˈaʁd: loʁˈɑ̃ʒ ɛt œ̃ fʁyˈi, ʒə- la- mˈɛ dɑ̃ lə- panjˈe.",
+        "la- ʃˈɛvʁ ɛt œ̃n animˈal, ʒə- la- mˈɛ avˌɛk la- tɔʁtˈy.",
+        "a twˌa də- ʁɑ̃ʒˈe!"
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "34242815b0d2e8232a4780d486972ab81365702c8f434977c081048a1885b52f",
+    "bytes": 505748,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+    "durationMs": 11467,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "nuvˈo tˈuʁ!",
+        "ʁapˈɛltwˈa: œ̃ fʁyˈi vˈa dɑ̃ lə- panjˈe, œ̃n animˈal vˈa avˌɛk la- tɔʁtˈy.",
+        "paʁ ɛɡzˈɑ̃pl, lananˈaz ɛt œ̃ fʁyˈi: il iʁˈɛ dɑ̃ lə- panjˈe.",
+        "ʁˈɑ̃ʒ mɛ̃tnˈɑ̃ le- nuvˈɛlz imˈaʒ."
+      ],
+      "defaultPhonemes": [
+        "nuvˈo tˈuʁ!",
+        "ʁapˈɛltwˈa: œ̃ fʁyˈi vˈa dɑ̃ lə- panjˈe, œ̃n animˈal vˈa avˌɛk la- tɔʁtˈy.",
+        "paʁ ɛɡzˈɑ̃pl, lananˈaz ɛt œ̃ fʁyˈi: il iʁˈɛ dɑ̃ lə- panjˈe.",
+        "ʁˈɑ̃ʒ mɛ̃tnˈɑ̃ le- nuvˈɛlz imˈaʒ."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-V-MS-0907-1-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "91de1a87660393ec59ea2a8858cd17ccf838b6a8bdb230b3c0947aa8f470a02d",
+    "bytes": 390832,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+    "durationMs": 8861,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "vwasˌi lə- sjˈɛl dy- matˈɛ̃ e lə- sjˈɛl dy- swˈaʁ.",
+        "œ̃n ɛɡzˈɑ̃pl: il fˈɛ nyˈi, ɔ̃n alˈym la- lˈɑ̃p.",
+        "sɛt imˈaʒ vˈa avˌɛk lə- swˈaʁ."
+      ],
+      "defaultPhonemes": [
+        "vwasˌi lə- sjˈɛl dy- matˈɛ̃ e lə- sjˈɛl dy- swˈaʁ.",
+        "œ̃n ɛɡzˈɑ̃pl: il fˈɛ nyˈi, ɔ̃n alˈym la- lˈɑ̃p.",
+        "sɛt imˈaʒ vˈa avˌɛk lə- swˈaʁ."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0909-1-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "af5d4d4c2387ae0688f29e8fa79943c0804834b542adfd07ebdf595fa292094a",
+    "bytes": 421036,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+    "durationMs": 9546,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ɛɡzˈɑ̃pl: la- fˈij ʁəɡˈaʁd œ̃ lˈivʁ syʁ la- nˈat.",
+        "la- fʁˈaz dˈi sə- kɛl fˈɛ, ʁəɡaʁdˈe œ̃ lˈivʁ, e u ɛl ˈɛ, syʁ la- nˈat.",
+        "ekˈut bjˈɛ̃ la- fʁˈaz syivˈɑ̃t."
+      ],
+      "defaultPhonemes": [
+        "ɛɡzˈɑ̃pl: la- fˈij ʁəɡˈaʁd œ̃ lˈivʁ syʁ la- nˈat.",
+        "la- fʁˈaz dˈi sə- kɛl fˈɛ, ʁəɡaʁdˈe œ̃ lˈivʁ, e u ɛl ˈɛ, syʁ la- nˈat.",
+        "ekˈut bjˈɛ̃ la- fʁˈaz syivˈɑ̃t."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0914-1-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "d2500e96394b0c3335fa12a6fb53455a154c8a7f04a9cdfde9544a6954b454da",
+    "bytes": 354868,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+    "durationMs": 8046,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "vwasˌi la- famˈij də- la- kyizˈin e la- famˈij de-z abˈi.",
+        "ɛɡzˈɑ̃pl: la- lˈuʃ sˈɛʁ a sɛʁvˈiʁ lə- ʁəpˈa.",
+        "ɛl vˈa avˌɛk la- kyizˈin."
+      ],
+      "defaultPhonemes": [
+        "vwasˌi la- famˈij də- la- kyizˈin e la- famˈij de-z abˈi.",
+        "ɛɡzˈɑ̃pl: la- lˈuʃ sˈɛʁ a sɛʁvˈiʁ lə- ʁəpˈa.",
+        "ɛl vˈa avˌɛk la- kyizˈin."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0914-2-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "056a18b5819e4fb01d3b66e76b1e3038d3fe508e9884224fbaf58e15e9f5f149",
+    "bytes": 323850,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+    "durationMs": 7343,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "œ̃n otʁ ɛɡzˈɑ̃pl: ɔ̃ mˈɛ le- ʃosˈɛtz o pjˈe.",
+        "le- ʃosˈɛt sˈɔ̃ de-z abˈi.",
+        "mɛ̃tnˈɑ̃, kˈatʁ ɔbʒˈɛz atˈɑ̃d lœʁ famˈij."
+      ],
+      "defaultPhonemes": [
+        "œ̃n otʁ ɛɡzˈɑ̃pl: ɔ̃ mˈɛ le- ʃosˈɛtz o pjˈe.",
+        "le- ʃosˈɛt sˈɔ̃ de-z abˈi.",
+        "mɛ̃tnˈɑ̃, kˈatʁ ɔbʒˈɛz atˈɑ̃d lœʁ famˈij."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0908-A1-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "0889c2dc8ebef1e49f3c3d76281bfaf17b413199df4bb3d65ed7dd2adfc3f385",
+    "bytes": 313696,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+    "durationMs": 7112,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "okˈa ʁˈɑ̃ʒ le- mˈo paʁ famˈij.",
+        "ʁəɡˈaʁd: lə- pˈɛ̃, səlˌa sə- mˈɑ̃ʒ.",
+        "alˌɔʁ lə- pˈɛ̃ vˈa dɑ̃ la- famˈij de-z alimˈɑ̃."
+      ],
+      "defaultPhonemes": [
+        "okˈa ʁˈɑ̃ʒ le- mˈo paʁ famˈij.",
+        "ʁəɡˈaʁd: lə- pˈɛ̃, səlˌa sə- mˈɑ̃ʒ.",
+        "alˌɔʁ lə- pˈɛ̃ vˈa dɑ̃ la- famˈij de-z alimˈɑ̃."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0908-A1-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "2bbb25554605007122fa3f0eddc60ceb97173955db9729896ac953dcc5c7b5fd",
+    "bytes": 280244,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+    "durationMs": 6354,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "ʁəɡˈaʁd kɔmˌɑ̃ ʒə- fˈɛ.",
+        "vwasˌiʲ œ̃ tisˈy.",
+        "il ɛ ʁˈuʒ.",
+        "alˌɔʁ ʒə- lə- mˈɛ avˌɛk lə- panjˈe ʁˈuʒ."
+      ],
+      "defaultPhonemes": [
+        "ʁəɡˈaʁd kɔmˌɑ̃ ʒə- fˈɛ.",
+        "vwasˌiʲ œ̃ tisˈy.",
+        "il ɛ ʁˈuʒ.",
+        "alˌɔʁ ʒə- lə- mˈɛ avˌɛk lə- panjˈe ʁˈuʒ."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0908-A2-INTRO",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "b99dbbab346ba4dc59fbc262981dfa86efd15c4e54e9226f3e5290fa076160cd",
+    "bytes": 345842,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+    "durationMs": 7841,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "dotʁ ʃˈozz aʁˈiv dy- maʁʃˈe.",
+        "ʒə- ʁəɡˈaʁd dabˈɔʁ lə- tisˈy: ʁˈuʒ.",
+        "ekˈut, pyˈi ʁəɡˈaʁd bjˈɛ̃ ʃak kulˈœʁ."
+      ],
+      "defaultPhonemes": [
+        "dotʁ ʃˈozz aʁˈiv dy- maʁʃˈe.",
+        "ʒə- ʁəɡˈaʁd dabˈɔʁ lə- tisˈy: ʁˈuʒ.",
+        "ekˈut, pyˈi ʁəɡˈaʁd bjˈɛ̃ ʃak kulˈœʁ."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0916-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "780925277cb4bcd162221f74a1ce62554aca27e0819dd9ff0d9490c3cafa58b1",
+    "bytes": 202024,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+    "durationMs": 4580,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "avˌɑ̃ də- mɑ̃ʒˈe, lɑ̃fˈɑ̃ sə- lˈav le- mˈɛ̃.",
+        "tˈuʃ la- bˈɔn syˈit dimˈaʒ."
+      ],
+      "defaultPhonemes": [
+        "avˌɑ̃ də- mɑ̃ʒˈe, lɑ̃fˈɑ̃ sə- lˈav le- mˈɛ̃.",
+        "tˈuʃ la- bˈɔn syˈit dimˈaʒ."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0916-A1-HELP",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "3201a16f7a790f4b2b98a92e764d592586d77718537e0415dc7a151e4ecd0d67",
+    "bytes": 184234,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+    "durationMs": 4177,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "limˈaʒ də- ɡˈoʃ sə- pˈas ɑ̃ pʁəmjˈe.",
+        "kɛskˌə lɑ̃fˈɑ̃ fˈɛt avˌɑ̃ də- mɑ̃ʒˈe?"
+      ],
+      "defaultPhonemes": [
+        "limˈaʒ də- ɡˈoʃ sə- pˈas ɑ̃ pʁəmjˈe.",
+        "kɛskˌə lɑ̃fˈɑ̃ fˈɛt avˌɑ̃ də- mɑ̃ʒˈe?"
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0916-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "66ba567b388c14801019b4c06e9213436d88b53c1d25e623aec8664e902ec657",
+    "bytes": 161298,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "L’enfant range son bol après le repas. Touche la bonne suite.",
+    "durationMs": 3657,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "lɑ̃fˈɑ̃ ʁˈɑ̃ʒ sɔ̃ bˈɔl apʁˌɛ lə- ʁəpˈa.",
+        "tˈuʃ la- bˈɔn syˈit."
+      ],
+      "defaultPhonemes": [
+        "lɑ̃fˈɑ̃ ʁˈɑ̃ʒ sɔ̃ bˈɔl apʁˌɛ lə- ʁəpˈa.",
+        "tˈuʃ la- bˈɔn syˈit."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0910-A3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "62679e77c6b5000ac4df5556da2705937a379c40caf04d343ec311d9bbf8ce64",
+    "bytes": 213382,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+    "durationMs": 4838,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mɔˈiz na ʁjˌɛ̃ mɑ̃ʒˈe dəpyˌi lə- matˈɛ̃.",
+        "il ɛt afamˈe.",
+        "kɛl imˈaʒ lə- mˈɔ̃tʁ?"
+      ],
+      "defaultPhonemes": [
+        "mɔˈiz na ʁjˌɛ̃ mɑ̃ʒˈe dəpyˌi lə- matˈɛ̃.",
+        "il ɛt afamˈe.",
+        "kɛl imˈaʒ lə- mˈɔ̃tʁ?"
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0910-A3-RETRY",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "c2743195dd24a31b75e18bf4eba1bad383898ec96b1fcac7562bd704996f8475",
+    "bytes": 240486,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+    "durationMs": 5452,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "paz ɑ̃kˈɔʁ.",
+        "ʁeekˈut: mɔˈiz na ʁjˌɛ̃ mɑ̃ʒˈe.",
+        "ʁəɡˈaʁd ʃak imˈaʒ."
+      ],
+      "defaultPhonemes": [
+        "paz ɑ̃kˈɔʁ.",
+        "ʁeekˈut: mɔˈiz na ʁjˌɛ̃ mɑ̃ʒˈe.",
+        "ʁəɡˈaʁd ʃak imˈaʒ."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "17569938c83f9b90770c628dfff55d9279f0407d9068e77aae82b3b2afb238a8",
+    "bytes": 96810,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Touche l’objet qui est grand et rond.",
+    "durationMs": 2194,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "tˈuʃ lɔbʒˈɛ kiʲ ɛ ɡʁˈɑ̃t e ʁˈɔ̃."
+      ],
+      "defaultPhonemes": [
+        "tˈuʃ lɔbʒˈɛ kiʲ ɛ ɡʁˈɑ̃t e ʁˈɔ̃."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-V-MS-0904-1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "b84a6349f84b3e22380eff7cfe2525ad346bc71bb93550f3af63567ca7ed4e4f",
+    "bytes": 304752,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "L’adulte prend le ballon : attends. Quand il dit « à toi », joue, puis rends-le. Ensuite, touche « J’ai fini ».",
+    "durationMs": 6909,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ladˈylt pʁˈɑ̃ lə- balˈɔ̃: atˈɑ̃.",
+        "kɑ̃t il dˈi a twˌa, ʒˈu, pyˈi ʁˈɑ̃lˈə-.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ladˈylt pʁˈɑ̃ lə- balˈɔ̃: atˈɑ̃.",
+        "kɑ̃t il dˈi a twˌa, ʒˈu, pyˈi ʁˈɑ̃lˈə-.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-V-MS-0904-2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "c5387d9512571bd1db9344cd87f5323ad7428dbd0dbf7297c12c0d49db7655cd",
+    "bytes": 304090,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "L’adulte tient le crayon. Demande-le, attends qu’il te le donne, puis échangez. Ensuite, touche « J’ai fini ».",
+    "durationMs": 6894,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ladˈylt tjˈɛ̃ lə- kʁɛjˈɔ̃.",
+        "dəmˈɑ̃dlˈə-, atˈɑ̃ kil tə- lə- dˈɔn, pyˈiz eʃɑ̃ʒˈe.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ladˈylt tjˈɛ̃ lə- kʁɛjˈɔ̃.",
+        "dəmˈɑ̃dlˈə-, atˈɑ̃ kil tə- lə- dˈɔn, pyˈiz eʃɑ̃ʒˈe.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0911-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "2faf17706363ca348fbb489b2f3ed287c5fb6a5e839b3efd48ab810300043bf0",
+    "bytes": 314330,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Lève-toi si tu peux et marche avec le grand. Quand il dit « stop », arrête-toi. Après le jeu, touche « J’ai fini ».",
+    "durationMs": 7127,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "lˈɛvtwˌa sˈi ty pˈøz e mˈaʁʃ avˌɛk lə- ɡʁˈɑ̃.",
+        "kɑ̃t il dˈi stˈɔp, aʁˈɛttwˈa.",
+        "apʁˌɛ lə- ʒˈø, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "lˈɛvtwˌa sˈi ty pˈøz e mˈaʁʃ avˌɛk lə- ɡʁˈɑ̃.",
+        "kɑ̃t il dˈi stˈɔp, aʁˈɛttwˈa.",
+        "apʁˌɛ lə- ʒˈø, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0911-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "a659866d7d786ea0da481d5b216c338c2a29b52494ab64d963160fd9d23236bf",
+    "bytes": 290506,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Tape dans tes mains avec le grand. Quand il dit « stop », tes mains se reposent. Après le jeu, touche « J’ai fini ».",
+    "durationMs": 6586,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "tˈap dɑ̃ te- mˈɛ̃ avˌɛk lə- ɡʁˈɑ̃.",
+        "kɑ̃t il dˈi stˈɔp, te- mˈɛ̃ sə- ʁəpˈoz.",
+        "apʁˌɛ lə- ʒˈø, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "tˈap dɑ̃ te- mˈɛ̃ avˌɛk lə- ɡʁˈɑ̃.",
+        "kɑ̃t il dˈi stˈɔp, te- mˈɛ̃ sə- ʁəpˈoz.",
+        "apʁˌɛ lə- ʒˈø, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0911-A3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "c1d2a6131409489e889ad2e8d78f001669f35e099460adf3ef033d78d29a64f2",
+    "bytes": 322638,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Avec le grand, marche, puis tape dans tes mains, puis stop. Un geste à la fois. Après, touche « J’ai fini ».",
+    "durationMs": 7315,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "avˌɛk lə- ɡʁˈɑ̃, mˈaʁʃ, pyˈi tˈap dɑ̃ te- mˈɛ̃, pyˈi stˈɔp.",
+        "œ̃ ʒˈɛst a la- fwˈa.",
+        "apʁˈɛ, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "avˌɛk lə- ɡʁˈɑ̃, mˈaʁʃ, pyˈi tˈap dɑ̃ te- mˈɛ̃, pyˈi stˈɔp.",
+        "œ̃ ʒˈɛst a la- fwˈa.",
+        "apʁˈɛ, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0914-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "35886166a09400ff9f61670df2173ce11d1ba4e3cb87a71660e4f8978088d613",
+    "bytes": 319426,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Regarde une image. Écoute le grand, puis redis sa phrase. Fais l’autre image ensuite, puis touche « J’ai fini ».",
+    "durationMs": 7242,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "ʁəɡˈaʁd yn imˈaʒ.",
+        "ekˈut lə- ɡʁˈɑ̃, pyˈi ʁədˈi sa- fʁˈaz.",
+        "fˈɛ lotʁ imˈaʒ ɑ̃syˈit, pyˈi tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʁəɡˈaʁd yn imˈaʒ.",
+        "ekˈut lə- ɡʁˈɑ̃, pyˈi ʁədˈi sa- fʁˈaz.",
+        "fˈɛ lotʁ imˈaʒ ɑ̃syˈit, pyˈi tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0914-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "5a8f2dc5cb8edb2060350204789ef336ca5be674ef576c94b89ded9c6b76cf10",
+    "bytes": 280910,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre une image. Le grand dit ce que fait l’enfant, puis c’est à toi. Après les deux, touche « J’ai fini ».",
+    "durationMs": 6369,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "mˈɔ̃tʁ yn imˈaʒ.",
+        "lə- ɡʁˈɑ̃ dˈi sə- kə fˈɛ lɑ̃fˈɑ̃, pyˈi sɛt a twˈa.",
+        "apʁˌɛ le- dˈø, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ yn imˈaʒ.",
+        "lə- ɡʁˈɑ̃ dˈi sə- kə fˈɛ lɑ̃fˈɑ̃, pyˈi sɛt a twˈa.",
+        "apʁˌɛ le- dˈø, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0914-A3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "c6ae785650bb59da0410cc2fc7dc1c04b4942e39d3777b3b11a5aa851f6b0702",
+    "bytes": 287178,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Écoute le grand et redis la phrase de chaque image, une à la fois. Ensuite, touche « J’ai fini ».",
+    "durationMs": 6511,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "ekˈut lə- ɡʁˈɑ̃t e ʁədˈi la- fʁˈaz də- ʃak imˈaʒ, yn a la- fwˈa.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ekˈut lə- ɡʁˈɑ̃t e ʁədˈi la- fʁˈaz də- ʃak imˈaʒ, yn a la- fwˈa.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0924-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "33d58940d0cd1f169a5ab034076cca0e1c6fd8364d71e9b29d2c57fd1e566d45",
+    "bytes": 328784,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "La tasse est trop haute. Ne grimpe pas : demande au grand de t’aider, puis dis merci. Après, touche « J’ai fini ».",
+    "durationMs": 7454,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "la- tˈas ɛ tʁo ˈot.",
+        "nə- ɡʁˈɛ̃p pˈa: dəmˈɑ̃d o ɡʁˈɑ̃ də- tɛdˈe, pyˈi dˈi mɛʁsˈi.",
+        "apʁˈɛ, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "la- tˈas ɛ tʁo ˈot.",
+        "nə- ɡʁˈɛ̃p pˈa: dəmˈɑ̃d o ɡʁˈɑ̃ də- tɛdˈe, pyˈi dˈi mɛʁsˈi.",
+        "apʁˈɛ, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0924-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "332d4abab94336965f64c3196c511ba2c8a228943a5b18ed7b44fb5658ce7084",
+    "bytes": 327062,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Le grand tient le livre. Demande-lui son aide avec un mot ou un geste. Après la scène, touche « J’ai fini ».",
+    "durationMs": 7415,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "lə- ɡʁˈɑ̃ tjˈɛ̃ lə- lˈivʁ.",
+        "dəmˈɑ̃dlyˌi sɔ̃n ˈɛd avˌɛk œ̃ mˈo u œ̃ ʒˈɛst.",
+        "apʁˌɛ la- sˈɛn, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "lə- ɡʁˈɑ̃ tjˈɛ̃ lə- lˈivʁ.",
+        "dəmˈɑ̃dlyˌi sɔ̃n ˈɛd avˌɛk œ̃ mˈo u œ̃ ʒˈɛst.",
+        "apʁˌɛ la- sˈɛn, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-PS-0924-A3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "6ada472be329e15e79b2720df9182651740014d8f48beabb40093f0cc4a95777",
+    "bytes": 258926,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Essaie de mettre tes sandales, puis demande de l’aide au grand. Après la scène, touche « J’ai fini ».",
+    "durationMs": 5870,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.15,
+      "phonemes": [
+        "esˈɛ də- mˈɛtʁ te- sɑ̃dˈal, pyˈi dəmˈɑ̃d də- lˈɛd o ɡʁˈɑ̃.",
+        "apʁˌɛ la- sˈɛn, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "esˈɛ də- mˈɛtʁ te- sɑ̃dˈal, pyˈi dəmˈɑ̃d də- lˈɛd o ɡʁˈɑ̃.",
+        "apʁˌɛ la- sˈɛn, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0917-1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "415f835552653f24ae08d4a4efad349c00a12ca4614b04f28dfd7fe4084d4727",
+    "bytes": 321404,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Regarde Oka. Dis à l’adulte où il est, avec le mot « dans ». Il redit ta phrase. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7287,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ʁəɡˈaʁd okˈa.",
+        "dˈiʲ a ladˈylt u il ˈɛ, avˌɛk lə- mˈo dɑ̃.",
+        "il ʁədˈi ta- fʁˈaz.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʁəɡˈaʁd okˈa.",
+        "dˈiʲ a ladˈylt u il ˈɛ, avˌɛk lə- mˈo dɑ̃.",
+        "il ʁədˈi ta- fʁˈaz.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0917-2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "8238ff66eac78cd67dee6701906cfb1f502419e6799f2e15c4deef533467ee73",
+    "bytes": 340650,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre la première image et raconte. Dis « puis », montre la deuxième et continue. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7723,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mˈɔ̃tʁ la- pʁəmjˈɛʁ imˈaʒ e ʁakˈɔ̃t.",
+        "dˈi pyˈi, mˈɔ̃tʁ la- døzjˈɛm e kɔ̃tinˈy.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ la- pʁəmjˈɛʁ imˈaʒ e ʁakˈɔ̃t.",
+        "dˈi pyˈi, mˈɔ̃tʁ la- døzjˈɛm e kɔ̃tinˈy.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0917-3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "880f67a5d8c84f4a21b6f2893551fc54f67f78adf8c49a4abab748283a0200e4",
+    "bytes": 326982,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "L’adulte demande pourquoi Oka rentre. Réponds avec « parce que », à ta façon. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7414,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ladˈylt dəmˈɑ̃d puʁkwˌa okˈa ʁˈɑ̃tʁ.",
+        "ʁepˈɔ̃ avˌɛk paʁskˌə, a ta- fasˈɔ̃.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ladˈylt dəmˈɑ̃d puʁkwˌa okˈa ʁˈɑ̃tʁ.",
+        "ʁepˈɔ̃ avˌɛk paʁskˌə, a ta- fasˈɔ̃.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0918-1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "f1dc1c13a0a5b4dd97fe656efd73de3f28ce9ba5092a481a94c6270d12e419fd",
+    "bytes": 292360,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Joue au ballon avec l’adulte. Quand il dit « le jeu est fini », range le ballon. Ensuite, touche « J’ai fini ».",
+    "durationMs": 6628,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ʒˈu o balˈɔ̃ avˌɛk ladˈylt.",
+        "kɑ̃t il dˈi lə- ʒˈø ɛ finˈi, ʁˈɑ̃ʒ lə- balˈɔ̃.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʒˈu o balˈɔ̃ avˌɛk ladˈylt.",
+        "kɑ̃t il dˈi lə- ʒˈø ɛ finˈi, ʁˈɑ̃ʒ lə- balˈɔ̃.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0918-2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "3c509d03c5cb883ba4d7e07f85753fe22d9712c3fc2c593cfe9f4cd3fb3ffc3d",
+    "bytes": 327692,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Regarde un livre avec l’adulte. Puis rangez ensemble, chacun son tour. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7430,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ʁəɡˈaʁd œ̃ lˈivʁ avˌɛk ladˈylt.",
+        "pyˈi ʁɑ̃ʒˈez ɑ̃sˈɑ̃bl, ʃakˈœ̃ sɔ̃ tˈuʁ.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʁəɡˈaʁd œ̃ lˈivʁ avˌɛk ladˈylt.",
+        "pyˈi ʁɑ̃ʒˈez ɑ̃sˈɑ̃bl, ʃakˈœ̃ sɔ̃ tˈuʁ.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0918-3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "3ccaafe6b61d55344497b7f024fa6fe0f45475cf2b7df3464e1f53c6dd9384b0",
+    "bytes": 328020,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Après un repas pour de faux, range un objet et dis « à toi ». L’adulte fait pareil. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7437,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "apʁˌɛz œ̃ ʁəpˈa puʁ də- fˈo, ʁˈɑ̃ʒ œ̃n ɔbʒˈɛ e dˈi a twˌa.",
+        "ladˈylt fˈɛ paʁˈɛj.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "apʁˌɛz œ̃ ʁəpˈa puʁ də- fˈo, ʁˈɑ̃ʒ œ̃n ɔbʒˈɛ e dˈi a twˌa.",
+        "ladˈylt fˈɛ paʁˈɛj.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0929-1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "7e9f7e18d34935e1c3d7704bc0790cb37b05b339bdff5e775c9ce764d97e3196",
+    "bytes": 292332,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre une image à l’adulte. Dis « ce matin » et raconte. Fais l’autre image, puis touche « J’ai fini ».",
+    "durationMs": 6628,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mˈɔ̃tʁ yn imˈaʒ a ladˈylt.",
+        "dˈi sə- matˈɛ̃ e ʁakˈɔ̃t.",
+        "fˈɛ lotʁ imˈaʒ, pyˈi tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ yn imˈaʒ a ladˈylt.",
+        "dˈi sə- matˈɛ̃ e ʁakˈɔ̃t.",
+        "fˈɛ lotʁ imˈaʒ, pyˈi tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0929-2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "23adf1687afe30bdb0f2639aa13d3dc4b0a87a8eeb5e0e27b5623ef3c79366d5",
+    "bytes": 302210,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Dis « ce soir » et raconte à l’adulte ce que fait l’enfant, image par image. Ensuite, touche « J’ai fini ».",
+    "durationMs": 6852,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "dˈi sə- swˈaʁ e ʁakˈɔ̃t a ladˈylt sə- kə fˈɛ lɑ̃fˈɑ̃, imˈaʒ paʁ imˈaʒ.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "dˈi sə- swˈaʁ e ʁakˈɔ̃t a ladˈylt sə- kə fˈɛ lɑ̃fˈɑ̃, imˈaʒ paʁ imˈaʒ.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-MS-0929-3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "e204b02031633fba8643cd9f7bea188e2f1b3236cec107cb943db5400de219c5",
+    "bytes": 332914,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre la première image : dis « d’abord ». Montre la deuxième : dis « après ». Ensuite, touche « J’ai fini ».",
+    "durationMs": 7548,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mˈɔ̃tʁ la- pʁəmjˈɛʁ imˈaʒ: dˈi dabˈɔʁ.",
+        "mˈɔ̃tʁ la- døzjˈɛm: dˈi apʁˌɛ.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ la- pʁəmjˈɛʁ imˈaʒ: dˈi dabˈɔʁ.",
+        "mˈɔ̃tʁ la- døzjˈɛm: dˈi apʁˌɛ.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0907-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "de26478d03d425cade52a82098ce5c24cb2b98b3609f0728ad882e543729995a",
+    "bytes": 339460,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Demande le crayon, prête-le, puis échangez les rôles. Dis une règle de classe qui aide. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7697,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "dəmˈɑ̃d lə- kʁɛjˈɔ̃, pʁˈɛtlˈə-, pyˈiz eʃɑ̃ʒˈe le- ʁˈoːl.",
+        "dˈiʲ yn ʁˈɛɡl də- klˈas kiʲ ˈɛd.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "dəmˈɑ̃d lə- kʁɛjˈɔ̃, pʁˈɛtlˈə-, pyˈiz eʃɑ̃ʒˈe le- ʁˈoːl.",
+        "dˈiʲ yn ʁˈɛɡl də- klˈas kiʲ ˈɛd.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0907-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "ea5990f186eb583ff149d9b9b1e71d905a31440e499c3e7e9e6a3b732a6872ca",
+    "bytes": 328486,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Attends, joue, puis passe le ballon. Échangez et dis comment la règle aide. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7448,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "atˈɑ̃, ʒˈu, pyˈi pˈas lə- balˈɔ̃.",
+        "eʃɑ̃ʒˈez e dˈi kɔmˌɑ̃ la- ʁˈɛɡl ˈɛd.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "atˈɑ̃, ʒˈu, pyˈi pˈas lə- balˈɔ̃.",
+        "eʃɑ̃ʒˈez e dˈi kɔmˌɑ̃ la- ʁˈɛɡl ˈɛd.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0911-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "c278fb4fa973876b2f73d8235ba4fa2e8d86654f9f044d758aa297201d09fc5c",
+    "bytes": 287008,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Écoute l’adulte, puis répète : « J’ouvre mon parapluie parce qu’il pleut. » Ensuite, touche « J’ai fini ».",
+    "durationMs": 6507,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ekˈut ladˈylt, pyˈi ʁepˈɛt: ʒˈuvʁ mɔ̃ paʁaplyˈi paʁskˌil plˈø.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ekˈut ladˈylt, pyˈi ʁepˈɛt: ʒˈuvʁ mɔ̃ paʁaplyˈi paʁskˌil plˈø.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0911-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "8b5828ddaa4f14a0018650b081f84585dfb113b39c53f8e9ed8624d2e74dc282",
+    "bytes": 279250,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Regarde Oka. Répète après l’adulte : « Oka dort parce qu’il fait nuit. » Ensuite, touche « J’ai fini ».",
+    "durationMs": 6331,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ʁəɡˈaʁd okˈa.",
+        "ʁepˈɛt apʁˌɛ ladˈylt: okˈa dˈɔʁ paʁskˌil fˈɛ nyˈi.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʁəɡˈaʁd okˈa.",
+        "ʁepˈɛt apʁˌɛ ladˈylt: okˈa dˈɔʁ paʁskˌil fˈɛ nyˈi.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0922-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "bae991c4901531693a4dad32c6fd7c0d28852a3852a330c061d1fb53262cd8b7",
+    "bytes": 305210,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre le garçon au panier. Répète : « Le garçon qui porte le panier sourit. » Ensuite, touche « J’ai fini ».",
+    "durationMs": 6920,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mˈɔ̃tʁ lə- ɡaʁsˈɔ̃ o panjˈe.",
+        "ʁepˈɛt: lə- ɡaʁsˈɔ̃ ki pˈɔʁt lə- panjˈe suʁˈi.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ lə- ɡaʁsˈɔ̃ o panjˈe.",
+        "ʁepˈɛt: lə- ɡaʁsˈɔ̃ ki pˈɔʁt lə- panjˈe suʁˈi.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0922-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "c3d04c8aed16d279d69e8fee27decf092c0a772e93c686878a2c3cdf25d8f4ca",
+    "bytes": 310330,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre l’enfant qui attend. Répète : « L’enfant qui attend regarde le ballon. » Ensuite, touche « J’ai fini ».",
+    "durationMs": 7036,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mˈɔ̃tʁ lɑ̃fˈɑ̃ kiʲ atˈɑ̃.",
+        "ʁepˈɛt: lɑ̃fˈɑ̃ kiʲ atˈɑ̃ ʁəɡˈaʁd lə- balˈɔ̃.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ lɑ̃fˈɑ̃ kiʲ atˈɑ̃.",
+        "ʁepˈɛt: lɑ̃fˈɑ̃ kiʲ atˈɑ̃ ʁəɡˈaʁd lə- balˈɔ̃.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0922-A3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "17523635f64b0af887105977532c62af16c6840789c5b3f937b8963ab48a241a",
+    "bytes": 326038,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Montre chaque image et répète : « L’enfant qui court va vite. L’enfant qui est assis se repose. » Puis touche « J’ai fini ».",
+    "durationMs": 7392,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "mˈɔ̃tʁ ʃak imˈaʒ e ʁepˈɛt: lɑ̃fˈɑ̃ ki kˈuʁ vˈa vˈit.",
+        "lɑ̃fˈɑ̃ kiʲ ɛt asˈi sə- ʁəpˈɔz.",
+        "pyˈi tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "mˈɔ̃tʁ ʃak imˈaʒ e ʁepˈɛt: lɑ̃fˈɑ̃ ki kˈuʁ vˈa vˈit.",
+        "lɑ̃fˈɑ̃ kiʲ ɛt asˈi sə- ʁəpˈɔz.",
+        "pyˈi tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0925-A1-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "30e93e9c1f0eda62662bfae771f9d0018ac4b4c898d1465f99880e33fdabb42a",
+    "bytes": 310496,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Regarde les enfants. Dis à l’adulte quel jeu tu choisirais et pourquoi, puis écoute son choix. Après, touche « J’ai fini ».",
+    "durationMs": 7040,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ʁəɡˈaʁd le-z ɑ̃fˈɑ̃.",
+        "dˈiʲ a ladˈylt kɛl ʒˈø ty ʃwaziʁˈɛz e puʁkwˈa, pyˈiz ekˈut sɔ̃ ʃwˈa.",
+        "apʁˈɛ, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʁəɡˈaʁd le-z ɑ̃fˈɑ̃.",
+        "dˈiʲ a ladˈylt kɛl ʒˈø ty ʃwaziʁˈɛz e puʁkwˈa, pyˈiz ekˈut sɔ̃ ʃwˈa.",
+        "apʁˈɛ, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0925-A2-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "03c3f05844457973c9c21eb6bdcd3153ccf8a6fd18a876ea2c184e661a43724b",
+    "bytes": 324250,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Propose une façon juste de choisir, écoute celle de l’adulte, puis essayez-en une. Ensuite, touche « J’ai fini ».",
+    "durationMs": 7352,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "pʁopˈɔz yn fasˈɔ̃ ʒˈyst də- ʃwazˈiʁ, ekˈut sɛl də- ladˈylt, pyˈiz esɛjˈezɑ̃n ˈyn.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "pʁopˈɔz yn fasˈɔ̃ ʒˈyst də- ʃwazˈiʁ, ekˈut sɛl də- ladˈylt, pyˈiz esɛjˈezɑ̃n ˈyn.",
+        "ɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  },
+  {
+    "mediaId": "MED2-P04-VOICE-GS-0925-A3-PROMPT",
+    "version": 2,
+    "kind": "audio",
+    "mime": "audio/wav",
+    "sha256": "2dae75884826678acfd3750f9dae73a21af4fb2130eae0dbf53477e6ee3df085",
+    "bytes": 286536,
+    "releaseEligibility": "isolated_evaluation_only",
+    "transcriptFr": "Jouez à attendre et à passer un objet. Puis dis : « Chacun son tour, parce que… » Ensuite, touche « J’ai fini ».",
+    "durationMs": 6496,
+    "provenance": {
+      "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+      "engine": "1.5.0",
+      "lengthScale": 1.1,
+      "phonemes": [
+        "ʒwˈez a atˈɑ̃dʁ e a pasˈe œ̃n ɔbʒˈɛ.",
+        "pyˈi dˈi: ʃakˈœ̃ sɔ̃ tˈuʁ, paʁskˈəɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ],
+      "defaultPhonemes": [
+        "ʒwˈez a atˈɑ̃dʁ e a pasˈe œ̃n ɔbʒˈɛ.",
+        "pyˈi dˈi: ʃakˈœ̃ sɔ̃ tˈuʁ, paʁskˈəɑ̃syˈit, tˈuʃ ʒe finˈi."
+      ]
+    }
+  }
+]

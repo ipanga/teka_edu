@@ -165,7 +165,7 @@ const CALENDAR = JSON.parse(readFileSync(path.join(process.cwd(), "content/v2/fo
 
 type Edition = { cal: string; grade: string; date: string; slot: number; content: unknown; activity_count: number; digest_ok: boolean };
 type Enrollment = { householdId: string; childId: string; grade: string; cal: string; start_date: string | null; published: boolean; settings: unknown };
-type World = { gate: boolean; enrollments: Enrollment[]; visible: Edition[]; attempts: { householdId: string; childId: string; edition: Edition }[] };
+type World = { gate: boolean; purpose: string;enrollments: Enrollment[]; visible: Edition[]; attempts: { householdId: string; childId: string; edition: Edition }[] };
 
 const edition = (content: unknown, over: Partial<Edition> = {}): Edition => ({ cal: CAL, grade: "MS", date: DAY, slot: 1, content, activity_count: 1, digest_ok: true, ...over });
 const enrollment = (childId: string, over: Partial<Enrollment> = {}): Enrollment => ({
@@ -179,7 +179,7 @@ const enrollment = (childId: string, over: Partial<Enrollment> = {}): Enrollment
   ...over,
 });
 /** Default: CHILD and SIBLING enrolled on the same route; LESSON is the route's visible edition; nothing else. */
-const baseWorld = (): World => ({ gate: true, enrollments: [enrollment(CHILD), enrollment(SIBLING)], visible: [edition(LESSON)], attempts: [] });
+const baseWorld = (): World => ({ gate: true, purpose: "fictional_fixture", enrollments: [enrollment(CHILD), enrollment(SIBLING)], visible: [edition(LESSON)], attempts: [] });
 
 let world: World = baseWorld();
 let queries: { text: string; params: unknown[] }[] = [];
@@ -199,7 +199,7 @@ function answer(q: SQL): { rows: unknown[] } {
   if (text.includes("n.nspname = 'teka_v2_pilot'")) return { rows: [{ ok: world.gate }] };
   if (text.includes("n.nspname = 'teka_v2'")) return { rows: [{ readable: params.length }] };
   if (text.includes("teka_v2.runtime_toggle")) return { rows: [{ published_read: world.gate }] };
-  if (text.includes("teka_v2_pilot.family_open(false)")) return { rows: [{ r: world.gate }] };
+  if (text.includes("teka_v2_pilot.family_open(false)")) return { rows: [{ r: world.gate, cls: world.purpose }] };
   if (text.includes("teka_v2.child_grade_enrollment")) {
     return {
       rows: world.enrollments
@@ -592,6 +592,7 @@ describe("media entitlement (grant + permitted alias)", () => {
 
   it.each([
     ["the pilot gate is closed", (w: World) => void (w.gate = false)],
+    ["the fixture capability meets a canonical database", (w: World) => void (w.purpose = "canonical_production")],
     ["the child has no open V2 enrollment", (w: World) => void (w.enrollments = [enrollment(SIBLING)])],
     ["two open V2 enrollments are visible", (w: World) => void w.enrollments.push(enrollment(CHILD, { grade: "GS" }))],
     ["the calendar release is not published", (w: World) => void (w.enrollments = [enrollment(CHILD, { published: false })])],

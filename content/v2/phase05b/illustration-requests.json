@@ -1,0 +1,51 @@
+{
+  "schema": "teka-v2-phase05b-illustration-requests/1",
+  "status": "pending_media",
+  "style": "Flat, warm, child-friendly, plain light background, set in Central Africa. No text, numerals, arrows or answer marks.",
+  "new": [
+    {
+      "mediaId": "MED2-PILOT-ART-DEMO-MS-GROUPING", "version": 3, "role": "intro_demonstration", "placements": ["MS:tri-1:intro_illustration"],
+      "altFr": "Une orange à côté du panier et une chèvre à côté de la tortue.",
+      "contentDetail": "Same layout and framing as the earlier demonstration (version 2 is the pinned runtime picture and shows the old answers): one whole orange by the basket, one goat by the turtle. No apple, banana, cat, bird, hen or mango anywhere.",
+      "depicts": ["orange", "chevre"]
+    },
+    {
+      "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP", "version": 1, "role": "intro_demonstration", "placements": ["MS:ms0907-1:intro_illustration"],
+      "altFr": "Un adulte allume une lampe. Il fait nuit dehors.",
+      "contentDetail": "One adult safely lights a lamp indoors; dark window with the moon. No child coming home, eating, dressing or sleeping.",
+      "depicts": ["lampe"]
+    },
+    {
+      "mediaId": "MED2-P05B-ART-MS-LADLE", "version": 1, "role": "intro_demonstration", "placements": ["MS:ms0914-1:intro_illustration"],
+      "altFr": "Une louche.",
+      "contentDetail": "One kitchen ladle, whole and alone. No pot, spoon, bowl or cup.",
+      "depicts": ["louche"]
+    },
+    {
+      "mediaId": "MED2-P05B-ART-GS-BREAD", "version": 1, "role": "intro_demonstration", "placements": ["GS:gs-b2-0908-1:intro_illustration"],
+      "altFr": "Un pain.",
+      "contentDetail": "One whole loaf of bread, alone, nothing else.",
+      "depicts": ["pain"]
+    },
+    {
+      "mediaId": "MED2-P05B-ART-PS-CLOTH-RED", "version": 1, "role": "intro_demonstration", "placements": ["PS:d0908-tomate-banane:intro_illustration", "PS:d0908-poivron-citron:intro_illustration"],
+      "altFr": "Un tissu rouge.",
+      "contentDetail": "One plain piece of cloth, clearly and entirely red, no pattern, alone.",
+      "depicts": ["tissu"]
+    },
+    {
+      "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE", "version": 1, "role": "choice", "placements": ["MS:ms0922-2:choice:garcon-maison", "MS:ms0922-3:choice:garcon-maison"],
+      "altFr": "Un garçon court près de la maison.",
+      "contentDetail": "Same boy and running pose as MED2-P04-ART-B4-MS-BOY-RUN-TREE; same house and framing as MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE. No tree.",
+      "depicts": ["garcon", "maison"]
+    }
+  ],
+  "reused": [
+    { "mediaId": "MED2-P04-ART-CHAIR", "version": 1, "from": "content/v2/september/2026-09-01/PS.json", "placements": ["PS:ecoute-pomme:intro_illustration"] },
+    { "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE", "version": 1, "from": "content/v2/september/2026-09-16/PS.json", "placements": ["MS:tri-2:intro_illustration"] },
+    { "mediaId": "MED2-P04-ART-B5-GS-SOCKS", "version": 1, "from": "content/v2/september/2026-09-29/GS.json", "placements": ["MS:ms0914-2:intro_illustration"] },
+    { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1, "from": "content/v2/september/2026-09-09/MS.json", "placements": ["MS:ms0909-1:intro_illustration"] },
+    { "mediaId": "MED2-P04-ART-WAIT-TURN", "version": 1, "from": "content/v2/september/2026-09-04/MS.json", "placements": ["MS:ms0904-1:intro_illustration"] },
+    { "mediaId": "MED2-P04-ART-ASK-PENCIL", "version": 1, "from": "content/v2/september/2026-09-04/MS.json", "placements": ["MS:ms0904-2:intro_illustration"] }
+  ]
+}

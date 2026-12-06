@@ -8,20 +8,32 @@ import { FAMILY_COPY } from "@/components/v2/pilot-family/copy";
 import { hasSameLevelSiblings, toCard } from "@/server/pages/children";
 import { loadFamilyContext } from "@/server/pages/family";
 import { listChildren } from "@/server/services/children";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { pilotEntry } from "@/server/v2/pilot/family";
 import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Mes enfants" };
 
 export default async function ChildrenPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { actor, household, households, data } = await loadFamilyContext((a, tx, d) => listChildren(tx, a, d.displayed.id), undefined, { searchParams: await searchParams });
+  const {
+    actor,
+    household,
+    households,
+    data: loaded,
+  } = await loadFamilyContext(
+    // TEKA-V2-P05B: admission of the displayed household and the database read switches. No query while V2 is closed.
+    async (a, tx, d) => ({ list: await listChildren(tx, a, d.displayed.id), v2: await pilotEntry(tx, d.displayed.id) }),
+    undefined,
+    { searchParams: await searchParams },
+  );
+  const data = loaded?.list;
   const owner = household.myRole === "owner";
   const all = data?.children ?? [];
   const active = all.filter((c) => c.archivedAt === null);
   const archivedCount = all.length - active.length;
   const hid = household.id;
-  // TEKA-V2-P03: one fixture-only link to the pilot; absent (nothing rendered) whenever the V2 gate is off.
-  const pilot = canUseV2Foundations();
+  // TEKA-V2-P03 / P05B: one link to V2; nothing rendered when a gate or switch is off or the household is not admitted.
+  const v2 = loaded?.v2 ?? null;
+  const release = v2?.mode === "canonical";
   return (
     <AppShell current="enfants" email={actor.email} household={household} households={households}>
       <div className="page-head">
@@ -77,10 +89,11 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
             ) : null}
           </section>
         )}
-        {pilot && active.length > 0 ? (
+        {v2 && active.length > 0 ? (
           <Notice tone="ochre" icon="sprout" role="note">
             <p>
-              {FAMILY_COPY.childLinkNote} <Link href={familyHref("/app/pilote", hid)}>{FAMILY_COPY.childLinkLabel}</Link>
+              {release ? FAMILY_COPY.releaseLinkNote : FAMILY_COPY.childLinkNote}{" "}
+              <Link href={familyHref("/app/pilote", hid)}>{release ? FAMILY_COPY.releaseLinkLabel : FAMILY_COPY.childLinkLabel}</Link>
             </p>
           </Notice>
         ) : null}

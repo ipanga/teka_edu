@@ -17,6 +17,12 @@
  * one byte is served. No caller-supplied path, extension or URL ever reaches the filesystem: a request names
  * a digest (64 lower-case hex) that must be a manifest entry; the file name is rebuilt from the manifest.
  *
+ * Canonical store (TEKA_V2_RELEASE_MEDIA_ROOT): one immutable directory per approved manifest,
+ *   <root>/<sha256 of manifest.json>/{manifest.json, <sha256>.<ext>}
+ * so that publishing never removes the media of earlier approvals. A manifest placed directly in <root> still serves an
+ * approval of exactly its bytes when <root>/<sha256> does not exist. The subdirectory must be a real directory, never
+ * a symlink; its name comes only from an edition_approval row.
+ *
  * Exposure. resolvePilotMedia returns the player's PilotMediaAssets (src + French text + dimensions); the
  * root, file names and manifest internals are never returned or logged.
  *
@@ -43,16 +49,27 @@ import { pilotLesson, pilotMediaUses, type PilotActivity, type PilotLesson } fro
 import { PILOT_GRADES, PILOT_MAX_PLANS } from "@/shared/contracts/v2/pilot-transport";
 import { normalizeUuid } from "../../services/ids";
 import { v2CatalogReadable } from "../application/lookup";
-import { canUseV2Foundations } from "../feature";
+import { canUseV2Foundations, canUseV2Release } from "../feature";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
-import { pilotFixtureDay } from "./fixture-day";
+import { pilotClock } from "../release/clock";
 
 /* ------------------------------------------------------------------ constants */
 
 export const PILOT_MEDIA_SCHEMA = "teka-v2-pilot-media/1" as const;
 export const PILOT_MEDIA_ELIGIBILITY = "isolated_evaluation_only" as const;
 export const PILOT_MEDIA_ROOT_ENV = "TEKA_V2_PILOT_MEDIA_ROOT";
+/* TEKA-V2-P05B canonical store: separate root, schema and eligibility, so a fixture package can never be served
+ * to an invited household nor the reverse; the manifest bytes must match a recorded edition approval. */
+export const PILOT_MEDIA_RELEASE_ROOT_ENV = "TEKA_V2_RELEASE_MEDIA_ROOT";
+/** Canonical shared bundle (mascot, chooser, mouse, tutorial): exact manifest SHA-256; unset = no common assets. */
+export const PILOT_MEDIA_RELEASE_COMMON_ENV = "TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256";
+export const PILOT_MEDIA_RELEASE_SCHEMA = "teka-v2-release-media/1" as const;
+export const PILOT_MEDIA_RELEASE_ELIGIBILITY = "invited_household_pilot" as const;
 export const PILOT_MEDIA_MANIFEST_FILE = "manifest.json";
+/** Approved manifests tried for one media request (all hold the same digest-verified bytes). */
+export const PILOT_MEDIA_MAX_MANIFEST_CANDIDATES = 16;
+/** Parsed manifests kept per process. */
+const INDEX_CACHE_MAX = 16;
 /** Sized for five September batches of about 200 refs each (~1000), with 2x headroom (docs/v2-phase03/MEDIA.md). */
 export const PILOT_MEDIA_MANIFEST_MAX_BYTES = 1536 * 1024; // 768 bytes per entry at PILOT_MEDIA_MAX_ASSETS
 export const PILOT_MEDIA_MAX_ASSETS = 2048;
@@ -157,6 +174,8 @@ export interface PilotMediaIndex {
   readonly byRef: ReadonlyMap<string, PilotMediaEntry>;
   /** By digest (aliases share identical file data, so any one of them describes the bytes). */
   readonly bySha: ReadonlyMap<string, PilotMediaEntry>;
+  /** Canonical store only: SHA-256 of the manifest bytes, matched against the recorded edition approvals. */
+  readonly manifestSha256?: string;
   readonly [ROOT]: string;
 }
 
@@ -164,14 +183,15 @@ export type PilotMediaIndexRefusal = "disabled" | "root_unset" | "root_invalid" 
 export type PilotMediaIndexResult = { ok: true; index: PilotMediaIndex } | { ok: false; reason: PilotMediaIndexRefusal; issues?: string[] };
 
 /** Build an index from an already-validated manifest and a realpath'd root (tests and loadPilotMediaIndex). */
-function buildIndex(manifest: PilotMediaManifest, realRoot: string): PilotMediaIndex {
+function buildIndex(manifest: PilotMediaManifest, realRoot: string, manifestSha256?: string): PilotMediaIndex {
   const byRef = new Map<string, PilotMediaEntry>();
   const bySha = new Map<string, PilotMediaEntry>();
   for (const a of manifest.assets) {
+    Object.freeze(a); // an index may be shared by requests
     byRef.set(mediaRefKey(a), a);
     if (!bySha.has(a.sha256)) bySha.set(a.sha256, a);
   }
-  return Object.freeze({ byRef, bySha, [ROOT]: realRoot });
+  return Object.freeze({ byRef, bySha, ...(manifestSha256 ? { manifestSha256 } : {}), [ROOT]: realRoot });
 }
 
 /** True when `value` holds a C0 control character (U+0000–U+001F) or DEL (U+007F). */
@@ -211,27 +231,91 @@ export async function pilotMediaRoot(env: Readonly<Record<string, string | undef
 }
 
 /**
- * Load and validate the fixture manifest. Fails closed with a reason code (never a path) when V2 is off
- * (canUseV2Foundations: fixture flag, TEKA_ENV test/ci, disposable local database; never production), the root is
- * unset / invalid, or the manifest is unreadable, oversized, not JSON or not a valid "teka-v2-pilot-media/1".
- * Reads on every call (no cache): a fixture is bounded and must never be served stale.
+ * Load and validate a manifest. Fails closed with a reason code (never a path) when V2 is off (neither
+ * canUseV2Foundations nor canUseV2Release), the root is unset / invalid, or the manifest is unreadable, oversized, not
+ * JSON or not valid for the store. `approved` (canonical store only) selects the manifest whose bytes have exactly that
+ * SHA-256: <root>/<approved>/, or <root> itself when that subdirectory does not exist. Without it, <root> is read.
+ * The manifest file is read (all file checks) and hashed on every call, so it is never served stale; only the parse
+ * and validation of identical bytes under the same real directory and store are reused (indexCache).
  */
-export async function loadPilotMediaIndex(env: Readonly<Record<string, string | undefined>> = process.env): Promise<PilotMediaIndexResult> {
-  if (!canUseV2Foundations(env)) return { ok: false, reason: "disabled" };
-  const root = await pilotMediaRoot(env);
+export async function loadPilotMediaIndex(env: Readonly<Record<string, string | undefined>> = process.env, approved?: string): Promise<PilotMediaIndexResult> {
+  const release = canUseV2Release(env);
+  if (!release && !canUseV2Foundations(env)) return { ok: false, reason: "disabled" };
+  // Same root policy for both stores; only the variable differs.
+  const root = await pilotMediaRoot(release ? { [PILOT_MEDIA_ROOT_ENV]: env[PILOT_MEDIA_RELEASE_ROOT_ENV] } : env);
   if (!root.ok) return root;
-  const read = await readRegularFile(root.root, PILOT_MEDIA_MANIFEST_FILE, null, PILOT_MEDIA_MANIFEST_MAX_BYTES);
+  let dir = root.root;
+  if (release && approved === undefined) {
+    // Shared (unqualified) canonical bundle: only the exact reviewed digest; unset = no common assets.
+    const common = env[PILOT_MEDIA_RELEASE_COMMON_ENV];
+    if (typeof common !== "string" || !SHA256_RE.test(common)) return { ok: false, reason: "root_unset" };
+    approved = common;
+  }
+  if (release && approved !== undefined) {
+    const own = await approvedDirectory(root.root, approved);
+    if (own === null) return { ok: false, reason: "root_invalid" };
+    dir = own;
+  }
+  const read = await readRegularFile(dir, PILOT_MEDIA_MANIFEST_FILE, null, PILOT_MEDIA_MANIFEST_MAX_BYTES);
   if (read === "too_large") return { ok: false, reason: "manifest_too_large" };
   if (read === "unavailable") return { ok: false, reason: "manifest_unreadable" };
+  const digest = createHash("sha256").update(read).digest("hex");
+  if (release && approved !== undefined && digest !== approved) return { ok: false, reason: "manifest_invalid", issues: ["sha256:not_approved"] };
+  // The store is part of the key: the same bytes are validated differently as fixture and as release.
+  const key = JSON.stringify([release, dir]);
+  const cached = indexCache.get(key);
+  indexCache.delete(key);
+  if (cached && cached.digest === digest) {
+    indexCache.set(key, cached);
+    return { ok: true, index: cached.index };
+  }
   let raw: unknown;
   try {
     raw = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(read));
   } catch {
     return { ok: false, reason: "manifest_invalid", issues: ["json:invalid"] };
   }
-  const parsed = parsePilotMediaManifest(raw);
+  const parsed = parsePilotMediaManifest(release ? releaseAsEvaluationShape(raw) : raw);
   if (!parsed.ok) return { ok: false, reason: "manifest_invalid", issues: parsed.issues };
-  return { ok: true, index: buildIndex(parsed.manifest, root.root) };
+  const index = buildIndex(parsed.manifest, dir, release ? digest : undefined);
+  indexCache.set(key, { digest, index });
+  if (indexCache.size > INDEX_CACHE_MAX) indexCache.delete(indexCache.keys().next().value!);
+  return { ok: true, index };
+}
+
+/**
+ * The directory holding an approved manifest: the real (non-symlink) subdirectory <root>/<sha>, `root` itself when
+ * nothing is there, and null (refused, no fallback) for anything else.
+ */
+async function approvedDirectory(root: string, sha: string): Promise<string | null> {
+  if (!SHA256_RE.test(sha)) return null;
+  const dir = path.join(root, sha);
+  try {
+    const l = await lstat(dir);
+    if (!l.isDirectory() || l.isSymbolicLink()) return null;
+    return (await realpath(dir)) === dir ? dir : null;
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "ENOENT" ? root : null;
+  }
+}
+
+/**
+ * Successfully validated manifests of this server process: bounded (INDEX_CACHE_MAX, least recently used evicted),
+ * module-private, holding manifest data only. No household, child, grant or authorisation result is ever cached, and
+ * asset bytes are still read and verified on every request. Refusals are not cached.
+ */
+const indexCache = new Map<string, { digest: string; index: PilotMediaIndex }>();
+
+/**
+ * A release manifest has the fixture entry shape with its own schema and eligibility. Both are required exactly
+ * (anything else becomes null and fails validation), then mapped so that one validator checks every other rule.
+ */
+function releaseAsEvaluationShape(raw: unknown): unknown {
+  const m = raw as { schema?: unknown; assets?: unknown } | null;
+  if (!m || m.schema !== PILOT_MEDIA_RELEASE_SCHEMA || !Array.isArray(m.assets)) return null;
+  const assets = m.assets as unknown[];
+  if (!assets.every((a) => (a as { releaseEligibility?: unknown } | null)?.releaseEligibility === PILOT_MEDIA_RELEASE_ELIGIBILITY)) return null;
+  return { ...m, schema: PILOT_MEDIA_SCHEMA, assets: assets.map((a) => ({ ...(a as object), releaseEligibility: PILOT_MEDIA_ELIGIBILITY })) };
 }
 
 /**
@@ -381,18 +465,25 @@ export function pilotMediaResponse(entry: PilotMediaEntry, body: Uint8Array, req
 /**
  * After authorisation AND entitlement (pilotMediaGrant), and after the request transaction has committed (no
  * database connection is held during disk I/O): load the index, require a permitted alias of the granted digest
- * (pilotMediaPermittedEntry), read + verify the bytes, answer. Never throws. No permitted alias, unknown digest,
- * V2 off, root / manifest unusable, missing / unsafe file -> 404; bytes that fail their digest -> 500 (a broken
- * fixture is a server fault, not an absent resource). Bodies of refusals carry no path, digest or reason.
+ * (pilotMediaPermittedEntry), read + verify the bytes, answer. Never throws. Canonical store: only the manifests
+ * recorded in an approval of a granting edition, each permitted only for the refs of the editions it approves. No
+ * permitted alias, unknown digest, V2 off, root / manifest unusable, missing / unsafe file -> 404; bytes that fail
+ * their digest -> 500 (a broken store is a server fault, not an absent resource). Bodies of refusals carry no path,
+ * digest or reason.
  */
 export async function servePilotMedia(grant: PilotMediaGrant, req: Request, requestId: string, env: Readonly<Record<string, string | undefined>> = process.env): Promise<Response> {
   try {
-    const loaded = await loadPilotMediaIndex(env);
-    if (!loaded.ok) return problem(404, "not_found", { requestId });
-    if (!pilotMediaPermittedEntry(loaded.index, grant)) return problem(404, "not_found", { requestId });
-    const file = await readPilotMediaFile(loaded.index, grant.sha256);
-    if (!file.ok) return file.error === "integrity" ? problem(500, "internal_error", { requestId }) : problem(404, "not_found", { requestId });
-    return pilotMediaResponse(file.entry, file.body, req, requestId);
+    const candidates: readonly { manifest: string | undefined; grant: PilotMediaGrant }[] = canUseV2Release(env)
+      ? (grant.approvals ?? []).slice(0, PILOT_MEDIA_MAX_MANIFEST_CANDIDATES).map((a) => ({ manifest: a.manifestSha256, grant: { sha256: grant.sha256, refs: a.refs } }))
+      : [{ manifest: undefined, grant }];
+    for (const c of candidates) {
+      const loaded = await loadPilotMediaIndex(env, c.manifest);
+      if (!loaded.ok || !pilotMediaPermittedEntry(loaded.index, c.grant)) continue;
+      const file = await readPilotMediaFile(loaded.index, grant.sha256);
+      if (file.ok) return pilotMediaResponse(file.entry, file.body, req, requestId);
+      if (file.error === "integrity") return problem(500, "internal_error", { requestId });
+    }
+    return problem(404, "not_found", { requestId });
   } catch {
     return problem(500, "internal_error", { requestId });
   }
@@ -410,10 +501,42 @@ export type PilotMediaGrantRef = { readonly key: string; readonly kind: MediaKin
  * What a request may be served: the requested digest and the refs (mediaRefKey + kind) that pin it in lessons this
  * child is entitled to. Built only by pilotMediaGrant / pilotMediaGrantFrom; never from request input alone.
  */
-export type PilotMediaGrant = { readonly sha256: string; readonly refs: readonly PilotMediaGrantRef[] };
+export type PilotMediaGrant = { readonly sha256: string; readonly refs: readonly PilotMediaGrantRef[]; readonly approvals?: readonly PilotMediaApproval[] };
+
+/** Canonical store: one approved manifest and the refs of the granting editions approved with it. */
+export type PilotMediaApproval = { readonly manifestSha256: string; readonly refs: readonly PilotMediaGrantRef[] };
+
+/** The approved manifest digest of each edition whose approval matches its content (RLS decides the editions seen). */
+export async function releaseManifestsByEdition(tx: ContextTx, editionIds: readonly string[]): Promise<Map<string, string>> {
+  if (editionIds.length === 0) return new Map();
+  const r = await tx.execute<{ id: string; sha: string }>(sql`
+    select a.edition_id::text as id, a.media_manifest_sha256 as sha from teka_v2_release.edition_approval a
+      join teka_v2_pilot.lesson_edition e on e.id = a.edition_id and e.content_sha256 = a.content_sha256
+     where a.edition_id in (${sql.join(
+       editionIds.map((id) => sql`${id}::uuid`),
+       sql`, `,
+     )})`);
+  return new Map(r.rows.map((row) => [row.id, row.sha]));
+}
+
+/** Canonical requests: attach the approved manifests of the granting editions (none: no grant). Bounded. */
+export async function withReleaseApprovals(tx: ContextTx, grant: PilotMediaGrant | null, rows: readonly PilotMediaEditionRow[]): Promise<PilotMediaGrant | null> {
+  if (!grant || !canUseV2Release()) return grant;
+  const granting = rows.filter((row) => row.id !== undefined && pilotMediaGrantFrom([row], grant.sha256) !== null);
+  const manifests = await releaseManifestsByEdition(tx, [...new Set(granting.map((row) => row.id!))]);
+  const byManifest = new Map<string, PilotMediaEditionRow[]>();
+  for (const row of granting) {
+    const manifest = manifests.get(row.id!);
+    if (manifest !== undefined) byManifest.set(manifest, [...(byManifest.get(manifest) ?? []), row]);
+  }
+  const approvals = [...byManifest]
+    .slice(0, PILOT_MEDIA_MAX_MANIFEST_CANDIDATES)
+    .map(([manifestSha256, approved]) => ({ manifestSha256, refs: pilotMediaGrantFrom(approved, grant.sha256)!.refs }));
+  return approvals.length === 0 ? null : { ...grant, approvals };
+}
 
 /** An edition row as the grant reads it (content re-validated here, never trusted). */
-export type PilotMediaEditionRow = { content: unknown; activity_count: number; digest_ok: boolean };
+export type PilotMediaEditionRow = { id?: string; content: unknown; activity_count: number; digest_ok: boolean };
 
 /**
  * The grant of `sha256` over already entitlement-filtered edition rows (pure). Rows whose digest does not bind
@@ -466,7 +589,9 @@ async function pilotReadOpen(tx: ContextTx): Promise<boolean> {
   if (!(await v2CatalogReadable(tx))) return false;
   const t = await tx.execute<{ published_read: boolean }>(sql`select published_read from teka_v2.runtime_toggle where id = 1`);
   if (t.rows[0]?.published_read !== true) return false;
-  const f = await tx.execute<{ r: boolean }>(sql`select teka_v2_pilot.family_open(false) as r`);
+  const f = await tx.execute<{ r: boolean; cls: string | null }>(sql`select teka_v2_pilot.family_open(false) as r, public.teka_database_purpose_class() as cls`);
+  // As family.ts: the fixture capability never serves a canonical database.
+  if (canUseV2Foundations() && f.rows[0]?.cls !== "fictional_fixture") return false;
   return f.rows[0]?.r === true;
 }
 
@@ -502,16 +627,15 @@ async function childRoute(tx: ContextTx, scope: { householdId: string; childId: 
   return { calendarVersionId: e.calendar_profile_version_id, gradeCode: e.grade_code, startDate: e.start_date, config: parsed.data };
 }
 
-/** The fixture day when the route's calendar makes it an eligible day on or after the start date (as family.ts). */
-function routeDay(route: MediaRoute): string | null {
-  const day = pilotFixtureDay();
+/** The request's day when the route's calendar makes it an eligible day on or after the start date (as family.ts). */
+function routeDay(route: MediaRoute, day: string | null): string | null {
   if (day === null) return null;
   if (route.startDate !== null && day < route.startDate) return null;
   const d = calendarDayOn(expandCalendar(route.config), day);
   return d && d.eligible ? day : null;
 }
 
-const editionCols = sql`e.content, e.activity_count, (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok`;
+const editionCols = sql`e.id::text as id, e.content, e.activity_count, (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok`;
 
 /**
  * Entitlement of one already child:read-authorised, non-archived child to one digest, inside the request-context
@@ -532,12 +656,16 @@ export async function pilotMediaGrant(tx: ContextTx, scope: { householdId: strin
   const householdId = normalizeUuid(scope.householdId);
   const childId = normalizeUuid(scope.childId);
   if (!householdId || !childId || !SHA256_RE.test(sha256)) return null;
-  if (!(await pilotReadOpen(tx))) return null;
+  const clock = await pilotClock(tx, householdId);
+  if (!clock || !(await pilotReadOpen(tx))) return null;
+  // History: fixture grants stay on the current route; canonical ones keep earlier grades' attempts readable.
+  const sameRoute = (alias: "a" | "e", r: MediaRoute) =>
+    clock.mode === "canonical" ? sql`true` : sql`${sql.raw(alias)}.calendar_profile_version_id = ${r.calendarVersionId}::uuid and ${sql.raw(alias)}.grade_code = ${r.gradeCode}`;
   const route = await childRoute(tx, { householdId, childId });
   if (!route) return null;
 
   const rows: PilotMediaEditionRow[] = [];
-  const day = routeDay(route);
+  const day = routeDay(route, clock.day);
   if (day) {
     const v = await tx.execute<PilotMediaEditionRow>(sql`
       select ${editionCols}
@@ -555,18 +683,18 @@ export async function pilotMediaGrant(tx: ContextTx, scope: { householdId: strin
   const h = await tx.execute<PilotMediaEditionRow>(sql`
     select ${editionCols}
       from teka_v2_pilot.lesson_edition e
-     where e.calendar_profile_version_id = ${route.calendarVersionId}::uuid and e.grade_code = ${route.gradeCode}
+     where ${sameRoute("e", route)}
        and e.id in (select a.edition_id
                       from teka_v2_pilot.lesson_attempt a
                      where a.household_id = ${householdId}::uuid and a.child_id = ${childId}::uuid
-                       and a.calendar_profile_version_id = ${route.calendarVersionId}::uuid and a.grade_code = ${route.gradeCode}
+                       and ${sameRoute("a", route)}
                      order by a.started_at desc, a.id desc
                      limit ${PILOT_MEDIA_HISTORY_EDITIONS})
        and strpos(e.content::text, ${sha256}) > 0
      order by e.id
      limit ${PILOT_MEDIA_HISTORY_EDITIONS}`);
   rows.push(...h.rows);
-  return pilotMediaGrantFrom(rows, sha256);
+  return withReleaseApprovals(tx, pilotMediaGrantFrom(rows, sha256), rows);
 }
 
 /* ------------------------------------------------------------------ lesson resolution */

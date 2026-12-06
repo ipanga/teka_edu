@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { PilotFamilyChild } from "@/components/v2/pilot-family/PilotFamilyChild";
 import { loadMascotSrc } from "@/components/v2/pilot-family/mascot-art";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 import { lessonParam } from "@/shared/contracts/v2/pilot-transport";
 import { familyHref } from "@/shared/links";
 
@@ -26,7 +26,7 @@ export default async function PilotChildPage({
   params: Promise<{ childId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  if (!canUseV2Foundations()) notFound();
+  if (!canUseV2()) notFound();
   const [{ loadFamilyContext }, { getChild, listChildren }] = await Promise.all([import("@/server/pages/family"), import("@/server/services/children")]);
   const { childId } = await params;
   const sp = await searchParams;

@@ -1,0 +1,29 @@
+Unit
+ Test Files  60 passed (60)
+      Tests  1482 passed (1482)
+
+PostgreSQL integration
+ Test Files  1 failed | 47 passed | 1 skipped (49)
+      Tests  1 failed | 897 passed | 21 skipped (919)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+[integration] output redaction: 11633 registered value(s); artifact scan: 0 hit(s)
+
+Separate guarded PostgreSQL
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+[integration] output redaction: 106 registered value(s); artifact scan: 0 hit(s)
+
+Targeted release
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  09:45:50
+   Duration  5.26s (tests 89%, import 9%, transform 2%)
+
+[integration] output redaction: 120 registered value(s); artifact scan: 0 hit(s)
+
+Final focused foundations and release PostgreSQL run
+Test Files  2 passed (2)
+Tests  24 passed (24)
+[integration] output redaction: 128 registered value(s); artifact scan: 0 hit(s)

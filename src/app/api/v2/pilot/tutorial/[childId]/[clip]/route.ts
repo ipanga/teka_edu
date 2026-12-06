@@ -1,5 +1,5 @@
 import { problem } from "@/server/http/problem";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 
 export const dynamic = "force-dynamic";
 
@@ -7,7 +7,7 @@ type Params = { params: Promise<{ childId: string; clip: string }> };
 
 /**
  * TEKA-V2-P04: GET /api/v2/pilot/tutorial/{childId}/{clip}: private narration of the mouse tutorial.
- * - Disabled (canUseV2Foundations false, always in production): 404 before anything else is read.
+ * - Disabled (canUseV2 false, always in production): 404 before anything else is read.
  * - Enabled: withActor, then a cross-site / same-site fetch is 403; then the current child:read decision
  *   for THAT child (anything else: the same 404; archived: 409), as the pilot media route.
  * - `clip` only selects one of the fixed TUTORIAL_CLIPS: no ref, digest or path comes from the request,
@@ -21,7 +21,7 @@ function notFound(): Response {
 }
 
 export async function GET(req: Request, { params }: Params): Promise<Response> {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   const [{ withActor, AfterCommit }, { learningAbort }, { authorizeRead, refuse }, { normalizeUuid }, media, { TUTORIAL_CLIPS }] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
@@ -41,6 +41,9 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
       const cid = normalizeUuid(childId) ?? refuse(404, "not_found");
       const facts = await authorizeRead(ctx.tx, actor, cid);
       if (facts.archived) refuse(409, "child_archived");
+      // Canonical: invited households only. Narration is served from the release store.
+      const { pilotClock } = await import("@/server/v2/release/clock");
+      if (!(await pilotClock(ctx.tx, facts.householdId))) refuse(404, "not_found");
       return new AfterCommit(async () => {
         const absent = () => problem(404, "not_found", { requestId: ctx.requestId });
         const broken = () => problem(500, "internal_error", { requestId: ctx.requestId });
@@ -63,7 +66,7 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
 
 /** Any other method: 404 while disabled, 405 once enabled. HEAD is delegated by Next to GET. */
 function otherMethod(): Response {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   return problem(405, "method_not_allowed", { headers: { Allow: "GET, HEAD" } });
 }
 

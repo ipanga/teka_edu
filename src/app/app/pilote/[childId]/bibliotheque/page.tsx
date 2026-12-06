@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shell/AppShell";
 import { loadMascotSrc } from "@/components/v2/pilot-family/mascot-art";
 import { PilotLibrary } from "@/components/v2/pilot-library/PilotLibrary";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +21,7 @@ export default async function PilotLibraryPage({
   params: Promise<{ childId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  if (!canUseV2Foundations()) notFound();
+  if (!canUseV2()) notFound();
   const [{ loadFamilyContext }, { getChild }, { pilotLibraryView }] = await Promise.all([
     import("@/server/pages/family"),
     import("@/server/services/children"),

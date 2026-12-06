@@ -88,7 +88,7 @@ describe("boundaries", () => {
   it("the page is gated before params, session or family modules", () => {
     const src = read("src/app/app/pilote/[childId]/bibliotheque/page.tsx");
     const body = src.slice(src.indexOf("export default"));
-    const gate = body.indexOf("if (!canUseV2Foundations()) notFound();");
+    const gate = body.indexOf("if (!canUseV2()) notFound();");
     expect(gate).toBeGreaterThan(-1);
     for (const later of ["await params", "await searchParams", "loadFamilyContext", "import("]) expect(body.indexOf(later)).toBeGreaterThan(gate);
     expect(src).not.toMatch(/^import .*@\/server\/(pages|services|db|v2\/pilot)/m);

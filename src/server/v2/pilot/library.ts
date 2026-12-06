@@ -21,14 +21,14 @@ import { pilotLesson } from "@/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, type PilotChildViewWire } from "@/shared/contracts/v2/pilot-transport";
 import type { Identity } from "../../actor/actor";
 import type { ContextTx } from "../../db/context";
-import { calendarDayOn, expandCalendar } from "../planning/calendar";
+import { canUseV2Release } from "../feature";
+import { eligibleDates, expandCalendar } from "../planning/calendar";
 import { pilotChildView } from "./family";
-import { pilotFixtureDay } from "./fixture-day";
-import { loadPilotMediaIndex, PILOT_MEDIA_ROUTE, PilotMediaError, pilotMediaGrantFrom, resolvePilotMedia, type PilotMediaEditionRow, type PilotMediaGrant, type PilotMediaIndex } from "./media";
+import { loadPilotMediaIndex, PILOT_MEDIA_ROUTE, PilotMediaError, pilotMediaGrantFrom, releaseManifestsByEdition, resolvePilotMedia, withReleaseApprovals, type PilotMediaEditionRow, type PilotMediaGrant, type PilotMediaIndex } from "./media";
 
 export const PILOT_LIBRARY_MEDIA_ROUTE = "/api/v2/pilot/library-media";
-/** September 2026 has 22 weekdays; 0025 allows slots 1..4. */
-const MAX_DAYS = 22;
+/** Upper bound of one school year's eligible days; 0025 allows slots 1..4. */
+const MAX_DAYS = 230;
 const MAX_SLOTS = 4;
 const MAX_EDITIONS = MAX_DAYS * MAX_SLOTS;
 
@@ -42,17 +42,26 @@ type RouteRow = {
   settings: unknown;
 };
 
-type EditionRow = PilotMediaEditionRow & { id: string; lesson_key: string; version_no: number; assignment_date: string };
+type EditionRow = PilotMediaEditionRow & { id: string; lesson_key: string; version_no: number; grade_code: string; assignment_date: string };
 
 type Eligible = { row: EditionRow; lesson: PilotPlayerLesson; domain: LibraryDomainCode };
 
 type Scope = { childId: string; householdId: string; enrollmentId: string; editions: Eligible[] };
 
-/** The eligible editions of an enabled child view; null (nothing at all) whenever the route does not check out. */
-async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire): Promise<Scope | null> {
+/**
+ * The eligible editions of an enabled child view; null (nothing at all) whenever the route does not check out.
+ *
+ * `pin` (media grant only) narrows to editions whose content text contains that digest, BEFORE the SQL content hash
+ * and the validation. It only removes rows: every row pilotMediaGrantFrom could take a ref from has the digest as a
+ * JSON string value of `content`, and jsonb text output writes hex characters literally, so no pinning edition (or
+ * alias ref) is lost. Every other predicate, RLS and the per-row re-validation are unchanged.
+ */
+async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: string | null = null): Promise<Scope | null> {
   const { gradeCode, calendar, source } = view.placement;
-  const selected = pilotFixtureDay();
-  if (!view.enabled || source !== "v2_enrollment" || gradeCode === null || calendar === null || selected === null) return null;
+  // The view is enabled only for an admitted request; its date is that request's server-decided day.
+  const canonical = view.date.source === "calendar";
+  const selected = view.date.day;
+  if (!view.enabled || source !== "v2_enrollment" || gradeCode === null || calendar === null) return null;
 
   const r = await tx.execute<RouteRow>(sql`
     select n.household_id::text as household_id, n.id::text as enrollment_id, n.grade_code, c.id::text as calendar_id, c.version_no,
@@ -70,18 +79,18 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire): Promis
   if (!config.success || config.data.academicYear !== PILOT_FIXTURE_ACADEMIC_YEAR) return null;
 
   const expanded = expandCalendar(config.data);
-  const days: string[] = [];
-  for (let n = 1; n <= 30; n++) {
-    const day = `2026-09-${String(n).padStart(2, "0")}`;
-    if (day > selected || (route.start_date !== null && day < route.start_date)) continue;
-    if (calendarDayOn(expanded, day)?.eligible) days.push(day);
-  }
+  // Canonical: every eligible day of the school year up to today, including before a late enrollment (optional
+  // catch-up in the library; nothing is recorded or marked completed for it). Fixture: September from the start date.
+  const days = canonical
+    ? eligibleDates(expanded).filter((day) => day <= selected)
+    : eligibleDates(expanded, "2026-09").filter((day) => day <= selected && (route.start_date === null || day >= route.start_date));
   const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [] };
-  if (days.length === 0) return scope;
 
-  const found = await tx.execute<EditionRow>(sql`
-    select e.id::text as id, e.lesson_key, e.version_no, e.assignment_date::text as assignment_date, e.content, e.activity_count,
-           (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok
+  const columns = sql`e.id::text as id, e.lesson_key, e.version_no, e.grade_code, e.assignment_date::text as assignment_date, e.content, e.activity_count,
+           (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok`;
+  const pinned = pin === null ? sql`true` : sql`strpos(e.content::text, ${pin}) > 0`;
+  const listed = days.length === 0 ? [] : (await tx.execute<EditionRow>(sql`
+    select ${columns}
       from teka_v2_pilot.visible_edition v
       join teka_v2_pilot.lesson_edition e
         on e.id = v.edition_id and e.calendar_profile_version_id = v.calendar_profile_version_id and e.grade_code = v.grade_code
@@ -90,19 +99,33 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire): Promis
       join teka_v2.curriculum_release r on r.id = c.release_id and r.status = 'published'
      where v.calendar_profile_version_id = ${route.calendar_id}::uuid and v.grade_code = ${gradeCode}
        and v.assignment_date in (${sql.join(
-         days.slice(0, MAX_DAYS).map((d) => sql`${d}::date`),
+         days.slice(-MAX_DAYS).map((d) => sql`${d}::date`),
          sql`, `,
        )})
        and v.slot between 1 and ${MAX_SLOTS}
-       and e.content_origin = 'fictional_fixture'
+       and e.content_origin = ${canonical ? "canonical" : "fictional_fixture"}
+       and ${pinned}
      order by v.assignment_date, v.slot
-     limit ${MAX_EDITIONS}`);
+     limit ${MAX_EDITIONS}`)).rows;
 
-  for (const row of found.rows) {
+  // Canonical history: editions this child completed outside the current route (an earlier grade) stay listed.
+  const past = !canonical ? [] : (await tx.execute<EditionRow>(sql`
+    select ${columns}
+      from (select h.* from teka_v2_pilot.lesson_edition h
+             where h.content_origin = 'canonical'
+               and h.id in (select a.edition_id from teka_v2_pilot.lesson_attempt a
+                             where a.household_id = ${route.household_id}::uuid and a.child_id = ${view.childId}::uuid and a.state = 'completed')
+             order by h.assignment_date, h.slot
+             limit ${MAX_EDITIONS}) e
+     where ${pinned}
+     order by e.assignment_date, e.slot`)).rows;
+  const known = new Set(listed.map((row) => row.id));
+
+  for (const row of [...listed, ...past.filter((p) => !known.has(p.id))]) {
     if (row.digest_ok !== true || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/.test(row.lesson_key)) continue;
     const parsed = pilotLesson.safeParse(row.content);
     if (!parsed.success || parsed.data.activities.length !== row.activity_count) continue;
-    const domain = libraryDomainOf(parsed.data.objectiveIds, gradeCode);
+    const domain = libraryDomainOf(parsed.data.objectiveIds, row.grade_code);
     if (!domain) continue;
     scope.editions.push({ row, lesson: { lessonId: row.lesson_key, version: row.version_no, content: parsed.data }, domain });
   }
@@ -145,14 +168,26 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
      group by a.edition_id`);
   const history = new Map(h.rows.map((row) => [row.edition_id, row]));
 
-  // The manifest is loaded once for the whole list.
-  const loaded = await loadPilotMediaIndex();
-  const index = loaded.ok ? loaded.index : null;
+  // Each manifest is loaded once for the whole list. Canonical: every edition uses the manifest of its own approval.
+  const release = canUseV2Release();
+  const approvals = release ? await releaseManifestsByEdition(tx, scope.editions.map((e) => e.row.id)) : new Map<string, string>();
+  const indexes = new Map<string | undefined, PilotMediaIndex | null>();
+  const indexOf = async (editionId: string): Promise<PilotMediaIndex | null> => {
+    const approved = approvals.get(editionId);
+    if (release && approved === undefined) return null;
+    let index = indexes.get(approved);
+    if (index === undefined) {
+      const loaded = await loadPilotMediaIndex(process.env, approved);
+      index = loaded.ok ? loaded.index : null;
+      indexes.set(approved, index);
+    }
+    return index;
+  };
   const entries: LibraryEntry[] = [];
   for (const { row, lesson, domain } of scope.editions) {
     const first = lesson.content.activities[0];
     if (!first) continue;
-    const media = await libraryMedia(lesson, scope.childId, index);
+    const media = await libraryMedia(lesson, scope.childId, await indexOf(row.id));
     const cover = media.illustrations[mediaRefKey(first.introIllustration)];
     const run = history.get(row.id);
     entries.push({
@@ -174,6 +209,8 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
  * the editions the library lists for THIS child now. null: nothing pins it. No file I/O, no write.
  */
 export async function pilotLibraryMediaGrant(tx: ContextTx, actor: Identity, childId: string, sha256: string): Promise<PilotMediaGrant | null> {
-  const scope = await eligibleEditions(tx, await pilotChildView(tx, actor, childId, null));
-  return scope ? pilotMediaGrantFrom(scope.editions.map((e) => e.row), sha256) : null;
+  const scope = await eligibleEditions(tx, await pilotChildView(tx, actor, childId, null), sha256);
+  if (!scope) return null;
+  const rows = scope.editions.map((e) => e.row);
+  return withReleaseApprovals(tx, pilotMediaGrantFrom(rows, sha256), rows);
 }

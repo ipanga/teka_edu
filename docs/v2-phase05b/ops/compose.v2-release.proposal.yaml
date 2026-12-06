@@ -1,0 +1,24 @@
+# PROPOSAL ONLY. Not installed, not parsed by Docker Compose, not tested. It is not the live or active Compose file.
+# Opt-in overlay for Teka V2 release media. It takes effect only when named with a second -f:
+#   -f kit-teka/compose.production.yaml -f kit-teka/compose.v2-release.yaml
+# teka-release.sh passes only the base file, so a tool deploy or rollback drops this overlay (V2 off).
+# Installing the overlay alone does nothing. Even when applied, V2 stays closed unless BOTH flag values are supplied.
+# TEKA_V2_FOUNDATION must remain unset. No resource, network, secret or image setting is changed here.
+services:
+  web:
+    environment:
+      # Default empty = disabled. Enabling values, exact: canonical_pilot / invited_households_only
+      TEKA_V2_RELEASE: ${TEKA_V2_RELEASE_OPT_IN:-}
+      TEKA_V2_RELEASE_CONFIRM: ${TEKA_V2_RELEASE_CONFIRM_OPT_IN:-}
+      TEKA_V2_RELEASE_MEDIA_ROOT: /srv/teka-v2-release-media
+      # Shared bundle (mascot, chooser, mouse, tutorial): exact sha256 of its reviewed manifest.json, in a directory of
+      # that name under the media root. Default empty = no common assets. Set ONLY after human clearance of the signed digest.
+      TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256: ${TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256_OPT_IN:-}
+    volumes:
+      - type: bind
+        # Host directory holding one subdirectory per approved manifest, named by sha256(manifest.json).
+        source: ${TEKA_V2_MEDIA_HOST_ROOT:?set TEKA_V2_MEDIA_HOST_ROOT to the reviewed private media root}
+        target: /srv/teka-v2-release-media
+        read_only: true
+        bind:
+          create_host_path: false

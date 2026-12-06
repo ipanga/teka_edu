@@ -1,0 +1,166 @@
+2026-12-05T19:36:05Z
+service=tootiye-prod-web
+oom=false restart=0 cpu=750000000 shares=0 memory=536870912 swap=536870912
+memory.current
+374067200
+memory.peak
+434626560
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+cpu.stat
+usage_usec 21324260656
+user_usec 16628908309
+system_usec 4695352346
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 524537
+nr_throttled 198813
+throttled_usec 7515501492
+nr_bursts 0
+burst_usec 0
+service=footrdc-prod-wp
+oom=false restart=0 cpu=2500000000 shares=2048 memory=1073741824 swap=1073741824
+memory.current
+665354240
+memory.peak
+1078513664
+memory.events
+low 0
+high 0
+max 143378
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+cpu.stat
+usage_usec 1138283561331
+user_usec 1022651701461
+system_usec 115631859870
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 17203151
+nr_throttled 1690889
+throttled_usec 170523219469
+nr_bursts 0
+burst_usec 0
+php-fpm-processes 0
+service=sportrdc-prod-wp
+oom=true restart=0 cpu=1000000000 shares=512 memory=771751936 swap=771751936
+memory.current
+479604736
+memory.peak
+772845568
+memory.events
+low 0
+high 0
+max 55901
+oom 54
+oom_kill 17
+oom_group_kill 0
+sock_throttled 56
+cpu.stat
+usage_usec 287909174144
+user_usec 257732135457
+system_usec 30177038687
+nice_usec 790893
+core_sched.force_idle_usec 0
+nr_periods 6344594
+nr_throttled 559563
+throttled_usec 58011297803
+nr_bursts 0
+burst_usec 0
+php-fpm-processes 0
+service=acturdc-prod-wp
+oom=false restart=0 cpu=1500000000 shares=768 memory=671088640 swap=671088640
+memory.current
+510500864
+memory.peak
+671887360
+memory.events
+low 0
+high 0
+max 87417
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+cpu.stat
+usage_usec 756342116724
+user_usec 688701810528
+system_usec 67640306196
+nice_usec 4639053381
+core_sched.force_idle_usec 0
+nr_periods 13062735
+nr_throttled 2563423
+throttled_usec 290190993304
+nr_bursts 0
+burst_usec 0
+php-fpm-processes 0
+service=ovh-traefik
+oom=false restart=0 cpu=0 shares=0 memory=0 swap=0
+memory.current
+212520960
+memory.peak
+403025920
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+cpu.stat
+usage_usec 22965487707
+user_usec 17000908080
+system_usec 5964579626
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+service=ovh-cloudflared
+oom=false restart=0 cpu=500000000 shares=0 memory=134217728 swap=268435456
+memory.current
+67149824
+memory.peak
+134574080
+memory.events
+low 0
+high 0
+max 65
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+cpu.stat
+usage_usec 27223362483
+user_usec 18512014704
+system_usec 8711347778
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 22717903
+nr_throttled 816
+throttled_usec 19471449
+nr_bursts 0
+burst_usec 0
+active-teka-compose 51150d3dadbab3c364b1a59da559eddee999faf583d6310043a6891b35731ebd
+mem_limit: 512m
+memswap_limit: 512m
+cpus: 0.75
+pids_limit: 256
+alloy ActiveState=active NRestarts=1 MemoryCurrent=235347968
+postgresql ActiveState=inactive NRestarts=0 MemoryCurrent=[not set]
+postgresql@17-main ActiveState=inactive NRestarts=0 MemoryCurrent=[not set]
+postgresql@18-main ActiveState=inactive NRestarts=0 MemoryCurrent=[not set]
+prometheus_remote_storage_samples_total 20423260
+prometheus_remote_storage_samples_retried_total 3439
+prometheus_remote_storage_samples_failed_total 0

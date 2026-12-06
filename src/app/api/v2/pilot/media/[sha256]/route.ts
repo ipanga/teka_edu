@@ -1,5 +1,5 @@
 import { problem } from "@/server/http/problem";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 
 export const dynamic = "force-dynamic";
 
@@ -7,7 +7,7 @@ type Params = { params: Promise<{ sha256: string }> };
 
 /**
  * TEKA-V2-P03: GET /api/v2/pilot/media/{sha256}?child={uuid} (docs/v2-phase03/MEDIA.md). Fixture-only pilot media.
- * - Disabled (canUseV2Foundations false: the default, and always in production): the no-store JSON 404 of an unknown
+ * - Disabled (canUseV2 false: the default, and always in production): the no-store JSON 404 of an unknown
  *   path, decided before the path parameters, the identity, the session, the database, the filesystem or any V2
  *   module (dynamic imports on the enabled branch only).
  * - Enabled: withActor (session, request-context transaction, active verified non-staff adult); then a cross-site /
@@ -29,7 +29,7 @@ function notFound(): Response {
 }
 
 export async function GET(req: Request, { params }: Params): Promise<Response> {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   const [{ withActor, AfterCommit }, { learningAbort }, { authorizeRead, refuse }, media] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
@@ -58,7 +58,7 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
  * GET (same gate, same authorisation, no body).
  */
 function otherMethod(): Response {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   return problem(405, "method_not_allowed", { headers: { Allow: "GET, HEAD" } });
 }
 

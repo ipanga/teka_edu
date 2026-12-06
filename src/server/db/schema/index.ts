@@ -11,3 +11,4 @@ export * from "./observation";
 export * from "./platform";
 export * from "./v2";
 export * from "./v2-pilot";
+export * from "./v2-release";

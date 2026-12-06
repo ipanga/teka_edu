@@ -1,0 +1,58 @@
+{
+  "differingRelations": [],
+  "dumpBytes": 1730787,
+  "dumpSeconds": 0.192,
+  "dumpSha256": "c3bf8ba39e6dfaddd32aac1757201d330caf6fcb71aba370c696d7fdf4c00caf",
+  "foreignKeys": {
+    "foreignKeys": 146,
+    "orphanRows": 0,
+    "unvalidated": 0
+  },
+  "interruptedWithdrawal": {
+    "pointerAndAuditUnchanged": true,
+    "pointerRemovedAndEventAppendedInTransaction": true,
+    "withdrawalKilledBeforeCommit": true
+  },
+  "media": {
+    "archiveBytes": 186562560,
+    "archiveSeconds": 0.491,
+    "archiveSha256": "05c30f4a8a7f99d980ea5747c8c8fc6ccda3f972e98ac2ed12f4b49e2f07e42b",
+    "extractSeconds": 0.283,
+    "files": 1195,
+    "manifestEntries": 1278,
+    "manifestSha256": "185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b"
+  },
+  "otherSourceConnections": 0,
+  "pgDumpMajor": 17,
+  "pins": {
+    "pinnedRefs": 1311,
+    "unresolved": 0,
+    "visiblePinnedRefs": 1243
+  },
+  "relationCount": 98,
+  "restoreSeconds": 0.625,
+  "restoredRuntime": {
+    "anonymousCheck": "PROVEN",
+    "appRowsWithoutContext": 0,
+    "attempts": 440,
+    "attemptsWithHistoryGaps": 0,
+    "historyEvents": 4227,
+    "historyUpdateRefused": true,
+    "purposeClass": "fictional_fixture",
+    "requestContext": {
+      "candidateSessions": 50,
+      "otherHouseholdIsolation": "PROVEN",
+      "otherHouseholdRowsExisting": 439,
+      "otherHouseholdRowsVisible": 0,
+      "ownAccess": "PROVEN",
+      "ownRowsVisible": 1,
+      "usableSession": true
+    }
+  },
+  "result": "passed",
+  "schemaSha256": "8e51fd73e4cb1a3dd9afc8cb67aa5a5ae3e8ec4b183477a0d2da19ca2e56046a",
+  "serverVersionNum": 170012,
+  "sourceChangedRelations": [],
+  "step": "done",
+  "totalRows": 12439
+}

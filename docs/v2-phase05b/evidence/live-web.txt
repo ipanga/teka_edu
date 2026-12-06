@@ -1,0 +1,61 @@
+2026-12-05T19:34:45Z
+cpu-count 4
+MemTotal:        7931904 kB
+MemAvailable:    5570968 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+load 0.66 0.84 0.89
+root-kib 75076664 39177448 35882832 53%
+pressure-cpu some avg10=5.25 avg60=4.45 avg300=3.33 total=282241473608
+pressure-cpu full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+pressure-memory some avg10=0.00 avg60=0.00 avg300=0.00 total=17975484
+pressure-memory full avg10=0.00 avg60=0.00 avg300=0.00 total=13313725
+pressure-io some avg10=0.00 avg60=0.00 avg300=0.00 total=368256228
+pressure-io full avg10=0.00 avg60=0.00 avg300=0.00 total=280878190
+alloy active
+ActiveState=active
+NRestarts=1
+MemoryCurrent=235352064
+CPUUsageNSec=9276617899000
+alloy-exports
+prometheus_remote_storage_samples_failed_total
+prometheus_remote_storage_samples_retried_total
+prometheus_remote_storage_samples_total
+/tootiye-prod-web cpuNano=750000000 cpuQuota=0 cpuPeriod=0 cpuShares=0 memory=536870912 swap=536870912 oom=false restarts=0 health=healthy config=/srv/tootiye/production/kit-teka/compose.production.yaml
+/footrdc-prod-wp cpuNano=2500000000 cpuQuota=0 cpuPeriod=0 cpuShares=2048 memory=1073741824 swap=1073741824 oom=false restarts=0 health=healthy config=/srv/footrdc/production/kit/compose.production.yaml
+footrdc-prod-wp php-fpm-processes 0
+/sportrdc-prod-wp cpuNano=1000000000 cpuQuota=0 cpuPeriod=0 cpuShares=512 memory=771751936 swap=771751936 oom=true restarts=0 health=healthy config=/srv/sportrdc/production/kit/compose.production.yaml
+sportrdc-prod-wp php-fpm-processes 0
+/acturdc-prod-wp cpuNano=1500000000 cpuQuota=0 cpuPeriod=0 cpuShares=768 memory=671088640 swap=671088640 oom=false restarts=0 health=healthy config=/srv/acturdc/production/kit/compose.production.yaml
+acturdc-prod-wp php-fpm-processes 0
+
+
+tootiye-prod-web 0.00% 355.1MiB / 512MiB 69.36% 76.2MB / 110MB 47.3MB / 0B 11
+footrdc-prod-wp 42.27% 447.3MiB / 1GiB 43.69% 3.22TB / 305GB 19.8GB / 4.42GB 6
+sportrdc-prod-wp 0.00% 301.9MiB / 736MiB 41.02% 902GB / 61.2GB 12.9GB / 3.85GB 5
+acturdc-prod-wp 24.89% 350.6MiB / 640MiB 54.79% 2.36TB / 284GB 20.2GB / 7.7GB 6
+ovh-traefik 0.26% 58.98MiB / 7.564GiB 0.76% 407GB / 195GB 175MB / 0B 13
+ovh-cloudflared 0.58% 44.21MiB / 128MiB 34.54% 199GB / 204GB 40.4MB / 0B 8
+persistent footrdc fd3ed49879aff3325700ab0323ac869a0b0fc571ca0ca7a69abfb969dc362530
+mem_limit: 1024m
+memswap_limit: 1024m
+cpus: 2.5
+cpu_shares: 2048
+pids_limit: 256
+persistent acturdc e752217cac99322a281fd812e9ba41d2e0b0fa2994d1ebc6fd707891d15b4170
+mem_limit: 640m
+memswap_limit: 640m
+cpus: 1.5
+cpu_shares: 768
+pids_limit: 192
+persistent sportrdc 110844cf9f1f9f1c6298e26699c3011b0c1ae233270e42f0c1f630e5899259cc
+mem_limit: 736m
+memswap_limit: 736m
+cpus: 1.0
+cpu_shares: 512
+pids_limit: 192
+persistent tootiye 9a105a273dbb1cec1c347bb7eea6de9e866c2d7fb0267e0423e164d7a3acce35
+mem_limit: 384m
+memswap_limit: 384m
+cpus: 0.5
+pids_limit: 128

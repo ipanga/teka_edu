@@ -4,7 +4,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { loadMascotSrc } from "@/components/v2/pilot-family/mascot-art";
 import { TUTORIAL_CLIPS, type NarrationClip, type NarrationKey } from "@/components/v2/pilot-tutorial/logic";
 import { MouseTutorial } from "@/components/v2/pilot-tutorial/MouseTutorial";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +43,7 @@ export default async function PilotMouseTutorialPage({
   params: Promise<{ childId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  if (!canUseV2Foundations()) notFound();
+  if (!canUseV2()) notFound();
   const [{ loadFamilyContext }, { getChild }] = await Promise.all([import("@/server/pages/family"), import("@/server/services/children")]);
   const { childId } = await params;
   const sp = await searchParams;

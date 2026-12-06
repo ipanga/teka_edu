@@ -9,7 +9,7 @@ import { Brand, OriginalIcon } from "@/components/v2/pilot-family/original";
 import f from "@/components/v2/pilot-family/pilot-family.module.css";
 import "@/components/v2/pilot-family/pilot-immersive.css";
 import "@/components/v2/pilot-phase01/phase01.css";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
@@ -18,13 +18,13 @@ export const metadata: Metadata = { title: "Pilote V2" };
 /**
  * TEKA-V2-P03 family pilot entry (fixture only; docs/v2-phase03/PAGES.md), in the Phase 01
  * « Qui joue ? » composition (white parent bar, cream canvas, child cards).
- * Gate FIRST: with canUseV2Foundations() false the page is the generic 404, decided before the
+ * Gate FIRST: with canUseV2() false the page is the generic 404, decided before the
  * search params, the session, the actor, the database or any family module (dynamic imports on
  * the enabled branch only). Enabled: the existing family context of the displayed household and
  * its readable ACTIVE children (listChildren), each linking to /app/pilote/[childId].
  */
 export default async function PilotEntryPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  if (!canUseV2Foundations()) notFound();
+  if (!canUseV2()) notFound();
   const [{ loadFamilyContext }, { listChildren }] = await Promise.all([import("@/server/pages/family"), import("@/server/services/children")]);
   const { actor, household, households, data } = await loadFamilyContext((a, tx, d) => listChildren(tx, a, d.displayed.id), undefined, { searchParams: await searchParams });
   const hid = household.id;

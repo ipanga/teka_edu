@@ -1,5 +1,5 @@
 import { problem } from "@/server/http/problem";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { canUseV2 } from "@/server/v2/feature";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ function notFound(): Response {
 }
 
 export async function GET(req: Request, { params }: Params): Promise<Response> {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   const [{ withActor, AfterCommit }, { learningAbort }, { refuse }, media, { pilotLibraryMediaGrant }] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
@@ -40,7 +40,7 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
 
 /** As /api/v2/pilot/media: absent while disabled, 405 once enabled (read-only resource). */
 function otherMethod(): Response {
-  if (!canUseV2Foundations()) return notFound();
+  if (!canUseV2()) return notFound();
   return problem(405, "method_not_allowed", { headers: { Allow: "GET, HEAD" } });
 }
 

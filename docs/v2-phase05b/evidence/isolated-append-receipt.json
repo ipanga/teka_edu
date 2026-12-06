@@ -1,0 +1,247 @@
+{
+  "committed": true,
+  "historyPreserved": {
+    "attempts": {
+      "n": 440,
+      "d": "6760ed81ce004480436650d08b15a2a1"
+    },
+    "attemptEvents": {
+      "n": 4227,
+      "d": "1fd4770a25345f58283944218f6705c0"
+    },
+    "editions": {
+      "n": 69,
+      "d": "6f1dcacc3d1b20b0fd824f12e1778ac2"
+    },
+    "editionEvents": {
+      "n": 72,
+      "d": "d7c4326bbfdd7d6cedf09eff72f0ce1d"
+    },
+    "approvals": {
+      "n": 0,
+      "d": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "lessons": [
+    {
+      "date": "2026-09-03",
+      "grade": "PS",
+      "lessonKey": "pilot.ps.les-mots-du-jardin",
+      "contentSha256": "d5c53db07ea2e2dc0c950a2f31e615f9ab45f7d828c9d6ec526b8af61d51ae93",
+      "previousVersion": 2,
+      "newVersion": 3,
+      "supersededContentSha256": "9268c35ed03487dcbedbce7a7e94b071cb2f43fb007561450af10cf29d2e328e",
+      "openRunsOnSuperseded": 3
+    },
+    {
+      "date": "2026-09-03",
+      "grade": "MS",
+      "lessonKey": "pilot.ms.le-panier-d-oka",
+      "contentSha256": "dbb0ebcce3b5661fb93ee3a6e3b6e3e04e66af95829178800bda308a08735854",
+      "previousVersion": 2,
+      "newVersion": 3,
+      "supersededContentSha256": "89b86f36fc639df45800d465ef4d879840899c6aeeea42678490f08867752614",
+      "openRunsOnSuperseded": 2
+    },
+    {
+      "date": "2026-09-07",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9005",
+      "contentSha256": "d1d95c3bfca78055c5260c09094e675a7f3a79da187a03576fab7c53563bd972",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "bbc5aecc773bed81e6c2f3d83ae4d8fbbedafe434f04de886cef77e929445a95",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-09",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9013",
+      "contentSha256": "78056d31cf0efab0ab6dadf263746e27316be731df155db2693876f564d858da",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "ef2158a26ad2726f07928266b8251ba85efd627334bd9828fa58bb6f189600d4",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-14",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9016",
+      "contentSha256": "321d57ea2eb8fd524fe607cea41bbb202ab45b8ca6dabbd7c7b1fda104f6211e",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "777d11a31a35c9bcdf73957c459d3ccae6ed830381cf8553fa37f5633762a7ef",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-08",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9012",
+      "contentSha256": "8074b963832dc40101a45d736c13085c923760aebbbf0697e873218f4e084947",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "6b4e333cbfd50b897ecb5c5b138f3e4b385f8fb7d64b1c110cd6f0c0d2988883",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-08",
+      "grade": "PS",
+      "lessonKey": "pilot.september.LSN2-PS-9012",
+      "contentSha256": "bae5b4680ad4106a16f74ad7cbd0d41d0ed876b8c68415ce256bc6235b1da0c1",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "861060682b90da5b5c66aa1029afd5cb6d6d1bb2debf36cead18adf950af9e8b",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-22",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9022",
+      "contentSha256": "c15db7b847d825bdeaab45f4c5afb7d70b0fa0387aa1e029aff14ab5a4da57af",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "7594202c3d6a7d088ab89cc5ebc96127a3ab55eaa7224e42481f21e96ece501d",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-16",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9018",
+      "contentSha256": "2b623f4c20c86335205faf275ad1ff0a249556b6a0a70939702c94fd7b2432af",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "ffc8bd3b487eb1a4756b68618c8048667617b3c1e2c178fe0f58fca4d6c60fd6",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-10",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9014",
+      "contentSha256": "e9a1b0481782f14378ab3b77a1a7a22df58ef483ba190dad5cbcf518dac92a92",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "342b7b22d27aeba694b63730259a3d27d6ecb8b77db1a2243351aa864b6a3842",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-10",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9014",
+      "contentSha256": "f687eafff1f18bd01c985660ecd24d77b56eb62239ec2ed897b10b681769f9bf",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "71f93359b490c5dc01c6ea2bf8f8f1f07bbdb1044233b3f05b3006026f179bc1",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-04",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9004",
+      "contentSha256": "c77ebcae77ea31f8e688efacbcb5490d5cde2947edeebc11059cd9f590f4ae76",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "1c30bb2761f77ac45572e8bfa17c3d2ec823ed14a67c9a11071c0a815fa6a95b",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-11",
+      "grade": "PS",
+      "lessonKey": "pilot.september.LSN2-PS-9015",
+      "contentSha256": "d7b59e1a4d6eaa867c7fd7afb39a7a795edfed1a2c474e505e6858a02f80cd9a",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "84730f143c20762694bba60143f671afc9f5468bfe64926805d3d15ff4297303",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-14",
+      "grade": "PS",
+      "lessonKey": "pilot.september.LSN2-PS-9016",
+      "contentSha256": "061f94ec5f868f93962be4ce53db71d812b77b9fd977ab11870cd8a4c77d5d06",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "154ca0af45f33d00fbe2d63e1dfe278bbd7c5d30812163f04121a230550bd63d",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-24",
+      "grade": "PS",
+      "lessonKey": "pilot.september.LSN2-PS-9024",
+      "contentSha256": "ff09b73c0ccdd991d5f3aabc248a74285445e6a926142e5bd38a035ad23ebeaf",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "5f5cd9d2ff440f2dcd9a58f96ada3a20cdc0ef490143d0e0210583bb270127d0",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-17",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9019",
+      "contentSha256": "1049df9c6ef6c19e980ce5a9e26f9755500fb7c7c658ede2f18c8593dc1c9170",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "b8597093b2ecf6ac7eb7674bcbfadce3bbb9909e1926aa0d99f1176cd4b49ee3",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-18",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9020",
+      "contentSha256": "7cb8e90906a895f8fc34b8cb7dc98d770c95f4398d30a04a89b63bafe35454ae",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "857fb837fa6e63463e2a1b922a9e78c6e1b68dcba78392ceab17b5cbe9bba095",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-29",
+      "grade": "MS",
+      "lessonKey": "pilot.september.LSN2-MS-9027",
+      "contentSha256": "ffec5c8fc5b68ac710d309b74bab9b180a0ed378d23a62b7b1006fa911018265",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "77cf394c0c417e76499f3cd8ebf40064848d73b50aeffcd2d576a015744c2fc6",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-07",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9005",
+      "contentSha256": "687b803613ec06ae02e2b911b4055496c502dac37f4b2592cbe6a940acbb3de9",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "c87fb99d03d84409be21136cc60d800b87cdd177ceb4a1705f1386ca1737a526",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-11",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9015",
+      "contentSha256": "cfa97404e93cd6a494bc8c5780ffc8633c327f4c65a09b3e0b14ce86f7fef718",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "b4f87e4cd2ae3f43bebc01f96e33bce50d0f18bea2a40706b9451dafa2eb2def",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-22",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9022",
+      "contentSha256": "2c5b7603e4908bb01ca7cf8918e1c84ded48a483210f22e639480444b3d73f3e",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "2be92ecc78ad5c77a4a5c02fc69905c1171fb4e85cd2f837599e293c1a16a613",
+      "openRunsOnSuperseded": 0
+    },
+    {
+      "date": "2026-09-25",
+      "grade": "GS",
+      "lessonKey": "pilot.september.LSN2-GS-9025",
+      "contentSha256": "f1dc4d18e7d53c6af2daf577c9e173442c33f954e4f24deea9fa235d261d113f",
+      "previousVersion": 1,
+      "newVersion": 2,
+      "supersededContentSha256": "b17da40710e918be43e4a6a8a68e2c249370262ed56321b997eb556907b7b167",
+      "openRunsOnSuperseded": 0
+    }
+  ]
+}

@@ -42,6 +42,33 @@ export function canUseV2Foundations(env: EnvLike = process.env): boolean {
   }
 }
 
+/* TEKA-V2-P05B: the canonical release capability. Closed by default; both values exact, or nothing. */
+export const V2_RELEASE_FLAG = "canonical_pilot";
+export const V2_RELEASE_CONFIRM = "invited_households_only";
+
+/**
+ * True only with TEKA_V2_RELEASE and TEKA_V2_RELEASE_CONFIRM both exact, the fixture flag absent, and TEKA_ENV
+ * "production" (the database purpose, switches and invitations of migration 0026 then decide) or test / ci on a
+ * disposable local database. Never throws.
+ */
+export function canUseV2Release(env: EnvLike = process.env): boolean {
+  try {
+    if (env.TEKA_V2_RELEASE !== V2_RELEASE_FLAG || env.TEKA_V2_RELEASE_CONFIRM !== V2_RELEASE_CONFIRM) return false;
+    if (env.TEKA_V2_FOUNDATION !== undefined) return false;
+    if (env.TEKA_ENV === "production") return true;
+    if (env.TEKA_ENV !== "test" && env.TEKA_ENV !== "ci") return false;
+    assertDisposableDatabaseName(assertLocalDatabaseUrl(env.DATABASE_URL ?? "").database);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The family pilot code paths exist (fixture or canonical). Admission is still decided per household. */
+export function canUseV2(env: EnvLike = process.env): boolean {
+  return canUseV2Foundations(env) || canUseV2Release(env);
+}
+
 /** Capability probe body. Readiness metadata only: no actor, child, grade, date or lesson data. */
 export type V2FoundationProbe = {
   capability: "v2_foundation";

@@ -245,6 +245,8 @@ describe("migration: 0024 -> 0025 (additive, isolated), rollback evidence", () =
   it("DROP SCHEMA teka_v2_pilot CASCADE (rolled back) restores the exact public + teka_v2 catalog: nothing outside depends on the pilot", async () => {
     await mig.query("begin");
     try {
+      // 0026 adds its own schema (with policies on teka_v2 and a foreign key to public.household): dropped first.
+      await mig.query("drop schema teka_v2_release cascade");
       await mig.query("drop schema teka_v2_pilot cascade");
       expect(await baseCatalog(mig)).toEqual(before);
     } finally {

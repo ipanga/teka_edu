@@ -21,8 +21,9 @@
  * (toggles family_read / family_progress AND a fictional_fixture database: canonical and production
  * databases are always closed) plus the Phase 02 published_read toggle.
  *
- * Date: the pilot day comes from pilotFixtureDay() (./fixture-day; default "2026-09-03", the packaged
- * plannedDate of content/v2/pilot/*.json); it is never derived from a client value or the clock. An invalid
+ * Date: pilotClock() (../release/clock). Canonical requests: the real civil day in the invited household's DRC
+ * zone. Fixture requests: pilotFixtureDay() (./fixture-day; default "2026-09-03", the packaged
+ * plannedDate of content/v2/pilot/*.json). Never derived from a client value. An invalid
  * configured day opens nothing (the view is not enabled; writes are refused). Plans are the visible editions routed to (the child's open V2 enrollment's
  * calendar profile version, its grade, that day), provided the published calendar config of that
  * version makes the day an eligible learning day on or after the enrollment's start date.
@@ -49,8 +50,9 @@ import { normalizeUuid } from "../../services/ids";
 import { authorizeRead, iso, pgError, recordFactsNow, refuse, requireLiveContext } from "../../services/learning";
 import { v2CatalogReadable } from "../application/lookup";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
-import { pilotFixtureDay } from "./fixture-day";
-import { PilotMediaError, resolvePilotMedia } from "./media";
+import { canUseV2Foundations, canUseV2Release } from "../feature";
+import { pilotClock, type PilotClock } from "../release/clock";
+import { loadPilotMediaIndex, PilotMediaError, releaseManifestsByEdition, resolvePilotMedia, type PilotMediaIndex } from "./media";
 import { calendarConfig, type CalendarConfig } from "@/shared/contracts/v2/calendar";
 import { PILOT_RESULTS, pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
 import {
@@ -154,9 +156,19 @@ async function pilotGate(tx: ContextTx): Promise<Gate> {
     select published_read, family_enrollment_write from teka_v2.runtime_toggle where id = 1`);
   const v2 = t.rows[0];
   if (v2?.published_read !== true) return CLOSED;
-  const f = await tx.execute<{ r: boolean; w: boolean }>(sql`select teka_v2_pilot.family_open(false) as r, teka_v2_pilot.family_open(true) as w`);
+  const f = await tx.execute<{ r: boolean; w: boolean; cls: string | null }>(
+    sql`select teka_v2_pilot.family_open(false) as r, teka_v2_pilot.family_open(true) as w, public.teka_database_purpose_class() as cls`,
+  );
+  // TEKA-V2-P05B: since 0026 family_open also opens canonical databases; the fixture capability never uses one.
+  if (canUseV2Foundations() && f.rows[0]?.cls !== "fictional_fixture") return CLOSED;
   const read = f.rows[0]?.r === true;
   return { read, write: read && f.rows[0]?.w === true, enrollmentWrite: v2.family_enrollment_write === true };
+}
+
+/** Whether a V2 entry link may be offered: the household is admitted (pilotClock) AND the database read gate is open. */
+export async function pilotEntry(tx: ContextTx, householdId: string): Promise<PilotClock | null> {
+  const clock = await pilotClock(tx, householdId);
+  return clock && (await pilotGate(tx)).read ? clock : null;
 }
 
 /* ------------------------------------------------------------------ placement */
@@ -435,11 +447,20 @@ const MEDIA_FALLBACK_CODES: ReadonlySet<PilotMediaError["code"]> = new Set([
  * heightPx } }, audio: { "<mediaRefKey>": { src, transcriptFr } } } with every src exactly
  * /api/v2/pilot/media/<sha256>?child=<childId>; the bytes are authorised and verified by that route on each fetch.
  * Never returns a filesystem path, file name or issue list; a fallback carries no reason on the wire.
- * Reads only the bounded fixture manifest (no media bytes).
+ * Reads only the bounded manifest (no media bytes). Canonical: the manifest of THIS edition's approval, never
+ * whichever was published last.
  */
-async function mediaFor(lesson: PilotLesson, childId: string): Promise<PilotMediaWire> {
+async function mediaFor(tx: ContextTx, editionId: string, lesson: PilotLesson, childId: string): Promise<PilotMediaWire> {
   try {
-    const m = await resolvePilotMedia(lesson, childId);
+    let index: PilotMediaIndex | undefined;
+    if (canUseV2Release()) {
+      const approved = (await releaseManifestsByEdition(tx, [editionId])).get(editionId);
+      if (approved === undefined) return NO_MEDIA();
+      const loaded = await loadPilotMediaIndex(process.env, approved);
+      if (!loaded.ok) return NO_MEDIA();
+      index = loaded.index;
+    }
+    const m = await resolvePilotMedia(lesson, childId, index);
     return { illustrations: { ...m.illustrations }, audio: { ...m.audio } };
   } catch (e) {
     if (e instanceof PilotMediaError && MEDIA_FALLBACK_CODES.has(e.code)) return NO_MEDIA();
@@ -512,7 +533,7 @@ async function sessionOf(tx: ContextTx, scope: Scope, edition: EditionRow, lesso
   return {
     lessonVersionId: edition.id,
     lesson: { lessonId: lesson.lessonId, version: lesson.version, content: lesson.content },
-    media: await mediaFor(lesson.content, scope.childId),
+    media: await mediaFor(tx, edition.id, lesson.content, scope.childId),
     snapshot: shown ? snapshotOf(shown, lesson) : null,
     history: runs.slice(0, HISTORY_MAX).map(historyEntry),
   };
@@ -539,15 +560,16 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   const f = await authorizeRead(tx, actor, cid);
   if (f.archived) refuse(409, "child_archived");
   const scope: Scope = { householdId: f.householdId, childId: cid };
-  const configured = pilotFixtureDay();
-  const gate = await pilotGate(tx);
+  const clock = await pilotClock(tx, f.householdId);
+  const configured = clock?.day ?? null;
+  const gate = clock ? await pilotGate(tx) : CLOSED;
 
   const base = {
     pilot: "v2_pilot_child" as const,
     pilotVersion: PILOT_TRANSPORT_VERSION,
     childId: cid,
-    // The wire requires a date: an invalid configuration reports the default day on a view that is not enabled.
-    date: { day: configured ?? PILOT_FIXTURE_DAY, source: "fixture" as const },
+    // The wire requires a date: a closed request reports the packaged day on a view that is not enabled.
+    date: { day: configured ?? PILOT_FIXTURE_DAY, source: clock?.mode === "canonical" ? ("calendar" as const) : ("fixture" as const) },
   };
   if (!gate.read || configured === null) {
     return { ...base, enabled: false, access: { canWrite: false, canEnroll: false }, placement: NO_PLACEMENT("unavailable"), enrollmentOffer: null, plans: [], session: null };
@@ -596,9 +618,10 @@ type WriteScope = Scope & { route: Route; day: string; userId: string };
 async function writeScope(tx: ContextTx, actor: Identity, cid: string): Promise<WriteScope> {
   const f = await recordFactsNow(tx, actor, cid);
   if (f.archived) refuse(409, "child_archived");
-  const configured = pilotFixtureDay();
+  const configured = (await pilotClock(tx, f.householdId))?.day ?? null;
+  if (configured === null) unavailable();
   const gate = await pilotGate(tx);
-  if (!gate.write || configured === null) unavailable();
+  if (!gate.write) unavailable();
   const scope: Scope = { householdId: f.householdId, childId: cid };
   const placement = await placementOf(tx, scope, null, false);
   if (!placement.route) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_required" }]);

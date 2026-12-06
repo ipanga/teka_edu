@@ -1,0 +1,392 @@
+[
+  {
+    "width": 1440,
+    "chooserStyleParity": true,
+    "childHomeStyleParity": true,
+    "commonControlsStyles": {
+      "chooser": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".child-card": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 233, 184)",
+          "borderTopWidth": "5px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "36px",
+          "boxShadow": "rgba(74, 52, 38, 0.2) 0px 10px 0px 0px"
+        },
+        ".child-card .child-card__avatar": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "none"
+        }
+      },
+      "home": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".play-btn": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(46, 125, 79)",
+          "borderTopWidth": "7px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "rgba(74, 52, 38, 0.25) 0px 12px 0px 0px"
+        },
+        ".hero .bubble": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "24px",
+          "boxShadow": "rgba(74, 52, 38, 0.22) 0px 7px 0px 0px"
+        },
+        ".home-top .ctl": null
+      }
+    }
+  },
+  {
+    "width": 1366,
+    "chooserStyleParity": true,
+    "childHomeStyleParity": true,
+    "commonControlsStyles": {
+      "chooser": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".child-card": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 233, 184)",
+          "borderTopWidth": "5px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "36px",
+          "boxShadow": "rgba(74, 52, 38, 0.2) 0px 10px 0px 0px"
+        },
+        ".child-card .child-card__avatar": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "none"
+        }
+      },
+      "home": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".play-btn": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(46, 125, 79)",
+          "borderTopWidth": "7px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "rgba(74, 52, 38, 0.25) 0px 12px 0px 0px"
+        },
+        ".hero .bubble": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "24px",
+          "boxShadow": "rgba(74, 52, 38, 0.22) 0px 7px 0px 0px"
+        },
+        ".home-top .ctl": null
+      }
+    }
+  },
+  {
+    "width": 1024,
+    "chooserStyleParity": true,
+    "childHomeStyleParity": true,
+    "commonControlsStyles": {
+      "chooser": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".child-card": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 233, 184)",
+          "borderTopWidth": "5px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "36px",
+          "boxShadow": "rgba(74, 52, 38, 0.2) 0px 10px 0px 0px"
+        },
+        ".child-card .child-card__avatar": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "none"
+        }
+      },
+      "home": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".play-btn": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(46, 125, 79)",
+          "borderTopWidth": "7px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "rgba(74, 52, 38, 0.25) 0px 12px 0px 0px"
+        },
+        ".hero .bubble": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "24px",
+          "boxShadow": "rgba(74, 52, 38, 0.22) 0px 7px 0px 0px"
+        },
+        ".home-top .ctl": null
+      }
+    }
+  },
+  {
+    "width": 768,
+    "chooserStyleParity": true,
+    "childHomeStyleParity": true,
+    "commonControlsStyles": {
+      "chooser": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".child-card": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 233, 184)",
+          "borderTopWidth": "5px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "36px",
+          "boxShadow": "rgba(74, 52, 38, 0.2) 0px 10px 0px 0px"
+        },
+        ".child-card .child-card__avatar": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "none"
+        }
+      },
+      "home": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".play-btn": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(46, 125, 79)",
+          "borderTopWidth": "7px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "rgba(74, 52, 38, 0.25) 0px 12px 0px 0px"
+        },
+        ".hero .bubble": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "24px",
+          "boxShadow": "rgba(74, 52, 38, 0.22) 0px 7px 0px 0px"
+        },
+        ".home-top .ctl": null
+      }
+    }
+  },
+  {
+    "width": 390,
+    "chooserStyleParity": true,
+    "childHomeStyleParity": true,
+    "commonControlsStyles": {
+      "chooser": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".child-card": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 233, 184)",
+          "borderTopWidth": "5px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "36px",
+          "boxShadow": "rgba(74, 52, 38, 0.2) 0px 10px 0px 0px"
+        },
+        ".child-card .child-card__avatar": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "none"
+        }
+      },
+      "home": {
+        ".teka-phase01": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "500",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 247, 232)",
+          "borderTopWidth": "0px",
+          "borderTopColor": "rgb(34, 48, 74)",
+          "borderTopLeftRadius": "0px",
+          "boxShadow": "none"
+        },
+        ".play-btn": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(46, 125, 79)",
+          "borderTopWidth": "7px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "50%",
+          "boxShadow": "rgba(74, 52, 38, 0.25) 0px 12px 0px 0px"
+        },
+        ".hero .bubble": {
+          "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "700",
+          "color": "rgb(34, 48, 74)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopWidth": "4px",
+          "borderTopColor": "rgb(74, 52, 38)",
+          "borderTopLeftRadius": "24px",
+          "boxShadow": "rgba(74, 52, 38, 0.22) 0px 7px 0px 0px"
+        },
+        ".home-top .ctl": null
+      }
+    }
+  }
+]

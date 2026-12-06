@@ -435,7 +435,10 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
                   </p>
                 </>
               ) : (
-                <p className="empty-note">{C.plansEmpty}</p>
+                <p className="empty-note">
+                  {C.plansEmpty}
+                  {v.date.source === "calendar" ? ` ${C.plansEmptyRevise}` : null}
+                </p>
               )}
             </div>
           </section>
@@ -516,12 +519,14 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
               <p>{householdNote}</p>
             </Notice>
           ) : null}
-          <Notice tone="ochre" icon="calendar" role="note">
-            <p>
-              <strong>{C.fixtureDay(dayFr)}</strong> {C.fixtureDayNote}
-            </p>
-            <p>{C.entryFixture}</p>
-          </Notice>
+          {v.date.source === "fixture" ? (
+            <Notice tone="ochre" icon="calendar" role="note">
+              <p>
+                <strong>{C.fixtureDay(dayFr)}</strong> {C.fixtureDayNote}
+              </p>
+              <p>{C.entryFixture}</p>
+            </Notice>
+          ) : null}
           {notices}
 
           {!v.enabled ? (

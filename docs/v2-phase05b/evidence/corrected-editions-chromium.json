@@ -1,0 +1,2883 @@
+[
+  {
+    "day": "2026-09-03",
+    "batch": "1",
+    "result": "passed",
+    "checks": 337,
+    "grades": {
+      "PS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "Les mots du jardin",
+        "lessonId": "pilot.ps.les-mots-du-jardin",
+        "kinds": [
+          "listen_and_choose",
+          "listen_and_choose",
+          "listen_and_choose"
+        ]
+      },
+      "MS": {
+        "result": "passed",
+        "assets": 25,
+        "title": "Le panier d’Oka",
+        "lessonId": "pilot.ms.le-panier-d-oka",
+        "kinds": [
+          "sort_by_group",
+          "sort_by_group",
+          "sort_by_group"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "listen_and_choose",
+      "sort_by_group"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets",
+      "guided_practice"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "PS",
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4",
+    "geometry": [
+      {
+        "grade": "MS",
+        "stage": "sort_by_group",
+        "size": "390",
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(max-width: 760px)",
+          "(max-width: 560px)",
+          "(max-width: 759px)",
+          "(max-width: 899px)",
+          "(max-width: 1100px)",
+          "(max-width: 700px)",
+          "(max-width: 900px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 27,
+                "r": 131,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 34,
+                "r": 124,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 5,
+            "lines": [
+              {
+                "l": 36.6,
+                "r": 121.4,
+                "t": 297.3,
+                "w": 84.8,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 143,
+                "r": 247,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 150,
+                "r": 240,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 4,
+            "lines": [
+              {
+                "l": 166.1,
+                "r": 223.9,
+                "t": 297.3,
+                "w": 57.8,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 259,
+                "r": 363,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 266,
+                "r": 356,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 268.4,
+                "r": 353.6,
+                "t": 297.3,
+                "w": 85.2,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 143,
+                "r": 247,
+                "t": 348.7,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 150,
+                "r": 240,
+                "t": 445.7,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 1,
+            "longestTokenChars": 8,
+            "lines": [
+              {
+                "l": 160.8,
+                "r": 229.1,
+                "t": 446.7,
+                "w": 68.3,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      },
+      {
+        "grade": "MS",
+        "stage": "sort_by_group",
+        "size": "1440",
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(min-width: 900px)",
+          "(min-width: 760px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 446,
+                "r": 574,
+                "t": 163.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 461,
+                "r": 559,
+                "t": 284.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 5,
+            "lines": [
+              {
+                "l": 499.6,
+                "r": 520.4,
+                "t": 286.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 466.9,
+                "r": 553.1,
+                "t": 320.3,
+                "w": 86.2,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 586,
+                "r": 714,
+                "t": 163.7,
+                "w": 128,
+                "h": 171.6
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 611.5,
+                "r": 688.5,
+                "t": 284.7,
+                "w": 77.1,
+                "h": 33.6
+              },
+              "scrollWidth": 77,
+              "clientWidth": 77,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "77.0938px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 4,
+            "lines": [
+              {
+                "l": 611.5,
+                "r": 688.5,
+                "t": 286.7,
+                "w": 77.1,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 726,
+                "r": 854,
+                "t": 163.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 741,
+                "r": 839,
+                "t": 284.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 779.6,
+                "r": 800.4,
+                "t": 286.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 746.6,
+                "r": 833.4,
+                "t": 320.3,
+                "w": 86.8,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 866,
+                "r": 994,
+                "t": 163.7,
+                "w": 128,
+                "h": 171.6
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 884.5,
+                "r": 975.5,
+                "t": 284.7,
+                "w": 91,
+                "h": 33.6
+              },
+              "scrollWidth": 91,
+              "clientWidth": 91,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "91.0469px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 1,
+            "longestTokenChars": 8,
+            "lines": [
+              {
+                "l": 884.5,
+                "r": 975.5,
+                "t": 286.7,
+                "w": 91,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2026-09-04",
+    "batch": "1",
+    "result": "passed",
+    "checks": 129,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 14,
+        "title": "À chacun son tour",
+        "lessonId": "pilot.september.LSN2-MS-9004",
+        "kinds": [
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-07",
+    "batch": "1",
+    "result": "passed",
+    "checks": 306,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 26,
+        "title": "Le matin, le midi, le soir",
+        "lessonId": "pilot.september.LSN2-MS-9005",
+        "kinds": [
+          "sort_by_group",
+          "sort_by_group",
+          "sort_by_group"
+        ]
+      },
+      "GS": {
+        "result": "passed",
+        "assets": 15,
+        "title": "Aider et attendre",
+        "lessonId": "pilot.september.LSN2-GS-9005",
+        "kinds": [
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice",
+      "sort_by_group"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "MS",
+      "GS"
+    ],
+    "browserVersion": "156.0.8078.4",
+    "geometry": [
+      {
+        "grade": "MS",
+        "stage": "sort_by_group",
+        "size": "390",
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(max-width: 760px)",
+          "(max-width: 560px)",
+          "(max-width: 759px)",
+          "(max-width: 899px)",
+          "(max-width: 1100px)",
+          "(max-width: 700px)",
+          "(max-width: 900px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 85,
+                "r": 189,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 92,
+                "r": 182,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 102.7,
+                "r": 171.3,
+                "t": 297.3,
+                "w": 68.6,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 201,
+                "r": 305,
+                "t": 199.3,
+                "w": 104,
+                "h": 160.8
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 208,
+                "r": 298,
+                "t": 296.3,
+                "w": 90,
+                "h": 46.8
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 245.2,
+                "r": 260.8,
+                "t": 297.3,
+                "w": 15.6,
+                "h": 21
+              },
+              {
+                "l": 216.5,
+                "r": 289.5,
+                "t": 320.7,
+                "w": 72.9,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      },
+      {
+        "grade": "MS",
+        "stage": "sort_by_group",
+        "size": "1440",
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(min-width: 900px)",
+          "(min-width: 760px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 586,
+                "r": 714,
+                "t": 167.7,
+                "w": 128,
+                "h": 171.6
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 604.3,
+                "r": 695.8,
+                "t": 288.7,
+                "w": 91.5,
+                "h": 33.6
+              },
+              "scrollWidth": 92,
+              "clientWidth": 92,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "91.5px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 604.3,
+                "r": 695.8,
+                "t": 290.7,
+                "w": 91.5,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 726,
+                "r": 854,
+                "t": 167.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 741,
+                "r": 839,
+                "t": 288.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 779.6,
+                "r": 800.4,
+                "t": 290.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 741.4,
+                "r": 838.6,
+                "t": 324.3,
+                "w": 97.3,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2026-09-08",
+    "batch": "1",
+    "result": "passed",
+    "checks": 350,
+    "grades": {
+      "GS": {
+        "result": "passed",
+        "assets": 26,
+        "title": "Où range-t-on les mots ?",
+        "lessonId": "pilot.september.LSN2-GS-9012",
+        "kinds": [
+          "sort_by_group",
+          "sort_by_group",
+          "sort_by_group"
+        ]
+      },
+      "PS": {
+        "result": "passed",
+        "assets": 23,
+        "title": "Les couleurs du marché",
+        "lessonId": "pilot.september.LSN2-PS-9012",
+        "kinds": [
+          "sort_by_group",
+          "sort_by_group",
+          "sort_by_group"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "sort_by_group"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets",
+      "guided_practice"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "GS",
+      "PS"
+    ],
+    "browserVersion": "156.0.8078.4",
+    "geometry": [
+      {
+        "grade": "GS",
+        "stage": "sort_by_group",
+        "size": "390",
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(max-width: 760px)",
+          "(max-width: 560px)",
+          "(max-width: 759px)",
+          "(max-width: 899px)",
+          "(max-width: 1100px)",
+          "(max-width: 700px)",
+          "(max-width: 900px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 27,
+                "r": 131,
+                "t": 199.3,
+                "w": 104,
+                "h": 160.8
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 34,
+                "r": 124,
+                "t": 296.3,
+                "w": 90,
+                "h": 46.8
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 71.2,
+                "r": 86.8,
+                "t": 297.3,
+                "w": 15.6,
+                "h": 21
+              },
+              {
+                "l": 42.3,
+                "r": 115.7,
+                "t": 320.7,
+                "w": 73.4,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 143,
+                "r": 247,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 150,
+                "r": 240,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 5,
+            "lines": [
+              {
+                "l": 152.6,
+                "r": 237.4,
+                "t": 297.3,
+                "w": 84.8,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 259,
+                "r": 363,
+                "t": 199.3,
+                "w": 104,
+                "h": 160.8
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 266,
+                "r": 356,
+                "t": 296.3,
+                "w": 90,
+                "h": 46.8
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 303.2,
+                "r": 318.8,
+                "t": 297.3,
+                "w": 15.6,
+                "h": 21
+              },
+              {
+                "l": 274.5,
+                "r": 347.5,
+                "t": 320.7,
+                "w": 73.1,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      },
+      {
+        "grade": "GS",
+        "stage": "sort_by_group",
+        "size": "1440",
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(min-width: 900px)",
+          "(min-width: 760px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 516,
+                "r": 644,
+                "t": 190.2,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 531,
+                "r": 629,
+                "t": 311.2,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 569.6,
+                "r": 590.4,
+                "t": 313.2,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 531.1,
+                "r": 628.9,
+                "t": 346.8,
+                "w": 97.8,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 656,
+                "r": 784,
+                "t": 190.2,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 671,
+                "r": 769,
+                "t": 311.2,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 5,
+            "lines": [
+              {
+                "l": 709.6,
+                "r": 730.4,
+                "t": 313.2,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 676.9,
+                "r": 763.1,
+                "t": 346.8,
+                "w": 86.2,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 796,
+                "r": 924,
+                "t": 190.2,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 811,
+                "r": 909,
+                "t": 311.2,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 849.6,
+                "r": 870.4,
+                "t": 313.2,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 811.3,
+                "r": 908.7,
+                "t": 346.8,
+                "w": 97.4,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      },
+      {
+        "grade": "PS",
+        "stage": "sort_by_group",
+        "size": "390",
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(max-width: 760px)",
+          "(max-width: 560px)",
+          "(max-width: 759px)",
+          "(max-width: 899px)",
+          "(max-width: 1100px)",
+          "(max-width: 700px)",
+          "(max-width: 900px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 85,
+                "r": 189,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 92,
+                "r": 182,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 94.4,
+                "r": 179.6,
+                "t": 297.3,
+                "w": 85.2,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 201,
+                "r": 305,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 208,
+                "r": 298,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 212.7,
+                "r": 293.3,
+                "t": 297.3,
+                "w": 80.6,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      },
+      {
+        "grade": "PS",
+        "stage": "sort_by_group",
+        "size": "1440",
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(min-width: 900px)",
+          "(min-width: 760px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 586,
+                "r": 714,
+                "t": 167.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 601,
+                "r": 699,
+                "t": 288.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 639.6,
+                "r": 660.4,
+                "t": 290.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 606.6,
+                "r": 693.4,
+                "t": 324.3,
+                "w": 86.8,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 726,
+                "r": 854,
+                "t": 167.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 741,
+                "r": 839,
+                "t": 288.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 6,
+            "lines": [
+              {
+                "l": 779.6,
+                "r": 800.4,
+                "t": 290.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 749.7,
+                "r": 830.3,
+                "t": 324.3,
+                "w": 80.7,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2026-09-09",
+    "batch": "1",
+    "result": "passed",
+    "checks": 168,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "La petite phrase longue",
+        "lessonId": "pilot.september.LSN2-MS-9013",
+        "kinds": [
+          "listen_and_choose",
+          "listen_and_choose",
+          "listen_and_choose"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "listen_and_choose"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets",
+      "guided_practice"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-10",
+    "batch": "1",
+    "result": "passed",
+    "checks": 352,
+    "grades": {
+      "GS": {
+        "result": "passed",
+        "assets": 27,
+        "title": "Le mot dans la phrase",
+        "lessonId": "pilot.september.LSN2-GS-9014",
+        "kinds": [
+          "listen_and_choose",
+          "listen_and_choose",
+          "listen_and_choose"
+        ]
+      },
+      "MS": {
+        "result": "passed",
+        "assets": 23,
+        "title": "Grand, petit, rond",
+        "lessonId": "pilot.september.LSN2-MS-9014",
+        "kinds": [
+          "listen_and_choose",
+          "listen_and_choose",
+          "listen_and_choose"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "listen_and_choose"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets",
+      "guided_practice"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "GS",
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-11",
+    "batch": "1",
+    "result": "passed",
+    "checks": 269,
+    "grades": {
+      "PS": {
+        "result": "passed",
+        "assets": 18,
+        "title": "Je commence, je m’arrête",
+        "lessonId": "pilot.september.LSN2-PS-9015",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      },
+      "GS": {
+        "result": "passed",
+        "assets": 14,
+        "title": "Parce qu’il pleut",
+        "lessonId": "pilot.september.LSN2-GS-9015",
+        "kinds": [
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "PS",
+      "GS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-14",
+    "batch": "1",
+    "result": "passed",
+    "checks": 341,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 26,
+        "title": "Les amis de la même famille",
+        "lessonId": "pilot.september.LSN2-MS-9016",
+        "kinds": [
+          "sort_by_group",
+          "sort_by_group",
+          "sort_by_group"
+        ]
+      },
+      "PS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "Répète avec Oka",
+        "lessonId": "pilot.september.LSN2-PS-9016",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice",
+      "sort_by_group"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "MS",
+      "PS"
+    ],
+    "browserVersion": "156.0.8078.4",
+    "geometry": [
+      {
+        "grade": "MS",
+        "stage": "sort_by_group",
+        "size": "390",
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(max-width: 760px)",
+          "(max-width: 560px)",
+          "(max-width: 759px)",
+          "(max-width: 899px)",
+          "(max-width: 1100px)",
+          "(max-width: 700px)",
+          "(max-width: 900px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 85,
+                "r": 189,
+                "t": 199.3,
+                "w": 104,
+                "h": 160.8
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 92,
+                "r": 182,
+                "t": 296.3,
+                "w": 90,
+                "h": 46.8
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 129.2,
+                "r": 144.8,
+                "t": 297.3,
+                "w": 15.6,
+                "h": 21
+              },
+              {
+                "l": 100.5,
+                "r": 173.5,
+                "t": 320.7,
+                "w": 73.1,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 201,
+                "r": 305,
+                "t": 199.3,
+                "w": 104,
+                "h": 137.4
+              },
+              "scrollWidth": 94,
+              "clientWidth": 94,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "104px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 208,
+                "r": 298,
+                "t": 296.3,
+                "w": 90,
+                "h": 23.4
+              },
+              "scrollWidth": 90,
+              "clientWidth": 90,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px -8px",
+              "padding": "0px",
+              "display": "block",
+              "width": "90px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "break-word",
+              "wordBreak": "normal",
+              "hyphens": "none",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 1,
+            "tokenCount": 2,
+            "longestTokenChars": 8,
+            "lines": [
+              {
+                "l": 210.4,
+                "r": 295.5,
+                "t": 297.3,
+                "w": 85.1,
+                "h": 21
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      },
+      {
+        "grade": "MS",
+        "stage": "sort_by_group",
+        "size": "1440",
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "devicePixelRatio": 1,
+        "mediaMatched": [
+          "(prefers-reduced-motion: reduce)",
+          "(min-width: 900px)",
+          "(min-width: 760px)"
+        ],
+        "htmlFontSize": "16px",
+        "overflowing": [],
+        "overflowingCount": 0,
+        "sortCards": [
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 586,
+                "r": 714,
+                "t": 167.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 601,
+                "r": 699,
+                "t": 288.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 7,
+            "lines": [
+              {
+                "l": 639.6,
+                "r": 660.4,
+                "t": 290.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 601.3,
+                "r": 698.7,
+                "t": 324.3,
+                "w": 97.4,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          },
+          {
+            "button": {
+              "tag": "button",
+              "classes": [
+                "discover-card",
+                "Fc_jtG_sortItem"
+              ],
+              "rect": {
+                "l": 726,
+                "r": 854,
+                "t": 167.7,
+                "w": 128,
+                "h": 205.2
+              },
+              "scrollWidth": 118,
+              "clientWidth": 118,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "500",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "14px 10px 12px",
+              "display": "grid",
+              "width": "128px",
+              "minWidth": "0px",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "label": {
+              "tag": "span",
+              "classes": [
+                "discover-card__label"
+              ],
+              "rect": {
+                "l": 741,
+                "r": 839,
+                "t": 288.7,
+                "w": 98,
+                "h": 67.2
+              },
+              "scrollWidth": 98,
+              "clientWidth": 98,
+              "fontFamily": "ui-rounded, \"SF Pro Rounded\", Nunito, \"Varela Round\", \"Arial Rounded MT Bold\", \"Trebuchet MS\", system-ui, sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "800",
+              "letterSpacing": "normal",
+              "margin": "0px",
+              "padding": "0px",
+              "display": "block",
+              "width": "98px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "overflowWrap": "normal",
+              "wordBreak": "normal",
+              "hyphens": "manual",
+              "whiteSpace": "normal"
+            },
+            "lineCount": 2,
+            "tokenCount": 2,
+            "longestTokenChars": 8,
+            "lines": [
+              {
+                "l": 779.6,
+                "r": 800.4,
+                "t": 290.7,
+                "w": 20.8,
+                "h": 28
+              },
+              {
+                "l": 746.6,
+                "r": 833.4,
+                "t": 324.3,
+                "w": 86.7,
+                "h": 28
+              }
+            ],
+            "brokenMidWord": false,
+            "labelOverflowsX": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2026-09-16",
+    "batch": "1",
+    "result": "passed",
+    "checks": 176,
+    "grades": {
+      "GS": {
+        "result": "passed",
+        "assets": 23,
+        "title": "Avant ou après le repas ?",
+        "lessonId": "pilot.september.LSN2-GS-9018",
+        "kinds": [
+          "listen_and_choose",
+          "listen_and_choose",
+          "listen_and_choose"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "listen_and_choose"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets",
+      "guided_practice"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "GS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-17",
+    "batch": "1",
+    "result": "passed",
+    "checks": 168,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "Parce que, puis, dans",
+        "lessonId": "pilot.september.LSN2-MS-9019",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-18",
+    "batch": "1",
+    "result": "passed",
+    "checks": 168,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "La ronde des règles",
+        "lessonId": "pilot.september.LSN2-MS-9020",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-22",
+    "batch": "1",
+    "result": "passed",
+    "checks": 324,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 23,
+        "title": "Qui court sous l’arbre ?",
+        "lessonId": "pilot.september.LSN2-MS-9022",
+        "kinds": [
+          "listen_and_choose",
+          "listen_and_choose",
+          "listen_and_choose"
+        ]
+      },
+      "GS": {
+        "result": "passed",
+        "assets": 20,
+        "title": "Celui qui porte le panier",
+        "lessonId": "pilot.september.LSN2-GS-9022",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice",
+      "listen_and_choose"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 16,
+    "failures": [],
+    "expectedGrades": [
+      "MS",
+      "GS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-24",
+    "batch": "1",
+    "result": "passed",
+    "checks": 168,
+    "grades": {
+      "PS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "Aide-moi, s’il te plaît",
+        "lessonId": "pilot.september.LSN2-PS-9024",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "PS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-25",
+    "batch": "1",
+    "result": "passed",
+    "checks": 168,
+    "grades": {
+      "GS": {
+        "result": "passed",
+        "assets": 21,
+        "title": "Choisir ensemble",
+        "lessonId": "pilot.september.LSN2-GS-9025",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "GS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  },
+  {
+    "day": "2026-09-29",
+    "batch": "1",
+    "result": "passed",
+    "checks": 180,
+    "grades": {
+      "MS": {
+        "result": "passed",
+        "assets": 24,
+        "title": "Je raconte avec Oka",
+        "lessonId": "pilot.september.LSN2-MS-9027",
+        "kinds": [
+          "guided_practice",
+          "guided_practice",
+          "guided_practice"
+        ]
+      }
+    },
+    "kindsPlayed": [
+      "guided_practice"
+    ],
+    "newKindsNotRepresented": [
+      "order_sequence",
+      "build_collection",
+      "match_equal_sets"
+    ],
+    "axe": [],
+    "screenshots": 8,
+    "failures": [],
+    "expectedGrades": [
+      "MS"
+    ],
+    "browserVersion": "156.0.8078.4"
+  }
+]

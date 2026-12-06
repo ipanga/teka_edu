@@ -27,7 +27,7 @@ const day = (name: string) => date(name, { mode: "string" });
 
 export const tekaV2Pilot = pgSchema("teka_v2_pilot");
 
-export const V2_PILOT_CONTENT_ORIGINS = ["fictional_fixture"] as const;
+export const V2_PILOT_CONTENT_ORIGINS = ["fictional_fixture", "canonical"] as const;
 export const V2_PILOT_EDITION_EVENT_KINDS = ["published", "withdrawn", "superseded"] as const;
 export const V2_PILOT_RESUME_POLICIES = ["resume_allowed", "closed"] as const;
 export const V2_PILOT_STAFF_ROLES = ["pedagogical_admin", "editorial_owner"] as const;
@@ -104,10 +104,10 @@ export const v2PilotLessonEdition = tekaV2Pilot.table(
     check("lesson_edition_lesson_key_format", sql`${t.lessonKey} ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{1,95}$'`),
     check("lesson_edition_version_no_check", sql`${t.versionNo} between 1 and 1000`),
     check("lesson_edition_date_in_year", sql`${t.assignmentDate} between ${t.yearStart} and ${t.yearEnd}`),
-    check("lesson_edition_pilot_window", sql`extract(month from ${t.assignmentDate}) = 9`),
+    check("lesson_edition_pilot_window", sql`${t.contentOrigin} = 'canonical' or extract(month from ${t.assignmentDate}) = 9`),
     check("lesson_edition_slot_check", sql`${t.slot} between 1 and 4`),
     check("lesson_edition_basis_check", sql`${t.baseLessonVersionId} is not null or ${t.objectiveVersionId} is not null`),
-    check("lesson_edition_origin_check", sql`${t.contentOrigin} = 'fictional_fixture'`),
+    check("lesson_edition_origin_check", sql`${t.contentOrigin} in ('fictional_fixture', 'canonical')`),
     check("lesson_edition_template_ref_check", sql`${t.templateRef} ~ '^[a-z0-9][a-z0-9.-]{1,63}/[0-9]{1,4}$'`),
     check("lesson_edition_schema_ref_check", sql`${t.schemaRef} ~ '^[a-z0-9][a-z0-9.-]{1,63}/[0-9]{1,4}$'`),
     check("lesson_edition_content_check", sql`jsonb_typeof(${t.content}) = 'object' and octet_length(${t.content}::text) <= 65536`),
