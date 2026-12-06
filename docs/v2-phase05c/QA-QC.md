@@ -79,3 +79,64 @@ Rights clearance, educator and French listening review, supervised child tests, 
 | Reused, not rerun | candidate web image (no build input changed since `0790fb8`), browser and content evidence (application and content unchanged since `30ce3b3`), recovery rehearsal (backup tooling unchanged) | `git diff` of the build inputs |
 
 Self-review covered the design and the documents only and is not presented as independent.
+
+**Post-closure review fixes (2026-12-06, after `eeabb6d`; no verdict change).** A second fresh-context reviewer
+session (code reading only, no tests run) reported findings 1–12 on the release tooling; findings 5–8 were out of
+scope for this fix. Confirmed and fixed, each with a behaviour test:
+
+| Finding | Fix | Test (fake-Docker scenario) | Shown to fail without the fix |
+| --- | --- | --- | --- |
+| 1 recovery re-read the owner record after judging it; age not re-applied to what is moved | single observation (identity + owner bytes + identity), liveness/age from it, `flock` serialisation, identity + bytes re-checked after the move | `review 1: recovery judges ONE observation…`, `…age check applies to the instance that is moved…`, `…one lock recovery at a time` | yes (pre-fix scripts, file-system pause shim) |
+| 2 dbops checked `.lock` before creating `.dbops-lock` | acquire `.dbops-lock`, then check `.lock` (EXIT trap releases) | `review 2: dbops takes its own lock before checking the web lock…` (+ rollback not blocked) | yes |
+| 3 `$(...)` captures lost `die` (errexit off) | `\|\| exit 1` on the `approval_mode` capture (both tools) and the `V2_MEDIA_ROOT` / `V2_COMMON_MANIFEST_SHA256` captures in `teka-dbops.sh` `media_root_ok` | `review 3: a malformed or duplicated V2_COMMON_MANIFEST_SHA256…` | yes for `teka-dbops.sh`; the release-tool assertions pass before and after (its read is top-level, already strict) |
+| 4 "lock not removed" tests passed without the PID guard | new test replaces the owner record mid-run (release and dbops) | `review 4: a run whose lock record was replaced never removes it on exit…` | yes (PID guard removed: 2 assertions fail) |
+| 9 dry run skipped the container-owner check | check moved before the dry-run exit | `review 9: a v2-disable dry run refuses what the real run refuses…` | yes |
+| 10 put-back could nest inside a new `.lock` | `mv -n -T` put-back; if it cannot, the lock stays aside, named and audited | `review 10: a replaced lock is put back without nesting…` | yes |
+| 12 duplicate `local mode` | removed | static (`test_v2_tooling.py`) | static only |
+
+Counts: fake-Docker 657 → **723/723**; Python 161 → **165 OK** (new static contracts: acquire-then-check order,
+strict captures, single-observation/no-clobber recovery; `approval_mode` added to the byte-identical helper list).
+Pre-fix scripts + new tests: 697 passed, 26 failed (all in the new scenarios). Logs:
+`/private/tmp/teka-v2-phase05c.P30Na8/postreview-*.log`. Deterministic tests only; the fixes were not re-reviewed by a
+separate session.
+
+**Second post-closure review fixes (2026-12-06, after `4476507`; no verdict change).** An independent reviewer of
+commit `4476507` (code reading only) reported findings 1–5 and 7 on the lock handling (finding 6 was not part of this
+work order). Each was first reproduced by a new behaviour test against the `4476507` scripts, then fixed:
+
+| Finding | Confirmed | Fix | Test (fake-Docker scenario) | Fails on `4476507` |
+| --- | --- | --- | --- | --- |
+| 1 `mkdir .lock` then owner write: a holder paused > 60 s between them could have its live, ownerless lock recovered; on resume it wrote its owner into the recoverer's lock and both ran | yes | shared `lock_publish` (byte-identical in both tools): owner record in a private `<lock>.new.<pid>`, `mv -n -T` onto the lock name, held only if the temp is gone and the owner bytes are ours; loss removes the temp; `status` reports temps (live/gone); recovery does not delete them (they block nothing) | `review2 1: only complete locks are published…` (release + dbops; holder paused in `proc_start` via the `cut` pause shim) | yes (9 assertions, incl. "resumed holder is refused", "owner record untouched") |
+| 2 `v2-disable --dry-run` exited 0 where the real run refuses on the lock | yes | the dry run calls the same judgement (`lock_recover_stale … 1`): live, unknown without flag, ownerless < 60 s, flock/GNU stat missing, recovery running, non-directory → refused; read-only flock probe, nothing created | `review2 2: a v2-disable dry run judges the lock exactly like the real run` | yes (11 assertions) |
+| 3 holder releases between the failed `take_lock` and the identity read → "lock disappeared … rerun" | yes | under the recovery flock, an absent `.lock` is taken once (`take_lock`) before refusing | `review2 3: a holder that releases while v2-disable examines the lock…` (`flock` pause shim) | yes (2 assertions) |
+| 4 verified move aside, then another run takes `.lock`: "nothing changed", no audit | yes | `stale lock moved aside …` audited right after verification; refusal names `.lock.stale-*`, says V2 not closed; `lock recovery incomplete` audited | `review2 4: a verified move aside is audited and named…` | yes (3 assertions) |
+| 5 a failed owner write left the process's own ownerless lock | yes | fixed by 1: the temp is removed, `take_lock` returns 2, refusal "cannot write the lock owner record", no lock left (release and dbops) | `review2 5: a failed owner-record write leaves no lock…` (zero file-size limit, SIGXFSZ ignored) | yes (7 assertions) |
+| 7 post-move check said "nothing changed" when the moved item was not a directory | yes | a non-directory `.lock` is refused before any move; a non-directory found after the move is put back and the message says so | `review2 7: a moved item that is not the judged lock directory is put back…` | yes (6 assertions) |
+
+The existing `review 2` scenario now pauses `teka-dbops.sh` just before it publishes its lock (the old `mkdir
+.dbops-lock` step no longer exists); its 4 assertions fail on `4476507` only because that pause point is absent there.
+New static contracts (`test_v2_tooling.py` `LockPublicationContract`; `lock_owner_bytes` and `lock_publish` added to
+the byte-identical helper list): 5 fail or error on `4476507`.
+
+Counts: fake-Docker 723 → **815/815**; Python 165 → **168 OK**. `4476507` scripts + new tests: fake-Docker 773 passed,
+42 failed (all in the new or re-pointed scenarios); Python 4 failed + 1 error. Logs:
+`/private/tmp/teka-v2-phase05c.P30Na8/postreview2-fake-release.log`, `postreview2-python.log`, exit codes
+`postreview2-exit.txt`. Emergency paths: `rollback` and `v2-disable` still never consult `.dbops-lock` (tested).
+Deterministic tests only; the fixes were not re-reviewed by a separate session.
+
+### 2026-12-06 — fresh-context review of 162138a (lock publication and recovery)
+
+Independent fresh-context reviewer (Claude Code subagent, read-only), reran `python3 -I -m unittest` (168 OK) and the
+offline fake-Docker suite (815 passed). **No correctness defect in the lock protocol.** Residual items, all fail
+closed (V2 never left wrongly open, no two operations run together), recorded and not fixed:
+
+| # | Severity | Item | Effect |
+| --- | --- | --- | --- |
+| 1 | minor | `audit()` write failure (disk full, file-size limit) inside `lock_recover_stale` exits under `set -e` right after the move-aside, before the message naming `.lock.stale-*` | `.lock` absent, V2 still open; rerun takes the lock. Fix: non-fatal audit in recovery + test |
+| 2 | minor | Non-directory `.lock` refusal says "inspect it (status)", but `status` only reports a directory | Operator sees no warning in `status`. Fix: report any `.lock` entry |
+| 3 | nit | Transient read-back failure after a successful publish leaves an own, ownerless-looking lock | Needs a v2-disable recovery; very unlikely |
+| 4 | nit | `.lock-recovery` being a directory: dry run says it would recover, real run fails with a bash redirection error | Both fail closed |
+| 5 | nit | `status` may label a crash temp "running" after PID reuse | Advisory only |
+
+Verdict unchanged (PASS WITH BLOCKERS; G4/G5/G6/G9 open). These are candidates for the next release-tool touch,
+before stage 1 of the Phase 06 package.

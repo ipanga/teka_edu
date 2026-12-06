@@ -38,6 +38,37 @@ teka-release.sh --root DIR status        # now prints "v2: disabled | opt-in ima
 Exit codes follow the tool header: 0 done | 1 refused, nothing changed | 3 enable failed, base application restored and
 verified | 4 restore not verified (act manually).
 
+**Lock recovery (`v2-disable` only; post-closure review fixes 2026-12-06).** A held `releases/.lock` is recovered only
+when it is provably stale, and only the exact lock *instance* that was judged is ever moved: recoveries are serialised
+by `flock` on `releases/.lock-recovery` (a second `v2-disable` meanwhile is refused); the tool reads the lock directory's
+identity (device, inode, birth and modification time), its owner record, and the identity again, and decides
+live/dead/unknown — and the one-minute age of an ownerless lock — from that single observation. It then moves the lock
+to `releases/.lock.stale-<UTC>.<pid>` with `mv -n -T` and checks the moved directory's identity and owner bytes. If they
+differ (the lock was replaced in between), it puts the lock back with `mv -n -T` (never over, never inside a lock created
+meanwhile) and refuses with nothing changed. If a new lock appeared in that window, the moved lock **stays** at
+`releases/.lock.stale-*`, the refusal names it and the audit log records `lock recovery aborted`: run `status`, establish
+from the owner record (PID + start time) whether that holder still runs, and only then restore or discard it by hand.
+Recovery needs `flock` and GNU `stat` (present on the Debian target; refused elsewhere).
+
+**Lock publication and recovery, second review (2026-12-06, after `4476507`).** Both tools publish only *complete*
+locks: the owner record (PID, start time, command) is written into a private temp directory `releases/.lock.new.<pid>`
+(`.dbops-lock.new.<pid>` for `teka-dbops.sh`), which is then renamed onto the lock name with `mv -n -T`; the lock is
+held only if the temp is gone **and** the lock's owner record is exactly the one written (coreutils 9.1 `mv -n` exits 0
+when it skips). A lock directory written by these tools therefore never exists without its owner record, however long
+its holder pauses, and an ownerless lock can only come from an older tool or a manual `mkdir`. If the owner record
+cannot be written (disk full, read-only), the run refuses with "cannot write the lock owner record", leaves neither a
+lock nor a temp, and exits 1. A temp left by a crash blocks nothing; `status` (both tools) reports it as "unpublished
+lock temp", naming whether its process still runs. Recovery does **not** delete temps: remove one by hand once
+`status` says its process no longer runs. `v2-disable --dry-run` now applies exactly the real run's lock judgement
+(live holder, ownerless lock without `--recover-stale-lock`, ownerless lock under a minute old, `flock`/GNU `stat`
+missing, a recovery already running, `.lock` not a plain directory: all refused) without moving anything and without
+creating `releases/.lock-recovery`. If the holder releases the lock while `v2-disable` examines it, `v2-disable` takes
+the free lock once instead of refusing. After a verified move aside the audit log records
+`stale lock moved aside by v2-disable holder=… moved=.lock.stale-…` at once; if another operation then takes `.lock`
+first, the refusal names the `.lock.stale-*` path, says V2 is **not** closed, and the audit records
+`lock recovery incomplete`. If what was moved is not the judged lock directory (e.g. replaced by a file meanwhile), it is
+put back and the refusal says so.
+
 ### 1.4 Opt-in record, inheritance and closure
 
 * **Default disabled.** No `releases/v2.env` = base compose file only, exactly the pre-05-C command lines. Existing
@@ -91,7 +122,13 @@ resolve to it; arch/os/user/revision/title checked). New target-conf keys (root-
 `V2_APPROVER_KEY_SHA256`; the media root is the validated `V2_MEDIA_ROOT`. Compose must render exactly the one service on
 exactly the pinned image. Its lock `releases/.dbops-lock` is separate: an operator session never blocks `v2-disable`
 or `rollback` (emergency paths); `deploy` and `v2-enable` refuse while it is held; a database operation is refused
-while a web release operation holds `releases/.lock`. On Linux both tools pass Docker root's own `HOME` (never an
+while a web release operation holds `releases/.lock`. Both tools take their OWN lock first and only then check the
+other's (`teka-dbops.sh` creates `.dbops-lock`, then refuses and releases it if `.lock` exists; `deploy`/`v2-enable`
+take `.lock`, then refuse if `.dbops-lock` exists), so two interleaved operations can never both proceed (post-closure
+review fix 2026-12-06; before, dbops checked `.lock` before creating its own lock). "Creates" means publishes a
+complete lock (owner record written in `.dbops-lock.new.<pid>`, then renamed with `mv -n -T`; §1.3), so the order holds
+at the publication step; an owner record that cannot be written refuses with nothing launched and no lock left. A malformed or duplicated
+`V2_COMMON_MANIFEST_SHA256` refuses the operator launch (it was previously treated as unset). On Linux both tools pass Docker root's own `HOME` (never an
 inherited one: `sudo -E` cannot select a daemon or a compose plugin) and require the `default` Docker context. Start and end (exit code,
 argument hash, never the arguments) are audited. The V1 `migrator` service uses the same launcher
 (`migrator <sha> --confirm=db-<12 hex> -- verify|migrate …|curriculum|provision-role …`).
@@ -118,9 +155,16 @@ Two independent paths; either one makes V2 unreachable, and both are idempotent.
    | --- | --- |
    | V2 open on the recorded current release | recreate from `teka.env`, verify healthy/ready and no V2 settings, archive the record (exit 0) |
    | Lock left by a dead process (owner record PID + start time no longer live) | lock moved to `releases/.lock.stale-*` (kept as evidence), audited, then closed as above |
-   | Lock without an owner record (pre-05-C tool or interrupted write) | refused unless `--recover-stale-lock` is given explicitly, and never while the lock is less than a minute old |
-   | Two recoveries at once | the moved-aside record must equal the one judged stale, otherwise refused; a process only ever removes a lock whose owner record names it |
-   | Container not Compose project `tootiye-prod` / service `web` | **refused** before any recreate: use path 1 |
+   | Lock without an owner record (older tool or manual `mkdir`; the current tools never publish one) | refused unless `--recover-stale-lock` is given explicitly, and never while the lock is less than a minute old |
+   | `releases/.lock` is not a plain directory | **refused**, nothing moved; resolve by hand (§1.3) |
+   | Holder releases the lock while `v2-disable` examines it | the free lock is taken once and V2 closed (no refusal) |
+   | Stale lock moved aside, then another operation takes `.lock` first | **refused, V2 not closed**; the move is audited (`stale lock moved aside …`, `lock recovery incomplete`) and the refusal names the `.lock.stale-*` path |
+   | Owner record cannot be written (disk full, read-only) | **refused**, no lock and no temp left: fix the disk and rerun, or use path 1 |
+   | `--dry-run` | the same lock judgement as the real run (every refusal above), nothing moved or created |
+   | Two recoveries at once | serialised by `flock`: the second is refused (nothing changed); see §1.3 |
+   | Lock replaced between the judgement and the move (another operation took the name) | only the judged instance (directory identity + owner bytes) is ever moved; otherwise put back with `mv -n -T` and refused; if a new lock appeared meanwhile, the moved one is kept as `releases/.lock.stale-*`, named and audited (`lock recovery aborted`): resolve by hand (§1.3) |
+   | Own lock replaced while running | a process only ever removes a lock whose owner record names its PID (both tools; tested by replacing the record mid-run) |
+   | Container not Compose project `tootiye-prod` / service `web` | **refused** before any recreate, also by `--dry-run` (post-closure review fix): use path 1 |
    | Lock held by a live process | **refused**, never overridden: wait, or use path 1 |
    | Residual `releases/v2.env.next` (interrupted `v2-enable`) | removed and audited, then closed |
    | Record present, container already without V2 settings | record archived, no recreate (`record-only`) |
@@ -129,7 +173,8 @@ Two independent paths; either one makes V2 unreachable, and both are idempotent.
    | No `releases/` and no V2 settings / already disabled | no-op, exit 0 (repeatable) |
    | No `releases/` but V2 settings present | **refused** (previously exited 0): use path 1 |
 
-   `status` names the lock holder (live/dead/unknown) and a residual `v2.env.next`.
+   `status` names the lock holder (live/dead/unknown), unpublished lock temps (`.lock.new.*`, `.dbops-lock.new.*`) and a
+   residual `v2.env.next`.
 3. Schema, data, approvals and media folders are kept. Migrations are forward only.
 4. **After an application rollback to V1** the database is still at 0026 and the exact V1 *migrator* refuses the extra
    V2 schemas (B2). Database tooling (verify, backup checks, switches) keeps using the newer, schema-compatible migrator
@@ -140,8 +185,8 @@ Two independent paths; either one makes V2 unreachable, and both are idempotent.
 
 | Test | Covers | State 2026-12-06 |
 | --- | --- | --- |
-| `deploy/ovh/web/tests/test-teka-release.sh` (incl. "Phase 05-C" scenarios, fake Docker, disposable container only) | default-disabled, config validation, media/overlay refusals, enable record + idempotence, failed enable restore (exit 3), no inheritance on deploy / failed deploy / rollback, disable, manual-overlay detection, offline-mode evidence, lock, static "no manual path" | **513 offline assertions passed** (`evidence/fake-docker-scenarios.txt`) |
-| `deploy/ovh/web/tests/test_v2_tooling.py` and the existing Python release tests (`test_teka_release.py`, `test_offline_*.py`, `test_workflows.py`) | overlay, operator Compose file, tool and application constants agree; close-before-recreate ordering; no operator code in the release tool; unchanged contracts | **154 Python release tests passed** (`evidence/python-release.txt`) |
+| `deploy/ovh/web/tests/test-teka-release.sh` (incl. "Phase 05-C" scenarios, fake Docker, disposable container only) | default-disabled, config validation, media/overlay refusals, enable record + idempotence, failed enable restore (exit 3), no inheritance on deploy / failed deploy / rollback, disable, manual-overlay detection, offline-mode evidence, lock, static "no manual path" | **815/815 offline assertions passed** 2026-12-06 after the second post-closure review (log `/private/tmp/teka-v2-phase05c.P30Na8/postreview2-fake-release.log`; `evidence/fake-docker-scenarios.txt` holds the earlier 513-assertion run) |
+| `deploy/ovh/web/tests/test_v2_tooling.py` and the existing Python release tests (`test_teka_release.py`, `test_offline_*.py`, `test_workflows.py`) | overlay, operator Compose file, tool and application constants agree; close-before-recreate ordering; no operator code in the release tool; unchanged contracts | **168 Python release tests OK** 2026-12-06 after the second post-closure review (log `/private/tmp/teka-v2-phase05c.P30Na8/postreview2-python.log`; `evidence/python-release.txt` holds the earlier 154-test run) |
 | Rendered Compose (base, overlay, operator) | closed default, read-only media mount, capability drops | **Rendered output matches** (`evidence/compose-render.txt`) |
 | Built Linux operator image, `calendar` dry run | image closure, entrypoint, no network | **Passed under `--network none`** (`evidence/operator-calendar-dry-run.txt`) |
 | Final strictly integrated operator test; optional exact operator proof | operator + release tool + V1 image together | **Passed locally 2026-12-06:** operator 28/28 (incl. 8 negative guards), exact V1 smoke 29 PASS + 1 NOT_EXECUTED by design (`evidence/operator-exact/run.txt`) |
