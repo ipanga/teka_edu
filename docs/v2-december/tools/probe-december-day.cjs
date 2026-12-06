@@ -12,7 +12,13 @@
  *   - asset bytes are probed from a SECOND page, so the play page's own media requests (pictures and
  *     audio the player itself loads) are counted and must all answer 200/206/304;
  *   - decoded picture sizes (wide 768×512 noted) and audio durations (max reported) are recorded;
- *   - the audio error / missing-audio messages must never show.
+ *   - the audio error / missing-audio messages must never show;
+ *   - layout (Phase 06 UI D1-D5): at 1440x900 and 390x844, on every practice screen and again after a wrong
+ *     answer + « Réessayer »: no horizontal overflow, no picture outside the viewport, every card reachable
+ *     (scrolled into view, fully visible, elementFromPoint at its centre is the card), labels and pictures inside
+ *     their card, no word broken inside the word, no overlapping cards; at 1440 a pointer resting on a card's
+ *     bottom edge keeps it hovered (no hover flicker), with and without reduced motion. These FAIL the grade
+ *     (TEKA_V2_PROBE_LAYOUT=observe records them only, as before).
  *
  *   node docs/v2-december/tools/probe-december-day.cjs YYYY-MM-DD BATCH FIXTURE.json OUTDIR   (cwd: repo root)
  *
@@ -44,10 +50,16 @@ const ENGINE_OK = ["chromium", "webkit", "firefox"].includes(ENGINE);
 const SUFFIX = ENGINE_OK && ENGINE !== "chromium" ? `-${ENGINE}` : "";
 if (SUFFIX) report.engine = ENGINE;
 
-/** App defects seen while the lesson still plays (layout): reported, and they do not fail the lesson. */
+/**
+ * Layout defects seen while the lesson still plays. Since Phase 06 (UI D1-D5, 2026-12-06) every one is ALSO a
+ * failure of its grade (the lesson is still played to the end so that every defect is collected); set
+ * TEKA_V2_PROBE_LAYOUT=observe to get the earlier record-only behaviour.
+ */
+const LAYOUT_STRICT = process.env.TEKA_V2_PROBE_LAYOUT !== "observe";
 let currentGrade = null;
 function defect(kind, extra = {}) {
   report.defects.push({ kind, grade: currentGrade, step: report.step, ...extra });
+  if (LAYOUT_STRICT) report.failures.push({ grade: currentGrade, step: report.step, reason: `layout ${kind}${extra.size ? ` at ${extra.size}` : ""}` });
 }
 
 class CheckFailed extends Error {}
@@ -244,6 +256,21 @@ async function shoot(page, grade, stage) {
           .filter(({ r }) => r.right > window.innerWidth + 1 && r.width > 0)
           .slice(0, 12)
           .map(({ e, r }) => `${e.tagName}.${[...e.classList].join(".")} l${Math.round(r.left)} r${Math.round(r.right)} pos:${getComputedStyle(e).position}`),
+        // Intrinsic minimum widths of the player grid's rows (which one forces the track wider than the viewport).
+        grid: (() => {
+          const g = document.querySelector(".screen--player");
+          if (!g) return null;
+          const mc = (el) => {
+            const old = el.style.width;
+            el.style.width = "min-content";
+            const v = Math.round(el.getBoundingClientRect().width);
+            el.style.width = old;
+            return v;
+          };
+          const bar = g.querySelector("header.player-bar");
+          const parts = bar ? [bar, ...bar.querySelectorAll("*")].filter((e) => e.tagName !== "path").map((e) => { const cs = getComputedStyle(e); return `${e.tagName}.${[...e.classList].join(".")} w${Math.round(e.getBoundingClientRect().width)} mc${mc(e)} ${cs.display}/${cs.position} pad${cs.paddingLeft},${cs.paddingRight} minw${cs.minWidth} gap${cs.columnGap}`; }) : [];
+          return { columns: getComputedStyle(g).gridTemplateColumns, rows: [...g.children].filter((c) => getComputedStyle(c).position !== "absolute").map((c) => `${c.tagName}.${[...c.classList].join(".")} mc${mc(c)}`), bar: parts };
+        })(),
       }));
       process.stderr.write(`[debug] overflow ${size} ${stage} ${JSON.stringify(wide)}\n`);
     }
@@ -252,10 +279,160 @@ async function shoot(page, grade, stage) {
     const outside = await page.evaluate(() => [...document.querySelectorAll(".teka-phase01 img")].filter((i) => { const r = i.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > window.innerWidth + 1); }).length);
     if (outside > 0) defect("pictures_outside_viewport", { size: Number(size), stage, pictures: outside });
     if (size === "390" && stage === "sort_by_group") sortLabels = await measureSortLabels(page);
+    await cardChecks(page, Number(size), stage);
   }
   await page.setViewportSize(SIZES[1440]);
+  if (stage !== "home" && stage !== "intro" && stage !== "complete") await hoverChecks(page, stage);
   if (sortLabels && sortLabels.total > 0) {
     check(sortLabels.outside === 0, `sort item labels inside their button border at 390 (${grade}, ${day}): ${sortLabels.outside} of ${sortLabels.total} outside or not visible`);
+  }
+}
+
+/* ------------------------------------------------------------------ layout assertions (UI D1-D5) */
+
+const CARDS = ".step--choice button.discover-card, .step--choice li.discover-card, .step--choice button.option";
+
+/** Waits for two frames so a viewport change or a state change is laid out before it is measured. */
+async function settle(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+/**
+ * D3 / D5: every card of the activity keeps its label and picture inside its own border, no label word is broken
+ * inside the word (a break at an existing hyphen is allowed), and no two cards overlap.
+ */
+async function cardContentProblems(page) {
+  return page.evaluate((selector) => {
+    const problems = [];
+    const cards = [...document.querySelectorAll(selector)].filter((c) => c.getBoundingClientRect().width > 0);
+    const inner = (el) => {
+      const b = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      return { left: b.left + parseFloat(s.borderLeftWidth) - 1, right: b.right - parseFloat(s.borderRightWidth) + 1, top: b.top + parseFloat(s.borderTopWidth) - 1, bottom: b.bottom - parseFloat(s.borderBottomWidth) + 1 };
+    };
+    const outside = (r, box) => r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom;
+    const labelOf = (card) => card.querySelector(":scope > .discover-card__label, :scope > .option__label");
+    const nameOf = (card) => (labelOf(card)?.textContent ?? card.getAttribute("aria-label") ?? "").trim().slice(0, 40);
+    for (const card of cards) {
+      const box = inner(card);
+      const label = labelOf(card);
+      if (label && getComputedStyle(label).visibility === "visible") {
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const lines = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+        if (lines.some((r) => outside(r, box))) problems.push({ kind: "card_label_outside_card", card: nameOf(card) });
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          for (const m of node.data.matchAll(/[^\s-]+/g)) {
+            const word = document.createRange();
+            word.setStart(node, m.index);
+            word.setEnd(node, m.index + m[0].length);
+            const tops = new Set([...word.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+            if (tops.size > 1) problems.push({ kind: "card_label_word_broken", card: nameOf(card), word: m[0] });
+          }
+        }
+      }
+      const visual = card.querySelector(":scope > .visual");
+      if (visual) {
+        const v = visual.getBoundingClientRect();
+        if (v.width > 0 && (v.left < box.left || v.right > box.right)) problems.push({ kind: "card_picture_outside_card", card: nameOf(card) });
+      }
+    }
+    for (let i = 0; i < cards.length; i += 1) {
+      const a = cards[i].getBoundingClientRect();
+      for (let j = i + 1; j < cards.length; j += 1) {
+        const b = cards[j].getBoundingClientRect();
+        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (w > 1 && h > 1) problems.push({ kind: "cards_overlap", card: nameOf(cards[i]), other: nameOf(cards[j]) });
+      }
+    }
+    return problems;
+  }, CARDS);
+}
+
+/**
+ * D1 / D3: every card can be brought into the stage's visible area by scrolling (scrollIntoView, as a browser
+ * would on Tab or a wheel would by hand): it is then fully visible when it fits, and the point at the centre of
+ * its visible part hits the card itself (elementFromPoint), so a pointer can reach it.
+ */
+async function cardReachProblems(page) {
+  const count = await page.locator(CARDS).count();
+  const problems = [];
+  for (let i = 0; i < count; i += 1) {
+    const card = page.locator(CARDS).nth(i);
+    await card.evaluate((el) => el.scrollIntoView({ block: "nearest", inline: "nearest" }));
+    await settle(page);
+    const r = await card.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      if (box.width === 0) return null;
+      const stage = el.closest("section.stage")?.getBoundingClientRect() ?? { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
+      const top = Math.max(stage.top, 0);
+      const bottom = Math.min(stage.bottom, innerHeight);
+      const left = Math.max(stage.left, 0);
+      const right = Math.min(stage.right, innerWidth);
+      const fits = box.height <= bottom - top + 1 && box.width <= right - left + 1;
+      const fully = box.top >= top - 1 && box.bottom <= bottom + 1 && box.left >= left - 1 && box.right <= right + 1;
+      const vt = Math.max(box.top, top);
+      const vb = Math.min(box.bottom, bottom);
+      const vl = Math.max(box.left, left);
+      const vr = Math.min(box.right, right);
+      const hit = vb - vt >= 1 && vr - vl >= 1 ? document.elementFromPoint((vl + vr) / 2, (vt + vb) / 2) : null;
+      const name = (el.querySelector(".discover-card__label, .option__label")?.textContent ?? el.getAttribute("aria-label") ?? "").trim().slice(0, 40);
+      return { name, fits, fully, reachable: hit !== null && el.contains(hit), above: box.top < top - 1 };
+    });
+    if (!r) continue;
+    if (!r.reachable) problems.push({ kind: "card_unreachable", card: r.name, above: r.above });
+    else if (r.fits && !r.fully) problems.push({ kind: "card_not_fully_visible", card: r.name, above: r.above });
+  }
+  return problems;
+}
+
+/** Card content, reachability and overflow at the current viewport; every problem is a layout failure. */
+async function cardChecks(page, size, stage) {
+  await settle(page);
+  report.layoutChecks = (report.layoutChecks ?? 0) + 1;
+  for (const { kind, ...detail } of [...(await cardContentProblems(page)), ...(await cardReachProblems(page))]) defect(kind, { size, stage, ...detail });
+  const px = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (px > 1 && stage.startsWith("retry")) defect("horizontal_overflow", { size, stage, px });
+}
+
+/**
+ * D2: with the pointer resting 2 px above the bottom edge of a card, the card stays hovered for a whole second
+ * (the hover lift must not move the card out from under the pointer). Checked with and without reduced motion.
+ */
+async function hoverChecks(page, stage) {
+  const targets = [".step--choice button.option:not([aria-disabled=true])", ".step--choice button.discover-card:not([aria-disabled=true])", ".step--choice li.discover-card"];
+  try {
+    for (const motion of ["no-preference", "reduce"]) {
+      await page.emulateMedia({ reducedMotion: motion });
+      for (const selector of targets) {
+        const card = page.locator(selector).first();
+        if ((await card.count()) === 0) continue;
+        await park(page);
+        await card.evaluate((el) => el.scrollIntoView({ block: "center", inline: "nearest" }));
+        await settle(page);
+        await page.waitForTimeout(250);
+        const box = await card.boundingBox();
+        if (!box) continue;
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height - 2);
+        const states = await card.evaluate(async (el) => {
+          const out = [];
+          const t0 = performance.now();
+          while (performance.now() - t0 < 1000) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            out.push(el.matches(":hover"));
+          }
+          return out;
+        });
+        report.hoverChecks = (report.hoverChecks ?? 0) + 1;
+        const flips = states.filter((v, i) => i > 0 && v !== states[i - 1]).length;
+        if (flips > 0 || !states.every(Boolean)) defect("hover_unstable_at_bottom_edge", { size: 1440, stage, motion, target: selector.split(" ")[1], flips, frames: states.length });
+      }
+    }
+  } finally {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await park(page);
   }
 }
 
@@ -528,6 +705,13 @@ async function retryFlow(page, activity, entry) {
   report.step = `retry-undo:${activity.key}`;
   await undoLocal(page, activity);
   entry.retries += 1;
+  // D1: after a wrong answer and « Réessayer », every card is still reachable, at both sizes.
+  report.step = `retry-layout:${activity.key}`;
+  for (const [size, viewport] of Object.entries(SIZES)) {
+    await page.setViewportSize(viewport);
+    await cardChecks(page, Number(size), `retry:${activity.kind}`);
+  }
+  await page.setViewportSize(SIZES[1440]);
 }
 
 async function playGrade(page, child, grade, content, illustrationSha, entry) {
@@ -711,7 +895,9 @@ async function main() {
         report.step = "player-media";
         check(entry.playerMedia.bad === 0, "every media request of the player answered 200/206/304");
         check(entry.playerMedia.requests > 0, "the player itself loaded media");
-        entry.result = "passed";
+        const layout = report.defects.filter((d) => d.grade === grade).length;
+        if (layout > 0) entry.layoutDefects = layout;
+        entry.result = LAYOUT_STRICT && layout > 0 ? "failed" : "passed";
       } catch (error) {
         fail(grade, error);
         await shootFailure(page, grade);

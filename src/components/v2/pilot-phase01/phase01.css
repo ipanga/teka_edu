@@ -419,3 +419,24 @@
   .teka-phase01 .player-foot .mascot__figure { width: 84px; }
   .teka-phase01 .player-foot { min-height: 96px; }
 }
+
+/* ------------------------------------------------------------ Phase 06 layout corrections (UI D1-D5)
+   NOT part of the original; owner-authorized 2026-12-06 (docs/v2-phase06/UI-D1-D5.md). No colour, font, border,
+   shadow or size changes: only where a step goes when it does not fit, and the pointer side of the hover lift. */
+/* D1: a step taller than its scrolling stage overflows downwards, where it can be scrolled to; it is never
+   centred past the stage's top edge (the cards there could not be reached). Older engines keep `center`. */
+.teka-phase01 .step { justify-content: center; justify-content: safe center; }
+/* D2: the hover lift moves the card up from under a pointer resting on its bottom edge, which un-hovers it,
+   which drops it back under the pointer… on every frame. A transparent strip under the hovered card keeps
+   that pointer over the card; it is not drawn and takes no room. */
+.teka-phase01 .option:hover:not(:disabled)::before,
+.teka-phase01 .discover-card:hover::before { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 12px; }
+/* D4: the player grid's single column is exactly the screen's width. Its implicit `auto` column grew to a row's
+   minimum content width, which WebKit at 390 px sometimes measured 6 px too wide just after a resize (the whole
+   player then scrolled sideways); the rows already wrap or scroll their own content. */
+.teka-phase01 .screen--player { grid-template-columns: minmax(0, 1fr); }
+@media (prefers-reduced-motion: reduce) {
+  /* No hover movement at all when the child's device asks for reduced motion (the press stays). */
+  .teka-phase01 .option:hover:not(:disabled):not(:active):not(.is-out),
+  .teka-phase01 .discover-card:hover { transform: none; }
+}
