@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:48:57+00:00",
+  "generatedAt": "2026-12-06T14:49:05+00:00",
   "entries": [
     {
       "item": "ref/attested-v1.json",
@@ -242,8 +242,18 @@
     },
     {
       "item": "job:closing-candidate-web",
-      "status": "pending",
-      "detail": "no exit receipt"
+      "status": "not_run",
+      "detail": "candidate web image reused: no build input changed since 0790fb8 (see READINESS.md)"
+    },
+    {
+      "item": "job:closing-consolidated-0790fb8",
+      "status": "failed",
+      "detail": "exit 1"
+    },
+    {
+      "item": "job:candidate-web-build-0790fb8",
+      "status": "completed",
+      "detail": "exit 0"
     },
     {
       "item": "job:b4-capacity-attempt1",

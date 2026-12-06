@@ -164,6 +164,8 @@ for receipt, item in (
     ("capacity-detached-exit.txt", "job:capacity-sustained"),
     ("closing-validation-exit.txt", "job:closing-consolidated"),
     ("closing-candidate-web-exit.txt", "job:closing-candidate-web"),
+    ("0790fb8-closing-validation-exit.txt", "job:closing-consolidated-0790fb8"),
+    ("0790fb8-closing-candidate-web-exit.txt", "job:candidate-web-build-0790fb8"),
     ("b4-capacity-exit-attempt1.txt", "job:b4-capacity-attempt1"),
     ("b4-capacity-exit-attempt2.txt", "job:b4-capacity-attempt2"),
     ("b4-capacity-exit-attempt3.txt", "job:b4-capacity-attempt3"),
@@ -174,6 +176,8 @@ for receipt, item in (
     if p.is_file():
         code = p.read_text(encoding="utf-8").strip()
         note(item, "completed" if code == "0" else "failed", f"exit {code}")
+    elif item == "job:closing-candidate-web":
+        note(item, "not_run", "candidate web image reused: no build input changed since 0790fb8 (see READINESS.md)")
     else:
         note(item, "pending", "no exit receipt")
 
