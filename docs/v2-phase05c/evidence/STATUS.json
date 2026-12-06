@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:41:38+00:00",
+  "generatedAt": "2026-12-06T14:37:17+00:00",
   "entries": [
     {
       "item": "ref/attested-v1.json",
@@ -106,6 +106,10 @@
       "status": "archived"
     },
     {
+      "item": "operator-exact/run-0790fb8.txt",
+      "status": "archived"
+    },
+    {
       "item": "first:postgres-consolidated.txt",
       "status": "archived"
     },
@@ -194,9 +198,21 @@
       "status": "archived"
     },
     {
+      "item": "operator-exact/b2-j-before.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/b2-j-tools.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/b2-j-forward.json",
+      "status": "archived"
+    },
+    {
       "item": "capacity:smoke",
       "status": "archived",
-      "result": "completed_with_findings"
+      "result": "completed"
     },
     {
       "item": "capacity:capacity-work-earlier/sustained-20261206-114457.json",
@@ -206,7 +222,7 @@
     {
       "item": "capacity:sustained",
       "status": "archived",
-      "result": "completed_with_findings"
+      "result": "completed"
     },
     {
       "item": "job:capacity-first-attempt",
@@ -234,9 +250,24 @@
       "detail": "exit 2"
     },
     {
-      "item": "job:b4-capacity-20min",
+      "item": "job:b4-capacity-attempt2",
       "status": "failed",
       "detail": "exit 2"
+    },
+    {
+      "item": "job:b4-capacity-attempt3",
+      "status": "failed",
+      "detail": "exit 2"
+    },
+    {
+      "item": "job:b2-operator-rehearsal",
+      "status": "completed",
+      "detail": "exit 0"
+    },
+    {
+      "item": "job:b4-capacity-20min",
+      "status": "completed",
+      "detail": "exit 0"
     }
   ]
 }

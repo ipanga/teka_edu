@@ -31,7 +31,7 @@ V2_COMMON_MANIFEST_SHA256=<64 hex>                        # optional shared bund
 
 ```text
 teka-release.sh --root DIR v2-enable IMAGE_ID RELEASE_SHA --confirm=v2-<first 12 hex of IMAGE_ID> [--dry-run]
-teka-release.sh --root DIR v2-disable --confirm=v2-disable [--dry-run]
+teka-release.sh --root DIR v2-disable --confirm=v2-disable [--recover-stale-lock] [--dry-run]
 teka-release.sh --root DIR status        # now prints "v2: disabled | opt-in image=… release=…" and drift warnings
 ```
 
@@ -73,15 +73,28 @@ sudo "$T" --root "$ROOT" v2-enable "$IMAGE_ID" "$SHA" --confirm="v2-${IMAGE_ID:7
 sudo "$T" --root "$ROOT" v2-disable --confirm=v2-disable
 ```
 
-## 3. Signed operator (one-shot migrator image)
+## 3. Signed operator (one-shot migrator image), launched only by `teka-dbops.sh` (B1, closure 2026-12-06)
 
 ```sh
-cd "$ROOT/kit-teka"   # compose.migrator-v2.yaml and secrets as for compose.migrator.yaml
-export TEKA_V2_MEDIA_HOST_ROOT=… TEKA_V2_OPERATOR_INPUT_DIR=… TEKA_MIGRATOR_IMAGE=<verified migrator image ID> \
-       TEKA_EXPECTED_SYSTEM_IDENTIFIER=<owner-recorded> TEKA_V2_PRODUCTION_APPROVER_KEY_SHA256=<pin> TEKA_SECRETS_DIR=…
-docker compose -p teka-prod-dbops --env-file "$ROOT/dbops.env" -f compose.migrator-v2.yaml \
-  run --rm v2operator calendar --operator "<name>" --database teka_production [--execute --approval /v2in/approval.json …]
+D="$ROOT/kit-teka/teka-dbops.sh"
+sudo "$D" --root "$ROOT" status
+# inputs: one reviewed directory $ROOT/operator-input/<name> (operator-owned, no symlink, nothing group/world writable)
+sudo "$D" --root "$ROOT" v2-operator "$SHA" "<name>" --confirm="op-${MIGRATOR_IMAGE_ID:7:12}" --dry-run -- calendar …
+sudo "$D" --root "$ROOT" v2-operator "$SHA" "<name>" --confirm="op-${MIGRATOR_IMAGE_ID:7:12}" -- \
+  calendar --operator "<name>" --database teka_production [--execute --approval /v2in/approval.json …]
 ```
+
+The launcher never takes an image or identifier from the shell. Image = `MIGRATOR_IMAGE_ID` of the verified, approved
+`releases/approved/<sha>.env` (immutable `sha256:` ID; the local tag `teka-edu-production-migrator:<sha>` must still
+resolve to it; arch/os/user/revision/title checked). New target-conf keys (root-owned file): `MIGRATOR_COMPOSE_SHA256`,
+`V2_OPERATOR_COMPOSE_SHA256` (both compose files pinned byte-for-byte), `DBOPS_EXPECTED_SYSTEM_IDENTIFIER`,
+`V2_APPROVER_KEY_SHA256`; the media root is the validated `V2_MEDIA_ROOT`. Compose must render exactly the one service on
+exactly the pinned image. Its lock `releases/.dbops-lock` is separate: an operator session never blocks `v2-disable`
+or `rollback` (emergency paths); `deploy` and `v2-enable` refuse while it is held; a database operation is refused
+while a web release operation holds `releases/.lock`. On Linux both tools pass Docker root's own `HOME` (never an
+inherited one: `sudo -E` cannot select a daemon or a compose plugin) and require the `default` Docker context. Start and end (exit code,
+argument hash, never the arguments) are audited. The V1 `migrator` service uses the same launcher
+(`migrator <sha> --confirm=db-<12 hex> -- verify|migrate …|curriculum|provision-role …`).
 
 The container entrypoint is fixed to `scripts/operator/v2-release.ts --production`; subcommands are those of
 `docs/v2-phase05b/publishing.md` (`calendar`, `publish`, `invite`, `revoke`, `switches`). Database access is the native
@@ -92,10 +105,36 @@ guard → signed envelope → `--database` → typed confirmation → connection
 
 ## 4. Emergency deactivation and rollback
 
-1. `run --rm v2operator switches --state off --operator … --database teka_production --execute` (no envelope; immediate).
-   `revoke` closes one household without a restart.
-2. `v2-disable` (or `rollback --confirm=rollback`, which closes V2 as a side effect).
+Two independent paths; either one makes V2 unreachable, and both are idempotent.
+
+1. **Database switches (primary, no restart):** `teka-dbops.sh … v2-operator <sha> <name> --confirm=op-… --
+   switches --state off --operator … --database teka_production --execute` (no envelope; immediate). `revoke` closes
+   one household. Works whatever state the web container or `releases/` is in.
+2. **Application overlay:** `teka-release.sh … v2-disable --confirm=v2-disable` (or `rollback --confirm=rollback`,
+   which closes V2 as a side effect). B3 behaviour (closure 2026-12-06), every case covered by
+   `deploy/ovh/web/tests/test-teka-release.sh`:
+
+   | State found | Result |
+   | --- | --- |
+   | V2 open on the recorded current release | recreate from `teka.env`, verify healthy/ready and no V2 settings, archive the record (exit 0) |
+   | Lock left by a dead process (owner record PID + start time no longer live) | lock moved to `releases/.lock.stale-*` (kept as evidence), audited, then closed as above |
+   | Lock without an owner record (pre-05-C tool or interrupted write) | refused unless `--recover-stale-lock` is given explicitly, and never while the lock is less than a minute old |
+   | Two recoveries at once | the moved-aside record must equal the one judged stale, otherwise refused; a process only ever removes a lock whose owner record names it |
+   | Container not Compose project `tootiye-prod` / service `web` | **refused** before any recreate: use path 1 |
+   | Lock held by a live process | **refused**, never overridden: wait, or use path 1 |
+   | Residual `releases/v2.env.next` (interrupted `v2-enable`) | removed and audited, then closed |
+   | Record present, container already without V2 settings | record archived, no recreate (`record-only`) |
+   | Container on the recorded *previous* release (interrupted rollback/deploy) | recreate exactly that release from `teka.env.prev` |
+   | Any other running image carrying V2 (drift) | **refused (fail-closed), nothing recreated**: use path 1, then investigate |
+   | No `releases/` and no V2 settings / already disabled | no-op, exit 0 (repeatable) |
+   | No `releases/` but V2 settings present | **refused** (previously exited 0): use path 1 |
+
+   `status` names the lock holder (live/dead/unknown) and a residual `v2.env.next`.
 3. Schema, data, approvals and media folders are kept. Migrations are forward only.
+4. **After an application rollback to V1** the database is still at 0026 and the exact V1 *migrator* refuses the extra
+   V2 schemas (B2). Database tooling (verify, backup checks, switches) keeps using the newer, schema-compatible migrator
+   of the release that applied the migrations, through `teka-dbops.sh <newer sha>`; its approved evidence and image are
+   kept by `rollback` (see `ROLLBACK-REHEARSAL.md` § Operational rollback).
 
 ## 5. Tests (all offline)
 

@@ -369,6 +369,55 @@ op_least_privilege() { # the runtime role can neither write the release tables n
 }
 op_no_leftovers() { [ "$(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^teka-p05c-rb-op" | wc -l | tr -d ' ')" = 0 ]; }
 
+# ------------------------------------------------------------------------------------------------ B2: operational rollback
+# Closure 2026-12-06. State on entry: the web is the exact V1 image (the smoke's rollback), the database is at 0026 with the
+# operator's V2 rows, V2 switched off. Database tooling keeps the NEWER, schema-compatible production migrator (the exact
+# V1 migrator refuses the extra V2 schemas; that image is not in the archive, so its refusal is not re-executed here).
+B2_CAND_REF="teka-p05c-web:local"
+b2_v1_serving() { docker inspect -f '{{.Image}}' "$RB_WEB" | grep -qx "$V1_ID" && rb_ready_private; }
+b2_backup() { # encrypted custom-format dump of the rolled-back database, ciphertext digest recorded (no plaintext file)
+  local b="$RUN/backups/b2"; mkdir -p "$b" "$RUN/keys"; chmod 700 "$RUN/keys"
+  rm -f "$RUN/keys/b2.agekey"; age-keygen -o "$RUN/keys/b2.agekey" 2>/dev/null; chmod 600 "$RUN/keys/b2.agekey"
+  rbpg pg_dump -U postgres -Fc -C -d "$RB_DB" | age -r "$(age-keygen -y "$RUN/keys/b2.agekey")" -o "$b/db.dump.age"
+  [ -s "$b/db.dump.age" ] && shasum -a 256 "$b/db.dump.age" | cut -d' ' -f1 >"$b/db.dump.age.sha256"
+}
+b2_verify_backup() { # digest unchanged, decrypts, lists, holds both the V1 and the V2 schemas and the journal; a wrong key fails
+  local b="$RUN/backups/b2"
+  [ "$(shasum -a 256 "$b/db.dump.age" | cut -d' ' -f1)" = "$(cat "$b/db.dump.age.sha256")" ]
+  age -d -i "$RUN/keys/b2.agekey" "$b/db.dump.age" | rbpg pg_restore --list >"$b/db.list"
+  grep -q ' SCHEMA - teka_v2 ' "$b/db.list" && grep -q ' SCHEMA - public ' "$b/db.list" && grep -q 'TABLE DATA drizzle __drizzle_migrations ' "$b/db.list"
+  rm -f "$RUN/keys/b2-wrong.agekey"; age-keygen -o "$RUN/keys/b2-wrong.agekey" 2>/dev/null
+  if age -d -i "$RUN/keys/b2-wrong.agekey" "$b/db.dump.age" >/dev/null 2>&1; then echo "a wrong key decrypted the backup"; return 1; fi
+  echo "backup ok: $(wc -l <"$b/db.list" | tr -d ' ') archive entries, teka_v2 + public + journal present, wrong key refused"
+}
+b2_migrate_noop() { # the newer migrator with the recorded backup reference applies nothing (forward-only, already at 0026)
+  local out; out=$(prodops migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" 2>&1) || { echo "$out" | tail -3; return 1; }
+  echo "$out" | tail -1; echo "$out" | grep -q 'migrate ok: applied 0,'
+}
+b2_forward_deploy() { # forward again: the candidate web image on the same database, closed V2 default, readiness 200
+  local cand; cand=$(dk image inspect --format '{{.Id}}' "$B2_CAND_REF") || { echo "candidate web image $B2_CAND_REF missing locally"; return 1; }
+  V1_ID=$cand rb_web_up || return 1
+  docker inspect -f '{{.Image}}' "$RB_WEB" | grep -qx "$cand" || { echo "the running container is not the candidate"; return 1; }
+  rb_ready_private || return 1
+  if docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$RB_WEB" | grep -q '^TEKA_V2_RELEASE'; then echo "V2 settings present after forward deploy"; return 1; fi
+  echo "forward deploy ok: candidate $cand ready, no V2 settings"
+}
+b2_stages() {
+  V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
+  step b2_v1_serving_on_0026 b2_v1_serving
+  step b2_journal_before rb_journal "$RUN/evidence/b2-j-before.json"
+  step b2_newer_migrator_verify_after_rollback prodops verify
+  step b2_backup_encrypted b2_backup
+  step b2_backup_verified b2_verify_backup
+  step b2_newer_migrator_migrate_is_noop b2_migrate_noop
+  step b2_journal_after_tools rb_journal "$RUN/evidence/b2-j-tools.json"
+  step b2_journal_unchanged_by_tools $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-tools.json"
+  step b2_forward_deploy b2_forward_deploy
+  step b2_journal_after_forward rb_journal "$RUN/evidence/b2-j-forward.json"
+  step b2_journal_unchanged_by_forward $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-forward.json"
+  skip b2_exact_v1_migrator_refusal NOT_EXECUTED "the exact V1 migrator image is not in the archived release evidence; its refusal of the V2 schemas is a code finding (run.ts v1 rule), not re-observed"
+}
+
 # ------------------------------------------------------------------------------------------------ driver
 operator_finish() {
   local rc=$?
@@ -440,6 +489,7 @@ operator_stage() {
   fi
   step op_least_privilege op_least_privilege
   step op_no_leftovers op_no_leftovers
+  b2_stages
 }
 
 # ------------------------------------------------------------------------------------------------ entry

@@ -31,6 +31,8 @@ if [ -f "$F/pause.on" ]; then
 fi
 
 forbid() { printf '%s\n' "$*" >> "$F/forbidden"; echo "fake-docker: forbidden: $*" >&2; exit 97; }
+# Docker reads config, contexts and plugins from $HOME/.docker: the tools must pass root's own HOME, never an inherited one.
+[ "${HOME:-}" = /root ] || forbid "HOME=${HOME:-} $*"
 key() { printf '%s' "$1" | tr '/:' '__'; }
 resolve() { # ref -> sha256:<hex> or fail
   local ref=$1
@@ -45,6 +47,10 @@ behave() { # hex field default
 }
 
 case "${1:-}" in
+  context)
+    [ "${2:-}" = show ] || forbid "$*"
+    cat "$F/context" 2>/dev/null || echo default
+    exit 0 ;;
   image)
     [ "${2:-}" = inspect ] || forbid "$*"
     if [ "${3:-}" = -f ]; then fmt=$4 ref=$5; else fmt="" ref=$3; fi
@@ -114,7 +120,7 @@ case "${1:-}" in
       case "$*" in
         "config --services") if [ -f "$F/dbops-services" ]; then cat "$F/dbops-services"; else echo "$svc"; fi ;;
         "config --images") echo "${TEKA_MIGRATOR_IMAGE:-}" ;;
-        "run --rm -T migrator "*|"run --rm v2operator "*)
+        "run --rm -T migrator "*|"run --rm migrator provision-role "*|"run --rm v2operator "*)
           resolve "${TEKA_MIGRATOR_IMAGE:-none}" >/dev/null || { echo "compose: image missing (pull_policy never)" >&2; exit 1; }
           printf '%s|%s|%s|%s|%s\n' "${TEKA_MIGRATOR_IMAGE:-}" "${TEKA_V2_OPERATOR_INPUT_DIR:-}" "${TEKA_V2_MEDIA_HOST_ROOT:-}" "${TEKA_EXPECTED_SYSTEM_IDENTIFIER:-}" "$*" >> "$F/dbops-runs.log"
           exit "$(cat "$F/dbops-exit" 2>/dev/null || echo 0)" ;;

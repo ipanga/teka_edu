@@ -21,119 +21,119 @@
  "rpoMs": null,
  "steps": {
   "setup": {
-   "ms": 183,
+   "ms": 178,
    "status": "PASS"
   },
   "smoke_rig_up": {
-   "ms": 3861,
+   "ms": 3876,
    "status": "PASS"
   },
   "smoke_provision": {
-   "ms": 270,
+   "ms": 267,
    "status": "PASS"
   },
   "smoke_install_secrets": {
-   "ms": 450,
+   "ms": 433,
    "status": "PASS"
   },
   "prepare_src": {
-   "ms": 1604,
+   "ms": 1565,
    "status": "PASS"
   },
   "prod_verify_empty": {
-   "ms": 2832,
+   "ms": 2938,
    "status": "PASS"
   },
   "prod_migrate_fresh": {
-   "ms": 3187,
+   "ms": 2886,
    "status": "PASS"
   },
   "prod_curriculum": {
-   "ms": 3147,
+   "ms": 3009,
    "status": "PASS"
   },
   "prod_curriculum_replay": {
-   "ms": 2997,
+   "ms": 2838,
    "status": "PASS"
   },
   "prod_seal_dry_run": {
-   "ms": 2675,
+   "ms": 2502,
    "status": "PASS"
   },
   "prod_seal": {
-   "ms": 2770,
+   "ms": 2464,
    "status": "PASS"
   },
   "prod_verify_v2_final": {
-   "ms": 2710,
+   "ms": 2511,
    "status": "PASS"
   },
   "seed_fictional_v1": {
-   "ms": 150,
+   "ms": 149,
    "status": "PASS"
   },
   "smoke_app_facts": {
-   "ms": 988,
+   "ms": 958,
    "status": "PASS"
   },
   "fingerprint_before_v1": {
-   "ms": 167,
+   "ms": 174,
    "status": "PASS"
   },
   "journal_before_v1": {
-   "ms": 132,
-   "status": "PASS"
-  },
-  "v1_exact_up": {
-   "ms": 8545,
-   "status": "PASS"
-  },
-  "v1_exact_identity": {
-   "ms": 219,
-   "status": "PASS"
-  },
-  "v1_ready_private": {
-   "ms": 1349,
-   "status": "PASS"
-  },
-  "v1_edge_unauthenticated": {
-   "ms": 1069,
-   "status": "PASS"
-  },
-  "v1_edge_signup": {
-   "ms": 723,
-   "status": "PASS"
-  },
-  "v1_verify_synthetic_email": {
-   "ms": 133,
-   "status": "PASS"
-  },
-  "v1_edge_session": {
-   "ms": 831,
-   "status": "PASS"
-  },
-  "v1_ready_private_after": {
-   "ms": 1217,
-   "status": "PASS"
-  },
-  "fingerprint_after_v1": {
-   "ms": 172,
-   "status": "PASS"
-  },
-  "journal_after_v1": {
-   "ms": 128,
-   "status": "PASS"
-  },
-  "v2_schemas_untouched_by_v1": {
-   "ms": 140,
-   "status": "PASS"
-  },
-  "journal_untouched_by_v1": {
    "ms": 138,
    "status": "PASS"
   },
-  "v1_fixture_rows_preserved": {
+  "v1_exact_up": {
+   "ms": 8687,
+   "status": "PASS"
+  },
+  "v1_exact_identity": {
+   "ms": 202,
+   "status": "PASS"
+  },
+  "v1_ready_private": {
+   "ms": 1281,
+   "status": "PASS"
+  },
+  "v1_edge_unauthenticated": {
+   "ms": 989,
+   "status": "PASS"
+  },
+  "v1_edge_signup": {
+   "ms": 729,
+   "status": "PASS"
+  },
+  "v1_verify_synthetic_email": {
+   "ms": 140,
+   "status": "PASS"
+  },
+  "v1_edge_session": {
+   "ms": 875,
+   "status": "PASS"
+  },
+  "v1_ready_private_after": {
+   "ms": 1197,
+   "status": "PASS"
+  },
+  "fingerprint_after_v1": {
+   "ms": 198,
+   "status": "PASS"
+  },
+  "journal_after_v1": {
+   "ms": 138,
+   "status": "PASS"
+  },
+  "v2_schemas_untouched_by_v1": {
    "ms": 129,
+   "status": "PASS"
+  },
+  "journal_untouched_by_v1": {
+   "ms": 131,
+   "status": "PASS"
+  },
+  "v1_fixture_rows_preserved": {
+   "ms": 131,
    "status": "PASS"
   },
   "v1_exact_logs_clean": {

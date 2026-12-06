@@ -29,7 +29,7 @@ under a separate authorisation. Migration 0023 was reviewed by Codex at SHA-256 
    unprivileged). Liveness `/api/health` stays cheap and does not touch the database.
 4. The owner registers with their own address on `https://edu.tootiye.com` and verifies it (needs the authorised
    Resend configuration; without mail no account can be verified).
-5. First role, with the owner present (`docker compose -f compose.migrator.yaml run --rm -it migrator provision-role
+5. First role, with the owner present (`teka-dbops.sh --root <root> migrator <release sha> --confirm=db-<12 hex> -- provision-role
    --role editorial_owner --reason "<why>" --operator "<who>"`, dry run first, then `--execute`). The address is typed
    masked at the terminal (never an argument), re-typed, and the participation statement typed verbatim. The grant
    starts unusable: every session of that account is revoked and its security epoch bumped. Nothing creates or resets a

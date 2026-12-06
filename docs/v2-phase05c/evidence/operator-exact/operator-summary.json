@@ -1,7 +1,9 @@
 {
- "verdict": "PASS",
+ "verdict": "PASS_WITH_BLOCKERS",
  "failed": [],
- "notExecutedOrBlocked": [],
+ "notExecutedOrBlocked": [
+  "b2_exact_v1_migrator_refusal"
+ ],
  "v1": {
   "status": "EXACT_VERIFIED",
   "image": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
@@ -23,115 +25,159 @@
    "status": "PASS"
   },
   "op_gate_lab": {
-   "ms": 289,
+   "ms": 295,
    "status": "PASS"
   },
   "op_image_identity": {
-   "ms": 170,
+   "ms": 169,
    "status": "PASS"
   },
   "op_image_has_cli": {
-   "ms": 210,
+   "ms": 227,
    "status": "PASS"
   },
   "op_image_verify": {
-   "ms": 8303,
+   "ms": 7731,
    "status": "PASS"
   },
   "op_baseline": {
-   "ms": 245,
+   "ms": 261,
    "status": "PASS"
   },
   "op_materials": {
-   "ms": 2727,
+   "ms": 2861,
    "status": "PASS"
   },
   "op_dry_calendar": {
-   "ms": 9789,
+   "ms": 9412,
    "status": "PASS"
   },
   "op_env_calendar": {
-   "ms": 1000,
+   "ms": 1026,
    "status": "PASS"
   },
   "op_neg_non_tty": {
-   "ms": 9704,
+   "ms": 9440,
    "status": "PASS"
   },
   "op_neg_expired": {
-   "ms": 10330,
+   "ms": 9775,
    "status": "PASS"
   },
   "op_neg_no_backup_receipt": {
-   "ms": 10616,
+   "ms": 10060,
    "status": "PASS"
   },
   "op_neg_unpinned_key": {
-   "ms": 10589,
+   "ms": 10021,
    "status": "PASS"
   },
   "op_neg_wrong_cluster_in_envelope": {
-   "ms": 10410,
+   "ms": 9791,
    "status": "PASS"
   },
   "op_neg_wrong_database_arg": {
-   "ms": 10002,
+   "ms": 9304,
    "status": "PASS"
   },
   "op_neg_wrong_phrase": {
-   "ms": 9286,
+   "ms": 9629,
    "status": "PASS"
   },
   "op_neg_wrong_system_identifier": {
-   "ms": 10991,
+   "ms": 10782,
    "status": "PASS"
   },
   "op_exec_calendar": {
-   "ms": 11874,
+   "ms": 10175,
    "status": "PASS"
   },
   "op_exec_off_immediate": {
-   "ms": 10400,
+   "ms": 8976,
    "status": "PASS"
   },
   "op_exec_publish": {
-   "ms": 21358,
+   "ms": 19177,
    "status": "PASS"
   },
   "op_neg_switch_skip_readonly": {
-   "ms": 20024,
+   "ms": 19198,
    "status": "PASS"
   },
   "op_neg_no_household": {
-   "ms": 19560,
+   "ms": 18876,
    "status": "PASS"
   },
   "op_exec_invite": {
-   "ms": 19342,
+   "ms": 19440,
    "status": "PASS"
   },
   "op_exec_read_only": {
-   "ms": 22371,
+   "ms": 19298,
    "status": "PASS"
   },
   "op_exec_on": {
-   "ms": 20384,
+   "ms": 18896,
    "status": "PASS"
   },
   "op_exec_revoke": {
-   "ms": 9592,
+   "ms": 9779,
    "status": "PASS"
   },
   "op_exec_off_final": {
-   "ms": 9240,
+   "ms": 8999,
    "status": "PASS"
   },
   "op_least_privilege": {
-   "ms": 996,
+   "ms": 1016,
    "status": "PASS"
   },
   "op_no_leftovers": {
-   "ms": 84,
+   "ms": 89,
+   "status": "PASS"
+  },
+  "b2_v1_serving_on_0026": {
+   "ms": 1280,
+   "status": "PASS"
+  },
+  "b2_journal_before": {
+   "ms": 152,
+   "status": "PASS"
+  },
+  "b2_newer_migrator_verify_after_rollback": {
+   "ms": 2477,
+   "status": "PASS"
+  },
+  "b2_backup_encrypted": {
+   "ms": 313,
+   "status": "PASS"
+  },
+  "b2_backup_verified": {
+   "ms": 182,
+   "status": "PASS"
+  },
+  "b2_newer_migrator_migrate_is_noop": {
+   "ms": 2558,
+   "status": "PASS"
+  },
+  "b2_journal_after_tools": {
+   "ms": 137,
+   "status": "PASS"
+  },
+  "b2_journal_unchanged_by_tools": {
+   "ms": 131,
+   "status": "PASS"
+  },
+  "b2_forward_deploy": {
+   "ms": 10575,
+   "status": "PASS"
+  },
+  "b2_journal_after_forward": {
+   "ms": 151,
+   "status": "PASS"
+  },
+  "b2_journal_unchanged_by_forward": {
+   "ms": 128,
    "status": "PASS"
   }
  },

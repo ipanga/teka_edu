@@ -389,8 +389,10 @@ function failureSelftest() {
  * failure (the player's single-channel replacement/stop: src/audio.ts) or its main frame navigated in that window.
  * Anything else stays a real failure; an element `error` while it still has a source is a real failure too.
  */
-const ATTRIBUTE_BEFORE_MS = 5_000;
-const ATTRIBUTE_AFTER_MS = 2_000;
+const ATTRIBUTE_BEFORE_MS = 5_000; // the cause precedes the abort (the player changed or removed the source)
+const ATTRIBUTE_AFTER_MS = 250; // clock skew only: page and Node read the same host clock; later events are not causes
+const NAV_BEFORE_MS = 1_000; // a navigation that commits shortly after it cancelled the page's requests
+const NAV_AFTER_MS = 2_000;
 const MEDIA_HOOK = `(() => {
   const P = HTMLMediaElement.prototype;
   const send = (m) => { try { window.__p05cMedia && window.__p05cMedia({ at: Date.now(), ...m }); } catch {} };
@@ -415,7 +417,7 @@ function attributeMedia(failure, log) {
   const near = (e) => e.at >= failure.at - ATTRIBUTE_BEFORE_MS && e.at <= failure.at + ATTRIBUTE_AFTER_MS;
   const left = log.filter((e) => near(e) && ["src", "removeSrc", "load"].includes(e.ev) && e.from === failure.url);
   if (left.length) return { category: "mediaSupersededByPlayer", lagMs: Math.min(...left.map((e) => Math.abs(failure.at - e.at))) };
-  const nav = log.filter((e) => near(e) && e.ev === "nav");
+  const nav = log.filter((e) => e.ev === "nav" && e.at >= failure.at - NAV_BEFORE_MS && e.at <= failure.at + NAV_AFTER_MS);
   if (nav.length) return { category: "mediaAbortedByNavigation", lagMs: Math.min(...nav.map((e) => Math.abs(failure.at - e.at))) };
   return { category: "failure", lagMs: null };
 }
@@ -425,7 +427,9 @@ function attributionSelftest() {
   const f = { url, at: 100_000 };
   const cases = [
     [[{ at: 99_990, ev: "src", from: url }], "mediaSupersededByPlayer"],
-    [[{ at: 100_500, ev: "removeSrc", from: url }], "mediaSupersededByPlayer"],
+    [[{ at: 100_200, ev: "removeSrc", from: url }], "mediaSupersededByPlayer"],
+    [[{ at: 100_500, ev: "removeSrc", from: url }], "failure"],
+    [[{ at: 97_000, ev: "nav", from: "" }], "failure"],
     [[{ at: 99_000, ev: "load", from: url }], "mediaSupersededByPlayer"],
     [[{ at: 99_990, ev: "src", from: `${ORIGIN}/api/v2/pilot/media/b.wav` }], "failure"],
     [[{ at: 90_000, ev: "src", from: url }], "failure"],
@@ -695,7 +699,7 @@ async function runSize(browser, fx, size, minutes, seed, db, dbContainer) {
       requestsPerSecond: round(records.length / wall),
       dynamicRequests: dynamic,
       cancellations: { rscCancelledAfter200: count("rscCancelledAfter200"), rscCancelledAtContextStop: count("rscCancelledAtContextStop"), mediaSupersededByPlayer: count("mediaSupersededByPlayer"), mediaAbortedByNavigation: count("mediaAbortedByNavigation"), mediaCancelledAtContextStop: count("mediaCancelledAtContextStop") },
-      media: { playing: mediaEv("playing"), sourceChanges: mediaEv("src"), sourceRemovals: mediaEv("removeSrc"), loads: mediaEv("load"), navigations: mediaEv("nav"), elementErrors: mediaElementErrors, elementErrorCodes: Object.fromEntries([...new Set(mediaEvents.filter((e) => e.ev === "error").map((e) => e.code))].map((c) => [c, mediaEvents.filter((e) => e.ev === "error" && e.code === c).length])), attributionLagMs: spread(lags), window: { beforeMs: ATTRIBUTE_BEFORE_MS, afterMs: ATTRIBUTE_AFTER_MS } },
+      media: { playing: mediaEv("playing"), sourceChanges: mediaEv("src"), sourceRemovals: mediaEv("removeSrc"), loads: mediaEv("load"), navigations: mediaEv("nav"), elementErrors: mediaElementErrors, elementErrorCodes: Object.fromEntries([...new Set(mediaEvents.filter((e) => e.ev === "error").map((e) => e.code))].map((c) => [c, mediaEvents.filter((e) => e.ev === "error" && e.code === c).length])), attributionLagMs: spread(lags), window: { beforeMs: ATTRIBUTE_BEFORE_MS, afterMs: ATTRIBUTE_AFTER_MS, navBeforeMs: NAV_BEFORE_MS, navAfterMs: NAV_AFTER_MS } },
       realFailures: { other: count("failure"), writeFailed: count("writeFailed"), mediaElementErrors, httpErrors: httpErrors.length, httpErrorsByStatus: Object.fromEntries([...new Set(httpErrors.map((r) => r.status))].map((s) => [s, httpErrors.filter((r) => r.status === s).length])), total: realFailures },
       requestFailures: groupFailures(failures),
       nonGetRequestsOutsideProgressWrites: all.filter((r) => r.method !== "GET" && r.cls !== "write").length,

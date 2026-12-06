@@ -233,6 +233,47 @@ Production V1 co-resident memory (355 MiB idle) and real traffic mix; VPS CPU; T
 the real DB VPS shared with MariaDB (2 vCPU); multi-day retention; Foot peak contention. The run narrows the Teka
 question; it does not replace the observation window of §6.
 
+### 5.5 B4 closure run (2026-12-06, full planned duration; supersedes the ~5-minute results of §5.1.1)
+
+Local, disposable, fictional data; not production and not production load. App container 0.75 vCPU / 512 MiB, candidate
+built from the Phase 05-B worktree at `30ce3b3` (verified clean in `src`, `content/v2` and the package files; this
+branch has no application change since `30ce3b3`), fixture day 2026-09-16, 4 households, think times
+of §5.1, harness `scripts/v2/phase05c-capacity.mjs` (label `candidate-b4-closure`, seed 5). Fresh setup (27
+migrations), 3-minute one-child smoke, then sustained 20 minutes per size. Exit receipt 0. Evidence:
+`evidence/sustained/sustained.json` (archived from `capacity-work-b4-run/sustained-20261206-154615.json`).
+
+| Measure | 5 children | 10 children |
+| --- | --- | --- |
+| Duration | 21.4 min | 21.4 min |
+| Lessons completed / progress writes | 79 / 790 (711 applied + 79 opened) | 156 / 1560 (1404 + 156) |
+| Requests (per second) | 5842 (4.6) | 11413 (8.9) |
+| p95 page / API / write / media / RSC (ms) | 130 / 263 / 148 / 168 / 110 | 191 / 272 / 196 / 165 / 89 |
+| Home screen ready p95 / max (ms) | 490 / 918 | 511 / 926 |
+| App CPU average / throttled periods | 0.06 cores / 8.9 % | 0.10 cores / 11.4 % |
+| cgroup peak memory | 194.9 MiB (38 % of limit) | 210.2 MiB (41 %) |
+| Anonymous memory median, 1st → 2nd half | 144.9 → 153.6 MiB | 167.7 → 170.2 MiB |
+| OOM events / kills, memory-limit hits | 0 / 0, 0 | 0 / 0, 0 |
+| DB web connections max, deadlocks, growth | 10, 0, 0.8 MiB | 10, 0, 0.7 MiB |
+| HTTP errors, failed writes, real failures | 0, 0, 0 | 0, 0, 0 |
+| Media element errors | 0 (474 clips played) | 0 (936 clips played) |
+| Media `ERR_ABORTED` → attributed to the player's source change | 148 | 272 |
+| Attribution lag p50 / max | 14 / 17 ms | 14 / 17 ms |
+| Unattributed media aborts, navigation-attributed | 0, 0 | 0, 0 |
+| Gate (§5.3) | **met** | **met** (stress bound) |
+
+**Media aborts, cause confirmed (B4).** A page-side hook records every media `src` change, `src` removal and `load()`
+with the URL being left, plus `playing` and element `error`. Every media `ERR_ABORTED` in both sizes followed, 14–17
+ms later, the player itself leaving exactly that clip URL: the single-channel controller (`src/components/v2/pilot/audio.ts`)
+replaces the source on the next clip and removes it on stage change, and Chromium cancels the clip's still-open range
+request. No abort was unattributed, none coincided only with navigation, and no media element reported an error, so no
+clip failed to play. The classification is causal: a cause must precede the abort (≤ 250 ms clock skew allowed after
+it; this run's window was wider, [−5 s, +2 s], but every observed lag is ≤ 17 ms, so the stricter rule gives the
+same result); everything else still counts as a real failure. The previous runs' 21 and 57 "real failures" were these
+cancellations. **The progress-write counter fix is validated** (writes = applied + opened in both sizes).
+
+Host during the run (macOS, 12 cores): busy 11.8 % / 15.3 % overall. Not covered: production hardware, WAN latency,
+real devices, concurrent FootRDC load, more than 20 minutes.
+
 ## 6. Historical metrics and observation plan (existing collectors only)
 
 ### 6.0 Observed 2026-12-06 (read-only; added after the first draft, supersedes §6.1 where they differ)

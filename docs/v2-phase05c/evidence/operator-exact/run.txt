@@ -30,7 +30,7 @@ V1 image: EXACT_VERIFIED sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8
   NOT_EXECUTED v2_progress_replay (V1 has no V2 routes; this smoke exercises V1 only. V2 progress replay was not observed here.)
   PASS v1_exact_logs_clean
 {"verdict": "PASS_WITH_BLOCKERS", "failed": [], "notExecutedOrBlocked": ["v2_progress_replay"], "rtoMs": null, "rpoMs": null}
-evidence: /private/tmp/teka-v2-phase05c.P30Na8/operator-exact.xNgSJt/evidence/summary.json (run directory holds fictional secrets: mode 0700; delete when done)
+evidence: /private/tmp/teka-v2-phase05c.P30Na8/operator-exact.QtQgZK/evidence/summary.json (run directory holds fictional secrets: mode 0700; delete when done)
 operator image: sha256:e076951762b1dac6f00a4543f7b06a99cc959fbd9bb113ad4edcf73ed18b7138 (linux/amd64); scope: full
   PASS op_gate_smoke
   PASS op_gate_lab
@@ -61,5 +61,17 @@ operator image: sha256:e076951762b1dac6f00a4543f7b06a99cc959fbd9bb113ad4edcf73ed
   PASS op_exec_off_final
   PASS op_least_privilege
   PASS op_no_leftovers
-{"verdict": "PASS", "failed": [], "notExecutedOrBlocked": [], "rtoMs": null, "rpoMs": null}
-evidence: /private/tmp/teka-v2-phase05c.P30Na8/operator-exact.xNgSJt/evidence/operator-summary.json (run directory holds fictional secrets: mode 0700; delete when done)
+  PASS b2_v1_serving_on_0026
+  PASS b2_journal_before
+  PASS b2_newer_migrator_verify_after_rollback
+  PASS b2_backup_encrypted
+  PASS b2_backup_verified
+  PASS b2_newer_migrator_migrate_is_noop
+  PASS b2_journal_after_tools
+  PASS b2_journal_unchanged_by_tools
+  PASS b2_forward_deploy
+  PASS b2_journal_after_forward
+  PASS b2_journal_unchanged_by_forward
+  NOT_EXECUTED b2_exact_v1_migrator_refusal (the exact V1 migrator image is not in the archived release evidence; its refusal of the V2 schemas is a code finding (run.ts v1 rule), not re-observed)
+{"verdict": "PASS_WITH_BLOCKERS", "failed": [], "notExecutedOrBlocked": ["b2_exact_v1_migrator_refusal"], "rtoMs": null, "rpoMs": null}
+evidence: /private/tmp/teka-v2-phase05c.P30Na8/operator-exact.QtQgZK/evidence/operator-summary.json (run directory holds fictional secrets: mode 0700; delete when done)

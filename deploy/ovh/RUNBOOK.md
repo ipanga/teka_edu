@@ -194,11 +194,14 @@ for rulesets. Until that review, it is no detached cryptographic authority.
    and each tag must resolve to the verified config or manifest digest (classic or containerd store). Evidence goes to
    `releases/approved/<sha>.env`, and the web image ID to deploy is printed. The old form
    `load <tar> <sha256> <image-id>` is refused.
-3. **DB operations (separate OWNER authorisations),** with the migrator image ID from `releases/approved/<sha>.env`
-   (`MIGRATOR_IMAGE_ID`). The command form is:
-   `sudo TEKA_MIGRATOR_IMAGE=<id> TEKA_SECRETS_DIR=/srv/tootiye/production/secrets docker compose -p teka-prod-dbops`
-   `--env-file /dev/null -f /srv/tootiye/production/kit-teka/compose.migrator.yaml run --rm -T`
-   `-e TEKA_EXPECTED_SYSTEM_IDENTIFIER=<owner-recorded> migrator <command>`
+3. **DB operations (separate OWNER authorisations),** only through `kit-teka/teka-dbops.sh` (Phase 05-C B1, 2026-12-06).
+   It takes the migrator image ID from the verified `releases/approved/<sha>.env` (`MIGRATOR_IMAGE_ID`; never a tag or
+   a shell variable), checks that the local tag still resolves to it and its arch/os/user/revision/title, the pinned
+   compose file (`MIGRATOR_COMPOSE_SHA256`), the secrets' ownership and the conf-pinned cluster identifier
+   (`DBOPS_EXPECTED_SYSTEM_IDENTIFIER`). The command form is:
+   `sudo /srv/tootiye/production/kit-teka/teka-dbops.sh --root /srv/tootiye/production migrator <release sha>`
+   `--confirm=db-<first 12 hex of MIGRATOR_IMAGE_ID> [--dry-run] -- <command>`
+   (the retired manual `TEKA_MIGRATOR_IMAGE=<id> docker compose … run` form accepted any image reference).
 
    The commands, in order:
    1. `verify`

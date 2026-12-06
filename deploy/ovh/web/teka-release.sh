@@ -70,6 +70,9 @@ done
 unset _var
 export PATH=$SAFE_PATH LC_ALL=C
 RUN_HOME=${HOME:-/root}
+# Linux (the host): Docker reads its config, contexts and CLI plugins from $HOME/.docker, so an inherited HOME (sudo -E)
+# could choose the daemon or a compose plugin. Root's own HOME only; the context is checked once the tool is trusted.
+[ "$(uname -s)" != Linux ] || RUN_HOME=/root
 
 CONTAINER=tootiye-prod-web
 PROJECT=tootiye-prod
@@ -135,6 +138,7 @@ HEALTH_TIMEOUT=$(conf_opt HEALTH_TIMEOUT_SECONDS 150)
 [[ "$HEALTH_TIMEOUT" =~ ^[0-9]{1,3}$ ]] && [ "$HEALTH_TIMEOUT" -ge 9 ] && [ "$HEALTH_TIMEOUT" -le 900 ] \
   || die "HEALTH_TIMEOUT_SECONDS must be 9..900"
 [ "$(hostname -s 2>/dev/null || hostname)" = "$TARGET_HOSTNAME" ] || die "this host is not the recorded target"
+if [ "$OS" = Linux ]; then [ "$(dk context show 2>/dev/null || true)" = default ] || die "docker context is not 'default' (the local daemon)"; fi
 
 # The ONE approval authority for load/deploy, from the root-owned reviewed configuration only (never an argument,
 # never the environment, never inferred from which evidence happens to be present).
@@ -197,12 +201,18 @@ proc_start() { # pid -> a stable start stamp ("" if no such process): kernel sta
     ps -o lstart= -p "$1" 2>/dev/null | tr -s ' ' | sed 's/^ //; s/ $//' | tr ' ' '_'
   fi
 }
-release_lock() { rm -f "$STATE/.lock/owner"; rmdir "$STATE/.lock" 2>/dev/null || true; }
+release_lock() { # only a lock this process holds (a recovered or replaced lock is never removed by its former owner)
+  [ "$LOCKED" = 1 ] && [ "$(kv_get "$STATE/.lock/owner" PID 2>/dev/null || true)" = "$$" ] || return 0
+  rm -f "$STATE/.lock/owner"; rmdir "$STATE/.lock" 2>/dev/null || true
+}
 take_lock() { # mkdir is the atomic step; the owner record follows (a lock without it is treated as possibly live)
   mkdir "$STATE/.lock" 2>/dev/null || return 1
   LOCKED=1
   trap release_lock EXIT
   printf 'PID=%s\nSTART=%s\nCMD=%s\n' "$$" "$(proc_start "$$")" "$CMD" > "$STATE/.lock/owner"
+}
+no_dbops() { # deploy/v2-enable never start during a database operation (teka-dbops.sh); rollback and v2-disable may (emergency)
+  [ ! -e "$STATE/.dbops-lock" ] || die "a database operation holds releases/.dbops-lock (teka-dbops.sh status): wait for it"
 }
 begin_mutation() { # idempotent within one run; an interrupted run leaves the lock (fail-closed, RUNBOOK §6b)
   [ "$LOCKED" = 1 ] && return 0
@@ -217,14 +227,21 @@ lock_holder() { # prints live|dead|unknown for the current lock's owner record
   if [ -n "$(proc_start "$pid")" ] && [ "$(proc_start "$pid")" = "$start" ]; then echo live; else echo dead; fi
 }
 lock_recover_stale() { # recover=0|1 : v2-disable only. Moves a provably stale lock aside (kept as evidence), then locks.
-  local holder aside
+  local holder aside judged
   holder=$(lock_holder)
   case "$holder" in
     live) die "release operation $(kv_get "$STATE/.lock/owner" CMD || echo '?') (PID $(kv_get "$STATE/.lock/owner" PID || echo '?')) is running and holds the lock: wait for it, or close V2 with the database switch fallback (PRODUCTION-RUNBOOK)" ;;
-    unknown) [ "$1" = 1 ] || die "the lock has no readable owner record (an older tool's interrupted run, or an operation starting right now): confirm in 'status' that nothing runs, then rerun with --recover-stale-lock" ;;
+    unknown) [ "$1" = 1 ] || die "the lock has no readable owner record (an older tool's interrupted run, or an operation starting right now): confirm in 'status' that nothing runs, then rerun with --recover-stale-lock"
+      # an operation that has just created the lock writes its owner record at once: a recent ownerless lock is never taken
+      [ -n "$(find "$STATE/.lock" -maxdepth 0 -mmin +1 2>/dev/null)" ] || die "the ownerless lock is less than a minute old (an operation may be starting): retry in a minute" ;;
   esac
+  judged=$(cat "$STATE/.lock/owner" 2>/dev/null || true)
   aside="$STATE/.lock.stale-$(date -u +%Y%m%dT%H%M%SZ).$$"
   mv "$STATE/.lock" "$aside" 2>/dev/null || die "cannot move the stale lock aside"
+  if [ "$(cat "$aside/owner" 2>/dev/null || true)" != "$judged" ]; then   # another recovery or operation got in between
+    [ -e "$STATE/.lock" ] || mv "$aside" "$STATE/.lock" 2>/dev/null || true
+    die "the lock changed while it was being recovered: nothing changed; rerun status"
+  fi
   take_lock || die "another operation took the lock meanwhile: nothing changed"
   audit "stale lock recovered by v2-disable holder=$holder moved=${aside##*/}"
   log "recovered a stale lock ($holder holder), kept as ${aside##*/}"
@@ -650,6 +667,7 @@ case "$CMD" in
     if [ "$DRY_RUN" = 0 ]; then
       [ -d "$STATE" ] || die "release $sha was not loaded through a verified, approved bundle"
       begin_mutation
+      no_dbops
     fi
     ev="$STATE/approved/$sha.env"
     [ -f "$ev" ] && trusted "$ev" || die "release $sha was not loaded through a verified, approved bundle"
@@ -766,6 +784,7 @@ case "$CMD" in
     if [ "$DRY_RUN" = 0 ]; then
       [ -d "$STATE" ] || die "no Teka release is recorded"
       begin_mutation   # before reading any authoritative state
+      no_dbops
     fi
     [ -f "$STATE/current" ] || die "V2 can be enabled only on a recorded Teka release (no current release)"
     [ "$(kv_get "$STATE/current" IMAGE || true)" = "$id" ] && [ "$(kv_get "$STATE/current" RELEASE || true)" = "$sha" ] \
@@ -880,6 +899,7 @@ case "$CMD" in
     [ "$(image_local_id "$run" || true)" = "$run" ] || die "image $run is not present locally"
     if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would recreate $run ($rel) from the base file only and archive the V2 opt-in"; exit 0; fi
     [ "$LOCKED" = 1 ] || die "internal: v2-disable reached the mutation without the lock"
+    [ "$(ctr_owner)" = "$PROJECT $SERVICE" ] || die "$CONTAINER is not Compose project $PROJECT / service $SERVICE: use the database switch fallback"
     audit "v2 disable start image=$run release=$rel env=${envf##*/} state=$v2st"
     if teka_compose "$envf" up -d --no-build --no-deps --pull never "$SERVICE" \
         && wait_verified "$run" "$rel" && [ "$(ctr_v2_state)" = closed ]; then

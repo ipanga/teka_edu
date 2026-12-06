@@ -166,7 +166,7 @@ rel status
 ok "status ok" [ "$RC" = 0 ]; ok "status shows legacy" has "recorded current: legacy"
 ok "status shows the configured approval mode" has "approval mode: github_environment"
 ok "status created no state directory" [ ! -e "$R/releases" ]
-ok "status used inspect verbs only" bash -c "! grep -vE '^(container inspect|image inspect)' $F/calls.log"
+ok "status used inspect verbs only" bash -c "! grep -vE '^(container inspect|image inspect|context show$)' $F/calls.log"
 end_scenario status
 
 # ---------------------------------------------------------------------------------------------- load (evidence gate)
@@ -966,7 +966,7 @@ dbops_install() { # the launcher, both reviewed compose files pinned, the dbops 
 dbo() { set +e; OUT=$("$D" --root "$R" "$@" 2>&1); RC=$?; set -e; }
 mig() { dbo migrator "$SHA_A" "--confirm=db-${MIG_A:7:12}" "$@"; }
 opr() { dbo v2-operator "$SHA_A" "${OPIN:-pkg1}" "--confirm=op-${MIG_A:7:12}" "$@"; }
-runs() { local n; n=$(wc -l < "$F/dbops-runs.log" 2>/dev/null || echo 0); echo "${n// /}"; }
+runs() { local n; n=$( { wc -l < "$F/dbops-runs.log"; } 2>/dev/null || echo 0); echo "${n// /}"; }
 dbops_setup() { v2_setup; dbops_install; }
 run_field() { tail -n 1 "$F/dbops-runs.log" | cut -d'|' -f"$1"; }
 
@@ -977,6 +977,8 @@ mig -- verify; ok "migrator run ok" [ "$RC" = 0 ]; ok "one launch" [ "$(runs)" =
 ok "launched with exactly the evidence image ID" [ "$(run_field 1)" = "$MIG_A" ]
 ok "system identifier from the reviewed conf" [ "$(run_field 4)" = "$SYSID" ]
 ok "non-interactive form (-T)" bash -c "tail -n1 $F/dbops-runs.log | grep -q 'run --rm -T migrator verify'"
+mig -- provision-role --role editorial_owner --reason fixture --operator fixture; ok "provision-role runs" [ "$RC" = 0 ]
+ok "provision-role is interactive (masked address prompt)" bash -c "tail -n1 $F/dbops-runs.log | grep -q 'run --rm migrator provision-role --role'"
 ok "audited start and end" bash -c "grep -q 'dbops start kind=migrator release=$SHA_A image=$MIG_A' $R/releases/audit.log && grep -q 'dbops end kind=migrator release=$SHA_A image=$MIG_A exit=0' $R/releases/audit.log"
 ok "arguments are not written to the audit (hash only)" bash -c "! grep -q ' verify' $R/releases/audit.log"
 ok "dbops lock released" [ ! -d "$R/releases/.dbops-lock" ]
@@ -990,6 +992,14 @@ dbo migrator "$SHA_A" "--confirm=db-${WEB_A:7:12}" -- verify; ok "confirmation o
 dbo migrator "$SHA_B" "--confirm=db-${MIG_B:7:12}" -- verify; ok "release without verified evidence refused" [ "$RC" = 1 ]; ok "evidence message" has "verified, approved bundle"
 dbo migrator "$MIG_A" "--confirm=db-${MIG_A:7:12}" -- verify; ok "an image reference instead of a release SHA refused" [ "$RC" = 1 ]
 mig; ok "no tool arguments refused" [ "$RC" = 1 ]
+dbo migrator "$SHA_A" "db-${MIG_A:7:12}" -- verify; ok "confirmation without the literal --confirm= refused" [ "$RC" = 1 ]
+cp "$R/teka-release-target.conf" /tmp/conf.keep; sed -i 's/^RELEASE_APPROVAL_MODE=.*/RELEASE_APPROVAL_MODE=bogus/' "$R/teka-release-target.conf"
+mig -- verify; ok "invalid approval mode refuses the launch (review finding 1)" [ "$RC" = 1 ]
+sed -i '/^RELEASE_APPROVAL_MODE=/d' "$R/teka-release-target.conf"; mig -- verify; ok "missing approval mode refuses the launch" [ "$RC" = 1 ]
+cp /tmp/conf.keep "$R/teka-release-target.conf"
+echo desktop-linux > "$F/context"; mig -- verify; ok "non-default docker context refused (dbops)" [ "$RC" = 1 ]; rel status; ok "non-default docker context refused (release)" [ "$RC" = 1 ]; rm -f "${F:?}/context"
+mkdir -p /tmp/evil-home/.docker; HOME=/tmp/evil-home mig -- verify; ok "an inherited HOME is not passed to docker (root HOME pinned)" [ "$RC" = 0 ]
+n=$(runs)   # that positive run launched one container; the refusals below must launch none
 sed -i "s|^MIGRATOR_IMAGE_ID=.*|MIGRATOR_IMAGE_ID=teka-edu-production-migrator:latest|" "$R/releases/approved/$SHA_A.env"
 mig -- verify; ok "a mutable tag in the evidence is refused" [ "$RC" = 1 ]; ok "immutable message" has "not an immutable image ID"
 sed -i "s|^MIGRATOR_IMAGE_ID=.*|MIGRATOR_IMAGE_ID=$MIG_A|" "$R/releases/approved/$SHA_A.env"
@@ -1034,6 +1044,17 @@ ok "no refused attempt launched a container" [ "$(runs)" = "$n" ]
 opr -- calendar; ok "valid run after the refusals" [ "$RC" = 0 ]
 end_scenario b1-operator
 
+scenario "B1/B3: database operation vs web release operations"
+dbops_setup; mkdir "$R/releases/.dbops-lock"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "deploy refused while a database operation runs" [ "$RC" = 1 ]; ok "names the dbops lock" has ".dbops-lock"
+v2en; ok "v2-enable refused while a database operation runs" [ "$RC" = 1 ]
+rmdir "$R/releases/.dbops-lock"; v2en; ok "v2-enable after the database operation" [ "$RC" = 0 ]
+mkdir "$R/releases/.dbops-lock"; rel v2-disable --confirm=v2-disable; ok "v2-disable is never blocked by a database operation" [ "$RC" = 0 ]; ok "closed during dbops" no_v2_container; rmdir "$R/releases/.dbops-lock"
+v2en; ok "re-enabled" [ "$RC" = 0 ]; echo "other-project web" > "$F/ctr/owner"
+rel v2-disable --confirm=v2-disable; ok "v2-disable refuses a container of another Compose project" [ "$RC" = 1 ]; ok "owner refusal names the fallback" has "database switch fallback"
+echo "tootiye-prod web" > "$F/ctr/owner"; rel v2-disable --confirm=v2-disable; ok "closed with the right owner" [ "$RC" = 0 ]
+end_scenario b1b3-lock-interplay
+
 scenario "B2: after an application rollback to V1, database tooling keeps the newer verified migrator"
 dbops_setup; v2en; ok "V2 enabled on A" [ "$RC" = 0 ]
 rel rollback --confirm=rollback; ok "application rolled back to the previous release" [ "$RC" = 0 ]; ok "previous application runs" ctr_is "$LEGACY_ID"; ok "V2 closed by the rollback" no_v2_container
@@ -1054,11 +1075,15 @@ v2en; ok "re-enabled" [ "$RC" = 0 ]
 /bin/sleep 30 & HOLDER=$!
 mkdir "$R/releases/.lock"; printf 'PID=%s\nSTART=%s\nCMD=deploy\n' "$HOLDER" "$(sed 's/^.*) //' "/proc/$HOLDER/stat" | cut -d' ' -f20)" > "$R/releases/.lock/owner"
 rel v2-disable --confirm=v2-disable; ok "a live holder is never overridden" [ "$RC" = 1 ]; ok "points at the fallback" has "database switch fallback"; ok "still open" v2_mount_ro
+ok "the refused run did not remove the live holder's lock" bash -c "grep -qx 'PID=$HOLDER' $R/releases/.lock/owner"
 mkdir -p "$R/releases/.lock"; printf 'PID=%s\nSTART=%s\nCMD=deploy\n' "$HOLDER" "999" > "$R/releases/.lock/owner"
 rel status; ok "a reused PID with another start time is not taken for the holder" has "holder: dead"
 kill "$HOLDER" 2>/dev/null || true; wait "$HOLDER" 2>/dev/null || true
 rm -f "${R:?}/releases/.lock/owner"; mkdir -p "$R/releases/.lock"
 rel v2-disable --confirm=v2-disable; ok "lock without owner record: refused without the explicit flag" [ "$RC" = 1 ]; ok "names the flag" has "--recover-stale-lock"
+ok "the refused run left the ownerless lock in place" [ -d "$R/releases/.lock" ]
+rel v2-disable --confirm=v2-disable --recover-stale-lock; ok "a fresh ownerless lock is not taken even with the flag" [ "$RC" = 1 ]; ok "says less than a minute" has "less than a minute"
+touch -d '-5 minutes' "$R/releases/.lock"
 rel v2-disable --confirm=v2-disable --recover-stale-lock --dry-run; ok "dry run with the flag changes nothing" [ "$RC" = 0 ]; ok "lock untouched by the dry run" [ -d "$R/releases/.lock" ]; ok "still open after dry run" v2_mount_ro
 rel v2-disable --confirm=v2-disable --recover-stale-lock; ok "explicit recovery closes V2" [ "$RC" = 0 ]; ok "closed after explicit recovery" no_v2_container
 rel v2-disable --confirm=v2-disable --bogus; ok "unknown option refused" [ "$RC" = 1 ]

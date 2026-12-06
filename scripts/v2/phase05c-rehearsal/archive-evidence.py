@@ -70,6 +70,7 @@ for src, dest in {
     "review-browser-final.log": "browser-gallery.txt",
     "exact-operator.log": "operator-exact/run.txt",
     "real-docker-dbops.txt": "closing/dbops-real-docker.txt",
+    "exact-operator-0790fb8.log": "operator-exact/run-0790fb8.txt",
 }.items():
     copy(root / src, dest)
 
@@ -118,7 +119,8 @@ if compose:
 
 for pointer, files, dest in (
     ("current-lab", ("summary.json",), "recovery/"),
-    ("current-operator-lab", ("summary.json", "operator-summary.json", "v1.json", "v1_edge_session.json"), "operator-exact/"),
+    ("current-operator-lab", ("summary.json", "operator-summary.json", "v1.json", "v1_edge_session.json",
+                               "b2-j-before.json", "b2-j-tools.json", "b2-j-forward.json"), "operator-exact/"),
 ):
     p = root / pointer
     if not p.is_file():
@@ -160,6 +162,9 @@ for receipt, item in (
     ("closing-validation-exit.txt", "job:closing-consolidated"),
     ("closing-candidate-web-exit.txt", "job:closing-candidate-web"),
     ("b4-capacity-exit-attempt1.txt", "job:b4-capacity-attempt1"),
+    ("b4-capacity-exit-attempt2.txt", "job:b4-capacity-attempt2"),
+    ("b4-capacity-exit-attempt3.txt", "job:b4-capacity-attempt3"),
+    ("b2-operator-exit.txt", "job:b2-operator-rehearsal"),
     ("b4-capacity-exit.txt", "job:b4-capacity-20min"),
 ):
     p = root / receipt

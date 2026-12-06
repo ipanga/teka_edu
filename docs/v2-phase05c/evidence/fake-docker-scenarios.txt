@@ -49,12 +49,12 @@
 == V2 disable: idempotent, closes a recorded or a manual overlay
 == V2 under offline-signed approval mode: opt-in needs offline-kind evidence, consumes nothing
 == B1 dbops: the migrator runs only on the verified, immutable image of an approved release
-/src/deploy/ovh/web/tests/test-teka-release.sh: line 969: /tmp/fake-docker/dbops-runs.log: No such file or directory
 == B1 dbops: the V2 operator gets only a verified input directory and the validated media store
+== B1/B3: database operation vs web release operations
 == B2: after an application rollback to V1, database tooling keeps the newer verified migrator
 == B3 v2-disable: recoverable residual states never block the emergency close
 == B3 v2-disable: interrupted deployment, drift and missing state
 == static: V2 is reachable only through the tool (no manual overlay path)
 == static: the tool contains no database, removal or image-transfer verb
 
-teka-release.sh scenarios: 634 passed, 0 failed
+teka-release.sh scenarios: 657 passed, 0 failed

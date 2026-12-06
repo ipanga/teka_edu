@@ -6,15 +6,17 @@ mapping. The calendar stays based on eligible DRC working days from September th
 
 ## 1. Where things stand
 
-- Published content: **September 2026 only**: 22 editions × PS/MS/GS (66 lessons), corrected in 05-B (version 2 of 22
-  lessons). No October, November or December edition exists in `content/v2`.
+- Content in `content/v2` (published to **local fixtures only**; V2 is disabled in production): **September 2026
+  only**: 22 dates × PS/MS/GS = 66 lessons (3 September = the pilot). Phase 05-B corrected 22 of those lessons over 15
+  dates (version 2; the 3 September local edition is version 3, `docs/v2-phase05b/READINESS.md`). No October,
+  November or December edition exists.
 - Today is 2026-12-06. The September pilot library is **a library of September lessons, not a schedule for the current
   date.** A child opening V2 today has no lesson for "today" until December content is published.
 - Per the application notes (`docs/v2-phase05b/application.md`): with no published edition for the current day the
   child sees no plan and a French line pointing to the library; writes need today to be an eligible published day.
 - Open calendar decisions from Phase 05 (`promotion-plan.md` C1, C5, E2): live timezone, whether vacation days are
   eligible, backlog rule. The owner must confirm the DRC civil calendar and closures (including any December break)
-  before December dates are fixed. This plan counts no December working days for that reason.
+  before December dates are fixed. §7 gives both counts (vacation days eligible or not) from the versioned calendar.
 
 ## 2. Rules for children
 
@@ -77,8 +79,7 @@ Before any household receives V2, all of these hold. They are gates, not recomme
 
 ## 6. Existing status documents
 
-Project status and handoff documents (`docs/PHASE_STATUS.md`, `docs/v2-phase05/READINESS.md`) were **not** edited here;
-they are left for the closing task.
+`docs/PHASE_STATUS.md` carries the Phase 05-C rows (closing commits); `docs/v2-phase05c/READINESS.md` is the phase state.
 
 ## Addendum 2026-12-06: ownership and illustration route
 
@@ -88,3 +89,50 @@ each content phase (none is authorized under Phase 05-C). Missing illustrations 
 Codex/ChatGPT only generates images. As of this date **no illustration batch is pending**: the only batch
 (`P05B-ILLUS-01`, 6 assets) is delivered and awaits human review only. Late-joining children reach current-period
 activities without completing the backlog; September's 66 assignments and their corrected editions stay preserved.
+
+## 7. October–December 2026 roadmap (closure 2026-12-06; planning only, no production authorized)
+
+**Lesson counts** (per grade, from `content/v2/foundations/drc-calendar-2026-27.csv`; ×3 for PS/MS/GS):
+
+| Month | Eligible days (vacation weekdays eligible) | Excluding preschool vacation | Assignments PS+MS+GS |
+| --- | --- | --- | --- |
+| October 2026 | 22 | 22 | 66 |
+| November 2026 | 21 | 19 (5–6 Nov) | 63 or 57 |
+| December 2026 | 22 (25 Dec excluded) | 16 (23–24, 28–31 Dec) | 66 or 48 |
+
+The vacation rule (C1/C5) decides the November/December figures; nothing is fixed until the owner decides.
+
+**Progression** (`TEKA_EDU_V2_CYCLE1_ANNUAL_CURRICULUM_PLAN.md` v0.2, provisional, educator approval pending):
+
+| Grade | October | November | December |
+| --- | --- | --- | --- |
+| PS | introduce articulation, sound contrast, shape matching, body, balance; revisit routines | introduce one-event story, repeating pair, in/on, sound sources, feelings; revisit body, one-to-one | introduce short description, songs/languages, marks/colour, gestures; consolidate 1–2; revisit story, sound |
+| MS | syllable counting, close sound contrasts, flat shapes/solids, positions, balance; revisit quantity alignment | story sequence, structured description, compose 5, senses, rhythm, relationships | add/remove and part-finding, repeating units, compositions, songs/voices; revisit story, syllables, ordinal |
+| GS | syllable manipulation and target sound, articulation, compare scripts, ordered positions/directions, paths; consolidate cardinal invariance | story relations and motive, tell/explain, quantities to 10+, rhythm, roles/boundaries; revisit positions | depicted problems, pattern transfer, purposeful composition, languages, expression; revisit story, cardinal representations |
+
+**Reusable mechanics.** The 7 kinds already rendered and tested (`listen_and_choose`, `guided_practice`, `sort_by_group`,
+`build_collection`, `order_sequence`, `compare_quantities`, `match_equal_sets`) cover most of the above: sound/syllable
+and story items as `listen_and_choose`; patterns and sequences as `order_sequence` or a missing-element
+`listen_and_choose`; quantities and problems as `build_collection`/`compare_quantities`/`match_equal_sets`; sorting
+shapes, sound sources and materials as `sort_by_group`. Balance, gestures, marks/composition and relationships are
+lived (X) objectives: `guided_practice` with no scoring and no materials beyond the child's body. A dedicated
+position/path mechanic (tap a place in a scene) would serve MS/GS positions and paths better; it is an engineering
+proposal for the owner, not a requirement.
+
+**Media.** September averages about 14 audio references and 7 illustration references per lesson (910 and 446 over 66
+lessons): a reference ratio for sizing, not an estimate. Reuse first: Oka, the tutorial set, objects/animals/food
+from the September registry, shared instruction and feedback clips. Likely new art: flat shapes and solids, scenes
+with positions and paths, story sequences with consistent characters, sound-source pictures, letter/script comparison
+cards (GS). Each month's gaps become one batch in `docs/media/illustration-batches.json`; until delivered the package
+is `WAITING_FOR_ILLUSTRATIONS`. All audio is local Piper TTS per the audio standard; songs and multilingual items need
+the owner's rights decision on recorded adult performers before production.
+
+**Local authoring opportunities** (no paid service): Claude Code authors lesson JSON, transcripts, alt text and
+illustration briefs; local TTS renders and normalizes clips; the existing validator, publish-batch and browser probes
+check each package; letter and numeral cards can be typographic (rendered text, no illustration) where the owner
+accepts that, which reduces art demand for GS scripts and MS numerals.
+
+**Gates per month** (unchanged from §3): automated validation → educator review of the objective mapping → French
+listening of every clip hash → supervised child test (PS, MS, GS) → rights record → signed local publication rehearsal
+→ owner acceptance. No month is produced before the owner authorizes that content phase; the recommended order is
+still December, November, October (§4), and chronological order remains the owner's choice.

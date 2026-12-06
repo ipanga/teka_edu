@@ -39,6 +39,9 @@ unset _var
 TERM_IN=${TERM:-dumb}
 export PATH=$SAFE_PATH LC_ALL=C
 RUN_HOME=${HOME:-/root}
+# Linux (the host): Docker reads its config, contexts and CLI plugins from $HOME/.docker, so an inherited HOME (sudo -E)
+# could choose the daemon or a compose plugin. Root's own HOME only; the context is checked once the tool is trusted.
+[ "$(uname -s)" != Linux ] || RUN_HOME=/root
 
 PROJECT=teka-prod-dbops
 MIGRATOR_TITLE=teka-edu-production-migrator
@@ -107,6 +110,7 @@ TARGET_HOSTNAME=$(conf_get TARGET_HOSTNAME)
 TARGET_ARCH=$(conf_get TARGET_ARCH)
 [[ "$TARGET_ARCH" =~ ^(amd64|arm64)$ ]] || die "TARGET_ARCH invalid"
 [ "$(hostname -s 2>/dev/null || hostname)" = "$TARGET_HOSTNAME" ] || die "this host is not the recorded target"
+if [ "$OS" = Linux ]; then [ "$(dk context show 2>/dev/null || true)" = default ] || die "docker context is not 'default' (the local daemon)"; fi
 
 STATE="$ROOT/releases"
 SECRETS="$ROOT/secrets"
@@ -133,6 +137,7 @@ evidence_kind_ok() { # evidence-file mode (same rule as teka-release.sh: explici
     "$GITHUB_KIND")
       [ -z "$kind" ] || [ "$kind" = "$GITHUB_KIND" ] || die "evidence for this release is $kind, not $GITHUB_KIND (configured mode)"
       ! kv_has "$ev" OFFLINE_APPROVAL_SHA256 || die "evidence also names an offline approval (ambiguous kind)" ;;
+    *) die "approval mode invalid" ;;
   esac
 }
 
@@ -144,14 +149,15 @@ pinned_file() { # path conf-key: trusted regular file whose bytes are the pinned
 }
 
 migrator_image() { # sha confirm-prefix confirm -> prints the verified migrator image ID
-  local sha=$1 ev mig
+  local sha=$1 ev mig mode
   ev="$STATE/approved/$sha.env"
   [ -f "$ev" ] && trusted "$ev" || die "release $sha was not loaded through a verified, approved bundle (no evidence)"
-  evidence_kind_ok "$ev" "$(approval_mode)"
+  local mode; mode=$(approval_mode)
+  evidence_kind_ok "$ev" "$mode"
   [ "$(kv_get "$ev" RELEASE || true)" = "$sha" ] || die "evidence for $sha names another release"
   mig=$(kv_get "$ev" MIGRATOR_IMAGE_ID) || die "evidence for $sha lacks MIGRATOR_IMAGE_ID"
   is_image_id "$mig" || die "evidence MIGRATOR_IMAGE_ID is not an immutable image ID"
-  [ "$3" = "$2-${mig:7:12}" ] || die "confirmation does not match the verified migrator image of $sha"
+  [ "$3" = "--confirm=$2-${mig:7:12}" ] || die "confirmation does not match the verified migrator image of $sha"
   [ "$(image_local_id "$mig" || true)" = "$mig" ] || die "migrator image $mig is not present locally"
   [ "$(image_local_id "$MIGRATOR_TITLE:$sha" || true)" = "$mig" ] || die "$MIGRATOR_TITLE:$sha no longer resolves to $mig (retagged)"
   [ "$(image_meta "$mig" || true)" = "$TARGET_ARCH linux $IMAGE_USER $sha $MIGRATOR_TITLE" ] || die "migrator image metadata does not match (arch/os/user/revision/title)"
@@ -185,24 +191,28 @@ input_dir() { # name -> prints the verified absolute input directory
 }
 
 media_root_ok() { # the same rules as teka-release.sh v2_media_ok (validated, digest-addressed, read-only store)
-  local root d n
+  local root d n common
   root=$(conf_get V2_MEDIA_ROOT)
   [[ "$root" =~ ^/[A-Za-z0-9_./-]+$ ]] && [[ "$root" != *..* ]] && [[ "$root" != */ ]] || die "V2_MEDIA_ROOT must be a clean absolute path"
   [ -d "$root" ] && [ ! -L "$root" ] && trusted "$root" || die "V2 media root missing, a symlink, or not operator-owned / group- or world-writable"
   [ -z "$(find "$root" -mindepth 1 -maxdepth 1 | sed 's|.*/||' | grep -vE '^[0-9a-f]{64}$' || true)" ] || die "V2 media root holds an entry that is not named by a 64-hex manifest digest"
+  [ -z "$(find "$root" -mindepth 1 -maxdepth 1 \( ! -type d -o -type l \))" ] || die "V2 media root holds an entry that is not a plain directory"
   [ -z "$(find "$root" -mindepth 1 \( -type l -o ! \( -type f -o -type d \) \))" ] || die "V2 media store holds a symlink or special file"
   [ -z "$(find "$root" \( -perm -020 -o -perm -002 \))" ] || die "V2 media store has a group- or world-writable entry"
   [ -z "$(find "$root" ! -user "$EUID_NOW")" ] || die "V2 media store has an entry not owned by the operator"
   for d in "$root"/*; do
     [ -e "$d" ] || die "V2 media root holds no approved manifest directory"
     n=${d##*/}
+    [ -f "$d/manifest.json" ] && [ ! -L "$d/manifest.json" ] || die "V2 media $n lacks a regular manifest.json"
     [ "$(sha256sum < "$d/manifest.json" 2>/dev/null | cut -d' ' -f1)" = "$n" ] || die "V2 media $n: manifest.json does not hash to its directory name"
   done
+  common=$(conf_opt V2_COMMON_MANIFEST_SHA256 "")
+  [ -z "$common" ] || { is_hex64 "$common" && [ -f "$root/$common/manifest.json" ]; } || die "the configured common manifest is not in the V2 media root"
   printf '%s' "$root"
 }
 
 LOCKED=0
-release_lock() { rm -f "$LOCK/owner"; rmdir "$LOCK" 2>/dev/null || true; }
+release_lock() { [ "$LOCKED" = 1 ] && [ "$(kv_get "$LOCK/owner" PID 2>/dev/null || true)" = "$$" ] || return 0; rm -f "$LOCK/owner"; rmdir "$LOCK" 2>/dev/null || true; }
 take_lock() {
   [ -d "$STATE" ] && trusted "$STATE" || die "releases/ missing, or not operator-owned / group- or world-writable"
   [ ! -e "$STATE/.lock" ] || die "a web release operation holds releases/.lock (or left it): resolve it with teka-release.sh status first"
@@ -246,10 +256,10 @@ case "$CMD" in
     parse "$@"
     if [ "$CMD" = migrator ]; then
       [ "${#POS[@]}" = 2 ] || die "usage: migrator RELEASE_SHA --confirm=db-<12 hex> [--dry-run] -- <run.ts arguments>"
-      sha=${POS[0]} confirm=${POS[1]#--confirm=} prefix=db file="$ROOT/kit-teka/compose.migrator.yaml" svc=migrator pinkey=MIGRATOR_COMPOSE_SHA256
+      sha=${POS[0]} confirm=${POS[1]} prefix=db file="$ROOT/kit-teka/compose.migrator.yaml" svc=migrator pinkey=MIGRATOR_COMPOSE_SHA256
     else
       [ "${#POS[@]}" = 3 ] || die "usage: v2-operator RELEASE_SHA INPUT_NAME --confirm=op-<12 hex> [--dry-run] -- <v2-release.ts arguments>"
-      sha=${POS[0]} input=${POS[1]} confirm=${POS[2]#--confirm=} prefix=op file="$ROOT/kit-teka/compose.migrator-v2.yaml" svc=v2operator pinkey=V2_OPERATOR_COMPOSE_SHA256
+      sha=${POS[0]} input=${POS[1]} confirm=${POS[2]} prefix=op file="$ROOT/kit-teka/compose.migrator-v2.yaml" svc=v2operator pinkey=V2_OPERATOR_COMPOSE_SHA256
     fi
     is_sha "$sha" || die "invalid release SHA"
     [ "${#PASS[@]}" -gt 0 ] || die "no tool arguments after --"
@@ -274,7 +284,8 @@ case "$CMD" in
     fi
     [ "$LOCKED" = 1 ] || die "internal: launch without the lock"
     audit "dbops start kind=$CMD release=$sha image=$MIG${input:+ input=$input} args_sha256=$argsum"
-    tty=(-T); [ "$CMD" = v2-operator ] && tty=()
+    # Interactive only where a tool prompts (masked address, typed confirmations): the signed operator and provision-role.
+    tty=(-T); { [ "$CMD" = v2-operator ] || [ "${PASS[0]}" = provision-role ]; } && tty=()
     rc=0
     clean TERM="$TERM_IN" "${vars[@]}" docker compose -p "$PROJECT" --env-file /dev/null -f "$file" run --rm "${tty[@]}" "$svc" "${PASS[@]}" || rc=$?
     audit "dbops end kind=$CMD release=$sha image=$MIG exit=$rc"
