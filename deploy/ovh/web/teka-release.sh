@@ -144,7 +144,7 @@ if [ "$OS" = Linux ]; then [ "$(dk context show 2>/dev/null || true)" = default 
 # never the environment, never inferred from which evidence happens to be present).
 approval_mode() {
   local m
-  m=$(conf_get RELEASE_APPROVAL_MODE)
+  m=$(conf_get RELEASE_APPROVAL_MODE) || exit 1   # conf_get's refusal ends this capture only: end the caller's too
   case "$m" in
     "$OFFLINE_KIND"|"$GITHUB_KIND") printf '%s' "$m" ;;
     *) die "RELEASE_APPROVAL_MODE must be exactly $OFFLINE_KIND or $GITHUB_KIND" ;;
@@ -211,6 +211,8 @@ take_lock() { # mkdir is the atomic step; the owner record follows (a lock witho
   trap release_lock EXIT
   printf 'PID=%s\nSTART=%s\nCMD=%s\n' "$$" "$(proc_start "$$")" "$CMD" > "$STATE/.lock/owner"
 }
+# Cross-lock order (both tools): take your OWN lock first, then check the other's. With that order, two operations that
+# interleave can never both proceed: at least one sees the other's lock (teka-dbops.sh take_lock is the mirror image).
 no_dbops() { # deploy/v2-enable never start during a database operation (teka-dbops.sh); rollback and v2-disable may (emergency)
   [ ! -e "$STATE/.dbops-lock" ] || die "a database operation holds releases/.dbops-lock (teka-dbops.sh status): wait for it"
 }
@@ -220,29 +222,53 @@ begin_mutation() { # idempotent within one run; an interrupted run leaves the lo
   trusted "$STATE" || die "releases/ must be owned by the operator and not group/world writable"
   take_lock || die "another release operation holds $STATE/.lock (or an interrupted one left it: see status)"
 }
-lock_holder() { # prints live|dead|unknown for the current lock's owner record
-  local o="$STATE/.lock/owner" pid start
-  [ -f "$o" ] && [ ! -L "$o" ] || { echo unknown; return 0; }
-  pid=$(kv_get "$o" PID) && start=$(kv_get "$o" START) && [[ "$pid" =~ ^[0-9]+$ ]] || { echo unknown; return 0; }
+lock_owner_bytes() { # lock-dir -> its owner record's bytes ("" when absent, a symlink or unreadable)
+  [ -f "$1/owner" ] && [ ! -L "$1/owner" ] || return 0
+  cat "$1/owner" 2>/dev/null || true
+}
+lock_holder_of() { # owner-record bytes -> live|dead|unknown (decided from these bytes only, never from a re-read)
+  local pid start
+  pid=$(kv_get <(printf '%s\n' "$1") PID) && start=$(kv_get <(printf '%s\n' "$1") START) && [[ "$pid" =~ ^[0-9]+$ ]] \
+    || { echo unknown; return 0; }
   if [ -n "$(proc_start "$pid")" ] && [ "$(proc_start "$pid")" = "$start" ]; then echo live; else echo dead; fi
 }
-lock_recover_stale() { # recover=0|1 : v2-disable only. Moves a provably stale lock aside (kept as evidence), then locks.
-  local holder aside judged
-  holder=$(lock_holder)
+lock_holder() { lock_holder_of "$(lock_owner_bytes "$STATE/.lock")"; } # advisory only (status, dry run)
+# One directory INSTANCE: device, inode, birth and modification time (ns), then the mtime in epoch seconds. The inode
+# number alone is not enough (rmdir + mkdir reuses it); a rename keeps all of these.
+lock_id() { stat -c '%d:%i:%w:%y:%Y' -- "$1" 2>/dev/null; }
+lock_recover_stale() { # recover=0|1 : v2-disable only. Moves aside EXACTLY the lock instance it judged stale, then locks.
+  local id bytes holder aside
+  command -v flock >/dev/null && stat -c %i -- "$STATE" >/dev/null 2>&1 || die "lock recovery needs flock and GNU stat (the Linux host)"
+  # One recovery at a time (the kernel drops the flock if this process dies); held until the new lock is taken.
+  [ ! -L "$STATE/.lock-recovery" ] || die "releases/.lock-recovery is a symlink"
+  exec 8>>"$STATE/.lock-recovery"
+  flock -n 8 || die "another v2-disable is recovering the lock right now: nothing changed; rerun status"
+  # ONE observation: the instance identity, its owner bytes, the identity again (unchanged = the bytes are that instance's)
+  id=$(lock_id "$STATE/.lock") || die "the lock disappeared while it was being examined: nothing changed; rerun"
+  bytes=$(lock_owner_bytes "$STATE/.lock")
+  [ "$(lock_id "$STATE/.lock" || true)" = "$id" ] || die "the lock changed while it was being examined: nothing changed; rerun status"
+  holder=$(lock_holder_of "$bytes")
   case "$holder" in
-    live) die "release operation $(kv_get "$STATE/.lock/owner" CMD || echo '?') (PID $(kv_get "$STATE/.lock/owner" PID || echo '?')) is running and holds the lock: wait for it, or close V2 with the database switch fallback (PRODUCTION-RUNBOOK)" ;;
+    live) die "release operation $(kv_get <(printf '%s\n' "$bytes") CMD || echo '?') (PID $(kv_get <(printf '%s\n' "$bytes") PID || echo '?')) is running and holds the lock: wait for it, or close V2 with the database switch fallback (PRODUCTION-RUNBOOK)" ;;
     unknown) [ "$1" = 1 ] || die "the lock has no readable owner record (an older tool's interrupted run, or an operation starting right now): confirm in 'status' that nothing runs, then rerun with --recover-stale-lock"
-      # an operation that has just created the lock writes its owner record at once: a recent ownerless lock is never taken
-      [ -n "$(find "$STATE/.lock" -maxdepth 0 -mmin +1 2>/dev/null)" ] || die "the ownerless lock is less than a minute old (an operation may be starting): retry in a minute" ;;
+      # an operation that has just created the lock writes its owner record at once: a recent ownerless lock is never
+      # taken. The age is that of the OBSERVED instance (its captured mtime), not of whatever is there later.
+      [ "$(( $(date +%s) - ${id##*:} ))" -gt 60 ] || die "the ownerless lock is less than a minute old (an operation may be starting): retry in a minute" ;;
   esac
-  judged=$(cat "$STATE/.lock/owner" 2>/dev/null || true)
   aside="$STATE/.lock.stale-$(date -u +%Y%m%dT%H%M%SZ).$$"
-  mv "$STATE/.lock" "$aside" 2>/dev/null || die "cannot move the stale lock aside"
-  if [ "$(cat "$aside/owner" 2>/dev/null || true)" != "$judged" ]; then   # another recovery or operation got in between
-    [ -e "$STATE/.lock" ] || mv "$aside" "$STATE/.lock" 2>/dev/null || true
-    die "the lock changed while it was being recovered: nothing changed; rerun status"
+  mv -n -T "$STATE/.lock" "$aside" 2>/dev/null && [ -d "$aside" ] && [ ! -L "$aside" ] || die "cannot move the stale lock aside: nothing changed"
+  if [ "$(lock_id "$aside" || true)" != "$id" ] || [ "$(lock_owner_bytes "$aside")" != "$bytes" ]; then
+    # Not the judged instance (replaced meanwhile): put it back exactly. -n -T: never over, never inside, a lock that
+    # appeared in the meantime; if one did, the moved lock stays aside and the operator decides.
+    mv -n -T "$aside" "$STATE/.lock" 2>/dev/null || true
+    if [ -e "$aside" ]; then
+      audit "lock recovery aborted: a replaced lock was moved to ${aside##*/} and could not be put back (a new lock exists)"
+      die "the lock changed while it was being recovered and a new lock appeared meanwhile: the moved lock is kept as ${aside##*/} (its holder may still run): check status, then resolve it manually (PRODUCTION-RUNBOOK §1.3)"
+    fi
+    die "the lock changed while it was being recovered: it was put back unchanged; nothing changed; rerun status"
   fi
   take_lock || die "another operation took the lock meanwhile: nothing changed"
+  exec 8>&-
   audit "stale lock recovered by v2-disable holder=$holder moved=${aside##*/}"
   log "recovered a stale lock ($holder holder), kept as ${aside##*/}"
 }
@@ -897,9 +923,10 @@ case "$CMD" in
     fi
     is_sha "$rel" || die "recorded release for $run invalid"
     [ "$(image_local_id "$run" || true)" = "$run" ] || die "image $run is not present locally"
+    # before the dry-run exit, so a dry run refuses exactly what the real run refuses
+    [ "$(ctr_owner)" = "$PROJECT $SERVICE" ] || die "$CONTAINER is not Compose project $PROJECT / service $SERVICE: use the database switch fallback"
     if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would recreate $run ($rel) from the base file only and archive the V2 opt-in"; exit 0; fi
     [ "$LOCKED" = 1 ] || die "internal: v2-disable reached the mutation without the lock"
-    [ "$(ctr_owner)" = "$PROJECT $SERVICE" ] || die "$CONTAINER is not Compose project $PROJECT / service $SERVICE: use the database switch fallback"
     audit "v2 disable start image=$run release=$rel env=${envf##*/} state=$v2st"
     if teka_compose "$envf" up -d --no-build --no-deps --pull never "$SERVICE" \
         && wait_verified "$run" "$rel" && [ "$(ctr_v2_state)" = closed ]; then

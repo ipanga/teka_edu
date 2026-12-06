@@ -79,3 +79,23 @@ Rights clearance, educator and French listening review, supervised child tests, 
 | Reused, not rerun | candidate web image (no build input changed since `0790fb8`), browser and content evidence (application and content unchanged since `30ce3b3`), recovery rehearsal (backup tooling unchanged) | `git diff` of the build inputs |
 
 Self-review covered the design and the documents only and is not presented as independent.
+
+**Post-closure review fixes (2026-12-06, after `eeabb6d`; no verdict change).** A second fresh-context reviewer
+session (code reading only, no tests run) reported findings 1–12 on the release tooling; findings 5–8 were out of
+scope for this fix. Confirmed and fixed, each with a behaviour test:
+
+| Finding | Fix | Test (fake-Docker scenario) | Shown to fail without the fix |
+| --- | --- | --- | --- |
+| 1 recovery re-read the owner record after judging it; age not re-applied to what is moved | single observation (identity + owner bytes + identity), liveness/age from it, `flock` serialisation, identity + bytes re-checked after the move | `review 1: recovery judges ONE observation…`, `…age check applies to the instance that is moved…`, `…one lock recovery at a time` | yes (pre-fix scripts, file-system pause shim) |
+| 2 dbops checked `.lock` before creating `.dbops-lock` | acquire `.dbops-lock`, then check `.lock` (EXIT trap releases) | `review 2: dbops takes its own lock before checking the web lock…` (+ rollback not blocked) | yes |
+| 3 `$(...)` captures lost `die` (errexit off) | `\|\| exit 1` on the `approval_mode` capture (both tools) and the `V2_MEDIA_ROOT` / `V2_COMMON_MANIFEST_SHA256` captures in `teka-dbops.sh` `media_root_ok` | `review 3: a malformed or duplicated V2_COMMON_MANIFEST_SHA256…` | yes for `teka-dbops.sh`; the release-tool assertions pass before and after (its read is top-level, already strict) |
+| 4 "lock not removed" tests passed without the PID guard | new test replaces the owner record mid-run (release and dbops) | `review 4: a run whose lock record was replaced never removes it on exit…` | yes (PID guard removed: 2 assertions fail) |
+| 9 dry run skipped the container-owner check | check moved before the dry-run exit | `review 9: a v2-disable dry run refuses what the real run refuses…` | yes |
+| 10 put-back could nest inside a new `.lock` | `mv -n -T` put-back; if it cannot, the lock stays aside, named and audited | `review 10: a replaced lock is put back without nesting…` | yes |
+| 12 duplicate `local mode` | removed | static (`test_v2_tooling.py`) | static only |
+
+Counts: fake-Docker 657 → **723/723**; Python 161 → **165 OK** (new static contracts: acquire-then-check order,
+strict captures, single-observation/no-clobber recovery; `approval_mode` added to the byte-identical helper list).
+Pre-fix scripts + new tests: 697 passed, 26 failed (all in the new scenarios). Logs:
+`/private/tmp/teka-v2-phase05c.P30Na8/postreview-*.log`. Deterministic tests only; the fixes were not re-reviewed by a
+separate session.

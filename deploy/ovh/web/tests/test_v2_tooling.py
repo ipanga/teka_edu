@@ -236,7 +236,7 @@ class DbopsLauncherContract(unittest.TestCase):
 
     def test_shared_helpers_are_byte_identical_to_the_release_tool(self):
         for name in ("trusted", "conf_get", "conf_opt", "is_image_id", "is_sha", "is_hex64", "kv_get", "kv_has",
-                     "proc_start", "image_local_id", "image_meta"):
+                     "proc_start", "image_local_id", "image_meta", "approval_mode"):
             mine, theirs = shell_function(DBOPS, name), shell_function(TOOL, name)
             self.assertIsNotNone(mine, name)
             self.assertEqual(mine, theirs, name)
@@ -270,10 +270,43 @@ class DbopsLauncherContract(unittest.TestCase):
         self.assertIn('LOCK="$STATE/.dbops-lock"', self.code)
         self.assertIn('[ ! -e "$STATE/.lock" ] || die', self.code)
 
+    def test_own_lock_is_taken_before_the_web_lock_is_checked(self):
+        # post-closure review 2: acquire-then-check in both tools, so interleaved operations never both proceed
+        body = shell_function(DBOPS, "take_lock")
+        self.assertLess(body.index('mkdir "$LOCK"'), body.index('trap release_lock EXIT'))
+        self.assertLess(body.index('trap release_lock EXIT'), body.index('[ ! -e "$STATE/.lock" ] || die'))
+        for cmd in ("deploy)", "v2-enable)"):
+            branch = TOOL[TOOL.index("\n  " + cmd):]
+            self.assertLess(branch.index("begin_mutation"), branch.index("no_dbops"), cmd)
+
+    def test_captures_that_can_refuse_end_the_capture(self):
+        # post-closure review 3: errexit is off inside $(...); a refusal there must not degrade to an empty value
+        self.assertIn('common=$(conf_opt V2_COMMON_MANIFEST_SHA256 "") || exit 1', DBOPS)
+        self.assertIn("root=$(conf_get V2_MEDIA_ROOT) || exit 1", DBOPS)
+        self.assertIn("mode=$(approval_mode) || exit 1", DBOPS)
+        self.assertEqual(len(re.findall(r"(?m)^\s*local mode\b", strip_comments(shell_function(DBOPS, "migrator_image")))), 0)
+
     def test_compose_files_name_the_launcher_and_no_manual_form(self):
         for text in (MIGRATOR, OPERATOR):
             self.assertIn("teka-dbops.sh", text)
             self.assertNotIn("--env-file <root>/dbops.env", text)
+
+
+class LockRecoveryContract(unittest.TestCase):
+    """Post-closure review 1/10: v2-disable moves aside only the lock instance it judged, and never nests a put-back."""
+
+    body = shell_function(TOOL, "lock_recover_stale")
+
+    def test_single_observation_and_serialised(self):
+        self.assertIn("flock -n 8", self.body)
+        self.assertEqual(self.body.count("lock_owner_bytes \"$STATE/.lock\""), 1)
+        self.assertIn('holder=$(lock_holder_of "$bytes")', self.body)
+        self.assertNotIn("find \"$STATE/.lock\" -maxdepth 0 -mmin", self.body)
+
+    def test_moves_are_no_clobber_and_identity_checked(self):
+        self.assertEqual(len(re.findall(r"\bmv -n -T ", self.body)), 2)
+        self.assertIsNone(re.search(r"\bmv (?!-n -T )", self.body))
+        self.assertIn('[ "$(lock_id "$aside" || true)" != "$id" ]', self.body)
 
 
 class RunbookContract(unittest.TestCase):

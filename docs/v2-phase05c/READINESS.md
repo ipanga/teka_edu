@@ -76,6 +76,18 @@ production action separately (`docs/DEVELOPMENT_WORKFLOW.md` §0.5). `PHASE-06-P
   refused with the database-switch fallback named. Both paths are documented and tested.
 - **B4 RESOLVED.** Cause confirmed with per-event attribution (player source replacement), not by redefining failures;
   genuine failures (unattributed aborts, element errors, HTTP errors, failed writes) still fail the gate.
+- **Post-closure review fixes (2026-12-06, after `eeabb6d`; verdict unchanged).** A second fresh-context reviewer
+  session (code reading only) reported findings on the release tooling; the confirmed ones were fixed in
+  `teka-release.sh` / `teka-dbops.sh`: stale-lock recovery now moves aside only the exact lock instance it judged
+  (single observation of directory identity + owner bytes, age from that observation, `flock`-serialised, identity
+  re-checked after the move, put-back with `mv -n -T` that never nests or clobbers); `teka-dbops.sh` takes
+  `.dbops-lock` before checking `.lock`; captures that can refuse inside `$(...)` end the capture (a malformed or
+  duplicated `V2_COMMON_MANIFEST_SHA256` is refused by the operator launcher instead of read as unset); the
+  `v2-disable` container-owner check runs before the dry-run exit; duplicate `local mode` removed. New tests:
+  fake-Docker **723/723** (was 657; 66 new assertions in 8 "review" scenarios), Python **165** (was 161). With the
+  pre-fix scripts the new scenarios fail 26 assertions; with the PID guard in `release_lock` removed, the 2 new
+  replaced-owner assertions fail. Deterministic tests only; the fixes were not re-reviewed by a separate session.
+  Details: `QA-QC.md` §7, `PRODUCTION-RUNBOOK.md` §1.3, §3, §4.
 - **Remaining (not engineering):** G4, G5, G6 residual, G9. Owner decisions still open: calendar vacation eligibility
   and time zone, V1 March/April packages vs P7, content-phase authorization for October–December.
 

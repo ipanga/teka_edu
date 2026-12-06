@@ -22,8 +22,10 @@
 # inside), operator-owned, nothing group/world writable, only regular files and directories. It is mounted read-only.
 #
 # Locking: releases/.dbops-lock serialises database operations (owner record PID + start). It is separate from the
-# application lock releases/.lock so an operator session never blocks the emergency `teka-release.sh v2-disable`; a run
-# is refused while releases/.lock is held (a web release operation in progress, or a stale lock to resolve first).
+# application lock releases/.lock so an operator session never blocks the emergency `teka-release.sh v2-disable` or
+# `rollback`; a run is refused while releases/.lock is held (a web release operation in progress, or a stale lock to
+# resolve first). Order: .dbops-lock is taken FIRST, then .lock is checked (deploy/v2-enable do the mirror image), so
+# interleaved operations never both proceed.
 #
 # Exit codes: the container's own exit code after a launch; 1 refused before anything ran.
 set -euo pipefail
@@ -121,7 +123,7 @@ audit() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$AUDIT"; }
 
 approval_mode() {
   local m
-  m=$(conf_get RELEASE_APPROVAL_MODE)
+  m=$(conf_get RELEASE_APPROVAL_MODE) || exit 1   # conf_get's refusal ends this capture only: end the caller's too
   case "$m" in
     "$OFFLINE_KIND"|"$GITHUB_KIND") printf '%s' "$m" ;;
     *) die "RELEASE_APPROVAL_MODE must be exactly $OFFLINE_KIND or $GITHUB_KIND" ;;
@@ -152,7 +154,7 @@ migrator_image() { # sha confirm-prefix confirm -> prints the verified migrator 
   local sha=$1 ev mig mode
   ev="$STATE/approved/$sha.env"
   [ -f "$ev" ] && trusted "$ev" || die "release $sha was not loaded through a verified, approved bundle (no evidence)"
-  local mode; mode=$(approval_mode)
+  mode=$(approval_mode) || exit 1
   evidence_kind_ok "$ev" "$mode"
   [ "$(kv_get "$ev" RELEASE || true)" = "$sha" ] || die "evidence for $sha names another release"
   mig=$(kv_get "$ev" MIGRATOR_IMAGE_ID) || die "evidence for $sha lacks MIGRATOR_IMAGE_ID"
@@ -192,7 +194,8 @@ input_dir() { # name -> prints the verified absolute input directory
 
 media_root_ok() { # the same rules as teka-release.sh v2_media_ok (validated, digest-addressed, read-only store)
   local root d n common
-  root=$(conf_get V2_MEDIA_ROOT)
+  # (this runs inside $(...), where errexit is off: every capture that can refuse ends the capture explicitly)
+  root=$(conf_get V2_MEDIA_ROOT) || exit 1
   [[ "$root" =~ ^/[A-Za-z0-9_./-]+$ ]] && [[ "$root" != *..* ]] && [[ "$root" != */ ]] || die "V2_MEDIA_ROOT must be a clean absolute path"
   [ -d "$root" ] && [ ! -L "$root" ] && trusted "$root" || die "V2 media root missing, a symlink, or not operator-owned / group- or world-writable"
   [ -z "$(find "$root" -mindepth 1 -maxdepth 1 | sed 's|.*/||' | grep -vE '^[0-9a-f]{64}$' || true)" ] || die "V2 media root holds an entry that is not named by a 64-hex manifest digest"
@@ -206,20 +209,21 @@ media_root_ok() { # the same rules as teka-release.sh v2_media_ok (validated, di
     [ -f "$d/manifest.json" ] && [ ! -L "$d/manifest.json" ] || die "V2 media $n lacks a regular manifest.json"
     [ "$(sha256sum < "$d/manifest.json" 2>/dev/null | cut -d' ' -f1)" = "$n" ] || die "V2 media $n: manifest.json does not hash to its directory name"
   done
-  common=$(conf_opt V2_COMMON_MANIFEST_SHA256 "")
+  common=$(conf_opt V2_COMMON_MANIFEST_SHA256 "") || exit 1   # malformed or duplicated: refused, never "unset"
   [ -z "$common" ] || { is_hex64 "$common" && [ -f "$root/$common/manifest.json" ]; } || die "the configured common manifest is not in the V2 media root"
   printf '%s' "$root"
 }
 
 LOCKED=0
 release_lock() { [ "$LOCKED" = 1 ] && [ "$(kv_get "$LOCK/owner" PID 2>/dev/null || true)" = "$$" ] || return 0; rm -f "$LOCK/owner"; rmdir "$LOCK" 2>/dev/null || true; }
-take_lock() {
+take_lock() { # acquire OUR lock first, then check the web lock (teka-release.sh: .lock first, then .dbops-lock): two
+  # interleaved operations can never both proceed. A refusal after acquiring releases our lock (EXIT trap).
   [ -d "$STATE" ] && trusted "$STATE" || die "releases/ missing, or not operator-owned / group- or world-writable"
-  [ ! -e "$STATE/.lock" ] || die "a web release operation holds releases/.lock (or left it): resolve it with teka-release.sh status first"
   mkdir "$LOCK" 2>/dev/null || die "another database operation holds releases/.dbops-lock (or an interrupted one left it: check the PID in its owner file, then remove it manually)"
   LOCKED=1
   trap release_lock EXIT
   printf 'PID=%s\nSTART=%s\nCMD=%s\n' "$$" "$(proc_start "$$")" "$CMD" > "$LOCK/owner"
+  [ ! -e "$STATE/.lock" ] || die "a web release operation holds releases/.lock (or left it): resolve it with teka-release.sh status first"
 }
 
 render_check() { # file service env-assignments... : Compose renders exactly SERVICE on exactly the pinned image
