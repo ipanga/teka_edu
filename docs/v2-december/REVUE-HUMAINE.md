@@ -7,7 +7,10 @@ Aucune de ces étapes ne peut être faite par un agent : l’application et les 
 
 - **Page de relecture (hors ligne, sur l’ordinateur de travail)** :
   `http://127.0.0.1:4391/phase05c/consolidated-review.html` (septembre et médias 05-B).
-  La page de décembre est indiquée dans `docs/v2-december/README.md` dès qu’elle est construite.
+- **Page de décembre** (même serveur) : `http://127.0.0.1:4391/december/index.html` — onglets Leçons PS/MS/GS (la bonne
+  réponse est encadrée en vert), Nouvelles images (78), Écoute PS/MS/GS (899 enregistrements distincts). Décisions
+  gardées dans le navigateur par empreinte, puis bouton « Exporter ». Reconstruction :
+  `docs/v2-december/tools/build-december-review.py`.
 - Les décisions sont enregistrées **par empreinte SHA-256** du fichier exact. Une décision déjà prise sur un fichier
   inchangé est reprise automatiquement : **ne relisez pas** un média déjà accepté dont l’empreinte n’a pas changé.
   Un fichier régénéré a une nouvelle empreinte et doit être relu.
