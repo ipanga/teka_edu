@@ -1,0 +1,437 @@
+{
+  "day": "2026-12-28",
+  "batch": "5",
+  "result": "failed",
+  "checks": 646,
+  "grades": {
+    "PS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 13,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.37,
+        "sizes": {
+          "512x512": 13,
+          "341x512": 1
+        }
+      },
+      "title": "Le matin, le soir",
+      "lessonId": "pilot.december.LSN2-PS-1219",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 23,
+        "audio": 8,
+        "bad": 0
+      },
+      "layoutDefects": 10
+    },
+    "MS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 10,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.7,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 9,
+          "1024x683": 1
+        }
+      },
+      "title": "Mes émotions et les règles",
+      "lessonId": "pilot.december.LSN2-MS-1219",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 7,
+        "bad": 0
+      },
+      "layoutDefects": 5
+    },
+    "GS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 5,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 15.19,
+        "sizes": {
+          "512x512": 5,
+          "504x142": 3,
+          "504x288": 1
+        }
+      },
+      "title": "Les jours de la semaine",
+      "lessonId": "pilot.december.LSN2-GS-1219",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      },
+      "layoutDefects": 4
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1228-1",
+      "size": 1440,
+      "stage": "order_sequence",
+      "motion": "no-preference",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1228-1",
+      "size": 1440,
+      "stage": "order_sequence",
+      "motion": "reduce",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 5,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 3,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1228-3"
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "PS",
+      "step": "retry-layout:ps1228-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "le matin",
+      "above": true,
+      "geometry": {
+        "card": [
+          76,
+          422
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          863,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "PS",
+      "step": "retry-layout:ps1228-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "le soir",
+      "above": true,
+      "geometry": {
+        "card": [
+          78,
+          424
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          864,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "practice:ps1228-3"
+    },
+    {
+      "kind": "horizontal_overflow",
+      "grade": "MS",
+      "step": "intro:ms1228-1",
+      "size": 390,
+      "stage": "intro",
+      "px": 6
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "content"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "content"
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "size": 1440,
+      "stage": "guided_practice",
+      "motion": "no-preference",
+      "target": "li.discover-card",
+      "flips": 3,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "size": 1440,
+      "stage": "guided_practice",
+      "motion": "reduce",
+      "target": "li.discover-card",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1228-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1228-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1228-3",
+      "size": 1440,
+      "stage": "order_sequence",
+      "motion": "no-preference",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1228-3",
+      "size": 1440,
+      "stage": "order_sequence",
+      "motion": "reduce",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    }
+  ],
+  "screenshots": 28,
+  "failures": [
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1228-3",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-layout:ps1228-3",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-layout:ps1228-3",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1228-3",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "MS",
+      "step": "intro:ms1228-1",
+      "reason": "layout horizontal_overflow at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "reason": "layout card_label_outside_card at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1228-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1228-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1228-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1228-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1228-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    }
+  ],
+  "engine": "webkit",
+  "browserVersion": "27.2",
+  "layoutChecks": 40,
+  "hoverChecks": 12,
+  "clippedCardClicks": 4
+}

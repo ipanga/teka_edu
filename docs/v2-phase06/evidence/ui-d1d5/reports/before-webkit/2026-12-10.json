@@ -1,0 +1,672 @@
+{
+  "day": "2026-12-10",
+  "batch": "2",
+  "result": "failed",
+  "checks": 642,
+  "grades": {
+    "PS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 11,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.83,
+        "sizes": {
+          "512x512": 10,
+          "480x480": 1
+        }
+      },
+      "title": "La même forme",
+      "lessonId": "pilot.december.LSN2-PS-1208",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 21,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 8,
+        "bad": 0
+      },
+      "layoutDefects": 13
+    },
+    "MS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 15,
+        "wide": 0,
+        "square": 15,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 8.46,
+        "sizes": {
+          "512x512": 14,
+          "418x418": 1
+        }
+      },
+      "title": "Les formes qui tournent",
+      "lessonId": "pilot.december.LSN2-MS-1208",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "playerMedia": {
+        "requests": 23,
+        "audio": 8,
+        "bad": 0
+      },
+      "layoutDefects": 15
+    },
+    "GS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 5,
+        "wide": 0,
+        "square": 0,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 13.33,
+        "sizes": {
+          "504x142": 4,
+          "504x288": 1
+        }
+      },
+      "title": "Deux cases après la fleur",
+      "lessonId": "pilot.december.LSN2-GS-1208",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 8,
+        "audio": 3,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 5,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 3,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1210-1"
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "PS",
+      "step": "retry-layout:ps1210-1",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les ronds",
+      "above": true,
+      "geometry": {
+        "card": [
+          76,
+          422
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          863,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "PS",
+      "step": "retry-layout:ps1210-1",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les carrés",
+      "above": true,
+      "geometry": {
+        "card": [
+          76,
+          422
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          863,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "practice:ps1210-1"
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1210-2"
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "PS",
+      "step": "retry-layout:ps1210-2",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les ronds",
+      "above": true,
+      "geometry": {
+        "card": [
+          59,
+          405
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          880,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "PS",
+      "step": "retry-layout:ps1210-2",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les triangles",
+      "above": true,
+      "geometry": {
+        "card": [
+          61,
+          407
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          881,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "practice:ps1210-2"
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1210-3"
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 5,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 3,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "MS",
+      "step": "retry-wrong-answer:ms1210-1"
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "MS",
+      "step": "retry-layout:ms1210-1",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les triangles",
+      "above": true,
+      "geometry": {
+        "card": [
+          43,
+          388
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          896,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "MS",
+      "step": "retry-layout:ms1210-1",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les carrés",
+      "above": true,
+      "geometry": {
+        "card": [
+          44,
+          390
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          898,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "MS",
+      "step": "practice:ms1210-1"
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "MS",
+      "step": "retry-wrong-answer:ms1210-2"
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "MS",
+      "step": "retry-layout:ms1210-2",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les ronds",
+      "above": true,
+      "geometry": {
+        "card": [
+          65,
+          366
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          874,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "MS",
+      "step": "retry-layout:ms1210-2",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les carrés",
+      "above": true,
+      "geometry": {
+        "card": [
+          67,
+          368
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          876,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "MS",
+      "step": "retry-layout:ms1210-2",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les triangles",
+      "above": true,
+      "geometry": {
+        "card": [
+          67,
+          368
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          876,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "MS",
+      "step": "practice:ms1210-2"
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1210-3",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1210-3",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1210-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1210-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    }
+  ],
+  "screenshots": 26,
+  "failures": [
+    {
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1210-1",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-layout:ps1210-1",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-layout:ps1210-1",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1210-1",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1210-2",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-layout:ps1210-2",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-layout:ps1210-2",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1210-2",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1210-3",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-wrong-answer:ms1210-1",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-layout:ms1210-1",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-layout:ms1210-1",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-1",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-wrong-answer:ms1210-2",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-layout:ms1210-2",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-layout:ms1210-2",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "retry-layout:ms1210-2",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-2",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1210-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1210-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    }
+  ],
+  "engine": "webkit",
+  "browserVersion": "27.2",
+  "layoutChecks": 44,
+  "hoverChecks": 12,
+  "clippedCardClicks": 18
+}

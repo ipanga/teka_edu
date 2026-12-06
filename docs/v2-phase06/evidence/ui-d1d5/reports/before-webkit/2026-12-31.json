@@ -1,0 +1,469 @@
+{
+  "day": "2026-12-31",
+  "batch": "5",
+  "result": "failed",
+  "checks": 683,
+  "grades": {
+    "PS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 12,
+        "wide": 4,
+        "square": 7,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.62,
+        "sizes": {
+          "512x512": 5,
+          "480x480": 1,
+          "288x288": 1,
+          "437x399": 1,
+          "768x512": 4
+        }
+      },
+      "title": "Au revoir décembre",
+      "lessonId": "pilot.december.LSN2-PS-1222",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 6,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    },
+    "MS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 12,
+        "wide": 3,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.19,
+        "sizes": {
+          "418x418": 2,
+          "480x480": 1,
+          "288x288": 2,
+          "512x512": 4,
+          "768x512": 3
+        }
+      },
+      "title": "Au revoir décembre",
+      "lessonId": "pilot.december.LSN2-MS-1222",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 6,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    },
+    "GS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 14,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 10.73,
+        "sizes": {
+          "512x512": 14,
+          "620x286": 1,
+          "512x350": 1
+        }
+      },
+      "title": "Au revoir décembre : compter jusqu’à dix",
+      "lessonId": "pilot.december.LSN2-GS-1222",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 16,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 6,
+        "bad": 0
+      },
+      "layoutDefects": 16
+    }
+  },
+  "kindsPlayed": [
+    "compare_quantities",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1231-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1231-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1231-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1231-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1231-1",
+      "size": 1440,
+      "stage": "compare_quantities",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 60
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1231-1",
+      "size": 1440,
+      "stage": "compare_quantities",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "card_label_word_broken",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 390,
+      "stage": "sort_by_group",
+      "card": "les coquillages",
+      "word": "coquillages"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "card": "les coquillages"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "card": "les coquillages"
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 5,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "no-preference",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 3,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "size": 1440,
+      "stage": "sort_by_group",
+      "motion": "reduce",
+      "target": "button.discover-card:not([aria-disabled=true])",
+      "flips": 4,
+      "frames": 61
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "GS",
+      "step": "retry-wrong-answer:gs1231-3"
+    },
+    {
+      "kind": "card_label_word_broken",
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "size": 390,
+      "stage": "retry:sort_by_group",
+      "card": "les coquillages",
+      "word": "coquillages"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les coquillages"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "les coquillages"
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "le nombre six",
+      "above": true,
+      "geometry": {
+        "card": [
+          94,
+          394
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          845,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "le nombre huit",
+      "above": true,
+      "geometry": {
+        "card": [
+          95,
+          396
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          847,
+          680
+        ]
+      }
+    },
+    {
+      "kind": "card_not_fully_visible",
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "size": 1440,
+      "stage": "retry:sort_by_group",
+      "card": "le nombre dix",
+      "above": true,
+      "geometry": {
+        "card": [
+          95,
+          396
+        ],
+        "visible": [
+          121,
+          801
+        ],
+        "scroll": [
+          0,
+          847,
+          680
+        ]
+      }
+    }
+  ],
+  "screenshots": 26,
+  "failures": [
+    {
+      "grade": "PS",
+      "step": "practice:ps1231-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1231-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1231-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1231-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout card_label_word_broken at 390"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout card_label_outside_card at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout card_picture_outside_card at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1231-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-wrong-answer:gs1231-3",
+      "reason": "layout card_partly_above_scroll_area"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "reason": "layout card_label_word_broken at 390"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "reason": "layout card_label_outside_card at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "reason": "layout card_picture_outside_card at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "reason": "layout card_not_fully_visible at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "retry-layout:gs1231-3",
+      "reason": "layout card_not_fully_visible at 1440"
+    }
+  ],
+  "engine": "webkit",
+  "browserVersion": "27.2",
+  "layoutChecks": 44,
+  "hoverChecks": 10,
+  "clippedCardClicks": 3
+}

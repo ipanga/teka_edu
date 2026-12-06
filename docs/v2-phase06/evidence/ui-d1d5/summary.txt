@@ -1,0 +1,45 @@
+Phase 06 UI D1-D5: local verification, 2026-12-07 (Europe local time of this Mac)
+================================================================================
+Worktree /Users/Apple/.codex/worktrees/teka-v2-ui/teka_edu, branch claude/v2-p06-ui-d1d5.
+"before" = standalone build of dc389d9 (unchanged src). "after" = standalone build of the corrected src
+(commit 152c4e9's src; 55daf02 changes only the probe). Probe = docs/v2-december/tools/probe-december-day.cjs
+as committed in 55daf02, the SAME probe for every run below. Every layout problem fails the grade.
+App: local Next standalone on http://localhost:4393, fixture day per run, DB teka_test_v2_december_r2
+(local test Postgres 127.0.0.1:45530, disposable, fixture class), media root
+/private/tmp/teka-v2-december.4UZ7zd/media-v2. Browsers: Playwright 1.64.1 Chromium 156.0.8078.4 and WebKit 27.2,
+headless, reducedMotion=reduce (hover checks also run with no-preference). Viewports 1440x900 and 390x844.
+
+Affected-day set (9 days, 27 assignments): 12-04 b1, 12-09 b2, 12-10 b2, 12-28 b5, 12-30 b5, 12-31 b5, 12-02 b1,
+12-08 b2, 12-17 b3.
+
+set                   engine    days  assignments  checks  layout-checks  hover-checks  axe  non-layout-fail  layout defects
+before-chromium       chromium  0/9   0/27         5839    394            96            0    1 (*)            137
+before-webkit         webkit    0/9   0/27         5849    394            96            0    0                162
+after-chromium        chromium  9/9   27/27        5849    394            96            0    0                0
+after-webkit          webkit    9/9   27/27        5849    394            96            0    0                0
+after-webkit-repeat   webkit    9/9   27/27        5849    394            96            0    0                0
+after-chromium-all    chromium  22/22 66/66        13808   904            198           0    0                0
+
+(*) before-chromium 12-08 MS: "the run was fresh" failed because an earlier run that I interrupted
+    left that lesson resumed. This is test-state, not app behaviour.
+
+Defects by kind, before -> after (Chromium | WebKit):
+  hover_unstable_at_bottom_edge (D2)        56 | 96  -> 0 | 0
+  card_partly_above_scroll_area (D1)        18 | 18  -> 0 | 0
+  card_not_fully_visible (D1)               21 | 21  -> 0 | 0
+  card_label_outside_card (D3/D5)           16 | 10  -> 0 | 0
+  card_picture_outside_card (D3/D5)         23 | 10  -> 0 | 0
+  card_label_word_broken (D5)                2 |  2  -> 0 | 0
+  pictures_outside_viewport (D3)             1 |  0  -> 0 | 0
+  horizontal_overflow 390 px (D4, WebKit)    0 |  5  -> 0 | 0   (before: 12-02 GS intro, 12-04 PS guided,
+                                                                12-08 GS build, 12-28 MS intro, 12-30 PS listen; 6 px each)
+
+The after-chromium-all pass matches the r2 baseline on the same 22 days: 66/66 assignments, 13808 checks,
+0 failures, 0 axe findings. It adds 904 layout checks and 198 hover checks, all clean.
+
+Unit: npm run -s test:unit 1532/1532 (1523 + 9 new in tests/unit/v2-pilot-layout-css.test.ts; 6 of the 7 tests
+present at that point failed on the dc389d9 stylesheets). typecheck 0, lint 0.
+
+Screenshots: see screenshot-compare.json and screenshots/*-before-after.jpg (before left, after right).
+Not covered: touch devices, real phones, Firefox, Safari outside Playwright WebKit, keyboard-only play.
+Self-review only. Human gates stay open.
