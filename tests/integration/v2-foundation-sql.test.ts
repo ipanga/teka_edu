@@ -122,7 +122,21 @@ async function staffActor(label: string, roles: ("pedagogical_admin" | "editoria
   return { userId: a.userId, sessionId };
 }
 
-const SETTINGS = JSON.stringify({ schema: "teka-calendar-settings/1", holidays: [{ date: "2026-12-25", kind: "statutory_holiday" }], vacations: [] });
+/** A calendar version passing the V2 calendar contract: since 0027 a daily assignment must fall on a learning day of it. */
+const SETTINGS = JSON.stringify({
+  schema: "teka-v2-calendar/1",
+  id: "drc-2026-27",
+  version: 1,
+  jurisdiction: "CD",
+  academicYear: "2026-2027",
+  range: { start: "2026-09-01", end: "2027-07-02" },
+  eligibleWeekdays: [1, 2, 3, 4, 5],
+  defaultVacationPolicy: "recommend",
+  jurisdictionTimeZones: ["Africa/Kinshasa"],
+  provenance: { referenceTable: "content/v2/foundations/fixture-calendar.csv", note: "FICTIF : calendrier de test, aucune donnée réelle." },
+  holidays: [{ kind: "statutory", date: "2026-12-25", key: "noel" }],
+  vacations: [],
+});
 const content = (title: string) => JSON.stringify({ schema: "teka-lesson/2", title, activities: [{ kind: "observe", prompt: "[FICTIF] Observer" }] });
 const sha = (hex: string) => hex.repeat(64).slice(0, 64);
 

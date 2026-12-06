@@ -117,7 +117,21 @@ const key = (label: string) => `${label}-${"0".repeat(16)}`.slice(0, 32);
 const lessonContent = (title: string, activities = 2) =>
   JSON.stringify({ schema: "teka-lesson/2", title: `[FICTIF] ${title}`, activities: Array.from({ length: activities }, (_, i) => ({ kind: "observe", prompt: `[FICTIF] Activité ${i + 1}` })) });
 const SUMMARY = JSON.stringify({ schema: "teka-v2-pilot-summary/1", activitiesDone: 2 });
-const CALENDAR = JSON.stringify({ schema: "teka-calendar-settings/1", holidays: [], vacations: [] });
+/** A calendar version passing the V2 calendar contract: since 0027 an edition date must be a learning day of it. */
+const CALENDAR = JSON.stringify({
+  schema: "teka-v2-calendar/1",
+  id: "drc-pilot",
+  version: 1,
+  jurisdiction: "CD",
+  academicYear: "2026-2027",
+  range: { start: "2026-09-01", end: "2027-07-02" },
+  eligibleWeekdays: [1, 2, 3, 4, 5],
+  defaultVacationPolicy: "recommend",
+  jurisdictionTimeZones: ["Africa/Kinshasa"],
+  provenance: { referenceTable: "content/v2/foundations/fixture-calendar.csv", note: "FICTIF : calendrier de test, aucune donnée réelle." },
+  holidays: [{ kind: "statutory", date: "2026-12-25", key: "noel" }],
+  vacations: [],
+});
 
 /** Staff draft (params: lesson_key, version_no, calendar version, date, base lesson version | null, objective version | null, content, created_by). */
 const EDITION =
@@ -248,6 +262,9 @@ describe("migration: 0024 -> 0025 (additive, isolated), rollback evidence", () =
       // 0026 adds its own schema (with policies on teka_v2 and a foreign key to public.household): dropped first.
       await mig.query("drop schema teka_v2_release cascade");
       await mig.query("drop schema teka_v2_pilot cascade");
+      // 0027 adds the calendar rule to teka_v2 (one function and the daily_assignment trigger of another): dropped too.
+      await mig.query("drop function teka_v2.assignment_learning_day() cascade");
+      await mig.query("drop function teka_v2.calendar_day_refusal(jsonb, date)");
       expect(await baseCatalog(mig)).toEqual(before);
     } finally {
       await mig.query("rollback");
@@ -312,7 +329,7 @@ describe("registry: src/server/db/schema/v2-pilot.ts is the SQL of 0025", () => 
 });
 
 describe("ACL and row-security catalog", () => {
-  it("definers are the four trigger functions only (no EXECUTE for anyone); the runtime executes the three predicates only; nothing for PUBLIC / editor / authz", async () => {
+  it("definers are the five trigger functions only (four of 0025, one of 0027) (no EXECUTE for anyone); the runtime executes the three predicates only; nothing for PUBLIC / editor / authz", async () => {
     expect(
       await q(
         mig,
@@ -323,6 +340,8 @@ describe("ACL and row-security catalog", () => {
       { n: "edition_event_after", sd: true, trg: true, app: false },
       { n: "edition_event_guard", sd: true, trg: true, app: false },
       { n: "edition_guard", sd: true, trg: true, app: false },
+      // 0027: the calendar learning-day rule (reads the calendar version the staff caller may not see).
+      { n: "edition_learning_day", sd: true, trg: true, app: false },
       { n: "family_open", sd: false, trg: false, app: true },
       { n: "staff_actor", sd: false, trg: false, app: true },
       { n: "staff_roles", sd: false, trg: false, app: true },
@@ -392,7 +411,7 @@ describe("FORCE row security, immutability and the pilot lifecycle (restricted r
     }
   });
 
-  it("staff drafts: verified MFA editorial staff only, as themselves; sequential versions, September window, bound activity count", async () => {
+  it("staff drafts: verified MFA editorial staff only, as themselves; sequential versions, learning days of the calendar version (0027), bound activity count", async () => {
     await pilotToggle("staff_editorial", true);
     e1 = (await rows<{ id: string; sha: string }>(app, ped, EDITION, ["PILOT.PS.0907", 1, calendarVersion, "2026-09-07", lessonVersion, null, lessonContent("E1"), ped.userId]))[0]!;
     expect(await refusal(app, ownerA, EDITION, ["PILOT.PS.0911", 1, calendarVersion, "2026-09-11", lessonVersion, null, lessonContent("parent"), ownerA.userId])).toEqual(RLS);
@@ -401,7 +420,9 @@ describe("FORCE row security, immutability and the pilot lifecycle (restricted r
     expect(await refusal(app, ped, EDITION, ["PILOT.PS.0907", 1, calendarVersion, "2026-09-07", lessonVersion, null, lessonContent("dup"), ped.userId])).toEqual(refused("teka_v2_pilot_edition_stale"));
     expect(await refusal(app, ped, EDITION, ["PILOT.PS.0907", 3, calendarVersion, "2026-09-07", lessonVersion, null, lessonContent("skip"), ped.userId])).toEqual(refused("teka_v2_pilot_edition_stale"));
     expect(await refusal(app, ped, EDITION, ["PILOT.PS.0907", 2, calendarVersion, "2026-09-14", lessonVersion, null, lessonContent("moved"), ped.userId])).toEqual(refused("teka_v2_pilot_edition_route"));
-    expect(await refusal(app, ped, EDITION, ["PILOT.PS.1005", 1, calendarVersion, "2026-10-05", lessonVersion, null, lessonContent("octobre"), ped.userId])).toEqual(refused("lesson_edition_pilot_window"));
+    // 0027: no month window; a weekend, a statutory holiday or a date past the calendar range is refused by the calendar rule.
+    expect(await refusal(app, ped, EDITION, ["PILOT.PS.0912", 1, calendarVersion, "2026-09-12", lessonVersion, null, lessonContent("samedi"), ped.userId])).toEqual(refused("lesson_edition_learning_day"));
+    expect(await refusal(app, ped, EDITION, ["PILOT.PS.1225", 1, calendarVersion, "2026-12-25", lessonVersion, null, lessonContent("noel"), ped.userId])).toEqual(refused("lesson_edition_learning_day"));
     expect(await refusal(app, ped, EDITION, ["PILOT.PS.0911", 1, calendarVersion, "2026-09-11", lessonVersion, null, lessonContent("one", 1), ped.userId])).toEqual(refused("lesson_edition_activity_count_bound"));
     expect(await refusal(app, ped, EDITION, ["PILOT.PS.0911", 1, calendarVersion, "2026-09-11", null, null, lessonContent("no basis"), ped.userId])).toEqual(refused("lesson_edition_basis_check"));
     // The toggle is read per statement: off closes staff reads at once.

@@ -456,9 +456,12 @@ describe("earlier September dates", () => {
     expect((await media(libraryMediaRoute, null, cid, digest(PAST))).status).toBe(401);
     expect((await media(libraryMediaRoute, ownerA, cid, digest(PAST), { "sec-fetch-site": "cross-site" })).status).toBe(403);
 
-    process.env[PILOT_FIXTURE_DAY_ENV] = "2026-10-01";
+    process.env[PILOT_FIXTURE_DAY_ENV] = "2027-09-01";
     expect((await view(ownerA, cid)).entries).toEqual([]);
     expect((await media(libraryMediaRoute, ownerA, cid, digest(PAST))).status).toBe(404);
+    // Another month of the same calendar version (0027: no month list): earlier editions stay listed for catch-up.
+    process.env[PILOT_FIXTURE_DAY_ENV] = "2026-10-01";
+    expect(ids(await view(ownerA, cid))).toContain(past);
     process.env[PILOT_FIXTURE_DAY_ENV] = "2026-09-04";
     expect(ids(await view(ownerA, cid))).toContain(future);
     expect((await media(libraryMediaRoute, ownerA, cid, digest(FUTURE))).status).toBe(200);

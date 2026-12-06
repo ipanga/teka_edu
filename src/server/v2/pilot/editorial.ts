@@ -50,15 +50,6 @@ export const PILOT_CONTENT_ORIGIN = "fictional_fixture";
 export const PILOT_PUBLICATION_SCOPE = "fixture_private_evaluation";
 /** The SQL CHECK caps a content at 64 KiB; the body adds the routing fields. */
 export const PILOT_EDITORIAL_MAX_BODY_BYTES = 80 * 1024;
-/**
- * Months a fictional fixture edition may be assigned to: September (pilot) and December 2026 (local December
- * fixture probe, 2026-12-06). NOTE: the committed SQL CHECK lesson_edition_pilot_window (0026) still allows
- * September only for fixture editions; December fixture editions need that CHECK widened (a reviewed migration,
- * not done here). Until then a standard migrated database refuses them (mapped to outside_pilot_window).
- */
-export const PILOT_WINDOW_MONTHS: readonly string[] = ["09", "12"];
-/** True when an ISO civil date "YYYY-MM-DD" falls in a fixture pilot month. */
-export const inPilotWindow = (isoDate: string): boolean => PILOT_WINDOW_MONTHS.includes(isoDate.slice(5, 7));
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const uuid = z.string().regex(UUID_RE, { message: "invalid_uuid" });
@@ -119,14 +110,17 @@ export class PilotEditorialRefusal extends Error {
   }
 }
 
-/** Guard constraint names of 0025 (SQLSTATE 23514) and the unique keys of a lost race (23505). */
+/** Guard constraint names of 0025-0027 (SQLSTATE 23514) and the unique keys of a lost race (23505). */
 const SQL_REFUSALS: Record<string, [number, ProblemCode, string?]> = {
   teka_v2_pilot_edition_stale: [409, "version_conflict"],
   lesson_edition_version_key: [409, "version_conflict"],
   teka_v2_pilot_edition_route: [422, "validation_failed", "route_changed"],
   teka_v2_pilot_grade_inactive: [422, "validation_failed", "grade_inactive"],
   teka_v2_pilot_foundation_unpublished: [422, "validation_failed", "foundation_unpublished"],
+  // 0026 month CHECK (dropped by 0027); kept so an application against a 0026 database still answers precisely.
   lesson_edition_pilot_window: [422, "validation_failed", "outside_pilot_window"],
+  // 0027 trigger: the date is not a learning day of the route's calendar version (the pre-check below gives the reason).
+  lesson_edition_learning_day: [422, "validation_failed", "not_a_learning_day"],
   lesson_edition_date_in_year: [422, "validation_failed", "date_outside_year"],
   lesson_edition_sha256_bound: [422, "validation_failed", "digest_unbound"],
   lesson_edition_activity_count_bound: [422, "validation_failed", "activity_count_unbound"],
@@ -247,7 +241,7 @@ async function calendarBy(tx: ContextTx, where: { id: string } | { profileId: st
 
 /**
  * Every check a draft must pass BEFORE it is created (and again before it is published): the "teka-v2-pilot/1"
- * contract, an active pilot grade, a published calendar version on which the date is an eligible September school day
+ * contract, an active pilot grade, a published calendar version on which the date is an eligible learning day (any month; migration 0027)
  * on or after its effective date, slot 1-4, a published source release of the same year holding a version of EVERY
  * objective of the content for that grade, an optional published base lesson of the grade, no live Phase 02 assignment
  * of another lesson on the route, and the media receipts (every pinned ref in the fixture manifest with its digest,
@@ -291,7 +285,6 @@ export async function checkPilotDraft(
     else {
       const day = calendarDayOn(expandCalendar(config.data), input.assignmentDate);
       const before = issues.length;
-      if (!inPilotWindow(input.assignmentDate)) issues.push({ field: "assignmentDate", code: "outside_pilot_window" });
       if (input.assignmentDate < cal.year_start || input.assignmentDate > cal.year_end) issues.push({ field: "assignmentDate", code: "date_outside_year" });
       if (input.assignmentDate < cal.effective_from) issues.push({ field: "assignmentDate", code: "before_calendar_effective_date" });
       if (!day) issues.push({ field: "assignmentDate", code: "outside_calendar" });

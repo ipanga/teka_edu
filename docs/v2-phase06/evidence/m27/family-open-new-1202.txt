@@ -1,0 +1,1 @@
+{"day":"2026-12-02","planDate":"2026-12-02","openStatus":201,"stage":"intro"}

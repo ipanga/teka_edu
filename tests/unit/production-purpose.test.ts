@@ -28,8 +28,8 @@ describe("migration 0023: the exact reviewed file, its journal entry and snapsho
 
   it("the journal appends exactly 0023 after 0022 (historical S3 pin; frozen since the 2026-11-21 release); its snapshot is 0022's schema with a new id chained to it", () => {
     const all = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    // V2 Phase 05-B appends 0026; the historical prefix ends at 0025.
-    expect(all).toHaveLength(27);
+    // V2 Phase 05-B appends 0026, V2 Phase 06 0027; the historical prefix ends at 0025.
+    expect(all).toHaveLength(28);
     const j = all.slice(0, 26);
     expect(j[25]!.tag).toBe("0025_v2_pilot");
     // V2 Phase 02 appends exactly ONE additive entry (0024, pinned in the block below), V2 Phase 03 exactly ONE more
@@ -81,9 +81,11 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     const j = journal();
     expect(Object.keys(j).sort()).toEqual(["dialect", "entries", "version"]);
     expect([j.version, j.dialect]).toEqual(["7", "postgresql"]);
-    expect(j.entries).toHaveLength(27);
+    expect(j.entries).toHaveLength(28);
     expect(j.entries[26]!.tag).toBe("0026_v2_release");
     expect(j.entries[26]!.when).toBeGreaterThan(j.entries[25]!.when);
+    expect(j.entries[27]!.tag).toBe("0027_v2_calendar_learning_days");
+    expect(j.entries[27]!.when).toBeGreaterThan(j.entries[26]!.when);
     j.entries.forEach((e, i) => expect([i, Object.keys(e).sort(), e.idx, e.version, e.breakpoints]).toEqual([i, ["breakpoints", "idx", "tag", "version", "when"], i, "7", true]));
     const e = tail()!;
     expect([e.tag, V2_TAG.test(e.tag)]).toEqual([e.tag, true]);
@@ -98,20 +100,32 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     expect(j.entries.filter((x) => x.tag.startsWith("0025_"))).toHaveLength(1);
   });
 
-  it("the migration folder holds exactly the 27 journal SQL files and the 27 snapshots 0000-0026 (0024 chained to 0023, 0025 to 0024, 0026 to 0025, all ids unique)", () => {
+  it("the migration folder holds exactly the 28 journal SQL files and the 28 snapshots 0000-0027 (0024 chained to 0023, 0025 to 0024, 0026 to 0025, 0027 to 0026, all ids unique)", () => {
     const tags = journal().entries.map((e) => e.tag);
     const files = readdirSync(path.join(ROOT, M)).filter((f) => f.endsWith(".sql")).sort();
     expect(files).toEqual(tags.map((t) => `${t}.sql`).sort());
     const snaps = readdirSync(path.join(ROOT, M, "meta")).filter((f) => f.endsWith("_snapshot.json")).sort();
     // 0026_snapshot.json is required like every other entry's; this fails until it is added.
-    expect(snaps).toHaveLength(27);
+    expect(snaps).toHaveLength(28);
     expect(snaps).toEqual(tags.map((t) => `${t.slice(0, 4)}_snapshot.json`).sort());
     type Snap = { id: string; prevId: string; version: string; dialect: string; tables: Record<string, unknown> };
     const all = snaps.map((f) => JSON.parse(read(`${M}meta/${f}`)) as Snap);
     const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
     for (const s of all) expect([s.id, UUID.test(s.id), UUID.test(s.prevId), s.version, s.dialect]).toEqual([s.id, true, true, "7", "postgresql"]);
-    expect(new Set(all.map((s) => s.id)).size).toBe(27);
-    const [s23, s24, s25, s26] = all.slice(23) as [Snap, Snap, Snap, Snap];
+    expect(new Set(all.map((s) => s.id)).size).toBe(28);
+    const [s23, s24, s25, s26, s27] = all.slice(23) as [Snap, Snap, Snap, Snap, Snap];
+    // 0027 (calendar learning days) is chained to 0026: same tables, and the only metadata change is the dropped
+    // lesson_edition_pilot_window CHECK (replaced by a trigger, which snapshots do not record).
+    expect(s27.prevId).toBe(s26.id);
+    expect(Object.keys(s27.tables).sort()).toEqual(Object.keys(s26.tables).sort());
+    for (const [name, table] of Object.entries(s26.tables)) {
+      if (name !== "teka_v2_pilot.lesson_edition") expect([name, s27.tables[name]]).toEqual([name, table]);
+    }
+    const le26 = s26.tables["teka_v2_pilot.lesson_edition"] as { checkConstraints: Record<string, unknown> };
+    const le27 = s27.tables["teka_v2_pilot.lesson_edition"] as { checkConstraints: Record<string, unknown> };
+    const { lesson_edition_pilot_window: dropped, ...kept } = le26.checkConstraints;
+    expect(dropped).toBeDefined();
+    expect(le27).toEqual({ ...le26, checkConstraints: kept });
     // 0026 is chained to 0025, keeps every table and adds exactly the three release tables.
     expect(s26.prevId).toBe(s25.id);
     expect(Object.keys(s26.tables).filter((name) => !(name in s25.tables)).sort()).toEqual([

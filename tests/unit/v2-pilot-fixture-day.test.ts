@@ -1,4 +1,4 @@
-/** The pilot's September fixture day resolver (src/server/v2/pilot/fixture-day.ts). Pure: no database. */
+/** The pilot's fixture day resolver (src/server/v2/pilot/fixture-day.ts). Pure: no database. */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -25,7 +25,11 @@ describe("pilotFixtureDay", () => {
     for (const day of DECEMBER) expect(resolve(day)).toBe(day);
   });
 
-  it.each(["", " 2026-09-04", "2026-09-04 ", "2026-9-4", "2026-09-00", "2026-09-31", "2026-09-04T00:00:00Z", "04/09/2026", "2026-07-15", "2026-08-31", "2026-10-01", "2026-11-30", "2026-12-00", "2026-12-32", " 2026-12-01", "2026-12-1", "2027-01-04", "2025-12-01", "2027-12-01", "today"])(
+  it("accepts any civil date of the 2026-2027 fixture academic year (no month list since migration 0027)", () => {
+    for (const day of ["2026-10-01", "2026-11-30", "2027-01-04", "2027-03-15", "2027-07-02", "2027-08-31"]) expect(resolve(day)).toBe(day);
+  });
+
+  it.each(["", " 2026-09-04", "2026-09-04 ", "2026-9-4", "2026-09-00", "2026-09-31", "2026-09-04T00:00:00Z", "04/09/2026", "2026-07-15", "2026-08-31", "2026-12-00", "2026-12-32", " 2026-12-01", "2026-12-1", "2027-02-29", "2027-09-01", "2025-12-01", "2027-12-01", "today"])(
     "is closed, never the default, for %j",
     (value) => {
       expect(resolve(value)).toBeNull();
@@ -38,10 +42,11 @@ describe("pilotFixtureDay", () => {
     }
   });
 
-  it("leaves eligibility to the calendar: weekends stay closed", () => {
+  it("leaves eligibility to the calendar: weekends, holidays and days past the range stay closed", () => {
     const raw = JSON.parse(readFileSync(path.join(process.cwd(), "content/v2/foundations/calendar-drc-2026-2027.json"), "utf8")) as unknown;
     const calendar = expandCalendar(calendarConfig.parse(raw));
-    for (const day of ["2026-09-05", "2026-09-06"]) expect(calendarDayOn(calendar, resolve(day)!)?.eligible).toBe(false);
-    expect(calendarDayOn(calendar, resolve("2026-09-04")!)?.eligible).toBe(true);
+    for (const day of ["2026-09-05", "2026-09-06", "2026-12-25", "2027-01-01", "2027-01-04"]) expect(calendarDayOn(calendar, resolve(day)!)?.eligible).toBe(false);
+    expect(calendarDayOn(calendar, resolve("2027-08-02")!)).toBeNull();
+    for (const day of ["2026-09-04", "2026-10-01", "2026-12-24", "2027-03-15"]) expect(calendarDayOn(calendar, resolve(day)!)?.eligible).toBe(true);
   });
 });

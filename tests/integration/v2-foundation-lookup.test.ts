@@ -328,7 +328,9 @@ describe("published V2 fixture (migration 0024)", () => {
     )[0]!.id;
     const lv1 = await lessonVersion(R1, LESSON_PUBLISHED, "Écouter et choisir (fictif)");
     await assign(R1, cpv, bounds, FRIDAY, 1, lv1);
-    await assign(R1, cpv, bounds, SATURDAY, 1, lv1); // never shown: not a learning day
+    // Since 0027 the database refuses an assignment on a day that is not a learning day of its calendar version; the
+    // lookup below still proves a Saturday is never shown.
+    await expect(assign(R1, cpv, bounds, SATURDAY, 1, lv1)).rejects.toMatchObject({ code: "23514", constraint: "daily_assignment_learning_day" });
     await fx(w.t, "select teka_v2.publish_release($1)", [R1]);
     // A later DRAFT release on the same calendar version and day: never visible to a family.
     await fx(w.t, "insert into teka_v2.curriculum_release (id, academic_year_id, year_start, year_end, label) values ($1, $2, $3, $4, 'Brouillon FICTIF C2')", [R2_DRAFT, YEAR, bounds.start, bounds.end]);

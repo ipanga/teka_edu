@@ -248,7 +248,7 @@ describe("pilot editorial workflow (one fictional world)", () => {
       const w = box.w;
       const before = await editionCount();
       expect((await fields(await pe.post(w.ped, "/editions", draft({ assignmentDate: "2026-09-05" })))).some((c) => c.startsWith("not_a_learning_day:"))).toBe(true); // Saturday
-      expect(await fields(await pe.post(w.ped, "/editions", draft({ assignmentDate: "2026-10-01" })))).toContain("outside_pilot_window");
+      expect(await fields(await pe.post(w.ped, "/editions", draft({ assignmentDate: "2027-01-04" })))).toContain("not_a_learning_day:statutory_holiday"); // a Monday holiday (no month window since 0027)
       expect(await fields(await pe.post(w.ped, "/editions", draft({ slot: 2 })))).toContain("phase02_assignment_occupies_route");
       expect(await fields(await pe.post(w.ped, "/editions", draft({ gradeCode: "MS" })))).toContain("objective_unknown_for_grade:LAN.VOC.PS.01");
       const broken = structuredClone(st.reference) as { activities: { introAudio: { sha256: string } }[] };

@@ -7,7 +7,7 @@
  * Database invariants claimed here (behaviour in the reviewed SQL 0025, tested in
  * tests/integration/v2-pilot-storage.test.ts):
  * - a lesson edition is an immutable, fixture-only (content_origin = 'fictional_fixture') version of a
- *   lesson_key routed to ONE (calendar profile version, grade, September date, slot); it is based on a
+ *   lesson_key routed to ONE (calendar profile version, grade, learning day of that version (0027 trigger), slot); it is based on a
  *   Phase 02 lesson version and/or objective version of the edition's grade, from PUBLISHED releases;
  * - publication / withdrawal / supersession are append-only edition events; visible_edition is the
  *   separate pointer (at most one live edition per route), moved by the event triggers only;
@@ -104,7 +104,6 @@ export const v2PilotLessonEdition = tekaV2Pilot.table(
     check("lesson_edition_lesson_key_format", sql`${t.lessonKey} ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{1,95}$'`),
     check("lesson_edition_version_no_check", sql`${t.versionNo} between 1 and 1000`),
     check("lesson_edition_date_in_year", sql`${t.assignmentDate} between ${t.yearStart} and ${t.yearEnd}`),
-    check("lesson_edition_pilot_window", sql`${t.contentOrigin} = 'canonical' or extract(month from ${t.assignmentDate}) = 9`),
     check("lesson_edition_slot_check", sql`${t.slot} between 1 and 4`),
     check("lesson_edition_basis_check", sql`${t.baseLessonVersionId} is not null or ${t.objectiveVersionId} is not null`),
     check("lesson_edition_origin_check", sql`${t.contentOrigin} in ('fictional_fixture', 'canonical')`),

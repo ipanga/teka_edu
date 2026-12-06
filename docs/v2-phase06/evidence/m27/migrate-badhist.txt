@@ -1,0 +1,27 @@
+[migrate] failed: Failed query: 
+-- 3. Existing rows: every stored edition and assignment must already satisfy the rule; otherwise the whole
+-- migration (one transaction) fails and the database is left exactly as it was.
+DO $$
+DECLARE
+  bad_editions integer;
+  bad_assignments integer;
+BEGIN
+  SELECT count(*) INTO bad_editions FROM teka_v2_pilot.lesson_edition e
+    LEFT JOIN teka_v2.calendar_profile_version c ON c.id = e.calendar_profile_version_id
+   WHERE c.id IS NULL OR c.settings_sha256 IS DISTINCT FROM public.teka_jsonb_sha256(c.settings)
+      OR c.settings->>'academicYear' IS DISTINCT FROM c.academic_year_id
+      OR teka_v2.calendar_day_refusal(c.settings, e.assignment_date) IS NOT NULL;
+  SELECT count(*) INTO bad_assignments FROM teka_v2.daily_assignment a
+    LEFT JOIN teka_v2.calendar_profile_version c ON c.id = a.calendar_profile_version_id
+   WHERE c.id IS NULL OR c.settings_sha256 IS DISTINCT FROM public.teka_jsonb_sha256(c.settings)
+      OR c.settings->>'academicYear' IS DISTINCT FROM c.academic_year_id
+      OR teka_v2.calendar_day_refusal(c.settings, a.assignment_date) IS NOT NULL;
+  IF bad_editions > 0 OR bad_assignments > 0 THEN
+    RAISE EXCEPTION 'migration 0027 refused: % lesson edition(s) and % daily assignment(s) are not on a learning day of their calendar version',
+      bad_editions, bad_assignments USING ERRCODE = '23514';
+  END IF;
+END
+$$;
+
+params: 
+exit=1

@@ -1,0 +1,95 @@
+{
+  "tool": "teka-v2-publish-december/1",
+  "origin": "http://localhost:4394",
+  "batch": 5,
+  "mode": "plan",
+  "scope": "fixture_private_evaluation",
+  "humanMediaApproval": "none",
+  "outcome": "ok",
+  "rows": [
+    {
+      "grade": "PS",
+      "date": "2026-12-28",
+      "candidateSha256": "b7276d1115186586e234970cf878096c89646d83aacb183038faed8f9e579d30",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-12-28",
+      "candidateSha256": "e41e9a616de2f97c39e6883f71b31bea839c96b71a0c2f12bb929d5d0c02d404",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-12-28",
+      "candidateSha256": "f219e7f0f76d383a2460b8db3f4be329c645f296ed75bb5222cdbd4b542d1c3e",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "PS",
+      "date": "2026-12-29",
+      "candidateSha256": "3e249be8ae08f01c3cd5ad31290d52454fb543bf8015efd3017a92faed8783cb",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-12-29",
+      "candidateSha256": "3f70e431ba90b8875ef60c46ae7cd3f6bbc4f38703bc52ec3cbaa1c8c9026213",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-12-29",
+      "candidateSha256": "fe9b2e374f6682772d3010f1d9dcc406bff121a67822d55132d139df1d2e2ee3",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "PS",
+      "date": "2026-12-30",
+      "candidateSha256": "a946e62b6aeaf63bd972f7ab0422673d1b65d4345598b423bde2a6218a4e3931",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-12-30",
+      "candidateSha256": "40ab3ba8e9b940e7470418701e1836af2c53fad16afc53caf8fff9fe7059c809",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-12-30",
+      "candidateSha256": "d1d8f4ce380e698d5639693c096e05c92cf0bffdd194b04592ca2db4618ea26b",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "PS",
+      "date": "2026-12-31",
+      "candidateSha256": "28077eb59a1c419e587ed05534a75beaf12d2fdadcd01451c34a3de3cb7a94c9",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-12-31",
+      "candidateSha256": "63f03b188d9bdf139c12b15b29b4dea7f7fa366c2e0742257ec35a21077462a0",
+      "contentSha256": null,
+      "status": "to_create"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-12-31",
+      "candidateSha256": "950c0c1fb97dcc2748990fdafb6b2398f4e4e7c778a1fd510bab0d9a04fb8333",
+      "contentSha256": null,
+      "status": "to_create"
+    }
+  ]
+}

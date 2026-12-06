@@ -3,7 +3,7 @@
  *
  * Authorisation is pilotChildView's (child:read, pilot gate, open V2 enrollment, fixture day). The library
  * lists the editions that are NOW the visible pointer of THIS child's grade and calendar version, on an
- * eligible September date from the enrollment's start date through the configured fixture day: never a
+ * eligible date of the calendar version (any month, migration 0027) from the enrollment's start date through the configured fixture day: never a
  * future date, a withdrawn or a superseded edition. Fixture calendar only; the edition's source release is
  * exactly the calendar's published release; digests are re-derived in SQL and every row is re-validated.
  *
@@ -80,10 +80,11 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: st
 
   const expanded = expandCalendar(config.data);
   // Canonical: every eligible day of the school year up to today, including before a late enrollment (optional
-  // catch-up in the library; nothing is recorded or marked completed for it). Fixture: September from the start date.
+  // catch-up in the library; nothing is recorded or marked completed for it). Fixture: every eligible day of the calendar
+  // version (no month list) from the start date.
   const days = canonical
     ? eligibleDates(expanded).filter((day) => day <= selected)
-    : eligibleDates(expanded, "2026-09").filter((day) => day <= selected && (route.start_date === null || day >= route.start_date));
+    : eligibleDates(expanded).filter((day) => day <= selected && (route.start_date === null || day >= route.start_date));
   const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [] };
 
   const columns = sql`e.id::text as id, e.lesson_key, e.version_no, e.grade_code, e.assignment_date::text as assignment_date, e.content, e.activity_count,

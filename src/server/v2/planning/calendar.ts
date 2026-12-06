@@ -102,6 +102,18 @@ export function expandCalendar(config: CalendarConfig, overrides: CalendarOverri
   return { calendar: { id: config.id, version: config.version }, vacationPolicy: policy, days };
 }
 
+/**
+ * The database rule of migration 0027 (teka_v2.calendar_day_refusal), in TypeScript: null when `date` is a learning
+ * day of the calendar version under its DEFAULT vacation policy (no household overrides), otherwise the first exclusion
+ * reason in EXCLUSION_REASONS order, or "outside_calendar" outside the configured range. Lesson editions and Phase 02
+ * daily assignments are refused by PostgreSQL exactly when this is non-null (parity: tests/integration/v2-calendar-learning-day.test.ts).
+ */
+export function learningDayRefusal(config: CalendarConfig, date: string): ExclusionReason | "outside_calendar" | null {
+  const day = calendarDayOn(expandCalendar(config), date);
+  if (!day || day.date !== date) return "outside_calendar";
+  return day.eligible ? null : (day.exclusionReasons[0] ?? "exception");
+}
+
 export function eligibleDates(cal: ExpandedCalendar, month?: string): string[] {
   return cal.days.filter((d) => d.eligible && (month === undefined || yearMonthOf(d.date) === month)).map((d) => d.date);
 }
