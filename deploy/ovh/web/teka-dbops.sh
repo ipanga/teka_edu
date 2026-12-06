@@ -25,7 +25,8 @@
 # application lock releases/.lock so an operator session never blocks the emergency `teka-release.sh v2-disable` or
 # `rollback`; a run is refused while releases/.lock is held (a web release operation in progress, or a stale lock to
 # resolve first). Order: .dbops-lock is taken FIRST, then .lock is checked (deploy/v2-enable do the mirror image), so
-# interleaved operations never both proceed.
+# interleaved operations never both proceed. Locks are published complete (owner record in .dbops-lock.new.<pid>, then
+# mv -n -T; shared lock_publish), so no lock ever exists without its owner record.
 #
 # Exit codes: the container's own exit code after a launch; 1 refused before anything ran.
 set -euo pipefail
@@ -105,6 +106,26 @@ proc_start() { # pid -> a stable start stamp ("" if no such process): kernel sta
 }
 image_local_id() { dk image inspect -f '{{.Id}}' "$1" 2>/dev/null; }
 image_meta() { dk image inspect -f '{{.Architecture}} {{.Os}} {{.Config.User}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{index .Config.Labels "org.opencontainers.image.title"}}' "$1"; }
+lock_owner_bytes() { # lock-dir -> its owner record's bytes ("" when absent, a symlink or unreadable)
+  [ -f "$1/owner" ] && [ ! -L "$1/owner" ] || return 0
+  cat "$1/owner" 2>/dev/null || true
+}
+# Publish ONLY a complete lock (post-closure review 2026-12-06): the owner record is written into a private temp
+# directory <lock>.new.<pid>, which is then renamed onto the lock name without clobbering (mv -n -T). A lock directory
+# therefore never exists without its owner record, however long a process pauses. Success = the temp is gone AND the
+# lock's owner record is exactly ours (coreutils 9.1 mv -n exits 0 when it skips). A temp left by a crash blocks nothing
+# (`status` reports it); a temp of this very PID can only be ours or a dead process's, so it is replaced.
+lock_publish() { # lock-dir -> 0 published, held by this process | 1 held by another | 2 owner record not writable
+  local tmp="$1.new.$$" rec
+  rm -rf -- "$tmp" 2>/dev/null || true
+  mkdir -- "$tmp" 2>/dev/null || return 2
+  rec=$(printf 'PID=%s\nSTART=%s\nCMD=%s' "$$" "$(proc_start "$$")" "$CMD")
+  if ! printf '%s\n' "$rec" 2>/dev/null > "$tmp/owner"; then rm -rf -- "$tmp" 2>/dev/null || true; return 2; fi
+  mv -n -T -- "$tmp" "$1" 2>/dev/null || true
+  if [ ! -e "$tmp" ] && [ "$(lock_owner_bytes "$1")" = "$rec" ]; then return 0; fi
+  rm -rf -- "$tmp" 2>/dev/null || true
+  return 1
+}
 # --- end of shared helpers ---------------------------------------------------------------------------------------------
 
 [ "$(conf_get TARGET_NAME)" = "teka-edu-production" ] || die "target name mismatch"
@@ -218,11 +239,13 @@ LOCKED=0
 release_lock() { [ "$LOCKED" = 1 ] && [ "$(kv_get "$LOCK/owner" PID 2>/dev/null || true)" = "$$" ] || return 0; rm -f "$LOCK/owner"; rmdir "$LOCK" 2>/dev/null || true; }
 take_lock() { # acquire OUR lock first, then check the web lock (teka-release.sh: .lock first, then .dbops-lock): two
   # interleaved operations can never both proceed. A refusal after acquiring releases our lock (EXIT trap).
+  local rc=0
   [ -d "$STATE" ] && trusted "$STATE" || die "releases/ missing, or not operator-owned / group- or world-writable"
-  mkdir "$LOCK" 2>/dev/null || die "another database operation holds releases/.dbops-lock (or an interrupted one left it: check the PID in its owner file, then remove it manually)"
+  lock_publish "$LOCK" || rc=$?
+  [ "$rc" != 2 ] || die "cannot write the releases/.dbops-lock owner record (disk full or read-only?): nothing ran, no lock left"
+  [ "$rc" = 0 ] || die "another database operation holds releases/.dbops-lock (or an interrupted one left it: check the PID in its owner file, then remove it manually)"
   LOCKED=1
   trap release_lock EXIT
-  printf 'PID=%s\nSTART=%s\nCMD=%s\n' "$$" "$(proc_start "$$")" "$CMD" > "$LOCK/owner"
   [ ! -e "$STATE/.lock" ] || die "a web release operation holds releases/.lock (or left it): resolve it with teka-release.sh status first"
 }
 
@@ -249,6 +272,15 @@ case "$CMD" in
   status)
     [ $# -eq 0 ] || die "usage: status"
     if [ -d "$LOCK" ]; then log "WARNING: releases/.dbops-lock held: $(tr '\n' ' ' < "$LOCK/owner" 2>/dev/null || echo 'no owner record')"; else log "no database operation running"; fi
+    for _t in "$LOCK".new.*; do   # unpublished lock temps (a crash between writing and publishing): they block nothing
+      [ -e "$_t" ] || [ -L "$_t" ] || continue
+      _p=${_t##*.}
+      if [[ "$_p" =~ ^[0-9]+$ ]] && [ -n "$(proc_start "$_p")" ]; then
+        log "note: unpublished lock temp ${_t##*/} (process $_p is running: an operation is taking its lock right now)"
+      else
+        log "WARNING: unpublished lock temp ${_t##*/} left by a process that no longer runs: it blocks nothing; remove it by hand"
+      fi
+    done
     for k in MIGRATOR_COMPOSE_SHA256 V2_OPERATOR_COMPOSE_SHA256 DBOPS_EXPECTED_SYSTEM_IDENTIFIER V2_APPROVER_KEY_SHA256; do
       log "$k: $(grep -qE "^$k=" "$CONF" && echo configured || echo 'NOT configured')"
     done

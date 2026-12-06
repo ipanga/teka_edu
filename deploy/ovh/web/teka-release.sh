@@ -205,26 +205,47 @@ release_lock() { # only a lock this process holds (a recovered or replaced lock 
   [ "$LOCKED" = 1 ] && [ "$(kv_get "$STATE/.lock/owner" PID 2>/dev/null || true)" = "$$" ] || return 0
   rm -f "$STATE/.lock/owner"; rmdir "$STATE/.lock" 2>/dev/null || true
 }
-take_lock() { # mkdir is the atomic step; the owner record follows (a lock without it is treated as possibly live)
-  mkdir "$STATE/.lock" 2>/dev/null || return 1
+lock_owner_bytes() { # lock-dir -> its owner record's bytes ("" when absent, a symlink or unreadable)
+  [ -f "$1/owner" ] && [ ! -L "$1/owner" ] || return 0
+  cat "$1/owner" 2>/dev/null || true
+}
+# Publish ONLY a complete lock (post-closure review 2026-12-06): the owner record is written into a private temp
+# directory <lock>.new.<pid>, which is then renamed onto the lock name without clobbering (mv -n -T). A lock directory
+# therefore never exists without its owner record, however long a process pauses. Success = the temp is gone AND the
+# lock's owner record is exactly ours (coreutils 9.1 mv -n exits 0 when it skips). A temp left by a crash blocks nothing
+# (`status` reports it); a temp of this very PID can only be ours or a dead process's, so it is replaced.
+lock_publish() { # lock-dir -> 0 published, held by this process | 1 held by another | 2 owner record not writable
+  local tmp="$1.new.$$" rec
+  rm -rf -- "$tmp" 2>/dev/null || true
+  mkdir -- "$tmp" 2>/dev/null || return 2
+  rec=$(printf 'PID=%s\nSTART=%s\nCMD=%s' "$$" "$(proc_start "$$")" "$CMD")
+  if ! printf '%s\n' "$rec" 2>/dev/null > "$tmp/owner"; then rm -rf -- "$tmp" 2>/dev/null || true; return 2; fi
+  mv -n -T -- "$tmp" "$1" 2>/dev/null || true
+  if [ ! -e "$tmp" ] && [ "$(lock_owner_bytes "$1")" = "$rec" ]; then return 0; fi
+  rm -rf -- "$tmp" 2>/dev/null || true
+  return 1
+}
+take_lock() { # 0 held | 1 held by another | 2 the owner record could not be written (nothing published, nothing left)
+  local rc=0
+  lock_publish "$STATE/.lock" || rc=$?
+  [ "$rc" = 0 ] || return "$rc"
   LOCKED=1
   trap release_lock EXIT
-  printf 'PID=%s\nSTART=%s\nCMD=%s\n' "$$" "$(proc_start "$$")" "$CMD" > "$STATE/.lock/owner"
 }
 # Cross-lock order (both tools): take your OWN lock first, then check the other's. With that order, two operations that
 # interleave can never both proceed: at least one sees the other's lock (teka-dbops.sh take_lock is the mirror image).
 no_dbops() { # deploy/v2-enable never start during a database operation (teka-dbops.sh); rollback and v2-disable may (emergency)
   [ ! -e "$STATE/.dbops-lock" ] || die "a database operation holds releases/.dbops-lock (teka-dbops.sh status): wait for it"
 }
+LOCK_WRITE_FAILED="cannot write the lock owner record under releases/ (disk full or read-only?): nothing changed, no lock left"
 begin_mutation() { # idempotent within one run; an interrupted run leaves the lock (fail-closed, RUNBOOK §6b)
+  local rc=0
   [ "$LOCKED" = 1 ] && return 0
   if [ ! -d "$STATE" ]; then mkdir -p -m 0700 "$STATE"; fi   # -p: two first-ever runs may race here
   trusted "$STATE" || die "releases/ must be owned by the operator and not group/world writable"
-  take_lock || die "another release operation holds $STATE/.lock (or an interrupted one left it: see status)"
-}
-lock_owner_bytes() { # lock-dir -> its owner record's bytes ("" when absent, a symlink or unreadable)
-  [ -f "$1/owner" ] && [ ! -L "$1/owner" ] || return 0
-  cat "$1/owner" 2>/dev/null || true
+  take_lock || rc=$?
+  [ "$rc" != 2 ] || die "$LOCK_WRITE_FAILED"
+  [ "$rc" = 0 ] || die "another release operation holds $STATE/.lock (or an interrupted one left it: see status)"
 }
 lock_holder_of() { # owner-record bytes -> live|dead|unknown (decided from these bytes only, never from a re-read)
   local pid start
@@ -236,39 +257,68 @@ lock_holder() { lock_holder_of "$(lock_owner_bytes "$STATE/.lock")"; } # advisor
 # One directory INSTANCE: device, inode, birth and modification time (ns), then the mtime in epoch seconds. The inode
 # number alone is not enough (rmdir + mkdir reuses it); a rename keeps all of these.
 lock_id() { stat -c '%d:%i:%w:%y:%Y' -- "$1" 2>/dev/null; }
-lock_recover_stale() { # recover=0|1 : v2-disable only. Moves aside EXACTLY the lock instance it judged stale, then locks.
-  local id bytes holder aside
+lock_recover_stale() { # recover=0|1 dry=0|1 : v2-disable only, called when this run could not take the lock.
+  # Judges the lock exactly as the real run does; the real run then moves aside EXACTLY the instance it judged stale and
+  # locks; a dry run refuses in exactly the same cases and moves nothing (post-closure review 2026-12-06).
+  local id bytes holder aside rc
   command -v flock >/dev/null && stat -c %i -- "$STATE" >/dev/null 2>&1 || die "lock recovery needs flock and GNU stat (the Linux host)"
   # One recovery at a time (the kernel drops the flock if this process dies); held until the new lock is taken.
   [ ! -L "$STATE/.lock-recovery" ] || die "releases/.lock-recovery is a symlink"
-  exec 8>>"$STATE/.lock-recovery"
-  flock -n 8 || die "another v2-disable is recovering the lock right now: nothing changed; rerun status"
+  if [ "$2" = 0 ]; then
+    exec 8>>"$STATE/.lock-recovery"
+    flock -n 8 || die "another v2-disable is recovering the lock right now: nothing changed; rerun status"
+  elif [ -e "$STATE/.lock-recovery" ]; then   # dry run: a read-only probe (creates nothing)
+    exec 8<"$STATE/.lock-recovery"
+    flock -n 8 || die "another v2-disable is recovering the lock right now: a real run would refuse; rerun status"
+  fi
   # ONE observation: the instance identity, its owner bytes, the identity again (unchanged = the bytes are that instance's)
-  id=$(lock_id "$STATE/.lock") || die "the lock disappeared while it was being examined: nothing changed; rerun"
+  if ! id=$(lock_id "$STATE/.lock"); then
+    # The holder released the lock after this run's take_lock failed: take it now (once) instead of refusing.
+    if [ "$2" = 1 ]; then exec 8<&- 2>/dev/null || true; log "DRY RUN: the lock is free now; a real run would take it"; return 0; fi
+    rc=0; take_lock || rc=$?
+    exec 8>&-
+    [ "$rc" != 2 ] || die "$LOCK_WRITE_FAILED"
+    [ "$rc" = 0 ] || die "the lock was released and at once taken by another operation: nothing changed; rerun status"
+    return 0
+  fi
+  [ -d "$STATE/.lock" ] && [ ! -L "$STATE/.lock" ] || die "releases/.lock is not a plain directory: nothing changed; inspect it (status) and resolve it by hand (PRODUCTION-RUNBOOK §1.3)"
   bytes=$(lock_owner_bytes "$STATE/.lock")
   [ "$(lock_id "$STATE/.lock" || true)" = "$id" ] || die "the lock changed while it was being examined: nothing changed; rerun status"
   holder=$(lock_holder_of "$bytes")
   case "$holder" in
     live) die "release operation $(kv_get <(printf '%s\n' "$bytes") CMD || echo '?') (PID $(kv_get <(printf '%s\n' "$bytes") PID || echo '?')) is running and holds the lock: wait for it, or close V2 with the database switch fallback (PRODUCTION-RUNBOOK)" ;;
-    unknown) [ "$1" = 1 ] || die "the lock has no readable owner record (an older tool's interrupted run, or an operation starting right now): confirm in 'status' that nothing runs, then rerun with --recover-stale-lock"
-      # an operation that has just created the lock writes its owner record at once: a recent ownerless lock is never
-      # taken. The age is that of the OBSERVED instance (its captured mtime), not of whatever is there later.
+    unknown) [ "$1" = 1 ] || die "the lock has no readable owner record (an older tool's interrupted run or a manual mkdir): confirm in 'status' that nothing runs, then rerun with --recover-stale-lock"
+      # this tool publishes only complete locks; an older tool wrote its owner record right after mkdir: a recent
+      # ownerless lock is never taken. The age is that of the OBSERVED instance (its captured mtime).
       [ "$(( $(date +%s) - ${id##*:} ))" -gt 60 ] || die "the ownerless lock is less than a minute old (an operation may be starting): retry in a minute" ;;
   esac
-  aside="$STATE/.lock.stale-$(date -u +%Y%m%dT%H%M%SZ).$$"
-  mv -n -T "$STATE/.lock" "$aside" 2>/dev/null && [ -d "$aside" ] && [ ! -L "$aside" ] || die "cannot move the stale lock aside: nothing changed"
-  if [ "$(lock_id "$aside" || true)" != "$id" ] || [ "$(lock_owner_bytes "$aside")" != "$bytes" ]; then
-    # Not the judged instance (replaced meanwhile): put it back exactly. -n -T: never over, never inside, a lock that
-    # appeared in the meantime; if one did, the moved lock stays aside and the operator decides.
-    mv -n -T "$aside" "$STATE/.lock" 2>/dev/null || true
-    if [ -e "$aside" ]; then
-      audit "lock recovery aborted: a replaced lock was moved to ${aside##*/} and could not be put back (a new lock exists)"
-      die "the lock changed while it was being recovered and a new lock appeared meanwhile: the moved lock is kept as ${aside##*/} (its holder may still run): check status, then resolve it manually (PRODUCTION-RUNBOOK §1.3)"
-    fi
-    die "the lock changed while it was being recovered: it was put back unchanged; nothing changed; rerun status"
+  if [ "$2" = 1 ]; then
+    exec 8<&- 2>/dev/null || true
+    log "DRY RUN: a real run would recover the stale lock ($holder holder) and keep it as releases/.lock.stale-*"
+    return 0
   fi
-  take_lock || die "another operation took the lock meanwhile: nothing changed"
+  aside="$STATE/.lock.stale-$(date -u +%Y%m%dT%H%M%SZ).$$"
+  mv -n -T -- "$STATE/.lock" "$aside" 2>/dev/null || true
+  [ -e "$aside" ] || [ -L "$aside" ] || die "cannot move the stale lock aside: nothing changed"
+  if [ ! -d "$aside" ] || [ -L "$aside" ] || [ "$(lock_id "$aside" || true)" != "$id" ] || [ "$(lock_owner_bytes "$aside")" != "$bytes" ]; then
+    # What was moved is not the judged instance (replaced meanwhile, possibly by a non-directory): put it back exactly.
+    # -n -T: never over, never inside, a lock that appeared in the meantime; if one did, the moved item stays aside.
+    mv -n -T -- "$aside" "$STATE/.lock" 2>/dev/null || true
+    if [ -e "$aside" ] || [ -L "$aside" ]; then
+      audit "lock recovery aborted: a replaced lock was moved to ${aside##*/} and could not be put back (a new lock exists)"
+      die "the lock changed while it was being recovered and a new lock appeared meanwhile: the moved item is kept as ${aside##*/} (its holder may still run): check status, then resolve it manually (PRODUCTION-RUNBOOK §1.3)"
+    fi
+    die "the lock changed while it was being recovered: what was moved was put back unchanged as releases/.lock; nothing changed; rerun status"
+  fi
+  # The judged stale lock is now aside: record it at once, whatever happens next.
+  audit "stale lock moved aside by v2-disable holder=$holder moved=${aside##*/}"
+  rc=0; take_lock || rc=$?
   exec 8>&-
+  if [ "$rc" != 0 ]; then
+    audit "lock recovery incomplete: ${aside##*/} kept, the lock was not taken (take_lock=$rc)"
+    [ "$rc" != 2 ] || die "the stale lock was moved aside (kept as ${aside##*/}), but the new lock's owner record could not be written (disk full or read-only?): V2 is NOT closed; fix the disk and rerun v2-disable, or use the database switch fallback"
+    die "the stale lock was moved aside (kept as ${aside##*/}), then another operation took releases/.lock before this run: V2 is NOT closed; run status, wait for that operation, then rerun v2-disable (or use the database switch fallback)"
+  fi
   audit "stale lock recovered by v2-disable holder=$holder moved=${aside##*/}"
   log "recovered a stale lock ($holder holder), kept as ${aside##*/}"
 }
@@ -548,6 +598,15 @@ case "$CMD" in
     if [ -d "$STATE/.lock" ]; then
       log "WARNING: $STATE/.lock is held (holder: $(lock_holder)): an operation is running, or an interrupted one left it (RUNBOOK §6b)"
     fi
+    for _t in "$STATE"/.lock.new.* "$STATE"/.dbops-lock.new.*; do   # unpublished lock temps: they block nothing
+      [ -e "$_t" ] || [ -L "$_t" ] || continue
+      _p=${_t##*.}
+      if [[ "$_p" =~ ^[0-9]+$ ]] && [ -n "$(proc_start "$_p")" ]; then
+        log "note: unpublished lock temp ${_t##*/} (process $_p is running: an operation is taking its lock right now)"
+      else
+        log "WARNING: unpublished lock temp ${_t##*/} left by a process that no longer runs: it blocks nothing; remove it by hand (PRODUCTION-RUNBOOK §1.3)"
+      fi
+    done
     [ ! -e "$STATE/v2.env.next" ] || log "WARNING: a residual releases/v2.env.next exists (interrupted v2-enable): v2-disable removes it"
     tail -n 5 "$AUDIT" 2>/dev/null || true
     exit 0
@@ -887,11 +946,16 @@ case "$CMD" in
       [ "$v2st" = closed ] && { log "V2 is already disabled (no release state; container carries no V2 settings)"; exit 0; }
       die "no release state, yet the container is '$v2st': there is no recorded image to recreate; use the database switch fallback and investigate"
     fi
+    trusted "$STATE" || die "releases/ must be owned by the operator and not group/world writable"
     if [ "$DRY_RUN" = 0 ]; then
-      trusted "$STATE" || die "releases/ must be owned by the operator and not group/world writable"
-      take_lock || lock_recover_stale "$RECOVER"
-    elif [ -d "$STATE/.lock" ]; then
-      log "DRY RUN: the lock is held (holder: $(lock_holder)); a real run would $( [ "$(lock_holder)" = live ] && echo refuse || echo 'recover it if stale')"
+      lrc=0; take_lock || lrc=$?
+      [ "$lrc" != 2 ] || die "$LOCK_WRITE_FAILED; V2 is NOT closed: fix the disk and rerun, or use the database switch fallback"
+      [ "$lrc" = 0 ] || lock_recover_stale "$RECOVER" 0
+    elif [ -e "$STATE/.lock" ] || [ -L "$STATE/.lock" ]; then
+      # the same judgement as the real run (live, unknown without the flag, ownerless < 1 min, flock/GNU stat missing,
+      # recovery running: refused), without moving anything
+      log "DRY RUN: the lock is held (holder: $(lock_holder))"
+      lock_recover_stale "$RECOVER" 1
     fi
     if [ -e "$STATE/v2.env.next" ] || [ -L "$STATE/v2.env.next" ]; then   # residue of an interrupted v2-enable (no secrets)
       if [ "$DRY_RUN" = 0 ]; then rm -f "$STATE/v2.env.next"; audit "v2 disable removed residual v2.env.next"; else log "DRY RUN: would remove the residual v2.env.next"; fi

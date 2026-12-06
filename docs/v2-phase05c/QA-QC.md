@@ -99,3 +99,27 @@ strict captures, single-observation/no-clobber recovery; `approval_mode` added t
 Pre-fix scripts + new tests: 697 passed, 26 failed (all in the new scenarios). Logs:
 `/private/tmp/teka-v2-phase05c.P30Na8/postreview-*.log`. Deterministic tests only; the fixes were not re-reviewed by a
 separate session.
+
+**Second post-closure review fixes (2026-12-06, after `4476507`; no verdict change).** An independent reviewer of
+commit `4476507` (code reading only) reported findings 1–5 and 7 on the lock handling (finding 6 was not part of this
+work order). Each was first reproduced by a new behaviour test against the `4476507` scripts, then fixed:
+
+| Finding | Confirmed | Fix | Test (fake-Docker scenario) | Fails on `4476507` |
+| --- | --- | --- | --- | --- |
+| 1 `mkdir .lock` then owner write: a holder paused > 60 s between them could have its live, ownerless lock recovered; on resume it wrote its owner into the recoverer's lock and both ran | yes | shared `lock_publish` (byte-identical in both tools): owner record in a private `<lock>.new.<pid>`, `mv -n -T` onto the lock name, held only if the temp is gone and the owner bytes are ours; loss removes the temp; `status` reports temps (live/gone); recovery does not delete them (they block nothing) | `review2 1: only complete locks are published…` (release + dbops; holder paused in `proc_start` via the `cut` pause shim) | yes (9 assertions, incl. "resumed holder is refused", "owner record untouched") |
+| 2 `v2-disable --dry-run` exited 0 where the real run refuses on the lock | yes | the dry run calls the same judgement (`lock_recover_stale … 1`): live, unknown without flag, ownerless < 60 s, flock/GNU stat missing, recovery running, non-directory → refused; read-only flock probe, nothing created | `review2 2: a v2-disable dry run judges the lock exactly like the real run` | yes (11 assertions) |
+| 3 holder releases between the failed `take_lock` and the identity read → "lock disappeared … rerun" | yes | under the recovery flock, an absent `.lock` is taken once (`take_lock`) before refusing | `review2 3: a holder that releases while v2-disable examines the lock…` (`flock` pause shim) | yes (2 assertions) |
+| 4 verified move aside, then another run takes `.lock`: "nothing changed", no audit | yes | `stale lock moved aside …` audited right after verification; refusal names `.lock.stale-*`, says V2 not closed; `lock recovery incomplete` audited | `review2 4: a verified move aside is audited and named…` | yes (3 assertions) |
+| 5 a failed owner write left the process's own ownerless lock | yes | fixed by 1: the temp is removed, `take_lock` returns 2, refusal "cannot write the lock owner record", no lock left (release and dbops) | `review2 5: a failed owner-record write leaves no lock…` (zero file-size limit, SIGXFSZ ignored) | yes (7 assertions) |
+| 7 post-move check said "nothing changed" when the moved item was not a directory | yes | a non-directory `.lock` is refused before any move; a non-directory found after the move is put back and the message says so | `review2 7: a moved item that is not the judged lock directory is put back…` | yes (6 assertions) |
+
+The existing `review 2` scenario now pauses `teka-dbops.sh` just before it publishes its lock (the old `mkdir
+.dbops-lock` step no longer exists); its 4 assertions fail on `4476507` only because that pause point is absent there.
+New static contracts (`test_v2_tooling.py` `LockPublicationContract`; `lock_owner_bytes` and `lock_publish` added to
+the byte-identical helper list): 5 fail or error on `4476507`.
+
+Counts: fake-Docker 723 → **815/815**; Python 165 → **168 OK**. `4476507` scripts + new tests: fake-Docker 773 passed,
+42 failed (all in the new or re-pointed scenarios); Python 4 failed + 1 error. Logs:
+`/private/tmp/teka-v2-phase05c.P30Na8/postreview2-fake-release.log`, `postreview2-python.log`, exit codes
+`postreview2-exit.txt`. Emergency paths: `rollback` and `v2-disable` still never consult `.dbops-lock` (tested).
+Deterministic tests only; the fixes were not re-reviewed by a separate session.

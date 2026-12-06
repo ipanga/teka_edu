@@ -88,6 +88,17 @@ production action separately (`docs/DEVELOPMENT_WORKFLOW.md` §0.5). `PHASE-06-P
   pre-fix scripts the new scenarios fail 26 assertions; with the PID guard in `release_lock` removed, the 2 new
   replaced-owner assertions fail. Deterministic tests only; the fixes were not re-reviewed by a separate session.
   Details: `QA-QC.md` §7, `PRODUCTION-RUNBOOK.md` §1.3, §3, §4.
+- **Second post-closure review fixes (2026-12-06, after `4476507`; verdict unchanged).** An independent reviewer of
+  `4476507` (code reading) reported lock findings 1–5 and 7; each was confirmed by a failing behaviour test and fixed in
+  both tools: locks are published only complete (owner record written in a private `.lock.new.<pid>` /
+  `.dbops-lock.new.<pid>`, then `mv -n -T`, held only if the temp is gone and the owner record is ours), so a paused
+  holder can no longer have a live ownerless lock "recovered"; an owner-record write failure leaves no lock and is
+  reported distinctly; the `v2-disable` dry run applies the real run's lock judgement; a lock released while being
+  examined is taken instead of refused; a verified move aside is audited at once and named if another operation then
+  wins the lock; a moved non-directory is put back with a correct message. Stale temps block nothing and are reported
+  by `status`. Fake-Docker **815/815** (was 723; 92 new assertions in 6 "review2" scenarios), Python **168 OK** (was
+  165). With the `4476507` scripts the new tests fail 42 fake-Docker assertions and 5 Python contracts. Deterministic
+  tests only; not re-reviewed by a separate session. Details: `QA-QC.md` §7, `PRODUCTION-RUNBOOK.md` §1.3, §3, §4.
 - **Remaining (not engineering):** G4, G5, G6 residual, G9. Owner decisions still open: calendar vacation eligibility
   and time zone, V1 March/April packages vs P7, content-phase authorization for October–December.
 

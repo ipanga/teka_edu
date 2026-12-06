@@ -1113,13 +1113,13 @@ end_scenario b3-drift
 
 # ================================================================================ Post-closure review fixes (2026-12-06)
 # File-system pauses (no Docker call happens where these races are): tests/fake-pause-shim.sh, installed temporarily.
-shim_on() { # name glob: install the pause shim as /usr/local/bin/<name> (once) and arm ONE pause
+shim_on() { # name glob: install the pause shim as /usr/local/bin/<name> (cat, mv, mkdir, cut, flock; once) and arm ONE pause
   [ -e "/usr/local/bin/$1" ] || install -m 0755 "$SRC/deploy/ovh/web/tests/fake-pause-shim.sh" "/usr/local/bin/$1"
   rm -f "$F/shim-$1.taken" "$F/shim-$1.paused" "$F/shim-$1.resume"; printf '%s' "$2" > "$F/shim-$1.on"
 }
 shim_wait() { local n=0; while [ ! -e "$F/shim-$1.paused" ] && [ "$n" -lt 400 ]; do /bin/sleep 0.05; n=$((n + 1)); done; [ -e "$F/shim-$1.paused" ]; }
 shim_resume() { touch "$F/shim-$1.resume"; local n=0; while [ -e "$F/shim-$1.resume" ] && [ "$n" -lt 400 ]; do /bin/sleep 0.05; n=$((n + 1)); done; }
-shims_off() { rm -f /usr/local/bin/cat /usr/local/bin/mv /usr/local/bin/mkdir "${F:?}"/shim-*; }
+shims_off() { rm -f /usr/local/bin/cat /usr/local/bin/mv /usr/local/bin/mkdir /usr/local/bin/cut /usr/local/bin/flock "${F:?}"/shim-*; }
 bg2() { # name cmd...: run in the background, rc/output in /tmp/<name>.{rc,out}
   local p=$1; shift; rm -f "/tmp/$p.rc" "/tmp/$p.out"
   ( rc=0; "$@" > "/tmp/$p.out" 2>&1 || rc=$?; echo "$rc" > "/tmp/$p.rc" ) &
@@ -1195,11 +1195,11 @@ end_scenario review10-no-nesting
 
 scenario "review 2: dbops takes its own lock before checking the web lock (interleaving never lets both proceed)"
 dbops_setup; n=$(runs)
-shim_on mkdir '*/releases/.dbops-lock'
+shim_on mv '*/releases/.dbops-lock.new.* */releases/.dbops-lock'   # just before it publishes its complete lock
 bg2 db1 "$D" --root "$R" migrator "$SHA_A" "--confirm=db-${MIG_A:7:12}" -- verify
-ok "database operation paused at its lock step" shim_wait mkdir
+ok "database operation paused at its lock step" shim_wait mv
 ok "v2-enable paused after its lock and dbops check" bg_paused "image inspect" v2-enable "$WEB_A" "$SHA_A" "--confirm=v2-${WEB_A:7:12}"
-shim_resume mkdir; bg2_done db1
+shim_resume mv; bg2_done db1
 ok "the database operation is refused (web lock held)" [ "$B_RC" = 1 ]; ok "names the web lock" b_has "holds releases/.lock"
 ok "no container launched" [ "$(runs)" = "$n" ]; ok "its own lock released" [ ! -e "$R/releases/.dbops-lock" ]
 bg_resume; ok "v2-enable completes" [ "$BG_RC" = 0 ]; ok "V2 open" v2_mount_ro
@@ -1240,6 +1240,130 @@ ok "no refused attempt launched a container" [ "$(runs)" = "$n" ]
 sed -i '/^V2_COMMON_MANIFEST_SHA256=/d' "$R/teka-release-target.conf"; echo "V2_COMMON_MANIFEST_SHA256=$V2D" >> "$R/teka-release-target.conf"
 opr -- calendar; ok "dbops: one valid common manifest accepted" [ "$RC" = 0 ]
 end_scenario review3-strict-captures
+
+# ------------------------------------------------- second post-closure review (2026-12-06, after 4476507): lock publication
+no_lock_temp() { ! ls -d "$R"/releases/.lock.new.* "$R"/releases/.dbops-lock.new.* >/dev/null 2>&1; }
+xfsz() { # tool args...: run with a zero file-size limit (every regular-file write fails, SIGXFSZ ignored): RC, OUT
+  local t=$1; shift; set +e; OUT=$( (trap '' XFSZ; ulimit -f 0; exec "$t" --root "$R" "$@") 2>&1 ); RC=$?; set -e
+}
+
+scenario "review2 1: only complete locks are published (a holder paused while writing its owner record)"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+shim_on cut '-d*-f20'   # proc_start of the first lock taker: the owner record is being written
+bg2 hold1 "$T" --root "$R" v2-disable --confirm=v2-disable
+ok "holder paused while writing its owner record" shim_wait cut
+[ ! -d "$R/releases/.lock" ] || touch -d '-5 minutes' "$R/releases/.lock"   # the pause lasts more than a minute
+ok "no lock is published before its owner record is complete" [ ! -e "$R/releases/.lock" ]
+rel status; ok "status reports the unpublished temp" has "unpublished lock temp .lock.new."
+ok "another v2-disable (recovery flag) takes the free lock and pauses" bg_paused "container inspect" v2-disable --confirm=v2-disable --recover-stale-lock
+own=$(/usr/bin/cat "$R/releases/.lock/owner" 2>/dev/null || true)
+shim_resume cut; bg2_done hold1
+ok "the resumed holder is refused (the lock is held)" [ "$B_RC" = 1 ]; ok "it names the running holder" b_has "is running and holds the lock"
+owner_is() { [ -n "$1" ] && [ "$(/usr/bin/cat "$R/releases/.lock/owner" 2>/dev/null)" = "$1" ]; }
+ok "the running operation's owner record is untouched" owner_is "$own"
+bg_resume; ok "the lock holder completes" [ "$BG_RC" = 0 ]; ok "closed exactly once" [ "$(grep -c 'v2 disable start' "$R/releases/audit.log")" = 1 ]
+ok "lock released" [ ! -e "$R/releases/.lock" ]; ok "no lock temp left" no_lock_temp; ok "nothing moved aside" no_stale_aside
+shims_off
+v2en; ok "re-enabled" [ "$RC" = 0 ]; n=$(runs)
+shim_on cut '-d*-f20'
+bg2 db2 "$D" --root "$R" migrator "$SHA_A" "--confirm=db-${MIG_A:7:12}" -- verify
+ok "database operation paused while writing its owner record" shim_wait cut
+ok "dbops: no lock is published before its owner record is complete" [ ! -e "$R/releases/.dbops-lock" ]
+dbo status; ok "dbops status reports the unpublished temp" has "unpublished lock temp .dbops-lock.new."
+shim_resume cut; bg2_done db2
+ok "the database operation completes" [ "$B_RC" = 0 ]; ok "one container launched" [ "$(runs)" = "$((n + 1))" ]
+ok "dbops lock released" [ ! -e "$R/releases/.dbops-lock" ]; ok "dbops: no temp left" no_lock_temp
+shims_off
+mkdir "$R/releases/.lock.new.999999"; printf 'PID=999999\nSTART=1\nCMD=deploy\n' > "$R/releases/.lock.new.999999/owner"
+rel status; ok "a crash's temp is reported as left by a gone process" has "left by a process that no longer runs"
+rel v2-disable --confirm=v2-disable; ok "a crash's temp blocks nothing" [ "$RC" = 0 ]; ok "closed" no_v2_container
+rm -rf "$R/releases/.lock.new.999999"
+end_scenario review2-1-complete-locks
+
+scenario "review2 2: a v2-disable dry run judges the lock exactly like the real run"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+mkdir "$R/releases/.lock"; live_owner "$LIVE" > "$R/releases/.lock/owner"
+rel v2-disable --confirm=v2-disable --dry-run; ok "live holder: dry run refused" [ "$RC" = 1 ]; ok "names the running holder" has "is running and holds the lock"
+rel v2-disable --confirm=v2-disable; ok "live holder: real run refused too" [ "$RC" = 1 ]
+rm -f "$R/releases/.lock/owner"; touch -d '-5 minutes' "$R/releases/.lock"
+rel v2-disable --confirm=v2-disable --dry-run; ok "unknown holder without the flag: dry run refused" [ "$RC" = 1 ]; ok "names the flag" has "--recover-stale-lock"
+touch "$R/releases/.lock"
+rel v2-disable --confirm=v2-disable --recover-stale-lock --dry-run; ok "ownerless lock under a minute old: dry run refused" [ "$RC" = 1 ]; ok "says less than a minute" has "less than a minute"
+printf 'PID=999999\nSTART=1\nCMD=deploy\n' > "$R/releases/.lock/owner"
+( exec 9>>"$R/releases/.lock-recovery"; /usr/bin/flock -n 9 && : > /tmp/flk.held; exec /bin/sleep 20 ) & FLK=$!
+n=0; while [ ! -e /tmp/flk.held ] && [ "$n" -lt 200 ]; do /bin/sleep 0.05; n=$((n + 1)); done
+rel v2-disable --confirm=v2-disable --dry-run; ok "recovery running: dry run refused" [ "$RC" = 1 ]; ok "names the running recovery" has "recovering the lock right now"
+rel v2-disable --confirm=v2-disable; ok "recovery running: real run refused too" [ "$RC" = 1 ]
+kill "$FLK" 2>/dev/null || true; wait "$FLK" 2>/dev/null || true; rm -f /tmp/flk.held
+mv /usr/bin/flock /usr/bin/flock.off
+rel v2-disable --confirm=v2-disable --dry-run; ok "flock missing: dry run refused" [ "$RC" = 1 ]; ok "names flock" has "needs flock"
+rel v2-disable --confirm=v2-disable; ok "flock missing: real run refused too" [ "$RC" = 1 ]
+mv /usr/bin/flock.off /usr/bin/flock
+rm -f "$R/releases/.lock-recovery"
+rel v2-disable --confirm=v2-disable --dry-run; ok "dead holder: dry run passes" [ "$RC" = 0 ]; ok "says a real run would recover it" has "would recover the stale lock (dead holder)"
+ok "the dry run moved nothing" grep -qx 'PID=999999' "$R/releases/.lock/owner"; ok "nothing aside after the dry run" no_stale_aside
+ok "the dry run created no recovery file" [ ! -e "$R/releases/.lock-recovery" ]; ok "still open after the dry run" v2_mount_ro
+rel v2-disable --confirm=v2-disable; ok "the real run recovers and closes" [ "$RC" = 0 ]; ok "closed" no_v2_container
+end_scenario review2-2-dry-run-lock-judgement
+
+scenario "review2 3: a holder that releases while v2-disable examines the lock does not make it refuse"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+mkdir "$R/releases/.lock"; live_owner "$LIVE" > "$R/releases/.lock/owner"
+shim_on flock '-n 8'
+bg2 rel3 "$T" --root "$R" v2-disable --confirm=v2-disable
+ok "v2-disable paused after its failed lock attempt" shim_wait flock
+rm -rf "$R/releases/.lock"   # the live holder finishes and releases
+shim_resume flock; bg2_done rel3
+ok "v2-disable takes the released lock and closes V2" [ "$B_RC" = 0 ]; ok "closed" no_v2_container
+ok "no recovery audited (nothing was stale)" bash -c "! grep -q 'stale lock' $R/releases/audit.log"; ok "lock released" [ ! -e "$R/releases/.lock" ]
+shims_off
+end_scenario review2-3-released-meanwhile
+
+scenario "review2 4: a verified move aside is audited and named even if another operation then takes the lock"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+mkdir "$R/releases/.lock"; printf 'PID=999999\nSTART=1\nCMD=deploy\n' > "$R/releases/.lock/owner"
+shim_on cat '*/releases/.lock.stale-*/owner'
+bg2 rel4 "$T" --root "$R" v2-disable --confirm=v2-disable
+ok "recoverer paused while verifying the moved lock" shim_wait cat
+mkdir "$R/releases/.lock"; live_owner "$LIVE" > "$R/releases/.lock/owner"   # another operation takes the free name
+shim_resume cat; bg2_done rel4
+ok "the recoverer refused" [ "$B_RC" = 1 ]; ok "it names where the stale lock is kept" b_has "kept as .lock.stale-"
+ok "it does not claim that nothing changed" bash -c "! printf '%s' \"\$0\" | grep -q 'nothing changed'" "$B_OUT"
+ok "the move aside is audited" grep -q "stale lock moved aside by v2-disable holder=dead moved=.lock.stale-" "$R/releases/audit.log"
+ok "the stale lock is kept aside intact" bash -c "grep -qx 'PID=999999' $R/releases/.lock.stale-*/owner"
+ok "the other operation's lock is untouched" grep -qx "PID=$LIVE" "$R/releases/.lock/owner"; ok "V2 still open" v2_mount_ro
+shims_off; rm -rf "$R/releases/.lock" "$R"/releases/.lock.stale-*
+end_scenario review2-4-audited-move
+
+scenario "review2 5: a failed owner-record write leaves no lock and is reported distinctly (release and dbops)"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+xfsz "$T" v2-disable --confirm=v2-disable
+ok "release: refused" [ "$RC" = 1 ]; ok "release: names the owner-record write" has "cannot write the lock owner record"
+ok "release: no lock left" [ ! -e "$R/releases/.lock" ]; ok "release: no temp left" no_lock_temp; ok "V2 still open" v2_mount_ro
+rel v2-disable --confirm=v2-disable; ok "the next v2-disable is not blocked" [ "$RC" = 0 ]; ok "closed" no_v2_container
+xfsz "$D" migrator "$SHA_A" "--confirm=db-${MIG_A:7:12}" -- verify
+ok "dbops: refused" [ "$RC" = 1 ]; ok "dbops: names the owner-record write" has "cannot write the releases/.dbops-lock owner record"
+ok "dbops: no lock left" [ ! -e "$R/releases/.dbops-lock" ]; ok "dbops: no temp left" no_lock_temp
+mig -- verify; ok "the next database operation is not blocked" [ "$RC" = 0 ]
+end_scenario review2-5-owner-write-failure
+
+scenario "review2 7: a moved item that is not the judged lock directory is put back, and the message says so"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+printf 'not a lock\n' > "$R/releases/.lock"; touch -d '-5 minutes' "$R/releases/.lock"
+rel v2-disable --confirm=v2-disable --recover-stale-lock; ok "a non-directory lock is refused" [ "$RC" = 1 ]; ok "says it is not a directory" has "not a plain directory"
+ok "it stays in place" [ -f "$R/releases/.lock" ]; ok "nothing aside" no_stale_aside; ok "V2 still open" v2_mount_ro
+rm -f "$R/releases/.lock"
+mkdir "$R/releases/.lock"; printf 'PID=999999\nSTART=1\nCMD=deploy\n' > "$R/releases/.lock/owner"
+shim_on mv '*/releases/.lock */releases/.lock.stale-*'
+bg2 rel7 "$T" --root "$R" v2-disable --confirm=v2-disable
+ok "recoverer paused before the move aside" shim_wait mv
+rm -rf "$R/releases/.lock"; printf 'not a lock\n' > "$R/releases/.lock"   # replaced by a non-directory meanwhile
+shim_resume mv; bg2_done rel7
+ok "the recoverer refused" [ "$B_RC" = 1 ]; ok "says what was moved was put back" b_has "put back unchanged"
+ok "the replacement is back in place" bash -c "[ -f $R/releases/.lock ] && grep -qx 'not a lock' $R/releases/.lock"
+ok "nothing left aside" no_stale_aside; ok "V2 still open" v2_mount_ro
+shims_off; rm -f "$R/releases/.lock"
+end_scenario review2-7-non-directory
 kill "$LIVE" 2>/dev/null || true; wait "$LIVE" 2>/dev/null || true
 
 scenario "static: V2 is reachable only through the tool (no manual overlay path)"

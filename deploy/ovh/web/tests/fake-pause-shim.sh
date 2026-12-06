@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PAUSE SHIM for tests/test-teka-release.sh (post-closure review): installed TEMPORARILY as /usr/local/bin/{cat,mv,mkdir}
+# PAUSE SHIM for tests/test-teka-release.sh (post-closure review): installed TEMPORARILY as /usr/local/bin/{cat,mv,mkdir,cut,flock}
 # inside the disposable test container only, by the few concurrency scenarios that need to stop a tool between two
 # file-system steps (the fake Docker pause cannot, because no Docker call happens there). It then runs the real
 # /usr/bin/<name> with the same arguments.
