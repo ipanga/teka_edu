@@ -514,6 +514,12 @@ describe("resolvePilotMedia", () => {
 /* ------------------------------------------------------------------ entitlement */
 
 describe("media entitlement (grant + permitted alias)", () => {
+  // The grant reads the pilot clock, which honours the fixture day only when the V2 fixture capability is on. Set the
+  // disposable test configuration explicitly (restored by vi.unstubAllEnvs in the global afterEach) so the suite does
+  // not depend on the caller's shell environment.
+  beforeEach(() => {
+    for (const [k, v] of Object.entries(ENABLED)) vi.stubEnv(k, v);
+  });
   const scope = (childId = CHILD) => ({ householdId: HOUSEHOLD, childId });
   const grantKeys = (g: { refs: readonly { key: string; kind: string }[] } | null) => (g ? g.refs.map((r) => `${r.key}#${r.kind}`).sort() : null);
   const row = (content: unknown, over: Partial<{ activity_count: number; digest_ok: boolean }> = {}) => ({ content, activity_count: 1, digest_ok: true, ...over });
