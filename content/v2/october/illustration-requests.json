@@ -704,24 +704,6 @@
       "status": "requested"
     },
     {
-      "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-CAT-HEN",
-      "version": 1,
-      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, un chat, une poule.",
-      "brief": "Row of 4 library animal sprites (BIRD, GOAT, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-      "aspect": "wide",
-      "production": "local_composite",
-      "status": "requested"
-    },
-    {
-      "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-HEN-CAT",
-      "version": 1,
-      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, une poule, un chat.",
-      "brief": "Row of 4 library animal sprites (BIRD, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-      "aspect": "wide",
-      "production": "local_composite",
-      "status": "requested"
-    },
-    {
       "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-FISH-GOAT",
       "version": 1,
       "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, un poisson, une chèvre.",
@@ -771,15 +753,6 @@
       "version": 1,
       "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, un chien, une poule.",
       "brief": "Row of 4 library animal sprites (CAT, GOAT, DOG, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-      "aspect": "wide",
-      "production": "local_composite",
-      "status": "requested"
-    },
-    {
-      "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-HEN-BIRD",
-      "version": 1,
-      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, une poule, un oiseau.",
-      "brief": "Row of 4 library animal sprites (CAT, GOAT, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested"

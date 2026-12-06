@@ -20,14 +20,34 @@ published.**
 - Illustration request written: `ILLUSTRATION-REQUEST.md` + `illustration-request.json`, 18 AI pictures in 3 batches
   (B01-GS 8 + plan, B02-MS 3, B03-PS 6).
 
-## In progress (2026-12-07)
-- Codex generation of B03-PS, B02-MS, B01-GS (evidence `illus-batch/`, receipts in `receipts.txt`).
-- Piper synthesis (evidence `audio-ws/`, receipt `receipt.txt`): 990 requests, 953 distinct; 20 December WAVs reused.
-- Fresh-context AI pedagogical review of the 66 lessons.
+- AI pictures: all 18 generated with Codex CLI (owner's ChatGPT subscription, no API): B03-PS 6, B02-MS 3,
+  B01-GS 8, plus the plan. Receipts are all exit=0. Every picture was looked at and accepted as a candidate, with no
+  rejects. They are imported to the evidence dir `generated-art-v2/`. Nothing is pending, so there is no
+  PENDING-ILLUSTRATIONS.md.
+- Fresh-context AI review: 10 blocker activities, about 20 major and about 14 minor. Fixes are in `5d4a285`. The
+  GS mix was rebalanced in `b8c0eb0`, so GS listen_and_choose went from 47/66 to 40/66. See `AI-REVIEW-FINDINGS.md`.
+- Piper audio: 990 refs and 952 distinct clips. 20 clips are byte-reused from December. Everything else was
+  synthesized locally (receipts `synth exit=0`, `synth-2 exit=0` after the text fixes). None of it has been listened to.
+- Media root `media-root-v1/`: 1368 assets (378 illustrations, 990 audio), missing 0.
+- Static review page `review-v1/index.html`, not served.
+- Inventory files are in `media/`.
+- Re-check 2026-12-07 after all fixes:
+  - validator full OK, 66 authored_valid;
+  - test:unit 1533/1533 passed;
+  - typecheck exit 0;
+  - lint exit 0.
 
-## Remaining
-- Inspect/accept generated pictures, import; media inventory; media root; review page; apply AI review fixes.
+## Remaining (human / owner only)
+- Educator review, French listening, rights, supervised child and device tests, and owner acceptance
+  (`REVUE-HUMAINE.md`).
+- 3 real phoneme recordings (`media/needs-sound-asset.tsv`).
+- The decisions listed under « Not fixed » in `AI-REVIEW-FINDINGS.md`.
+- No publication or release.
+
+Evidence dir (durable, outside Git): `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/`
+(about 474 MB: audio-ws, illus-batch, local-art-v2, generated-art-v2, media-root-v1, review-v1, checks).
 
 ## Known review doubts (for the human review)
-- Silhouette of the bucket lost its handle; SIL-BALL is a plain disc. Lowercase f/t are close in shape (Geist font).
-- Courtyard plan is a bird's-eye picture-map, not a strict top-down plan.
+- The bucket silhouette lost its handle. SIL-BALL is a plain disc. Lowercase f and t are close in shape (Geist font).
+- The courtyard plan is a bird's-eye picture-map, not a strict top-down plan.
+- PS-BODY-HANDS: the thumbs point inwards, which is anatomically odd for palms facing the viewer.
