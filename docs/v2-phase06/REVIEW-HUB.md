@@ -1,4 +1,4 @@
-# Unified review page « Relecture Teka V2 » (September + December 2026)
+# Unified review page « Relecture Teka V2 » (September, October, December 2026)
 
 **Use:** <http://127.0.0.1:4391/relecture/index.html> (same origin as the two existing pages, so all decisions are shared).
 Built by `tools/build-review-hub.py` (page `tools/review-hub.html`). Reviewer page: it may show the correct answer. It
@@ -53,4 +53,19 @@ python3 -I -m http.server 4391 --bind 127.0.0.1 --directory /Users/Apple/Documen
 E=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence
 python3 -I -B docs/v2-phase06/tools/build-review-hub.py --september $E/phase05c-2026-12-06/owner-review \
   --december-media $E/v2-december-2026/media-root --out NEW_DIR --import $E/v2-december-2026/decisions/*.json
+```
+
+## October added (2026-12-07)
+
+`--month october=$E/v2-october-2026/media-root-v1` adds the 66 October lessons (lessons tab, month switch) and their
+files. Priority 3 = files used only by October (optional revision; the pilot does not need them). Counts: 3334 files,
+3274 active (481 pictures, 2793 clips), 165 new October files (170 new ids: two route maps are drawn once for both
+directions, and some cards are byte-identical to existing ones, so they are judged once), 129 sound-sensitive clips.
+Headless check: no error, 22 October PS lessons with 266/266 pictures loaded, priority-3 queue populated; the December
+checks unchanged (19/22 PS owner acceptances still match; 3 changed lessons back to « non relue »).
+
+```sh
+python3 -I -B docs/v2-phase06/tools/build-review-hub.py --september $E/phase05c-2026-12-06/owner-review \
+  --december-media $E/v2-december-2026-r3/media-root --month october=$E/v2-october-2026/media-root-v1 \
+  --out NEW_DIR --import $E/v2-december-2026/decisions/*.json
 ```
