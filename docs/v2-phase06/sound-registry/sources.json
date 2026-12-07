@@ -10,12 +10,15 @@
    "root": "evidence:v2-october-2026/media-root-v1"
   },
   "november": {
-   "root": "evidence:v2-november-2026/media-root-v3"
+   "root": "evidence:v2-november-2026/media-root-v5"
   },
   "december": {
    "root": "evidence:v2-december-2026-r3/media-root",
    "fallbackTool": "repo:docs/v2-december/tools/synth-december.py",
    "fallbackRunLog": "evidence:v2-december-2026-r3/audio-synthesis/synth.log"
+  },
+  "january": {
+   "root": "evidence:v2-january-2027/media-root-v1"
   }
  },
  "provenance": [

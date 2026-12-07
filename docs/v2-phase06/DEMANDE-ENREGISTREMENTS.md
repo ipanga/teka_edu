@@ -1,4 +1,4 @@
-# Demande consolidée d’enregistrements sonores (V2, septembre à décembre 2026), 2026-12-07
+# Demande consolidée d’enregistrements sonores (V2, septembre 2026 à janvier 2027), 2026-12-07
 
 Pour l’owner. Rien n’est commandé, acheté ni téléchargé. Cette page liste les sons qu’une voix de synthèse ne peut pas
 remplacer sans changer l’objectif pédagogique : sons isolés (phonèmes), paires de mots qui ne diffèrent que d’un son,
@@ -86,6 +86,32 @@ les sons, puis écoutées ; il n’est pas nécessaire d’enregistrer chaque su
 
 Facultatifs, déjà cités dans `AUDIO-SOUND-CATEGORIES.md` : chat, poule (« cot-cot »), mouton, pour les leçons PS de
 décembre (12-14) qui utilisent aujourd’hui l’imitation par la voix, acceptable pour l’objectif « convention ».
+
+## 5. Janvier 2027 : besoins ajoutés (17 lignes, docs/v2-january/media/needs-sound-asset.tsv)
+
+Aucun élément noté de janvier ne dépend d’un son manquant : les activités notées restent sur l’imitation vocale ou des contrastes de mots entiers ;
+ces enregistrements améliorent ou débloquent l’usage prévu après écoute. Même spécification commune que ci-dessus. Spécifications détaillées (anglais) dans le fichier TSV.
+
+| Jour / niveau | Activité | Type | Statut | Ce qu’il faut enregistrer (extrait) |
+| --- | --- | --- | --- | --- |
+| 2027-01-08/GS | gs0108-3 | mots modèles (voix humaine) | à enregistrer | Human recording of the model words « seau » and « scie » and of the item names « râteau », « oiseau », « chapeau », « parapluie », « pluie », with clear word endings (rhyme on the final vowel [o] / [i]), 3 takes each; li… |
+| 2027-01-08/MS | ms0108-1 | son réel | à enregistrer | Real bell and whistle played as the pattern « ding, ding, tuiit, tuiit » three times (about 7 s), to play after the voice imitation; the scored item stays on the voice imitation |
+| 2027-01-08/MS | ms0108-2 | son réel | à enregistrer | Real tam-tam and bell played as « boum, boum, ding » twice (about 5 s), after the voice imitation |
+| 2027-01-08/MS | ms0108-3 | son réel | à enregistrer | Human hand claps: four loud claps then four soft claps (about 5 s), model for the guided practice only |
+| 2027-01-08/PS | ps0108-1 | son réel | à enregistrer | Real chick peeping (short « piou-piou » cheeps), 2 s, to play after the voice imitation |
+| 2027-01-08/PS | ps0108-2 | son réel | à enregistrer | Real cat meow (two calm meows), 2 s |
+| 2027-01-15/PS | ps0115-1 | mots modèles (voix humaine) | à enregistrer | Human recording of the whole words « pain » and « main », clear initial [p] / [m], 3 takes each; the item is judged on whole words, not on a single sound |
+| 2027-01-15/PS | ps0115-2 | mots modèles (voix humaine) | à enregistrer | Human recording of the whole words « chat », « chapeau », « chaussettes », natural pace, 3 takes each (same start, different length) |
+| 2027-01-19/MS | ms0119-2 | son réel | à enregistrer | Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation |
+| 2027-01-19/MS | ms0119-3 | son réel | à enregistrer | Human hand claps: four slow claps (about 1 s apart) then four fast claps, model for the guided practice only |
+| 2027-01-21/GS | gs0121-1 | son réel | à enregistrer | Real sound pattern AAB: two tam-tam strokes then one small bell « ding », repeated twice (boum, boum, ding; boum, boum, ding), 4–5 s, steady tempo, to play after the voice imitation |
+| 2027-01-21/GS | gs0121-3 | son réel | à enregistrer | Body-percussion model for the adult: two hand claps then one short sung « ding », repeated three times, then the same pattern loud then soft, 8–10 s (guided practice only) |
+| 2027-01-25/PS | ps0125-1 | son réel | à enregistrer | Real goat bleat (« bêê »), 2–3 s, calm, to play after the voice imitation |
+| 2027-01-25/PS | ps0125-2 | son réel | à enregistrer | Real dog bark (two barks), 2 s, not aggressive |
+| 2027-01-26/GS | gs0126-1 | mots modèles (voix humaine) | à enregistrer | Human recording of « maman », « moto », « soleil », « salade » and of the item names « marteau », « seau », « mains », « sifflet », « mangue », « scie », with clear initial [m] and [s]; 400 ms between words |
+| 2027-01-26/GS | gs0126-2 | mots modèles (voix humaine) | à enregistrer | Human recording of the model words « tomate », « table », « tasse » and of « tortue », « mangue », « chien », with a clear initial [t] (unvoiced, not [d]); 400 ms between words |
+| 2027-01-28/MS | ms0128-3 | mots modèles (voix humaine) | à enregistrer | Human recording of the close word pairs « poule » / « boule » and « poussin » / « coussin », clear initial [p] / [b] / [k], each word said twice; Piper may blur [p]/[b] |
+
 
 ## Alternatives (par ordre de préférence)
 

@@ -2,56 +2,58 @@
  "schema": "teka-v2-sound-registry-summary/1",
  "fullRegistry": {
   "file": "sound-registry.json",
-  "sha256": "44c757cd415fe4e68cc6d385ffb66add4ae27dd49b776608047cb76452573801",
-  "bytes": 8123031,
+  "sha256": "e306ef1f7d1a917d06bbdcddd342d1fb1de32d7a8f61243166c0812c9c4f2bc6",
+  "bytes": 9831714,
   "location": "evidence:sound-registry-v1/"
  },
  "months": [
   "2026-09",
   "2026-10",
   "2026-11",
-  "2026-12"
+  "2026-12",
+  "2027-01"
  ],
  "releaseApproval": "none",
  "rightsApproval": "none",
  "educationalApproval": "none",
  "counts": {
-  "files": 3720,
-  "inUse": 3666,
-  "notInUse": 54,
-  "mediaRefs": 3924,
-  "usages": 3870,
-  "sharedAcrossMonths": 25,
-  "soundSensitive": 187,
-  "piperTts": 3663,
-  "unconfirmed": 57,
+  "files": 4499,
+  "inUse": 4436,
+  "notInUse": 63,
+  "mediaRefs": 4788,
+  "usages": 4715,
+  "sharedAcrossMonths": 43,
+  "soundSensitive": 230,
+  "piperTts": 4440,
+  "unconfirmed": 59,
   "recorded": 0,
   "licensed": 0,
-  "flaggedStandIns": 50,
-  "listeningRequired": 217,
+  "flaggedStandIns": 67,
+  "listeningRequired": 270,
   "withDecision": 1,
   "listeningOk": 1,
   "educatorOk": 1,
-  "recordingRequests": 20,
-  "recordingRequestsBlocking": 13
+  "recordingRequests": 27,
+  "recordingRequestsBlocking": 18
  },
  "byCategory": {
-  "instruction": 2156,
-  "feedback": 1316,
+  "instruction": 2613,
+  "feedback": 1585,
   "vocabulary": 31,
-  "letter_name": 18,
+  "letter_name": 20,
   "phoneme": 16,
-  "syllable": 80,
-  "minimal_pair": 30,
-  "onomatopoeia": 73,
+  "syllable": 103,
+  "minimal_pair": 41,
+  "onomatopoeia": 90,
   "animal_environmental": 0,
   "musical_object": 0
  },
  "byMonth": {
   "2026-09": 1012,
   "2026-10": 952,
-  "2026-11": 885,
-  "2026-12": 900
+  "2026-11": 894,
+  "2026-12": 900,
+  "2027-01": 792
  },
  "byCategoryAndMonth": {
   "2026-09": {
@@ -79,8 +81,8 @@
    "musical_object": 0
   },
   "2026-11": {
-   "instruction": 509,
-   "feedback": 298,
+   "instruction": 514,
+   "feedback": 302,
    "vocabulary": 6,
    "letter_name": 3,
    "phoneme": 0,
@@ -99,6 +101,18 @@
    "syllable": 28,
    "minimal_pair": 3,
    "onomatopoeia": 26,
+   "animal_environmental": 0,
+   "musical_object": 0
+  },
+  "2027-01": {
+   "instruction": 465,
+   "feedback": 272,
+   "vocabulary": 0,
+   "letter_name": 2,
+   "phoneme": 0,
+   "syllable": 23,
+   "minimal_pair": 11,
+   "onomatopoeia": 19,
    "animal_environmental": 0,
    "musical_object": 0
   }
@@ -125,6 +139,14 @@
    "sha256": "991ea2297884c78c431dde4d5ca85aace48a68430810dd1f9a3d1d25cad0c1e7"
   },
   {
+   "label": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+   "sha256": "05b172d0d4b52cb11bc978f9ebe98a1ccb8377ad3b0f251a109f1a1fd5108ed2"
+  },
+  {
+   "label": "evidence:v2-january-2027/media-root-v1/manifest.json",
+   "sha256": "30f837329a29ff1554123e87b7b68a553289e472aee91508870f9e12e20ecbcc"
+  },
+  {
    "label": "evidence:v2-november-2026/audio-ws/november-audio-phaseD.json",
    "sha256": "1a523a90623c5b395d790bb5961a55384dd284e6bf64d2d40e50e6f4042f7e9b"
   },
@@ -134,11 +156,11 @@
   },
   {
    "label": "evidence:v2-november-2026/audio-ws/out/november-audio.json",
-   "sha256": "3bd8846ba8fcf564762dd50c60b3f0570b51603b063510030149aa957e660ee1"
+   "sha256": "2d34d33d479498f2ce9228cfe219ca896fe52610801f7baaecf4ee9558b8be77"
   },
   {
-   "label": "evidence:v2-november-2026/media-root-v3/manifest.json",
-   "sha256": "620b7312c84f01cb440a0a26b1b8eef18009734c84335e4888c3f67e77714573"
+   "label": "evidence:v2-november-2026/media-root-v5/manifest.json",
+   "sha256": "11ecd2922d8a78fce80a47ea029e717c21df1d02716cb1a8915cdd45089034b1"
   },
   {
    "label": "evidence:v2-october-2026/audio-ws/out/october-audio.json",
@@ -177,8 +199,12 @@
    "sha256": "4a4f9336094108c956e626659079e43b90b690e8eebdc23ee7a51cf7d517f991"
   },
   {
+   "label": "repo:content/v2/january (57 lesson files)",
+   "sha256": "59ef75082ea51b4ca9a3f14f0837e4663fb669f90aa0db783bc612550fe7b1ae"
+  },
+  {
    "label": "repo:content/v2/november (63 lesson files)",
-   "sha256": "4851cc912cf533e94118fc4d0811a93b1e7a2b9ff609fee6d0dfd4257e077f91"
+   "sha256": "4fc0fe54f4230314437d0338cb8c742317bd27ea1aa5c373582e7e2e2472d325"
   },
   {
    "label": "repo:content/v2/october (66 lesson files)",
@@ -187,6 +213,10 @@
   {
    "label": "repo:content/v2/phase05b/generated/manifest.json",
    "sha256": "c3ebb9c079b46eeb5327b14ac08928ce63a18fc4f5117d49e02eb83ec38defdf"
+  },
+  {
+   "label": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+   "sha256": "fc182be30ca5f2c047563918b3eaa44beb4449007772258b15d041c34712f03a"
   },
   {
    "label": "repo:docs/v2-november/media/needs-sound-asset.tsv",
@@ -198,10 +228,18 @@
   },
   {
    "label": "repo:docs/v2-phase06/sound-registry/sources.json",
-   "sha256": "12cb9dd47bb328351fcb9ecb7c6d817d59ef7f76b32a3f24fc3487bcdc041acf"
+   "sha256": "b1243bb54312fee2f471c69fabcf49e89c91e1674b6a1be8388e943692f56c5e"
   }
  ],
- "warnings": [],
+ "warnings": [
+  "needs row 2027-01-08/GS gs0108-3 matches no recording target; listed as REQ-UNMATCHED-80E6B6B4",
+  "needs row 2027-01-08/PS ps0108-1 matches no recording target; listed as REQ-UNMATCHED-98C03F41",
+  "needs row 2027-01-08/PS ps0108-2 matches no recording target; listed as REQ-UNMATCHED-B103AC28",
+  "needs row 2027-01-15/PS ps0115-1 matches no recording target; listed as REQ-UNMATCHED-B65DF1B7",
+  "needs row 2027-01-15/PS ps0115-2 matches no recording target; listed as REQ-UNMATCHED-C6E0559C",
+  "needs row 2027-01-26/GS gs0126-2 matches no recording target; listed as REQ-UNMATCHED-902D47C1",
+  "needs row 2027-01-28/MS ms0128-3 matches no recording target; listed as REQ-UNMATCHED-E2E70B87"
+ ],
  "requests": [
   {
    "id": "REQ-AMB-COUR",
@@ -250,6 +288,13 @@
    "effect": "owner_decision",
    "needs": [
     {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-25/PS",
+     "activityKey": "ps0125-1",
+     "role": "prompt",
+     "spec": "Real goat bleat (« bêê »), 2–3 s, calm, to play after the voice imitation"
+    },
+    {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
      "slot": "2026-11-02/PS",
      "activityKey": "ps1102-2",
@@ -258,7 +303,8 @@
     }
    ],
    "standIns": [
-    "SND-05952A8BA0@1"
+    "SND-05952A8BA0@1",
+    "SND-981D4553D4@1"
    ],
    "usages": [
     {
@@ -267,6 +313,14 @@
      "grade": "PS",
      "lessonId": "LSN2-PS-1101",
      "activityKey": "ps1102-2",
+     "objectiveId": "ART.SND.PS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-1",
      "objectiveId": "ART.SND.PS.01"
     }
    ],
@@ -285,6 +339,13 @@
    "effect": "owner_decision",
    "needs": [
     {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-25/PS",
+     "activityKey": "ps0125-2",
+     "role": "prompt",
+     "spec": "Real dog bark (two barks), 2 s, not aggressive"
+    },
+    {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
      "slot": "2026-11-02/PS",
      "activityKey": "ps1102-3",
@@ -293,7 +354,8 @@
     }
    ],
    "standIns": [
-    "SND-04F900BB6A@1"
+    "SND-04F900BB6A@1",
+    "SND-78933F544B@1"
    ],
    "usages": [
     {
@@ -302,6 +364,14 @@
      "grade": "PS",
      "lessonId": "LSN2-PS-1101",
      "activityKey": "ps1102-3",
+     "objectiveId": "ART.SND.PS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-2",
      "objectiveId": "ART.SND.PS.01"
     }
    ],
@@ -355,6 +425,27 @@
    "effect": "owner_decision",
    "needs": [
     {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/MS",
+     "activityKey": "ms0108-3",
+     "role": "intro",
+     "spec": "Human hand claps: four loud claps then four soft claps (about 5 s), model for the guided practice only"
+    },
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-19/MS",
+     "activityKey": "ms0119-3",
+     "role": "intro",
+     "spec": "Human hand claps: four slow claps (about 1 s apart) then four fast claps, model for the guided practice only"
+    },
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-21/GS",
+     "activityKey": "gs0121-3",
+     "role": "intro",
+     "spec": "Body-percussion model for the adult: two hand claps then one short sung « ding », repeated three times, then the same pattern loud then soft, 8–10 s (guided practice only)"
+    },
+    {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
      "slot": "2026-11-05/MS",
      "activityKey": "ms1105-3",
@@ -371,7 +462,10 @@
    ],
    "standIns": [
     "SND-064E540F27@1",
-    "SND-3ADC5DC707@1"
+    "SND-0A7ADABF3A@1",
+    "SND-11D28C8EC3@1",
+    "SND-3ADC5DC707@1",
+    "SND-7218A93E45@1"
    ],
    "usages": [
     {
@@ -389,6 +483,30 @@
      "lessonId": "LSN2-GS-1105",
      "activityKey": "gs1106-3",
      "objectiveId": "ART.SND.GS.02"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-3",
+     "objectiveId": "ART.SND.MS.02"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-3",
+     "objectiveId": "ART.SND.MS.02"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-3",
+     "objectiveId": "ART.SND.GS.02"
     }
    ],
    "fulfilledBy": [],
@@ -405,6 +523,34 @@
    },
    "effect": "blocks_item",
    "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/MS",
+     "activityKey": "ms0108-1",
+     "role": "prompt",
+     "spec": "Real bell and whistle played as the pattern « ding, ding, tuiit, tuiit » three times (about 7 s), to play after the voice imitation; the scored item stays on the voice imitation"
+    },
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/MS",
+     "activityKey": "ms0108-2",
+     "role": "prompt",
+     "spec": "Real tam-tam and bell played as « boum, boum, ding » twice (about 5 s), after the voice imitation"
+    },
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-19/MS",
+     "activityKey": "ms0119-2",
+     "role": "prompt",
+     "spec": "Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation"
+    },
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-21/GS",
+     "activityKey": "gs0121-1",
+     "role": "prompt",
+     "spec": "Real sound pattern AAB: two tam-tam strokes then one small bell « ding », repeated twice (boum, boum, ding; boum, boum, ding), 4–5 s, steady tempo, to play after the voice imitation"
+    },
     {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
      "slot": "2026-11-05/MS",
@@ -485,17 +631,21 @@
    ],
    "standIns": [
     "SND-00BB234CCC@1",
+    "SND-05122B621F@1",
     "SND-1C24C81B00@1",
     "SND-3C2324B80F@1",
     "SND-458E6BA501@1",
     "SND-4B1F7A1483@1",
     "SND-903D572D60@1",
+    "SND-926DBCE2C5@1",
     "SND-A38F3D73A3@1",
     "SND-AC2229417A@1",
     "SND-ACBA6CE94F@1",
     "SND-AEFFD0ED5A@1",
+    "SND-C00FC484C9@1",
     "SND-C435B7AB6A@1",
     "SND-D2564520B8@1",
+    "SND-D7F7437A5C@1",
     "SND-DE1BB229DB@1",
     "SND-DE77DFBFA1@1",
     "SND-F97DECA9D5@1",
@@ -597,6 +747,46 @@
      "lessonId": "LSN2-GS-1210",
      "activityKey": "gs1214-1",
      "objectiveId": "ART.SND.GS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-1",
+     "objectiveId": "ART.SND.MS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-2",
+     "objectiveId": "ART.SND.MS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-3",
+     "objectiveId": "ART.SND.PS.02"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-2",
+     "objectiveId": "ART.SND.MS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-1",
+     "objectiveId": "ART.SND.GS.01"
     }
    ],
    "fulfilledBy": [],
@@ -613,6 +803,13 @@
    },
    "effect": "owner_decision",
    "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-19/MS",
+     "activityKey": "ms0119-2",
+     "role": "prompt",
+     "spec": "Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation"
+    },
     {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
      "slot": "2026-11-05/MS",
@@ -685,6 +882,7 @@
     }
    ],
    "standIns": [
+    "SND-05122B621F@1",
     "SND-3C2324B80F@1",
     "SND-4B1F7A1483@1",
     "SND-8DDCEB32CD@1",
@@ -776,6 +974,14 @@
      "lessonId": "LSN2-MS-1120",
      "activityKey": "ms1127-3",
      "objectiveId": "ART.SND.MS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-2",
+     "objectiveId": "ART.SND.MS.01"
     }
    ],
    "fulfilledBy": [],
@@ -862,12 +1068,22 @@
     "max": 1500
    },
    "effect": "blocks_item",
-   "needs": [],
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/MS",
+     "activityKey": "ms0108-1",
+     "role": "prompt",
+     "spec": "Real bell and whistle played as the pattern « ding, ding, tuiit, tuiit » three times (about 7 s), to play after the voice imitation; the scored item stays on the voice imitation"
+    }
+   ],
    "standIns": [
     "SND-00BB234CCC@1",
     "SND-AC2229417A@1",
     "SND-AEFFD0ED5A@1",
+    "SND-C00FC484C9@1",
     "SND-C435B7AB6A@1",
+    "SND-D7F7437A5C@1",
     "SND-DE1BB229DB@1"
    ],
    "usages": [
@@ -878,6 +1094,22 @@
      "lessonId": "LSN2-GS-1210",
      "activityKey": "gs1214-1",
      "objectiveId": "ART.SND.GS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-1",
+     "objectiveId": "ART.SND.MS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-3",
+     "objectiveId": "ART.SND.PS.02"
     }
    ],
    "fulfilledBy": [],
@@ -894,6 +1126,20 @@
    },
    "effect": "blocks_item",
    "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/MS",
+     "activityKey": "ms0108-2",
+     "role": "prompt",
+     "spec": "Real tam-tam and bell played as « boum, boum, ding » twice (about 5 s), after the voice imitation"
+    },
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-21/GS",
+     "activityKey": "gs0121-1",
+     "role": "prompt",
+     "spec": "Real sound pattern AAB: two tam-tam strokes then one small bell « ding », repeated twice (boum, boum, ding; boum, boum, ding), 4–5 s, steady tempo, to play after the voice imitation"
+    },
     {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
      "slot": "2026-11-05/MS",
@@ -978,11 +1224,13 @@
     "SND-458E6BA501@1",
     "SND-4B1F7A1483@1",
     "SND-903D572D60@1",
+    "SND-926DBCE2C5@1",
     "SND-98BEA45E7B@1",
     "SND-AC2229417A@1",
     "SND-ACBA6CE94F@1",
     "SND-AEFFD0ED5A@1",
     "SND-B2F992933C@1",
+    "SND-C00FC484C9@1",
     "SND-C435B7AB6A@1",
     "SND-DE1BB229DB@1",
     "SND-DE77DFBFA1@1",
@@ -1085,6 +1333,30 @@
      "grade": "GS",
      "lessonId": "LSN2-GS-1210",
      "activityKey": "gs1214-1",
+     "objectiveId": "ART.SND.GS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-2",
+     "objectiveId": "ART.SND.MS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-3",
+     "objectiveId": "ART.SND.PS.02"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-1",
      "objectiveId": "ART.SND.GS.01"
     }
    ],
@@ -1447,7 +1719,15 @@
     "max": 1500
    },
    "effect": "blocks_item",
-   "needs": [],
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-26/GS",
+     "activityKey": "gs0126-1",
+     "role": "intro",
+     "spec": "Human recording of « maman », « moto », « soleil », « salade » and of the item names « marteau », « seau », « mains », « sifflet », « mangue », « scie », with clear initial [m] and [s]; 400 ms between words"
+    }
+   ],
    "standIns": [
     "SND-00CC2C8126@1",
     "SND-1E03B32F43@1",
@@ -1458,6 +1738,7 @@
     "SND-934B625A3B@1",
     "SND-9F65F4EC8B@1",
     "SND-D4D61DCCCA@1",
+    "SND-D71C527300@1",
     "SND-DC83BC2A54@1",
     "SND-F26B80B433@1",
     "SND-F4CFBD49A5@1"
@@ -1494,6 +1775,259 @@
      "lessonId": "LSN2-GS-1211",
      "activityKey": "gs1215-3",
      "objectiveId": "LAN.ARTIC.GS.01"
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-26",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0116",
+     "activityKey": "gs0126-1",
+     "objectiveId": "LAN.LET.GS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-80E6B6B4",
+   "category": "phoneme",
+   "labelFr": "À préciser : Human recording of the model words « seau » and « scie » and of the item names « râteau », « oiseau », « chapeau », « parapluie », « pluie », with clear word endings (rhyme on the final v",
+   "recordFr": "Human recording of the model words « seau » and « scie » and of the item names « râteau », « oiseau », « chapeau », « parapluie », « pluie », with clear word endings (rhyme on the final vowel [o] / [i]), 3 takes each; listening check before use",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "blocks_item",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/GS",
+     "activityKey": "gs0108-3",
+     "role": "prompt",
+     "spec": "Human recording of the model words « seau » and « scie » and of the item names « râteau », « oiseau », « chapeau », « parapluie », « pluie », with clear word endings (rhyme on the final vowel [o] / [i]), 3 takes each; listening check before use"
+    }
+   ],
+   "standIns": [
+    "SND-5988515AC1@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0104",
+     "activityKey": "gs0108-3",
+     "objectiveId": "LAN.PHON.GS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-902D47C1",
+   "category": "phoneme",
+   "labelFr": "À préciser : Human recording of the model words « tomate », « table », « tasse » and of « tortue », « mangue », « chien », with a clear initial [t] (unvoiced, not [d]); 400 ms between words",
+   "recordFr": "Human recording of the model words « tomate », « table », « tasse » and of « tortue », « mangue », « chien », with a clear initial [t] (unvoiced, not [d]); 400 ms between words",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "blocks_item",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-26/GS",
+     "activityKey": "gs0126-2",
+     "role": "prompt",
+     "spec": "Human recording of the model words « tomate », « table », « tasse » and of « tortue », « mangue », « chien », with a clear initial [t] (unvoiced, not [d]); 400 ms between words"
+    }
+   ],
+   "standIns": [
+    "SND-DA7288CEF1@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-26",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0116",
+     "activityKey": "gs0126-2",
+     "objectiveId": "LAN.PHON.GS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-98C03F41",
+   "category": "animal_environmental",
+   "labelFr": "À préciser : Real chick peeping (short « piou-piou » cheeps), 2 s, to play after the voice imitation",
+   "recordFr": "Real chick peeping (short « piou-piou » cheeps), 2 s, to play after the voice imitation",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "owner_decision",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/PS",
+     "activityKey": "ps0108-1",
+     "role": "prompt",
+     "spec": "Real chick peeping (short « piou-piou » cheeps), 2 s, to play after the voice imitation"
+    }
+   ],
+   "standIns": [
+    "SND-F65CA71A00@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-1",
+     "objectiveId": "ART.SND.PS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-B103AC28",
+   "category": "animal_environmental",
+   "labelFr": "À préciser : Real cat meow (two calm meows), 2 s",
+   "recordFr": "Real cat meow (two calm meows), 2 s",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "owner_decision",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-08/PS",
+     "activityKey": "ps0108-2",
+     "role": "prompt",
+     "spec": "Real cat meow (two calm meows), 2 s"
+    }
+   ],
+   "standIns": [
+    "SND-71BDA4F3A4@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-2",
+     "objectiveId": "ART.SND.PS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-B65DF1B7",
+   "category": "phoneme",
+   "labelFr": "À préciser : Human recording of the whole words « pain » and « main », clear initial [p] / [m], 3 takes each; the item is judged on whole words, not on a single sound",
+   "recordFr": "Human recording of the whole words « pain » and « main », clear initial [p] / [m], 3 takes each; the item is judged on whole words, not on a single sound",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "blocks_item",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-15/PS",
+     "activityKey": "ps0115-1",
+     "role": "prompt",
+     "spec": "Human recording of the whole words « pain » and « main », clear initial [p] / [m], 3 takes each; the item is judged on whole words, not on a single sound"
+    }
+   ],
+   "standIns": [
+    "SND-E5BE1F63F8@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-15",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0109",
+     "activityKey": "ps0115-1",
+     "objectiveId": "LAN.PHON.PS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-C6E0559C",
+   "category": "phoneme",
+   "labelFr": "À préciser : Human recording of the whole words « chat », « chapeau », « chaussettes », natural pace, 3 takes each (same start, different length)",
+   "recordFr": "Human recording of the whole words « chat », « chapeau », « chaussettes », natural pace, 3 takes each (same start, different length)",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "blocks_item",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-15/PS",
+     "activityKey": "ps0115-2",
+     "role": "prompt",
+     "spec": "Human recording of the whole words « chat », « chapeau », « chaussettes », natural pace, 3 takes each (same start, different length)"
+    }
+   ],
+   "standIns": [
+    "SND-C8AC57AA43@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-15",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0109",
+     "activityKey": "ps0115-2",
+     "objectiveId": "LAN.PHON.PS.01"
+    }
+   ],
+   "fulfilledBy": [],
+   "status": "requested"
+  },
+  {
+   "id": "REQ-UNMATCHED-E2E70B87",
+   "category": "phoneme",
+   "labelFr": "À préciser : Human recording of the close word pairs « poule » / « boule » and « poussin » / « coussin », clear initial [p] / [b] / [k], each word said twice; Piper may blur [p]/[b]",
+   "recordFr": "Human recording of the close word pairs « poule » / « boule » and « poussin » / « coussin », clear initial [p] / [b] / [k], each word said twice; Piper may blur [p]/[b]",
+   "targetDurationMs": {
+    "min": 1000,
+    "max": 3000
+   },
+   "effect": "blocks_item",
+   "needs": [
+    {
+     "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
+     "slot": "2027-01-28/MS",
+     "activityKey": "ms0128-3",
+     "role": "intro",
+     "spec": "Human recording of the close word pairs « poule » / « boule » and « poussin » / « coussin », clear initial [p] / [b] / [k], each word said twice; Piper may blur [p]/[b]"
+    }
+   ],
+   "standIns": [
+    "SND-7D6DB6AACD@1"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-28",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0118",
+     "activityKey": "ms0128-3",
+     "objectiveId": "LAN.ARTIC.MS.01"
     }
    ],
    "fulfilledBy": [],
@@ -2105,6 +2639,94 @@
    "fulfils": null
   },
   {
+   "ref": "SND-05122B621F@1",
+   "soundId": "SND-05122B621F",
+   "version": 1,
+   "sha256": "ea333c1e13ae34c95f17f6160a8db5002e9ee928a19f85600852e021722259b9",
+   "bytes": 268448,
+   "durationMs": 6086,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Écoute : ding, tchic, tchic, ding, tchic, tchic, ding, tchic. Quel instrument joue ensuite ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0119-2-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-2",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0119-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-19/MS ms0119-2 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-INST-CLOCHE",
+    "REQ-INST-MARACAS"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-058C3B3EB2@1",
    "soundId": "SND-058C3B3EB2",
    "version": 1,
@@ -2542,6 +3164,93 @@
    "fulfils": null
   },
   {
+   "ref": "SND-0A7ADABF3A@1",
+   "soundId": "SND-0A7ADABF3A",
+   "version": 1,
+   "sha256": "833bb8ff6d6f8a80e466e13e9cec167ff49a9cf45ee9a53794869f34ff84c7e7",
+   "bytes": 285730,
+   "durationMs": 6478,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Avec un grand, tu vas jouer à taper fort, puis tout doucement, comme une pluie qui commence et qui s’arrête.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0108-3-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-3",
+     "role": "INTRO",
+     "objectiveId": "ART.SND.MS.02",
+     "mediaRef": "MED2-JAN-V-MS-0108-3-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-08/MS ms0108-3 intro"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-CORPS-PERCUSSIONS"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-0AA31E9A2E@1",
    "soundId": "SND-0AA31E9A2E",
    "version": 1,
@@ -2879,6 +3588,179 @@
      "role": "RETRY",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-OCT-V-MS-1020-3-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-11D28C8EC3@1",
+   "soundId": "SND-11D28C8EC3",
+   "version": 1,
+   "sha256": "ecea948d7b103945cca4a348619fb9ad70dcba5b2b9ca2e6ecec4796a4a6c19b",
+   "bytes": 324982,
+   "durationMs": 7368,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Avec un grand, tu vas taper un rythme lent, comme les pas d’une tortue, puis un rythme rapide, comme un petit chat qui court.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0119-3-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-3",
+     "role": "INTRO",
+     "objectiveId": "ART.SND.MS.02",
+     "mediaRef": "MED2-JAN-V-MS-0119-3-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-19/MS ms0119-3 intro"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-CORPS-PERCUSSIONS"
+   ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-122D3BDEE8@1",
+   "soundId": "SND-122D3BDEE8",
+   "version": 1,
+   "sha256": "123d921a1de9222fe6773487922316b688f3a39ead0634f57724e3027a2acc49",
+   "bytes": 238460,
+   "durationMs": 5406,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Une file peut aussi se faire avec le corps. Avec un grand, tu vas faire : tape, coucou.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0118-3-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-18",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0110",
+     "activityKey": "ps0118-3",
+     "role": "INTRO",
+     "objectiveId": "MAT.PAT.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0118-3-INTRO@1",
      "lessonDecision": null
     }
    ],
@@ -3489,6 +4371,92 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-1B44B321E8@1",
+   "soundId": "SND-1B44B321E8",
+   "version": 1,
+   "sha256": "38835f0585636cd3c4f59269564da67a40d0d2e806ce70f7ca049cc8826415d7",
+   "bytes": 84078,
+   "durationMs": 1906,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "letter_name",
+   "tags": [
+    "letter_name",
+    "instruction"
+   ],
+   "autoDetected": [
+    "letter"
+   ],
+   "soundSensitive": true,
+   "textFr": "Touche la lettre L capitale.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0105-2-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-05",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0101",
+     "activityKey": "gs0105-2",
+     "role": "PROMPT",
+     "objectiveId": "LAN.LET.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0105-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (letter_name): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -4117,6 +5085,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-20558E32D5@1",
+   "soundId": "SND-20558E32D5",
+   "version": 1,
+   "sha256": "b0bc5ee3a42d5fd8eb59507e3804bb9bc5c4c37784082153c9c9ed2fc08d9e58",
+   "bytes": 248860,
+   "durationMs": 5642,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Fais comme le grand : tape, marche, tape, marche. Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0106-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-06",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0102",
+     "activityKey": "ps0106-3",
+     "role": "PROMPT",
+     "objectiveId": "MAT.PAT.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0106-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-20F76FFFCF@1",
    "soundId": "SND-20F76FFFCF",
    "version": 1,
@@ -4174,10 +5228,12 @@
     "history": []
    },
    "mediaRefs": [
+    "MED2-JAN-V-PS-0125-1-RETRY@1",
     "MED2-NOV-V-PS-1102-2-RETRY@1"
    ],
    "months": [
-    "2026-11"
+    "2026-11",
+    "2027-01"
    ],
    "usages": [
     {
@@ -4189,6 +5245,17 @@
      "role": "RETRY",
      "objectiveId": "ART.SND.PS.01",
      "mediaRef": "MED2-NOV-V-PS-1102-2-RETRY@1",
+     "lessonDecision": null
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-1",
+     "role": "RETRY",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0125-1-RETRY@1",
      "lessonDecision": null
     }
    ],
@@ -4619,6 +5686,92 @@
      "role": "PROMPT",
      "objectiveId": "ART.SND.MS.02",
      "mediaRef": "MED2-DEC-V-MS-1214-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-22BC528A0D@1",
+   "soundId": "SND-22BC528A0D",
+   "version": 1,
+   "sha256": "366f6211140dc48a40dfe03726cd999b3dcd998f28b26effb31b54e386e64b22",
+   "bytes": 236080,
+   "durationMs": 5352,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "feedback"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Écoute encore : « piou-piou ». Cet animal-là fait un autre bruit.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-1-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-1",
+     "role": "RETRY",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-1-RETRY@1",
      "lessonDecision": null
     }
    ],
@@ -5135,6 +6288,92 @@
      "role": "POS",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-OCT-V-MS-1029-1-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-3114491EA2@1",
+   "soundId": "SND-3114491EA2",
+   "version": 1,
+   "sha256": "8f898660311c04361f791b3dcf86af00466b328a19a9c5bc6deb5aaf34d2291b",
+   "bytes": 245222,
+   "durationMs": 5560,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "feedback"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Tape le nom de cette image : il fait un seul clap. Essaie un autre nom.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0107-2-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-07",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0103",
+     "activityKey": "ms0107-2",
+     "role": "RETRY",
+     "objectiveId": "LAN.PHON.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0107-2-RETRY@1",
      "lessonDecision": null
     }
    ],
@@ -5914,6 +7153,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-3C52B88F47@1",
+   "soundId": "SND-3C52B88F47",
+   "version": 1,
+   "sha256": "ea4d0c9f3413e4969bc643693ef6729fa55c712e1a0b11caa5e7afc88db06c8d",
+   "bytes": 229516,
+   "durationMs": 5203,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "feedback"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Écoute encore : « miaou ». Cet animal-là fait un autre bruit.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-2-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-2",
+     "role": "RETRY",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-2-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-3DE8A5C619@1",
    "soundId": "SND-3DE8A5C619",
    "version": 1,
@@ -5994,6 +7319,178 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-3EBEDC3CE3@1",
+   "soundId": "SND-3EBEDC3CE3",
+   "version": 1,
+   "sha256": "6cfe99a67752ec1460f311e28c7ec40f45376194d4cef6b94c4ed8020612e757",
+   "bytes": 207092,
+   "durationMs": 4695,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Redis « miaou » avec ta voix. Pense à chaque animal : lequel fait « miaou » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-2-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-2",
+     "role": "HELP",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-2-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-4138135EFA@1",
+   "soundId": "SND-4138135EFA",
+   "version": 1,
+   "sha256": "85240de0bf25d9a52b2d1fb0496c1d2898c0d00750276726c0466b6f84765144",
+   "bytes": 287552,
+   "durationMs": 6519,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Redis le motif avec moi en tapant doucement : deux « ding », deux « tuiit ». Combien de « tuiit » as-tu entendu à la fin ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0108-1-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-1",
+     "role": "HELP",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0108-1-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -6158,6 +7655,92 @@
      "role": "POS",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-OCT-V-MS-1020-2-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-4397935E71@1",
+   "soundId": "SND-4397935E71",
+   "version": 1,
+   "sha256": "40c122e3ed86285cd8de76488cd92c8a41bf038c346bb9ef31feb23c8846505b",
+   "bytes": 160732,
+   "durationMs": 3644,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Tape le nom de chaque image et compte tes claps sur tes doigts.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0107-3-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-07",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0103",
+     "activityKey": "ms0107-3",
+     "role": "HELP",
+     "objectiveId": "LAN.PHON.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0107-3-HELP@1",
      "lessonDecision": null
     }
    ],
@@ -6400,10 +7983,12 @@
     "history": []
    },
    "mediaRefs": [
+    "MED2-JAN-V-MS-0108-2-PROMPT@1",
     "MED2-NOV-V-MS-1118-2-PROMPT@1"
    ],
    "months": [
-    "2026-11"
+    "2026-11",
+    "2027-01"
    ],
    "usages": [
     {
@@ -6416,10 +8001,25 @@
      "objectiveId": "ART.SND.MS.01",
      "mediaRef": "MED2-NOV-V-MS-1118-2-PROMPT@1",
      "lessonDecision": null
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-2",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0108-2-PROMPT@1",
+     "lessonDecision": null
     }
    ],
    "inUse": true,
    "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-08/MS ms0108-2 prompt"
+    },
     {
      "code": "needs_sound_asset",
      "detail": "v2-november/media/needs-sound-asset.tsv: 2026-11-18/MS ms1118-2 prompt"
@@ -6676,6 +8276,92 @@
      "role": "RETRY",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-DEC-V-MS-1203-1-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-49825E3E5D@1",
+   "soundId": "SND-49825E3E5D",
+   "version": 1,
+   "sha256": "ef37fc4c9b0cc22b02e949a302a7827be08a81f7fe013233038937b24221f96c",
+   "bytes": 362074,
+   "durationMs": 8209,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Tape des mots dans tes mains : des mots de l’histoire, et des noms d’animaux. Écoute : « nid », un clap. « Ma, man », deux claps.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0128-2-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-28",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0118",
+     "activityKey": "ms0128-2",
+     "role": "INTRO",
+     "objectiveId": "LAN.PHON.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0128-2-INTRO@1",
      "lessonDecision": null
     }
    ],
@@ -7030,6 +8716,92 @@
      "role": "RETRY",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-OCT-V-MS-1005-3-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-4D219D29A0@1",
+   "soundId": "SND-4D219D29A0",
+   "version": 1,
+   "sha256": "57c49eea07703937c1ae4b9460b583a7116eb944508543eef7d2769acbbd60cd",
+   "bytes": 201296,
+   "durationMs": 4564,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Tape comme le grand : fort, puis doucement. Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0108-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-3",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.MS.02",
+     "mediaRef": "MED2-JAN-V-MS-0108-3-PROMPT@1",
      "lessonDecision": null
     }
    ],
@@ -7546,6 +9318,92 @@
      "role": "HELP",
      "objectiveId": "ART.SND.MS.02",
      "mediaRef": "MED2-DEC-V-MS-1214-3-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-51375269A1@1",
+   "soundId": "SND-51375269A1",
+   "version": 1,
+   "sha256": "d6e152114e5aebe617f9ad3653947ed73136eb5d5f8a97f5807b3f9e62bbd164",
+   "bytes": 221838,
+   "durationMs": 5029,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "feedback"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Tape le nom de cette image : compte les claps. Il en faut trois.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0107-3-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-07",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0103",
+     "activityKey": "ms0107-3",
+     "role": "RETRY",
+     "objectiveId": "LAN.PHON.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0107-3-RETRY@1",
      "lessonDecision": null
     }
    ],
@@ -8176,6 +10034,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-565D2C4F94@1",
+   "soundId": "SND-565D2C4F94",
+   "version": 1,
+   "sha256": "56f848655505e99f93cc5a1edef58030e734897d4f21034d2946efcba7788bca",
+   "bytes": 213102,
+   "durationMs": 4831,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "feedback"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Après « ding », combien de « tchic » viennent ? Compte ceux de la fin.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0119-2-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-2",
+     "role": "RETRY",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0119-2-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-566F295D1A@1",
    "soundId": "SND-566F295D1A",
    "version": 1,
@@ -8340,6 +10284,92 @@
      "role": "POS",
      "objectiveId": "ART.SND.GS.01",
      "mediaRef": "MED2-DEC-V-GS-1214-2-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-573EA19A2C@1",
+   "soundId": "SND-573EA19A2C",
+   "version": 1,
+   "sha256": "907b42433a701375d5298c0ac692726fca9403eaecf93beb311a7ac2975e16f2",
+   "bytes": 322046,
+   "durationMs": 7302,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », le sifflet fait « tuiit ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0108-1-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-1",
+     "role": "INTRO",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0108-1-INTRO@1",
      "lessonDecision": null
     }
    ],
@@ -8526,6 +10556,98 @@
    "fulfils": null
   },
   {
+   "ref": "SND-5988515AC1@1",
+   "soundId": "SND-5988515AC1",
+   "version": 1,
+   "sha256": "d59ff20072d0e642a775f499990211559e502a262b39436a99405349f23ad173",
+   "bytes": 188770,
+   "durationMs": 4280,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Range chaque image : son nom finit comme « seau », ou comme « scie ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0108-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0104",
+     "activityKey": "gs0108-3",
+     "role": "PROMPT",
+     "objectiveId": "LAN.PHON.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0108-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-08/GS gs0108-3 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-80E6B6B4"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-59D3CD8C8B@1",
    "soundId": "SND-59D3CD8C8B",
    "version": 1,
@@ -8606,6 +10728,94 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-5A65BB6F8B@1",
+   "soundId": "SND-5A65BB6F8B",
+   "version": 1,
+   "sha256": "ec238179f0d4324a3f865d6b5b1fb1f298773982dd57a2c0871c67f3c21861f3",
+   "bytes": 236916,
+   "durationMs": 5371,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia",
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute le grand, puis refais : « piou-piou, cot-cot ». Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-3",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0108-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable, onomatopoeia): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -8778,6 +10988,178 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-5D4D967F76@1",
+   "soundId": "SND-5D4D967F76",
+   "version": 1,
+   "sha256": "fa6079c7396c890533357deeab1821b7ea6770724854e501af40ef972ca87484",
+   "bytes": 261486,
+   "durationMs": 5928,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Invente un motif avec ton grand : des tapes et un petit son de voix. Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0121-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-3",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.GS.02",
+     "mediaRef": "MED2-JAN-V-GS-0121-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-5EA9468AE6@1",
+   "soundId": "SND-5EA9468AE6",
+   "version": 1,
+   "sha256": "dd391d526e0ae47cd0f5e72f32a0e8939176e3776c6be57f583201ffc51f282c",
+   "bytes": 268446,
+   "durationMs": 6086,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "feedback"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Oui : « râteau », « oiseau », « chapeau » finissent comme « seau ». « Parapluie » et « pluie » finissent comme « scie ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0108-3-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0104",
+     "activityKey": "gs0108-3",
+     "role": "POS",
+     "objectiveId": "LAN.PHON.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0108-3-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -8994,6 +11376,92 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-610ADF04CC@1",
+   "soundId": "SND-610ADF04CC",
+   "version": 1,
+   "sha256": "dee52f558151776c9395a02c58ac0c8c477c87170064b22a3d099ecff537b2bc",
+   "bytes": 213242,
+   "durationMs": 4834,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Certains noms d’animaux sont courts, d’autres plus longs. Tape chaque nom dans tes mains.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0107-2-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-07",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0103",
+     "activityKey": "ms0107-2",
+     "role": "INTRO",
+     "objectiveId": "LAN.PHON.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0107-2-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -9866,6 +12334,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-6D22DA086E@1",
+   "soundId": "SND-6D22DA086E",
+   "version": 1,
+   "sha256": "d9685858fc08333c7c671bc1eb5e57b3dbb506733cd670c06beab3fc3608b86a",
+   "bytes": 320334,
+   "durationMs": 7263,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Deux mots commencent pareil quand leur début se dit de la même façon. Écoute : « table », « tasse ». Ils commencent pareil.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0126-2-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-26",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0116",
+     "activityKey": "gs0126-2",
+     "role": "INTRO",
+     "objectiveId": "LAN.PHON.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0126-2-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-6EB6FC6B71@1",
    "soundId": "SND-6EB6FC6B71",
    "version": 1,
@@ -10124,6 +12678,98 @@
    "fulfils": null
   },
   {
+   "ref": "SND-71BDA4F3A4@1",
+   "soundId": "SND-71BDA4F3A4",
+   "version": 1,
+   "sha256": "90a1a79b49d7fe8ad5880fe9eb95d18c23d7781201c4b70394ecd36ab5e3ebae",
+   "bytes": 143310,
+   "durationMs": 3249,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute la voix : « miaou, miaou ». Qui fait « miaou » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-2-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-2",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-08/PS ps0108-2 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-B103AC28"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-71DDE39012@1",
    "soundId": "SND-71DDE39012",
    "version": 1,
@@ -10207,6 +12853,93 @@
     }
    ],
    "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-7218A93E45@1",
+   "soundId": "SND-7218A93E45",
+   "version": 1,
+   "sha256": "433c14e026a338200e80139362eafd0eec76341577e0bb23196ece0c7fd97a8a",
+   "bytes": 181518,
+   "durationMs": 4115,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Avec tes mains et ta voix, tu peux faire de la musique et inventer un motif.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0121-3-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-3",
+     "role": "INTRO",
+     "objectiveId": "ART.SND.GS.02",
+     "mediaRef": "MED2-JAN-V-GS-0121-3-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-21/GS gs0121-3 intro"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-CORPS-PERCUSSIONS"
+   ],
    "fulfils": null
   },
   {
@@ -10554,6 +13287,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-74E79A1B41@1",
+   "soundId": "SND-74E79A1B41",
+   "version": 1,
+   "sha256": "b9f8008e1b6be17a2ba38e74eb64dad242ccdeab7e551fb7bfac9b9e2eeb5a91",
+   "bytes": 190568,
+   "durationMs": 4320,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Tape lentement, puis vite, comme le grand. Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0119-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-3",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.MS.02",
+     "mediaRef": "MED2-JAN-V-MS-0119-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-7573608C4C@1",
    "soundId": "SND-7573608C4C",
    "version": 1,
@@ -10821,6 +13640,93 @@
    "fulfils": null
   },
   {
+   "ref": "SND-78933F544B@1",
+   "soundId": "SND-78933F544B",
+   "version": 1,
+   "sha256": "2a089f6b034995bc3ee2e699f5a5742c399955e40d1ab8b909cd32ac80708730",
+   "bytes": 167828,
+   "durationMs": 3805,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Écoute la voix : « ouaf, ouaf ». Qui fait « ouaf » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0125-2-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-2",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0125-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-25/PS ps0125-2 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-ANIM-CHIEN"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-78B16A92EC@1",
    "soundId": "SND-78B16A92EC",
    "version": 1,
@@ -10911,6 +13817,92 @@
    "recordingRequests": [
     "REQ-PHON-S"
    ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-7A6363A23A@1",
+   "soundId": "SND-7A6363A23A",
+   "version": 1,
+   "sha256": "a5b7b2e7f4a4b1b05948ced6549a7073ab2184bc8e7cac5a92714af2a0fba54d",
+   "bytes": 238582,
+   "durationMs": 5409,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "feedback"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Oui : deux pommes puis une feuille, et ça recommence, comme « boum, boum, ding ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0121-1-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-1",
+     "role": "POS",
+     "objectiveId": "ART.SND.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0121-1-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
    "fulfils": null
   },
   {
@@ -11168,6 +14160,184 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (syllable, onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-7D6DB6AACD@1",
+   "soundId": "SND-7D6DB6AACD",
+   "version": 1,
+   "sha256": "050fa644650566f9b51ae4c9382aa1d42a91f73fc37e3e8d3f795a534d8c3101",
+   "bytes": 286838,
+   "durationMs": 6503,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Certains mots se ressemblent beaucoup : « poule » et « boule ». Avec un grand, tu vas les écouter et les redire bien clairement.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0128-3-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-28",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0118",
+     "activityKey": "ms0128-3",
+     "role": "INTRO",
+     "objectiveId": "LAN.ARTIC.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0128-3-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-28/MS ms0128-3 intro"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-E2E70B87"
+   ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-7D920BA43A@1",
+   "soundId": "SND-7D920BA43A",
+   "version": 1,
+   "sha256": "4ced89af3897ba0838c03779b5a2e8cab7cc294d92d3f6217b800dd13ebcd25e",
+   "bytes": 218852,
+   "durationMs": 4962,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Combien de « boum » avant le « ding » ? Cherche la file avec autant d’objets pareils avant l’autre.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0121-1-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-1",
+     "role": "HELP",
+     "objectiveId": "ART.SND.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0121-1-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -11954,6 +15124,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-89BF746D86@1",
+   "soundId": "SND-89BF746D86",
+   "version": 1,
+   "sha256": "103070f45598407de722a488fd41d39b258bc1bf0737748291c619c378515566",
+   "bytes": 198396,
+   "durationMs": 4498,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute bien le grand. Quand il tape doucement, tes mains se touchent à peine.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0108-3-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-3",
+     "role": "HELP",
+     "objectiveId": "ART.SND.MS.02",
+     "mediaRef": "MED2-JAN-V-MS-0108-3-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-8A6BEDB844@1",
    "soundId": "SND-8A6BEDB844",
    "version": 1,
@@ -12040,6 +15296,178 @@
    "fulfils": null
   },
   {
+   "ref": "SND-8B82568B89@1",
+   "soundId": "SND-8B82568B89",
+   "version": 1,
+   "sha256": "b3137eeafbf12f9ec27d4cfac4aaab9720207d79cc2bee12e2424f18a7c6db95",
+   "bytes": 219172,
+   "durationMs": 4969,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "feedback"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Oui : après « ding » viennent deux « tchic ». Il en manquait un : ce sont les maracas.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0119-2-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-2",
+     "role": "POS",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0119-2-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-8BA0A24601@1",
+   "soundId": "SND-8BA0A24601",
+   "version": 1,
+   "sha256": "bfb480e1762a9c0f44d67af7869d39e8b537e78bbf9bf7835087eb1865cd7844",
+   "bytes": 86846,
+   "durationMs": 1968,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "feedback"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Oui : le chat fait « miaou ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-2-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-2",
+     "role": "POS",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-2-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-8BAFFF3DB3@1",
    "soundId": "SND-8BAFFF3DB3",
    "version": 1,
@@ -12120,6 +15548,94 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-8C205BF72A@1",
+   "soundId": "SND-8C205BF72A",
+   "version": 1,
+   "sha256": "5e86a30de6e93fc7591967531f0b476abe083441669fdb0e01d788395baa14e7",
+   "bytes": 224110,
+   "durationMs": 5081,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia",
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Lève-toi et fais « boum, boum » par terre. Quelle partie de ton corps tape ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0106-1-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-06",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0102",
+     "activityKey": "ps0106-1",
+     "role": "HELP",
+     "objectiveId": "VIV.BODY.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0106-1-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable, onomatopoeia): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -12389,6 +15905,99 @@
     {
      "code": "needs_sound_asset",
      "detail": "v2-november/media/needs-sound-asset.tsv: 2026-11-18/MS ms1118-1 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-INST-CLOCHE",
+    "REQ-INST-TAMTAM"
+   ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-926DBCE2C5@1",
+   "soundId": "SND-926DBCE2C5",
+   "version": 1,
+   "sha256": "5f6e5a7add30f3a9f45e4a15257699649e67e9a853169d02b1b3f71624a098ec",
+   "bytes": 286412,
+   "durationMs": 6494,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute la voix : « boum, boum, ding ; boum, boum, ding ». Touche la file qui se répète pareil.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0121-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-1",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0121-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-21/GS gs0121-1 prompt"
     }
    ],
    "recordingRequests": [
@@ -12745,6 +16354,98 @@
     }
    ],
    "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-981D4553D4@1",
+   "soundId": "SND-981D4553D4",
+   "version": 1,
+   "sha256": "90d8502c798b93ff2bd4c29d983f809c8294d9595fe4b054ef4319ebf640f349",
+   "bytes": 139406,
+   "durationMs": 3160,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute la voix : « bêê, bêê ». Qui fait « bêê » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0125-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-1",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0125-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-25/PS ps0125-1 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-ANIM-CHEVRE"
+   ],
    "fulfils": null
   },
   {
@@ -13542,6 +17243,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-A114A896D1@1",
+   "soundId": "SND-A114A896D1",
+   "version": 1,
+   "sha256": "0967a405e82234c93c382039cdf141dc62e4f5ed8f2fc2e9ccbd463e9a2577b6",
+   "bytes": 334338,
+   "durationMs": 7580,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute la voix qui imite des instruments : la cloche fait « ding », les maracas font « tchic ». Dans un motif, le morceau revient.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0119-2-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-19",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0111",
+     "activityKey": "ms0119-2",
+     "role": "INTRO",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0119-2-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-A13B726F76@1",
    "soundId": "SND-A13B726F76",
    "version": 1,
@@ -13874,6 +17661,92 @@
      "role": "PROMPT",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-OCT-V-MS-1020-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-A4AC61D08B@1",
+   "soundId": "SND-A4AC61D08B",
+   "version": 1,
+   "sha256": "45f46c2aa636ccf90b0960a7ed1ac49e5cbf52d4dcd07dfed4fb4e073400e7ba",
+   "bytes": 228460,
+   "durationMs": 5180,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "feedback"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Cette partie du corps ne tape pas par terre. Essaie une autre.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0106-1-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-06",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0102",
+     "activityKey": "ps0106-1",
+     "role": "RETRY",
+     "objectiveId": "VIV.BODY.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0106-1-RETRY@1",
      "lessonDecision": null
     }
    ],
@@ -14312,6 +18185,92 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-A723F2D70C@1",
+   "soundId": "SND-A723F2D70C",
+   "version": 1,
+   "sha256": "800ffcf1b752991f707b85b1d3018cdfa882d61774ea483f6138a7bbed997cbc",
+   "bytes": 198360,
+   "durationMs": 4497,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Une fois tape dans tes mains, une fois coucou avec ta main. Et on recommence.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0118-3-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-18",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0110",
+     "activityKey": "ps0118-3",
+     "role": "HELP",
+     "objectiveId": "MAT.PAT.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0118-3-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -15100,6 +19059,92 @@
     "REQ-INST-QUALITES",
     "REQ-INST-TAMTAM"
    ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-AD0BCF93F1@1",
+   "soundId": "SND-AD0BCF93F1",
+   "version": 1,
+   "sha256": "251e645e5264cb384689ba9b1c95b654a3d385b7ffff6d52e92df8b08e99768d",
+   "bytes": 231954,
+   "durationMs": 5259,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Fais comme le grand : tape, coucou, tape, coucou. Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0118-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-18",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0110",
+     "activityKey": "ps0118-3",
+     "role": "PROMPT",
+     "objectiveId": "MAT.PAT.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0118-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
    "fulfils": null
   },
   {
@@ -16957,6 +21002,95 @@
    "fulfils": null
   },
   {
+   "ref": "SND-C00FC484C9@1",
+   "soundId": "SND-C00FC484C9",
+   "version": 1,
+   "sha256": "9f1dc9cc5e085b40517557c3d164047df2659efc09ca8e9bf03fdeaafe89274b",
+   "bytes": 248108,
+   "durationMs": 5625,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "D’abord le poussin, ensuite la poule. Une voix fine, puis une voix plus grave.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-3-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-3",
+     "role": "HELP",
+     "objectiveId": "ART.SND.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0108-3-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "tts_real_sound_standin",
+     "detail": "grave/aigu compared with a synthetic voice: the child never hears an instrument pitch"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-INST-CLOCHE",
+    "REQ-INST-SIFFLET",
+    "REQ-INST-TAMTAM"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-C0AD5D8C2A@1",
    "soundId": "SND-C0AD5D8C2A",
    "version": 1,
@@ -17220,6 +21354,92 @@
    "recordingRequests": [
     "REQ-PHON-M"
    ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-C23E04558E@1",
+   "soundId": "SND-C23E04558E",
+   "version": 1,
+   "sha256": "1c121e59953db70bb7d6d01b3922bd4b45a6499cebe377dd8850916250aa3358",
+   "bytes": 216412,
+   "durationMs": 4906,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "feedback"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Pas encore. Cette image, c’est « main ». Écoute encore : « pain ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0115-1-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-15",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0109",
+     "activityKey": "ps0115-1",
+     "role": "RETRY",
+     "objectiveId": "LAN.PHON.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0115-1-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
    "fulfils": null
   },
   {
@@ -17828,6 +22048,184 @@
    "fulfils": null
   },
   {
+   "ref": "SND-C83562B446@1",
+   "soundId": "SND-C83562B446",
+   "version": 1,
+   "sha256": "cead0bc9310baf7205a259910ee619c6742251b219e957ab737ef84c6496560e",
+   "bytes": 159832,
+   "durationMs": 3623,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Une fois tape, une fois marche. Et on recommence.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0106-3-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-06",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0102",
+     "activityKey": "ps0106-3",
+     "role": "HELP",
+     "objectiveId": "MAT.PAT.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0106-3-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-C8AC57AA43@1",
+   "soundId": "SND-C8AC57AA43",
+   "version": 1,
+   "sha256": "7bd385e8db211418b3f30f5f2425d4b6d11820621a162cc9e6f3b4dacbd7b119",
+   "bytes": 142494,
+   "durationMs": 3230,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Écoute bien : « chapeau ». Touche cette image.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0115-2-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-15",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0109",
+     "activityKey": "ps0115-2",
+     "role": "PROMPT",
+     "objectiveId": "LAN.PHON.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0115-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-15/PS ps0115-2 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-C6E0559C"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-CA5D2BF5F4@1",
    "soundId": "SND-CA5D2BF5F4",
    "version": 1,
@@ -18235,10 +22633,12 @@
     "history": []
    },
    "mediaRefs": [
+    "MED2-JAN-V-PS-0125-1-POS@1",
     "MED2-NOV-V-PS-1102-2-POS@1"
    ],
    "months": [
-    "2026-11"
+    "2026-11",
+    "2027-01"
    ],
    "usages": [
     {
@@ -18250,6 +22650,17 @@
      "role": "POS",
      "objectiveId": "ART.SND.PS.01",
      "mediaRef": "MED2-NOV-V-PS-1102-2-POS@1",
+     "lessonDecision": null
+    },
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-1",
+     "role": "POS",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0125-1-POS@1",
      "lessonDecision": null
     }
    ],
@@ -18336,6 +22747,92 @@
      "role": "HELP",
      "objectiveId": "LAN.PHON.MS.01",
      "mediaRef": "MED2-OCT-V-MS-1029-2-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D0D20F380E@1",
+   "soundId": "SND-D0D20F380E",
+   "version": 1,
+   "sha256": "89812e3db3f28db8b8b074091afa9192be9c0917f8a566549b13c6027c9a7bce",
+   "bytes": 103698,
+   "durationMs": 2350,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "feedback"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Oui : le poussin fait « piou-piou ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-1-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-1",
+     "role": "POS",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-1-POS@1",
      "lessonDecision": null
     }
    ],
@@ -18524,6 +23021,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-D3D1D9F912@1",
+   "soundId": "SND-D3D1D9F912",
+   "version": 1,
+   "sha256": "d93a77d87a7b793fed7bf944a01ef2f97877f9e9d00d92c71d4cab4126079107",
+   "bytes": 89902,
+   "durationMs": 2038,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "letter_name",
+   "tags": [
+    "letter_name",
+    "instruction"
+   ],
+   "autoDetected": [
+    "letter"
+   ],
+   "soundSensitive": true,
+   "textFr": "Touche la lettre R en minuscule.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0105-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-05",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0101",
+     "activityKey": "gs0105-1",
+     "role": "PROMPT",
+     "objectiveId": "LAN.LET.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0105-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (letter_name): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-D4D61DCCCA@1",
    "soundId": "SND-D4D61DCCCA",
    "version": 1,
@@ -18617,6 +23200,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-D4EF2E20CA@1",
+   "soundId": "SND-D4EF2E20CA",
+   "version": 1,
+   "sha256": "a6ecf877c45e41a4c6b9bc1bebd4f51e122779fe062f82e07bb99c950b1a2638",
+   "bytes": 278492,
+   "durationMs": 6314,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "feedback"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Pas encore. Dans cette file, compte les objets pareils avant le changement. Redis « boum, boum, ding ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0121-1-RETRY@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-21",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0113",
+     "activityKey": "gs0121-1",
+     "role": "RETRY",
+     "objectiveId": "ART.SND.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0121-1-RETRY@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-D597CEAC69@1",
    "soundId": "SND-D597CEAC69",
    "version": 1,
@@ -18697,6 +23366,92 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D61B419D26@1",
+   "soundId": "SND-D61B419D26",
+   "version": 1,
+   "sha256": "3a2193145ad65626d07ba10feb0019a5a34f9cca2b88d1b36160a2437e3653f2",
+   "bytes": 158796,
+   "durationMs": 3600,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "feedback"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Oui : « boule » et « poule » finissent pareil. Ils riment.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0108-1-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0104",
+     "activityKey": "gs0108-1",
+     "role": "POS",
+     "objectiveId": "LAN.PHON.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0108-1-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
@@ -18789,6 +23544,271 @@
    "fulfils": null
   },
   {
+   "ref": "SND-D6807CAB5F@1",
+   "soundId": "SND-D6807CAB5F",
+   "version": 1,
+   "sha256": "46819e86e2392c3d70c14678b8762488b1bef45edb201c8f517887f3e8fcc79e",
+   "bytes": 115852,
+   "durationMs": 2626,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "feedback"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Oui : tu tapes par terre avec tes pieds.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0106-1-POS@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-06",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0102",
+     "activityKey": "ps0106-1",
+     "role": "POS",
+     "objectiveId": "VIV.BODY.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0106-1-POS@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D71C527300@1",
+   "soundId": "SND-D71C527300",
+   "version": 1,
+   "sha256": "529973695bba6e84d6d83bb0294d79873f81cbd0bddd3c4fbff452e731ab656c",
+   "bytes": 413510,
+   "durationMs": 9376,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "letter_name",
+    "instruction"
+   ],
+   "autoDetected": [
+    "letter"
+   ],
+   "soundSensitive": true,
+   "textFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « maman » et « moto » commencent pareil, avec la lettre M ; « soleil » et « salade », avec la lettre S.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0126-1-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-26",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0116",
+     "activityKey": "gs0126-1",
+     "role": "INTRO",
+     "objectiveId": "LAN.LET.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0126-1-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair, letter_name): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-26/GS gs0126-1 intro"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-PHON-S"
+   ],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D72BEB0421@1",
+   "soundId": "SND-D72BEB0421",
+   "version": 1,
+   "sha256": "5b965df0c70985c1179e17bce7d03d3c0810065f371cd0410eea2f4c6f35428f",
+   "bytes": 223250,
+   "durationMs": 5061,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Chaque animal a sa voix. Écoute la voix qui imite la poule : « cot-cot, cot-cot ».",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-1-INTRO@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-1",
+     "role": "INTRO",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-1-INTRO@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-D77A977930@1",
    "soundId": "SND-D77A977930",
    "version": 1,
@@ -18872,6 +23892,94 @@
     }
    ],
    "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D7F7437A5C@1",
+   "soundId": "SND-D7F7437A5C",
+   "version": 1,
+   "sha256": "ea75e31b6d23d6883a88916a971dead87acfdc70b38422d902dabb6ed4165712",
+   "bytes": 264132,
+   "durationMs": 5988,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "instruction",
+   "tags": [
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Écoute : ding, ding, tuiit, tuiit, ding, ding, tuiit. Quel instrument joue ensuite ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0108-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0104",
+     "activityKey": "ms0108-1",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0108-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-08/MS ms0108-1 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-INST-CLOCHE",
+    "REQ-INST-SIFFLET"
+   ],
    "fulfils": null
   },
   {
@@ -19044,6 +24152,186 @@
     }
    ],
    "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D9CF2C3920@1",
+   "soundId": "SND-D9CF2C3920",
+   "version": 1,
+   "sha256": "96a106572e230b7a42678cd00ee93a8b2553140fe8b49109be6b921a440c52de",
+   "bytes": 170266,
+   "durationMs": 3860,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia",
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Avec quoi tapes-tu par terre pour faire « boum, boum » ? Touche.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0106-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-06",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0102",
+     "activityKey": "ps0106-1",
+     "role": "PROMPT",
+     "objectiveId": "VIV.BODY.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0106-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable, onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-DA7288CEF1@1",
+   "soundId": "SND-DA7288CEF1",
+   "version": 1,
+   "sha256": "5c1aa0f4bc2b12228826acd0b82c8c14a8c23dc1d68e4e8d19e1d8018e246bad",
+   "bytes": 88708,
+   "durationMs": 2011,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Quel mot commence comme « tomate » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-GS-0126-2-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-26",
+     "grade": "GS",
+     "lessonId": "LSN2-GS-0116",
+     "activityKey": "gs0126-2",
+     "role": "PROMPT",
+     "objectiveId": "LAN.PHON.GS.01",
+     "mediaRef": "MED2-JAN-V-GS-0126-2-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-26/GS gs0126-2 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-902D47C1"
+   ],
    "fulfils": null
   },
   {
@@ -20274,6 +25562,98 @@
    "fulfils": null
   },
   {
+   "ref": "SND-E5BE1F63F8@1",
+   "soundId": "SND-E5BE1F63F8",
+   "version": 1,
+   "sha256": "b8161c19d320a70fb99c412c400986cd8d8df0238f7b46b047f9aa8cf1623341",
+   "bytes": 132784,
+   "durationMs": 3010,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Écoute bien : « pain ». Touche cette image.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0115-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-15",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0109",
+     "activityKey": "ps0115-1",
+     "role": "PROMPT",
+     "objectiveId": "LAN.PHON.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0115-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-15/PS ps0115-1 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-B65DF1B7"
+   ],
+   "fulfils": null
+  },
+  {
    "ref": "SND-E72BF085EE@1",
    "soundId": "SND-E72BF085EE",
    "version": 1,
@@ -21069,6 +26449,92 @@
    "fulfils": null
   },
   {
+   "ref": "SND-F0A1A14598@1",
+   "soundId": "SND-F0A1A14598",
+   "version": 1,
+   "sha256": "093b617d430237bf98583b4137c3e32a3b665b0c907f58c76d99f01cac0fc15d",
+   "bytes": 184826,
+   "durationMs": 4190,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "minimal_pair",
+   "tags": [
+    "minimal_pair",
+    "instruction"
+   ],
+   "autoDetected": [
+    "instruction"
+   ],
+   "soundSensitive": false,
+   "textFr": "Écoute les deux mots : « pain », « main ». Ils ne sonnent pas pareil.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0115-1-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-15",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0109",
+     "activityKey": "ps0115-1",
+     "role": "HELP",
+     "objectiveId": "LAN.PHON.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0115-1-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
    "ref": "SND-F25B72B005@1",
    "soundId": "SND-F25B72B005",
    "version": 1,
@@ -21597,6 +27063,270 @@
     }
    ],
    "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-F59E340243@1",
+   "soundId": "SND-F59E340243",
+   "version": 1,
+   "sha256": "b9ee33d4a1fc5ae81f6ee502125a4f169186a193a43ea7bf82c53dca91b3c83e",
+   "bytes": 193060,
+   "durationMs": 4377,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Redis « bêê » avec ta voix. Pense à chaque animal : lequel fait « bêê » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0125-1-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-1",
+     "role": "HELP",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0125-1-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-F63708BBEB@1",
+   "soundId": "SND-F63708BBEB",
+   "version": 1,
+   "sha256": "b93f4b72dd26da3a8bb37c98d9d5a72ebcd54d367c95fec707b2802cefd61ae0",
+   "bytes": 221824,
+   "durationMs": 5029,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Redis « piou-piou » tout doucement. Pense à chaque animal : lequel fait « piou-piou » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-1-HELP@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-1",
+     "role": "HELP",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-1-HELP@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-F65CA71A00@1",
+   "soundId": "SND-F65CA71A00",
+   "version": 1,
+   "sha256": "6a06152d89b648877f9bae8d789675b0025a6a97c1334c75b384b383979b3726",
+   "bytes": 190922,
+   "durationMs": 4328,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute la voix qui imite un animal : « piou-piou ». Qui fait « piou-piou » ?",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0108-1-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-08",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0104",
+     "activityKey": "ps0108-1",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.PS.01",
+     "mediaRef": "MED2-JAN-V-PS-0108-1-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
+    },
+    {
+     "code": "needs_sound_asset",
+     "detail": "v2-january/media/needs-sound-asset.tsv: 2027-01-08/PS ps0108-1 prompt"
+    }
+   ],
+   "recordingRequests": [
+    "REQ-UNMATCHED-98C03F41"
+   ],
    "fulfils": null
   },
   {
@@ -22217,6 +27947,92 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (minimal_pair): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-FEA9771723@1",
+   "soundId": "SND-FEA9771723",
+   "version": 1,
+   "sha256": "dd283b312980bba9c9afc796aa9dd93cf5614fb002503d693b3103ff2d9cb07c",
+   "bytes": 235304,
+   "durationMs": 5335,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "onomatopoeia",
+   "tags": [
+    "onomatopoeia",
+    "instruction"
+   ],
+   "autoDetected": [
+    "onomatopoeia"
+   ],
+   "soundSensitive": true,
+   "textFr": "Écoute le grand, puis refais : « ouaf, cot-cot ». Touche « J’ai fini » quand c’est fait.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.15,
+    "noiseScale": null,
+    "noiseWScale": null,
+    "settingsFromTool": false
+   },
+   "provenance": {
+    "record": "evidence:v2-january-2027/audio-ws/out/january-audio.json",
+    "tool": null,
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-PS-0125-3-PROMPT@1"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-25",
+     "grade": "PS",
+     "lessonId": "LSN2-PS-0115",
+     "activityKey": "ps0125-3",
+     "role": "PROMPT",
+     "objectiveId": "ART.SND.PS.02",
+     "mediaRef": "MED2-JAN-V-PS-0125-3-PROMPT@1",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
