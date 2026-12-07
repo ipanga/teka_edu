@@ -23,7 +23,7 @@
           "key": "gs0114-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.01",
-          "introFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement.",
+          "introFr": "Écoute. La poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte des graines. Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat.",
           "introIllustration": {
             "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
             "version": 1
@@ -392,7 +392,7 @@
         "usedBy": [
           "GS:gs0114-1:intro_audio"
         ],
-        "transcriptFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement."
+        "transcriptFr": "Écoute. La poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte des graines. Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-1-PROMPT",

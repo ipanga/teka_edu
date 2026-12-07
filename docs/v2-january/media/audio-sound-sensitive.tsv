@@ -1,0 +1,46 @@
+category	mediaId	text
+letter_name	MED2-JAN-V-GS-0105-1-PROMPT	Touche la lettre R en minuscule.
+letter_name	MED2-JAN-V-GS-0105-2-PROMPT	Touche la lettre L capitale.
+onomatopoeia+syllables	MED2-JAN-V-PS-0106-1-PROMPT	Avec quoi tapes-tu par terre pour faire « boum, boum » ? Touche.
+onomatopoeia+syllables	MED2-JAN-V-PS-0106-1-HELP	Lève-toi et fais « boum, boum » par terre. Quelle partie de ton corps tape ?
+syllables	MED2-JAN-V-MS-0107-1-INTRO	On peut taper les morceaux d’un mot dans les mains. Écoute : « loup », un clap. « Pous, sin », deux claps.
+syllables	MED2-JAN-V-MS-0107-1-POS	Oui : « pain » et « seau », un clap ; « ci, tron » et « pou, pée », deux claps.
+syllables	MED2-JAN-V-MS-0107-2-POS	Oui : « oi, seau », deux claps.
+syllables	MED2-JAN-V-MS-0107-3-INTRO	Il y a aussi des noms qui font trois claps. Écoute : « a, na, nas », trois claps.
+syllables	MED2-JAN-V-MS-0107-3-POS	Oui : « pa, ra, pluie », trois claps.
+onomatopoeia	MED2-JAN-V-MS-0108-1-INTRO	Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », le sifflet fait « tuiit ».
+onomatopoeia	MED2-JAN-V-MS-0108-1-PROMPT	Écoute : ding, ding, tuiit, tuiit, ding, ding, tuiit. Quel instrument joue ensuite ?
+onomatopoeia	MED2-JAN-V-MS-0108-1-HELP	Redis le motif avec moi en tapant doucement : deux « ding », deux « tuiit ». Combien de « tuiit » as-tu entendu à la fin ?
+onomatopoeia	MED2-JAN-V-MS-0108-1-RETRY	Pas encore. Redis le motif avec moi : ding, ding, tuiit, tuiit. Puis écoute bien la fin.
+onomatopoeia	MED2-JAN-V-MS-0108-2-PROMPT	Écoute : boum, boum, ding, boum, boum, ding. Touche la file qui va comme les sons.
+onomatopoeia	MED2-JAN-V-MS-0108-2-HELP	Un son, un fruit. Suis la file avec ton doigt en redisant les sons : boum, boum, ding.
+onomatopoeia	MED2-JAN-V-MS-0108-2-POS	Oui : banane, banane, mangue, comme boum, boum, ding.
+onomatopoeia	MED2-JAN-V-MS-0108-2-RETRY	Pas encore. Dans cette file, le morceau qui revient n’est pas boum, boum, ding. Suis-la avec ton doigt.
+onomatopoeia	MED2-JAN-V-PS-0108-1-INTRO	Chaque animal a sa voix. Écoute la voix qui imite la poule : « cot-cot, cot-cot ».
+onomatopoeia	MED2-JAN-V-PS-0108-2-PROMPT	Écoute la voix : « miaou, miaou ». Qui fait « miaou » ?
+onomatopoeia	MED2-JAN-V-PS-0108-2-HELP	Redis « miaou » avec ta voix. Pense à chaque animal : lequel fait « miaou » ?
+onomatopoeia	MED2-JAN-V-PS-0108-2-POS	Oui : le chat fait « miaou ».
+onomatopoeia	MED2-JAN-V-PS-0108-2-RETRY	Pas encore. Écoute encore : « miaou ». Cet animal-là fait un autre bruit.
+onomatopoeia	MED2-JAN-V-PS-0108-3-PROMPT	Écoute le grand, puis refais : « piou-piou, cot-cot ». Touche « J’ai fini » quand c’est fait.
+onomatopoeia	MED2-JAN-V-MS-0119-2-INTRO	Écoute la voix qui imite des instruments : la cloche fait « ding », les maracas font « tchic ». Dans un motif, le morceau revient.
+onomatopoeia	MED2-JAN-V-MS-0119-2-PROMPT	Écoute : ding, tchic, tchic, ding, tchic, tchic, ding, tchic. Quel instrument joue ensuite ?
+onomatopoeia	MED2-JAN-V-MS-0119-2-HELP	Redis le morceau avec moi : ding, tchic, tchic. Puis écoute bien la fin.
+onomatopoeia	MED2-JAN-V-MS-0119-2-POS	Oui : après « ding » viennent deux « tchic ». Il en manquait un : ce sont les maracas.
+onomatopoeia	MED2-JAN-V-MS-0119-2-RETRY	Pas encore. Après « ding », combien de « tchic » viennent ? Compte ceux de la fin.
+onomatopoeia	MED2-JAN-V-GS-0121-1-PROMPT	Écoute la voix : « boum, boum, ding ; boum, boum, ding ». Touche la file qui se répète pareil.
+onomatopoeia	MED2-JAN-V-GS-0121-1-HELP	Combien de « boum » avant le « ding » ? Cherche la file avec autant d’objets pareils avant l’autre.
+onomatopoeia+syllables	MED2-JAN-V-GS-0121-1-POS	Oui : deux pommes puis une feuille, et ça recommence, comme « boum, boum, ding ».
+onomatopoeia+syllables	MED2-JAN-V-GS-0121-1-RETRY	Pas encore. Dans cette file, compte les objets pareils avant le changement. Redis « boum, boum, ding ».
+onomatopoeia+syllables	MED2-JAN-V-PS-0125-1-PROMPT	Écoute la voix : « bêê, bêê ». Qui fait « bêê » ?
+onomatopoeia	MED2-JAN-V-PS-0125-1-HELP	Redis « bêê » avec ta voix. Pense à chaque animal : lequel fait « bêê » ?
+onomatopoeia	MED2-JAN-V-PS-0125-1-POS	Oui : la chèvre fait « bêê ».
+onomatopoeia	MED2-JAN-V-PS-0125-1-RETRY	Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit.
+onomatopoeia+syllables	MED2-JAN-V-PS-0125-2-PROMPT	Écoute la voix : « ouaf, ouaf ». Qui fait « ouaf » ?
+onomatopoeia	MED2-JAN-V-PS-0125-2-HELP	Redis « ouaf » avec ta voix. Pense à chaque animal : lequel fait « ouaf » ?
+onomatopoeia+syllables	MED2-JAN-V-PS-0125-2-POS	Oui : le chien fait « ouaf, ouaf ».
+onomatopoeia	MED2-JAN-V-PS-0125-2-RETRY	Pas encore. Écoute encore : « ouaf ». Cet animal-là fait un autre bruit.
+onomatopoeia	MED2-JAN-V-PS-0125-3-PROMPT	Écoute le grand, puis refais : « ouaf, cot-cot ». Touche « J’ai fini » quand c’est fait.
+letter_name	MED2-JAN-V-GS-0126-1-INTRO	Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « maman » et « moto » commencent pareil, avec la lettre M ; « soleil » et « salade », avec la lettre S.
+syllables	MED2-JAN-V-MS-0126-3-HELP	Tu peux dire « non, stop » et aller voir un adulte que tu connais bien.
+syllables	MED2-JAN-V-MS-0128-2-INTRO	Tape des mots dans tes mains : des mots de l’histoire, et des noms d’animaux. Écoute : « nid », un clap. « Ma, man », deux claps.
+syllables	MED2-JAN-V-MS-0128-2-POS	Oui : « œuf » et « chat », un clap ; « oi, seau » et « tor, tue », deux claps.

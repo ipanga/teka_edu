@@ -1,8 +1,10 @@
-# January 2027 V2 package — status (phase A drafting, phase B1 corrections after AI review 1)
+# January 2027 V2 package — status (phases A, B1, C1, B2, D, C2)
 
 Branch `claude/v2-january-2027` (local, from 54850b8, never pushed). Owner authorization 2026-12-07: local production
-of January 2027 only. **Levels reached: drafted / technically validated / AI review 1 done (87a5dda) and corrected by the author (B1,
-not independently re-reviewed) / NOT human-reviewed / rights open.** No picture has been generated, no clip synthesized, nothing published, released, deployed or migrated.
+of January 2027 only. **Levels reached: drafted / technically validated / AI-reviewed in three fresh-context rounds
+(round 3 a verification pass), each answered by the author (not independently re-checked after phase D) / NOT
+human-reviewed / rights open.** Media are local candidates: 9 AI pictures and 119 rendered cards, 792 Piper clips
+nobody has listened to, media root `media-root-v1`. Nothing published, released, deployed, migrated or pushed.
 
 ## Done (phase A, 2026-12-07)
 
@@ -122,8 +124,51 @@ Self-applied by the author (Claude Code); **not an independent review**. Row-by-
 - **Checks (`checks-b2/`, all exit 0):** validators january / december / november / october full OK; typecheck;
   lint; unit 67 files, 1576 tests.
 
+## Phase D: round-3 corrections (Claude Code, 2026-12-07; not an independent review)
+
+- **Source:** `AI-REVIEW-3-VERIFY.md` (c0776e2): 0 BLOCKER, 0 MAJOR, 12 MINOR. Disposition:
+  `AI-REVIEW-3-DISPOSITION.md`: fixed 11 (J3-1 … J3-11), partly 1 (J3-12, recorded for the educator). The round-1
+  row J1-10 is amended to « partly » with its history.
+- **Validator (J3-10):** comparisons inside the month (same grade, earlier dates); two-choice items (same two pictures);
+  `-ITEM` variants; rank labels from ordinal words, size scales and a final letter or number (numbers as numbers),
+  one-swap order with 4+ items; answer positions for listen_and_choose, compare_quantities and match_equal_sets, with
+  a rule for small counts and a 35–65 % band for two options; no answer at the same position in two choosing items in
+  a row. Run on the round-3 content, the rules report J3-1, J3-9, an in-month repeat of `ms0119-2` and three in-lesson
+  runs; after phase D January passes; October–December unchanged and passing.
+- **Content:** J3 fixes (see the disposition) and the leftovers: `gs0107-1/2/3` and `gs0128-1/3` on new route, mark
+  and row cards (routes chosen so that, drawn undirected, none repeats an October route), `ms0118-1` intro (J1-40).
+  Two story intros were shortened after synthesis to keep clips under 15 s (`ps0128-1` 17.3 s → 13.5 s, `gs0114-1`
+  16.0 s → 14.0 s). Sound specs updated (`ps0115-1` pain/main, `ms0119-2` bell and maracas, `gs0126-1` sifflet).
+- **Local cards:** `local-art-v6/` (exit 0, 119 cards, rendered with the October courtyard plan and landmarks).
+  `local-art-v4/` lacks the plan overlays and `local-art-v5/` holds two cards dropped afterwards; both are superseded.
+
+## Phase C2: January media, local candidates (2026-12-07)
+
+- **Audio:** Piper, same pinned voice (`fr_FR-siwis-medium` hifi92-ft, hashes checked by the script) and settings
+  (PS 1.15 / MS-GS 1.10), `synth-january.py` (a copy of `synth-november.py`, output names changed only) in the offline
+  container (`--network none`). `audio-ws/receipt.txt`: synth exit=0, synth-2 exit=0 (the two shortened intros).
+  **845 refs, 792 distinct clips: 770 synthesized, 22 reused byte-for-byte from October / November / December
+  records** (same transcript, voice and length scale). Longest clip 14.05 s; none reaches 15 s. Phase-C2a records kept
+  as `audio-ws/january-audio-phaseC2a.json`. **Nobody has listened to them.**
+- **Real sounds and phonemes are not synthesized:** the 17 rows of `media/needs-sound-asset.tsv` (real instruments,
+  animal sounds, claps, human word models) stay `needs_sound_asset`; only the voice imitations and whole words are
+  Piper clips. No transcript holds an isolated phoneme; three hold letter names (allowed: letter names, not sounds).
+- **Media root `teka_edu-evidence/v2-january-2027/media-root-v1/`: 1211 assets (366 illustrations, 845 audio), 1138
+  files, missing 0.** Built with `--prior-root` October v1, December r3 and November v1–v5: 0 O-3 conflicts (every
+  reused earlier-month id@version has the bytes it has in those roots). Full command line in `media-root-v1.log`.
+  The `--prior-root` / `--carry-root` support and the media-versions table in `fill-media.py` were ported unchanged
+  from `claude/v2-phase06-candidate` (ba75b14); January has no `media-versions.json`, so every ref is version 1.
+- **Inventories (`media/`):** `illustration-reuse.tsv` (233: October 79, September library 64, November 37,
+  December 35, pilot 16, 05-B 2), `illustration-new.tsv` (128: 119 rendered, 9 generated), `audio-inventory.tsv`,
+  `inventory-summary.json`, `audio-sound-sensitive.tsv` (45 texts: 27 onomatopoeia, 8 syllables, 7 both, 3 letter
+  names). The manifest also holds 5 sprite sources used only as style references (not counted in the inventory).
+- **SHA256SUMS** over the January evidence folder: `teka_edu-evidence/v2-january-2027/SHA256SUMS`.
+- **Checks** (`checks-d/`, all exit 0): `month.ts` january / december / november / october full OK; typecheck; lint;
+  unit 67 files, 1577 tests.
+
 ## Not done / next (each needs its own step)
 
-A verification pass by a fresh reviewer on the B2 content (before any media), then Piper synthesis, media root, review hub, integration and probes. Human gates
+A fresh-context verification of phases D and C2, integration on a disposable DB (another session, after merge),
+review hub and browser probe; nothing is published. Human gates
 (educator review, French listening, illustration and rights review, supervised child / device tests, owner acceptance)
 are all open.

@@ -7,7 +7,8 @@ Each file must hold at least {"fixture": {"grade", "plannedDate", "lesson": {...
 rebuilt). The tool:
   * sets the candidate wrapper (schema teka-v2-month-candidate/1, status authoring_only, version 1,
     lessonId LSN2-<G>-10NN where NN is the date's index among October's eligible dates);
-  * gives every activity canonical audio refs MED2-OCT-V-<G>-<MMDD>-<n>-<ROLE> (n = activity position);
+  * gives every activity canonical audio refs MED2-OCT-V-<G>-<MMDD>-<n>-<ROLE> (n = activity position), version 1
+    unless the month's media/media-versions.json names a later version (rule O-3: new bytes = new version);
   * rebuilds media.requests from the lesson: one request per (mediaId, version) with every usage tag, audio
     transcripts copied from the lesson text, illustration alt text copied VERBATIM from the library index
     (docs/v2-december/media/illustration-library.tsv), December's new-art manifest (reused DEC-ILLUS-01 candidates)
@@ -25,6 +26,7 @@ import month_cfg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 M = month_cfg.MONTHS["october"]  # replaced by main() when --month is given
+VERSIONS = {}  # audio mediaId -> version (media-versions.json of the month; empty = version 1)
 ROLES = [("introAudio", "INTRO", "introFr", "intro_audio"), ("promptAudio", "PROMPT", "promptFr", "prompt_audio"),
          ("helpAudio", "HELP", "helpFr", "help_audio"), ("positiveAudio", "POS", "positiveFr", "positive_audio"),
          ("retryAudio", "RETRY", "retryFr", "retry_audio")]
@@ -101,6 +103,23 @@ def illustration_uses(a):
     return uses
 
 
+def audio_versions():
+    """Per-month media version table (rule O-3: a clip whose bytes change gets a new version, never the same id@1).
+    <docs>/media/media-versions.json = {"schema": "teka-v2-media-versions/1", "audio": {mediaId: version}}; absent
+    (October, December) = every audio ref stays version 1, exactly as before."""
+    p = ROOT / M["docs"] / "media" / "media-versions.json"
+    if not p.is_file():
+        return {}
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    if doc.get("schema") != "teka-v2-media-versions/1":
+        raise SystemExit("%s: unknown schema" % p)
+    table = doc.get("audio", {})
+    for mid, v in table.items():
+        if not (isinstance(v, int) and 1 <= v <= 1000) or not mid.startswith("MED2-%s-V-" % M["code"]):
+            raise SystemExit("%s: bad entry %s" % (p, mid))
+    return table
+
+
 def fill(path, alt, gx):
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
     fx = doc["fixture"]
@@ -124,7 +143,8 @@ def fill(path, alt, gx):
 
     for n, a in enumerate(lesson["activities"], 1):
         for field, role, text, tag in ROLES:
-            a[field] = {"mediaId": "MED2-%s-V-%s-%s-%d-%s" % (M["code"], grade, mmdd, n, role), "version": 1}
+            mid = "MED2-%s-V-%s-%s-%d-%s" % (M["code"], grade, mmdd, n, role)
+            a[field] = {"mediaId": mid, "version": VERSIONS.get(mid, 1)}
         for tag, ref in illustration_uses(a):
             key = (ref["mediaId"], ref["version"])
             if key not in alt:
@@ -180,10 +200,11 @@ def fill(path, alt, gx):
 
 
 def main(argv):
-    global M
+    global M, VERSIONS
     M, argv = month_cfg.pop_month(argv)
     if not argv:
         raise SystemExit(__doc__)
+    VERSIONS = audio_versions()
     alt = art_index()
     gx = group_index()
     for p in argv:

@@ -22,7 +22,7 @@
           "key": "ps0128-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.PS.01",
-          "introFr": "Écoute la suite de l’histoire. Sara, la petite fille de la maison, apporte des graines et un petit bol d’eau. Les poussins mangent et boivent. Un chat s’approche : la poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement.",
+          "introFr": "La suite de l’histoire. Sara, la petite fille de la maison, apporte des graines et de l’eau aux poussins. Un chat s’approche : les poussins se cachent sous les ailes de la poule. Sara appelle sa grand-mère, qui fait partir le chat.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-GARDEN",
             "version": 2
@@ -340,7 +340,7 @@
         "usedBy": [
           "PS:ps0128-1:intro_audio"
         ],
-        "transcriptFr": "Écoute la suite de l’histoire. Sara, la petite fille de la maison, apporte des graines et un petit bol d’eau. Les poussins mangent et boivent. Un chat s’approche : la poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement."
+        "transcriptFr": "La suite de l’histoire. Sara, la petite fille de la maison, apporte des graines et de l’eau aux poussins. Un chat s’approche : les poussins se cachent sous les ailes de la poule. Sara appelle sa grand-mère, qui fait partir le chat."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0128-1-PROMPT",
