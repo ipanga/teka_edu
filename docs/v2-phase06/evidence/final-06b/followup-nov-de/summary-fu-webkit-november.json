@@ -1,0 +1,294 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-11",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 3,
+    "daysPassed": 3,
+    "assignments": 9,
+    "assignmentsPassed": 9,
+    "perGrade": {
+      "PS": "3/3",
+      "MS": "3/3",
+      "GS": "3/3"
+    },
+    "checks": 1931,
+    "axeFindings": 0,
+    "retriesChecked": 24,
+    "groupsChecked": 0,
+    "picturesChecked": 120,
+    "mixedKindLessons": 4,
+    "mixedKindLessonsPassed": 4,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 3,
+    "maxAudioSeconds": 13.29,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "guided_practice",
+      "listen_and_choose",
+      "order_sequence",
+      "sort_by_group"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-11-06",
+      "batch": "1",
+      "result": "passed",
+      "checks": 617,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-11-13",
+      "batch": "2",
+      "result": "passed",
+      "checks": 679,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-11-25",
+      "batch": "4",
+      "result": "passed",
+      "checks": 635,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-11-06",
+      "batch": "1",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Le chat sur la chaise",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 5.68,
+      "playerMediaRequests": 15,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-06",
+      "batch": "1",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Deuxième, dernier, quatrième : le rang dans la file",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 8,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 6.56,
+      "playerMediaRequests": 12,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-06",
+      "batch": "1",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Boum, ding, ding : le rythme",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.91,
+      "playerMediaRequests": 17,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-13",
+      "batch": "2",
+      "grade": "PS",
+      "result": "passed",
+      "title": "L’ombre du fruit",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "illustrations": 13,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.11,
+      "playerMediaRequests": 22,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-13",
+      "batch": "2",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Plat ou en volume ?",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 21,
+      "illustrations": 16,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 13.29,
+      "playerMediaRequests": 24,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-13",
+      "batch": "2",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Des verbes précis : plier, débarrasser",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 11,
+      "widePictures768x512": 3,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.36,
+      "playerMediaRequests": 20,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-25",
+      "batch": "4",
+      "grade": "PS",
+      "result": "passed",
+      "title": "J’écoute bien, je dis bien",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 6.32,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-25",
+      "batch": "4",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Qui est arrivé le premier ?",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 11,
+      "widePictures768x512": 3,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.55,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-25",
+      "batch": "4",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Le linge et la pluie",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "illustrations": 8,
+      "widePictures768x512": 4,
+      "audioClips": 15,
+      "maxAudioSeconds": 12.71,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

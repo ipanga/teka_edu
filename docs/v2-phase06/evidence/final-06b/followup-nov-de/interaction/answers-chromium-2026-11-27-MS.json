@@ -1,0 +1,50 @@
+{
+  "mode": "answers",
+  "day": "2026-11-27",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "MS": {
+      "result": "passed",
+      "title": "J’écoute avec mes oreilles",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 5,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

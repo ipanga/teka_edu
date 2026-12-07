@@ -220,3 +220,57 @@ editorial owner and second fictional adult accounts from this run) for the owner
 (REVIEW-HUB.md « Aperçu enfant »). No other database was created. teka_test_p06_final (older run, previous 0027 file)
 was not touched and is stale. Worktree .next build output deleted at the end; the preview uses
 /private/tmp/teka-p06b-final/standalone. No app process left on :4397.
+
+== Follow-up after November D/E (2026-12-07, 13:50-14:05) ==
+Same boundaries: local, disposable teka_test_p06b_final only, nothing pushed/deployed, no production, self-verification
+only (no fresh-context review of this follow-up or of the new correction mode). Evidence: followup-nov-de/.
+
+Code: branch HEAD e307386 (merges November phases D and E). `git diff 804c4df e307386 -- src` is EMPTY (also no change
+under content/v2/pilot, public, package.json, next.config.ts), so the standalone built at 7920563 was reused, not rebuilt.
+Changed November candidates since 804c4df: exactly 2026-11-05 MS, 11-06 MS, 11-11 GS, 11-13 GS, 11-19 MS, 11-25 GS,
+11-26 PS, 11-27 MS (+ COVERAGE.tsv: MS 11-06 title, GS 11-13 intent; illustration-requests.json).
+November media root now .../v2-november-2026/media-root-v3 (runtime-env.sh of the run folder; v1 superseded).
+
+1. Correction through the editorial path (supported versioning, no SQL write, no fresh clone)
+   The API supports corrections: a draft with expectedVersionNo = latest + 1 on the same lesson key, then publication
+   with expectedVisibleEditionId = the route's visible edition (compare-and-set) and a resumePolicy (required exactly when
+   a visible edition is superseded). publish-december.mjs only created first versions, so it gained a --correct mode
+   (this commit; without --correct its behaviour is unchanged): identical candidate -> already_current; changed candidate
+   -> new version, published superseding the visible one with resumePolicy "resume_allowed" (runs already open on the old
+   version may finish on it; history kept). A route without exactly one visible edition is refused in this mode.
+   - The fictional editorial owner's session had expired (401 on the first plan, receipts outcome "failed", kept); a new
+     fictional owner was seeded by the same flow (Mailpit started for it, stopped again).
+   - correct-plan batches 1-4: exit 0, to_correct = exactly the 8 changed lessons, 52 already_current.
+   - correct-publish batches 1-4: exit 0, 8 rows "corrected" (each version 2 superseding version 1).
+   - correct-verify (plan after publication) batches 1-4: exit 0, 15/15 already_current each, "edition lookups: exact";
+     batch 5 normal verify: exit 0, 3/3 already_published.
+2. Read-only DB cross-check (followup-nov-de/db/)
+   - the 63 visible November routes = the 63 rows of the latest verify receipts, digest AND version (diff empty).
+   - editions: 2026-09 69/66 visible, 10 66/66, 11 71/63 (8 with version 2), 12 66/66 -> 272 editions, 261 visible.
+     8 publication events with supersedes_edition_id in this follow-up.
+   - the original publish receipts against the DB: October 66/66, December 66/66, November 55/63; the 8 "mismatches" are
+     exactly the 8 corrected routes (now two editions each), i.e. October and December untouched.
+   - the 8 superseded version-1 editions keep their earlier test attempts (1-2 each); version 2 had 0 before the probes.
+   - all 1240 media digests pinned by the visible November editions are in the v3 manifest (0 missing).
+   - September fingerprint (attempts, attempt events, editions, visible) identical before and after the corrections.
+3. Browser probe of the 8 days (strict layout, 1440x900 + 390x844, all three grades per day)
+   | Set                         | Engine        | Days | Lessons | Checks | Layout chk | Hover chk | axe | Layout defects | Other failures |
+   |-----------------------------|---------------|------|---------|--------|------------|-----------|-----|----------------|----------------|
+   | Nov 05,06,11,13,19,25,26,27 | Chromium 156  | 8/8  | 24/24   | 5184   | 356        | 96        | 0   | 0              | 0              |
+   | Nov 06, 13, 25              | WebKit 27.2   | 3/3  | 9/9     | 1931   | 134        | 36        | 0   | 0              | 0              |
+   D-1 is resolved for this pass: GS 2026-11-25 max audio 12.71 s (was 17.49 s), lesson played to the end in both engines.
+   (Playwright WebKit is not Safari.)
+4. Answer disclosure on the 8 changed lessons (interact.cjs answers mode, Chromium): 8/8 passed, fresh runs of version 2,
+   24 practice screens (listen_and_choose, order_sequence, guided_practice), 0 markers, no « Bravo », 27 card sets uniform.
+5. REVIEW-HUB « Aperçu enfant » now uses media-root-v3 for November; child-preview.sh --check on teka_test_p06b_final,
+   v3 root, day 2026-11-09: exit 0 (/ 200, unauthenticated child page 303 -> /connexion, /api/health/ready 200), server
+   stopped, port 4397 free. Lint exit 0 after the tool change (no unit test covers the publish tool; the correction mode
+   is exercised only by this run).
+Observation O-3: v3 changes the BYTES of several media entries while keeping their (mediaId, version) (e.g.
+  MED2-NOV-V-GS-1125-1-INTRO@1, MED2-NOV-V-MS-1106-2-HELP@1) and drops three v1 entries. Editions pin digests, so the
+  visible editions are consistent with v3 (0 missing); the superseded version-1 editions now point at digests absent from
+  v3, so a run left open on a version 1 would lose those clips/pictures on a v3 server. A new media version number for
+  changed bytes would avoid the ambiguity (content/media decision, not changed here).
+Not re-run in the follow-up: unit/typecheck (no src change), integration, keyboard/touch/audio interaction, the other 13
+November days, October/December probes, navigation (unchanged code and data outside the 8 routes).
+Database kept: teka_test_p06b_final (272 editions, 261 visible) for the supervised child preview; no other DB created.

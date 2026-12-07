@@ -1,0 +1,12 @@
+october: 66/66 receipt rows match a single visible published DB edition with the same content_sha256
+november: 55/63 receipt rows match a single visible published DB edition with the same content_sha256
+december: 66/66 receipt rows match a single visible published DB edition with the same content_sha256
+mismatches: 8; DB editions without a receipt row: 0
+MISMATCH (('november', 'GS', '2026-11-11'), [('1dd5cd6c8df77726ce9b82ef3d38b95b3ea920f47649553f8be0d96116e38b08', 't', 'published'), ('a8e28272d6ebc434a37de33b344f32f6484ff57cec6826401e926ba369133418', 'f', 'superseded')])
+MISMATCH (('november', 'GS', '2026-11-13'), [('023ac9b5fed75094a9a749d01a4848c67a93ab2413528dcd928c87e02d39d30b', 't', 'published'), ('c8b877bf8e9f9e4a1f5ca2b8a6c2997e0d8e23dc6f801c1072205f1ef687247a', 'f', 'superseded')])
+MISMATCH (('november', 'GS', '2026-11-25'), [('54850aa9e8a636884c44d63ab0a34711f4cbc9210cbc95a85a311c2ccf686cf2', 't', 'published'), ('00d6c6559c0d1e42b794d2caf6ad39715494ea7873d9d333ccbf8414ba18808e', 'f', 'superseded')])
+MISMATCH (('november', 'MS', '2026-11-05'), [('41bc44659d111d44182e62b61af5e9793755119e84aa58f336c5680993d7b734', 'f', 'superseded'), ('a87b6ac1e214a58be1ead46dd3bff9266bc04debc7fa8f1cd3e53a166fba3341', 't', 'published')])
+MISMATCH (('november', 'MS', '2026-11-06'), [('5d42a43485ed9fe98377648f12ab6d6580b2e7e6f8c53b9566d26a283f77f0f0', 'f', 'superseded'), ('cc0eb14f91612705bacd5e2ddc9aa20e251f8892b609d0bd188e33c5799a4934', 't', 'published')])
+MISMATCH (('november', 'MS', '2026-11-19'), [('6e65ac70f13cd390b52b51be7fb1af1c1a791abcac9c53507ec985977a4fb7bc', 't', 'published'), ('7df3cf6ee487450a9b751d5a795187d918f484d4ca1a83b546b8bfc9f900e64a', 'f', 'superseded')])
+MISMATCH (('november', 'MS', '2026-11-27'), [('23aff6b3fb9065ca9b8dfaea2891137e7ba5f0370be22d0f292f827aa2faa629', 't', 'published'), ('5309278da256ae8dce07860a4c63b27cdf609d5c366848deecab595abe9b8f0a', 'f', 'superseded')])
+MISMATCH (('november', 'PS', '2026-11-26'), [('4fe7e6d79567355a20baee3097839f1156101acd01fb5eb88f1ab441f657b9bb', 'f', 'superseded'), ('02a986665a3be77ff854fb2d3a41da4173445f678d59c48f695007cdf716209b', 't', 'published')])

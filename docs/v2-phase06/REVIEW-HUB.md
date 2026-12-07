@@ -102,7 +102,8 @@ docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /p
 
 Phase 06-B candidate (2026-12-07). Local run folder `/private/tmp/teka-p06b-final/` (already built; nothing real).
 Database `teka_test_p06b_final`: a disposable fictional copy holding September, October, November and December 2026
-(264 editions, 261 lessons visible). Earlier folder `/private/tmp/teka-p06-final/` and `teka_test_p06_final` are
+(272 editions, 261 lessons visible; November = phases D/E content, 8 lessons corrected to a second version,
+media folder `media-root-v3`; v1 is superseded). Earlier folder `/private/tmp/teka-p06-final/` and `teka_test_p06_final` are
 older (no November, previous 0027 file): do not use them.
 
 1. Start (one command; leave the terminal open). Pick ONE month: its media folder and a day of that month.
@@ -110,7 +111,7 @@ older (no November, previous 0027 file): do not use them.
    cd /Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu
    docs/v2-phase06/tools/child-preview.sh --standalone /private/tmp/teka-p06b-final/standalone \
      --env /private/tmp/teka-p06b-final/preview-env.sh --db teka_test_p06b_final \
-     --media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v1 \
+     --media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v3 \
      --port 4397 --family /private/tmp/teka-p06b-final/family-private.json --day 2026-11-09
    ```
    Other months (change only the two last-but-one values):

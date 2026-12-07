@@ -1,0 +1,121 @@
+{
+  "day": "2026-11-05",
+  "batch": "1",
+  "result": "passed",
+  "checks": 633,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 5,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 9.11,
+        "sizes": {
+          "288x288": 4,
+          "1024x440": 5,
+          "256x256": 1,
+          "430x406": 1
+        }
+      },
+      "title": "Banane, mangue, banane",
+      "lessonId": "pilot.november.LSN2-PS-1104",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.4,
+        "sizes": {
+          "512x512": 7
+        }
+      },
+      "title": "Tchic, tchic, boum",
+      "lessonId": "pilot.november.LSN2-MS-1104",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 2,
+        "other": 10,
+        "audio": 15,
+        "maxAudioSeconds": 8.9,
+        "sizes": {
+          "1024x440": 10,
+          "512x512": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Trois places après le chien",
+      "lessonId": "pilot.november.LSN2-GS-1104",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 8
+}

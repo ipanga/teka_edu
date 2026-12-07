@@ -1,0 +1,50 @@
+{
+  "mode": "answers",
+  "day": "2026-11-11",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "GS": {
+      "result": "passed",
+      "title": "Raconte la matinée de la fille au seau",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "order_sequence"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "order_sequence",
+        "order_sequence"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "order_sequence",
+          "markers": 0,
+          "bravo": false,
+          "cards": 10,
+          "sets": 2,
+          "uniform": true
+        },
+        {
+          "kind": "order_sequence",
+          "markers": 0,
+          "bravo": false,
+          "cards": 13,
+          "sets": 2,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

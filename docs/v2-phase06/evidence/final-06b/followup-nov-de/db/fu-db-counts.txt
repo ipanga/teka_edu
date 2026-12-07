@@ -1,0 +1,21 @@
+2026-09|69|66|3
+2026-10|66|66|0
+2026-11|71|63|8
+2026-12|66|66|0
+8
+MS 2026-11-05 v1 attempts 1
+MS 2026-11-05 v2 attempts 0
+MS 2026-11-06 v1 attempts 1
+MS 2026-11-06 v2 attempts 0
+GS 2026-11-11 v1 attempts 1
+GS 2026-11-11 v2 attempts 0
+GS 2026-11-13 v1 attempts 1
+GS 2026-11-13 v2 attempts 0
+MS 2026-11-19 v1 attempts 2
+MS 2026-11-19 v2 attempts 0
+GS 2026-11-25 v1 attempts 1
+GS 2026-11-25 v2 attempts 0
+PS 2026-11-26 v1 attempts 2
+PS 2026-11-26 v2 attempts 0
+MS 2026-11-27 v1 attempts 1
+MS 2026-11-27 v2 attempts 0

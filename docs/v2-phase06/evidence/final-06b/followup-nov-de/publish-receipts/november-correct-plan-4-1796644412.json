@@ -1,0 +1,161 @@
+{
+  "tool": "teka-v2-publish-november/1",
+  "origin": "http://localhost:4397",
+  "batch": 4,
+  "mode": "correct-plan",
+  "scope": "fixture_private_evaluation",
+  "humanMediaApproval": "none",
+  "outcome": "failed",
+  "rows": [
+    {
+      "grade": "PS",
+      "date": "2026-11-23",
+      "candidateSha256": "146fde4d200e60a878c25ff6da972c388af944f4ca68504d45ae036b63815299",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "MS",
+      "date": "2026-11-23",
+      "candidateSha256": "5b33e3561c554a91ae985c91d4a9aa923259821301789d80cfc9f8c20a5d6f98",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "GS",
+      "date": "2026-11-23",
+      "candidateSha256": "e983818198c81ebcdf3af72f6a3f5dc68767c861b62b06a42761b1562ab118fc",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "PS",
+      "date": "2026-11-24",
+      "candidateSha256": "ff57c5abcaf7946a55fc9412b75ab7cf8c9aa809f2c4daffbd1613431ea15c95",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "MS",
+      "date": "2026-11-24",
+      "candidateSha256": "e90bbe7cf420027f8a088efa4bf5b73685493000d3c04e8130e263c63ace7f5f",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "GS",
+      "date": "2026-11-24",
+      "candidateSha256": "69b7879f24d20514aef3b9e7483c2ed01a41574664ba1f36a963da6194b34dee",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "PS",
+      "date": "2026-11-25",
+      "candidateSha256": "b8f38b51ef07292a85cabe23ec56fcda5de695980dd58f1b712e7f8e1e78841f",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "MS",
+      "date": "2026-11-25",
+      "candidateSha256": "68d212098f13eceb80a8629d578b139c251a4eb6140dc4f0cbdee791657abae7",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "GS",
+      "date": "2026-11-25",
+      "candidateSha256": "8aaf58c1d73e18d3b22ec2707fbcb896deee019e43fc9d3b1b3e4e3fad20cbfa",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "PS",
+      "date": "2026-11-26",
+      "candidateSha256": "257ede4002309308e319e895a6a2bdeb951c53fcf2dc29bcda4215b5e3d72863",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "MS",
+      "date": "2026-11-26",
+      "candidateSha256": "f8a9442423cc846a0875843da8c27d350a53e5325e2dcae9fd11462fd5ebc473",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "GS",
+      "date": "2026-11-26",
+      "candidateSha256": "68468e76b686ebc719533e4e4b809877e1540d0d37bf17180d5b7f019fde1bd4",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "PS",
+      "date": "2026-11-27",
+      "candidateSha256": "087d7f3bc5135c365fed4e1202556683dc8d0d790d9959bba8a877066a9ebcf9",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "MS",
+      "date": "2026-11-27",
+      "candidateSha256": "baba17e0a77bacbc63034cdf05a98d72e29fa0f778f33e88bea685460af1cb33",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    },
+    {
+      "grade": "GS",
+      "date": "2026-11-27",
+      "candidateSha256": "4150bcabbf72cfab45e3e30b08bed0a16cf1aec86235e4a89bc4274b83b5084f",
+      "contentSha256": null,
+      "status": "not_checked",
+      "versionNo": null,
+      "previousVersionNo": null,
+      "previousSha256": null
+    }
+  ]
+}

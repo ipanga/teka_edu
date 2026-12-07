@@ -1,0 +1,132 @@
+{
+  "day": "2026-11-13",
+  "batch": "2",
+  "result": "passed",
+  "checks": 679,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 13,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.11,
+        "sizes": {
+          "512x512": 10,
+          "288x288": 2,
+          "256x256": 1
+        }
+      },
+      "title": "L’ombre du fruit",
+      "lessonId": "pilot.november.LSN2-PS-1110",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 22,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 15,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 13.29,
+        "sizes": {
+          "504x404": 1,
+          "480x480": 1,
+          "512x512": 13,
+          "418x418": 1
+        }
+      },
+      "title": "Plat ou en volume ?",
+      "lessonId": "pilot.november.LSN2-MS-1110",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 21,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 3,
+        "square": 7,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.36,
+        "sizes": {
+          "480x480": 1,
+          "768x512": 3,
+          "418x418": 3,
+          "512x512": 3,
+          "430x406": 1
+        }
+      },
+      "title": "Des verbes précis : plier, débarrasser",
+      "lessonId": "pilot.november.LSN2-GS-1110",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 8,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 46,
+  "hoverChecks": 16
+}

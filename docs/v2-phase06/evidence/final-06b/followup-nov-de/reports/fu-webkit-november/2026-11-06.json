@@ -1,0 +1,119 @@
+{
+  "day": "2026-11-06",
+  "batch": "1",
+  "result": "passed",
+  "checks": 617,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 5.68,
+        "sizes": {
+          "512x512": 9
+        }
+      },
+      "title": "Le chat sur la chaise",
+      "lessonId": "pilot.november.LSN2-PS-1105",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 6,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 1,
+        "other": 7,
+        "audio": 15,
+        "maxAudioSeconds": 6.56,
+        "sizes": {
+          "480x480": 1,
+          "1024x440": 7
+        }
+      },
+      "title": "Deuxième, dernier, quatrième : le rang dans la file",
+      "lessonId": "pilot.november.LSN2-MS-1105",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.91,
+        "sizes": {
+          "512x512": 8,
+          "480x480": 1
+        }
+      },
+      "title": "Boum, ding, ding : le rythme",
+      "lessonId": "pilot.november.LSN2-GS-1105",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 7,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 42,
+  "hoverChecks": 8
+}

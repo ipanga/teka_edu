@@ -1,0 +1,131 @@
+{
+  "day": "2026-11-25",
+  "batch": "4",
+  "result": "passed",
+  "checks": 635,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 5,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 6.32,
+        "sizes": {
+          "288x288": 1,
+          "430x407": 2,
+          "480x480": 1,
+          "416x421": 1,
+          "512x512": 2,
+          "430x406": 1,
+          "418x418": 1,
+          "437x399": 1
+        }
+      },
+      "title": "J’écoute bien, je dis bien",
+      "lessonId": "pilot.november.LSN2-PS-1118",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 3,
+        "square": 4,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 10.55,
+        "sizes": {
+          "1024x440": 4,
+          "512x512": 4,
+          "768x512": 3
+        }
+      },
+      "title": "Qui est arrivé le premier ?",
+      "lessonId": "pilot.november.LSN2-MS-1118",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 6,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 4,
+        "square": 3,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 12.71,
+        "sizes": {
+          "480x480": 1,
+          "768x512": 4,
+          "288x288": 1,
+          "512x512": 1,
+          "430x406": 1
+        }
+      },
+      "title": "Le linge et la pluie",
+      "lessonId": "pilot.november.LSN2-GS-1118",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}
