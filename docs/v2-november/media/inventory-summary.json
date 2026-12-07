@@ -29,15 +29,15 @@
    "phase05b": 3,
    "pilot": 17
   },
-  "new": 131,
+  "new": 132,
   "newByProduction": {
-   "local_composite": 100,
+   "local_composite": 101,
    "local_geometric": 11,
    "ai_generation": 15,
    "local_typographic": 5
   },
   "newByState": {
-   "rendered_candidate": 116,
+   "rendered_candidate": 117,
    "generated_candidate": 15
   }
  },

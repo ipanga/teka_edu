@@ -84,7 +84,6 @@ onomatopoeia	MED2-NOV-V-PS-1126-1-PROMPT	Qui fait « cot-cot » ?
 onomatopoeia	MED2-NOV-V-PS-1126-1-HELP	Redis « cot-cot » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cot-cot » ?
 onomatopoeia	MED2-NOV-V-PS-1126-1-POS	Oui : la poule fait « cot-cot ».
 onomatopoeia	MED2-NOV-V-PS-1126-1-RETRY	Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit.
-onomatopoeia	MED2-NOV-V-PS-1126-2-HELP	Ferme les yeux et redis l’histoire du matin dans la cour. Qui avait soif ?
 onomatopoeia	MED2-NOV-V-PS-1126-2-RETRY	Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?
 onomatopoeia	MED2-NOV-V-PS-1126-3-PROMPT	Dans l’histoire, qui fait « cui-cui » ?
 onomatopoeia	MED2-NOV-V-PS-1126-3-HELP	Redis « cui-cui » tout doucement. Dans l’histoire, quel animal fait ce bruit ?

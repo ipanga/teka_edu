@@ -22,7 +22,7 @@
           "key": "gs1125-1",
           "kind": "order_sequence",
           "objectiveId": "LAN.DISC.GS.01",
-          "introFr": "Au soleil, Sara et sa grand-mère étendent le linge. Des nuages gris arrivent : Sara montre le ciel. Les gouttes tombent : elles décrochent vite le linge. Dans la maison, elles le plient. Dehors, il pleut.",
+          "introFr": "Écoute l’histoire. Au soleil, Sara et sa grand-mère étendent le linge. Des nuages gris arrivent : Sara montre le ciel. Les gouttes tombent : elles décrochent vite le linge. Dans la maison, elles le plient. Dehors, il pleut.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
@@ -75,7 +75,7 @@
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1125-1-INTRO",
-            "version": 1
+            "version": 2
           },
           "promptAudio": {
             "mediaId": "MED2-NOV-V-GS-1125-1-PROMPT",
@@ -340,7 +340,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-1-INTRO",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "GS"
@@ -348,7 +348,7 @@
         "usedBy": [
           "GS:gs1125-1:intro_audio"
         ],
-        "transcriptFr": "Au soleil, Sara et sa grand-mère étendent le linge. Des nuages gris arrivent : Sara montre le ciel. Les gouttes tombent : elles décrochent vite le linge. Dans la maison, elles le plient. Dehors, il pleut."
+        "transcriptFr": "Écoute l’histoire. Au soleil, Sara et sa grand-mère étendent le linge. Des nuages gris arrivent : Sara montre le ciel. Les gouttes tombent : elles décrochent vite le linge. Dans la maison, elles le plient. Dehors, il pleut."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-1-PROMPT",

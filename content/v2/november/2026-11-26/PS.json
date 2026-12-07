@@ -133,7 +133,7 @@
           },
           "helpAudio": {
             "mediaId": "MED2-NOV-V-PS-1126-2-HELP",
-            "version": 1
+            "version": 2
           },
           "positiveAudio": {
             "mediaId": "MED2-NOV-V-PS-1126-2-POS",
@@ -410,7 +410,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-2-HELP",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "PS"
