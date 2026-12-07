@@ -1,0 +1,72 @@
+{
+ "schema": "teka-v2-sound-registry-sources/1",
+ "roots": {
+  "evidence": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence",
+  "main": "/Users/Apple/Documents/AppDev/Flutter/teka_edu"
+ },
+ "september": "evidence:phase05c-2026-12-06/owner-review",
+ "months": {
+  "october": {
+   "root": "evidence:v2-october-2026/media-root-v1"
+  },
+  "november": {
+   "root": "evidence:v2-november-2026/media-root-v3"
+  },
+  "december": {
+   "root": "evidence:v2-december-2026-r3/media-root",
+   "fallbackTool": "repo:docs/v2-december/tools/synth-december.py",
+   "fallbackRunLog": "evidence:v2-december-2026-r3/audio-synthesis/synth.log"
+  }
+ },
+ "provenance": [
+  {
+   "path": "main:docs/v2-phase04/batch-01/audio/manifest.json",
+   "tool": null
+  },
+  {
+   "path": "main:docs/v2-phase04/batch-02/audio/manifest.json",
+   "tool": null
+  },
+  {
+   "path": "main:docs/v2-phase04/batch-03/audio/manifest.json",
+   "tool": null
+  },
+  {
+   "path": "main:docs/v2-phase04/batch-04/audio/manifest.json",
+   "tool": null
+  },
+  {
+   "path": "main:docs/v2-phase04/batch-05/audio/manifest.json",
+   "tool": null
+  },
+  {
+   "path": "repo:content/v2/phase05b/generated/manifest.json",
+   "tool": null
+  },
+  {
+   "path": "evidence:v2-october-2026/audio-ws/out/october-audio.json",
+   "tool": "repo:docs/v2-october/tools/synth-october.py"
+  },
+  {
+   "path": "evidence:v2-november-2026/audio-ws/out/november-audio.json",
+   "tool": "repo:docs/v2-october/tools/synth-november.py"
+  },
+  {
+   "path": "evidence:v2-november-2026/audio-ws/november-audio-phaseE.json",
+   "tool": "repo:docs/v2-october/tools/synth-november.py"
+  },
+  {
+   "path": "evidence:v2-november-2026/audio-ws/november-audio-phaseD.json",
+   "tool": "repo:docs/v2-october/tools/synth-november.py"
+  },
+  {
+   "path": "evidence:v2-december-2026/sources/december-audio.json",
+   "tool": "repo:docs/v2-december/tools/synth-december.py"
+  }
+ ],
+ "decisions": [
+  "evidence:v2-december-2026/decisions/decisions-decembre-2026.json",
+  "evidence:v2-december-2026/decisions/teka-relecture-consolidee-2026-12-06.json",
+  "main:docs/v2-readiness/listening-followup-receipt.json"
+ ]
+}
