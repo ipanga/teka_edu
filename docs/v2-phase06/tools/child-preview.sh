@@ -38,15 +38,17 @@ umask 077
 
 die() { echo "child-preview: $*" >&2; exit 2; }
 standalone="" envfile="" db="" media="" port="" family="" day="" check=0
+# A valued flag given last (or followed by another flag) dies with a clear message (second review R7).
+val() { [ $# -ge 2 ] && [ -n "$2" ] && [[ "$2" != --* ]] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
   case $1 in
-    --standalone) standalone=${2:-}; shift 2;;
-    --env) envfile=${2:-}; shift 2;;
-    --db) db=${2:-}; shift 2;;
-    --media-root) media=${2:-}; shift 2;;
-    --port) port=${2:-}; shift 2;;
-    --family) family=${2:-}; shift 2;;
-    --day) day=${2:-}; shift 2;;
+    --standalone) val "$@"; standalone=$2; shift 2;;
+    --env) val "$@"; envfile=$2; shift 2;;
+    --db) val "$@"; db=$2; shift 2;;
+    --media-root) val "$@"; media=$2; shift 2;;
+    --port) val "$@"; port=$2; shift 2;;
+    --family) val "$@"; family=$2; shift 2;;
+    --day) val "$@"; day=$2; shift 2;;
     --check) check=1; shift;;
     *) die "unknown argument (see the header of this script)";;
   esac

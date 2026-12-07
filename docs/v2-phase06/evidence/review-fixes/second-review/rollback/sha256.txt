@@ -1,0 +1,2 @@
+d12c3f64fb44f649d2b9aefd2d66689f5ba046f3ed74abb8d91a879c29e0f103  rollback-0027.sql
+234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab  0027_v2_calendar_learning_days.sql

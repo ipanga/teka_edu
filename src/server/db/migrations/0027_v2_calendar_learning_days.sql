@@ -95,6 +95,11 @@ BEGIN
       UNION ALL SELECT (v->>'start')::date FROM pg_catalog.jsonb_array_elements(p_settings->'vacations') v
       UNION ALL SELECT (v->>'end')::date FROM pg_catalog.jsonb_array_elements(p_settings->'vacations') v
     ) x WHERE x.d IS NULL;
+    -- Inverted intervals are malformed settings too (second review R5): never a silent empty range or vacation.
+    IF (p_settings#>>'{range,start}')::date > (p_settings#>>'{range,end}')::date
+       OR EXISTS (SELECT 1 FROM pg_catalog.jsonb_array_elements(p_settings->'vacations') v WHERE (v->>'end')::date < (v->>'start')::date) THEN
+      RETURN 'calendar_settings_invalid';
+    END IF;
     IF p_day < (p_settings#>>'{range,start}')::date OR p_day > (p_settings#>>'{range,end}')::date THEN
       RETURN 'outside_calendar';
     END IF;

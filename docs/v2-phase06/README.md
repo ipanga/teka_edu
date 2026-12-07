@@ -23,8 +23,12 @@ which needs its **own signed stage** and owner authorization; it is not covered 
 R-02 fix, `scripts/db/production/run.ts migrate` requires `--expect-final-tag <tag>` and refuses, before any change, a
 tree whose journal ends at another tag (a 0026-authorized release built from this tree is refused; it does not apply
 0027). The Phase 05-C release rehearsal (`docs/v2-phase05c/ROLLBACK-REHEARSAL.md`, `scripts/v2/phase05c-rehearsal/`,
-now with `TEKA_RB_EXPECT_FINAL_TAG`) must be **re-run on the exact release tree before any release**; its earlier
-PASS predates both 0027 and this change. Nothing here was run against production.
+now with `TEKA_RB_EXPECT_FINAL_TAG`; for this tree the value is `0027_v2_calendar_learning_days`) must be **re-run on
+the exact release tree before any release**, including the B2 rollback to the exact V1 image on a database at 0027 (its
+B2 step labels still say 0026); its earlier PASS predates both 0027 and this change. Since the second review (R1/R2),
+`migrate` also refuses applied migrations whose recorded digest differs from the tree's file unless listed exactly in
+`--accept-changed-applied=<tag,...>` (`deploy/ovh/RUNBOOK.md`); the disposable `teka_test_p06_final` (applied from
+earlier 0026/0027 files) would be refused, as intended. Nothing here was run against production.
 
 Status levels (both months): authored ✔ · technically validated ✔ · AI-reviewed ✔ (Dec ×2, Oct ×1) ·
 human-reviewed ✘ (owner 19/22 PS December accepts only) · rights-cleared ✘ · production-approved ✘.

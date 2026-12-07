@@ -1,0 +1,5 @@
+DB teka_test_p06parity_<hex> (created and dropped by the helper)
+rows 305 mismatches 0 learning 213
+{"emptyHolVac":null,"year0":"calendar_settings_invalid","feb29nonleap":"calendar_settings_invalid","feb29leap":null,"vacEndBeforeStart":"calendar_settings_invalid","rangeImpossibleOutside":"calendar_settings_invalid","impossibleHolOutsideDay":"calendar_settings_invalid","nullJsonb":"calendar_settings_invalid","year10000":null}
+{"prosecdef":false,"provolatile":"i","proconfig":["search_path=pg_catalog, pg_temp"],"proacl":"{teka_migrator=X/teka_migrator}"}
+journal hash {"hash":"234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab"}

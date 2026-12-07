@@ -1,0 +1,12 @@
+args: --env
+child-preview: --env needs a value
+exit=2
+args: --db teka_test_p06_final --port
+child-preview: --port needs a value
+exit=2
+args: --day --check
+child-preview: --day needs a value
+exit=2
+args: --family
+child-preview: --family needs a value
+exit=2

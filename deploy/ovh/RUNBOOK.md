@@ -214,7 +214,10 @@ for rulesets. Until that review, it is no detached cryptographic authority.
 
    The seal is one-time and only possible on the FRESH database (before any account). Later releases use
    `migrate --backup-sha256=<hex> --expect-final-tag <tag>` ONLY after `teka_backup_receipt.py validate` printed `RECEIPT VALID` for that exact
-   ciphertext (`deploy/ovh/backup/README.md` §5). The receipt checks:
+   ciphertext (`deploy/ovh/backup/README.md` §5). `migrate` also refuses, before any change, when an already applied
+   migration recorded another digest than the release tree's file (an applied SQL file was edited afterwards). After the
+   owner has reviewed that change, add `--accept-changed-applied=<tag,...>` listing EXACTLY the tags the refusal names
+   (any other list is refused; it never covers the database head when nothing is pending). The receipt checks:
    - the fresh hash and size of the stored object;
    - the database and cluster binding;
    - the restore evidence.

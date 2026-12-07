@@ -509,8 +509,11 @@ prodops() {
     -v "$RB_VOL_MIGSEC:/run/secrets:ro" "$OPERATOR_ID" "$@"
 }
 # Review R-02: `run.ts migrate` requires --expect-final-tag. The rehearsed release's last authorized migration is given by the
-# operator (TEKA_RB_EXPECT_FINAL_TAG, e.g. 0026_v2_release), never derived from the tree; a tree whose journal ends elsewhere
-# (this Phase 06 candidate carries 0027) is refused by the CLI before any change.
+# operator (TEKA_RB_EXPECT_FINAL_TAG), never derived from the tree; a tree whose journal ends elsewhere is refused by the CLI
+# before any change. For the Phase 06 candidate tree (journal ends at 0027) the value is
+# TEKA_RB_EXPECT_FINAL_TAG=0027_v2_calendar_learning_days; 0026_v2_release only for a tree whose journal ends at 0026.
+# Note: operator.sh's B2 step labels and comments ("already at 0026", b2_v1_serving_on_0026) assume a 0026 tree; on the
+# 0027 candidate they describe the database at 0027 and must be read (or renamed) accordingly before the re-run.
 expect_final_tag() {
   [[ "${TEKA_RB_EXPECT_FINAL_TAG:-}" =~ ^[0-9]{4}_[a-z0-9_]{1,60}$ ]] || { echo "set TEKA_RB_EXPECT_FINAL_TAG to the release's last authorized migration tag"; return 1; }
   printf '%s' "$TEKA_RB_EXPECT_FINAL_TAG"

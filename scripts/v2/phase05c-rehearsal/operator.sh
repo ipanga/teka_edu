@@ -390,7 +390,7 @@ b2_verify_backup() { # digest unchanged, decrypts, lists, holds both the V1 and 
   if age -d -i "$RUN/keys/b2-wrong.agekey" "$b/db.dump.age" >/dev/null 2>&1; then echo "a wrong key decrypted the backup"; return 1; fi
   echo "backup ok: $(wc -l <"$b/db.list" | tr -d ' ') archive entries, teka_v2 + public + journal present, wrong key refused"
 }
-b2_migrate_noop() { # the newer migrator with the recorded backup reference applies nothing (forward-only, already at 0026)
+b2_migrate_noop() { # the newer migrator with the recorded backup reference applies nothing (forward-only, already at the pinned TEKA_RB_EXPECT_FINAL_TAG; the "0026" labels of B2 assume a 0026 tree, see run.sh expect_final_tag)
   local out; out=$(prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" 2>&1) || { echo "$out" | tail -3; return 1; }
   echo "$out" | tail -1; echo "$out" | grep -q 'migrate ok: applied 0,'
 }

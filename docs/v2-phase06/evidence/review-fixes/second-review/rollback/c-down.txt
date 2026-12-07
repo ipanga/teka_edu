@@ -1,0 +1,4 @@
+BEGIN
+psql:rollback-0027.sql:33: ERROR:  refused: the recorded 0027 is not the reviewed 0027 file (journal hash differs)
+CONTEXT:  PL/pgSQL function inline_code_block line 17 at RAISE
+exit=3

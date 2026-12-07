@@ -1,0 +1,4 @@
+BEGIN
+psql:rollback-0027.sql:33: ERROR:  refused: fixture editions outside September exist; the 0026 CHECK could not be restored
+CONTEXT:  PL/pgSQL function inline_code_block line 13 at RAISE
+exit=3

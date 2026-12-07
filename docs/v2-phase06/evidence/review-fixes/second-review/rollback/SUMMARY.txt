@@ -1,0 +1,23 @@
+== A clean: clone of teka_test_phase05b_candidate (0026), migrate (new 0027), down, re-migrate
+restored teka_test_p06b_rb_clean; per-table row counts match the source
+migrate-1 exit=0
+[migrate] applied 1 new migration(s); 28 recorded in total
+exit=0
+IDENTICAL a-catalog-0026.txt a-catalog-after-down.txt
+IDENTICAL a-state-0026.txt a-state-after-down.txt
+migrate-2 exit=0
+[migrate] applied 1 new migration(s); 28 recorded in total
+IDENTICAL a-catalog-0027.txt a-catalog-reapplied.txt
+== B december: clone of teka_test_p06_final (201 editions, old 0027 digest)
+restored teka_test_p06b_rb_dec; per-table row counts match the source
+psql:rollback-0027.sql:33: ERROR:  refused: fixture editions outside September exist; the 0026 CHECK could not be restored
+exit=3
+IDENTICAL b-catalog-before.txt b-catalog-after.txt
+IDENTICAL b-state-before.txt b-state-after.txt
+== C digest: clone of 0026, migrate (new 0027), journal hash replaced by the pre-fix 0027 digest (simulates a database that applied the earlier file)
+restored teka_test_p06b_rb_hash; per-table row counts match the source
+migrate exit=0
+psql:rollback-0027.sql:33: ERROR:  refused: the recorded 0027 is not the reviewed 0027 file (journal hash differs)
+exit=3
+IDENTICAL c-catalog-before.txt c-catalog-after.txt
+IDENTICAL c-state-before.txt c-state-after.txt

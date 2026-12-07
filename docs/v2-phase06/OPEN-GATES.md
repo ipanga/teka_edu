@@ -14,6 +14,7 @@ No agent closes any of these. Production unchanged; V2 disabled; nothing pushed,
 | G5g Owner visual acceptance of D1–D5 | Before/after screenshots | Owner | OPEN | `evidence/ui-d1d5/screenshots/` |
 | G6 Monitoring 14 days | One read-only capture on/after **2026-12-12T15:40Z** (≈7.75 days on 2026-12-06); Better Stack OVHCloud export from the owner | Claude (capture), owner (export) | PARTIAL; not extrapolated | `docs/v2-december/GATES.md` §G6 |
 | G9 Pilot authorization | Signed stages of `PHASE-06-AUTHORIZATION-PACKAGE.md` (≤5 households) incl. migration 0027 on production as its own signed stage | Owner | OPEN; recommendation HOLD until G4/G5/G6 | `docs/v2-december/PHASE-06-AUTHORIZATION-PACKAGE.md` |
-| Independent review of Phase 06 tooling | Fresh-context review of the list fix, month-parameterized publish/probe tools, child preview | Claude (fresh session) | NOT DONE | this folder |
+| 05-C release rehearsal at 0027 | Re-run `scripts/v2/phase05c-rehearsal/` (base smoke + operator stages, incl. the B2 rollback to the exact V1 image on a database at 0027) on the exact release tree with `TEKA_RB_EXPECT_FINAL_TAG=0027_v2_calendar_learning_days`; the earlier PASS predates 0027 and the `--expect-final-tag` pin | Claude (local rig), owner (authorization) | NOT RUN; required before any release | `docs/v2-phase05c/ROLLBACK-REHEARSAL.md`, `README.md` |
+| Independent review of Phase 06 tooling | Fresh-context reviews of the review fixes | Claude (fresh session) | DONE twice (2026-12-07: first review R-01…R-14, second review R1…R7, no blocker/major); the second-review fixes were not re-reviewed | `evidence/review-fixes/RESULTS.md` |
 
 VPS allocations unchanged; FootRDC unaffected (no operation on the VPS in Phase 06).

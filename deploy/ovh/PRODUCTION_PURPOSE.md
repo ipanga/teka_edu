@@ -20,7 +20,7 @@ under a separate authorisation. Migration 0023 was reviewed by Codex at SHA-256 
 - `public.teka_schema_release()` (EXECUTE for `teka_app` only) lets readiness prove the schema level.
 
 ## 2. Owner sequence (first production start)
-1. `run.ts migrate --fresh`, `run.ts curriculum` (RUNBOOK §6).
+1. `run.ts migrate --fresh --expect-final-tag <tag>`, `run.ts curriculum` (RUNBOOK §6).
 2. `run.ts seal` (dry run) → `eligibleNow: true`, `blockers: []`. Then `run.ts seal --execute` with
    `TEKA_EXPECTED_SYSTEM_IDENTIFIER` set to the value the owner recorded from the DB VPS. The command checks, in the same
    transaction, that the stored seal names `teka_production`, that identifier and `teka_migrator`; otherwise nothing
@@ -55,7 +55,7 @@ real admin function is a separate owner decision and review.
 - A dump restored under another database name or onto another cluster reads `closed`: no editorial work, no family
   availability, readiness 503. Nothing re-seals, repairs or re-binds it. Tested in the S3 lab (rename, template copy).
 - Verification restores go into a new database (`teka_restore_check_<date>`) and stay closed.
-- Recovery onto a NEW cluster (DB VPS loss) is a fresh start, not a copy: `migrate --fresh`, `curriculum`, `seal`,
+- Recovery onto a NEW cluster (DB VPS loss) is a fresh start, not a copy: `migrate --fresh --expect-final-tag <tag>`, `curriculum`, `seal`,
   owner re-registration and re-acceptance in production. No automatic copy of the legacy seal, accounts, grants or
   decisions. Bringing old data back is a separate reviewed owner decision (out of scope here).
 - **Superseding pointer (2026-11-19):** the one prepared way to bring old data onto a NEW cluster is the FENCED lane

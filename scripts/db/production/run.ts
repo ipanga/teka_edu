@@ -11,8 +11,11 @@
  *                                         command does not and cannot verify it: the owner runbook gates it)
  *   --expect-final-tag (required, review R-02): the last migration the authorized release may apply, e.g.
  *   0026_v2_release. Refused BEFORE any change when the repository journal ends elsewhere (a tree carrying 0027 cannot
- *   apply it under a 0026 authorization) or when the database records a migration unknown to the journal (applied digests that differ are reported); after the
- *   run the database head must be exactly that tag (created_at and digest).
+ *   apply it under a 0026 authorization), when the database records a migration unknown to the journal, or when an
+ *   applied migration recorded another digest than this tree's file (second review R1/R2). The database head is
+ *   verified after the run (created_at and digest).
+ *   --accept-changed-applied=<tag,...> (optional, owner-reviewed): accepts applied files changed since they were
+ *   applied; the list must equal the mismatched tags exactly, and never covers the database head when nothing is pending.
  *   run.ts curriculum                     import or idempotently re-verify the accepted curriculum
  *   run.ts seal [--execute]               S3 (0023): the one-time canonical_production purpose seal of the FRESH database
  *                                         (dry run by default; --execute needs TEKA_EXPECTED_SYSTEM_IDENTIFIER)
@@ -79,9 +82,9 @@ async function main(argv: string[]): Promise<void> {
       case "migrate": {
         // Target pin (review R-02), before any change: the journal must end at the authorized tag.
         const journal = readJournal();
-        const target = planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag);
+        const target = planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag, cmd.acceptChangedApplied);
         console.info(`[production-db] target ${target.head}: ${target.pending.length} pending (${target.pending.join(", ") || "none"})`);
-        if (target.digestMismatches.length) console.info(`[production-db] note: applied file(s) changed since they were applied: ${target.digestMismatches.join(", ")}`);
+        if (target.digestMismatches.length) console.info(`[production-db] accepted by --accept-changed-applied: ${target.digestMismatches.join(", ")}`);
         const before = await countApplied(client);
         if (cmd.fresh) {
           const t = await client.query<{ n: string }>("select count(*)::text as n from pg_catalog.pg_tables where schemaname = 'public'");

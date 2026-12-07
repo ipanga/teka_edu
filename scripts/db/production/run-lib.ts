@@ -16,8 +16,8 @@ const MIGRATION_TAG = /^[0-9]{4}_[a-z0-9_]{1,60}$/;
 export type ParsedCommand =
   | { op: "verify" }
   | { op: "curriculum" }
-  | { op: "migrate"; fresh: true; expectFinalTag: string }
-  | { op: "migrate"; fresh: false; backup: string; expectFinalTag: string }
+  | { op: "migrate"; fresh: true; expectFinalTag: string; acceptChangedApplied: string[] }
+  | { op: "migrate"; fresh: false; backup: string; expectFinalTag: string; acceptChangedApplied: string[] }
   | { op: "seal"; execute: boolean }
   | { op: "provision-role"; execute: boolean; role: string; reason: string; operator: string };
 
@@ -33,13 +33,16 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
     if (a.startsWith("--backup-sha256=")) {
       name = "--backup-sha256";
       value = a.slice("--backup-sha256=".length);
+    } else if (a.startsWith("--accept-changed-applied=")) {
+      name = "--accept-changed-applied";
+      value = a.slice("--accept-changed-applied=".length);
     } else if (a.startsWith("--expect-final-tag=")) {
       name = "--expect-final-tag";
       value = a.slice("--expect-final-tag=".length);
     } else if (a === "--fresh" || a === "--execute") {
       name = a;
       value = true;
-    } else if (a === "--role" || a === "--reason" || a === "--operator" || a === "--expect-final-tag") {
+    } else if (a === "--role" || a === "--reason" || a === "--operator" || a === "--expect-final-tag" || a === "--accept-changed-applied") {
       const next = rest[i + 1];
       if (next === undefined || next.startsWith("--")) throw usage(`${a} needs a value`);
       name = a;
@@ -60,16 +63,26 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
       allow([]);
       return { op };
     case "migrate": {
-      allow(["--fresh", "--backup-sha256", "--expect-final-tag"]);
+      allow(["--fresh", "--backup-sha256", "--expect-final-tag", "--accept-changed-applied"]);
       const fresh = flags.has("--fresh");
       const backup = flags.get("--backup-sha256");
       const expectFinalTag = flags.get("--expect-final-tag");
       if (fresh === (backup !== undefined)) throw usage("migrate needs exactly one of --fresh or --backup-sha256=<64 hex>");
       // Review R-02: the target is pinned; a tree carrying a later migration is refused before any change.
       if (typeof expectFinalTag !== "string" || !MIGRATION_TAG.test(expectFinalTag)) throw usage("migrate needs --expect-final-tag <NNNN_name> (the last migration this release may apply)");
-      if (fresh) return { op, fresh: true, expectFinalTag };
+      // Second review R1: the exact list of applied tags whose recorded digest may differ from this tree's file.
+      const accept = flags.get("--accept-changed-applied");
+      let acceptChangedApplied: string[] = [];
+      if (accept !== undefined) {
+        acceptChangedApplied = typeof accept === "string" ? accept.split(",") : [];
+        if (acceptChangedApplied.length === 0 || acceptChangedApplied.some((t) => !MIGRATION_TAG.test(t)) || new Set(acceptChangedApplied).size !== acceptChangedApplied.length) {
+          throw usage("--accept-changed-applied must list distinct NNNN_name tags, comma-separated");
+        }
+        if (fresh) throw usage("--accept-changed-applied does not apply to --fresh (nothing is applied yet)");
+      }
+      if (fresh) return { op, fresh: true, expectFinalTag, acceptChangedApplied };
       if (typeof backup !== "string" || !HEX64.test(backup)) throw usage("--backup-sha256 must be 64 lower-case hex characters");
-      return { op, fresh: false, backup, expectFinalTag };
+      return { op, fresh: false, backup, expectFinalTag, acceptChangedApplied };
     }
     case "seal":
       allow(["--execute"]);
@@ -94,29 +107,48 @@ export type AppliedMigration = { hash: string; createdAt: number };
  * Review R-02: the target pin of `run.ts migrate`, decided BEFORE any change (pure; unit-tested).
  * drizzle applies every journal entry whose `when` is later than the database's newest `created_at`, so after the run
  * the database head is the journal's last entry. Refused when:
- *   - the repository journal's last tag is not the expected one (this tree would apply more, or less, than authorized);
- *   - an applied migration (by created_at) is unknown to this journal, which includes a database head past the tag.
- * Returns the tags that would be applied (possibly none) and the applied tags whose recorded digest differs from the
- * file in this tree (reported, see below).
+ *   - the repository journal's last tag is not the expected one (this tree would apply more, or less, than authorized),
+ *     or its last entry is not the one with the greatest `when` (second review R6);
+ *   - an applied migration (by created_at) is unknown to this journal, which includes a database head past the tag;
+ *   - an applied migration recorded another digest than this tree's file (second review R1), unless the operator lists
+ *     EXACTLY those tags in `acceptChangedApplied` (--accept-changed-applied=<tag,...>; any other list is refused);
+ *   - nothing is pending and the database head itself has another digest (second review R2: the post-run head check
+ *     could never pass, so it is refused here, before any change, whatever the override).
+ * Returns the tags that would be applied (possibly none) and the accepted digest mismatches.
  */
-export function planMigrationTarget(journal: readonly JournalMigration[], applied: readonly AppliedMigration[], expectFinalTag: string): { pending: string[]; head: string; digestMismatches: string[] } {
+export function planMigrationTarget(
+  journal: readonly JournalMigration[],
+  applied: readonly AppliedMigration[],
+  expectFinalTag: string,
+  acceptChangedApplied: readonly string[] = [],
+): { pending: string[]; head: string; digestMismatches: string[] } {
   const last = journal[journal.length - 1];
   if (!last) throw new ProductionDbError("target_mismatch", ["the repository journal is empty"]);
   if (last.tag !== expectFinalTag) throw new ProductionDbError("target_mismatch", [`the repository journal ends at ${last.tag}, not at the expected ${expectFinalTag}; nothing was changed`]);
+  if (journal.some((j) => j.when >= last.when && j !== last)) throw new ProductionDbError("target_mismatch", ["the repository journal's last entry does not have the greatest timestamp; nothing was changed"]);
   const digestMismatches: string[] = [];
   for (const a of applied) {
     const j = journal.find((x) => x.when === a.createdAt);
     if (!j) throw new ProductionDbError("target_mismatch", ["the database records a migration this journal does not contain (it may be past the expected tag); nothing was changed"]);
-    // Reported, not refused: drizzle never re-checks applied files, and a comment-only edit of an applied file would
-    // otherwise block every later release. The operator reads the list in the output.
     if (j.hash !== a.hash) digestMismatches.push(j.tag);
   }
   const dbHead = applied.reduce((m, a) => Math.max(m, a.createdAt), 0);
   const pending = journal.filter((j) => j.when > dbHead).map((j) => j.tag);
+  if (pending.length === 0 && digestMismatches.includes(last.tag)) {
+    throw new ProductionDbError("digest_mismatch", [`the database head ${last.tag} was applied from another file than this tree's; nothing was changed`]);
+  }
+  const sorted = (x: readonly string[]) => [...x].sort().join(",");
+  if (sorted(digestMismatches) !== sorted(acceptChangedApplied)) {
+    throw new ProductionDbError("digest_mismatch", [
+      digestMismatches.length
+        ? `applied file(s) changed since they were applied: ${[...digestMismatches].sort().join(", ")}; review the change, then list exactly these tags in --accept-changed-applied; nothing was changed`
+        : "--accept-changed-applied lists tags whose recorded digest matches this tree; nothing was changed",
+    ]);
+  }
   return { pending, head: last.tag, digestMismatches };
 }
 
-/** After the run: the database head must be exactly the expected tag (its created_at and digest). */
+/** Verified after the run: the database head must be exactly the expected tag (its created_at and digest). */
 export function assertMigrationHead(journal: readonly JournalMigration[], applied: readonly AppliedMigration[], expectFinalTag: string): void {
   const want = journal.find((j) => j.tag === expectFinalTag);
   const head = [...applied].sort((a, b) => b.createdAt - a.createdAt)[0];

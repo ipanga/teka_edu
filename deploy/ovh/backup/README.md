@@ -93,7 +93,7 @@ The heartbeat is unchanged and now also covers Teka: a failed Teka dump fails th
 « OVH DB backup » incident (intended), which is why §1 item 3 must be read first. For planned work, Pause/Resume the
 heartbeat in Better Stack as the heartbeat README says. Nothing here writes to `/etc/ovh-heartbeat` or prints a URL.
 
-## 5. Pre-migration receipt (gate for `run.ts migrate --backup-sha256=<hex>`)
+## 5. Pre-migration receipt (gate for `run.ts migrate --backup-sha256=<hex> --expect-final-tag <tag>`)
 
 `run.ts` only RECORDS the digest it is given; it verifies nothing. The gate is `teka_backup_receipt.py validate`, which
 prints a digest only when four independent pieces of evidence bind together:
@@ -119,7 +119,7 @@ python3 -I teka_backup_receipt.py validate --object object.json --source source.
   --gate gate.json --expected-system-identifier <recorded id> [--claimed-sha256 <hex>]
 ```
 
-`RECEIPT VALID … next: run.ts migrate --backup-sha256=<sha>` is the only output that names a digest to record. An
+`RECEIPT VALID … next: run.ts migrate --backup-sha256=<sha> --expect-final-tag <tag>` is the only output that names a digest to record. An
 arbitrary or mistyped SHA (`--claimed-sha256`) is refused. Freshness: backup ≤ 24 h (`--max-age-hours`), gate ≤ 1 h.
 Limits, stated: writes made after the dump are not in the backup (RPO = dump time to migration); the receipt proves a
 restorable, correctly bound copy, not that the migration is safe.

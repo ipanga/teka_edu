@@ -330,12 +330,16 @@ describe("the production operator command line (run-lib.ts)", () => {
 
   it("accepts exactly the documented forms", () => {
     expect(parseCommand(["verify"])).toEqual({ op: "verify" });
-    expect(parseCommand(["migrate", "--fresh", "--expect-final-tag", "0026_v2_release"])).toEqual({ op: "migrate", fresh: true, expectFinalTag: "0026_v2_release" });
+    expect(parseCommand(["migrate", "--fresh", "--expect-final-tag", "0026_v2_release"])).toEqual({ op: "migrate", fresh: true, expectFinalTag: "0026_v2_release", acceptChangedApplied: [] });
     expect(parseCommand(["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag=0026_v2_release"])).toEqual({
       op: "migrate",
       fresh: false,
       backup: "a".repeat(64),
       expectFinalTag: "0026_v2_release",
+      acceptChangedApplied: [],
+    });
+    expect(parseCommand(["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag", "0027_v2_calendar_learning_days", "--accept-changed-applied=0026_v2_release,0025_v2_pilot"])).toMatchObject({
+      acceptChangedApplied: ["0026_v2_release", "0025_v2_pilot"],
     });
     expect(parseCommand(["seal"])).toEqual({ op: "seal", execute: false });
     expect(parseCommand(["seal", "--execute"])).toEqual({ op: "seal", execute: true });
@@ -365,6 +369,13 @@ describe("the production operator command line (run-lib.ts)", () => {
       ["migrate", "--fresh", "--expect-final-tag=0026_V2; drop"],
       ["migrate", "--fresh", "--expect-final-tag", "0026_v2_release", "--expect-final-tag=0027_v2_calendar_learning_days"],
       ["verify", "--expect-final-tag", "0026_v2_release"],
+      // Second review R1: the override is a well-formed, duplicate-free tag list, migrate with a backup only.
+      ["migrate", "--fresh", "--expect-final-tag", "0026_v2_release", "--accept-changed-applied=0025_v2_pilot"],
+      ["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag", "0026_v2_release", "--accept-changed-applied="],
+      ["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag", "0026_v2_release", "--accept-changed-applied=all"],
+      ["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag", "0026_v2_release", "--accept-changed-applied=0025_v2_pilot,0025_v2_pilot"],
+      ["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag", "0026_v2_release", "--accept-changed-applied"],
+      ["verify", "--accept-changed-applied=0025_v2_pilot"],
       ["verify", "--execute"],
       ["curriculum", "--fresh"],
       ["seal", "--execute", "--execute"],
@@ -405,9 +416,19 @@ describe("the production operator command line (run-lib.ts)", () => {
       digestMismatches: [],
     });
     expect(planMigrationTarget(j.slice(0, 2), [{ hash: "h25", createdAt: 25 }, { hash: "h26", createdAt: 26 }], "0026_v2_release")).toEqual({ pending: [], head: "0026_v2_release", digestMismatches: [] });
-    // A database migration unknown to the journal (a head past the tag) is refused; a changed applied file is reported.
+    // A database migration unknown to the journal (a head past the tag) is refused.
     expect(code(() => planMigrationTarget(j.slice(0, 2), [{ hash: "h27", createdAt: 27 }], "0026_v2_release"))).toBe("target_mismatch");
-    expect(planMigrationTarget(j.slice(0, 2), [{ hash: "other", createdAt: 25 }], "0026_v2_release").digestMismatches).toEqual(["0025_v2_pilot"]);
+    // Second review R1: a changed applied file is refused unless EXACTLY its tags are accepted.
+    expect(code(() => planMigrationTarget(j.slice(0, 2), [{ hash: "other", createdAt: 25 }], "0026_v2_release"))).toBe("digest_mismatch");
+    expect(planMigrationTarget(j.slice(0, 2), [{ hash: "other", createdAt: 25 }], "0026_v2_release", ["0025_v2_pilot"])).toEqual({ pending: ["0026_v2_release"], head: "0026_v2_release", digestMismatches: ["0025_v2_pilot"] });
+    expect(code(() => planMigrationTarget(j, [{ hash: "x", createdAt: 25 }, { hash: "y", createdAt: 26 }], "0027_v2_calendar_learning_days", ["0025_v2_pilot"]))).toBe("digest_mismatch");
+    expect(planMigrationTarget(j, [{ hash: "x", createdAt: 25 }, { hash: "y", createdAt: 26 }], "0027_v2_calendar_learning_days", ["0026_v2_release", "0025_v2_pilot"]).pending).toEqual(["0027_v2_calendar_learning_days"]);
+    expect(code(() => planMigrationTarget(j, [{ hash: "h25", createdAt: 25 }], "0027_v2_calendar_learning_days", ["0025_v2_pilot"]))).toBe("digest_mismatch");
+    // Second review R2: nothing pending and the head itself changed: refused at planning time, even with the override.
+    expect(code(() => planMigrationTarget(j.slice(0, 2), [{ hash: "h25", createdAt: 25 }, { hash: "old", createdAt: 26 }], "0026_v2_release", ["0026_v2_release"]))).toBe("digest_mismatch");
+    // Second review R6: the last journal entry must carry the greatest timestamp.
+    expect(code(() => planMigrationTarget([{ tag: "0025_v2_pilot", when: 30, hash: "h25" }, { tag: "0026_v2_release", when: 26, hash: "h26" }], [], "0026_v2_release"))).toBe("target_mismatch");
+    expect(code(() => planMigrationTarget([{ tag: "0025_v2_pilot", when: 26, hash: "h25" }, { tag: "0026_v2_release", when: 26, hash: "h26" }], [], "0026_v2_release"))).toBe("target_mismatch");
     // After the run: the head must be the expected tag, by created_at and digest.
     expect(code(() => assertMigrationHead(j, [{ hash: "h25", createdAt: 25 }, { hash: "h26", createdAt: 26 }], "0026_v2_release"))).toBe("ok");
     expect(code(() => assertMigrationHead(j, [{ hash: "h25", createdAt: 25 }, { hash: "h26", createdAt: 26 }, { hash: "h27", createdAt: 27 }], "0026_v2_release"))).toBe("target_mismatch");
@@ -419,7 +440,7 @@ describe("the production operator command line (run-lib.ts)", () => {
     const journal = JSON.parse(read("src/server/db/migrations/meta/_journal.json")) as { entries: { tag: string }[] };
     const last = journal.entries.at(-1)!.tag;
     expect(last).toBe("0027_v2_calendar_learning_days");
-    expect(read("scripts/db/production/run.ts")).toContain("planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag)");
+    expect(read("scripts/db/production/run.ts")).toContain("planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag, cmd.acceptChangedApplied)");
   });
 
   it("the failure line never carries a driver message, detail or parameter", () => {

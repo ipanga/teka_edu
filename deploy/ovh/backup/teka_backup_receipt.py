@@ -457,7 +457,7 @@ def main(argv: Sequence[str], env: Optional[Dict[str, str]] = None) -> int:
             return 3
         print(f"RECEIPT VALID key={parts[0]['key']} bytes={parts[0]['bytes']} sha256={sha}")
         print(f"receipt_sha256={receipt_digest(parts)} (keep the four evidence files with the release record)")
-        print(f"next (OWNER, separate approval): run.ts migrate --backup-sha256={sha}")
+        print(f"next (OWNER, separate approval): run.ts migrate --backup-sha256={sha} --expect-final-tag <the release's authorized last migration tag>")
         return 0
     except Refused as e:
         print(f"REFUSE: {e}", file=sys.stderr)

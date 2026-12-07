@@ -170,7 +170,7 @@ class CliTests(unittest.TestCase):
         args = ["validate"] + self.write_parts(good()) + [f"--expected-system-identifier={SYSID}", "--now=2026-12-01T09:00:00Z"]
         rc, out, err = self.cli(args, self.env)
         self.assertEqual(rc, 0, out + err)
-        self.assertIn(f"migrate --backup-sha256={SHA}", out)
+        self.assertIn(f"migrate --backup-sha256={SHA} --expect-final-tag ", out)
         p = good()
         p[3]["identity"]["migrations"] = 99
         args = ["validate"] + self.write_parts(p) + [f"--expected-system-identifier={SYSID}", "--now=2026-12-01T09:00:00Z"]

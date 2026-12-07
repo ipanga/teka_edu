@@ -121,7 +121,7 @@ describe("teka_v2.calendar_day_refusal (0027) equals learningDayRefusal day by d
     expect(await one(both, "2027-01-05")).toBe("statutory_holiday");
   });
 
-  it("malformed vacation dates refuse every day, whatever the vacation policy (review R-09)", async () => {
+  it("malformed or inverted vacation dates and an inverted range refuse every day, whatever the vacation policy (review R-09, second review R5)", async () => {
     const days = ["2026-12-02", "2026-12-05", "2027-03-10"];
     for (const policy of ["recommend", "exclude"]) {
       for (const vacation of [
@@ -134,6 +134,18 @@ describe("teka_v2.calendar_day_refusal (0027) equals learningDayRefusal day by d
         for (const d of days) expect([policy, vacation.key, d, (await sqlRefusals(s, d, d)).get(d)]).toEqual([policy, vacation.key, d, "calendar_settings_invalid"]);
       }
     }
+    // Inverted intervals (second review R5): a vacation ending before it starts, a range starting after it ends.
+    for (const s of [
+      { ...DRC, vacations: [...DRC.vacations, { key: "inversee", start: "2027-05-10", end: "2027-05-03" }] },
+      { ...DRC, defaultVacationPolicy: "exclude", vacations: [...DRC.vacations, { key: "inversee", start: "2027-05-10", end: "2027-05-03" }] },
+      { ...DRC, range: { start: "2027-07-02", end: "2026-09-01" } },
+    ]) {
+      for (const d of days) expect((await sqlRefusals(s, d, d)).get(d)).toBe("calendar_settings_invalid");
+    }
+    // A one-day vacation (start = end) stays valid.
+    const oneDay = { ...DRC, defaultVacationPolicy: "exclude", vacations: [...DRC.vacations, { key: "un-jour", start: "2027-03-10", end: "2027-03-10" }] };
+    expect((await sqlRefusals(oneDay, "2027-03-10", "2027-03-10")).get("2027-03-10")).toBe("vacation");
+    expect((await sqlRefusals(oneDay, "2026-12-02", "2026-12-02")).get("2026-12-02")).toBe(null);
     // An impossible holiday date refuses weekdays and weekends alike.
     const h = { ...DRC, holidays: [...DRC.holidays, { kind: "observed", date: "2027-04-31", key: "x" }] };
     for (const d of days) expect((await sqlRefusals(h, d, d)).get(d)).toBe("calendar_settings_invalid");

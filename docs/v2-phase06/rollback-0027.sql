@@ -26,7 +26,7 @@ BEGIN
     RAISE EXCEPTION 'refused: fixture editions outside September exist; the 0026 CHECK could not be restored';
   END IF;
   IF (SELECT hash FROM drizzle.__drizzle_migrations WHERE created_at = 1797100000000)
-     IS DISTINCT FROM '64ca9e8ff458393ca848a2b31dd2cb322782c655e47350e411cd4cab63f35eda' THEN
+     IS DISTINCT FROM '234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab' THEN
     RAISE EXCEPTION 'refused: the recorded 0027 is not the reviewed 0027 file (journal hash differs)';
   END IF;
 END

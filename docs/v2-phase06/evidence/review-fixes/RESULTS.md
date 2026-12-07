@@ -39,3 +39,32 @@ access of any kind. Self-tested by the implementing agent; **no fresh-context re
 * The 42501 path of `assignment_learning_day` for a non-owner writer with a table grant (documented from the code and
   the privilege test, not executed).
 * Browser rendering of the month picker; WebKit/Chromium probes were not re-run.
+
+## Second review (fresh-context AI review of 2f1883a..8d4bd33: no blocker, no major), fixes 2026-12-07
+
+| Finding | Change |
+|---|---|
+| R1 | `planMigrationTarget` refuses (`digest_mismatch`) an applied migration whose recorded digest differs from the tree's file, unless `--accept-changed-applied=<tag,...>` lists exactly the mismatched tags (any other list refused). Documented in `deploy/ovh/RUNBOOK.md`. `teka_test_p06_final` (applied from earlier 0026/0027 files) would now be refused, as intended. |
+| R2 | A head digest mismatch with nothing pending is refused at planning time, whatever the override; `run.ts` header: head "verified after the run". |
+| R3 | `run.sh` documents `TEKA_RB_EXPECT_FINAL_TAG=0027_v2_calendar_learning_days` for this tree and that the B2 labels assume 0026; README and OPEN-GATES record that the 05-C rehearsal (incl. the V1-image rollback at 0027) must be re-run before any release. Not run. |
+| R4 | `--expect-final-tag <tag>` added to `teka_backup_receipt.py` output (+ `test_receipt.py`), `deploy/ovh/backup/README.md`, `deploy/ovh/PRODUCTION_PURPOSE.md`. |
+| R5 | 0027 `calendar_day_refusal`: inverted vacation or inverted range → `calendar_settings_invalid`. New 0027 SHA-256 `234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab`; rollback pin and its unit test updated. |
+| R6 | The journal's last entry must carry the greatest `when`. |
+| R7 | `child-preview.sh`: a valued flag given last (or followed by another flag) dies with "<flag> needs a value" (exit 2) (`second-review/child-preview-trailing-flag.txt`). |
+
+Results:
+
+* Unit 65 files / 1558 tests passed; typecheck exit 0; lint exit 0; `deploy/ovh/backup/tests/test_receipt.py` 12 OK.
+* Integration (targeted, verbose): the same 4 files, 37/37 passed, incl. the R5 test (`second-review/integration-verbose.txt`).
+  The reviewer's parity script was added temporarily in the same run but failed to load (it relied on vitest globals:
+  `beforeAll is not defined`); after adding the vitest import it was re-run alone and passed. The temporary file was
+  removed from the tree; no database was left behind.
+* Parity (reviewer's script, own copy `/private/tmp/teka-p06b-review/parity.test.ts`): **305 rows, 0 mismatches**, 213
+  learning days; `vacEndBeforeStart` now `calendar_settings_invalid`; journal hash = the new digest
+  (`second-review/parity-out.txt`).
+* Rollback re-rehearsal on fresh clones (`second-review/rollback/`): A clean exit 0, catalog and data identical to 0026,
+  re-migration identical; B December refused (exit 3), unchanged; C old digest refused (exit 3), unchanged. Clones
+  dropped.
+* Not re-run after the second review: the end-to-end server checks (filtered list, publish verify, child preview
+  --check); the code they exercise did not change except the child-preview argument parsing (tested above) and the 0027
+  function (covered by integration, parity and rollback). No fresh-context review of the second-review fixes.
