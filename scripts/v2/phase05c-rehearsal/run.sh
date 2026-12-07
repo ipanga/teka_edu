@@ -266,7 +266,7 @@ export default {
   root: "/repo",
   cacheDir: "/tmp/vite-cache",
   resolve: { alias },
-  test: { include: ["scripts/v2/phase05c-rehearsal/learner.rehearsal.ts"], environment: "node", fileParallelism: false, testTimeout: 600000, hookTimeout: 600000 },
+  test: { include: ["scripts/v2/phase05c-rehearsal/learner.rehearsal.ts"], environment: "node", fileParallelism: false, cache: false, fsModuleCache: false, testTimeout: 600000, hookTimeout: 600000 },
 };
 CFG
   dk run --rm --pull never --label "$LABEL" --name "$RIGP-tools-$$-$RANDOM" --network "$NET" \
@@ -278,6 +278,7 @@ CFG
 learner_hid() { python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["householdId"])' "$RUN/learner/state.json"; }
 # The learner relations: V1 history (sessions, events, day bindings, the published synthetic lessons it pins) and V2 attempts.
 LEARNER_V1_RELS="public.learning_session public.activity_event public.session_day_binding public.published_lesson public.lesson_revision"
+HOUSEHOLD_RELS="public.household public.household_membership public.household_invitation public.child_profile public.child_enrollment public.child_grant public.invitation_child_grant"
 LEARNER_V2_RELS="teka_v2_pilot.lesson_attempt teka_v2_pilot.attempt_event teka_v2.child_grade_enrollment"
 fp_equal_rels() { # fp_equal_rels A B REL...: each named relation identical (rows + digest) in both fingerprints
   local a=$1 b=$2 r; shift 2
@@ -368,7 +369,13 @@ rehearse() {
   # edge chain): it is the separate `smoke` command, never approximated here with a bare container.
   if [ "$v1status" = EXACT_VERIFIED ]; then skip v1_rollback_exact_image NOT_EXECUTED "image proven (see v1.json); production-shaped rollback is run.sh smoke"; else skip v1_rollback_exact_image BLOCKED "no exact production V1 image proof: $(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("reason"))' "$RUN/evidence/v1.json")"; fi
   stagejson fingerprint_after_rollback stage fingerprint /run/p05c/evidence/fp-rollback.json
-  step v1_data_preserved_after_rollback $EV fp-subset "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-rollback.json"
+  # Phase 06: the learner's V2 sign-in legitimately writes public.auth_session / auth_rate_limit / audit_event / mail_outbox (sign-in
+  # notice), so the strict subset of the V1 (public.) relations is taken from the fingerprint AFTER the learner writes: release ops,
+  # revoke and emergency off change no existing V1 row (they change V2 release/toggle rows by design; V2 learner rows are checked below). Against the pre-deployment state the household / child /
+  # V1 learning relations are identical (a whole-schema row-loss check is not used: public.auth_rate_limit is a rolling window the
+  # sign-in path prunes by design).
+  step v1_data_preserved_after_rollback $EV fp-subset "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" public.
+  step v1_household_and_learning_identical_since_pre fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-rollback.json" $HOUSEHOLD_RELS $LEARNER_V1_RELS
   # Publish B (superseding edition), revoke, emergency off: the learner history written before them is unchanged.
   step learner_identical_after_release_ops fp_equal_rels "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
 

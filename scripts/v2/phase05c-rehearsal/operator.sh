@@ -519,7 +519,7 @@ b2_stages() {
   # The operator stage wrote nothing into the household / child relations (compared with the end of the base smoke).
   step b2_household_rows_unchanged_by_operator b2_household_equal "$RUN/evidence/fp-after.json" "$RUN/evidence/b2-fp-operator-end.json"
   # Review R-13: V1 still signs in and serves profile / household / child / history through the edge after the operator's V2 rows.
-  stagejson b2_v1_edge_session_after_operator rb_probe session
+  stagejson b2_v1_edge_revisit_after_operator rb_probe revisit
   step b2_fingerprint_entry b2_on_prod rb_fingerprint "$RUN/evidence/b2-fp-entry.json"
   step b2_journal_before b2_on_prod rb_journal "$RUN/evidence/b2-j-before.json"
   stagejson b2_db_head_is_expected_tag b2_head_is_expected "$RUN/evidence/b2-j-before.json"

@@ -95,6 +95,10 @@ function baseEnv(): void {
   process.env.APP_ORIGIN = ORIGIN;
   process.env.MAIL_FROM ||= "Teka Edu (répétition) <ne-pas-repondre@teka-local.test>";
   process.env.BETTER_AUTH_SECRET ||= randomBytes(36).toString("base64url");
+  // The app's test configuration requires an SMTP endpoint; no route ever sends mail here (the harness records mail in memory,
+  // and the rig network is --internal), so a loopback port with nothing listening is configured.
+  process.env.SMTP_HOST ||= "127.0.0.1";
+  process.env.SMTP_PORT ||= "1025";
 }
 
 const START = (date: string) => ({ plannedLesson: { level: "PS", date }, actualDate: date });
@@ -200,8 +204,8 @@ describe.runIf(PHASE === "v2")("learner v2: V2 attempts through the real pilot r
     const ed = editions[0]!;
     const post = (b: unknown) => pilotRoute.POST(req("POST", `/api/v2/pilot/children/${cid}`, { cookie: parent.cookie, body: b }), P({ childId: cid }));
     type Snap = { key: string; revision: number; sequence: number };
-    const open = async (): Promise<Snap> => {
-      const o = await post({ type: "open", lessonVersionId: ed.id });
+    const open = async (replayFromKey: string | null = null): Promise<Snap> => {
+      const o = await post(replayFromKey ? { type: "open", lessonVersionId: ed.id, replay: true, replayFromKey } : { type: "open", lessonVersionId: ed.id });
       expect(o.status).toBe(201);
       return pilotOpenResultWire.parse(await o.json()).session.snapshot as Snap;
     };
@@ -217,8 +221,8 @@ describe.runIf(PHASE === "v2")("learner v2: V2 attempts through the real pilot r
       await step({ type: "answer", activityKey: a.key, answer: { kind: "listen_and_choose", choiceKey: a.params.correctKey } });
       await step({ type: "advance", activityKey: a.key });
     }
-    // A replay is a NEW attempt: open again and start the first activity (left in progress).
-    s = await open();
+    // A replay is a NEW attempt, bound to the completed run's key: start its first activity and leave it in progress.
+    s = await open(s.key);
     await step({ type: "start", activityKey: ed.content.activities[0]!.key });
 
     // Migration 0027: an edition on a non-learning day (a Sunday of the year) is refused by the learning-day trigger.

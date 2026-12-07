@@ -200,7 +200,6 @@ for d in run smoke; do
 done
 # Secret scan: every generated password / token / private key of the work directory must be absent from the evidence.
 python3 -I - "$WORK" "$OUT" <<'PY' || { RC=20; chmod -R go-rwx "$OUT"; touch "$OUT/QUARANTINED-SECRET-FOUND"; die "a secret was found in the evidence copy: $OUT is quarantined (owner only) and must not be shared"; }
-chmod -R a+rX,go-w "$OUT"
 import os, re, sys
 work, out = sys.argv[1:3]
 secrets = set()
@@ -230,6 +229,7 @@ json.dump({"secretsChecked": len(pw), "hits": hits, "scope": "every generated pa
 print({"secretsChecked": len(pw), "hits": hits})
 sys.exit(1 if hits else 0)
 PY
+chmod -R a+rX,go-w "$OUT"
 python3 -I - "$OUT" <<'PY'
 import json, os, sys
 out = sys.argv[1]
