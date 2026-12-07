@@ -204,11 +204,11 @@
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1111-3-INTRO",
-            "version": 1
+            "version": 2
           },
           "promptAudio": {
             "mediaId": "MED2-NOV-V-GS-1111-3-PROMPT",
-            "version": 1
+            "version": 2
           },
           "helpAudio": {
             "mediaId": "MED2-NOV-V-GS-1111-3-HELP",
@@ -220,7 +220,7 @@
           },
           "retryAudio": {
             "mediaId": "MED2-NOV-V-GS-1111-3-RETRY",
-            "version": 1
+            "version": 2
           }
         }
       ]
@@ -511,7 +511,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-INTRO",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "GS"
@@ -523,7 +523,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-PROMPT",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "GS"
@@ -559,7 +559,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-RETRY",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "GS"

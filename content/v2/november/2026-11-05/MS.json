@@ -125,7 +125,7 @@
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-MS-1105-2-INTRO",
-            "version": 1
+            "version": 2
           },
           "promptAudio": {
             "mediaId": "MED2-NOV-V-MS-1105-2-PROMPT",
@@ -374,7 +374,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-MS-1105-2-INTRO",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"

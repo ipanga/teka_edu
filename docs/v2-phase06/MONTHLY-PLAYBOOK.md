@@ -12,12 +12,34 @@ Proven on October (66) and November (63), 2026-12-07. Each month needs its own o
 | 5 | Two fresh-context AI pedagogical reviews (reviewer never sees the author's self-assessment) + a verification pass; disposition registers | `docs/v2-<month>/AI-REVIEW-*.md` |
 | 6 | Consolidated illustration request → Codex CLI on the owner's ChatGPT login (no API key); look at every picture; if the allowance runs out: `PENDING-ILLUSTRATIONS.md`, lessons `WAITING_FOR_ILLUSTRATIONS`, no placeholders | `write-illustration-request.py`, `import-generated-art.py --month` |
 | 7 | Piper, pinned voice, offline container, reuse identical clips; sound-sensitive list; real sounds/phonemes listed, never synthesized | `prep-audio.py`, `synth-<month>.py`, `needs-sound-asset.tsv` |
-| 8 | Media root in `teka_edu-evidence/v2-<month>-<year>/media-root-vN` (0 missing), SHA256SUMS, inventories | `build-october-media.py --month`, `build-inventory.py --month` |
+| 8 | Media root in `teka_edu-evidence/v2-<month>-<year>/media-root-vN` (0 missing), SHA256SUMS, inventories. Every rebuild passes all earlier roots of the month as `--prior-root` (rule O-3 enforced) | `build-october-media.py --month … --prior-root <earlier root> …`, `build-inventory.py --month` |
 | 9 | Merge into the integration branch; all month validators; unit/typecheck/lint | `month.ts <m> full` |
-| 10 | Disposable DB via the normal migrator (no override); publish plan → publish → verify; corrections with `--correct` | `docs/v2-december/tools/publish-december.mjs` (TEKA_V2_MONTH) |
+| 10 | Disposable DB via the normal migrator (no override); publish plan → publish → verify; corrections with `--correct` (see « Corrections » below) | `docs/v2-december/tools/publish-december.mjs` (TEKA_V2_MONTH) |
 | 11 | Probe: Chromium all days, WebKit/Firefox samples, 1440/820/390 px; answer-disclosure check | `probe-december-day.cjs` (TEKA_V2_PROBE_MONTH, TEKA_V2_PROBE_TABLET) |
 | 12 | Review hub `--month <m>=<media root>` (past months priority 3; sound-sensitive stays 1); keep the previous build | `docs/v2-phase06/tools/build-review-hub.py` |
 
-Rules learned: a file whose bytes change gets a new media version (`@2`), never the same id (O-3); clips stay under
-15 s (probe ceiling 17 s); a fixture server serves one month's media folder; never publish, deploy or migrate
+Rules learned: a file whose bytes change gets a new media version (`@2`), never the same id (O-3): add the clip to
+`docs/<month>/media/media-versions.json`, rerun `fill-media.py`, and build the next root with `--prior-root` (it
+refuses a mediaId@version whose bytes changed); clips aim under 15 s, hard ceiling 17 s (the probe's; two November
+intros are 15.4 and 16.6 s); a fixture server serves one month's media folder; never publish, deploy or migrate
 production from this workflow.
+
+## Corrections (`--correct`, review 06-C)
+
+- **Once a lesson of a batch has been corrected, every later run of that batch uses `--correct`**, including the
+  plain verify (`--correct` without `--publish` = plan only: `already_current` for every row means verified). The normal
+  mode refuses a lesson key with more than one version (`lesson_key_used_elsewhere_or_revised`).
+- **Mixed batches:** in `--correct` mode a row whose route and lesson key have no edition at all is a first
+  publication (`to_create`, version 1), so one run can publish new lessons and correct published ones. A route whose
+  key has editions but none visible (withdrawn) is refused in both modes.
+- **Resume policy of the superseded edition:** `closed` by default (open runs on the old version can only be ended
+  as-is; their history is kept). `--resume-policy resume_allowed --old-defects none|<date>/<G>,…` is accepted only when
+  no corrected row is declared defective (a correction that removes a leak or a wrong answer is a defect: keep
+  `closed`), every digest the old edition pins is in `--manifest` (the root the server serves), and each of its
+  mediaId@version still maps to that digest. Otherwise the run is refused before any write. The receipt records the
+  request and each row's policy.
+- **Review flag:** the API requires `review.contentReviewed: true`; for this tool it only means the automated checks
+  ran. The owner words stored with each publication say « Contrôles automatiques seulement : aucune relecture humaine
+  du contenu, médias non approuvés par un humain. » Fixture databases only; this tool is never a production path.
+- Logic and tests: `scripts/v2/publish-correction.ts`, `tests/unit/v2-publish-correction.test.ts` (mocked API),
+  `tests/integration/v2-publish-correction.test.ts` (real route, disposable DB).

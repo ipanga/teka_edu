@@ -9,6 +9,9 @@
 --local      output of make-local-art.py (local-art.json + <mediaId>.webp)
 --generated  output of import-generated-art.py (generated-art.json + <mediaId>.webp)
 --audio      synth-october.py output directory (october-audio.json + <sha256>.wav)
+--prior-root  an EARLIER media root of the same month (repeatable; e.g. media-root-v1 … v3). Rule O-3: a mediaId@version
+             already in a prior root must keep exactly the same bytes (sha256); new bytes need a new version
+             (docs/<month>/media/media-versions.json, then fill-media.py). Any mismatch stops the tool and writes nothing.
 --allow-missing  list (never fake) requests that resolve nowhere yet — AI pictures waiting for generation — in
              NEW_DIR/missing.json instead of stopping; those lessons stay WAITING_FOR_ILLUSTRATIONS
 
@@ -41,6 +44,23 @@ def webp_size(p):
         return im.size
 
 
+def o3_conflicts(assets, prior_roots):
+    """Rule O-3: every (mediaId, version) of the new manifest that a prior root also holds must have the same sha256.
+    Returns "<id>@<v>: <root name> <old sha12> -> <new sha12>" lines, sorted; [] when the rule holds."""
+    out = []
+    for root in prior_roots:
+        f = Path(root) / "manifest.json"
+        if not f.is_file():
+            raise SystemExit("--prior-root %s has no manifest.json" % root)
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        for x in doc if isinstance(doc, list) else doc["assets"]:
+            key = (x["mediaId"], x["version"])
+            new = assets.get(key)
+            if new is not None and new["sha256"] != x["sha256"]:
+                out.append("%s@%s: %s %s -> %s" % (key[0], key[1], Path(root).name, x["sha256"][:12], new["sha256"][:12]))
+    return sorted(out)
+
+
 def main():
     M, argv = month_cfg.pop_month(sys.argv[1:])
     ap = argparse.ArgumentParser()
@@ -48,6 +68,7 @@ def main():
     # extra local-art dirs (local-art.json + <mediaId>.webp) holding earlier months' local candidates, e.g. December r3
     ap.add_argument("--extra-local", action="append", default=[])
     ap.add_argument("--allow-missing", action="store_true")
+    ap.add_argument("--prior-root", action="append", default=[])
     for k in ("local", "generated", "audio", "out"):
         ap.add_argument("--" + k, required=True)
     a = ap.parse_args(argv)
@@ -113,6 +134,11 @@ def main():
                 raise SystemExit("%s: two definitions of %s@%s" % (f, *key))
             assets[key] = entry
             files[entry["sha256"]] = (src, "wav" if entry["mime"] == "audio/wav" else "webp")
+    conflicts = o3_conflicts(assets, a.prior_root)
+    if conflicts:
+        out.rmdir()
+        raise SystemExit("rule O-3: %d mediaId@version would change bytes against a prior root (give each a new version in media-versions.json):\n  %s"
+                         % (len(conflicts), "\n  ".join(conflicts)))
     for sha, (src, ext) in files.items():
         dst = out / ("%s.%s" % (sha, ext))
         try:

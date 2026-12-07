@@ -326,6 +326,18 @@
       ]
     },
     {
+      "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-TURTLE-DOG-BIRD",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une chèvre, une tortue, un chien, un oiseau.",
+      "brief": "Row of 6 library animal sprites (CAT, HEN, GOAT, TURTLE, DOG, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/MS"
+      ]
+    },
+    {
       "mediaId": "MED2-NOV-ART-ROW-CHICK-GOAT-CAT-TURTLE-HEN",
       "version": 1,
       "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, une chèvre, un chat, une tortue, une poule.",

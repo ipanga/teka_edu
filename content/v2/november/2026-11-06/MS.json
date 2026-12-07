@@ -128,19 +128,19 @@
           },
           "promptAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-2-PROMPT",
-            "version": 1
+            "version": 2
           },
           "helpAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-2-HELP",
-            "version": 1
+            "version": 2
           },
           "positiveAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-2-POS",
-            "version": 1
+            "version": 2
           },
           "retryAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-2-RETRY",
-            "version": 1
+            "version": 2
           }
         },
         {
@@ -170,7 +170,7 @@
                 "key": "chien-3",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-TURTLE-BIRD",
                   "version": 1
                 }
               },
@@ -178,7 +178,7 @@
                 "key": "chien-5",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-BIRD-DOG-TURTLE",
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-TURTLE-DOG-BIRD",
                   "version": 1
                 }
               }
@@ -279,8 +279,7 @@
         "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, un oiseau, une tortue.",
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-2:choice:oiseau-5",
-          "MS:ms1106-3:choice:chien-3"
+          "MS:ms1106-2:choice:oiseau-5"
         ]
       },
       {
@@ -293,8 +292,7 @@
         "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une chèvre, un oiseau, un chien, une tortue.",
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, GOAT, BIRD, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-2:choice:oiseau-4",
-          "MS:ms1106-3:choice:chien-5"
+          "MS:ms1106-2:choice:oiseau-4"
         ]
       },
       {
@@ -307,7 +305,8 @@
         "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, une tortue, un oiseau.",
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, TURTLE, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-2:choice:oiseau-6"
+          "MS:ms1106-2:choice:oiseau-6",
+          "MS:ms1106-3:choice:chien-3"
         ]
       },
       {
@@ -321,6 +320,19 @@
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, GOAT, DOG, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
           "MS:ms1106-3:choice:chien-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-TURTLE-DOG-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une chèvre, une tortue, un chien, un oiseau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, GOAT, TURTLE, DOG, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1106-3:choice:chien-5"
         ]
       },
       {
@@ -397,7 +409,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-PROMPT",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"
@@ -409,7 +421,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-HELP",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"
@@ -421,7 +433,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-POS",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"
@@ -433,7 +445,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-RETRY",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"
