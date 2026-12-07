@@ -24,7 +24,7 @@ umask 077
 
 KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$KIT/../../.." && pwd)
-COMMIT="" OUT="" KEEP_WORK=0
+COMMIT="" OUT="" KEEP_WORK=0 ALLOW_DIRTY_KIT=0
 REF=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase05c-2026-12-06/ref
 V1_ARCHIVE_TAR=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase05c-2026-12-06/v1-production-linux-amd64.tar
 V1_IMAGE=sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d
@@ -38,6 +38,7 @@ while [ $# -gt 0 ]; do
     --ref) REF=${2:?}; shift 2;;
     --v1-archive) V1_ARCHIVE_TAR=${2:?}; shift 2;;
     --keep-work) KEEP_WORK=1; shift;;
+    --allow-dirty-kit) ALLOW_DIRTY_KIT=1; shift;;
     *) die "unknown option: $1";;
   esac
 done
@@ -49,12 +50,30 @@ S12=${SHA:0:12}
 LAST=$(git -C "$REPO" show "$SHA:src/server/db/migrations/meta/_journal.json" | python3 -I -c 'import json,sys;print(json.load(sys.stdin)["entries"][-1]["tag"])')
 [ "$LAST" = "$TAG" ] || die "the journal of $S12 ends at $LAST, not $TAG"
 
+# Review R-7: local Docker only (same guard as run.sh; recorded below).
+case "${DOCKER_HOST:-}" in ""|unix:///var/run/docker.sock|unix://"$HOME"/.docker/run/docker.sock) ;; *) die "DOCKER_HOST is set to a non-local endpoint: refusing";; esac
+DCTX=$(docker context show) || die "docker context unavailable"
+[[ "$DCTX" =~ ^(desktop-linux|default)$ ]] || die "active docker context '$DCTX' is not local: refusing"
+# Review R-6: the kit must be committed (its commit is recorded), unless --allow-dirty-kit (then status + diff are recorded).
+KIT_HEAD=$(git -C "$REPO" rev-parse HEAD)
+KIT_DIRTY=$(git -C "$REPO" status --porcelain -- scripts/v2/phase05c-rehearsal)
+[ -z "$KIT_DIRTY" ] || [ "$ALLOW_DIRTY_KIT" = 1 ] || die "the kit has uncommitted changes (commit them, or pass --allow-dirty-kit to record and run them)"
 # No duplicate: refuse if any rig of this rehearsal exists already.
 for n in teka-p06c-rh-run-net teka-p06c-rh-sm-db teka-p06c-rh-sm-edge; do docker network inspect "$n" >/dev/null 2>&1 && die "$n exists: another rehearsal is running (or left over)"; done
 [ -z "$(docker ps -aq --filter name=^teka-p06c-rh-)" ] || die "teka-p06c-rh-* containers exist: another rehearsal is running (or left over)"
 
-mkdir -p "$OUT"; chmod 755 "$OUT"
+# Review R-5: a fresh evidence directory only (stale files would be hashed into the new SHA256SUMS).
+[ ! -e "$OUT" ] || [ -z "$(ls -A "$OUT")" ] || die "$OUT is not empty: use a new evidence directory"
+mkdir -p "$OUT"; chmod 700 "$OUT"
 mkdir "$OUT/.lock" 2>/dev/null || die "$OUT/.lock exists: a rehearsal holds this evidence directory"
+python3 -I - "$OUT/docker-endpoint.json" "$DCTX" "$(docker info --format '{{json .Name}}|{{json .OperatingSystem}}|{{json .Architecture}}|{{json .ServerVersion}}')" "$KIT_HEAD" "$KIT_DIRTY" <<'PYDOCK'
+import json, sys
+out, ctx, info, head, dirty = sys.argv[1:6]
+name, os_, arch, ver = (json.loads(x) for x in info.split("|"))
+json.dump({"dockerContext": ctx, "dockerHostEnv": None, "daemon": {"name": name, "os": os_, "arch": arch, "version": ver},
+           "kitCheckoutHead": head, "kitDirty": dirty.splitlines()}, open(out, "w"), indent=2)
+PYDOCK
+[ -z "$KIT_DIRTY" ] || git -C "$REPO" diff -- scripts/v2/phase05c-rehearsal >"$OUT/kit-dirty.diff"
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/teka-p06c-rh-$S12.XXXXXX"); chmod 700 "$WORK"
 RC=0
 finish() {
@@ -104,13 +123,13 @@ find "$KIT" -maxdepth 1 -type f ! -name '.*' -exec cp {} "$WORK/tree/$KITREL/" \
 git -C "$WORK/tree" init -q && git -C "$WORK/tree" add -A >/dev/null
 
 # ---------------------------------------------------------------- 4. artifact hashes
-python3 -I - "$WORK/tree" "$OUT/artifacts.json" "$SHA" "$(shasum -a 256 "$WORK/ctx.tar" | cut -d' ' -f1)" "$TAG" <<'PY'
+KIT_HEAD=$KIT_HEAD python3 -I - "$WORK/tree" "$OUT/artifacts.json" "$SHA" "$(shasum -a 256 "$WORK/ctx.tar" | cut -d' ' -f1)" "$TAG" <<'PY'
 import hashlib, json, os, sys
 tree, out, sha, ctx, tag = sys.argv[1:6]
 h = lambda p: hashlib.sha256(open(os.path.join(tree, p), "rb").read()).hexdigest()
 mig = "src/server/db/migrations"
 j = json.load(open(os.path.join(tree, mig, "meta/_journal.json")))
-r = {"commit": sha, "gitArchiveSha256": ctx, "expectFinalTag": tag,
+r = {"commit": sha, "gitArchiveSha256": ctx, "expectFinalTag": tag, "kitCheckoutHead": os.environ.get("KIT_HEAD"),
      "journal": {"path": mig + "/meta/_journal.json", "sha256": h(mig + "/meta/_journal.json"), "entries": len(j["entries"]), "lastTag": j["entries"][-1]["tag"]},
      "migrations": [{"tag": e["tag"], "when": e["when"], "sha256": h(f"{mig}/{e['tag']}.sql")} for e in j["entries"]],
      "files": {p: h(p) for p in ("docs/v2-phase06/rollback-0027.sql", "deploy/ovh/db/provision-teka-production.sql",
@@ -126,6 +145,15 @@ WEB_REF=teka-p06c-rh-web:$S12; OP_REF=teka-p06c-rh-operator:$S12
 note "building $WEB_REF and $OP_REF (linux/amd64) from the archive"
 docker build -q --platform linux/amd64 --target runtime --build-arg "TEKA_RELEASE_SHA=$SHA" -t "$WEB_REF" - <"$WORK/ctx.tar" >"$OUT/build-web.id" 2>"$OUT/build-web.log" || { RC=10; die "web build failed (build-web.log)"; }
 docker build -q --platform linux/amd64 --target production-migrator --build-arg "TEKA_RELEASE_SHA=$SHA" -t "$OP_REF" - <"$WORK/ctx.tar" >"$OUT/build-operator.id" 2>"$OUT/build-operator.log" || { RC=11; die "operator build failed (build-operator.log)"; }
+# Review R-8: the rehearsal tools image from the SAME archive (native platform; it only runs the harness): the Dockerfile `deps`
+# stage (root lockfile) plus tools/test-runner (vitest, its own lockfile) for the learner stage.
+TOOLS_DEPS_REF=teka-p06c-rh-tools-deps:$S12; TOOLS_REF=teka-p06c-rh-tools:$S12
+docker build -q --target deps -t "$TOOLS_DEPS_REF" - <"$WORK/ctx.tar" >"$OUT/build-tools-deps.id" 2>"$OUT/build-tools-deps.log" || { RC=15; die "tools deps build failed"; }
+mkdir -p "$WORK/toolsctx/tools/test-runner"
+cp "$WORK/tree/tools/test-runner/package.json" "$WORK/tree/tools/test-runner/package-lock.json" "$WORK/toolsctx/tools/test-runner/"
+printf 'FROM %s\nCOPY tools/test-runner/package.json tools/test-runner/package-lock.json ./tools/test-runner/\nRUN npm ci --prefix tools/test-runner --engine-strict\n' "$TOOLS_DEPS_REF" >"$WORK/toolsctx/Dockerfile"
+docker build -q -t "$TOOLS_REF" "$WORK/toolsctx" >"$OUT/build-tools.id" 2>"$OUT/build-tools.log" || { RC=16; die "tools build failed"; }
+docker image inspect -f '{"ref":"'"$TOOLS_REF"'","id":"{{.Id}}","platform":"{{.Os}}/{{.Architecture}}","workdir":"{{.Config.WorkingDir}}"}' "$TOOLS_REF" >"$OUT/tools-image.json"
 for r in "$WEB_REF" "$OP_REF"; do
   docker image inspect -f '{"ref":"'"$r"'","id":"{{.Id}}","platform":"{{.Os}}/{{.Architecture}}","revision":"{{index .Config.Labels "org.opencontainers.image.revision"}}","title":"{{index .Config.Labels "org.opencontainers.image.title"}}","user":"{{.Config.User}}","layers":{{json .RootFS.Layers}}}' "$r"
 done | python3 -I -c 'import json,sys;rows=[json.loads(l) for l in sys.stdin if l.strip()];json.dump(rows,open(sys.argv[1],"w"),indent=2);[print(r["ref"],r["id"],r["platform"],r["revision"]) for r in rows];sys.exit(0 if all(r["revision"]==sys.argv[2] and r["platform"]=="linux/amd64" for r in rows) else 1)' "$OUT/images.json" "$SHA" || { RC=12; die "image identity mismatch"; }
@@ -154,11 +182,11 @@ export TEKA_RH_OPERATOR_IMAGE=$OP_REF TEKA_RH_CANDIDATE_WEB_IMAGE=$WEB_REF TEKA_
 
 # ---------------------------------------------------------------- 6. `run` rehearsal
 note "run.sh run"
-rc_run=0; bash "$WORK/tree/$KITREL/run.sh" run "${V1ARGS[@]}" --run-dir "$WORK/run" >"$OUT/run.txt" 2>&1 || rc_run=$?
+rc_run=0; bash "$WORK/tree/$KITREL/run.sh" run "${V1ARGS[@]}" --tools-image "$TOOLS_REF" --run-dir "$WORK/run" >"$OUT/run.txt" 2>&1 || rc_run=$?
 note "run.sh run exit $rc_run"
 # ---------------------------------------------------------------- 7. smoke + operator + B2
 note "operator.sh all"
-rc_op=0; bash "$WORK/tree/$KITREL/operator.sh" all "${V1ARGS[@]}" --operator-image "$OP_REF" --scope full --run-dir "$WORK/smoke" >"$OUT/operator-all.txt" 2>&1 || rc_op=$?
+rc_op=0; bash "$WORK/tree/$KITREL/operator.sh" all "${V1ARGS[@]}" --tools-image "$TOOLS_REF" --operator-image "$OP_REF" --scope full --run-dir "$WORK/smoke" >"$OUT/operator-all.txt" 2>&1 || rc_op=$?
 note "operator.sh all exit $rc_op"
 
 # ---------------------------------------------------------------- 8. evidence (no secret may leave the work directory)
@@ -170,9 +198,9 @@ for d in run smoke; do
   [ -f "$WORK/$d/backups/b2/db.dump.age.sha256" ] && cp "$WORK/$d/backups/b2/db.dump.age.sha256" "$OUT/$d/b2-backup-ciphertext.sha256"
   for b in a b; do [ -d "$WORK/$d/backups/$b" ] && for f in db.dump globals.sql media.tar; do [ -f "$WORK/$d/backups/$b/$f.age.sha256" ] && cp "$WORK/$d/backups/$b/$f.age.sha256" "$OUT/$d/backup-$b-$f.age.sha256"; done; done
 done
-chmod -R a+rX,go-w "$OUT"
 # Secret scan: every generated password / token / private key of the work directory must be absent from the evidence.
-python3 -I - "$WORK" "$OUT" <<'PY' || { RC=20; die "a secret was found in the evidence copy; evidence must not be shared"; }
+python3 -I - "$WORK" "$OUT" <<'PY' || { RC=20; chmod -R go-rwx "$OUT"; touch "$OUT/QUARANTINED-SECRET-FOUND"; die "a secret was found in the evidence copy: $OUT is quarantined (owner only) and must not be shared"; }
+chmod -R a+rX,go-w "$OUT"
 import os, re, sys
 work, out = sys.argv[1:3]
 secrets = set()
@@ -195,8 +223,10 @@ for s in secrets:
 hits = []
 for root, _, files in os.walk(out):
     for f in files:
+        if f == "secret-scan.json": continue
         t = open(os.path.join(root, f), errors="replace").read()
         if any(s in t for s in pw if len(s) >= 20): hits.append(os.path.relpath(os.path.join(root, f), out))
+json.dump({"secretsChecked": len(pw), "hits": hits, "scope": "every generated password, DSN password, token and private key of the work directory"}, open(os.path.join(out, "secret-scan.json"), "w"), indent=2)
 print({"secretsChecked": len(pw), "hits": hits})
 sys.exit(1 if hits else 0)
 PY

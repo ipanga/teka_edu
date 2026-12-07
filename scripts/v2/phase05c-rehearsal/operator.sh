@@ -437,6 +437,29 @@ b2_wrong_tag() { # a migrate pinned to an earlier tag than the tree's journal en
   [ "$t" != 0026_v2_release ] || { echo "the expected tag is 0026_v2_release: wrong-tag probe needs another tag"; return 1; }
   b2_refused b2_migrate_wrong_tag 'refused: target_mismatch' prodops migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" --expect-final-tag 0026_v2_release
 }
+b2_wrong_tag_later() { # a pin to a LATER (non-existent) tag than the tree's journal end is refused too
+  b2_refused b2_migrate_later_tag 'refused: target_mismatch' prodops migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" --expect-final-tag 9999_not_in_this_tree
+}
+# The owner-reviewed escape hatch: with the applied 0026 digest changed, --accept-changed-applied must list EXACTLY that tag. A wrong
+# list is refused; the exact list is accepted (nothing pending: applied 0). The original digest is put back afterwards (always).
+b2_accept_changed() {
+  local id orig rc=0 out bk; bk=$(cat "$RUN/backups/b2/db.dump.age.sha256")
+  id=$(rbsql -c "select id from drizzle.__drizzle_migrations order by id desc offset 1 limit 1")
+  orig=$(rbsql -c "select hash from drizzle.__drizzle_migrations where id = $id")
+  local tag; tag=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-2]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  local wrong; wrong=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-3]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  rb_journal "$RUN/opwork/j.accept.orig"
+  rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
+  { b2_refused b2_accept_wrong_list 'refused: digest_mismatch' prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$wrong" &&
+    out=$(prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$tag" 2>&1) &&
+    printf '%s\n' "$out" >"$RUN/evidence/b2_accept_exact_list.txt" &&
+    printf '%s\n' "$out" | grep -q "accepted by --accept-changed-applied: $tag" &&
+    printf '%s\n' "$out" | grep -q 'migrate ok: applied 0,'; } || rc=1
+  rbsql -c "update drizzle.__drizzle_migrations set hash = '$orig' where id = $id" >/dev/null
+  rb_journal "$RUN/opwork/j.accept.restored"
+  $EV list-equal "$RUN/opwork/j.accept.orig" "$RUN/opwork/j.accept.restored" || { echo "journal not restored"; return 1; }
+  [ "$rc" = 0 ] && echo "wrong list ($wrong) refused; exact list ($tag) accepted, applied 0; digest restored"
+}
 # b2_tamper INDEX NAME: replace the recorded digest of one applied migration (journal row by application order, 1-based from the end), run
 # the pinned migrate, expect digest_mismatch, then put the digest back (always) and require the journal to be identical to before.
 b2_tamper() {
@@ -453,7 +476,10 @@ b2_tamper() {
   return $rc
 }
 B2_RESTORE_DB=teka_p06c_restore
-b2_on_copy() { RB_SQLDB=$B2_RESTORE_DB "$@"; }   # b2_on_copy rb_fingerprint|rb_journal FILE: the same reader on the restored copy
+b2_on_copy() { RB_SQLDB=$B2_RESTORE_DB "$@"; b2_read_db_is "$2" "$B2_RESTORE_DB"; }   # b2_on_copy rb_fingerprint|rb_journal FILE: the same reader on the restored copy
+# Review R-3: the sidecar FILE.db written by rb_fingerprint / rb_journal names the database actually read; it must be the expected one.
+b2_read_db_is() { local d; d=$(cut -d'|' -f1 "$1.db"); [ "$d" = "$2" ] || { echo "$1 was read from '$d', not $2"; return 1; }; echo "$(basename "$1") read from $(cat "$1.db")"; }
+b2_on_prod() { "$@"; b2_read_db_is "$2" "$RB_DB"; }
 b2_restore_fresh() { # the encrypted B2 dump restored into a NEW database of the same cluster (owners kept); a wrong key was already refused
   rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "create database $B2_RESTORE_DB template template0 encoding 'UTF8'" </dev/null
   age -d -i "$RUN/keys/b2.agekey" "$RUN/backups/b2/db.dump.age" | rbpg pg_restore -U postgres -d "$B2_RESTORE_DB" --exit-on-error
@@ -463,16 +489,39 @@ b2_restore_fresh() { # the encrypted B2 dump restored into a NEW database of the
 b2_down_0027_copy() {
   rbpg sh -c 'cat >/tmp/rollback-0027.sql' <"$REPO/docs/v2-phase06/rollback-0027.sql"
   rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_RESTORE_DB" -c "set role teka_migrator" -f /tmp/rollback-0027.sql </dev/null
-  local r; r=$(RB_SQLDB=$B2_RESTORE_DB rbsql -c "select (select count(*) from drizzle.__drizzle_migrations)::text || '|' || (select count(*) from pg_constraint where conname = 'lesson_edition_pilot_window')::text || '|' || (pg_catalog.to_regprocedure('teka_v2.calendar_day_refusal(jsonb,date)') is null)::text")
-  echo "copy after down script: journal|constraint|function-gone = $r"
-  [ "$r" = "$(( $(python3 -I -c 'import json,sys;print(len(json.load(open(sys.argv[1]))["entries"]))' "$REPO/src/server/db/migrations/meta/_journal.json") - 1 ))|1|true" ]
+  # Review R-9: every object 0027 adds is gone (both triggers, all three functions), the 0026 constraint and table comment are
+  # back, the journal is one shorter and its head is 0026; rows are compared separately (b2_down_0027_kept_all_rows).
+  local r want
+  r=$(RB_SQLDB=$B2_RESTORE_DB rbsql -c "select json_build_object(
+      'db', current_database(),
+      'journal', (select count(*) from drizzle.__drizzle_migrations),
+      'headCreatedAt', (select max(created_at) from drizzle.__drizzle_migrations)::text,
+      'constraint0026', (select count(*) from pg_constraint where conrelid = 'teka_v2_pilot.lesson_edition'::regclass and conname = 'lesson_edition_pilot_window'),
+      'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')),
+      'functions0027', (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where (n.nspname, p.proname) in (('teka_v2', 'calendar_day_refusal'), ('teka_v2', 'assignment_learning_day'), ('teka_v2_pilot', 'edition_learning_day'))),
+      'tableComment', obj_description('teka_v2_pilot.lesson_edition'::regclass, 'pg_class'))")
+  echo "$r" >"$RUN/evidence/b2-down-0027-catalog.json"
+  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(len(e)-1, e[-2]["when"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  python3 -I - "$r" "$want" "$B2_RESTORE_DB" <<'PY2'
+import json, sys
+r = json.loads(sys.argv[1]); n, head = sys.argv[2].split(); db = sys.argv[3]
+ok = (r["db"] == db and r["journal"] == int(n) and r["headCreatedAt"] == head and r["constraint0026"] == 1 and r["triggers0027"] == 0 and r["functions0027"] == 0
+      and isinstance(r["tableComment"], str) and "September date" in r["tableComment"])
+print(json.dumps({"ok": ok, **r}))
+sys.exit(0 if ok else 1)
+PY2
 }
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
   step b2_v1_serving_on_migrated_db b2_v1_serving
-  step b2_fingerprint_entry rb_fingerprint "$RUN/evidence/b2-fp-entry.json"
-  step b2_journal_before rb_journal "$RUN/evidence/b2-j-before.json"
+  step b2_fingerprint_operator_end b2_on_prod rb_fingerprint "$RUN/evidence/b2-fp-operator-end.json"
+  # The operator stage wrote nothing into the household / child relations (compared with the end of the base smoke).
+  step b2_household_rows_unchanged_by_operator b2_household_equal "$RUN/evidence/fp-after.json" "$RUN/evidence/b2-fp-operator-end.json"
+  # Review R-13: V1 still signs in and serves profile / household / child / history through the edge after the operator's V2 rows.
+  stagejson b2_v1_edge_session_after_operator rb_probe session
+  step b2_fingerprint_entry b2_on_prod rb_fingerprint "$RUN/evidence/b2-fp-entry.json"
+  step b2_journal_before b2_on_prod rb_journal "$RUN/evidence/b2-j-before.json"
   stagejson b2_db_head_is_expected_tag b2_head_is_expected "$RUN/evidence/b2-j-before.json"
   step b2_newer_migrator_verify_after_rollback prodops verify
   step b2_backup_encrypted b2_backup
@@ -480,11 +529,13 @@ b2_stages() {
   step b2_newer_migrator_migrate_is_noop b2_migrate_noop
   step b2_newer_migrator_migrate_repeat_is_noop b2_migrate_noop
   step b2_migrate_wrong_tag_refused b2_wrong_tag
+  step b2_migrate_later_tag_refused b2_wrong_tag_later
+  step b2_accept_changed_applied_exact_only b2_accept_changed
   step b2_changed_applied_digest_refused b2_tamper 2 b2_tamper_applied
   step b2_changed_head_digest_refused b2_tamper 1 b2_tamper_head
-  step b2_journal_after_tools rb_journal "$RUN/evidence/b2-j-tools.json"
+  step b2_journal_after_tools b2_on_prod rb_journal "$RUN/evidence/b2-j-tools.json"
   step b2_journal_unchanged_by_tools $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-tools.json"
-  step b2_fingerprint_after_tools rb_fingerprint "$RUN/evidence/b2-fp-tools.json"
+  step b2_fingerprint_after_tools b2_on_prod rb_fingerprint "$RUN/evidence/b2-fp-tools.json"
   step b2_data_unchanged_by_tools $EV fp-equal "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-tools.json"
   step b2_restore_fresh_db b2_restore_fresh
   step b2_fingerprint_restored b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-restored.json"
@@ -495,13 +546,13 @@ b2_stages() {
   step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
   step b2_down_0027_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json"
   step b2_forward_deploy b2_forward_deploy
-  step b2_journal_after_forward rb_journal "$RUN/evidence/b2-j-forward.json"
+  step b2_journal_after_forward b2_on_prod rb_journal "$RUN/evidence/b2-j-forward.json"
   step b2_journal_unchanged_by_forward $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-forward.json"
   step b2_forward_verify prodops verify
-  step b2_fingerprint_after_forward rb_fingerprint "$RUN/evidence/b2-fp-forward.json"
+  step b2_fingerprint_after_forward b2_on_prod rb_fingerprint "$RUN/evidence/b2-fp-forward.json"
   step b2_v2_rows_unchanged_by_forward $EV fp-equal "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json" teka_v2
   step b2_v1_rows_not_lost_by_forward $EV fp-no-row-loss "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json" public.
-  step b2_household_rows_unchanged_since_smoke b2_household_equal "$RUN/evidence/fp-after.json" "$RUN/evidence/b2-fp-forward.json"
+  step b2_household_rows_unchanged_by_b2 b2_household_equal "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json"
   step b2_forward_toggles_closed op_toggles_are closed
   skip b2_exact_v1_migrator_refusal NOT_EXECUTED "the exact V1 migrator image is not in the archived release evidence; its refusal of the V2 schemas is a code finding (run.ts v1 rule), not re-observed"
 }
@@ -540,6 +591,7 @@ operator_stage() {
   : >"$RUN/operator-events.jsonl"; mkdir -p "$RUN/opwork"; chmod 700 "$RUN/opwork"
   trap 'operator_finish' EXIT
   echo "operator image: $OP_IMAGE_ID ($OP_PLATFORM); scope: $SCOPE"
+  docker_endpoint_guard
 
   step op_gate_smoke op_gate_smoke
   step op_gate_lab op_gate_lab

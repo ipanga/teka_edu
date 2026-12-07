@@ -4,7 +4,9 @@
   ev      <events.jsonl> <name> <status> [detail]     append one event (epoch milliseconds, no secret)
   now                                                  print epoch milliseconds
   fp-subset <before.json> <after.json> [prefix]        exit 0 iff every relation of BEFORE exists in AFTER with identical rows + digest
-  fp-equal  <a.json> <b.json> [prefix]                 exit 0 iff both fingerprints are identical (optionally only relations starting with prefix)
+  fp-equal  <a.json> <b.json> [prefix]                 exit 0 iff both fingerprints are identical (optionally only relations starting with prefix;
+                                                       a prefix matching no relation fails)
+  fp-nonempty <fp.json> <relation>...                  exit 0 iff every named relation is present with at least one row
   list-equal <a.json> <b.json>                         exit 0 iff both are JSON lists, equal in length, order and every element
   journal-append <pre.json> <migrated.json> <v1-tag>   exit 0 iff migrated journal = pre journal + repository entries after the V1 tag
   v1proof   <proof.json> <image-ref> <image-id> [--attested F] [--archive F] [--platform P]
@@ -54,6 +56,10 @@ def main(argv):
         prefix = argv[4] if len(argv) > 4 else ""  # optional: only relations whose name starts with this prefix
         a = {k: v for k, v in a.items() if k.startswith(prefix)}
         b = {k: v for k, v in b.items() if k.startswith(prefix)}
+        if prefix and not a and not b:
+            # Review R-4: a prefix that matches no relation would compare {} == {} and pass vacuously; refuse it.
+            print(json.dumps({"ok": False, "differing": [], "relationsBefore": 0, "relationsAfter": 0, "problem": "prefix_matches_no_relation"}))
+            sys.exit(1)
         if cmd == "fp-equal":
             ok = a == b
             diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
@@ -62,6 +68,13 @@ def main(argv):
             ok = not diff
         print(json.dumps({"ok": ok, "differing": diff[:20], "relationsBefore": len(a), "relationsAfter": len(b)}))
         sys.exit(0 if ok else 1)
+    elif cmd == "fp-nonempty":
+        # fp-nonempty <fp.json> <relation>...: every named relation exists in the fingerprint and holds at least one row
+        # (Phase 06, review R-1: an "equal" fingerprint of an empty relation proves nothing).
+        a = load(argv[2])
+        bad = [r for r in argv[3:] if a.get(r, {}).get("rows", 0) < 1]
+        print(json.dumps({"ok": not bad and len(argv) > 3, "empty": bad, "rows": {r: a.get(r, {}).get("rows") for r in argv[3:]}}))
+        sys.exit(0 if not bad and len(argv) > 3 else 1)
     elif cmd == "list-equal":
         # list-equal <a.json> <b.json>: both documents must be JSON lists and equal element by element, in order (journal dumps).
         a, b = load(argv[2]), load(argv[3])
