@@ -1,7 +1,8 @@
 {
-  "commit": "54850b87238c651c361919a3fcacd0b45fa8a756",
-  "gitArchiveSha256": "47764a2e7d6a76a0f0873eab998dd0f329b9c7e9fd983cd4ddc91c8634d32b98",
+  "commit": "79dff1416278a0b8f0e30f9f0f836b96107d55f3",
+  "gitArchiveSha256": "3c1b894c5771ae1fc9dbb392100b6d9c5ab4f3f247b4b7dd7cde0ee06e50245e",
   "expectFinalTag": "0027_v2_calendar_learning_days",
+  "kitCheckoutHead": "79dff1416278a0b8f0e30f9f0f836b96107d55f3",
   "journal": {
     "path": "src/server/db/migrations/meta/_journal.json",
     "sha256": "ae1bc7cf6b2a4fd663f54774f284269176818a4acbfb0319696cfd087323f4ed",

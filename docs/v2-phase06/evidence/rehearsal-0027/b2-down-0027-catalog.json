@@ -1,0 +1,1 @@
+{"db" : "teka_p06c_restore", "journal" : 27, "headCreatedAt" : "1797000000000", "constraint0026" : 1, "triggers0027" : 0, "functions0027" : 0, "tableComment" : "Immutable fixture lesson editorial versions; one route (calendar profile version, grade, September date, slot) per lesson_key."}

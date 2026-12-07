@@ -2,7 +2,6 @@
  "verdict": "PASS_WITH_BLOCKERS",
  "failed": [],
  "notExecutedOrBlocked": [
-  "progress_write",
   "v1_rollback_exact_image"
  ],
  "v1": {
@@ -18,251 +17,295 @@
    "attestedRevision": "17d3b785537f8e0f70661386e819fdc2bfcdbef1"
   }
  },
- "rtoMs": 10495,
- "rpoMs": 869,
+ "rtoMs": 10688,
+ "rpoMs": 935,
  "steps": {
   "setup": {
-   "ms": 225,
+   "ms": 216,
    "status": "PASS"
   },
   "rig_up": {
-   "ms": 3954,
+   "ms": 3926,
    "status": "PASS"
   },
   "tls_probes": {
-   "ms": 1354,
+   "ms": 1088,
    "status": "PASS"
   },
   "prepare_src": {
-   "ms": 1087,
+   "ms": 1444,
    "status": "PASS"
   },
   "init_db": {
-   "ms": 1202,
+   "ms": 1320,
    "status": "PASS"
   },
   "migrate_to_v1": {
-   "ms": 1282,
+   "ms": 1312,
    "status": "PASS"
   },
   "curriculum_seal": {
-   "ms": 1473,
+   "ms": 1528,
    "status": "PASS"
   },
   "seed_v1": {
-   "ms": 147,
+   "ms": 156,
+   "status": "PASS"
+  },
+  "learner_v1": {
+   "ms": 3595,
    "status": "PASS"
   },
   "facts_v1": {
-   "ms": 1029,
+   "ms": 1007,
    "status": "PASS"
   },
   "facts_v1_least_privilege": {
-   "ms": 151,
+   "ms": 132,
    "status": "PASS"
   },
   "fingerprint_pre": {
-   "ms": 1067,
+   "ms": 1016,
    "status": "PASS"
   },
   "journal_pre": {
-   "ms": 1030,
-   "status": "PASS"
-  },
-  "backup_a": {
-   "ms": 451,
-   "status": "PASS"
-  },
-  "backup_a_verify": {
-   "ms": 227,
-   "status": "PASS"
-  },
-  "migrate_all": {
-   "ms": 1055,
-   "status": "PASS"
-  },
-  "facts_v2": {
-   "ms": 1006,
-   "status": "PASS"
-  },
-  "facts_v2_least_privilege": {
-   "ms": 137,
-   "status": "PASS"
-  },
-  "fingerprint_migrated": {
-   "ms": 1005,
-   "status": "PASS"
-  },
-  "journal_migrated": {
    "ms": 960,
    "status": "PASS"
   },
+  "learner_v1_rows_present_pre": {
+   "ms": 140,
+   "status": "PASS"
+  },
+  "backup_a": {
+   "ms": 450,
+   "status": "PASS"
+  },
+  "backup_a_verify": {
+   "ms": 238,
+   "status": "PASS"
+  },
+  "migrate_all": {
+   "ms": 1051,
+   "status": "PASS"
+  },
+  "facts_v2": {
+   "ms": 1009,
+   "status": "PASS"
+  },
+  "facts_v2_least_privilege": {
+   "ms": 132,
+   "status": "PASS"
+  },
+  "fingerprint_migrated": {
+   "ms": 1020,
+   "status": "PASS"
+  },
+  "journal_migrated": {
+   "ms": 1077,
+   "status": "PASS"
+  },
   "migration_journal_prefix_and_append": {
-   "ms": 143,
-   "status": "PASS"
-  },
-  "v1_data_preserved_after_migration": {
-   "ms": 146,
-   "status": "PASS"
-  },
-  "toggles_default": {
-   "ms": 972,
-   "status": "PASS"
-  },
-  "toggles_default_off": {
-   "ms": 138,
-   "status": "PASS"
-  },
-  "make_keys": {
-   "ms": 963,
-   "status": "PASS"
-  },
-  "make_package_a": {
-   "ms": 985,
-   "status": "PASS"
-  },
-  "make_package_b": {
-   "ms": 992,
-   "status": "PASS"
-  },
-  "store_integrity_a": {
-   "ms": 1012,
-   "status": "PASS"
-  },
-  "rel_calendar": {
-   "ms": 1242,
-   "status": "PASS"
-  },
-  "rel_publish_a": {
-   "ms": 1021,
-   "status": "PASS"
-  },
-  "rel_invite_h1": {
-   "ms": 990,
-   "status": "PASS"
-  },
-  "rel_invite_h2": {
-   "ms": 962,
-   "status": "PASS"
-  },
-  "rel_read_only": {
-   "ms": 973,
-   "status": "PASS"
-  },
-  "rel_write_on": {
-   "ms": 957,
-   "status": "PASS"
-  },
-  "rel_publish_b": {
-   "ms": 1033,
-   "status": "PASS"
-  },
-  "store_integrity_ab": {
-   "ms": 1171,
-   "status": "PASS"
-  },
-  "history_after_publish": {
-   "ms": 1036,
-   "status": "PASS"
-  },
-  "rel_revoke_h2": {
-   "ms": 1018,
-   "status": "PASS"
-  },
-  "rel_emergency_off": {
-   "ms": 1044,
-   "status": "PASS"
-  },
-  "toggles_off": {
-   "ms": 969,
-   "status": "PASS"
-  },
-  "toggles_closed": {
-   "ms": 139,
-   "status": "PASS"
-  },
-  "history_after_off": {
-   "ms": 953,
-   "status": "PASS"
-  },
-  "fingerprint_after_rollback": {
-   "ms": 1031,
-   "status": "PASS"
-  },
-  "v1_data_preserved_after_rollback": {
-   "ms": 144,
-   "status": "PASS"
-  },
-  "backup_b": {
-   "ms": 445,
-   "status": "PASS"
-  },
-  "backup_b_verify": {
-   "ms": 226,
-   "status": "PASS"
-  },
-  "disaster_remove_cluster": {
-   "ms": 267,
-   "status": "PASS"
-  },
-  "restore_cluster": {
-   "ms": 3753,
-   "status": "PASS"
-  },
-  "restore_data": {
-   "ms": 747,
-   "status": "PASS"
-  },
-  "fingerprint_restored": {
-   "ms": 1075,
-   "status": "PASS"
-  },
-  "journal_restored": {
-   "ms": 975,
-   "status": "PASS"
-  },
-  "restored_journal_equals_migrated": {
    "ms": 135,
    "status": "PASS"
   },
-  "restored_equals_backup_b": {
-   "ms": 143,
+  "v1_data_preserved_after_migration": {
+   "ms": 138,
    "status": "PASS"
   },
-  "restored_store_integrity": {
+  "learner_v1_identical_after_migration": {
+   "ms": 400,
+   "status": "PASS"
+  },
+  "toggles_default": {
+   "ms": 1034,
+   "status": "PASS"
+  },
+  "toggles_default_off": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "make_keys": {
+   "ms": 992,
+   "status": "PASS"
+  },
+  "make_package_a": {
+   "ms": 1041,
+   "status": "PASS"
+  },
+  "make_package_b": {
+   "ms": 1080,
+   "status": "PASS"
+  },
+  "store_integrity_a": {
+   "ms": 1127,
+   "status": "PASS"
+  },
+  "rel_calendar": {
+   "ms": 1301,
+   "status": "PASS"
+  },
+  "rel_publish_a": {
+   "ms": 1102,
+   "status": "PASS"
+  },
+  "rel_invite_h1": {
+   "ms": 1013,
+   "status": "PASS"
+  },
+  "rel_invite_h2": {
+   "ms": 1032,
+   "status": "PASS"
+  },
+  "rel_invite_learner": {
    "ms": 1030,
    "status": "PASS"
   },
+  "rel_read_only": {
+   "ms": 1030,
+   "status": "PASS"
+  },
+  "rel_write_on": {
+   "ms": 1000,
+   "status": "PASS"
+  },
+  "learner_v2": {
+   "ms": 2572,
+   "status": "PASS"
+  },
+  "fingerprint_learner": {
+   "ms": 1095,
+   "status": "PASS"
+  },
+  "learner_rows_present_after_v2": {
+   "ms": 138,
+   "status": "PASS"
+  },
+  "rel_publish_b": {
+   "ms": 1082,
+   "status": "PASS"
+  },
+  "store_integrity_ab": {
+   "ms": 1016,
+   "status": "PASS"
+  },
+  "history_after_publish": {
+   "ms": 1019,
+   "status": "PASS"
+  },
+  "rel_revoke_h2": {
+   "ms": 1016,
+   "status": "PASS"
+  },
+  "rel_emergency_off": {
+   "ms": 1007,
+   "status": "PASS"
+  },
+  "toggles_off": {
+   "ms": 1010,
+   "status": "PASS"
+  },
+  "toggles_closed": {
+   "ms": 130,
+   "status": "PASS"
+  },
+  "history_after_off": {
+   "ms": 966,
+   "status": "PASS"
+  },
+  "fingerprint_after_rollback": {
+   "ms": 1048,
+   "status": "PASS"
+  },
+  "v1_data_preserved_after_rollback": {
+   "ms": 138,
+   "status": "PASS"
+  },
+  "v1_household_and_learning_identical_since_pre": {
+   "ms": 913,
+   "status": "PASS"
+  },
+  "learner_identical_after_release_ops": {
+   "ms": 613,
+   "status": "PASS"
+  },
+  "backup_b": {
+   "ms": 478,
+   "status": "PASS"
+  },
+  "backup_b_verify": {
+   "ms": 229,
+   "status": "PASS"
+  },
+  "disaster_remove_cluster": {
+   "ms": 288,
+   "status": "PASS"
+  },
+  "restore_cluster": {
+   "ms": 3867,
+   "status": "PASS"
+  },
+  "restore_data": {
+   "ms": 720,
+   "status": "PASS"
+  },
+  "fingerprint_restored": {
+   "ms": 1165,
+   "status": "PASS"
+  },
+  "journal_restored": {
+   "ms": 1015,
+   "status": "PASS"
+  },
+  "restored_journal_equals_migrated": {
+   "ms": 136,
+   "status": "PASS"
+  },
+  "restored_equals_backup_b": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "learner_rows_present_restored": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "restored_store_integrity": {
+   "ms": 1016,
+   "status": "PASS"
+  },
   "facts_restored": {
-   "ms": 1168,
+   "ms": 1004,
    "status": "PASS"
   },
   "facts_restored_least_privilege": {
-   "ms": 152,
+   "ms": 136,
    "status": "PASS"
   },
   "post_backup_marker_lost": {
-   "ms": 169,
+   "ms": 166,
    "status": "PASS"
   },
   "restore_point_a": {
-   "ms": 561,
+   "ms": 559,
    "status": "PASS"
   },
   "fingerprint_point_a": {
-   "ms": 1159,
+   "ms": 1061,
    "status": "PASS"
   },
   "journal_point_a": {
-   "ms": 1211,
+   "ms": 994,
    "status": "PASS"
   },
   "point_a_journal_equals_pre": {
-   "ms": 240,
+   "ms": 142,
    "status": "PASS"
   },
   "point_a_equals_pre_deployment": {
-   "ms": 184,
+   "ms": 142,
+   "status": "PASS"
+  },
+  "learner_v1_rows_present_point_a": {
+   "ms": 131,
    "status": "PASS"
   }
  },
