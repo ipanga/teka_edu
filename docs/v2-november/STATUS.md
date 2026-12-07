@@ -4,7 +4,9 @@
 fixes self-applied) / **not human-reviewed** / **rights open**. Media are local candidates: no picture has had a human
 illustration review, no clip has been listened to, nothing is published, released or pushed.
 
-## Phase D (2026-12-07): verification round 3 applied — current media root `media-root-v2`
+## Phase E (2026-12-07): gs1125-1 intro shortened (17.49 s → 12.71 s); current media root `media-root-v3` (1323 assets, missing 0; v2 kept). See `AI-REVIEW-3-DISPOSITION.md` § Phase E.
+
+## Phase D (2026-12-07): verification round 3 applied — media root `media-root-v2`
 
 `AI-REVIEW-3-VERIFY.md` (09a3b8b, fresh-context AI verification: 0 BLOCKER, 1 MAJOR, 7 MINOR; all 15 AI pictures
 acceptable as candidates) is answered in `AI-REVIEW-3-DISPOSITION.md`: the major (ps1126-2 help leak) is fixed; 4 minors
