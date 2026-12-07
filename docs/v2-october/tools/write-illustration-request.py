@@ -24,7 +24,11 @@ M = month_cfg.MONTHS["october"]
 ROOTS = month_cfg.MEDIA_ROOTS
 BASE_REFS = ["MED2-PILOT-GARDEN@2", "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1", "MED2-P04-ART-B3-GS-BUCKET-FILL@1", "MED2-P04-ART-B3-PS-OKA-SWEEP@1"]
 SERIES_REFS = {"FACE": ["MED2-DEC-ART-CHILD-LOOKS@1", "MED2-DEC-ART-CHILD-SMELLS@1"], "BODY": ["MED2-DEC-ART-CHILD-LOOKS@1", "MED2-P04-ART-WAVE@1"],
-               "ABOVE": ["MED2-P04-ART-CUP@1", "MED2-P04-ART-B3-PS-BUCKET@1"], "GARDEN": ["MED2-P04-ART-B3-GS-BUCKET-FILL@1", "MED2-P04-ART-B3-GS-WATERING-CAN@1"]}
+               "ABOVE": ["MED2-P04-ART-CUP@1", "MED2-P04-ART-B3-PS-BUCKET@1"], "GARDEN": ["MED2-P04-ART-B3-GS-BUCKET-FILL@1", "MED2-P04-ART-B3-GS-WATERING-CAN@1"],
+               # November series (October series names never use these keys)
+               "GOAT": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-P04-ART-B3-PS-GOAT@1", "MED2-OCT-ART-GS-GARDEN-WATER@1"],
+               "WASH": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-DEC-ART-STORY-WASH@1", "MED2-P04-ART-B2-GS-RAIN@1"],
+               "PORTRAIT": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-DEC-ART-STORY-WASH@1"]}
 SIZE = {"square": "square 1:1, 1254x1254", "wide": "landscape 3:2, 1536x1024"}
 STYLE = ("Style: match the attached reference pictures exactly (the approved Teka Edu \"Le jardin d'Oka\" library): professional "
          "preschool picture-book illustration, soft textured gouache/watercolour look, warm natural colours, clean brown outlines, "
@@ -61,6 +65,27 @@ def ref_path(ref):
     return next(r / (sha + ".webp") for r in ROOTS if (r / (sha + ".webp")).is_file())
 
 
+def usage_of(M):
+    """mediaId -> [(lessonId, activityKey, role, objectiveId, kind)] for the month's lessons."""
+    out = {}
+    for f in sorted((ROOT / M["content"]).glob("*/*.json")):
+        lesson = json.loads(f.read_text(encoding="utf-8"))
+        lid, acts = lesson["lessonId"], lesson["fixture"]["lesson"]["activities"]
+        for a in acts:
+            p = a["params"]
+            refs = [("intro", a["introIllustration"])]
+            for k, role in (("choices", "choice"), ("groups", "group"), ("items", "item"), ("targets", "target"), ("steps", "step")):
+                for o in p.get(k, []):
+                    right = (k == "choices" and o["key"] == p.get("correctKey"))
+                    refs.append(("%s%s" % (role, " (answer)" if right else ""), o["illustration"]))
+            if "model" in p and "illustration" in p["model"]:
+                refs.append(("model", p["model"]["illustration"]))
+            for role, ref in refs:
+                if ref["mediaId"].startswith(M["prefix"]):
+                    out.setdefault(ref["mediaId"], []).append((lid, a["key"], role, a["objectiveId"], a["kind"]))
+    return out
+
+
 def main():
     global M
     M, argv = month_cfg.pop_month(sys.argv[1:])
@@ -84,6 +109,9 @@ def main():
         groups.setdefault((g, series(r["mediaId"])), []).append(r)
     batches, cur, cur_key = [], [], None
     for (g, s), items in sorted(groups.items()):
+        if cur and (cur_key != g or len(cur) + len(items) > 10) and len(items) <= 10:
+            batches.append((cur_key, cur))  # a series is never split across batches when it fits in one
+            cur = []
         for r in items:
             if cur and (len(cur) == 10 or cur_key != g):
                 batches.append((cur_key, cur))
@@ -133,6 +161,17 @@ def main():
             lines += ["", "When done, reply with one line per item: saved path · original generated image path."]
             (bd / ("prompt-%s.txt" % name)).write_text("\n".join(lines) + "\n", encoding="utf-8")
             (bd / ("refs-%s.txt" % name)).write_text("\n".join(ref_files) + "\n", encoding="utf-8")
+    if M["name"] != "october":  # later months: how each picture is used (objectives, roles), from the lessons
+        uses = usage_of(M)
+        md += ["## Pedagogical use of each picture (from the lessons)", "",
+               "Every listed use must still hold with the generated picture: the scored answer is unique and cannot be found",
+               "from style, size, colour or framing alone; story scenes carry only the facts of the told story.", ""]
+        for item in doc:
+            u = uses.get(item["mediaId"], [])
+            item["objectives"] = sorted({x[3] for x in u})
+            item["uses"] = ["%s %s %s (%s, %s)" % x for x in u]
+            md.append("- `%s` (%s): %s" % (item["mediaId"], ", ".join(item["objectives"]), "; ".join(item["uses"])))
+        md.append("")
     (docs / "ILLUSTRATION-REQUEST.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (docs / "illustration-request.json").write_text(json.dumps({"schema": "teka-v2-%s-illustration-request/1" % M["name"], "batch": M["batch"], "items": doc}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("AI requests %d in %d batches: %s" % (len(ai), len(batches), ", ".join("B%02d-%s(%d)" % (i, g, len(x)) for i, (g, x) in enumerate(batches, 1))))

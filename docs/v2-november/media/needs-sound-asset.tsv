@@ -1,0 +1,26 @@
+slot	activityKey	role	category	kind	status	spec
+2026-11-02/PS	ps1102-1	prompt	Real sound	environmental	needs_sound_asset	Real bird song (short « cui-cui » chirps), 2–3 s, to play after the voice imitation
+2026-11-02/PS	ps1102-2	prompt	Real sound	environmental	needs_sound_asset	Real goat bleat, 2 s
+2026-11-02/PS	ps1102-3	prompt	Real sound	environmental	needs_sound_asset	Real dog bark (two barks), 2 s, not aggressive
+2026-11-04/GS	gs1104-1	intro	Phoneme-sensitive words (human voice model)	phoneme	needs_sound_asset	Human recording of the model words « balle », « bébé », « bateau » with a clear initial [b]; Piper may blur [b]/[p]
+2026-11-05/MS	ms1105-1	prompt	Real sound	environmental	needs_sound_asset	Real maracas shake and tam-tam hit, recorded, to play the AB sequence maracas, tam-tam, maracas, tam-tam, maracas after the voice imitation (« tchic, boum »)
+2026-11-05/MS	ms1105-2	prompt	Real sound	environmental	needs_sound_asset	Real bell ring and maracas shake, recorded, to play the AAB sequence bell, bell, maracas (x2) then bell, bell after the voice imitation (« ding, ding, tchic »)
+2026-11-05/MS	ms1105-3	intro	Real sound (body percussion model, guided only)	environmental	needs_sound_asset	Real hand claps: three loud then three soft, then fast then slow, as a model for the adult-guided ART.SND.MS.02 practice (TTS cannot carry loudness or tempo)
+2026-11-06/GS	gs1106-1	prompt	Real sound	environmental	needs_sound_asset	Real short drum, bell and maracas hits to play the pattern boum-ding-tchic after the voice imitation (wanted upgrade; scored item stays voice-only)
+2026-11-06/GS	gs1106-2	prompt	Real sound	environmental	needs_sound_asset	Real drum and maracas hits for the pattern boum-boum-tchic (wanted upgrade; scored item stays voice-only)
+2026-11-06/GS	gs1106-3	intro	Real sound (body percussion model, guided only)	environmental	needs_sound_asset	Recorded body percussion example: two claps, one knee pat, loud then soft, fast then slow (guided practice only)
+2026-11-11/MS	ms1111-3	intro	Phoneme-sensitive words (human voice model)	phoneme	needs_sound_asset	Natural recorded minimal pairs « poisson » / « poussin » and « bouchon » / « bouton », slow and clear, as a listening model for the adult-guided LAN.ARTIC.MS.01 practice
+2026-11-12/PS	ps1112-1	intro	Real sound	environmental	needs_sound_asset	Real tam-tam (djembe) two beats, 2 s
+2026-11-12/PS	ps1112-1	prompt	Real sound	environmental	needs_sound_asset	Real small bell ringing twice, 2 s
+2026-11-12/PS	ps1112-2	prompt	Real sound	environmental	needs_sound_asset	Real maracas shaken twice, 2 s
+2026-11-13/GS	gs1113-3	intro	Phoneme-sensitive words (human voice model)	phoneme	needs_sound_asset	Human recording of the minimal pairs « Je bois » / « Je pose », « un pain » / « un bain » for the adult model
+2026-11-18/MS	ms1118-1	prompt	Real sound	environmental	needs_sound_asset	Real tam-tam hit and bell ring, AB sequence tam-tam, bell (x3), after the voice imitation (« boum, ding »)
+2026-11-18/MS	ms1118-2	prompt	Real sound	environmental	needs_sound_asset	Real tam-tam hit and bell ring, AAB sequence tam-tam, tam-tam, bell (x2), after the voice imitation (« boum, boum, ding »)
+2026-11-18/MS	ms1118-3	prompt	Real sound	environmental	needs_sound_asset	Real maracas shake and bell ring, ABB sequence maracas, bell, bell (x2) then maracas, after the voice imitation (« tchic, ding, ding »)
+2026-11-20/GS	gs1120-1	prompt	Real sound	environmental	needs_sound_asset	Real drum and bell alternating ABAB (boum-ding) to match the voice imitation
+2026-11-20/GS	gs1120-2	prompt	Real sound	environmental	needs_sound_asset	Real bell-bell-drum AAB pattern (ding-ding-boum) to match the voice imitation
+2026-11-26/PS	ps1126-1	intro	Real sound	environmental	needs_sound_asset	Morning courtyard ambience: hen clucking, goat bleat, bird song, 6–8 s, low level under narration
+2026-11-27/GS	gs1127-3	intro	Phoneme-sensitive words (human voice model)	phoneme	needs_sound_asset	Human recording contrasting « balle » and « pomme » ([b] vs [p] onset), whole words only
+2026-11-27/MS	ms1127-1	intro	Real sound	environmental	needs_sound_asset	Real tam-tam hit, two strokes (« boum, boum »), 2 s
+2026-11-27/MS	ms1127-2	prompt	Real sound	environmental	needs_sound_asset	Real tam-tam hit and maracas shake, ABB sequence tam-tam, maracas, maracas (x2) then tam-tam, after the voice imitation (« boum, tchic, tchic »)
+2026-11-27/MS	ms1127-3	prompt	Real sound	environmental	needs_sound_asset	Real bell ring and maracas shake, ABB sequence bell, maracas, maracas (x2), after the voice imitation (« ding, tchic, tchic »)
