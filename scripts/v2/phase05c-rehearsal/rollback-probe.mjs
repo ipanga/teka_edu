@@ -98,10 +98,40 @@ async function sessionStage() {
   record("another family's household is not visible (isolation)", (await call(`/api/v1/households/${FIXTURE_HOUSEHOLD}/children`, { headers: edge, cookie })).status, 404);
 }
 
+// Phase 06 (review R-13): the same synthetic adult signs in again AFTER the operator's V2 rows exist and reads what it created
+// before (V1 allows one household per adult, so nothing is created here): profile, its household, its child, the history route.
+async function revisitStage() {
+  const signIn = await call("/api/v1/auth/sign-in/email", { method: "POST", headers: { ...edge, ...jsonHeaders }, body: JSON.stringify({ email: EMAIL, password: PASSWORD }) });
+  record("sign-in again through the edge chain", signIn.status, 200);
+  const cookie = cookieHeader(signIn.setCookie);
+  if (!cookie) {
+    record("a session cookie was issued", 0, 1);
+    return;
+  }
+  record("profile (/api/v1/me) with the session", (await call("/api/v1/me", { headers: edge, cookie })).status, 200);
+  const households = await call("/api/v1/households", { headers: edge, cookie });
+  const items = Array.isArray(households.json?.items) ? households.json.items : [];
+  record("households list still holds the household created before", households.status, 200, { items: items.length });
+  record("exactly one household", items.length, 1);
+  const hid = items[0]?.id;
+  if (typeof hid !== "string") return;
+  const list = await call(`/api/v1/households/${hid}/children`, { headers: edge, cookie });
+  const kids = Array.isArray(list.json?.items) ? list.json.items : [];
+  record("children list still holds the child created before", list.status, 200, { items: kids.length });
+  record("exactly one child", kids.length, 1);
+  const childId = kids[0]?.id;
+  if (typeof childId === "string") {
+    const history = await call(`/api/v1/children/${childId}/sessions`, { headers: edge, cookie });
+    record("child session history route", history.status, 200, { sessionsIsArray: Array.isArray(history.json?.sessions) });
+  }
+  record("another family's household is not visible (isolation)", (await call(`/api/v1/households/${FIXTURE_HOUSEHOLD}/children`, { headers: edge, cookie })).status, 404);
+}
+
 const stage = process.argv[2];
 if (stage === "edge") await edgeStage();
 else if (stage === "signup") await signupStage();
 else if (stage === "session") await sessionStage();
+else if (stage === "revisit") await revisitStage();
 else {
   console.error(JSON.stringify({ failed: true, code: "usage" }));
   process.exit(2);

@@ -7,9 +7,9 @@
   },
   {
     "file": "candidate.sh",
-    "kitSha256": "f19485764cc99f360a2bf59b822908b53e109446721f4d91cc6ddc8390ab86bf",
-    "commitSha256": null,
-    "differsFromCommit": true
+    "kitSha256": "8e4c12ef476b8a040f465471b78e2ddc4ab1d8ae27823fcc3f820b9fe48fd13c",
+    "commitSha256": "8e4c12ef476b8a040f465471b78e2ddc4ab1d8ae27823fcc3f820b9fe48fd13c",
+    "differsFromCommit": false
   },
   {
     "file": "checkpoint.sh",
@@ -19,8 +19,14 @@
   },
   {
     "file": "evidence.py",
-    "kitSha256": "927cce1585ec354d2b887c0615062b0575b25ff394b83f0a3bea10f9d4e93901",
-    "commitSha256": "927cce1585ec354d2b887c0615062b0575b25ff394b83f0a3bea10f9d4e93901",
+    "kitSha256": "0ef5b34c0cb694643e717ad4a41dcbaa7e8c57dcf436ce05749606b2d040debf",
+    "commitSha256": "0ef5b34c0cb694643e717ad4a41dcbaa7e8c57dcf436ce05749606b2d040debf",
+    "differsFromCommit": false
+  },
+  {
+    "file": "learner.rehearsal.ts",
+    "kitSha256": "76e200613090a6a81f872e9b83dedcc680b3b6c8ac1a83678030894c8040e60e",
+    "commitSha256": "76e200613090a6a81f872e9b83dedcc680b3b6c8ac1a83678030894c8040e60e",
     "differsFromCommit": false
   },
   {
@@ -31,21 +37,21 @@
   },
   {
     "file": "operator.sh",
-    "kitSha256": "76132466185c23d0c676ff95ee828efc74f0b1c56f1d2e9098712d33468b1e71",
-    "commitSha256": "87a20db3c1af77fdfe0e8f2de3484360a67053cfcaa1f5e30fba0c824f801b34",
-    "differsFromCommit": true
+    "kitSha256": "44a14cad62211696cab2d476c001c85c8b3a7430e963842c716804459b2af2e5",
+    "commitSha256": "44a14cad62211696cab2d476c001c85c8b3a7430e963842c716804459b2af2e5",
+    "differsFromCommit": false
   },
   {
     "file": "rollback-probe.mjs",
-    "kitSha256": "46ca2dcb214cc505ca8fbdea5d4bc036d2d593742f5078425e763756e8c507a7",
-    "commitSha256": "46ca2dcb214cc505ca8fbdea5d4bc036d2d593742f5078425e763756e8c507a7",
+    "kitSha256": "467ea5069e6a7545ce1e7aadd438db8505226912b08b8b3af4f23a380c6c4715",
+    "commitSha256": "467ea5069e6a7545ce1e7aadd438db8505226912b08b8b3af4f23a380c6c4715",
     "differsFromCommit": false
   },
   {
     "file": "run.sh",
-    "kitSha256": "0fca43d53723b1e2373219a792df79a216a1f36c2b194b9df062cfff36bca0a7",
-    "commitSha256": "ffb54a7df06dd3fd56f21c817598a644b05b381b291e0e36ed8312fdbc6f25b2",
-    "differsFromCommit": true
+    "kitSha256": "489df6c3fc920424a52c5a9f500778d17950c12236be9ab6faa31ddf8636a9cb",
+    "commitSha256": "489df6c3fc920424a52c5a9f500778d17950c12236be9ab6faa31ddf8636a9cb",
+    "differsFromCommit": false
   },
   {
     "file": "stages.ts",
@@ -56,7 +62,7 @@
   {
     "file": "tty-drive.py",
     "kitSha256": "25816c1e3df79ebde8de8c8ebc1857697eb07c84e0df759724610d654c566e56",
-    "commitSha256": "79fce06fee02ca77fe67b0dfb0f6da00ae9b83c42583c6d609c1420e861c6f59",
-    "differsFromCommit": true
+    "commitSha256": "25816c1e3df79ebde8de8c8ebc1857697eb07c84e0df759724610d654c566e56",
+    "differsFromCommit": false
   }
 ]

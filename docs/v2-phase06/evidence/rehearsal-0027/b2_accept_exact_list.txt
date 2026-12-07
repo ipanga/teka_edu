@@ -1,0 +1,6 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8.5) and no specific platform was requested
+[production-db] target ok: teka_production as teka_migrator, TLSv1.3, PostgreSQL 170011, system 7716596870375718957
+[production-db] target 0027_v2_calendar_learning_days: 0 pending (none)
+[production-db] accepted by --accept-changed-applied: 0026_v2_release
+[production-db] owner-recorded pre-migration backup reference (audit only, not verified here): 592726bb216a6df1a1184fb895bc412b9c143395e635866dc0e1d84c5c3e4b09
+[production-db] migrate ok: applied 0, 28 recorded

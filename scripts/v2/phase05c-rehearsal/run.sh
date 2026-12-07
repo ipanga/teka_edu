@@ -56,6 +56,14 @@ V1_IMAGE="" V1_PROOF="" V1_ATTESTED="" V1_ARCHIVE="" ASSUME_TAG="" TOOLS_IMAGE="
 die() { echo "phase05c: $*" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------------------------- scoped Docker access
+# Phase 06 (review R-7): the local Docker Desktop / default daemon only. DOCKER_HOST must be unset (or the local socket) and the
+# active context one of the allow-list; otherwise every rig, removal and build would go to another daemon (e.g. a remote host).
+docker_endpoint_guard() {
+  case "${DOCKER_HOST:-}" in ""|unix:///var/run/docker.sock|unix://"$HOME"/.docker/run/docker.sock) ;; *) die "DOCKER_HOST is set to a non-local endpoint: refusing";; esac
+  [ -z "${DOCKER_CONTEXT:-}" ] || [[ "$DOCKER_CONTEXT" =~ ^(desktop-linux|default)$ ]] || die "DOCKER_CONTEXT is not a local context: refusing"
+  local c; c=$(docker context show 2>/dev/null) || die "docker context unavailable"
+  [[ "$c" =~ ^(desktop-linux|default)$ ]] || die "active docker context '$c' is not local (desktop-linux/default): refusing"
+}
 # The only docker verbs this file uses are listed here; none of them can pull, push, log in or touch a name outside teka-p05c.
 dk() {
   case "$1" in run|exec|network|volume|image|inspect|rm|ps|cp|kill|logs|stop) ;; *) die "docker verb not allowed: $1";; esac
@@ -187,6 +195,8 @@ prepare_src() {
   local wd; wd=$(dk image inspect --format '{{.Config.WorkingDir}}' "$TOOLS_IMAGE")
   [ -n "$wd" ] || die "tools image has no working directory"
   ln -s "$wd/node_modules" "$RUN/src/node_modules"
+  # Phase 06 (R-1/R-8): the candidate-built tools image also carries tools/test-runner (vitest) for the learner stage.
+  [ -e "$RUN/src/tools/test-runner/node_modules" ] || ln -s "$wd/tools/test-runner/node_modules" "$RUN/src/tools/test-runner/node_modules"
   tools test -x node_modules/.bin/tsx
 }
 
@@ -245,8 +255,40 @@ restore_full() { # restore_full LABEL: new cluster state -> globals -> database 
   age -d -i "$AGE_KEY" "$b/media.tar.age" | tar -C "$RUN" -xf -
 }
 
+# ---------------------------------------------------------------------------------------------- learner history (Phase 06, review R-1)
+# learner v1|v2: scripts/v2/phase05c-rehearsal/learner.rehearsal.ts through vitest (the candidate's real route handlers, in process,
+# as teka_app) in a one-shot tools container: the run directory read-write (evidence, state), the media store read-only.
+learner() {
+  mkdir -p "$RUN/learner"; chmod 700 "$RUN/learner"
+  cat >"$RUN/learner/vitest.config.mjs" <<'CFG'
+const alias = { "@": "/repo/src" };
+export default {
+  root: "/repo",
+  cacheDir: "/tmp/vite-cache",
+  resolve: { alias },
+  test: { include: ["scripts/v2/phase05c-rehearsal/learner.rehearsal.ts"], environment: "node", fileParallelism: false, cache: false, fsModuleCache: false, testTimeout: 600000, hookTimeout: 600000 },
+};
+CFG
+  dk run --rm --pull never --label "$LABEL" --name "$RIGP-tools-$$-$RANDOM" --network "$NET" \
+    --user "$(id -u):$(id -g)" --env-file "$RUN/tools.env" -e HOME=/tmp -e "P05C_LEARNER_PHASE=$1" \
+    -v "$RUN/src:/repo:ro" -v "$RUN:/run/p05c" -v "$RUN/media-store:/run/p05c/media-store:ro" -w /repo "$TOOLS_IMAGE" \
+    tools/test-runner/node_modules/.bin/vitest run --config /run/p05c/learner/vitest.config.mjs
+  [ -s "$RUN/evidence/learner_$1.json" ]
+}
+learner_hid() { python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["householdId"])' "$RUN/learner/state.json"; }
+# The learner relations: V1 history (sessions, events, day bindings, the published synthetic lessons it pins) and V2 attempts.
+LEARNER_V1_RELS="public.learning_session public.activity_event public.session_day_binding public.published_lesson public.lesson_revision"
+HOUSEHOLD_RELS="public.household public.household_membership public.household_invitation public.child_profile public.child_enrollment public.child_grant public.invitation_child_grant"
+LEARNER_V2_RELS="teka_v2_pilot.lesson_attempt teka_v2_pilot.attempt_event teka_v2.child_grade_enrollment"
+fp_equal_rels() { # fp_equal_rels A B REL...: each named relation identical (rows + digest) in both fingerprints
+  local a=$1 b=$2 r; shift 2
+  for r in "$@"; do $EV fp-equal "$a" "$b" "$r" >/dev/null || { echo "changed: $r"; return 1; }; done
+  echo "identical: $*"
+}
+
 # ---------------------------------------------------------------------------------------------- the rehearsal
 rehearse() {
+  docker_endpoint_guard
   mkdir -p "$RUN" 2>/dev/null; chmod 700 "$RUN"; : >"$RUN/events.jsonl"; : >"$RUN/log.txt"; mkdir -p "$RUN/evidence"
   v1_gate "$RUN/evidence/v1.json"
   local v1status; v1status=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["status"])' "$RUN/evidence/v1.json")
@@ -268,13 +310,15 @@ rehearse() {
   stagejson migrate_to_v1 stage migrate "$v1tag"
   stagejson curriculum_seal stage curriculum-seal
   step seed_v1 seed_v1
+  mkdir -p "$RUN/media-store"
+  step learner_v1 learner v1
   stagejson facts_v1 stage facts v1
   step facts_v1_least_privilege facts_check "$RUN/evidence/facts_v1.json" strict
   stagejson fingerprint_pre stage fingerprint /run/p05c/evidence/fp-pre.json
   stagejson journal_pre stage journal /run/p05c/evidence/j-pre.json
+  step learner_v1_rows_present_pre $EV fp-nonempty "$RUN/evidence/fp-pre.json" $LEARNER_V1_RELS
 
   # Pre-deployment encrypted backup (restore point A), integrity verified without restoring.
-  mkdir -p "$RUN/media-store"
   step backup_a backup a
   step backup_a_verify verify_backup a
 
@@ -287,6 +331,7 @@ rehearse() {
   stagejson journal_migrated stage journal /run/p05c/evidence/j-migrated.json
   step migration_journal_prefix_and_append $EV journal-append "$RUN/evidence/j-pre.json" "$RUN/evidence/j-migrated.json" "$v1tag"
   step v1_data_preserved_after_migration $EV fp-subset "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-migrated.json"
+  step learner_v1_identical_after_migration fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-migrated.json" $LEARNER_V1_RELS
   stagejson toggles_default stage toggles
   step toggles_default_off python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["toggles"];sys.exit(0 if not any(t.values()) else 1)' "$RUN/evidence/toggles_default.json"
 
@@ -304,11 +349,15 @@ rehearse() {
   stagejson rel_publish_a tools_ro stage release publish /run/p05c/pkg/package-A /run/p05c/media-store
   stagejson rel_invite_h1 stage release invite d0000000-0000-4000-8000-000000000001
   stagejson rel_invite_h2 stage release invite d0000000-0000-4000-8000-000000000002
+  stagejson rel_invite_learner stage release invite "$(learner_hid)"
   stagejson rel_read_only stage release switches read-only
   stagejson rel_write_on stage release switches on
+  step learner_v2 learner v2
+  stagejson fingerprint_learner stage fingerprint /run/p05c/evidence/fp-learner.json
+  step learner_rows_present_after_v2 $EV fp-nonempty "$RUN/evidence/fp-learner.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
   stagejson rel_publish_b tools_ro stage release publish /run/p05c/pkg/package-B /run/p05c/media-store
   step store_integrity_ab tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
-  skip progress_write NOT_EXECUTED "needs the V2 candidate app (routes + a session); the operator functions above cannot create learner progress"
+  # Phase 06: learner progress IS written now (learner_v2 above, real pilot routes); the old placeholder is gone.
   stagejson history_after_publish stage history
   stagejson rel_revoke_h2 stage release revoke d0000000-0000-4000-8000-000000000002
   stagejson rel_emergency_off stage release switches off
@@ -320,7 +369,15 @@ rehearse() {
   # edge chain): it is the separate `smoke` command, never approximated here with a bare container.
   if [ "$v1status" = EXACT_VERIFIED ]; then skip v1_rollback_exact_image NOT_EXECUTED "image proven (see v1.json); production-shaped rollback is run.sh smoke"; else skip v1_rollback_exact_image BLOCKED "no exact production V1 image proof: $(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("reason"))' "$RUN/evidence/v1.json")"; fi
   stagejson fingerprint_after_rollback stage fingerprint /run/p05c/evidence/fp-rollback.json
-  step v1_data_preserved_after_rollback $EV fp-subset "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-rollback.json"
+  # Phase 06: the learner's V2 sign-in legitimately writes public.auth_session / auth_rate_limit / audit_event / mail_outbox (sign-in
+  # notice), so the strict subset of the V1 (public.) relations is taken from the fingerprint AFTER the learner writes: release ops,
+  # revoke and emergency off change no existing V1 row (they change V2 release/toggle rows by design; V2 learner rows are checked below). Against the pre-deployment state the household / child /
+  # V1 learning relations are identical (a whole-schema row-loss check is not used: public.auth_rate_limit is a rolling window the
+  # sign-in path prunes by design).
+  step v1_data_preserved_after_rollback $EV fp-subset "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" public.
+  step v1_household_and_learning_identical_since_pre fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-rollback.json" $HOUSEHOLD_RELS $LEARNER_V1_RELS
+  # Publish B (superseding edition), revoke, emergency off: the learner history written before them is unchanged.
+  step learner_identical_after_release_ops fp_equal_rels "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
 
   # Latest periodic backup (restore point B), a write after it (the RPO window), then total cluster loss and full restore.
   step backup_b backup b
@@ -335,6 +392,7 @@ rehearse() {
   stagejson journal_restored stage journal /run/p05c/evidence/j-restored.json
   step restored_journal_equals_migrated $EV fp-equal "$RUN/evidence/j-migrated.json" "$RUN/evidence/j-restored.json"
   step restored_equals_backup_b $EV fp-equal "$RUN/evidence/fp-rollback.json" "$RUN/evidence/fp-restored.json"
+  step learner_rows_present_restored $EV fp-nonempty "$RUN/evidence/fp-restored.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
   step restored_store_integrity tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
   stagejson facts_restored stage facts restored
   step facts_restored_least_privilege facts_check "$RUN/evidence/facts_restored.json" strict
@@ -347,6 +405,7 @@ rehearse() {
   stagejson journal_point_a stage journal /run/p05c/evidence/j-point-a.json teka_e2e_p05c_prerestore
   step point_a_journal_equals_pre $EV fp-equal "$RUN/evidence/j-pre.json" "$RUN/evidence/j-point-a.json"
   step point_a_equals_pre_deployment $EV fp-equal "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-point-a.json"
+  step learner_v1_rows_present_point_a $EV fp-nonempty "$RUN/evidence/fp-point-a.json" $LEARNER_V1_RELS
 }
 restore_point_a() {
   pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d postgres -c "create database teka_e2e_p05c_prerestore owner teka_migrator template template0 encoding 'UTF8'"
@@ -538,14 +597,17 @@ rb_app_facts() {
   echo "teka_app facts ok: verify-full against the IP SAN, TLS 1.3, unprivileged, class canonical_production, schema marker 0023_production_purpose; unrelated CA, plaintext and DDL refused"
 }
 # Per-relation row count + digest through SQL only (query_to_xml), so it needs no driver: {"schema.table": {"rows": n, "md5": h}}.
+# Review R-3: every fingerprint / journal read records, beside its file, the database it actually read (same rbsql target).
+rb_dbname() { rbsql -c "select current_database() || '|' || (select oid from pg_database where datname = current_database())::text" >"$1.db"; }
 rb_fingerprint() { # rb_fingerprint OUTFILE
+  rb_dbname "$1"
   rbsql -c "select coalesce(json_object_agg(k, json_build_object('rows', n, 'md5', h) order by k), '{}'::json) from (
     select t.schemaname || '.' || t.tablename as k,
       (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from %I.%I', t.schemaname, t.tablename), false, true, '')))[1]::text::bigint as n,
       (xpath('/row/h/text()', query_to_xml(format('select coalesce(md5(string_agg(md5(x::text), '''' order by md5(x::text))), '''') as h from %I.%I x', t.schemaname, t.tablename), false, true, '')))[1]::text as h
     from pg_catalog.pg_tables t where t.schemaname !~ '^pg_' and t.schemaname <> 'information_schema' and t.schemaname || '.' || t.tablename <> 'drizzle.__drizzle_migrations') z" >"$1"
 }
-rb_journal() { rbsql -c "select coalesce(json_agg(json_build_object('hash', hash, 'createdAt', created_at) order by id), '[]'::json) from drizzle.__drizzle_migrations" >"$1"; }
+rb_journal() { rb_dbname "$1"; rbsql -c "select coalesce(json_agg(json_build_object('hash', hash, 'createdAt', created_at) order by id), '[]'::json) from drizzle.__drizzle_migrations" >"$1"; }
 
 # The V1 web container: flags of deploy/ovh/compose.production.yaml (user 1000:1000, read-only root, 64m noexec tmpfs, no capabilities,
 # no-new-privileges, 512m / 0.75 CPU / 256 pids, its healthcheck, environment, secret files read-only), linux/amd64, no published ports.
@@ -596,6 +658,7 @@ smoke_finish() {
 }
 
 smoke() {
+  docker_endpoint_guard
   mkdir -p "$RUN" 2>/dev/null; chmod 700 "$RUN"; : >"$RUN/events.jsonl"; : >"$RUN/log.txt"; mkdir -p "$RUN/evidence"
   v1_gate "$RUN/evidence/v1.json"
   local v1status; v1status=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["status"])' "$RUN/evidence/v1.json")

@@ -1,0 +1,12 @@
+{
+  "dockerContext": "desktop-linux",
+  "dockerHostEnv": null,
+  "daemon": {
+    "name": "docker-desktop",
+    "os": "Docker Desktop",
+    "arch": "aarch64",
+    "version": "29.10.1"
+  },
+  "kitCheckoutHead": "79dff1416278a0b8f0e30f9f0f836b96107d55f3",
+  "kitDirty": []
+}

@@ -1,3 +1,3 @@
 WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8.5) and no specific platform was requested
-[production-db] target ok: teka_production as teka_migrator, TLSv1.3, PostgreSQL 170011, system 7716583867386720301
+[production-db] target ok: teka_production as teka_migrator, TLSv1.3, PostgreSQL 170011, system 7716596870375718957
 [production-db] refused: digest_mismatch: the database head 0027_v2_calendar_learning_days was applied from another file than this tree's; nothing was changed
