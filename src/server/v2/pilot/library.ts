@@ -22,9 +22,9 @@ import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, type Pi
 import type { Identity } from "../../actor/actor";
 import type { ContextTx } from "../../db/context";
 import { canUseV2Release } from "../feature";
-import { eligibleDates, expandCalendar } from "../planning/calendar";
+import { eligibleDates, expandCalendar, isVacationLearningDay } from "../planning/calendar";
 import { pilotChildView } from "./family";
-import { loadPilotMediaIndex, PILOT_MEDIA_ROUTE, PilotMediaError, pilotMediaGrantFrom, releaseManifestsByEdition, resolvePilotMedia, withReleaseApprovals, type PilotMediaEditionRow, type PilotMediaGrant, type PilotMediaIndex } from "./media";
+import { loadPilotFixtureIndexes, loadPilotMediaIndex, PILOT_MEDIA_ROUTE, PilotMediaError, pilotMediaGrantFrom, pilotMediaIndexFor, releaseManifestsByEdition, resolvePilotMedia, withReleaseApprovals, type PilotMediaEditionRow, type PilotMediaGrant, type PilotMediaIndex } from "./media";
 
 export const PILOT_LIBRARY_MEDIA_ROUTE = "/api/v2/pilot/library-media";
 /** Upper bound of one school year's eligible days; 0025 allows slots 1..4. */
@@ -46,7 +46,7 @@ type EditionRow = PilotMediaEditionRow & { id: string; lesson_key: string; versi
 
 type Eligible = { row: EditionRow; lesson: PilotPlayerLesson; domain: LibraryDomainCode };
 
-type Scope = { childId: string; householdId: string; enrollmentId: string; editions: Eligible[] };
+type Scope = { childId: string; householdId: string; enrollmentId: string; editions: Eligible[]; vacation: (date: string) => boolean };
 
 /**
  * The eligible editions of an enabled child view; null (nothing at all) whenever the route does not check out.
@@ -85,7 +85,7 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: st
   const days = canonical
     ? eligibleDates(expanded).filter((day) => day <= selected)
     : eligibleDates(expanded).filter((day) => day <= selected && (route.start_date === null || day >= route.start_date));
-  const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [] };
+  const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [], vacation: (date) => isVacationLearningDay(expanded, date) };
 
   const columns = sql`e.id::text as id, e.lesson_key, e.version_no, e.grade_code, e.assignment_date::text as assignment_date, e.content, e.activity_count,
            (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok`;
@@ -184,16 +184,21 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
     }
     return index;
   };
+  // Fixture store (local multi-month preview, media.ts header): each lesson uses the first listed manifest that
+  // resolves it entirely; a store that does not load gives no media at all. null: the paths above, unchanged.
+  const store = release ? null : await loadPilotFixtureIndexes();
   const entries: LibraryEntry[] = [];
   for (const { row, lesson, domain } of scope.editions) {
     const first = lesson.content.activities[0];
     if (!first) continue;
-    const media = await libraryMedia(lesson, scope.childId, await indexOf(row.id));
+    const index = store === null ? await indexOf(row.id) : store.ok ? pilotMediaIndexFor(lesson.content, store.indexes) : null;
+    const media = await libraryMedia(lesson, scope.childId, index);
     const cover = media.illustrations[mediaRefKey(first.introIllustration)];
     const run = history.get(row.id);
     entries.push({
       lessonVersionId: row.id,
       date: row.assignment_date,
+      duringVacation: scope.vacation(row.assignment_date),
       titleFr: lesson.content.titleFr,
       domain,
       status: run?.completed ? "completed" : run?.started ? "in-progress" : "new",
