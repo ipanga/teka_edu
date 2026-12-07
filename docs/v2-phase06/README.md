@@ -18,6 +18,14 @@ Final regression (isolated `teka_test_p06_final`, 0027 applied by the normal mig
 Chromium 22/22 days 66/66, October Chromium 22/22 days 66/66, WebKit 9 December + 5 October days, all at 1440 and
 390 px, 0 axe findings, 0 layout defects.
 
+**Release note (review R-02).** This candidate tree carries migration **0027** (`0027_v2_calendar_learning_days`),
+which needs its **own signed stage** and owner authorization; it is not covered by any 0026 authorization. Since the
+R-02 fix, `scripts/db/production/run.ts migrate` requires `--expect-final-tag <tag>` and refuses, before any change, a
+tree whose journal ends at another tag (a 0026-authorized release built from this tree is refused; it does not apply
+0027). The Phase 05-C release rehearsal (`docs/v2-phase05c/ROLLBACK-REHEARSAL.md`, `scripts/v2/phase05c-rehearsal/`,
+now with `TEKA_RB_EXPECT_FINAL_TAG`) must be **re-run on the exact release tree before any release**; its earlier
+PASS predates both 0027 and this change. Nothing here was run against production.
+
 Status levels (both months): authored ✔ · technically validated ✔ · AI-reviewed ✔ (Dec ×2, Oct ×1) ·
 human-reviewed ✘ (owner 19/22 PS December accepts only) · rights-cleared ✘ · production-approved ✘.
 

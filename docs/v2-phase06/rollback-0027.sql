@@ -7,6 +7,9 @@
 -- The file opens and commits its own transaction (fresh-context review MINOR-2): a failure anywhere changes nothing.
 -- Effect: exact 0026 catalog (objects, constraint, table comment, journal length 27). It REFUSES (and changes nothing)
 -- when a fixture edition outside September exists: the 0026 CHECK it restores would not hold for it.
+-- Identity (review R-13): 0027 is identified by its journal created_at AND its journal hash, which must equal the
+-- SHA-256 of the reviewed src/server/db/migrations/0027_v2_calendar_learning_days.sql (literal below; a unit test keeps
+-- it equal to the file). A database that applied another 0027 file is refused.
 BEGIN;
 DO $$
 BEGIN
@@ -18,6 +21,13 @@ BEGIN
      OR (SELECT count(*) FROM drizzle.__drizzle_migrations WHERE created_at = 1797100000000) <> 1
      OR (SELECT max(created_at) FROM drizzle.__drizzle_migrations) <> 1797100000000 THEN
     RAISE EXCEPTION 'this database is not exactly at migration 0027';
+  END IF;
+  IF EXISTS (SELECT 1 FROM teka_v2_pilot.lesson_edition WHERE content_origin <> 'canonical' AND extract(month from assignment_date) <> 9) THEN
+    RAISE EXCEPTION 'refused: fixture editions outside September exist; the 0026 CHECK could not be restored';
+  END IF;
+  IF (SELECT hash FROM drizzle.__drizzle_migrations WHERE created_at = 1797100000000)
+     IS DISTINCT FROM '64ca9e8ff458393ca848a2b31dd2cb322782c655e47350e411cd4cab63f35eda' THEN
+    RAISE EXCEPTION 'refused: the recorded 0027 is not the reviewed 0027 file (journal hash differs)';
   END IF;
 END
 $$;

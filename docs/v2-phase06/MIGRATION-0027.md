@@ -20,6 +20,31 @@ reviewer verified no issue in: parity with `expandCalendar`, SECURITY DEFINER sa
 the history validation, the 0026 guards, the app changes and the down script. The fixes themselves have not had a
 second fresh-context review. No human review.
 
+## 0. Review fixes (2026-12-07, Phase 06 review R-09 / R-13 / R-14)
+
+* **R-09 (SQL change).** A new test found that an ISO-shaped but impossible vacation date (e.g. `2026-02-30`) passed
+  silently under the default `recommend` policy (vacation dates were cast only under `exclude`, and holiday dates only
+  for weekdays inside the range). `calendar_day_refusal` now casts every holiday and vacation date up front, so such a
+  date refuses every day (`calendar_settings_invalid`), as the header always claimed. Confirmed on the pre-fix function
+  (`teka_test_p06_final`: a learning day was returned) and covered by the integration test. New tests also cover
+  `weekday_not_eligible` and `observed_holiday` as first reasons and the apply-time refusal
+  (`tests/integration/v2-calendar-learning-day-apply.test.ts`: a stored Saturday assignment at 0026 makes 0027 fail with
+  23514 and leaves the database at 0026).
+* **R-13.** The 0027 header now points at the real rollback material (`docs/v2-phase05c/PRODUCTION-RUNBOOK.md` § 4, this
+  file § 3, `docs/v2-phase06/rollback-0027.sql`). The down script identifies 0027 by `created_at` **and** by the journal
+  hash, which must equal the SHA-256 of the reviewed 0027 file (a unit test keeps the literal equal to the file). It also
+  refuses explicitly, before any change, when fixture editions outside September exist.
+* Both changes alter the 0027 file, hence its digest (now `64ca9e8f…5eda`, previously `7aa41559…d34d`). Databases that
+  applied the earlier file (`teka_test_p06_final`, the `teka_test_m27_*` clones) record the old digest and are refused by
+  the down script; they are disposable. Re-rehearsal: `evidence/review-fixes/`.
+* **R-14. `teka_v2.assignment_learning_day()` is SECURITY INVOKER.** It runs with the writer's rights and calls
+  `teka_v2.calendar_day_refusal`, whose EXECUTE is held by the owner (migrator) only. A non-owner writer of
+  `teka_v2.daily_assignment` therefore **fails closed with SQLSTATE 42501** (insufficient privilege) instead of skipping
+  the rule. Today `teka_app` has no INSERT/UPDATE on that table, so the table privilege refuses first (also 42501); were a
+  write ever granted, the function privilege would still refuse. Verified: `teka_app` and PUBLIC lack EXECUTE on the
+  function and the trigger function is not a definer (integration test "is executable by its owner only"); the
+  42501-on-grant path itself was not exercised (it would need a grant to `teka_app`).
+
 ## 1. Problem
 
 0025 created `CHECK lesson_edition_pilot_window (extract(month from assignment_date) = 9)`; 0026 replaced it with

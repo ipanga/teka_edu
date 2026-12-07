@@ -85,15 +85,40 @@ docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /p
 ```
 
 - `--env` (chmod 600, outside the repository) exports `DATABASE_URL` (its database name is replaced by `--db`),
-  `BETTER_AUTH_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `TEKA_ENV` (`test` or `ci`). Nothing is printed.
+  `BETTER_AUTH_SECRET`, `SMTP_HOST` (`127.0.0.1` or `localhost` only), `SMTP_PORT`, `MAIL_FROM`, `TEKA_ENV` (`test` or
+  `ci`), optionally `MAIL_PROVIDER=mailpit`. Nothing is printed; no other variable of the file reaches the server.
+- Before starting, the script checks read-only that the database is `--db` and that its purpose class is
+  `fictional_fixture`; otherwise it refuses.
 - `--family` (chmod 600, outside the repository): `{ email, password, children: [{ grade, id }] }` of a fictional
   family. Only the child ids are read; the adult signs in at `/connexion` with that account first.
 - `--media-root` must be the month's root (one root per server: December r3 or October v1); `--day` picks the fixture
-  day, so the child sees that day's lesson.
-- The server runs in the foreground; Ctrl-C stops it. `--check` starts it, prints the URLs, checks that the pages
-  answer and stops it again.
+  day (a real calendar date), so the child sees that day's lesson.
+- The server runs in the foreground; Ctrl-C stops it. `--check` starts it and requires `/` = 200, the unauthenticated
+  child page = 303/307 to `/connexion`, and `/api/health/ready` = 200 (one database probe); any other answer exits 1.
+  Then it stops the server. The server log stays in a private temporary folder outside the repository and is deleted
+  at the end, except after a failure (its path is printed).
+
+### Owner: open the child preview (fictional account only)
+
+On the owner's Mac, with the Phase 06 local run folder `/private/tmp/teka-p06-final/` (already built; nothing real):
+
+1. Start (one command; leave the terminal open):
+   ```sh
+   cd /Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu
+   docs/v2-phase06/tools/child-preview.sh --standalone /private/tmp/teka-p06-final/standalone \
+     --env /private/tmp/teka-p06-final/preview-env.sh --db teka_test_p06_final \
+     --media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/media-root-v1 \
+     --port 4397 --family /private/tmp/teka-p06-final/family-private.json --day 2026-10-09
+   ```
+   (December: `--media-root .../v2-december-2026-r3/media-root --day 2026-12-02`.) Port 4397 must be free.
+2. Open `http://localhost:4397/connexion` in the browser.
+3. Sign in with the **fictional** family account written in `/private/tmp/teka-p06-final/family-private.json`
+   (fields `email`, an `@example.test` address, and `password`; open it with a text editor; never a real address).
+4. Open the child URL the script printed for the grade (`http://localhost:4397/app/pilote/<child id>`) and hand the
+   device to the child, with the adult present.
+5. To finish: Ctrl-C in the terminal. Nothing is published and no real data is involved.
 - The child player never shows the answer before the child responds: feedback classes (`is-correct`, `is-dim`,
   `is-wrong`) come only from the child's own tap and the stored result. Checked on 2026-12-07 on the first practice
-  screen of 15 lessons covering all 7 activity kinds (`evidence/final/answer-check.json`). The lesson JSON delivered
+  screen of 15 lessons covering all 7 activity kinds (`evidence/final/answer-check/`, one JSON file per checked day: 2026-10-02, 2026-12-02, 2026-12-10, 2026-12-15, 2026-12-22). The lesson JSON delivered
   to the browser still contains the answer keys (an adult with developer tools could read them); the child-facing
   screen does not show them.
