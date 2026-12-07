@@ -217,3 +217,68 @@ asset source.** The only match was "undrawn" in `UI-D1-D5.md` (a CSS note). Inve
 | Territory and commercial model | n/a | Territories (DRC only or more) and free or paid | Depends on the answers |
 
 G4 remains **OPEN**. Nothing here is a clearance.
+
+## Phase 06-C re-verification and question triage (2026-12-07)
+
+This section was added by Claude Code (agent) on 2026-12-07 and keeps everything above. It is self-review, not
+independent review. It is not legal advice and closes no gate: **G4 stays OPEN**. Every source below was fetched again
+on **2026-12-07**. Quotes are short exact extracts, as returned by the fetch tool.
+
+### Sources re-fetched
+
+| # | URL | Relevant clause (short quote) | Bears on |
+| --- | --- | --- | --- |
+| S1 | https://github.com/rhasspy/piper | "This repository was archived by the owner on Oct 6, 2025."; "Development has moved: https://github.com/OHF-Voice/piper1-gpl"; MIT | engine lineage |
+| S2 | https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md | "The Piper engine is GPL-3.0-or-later."; "The Piper project makes no license grant of its own over voice models."; silent on output audio | engine, voice |
+| S3 | https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md | "This is not legal advice, and nobody involved in Piper is a lawyer."; "The Piper project grants no license over voice models."; "Whether a trained model is a derivative work of its recordings is unsettled."; "Every voice in this group therefore carries an attribution requirement for Hi-Fi TTS" (fr_FR-siwis-medium listed, CC BY 4.0) | voice, attribution |
+| S4 | https://www.gnu.org/licenses/gpl-faq.html | "The output of a program is not, in general, covered by the copyright on the code of the program."; "copyright law does not give you any say in the use of the output" | engine output |
+| S5 | https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD | Dataset https://datashare.is.ed.ac.uk/handle/10283/2353, License "CC-BY 4.0"; fine-tuned from hifi_tts_92 (reader Cori Samuel) | voice |
+| S6 | https://huggingface.co/rhasspy/piper-voices | "License: mit". There is no other voice licensing text. | voice |
+| S7 | https://datashare.ed.ac.uk/handle/10283/2353 | SIWIS: Yamagishi, Honnet, Garner, Lazaridis; Edinburgh CSTR; available 2017-02-06; DOI 10.7488/ds/1705; "uttered by a professional French voice talent" | attribution, personality |
+| S8 | https://datashare.ed.ac.uk/bitstreams/d7204860-2dc9-48e6-bb9a-604a3a49d9ce/download | End-user licence = "Creative Commons Attribution 4.0 International Public License" | voice data |
+| S9 | https://www.openslr.org/109/ | "License: CC BY 4.0"; citation Bakhturina et al. 2021 (arXiv:2104.01497); "speech from 10 speakers"; audio based on LibriVox audiobooks | base data |
+| S10 | https://creativecommons.org/licenses/by/4.0/legalcode.en | §2(b)(1) "Moral rights, such as the right of integrity, are not licensed" (publicity and privacy rights excluded too); §3(a)(1) "indicate if You modified the Licensed Material"; §3(a)(2) "in any reasonable manner based on the medium, means, and context" | attribution, personality |
+| S11 | https://github.com/vercel/geist-font/blob/main/LICENSE.txt | "Copyright (c) 2023 Vercel, in collaboration with basement.studio"; "licensed under the SIL Open Font License, Version 1.1"; no Reserved Font Name | font |
+| S12 | https://openfontlicense.org/open-font-license-official-text/ | Preamble: "The requirement for fonts to remain under this license does not apply to any document created using the fonts" | font output |
+| S13 | https://openai.com/policies/terms-of-use/ | "Effective: January 1, 2026"; you "own the Output"; "all our right, title, and interest, if any, in and to Output"; "other users may receive similar output"; may not "Represent that Output was human-generated when it was not" | AI pictures |
+| S14 | https://openai.com/policies/business-terms/ | Effective January 1, 2026. Customer "owns all Output. OpenAI hereby assigns to Customer all OpenAI's right, title, and interest, if any, in and to Output" (covers ChatGPT Enterprise/Business) | AI pictures (Q1) |
+| S15 | https://openai.com/policies/eu-terms-of-use/ | "Updated: January 16, 2026"; "We hereby assign to you all our right, title, and interest, if any, in and to Output." | AI pictures (Q1) |
+| S16 | https://openai.com/policies/usage-policies/ | "Effective: November 20, 2026". Minors: services must not be used to "endanger anyone under 18" and must not expose minors to "age-inappropriate content". No general AI-labelling requirement. No rule specific to commercial or educational image use. | AI pictures (Q4), children |
+
+`openai.com/policies/service-terms/` was not re-fetched in 06-C. The Phase 06 reading above, which found no
+image-output section, stands.
+
+### New observations
+
+- **The ownership result does not depend on the OpenAI plan.** The individual Terms of Use (S13), the Business Terms
+  (S14) and the EU Terms (S15) all assign output to the user or customer. The assignment carries the same "if any"
+  limitation in each.
+- **No AI disclosure obligation was found.** The only constraint is the S13 prohibition on claiming human authorship.
+  S16 adds child-safety rules on content, and the Teka pictures are benign scenes. The pictures still need the G5d
+  visual review.
+- **The voice maintainer's position is already in writing.** S2 and S3 say there is no licence over models and no
+  position on derivative status. A private request to the maintainer would not add a licence.
+- **Hi-Fi TTS has a LibriVox source (S9).** The Hi-Fi TTS audio is derived from LibriVox audiobooks. This agent did not
+  verify the LibriVox terms. The point does not change the analysis, because S9 licenses the dataset as CC BY 4.0 and
+  personality rights stay excluded under S10.
+- **The Oka and Phase 01 interface art provenance is still undocumented.** A further search in
+  `docs/design/ILLUSTRATION_GUIDELINES.md`, `docs/media/illustration-batches.json` and the Git log found no author.
+
+### Triage of the 10 questions in `OWNER-RIGHTS-QUESTIONNAIRE.md`
+
+| Q | Topic | Status | Reason |
+| --- | --- | --- | --- |
+| 1 | ChatGPT account type | **RÉSOLU PAR LES PREUVES** (immaterial) | The S13, S14 and S15 terms all assign the output, so the conclusion is the same whichever plan was used. The fact itself is still unrecorded and has an optional line in the French questionnaire. |
+| 2 | External reference images | Owner needed (bloc A) | This is a fact that only the owner knows. Input rights are not assigned by OpenAI. |
+| 3 | Oka and Phase 01 art | Owner needed (bloc B) | There is no provenance in the repository. |
+| 4 | "Created with AI" mention | **RÉSOLU PAR LES PREUVES** (obligation). The optional line moves to bloc C. | No disclosure duty was found (S13, S16). The only duty is not to claim human authorship. Approving the line is part of bloc C. |
+| 5 | Voice path | Owner needed (bloc D) | This is a business decision. The model licence and personality rights are unresolved (S3, S6, S10). |
+| 6 | Credits page | Owner needed (bloc C) | The attribution text is drafted (S3, S7, S9, S10) but has not been deployed. Publishing it needs approval. |
+| 7 | Write to the voice maintainer | **RÉSOLU PAR LES PREUVES** (no longer needed) | The maintainer's position is published in S2 and S3. A request would only repeat it. |
+| 8 | Territories | Owner needed (bloc E) | This is a business decision. Personality rights and AI copyright vary by country. |
+| 9 | Business model | Owner needed (bloc E) | This is a business decision. Licences permit commercial use, but exposure grows when the product is paid. |
+| 10 | Counsel | Owner needed (bloc F) | This is the owner's risk decision. Counsel is prudent before any public or paid release. |
+
+The owner's decisions are now in **`QUESTIONNAIRE-DROITS.md`** (French, blocs A to F, all boxes empty). No owner
+answer, approval or decision is recorded or assumed here. The attribution text there is a draft and has not been
+deployed. G4 remains **OPEN**.
