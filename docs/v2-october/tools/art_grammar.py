@@ -20,6 +20,11 @@ Added for November 2026 (ids MED2-NOV-ART-<NAME>; October ids never use them, so
   POS-<ITEM>-<ON|UNDER|NEXT|IN>-<SUPPORT>  a sprite placed on / under / next to / in a support sprite (square)
   SEQ-<S1>-<S2>[-<S3>[-<S4>]]  2–4 library scenes side by side, left to right (wide)
 
+Added for January 2027 (ids MED2-JAN-ART-<NAME>; earlier months never use them, so their output is unchanged):
+  RIBBON-<COL>-<n>             one ribbon on a 10-case track, starting at the start line, covering n cases (1–10) (wide)
+  RIBBONS-<C><n>[S<s>]-…       2–3 ribbons stacked on their own tracks, each starting s cases after the start line
+                               (default 0), e.g. RIBBONS-RED6-BLUE4S2 (wide)
+
 Everything else (AI pictures) is described by hand in a grade fragment. Nothing here approves anything.
 """
 import re
@@ -249,6 +254,18 @@ def parse(mid):
         if not all(x in SCENES for x in scenes) or len(set(scenes)) != len(scenes):
             raise ValueError("%s: scenes must be distinct codes of %s" % (mid, sorted(SCENES)))
         return {"kind": "seq", "scenes": scenes}
+    m = re.fullmatch(r"RIBBON-(RED|BLUE|YELLOW|GREEN|ORANGE|PURPLE)-([1-9]|10)", n)
+    if m:
+        return {"kind": "ribbon", "ribbons": [(m.group(1), int(m.group(2)), 0)]}
+    m = re.fullmatch(r"RIBBONS-((?:(?:RED|BLUE|YELLOW|GREEN|ORANGE|PURPLE)(?:10|[1-9])(?:S[1-9])?-){1,2}(?:RED|BLUE|YELLOW|GREEN|ORANGE|PURPLE)(?:10|[1-9])(?:S[1-9])?)", n)
+    if m:
+        rs = []
+        for tok in m.group(1).split("-"):
+            t = re.fullmatch(r"([A-Z]+?)(10|[1-9])(?:S([1-9]))?", tok)
+            rs.append((t.group(1), int(t.group(2)), int(t.group(3) or 0)))
+        if len({c for c, _, _ in rs}) != len(rs) or any(n_ + s_ > 10 for _, n_, s_ in rs):
+            raise ValueError("%s: ribbon colours must differ and every ribbon must end within ten cases" % mid)
+        return {"kind": "ribbons", "ribbons": rs}
     m = re.fullmatch(r"MAP-MARK-([A-Z]+)", n)
     if m and m.group(1) in LANDMARKS:
         return {"kind": "mapmark", "at": m.group(1)}
@@ -336,6 +353,19 @@ def describe(mid):
         return ("%s images dans l’ordre : %s." % (NUM_F[len(d)].capitalize(), ", puis ".join(d)),
                 "Strip of %d library scenes side by side, left to right: %s; same panel size, thin brown frames, no numbers or arrows." % (len(d), ", ".join(SCENES[x][0] for x in p["scenes"])),
                 "wide", "local_composite")
+    if k in ("ribbon", "ribbons"):
+        def one(c, n_, s_):
+            start = "part du trait" if s_ == 0 else "part de la %s case" % ORD[s_ + 1] if s_ + 1 < len(ORD) else "part plus loin"
+            return "le %s %s et couvre %s case%s" % (COLOURS[c], start, NUM_F[n_], "" if n_ == 1 else "s")
+        rs = p["ribbons"]
+        if k == "ribbon":
+            c, n_, s_ = rs[0]
+            return ("Un ruban %s sur une piste de dix cases : il part du trait et couvre %s case%s." % (COLOURS[c], NUM_F[n_], "" if n_ == 1 else "s"),
+                    "One flat %s ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly %d cases. Same case size and ribbon thickness on every RIBBON card. No numbers." % (c.lower(), n_),
+                    "wide", "local_geometric")
+        return ("%s rubans sur des pistes de dix cases, l’un sous l’autre : %s." % (NUM_M[len(rs)].capitalize(), " ; ".join(one(*r) for r in rs)),
+                "%d flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: %s. Same case size and ribbon thickness as the RIBBON cards. No numbers." % (len(rs), ", ".join("%s covers %d cases starting %d cases after the line" % (c.lower(), n_, s_) for c, n_, s_ in rs)),
+                "wide", "local_geometric")
     if k == "mapmark":
         return ("Sur le plan de la cour, un rond rouge entoure %s." % LANDMARKS[p["at"]],
                 "Courtyard plan %s with a thick red ring around the %s landmark." % (PLAN_ID, p["at"].lower()), "wide", "local_composite")

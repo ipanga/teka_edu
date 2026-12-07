@@ -123,7 +123,7 @@ def main():
             cur.append(r)
     if cur:
         batches.append((cur_key, cur))
-    doc, md = [], ["# %s 2026 — consolidated illustration request (%s)" % (M["label"], M["batch"]), "",
+    doc, md = [], ["# %s %s — consolidated illustration request (%s)" % (M["label"], M.get("year", "2026"), M["batch"]), "",
                    "Written by `docs/v2-october/tools/write-illustration-request.py` from `%s/illustration-requests.json`." % M["content"],
                    "Generation route: Codex CLI with the owner's ChatGPT subscription (built-in image generation), exactly as December",
                    "(`codex exec --skip-git-repo-check -C <batch dir> -s workspace-write -i <refs> -o last-<batch>.txt - < prompt-<batch>.txt`).",

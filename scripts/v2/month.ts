@@ -2,7 +2,7 @@
  * V2 monthly package validator, parameterized by month (read-only, offline). Generalizes the December 2026
  * validator (scripts/v2/december.ts keeps its API as a thin wrapper over MONTHS.december).
  *
- *   tsx scripts/v2/month.ts <december|october|november> [matrix | batch <1-5> | full] [--json]
+ *   tsx scripts/v2/month.ts <december|october|november|january> [matrix | batch <1-5> | full] [--json]
  *
  * Reads the month's coverage TSV, the V2 foundations, the illustration library index, the month's new-illustration
  * manifest (plus the manifests of earlier months whose new art may be reused) and the authoring candidates under
@@ -105,6 +105,24 @@ export const MONTHS = {
     /** Calendar weeks of November 2026: 2–6, 9–13, 16–20, 23–27, 30. */
     batchDates: [5, 5, 5, 5, 1],
     eligibleDates: 21,
+  },
+  january: {
+    name: "january",
+    month: "2027-01",
+    code: "JAN",
+    dir: "content/v2/january",
+    coverage: "docs/v2-january/COVERAGE.tsv",
+    library: "docs/v2-december/media/illustration-library.tsv",
+    newArt: "content/v2/january/illustration-requests.json",
+    reusedArt: [
+      "content/v2/december/illustration-requests.json",
+      "content/v2/october/illustration-requests.json",
+      "content/v2/november/illustration-requests.json",
+    ],
+    otherMonths: ["content/v2/september", "content/v2/october", "content/v2/november", "content/v2/december"],
+    /** Calendar weeks of January 2027 (1 and 4 January are statutory holidays): 5–8, 11–15, 18–22, 25–29. */
+    batchDates: [4, 5, 5, 5],
+    eligibleDates: 19,
   },
 } as const satisfies Record<string, MonthConfig>;
 export type MonthName = keyof typeof MONTHS;
@@ -624,7 +642,7 @@ export function parseModeArgs(argv: readonly string[], usage: string): { mode: M
 }
 
 export function parseMonthArgs(argv: readonly string[]): { month: MonthName; mode: MonthMode; json: boolean } {
-  const usage = "usage: month.ts <december|october|november> [matrix | batch <1-5> | full] [--json]";
+  const usage = "usage: month.ts <december|october|november|january> [matrix | batch <1-5> | full] [--json]";
   const [month, ...rest] = argv;
   if (month === undefined || !(month in MONTHS)) throw new Error(usage);
   return { month: month as MonthName, ...parseModeArgs(rest, usage) };

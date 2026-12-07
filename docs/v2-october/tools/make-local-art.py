@@ -500,6 +500,24 @@ def render_seq(lib, scenes):
     return im, inputs
 
 
+def render_ribbons(ribbons):
+    """January: ribbons on 10-case tracks from one shared start line (same case size and thickness on every card)."""
+    im = canvas(W, H)
+    d = ImageDraw.Draw(im)
+    case, x0 = 84, 92
+    n = len(ribbons)
+    band = 56
+    gap = (H - n * band) // (n + 1)
+    d.line([(x0, 24), (x0, H - 24)], fill=LINE, width=8)
+    for i, (c, length, start) in enumerate(ribbons):
+        y = gap + i * (band + gap)
+        for k in range(10):
+            d.rectangle([x0 + k * case, y - 6, x0 + (k + 1) * case, y + band + 6], outline=(214, 200, 184, 255), width=2)
+        a, b = x0 + start * case + 4, x0 + (start + length) * case - 4
+        d.rounded_rectangle([a, y, b, y + band], radius=band // 2, fill=COL[c], outline=LINE, width=5)
+    return im, []
+
+
 def render_map(plan, marks, p):
     im = plan.copy().convert("RGBA")
     d = ImageDraw.Draw(im)
@@ -577,6 +595,8 @@ def main():
             im, inputs = render_pos(lib, p["item"], p["rel"], p["support"])
         elif k == "seq":
             im, inputs = render_seq(lib, p["scenes"])
+        elif k in ("ribbon", "ribbons"):
+            im, inputs = render_ribbons(p["ribbons"])
         elif k in ("mapmark", "maproute"):
             if plan is None or marks is None:
                 waiting.append(r["mediaId"])
