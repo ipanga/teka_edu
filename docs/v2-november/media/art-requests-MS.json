@@ -122,6 +122,18 @@
       ]
     },
     {
+      "mediaId": "MED2-NOV-ART-NUMSTRIP6-GAP-6",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du six est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 6 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-19/MS"
+      ]
+    },
+    {
       "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-6",
       "version": 1,
       "altFr": "Une bande de nombres de un à six : Oka est au-dessus du six.",

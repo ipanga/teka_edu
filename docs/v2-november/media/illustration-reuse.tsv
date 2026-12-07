@@ -58,8 +58,7 @@ MED2-OCT-ART-NUMSTRIP10-OKA-5	1	435a9668ca689377331fb0c2154b1198a370ffab4d111f30
 MED2-OCT-ART-NUMSTRIP10-OKA-6	1	c7dcfb4cb99c8c71884e279898ca24fff2b32f0b0333af42fee9197922dfd118	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à dix : Oka est au-dessus du six.	2026-11-18/GS
 MED2-OCT-ART-NUMSTRIP10-OKA-7	1	389caf82f6e4e7cccb52c05deb84939d63cf413c1d11e1964b520e5595212425	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à dix : Oka est au-dessus du sept.	2026-11-18/GS
 MED2-OCT-ART-NUMSTRIP10-OKA-8	1	6b2e5207bb68221f2635bf4a66d9080845a6defd29b37585fc29b6b93477a81c	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à dix : Oka est au-dessus du huit.	2026-11-18/GS
-MED2-OCT-ART-NUMSTRIP6-GAP-3	1	6ab82585f1519a133957fdad0f06219b99236a21817e0abdf262af5e6527eb94	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à six : la case du trois est vide.	2026-11-19/MS
-MED2-OCT-ART-NUMSTRIP6-GAP-4	1	19b52b3fb668f16ab4d3abe3ad069255c270e589f12cdea9ac823633d538180b	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à six : la case du quatre est vide.	2026-11-19/MS
+MED2-OCT-ART-NUMSTRIP6-GAP-2	1	325a0dd756e9f440955882b5c65e6413252b6c321071abaa39b45d2d45dbb7b0	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à six : la case du deux est vide.	2026-11-19/MS
 MED2-OCT-ART-NUMSTRIP6-GAP-5	1	7186ed4385f344d9d232310385e4e08f34b9636dc77f7535fbea55742793b569	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à six : la case du cinq est vide.	2026-11-19/MS
 MED2-OCT-ART-NUMSTRIP6-OKA-1	1	9561e8566c66458f7d52729f3abe6ab4a27f097b55fac7ebfe7571fd3979936a	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à six : Oka est au-dessus du un.	2026-11-19/MS
 MED2-OCT-ART-NUMSTRIP6-OKA-4	1	d8419ee6f694bac6be4df884a44273e0744ec2f95be9b64f402a543dd945b834	october-OCT-ILLUS-01-candidate	Une bande de nombres de un à six : Oka est au-dessus du quatre.	2026-11-19/MS
@@ -209,7 +208,6 @@ MED2-P04-ART-BALL	1	06826e779e9ed614b7b00340232532a4200c77c27de9242481d5025bef2a
 MED2-P04-ART-BOOK	1	c210a48e095ca5c3fc7cb70918f57a2174dacd8c54dc551e06f9e46304e7f848	september-library	Un livre.	2026-11-09/MS
 MED2-P04-ART-BOWL	1	9d5c72684c8474b0ac0949de117f7a42da10eaba5621a8e8ddb0ed80838d13b2	september-library	Un bol.	2026-11-04/GS 2026-11-10/PS 2026-11-11/MS 2026-11-11/PS 2026-11-13/GS 2026-11-17/PS 2026-11-19/PS 2026-11-23/MS 2026-11-26/MS 2026-11-27/GS 2026-11-30/MS
 MED2-P04-ART-BREAKFAST-DAWN	1	95c82a8933fc14e509968c043d9723d0e557442f408d4f33a050060e71f99025	september-library	Un enfant prend le petit déjeuner au lever du jour.	2026-11-19/PS
-MED2-P04-ART-CARRY	1	5399f49d3b643c303e2252f5ef88d0de306f754d02ec90f2ab8f8986a89ad358	september-library	Un enfant porte un carton.	2026-11-13/GS
 MED2-P04-ART-CHAIR	1	73acf80a6901dd3622cf9c17851a19cb3c3fe3f429d2d2365c96254364cf30e1	september-library	Une chaise.	2026-11-16/PS
 MED2-P04-ART-CLOTH	1	44e0d91130244106d7cc874e1322dbbce131efdf8fee38249817a00e69c45b77	september-library	Un tissu.	2026-11-16/MS 2026-11-30/MS
 MED2-P04-ART-CUP	1	4e836e43ae726b62b0b0b4df762cf7fed9ae5921bf8d9e0395900651397d5d8a	september-library	Une tasse.	2026-11-04/GS 2026-11-09/MS 2026-11-17/PS 2026-11-18/PS 2026-11-20/PS 2026-11-26/MS

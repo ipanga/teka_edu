@@ -85,7 +85,7 @@
           "key": "ms1127-2",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.MS.01",
-          "introFr": "Écoute bien la voix qui imite les instruments. Le motif commence par un son, puis un autre son revient deux fois.",
+          "introFr": "Écoute bien la voix qui imite les instruments. Écoute tout le motif, et trouve le morceau qui revient.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
@@ -451,7 +451,7 @@
         "usedBy": [
           "MS:ms1127-2:intro_audio"
         ],
-        "transcriptFr": "Écoute bien la voix qui imite les instruments. Le motif commence par un son, puis un autre son revient deux fois."
+        "transcriptFr": "Écoute bien la voix qui imite les instruments. Écoute tout le motif, et trouve le morceau qui revient."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1127-2-PROMPT",

@@ -91,7 +91,7 @@
             "version": 1
           },
           "promptFr": "Dans l’histoire, qui a soif ?",
-          "helpFr": "Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?",
+          "helpFr": "Ferme les yeux et redis l’histoire du matin dans la cour. Qui avait soif ?",
           "positiveFr": "Oui : la chèvre a soif.",
           "retryFr": "Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?",
           "params": {
@@ -418,7 +418,7 @@
         "usedBy": [
           "PS:ps1126-2:help_audio"
         ],
-        "transcriptFr": "Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?"
+        "transcriptFr": "Ferme les yeux et redis l’histoire du matin dans la cour. Qui avait soif ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-2-POS",
