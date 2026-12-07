@@ -5,12 +5,18 @@
  * MONTHS.october, lesson key "pilot.october.<lessonId>"). Unset or "december": exactly the December behaviour.
  * Phase 06-B (2026-12-07): TEKA_V2_MONTH=november (MONTHS.november, "pilot.november.<lessonId>") is accepted the same way;
  * MONTHS already held it, only the messages named two months.
- * Correction mode (Phase 06-B follow-up, 2026-12-07), only with --correct: for each batch row whose route already has a
- * VISIBLE published edition of the same lesson key, an identical candidate is "already_current"; a changed candidate
- * becomes a new draft version (expectedVersionNo = latest + 1, the API's correction path) published with
- * expectedVisibleEditionId = the visible edition (supersession compare-and-set) and resumePolicy "resume_allowed"
- * (runs already open on the old version may finish on it; history is kept). A route without a visible edition is
- * refused in this mode. Without --correct the tool behaves exactly as before (first versions only).
+ * Correction mode (Phase 06-B follow-up, 2026-12-07; review 06-C fixes N-1..N-3), only with --correct. The decision
+ * logic lives in scripts/v2/publish-correction.ts (unit + integration tested). For each batch row whose route already
+ * has a VISIBLE published edition of the same lesson key, an identical candidate is "already_current"; a changed
+ * candidate becomes a new draft version (expectedVersionNo = latest + 1) published with expectedVisibleEditionId = the
+ * visible edition (supersession compare-and-set). A row whose route and key have no edition at all is a first
+ * publication ("to_create"), so one batch may mix both. Resume policy of the superseded edition:
+ *   --resume-policy closed            (default) runs open on the old version are closed; history is kept;
+ *   --resume-policy resume_allowed --old-defects none|<date>/<G>,...
+ *                                     only if no corrected row is declared defective, every digest the old edition
+ *                                     pins is in --manifest and still bound to the same mediaId@version; else refused.
+ * A candidate re-binding a mediaId@version of the old edition to new bytes is refused (rule O-3).
+ * Without --correct the tool behaves exactly as before (first versions only); --resume-policy needs --correct.
  * Usage and guarantees: docs/v2-phase04/tools/PUBLISH-BATCH.md (same behaviour; September baseline still checked). No database access; no source file is modified.
  */
 import { createHash } from "node:crypto";
@@ -22,6 +28,7 @@ import { SESSION_COOKIE } from "../../../src/server/config/cookies.ts";
 import { canonicalJson, pinPilotLesson } from "../../../src/server/v2/pilot/authoring.ts";
 import { buildPilotMediaIndex, PILOT_MEDIA_MANIFEST_MAX_BYTES, pilotMediaIssues, readPilotMediaFile } from "../../../src/server/v2/pilot/media.ts";
 import { pilotLesson } from "../../../src/shared/contracts/v2/pilot.ts";
+import { CorrectionRefusal, parseResumeRequest, planCorrect, publishCorrect } from "../../../scripts/v2/publish-correction.ts";
 
 // December local run (2026-12-06): the fixture app is on its own port; only http://localhost:<port> is accepted.
 const ORIGIN = process.env.TEKA_V2_PUBLISH_ORIGIN ?? "http://localhost:4368";
@@ -37,8 +44,10 @@ const LEGACY_LIST_LIMIT = 200; // servers before Phase 06 capped the edition lis
 const FILTER_PROBE_KEY = "pilot.filters.probe"; // a key no edition uses: only asks whether the server echoes `filters`
 const GRADES = ["PS", "MS", "GS"];
 const ROOT = realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
-const USAGE = "usage: [TEKA_V2_MONTH=december|october|november] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish] [--correct]";
-const CORRECTION_RESUME_POLICY = "resume_allowed";
+const USAGE = "usage: [TEKA_V2_MONTH=december|october|november] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish] [--correct [--resume-policy closed|resume_allowed [--old-defects none|<date>/<G>,...]]]";
+// The API requires review.contentReviewed === true (editorial.ts pilotPublicationBody). For this tool it records only
+// that the automated checks ran; the owner words below say that no human reviewed the content (review 06-C N-8).
+const TOOL_OWNER_WORDS = "Contrôles automatiques seulement : aucune relecture humaine du contenu, médias non approuvés par un humain. Pas pour la production.";
 
 /** Every message given to Refusal is built from fixed codes, grades and dates: safe to print. */
 class Refusal extends Error {}
@@ -52,7 +61,7 @@ const code = (v) => (typeof v === "string" && /^[A-Za-z0-9_:.@+()-]{1,160}$/.tes
 
 function parseArgs(argv) {
   const out = { publish: false, correct: false };
-  const valued = new Set(["--batch", "--session", "--manifest", "--receipt"]);
+  const valued = new Set(["--batch", "--session", "--manifest", "--receipt", "--resume-policy", "--old-defects"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--publish" && !out.publish) out.publish = true;
@@ -61,7 +70,9 @@ function parseArgs(argv) {
     else refuse(USAGE);
   }
   if (!/^[1-5]$/.test(out.batch ?? "") || !out.session || !out.manifest || !out.receipt) refuse(USAGE);
-  return { ...out, batch: Number(out.batch) };
+  if (!out.correct && (out["resume-policy"] !== undefined || out["old-defects"] !== undefined)) refuse(USAGE);
+  const resume = parseResumeRequest(out["resume-policy"], out["old-defects"]);
+  return { ...out, batch: Number(out.batch), resume };
 }
 
 function outsideRepo(real, label) {
@@ -160,6 +171,7 @@ async function pinAll(rows, manifestFile) {
     if (issues.length > 0) refuse(`${row.slot}:media:${issues.slice(0, 10).map(code).join(",")}`);
     row.contentCanonical = canonicalJson(row.content);
   }
+  return index;
 }
 
 /* ------------------------------------------------------------------ HTTP (the one origin) */
@@ -334,7 +346,7 @@ async function publish(call, rows, batch) {
       resumePolicy: null,
       scope: SCOPE,
       review: { contentReviewed: true, mediaNotHumanApproved: true, notForProduction: true },
-      ownerWords: `Fixture privée et fictive, lot ${batch}. Publication outillée après contrôles automatiques. Médias non approuvés par un humain. Pas pour la production.`,
+      ownerWords: `Fixture privée et fictive, lot ${batch}. Publication outillée. ${TOOL_OWNER_WORDS}`,
     });
     row.status = "published";
   }
@@ -344,103 +356,7 @@ async function publish(call, rows, batch) {
   }
 }
 
-/* ------------------------------------------------------------------ correction mode (--correct) */
-
-/** Route, origin and calendar of a stored edition are this row's; the version and content are checked by the caller. */
-function sameRoute(row, view) {
-  const e = view.edition;
-  return (
-    e.lessonKey === row.lessonKey &&
-    e.gradeCode === row.grade &&
-    e.assignmentDate === row.date &&
-    e.slot === SLOT &&
-    e.contentOrigin === "fictional_fixture" &&
-    e.baseLessonVersionId === null &&
-    e.calendar.profileId === row.defaults.calendar.profileId &&
-    e.calendar.versionNo === row.defaults.calendar.versionNo &&
-    (row.defaults.sourceReleaseId === null || e.sourceReleaseId === row.defaults.sourceReleaseId)
-  );
-}
-const sameContent = (row, view) => {
-  const stored = pilotLesson.safeParse(view.content);
-  return stored.success && canonicalJson(stored.data) === row.contentCanonical;
-};
-
-/** Reads and dry-run validation only. Every row must already have exactly one visible edition of its key. */
-async function planCorrect(call, rows, lookup) {
-  const defaults = {};
-  for (const grade of new Set(rows.map((r) => r.grade))) {
-    if (!GRADES.includes(grade)) refuse("candidates:unknown_grade");
-    defaults[grade] = await gradeDefaults(call, lookup, grade);
-  }
-  for (const row of rows) {
-    row.defaults = defaults[row.grade];
-    const onDay = await lookup.onDay(row.grade, row.date);
-    const keyed = await lookup.keyed(row.lessonKey);
-    if (onDay.some((e) => e.lessonKey !== row.lessonKey)) refuse(`${row.slot}:conflict:another_lesson_on_day_and_grade`);
-    if (keyed.some((e) => !onDay.some((o) => o.id === e.id))) refuse(`${row.slot}:conflict:lesson_key_used_elsewhere`);
-    const visible = keyed.filter((e) => e.visible);
-    if (visible.length !== 1) refuse(`${row.slot}:correct:route_needs_exactly_one_visible_edition`);
-    const vview = await call("GET", `/editions/${visible[0].id}`, 200);
-    if (!sameRoute(row, vview) || vview.edition.status !== "published" || vview.routeVisibleEditionId !== visible[0].id) refuse(`${row.slot}:correct:visible_edition_unexpected`);
-    row.supersedes = visible[0].id;
-    row.previousSha256 = vview.edition.contentSha256;
-    row.previousVersionNo = vview.edition.versionNo;
-    if (sameContent(row, vview)) {
-      row.id = visible[0].id;
-      row.contentSha256 = vview.edition.contentSha256;
-      row.versionNo = vview.edition.versionNo;
-      row.status = "already_current";
-      continue;
-    }
-    const newest = vview.versions[0];
-    if (newest && newest.id !== visible[0].id) {
-      // A newer, unpublished version exists: only an exact draft of this candidate may be reused.
-      const dview = await call("GET", `/editions/${newest.id}`, 200);
-      if (!sameRoute(row, dview) || !sameContent(row, dview) || dview.edition.status !== "draft" || dview.edition.versionNo !== vview.nextVersionNo - 1) refuse(`${row.slot}:correct:newer_version_differs`);
-      row.id = newest.id;
-      row.contentSha256 = dview.edition.contentSha256;
-      row.versionNo = dview.edition.versionNo;
-      row.status = "draft_exists";
-      continue;
-    }
-    row.expectedVersionNo = vview.nextVersionNo;
-    const v = await call("POST", "/validate", 200, draftBody(row));
-    if (v.ok !== true || v.nextVersionNo !== row.expectedVersionNo) refuse(`${row.slot}:server_validation:${(v.issues ?? []).slice(0, 10).map((i) => `${code(i.field)}=${code(i.code)}`).join(",")}`);
-    row.status = "to_correct";
-  }
-}
-
-async function publishCorrect(call, rows, batch) {
-  // All drafts first, so a creation refusal leaves nothing of this run visible.
-  for (const row of rows.filter((r) => r.status === "to_correct")) {
-    const created = await call("POST", "/editions", 201, draftBody(row));
-    row.id = created.editionId;
-    row.contentSha256 = created.contentSha256;
-    row.versionNo = created.versionNo;
-    row.status = "draft_created";
-  }
-  for (const row of rows.filter((r) => r.status === "draft_created" || r.status === "draft_exists")) {
-    const view = await call("GET", `/editions/${row.id}`, 200);
-    if (!sameRoute(row, view) || !sameContent(row, view) || view.edition.contentSha256 !== row.contentSha256) refuse(`${row.slot}:conflict:draft_differs`);
-    if (view.edition.status !== "draft" || view.routeVisibleEditionId !== row.supersedes) refuse(`${row.slot}:conflict:route_pointer_moved`);
-    if (view.check?.ok !== true) refuse(`${row.slot}:draft_checks_fail:${(view.check?.issues ?? []).slice(0, 10).map((i) => code(i.code)).join(",")}`);
-    await call("POST", `/editions/${row.id}/publication`, 201, {
-      decision: "publish",
-      reviewedSha256: row.contentSha256,
-      expectedVisibleEditionId: row.supersedes,
-      resumePolicy: CORRECTION_RESUME_POLICY,
-      scope: SCOPE,
-      review: { contentReviewed: true, mediaNotHumanApproved: true, notForProduction: true },
-      ownerWords: `Fixture privée et fictive, correction du lot ${batch}. Nouvelle version après contrôles automatiques. Médias non approuvés par un humain. Pas pour la production.`,
-    });
-    row.status = "corrected";
-  }
-  for (const row of rows) {
-    const view = await call("GET", `/editions/${row.id}`, 200);
-    if (!sameRoute(row, view) || !sameContent(row, view) || view.edition.status !== "published" || view.routeVisibleEditionId !== row.id) refuse(`${row.slot}:not_visible_after_correction`);
-  }
-}
+/* ------------------------------------------------------------------ correction mode (--correct): scripts/v2/publish-correction.ts */
 
 /* ------------------------------------------------------------------ run */
 
@@ -451,6 +367,7 @@ function writeReceipt(file, args, rows, outcome) {
     origin: ORIGIN,
     batch: args.batch,
     mode: `${args.correct ? "correct-" : ""}${args.publish ? "publish" : "plan"}`,
+    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort() } } : {}),
     scope: SCOPE,
     humanMediaApproval: "none",
     outcome,
@@ -460,7 +377,7 @@ function writeReceipt(file, args, rows, outcome) {
       candidateSha256: r.candidateSha256,
       contentSha256: r.contentSha256 ?? null,
       status: r.status ?? "not_checked",
-      ...(args.correct ? { versionNo: r.versionNo ?? null, previousVersionNo: r.previousVersionNo ?? null, previousSha256: r.previousSha256 ?? null } : {}),
+      ...(args.correct ? { versionNo: r.versionNo ?? null, previousVersionNo: r.previousVersionNo ?? null, previousSha256: r.previousSha256 ?? null, resumePolicy: r.resumePolicy ?? null } : {}),
     })),
   };
   writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`, { flag: "wx", mode: 0o600 });
@@ -486,17 +403,17 @@ async function main() {
   const receipt = receiptPath(args.receipt);
   const session = loadSession(args.session);
   const rows = loadCandidates(args.batch);
-  await pinAll(rows, args.manifest);
+  const index = await pinAll(rows, args.manifest);
   const call = client(session);
   let outcome = "failed";
   try {
     const lookup = await editionLookup(call);
     console.info(`[publish-batch] edition lookups: ${lookup.mode}`);
     const before = await baselineState(lookup);
-    if (args.correct) await planCorrect(call, rows, lookup);
+    if (args.correct) await planCorrect(call, rows, lookup, (grade) => (GRADES.includes(grade) ? gradeDefaults(call, lookup, grade) : refuse("candidates:unknown_grade")), args.resume, index);
     else await plan(call, rows, lookup);
     if (args.publish) {
-      if (args.correct) await publishCorrect(call, rows, args.batch);
+      if (args.correct) await publishCorrect(call, rows, { ownerWords: (r) => `Fixture privée et fictive, ${r.supersedes ? "correction" : "première publication"} du lot ${args.batch}. ${TOOL_OWNER_WORDS}` });
       else await publish(call, rows, args.batch);
       if ((await baselineState(await editionLookup(call))) !== before) refuse("baseline:3_september_editions_changed");
     }
@@ -510,6 +427,6 @@ async function main() {
 
 main().catch((e) => {
   // Unknown errors are not echoed: they could carry a path, a header or file content.
-  console.error(`[publish-batch] ${e instanceof Refusal ? e.message : "failed: unexpected_error"}`);
+  console.error(`[publish-batch] ${e instanceof Refusal || e instanceof CorrectionRefusal ? e.message : "failed: unexpected_error"}`);
   process.exitCode = 1;
 });
