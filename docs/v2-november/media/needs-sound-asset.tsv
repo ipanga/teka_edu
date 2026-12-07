@@ -17,10 +17,12 @@ slot	activityKey	role	category	kind	status	spec
 2026-11-18/MS	ms1118-1	prompt	Real sound	environmental	needs_sound_asset	Real tam-tam hit and bell ring, AB sequence tam-tam, bell (x3), after the voice imitation (« boum, ding »)
 2026-11-18/MS	ms1118-2	prompt	Real sound	environmental	needs_sound_asset	Real tam-tam hit and bell ring, AAB sequence tam-tam, tam-tam, bell (x2), after the voice imitation (« boum, boum, ding »)
 2026-11-18/MS	ms1118-3	prompt	Real sound	environmental	needs_sound_asset	Real maracas shake and bell ring, ABB sequence maracas, bell, bell (x2) then maracas, after the voice imitation (« tchic, ding, ding »)
-2026-11-20/GS	gs1120-1	prompt	Real sound	environmental	needs_sound_asset	Real drum and bell alternating ABAB (boum-ding) to match the voice imitation
-2026-11-20/GS	gs1120-2	prompt	Real sound	environmental	needs_sound_asset	Real bell-bell-drum AAB pattern (ding-ding-boum) to match the voice imitation
+2026-11-20/GS	gs1120-1	prompt	Real sound	environmental	needs_sound_asset	Real drum, bell and maracas, ABC unit (boum-ding-tchic) x2, to play after the voice imitation (wanted upgrade; scored item stays voice-only)
+2026-11-20/GS	gs1120-2	prompt	Real sound	environmental	needs_sound_asset	Real bell and drum, AABB unit (ding-ding-boum-boum) x2, to play after the voice imitation (wanted upgrade; scored item stays voice-only)
 2026-11-26/PS	ps1126-1	intro	Real sound	environmental	needs_sound_asset	Morning courtyard ambience: hen clucking, goat bleat, bird song, 6–8 s, low level under narration
 2026-11-27/GS	gs1127-3	intro	Phoneme-sensitive words (human voice model)	phoneme	needs_sound_asset	Human recording contrasting « balle » and « pomme » ([b] vs [p] onset), whole words only
 2026-11-27/MS	ms1127-1	intro	Real sound	environmental	needs_sound_asset	Real tam-tam hit, two strokes (« boum, boum »), 2 s
 2026-11-27/MS	ms1127-2	prompt	Real sound	environmental	needs_sound_asset	Real tam-tam hit and maracas shake, ABB sequence tam-tam, maracas, maracas (x2) then tam-tam, after the voice imitation (« boum, tchic, tchic »)
 2026-11-27/MS	ms1127-3	prompt	Real sound	environmental	needs_sound_asset	Real bell ring and maracas shake, ABB sequence bell, maracas, maracas (x2), after the voice imitation (« ding, tchic, tchic »)
+2026-11-20/GS	gs1120-3	prompt	Real sound	environmental	needs_sound_asset	Real maracas, bell and drum, AABC unit (tchic-tchic-ding-boum) x3, to play after the voice imitation (wanted upgrade; scored item stays voice-only)
+ALL/GS	ART.SND.GS.01	objective	Real sound (contrasting qualities)	environmental	needs_sound_asset	Recorded pairs for loud / soft and high / low (same instrument, two qualities) so ART.SND.GS.01 « contrasting qualities » can be scored; not covered in November (AI review round 1, M1)

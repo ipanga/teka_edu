@@ -1,11 +1,50 @@
-# November 2026 V2 package — status (phase A)
+# November 2026 V2 package — status (phase A + B1)
+
+## Phase B1 (2026-12-07): AI review round 1 applied
+
+`AI-REVIEW-1.md` (3de00b9, fresh-context AI review: 8 BLOCKER, 22 MAJOR, 21 MINOR) was applied in c9fab97. The
+disposition is in `AI-REVIEW-1-DISPOSITION.md`.
+
+- **Fixed:**
+  - all 8 BLOCKER;
+  - all 22 MAJOR (M1 only partly: « contrasting qualities » stays uncovered until recorded sounds exist);
+  - 14 MINOR fully and 1 in part (m13).
+- **Not fixed, with reasons:** 6 MINOR (m7, m10, m17, m18, m19, m20) and the rest of m13.
+- **Self-applied.** These fixes have not been independently re-reviewed. AI review round 2 comes next.
+- **Mechanics now:**
+
+| Grade | Activities | listen_and_choose | Others |
+| --- | --- | --- | --- |
+| PS | 62 | 38 (61 %) | sort 8, guided 9, build 4, compare 2, order 1 |
+| MS | 63 | 36 (57 %) | sort 7, guided 7, order 5, build 4, match 3, compare 1 |
+| GS | 63 | 40 (63 %) | sort 6, order 5, guided 5, build 4, compare 2, match 1 |
+
+- **Pictures:** 127 new requests in total.
+  - 115 local cards, re-rendered to `teka_edu-evidence/v2-november-2026/local-art-v3/` (receipt exit=0). Compared
+    with v1, 87 are byte-identical; the 18 POS cards changed (m15 scale fix); 11 are new (PAT ×6, SPLIT ×3,
+    NUMSTRIP6-OKA-2, POS-BANANA-ON-TABLE); 6 are no longer used. All changed and new cards were looked at
+    (`contact-sheets-v2/`).
+  - 12 AI pictures (+1: GS-PORTRAIT-MAMA, a neutral family adult for `gs1130-3`) in 2 batches (B01-GS 8, B02-GS 4).
+    `ILLUSTRATION-REQUEST.md` and `illustration-request.json` are regenerated; prompts are in `illus-batch-v2/`.
+    Nothing was generated.
+- **Sound needs:** `media/needs-sound-asset.tsv` has 27 rows (adds `gs1120-3` and an ART.SND.GS.01
+  contrasting-qualities row; the `gs1120-1/2` specs are updated). `media/audio-sound-sensitive.tsv` was regenerated:
+  105 texts.
+- **Checks on c9fab97** (`checks-b1-final/`, every receipt exit=0): `test:unit` 65 files / 1557 tests passed;
+  typecheck passed; lint passed; `month.ts november full` OK, 63 authored_valid.
+- **Still open:** AI review round 2, picture generation, audio synthesis, and every human gate.
+
+---
+
 
 Branch `claude/v2-november-2026` (local, never pushed). Owner authorization 2026-12-07: local production,
 integration and technical validation only. Levels used: **drafted** / **technically validated**. Nothing is AI-reviewed
 yet (two fresh-context AI pedagogical review rounds come next, before any picture or audio is generated). **Nothing is
 human-reviewed, listened to, rights-cleared, generated, published or released.**
 
-## Done (phase A)
+## Phase A record (superseded where B1 changed it)
+
+### Done (phase A)
 
 - **Calendar:** verified with the 0027 rule `learningDayRefusal` on `calendar-drc-2026-2027.json`. There are 21
   eligible dates (2–6, 9–13, 16–20, 23–27 and 30 November), which gives 63 assignments, as expected. Open point: 5–6
