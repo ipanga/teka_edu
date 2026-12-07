@@ -376,6 +376,49 @@ describe("pilot editorial workflow (one fictional world)", () => {
       );
     });
 
+    it("list filters (review R-03/R-04): month, grade, exact route and exact key lookups; invalid parameters are 400", async (ctx) => {
+      needsPilot(ctx);
+      const w = box.w;
+      type List = { filters: Record<string, string | null>; editions: { lessonKey: string; gradeCode: string; assignmentDate: string; versionNo: number }[]; editionsTruncated: boolean; editionLimit: number };
+      const all = await json<List>(await pe.get(w.owner, ""));
+      expect(all.filters).toEqual({ month: null, grade: null, date: null, lessonKey: null });
+      expect(all.editionsTruncated).toBe(false);
+      expect(all.editions.length).toBeGreaterThan(0);
+      const key = "pilot.ps.les-mots-du-jardin";
+      const byKey = await json<List>(await pe.get(w.owner, `?lessonKey=${key}`));
+      expect(byKey.filters).toEqual({ month: null, grade: null, date: null, lessonKey: key });
+      expect(byKey.editions.length).toBeGreaterThan(0);
+      expect(byKey.editions.every((e) => e.lessonKey === key)).toBe(true);
+      expect(byKey.editions.length).toBe(all.editions.filter((e) => e.lessonKey === key).length);
+      const route = await json<List>(await pe.get(w.owner, `?date=${DAY}&grade=PS`));
+      expect(route.editions.length).toBe(all.editions.filter((e) => e.assignmentDate === DAY && e.gradeCode === "PS").length);
+      expect(route.editions.every((e) => e.assignmentDate === DAY && e.gradeCode === "PS")).toBe(true);
+      expect((await json<List>(await pe.get(w.owner, `?date=${DAY}&grade=GS`))).editions).toEqual([]);
+      expect((await json<List>(await pe.get(w.owner, "?lessonKey=pilot.nobody.uses-this"))).editions).toEqual([]);
+      const sept = await json<List>(await pe.get(w.owner, "?month=2026-09&grade=PS"));
+      expect(sept.filters).toEqual({ month: "2026-09", grade: "PS", date: null, lessonKey: null });
+      expect(sept.editions.length).toBe(all.editions.filter((e) => e.assignmentDate.startsWith("2026-09-") && e.gradeCode === "PS").length);
+      expect((await json<List>(await pe.get(w.owner, "?month=2026-10"))).editions).toEqual([]);
+      // Ascending presentation (date, then version newest first on one key).
+      const dates = all.editions.map((e) => e.assignmentDate);
+      expect(dates).toEqual([...dates].sort());
+      for (const bad of [
+        "?month=2026-13",
+        "?month=2026-9",
+        "?date=2026-02-30&grade=PS",
+        "?date=2026-19-39&grade=PS",
+        `?date=${DAY}`,
+        `?date=${DAY}&month=2026-09&grade=PS`,
+        "?grade=XS",
+        "?lessonKey=bad%20key",
+        `?lessonKey=${key}&grade=PS`,
+        "?month=2026-09&month=2026-10",
+        "?page=2",
+      ]) {
+        expect([bad, ...(await code(await pe.get(w.owner, bad)))]).toEqual([bad, 400, "validation_failed"]);
+      }
+    });
+
     it("unknown edition and unknown path: 404 for the editorial staff", async (ctx) => {
       needsPilot(ctx);
       expect(await code(await pe.get(box.w.owner, `/editions/${randomUUID()}`))).toEqual([404, "not_found"]);

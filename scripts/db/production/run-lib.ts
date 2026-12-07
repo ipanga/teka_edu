@@ -10,12 +10,14 @@ import { InputCancelled } from "../../operator/tty";
 import { ProductionDbError } from "./production-db";
 
 const HEX64 = /^[0-9a-f]{64}$/;
+/** A migration tag of the drizzle journal, e.g. 0026_v2_release. */
+const MIGRATION_TAG = /^[0-9]{4}_[a-z0-9_]{1,60}$/;
 
 export type ParsedCommand =
   | { op: "verify" }
   | { op: "curriculum" }
-  | { op: "migrate"; fresh: true }
-  | { op: "migrate"; fresh: false; backup: string }
+  | { op: "migrate"; fresh: true; expectFinalTag: string }
+  | { op: "migrate"; fresh: false; backup: string; expectFinalTag: string }
   | { op: "seal"; execute: boolean }
   | { op: "provision-role"; execute: boolean; role: string; reason: string; operator: string };
 
@@ -31,10 +33,13 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
     if (a.startsWith("--backup-sha256=")) {
       name = "--backup-sha256";
       value = a.slice("--backup-sha256=".length);
+    } else if (a.startsWith("--expect-final-tag=")) {
+      name = "--expect-final-tag";
+      value = a.slice("--expect-final-tag=".length);
     } else if (a === "--fresh" || a === "--execute") {
       name = a;
       value = true;
-    } else if (a === "--role" || a === "--reason" || a === "--operator") {
+    } else if (a === "--role" || a === "--reason" || a === "--operator" || a === "--expect-final-tag") {
       const next = rest[i + 1];
       if (next === undefined || next.startsWith("--")) throw usage(`${a} needs a value`);
       name = a;
@@ -55,13 +60,16 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
       allow([]);
       return { op };
     case "migrate": {
-      allow(["--fresh", "--backup-sha256"]);
+      allow(["--fresh", "--backup-sha256", "--expect-final-tag"]);
       const fresh = flags.has("--fresh");
       const backup = flags.get("--backup-sha256");
+      const expectFinalTag = flags.get("--expect-final-tag");
       if (fresh === (backup !== undefined)) throw usage("migrate needs exactly one of --fresh or --backup-sha256=<64 hex>");
-      if (fresh) return { op, fresh: true };
+      // Review R-02: the target is pinned; a tree carrying a later migration is refused before any change.
+      if (typeof expectFinalTag !== "string" || !MIGRATION_TAG.test(expectFinalTag)) throw usage("migrate needs --expect-final-tag <NNNN_name> (the last migration this release may apply)");
+      if (fresh) return { op, fresh: true, expectFinalTag };
       if (typeof backup !== "string" || !HEX64.test(backup)) throw usage("--backup-sha256 must be 64 lower-case hex characters");
-      return { op, fresh: false, backup };
+      return { op, fresh: false, backup, expectFinalTag };
     }
     case "seal":
       allow(["--execute"]);
@@ -76,6 +84,44 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
     }
     default:
       throw usage("operation must be verify, migrate, curriculum, seal or provision-role");
+  }
+}
+
+export type JournalMigration = { tag: string; when: number; hash: string };
+export type AppliedMigration = { hash: string; createdAt: number };
+
+/**
+ * Review R-02: the target pin of `run.ts migrate`, decided BEFORE any change (pure; unit-tested).
+ * drizzle applies every journal entry whose `when` is later than the database's newest `created_at`, so after the run
+ * the database head is the journal's last entry. Refused when:
+ *   - the repository journal's last tag is not the expected one (this tree would apply more, or less, than authorized);
+ *   - an applied migration (by created_at) is unknown to this journal, which includes a database head past the tag.
+ * Returns the tags that would be applied (possibly none) and the applied tags whose recorded digest differs from the
+ * file in this tree (reported, see below).
+ */
+export function planMigrationTarget(journal: readonly JournalMigration[], applied: readonly AppliedMigration[], expectFinalTag: string): { pending: string[]; head: string; digestMismatches: string[] } {
+  const last = journal[journal.length - 1];
+  if (!last) throw new ProductionDbError("target_mismatch", ["the repository journal is empty"]);
+  if (last.tag !== expectFinalTag) throw new ProductionDbError("target_mismatch", [`the repository journal ends at ${last.tag}, not at the expected ${expectFinalTag}; nothing was changed`]);
+  const digestMismatches: string[] = [];
+  for (const a of applied) {
+    const j = journal.find((x) => x.when === a.createdAt);
+    if (!j) throw new ProductionDbError("target_mismatch", ["the database records a migration this journal does not contain (it may be past the expected tag); nothing was changed"]);
+    // Reported, not refused: drizzle never re-checks applied files, and a comment-only edit of an applied file would
+    // otherwise block every later release. The operator reads the list in the output.
+    if (j.hash !== a.hash) digestMismatches.push(j.tag);
+  }
+  const dbHead = applied.reduce((m, a) => Math.max(m, a.createdAt), 0);
+  const pending = journal.filter((j) => j.when > dbHead).map((j) => j.tag);
+  return { pending, head: last.tag, digestMismatches };
+}
+
+/** After the run: the database head must be exactly the expected tag (its created_at and digest). */
+export function assertMigrationHead(journal: readonly JournalMigration[], applied: readonly AppliedMigration[], expectFinalTag: string): void {
+  const want = journal.find((j) => j.tag === expectFinalTag);
+  const head = [...applied].sort((a, b) => b.createdAt - a.createdAt)[0];
+  if (!want || !head || head.createdAt !== want.when || head.hash !== want.hash) {
+    throw new ProductionDbError("target_mismatch", [`after migration the database head is not ${expectFinalTag}; stop and follow the runbook`]);
   }
 }
 

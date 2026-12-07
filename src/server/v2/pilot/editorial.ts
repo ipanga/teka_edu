@@ -33,7 +33,7 @@ import { calendarDayOn, expandCalendar } from "../planning/calendar";
 import { loadPilotMediaIndex, pilotMediaIssues, PILOT_MEDIA_ELIGIBILITY } from "./media";
 import type { FieldError, ProblemCode } from "@/shared/contracts/problem";
 import { calendarConfig } from "@/shared/contracts/v2/calendar";
-import { isoCivilDate, recordVersion, safeText, sha256Hex } from "@/shared/contracts/v2/common";
+import { isIsoCivilDate, isoCivilDate, isYearMonth, recordVersion, safeText, sha256Hex } from "@/shared/contracts/v2/common";
 import { pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_GRADES, type PilotGrade } from "@/shared/contracts/v2/pilot-transport";
 
@@ -428,15 +428,95 @@ function summaryOf(r: EditionRow, actor: Pick<Actor, "userId">): PilotEditionSum
  * Bound of the editorial home list. A full academic year of three grades with a few versions per route stays far below
  * it (≈213 learning days × 3 grades); one extra row is read so a longer list is reported as truncated, never silently cut
  * (Phase 06 final regression: the former fixed 200 dropped an edition once three months were published).
+ * Truncation order (review R-03/R-04): the rows are SELECTED newest first (assignment date descending), so when the
+ * bound is exceeded the hidden rows are always the OLDEST ones, never the newest month; the page and the API still
+ * present the kept rows in ascending date order (the exact reverse of the selection order).
  */
 export const PILOT_EDITION_LIST_LIMIT = 2000;
 
-export async function listPilotEditions(tx: ContextTx, actor: Pick<Actor, "userId">): Promise<{ editions: PilotEditionSummary[]; truncated: boolean }> {
+/**
+ * Optional filters of GET /api/v2/pilot/editorial/ (and of the editorial home page):
+ *   ?month=YYYY-MM [&grade=PS|MS|GS]       the editions assigned in that month (optionally one grade)
+ *   ?date=YYYY-MM-DD&grade=G               exact route lookup (every slot and version of that day and grade)
+ *   ?lessonKey=K                           exact key lookup (every version of that key)
+ * No parameter: the whole list (bounded, see PILOT_EDITION_LIST_LIMIT). Unknown, repeated, malformed or conflicting
+ * parameters are refused (400 validation_failed); the response echoes the applied filters in `filters`.
+ */
+export type PilotEditionFilters = { month: string | null; grade: PilotGrade | null; date: string | null; lessonKey: string | null };
+export const NO_PILOT_EDITION_FILTERS: PilotEditionFilters = { month: null, grade: null, date: null, lessonKey: null };
+const FILTER_NAMES = ["month", "grade", "date", "lessonKey"] as const;
+
+export function parsePilotEditionFilters(q: URLSearchParams): { ok: true; filters: PilotEditionFilters } | { ok: false; errors: FieldError[] } {
+  const errors: FieldError[] = [];
+  const out: PilotEditionFilters = { ...NO_PILOT_EDITION_FILTERS };
+  const seen = new Set<string>();
+  for (const [name, value] of q) {
+    if (!(FILTER_NAMES as readonly string[]).includes(name)) {
+      errors.push({ field: "query", code: "unknown_parameter" });
+      continue;
+    }
+    if (seen.has(name)) {
+      errors.push({ field: name, code: "repeated_parameter" });
+      continue;
+    }
+    seen.add(name);
+    if (name === "month") {
+      if (isYearMonth(value)) out.month = value;
+      else errors.push({ field: "month", code: "invalid_year_month" });
+    } else if (name === "grade") {
+      if ((PILOT_GRADES as readonly string[]).includes(value)) out.grade = value as PilotGrade;
+      else errors.push({ field: "grade", code: "invalid_grade" });
+    } else if (name === "date") {
+      if (isIsoCivilDate(value)) out.date = value;
+      else errors.push({ field: "date", code: "invalid_civil_date" });
+    } else {
+      if (lessonKey.safeParse(value).success) out.lessonKey = value;
+      else errors.push({ field: "lessonKey", code: "invalid_lesson_key" });
+    }
+  }
+  if (errors.length === 0) {
+    if (seen.has("date") && !seen.has("grade")) errors.push({ field: "grade", code: "required_with_date" });
+    if (seen.has("date") && seen.has("month")) errors.push({ field: "date", code: "conflicts_with_month" });
+    if (seen.has("lessonKey") && seen.size > 1) errors.push({ field: "lessonKey", code: "exclusive_parameter" });
+  }
+  return errors.length ? { ok: false, errors } : { ok: true, filters: out };
+}
+
+function monthBounds(month: string): { first: string; next: string } {
+  const [y, m] = month.split("-").map(Number) as [number, number];
+  const next = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, "0")}-01`;
+  return { first: `${month}-01`, next };
+}
+
+export async function listPilotEditions(
+  tx: ContextTx,
+  actor: Pick<Actor, "userId">,
+  filters: PilotEditionFilters = NO_PILOT_EDITION_FILTERS,
+  limit: number = PILOT_EDITION_LIST_LIMIT,
+): Promise<{ editions: PilotEditionSummary[]; truncated: boolean }> {
+  const where = [];
+  if (filters.month) {
+    const b = monthBounds(filters.month);
+    where.push(sql`e.assignment_date >= ${b.first}::date and e.assignment_date < ${b.next}::date`);
+  }
+  if (filters.date) where.push(sql`e.assignment_date = ${filters.date}::date`);
+  if (filters.grade) where.push(sql`e.grade_code = ${filters.grade}`);
+  if (filters.lessonKey) where.push(sql`e.lesson_key = ${filters.lessonKey}`);
+  const cond = where.length ? sql` where ${sql.join(where, sql` and `)}` : sql``;
+  // Newest first, so a truncation hides the oldest rows (see PILOT_EDITION_LIST_LIMIT); reversed below for display.
   const r = await tx.execute<EditionRow>(
-    sql`${editionSelect} order by e.assignment_date, e.grade_code, e.slot, e.lesson_key, e.version_no desc limit ${PILOT_EDITION_LIST_LIMIT + 1}`,
+    sql`${editionSelect}${cond} order by e.assignment_date desc, e.grade_code desc, e.slot desc, e.lesson_key desc, e.version_no asc limit ${limit + 1}`,
   );
-  const truncated = r.rows.length > PILOT_EDITION_LIST_LIMIT;
-  return { editions: r.rows.slice(0, PILOT_EDITION_LIST_LIMIT).map((x) => summaryOf(x, actor)), truncated };
+  const truncated = r.rows.length > limit;
+  return { editions: r.rows.slice(0, limit).reverse().map((x) => summaryOf(x, actor)), truncated };
+}
+
+/** Months (YYYY-MM, newest first) that hold at least one edition, with their counts: the month picker of the page. */
+export async function listPilotEditionMonths(tx: ContextTx): Promise<{ month: string; count: number }[]> {
+  const r = await tx.execute<{ month: string; n: number }>(sql`
+    select to_char(e.assignment_date, 'YYYY-MM') as month, count(*)::int as n
+      from teka_v2_pilot.lesson_edition e group by 1 order by 1 desc limit 120`);
+  return r.rows.map((x) => ({ month: x.month, count: Number(x.n) }));
 }
 
 export type PilotEditionEvent = { seq: number; kind: string; actorRole: string; byMe: boolean; reason: string | null; resumePolicy: string | null; supersedesEditionId: string | null; recordedAt: string };
@@ -582,7 +662,7 @@ export async function pilotReference(grade: PilotGrade): Promise<PilotReference 
 
 /* ------------------------------------------------------------------ writes */
 
-export type PilotCtx = { tx: ContextTx; actor: Actor; roles: PilotStaffRole[]; requestId: string };
+export type PilotCtx = { tx: ContextTx; actor: Actor; roles: PilotStaffRole[]; requestId: string; query?: URLSearchParams };
 
 function draftCheckInput(b: PilotDraftBody): Parameters<typeof checkPilotDraft>[1] {
   return {
@@ -745,7 +825,9 @@ const notFound = (c: PilotCtx) => problem(404, "not_found", { requestId: c.reque
 
 const ROUTES: Def[] = [
   def("GET", "/", [], ANY_ROLE, async (c) => {
-    const list = await listPilotEditions(c.tx, c.actor);
+    const parsed = parsePilotEditionFilters(c.query ?? new URLSearchParams());
+    if (!parsed.ok) return problem(400, "validation_failed", { requestId: c.requestId, errors: parsed.errors });
+    const list = await listPilotEditions(c.tx, c.actor, parsed.filters);
     return json(200, {
       editorial: "v2_pilot_editorial",
       mode: "fixture",
@@ -753,6 +835,9 @@ const ROUTES: Def[] = [
       publicationScope: PILOT_PUBLICATION_SCOPE,
       mediaEligibility: PILOT_MEDIA_ELIGIBILITY,
       roles: c.roles,
+      // Echo of the applied filters: its presence tells a client that this server supports them.
+      filters: parsed.filters,
+      editionLimit: PILOT_EDITION_LIST_LIMIT,
       editions: list.editions,
       editionsTruncated: list.truncated,
     });
@@ -814,7 +899,7 @@ export async function pilotEditorialHandler(req: Request): Promise<Response> {
       if (mismatch) return mismatch;
       if (!matched || !d) return problem(404, "not_found", { requestId: ctx.requestId });
       if (!d.roles.some((r) => roles.includes(r))) return problem(403, "forbidden", { requestId: ctx.requestId });
-      return d.run({ tx: ctx.tx, actor, roles, requestId: ctx.requestId }, matched.params, ctx.body);
+      return d.run({ tx: ctx.tx, actor, roles, requestId: ctx.requestId, query: new URL(req.url).searchParams }, matched.params, ctx.body);
     },
     { mutating, body: d?.body, maxBodyBytes: PILOT_EDITORIAL_MAX_BODY_BYTES, abort: pilotEditorialAbort },
   );

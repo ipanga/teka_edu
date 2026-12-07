@@ -56,7 +56,7 @@ Limits:
 ### What the source shows
 
 - The journal at HEAD has **26 entries** (0000–0025). Against the recorded 24, **two are pending**: `0024_v2_foundations` and `0025_v2_pilot`. If "24→25" means one added entry, that does not match this tree.
-- `scripts/db/production/run.ts migrate` applies **every** pending migration in one transaction. It has no target or subset option.
+- `scripts/db/production/run.ts migrate` applies **every** pending migration in one transaction. It has no subset option. Since the Phase 06 review fix R-02 it requires `--expect-final-tag <tag>` and refuses, before any change, a tree whose journal ends at another tag (and checks the database head afterwards).
 - The `production-migrator` image copies all of `src`. Any release built from this tree therefore carries 0024 and 0025, even a V1-only fix.
 - Both leave `public.teka_schema_release()` at `0023_production_purpose`. Readiness will **not** reveal whether they were applied. Check the journal count instead.
 - 0024 adds schema `teka_v2`; 0025 adds `teka_v2_pilot`. Toggles are seeded off. Foreign keys add internal triggers on referenced tables, including `public.child_profile`, so migration takes locks on a live V1 table. Duration and lock impact are unmeasured.

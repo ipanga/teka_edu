@@ -508,6 +508,14 @@ prodops() {
     --read-only --tmpfs /tmp:size=256m,mode=1777 -e HOME=/tmp -e TEKA_ENV=production -e "TEKA_CONFIRM_DATABASE=$RB_DB" -e "TEKA_EXPECTED_SYSTEM_IDENTIFIER=$rb_sysid" \
     -v "$RB_VOL_MIGSEC:/run/secrets:ro" "$OPERATOR_ID" "$@"
 }
+# Review R-02: `run.ts migrate` requires --expect-final-tag. The rehearsed release's last authorized migration is given by the
+# operator (TEKA_RB_EXPECT_FINAL_TAG, e.g. 0026_v2_release), never derived from the tree; a tree whose journal ends elsewhere
+# (this Phase 06 candidate carries 0027) is refused by the CLI before any change.
+expect_final_tag() {
+  [[ "${TEKA_RB_EXPECT_FINAL_TAG:-}" =~ ^[0-9]{4}_[a-z0-9_]{1,60}$ ]] || { echo "set TEKA_RB_EXPECT_FINAL_TAG to the release's last authorized migration tag"; return 1; }
+  printf '%s' "$TEKA_RB_EXPECT_FINAL_TAG"
+}
+prodops_migrate() { local t; t=$(expect_final_tag) || { echo "$t"; return 1; }; prodops migrate "$@" --expect-final-tag "$t"; }
 # The cluster-level facts a production readiness probe depends on, as teka_app over verify-full TLS to the pinned IP (stock psql).
 rb_app_facts() {
   local base=(dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-probe-$$-$RANDOM" --network "$RB_NET_DB" -e "PGPASSWORD=$RB_APP_PW" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PG_IMAGE" -X -q -t -A)
@@ -598,7 +606,7 @@ smoke() {
   step prepare_src rb_prepare_src
   # The repository's own production migrator, in order: empty verify, fresh migrate, curriculum (twice: idempotent), dry-run seal, real seal.
   step prod_verify_empty prodops verify
-  step prod_migrate_fresh prodops migrate --fresh
+  step prod_migrate_fresh prodops_migrate --fresh
   step prod_curriculum prodops curriculum
   step prod_curriculum_replay prodops curriculum
   step prod_seal_dry_run prodops seal

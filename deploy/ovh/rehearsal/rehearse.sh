@@ -165,7 +165,7 @@ export TEKA_MIGRATOR_IMAGE="$MIG_ID" TEKA_SECRETS_DIR="$ROOT/secrets"
 step "5. production migrator: verify (empty), migrate --fresh, curriculum, seal (dry run, --execute), refusals"
 SYSID=$(docker exec teka-rh-pg psql -U postgres -XAtc "select system_identifier from pg_control_system()")
 migrator verify | tee -a "$R"
-migrator migrate --fresh | tee -a "$R"
+migrator migrate --fresh --expect-final-tag "${TEKA_REHEARSE_EXPECT_FINAL_TAG:?set the release tag (review R-02)}" | tee -a "$R"
 migrator curriculum | tee -a "$R"
 migrator curriculum | tee -a "$R"
 migrator seal | tee -a "$R"
@@ -173,8 +173,8 @@ migrator seal --execute | tee -a "$R"
 migrator seal --execute | tee -a "$R"   # idempotent replay
 migrator verify | tee -a "$R"
 docker exec teka-rh-pg psql -U postgres -d teka_production -XAtc "select 'purpose_class=' || public.teka_database_purpose_class()" | tee -a "$R"
-note "refusal: migrate --fresh on a migrated database"; migrator migrate --fresh | tee -a "$R" || true
-note "refusal: migrate without a backup digest"; migrator migrate | tee -a "$R" || true
+note "refusal: migrate --fresh on a migrated database"; migrator migrate --fresh --expect-final-tag "$TEKA_REHEARSE_EXPECT_FINAL_TAG" | tee -a "$R" || true
+note "refusal: migrate without a backup digest"; migrator migrate --expect-final-tag "$TEKA_REHEARSE_EXPECT_FINAL_TAG" | tee -a "$R" || true
 note "refusal: wrong expected system identifier"; SYSID=1234 migrator verify | tee -a "$R" || true
 
 step "6. TLS identity refusals (migrator path)"

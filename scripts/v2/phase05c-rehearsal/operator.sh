@@ -391,7 +391,7 @@ b2_verify_backup() { # digest unchanged, decrypts, lists, holds both the V1 and 
   echo "backup ok: $(wc -l <"$b/db.list" | tr -d ' ') archive entries, teka_v2 + public + journal present, wrong key refused"
 }
 b2_migrate_noop() { # the newer migrator with the recorded backup reference applies nothing (forward-only, already at 0026)
-  local out; out=$(prodops migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" 2>&1) || { echo "$out" | tail -3; return 1; }
+  local out; out=$(prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" 2>&1) || { echo "$out" | tail -3; return 1; }
   echo "$out" | tail -1; echo "$out" | grep -q 'migrate ok: applied 0,'
 }
 b2_forward_deploy() { # forward again: the candidate web image on the same database, closed V2 default, readiness 200

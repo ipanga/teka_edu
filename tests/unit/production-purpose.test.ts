@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { failureLine, parseCommand, PRODUCTION_ROLE_MESSAGES } from "../../scripts/db/production/run-lib";
+import { assertMigrationHead, failureLine, parseCommand, planMigrationTarget, PRODUCTION_ROLE_MESSAGES } from "../../scripts/db/production/run-lib";
 import { PRODUCTION_ROLES, validateProductionRoleInput } from "../../scripts/db/production/purpose-lib";
 import { ProductionDbError, readMigratorSettings } from "../../scripts/db/production/production-db";
 import { PARTICIPATION_STATEMENT } from "../../scripts/operator/provision-editorial-lib";
@@ -330,8 +330,13 @@ describe("the production operator command line (run-lib.ts)", () => {
 
   it("accepts exactly the documented forms", () => {
     expect(parseCommand(["verify"])).toEqual({ op: "verify" });
-    expect(parseCommand(["migrate", "--fresh"])).toEqual({ op: "migrate", fresh: true });
-    expect(parseCommand(["migrate", `--backup-sha256=${"a".repeat(64)}`])).toEqual({ op: "migrate", fresh: false, backup: "a".repeat(64) });
+    expect(parseCommand(["migrate", "--fresh", "--expect-final-tag", "0026_v2_release"])).toEqual({ op: "migrate", fresh: true, expectFinalTag: "0026_v2_release" });
+    expect(parseCommand(["migrate", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag=0026_v2_release"])).toEqual({
+      op: "migrate",
+      fresh: false,
+      backup: "a".repeat(64),
+      expectFinalTag: "0026_v2_release",
+    });
     expect(parseCommand(["seal"])).toEqual({ op: "seal", execute: false });
     expect(parseCommand(["seal", "--execute"])).toEqual({ op: "seal", execute: true });
     expect(parseCommand(["provision-role", "--role", "editorial_owner", "--reason", "Lancement", "--operator", "owner"])).toEqual({
@@ -345,11 +350,21 @@ describe("the production operator command line (run-lib.ts)", () => {
 
   it("refuses duplicate, conflicting, misplaced and unknown options before any connection", () => {
     for (const argv of [
-      ["migrate", "--fresh", "--fresh"],
-      ["migrate", "--fresh", `--backup-sha256=${"a".repeat(64)}`],
-      ["migrate", `--backup-sha256=${"a".repeat(64)}`, `--backup-sha256=${"b".repeat(64)}`],
-      ["migrate", "--backup-sha256=ABC"],
+      ["migrate", "--fresh", "--fresh", "--expect-final-tag", "0026_v2_release"],
+      ["migrate", "--fresh", `--backup-sha256=${"a".repeat(64)}`, "--expect-final-tag", "0026_v2_release"],
+      ["migrate", `--backup-sha256=${"a".repeat(64)}`, `--backup-sha256=${"b".repeat(64)}`, "--expect-final-tag", "0026_v2_release"],
+      ["migrate", "--backup-sha256=ABC", "--expect-final-tag", "0026_v2_release"],
+      ["migrate", "--expect-final-tag", "0026_v2_release"],
       ["migrate"],
+      // Review R-02: the target pin is required, well-formed and given once.
+      ["migrate", "--fresh"],
+      ["migrate", `--backup-sha256=${"a".repeat(64)}`],
+      ["migrate", "--fresh", "--expect-final-tag"],
+      ["migrate", "--fresh", "--expect-final-tag", "--fresh"],
+      ["migrate", "--fresh", "--expect-final-tag", "latest"],
+      ["migrate", "--fresh", "--expect-final-tag=0026_V2; drop"],
+      ["migrate", "--fresh", "--expect-final-tag", "0026_v2_release", "--expect-final-tag=0027_v2_calendar_learning_days"],
+      ["verify", "--expect-final-tag", "0026_v2_release"],
       ["verify", "--execute"],
       ["curriculum", "--fresh"],
       ["seal", "--execute", "--execute"],
@@ -363,6 +378,48 @@ describe("the production operator command line (run-lib.ts)", () => {
     ]) {
       expect([argv.join(" "), usage(argv)]).toEqual([argv.join(" "), "usage"]);
     }
+  });
+
+  it("pins the migration target before any change (review R-02)", () => {
+    const j = [
+      { tag: "0025_v2_pilot", when: 25, hash: "h25" },
+      { tag: "0026_v2_release", when: 26, hash: "h26" },
+      { tag: "0027_v2_calendar_learning_days", when: 27, hash: "h27" },
+    ];
+    const code = (f: () => unknown) => {
+      try {
+        f();
+        return "ok";
+      } catch (e) {
+        return e instanceof ProductionDbError ? e.code : "other";
+      }
+    };
+    // This tree carries 0027: a release authorized for 0026 is refused, whatever the database holds.
+    expect(code(() => planMigrationTarget(j, [{ hash: "h25", createdAt: 25 }], "0026_v2_release"))).toBe("target_mismatch");
+    expect(code(() => planMigrationTarget(j, [], "0026_v2_release"))).toBe("target_mismatch");
+    expect(code(() => planMigrationTarget(j.slice(0, 2), [{ hash: "h25", createdAt: 25 }], "0027_v2_calendar_learning_days"))).toBe("target_mismatch");
+    // Exact pin: the pending list and the head.
+    expect(planMigrationTarget(j, [{ hash: "h25", createdAt: 25 }], "0027_v2_calendar_learning_days")).toEqual({
+      pending: ["0026_v2_release", "0027_v2_calendar_learning_days"],
+      head: "0027_v2_calendar_learning_days",
+      digestMismatches: [],
+    });
+    expect(planMigrationTarget(j.slice(0, 2), [{ hash: "h25", createdAt: 25 }, { hash: "h26", createdAt: 26 }], "0026_v2_release")).toEqual({ pending: [], head: "0026_v2_release", digestMismatches: [] });
+    // A database migration unknown to the journal (a head past the tag) is refused; a changed applied file is reported.
+    expect(code(() => planMigrationTarget(j.slice(0, 2), [{ hash: "h27", createdAt: 27 }], "0026_v2_release"))).toBe("target_mismatch");
+    expect(planMigrationTarget(j.slice(0, 2), [{ hash: "other", createdAt: 25 }], "0026_v2_release").digestMismatches).toEqual(["0025_v2_pilot"]);
+    // After the run: the head must be the expected tag, by created_at and digest.
+    expect(code(() => assertMigrationHead(j, [{ hash: "h25", createdAt: 25 }, { hash: "h26", createdAt: 26 }], "0026_v2_release"))).toBe("ok");
+    expect(code(() => assertMigrationHead(j, [{ hash: "h25", createdAt: 25 }, { hash: "h26", createdAt: 26 }, { hash: "h27", createdAt: 27 }], "0026_v2_release"))).toBe("target_mismatch");
+    expect(code(() => assertMigrationHead(j, [{ hash: "x", createdAt: 26 }], "0026_v2_release"))).toBe("target_mismatch");
+    expect(code(() => assertMigrationHead(j, [], "0026_v2_release"))).toBe("target_mismatch");
+  });
+
+  it("the repository journal ends at the tag the runbooks pin (a new migration must update them deliberately)", () => {
+    const journal = JSON.parse(read("src/server/db/migrations/meta/_journal.json")) as { entries: { tag: string }[] };
+    const last = journal.entries.at(-1)!.tag;
+    expect(last).toBe("0027_v2_calendar_learning_days");
+    expect(read("scripts/db/production/run.ts")).toContain("planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag)");
   });
 
   it("the failure line never carries a driver message, detail or parameter", () => {

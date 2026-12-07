@@ -205,14 +205,15 @@ for rulesets. Until that review, it is no detached cryptographic authority.
 
    The commands, in order:
    1. `verify`
-   2. `migrate --fresh`
+   2. `migrate --fresh --expect-final-tag <tag>` (the last migration tag the owner authorized for this release; the
+      CLI refuses before any change when the release tree's journal ends at another tag, Phase 06 review R-02)
    3. `curriculum`
    4. (S3, migration 0023) `seal` (dry run: `eligibleNow: true`, no blocker)
    5. `seal --execute`
    6. `verify`
 
    The seal is one-time and only possible on the FRESH database (before any account). Later releases use
-   `migrate --backup-sha256=<hex>` ONLY after `teka_backup_receipt.py validate` printed `RECEIPT VALID` for that exact
+   `migrate --backup-sha256=<hex> --expect-final-tag <tag>` ONLY after `teka_backup_receipt.py validate` printed `RECEIPT VALID` for that exact
    ciphertext (`deploy/ovh/backup/README.md` §5). The receipt checks:
    - the fresh hash and size of the stored object;
    - the database and cluster binding;

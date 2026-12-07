@@ -25,8 +25,9 @@
 --   * teka_v2.assignment_learning_day()   trigger (SECURITY INVOKER; only the migrator writes daily_assignment).
 --   * teka_v2_pilot.edition_learning_day() trigger, SECURITY DEFINER like the 0025 edition guard (a staff caller
 --     may not see the calendar version under the teka_v2 read policies; the rule must).
--- Rollback: forward only (runbook § 4). The objects above are dropped and the 0026 CHECK re-added by
--- docs/v2-phase06/MIGRATION-0027.md § Rollback (rehearsed on a disposable clone only).
+-- Rollback: forward only (docs/v2-phase05c/PRODUCTION-RUNBOOK.md § 4; stance in docs/v2-phase06/MIGRATION-0027.md § 3).
+-- The emergency down script docs/v2-phase06/rollback-0027.sql drops the objects above and re-adds the 0026 CHECK; it is
+-- rehearsed on disposable clones only and runs only on an explicit owner authorization.
 
 -- 0. Preconditions ---------------------------------------------------------------------------------
 DO $$
@@ -59,6 +60,7 @@ CREATE FUNCTION teka_v2.calendar_day_refusal(p_settings jsonb, p_day date) RETUR
 LANGUAGE plpgsql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
 DECLARE
   v_dow integer;
+  v_n integer;
 BEGIN
   IF p_day IS NULL THEN
     RETURN 'date_missing';
@@ -86,6 +88,13 @@ BEGIN
     RETURN 'calendar_settings_invalid';
   END IF;
   BEGIN
+    -- Every holiday and vacation date is cast up front, whatever the day and the vacation policy (review R-09): an
+    -- ISO-shaped but impossible date anywhere refuses every day (the filter forces each cast to be evaluated).
+    SELECT count(*) INTO v_n FROM (
+      SELECT (h->>'date')::date AS d FROM pg_catalog.jsonb_array_elements(p_settings->'holidays') h
+      UNION ALL SELECT (v->>'start')::date FROM pg_catalog.jsonb_array_elements(p_settings->'vacations') v
+      UNION ALL SELECT (v->>'end')::date FROM pg_catalog.jsonb_array_elements(p_settings->'vacations') v
+    ) x WHERE x.d IS NULL;
     IF p_day < (p_settings#>>'{range,start}')::date OR p_day > (p_settings#>>'{range,end}')::date THEN
       RETURN 'outside_calendar';
     END IF;

@@ -25,7 +25,8 @@ const SCOPE = "fixture_private_evaluation";
 const ELIGIBILITY = "isolated_evaluation_only";
 const BASELINE_DATE = "2026-09-03";
 const SLOT = 1;
-const LIST_LIMIT = 200; // listPilotEditions caps here; a full page cannot prove a route is free
+const LEGACY_LIST_LIMIT = 200; // servers before Phase 06 capped the edition list SILENTLY at 200 rows: from such a server a list that long cannot prove a route free
+const FILTER_PROBE_KEY = "pilot.filters.probe"; // a key no edition uses: only asks whether the server echoes `filters`
 const GRADES = ["PS", "MS", "GS"];
 const ROOT = realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
 const USAGE = "usage: [TEKA_V2_MONTH=december|october] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish]";
@@ -176,32 +177,54 @@ function client(session) {
   };
 }
 
-async function listEditions(call) {
-  const home = await call("GET", "/", 200);
+/**
+ * Edition lookups (review R-03/R-04/R-11). A server with the list filters (Phase 06 review fixes) echoes `filters`;
+ * then "route free" and "key unused" are each proved by ONE exact lookup (?date=&grade=, ?lessonKey=), never by a
+ * possibly truncated full list. An older server ignores the query and answers the full list: the tool falls back to
+ * it and refuses when it may be truncated (explicit flag, or LEGACY_LIST_LIMIT rows without the flag).
+ */
+async function editionLookup(call) {
+  const home = await call("GET", `?lessonKey=${FILTER_PROBE_KEY}`, 200);
   const enabled = home.editorial === "v2_pilot_editorial" && home.mode === "fixture" && home.contentOrigin === "fictional_fixture";
   if (!enabled || home.publicationScope !== SCOPE || home.mediaEligibility !== ELIGIBILITY) refuse("server:not_the_enabled_fictional_fixture");
   if (!Array.isArray(home.roles) || !home.roles.includes("editorial_owner")) refuse("server:session_is_not_editorial_owner");
-  // Servers since Phase 06 report truncation explicitly; older servers capped silently at LIST_LIMIT.
-  const truncated = typeof home.editionsTruncated === "boolean" ? home.editionsTruncated : Array.isArray(home.editions) && home.editions.length >= LIST_LIMIT;
-  if (!Array.isArray(home.editions) || truncated) refuse("server:edition_list_missing_or_truncated");
-  return home.editions;
+  if (!Array.isArray(home.editions)) refuse("server:edition_list_missing");
+  if (home.filters !== null && typeof home.filters === "object" && home.filters.lessonKey === FILTER_PROBE_KEY) {
+    if (home.editions.length !== 0) refuse("server:filter_probe_key_in_use");
+    const exact = async (query) => {
+      const r = await call("GET", `?${query}`, 200);
+      if (!Array.isArray(r.editions) || r.editionsTruncated !== false) refuse("server:exact_lookup_missing_or_truncated");
+      return r.editions;
+    };
+    return {
+      mode: "exact",
+      onDay: async (grade, date) => (await exact(`date=${date}&grade=${grade}`)).filter((e) => e.gradeCode === grade && e.assignmentDate === date),
+      keyed: async (key) => (await exact(`lessonKey=${encodeURIComponent(key)}`)).filter((e) => e.lessonKey === key),
+    };
+  }
+  const truncated = typeof home.editionsTruncated === "boolean" ? home.editionsTruncated : home.editions.length >= LEGACY_LIST_LIMIT;
+  if (truncated) refuse("server:edition_list_missing_or_truncated");
+  const all = home.editions;
+  return {
+    mode: "legacy_full_list",
+    onDay: async (grade, date) => all.filter((e) => e.gradeCode === grade && e.assignmentDate === date),
+    keyed: async (key) => all.filter((e) => e.lessonKey === key),
+  };
 }
 
-const baselineState = (editions) =>
-  canonicalJson(
-    editions
-      .filter((e) => e.assignmentDate === BASELINE_DATE)
-      .map((e) => [e.id, e.contentSha256, e.status, e.visible])
-      .sort((a, b) => a[0].localeCompare(b[0])),
-  );
+async function baselineState(lookup) {
+  const editions = [];
+  for (const grade of GRADES) editions.push(...(await lookup.onDay(grade, BASELINE_DATE)));
+  return canonicalJson(editions.map((e) => [e.id, e.contentSha256, e.status, e.visible]).sort((x, y) => x[0].localeCompare(y[0])));
+}
 
 /** Calendar from the server's reference; source release from the grade's visible 3 September edition, if any. */
-async function gradeDefaults(call, editions, grade) {
+async function gradeDefaults(call, lookup, grade) {
   const ref = await call("GET", `/reference/${grade}`, 200);
   const s = ref.suggested;
   if (ref.grade !== grade || !s?.calendar?.profileId || !Number.isInteger(s.calendar.versionNo)) refuse(`${grade}:reference_unusable`);
   const calendar = { profileId: s.calendar.profileId, versionNo: s.calendar.versionNo };
-  const visible = editions.filter((e) => e.gradeCode === grade && e.assignmentDate === BASELINE_DATE && e.visible);
+  const visible = (await lookup.onDay(grade, BASELINE_DATE)).filter((e) => e.visible);
   if (visible.length > 1) refuse(`${grade}:baseline_context_ambiguous`);
   let sourceReleaseId = null;
   if (visible[0]) {
@@ -258,18 +281,18 @@ function remember(row, view) {
 }
 
 /** Reads and dry-run validation of the WHOLE batch. Writes nothing. */
-async function plan(call, rows, editions) {
+async function plan(call, rows, lookup) {
   const defaults = {};
   for (const grade of new Set(rows.map((r) => r.grade))) {
     if (!GRADES.includes(grade)) refuse("candidates:unknown_grade");
-    defaults[grade] = await gradeDefaults(call, editions, grade);
+    defaults[grade] = await gradeDefaults(call, lookup, grade);
   }
   for (const row of rows) {
     row.defaults = defaults[row.grade];
-    const onDay = editions.filter((e) => e.gradeCode === row.grade && e.assignmentDate === row.date);
-    const keyed = editions.filter((e) => e.lessonKey === row.lessonKey);
+    const onDay = await lookup.onDay(row.grade, row.date);
+    const keyed = await lookup.keyed(row.lessonKey);
     if (onDay.some((e) => e.lessonKey !== row.lessonKey)) refuse(`${row.slot}:conflict:another_lesson_on_day_and_grade`);
-    if (keyed.length > 1 || keyed.some((e) => !onDay.includes(e))) refuse(`${row.slot}:conflict:lesson_key_used_elsewhere_or_revised`);
+    if (keyed.length > 1 || keyed.some((e) => !onDay.some((o) => o.id === e.id))) refuse(`${row.slot}:conflict:lesson_key_used_elsewhere_or_revised`);
     if (keyed[0]) remember(row, await exactView(call, row, keyed[0].id));
     else {
       const v = await call("POST", "/validate", 200, draftBody(row));
@@ -352,11 +375,13 @@ async function main() {
   const call = client(session);
   let outcome = "failed";
   try {
-    const before = await listEditions(call);
-    await plan(call, rows, before);
+    const lookup = await editionLookup(call);
+    console.info(`[publish-batch] edition lookups: ${lookup.mode}`);
+    const before = await baselineState(lookup);
+    await plan(call, rows, lookup);
     if (args.publish) {
       await publish(call, rows, args.batch);
-      if (baselineState(await listEditions(call)) !== baselineState(before)) refuse("baseline:3_september_editions_changed");
+      if ((await baselineState(await editionLookup(call))) !== before) refuse("baseline:3_september_editions_changed");
     }
     outcome = "ok";
   } finally {

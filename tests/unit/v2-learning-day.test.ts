@@ -3,6 +3,7 @@
  * teka_v2.calendar_day_refusal. Pure: no database. SQL parity is checked day by day in
  * tests/integration/v2-calendar-learning-day.test.ts.
  */
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -62,5 +63,16 @@ describe("learningDayRefusal is driven by the calendar version, not by a month l
     expect(learningDayRefusal(next, "2027-12-25")).toBe("weekend");
     expect(learningDayRefusal(next, "2027-12-24")).toBeNull();
     expect(learningDayRefusal(next, "2026-12-01")).toBe("outside_calendar");
+  });
+});
+
+describe("docs/v2-phase06/rollback-0027.sql identifies 0027 by its digest (review R-13)", () => {
+  it("the hash literal of the down script is the SHA-256 of the reviewed 0027 file", () => {
+    const root = path.resolve(import.meta.dirname, "../..");
+    const sql = readFileSync(path.join(root, "src/server/db/migrations/0027_v2_calendar_learning_days.sql"), "utf8");
+    const down = readFileSync(path.join(root, "docs/v2-phase06/rollback-0027.sql"), "utf8");
+    const want = createHash("sha256").update(sql).digest("hex");
+    expect(down.match(/'([0-9a-f]{64})'/g)).toEqual([`'${want}'`]);
+    expect(down).toContain("WHERE created_at = 1797100000000)\n     IS DISTINCT FROM");
   });
 });

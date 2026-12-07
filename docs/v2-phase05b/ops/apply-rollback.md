@@ -53,7 +53,7 @@ release (`deploy/ovh/compose.migrator.yaml`, project `teka-prod-dbops`):
 
 ```text
 … run --rm migrator verify
-… run --rm migrator migrate --backup-sha256=<hex of the verified dump>
+… run --rm migrator migrate --backup-sha256=<hex of the verified dump> --expect-final-tag 0026_v2_release
 ```
 
 - Review the exact SQL of `src/server/db/migrations/0026_v2_release.sql` and every earlier unapplied migration (the

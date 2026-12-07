@@ -99,6 +99,46 @@ describe("teka_v2.calendar_day_refusal (0027) equals learningDayRefusal day by d
     expect((await mig.query<{ r: string | null }>("select teka_v2.calendar_day_refusal($1::jsonb, null) as r", [JSON.stringify(DRC)])).rows[0]!.r).toBe("date_missing");
   });
 
+  it("first reason: an ineligible weekday before a holiday; statutory before observed; observed before an excluded vacation (review R-09)", async () => {
+    const one = async (settings: unknown, day: string) => (await sqlRefusals(settings, day, day)).get(day);
+    // 2026-12-25 is a Friday and a statutory holiday: with Monday-Thursday only, the weekday is the first reason.
+    const monThu = calendarConfig.parse({ ...DRC, version: 3, eligibleWeekdays: [1, 2, 3, 4] });
+    expect(learningDayRefusal(monThu, "2026-12-25")).toBe("weekday_not_eligible");
+    expect(await one(monThu, "2026-12-25")).toBe("weekday_not_eligible");
+    // 2027-01-05 (Tuesday) inside the excluded vacances-t1, observed holiday that day: observed first.
+    const obs = calendarConfig.parse({
+      ...DRC,
+      version: 4,
+      defaultVacationPolicy: "exclude",
+      holidays: [...DRC.holidays, { kind: "observed", date: "2027-01-05", key: "nouvel-an", observes: "2027-01-01" }],
+    });
+    expect(learningDayRefusal(obs, "2027-01-05")).toBe("observed_holiday");
+    expect(await one(obs, "2027-01-05")).toBe("observed_holiday");
+    expect(await one(obs, "2027-01-06")).toBe("vacation");
+    // Statutory and observed the same day: statutory first.
+    const both = calendarConfig.parse({ ...obs, version: 5, holidays: [...obs.holidays, { kind: "statutory", date: "2027-01-05", key: "statutory-test" }] });
+    expect(learningDayRefusal(both, "2027-01-05")).toBe("statutory_holiday");
+    expect(await one(both, "2027-01-05")).toBe("statutory_holiday");
+  });
+
+  it("malformed vacation dates refuse every day, whatever the vacation policy (review R-09)", async () => {
+    const days = ["2026-12-02", "2026-12-05", "2027-03-10"];
+    for (const policy of ["recommend", "exclude"]) {
+      for (const vacation of [
+        { key: "fin-impossible", start: "2026-12-20", end: "2026-02-30" },
+        { key: "debut-impossible", start: "2026-13-01", end: "2027-01-03" },
+        { key: "fin-non-iso", start: "2026-12-20", end: "3 janvier" },
+        { key: "debut-nombre", start: 20261220, end: "2027-01-03" },
+      ]) {
+        const s = { ...DRC, defaultVacationPolicy: policy, vacations: [...DRC.vacations, vacation] };
+        for (const d of days) expect([policy, vacation.key, d, (await sqlRefusals(s, d, d)).get(d)]).toEqual([policy, vacation.key, d, "calendar_settings_invalid"]);
+      }
+    }
+    // An impossible holiday date refuses weekdays and weekends alike.
+    const h = { ...DRC, holidays: [...DRC.holidays, { kind: "observed", date: "2027-04-31", key: "x" }] };
+    for (const d of days) expect((await sqlRefusals(h, d, d)).get(d)).toBe("calendar_settings_invalid");
+  });
+
   it("is executable by its owner only (not by the runtime role or PUBLIC); the edition trigger is the only definer", async () => {
     const r = await mig.query<{ n: string; app: boolean; pub: boolean; sd: boolean }>(
       `select p.oid::regprocedure::text as n, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app, has_function_privilege('public', p.oid, 'EXECUTE') as pub, p.prosecdef as sd

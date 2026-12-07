@@ -3,10 +3,16 @@
  * `production-migrator` image on the private egress network (deploy/ovh/compose.migrator.yaml). Never started by the
  * Web service. Usage (inside the container):
  *   run.ts verify                         read-only identity + role-model audit (no write)
- *   run.ts migrate --fresh                first migration of an EMPTY database (no journal, no public table)
- *   run.ts migrate --backup-sha256=<hex>  later migrations: only with the owner-recorded digest of a verified
+ *   run.ts migrate --fresh --expect-final-tag <tag>
+ *                                         first migration of an EMPTY database (no journal, no public table)
+ *   run.ts migrate --backup-sha256=<hex> --expect-final-tag <tag>
+ *                                         later migrations: only with the owner-recorded digest of a verified
  *                                         encrypted pre-migration dump (an AUDIT REFERENCE recorded in the output; this
  *                                         command does not and cannot verify it: the owner runbook gates it)
+ *   --expect-final-tag (required, review R-02): the last migration the authorized release may apply, e.g.
+ *   0026_v2_release. Refused BEFORE any change when the repository journal ends elsewhere (a tree carrying 0027 cannot
+ *   apply it under a 0026 authorization) or when the database records a migration unknown to the journal (applied digests that differ are reported); after the
+ *   run the database head must be exactly that tag (created_at and digest).
  *   run.ts curriculum                     import or idempotently re-verify the accepted curriculum
  *   run.ts seal [--execute]               S3 (0023): the one-time canonical_production purpose seal of the FRESH database
  *                                         (dry run by default; --execute needs TEKA_EXPECTED_SYSTEM_IDENTIFIER)
@@ -15,12 +21,28 @@
  * Every operation first proves the target identity (production-db.ts). Parsing and failure output: run-lib.ts.
  */
 import { importCurriculumOnClient } from "../../curriculum/import-lib";
-import { countApplied, runMigrationsOnClient } from "../migrate-lib";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type pg from "pg";
+import { countApplied, MIGRATIONS_FOLDER, runMigrationsOnClient } from "../migrate-lib";
 import { EditorialProvisionRefused, PARTICIPATION_STATEMENT } from "../../operator/provision-editorial-lib";
 import { askAll } from "../../operator/tty";
 import { assertDedicatedTarget, connectMigrator, ProductionDbError, readMigratorSettings, readTargetFacts } from "./production-db";
 import { productionProvisionRole, productionSeal } from "./purpose-lib";
-import { failureLine, parseCommand } from "./run-lib";
+import { assertMigrationHead, failureLine, parseCommand, planMigrationTarget, type AppliedMigration, type JournalMigration } from "./run-lib";
+
+/** The repository journal as drizzle reads it: tag, folderMillis (`when`) and the sha256 of the whole SQL file. */
+function readJournal(folder: string = MIGRATIONS_FOLDER): JournalMigration[] {
+  const j = JSON.parse(readFileSync(path.join(folder, "meta", "_journal.json"), "utf8")) as { entries: { tag: string; when: number }[] };
+  return j.entries.map((e) => ({ tag: e.tag, when: e.when, hash: createHash("sha256").update(readFileSync(path.join(folder, `${e.tag}.sql`), "utf8")).digest("hex") }));
+}
+
+async function readApplied(client: pg.Client): Promise<AppliedMigration[]> {
+  if ((await countApplied(client)) === 0) return [];
+  const r = await client.query<{ hash: string; created_at: string }>("select hash, created_at::text as created_at from drizzle.__drizzle_migrations");
+  return r.rows.map((x) => ({ hash: x.hash, createdAt: Number(x.created_at) }));
+}
 
 async function main(argv: string[]): Promise<void> {
   const cmd = parseCommand(argv);
@@ -55,6 +77,11 @@ async function main(argv: string[]): Promise<void> {
         return;
       }
       case "migrate": {
+        // Target pin (review R-02), before any change: the journal must end at the authorized tag.
+        const journal = readJournal();
+        const target = planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag);
+        console.info(`[production-db] target ${target.head}: ${target.pending.length} pending (${target.pending.join(", ") || "none"})`);
+        if (target.digestMismatches.length) console.info(`[production-db] note: applied file(s) changed since they were applied: ${target.digestMismatches.join(", ")}`);
         const before = await countApplied(client);
         if (cmd.fresh) {
           const t = await client.query<{ n: string }>("select count(*)::text as n from pg_catalog.pg_tables where schemaname = 'public'");
@@ -65,6 +92,7 @@ async function main(argv: string[]): Promise<void> {
           console.info(`[production-db] owner-recorded pre-migration backup reference (audit only, not verified here): ${cmd.backup}`);
         }
         const r = await runMigrationsOnClient(client);
+        assertMigrationHead(journal, await readApplied(client), cmd.expectFinalTag);
         console.info(`[production-db] migrate ok: applied ${r.applied}, ${r.total} recorded`);
         return;
       }

@@ -3,8 +3,9 @@
 # kit-teka/teka-dbops.sh (Phase 05-C B1), which takes the image ID from the verified load evidence of a release, never
 # from the operator's shell (a manual `TEKA_MIGRATOR_IMAGE=… docker compose` call accepted any tag and is retired):
 #   teka-dbops.sh --root <root> migrator <release sha> --confirm=db-<12 hex> -- verify
-#   ... -- migrate --fresh                  (first migration of the empty database)
-#   ... -- migrate --backup-sha256=<hex>    (later: after a verified encrypted pre-migration dump)
+#   ... -- migrate --fresh --expect-final-tag <tag>                 (first migration of the empty database)
+#   ... -- migrate --backup-sha256=<hex> --expect-final-tag <tag>   (later: after a verified encrypted pre-migration dump)
+#   (<tag>: the last migration the owner authorized for this release; any other journal end is refused before any change)
 #   ... -- curriculum
 # No bootstrap, no role or database creation, no admin credential (scripts/db/production/run.ts).
 name: teka-prod-dbops
