@@ -1,6 +1,26 @@
-# November 2026 V2 package — status (phases A to F)
+# November 2026 V2 package — status (phases A to F2)
 
-## Phase F (2026-12-07): review 06-C fixes — current media root `media-root-v4`
+## Phase F2 (2026-12-07): verification 06-C answered — current media root `media-root-v5`
+
+`docs/v2-phase06/evidence/review-06c/VERIFY-06C-PHASE-F.md` (fresh-context AI verification of phase F: 0 BLOCKER,
+1 MAJOR, 3 MINOR, 6 NOTE) is answered in `DISPOSITION.md` § Phase F2: V-1..V-7 fixed or documented, V-8/V-9 partly
+(educator / illustration review), V-10 no change. Commits ba75b14, 1442247 and the STATUS commit. **Self-applied; not
+re-verified; no human gate closed; nothing published or pushed.**
+
+- **Content:** gs1113-1 intro points to the hands, positive without « au soleil » (V-9); gs1125-3 positive without
+  « décrochent » (V-8). 3 clips re-synthesized (synth-6 exit=0): GS-1113-1-INTRO@3, GS-1113-1-POS@3, GS-1125-3-POS@2.
+- **Media root `media-root-v5/`: 1343 assets (384 illustrations, 959 audio), 1250 files, missing 0**, carrying the 19
+  v4/v3 entries no lesson requests any more (`--carry-root` v4, v3; `--prior-root` v3, v4: 0 conflicts). Full command
+  line in `media-root-v5.log`. Lessons as pinned in phases E, F and F2 resolve 63/63 in v5 (`checks-f2/resolve-check.txt`);
+  v1-pinned editions do not (14 historical `@1` conflicts, `checks-f2/o3-pairwise.txt`). v1–v4 kept unchanged.
+- **Publish tool:** resume decided by the server's `pilotMediaIssues` over `--manifest` + `--served-manifest`;
+  `--old-defects` slots checked; drafts all checked before any publication; tests unit 21, integration 6;
+  targeted mutations 11/11 killed (`checks-f2/mutations.txt`). Playbook: « Switching media roots ».
+- **Checks** (`checks-f2/receipt.txt`, all exit=0): `month.ts` november OK 63 authored_valid, october OK 66, december
+  OK 66; unit 70 files / 1624 tests; typecheck; lint; integration `v2-publish-correction` + `v2-pilot-editorial` 19/19
+  (disposable DBs). No browser probe rerun; no clip listened to.
+
+## Phase F (2026-12-07): review 06-C fixes — media root `media-root-v4` (superseded by v5 in F2)
 
 `docs/v2-phase06/evidence/review-06c/REVIEW-06C-NOV-DE.md` (fresh-context AI review: 0 BLOCKER, 1 MAJOR, 6 MINOR,
 6 NOTE) is answered in `docs/v2-phase06/evidence/review-06c/DISPOSITION.md`: the major and all 6 minors fixed, notes

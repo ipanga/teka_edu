@@ -44,3 +44,28 @@ doc rows, and the commit that adds this file (STATUS phase F, SHA256SUMS).
 Evidence `teka_edu-evidence/v2-november-2026/checks-f/` (receipt.txt): `month.ts` november / october / december full,
 unit, typecheck, lint, and integration (`v2-publish-correction` + `v2-pilot-editorial`, disposable DBs created and
 dropped by the helper on 127.0.0.1:45530). Results are in `docs/v2-november/STATUS.md` phase F.
+
+## Phase F2 (2026-12-07): answers to `VERIFY-06C-PHASE-F.md` (0 BLOCKER, 1 MAJOR, 3 MINOR, 6 NOTE)
+
+Same branch, fast-forwarded to eee35db (includes the multi-month media store in `src/server/v2/pilot/media.ts`, which
+V-1 now uses). Self-applied; not re-verified. Commits: **ba75b14** (content, media-root-v5, builder), **1442247**
+(publish tool, tests, playbook), and the commit adding this section (STATUS, SHA256SUMS).
+
+| ID | Sev. | Status | What was done / why | Commit |
+|---|---|---|---|---|
+| V-1 | MAJOR | **Fixed** | `resume_allowed` is decided with the server's own rule: the superseded edition must give `pilotMediaIssues` = [] in at least one served manifest (`pilotMediaIndexFor`, the multi-manifest store's resolution). `--served-manifest` (repeatable) names the other roots a fixture store serves. Tests: unit (old `@1` gone while its bytes survive under `@2` → refused; digest or transcript changed → refused; one manifest resolving everything → accepted; refs split across two manifests → refused) and integration (real `buildPilotMediaIndex` of a manifest holding every old digest only under version+1 → refused with `missing:`). | 1442247 |
+| V-2 | MINOR | **Fixed** | A declared `--old-defects` slot that is not a row of the batch (`old_defects_slot_not_in_batch`) or not a corrected row (`old_defects_slot_not_a_corrected_row`) refuses the run before any write. The old unit test that accepted a foreign slot now declares none. | 1442247 |
+| V-3 | MINOR | **Fixed** | Tests for M13, M14, M15 (+ first-publication `/validate`), M19, M22, M23 via answer hooks in the in-memory API. Targeted re-mutation of those six plus V-1, V-2 (×2) and V-6 guards: 11/11 killed (`checks-f2/mutations.txt`). Unit file: 21 tests. | 1442247 |
+| V-4 | MINOR | **Fixed** | Integration test "one run mixes a first publication (new key) and a correction (v2 → v3)", plus its verify run (both `already_current`, nothing written): integration file 6 tests. The builder now prints its exact arguments first; `media-root-v5.log` holds the full command line. The v4 command was not logged at the time (it was the v5 command without `--carry-root`, with `--prior-root` v1, v2, v3); the verifier's independent pairwise check (0 conflicts) stands as its evidence. | ba75b14, 1442247 |
+| V-5 | NOTE | **Fixed** | `build-october-media.py --carry-root` keeps entries of earlier roots that no lesson requests any more (same id@version must keep the same bytes). **`media-root-v5`** = phase F2 requests + carried v4 and v3 entries: 1343 assets (384 illustrations, 959 audio), 1250 files, missing 0, carried 19, `--prior-root` v3/v4 0 conflicts. All 63 lessons as pinned in phase E (v3, what the 06-B preview DB holds), F (v4) and F2 (v5) resolve in v5 with `pilotMediaIssues` (`checks-f2/resolve-check.txt`). v5 still differs from v1 on the 14 historical `@1` clips and from v2 on one (`checks-f2/o3-pairwise.txt`): editions pinned to v1 bytes need media-root-v1 alongside (multi-manifest store) or a fresh DB. Playbook § « Switching media roots » says what a switch does to existing editions. v1–v4 untouched. | ba75b14, 1442247 |
+| V-6 | NOTE | **Fixed** | All drafts are re-read and checked before the first publication; only a refusal during publication itself (a pointer moved concurrently) can leave earlier rows corrected (documented; a rerun reconciles). | 1442247 |
+| V-7 | NOTE | **Documented** | The tool's O-3 check compares with the visible edition only; superseded editions and an already inconsistent DB are out of its reach (playbook). The builder's `--prior-root` remains the root-level guard. | 1442247 |
+| V-8 | NOTE | **Partly** | gs1125-3 positive no longer pairs « décrochent » with the WASH-RUN card (« …les gouttes tombent et elles courent », as in Sara's account; clip `@2`). « décrocher » is still heard in the gs1125-1 story (it is the story's fact), so gs1126-1 stays partly recall for this cohort: educator decision (accept as consolidation, or another unheard word). | ba75b14 |
+| V-9 | NOTE | **Partly** | gs1113-1 intro now points to the hands (« Regarde bien ce que font leurs mains. ») and the positive no longer says « au soleil » (INTRO and POS `@3`). The pictures are unchanged: no reused or local picture shows a laundry gesture in the same weather (the four story scenes are the only Sara/grandmother laundry art), so HANG stays the only sunny card. A CLOUDS variant with a gesture would need new AI art: not generated, recorded for the illustration review. Title naming the verb: educator to decide. | ba75b14 |
+| V-10 | NOTE | **No change** | None required (as the verifier says). | — |
+
+### Phase F2 media
+- Re-synthesized (same pinned Piper, offline container, `audio-ws/receipt.txt` synth-6 exit=0): `MED2-NOV-V-GS-1113-1-INTRO@3`
+  (6.80 s), `MED2-NOV-V-GS-1113-1-POS@3` (3.20 s), `MED2-NOV-V-GS-1125-3-POS@2` (4.08 s). Phase F records kept as
+  `audio-ws/november-audio-phaseF.json`.
+- Changed lessons: gs1113 (gs1113-1 intro, positive), gs1125 (gs1125-3 positive).
