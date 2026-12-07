@@ -10,6 +10,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPilotAudioController } from "@/components/v2/pilot/audio";
 import { CoverFrame } from "@/components/v2/pilot/PilotIntro";
 import { PilotPlayer } from "@/components/v2/pilot/PilotPlayer";
+import { libraryDateFr } from "@/components/v2/pilot-family/copy";
 import { OriginalIcon } from "@/components/v2/pilot-family/original";
 import "@/components/v2/pilot-phase01/phase01.css";
 import "@/components/v2/pilot-family/pilot-immersive.css";
@@ -154,6 +155,11 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc }: PilotLib
                       ) : null}
                     </span>
                     <span className="act-card__title">{e.titleFr}</span>{" "}
+                    {e.date ? (
+                      <span className="muted" data-lesson-date={e.date}>
+                        {libraryDateFr(e)}
+                      </span>
+                    ) : null}{" "}
                     <span className={`badge badge--${e.status}`}>
                       {e.status === "completed" ? <OriginalIcon name="check" /> : null}
                       {STATUS_FR[e.status]}

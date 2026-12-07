@@ -1,0 +1,50 @@
+{
+  "store": "media-store (4 manifests, manifests.txt order: 185af54c3f19, c263de2d1120, 620b7312c84f, 5ffdea1b159f)",
+  "months": {
+    "2026-09": {
+      "editions": 66,
+      "resolved": 66,
+      "unresolved": 0,
+      "mediaUses": 1742,
+      "distinctRefs": 1243,
+      "distinctFiles": 1181,
+      "resolvedByManifestIndex": {
+        "0": 66
+      }
+    },
+    "2026-10": {
+      "editions": 66,
+      "resolved": 66,
+      "unresolved": 0,
+      "mediaUses": 1866,
+      "distinctRefs": 1362,
+      "distinctFiles": 1296,
+      "resolvedByManifestIndex": {
+        "1": 66
+      }
+    },
+    "2026-11": {
+      "editions": 63,
+      "resolved": 63,
+      "unresolved": 0,
+      "mediaUses": 1772,
+      "distinctRefs": 1317,
+      "distinctFiles": 1240,
+      "resolvedByManifestIndex": {
+        "2": 63
+      }
+    },
+    "2026-12": {
+      "editions": 66,
+      "resolved": 66,
+      "unresolved": 0,
+      "mediaUses": 1793,
+      "distinctRefs": 1258,
+      "distinctFiles": 1157,
+      "resolvedByManifestIndex": {
+        "3": 66
+      }
+    }
+  },
+  "unresolved": []
+}

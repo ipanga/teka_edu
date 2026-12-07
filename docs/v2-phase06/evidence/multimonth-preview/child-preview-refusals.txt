@@ -1,0 +1,9 @@
+upper      child-preview: --media-store is not a valid store (see build-media-store.py)
+dup        child-preview: --media-store is not a valid store (see build-media-store.py)
+symdir     child-preview: --media-store is not a valid store (see build-media-store.py)
+tamper     child-preview: --media-store is not a valid store (see build-media-store.py)
+symman     child-preview: --media-store is not a valid store (see build-media-store.py)
+storelink  child-preview: --media-store must be a real directory
+empty      child-preview: --media-store is not a valid store (see build-media-store.py)
+both       child-preview: give --media-root OR --media-store, not both
+inrepo     child-preview: --media-store must be outside the repository

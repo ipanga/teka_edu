@@ -1,11 +1,12 @@
 #!/bin/bash
 # « Aperçu enfant »: starts a built candidate app (Next standalone) in V2 FIXTURE mode against ONE disposable local
-# database and ONE pilot media root, on http://localhost:<port>, and prints the child player URLs of a fictional family
-# account, for supervised child tests. LOCAL ONLY: never production, never a non-disposable database, nothing published.
+# database and ONE pilot media root (one month) or ONE multi-month media store (several months together), on
+# http://localhost:<port>, and prints the child player URLs of a fictional family account, for supervised child tests.
+# LOCAL ONLY: never production, never a non-disposable database, nothing published.
 # See docs/v2-phase06/REVIEW-HUB.md § « Aperçu enfant ».
 #
-#   docs/v2-phase06/tools/child-preview.sh --standalone DIR --env FILE --db teka_test_<name> --media-root DIR \
-#       --port N --family FILE [--day YYYY-MM-DD] [--check]
+#   docs/v2-phase06/tools/child-preview.sh --standalone DIR --env FILE --db teka_test_<name> \
+#       (--media-root DIR | --media-store DIR) --port N --family FILE [--day YYYY-MM-DD] [--check]
 #
 #   --standalone  a `next build` standalone folder (server.js, .next/static, public, content/v2/pilot copied in)
 #   --env         private bash file (chmod 600, outside the repository) exporting the local test settings:
@@ -13,7 +14,13 @@
 #                 BETTER_AUTH_SECRET, SMTP_HOST (127.0.0.1 or localhost), SMTP_PORT, MAIL_FROM, TEKA_ENV (test or ci),
 #                 optionally MAIL_PROVIDER=mailpit. Nothing is printed. Any other variable of the file is ignored.
 #   --db          the disposable database: ^teka_(test|e2e)_[a-z0-9_]{6,48}$ (the repository's disposable-name rule)
-#   --media-root  pilot media root (contains manifest.json); read only
+#   --media-root  pilot media root (contains manifest.json); read only. One month's pictures and sounds.
+#   --media-store multi-month fixture store built by docs/v2-phase06/tools/build-media-store.py; read only. Layout
+#                 <store>/<sha256 of manifest.json>/{manifest.json, files} + <store>/manifests.txt (1-16 digests, first =
+#                 shared art). Checked here (real directories, no symlink, each manifest.json hashing to its directory
+#                 name), then passed as TEKA_V2_PILOT_MEDIA_ROOT=<store> + TEKA_V2_PILOT_MEDIA_MANIFESTS=<digests>; the app
+#                 re-checks everything itself (src/server/v2/pilot/media.ts « Fixture store », fixture capability only).
+#                 Exactly one of --media-root / --media-store.
 #   --port        localhost port, 1024-65535, must be free
 #   --family      private JSON (chmod 600, outside the repository) of a FICTIONAL family account:
 #                 { "email": ..., "password": ..., "children": [{ "grade": "PS"|"MS"|"GS", "id": "<uuid>" }] }
@@ -37,7 +44,7 @@ set -euo pipefail
 umask 077
 
 die() { echo "child-preview: $*" >&2; exit 2; }
-standalone="" envfile="" db="" media="" port="" family="" day="" check=0
+standalone="" envfile="" db="" media="" store="" port="" family="" day="" check=0
 # A valued flag given last (or followed by another flag) dies with a clear message (second review R7).
 val() { [ $# -ge 2 ] && [ -n "$2" ] && [[ "$2" != --* ]] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -46,6 +53,7 @@ while [ $# -gt 0 ]; do
     --env) val "$@"; envfile=$2; shift 2;;
     --db) val "$@"; db=$2; shift 2;;
     --media-root) val "$@"; media=$2; shift 2;;
+    --media-store) val "$@"; store=$2; shift 2;;
     --port) val "$@"; port=$2; shift 2;;
     --family) val "$@"; family=$2; shift 2;;
     --day) val "$@"; day=$2; shift 2;;
@@ -71,7 +79,36 @@ if [ -n "$day" ]; then
     || die "--day must be a real YYYY-MM-DD date"
 fi
 [ -f "$standalone/server.js" ] && [ -d "$standalone/.next/static" ] || die "--standalone is not a built standalone folder"
-[ -f "$media/manifest.json" ] || die "--media-root has no manifest.json"
+manifests=""
+if [ -n "$store" ]; then
+  [ -z "$media" ] || die "give --media-root OR --media-store, not both"
+  [ -d "$store" ] && [ ! -L "$store" ] || die "--media-store must be a real directory"
+  store=$(cd "$store" && pwd -P)
+  outside_repo "$store/x" "--media-store"
+  [ -f "$store/manifests.txt" ] && [ ! -L "$store/manifests.txt" ] || die "--media-store has no manifests.txt"
+  # Every listed digest: 64 lower-case hex, distinct, at most 16, a real subdirectory whose manifest.json hashes to it.
+  manifests=$(/usr/bin/python3 -I - "$store" <<'PY'
+import hashlib, os, re, stat, sys
+store = sys.argv[1]
+lines = open(os.path.join(store, "manifests.txt")).read().split()
+ok = 1 <= len(lines) <= 16 and len(set(lines)) == len(lines) and all(re.fullmatch(r"[0-9a-f]{64}", d) for d in lines)
+for d in lines if ok else []:
+    sub, man = os.path.join(store, d), os.path.join(store, d, "manifest.json")
+    if not (stat.S_ISDIR(os.lstat(sub).st_mode) and os.path.lexists(man) and stat.S_ISREG(os.lstat(man).st_mode)):
+        ok = False
+        break
+    if hashlib.sha256(open(man, "rb").read()).hexdigest() != d:
+        ok = False
+        break
+if not ok:
+    sys.exit(1)
+print(",".join(lines))
+PY
+) || die "--media-store is not a valid store (see build-media-store.py)"
+  media=$store
+else
+  [ -f "$media/manifest.json" ] || die "--media-root has no manifest.json"
+fi
 private_file "$envfile" "--env"
 private_file "$family" "--family"
 node_bin=$(command -v node) || die "node not found"
@@ -148,6 +185,7 @@ allow=(PATH="$safe_path" TMPDIR="${TMPDIR:-/tmp}" NODE_ENV=production NEXT_TELEM
   HOSTNAME=localhost PORT="$port" APP_ORIGIN="$origin" TEKA_ENV="$TEKA_ENV"
   DATABASE_URL="$DATABASE_URL" BETTER_AUTH_SECRET="$BETTER_AUTH_SECRET" SMTP_HOST="$SMTP_HOST" SMTP_PORT="$SMTP_PORT" MAIL_FROM="$MAIL_FROM"
   TEKA_V2_FOUNDATION=fixture TEKA_V2_PILOT_MEDIA_ROOT="$media")
+[ -z "$manifests" ] || allow+=(TEKA_V2_PILOT_MEDIA_MANIFESTS="$manifests")
 [ -z "$MAIL_PROVIDER" ] || allow+=(MAIL_PROVIDER="$MAIL_PROVIDER")
 [ -z "$day" ] || allow+=(TEKA_V2_PILOT_FIXTURE_DAY="$day")
 (cd "$standalone" && exec env -i "${allow[@]}" "$node_bin" server.js) >"$log" 2>&1 &
@@ -159,7 +197,8 @@ for _ in $(seq 1 120); do "${C[@]}" -o /dev/null "$origin/" && break; kill -0 "$
 status=$("${C[@]}" -o /dev/null -w '%{http_code}' "$origin/" || true)
 [ "$status" = 200 ] || fail "the app did not start (HTTP $status)"
 
-echo "Aperçu enfant (fixture, fictional family; database $db; fixture day ${day:-app default})"
+if [ -n "$manifests" ]; then media_desc="store of $(awk -F, '{print NF}' <<<"$manifests") month manifests"; else media_desc="one media root"; fi
+echo "Aperçu enfant (fixture, fictional family; database $db; fixture day ${day:-app default}; $media_desc)"
 echo "1. Sign in as the fictional family: $origin/connexion (account in the --family file)"
 echo "2. Child player per grade:"
 while read -r grade id; do echo "   $grade  $origin/app/pilote/$id"; done <<<"$children"

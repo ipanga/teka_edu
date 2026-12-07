@@ -1,0 +1,5 @@
+185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b  entries=1278 files=1194 verified=1194  from /private/tmp/teka-v2-phase05b.Wl0K8L/media
+c263de2d112060e271f62df4003a305244eaecc70905a79574a88364a4e072f1  entries=1368 files=1296 verified=1296  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/media-root-v1
+620b7312c84f01cb440a0a26b1b8eef18009734c84335e4888c3f67e77714573  entries=1323 files=1240 verified=1240  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v3
+5ffdea1b159fe2d9eb94a5fb4e0a3b5805544eddcbc93b508c3d7bd6e0f44018  entries=1264 files=1157 verified=1157  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-december-2026-r3/media-root
+store /private/tmp/teka-p06c-multimonth/media-store: 4 manifests (manifests.txt, first = shared art)

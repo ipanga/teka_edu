@@ -258,6 +258,11 @@ export const pilotPlanWire = z.object({
   titleFr: z.string().min(1).max(120),
   summaryFr: z.string().min(1).max(400),
   activityCount: z.number().int().min(1).max(PILOT_MAX_ACTIVITIES),
+  /**
+   * The date is an eligible day INSIDE a preschool vacation (calendar policy "recommend": calendar.ts duringVacation).
+   * Such a lesson is an optional activity: never mandatory, never late, nothing to catch up. Absent: false.
+   */
+  duringVacation: z.boolean().default(false),
   /** The current (latest) run of this lesson version for this child, or null if never opened. */
   run: pilotRunSummaryWire.nullable(),
 });

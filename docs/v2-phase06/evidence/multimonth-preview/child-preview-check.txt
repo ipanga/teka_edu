@@ -1,0 +1,7 @@
+Aperçu enfant (fixture, fictional family; database teka_test_p06c_multimonth; fixture day 2026-12-31; store of 4 month manifests)
+1. Sign in as the fictional family: http://localhost:4410/connexion (account in the --family file)
+2. Child player per grade:
+   PS  http://localhost:4410/app/pilote/b70efb2e-5f54-4654-a9b6-eccc333f32df
+   MS  http://localhost:4410/app/pilote/501db2dc-db66-4863-b8da-54ec780c46fe
+   GS  http://localhost:4410/app/pilote/05c884bf-1e30-4ad9-9a91-1ce1a58d625e
+check passed: / 200; unauthenticated child page 303 -> /connexion; /api/health/ready 200 (database probe); stopping

@@ -337,7 +337,9 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
     const next = v.plans.find((p) => p.run !== null && p.run.stage !== "complete") ?? v.plans.find((p) => p.run === null) ?? v.plans[0] ?? null;
     const done = next?.run?.stage === "complete";
     const label = next === null ? "" : done ? C.playAgain : next.run === null ? C.play : C.resume;
-    const greeting = next === null ? C.greetingEmpty(childName) : done ? C.greetingDone(childName) : C.greeting(childName);
+    // A vacation learning day only offers optional activities: the words never imply an obligation.
+    const vacation = v.plans.some((p) => p.duringVacation);
+    const greeting = next === null ? C.greetingEmpty(childName) : done ? C.greetingDone(childName) : vacation ? C.greetingVacation(childName) : C.greeting(childName);
     const preview = next ? previews[next.lessonVersionId] : undefined;
     const nextCover = preview?.cover;
     const intro = preview?.intro ?? null;
@@ -433,6 +435,11 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
                     {nextCover ? <img src={nextCover.src} alt="" /> : null}
                     {next.titleFr}
                   </p>
+                  {vacation ? (
+                    <p className="badge" data-vacation="">
+                      {C.vacationLabel}
+                    </p>
+                  ) : null}
                 </>
               ) : (
                 <p className="empty-note">
@@ -580,6 +587,13 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
 
               <section className={f.stack} aria-labelledby="pilot-plans-h">
                 <h2 id="pilot-plans-h">{C.plansHeading(dayFr)}</h2>
+                {v.plans.some((p) => p.duringVacation) ? (
+                  <Notice tone="sage" icon="calendar" role="note">
+                    <p data-vacation="">
+                      <strong>{C.vacationLabel}.</strong> {C.vacationNote}
+                    </p>
+                  </Notice>
+                ) : null}
                 {v.plans.length === 0 ? (
                   <p className="muted">{v.placement.source === "none" || v.placement.source === "unavailable" ? C.plansNeedPlacement : C.plansEmpty}</p>
                 ) : (
@@ -720,7 +734,7 @@ function PlanItem({
   return (
     <li className={f.panel} aria-labelledby={headingId}>
       <h3 id={headingId}>{plan.titleFr}</h3>
-      <p className="muted">{C.planMeta(GRADE_LABEL_FR[plan.gradeCode], pilotDayFr(plan.date), plan.activityCount)}</p>
+      <p className="muted">{C.planMeta(GRADE_LABEL_FR[plan.gradeCode], pilotDayFr(plan.date), plan.activityCount, plan.duringVacation)}</p>
       <p>{plan.summaryFr}</p>
       <p>
         <strong>{runStatus(plan)}</strong>

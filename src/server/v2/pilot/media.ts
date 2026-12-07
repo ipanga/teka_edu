@@ -23,6 +23,17 @@
  * approval of exactly its bytes when <root>/<sha256> does not exist. The subdirectory must be a real directory, never
  * a symlink; its name comes only from an edition_approval row.
  *
+ * Fixture store (TEKA-V2-P06C, LOCAL multi-month preview only): with canUseV2Foundations and NOT canUseV2Release, the
+ * optional TEKA_V2_PILOT_MEDIA_MANIFESTS lists 1..16 distinct manifest SHA-256 values (comma-separated, exact lower-case
+ * hex). TEKA_V2_PILOT_MEDIA_ROOT is then read with the canonical layout <root>/<sha256>/{manifest.json, files}: each
+ * listed manifest only from its own real (non-symlink) subdirectory, its bytes hashing exactly to that name (no
+ * fallback to <root>). Each manifest is a complete fixture manifest (same schema, eligibility, caps and per-file
+ * checks); none is merged with another. A lesson is resolved against the FIRST listed manifest in which every one of
+ * its media uses resolves (pilotMediaIssues empty); a media request is served from a listed manifest holding a
+ * PERMITTED ref of its grant (as the canonical candidates). Unqualified reads (chooser, mascot, tutorial, editorial)
+ * use the first listed manifest. Unset: the single-root fixture behaviour, unchanged. Set but malformed: closed
+ * (root_invalid). Ignored entirely by the canonical store and whenever canUseV2Foundations is false (production).
+ *
  * Exposure. resolvePilotMedia returns the player's PilotMediaAssets (src + French text + dimensions); the
  * root, file names and manifest internals are never returned or logged.
  *
@@ -65,6 +76,8 @@ export const PILOT_MEDIA_RELEASE_ROOT_ENV = "TEKA_V2_RELEASE_MEDIA_ROOT";
 export const PILOT_MEDIA_RELEASE_COMMON_ENV = "TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256";
 export const PILOT_MEDIA_RELEASE_SCHEMA = "teka-v2-release-media/1" as const;
 export const PILOT_MEDIA_RELEASE_ELIGIBILITY = "invited_household_pilot" as const;
+/** TEKA-V2-P06C fixture store (local multi-month preview): the listed manifest digests, see the header. */
+export const PILOT_MEDIA_FIXTURE_MANIFESTS_ENV = "TEKA_V2_PILOT_MEDIA_MANIFESTS";
 export const PILOT_MEDIA_MANIFEST_FILE = "manifest.json";
 /** Approved manifests tried for one media request (all hold the same digest-verified bytes). */
 export const PILOT_MEDIA_MAX_MANIFEST_CANDIDATES = 16;
@@ -182,6 +195,21 @@ export interface PilotMediaIndex {
 export type PilotMediaIndexRefusal = "disabled" | "root_unset" | "root_invalid" | "manifest_unreadable" | "manifest_too_large" | "manifest_invalid";
 export type PilotMediaIndexResult = { ok: true; index: PilotMediaIndex } | { ok: false; reason: PilotMediaIndexRefusal; issues?: string[] };
 
+/**
+ * The fixture store's manifest list (header « Fixture store »): null when the store is not in use (canonical store,
+ * V2 fixture off, variable unset or empty), "invalid" when the variable is set but not 1..16 distinct exact digests.
+ * Pure; never throws.
+ */
+export function pilotFixtureManifests(env: Readonly<Record<string, string | undefined>> = process.env): readonly string[] | null | "invalid" {
+  if (canUseV2Release(env) || !canUseV2Foundations(env)) return null;
+  const value = env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV];
+  if (value === undefined || value === "") return null;
+  if (typeof value !== "string" || value.length > PILOT_MEDIA_MAX_MANIFEST_CANDIDATES * 65) return "invalid";
+  const list = value.split(",");
+  if (list.length > PILOT_MEDIA_MAX_MANIFEST_CANDIDATES || !list.every((d) => SHA256_RE.test(d)) || new Set(list).size !== list.length) return "invalid";
+  return Object.freeze(list);
+}
+
 /** Build an index from an already-validated manifest and a realpath'd root (tests and loadPilotMediaIndex). */
 function buildIndex(manifest: PilotMediaManifest, realRoot: string, manifestSha256?: string): PilotMediaIndex {
   const byRef = new Map<string, PilotMediaEntry>();
@@ -242,9 +270,21 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
   const release = canUseV2Release(env);
   if (!release && !canUseV2Foundations(env)) return { ok: false, reason: "disabled" };
   // Same root policy for both stores; only the variable differs.
+  // Fixture store: only listed manifests, each from its own subdirectory (unqualified = the first listed).
+  const store = release ? null : pilotFixtureManifests(env);
+  if (store === "invalid") return { ok: false, reason: "root_invalid" };
+  if (store !== null) {
+    approved ??= store[0]!;
+    if (!store.includes(approved)) return { ok: false, reason: "root_invalid" };
+  } else if (!release) approved = undefined; // the single-root fixture never selects a subdirectory
   const root = await pilotMediaRoot(release ? { [PILOT_MEDIA_ROOT_ENV]: env[PILOT_MEDIA_RELEASE_ROOT_ENV] } : env);
   if (!root.ok) return root;
   let dir = root.root;
+  if (store !== null) {
+    const own = await approvedDirectory(root.root, approved!, false);
+    if (own === null) return { ok: false, reason: "root_invalid" };
+    dir = own;
+  }
   if (release && approved === undefined) {
     // Shared (unqualified) canonical bundle: only the exact reviewed digest; unset = no common assets.
     const common = env[PILOT_MEDIA_RELEASE_COMMON_ENV];
@@ -252,7 +292,7 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
     approved = common;
   }
   if (release && approved !== undefined) {
-    const own = await approvedDirectory(root.root, approved);
+    const own = await approvedDirectory(root.root, approved, true);
     if (own === null) return { ok: false, reason: "root_invalid" };
     dir = own;
   }
@@ -260,7 +300,7 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
   if (read === "too_large") return { ok: false, reason: "manifest_too_large" };
   if (read === "unavailable") return { ok: false, reason: "manifest_unreadable" };
   const digest = createHash("sha256").update(read).digest("hex");
-  if (release && approved !== undefined && digest !== approved) return { ok: false, reason: "manifest_invalid", issues: ["sha256:not_approved"] };
+  if (approved !== undefined && digest !== approved) return { ok: false, reason: "manifest_invalid", issues: ["sha256:not_approved"] };
   // The store is part of the key: the same bytes are validated differently as fixture and as release.
   const key = JSON.stringify([release, dir]);
   const cached = indexCache.get(key);
@@ -277,7 +317,7 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
   }
   const parsed = parsePilotMediaManifest(release ? releaseAsEvaluationShape(raw) : raw);
   if (!parsed.ok) return { ok: false, reason: "manifest_invalid", issues: parsed.issues };
-  const index = buildIndex(parsed.manifest, dir, release ? digest : undefined);
+  const index = buildIndex(parsed.manifest, dir, release || store !== null ? digest : undefined);
   indexCache.set(key, { digest, index });
   if (indexCache.size > INDEX_CACHE_MAX) indexCache.delete(indexCache.keys().next().value!);
   return { ok: true, index };
@@ -285,9 +325,9 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
 
 /**
  * The directory holding an approved manifest: the real (non-symlink) subdirectory <root>/<sha>, `root` itself when
- * nothing is there, and null (refused, no fallback) for anything else.
+ * nothing is there and `fallback` (canonical store only), and null (refused) for anything else.
  */
-async function approvedDirectory(root: string, sha: string): Promise<string | null> {
+async function approvedDirectory(root: string, sha: string, fallback: boolean): Promise<string | null> {
   if (!SHA256_RE.test(sha)) return null;
   const dir = path.join(root, sha);
   try {
@@ -295,7 +335,7 @@ async function approvedDirectory(root: string, sha: string): Promise<string | nu
     if (!l.isDirectory() || l.isSymbolicLink()) return null;
     return (await realpath(dir)) === dir ? dir : null;
   } catch (e) {
-    return (e as NodeJS.ErrnoException).code === "ENOENT" ? root : null;
+    return fallback && (e as NodeJS.ErrnoException).code === "ENOENT" ? root : null;
   }
 }
 
@@ -473,9 +513,13 @@ export function pilotMediaResponse(entry: PilotMediaEntry, body: Uint8Array, req
  */
 export async function servePilotMedia(grant: PilotMediaGrant, req: Request, requestId: string, env: Readonly<Record<string, string | undefined>> = process.env): Promise<Response> {
   try {
+    const store = pilotFixtureManifests(env);
+    if (store === "invalid") return problem(404, "not_found", { requestId });
     const candidates: readonly { manifest: string | undefined; grant: PilotMediaGrant }[] = canUseV2Release(env)
       ? (grant.approvals ?? []).slice(0, PILOT_MEDIA_MAX_MANIFEST_CANDIDATES).map((a) => ({ manifest: a.manifestSha256, grant: { sha256: grant.sha256, refs: a.refs } }))
-      : [{ manifest: undefined, grant }];
+      : store !== null
+        ? store.map((manifest) => ({ manifest, grant }))
+        : [{ manifest: undefined, grant }];
     for (const c of candidates) {
       const loaded = await loadPilotMediaIndex(env, c.manifest);
       if (!loaded.ok || !pilotMediaPermittedEntry(loaded.index, c.grant)) continue;
@@ -737,6 +781,31 @@ export function pilotMediaIssues(content: PilotLesson, index: PilotMediaIndex): 
   return issues;
 }
 
+/** The first index in which every media use of `lesson` resolves (pilotMediaIssues empty), or null. Pure. */
+export function pilotMediaIndexFor(lesson: PilotLesson, indexes: readonly PilotMediaIndex[]): PilotMediaIndex | null {
+  return indexes.find((idx) => pilotMediaIssues(lesson, idx).length === 0) ?? null;
+}
+
+/**
+ * Fixture store only (header « Fixture store »): every listed manifest's index, in the listed order. null when the
+ * store is not in use (the caller keeps its single-index path). Fails closed as a whole: a malformed list or ANY
+ * listed manifest that does not load is a refusal (reason of the first failure), never a silently shorter list.
+ */
+export async function loadPilotFixtureIndexes(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): Promise<{ ok: true; indexes: readonly PilotMediaIndex[] } | { ok: false; reason: PilotMediaIndexRefusal; issues?: string[] } | null> {
+  const store = pilotFixtureManifests(env);
+  if (store === null) return null;
+  if (store === "invalid") return { ok: false, reason: "root_invalid" };
+  const indexes: PilotMediaIndex[] = [];
+  for (const manifest of store) {
+    const loaded = await loadPilotMediaIndex(env, manifest);
+    if (!loaded.ok) return loaded;
+    indexes.push(loaded.index);
+  }
+  return { ok: true, indexes: Object.freeze(indexes) };
+}
+
 /**
  * The player's media map for one lesson shown to one child: { illustrations, audio } keyed by mediaRefKey, each
  * with its same-origin src (/api/v2/pilot/media/<sha256>?child=<uuid>) and its French text (+ dimensions).
@@ -751,10 +820,18 @@ export async function resolvePilotMedia(content: unknown, childId: string, index
   if (!cid) throw new PilotMediaError("child_invalid");
   let idx = index;
   if (!idx) {
-    const loaded = await loadPilotMediaIndex();
-    if (!loaded.ok) throw new PilotMediaError(loaded.reason, loaded.issues);
-    idx = loaded.index;
+    const store = await loadPilotFixtureIndexes();
+    if (store !== null) {
+      // Fixture store: the first listed manifest that resolves the whole lesson (all-or-nothing as below).
+      if (!store.ok) throw new PilotMediaError(store.reason, store.issues);
+      idx = pilotMediaIndexFor(lesson.data, store.indexes) ?? store.indexes[0];
+    } else {
+      const loaded = await loadPilotMediaIndex();
+      if (!loaded.ok) throw new PilotMediaError(loaded.reason, loaded.issues);
+      idx = loaded.index;
+    }
   }
+  if (!idx) throw new PilotMediaError("root_invalid");
   const issues = pilotMediaIssues(lesson.data, idx);
   if (issues.length > 0) throw new PilotMediaError("unresolved", issues);
 

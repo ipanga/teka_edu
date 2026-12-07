@@ -14,6 +14,19 @@ export const GRADE_LABEL_FR: Record<PilotGrade, string> = {
 const DAY_FR = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const DATETIME_FR = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Africa/Kinshasa" });
 
+const SHORT_DAY_FR = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
+
+/** "2026-09-09" -> "9 sept." (library cards: distinguishes lessons that share a title). */
+export function pilotShortDayFr(day: string): string {
+  return SHORT_DAY_FR.format(new Date(`${day}T00:00:00Z`));
+}
+
+/** A library card's date line: « 9 sept. », or « 23 déc. · vacances, facultatif » on a vacation learning day. */
+export function libraryDateFr(e: { date?: string; duringVacation?: boolean }): string {
+  if (!e.date) return "";
+  return e.duringVacation ? `${pilotShortDayFr(e.date)} · vacances, facultatif` : pilotShortDayFr(e.date);
+}
+
 /** "2026-09-03" -> "jeudi 3 septembre 2026" (a civil day, no time zone shift). */
 export function pilotDayFr(day: string): string {
   return DAY_FR.format(new Date(`${day}T00:00:00Z`));
@@ -42,6 +55,11 @@ export const FAMILY_COPY = {
   greetingDone: (name: string) => `Bravo ${name} ! Tes jeux du jour sont finis.`,
   greetingEmpty: (name: string) => `Bonjour ${name} ! Il n’y a pas de jeu aujourd’hui.`,
   today: "Jeux du jour",
+  // Vacation learning days (calendar policy "recommend"): optional, never late, nothing to catch up.
+  greetingVacation: (name: string) => `Bonjour ${name} ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi.`,
+  vacationLabel: "Jour de vacances : activité facultative",
+  vacationNote:
+    "Les leçons proposées pendant les vacances sont facultatives : rien n’est obligatoire, aucun retard n’est compté et il n’y a rien à rattraper.",
   play: "Jouer",
   playAgain: "Rejouer",
   // Accessible name of the big button, whose visible label is always « Jouer ».
@@ -125,7 +143,8 @@ export const FAMILY_COPY = {
   plansHeading: (day: string) => `Leçons pilotes du ${day}`,
   plansEmpty: "Aucune leçon pilote n’est prévue ce jour-là pour ce niveau.",
   plansNeedPlacement: "Les leçons pilotes apparaîtront une fois le niveau pilote choisi.",
-  planMeta: (grade: string, day: string, count: number) => `${grade} · ${day} · ${count} activité${count > 1 ? "s" : ""}`,
+  planMeta: (grade: string, day: string, count: number, vacation = false) =>
+    `${grade} · ${day} · ${count} activité${count > 1 ? "s" : ""}${vacation ? " · facultative (vacances)" : ""}`,
   runNone: "Pas encore commencée",
   runProgress: (index: number, count: number) => `En cours : activité ${Math.min(index + 1, count)} sur ${count}`,
   runComplete: "Terminée",
