@@ -1,0 +1,95 @@
+/**
+ * January 2027 package validator (scripts/v2/month.ts, MONTHS.january). Mutations are made IN MEMORY on copies of
+ * the committed files. The other months' own tests keep checking their configurations unchanged.
+ */
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import type { z } from "zod";
+import { loadMonthInput, monthCandidate, monthDates, MONTHS, newArtManifestFor, parseMonthArgs, validateMonth, type MonthInput } from "../../scripts/v2/month";
+
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const JAN = MONTHS.january;
+const real = loadMonthInput(JAN, ROOT);
+const FULL = { kind: "full" } as const;
+
+type Candidate = z.infer<typeof monthCandidate>;
+const read = (name: string): Candidate => monthCandidate.parse(JSON.parse(real.files.get(name)!));
+function withFile(name: string, edit: (c: Candidate) => void): MonthInput {
+  const c = read(name);
+  edit(c);
+  const files = new Map(real.files);
+  files.set(name, JSON.stringify(c));
+  return { ...real, files };
+}
+const issuesFor = (input: MonthInput, prefix: string) => validateMonth(JAN, input, FULL).issues.filter((i) => i.startsWith(prefix));
+
+describe("January package", () => {
+  it("accepts the committed month: 57 authored slots, no release", () => {
+    const r = validateMonth(JAN, real, FULL);
+    expect(r.issues).toEqual([]);
+    expect(r.ok).toBe(true);
+    expect(r.rows).toBe(57);
+    expect(r.counts.authored_valid).toBe(57);
+    expect(r.release).toBe("none");
+  });
+
+  it("derives the 19 eligible January 2027 dates from the canonical calendar, across the year boundary", () => {
+    const days = [5, 6, 7, 8, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29];
+    expect(monthDates(JAN, real.ctx)).toEqual(days.map((d) => `2027-01-${String(d).padStart(2, "0")}`));
+    // 1 and 4 January are statutory holidays; 2026 December dates never leak into January.
+    expect(monthDates(JAN, real.ctx).some((d) => d === "2027-01-01" || d === "2027-01-04" || d.startsWith("2026-"))).toBe(false);
+  });
+
+  it("puts the four vacation weekdays in batch 1 and every later week in its own batch", () => {
+    const r = validateMonth(JAN, real, { kind: "matrix" });
+    const batchOf = new Map(r.slots.map((s) => [s.slot.slice(0, 10), s.batch]));
+    expect(["2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"].map((d) => batchOf.get(d))).toEqual(["1", "1", "1", "1"]);
+    expect(batchOf.get("2027-01-11")).toBe("2");
+    expect(batchOf.get("2027-01-22")).toBe("3");
+    expect(batchOf.get("2027-01-29")).toBe("4");
+  });
+
+  it("matrix mode checks the plan alone and refuses a gap, an approval claim and an unassigned objective", () => {
+    expect(validateMonth(JAN, real, { kind: "matrix" }).issues).toEqual([]);
+    const lines = real.coverage.trimEnd().split("\n");
+    const gap = validateMonth(JAN, { ...real, coverage: lines.slice(0, -1).join("\n") + "\n" }, { kind: "matrix" });
+    expect(gap.issues.some((i) => i.startsWith("matrix:missing_slot:2027-01-"))).toBe(true);
+    const claim = validateMonth(JAN, { ...real, coverage: real.coverage.replace("\tplanned\t", "\tapproved\t") }, { kind: "matrix" });
+    expect(claim.ok).toBe(false);
+    const without = lines.filter((l) => !l.includes("MAT.MEAS.MS.01")).join("\n") + "\n";
+    expect(validateMonth(JAN, { ...real, coverage: without }, { kind: "matrix" }).issues).toContain("matrix:january_objective_unassigned:MAT.MEAS.MS.01");
+  });
+
+  it("refuses a November lesson id and a November audio id", () => {
+    const name = "2027-01-05/PS.json";
+    expect(issuesFor(withFile(name, (c) => (c.lessonId = "LSN2-PS-1101")), "2027-01-05/PS:").join()).toContain("lesson_id_expected:LSN2-PS-0101");
+    const bad = withFile(name, (c) => {
+      for (const r of c.media.requests) if (r.kind === "audio") r.mediaId = r.mediaId.replace("MED2-JAN-V-", "MED2-NOV-V-");
+    });
+    expect(issuesFor(bad, "2027-01-05/PS:").join()).toContain("audio_id_not_january_grade");
+  });
+
+  it("refuses a lesson title or a scored item set already used in September to December", () => {
+    const name = "2027-01-11/PS.json";
+    const other = new Map(real.otherMonths ?? []);
+    other.set("content/v2/december/2026-12-99/PS.json", real.files.get(name)!);
+    const issues = issuesFor({ ...real, otherMonths: other }, "2027-01-11/PS:");
+    expect(issues.some((i) => i.includes("title_used_in_other_month:content/v2/december/2026-12-99/PS.json"))).toBe(true);
+    expect(issues.some((i) => i.includes("scored_item_set_used_in_other_month:"))).toBe(true);
+    const keys = [...(real.otherMonths ?? new Map<string, string>()).keys()];
+    for (const m of ["september", "october", "november", "december"]) expect(keys.some((k) => k.startsWith(`content/v2/${m}/`))).toBe(true);
+  });
+
+  it("reuses earlier months' pictures and refuses a November id in the January manifest", () => {
+    const m = newArtManifestFor(JAN).parse(JSON.parse(real.newArt!));
+    const bad = { ...m, requests: [...m.requests, { ...m.requests[0]!, mediaId: "MED2-NOV-ART-DOTS-4" }] };
+    expect(validateMonth(JAN, { ...real, newArt: JSON.stringify(bad) }, FULL).issues.some((i) => i.startsWith("new_art:requests."))).toBe(true);
+    const usesNovember = [...real.files.values()].some((t) => typeof t === "string" && t.includes("MED2-NOV-ART-"));
+    const noReuse = validateMonth(JAN, { ...real, reusedArt: [] }, FULL);
+    expect(noReuse.issues.some((i) => i.includes("illustration_neither_library_nor_new_request:MED2-NOV-ART-"))).toBe(usesNovember);
+  });
+
+  it("is selectable from the CLI", () => {
+    expect(parseMonthArgs(["january", "batch", "4"]).mode).toEqual({ kind: "batch", batch: 4 });
+  });
+});

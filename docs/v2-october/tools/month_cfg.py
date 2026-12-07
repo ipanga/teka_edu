@@ -15,7 +15,8 @@ EVIDENCE = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence")
 # generated pictures, the old December root (may be gone), the December r3 root and the October root.
 MEDIA_ROOTS = [Path("/private/tmp/teka-v2-phase05b.Wl0K8L/media"), ROOT / "content/v2/phase05b/generated",
                Path("/private/tmp/teka-v2-december.4UZ7zd/media-v2"),
-               EVIDENCE / "v2-december-2026-r3/media-root", EVIDENCE / "v2-october-2026/media-root-v1"]
+               EVIDENCE / "v2-december-2026-r3/media-root", EVIDENCE / "v2-october-2026/media-root-v1",
+               EVIDENCE / "v2-november-2026/media-root-v3"]  # January: November pictures as references and reuse
 
 MONTHS = {
     "october": {
