@@ -5,7 +5,7 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
-import { loadMonthInput, monthCandidate, monthDates, MONTHS, newArtManifestFor, parseMonthArgs, validateMonth, type MonthInput } from "../../scripts/v2/month";
+import { answerPositionIssues, labelOrderIssue, loadMonthInput, monthCandidate, monthDates, MONTHS, newArtManifestFor, parseMonthArgs, validateMonth, type MonthInput } from "../../scripts/v2/month";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const JAN = MONTHS.january;
@@ -81,7 +81,7 @@ describe("January package", () => {
   });
 
   it("refuses an earlier-month item that differs only by colour/layout, or by one distractor with the same question", () => {
-    type Item = { key: string; promptFr: string; params: { choices?: { illustration: { mediaId: string } }[] } };
+    type Item = { key: string; promptFr: string; objectiveId: string; params: { choices?: { illustration: { mediaId: string } }[] } };
     type Doc = { fixture: { lesson: { titleFr: string; activities: Item[] } } };
     const name = "2027-01-11/GS.json";
     const fake = (edit: (item: Item) => void) => {
@@ -104,8 +104,63 @@ describe("January package", () => {
     const otherQuestion = fake((a) => {
       a.params.choices![0]!.illustration.mediaId = "MED2-OCT-ART-SHAPE-SQUARE-GREEN";
       a.promptFr = "Lequel roule sur la table ?";
+      a.objectiveId = "MAT.SPACE.GS.99"; // another question AND another objective (round 2: same objective is caught)
     });
     expect(otherQuestion.some((i) => i.includes("scored_item_one_choice_from_other_month:gs0111-2"))).toBe(false);
+  });
+
+  it("catches a sort repeated with two items changed and a sense item reworded on the same objective (round 2)", () => {
+    type Opt = { key: string; labelFr: string; illustration: { mediaId: string; version: number }; groupKey?: string };
+    type Item = { key: string; kind: string; promptFr: string; objectiveId: string; params: { items?: Opt[]; choices?: Opt[] } };
+    type Doc = { fixture: { lesson: { titleFr: string; activities: Item[] } } };
+    const fakeFrom = (name: string, key: string, edit: (a: Item) => void) => {
+      const c = JSON.parse(real.files.get(name)!) as Doc;
+      c.fixture.lesson.titleFr = "Autre titre";
+      edit(c.fixture.lesson.activities.find((x) => x.key === key)!);
+      const other = new Map(real.otherMonths ?? []);
+      other.set("content/v2/november/2026-11-99/X.json", JSON.stringify(c));
+      return { ...real, otherMonths: other };
+    };
+    // a sort with the same groups and two of its four items replaced
+    const sortName = "2027-01-27/GS.json";
+    const sorted = fakeFrom(sortName, "gs0127-1", (a) => {
+      a.params.items![1]!.illustration.mediaId = "MED2-NOV-ART-COLL-SHELL-6";
+      a.params.items![2]!.illustration.mediaId = "MED2-NOV-ART-COLL-SHELL-8";
+    });
+    expect(issuesFor(sorted, "2027-01-27/GS:")).toContain("2027-01-27/GS:scored_sort_two_items_from_other_month:gs0127-1:content/v2/november/2026-11-99/X.json");
+    // three items replaced: no longer the same sort
+    const renewed = fakeFrom(sortName, "gs0127-1", (a) => {
+      for (const i of [0, 1, 2]) a.params.items![i]!.illustration.mediaId = `MED2-NOV-ART-COLL-SHELL-${i + 5}`;
+    });
+    expect(issuesFor(renewed, "2027-01-27/GS:").some((i) => i.includes("scored_sort_two_items_from_other_month"))).toBe(false);
+    // same objective, same answer, one distractor changed, prompt reworded: caught; a story objective is not
+    const sense = fakeFrom("2027-01-26/MS.json", "ms0126-2", (a) => {
+      a.params.choices![1]!.illustration.mediaId = "MED2-OCT-ART-PS-BODY-NOSE";
+      a.promptFr = "Avec quoi caresses-tu le chat ?";
+    });
+    expect(issuesFor(sense, "2027-01-26/MS:").some((i) => i.includes("scored_item_one_choice_from_other_month:ms0126-2"))).toBe(true);
+    const story = fakeFrom("2027-01-28/PS.json", "ps0128-1", (a) => {
+      a.promptFr = "Qui chante dans une autre histoire ?";
+    });
+    expect(issuesFor(story, "2027-01-28/PS:").some((i) => i.includes("one_choice_from_other_month:ps0128-1"))).toBe(false);
+  });
+
+  it("refuses unbalanced answer positions and order labels that spell the answer order", () => {
+    const at = (xs: number[]) => xs.map((x) => ({ n: 3, at: x }));
+    expect(answerPositionIssues("PS", at([1, 2, 2, 1, 2, 2, 1, 2]))).toEqual([
+      "PS:answer_position_unbalanced:3_choices:position_1:0%",
+      "PS:answer_position_unbalanced:3_choices:position_3:63%",
+    ]);
+    expect(answerPositionIssues("PS", at([0, 1, 2, 0, 1, 2, 2, 1, 0]))).toEqual([]);
+    expect(answerPositionIssues("PS", at([1, 2, 2]))).toEqual([]); // too few items to judge
+    const seq = (labels: string[]) => ({ kind: "order_sequence", params: { items: labels.map((l, i) => ({ key: `k${i}`, labelFr: l })) } });
+    expect(labelOrderIssue(seq(["ruban A", "ruban B", "ruban C"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["ruban C", "ruban B", "ruban A"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["ruban B", "ruban C", "ruban A"]))).toBeNull();
+    expect(labelOrderIssue(seq(["première carte", "deuxième carte", "troisième carte"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["la poule", "le poussin", "l’œuf"]))).toBeNull();
+    // the committed month: every grade balanced, no ordered labels
+    expect(validateMonth(JAN, real, FULL).issues.filter((i) => i.includes("answer_position") || i.includes("labels_sort"))).toEqual([]);
   });
 
   it("reuses earlier months' pictures and refuses a November id in the January manifest", () => {

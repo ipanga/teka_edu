@@ -64,6 +64,12 @@ export type MonthConfig = {
    * with the same answer picture and all but one of the same choices. Off for the months validated before it existed.
    */
   nearDuplicates?: boolean;
+  /**
+   * Also check answer positions per grade (answerPositionIssues) and that order_sequence labels do not sort into the
+   * answer order (labelOrderIssue). Off for the months validated before these rules existed (the player shows choices
+   * in authored order; earlier months are left as approved).
+   */
+  structuralCues?: boolean;
   /** Eligible dates per batch (calendar weeks). */
   batchDates: readonly number[];
   eligibleDates: number;
@@ -127,6 +133,7 @@ export const MONTHS = {
     ],
     otherMonths: ["content/v2/september", "content/v2/october", "content/v2/november", "content/v2/december"],
     nearDuplicates: true,
+    structuralCues: true,
     /** Calendar weeks of January 2027 (1 and 4 January are statutory holidays): 5–8, 11–15, 18–22, 25–29. */
     batchDates: [4, 5, 5, 5],
     eligibleDates: 19,
@@ -382,22 +389,24 @@ export function promptWords(text: string): Set<string> {
 }
 
 /** A listen-and-choose item as loosened answer + loosened choice set + prompt words, for the "one distractor swapped" rule. */
-type ChoiceSet = { answer: string; refs: Set<string>; words: Set<string>; where: string };
-function choiceSetOf(a: LooseActivity & { promptFr?: string }, where: string): ChoiceSet | null {
+type ChoiceSet = { answer: string; refs: Set<string>; words: Set<string>; objective: string; where: string };
+type Authored = LooseActivity & { promptFr?: string; objectiveId?: string };
+function choiceSetOf(a: Authored, where: string): ChoiceSet | null {
   if (a.kind !== "listen_and_choose") return null;
   const cs = (a.params.choices as LooseOption[] | undefined) ?? [];
   const answer = cs.find((c) => c.key === a.params.correctKey);
   if (!answer || cs.length < 3) return null;
   const refs = new Set(cs.map((c) => looseRef(c.illustration.mediaId)));
-  return { answer: looseRef(answer.illustration.mediaId), refs, words: promptWords(a.promptFr ?? ""), where };
+  return { answer: looseRef(answer.illustration.mediaId), refs, words: promptWords(a.promptFr ?? ""), objective: a.objectiveId ?? "", where };
 }
 
 /**
  * The same question again with one distractor swapped: same loosened answer, at most one loosened choice different
- * (3–4 choices) and a prompt sharing at least 60 % of its content words (of the shorter prompt). Familiar pictures
- * (animals, portraits, body parts) answer many different questions; the prompt test keeps those apart.
+ * (3–4 choices), and the same intent: a prompt sharing at least 60 % of its content words (of the shorter prompt) OR
+ * the same objective. Familiar pictures (animals, portraits, body parts) answer many different questions; the prompt
+ * and objective tests keep those apart, while a reworded prompt on the same objective and pictures is still caught.
  */
-export function choiceOverlap(a: LooseActivity & { promptFr?: string }, earlier: readonly ChoiceSet[]): string | null {
+export function choiceOverlap(a: Authored, earlier: readonly ChoiceSet[]): string | null {
   const mine = choiceSetOf(a, "");
   if (!mine) return null;
   for (const e of earlier) {
@@ -406,18 +415,95 @@ export function choiceOverlap(a: LooseActivity & { promptFr?: string }, earlier:
     if (shared < Math.max(mine.refs.size, e.refs.size) - 1) continue;
     const common = [...mine.words].filter((w) => e.words.has(w)).length;
     if (common >= 0.6 * Math.max(1, Math.min(mine.words.size, e.words.size))) return e.where;
+    // Story questions are about a different story each month: there only the prompt test applies.
+    if (mine.objective !== "" && mine.objective === e.objective && !/^LAN\.STORY\./.test(mine.objective)) return e.where;
   }
   return null;
 }
 
+/** A sort_by_group item as its item → group pairs (group known by loosened picture and by key) for the sort-repeat rule. */
+type SortSet = { pairs: Set<string>; size: number; where: string };
+function sortSetOf(a: LooseActivity, where: string): SortSet | null {
+  if (a.kind !== "sort_by_group") return null;
+  const groups = new Map(((a.params.groups as LooseOption[] | undefined) ?? []).map((g) => [g.key, looseRef(g.illustration.mediaId)]));
+  const items = (a.params.items as LooseOption[] | undefined) ?? [];
+  if (items.length < 3) return null;
+  const pairs = new Set<string>();
+  for (const i of items) {
+    const ref = looseRef(i.illustration.mediaId);
+    pairs.add(`${ref}>k:${i.groupKey ?? "?"}`);
+    pairs.add(`${ref}>g:${groups.get(i.groupKey ?? "") ?? "?"}`);
+  }
+  return { pairs, size: items.length, where };
+}
+
+/**
+ * The same sort again with up to two items changed: at least two items sorted to the same group (same loosened item
+ * picture; group recognised by its key or its loosened picture) and no more than two items new.
+ */
+export function sortOverlap(a: LooseActivity, earlier: readonly SortSet[]): string | null {
+  const mine = sortSetOf(a, "");
+  if (!mine) return null;
+  const items = (a.params.items as LooseOption[]).map((i) => looseRef(i.illustration.mediaId));
+  for (const e of earlier) {
+    const shared = new Set(
+      [...mine.pairs].filter((p) => e.pairs.has(p)).map((p) => p.slice(0, p.indexOf(">"))),
+    ).size;
+    if (shared >= 2 && Math.max(items.length, e.size) - shared <= 2) return e.where;
+  }
+  return null;
+}
+
+/**
+ * Answer positions of the listen-and-choose items of one grade-month, per number of choices: with at least 6 items of
+ * a size, every position must hold between 0.5/n and 1.6/n of the answers (3 choices: 17 %–53 %; 2: 25 %–80 %).
+ */
+export function answerPositionIssues(grade: string, positions: ReadonlyArray<{ n: number; at: number }>): string[] {
+  const out: string[] = [];
+  for (const n of [2, 3, 4]) {
+    const xs = positions.filter((p) => p.n === n);
+    if (xs.length < 6) continue;
+    for (let at = 0; at < n; at++) {
+      const share = xs.filter((p) => p.at === at).length / xs.length;
+      if (share < 0.5 / n || share > 1.6 / n) out.push(`${grade}:answer_position_unbalanced:${n}_choices:position_${at + 1}:${Math.round(share * 100)}%`);
+    }
+  }
+  return out;
+}
+
+const ORDINALS = ["premi", "deuxi", "troisi", "quatri", "cinqui", "sixi", "septi"];
+function labelRank(label: string): string {
+  const l = label.toLowerCase();
+  const i = ORDINALS.findIndex((o) => l.includes(o));
+  return i >= 0 ? `0${i}` : `1${l}`;
+}
+
+/** A label that encodes a rank: an ordinal word, or a final single letter or number (« ruban C », « carte 2 »). */
+const RANK_LABEL = new RegExp(`(?:${ORDINALS.join("|")})|(?:^|\\s)(?:[A-Za-z]|\\d+)$`, "i");
+
+/**
+ * An order_sequence whose rank-encoding labels (letters, numbers, ordinals), sorted, give the answer order (or its
+ * reverse). Name labels (« l’œuf », « le poussin ») are not codes and are left alone.
+ */
+export function labelOrderIssue(a: LooseActivity): string | null {
+  if (a.kind !== "order_sequence") return null;
+  const items = (a.params.items as Array<{ key: string; labelFr?: string }> | undefined) ?? [];
+  if (items.length < 3 || items.some((i) => !i.labelFr || !RANK_LABEL.test(i.labelFr.trim()))) return null;
+  const answer = items.map((i) => i.key).join(",");
+  const byLabel = [...items].sort((x, y) => (labelRank(x.labelFr!) < labelRank(y.labelFr!) ? -1 : 1)).map((i) => i.key);
+  if (byLabel.join(",") === answer || [...byLabel].reverse().join(",") === answer) return "labels_sort_into_answer_order";
+  return null;
+}
+
 /** Titles and scored item sets of earlier months, keyed for the "no duplicate lesson" rule. */
-export type OtherMonths = { titles: Map<string, string>; items: Map<string, string>; near: Map<string, string>; choiceSets: ChoiceSet[] };
+export type OtherMonths = { titles: Map<string, string>; items: Map<string, string>; near: Map<string, string>; choiceSets: ChoiceSet[]; sortSets: SortSet[] };
 
 export function otherMonthsFrom(files: ReadonlyMap<string, string>): OtherMonths {
   const titles = new Map<string, string>();
   const items = new Map<string, string>();
   const near = new Map<string, string>();
   const choiceSets: ChoiceSet[] = [];
+  const sortSets: SortSet[] = [];
   for (const [name, text] of files) {
     let doc: { fixture?: { lesson?: unknown }; lesson?: unknown };
     try {
@@ -435,9 +521,11 @@ export function otherMonthsFrom(files: ReadonlyMap<string, string>): OtherMonths
       if (n && !near.has(n)) near.set(n, name);
       const c = choiceSetOf(a, name);
       if (c) choiceSets.push(c);
+      const t = sortSetOf(a, name);
+      if (t) sortSets.push(t);
     }
   }
-  return { titles, items, near, choiceSets };
+  return { titles, items, near, choiceSets, sortSets };
 }
 
 export type LibraryEntry = { mediaId: string; version: number; altFr: string };
@@ -599,6 +687,7 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
   const titlesHere = new Map<string, string>();
   const itemsHere = new Map<string, string>();
   const nearHere = new Map<string, string>();
+  const positionsByGrade = new Map<string, Array<{ n: number; at: number }>>();
 
   const rowBySlot = new Map(rows.map((r) => [slotOf(r), r]));
   if (mode.kind !== "matrix") {
@@ -645,6 +734,18 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
           if (n) nearHere.set(n, `${slot}:${a.key}`);
           const o = other.items.has(s) || (n && other.near.has(n)) ? null : choiceOverlap(a, other.choiceSets);
           if (o) r.issues.push(`scored_item_one_choice_from_other_month:${a.key}:${o}`);
+          const so = other.items.has(s) || (n && other.near.has(n)) ? null : sortOverlap(a, other.sortSets);
+          if (so) r.issues.push(`scored_sort_two_items_from_other_month:${a.key}:${so}`);
+        }
+      }
+      if (cfg.structuralCues && r.lesson) {
+        for (const a of r.lesson.activities) {
+          const l = labelOrderIssue(a);
+          if (l) r.issues.push(`${l}:${a.key}`);
+          if (a.kind === "listen_and_choose") {
+            const cs = a.params.choices;
+            (positionsByGrade.get(row.grade) ?? positionsByGrade.set(row.grade, []).get(row.grade)!).push({ n: cs.length, at: cs.findIndex((c) => c.key === a.params.correctKey) });
+          }
         }
       }
       issues.push(...r.issues.map((i) => `${slot}:${i}`));
@@ -652,6 +753,7 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
     }
   }
   for (const id of duplicatesOf(lessonIds)) issues.push(`duplicate_lesson_id:${id}`);
+  if (cfg.structuralCues && mode.kind === "full") for (const [g, ps] of [...positionsByGrade].sort()) issues.push(...answerPositionIssues(g, ps));
 
   const slots = rows.map((r) => {
     const slot = slotOf(r);
