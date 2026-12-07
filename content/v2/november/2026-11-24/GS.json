@@ -27,7 +27,7 @@
             "version": 1
           },
           "promptFr": "Demain, c’est le jour d’après mardi. Touche la bande où Oka est sur demain.",
-          "helpFr": "Dis les jours depuis lundi : lundi, mardi… Quel jour vient juste après ?",
+          "helpFr": "Dis les jours un par un depuis lundi. Quel jour vient juste après mardi ?",
           "positiveFr": "Oui : après mardi vient mercredi, la troisième case.",
           "retryFr": "Pas encore. Demain, c’est une seule case après mardi.",
           "params": {
@@ -341,7 +341,7 @@
         "usedBy": [
           "GS:gs1124-1:help_audio"
         ],
-        "transcriptFr": "Dis les jours depuis lundi : lundi, mardi… Quel jour vient juste après ?"
+        "transcriptFr": "Dis les jours un par un depuis lundi. Quel jour vient juste après mardi ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-1-POS",

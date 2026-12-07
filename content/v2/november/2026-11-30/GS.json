@@ -138,7 +138,7 @@
             "version": 1
           },
           "promptFr": "Qui a attaché la chèvre, le matin ? Touche son portrait.",
-          "helpFr": "C’est le titre de l’histoire : « La chèvre de… ».",
+          "helpFr": "Pense au tout début de l’histoire, le matin, près de la maison. Qui était là ?",
           "positiveFr": "Oui : c’est Nino. C’est sa chèvre.",
           "retryFr": "Pas encore. Sara aide à rattraper la chèvre, mais la chèvre est à son petit frère.",
           "params": {
@@ -542,7 +542,7 @@
         "usedBy": [
           "GS:gs1130-2:help_audio"
         ],
-        "transcriptFr": "C’est le titre de l’histoire : « La chèvre de… »."
+        "transcriptFr": "Pense au tout début de l’histoire, le matin, près de la maison. Qui était là ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1130-2-POS",

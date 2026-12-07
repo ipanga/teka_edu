@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Le nombre sous toutes ses formes",
-      "parentSummaryFr": "Votre enfant relie un nombre à ses différentes formes : le chiffre écrit, le mot entendu, une carte à points et une collection. Il range des cartes sous sept ou neuf, retrouve le chiffre du mot « dix » sans le confondre avec « six », puis range des cartes sous six ou dix. À la maison, si vous voulez, montrez un nombre avec vos doigts et demandez-lui de le dire. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant relie un nombre à ses différentes formes : le chiffre écrit, le mot entendu, une carte à points et une collection. Il range des cartes sous sept ou neuf, retrouve le chiffre du mot « dix » sans le confondre avec « six », puis range d’autres cartes sous sept ou dix. À la maison, si vous voulez, montrez un nombre avec vos doigts et demandez-lui de le dire. C’est facultatif.",
       "objectiveIds": [
         "MAT.CARD.GS.03"
       ],
@@ -176,22 +176,22 @@
           "key": "gs1103-3",
           "kind": "sort_by_group",
           "objectiveId": "MAT.CARD.GS.03",
-          "introFr": "Sur les cartes à points, six est rangé comme sur un dé. Après six, la rangée du haut a cinq points : ça aide à compter vite.",
+          "introFr": "Sur les cartes à points, la rangée du haut a toujours cinq points. Pars de cinq, puis continue en bas : ça aide à compter vite.",
           "introIllustration": {
-            "mediaId": "MED2-NOV-ART-DOTS-7",
+            "mediaId": "MED2-NOV-ART-DOTS-8",
             "version": 1
           },
-          "promptFr": "Range chaque carte sous le bon nombre : six ou dix.",
+          "promptFr": "Range chaque carte sous le bon nombre : sept ou dix.",
           "helpFr": "Pour les points, pars de cinq en haut et continue en bas. Pour les objets, touche chacun une fois.",
-          "positiveFr": "Oui : chaque carte est sous son nombre, six ou dix.",
-          "retryFr": "Pas encore. Une carte n’est pas à sa place. Six et dix se ressemblent à l’oreille : recompte-la.",
+          "positiveFr": "Oui : chaque carte est sous son nombre, sept ou dix.",
+          "retryFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque point ou chaque objet.",
           "params": {
             "groups": [
               {
-                "key": "six",
-                "labelFr": "le nombre six",
+                "key": "sept",
+                "labelFr": "le nombre sept",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-7",
                   "version": 1
                 }
               },
@@ -215,13 +215,13 @@
                 "groupKey": "dix"
               },
               {
-                "key": "cailloux-6",
+                "key": "cailloux-7",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-6",
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
                   "version": 1
                 },
-                "groupKey": "six"
+                "groupKey": "sept"
               },
               {
                 "key": "graines-10",
@@ -233,13 +233,13 @@
                 "groupKey": "dix"
               },
               {
-                "key": "points-6",
+                "key": "points-7",
                 "labelFr": "quatrième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-DOTS-6",
+                  "mediaId": "MED2-NOV-ART-DOTS-7",
                   "version": 1
                 },
-                "groupKey": "six"
+                "groupKey": "sept"
               },
               {
                 "key": "cailloux-10",
@@ -305,7 +305,8 @@
         "altFr": "Le chiffre 7.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 7, navy ink on cream.",
         "usedBy": [
-          "GS:gs1103-1:group:sept"
+          "GS:gs1103-1:group:sept",
+          "GS:gs1103-3:group:sept"
         ]
       },
       {
@@ -358,7 +359,7 @@
         "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 7 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
         "usedBy": [
           "GS:gs1103-1:item:points-7",
-          "GS:gs1103-3:intro_illustration"
+          "GS:gs1103-3:item:points-7"
         ]
       },
       {
@@ -397,8 +398,7 @@
         "altFr": "Le chiffre 6.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
         "usedBy": [
-          "GS:gs1103-2:choice:six",
-          "GS:gs1103-3:group:six"
+          "GS:gs1103-2:choice:six"
         ]
       },
       {
@@ -429,6 +429,19 @@
         ]
       },
       {
+        "mediaId": "MED2-NOV-ART-DOTS-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec huit points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 8 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1103-3:intro_illustration"
+        ]
+      },
+      {
         "mediaId": "MED2-NOV-ART-DOTS-10",
         "version": 1,
         "kind": "illustration",
@@ -442,16 +455,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-6",
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Six cailloux.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "altFr": "Sept cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 7 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "GS:gs1103-3:item:cailloux-6"
+          "GS:gs1103-3:item:cailloux-7"
         ]
       },
       {
@@ -465,19 +478,6 @@
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
         "usedBy": [
           "GS:gs1103-3:item:graines-10"
-        ]
-      },
-      {
-        "mediaId": "MED2-NOV-ART-DOTS-6",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une carte avec six points.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 6 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
-        "usedBy": [
-          "GS:gs1103-3:item:points-6"
         ]
       },
       {
@@ -623,7 +623,7 @@
         "usedBy": [
           "GS:gs1103-3:intro_audio"
         ],
-        "transcriptFr": "Sur les cartes à points, six est rangé comme sur un dé. Après six, la rangée du haut a cinq points : ça aide à compter vite."
+        "transcriptFr": "Sur les cartes à points, la rangée du haut a toujours cinq points. Pars de cinq, puis continue en bas : ça aide à compter vite."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1103-3-PROMPT",
@@ -635,7 +635,7 @@
         "usedBy": [
           "GS:gs1103-3:prompt_audio"
         ],
-        "transcriptFr": "Range chaque carte sous le bon nombre : six ou dix."
+        "transcriptFr": "Range chaque carte sous le bon nombre : sept ou dix."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
@@ -659,7 +659,7 @@
         "usedBy": [
           "GS:gs1103-3:positive_audio"
         ],
-        "transcriptFr": "Oui : chaque carte est sous son nombre, six ou dix."
+        "transcriptFr": "Oui : chaque carte est sous son nombre, sept ou dix."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1103-3-RETRY",
@@ -671,7 +671,7 @@
         "usedBy": [
           "GS:gs1103-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une carte n’est pas à sa place. Six et dix se ressemblent à l’oreille : recompte-la."
+        "transcriptFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque point ou chaque objet."
       }
     ]
   }

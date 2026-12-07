@@ -146,7 +146,7 @@
             "version": 1
           },
           "promptFr": "Invente des phrases avec « parce que » avec le grand. Touche « J’ai fini » quand c’est fait.",
-          "helpFr": "Tu peux commencer par : « Je prends mon parapluie parce que… »",
+          "helpFr": "Tu peux commencer par « Je prends mon parapluie parce que », puis finir la phrase.",
           "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
           "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
           "params": {
@@ -472,7 +472,7 @@
         "usedBy": [
           "GS:gs1119-3:help_audio"
         ],
-        "transcriptFr": "Tu peux commencer par : « Je prends mon parapluie parce que… »"
+        "transcriptFr": "Tu peux commencer par « Je prends mon parapluie parce que », puis finir la phrase."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1119-3-POS",
