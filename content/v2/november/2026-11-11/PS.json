@@ -1,0 +1,509 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1108",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots du repas",
+      "parentSummaryFr": "Votre enfant écoute des mots du repas (le pain, la marmite) et touche la bonne image. Ensuite, avec vous, il entend des mots bien dits et les répète s’il en a envie. Ce moment se fait avec vous ; l’application n’écoute pas votre enfant. À table, si vous voulez, nommez les objets avec lui. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.01",
+        "LAN.ARTIC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1111-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "C’est l’heure du repas. Oka est à table. Écoute bien le nom de chaque chose.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SNACK",
+            "version": 1
+          },
+          "promptFr": "Touche le pain.",
+          "helpFr": "Le pain, on le coupe en tranches. Il est doré.",
+          "positiveFr": "Oui, c’est le pain.",
+          "retryFr": "Pas encore. Écoute : « le pain ». Cherche ce qui est doré, qu’on mange.",
+          "params": {
+            "choices": [
+              {
+                "key": "bol",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marmite",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pain",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pain"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1111-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Maman fait cuire le riz sur le feu. Écoute le nom d’un autre objet de la cuisine.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+            "version": 1
+          },
+          "promptFr": "Touche la marmite.",
+          "helpFr": "La marmite est grande. On y fait cuire le repas.",
+          "positiveFr": "Oui, c’est la marmite.",
+          "retryFr": "Pas encore. Écoute : « la marmite ». Cherche la grande chose pour cuire.",
+          "params": {
+            "choices": [
+              {
+                "key": "marmite",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "marmite"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1111-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.PS.01",
+          "introFr": "Un grand va dire les mots du repas, bien clairement. Écoute, puis dis-les avec lui si tu veux.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute chaque mot, puis répète-le avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche du grand quand il parle.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez chaque image et dites le mot lentement, bien clairement : « le pain ». L’enfant répète s’il en a envie. Ne corrigez pas : redites simplement le mot bien. Un mot ou un geste suffit. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1111-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-SNACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka mange à table. Le soleil est haut.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-1:choice:bol",
+          "PS:ps1111-3:item:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-1:choice:marmite",
+          "PS:ps1111-2:choice:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-1:choice:pain",
+          "PS:ps1111-3:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-2:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-2:choice:cuillere",
+          "PS:ps1111-3:item:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-1:intro_audio"
+        ],
+        "transcriptFr": "C’est l’heure du repas. Oka est à table. Écoute bien le nom de chaque chose."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le pain."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-1:help_audio"
+        ],
+        "transcriptFr": "Le pain, on le coupe en tranches. Il est doré."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le pain."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « le pain ». Cherche ce qui est doré, qu’on mange."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-2:intro_audio"
+        ],
+        "transcriptFr": "Maman fait cuire le riz sur le feu. Écoute le nom d’un autre objet de la cuisine."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la marmite."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-2:help_audio"
+        ],
+        "transcriptFr": "La marmite est grande. On y fait cuire le repas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la marmite."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « la marmite ». Cherche la grande chose pour cuire."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-3:intro_audio"
+        ],
+        "transcriptFr": "Un grand va dire les mots du repas, bien clairement. Écoute, puis dis-les avec lui si tu veux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute chaque mot, puis répète-le avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche du grand quand il parle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1111-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1111-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

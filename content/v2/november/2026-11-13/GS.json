@@ -1,0 +1,533 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1110",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les verbes de la cuisine",
+      "parentSummaryFr": "Votre enfant choisit l’image qui va avec un verbe précis de la cuisine : Oka pose la tasse (il ne la prend pas, il ne la lève pas), l’enfant débarrasse son bol (il ne range pas une balle). Ensuite, avec vous, il écoute et répète de petites phrases où un seul son change (« Je bois », « Je pose ») ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.01",
+        "LAN.ARTIC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1113-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "À la cuisine, chaque geste a son verbe précis. Avec une même tasse, on peut faire des gestes différents. Écoute bien le verbe de la question.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CUP",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Oka pose la tasse.",
+          "helpFr": "Poser, c’est mettre une chose sur une autre et la lâcher.",
+          "positiveFr": "Oui : Oka pose la tasse sur la natte.",
+          "retryFr": "Pas encore. Ici, Oka garde la tasse dans sa main. Cherche le moment où il la met sur la natte.",
+          "params": {
+            "choices": [
+              {
+                "key": "leve",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "prend",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pose",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pose"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1113-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Après le repas, il y a encore du travail à la cuisine. Voici un mot précis à comprendre : « débarrasser ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où l’enfant débarrasse son bol.",
+          "helpFr": "Débarrasser, c’est enlever ce qui est fini, ce qui est vide.",
+          "positiveFr": "Oui : le repas est fini, l’enfant range son bol vide.",
+          "retryFr": "Pas encore. Débarrasser, c’est enlever le bol vide du repas. Ranger une balle, ce n’est pas débarrasser.",
+          "params": {
+            "choices": [
+              {
+                "key": "mange",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "range-balle",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "debarrasse",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "debarrasse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1113-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.GS.01",
+          "introFr": "Certains mots changent juste par leur premier son. Un grand va dire de petites phrases avec toi. Écoute bien, puis répète.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand et répète chaque petite phrase. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux mettre ta main devant ta bouche pour sentir le petit souffle.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "bois",
+                "labelFr": "Je bois.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pose",
+                "labelFr": "Je pose.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pain",
+                "labelFr": "Un pain.",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement : « Je bois. », puis « Je pose. ». L’enfant répète. Puis « un pain », « un bain ». Écoutez ensemble ce qui change au début, sans corriger : redites juste la phrase avec lui. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1113-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka lève une tasse au-dessus d’une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-1:choice:leve"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka prend une tasse sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-1:choice:prend",
+          "GS:gs1113-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka pose une tasse sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-1:choice:pose",
+          "GS:gs1113-3:item:pose"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant mange dans son bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-2:choice:mange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant range une balle dans un panier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-2:choice:range-balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant range son bol vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-2:choice:debarrasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-3:item:bois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-3:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-1:intro_audio"
+        ],
+        "transcriptFr": "À la cuisine, chaque geste a son verbe précis. Avec une même tasse, on peut faire des gestes différents. Écoute bien le verbe de la question."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Oka pose la tasse."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-1:help_audio"
+        ],
+        "transcriptFr": "Poser, c’est mettre une chose sur une autre et la lâcher."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka pose la tasse sur la natte."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ici, Oka garde la tasse dans sa main. Cherche le moment où il la met sur la natte."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-2:intro_audio"
+        ],
+        "transcriptFr": "Après le repas, il y a encore du travail à la cuisine. Voici un mot précis à comprendre : « débarrasser »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où l’enfant débarrasse son bol."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-2:help_audio"
+        ],
+        "transcriptFr": "Débarrasser, c’est enlever ce qui est fini, ce qui est vide."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le repas est fini, l’enfant range son bol vide."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Débarrasser, c’est enlever le bol vide du repas. Ranger une balle, ce n’est pas débarrasser."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-3:intro_audio"
+        ],
+        "transcriptFr": "Certains mots changent juste par leur premier son. Un grand va dire de petites phrases avec toi. Écoute bien, puis répète."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand et répète chaque petite phrase. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux mettre ta main devant ta bouche pour sentir le petit souffle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1113-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1113-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1112",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Tape, marche, tape, marche",
+      "parentSummaryFr": "Votre enfant complète une file qui se répète (tasse, cuillère, tasse, cuillère) et reconnaît la file où fleur et feuille reviennent chacune à son tour. Ensuite, avec vous, il fait la file avec son corps : tape, marche, tape, marche. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.PS.01",
+        "MAT.PAT.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1117-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Oka met la table en suivant une file qui se répète. Regarde la place vide à la fin.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-ABABAX-CUP-SPOON",
+            "version": 1
+          },
+          "promptFr": "Écoute : tasse, cuillère, tasse, cuillère, tasse. Qu’est-ce qui vient après ?",
+          "helpFr": "Dis la file avec moi, et continue : tasse, cuillère, tasse.",
+          "positiveFr": "Oui : après la tasse vient la cuillère.",
+          "retryFr": "Pas encore. Tasse, cuillère, chacune à son tour. Après la tasse ?",
+          "params": {
+            "choices": [
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cuillere"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1117-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Regarde : banane, mangue, banane, mangue. Chacune revient à son tour. Maintenant, des fleurs et des feuilles.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+            "version": 1
+          },
+          "promptFr": "Touche la file où fleur et feuille reviennent chacune à son tour.",
+          "helpFr": "Montre chaque image : fleur, feuille, fleur, feuille. Est-ce toujours comme ça ?",
+          "positiveFr": "Oui : fleur, feuille, fleur, feuille. Chacune revient à son tour.",
+          "retryFr": "Pas encore. Dans l’autre file, il y a deux fleurs ensemble. Cherche fleur, feuille, fleur, feuille.",
+          "params": {
+            "choices": [
+              {
+                "key": "tour",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-FLOWER-LEAF",
+                  "version": 1
+                }
+              },
+              {
+                "key": "paires",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AABBAA-FLOWER-LEAF",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tour"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1117-3",
+          "kind": "guided_practice",
+          "objectiveId": "MAT.PAT.PS.02",
+          "introFr": "Une file peut aussi se faire avec le corps. Un grand va jouer avec toi : tape, marche, tape, marche.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Fais la file avec le grand : tape, marche, tape, marche. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu tapes une fois dans tes mains, puis tu fais un pas.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "tape",
+                "labelFr": "Tape.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "Marche.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Faites ensemble en le disant : tape, marche, tape, marche. Arrêtez-vous et demandez : « Qu’est-ce qui vient après ? » L’enfant fait le geste. Changez de file : saute, tape. Dans un endroit sûr, sans courir. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1117-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAX-CUP-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : tasse, cuillère, tasse, cuillère, tasse, puis une place vide.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAX (X = empty dashed place). Library sprites CUP, SPOON, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1117-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1117-1:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1117-1:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1117-1:choice:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : banane, mangue, banane, mangue, banane, mangue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1117-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-FLOWER-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : fleur, feuille, fleur, feuille, fleur, feuille.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites FLOWER, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1117-2:choice:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-AABBAA-FLOWER-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : fleur, fleur, feuille, feuille, fleur, fleur.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABBAA (X = empty dashed place). Library sprites FLOWER, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1117-2:choice:paires"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1117-3:intro_illustration",
+          "PS:ps1117-3:item:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1117-3:item:tape"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-1:intro_audio"
+        ],
+        "transcriptFr": "Oka met la table en suivant une file qui se répète. Regarde la place vide à la fin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : tasse, cuillère, tasse, cuillère, tasse. Qu’est-ce qui vient après ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-1:help_audio"
+        ],
+        "transcriptFr": "Dis la file avec moi, et continue : tasse, cuillère, tasse."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après la tasse vient la cuillère."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tasse, cuillère, chacune à son tour. Après la tasse ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-2:intro_audio"
+        ],
+        "transcriptFr": "Regarde : banane, mangue, banane, mangue. Chacune revient à son tour. Maintenant, des fleurs et des feuilles."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où fleur et feuille reviennent chacune à son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-2:help_audio"
+        ],
+        "transcriptFr": "Montre chaque image : fleur, feuille, fleur, feuille. Est-ce toujours comme ça ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : fleur, feuille, fleur, feuille. Chacune revient à son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans l’autre file, il y a deux fleurs ensemble. Cherche fleur, feuille, fleur, feuille."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-3:intro_audio"
+        ],
+        "transcriptFr": "Une file peut aussi se faire avec le corps. Un grand va jouer avec toi : tape, marche, tape, marche."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-3:prompt_audio"
+        ],
+        "transcriptFr": "Fais la file avec le grand : tape, marche, tape, marche. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-3:help_audio"
+        ],
+        "transcriptFr": "Tu tapes une fois dans tes mains, puis tu fais un pas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1117-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1117-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1106",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Devine ce que je décris",
+      "parentSummaryFr": "Votre enfant écoute une phrase et touche l’image qui lui correspond (qui fait quoi, et où). Ensuite, avec vous, il écoute une description (la couleur, la forme, à quoi ça sert) et montre l’objet décrit, puis décrit à son tour : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.MS.01",
+        "LAN.DISC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1109-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Dans une phrase, chaque mot compte. Écoute : « Le chat dort sur la chaise. » Ce n’est pas la même chose que « Le chat mange sous la chaise ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+            "version": 1
+          },
+          "promptFr": "Touche l’image : la fille mange sous l’arbre.",
+          "helpFr": "Écoute les deux morceaux de la phrase : ce que fait la fille, et où elle est.",
+          "positiveFr": "Oui : la fille mange, et elle est sous l’arbre.",
+          "retryFr": "Pas encore. Cherche une fille qui mange. Puis regarde où elle est.",
+          "params": {
+            "choices": [
+              {
+                "key": "dort-arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange-natte",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange-arbre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mange-arbre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1109-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Encore une phrase. Cette fois, écoute bien qui fait l’action : une fille ou un garçon.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-RUN",
+            "version": 1
+          },
+          "promptFr": "Touche l’image : la fille court sous l’arbre.",
+          "helpFr": "Il faut trois choses : une fille, elle court, et elle est sous l’arbre.",
+          "positiveFr": "Oui : c’est la fille, elle court, et l’arbre est au-dessus d’elle.",
+          "retryFr": "Pas encore. Regarde qui court, puis regarde où.",
+          "params": {
+            "choices": [
+              {
+                "key": "garcon-arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-arbre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-maison",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "fille-arbre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1109-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.MS.01",
+          "introFr": "Un jeu de devinettes avec un grand. Le grand décrit un objet : sa couleur, sa forme, à quoi il sert. Tu cherches lequel.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute la devinette du grand, puis montre l’objet. Ensuite, c’est toi qui décris. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute jusqu’au bout avant de montrer. Pour décrire, dis la couleur, puis à quoi ça sert.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "balle",
+                "labelFr": "une balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "une tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "livre",
+                "labelFr": "un livre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOOK",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Décrivez un objet de la pièce sans le nommer : « C’est rond, on peut le lancer. » L’enfant montre. Puis il décrit un objet et vous devinez. Aidez-le avec « C’est de quelle couleur ? À quoi ça sert ? ». Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1109-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat dort.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-1:choice:dort-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-1:choice:mange-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-1:choice:mange-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant court.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-2:choice:garcon-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-2:choice:fille-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court près d’une maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-2:choice:fille-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-3:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-3:item:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1109-3:item:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-1:intro_audio"
+        ],
+        "transcriptFr": "Dans une phrase, chaque mot compte. Écoute : « Le chat dort sur la chaise. » Ce n’est pas la même chose que « Le chat mange sous la chaise »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image : la fille mange sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-1:help_audio"
+        ],
+        "transcriptFr": "Écoute les deux morceaux de la phrase : ce que fait la fille, et où elle est."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille mange, et elle est sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche une fille qui mange. Puis regarde où elle est."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-2:intro_audio"
+        ],
+        "transcriptFr": "Encore une phrase. Cette fois, écoute bien qui fait l’action : une fille ou un garçon."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image : la fille court sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-2:help_audio"
+        ],
+        "transcriptFr": "Il faut trois choses : une fille, elle court, et elle est sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est la fille, elle court, et l’arbre est au-dessus d’elle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde qui court, puis regarde où."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-3:intro_audio"
+        ],
+        "transcriptFr": "Un jeu de devinettes avec un grand. Le grand décrit un objet : sa couleur, sa forme, à quoi il sert. Tu cherches lequel."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la devinette du grand, puis montre l’objet. Ensuite, c’est toi qui décris. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-3:help_audio"
+        ],
+        "transcriptFr": "Écoute jusqu’au bout avant de montrer. Pour décrire, dis la couleur, puis à quoi ça sert."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1109-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1109-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

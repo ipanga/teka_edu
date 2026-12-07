@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1115",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je finis la fusée",
+      "parentSummaryFr": "Votre enfant choisit la forme qui manque pour finir une fusée, puis un escargot. Ensuite, avec vous, il écoute la description d’une image faite de formes et la montre, puis décrit à son tour : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.02",
+        "LAN.DISC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1120-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Voici une fusée faite de formes. Tout en haut, une pièce manque : sa place est dessinée en pointillés.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+            "version": 1
+          },
+          "promptFr": "Quelle pièce finit le haut de la fusée ?",
+          "helpFr": "Le haut d’une fusée est pointu, pour aller vite dans le ciel. Quelle forme a une pointe ?",
+          "positiveFr": "Oui : le triangle fait la pointe de la fusée.",
+          "retryFr": "Pas encore. Cherche la forme qui a une pointe en haut.",
+          "params": {
+            "choices": [
+              {
+                "key": "rond",
+                "labelFr": "le rond",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SHAPE-CIRCLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "le triangle",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "le carré",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SHAPE-SQUARE-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "triangle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1120-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Voici un escargot fait de formes. Son corps est un long rectangle vert. Sa coquille manque : sa place est en pointillés.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+            "version": 1
+          },
+          "promptFr": "Quelle forme faut-il pour la coquille de l’escargot ?",
+          "helpFr": "Une coquille d’escargot n’a pas de coin. Elle roule comme une balle.",
+          "positiveFr": "Oui : le rond fait la coquille de l’escargot.",
+          "retryFr": "Pas encore. Cherche la forme sans aucun coin.",
+          "params": {
+            "choices": [
+              {
+                "key": "carre",
+                "labelFr": "le carré",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "le triangle",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "le rond",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rond"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1120-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.MS.01",
+          "introFr": "Avec un grand, joue aux devinettes de formes. Le grand décrit une image : quelles formes, quelles couleurs, où elles sont.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute la description du grand et montre l’image. Puis décris-en une. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Pour décrire, dis la forme, la couleur, et où elle est : en haut, en bas.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "maison",
+                "labelFr": "une maison",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arbre",
+                "labelFr": "un arbre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-CONFIG-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fusee",
+                "labelFr": "une fusée",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-CONFIG-ROCKET",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Décrivez une image sans la nommer : « En haut, un rond vert. En bas, un rectangle marron. » L’enfant montre l’arbre. Puis il décrit une autre image, vous devinez. Aidez avec « Quelle forme ? Où ? ». Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1120-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fusée sans pointe : il manque le triangle du haut.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration rocket with the nose missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1120-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SHAPE-CIRCLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond rouge.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Flat red circle card.",
+        "usedBy": [
+          "MS:ms1120-1:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red triangle card.",
+        "usedBy": [
+          "MS:ms1120-1:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SHAPE-SQUARE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré rouge.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Flat red square card.",
+        "usedBy": [
+          "MS:ms1120-1:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration snail with the shell missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1120-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square card.",
+        "usedBy": [
+          "MS:ms1120-2:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green triangle card.",
+        "usedBy": [
+          "MS:ms1120-2:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green circle card.",
+        "usedBy": [
+          "MS:ms1120-2:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1120-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "MS:ms1120-3:item:maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-CONFIG-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arbre fait d’un rond vert posé sur un rectangle marron.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Configuration tree made of flat shapes (complete).",
+        "usedBy": [
+          "MS:ms1120-3:item:arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-CONFIG-ROCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles bleus en bas.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Configuration rocket made of flat shapes (complete).",
+        "usedBy": [
+          "MS:ms1120-3:item:fusee"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une fusée faite de formes. Tout en haut, une pièce manque : sa place est dessinée en pointillés."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-1:prompt_audio"
+        ],
+        "transcriptFr": "Quelle pièce finit le haut de la fusée ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-1:help_audio"
+        ],
+        "transcriptFr": "Le haut d’une fusée est pointu, pour aller vite dans le ciel. Quelle forme a une pointe ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le triangle fait la pointe de la fusée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la forme qui a une pointe en haut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-2:intro_audio"
+        ],
+        "transcriptFr": "Voici un escargot fait de formes. Son corps est un long rectangle vert. Sa coquille manque : sa place est en pointillés."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-2:prompt_audio"
+        ],
+        "transcriptFr": "Quelle forme faut-il pour la coquille de l’escargot ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-2:help_audio"
+        ],
+        "transcriptFr": "Une coquille d’escargot n’a pas de coin. Elle roule comme une balle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le rond fait la coquille de l’escargot."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la forme sans aucun coin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-3:intro_audio"
+        ],
+        "transcriptFr": "Avec un grand, joue aux devinettes de formes. Le grand décrit une image : quelles formes, quelles couleurs, où elles sont."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la description du grand et montre l’image. Puis décris-en une. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-3:help_audio"
+        ],
+        "transcriptFr": "Pour décrire, dis la forme, la couleur, et où elle est : en haut, en bas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1120-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1120-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1116",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je dis « stop »",
+      "parentSummaryFr": "Avec vous, votre enfant regarde Oka content, triste ou qui a un peu peur, et dit ce qu’il ressent. Puis il répète de petites phrases utiles : « Stop, je n’aime pas. », « Aide-moi, s’il te plaît. ». Ce moment se fait avec vous ; l’application ne l’observe pas et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "EVAR.REL.PS.01",
+        "LAN.SYN.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1123-1",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.PS.01",
+          "introFr": "Oka a des émotions, comme toi. Parfois il est content, parfois triste, parfois il a un peu peur. Un grand va regarder avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Regarde Oka avec le grand et dis comment il se sent. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde sa bouche et ses yeux. Fais la même tête que lui.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "content",
+                "labelFr": "Oka est content.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triste",
+                "labelFr": "Oka est triste.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-SAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "peur",
+                "labelFr": "Oka a un peu peur.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-SCARED",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez chaque image et dites : « Oka est content. » Faites la tête ensemble. Demandez : « Et toi, quand es-tu content ? Quand es-tu triste ? » Acceptez toute réponse, sans juger. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1123-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "Quand quelque chose ne te plaît pas, tu peux le dire avec une petite phrase. Écoute le grand, puis répète.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+            "version": 1
+          },
+          "promptFr": "Répète les petites phrases du grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux lever la main en disant « Stop ».",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "stop",
+                "labelFr": "Stop, je n’aime pas.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aide",
+                "labelFr": "Aide-moi, s’il te plaît.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "merci",
+                "labelFr": "Merci.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites une phrase, l’enfant la répète : « Stop, je n’aime pas. » Jouez : vous chatouillez un peu, il dit « Stop », vous arrêtez tout de suite. Puis « Aide-moi, s’il te plaît » et « Merci ». Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1123-2-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1123-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "PS:ps1123-1:item:content",
+          "PS:ps1123-2:item:merci"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-SAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est triste.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the okapi mascot, sad face, head slightly lowered, ears down; gentle and not distressing.",
+        "usedBy": [
+          "PS:ps1123-1:item:triste"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-SCARED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka a un peu peur.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the okapi mascot looking a little frightened (wide eyes, stepping back) at a dark thundery sky in the corner; gentle, not distressing.",
+        "usedBy": [
+          "PS:ps1123-1:item:peur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1123-2:intro_illustration",
+          "PS:ps1123-2:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1123-2:item:aide"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-1:intro_audio"
+        ],
+        "transcriptFr": "Oka a des émotions, comme toi. Parfois il est content, parfois triste, parfois il a un peu peur. Un grand va regarder avec toi."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-1:prompt_audio"
+        ],
+        "transcriptFr": "Regarde Oka avec le grand et dis comment il se sent. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-1:help_audio"
+        ],
+        "transcriptFr": "Regarde sa bouche et ses yeux. Fais la même tête que lui."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-2:intro_audio"
+        ],
+        "transcriptFr": "Quand quelque chose ne te plaît pas, tu peux le dire avec une petite phrase. Écoute le grand, puis répète."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-2:prompt_audio"
+        ],
+        "transcriptFr": "Répète les petites phrases du grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-2:help_audio"
+        ],
+        "transcriptFr": "Tu peux lever la main en disant « Stop »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1123-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1123-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

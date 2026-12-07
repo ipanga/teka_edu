@@ -1,0 +1,1005 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1102",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-03",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Cinq en points, cinq en chiffre",
+      "parentSummaryFr": "Votre enfant range des cartes à points et des petites collections sous le bon chiffre (quatre, cinq, six), puis cherche le groupe qui a autant d’objets que le modèle, même rangés autrement. À la maison, si vous voulez, montrez cinq doigts et demandez-lui de poser autant de cuillères. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1103-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Un même nombre peut se montrer de plusieurs façons : avec des points, avec des objets, ou avec un chiffre. Voici trois bananes : un, deux, trois. Pour trois, on écrit le chiffre trois.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+            "version": 1
+          },
+          "promptFr": "Range chaque carte sous son chiffre : quatre, cinq ou six.",
+          "helpFr": "Compte les points ou les objets d’une carte, en touchant chacun une seule fois. Puis cherche le chiffre qui dit ce nombre.",
+          "positiveFr": "Oui : chaque carte est sous son chiffre. Les points et les objets disent le même nombre.",
+          "retryFr": "Pas encore. Une carte n’est pas sous le bon chiffre. Recompte-la doucement, un par un.",
+          "params": {
+            "groups": [
+              {
+                "key": "quatre",
+                "labelFr": "quatre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "cinq",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "six",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "points-a",
+                "labelFr": "première carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-5",
+                  "version": 1
+                },
+                "groupKey": "cinq"
+              },
+              {
+                "key": "tomates",
+                "labelFr": "deuxième carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-TOMATO-4",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "points-b",
+                "labelFr": "troisième carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-6",
+                  "version": 1
+                },
+                "groupKey": "six"
+              },
+              {
+                "key": "tasses",
+                "labelFr": "quatrième carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-CUP-5",
+                  "version": 1
+                },
+                "groupKey": "cinq"
+              },
+              {
+                "key": "points-c",
+                "labelFr": "cinquième carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-4",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "coquillages",
+                "labelFr": "sixième carte",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-6",
+                  "version": 1
+                },
+                "groupKey": "six"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1103-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Regarde : à gauche, deux cailloux bien écartés ; à droite, quatre cailloux serrés. Écartés, ils prennent plus de place, mais ils ne sont pas plus nombreux. On compte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe de coquillages qui en a autant que les cailloux.",
+          "helpFr": "Compte les cailloux. Puis compte les coquillages de chaque groupe. Serrés ou écartés, cela ne change pas le nombre.",
+          "positiveFr": "Oui : il y a autant de coquillages que de cailloux. Serrés ou écartés, c’est le même nombre.",
+          "retryFr": "Pas encore. Recompte les cailloux, puis chaque groupe, en touchant chaque objet une fois.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "les cailloux",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+                "version": 1
+              },
+              "quantity": 5,
+              "distribution": "spread"
+            },
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+                  "version": 2
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+                  "version": 2
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+                  "version": 2
+                },
+                "quantity": 5,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1103-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Regarde : en haut, deux citrons écartés ; en bas, trois citrons serrés. Les citrons serrés prennent moins de place, et pourtant ils sont plus nombreux. On compte toujours.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe de fourmis qui en a autant que les cailloux.",
+          "helpFr": "Compte les cailloux un par un. Puis compte les fourmis de chaque groupe.",
+          "positiveFr": "Oui : autant de fourmis que de cailloux, même si les fourmis sont écartées.",
+          "retryFr": "Pas encore. Recompte les cailloux du modèle, puis chaque groupe de fourmis.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "les cailloux",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                "version": 1
+              },
+              "quantity": 6,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1103-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Trois bananes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1103-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1103-1:group:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1103-1:group:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1103-1:group:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec cinq points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 5 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms1103-1:item:points-a"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-TOMATO-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Quatre tomates.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1103-1:item:tomates"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec six points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 6 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms1103-1:item:points-b"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-CUP-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Cinq tasses.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1103-1:item:tasses"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec quatre points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 4 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms1103-1:item:points-c"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Six coquillages.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_composite): Exactly six copies of the library shell MED2-PILOT-ART-SHELL@2 in two rows of three, no overlap. Added after the fresh-context review (2026-12-06).",
+        "usedBy": [
+          "MS:ms1103-1:item:coquillages"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-2:model"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-2:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              28,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-3:model"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-4-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1103-3:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-1:intro_audio"
+        ],
+        "transcriptFr": "Un même nombre peut se montrer de plusieurs façons : avec des points, avec des objets, ou avec un chiffre. Voici trois bananes : un, deux, trois. Pour trois, on écrit le chiffre trois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque carte sous son chiffre : quatre, cinq ou six."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-1:help_audio"
+        ],
+        "transcriptFr": "Compte les points ou les objets d’une carte, en touchant chacun une seule fois. Puis cherche le chiffre qui dit ce nombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque carte est sous son chiffre. Les points et les objets disent le même nombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une carte n’est pas sous le bon chiffre. Recompte-la doucement, un par un."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-2:intro_audio"
+        ],
+        "transcriptFr": "Regarde : à gauche, deux cailloux bien écartés ; à droite, quatre cailloux serrés. Écartés, ils prennent plus de place, mais ils ne sont pas plus nombreux. On compte."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe de coquillages qui en a autant que les cailloux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-2:help_audio"
+        ],
+        "transcriptFr": "Compte les cailloux. Puis compte les coquillages de chaque groupe. Serrés ou écartés, cela ne change pas le nombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : il y a autant de coquillages que de cailloux. Serrés ou écartés, c’est le même nombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les cailloux, puis chaque groupe, en touchant chaque objet une fois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-3:intro_audio"
+        ],
+        "transcriptFr": "Regarde : en haut, deux citrons écartés ; en bas, trois citrons serrés. Les citrons serrés prennent moins de place, et pourtant ils sont plus nombreux. On compte toujours."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe de fourmis qui en a autant que les cailloux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-3:help_audio"
+        ],
+        "transcriptFr": "Compte les cailloux un par un. Puis compte les fourmis de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : autant de fourmis que de cailloux, même si les fourmis sont écartées."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1103-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1103-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les cailloux du modèle, puis chaque groupe de fourmis."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

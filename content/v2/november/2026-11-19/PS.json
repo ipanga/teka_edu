@@ -1,0 +1,536 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1114",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-19",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Avant le repas, après le repas",
+      "parentSummaryFr": "Votre enfant met dans l’ordre trois moments du matin : se laver le visage, prendre le petit déjeuner, partir à l’école. Puis il retrouve ce qu’Oka fait avant de manger et après le repas. À table, si vous voulez, dites ensemble : « D’abord on se lave les mains. » C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1119-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Regarde comment je fais : d’abord Oka se réveille, ensuite il prend son petit déjeuner. Une chose, puis l’autre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-WAKE",
+            "version": 1
+          },
+          "promptFr": "Mets le matin de l’enfant dans l’ordre.",
+          "helpFr": "D’abord l’enfant se prépare, ensuite il mange. Et après, où va-t-il ?",
+          "positiveFr": "Oui : il se lave le visage, il mange, puis il part à l’école.",
+          "retryFr": "Pas encore. D’abord on se prépare, ensuite on mange, et après on part.",
+          "params": {
+            "items": [
+              {
+                "key": "laver",
+                "labelFr": "se laver le visage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partir",
+                "labelFr": "partir à l’école",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "manger",
+              "partir",
+              "laver"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1119-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Maintenant, c’est Oka qui va manger. Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+            "version": 1
+          },
+          "promptFr": "Qu’est-ce qu’on fait avant de manger ?",
+          "helpFr": "Avant de manger, on prépare ses mains.",
+          "positiveFr": "Oui : avant de manger, on se lave les mains.",
+          "retryFr": "Pas encore. On le fait avant de toucher la nourriture, avec de l’eau.",
+          "params": {
+            "choices": [
+              {
+                "key": "manger",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SNACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "laver"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1119-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Oka a fini de manger. Son bol est vide. Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Qu’est-ce qu’on fait après le repas ?",
+          "helpFr": "Le repas est fini. Où va le bol vide ?",
+          "positiveFr": "Oui : après le repas, on range son bol.",
+          "retryFr": "Pas encore. Le repas est fini. Que fait-on du bol vide ?",
+          "params": {
+            "choices": [
+              {
+                "key": "ranger",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dejeuner",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ranger"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1119-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WASH-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant se lave le visage au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-1:item:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant prend le petit déjeuner au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-1:item:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant part à l’école au lever du soleil.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-1:item:partir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SNACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka mange à table. Le soleil est haut.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-2:choice:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka se lave les mains avant le repas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-2:choice:laver",
+          "PS:ps1119-3:choice:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka range son bol vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-2:choice:ranger",
+          "PS:ps1119-3:choice:ranger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka prend le petit déjeuner au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1119-3:choice:dejeuner"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais : d’abord Oka se réveille, ensuite il prend son petit déjeuner. Une chose, puis l’autre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets le matin de l’enfant dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-1:help_audio"
+        ],
+        "transcriptFr": "D’abord l’enfant se prépare, ensuite il mange. Et après, où va-t-il ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : il se lave le visage, il mange, puis il part à l’école."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. D’abord on se prépare, ensuite on mange, et après on part."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, c’est Oka qui va manger. Écoute la question."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-2:prompt_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qu’on fait avant de manger ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-2:help_audio"
+        ],
+        "transcriptFr": "Avant de manger, on prépare ses mains."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : avant de manger, on se lave les mains."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On le fait avant de toucher la nourriture, avec de l’eau."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-3:intro_audio"
+        ],
+        "transcriptFr": "Oka a fini de manger. Son bol est vide. Écoute la question."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-3:prompt_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qu’on fait après le repas ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-3:help_audio"
+        ],
+        "transcriptFr": "Le repas est fini. Où va le bol vide ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : après le repas, on range son bol."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1119-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1119-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le repas est fini. Que fait-on du bol vide ?"
+      }
+    ]
+  }
+}

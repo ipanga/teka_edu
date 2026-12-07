@@ -1,0 +1,525 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1121",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir novembre : compter et raconter",
+      "parentSummaryFr": "Pour finir le mois, votre enfant ajoute une graine de plus à quatre graines, trouve combien de pompons il y a avec un de plus, puis retrouve la fin de l’histoire « Le linge et la pluie ». À la maison, si vous voulez, racontez ensemble une histoire du mois. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.02",
+        "LAN.STORY.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1130-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Sara garde des graines dans un bol. Elle en a déjà quatre. Sa grand-mère lui en donne une de plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-SEED",
+            "version": 1
+          },
+          "promptFr": "Mets dans le bol les quatre graines de Sara, et encore une.",
+          "helpFr": "Pose quatre graines en comptant. Puis ajoute la graine de la grand-mère : une de plus.",
+          "positiveFr": "Oui : quatre graines et encore une, cela fait cinq graines.",
+          "retryFr": "Pas encore. Compte les graines du bol. Il en faut quatre, et une de plus.",
+          "params": {
+            "token": {
+              "labelFr": "une graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "version": 1
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 5
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1130-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Rappelle-toi : pour « un de plus », on part du nombre qu’on a, et on dit le nombre d’après.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+            "version": 1
+          },
+          "promptFr": "Il y a cinq pompons. Oka en ajoute un. Touche le chiffre qui dit combien il y en a maintenant.",
+          "helpFr": "Pars de cinq. Quel nombre vient juste après cinq ?",
+          "positiveFr": "Oui : cinq, et encore un, cela fait six. C’est le chiffre six.",
+          "retryFr": "Pas encore. Dis « cinq », puis le nombre juste après. Cherche son chiffre.",
+          "params": {
+            "choices": [
+              {
+                "key": "six",
+                "labelFr": "le chiffre six",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "le chiffre quatre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "le chiffre cinq",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "six"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1130-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Rappelle-toi « Le linge et la pluie ». Il faisait soleil, puis de gros nuages sont arrivés, puis la pluie.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CLOTH",
+            "version": 1
+          },
+          "promptFr": "Comment finit l’histoire du linge ? Touche l’image de la fin.",
+          "helpFr": "La fin, c’est le dernier moment. Où sont Sara et sa grand-mère quand il pleut fort ?",
+          "positiveFr": "Oui : à la fin, elles plient le linge sec dans la maison. Dehors, il pleut.",
+          "retryFr": "Pas encore. À la fin, elles sont à l’abri, dans la maison.",
+          "params": {
+            "choices": [
+              {
+                "key": "etendre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuages",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "plier",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "plier"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1130-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SEED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une graine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1130-1:intro_illustration",
+          "MS:ms1130-1:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1130-1:target:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pompon en laine violet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1130-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1130-2:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1130-2:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1130-2:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CLOTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tissu.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1130-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+        "usedBy": [
+          "MS:ms1130-3:choice:etendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "De gros nuages gris arrivent ; Sara montre le ciel à sa grand-mère.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 2: big grey clouds come over the courtyard, the wind blows the clothes on the line; Sara points at the sky and her grandmother looks up. No rain drops yet. Must NOT show: anyone taking clothes down, rain, the inside of the house.",
+        "usedBy": [
+          "MS:ms1130-3:choice:nuages"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+        "usedBy": [
+          "MS:ms1130-3:choice:plier"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-1:intro_audio"
+        ],
+        "transcriptFr": "Sara garde des graines dans un bol. Elle en a déjà quatre. Sa grand-mère lui en donne une de plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets dans le bol les quatre graines de Sara, et encore une."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-1:help_audio"
+        ],
+        "transcriptFr": "Pose quatre graines en comptant. Puis ajoute la graine de la grand-mère : une de plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre graines et encore une, cela fait cinq graines."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les graines du bol. Il en faut quatre, et une de plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : pour « un de plus », on part du nombre qu’on a, et on dit le nombre d’après."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-2:prompt_audio"
+        ],
+        "transcriptFr": "Il y a cinq pompons. Oka en ajoute un. Touche le chiffre qui dit combien il y en a maintenant."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-2:help_audio"
+        ],
+        "transcriptFr": "Pars de cinq. Quel nombre vient juste après cinq ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq, et encore un, cela fait six. C’est le chiffre six."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dis « cinq », puis le nombre juste après. Cherche son chiffre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi « Le linge et la pluie ». Il faisait soleil, puis de gros nuages sont arrivés, puis la pluie."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-3:prompt_audio"
+        ],
+        "transcriptFr": "Comment finit l’histoire du linge ? Touche l’image de la fin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-3:help_audio"
+        ],
+        "transcriptFr": "La fin, c’est le dernier moment. Où sont Sara et sa grand-mère quand il pleut fort ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : à la fin, elles plient le linge sec dans la maison. Dehors, il pleut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1130-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1130-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. À la fin, elles sont à l’abri, dans la maison."
+      }
+    ]
+  }
+}

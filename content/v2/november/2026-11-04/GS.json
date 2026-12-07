@@ -1,0 +1,656 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1103",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ça commence comme « balle »",
+      "parentSummaryFr": "Votre enfant écoute le début des mots : il trouve les mots qui commencent comme « balle » (banane, bol, bouton) et les sépare de mots proches qui commencent autrement (pomme, poule, pain). On écoute des mots entiers, jamais un son tout seul. À la maison, si vous voulez, cherchez ensemble des mots qui commencent comme « bébé ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1104-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Voici une balle. Écoute bien le tout début du mot : « balle ». D’autres mots commencent pareil : « bébé », « bateau ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence comme « balle » ?",
+          "helpFr": "Dis chaque nom : la pomme, la tasse, la banane. Lequel commence comme « balle » ?",
+          "positiveFr": "Oui : « banane » commence comme « balle ».",
+          "retryFr": "Pas encore. Redis « balle », puis chaque nom, et écoute seulement le tout début.",
+          "params": {
+            "choices": [
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "banane"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1104-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Attention, certains mots commencent presque pareil : « poule » et « boule » ne commencent pas de la même façon. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : son nom commence comme « balle », ou il commence autrement.",
+          "helpFr": "Dis le nom de l’image, puis « balle ». Le tout début est-il pareil ?",
+          "positiveFr": "Oui : « bol », « bouton » et « balai » commencent comme « balle ». « Poule », « pain » et « citron », non.",
+          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « balle ».",
+          "params": {
+            "groups": [
+              {
+                "key": "pareil",
+                "labelFr": "comme « balle »",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "autre",
+                "labelFr": "autrement",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "pareil"
+              },
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "bouton",
+                "labelFr": "le bouton",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "version": 1
+                },
+                "groupKey": "pareil"
+              },
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "balai",
+                "labelFr": "le balai",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                },
+                "groupKey": "pareil"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1104-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Un nouveau mot modèle : « bébé ». Les lèvres se ferment, puis s’ouvrent doucement. Dis-le avec moi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence comme « bébé » ?",
+          "helpFr": "Dis chaque nom : la poupée, la tomate, le bol. Écoute bien le tout début.",
+          "positiveFr": "Oui : « bol » commence comme « bébé ». « Poupée » commence autrement.",
+          "retryFr": "Pas encore. « Poupée » commence presque pareil, mais pas tout à fait. Redis « bébé ».",
+          "params": {
+            "choices": [
+              {
+                "key": "poupee",
+                "labelFr": "la poupée",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bol"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1104-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-1:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-1:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-1:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:group:pareil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:group:autre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:item:bol",
+          "GS:gs1104-3:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bouton de chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:item:bouton"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-2:item:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille de papier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-3:choice:poupee"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1104-3:choice:tomate"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une balle. Écoute bien le tout début du mot : « balle ». D’autres mots commencent pareil : « bébé », « bateau »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-1:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence comme « balle » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-1:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : la pomme, la tasse, la banane. Lequel commence comme « balle » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « banane » commence comme « balle »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis « balle », puis chaque nom, et écoute seulement le tout début."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-2:intro_audio"
+        ],
+        "transcriptFr": "Attention, certains mots commencent presque pareil : « poule » et « boule » ne commencent pas de la même façon. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : son nom commence comme « balle », ou il commence autrement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-2:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de l’image, puis « balle ». Le tout début est-il pareil ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « bol », « bouton » et « balai » commencent comme « balle ». « Poule », « pain » et « citron », non."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « balle »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-3:intro_audio"
+        ],
+        "transcriptFr": "Un nouveau mot modèle : « bébé ». Les lèvres se ferment, puis s’ouvrent doucement. Dis-le avec moi."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-3:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence comme « bébé » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-3:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : la poupée, la tomate, le bol. Écoute bien le tout début."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « bol » commence comme « bébé ». « Poupée » commence autrement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1104-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1104-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Poupée » commence presque pareil, mais pas tout à fait. Redis « bébé »."
+      }
+    ]
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1117",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Fruits, légumes ou outils ?",
+      "parentSummaryFr": "Votre enfant range des images en familles : les fruits, les légumes, les outils, puis ce qui sert au jardin et ce qui sert à la cuisine. Ensuite, avec vous, il dit une phrase plus longue avec « dans » ou « parce que » : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.02",
+        "LAN.SYN.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1124-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Les mots vont en familles. La banane est un fruit. Le marteau est un outil : on s’en sert pour travailler.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : fruit, légume ou outil.",
+          "helpFr": "Demande-toi : est-ce qu’on le mange ? Fruit sucré, ou légume ? Ou est-ce qu’on s’en sert pour travailler ?",
+          "positiveFr": "Oui : la pomme, le citron et l’ananas sont des fruits. Le poivron est un légume. La pince et le râteau sont des outils.",
+          "retryFr": "Pas encore. Une image n’est pas dans sa famille. Est-ce qu’on la mange ?",
+          "params": {
+            "groups": [
+              {
+                "key": "fruits",
+                "labelFr": "les fruits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "legumes",
+                "labelFr": "les légumes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "outils",
+                "labelFr": "les outils",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                },
+                "groupKey": "fruits"
+              },
+              {
+                "key": "pince",
+                "labelFr": "la pince",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+                  "version": 1
+                },
+                "groupKey": "outils"
+              },
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                },
+                "groupKey": "legumes"
+              },
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                },
+                "groupKey": "fruits"
+              },
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                },
+                "groupKey": "outils"
+              },
+              {
+                "key": "ananas",
+                "labelFr": "l’ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                },
+                "groupKey": "fruits"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1124-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Une autre façon de ranger : par l’endroit où l’objet sert. Le balai sert dans la maison. Il ne va pas au potager.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+            "version": 1
+          },
+          "promptFr": "Range chaque objet : il sert au jardin, ou il sert à la cuisine.",
+          "helpFr": "Pense à ce qu’on fait avec : arroser, creuser, ou préparer à manger ?",
+          "positiveFr": "Oui : la pelle et l’arrosoir servent au jardin. La louche, la marmite et l’éponge servent à la cuisine.",
+          "retryFr": "Pas encore. Un objet n’est pas au bon endroit. Que fait-on avec lui ?",
+          "params": {
+            "groups": [
+              {
+                "key": "jardin",
+                "labelFr": "au jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuisine",
+                "labelFr": "à la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              },
+              {
+                "key": "louche",
+                "labelFr": "la louche",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-LADLE",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "l’arrosoir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              },
+              {
+                "key": "marmite",
+                "labelFr": "la marmite",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "eponge",
+                "labelFr": "l’éponge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1124-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Avec un grand, tu vas dire des phrases plus longues. On ajoute où on range, et pourquoi.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Dis avec le grand : « Je mets la pomme dans le panier, parce que c’est un fruit. » Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Commence par « Je mets », puis dis où, puis « parce que ».",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "panier",
+                "labelFr": "dans le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              },
+              {
+                "key": "marteau",
+                "labelFr": "le marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites un modèle : « Je mets la pomme dans le panier, parce que c’est un fruit. » L’enfant répète, puis essaie avec le marteau. Allongez ses phrases avec « dans », « sur », « parce que ». Ne corrigez pas : reformulez. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1124-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:intro_illustration",
+          "MS:ms1124-3:item:marteau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:group:fruits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:group:legumes"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:group:outils",
+          "MS:ms1124-3:item:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:pomme",
+          "MS:ms1124-3:item:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pince.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:pince"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poivron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:poivron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:group:jardin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:group:cuisine"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:item:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-LADLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une louche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:item:louche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:item:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:item:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une éponge de cuisine jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-2:item:eponge"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-1:intro_audio"
+        ],
+        "transcriptFr": "Les mots vont en familles. La banane est un fruit. Le marteau est un outil : on s’en sert pour travailler."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : fruit, légume ou outil."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-1:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : est-ce qu’on le mange ? Fruit sucré, ou légume ? Ou est-ce qu’on s’en sert pour travailler ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pomme, le citron et l’ananas sont des fruits. Le poivron est un légume. La pince et le râteau sont des outils."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas dans sa famille. Est-ce qu’on la mange ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-2:intro_audio"
+        ],
+        "transcriptFr": "Une autre façon de ranger : par l’endroit où l’objet sert. Le balai sert dans la maison. Il ne va pas au potager."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque objet : il sert au jardin, ou il sert à la cuisine."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-2:help_audio"
+        ],
+        "transcriptFr": "Pense à ce qu’on fait avec : arroser, creuser, ou préparer à manger ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pelle et l’arrosoir servent au jardin. La louche, la marmite et l’éponge servent à la cuisine."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un objet n’est pas au bon endroit. Que fait-on avec lui ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-3:intro_audio"
+        ],
+        "transcriptFr": "Avec un grand, tu vas dire des phrases plus longues. On ajoute où on range, et pourquoi."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-3:prompt_audio"
+        ],
+        "transcriptFr": "Dis avec le grand : « Je mets la pomme dans le panier, parce que c’est un fruit. » Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-3:help_audio"
+        ],
+        "transcriptFr": "Commence par « Je mets », puis dis où, puis « parce que »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1124-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1124-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1113",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Oka saute de deux cases",
+      "parentSummaryFr": "Votre enfant suit Oka sur la bande des nombres de un à dix : Oka saute de deux cases en avant, et votre enfant trouve où il arrive ; puis il trouve d’où Oka est parti. À la maison, si vous voulez, dessinez une marelle et sautez de deux cases ensemble. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1118-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Voici la bande des nombres. Oka est sur la case trois. Il va sauter de deux cases en avant, vers les grands nombres.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-3",
+            "version": 1
+          },
+          "promptFr": "Oka saute de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Pars de trois et avance : une case, deux cases. Dis les nombres.",
+          "positiveFr": "Oui : trois, puis quatre, puis cinq. Oka arrive sur cinq.",
+          "retryFr": "Pas encore. Ne compte pas la case de départ. Avance de deux cases à partir de trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "quatre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cinq"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1118-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Maintenant, Oka est sur la case six. Il saute encore de deux cases en avant.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Oka saute de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Tu es sur six. Continue : sept, huit.",
+          "positiveFr": "Oui : six, puis sept, puis huit. Oka arrive sur huit.",
+          "retryFr": "Pas encore. Pars de six et avance de deux cases, pas une, pas trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "huit",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sept",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "neuf",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-9",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "huit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1118-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Oka vient de sauter de deux cases, et il est arrivé sur la case huit. Mais d’où est-il parti ? Il faut remonter en arrière.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la bande qui montre d’où Oka est parti.",
+          "helpFr": "Pars de huit et recule de deux cases : sept, six.",
+          "positiveFr": "Oui : Oka était sur six. Six, sept, huit : deux cases en avant.",
+          "retryFr": "Pas encore. Recule de deux cases à partir de huit, vers les petits nombres.",
+          "params": {
+            "choices": [
+              {
+                "key": "cinq",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sept",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "six"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1118-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du trois.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 3.",
+        "usedBy": [
+          "GS:gs1118-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du quatre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 4.",
+        "usedBy": [
+          "GS:gs1118-1:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
+        "usedBy": [
+          "GS:gs1118-1:choice:six",
+          "GS:gs1118-3:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du cinq.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 5.",
+        "usedBy": [
+          "GS:gs1118-1:choice:cinq",
+          "GS:gs1118-3:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1118-2:intro_illustration",
+          "GS:gs1118-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du huit.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 8.",
+        "usedBy": [
+          "GS:gs1118-2:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du sept.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 7.",
+        "usedBy": [
+          "GS:gs1118-2:choice:sept",
+          "GS:gs1118-3:choice:sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du neuf.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 9.",
+        "usedBy": [
+          "GS:gs1118-2:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la bande des nombres. Oka est sur la case trois. Il va sauter de deux cases en avant, vers les grands nombres."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka saute de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-1:help_audio"
+        ],
+        "transcriptFr": "Pars de trois et avance : une case, deux cases. Dis les nombres."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois, puis quatre, puis cinq. Oka arrive sur cinq."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ne compte pas la case de départ. Avance de deux cases à partir de trois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka est sur la case six. Il saute encore de deux cases en avant."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka saute de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-2:help_audio"
+        ],
+        "transcriptFr": "Tu es sur six. Continue : sept, huit."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : six, puis sept, puis huit. Oka arrive sur huit."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de six et avance de deux cases, pas une, pas trois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-3:intro_audio"
+        ],
+        "transcriptFr": "Oka vient de sauter de deux cases, et il est arrivé sur la case huit. Mais d’où est-il parti ? Il faut remonter en arrière."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande qui montre d’où Oka est parti."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-3:help_audio"
+        ],
+        "transcriptFr": "Pars de huit et recule de deux cases : sept, six."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka était sur six. Six, sept, huit : deux cases en avant."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1118-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1118-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recule de deux cases à partir de huit, vers les petits nombres."
+      }
+    ]
+  }
+}

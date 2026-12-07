@@ -1,0 +1,8 @@
+slot	activityKey	role	kind	spec
+2026-11-02/PS	ps1102-1	prompt	environmental	Real bird song (short « cui-cui » chirps), 2–3 s, to play after the voice imitation
+2026-11-02/PS	ps1102-2	prompt	environmental	Real goat bleat, 2 s
+2026-11-02/PS	ps1102-3	prompt	environmental	Real dog bark (two barks), 2 s, not aggressive
+2026-11-12/PS	ps1112-1	prompt	environmental	Real small bell ringing twice, 2 s
+2026-11-12/PS	ps1112-2	prompt	environmental	Real maracas shaken twice, 2 s
+2026-11-12/PS	ps1112-1	intro	environmental	Real tam-tam (djembe) two beats, 2 s
+2026-11-26/PS	ps1126-1	intro	environmental	Morning courtyard ambience: hen clucking, goat bleat, bird song, 6–8 s, low level under narration

@@ -1,0 +1,503 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1114",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-19",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Avant que la pluie tombe",
+      "parentSummaryFr": "Votre enfant écoute des phrases avec « avant de » et « parce que » et choisit l’image qui correspond : ce que la fille a fait en premier, et pourquoi Sara et sa grand-mère rentrent le linge. Ensuite, avec vous, il invente des phrases avec « parce que » ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.GS.01",
+        "LAN.SYN.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1119-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Certains petits mots changent l’ordre d’une phrase. Écoute la fille : « Avant de verser l’eau, j’ai rempli le seau au robinet. »",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+            "version": 1
+          },
+          "promptFr": "Touche ce qu’elle a fait en premier.",
+          "helpFr": "« Avant de verser » : verser vient après. Qu’a-t-elle fait d’abord ?",
+          "positiveFr": "Oui : d’abord elle remplit le seau, ensuite elle verse l’eau.",
+          "retryFr": "Pas encore. Elle parle de verser en premier, mais elle le fait après. Écoute encore « avant de ».",
+          "params": {
+            "choices": [
+              {
+                "key": "verser",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplir",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "remplir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1119-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Écoute cette phrase de l’histoire du linge : « Sara et sa grand-mère rentrent le linge parce que de gros nuages gris arrivent. » Après « parce que », on entend la raison.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche l’image qui montre pourquoi elles rentrent le linge.",
+          "helpFr": "Écoute ce qui vient juste après « parce que ».",
+          "positiveFr": "Oui : elles rentrent le linge parce que les nuages arrivent. La pluie va tomber.",
+          "retryFr": "Pas encore. Cherche l’image où on voit ce qui vient après « parce que » : de gros nuages.",
+          "params": {
+            "choices": [
+              {
+                "key": "soleil",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuages",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "plier",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "nuages"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1119-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "« Parce que » sert à dire pourquoi. Un grand va inventer des phrases avec toi : il pleut, alors on fait quelque chose. Pourquoi ?",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA",
+            "version": 1
+          },
+          "promptFr": "Invente des phrases avec « parce que » avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux commencer par : « Je prends mon parapluie parce que… »",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "pluie",
+                "labelFr": "Il pleut.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "Le seau est lourd.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites : « Je prends mon parapluie parce qu’il pleut. » Puis commencez une phrase et laissez l’enfant la finir : « Je bois de l’eau parce que… », « Je mets mon pull parce que… ». Redites sa phrase en entier, sans corriger ni noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1119-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1119-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1119-1:choice:verser"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1119-1:choice:remplir"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1119-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+        "usedBy": [
+          "GS:gs1119-2:choice:soleil"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "De gros nuages gris arrivent ; Sara montre le ciel à sa grand-mère.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 2: big grey clouds come over the courtyard, the wind blows the clothes on the line; Sara points at the sky and her grandmother looks up. No rain drops yet. Must NOT show: anyone taking clothes down, rain, the inside of the house.",
+        "usedBy": [
+          "GS:gs1119-2:choice:nuages"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+        "usedBy": [
+          "GS:gs1119-2:choice:plier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant tient un parapluie ouvert sous la pluie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1119-3:intro_illustration",
+          "GS:gs1119-3:item:pluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1119-3:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-1:intro_audio"
+        ],
+        "transcriptFr": "Certains petits mots changent l’ordre d’une phrase. Écoute la fille : « Avant de verser l’eau, j’ai rempli le seau au robinet. »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce qu’elle a fait en premier."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-1:help_audio"
+        ],
+        "transcriptFr": "« Avant de verser » : verser vient après. Qu’a-t-elle fait d’abord ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord elle remplit le seau, ensuite elle verse l’eau."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Elle parle de verser en premier, mais elle le fait après. Écoute encore « avant de »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute cette phrase de l’histoire du linge : « Sara et sa grand-mère rentrent le linge parce que de gros nuages gris arrivent. » Après « parce que », on entend la raison."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image qui montre pourquoi elles rentrent le linge."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-2:help_audio"
+        ],
+        "transcriptFr": "Écoute ce qui vient juste après « parce que »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : elles rentrent le linge parce que les nuages arrivent. La pluie va tomber."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’image où on voit ce qui vient après « parce que » : de gros nuages."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-3:intro_audio"
+        ],
+        "transcriptFr": "« Parce que » sert à dire pourquoi. Un grand va inventer des phrases avec toi : il pleut, alors on fait quelque chose. Pourquoi ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-3:prompt_audio"
+        ],
+        "transcriptFr": "Invente des phrases avec « parce que » avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux commencer par : « Je prends mon parapluie parce que… »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1119-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1119-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

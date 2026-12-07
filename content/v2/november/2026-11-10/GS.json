@@ -1,0 +1,620 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1107",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les lettres N et U",
+      "parentSummaryFr": "Votre enfant découvre deux nouvelles lettres, N et U, en capitale et en minuscule. Il les retrouve parmi des lettres déjà vues (H, h), puis range des lettres en capitales et en minuscules. Le n et le u se ressemblent : le u est ouvert en haut. À la maison, si vous voulez, cherchez un N ou un U sur un emballage. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1110-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Aujourd’hui, deux nouvelles lettres. Tu connais déjà le I, fait d’un seul bâton. Écoute bien le nom de la lettre demandée.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre N.",
+          "helpFr": "Le N a deux bâtons debout, reliés par un trait penché.",
+          "positiveFr": "Oui, c’est le N.",
+          "retryFr": "Pas encore. Le H a un trait tout droit au milieu. Cherche le trait penché.",
+          "params": {
+            "choices": [
+              {
+                "key": "h",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "n",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-N-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "u",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "n"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1110-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Les lettres minuscules sont plus petites. Certaines se ressemblent beaucoup : regarde bien de quel côté elles sont ouvertes.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre u minuscule.",
+          "helpFr": "Le u minuscule est comme un petit pot, ouvert en haut.",
+          "positiveFr": "Oui, c’est le u minuscule : il est ouvert en haut.",
+          "retryFr": "Pas encore. Le n est ouvert en bas. Cherche la lettre ouverte en haut.",
+          "params": {
+            "choices": [
+              {
+                "key": "n",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "h",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "u",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "u"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1110-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Une lettre s’écrit de deux façons : en capitale, grande et droite, comme ce O, ou en minuscule, plus petite.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+            "version": 1
+          },
+          "promptFr": "Range chaque lettre : en capitale ou en minuscule.",
+          "helpFr": "Regarde chaque lettre : est-elle écrite comme le grand A, ou comme le petit a ?",
+          "positiveFr": "Oui : N, U et T sont des capitales ; n, u et e sont des minuscules.",
+          "retryFr": "Pas encore. Une lettre n’est pas à sa place. Compare-la avec le A et le a.",
+          "params": {
+            "groups": [
+              {
+                "key": "capitale",
+                "labelFr": "les capitales",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "minuscule",
+                "labelFr": "les minuscules",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "l1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+                  "version": 1
+                },
+                "groupKey": "minuscule"
+              },
+              {
+                "key": "l2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-N-CAP",
+                  "version": 1
+                },
+                "groupKey": "capitale"
+              },
+              {
+                "key": "l3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+                  "version": 1
+                },
+                "groupKey": "minuscule"
+              },
+              {
+                "key": "l4",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                },
+                "groupKey": "capitale"
+              },
+              {
+                "key": "l5",
+                "labelFr": "cinquième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
+                  "version": 1
+                },
+                "groupKey": "minuscule"
+              },
+              {
+                "key": "l6",
+                "labelFr": "sixième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+                  "version": 1
+                },
+                "groupKey": "capitale"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1110-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre I en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital I, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre H en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital H, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-1:choice:h"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-N-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre N en capitale d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic capital N, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-1:choice:n",
+          "GS:gs1110-3:item:l2"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre U en capitale d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic capital U, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-1:choice:u",
+          "GS:gs1110-3:item:l6"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre t en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic lower-case t, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre n en minuscule d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic lower-case n, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-2:choice:n",
+          "GS:gs1110-3:item:l5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre h en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic lower-case h, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-2:choice:h"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre u en minuscule d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic lower-case u, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-2:choice:u",
+          "GS:gs1110-3:item:l1"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre O en capitale d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital O, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1110-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre A en capitale d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital A, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1110-3:group:capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre a en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case a, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1110-3:group:minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre e en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic lower-case e, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-3:item:l3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre T en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1110-3:item:l4"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-1:intro_audio"
+        ],
+        "transcriptFr": "Aujourd’hui, deux nouvelles lettres. Tu connais déjà le I, fait d’un seul bâton. Écoute bien le nom de la lettre demandée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre N."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-1:help_audio"
+        ],
+        "transcriptFr": "Le N a deux bâtons debout, reliés par un trait penché."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le N."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le H a un trait tout droit au milieu. Cherche le trait penché."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-2:intro_audio"
+        ],
+        "transcriptFr": "Les lettres minuscules sont plus petites. Certaines se ressemblent beaucoup : regarde bien de quel côté elles sont ouvertes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre u minuscule."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-2:help_audio"
+        ],
+        "transcriptFr": "Le u minuscule est comme un petit pot, ouvert en haut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le u minuscule : il est ouvert en haut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le n est ouvert en bas. Cherche la lettre ouverte en haut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-3:intro_audio"
+        ],
+        "transcriptFr": "Une lettre s’écrit de deux façons : en capitale, grande et droite, comme ce O, ou en minuscule, plus petite."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque lettre : en capitale ou en minuscule."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-3:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque lettre : est-elle écrite comme le grand A, ou comme le petit a ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : N, U et T sont des capitales ; n, u et e sont des minuscules."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1110-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1110-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une lettre n’est pas à sa place. Compare-la avec le A et le a."
+      }
+    ]
+  }
+}

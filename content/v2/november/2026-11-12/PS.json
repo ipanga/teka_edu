@@ -1,0 +1,476 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1109",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Boum, fait le tam-tam",
+      "parentSummaryFr": "Votre enfant écoute une voix qui imite un instrument (« ding », « tchic ») et touche l’instrument. Ce sont des imitations par la voix, pas de vrais sons d’instruments. Ensuite, avec vous, il refait un petit rythme avec ses mains. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.PS.01",
+        "ART.SND.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1112-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Les instruments ont chacun leur son. Regarde : le tam-tam fait « boum, boum ». Écoute un autre instrument.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-DRUM",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : « ding, ding ». Quel instrument fait « ding » ?",
+          "helpFr": "Cet instrument est en métal. On le secoue et il sonne.",
+          "positiveFr": "Oui : la cloche fait « ding, ding ».",
+          "retryFr": "Pas encore. Écoute : « ding, ding ». Cherche l’instrument en métal qui sonne.",
+          "params": {
+            "choices": [
+              {
+                "key": "maracas",
+                "labelFr": "les maracas",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "le sifflet",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cloche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1112-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Voici Oka. Il aime la musique. Écoute la voix imiter encore un instrument.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : « tchic, tchic ». Quel instrument fait « tchic » ?",
+          "helpFr": "On le secoue, et les petites graines dedans bougent.",
+          "positiveFr": "Oui : les maracas font « tchic, tchic ».",
+          "retryFr": "Pas encore. Écoute : « tchic, tchic ». Cherche ce qu’on secoue, avec des graines dedans.",
+          "params": {
+            "choices": [
+              {
+                "key": "maracas",
+                "labelFr": "les maracas",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "le sifflet",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "maracas"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1112-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.PS.02",
+          "introFr": "Toi aussi, tu peux faire de la musique avec tes mains. Un grand va taper un petit rythme.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute le rythme du grand, puis refais-le. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tape deux fois, puis tes mains se reposent.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "tape",
+                "labelFr": "Tape, tape.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "Stop.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Tapez deux fois dans vos mains, puis arrêtez : « tape, tape, stop ». L’enfant refait après vous. Essayez trois tapes, puis stop. Laissez-le inventer un rythme et refaites-le à votre tour. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1112-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "PS:ps1112-1:intro_illustration",
+          "PS:ps1112-2:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MARACAS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Des maracas.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A pair of maracas, alone.",
+        "usedBy": [
+          "PS:ps1112-1:choice:maracas",
+          "PS:ps1112-2:choice:maracas"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "PS:ps1112-1:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "PS:ps1112-1:choice:sifflet",
+          "PS:ps1112-2:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1112-2:intro_illustration",
+          "PS:ps1112-3:intro_illustration",
+          "PS:ps1112-3:item:tape"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1112-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-1:intro_audio"
+        ],
+        "transcriptFr": "Les instruments ont chacun leur son. Regarde : le tam-tam fait « boum, boum ». Écoute un autre instrument."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : « ding, ding ». Quel instrument fait « ding » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-1:help_audio"
+        ],
+        "transcriptFr": "Cet instrument est en métal. On le secoue et il sonne."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la cloche fait « ding, ding »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « ding, ding ». Cherche l’instrument en métal qui sonne."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-2:intro_audio"
+        ],
+        "transcriptFr": "Voici Oka. Il aime la musique. Écoute la voix imiter encore un instrument."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : « tchic, tchic ». Quel instrument fait « tchic » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-2:help_audio"
+        ],
+        "transcriptFr": "On le secoue, et les petites graines dedans bougent."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : les maracas font « tchic, tchic »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « tchic, tchic ». Cherche ce qu’on secoue, avec des graines dedans."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-3:intro_audio"
+        ],
+        "transcriptFr": "Toi aussi, tu peux faire de la musique avec tes mains. Un grand va taper un petit rythme."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le rythme du grand, puis refais-le. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-3:help_audio"
+        ],
+        "transcriptFr": "Tape deux fois, puis tes mains se reposent."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1112-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1112-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

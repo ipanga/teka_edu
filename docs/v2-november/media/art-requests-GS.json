@@ -1,0 +1,688 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-NOV-ART-COLL-APPLE-7",
+      "version": 1,
+      "altFr": "Sept pommes.",
+      "brief": "Exactly 7 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-09/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-BANANA-9",
+      "version": 1,
+      "altFr": "Neuf bananes.",
+      "brief": "Exactly 9 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-09/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-PEBBLE-10",
+      "version": 1,
+      "altFr": "Dix cailloux.",
+      "brief": "Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS",
+        "2026-11-17/GS",
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-PEBBLE-6",
+      "version": 1,
+      "altFr": "Six cailloux.",
+      "brief": "Exactly 6 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS",
+        "2026-11-09/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+      "version": 1,
+      "altFr": "Sept cailloux.",
+      "brief": "Exactly 7 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-09/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
+      "version": 1,
+      "altFr": "Huit cailloux.",
+      "brief": "Exactly 8 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-09/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-PEBBLE-9",
+      "version": 1,
+      "altFr": "Neuf cailloux.",
+      "brief": "Exactly 9 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-09/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-SEED-10",
+      "version": 1,
+      "altFr": "Dix graines.",
+      "brief": "Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS",
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-SEED-8",
+      "version": 1,
+      "altFr": "Huit graines.",
+      "brief": "Exactly 8 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-SHELL-7",
+      "version": 1,
+      "altFr": "Sept coquillages.",
+      "brief": "Exactly 7 copies of the library sprite MED2-PILOT-ART-SHELL, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-COLL-SHELL-9",
+      "version": 1,
+      "altFr": "Neuf coquillages.",
+      "brief": "Exactly 9 copies of the library sprite MED2-PILOT-ART-SHELL, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-DOTS-10",
+      "version": 1,
+      "altFr": "Une carte avec dix points.",
+      "brief": "Dot card: 10 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS",
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-DOTS-6",
+      "version": 1,
+      "altFr": "Une carte avec six points.",
+      "brief": "Dot card: 6 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-DOTS-7",
+      "version": 1,
+      "altFr": "Une carte avec sept points.",
+      "brief": "Dot card: 7 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-DOTS-8",
+      "version": 1,
+      "altFr": "Une carte avec huit points.",
+      "brief": "Dot card: 8 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-DOTS-9",
+      "version": 1,
+      "altFr": "Une carte avec neuf points.",
+      "brief": "Dot card: 9 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-03/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+      "version": 1,
+      "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+      "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/GS",
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+      "version": 1,
+      "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
+      "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/GS",
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+      "version": 1,
+      "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+      "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/GS",
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-LETTER-N-CAP",
+      "version": 1,
+      "altFr": "La lettre N en capitale d’imprimerie.",
+      "brief": "Typographic capital N, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-10/GS",
+        "2026-11-27/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
+      "version": 1,
+      "altFr": "La lettre n en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case n, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-10/GS",
+        "2026-11-27/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+      "version": 1,
+      "altFr": "La lettre U en capitale d’imprimerie.",
+      "brief": "Typographic capital U, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-10/GS",
+        "2026-11-27/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+      "version": 1,
+      "altFr": "La lettre u en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case u, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-10/GS",
+        "2026-11-27/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-MAP-ROUTE-HOUSE-TREE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au manguier.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tree.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-MAP-ROUTE-TAP-HENHOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au poulailler.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the henhouse.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-3",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du trois.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 3.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-4",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du quatre.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 4.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-9",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du neuf.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 9.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABAAB-BANANA-MANGO",
+      "version": 1,
+      "altFr": "Une file : banane, banane, mangue, banane, banane, mangue.",
+      "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABAAB-CUP-SHELL",
+      "version": 1,
+      "altFr": "Une file : tasse, tasse, coquillage, tasse, tasse, coquillage.",
+      "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites CUP, SHELL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABAAB-LEAF-FLOWER",
+      "version": 1,
+      "altFr": "Une file : feuille, feuille, fleur, feuille, feuille, fleur.",
+      "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABAAB-REDBALL-BLUEBALL",
+      "version": 1,
+      "altFr": "Une file : balle rouge, balle rouge, balle bleue, balle rouge, balle rouge, balle bleue.",
+      "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+      "version": 1,
+      "altFr": "Une file : banane, mangue, banane, mangue, banane, mangue.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAB-LEAF-FLOWER",
+      "version": 1,
+      "altFr": "Une file : feuille, fleur, feuille, fleur, feuille, fleur.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAB-REDBALL-BLUEBALL",
+      "version": 1,
+      "altFr": "Une file : balle rouge, balle bleue, balle rouge, balle bleue, balle rouge, balle bleue.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABBABB-LEAF-FLOWER",
+      "version": 1,
+      "altFr": "Une file : feuille, fleur, fleur, feuille, fleur, fleur.",
+      "brief": "Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABBABB-REDBALL-BLUEBALL",
+      "version": 1,
+      "altFr": "Une file : balle rouge, balle bleue, balle bleue, balle rouge, balle bleue, balle bleue.",
+      "brief": "Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-HEN-TURTLE-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une poule, une tortue, une chèvre.",
+      "brief": "Row of 5 library animal sprites (BIRD, DOG, HEN, TURTLE, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-TURTLE-GOAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une tortue, une chèvre, une poule.",
+      "brief": "Row of 5 library animal sprites (BIRD, DOG, TURTLE, GOAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-TURTLE-HEN-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une tortue, une poule, une chèvre.",
+      "brief": "Row of 5 library animal sprites (BIRD, DOG, TURTLE, HEN, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une tortue, un poisson, une poule.",
+      "brief": "Row of 5 library animal sprites (DOG, CAT, TURTLE, FISH, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poisson, une tortue, un chat, une poule.",
+      "brief": "Row of 5 library animal sprites (DOG, FISH, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-FISH-DOG-TURTLE-CAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poisson, un chien, une tortue, un chat, une poule.",
+      "brief": "Row of 5 library animal sprites (FISH, DOG, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-HEN-CAT-FISH-CHICK-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un chat, un poisson, un poussin, une chèvre.",
+      "brief": "Row of 5 library animal sprites (HEN, CAT, FISH, CHICK, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-HEN-CAT-FISH-GOAT-CHICK",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un chat, un poisson, une chèvre, un poussin.",
+      "brief": "Row of 5 library animal sprites (HEN, CAT, FISH, GOAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-ROW-HEN-GOAT-CAT-FISH-CHICK",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, un chat, un poisson, un poussin.",
+      "brief": "Row of 5 library animal sprites (HEN, GOAT, CAT, FISH, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SEQ-FILL-TAKE-POUR",
+      "version": 1,
+      "altFr": "Trois images dans l’ordre : elle remplit le seau, puis la fille prend le seau, puis elle verse l’eau.",
+      "brief": "Strip of 3 library scenes side by side, left to right: MED2-P04-ART-B3-GS-BUCKET-FILL, MED2-P04-ART-B3-GS-BUCKET-TAKE, MED2-P04-ART-B3-GS-BUCKET-POUR; same panel size, thin brown frames, no numbers or arrows.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-11/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SEQ-TAKE-FILL-POUR",
+      "version": 1,
+      "altFr": "Trois images dans l’ordre : la fille prend le seau, puis elle remplit le seau, puis elle verse l’eau.",
+      "brief": "Strip of 3 library scenes side by side, left to right: MED2-P04-ART-B3-GS-BUCKET-TAKE, MED2-P04-ART-B3-GS-BUCKET-FILL, MED2-P04-ART-B3-GS-BUCKET-POUR; same panel size, thin brown frames, no numbers or arrows.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-11/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SEQ-TAKE-POUR-FILL",
+      "version": 1,
+      "altFr": "Trois images dans l’ordre : la fille prend le seau, puis elle verse l’eau, puis elle remplit le seau.",
+      "brief": "Strip of 3 library scenes side by side, left to right: MED2-P04-ART-B3-GS-BUCKET-TAKE, MED2-P04-ART-B3-GS-BUCKET-POUR, MED2-P04-ART-B3-GS-BUCKET-FILL; same panel size, thin brown frames, no numbers or arrows.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-11/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SPLIT-MANGO-3-2",
+      "version": 1,
+      "altFr": "Trois mangues à gauche et deux mangues à droite.",
+      "brief": "Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 3 on the left, 2 on the right, same item size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-23/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SPLIT-MANGO-4-2",
+      "version": 1,
+      "altFr": "Quatre mangues à gauche et deux mangues à droite.",
+      "brief": "Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 4 on the left, 2 on the right, same item size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-23/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SPLIT-MANGO-4-3",
+      "version": 1,
+      "altFr": "Quatre mangues à gauche et trois mangues à droite.",
+      "brief": "Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 4 on the left, 3 on the right, same item size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-23/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SPLIT-SHELL-5-5",
+      "version": 1,
+      "altFr": "Cinq coquillages à gauche et cinq coquillages à droite.",
+      "brief": "Two groups of the library sprite MED2-PILOT-ART-SHELL separated by a vertical dashed line: 5 on the left, 5 on the right, same item size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SPLIT-SHELL-6-2",
+      "version": 1,
+      "altFr": "Six coquillages à gauche et deux coquillages à droite.",
+      "brief": "Two groups of the library sprite MED2-PILOT-ART-SHELL separated by a vertical dashed line: 6 on the left, 2 on the right, same item size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-STRIP7-OKA-1",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la première case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-24/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-STRIP7-OKA-2",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la deuxième case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-24/GS"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1117",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois feuilles pour la chèvre",
+      "parentSummaryFr": "Votre enfant donne à la chèvre autant de feuilles que sur le modèle : deux, puis trois. Ensuite, il cherche le groupe où il y a le plus de coquillages. À la maison, si vous voulez, montrez deux cuillères et demandez-lui d’en poser autant. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1124-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde le modèle en haut : ce sont des feuilles. La chèvre veut autant de feuilles que le modèle.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Donne à la chèvre autant de feuilles que sur le modèle.",
+          "helpFr": "Pose une feuille pour chaque feuille du modèle. Montre-les une par une.",
+          "positiveFr": "Oui : deux feuilles, comme le modèle.",
+          "retryFr": "Pas encore. Une feuille du modèle, une feuille pour la chèvre. Regarde bien.",
+          "params": {
+            "token": {
+              "labelFr": "une feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            "supply": 4,
+            "targets": [
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                },
+                "count": 2
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 2
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1124-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "La chèvre a encore faim. Regarde le nouveau modèle : il a changé.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-LEAF",
+            "version": 2
+          },
+          "promptFr": "Donne à la chèvre autant de feuilles que sur le modèle.",
+          "helpFr": "Montre chaque feuille du modèle, et pose une feuille à chaque fois.",
+          "positiveFr": "Oui : trois feuilles, comme le modèle.",
+          "retryFr": "Pas encore. Une feuille du modèle, une feuille pour la chèvre, jusqu’à la dernière.",
+          "params": {
+            "token": {
+              "labelFr": "une feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            "supply": 5,
+            "targets": [
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                },
+                "count": 3
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 3
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1124-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde : un citron d’en haut avec un citron d’en bas. En bas, il reste un citron. C’est en bas qu’il y en a le plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le plus de coquillages ?",
+          "helpFr": "Prends un coquillage ici et un coquillage là. De quel côté en reste-t-il ?",
+          "positiveFr": "Oui, ici il y a plus de coquillages.",
+          "retryFr": "Pas encore. Un coquillage avec un coquillage : de quel côté en reste-t-il un ?",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-2-SPREAD",
+                  "version": 2
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+                  "version": 2
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1124-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1124-1:intro_illustration",
+          "PS:ps1124-1:target:chevre",
+          "PS:ps1124-2:target:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1124-1:token",
+          "PS:ps1124-2:intro_illustration",
+          "PS:ps1124-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1124-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-2-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1124-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1124-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde le modèle en haut : ce sont des feuilles. La chèvre veut autant de feuilles que le modèle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-1:prompt_audio"
+        ],
+        "transcriptFr": "Donne à la chèvre autant de feuilles que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-1:help_audio"
+        ],
+        "transcriptFr": "Pose une feuille pour chaque feuille du modèle. Montre-les une par une."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux feuilles, comme le modèle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une feuille du modèle, une feuille pour la chèvre. Regarde bien."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-2:intro_audio"
+        ],
+        "transcriptFr": "La chèvre a encore faim. Regarde le nouveau modèle : il a changé."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-2:prompt_audio"
+        ],
+        "transcriptFr": "Donne à la chèvre autant de feuilles que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-2:help_audio"
+        ],
+        "transcriptFr": "Montre chaque feuille du modèle, et pose une feuille à chaque fois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois feuilles, comme le modèle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une feuille du modèle, une feuille pour la chèvre, jusqu’à la dernière."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-3:intro_audio"
+        ],
+        "transcriptFr": "Regarde : un citron d’en haut avec un citron d’en bas. En bas, il reste un citron. C’est en bas qu’il y en a le plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-3:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le plus de coquillages ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-3:help_audio"
+        ],
+        "transcriptFr": "Prends un coquillage ici et un coquillage là. De quel côté en reste-t-il ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, ici il y a plus de coquillages."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1124-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1124-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un coquillage avec un coquillage : de quel côté en reste-t-il un ?"
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

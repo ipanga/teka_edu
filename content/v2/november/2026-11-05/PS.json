@@ -1,0 +1,535 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1104",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Banane, mangue, banane",
+      "parentSummaryFr": "Votre enfant découvre une file qui se répète : banane, mangue, banane, mangue. Il écoute la file et trouve ce qui vient après, puis il reconnaît la file qui se répète bien. À la maison, si vous voulez, alignez une cuillère, un bol, une cuillère, un bol, et demandez ce qui vient après. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1105-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Voici des balles en file : rouge, bleue, rouge, bleue. Les deux couleurs reviennent chacune à son tour. Écoute maintenant une file de fruits.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+            "version": 1
+          },
+          "promptFr": "Écoute : banane, mangue, banane, mangue, banane. Qu’est-ce qui vient après ?",
+          "helpFr": "Dis la file avec moi : banane, mangue, banane, mangue, banane. Et après ?",
+          "positiveFr": "Oui : après la banane vient la mangue.",
+          "retryFr": "Pas encore. Banane, mangue, chacune à son tour. Après la banane, qu’est-ce qui vient ?",
+          "params": {
+            "choices": [
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "la mangue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "mangue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1105-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Dans une bonne file, les fruits reviennent chacun à son tour, toujours pareil. Regarde bien les deux files.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+            "version": 1
+          },
+          "promptFr": "Touche la file où banane et mangue reviennent chacune à son tour.",
+          "helpFr": "Montre les fruits un par un : banane, mangue, banane, mangue. Est-ce toujours comme ça ?",
+          "positiveFr": "Oui : banane, mangue, banane, mangue. Chacune revient à son tour.",
+          "retryFr": "Pas encore. Dans l’autre file, les bananes sont toutes ensemble. Cherche banane, mangue, banane, mangue.",
+          "params": {
+            "choices": [
+              {
+                "key": "groupes",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AAABBB-BANANA-MANGO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tour",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tour"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1105-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Oka pose des feuilles et des fleurs dans une file. À la fin, il y a une place vide. Écoute bien la file.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-ABABX-LEAF-FLOWER",
+            "version": 1
+          },
+          "promptFr": "Écoute : feuille, fleur, feuille, fleur. Qu’est-ce qui vient après ?",
+          "helpFr": "Dis-le avec moi : feuille, fleur, feuille, fleur. Qu’est-ce qui revient ?",
+          "positiveFr": "Oui : après la fleur revient la feuille.",
+          "retryFr": "Pas encore. Feuille, fleur, chacune à son tour. Après la fleur, qu’est-ce qui vient ?",
+          "params": {
+            "choices": [
+              {
+                "key": "feuille",
+                "labelFr": "la feuille",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
+                }
+              },
+              {
+                "key": "fleur",
+                "labelFr": "la fleur",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-FLOWER",
+                  "version": 2
+                }
+              },
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "feuille"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1105-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file de balles : rouge, bleue, rouge, bleue, puis une place vide.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_composite): Composite of existing MED2-P04-ART-B4-PS-BALL-RED and -BALL-BLUE in a row R B R B, then a dashed empty slot.",
+        "usedBy": [
+          "PS:ps1105-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1105-1:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1105-1:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1105-1:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file de chapeaux : étoiles, ronds, étoiles, ronds, puis une place vide.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_composite): Composite of existing MED2-P04-ART-B4-PS-HAT-STAR and -HAT-ROUND, A B A B, then a dashed empty slot.",
+        "usedBy": [
+          "PS:ps1105-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-AAABBB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : banane, banane, banane, mangue, mangue, mangue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AAABBB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1105-2:choice:groupes"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : banane, mangue, banane, mangue, banane, mangue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1105-2:choice:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABX-LEAF-FLOWER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : feuille, fleur, feuille, fleur, puis une place vide.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 5 places, left to right: ABABX (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1105-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1105-3:choice:feuille"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1105-3:choice:fleur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1105-3:choice:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-1:intro_audio"
+        ],
+        "transcriptFr": "Voici des balles en file : rouge, bleue, rouge, bleue. Les deux couleurs reviennent chacune à son tour. Écoute maintenant une file de fruits."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : banane, mangue, banane, mangue, banane. Qu’est-ce qui vient après ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-1:help_audio"
+        ],
+        "transcriptFr": "Dis la file avec moi : banane, mangue, banane, mangue, banane. Et après ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après la banane vient la mangue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Banane, mangue, chacune à son tour. Après la banane, qu’est-ce qui vient ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-2:intro_audio"
+        ],
+        "transcriptFr": "Dans une bonne file, les fruits reviennent chacun à son tour, toujours pareil. Regarde bien les deux files."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où banane et mangue reviennent chacune à son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-2:help_audio"
+        ],
+        "transcriptFr": "Montre les fruits un par un : banane, mangue, banane, mangue. Est-ce toujours comme ça ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : banane, mangue, banane, mangue. Chacune revient à son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans l’autre file, les bananes sont toutes ensemble. Cherche banane, mangue, banane, mangue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-3:intro_audio"
+        ],
+        "transcriptFr": "Oka pose des feuilles et des fleurs dans une file. À la fin, il y a une place vide. Écoute bien la file."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : feuille, fleur, feuille, fleur. Qu’est-ce qui vient après ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-3:help_audio"
+        ],
+        "transcriptFr": "Dis-le avec moi : feuille, fleur, feuille, fleur. Qu’est-ce qui revient ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : après la fleur revient la feuille."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1105-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1105-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Feuille, fleur, chacune à son tour. Après la fleur, qu’est-ce qui vient ?"
+      }
+    ]
+  }
+}

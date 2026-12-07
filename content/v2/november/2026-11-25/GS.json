@@ -1,0 +1,523 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1118",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le linge et la pluie",
+      "parentSummaryFr": "Votre enfant écoute l’histoire « Le linge et la pluie » : Sara et sa grand-mère étendent le linge, voient les nuages, le décrochent vite et le plient dans la maison. Il range les images, devine ce qu’il faut pour sortir quand il pleut, puis retrouve un moment du récit de Sara. À la maison, si vous voulez, racontez ensemble une journée de pluie. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.GS.01",
+        "LAN.DISC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1125-1",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Écoute l’histoire. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent : Sara montre le ciel. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les images dans l’ordre de l’histoire.",
+          "helpFr": "Au début, il fait soleil. À la fin, elles sont dans la maison.",
+          "positiveFr": "Oui : le linge au soleil, les nuages, les gouttes, puis le linge plié.",
+          "retryFr": "Pas encore. Pense au temps qu’il fait : d’abord le soleil, puis les nuages, puis la pluie.",
+          "params": {
+            "items": [
+              {
+                "key": "etendre",
+                "labelFr": "le linge au soleil",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuages",
+                "labelFr": "les nuages",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "gouttes",
+                "labelFr": "les gouttes",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "plier",
+                "labelFr": "plier le linge",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "gouttes",
+              "plier",
+              "etendre",
+              "nuages"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1125-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.01",
+          "introFr": "À la fin de l’histoire, il pleut dehors. Grand-mère veut aller chez la voisine, de l’autre côté de la cour. L’histoire ne dit pas ce qu’elle prend : à toi de trouver.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+            "version": 1
+          },
+          "promptFr": "Qu’est-ce que grand-mère doit prendre pour sortir ? Touche-le.",
+          "helpFr": "Il pleut. Qu’est-ce qui protège de la pluie ?",
+          "positiveFr": "Oui : avec un parapluie, grand-mère ne sera pas mouillée.",
+          "retryFr": "Pas encore. Cet objet ne protège pas de la pluie. Il pleut dehors : que faut-il ?",
+          "params": {
+            "choices": [
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "parapluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1125-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Le soir, Sara raconte sa journée à Nino : « D’abord, on a étendu le linge. Ensuite, j’ai vu de gros nuages. Après, les gouttes sont tombées et on a couru. Enfin, on a plié le linge dans la maison. »",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche ce que Sara raconte juste après les nuages.",
+          "helpFr": "Redis le récit de Sara : d’abord, ensuite, après, enfin. Que dit-elle juste après les nuages ?",
+          "positiveFr": "Oui : après les nuages, les gouttes tombent et elles décrochent le linge.",
+          "retryFr": "Pas encore. Le linge plié vient tout à la fin. Cherche le moment juste après les nuages.",
+          "params": {
+            "choices": [
+              {
+                "key": "nuages",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "plier",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "gouttes",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "gouttes"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1125-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1125-1:intro_illustration",
+          "GS:gs1125-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+        "usedBy": [
+          "GS:gs1125-1:item:etendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "De gros nuages gris arrivent ; Sara montre le ciel à sa grand-mère.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 2: big grey clouds come over the courtyard, the wind blows the clothes on the line; Sara points at the sky and her grandmother looks up. No rain drops yet. Must NOT show: anyone taking clothes down, rain, the inside of the house.",
+        "usedBy": [
+          "GS:gs1125-1:item:nuages",
+          "GS:gs1125-3:choice:nuages"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Les premières gouttes tombent : Sara et sa grand-mère décrochent vite le linge.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 3: the first rain drops fall from a grey sky; Sara and her grandmother quickly take the clothes off the line and put them in a basket. Hurry but no fear. Must NOT show: folding, the inside of the house, sun.",
+        "usedBy": [
+          "GS:gs1125-1:item:gouttes",
+          "GS:gs1125-3:choice:gouttes"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+        "usedBy": [
+          "GS:gs1125-1:item:plier",
+          "GS:gs1125-2:intro_illustration",
+          "GS:gs1125-3:choice:plier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1125-2:choice:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1125-2:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1125-2:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent : Sara montre le ciel. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les images dans l’ordre de l’histoire."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-1:help_audio"
+        ],
+        "transcriptFr": "Au début, il fait soleil. À la fin, elles sont dans la maison."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le linge au soleil, les nuages, les gouttes, puis le linge plié."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au temps qu’il fait : d’abord le soleil, puis les nuages, puis la pluie."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-2:intro_audio"
+        ],
+        "transcriptFr": "À la fin de l’histoire, il pleut dehors. Grand-mère veut aller chez la voisine, de l’autre côté de la cour. L’histoire ne dit pas ce qu’elle prend : à toi de trouver."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-2:prompt_audio"
+        ],
+        "transcriptFr": "Qu’est-ce que grand-mère doit prendre pour sortir ? Touche-le."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-2:help_audio"
+        ],
+        "transcriptFr": "Il pleut. Qu’est-ce qui protège de la pluie ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : avec un parapluie, grand-mère ne sera pas mouillée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cet objet ne protège pas de la pluie. Il pleut dehors : que faut-il ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-3:intro_audio"
+        ],
+        "transcriptFr": "Le soir, Sara raconte sa journée à Nino : « D’abord, on a étendu le linge. Ensuite, j’ai vu de gros nuages. Après, les gouttes sont tombées et on a couru. Enfin, on a plié le linge dans la maison. »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce que Sara raconte juste après les nuages."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-3:help_audio"
+        ],
+        "transcriptFr": "Redis le récit de Sara : d’abord, ensuite, après, enfin. Que dit-elle juste après les nuages ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : après les nuages, les gouttes tombent et elles décrochent le linge."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1125-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1125-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le linge plié vient tout à la fin. Cherche le moment juste après les nuages."
+      }
+    ]
+  }
+}

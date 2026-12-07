@@ -1,0 +1,383 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AAABBB-BANANA-MANGO",
+      "version": 1,
+      "altFr": "Une file : banane, banane, banane, mangue, mangue, mangue.",
+      "brief": "Pattern strip of 6 places, left to right: AAABBB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABBAA-FLOWER-LEAF",
+      "version": 1,
+      "altFr": "Une file : fleur, fleur, feuille, feuille, fleur, fleur.",
+      "brief": "Pattern strip of 6 places, left to right: AABBAA (X = empty dashed place). Library sprites FLOWER, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-17/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+      "version": 1,
+      "altFr": "Une file : banane, mangue, banane, mangue, banane, mangue.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/PS",
+        "2026-11-17/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAB-CUP-BOWL",
+      "version": 1,
+      "altFr": "Une file : tasse, bol, tasse, bol, tasse, bol.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites CUP, BOWL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAB-FLOWER-LEAF",
+      "version": 1,
+      "altFr": "Une file : fleur, feuille, fleur, feuille, fleur, feuille.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites FLOWER, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-17/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABAX-CUP-SPOON",
+      "version": 1,
+      "altFr": "Une file : tasse, cuillère, tasse, cuillère, tasse, puis une place vide.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAX (X = empty dashed place). Library sprites CUP, SPOON, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-17/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABX-LEAF-FLOWER",
+      "version": 1,
+      "altFr": "Une file : feuille, fleur, feuille, fleur, puis une place vide.",
+      "brief": "Pattern strip of 5 places, left to right: ABABX (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-05/PS",
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABABX-TOMATO-LEMON",
+      "version": 1,
+      "altFr": "Une file : tomate, citron, tomate, citron, puis une place vide.",
+      "brief": "Pattern strip of 5 places, left to right: ABABX (X = empty dashed place). Library sprites TOMATO, LEMON, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABBABB-CUP-BOWL",
+      "version": 1,
+      "altFr": "Une file : tasse, bol, bol, tasse, bol, bol.",
+      "brief": "Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites CUP, BOWL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BALL-IN-BASKET",
+      "version": 1,
+      "altFr": "La balle est dans le panier.",
+      "brief": "Library sprite BALL placed in the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BALL-NEXT-CHAIR",
+      "version": 1,
+      "altFr": "La balle est à côté de la chaise.",
+      "brief": "Library sprite BALL placed next the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BALL-ON-CHAIR",
+      "version": 1,
+      "altFr": "La balle est sur la chaise.",
+      "brief": "Library sprite BALL placed on the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BALL-UNDER-CHAIR",
+      "version": 1,
+      "altFr": "La balle est sous la chaise.",
+      "brief": "Library sprite BALL placed under the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BASKET",
+      "version": 1,
+      "altFr": "La banane est dans le panier.",
+      "brief": "Library sprite BANANA placed in the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS",
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BOWL",
+      "version": 1,
+      "altFr": "La banane est dans le bol.",
+      "brief": "Library sprite BANANA placed in the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BUCKET",
+      "version": 1,
+      "altFr": "La banane est dans le seau.",
+      "brief": "Library sprite BANANA placed in the library sprite BUCKET, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BASKET",
+      "version": 1,
+      "altFr": "La banane est à côté du panier.",
+      "brief": "Library sprite BANANA placed next the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BOWL",
+      "version": 1,
+      "altFr": "La banane est à côté du bol.",
+      "brief": "Library sprite BANANA placed next the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-CAT-NEXT-CHAIR",
+      "version": 1,
+      "altFr": "Le chat est à côté de la chaise.",
+      "brief": "Library sprite CAT placed next the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-CAT-ON-CHAIR",
+      "version": 1,
+      "altFr": "Le chat est sur la chaise.",
+      "brief": "Library sprite CAT placed on the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS",
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-CUP-NEXT-TABLE",
+      "version": 1,
+      "altFr": "La tasse est à côté de la table.",
+      "brief": "Library sprite CUP placed next the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-CUP-ON-TABLE",
+      "version": 1,
+      "altFr": "La tasse est sur la table.",
+      "brief": "Library sprite CUP placed on the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS",
+        "2026-11-18/PS",
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-CUP-UNDER-TABLE",
+      "version": 1,
+      "altFr": "La tasse est sous la table.",
+      "brief": "Library sprite CUP placed under the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-06/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-DOG-NEXT-CHAIR",
+      "version": 1,
+      "altFr": "Le chien est à côté de la chaise.",
+      "brief": "Library sprite DOG placed next the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-DOG-ON-CHAIR",
+      "version": 1,
+      "altFr": "Le chien est sur la chaise.",
+      "brief": "Library sprite DOG placed on the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/PS",
+        "2026-11-30/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-POS-DOG-UNDER-CHAIR",
+      "version": 1,
+      "altFr": "Le chien est sous la chaise.",
+      "brief": "Library sprite DOG placed under the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SIL-APPLE",
+      "version": 1,
+      "altFr": "La silhouette d’une pomme.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-APPLE: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SIL-APPLE-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une pomme.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-APPLE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SIL-BANANA-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une banane.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SIL-MANGO",
+      "version": 1,
+      "altFr": "La silhouette d’une mangue.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-MANGO: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+      "version": 1,
+      "altFr": "La silhouette d’un ananas.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-PINEAPPLE: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-13/PS"
+      ]
+    }
+  ]
+}

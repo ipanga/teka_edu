@@ -1,0 +1,595 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1115",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le rythme qui revient",
+      "parentSummaryFr": "Votre enfant écoute une voix qui imite le tam-tam (« boum ») et la cloche (« ding »), puis choisit la bande d’images qui se répète de la même façon. Ensuite, il range des bandes selon leur façon de se répéter, même quand les objets changent. Ce sont des imitations par la voix, pas de vrais instruments. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1120-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "La voix imite le tam-tam : « boum ». Puis la cloche : « ding ». Un rythme qui revient peut aussi se dessiner, avec des balles rouges et bleues.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-DRUM",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : boum, ding, boum, ding, boum, ding. Touche la bande qui se répète de la même façon.",
+          "helpFr": "Les sons changent à chaque fois : un, puis l’autre. Cherche des balles qui changent à chaque fois.",
+          "positiveFr": "Oui : rouge, bleue, rouge, bleue. Comme boum, ding, boum, ding.",
+          "retryFr": "Pas encore. Dans ce rythme, il n’y a jamais deux sons pareils de suite. Regarde les balles.",
+          "params": {
+            "choices": [
+              {
+                "key": "aab",
+                "labelFr": "premier modèle",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AABAAB-REDBALL-BLUEBALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ab",
+                "labelFr": "deuxième modèle",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-REDBALL-BLUEBALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "abb",
+                "labelFr": "troisième modèle",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABBABB-REDBALL-BLUEBALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ab"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1120-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Cette fois, la voix fait deux fois la cloche avant le tam-tam. Écoute bien combien de « ding » il y a dans chaque morceau.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-BELL",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : ding, ding, boum, ding, ding, boum. Touche la bande qui se répète de la même façon.",
+          "helpFr": "Chaque morceau a deux sons pareils, puis un autre. Cherche deux images pareilles, puis une autre.",
+          "positiveFr": "Oui : feuille, feuille, fleur. Comme ding, ding, boum.",
+          "retryFr": "Pas encore. Compte les images pareilles au début de chaque morceau : il en faut deux.",
+          "params": {
+            "choices": [
+              {
+                "key": "abb",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABBABB-LEAF-FLOWER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ab",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-LEAF-FLOWER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aab",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AABAAB-LEAF-FLOWER",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "aab"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1120-3",
+          "kind": "sort_by_group",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Des bandes différentes peuvent se répéter de la même façon : seuls les objets changent. Regarde comment chaque morceau revient.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-AABAAB-BANANA-MANGO",
+            "version": 1
+          },
+          "promptFr": "Range chaque bande sous le modèle de balles qui se répète de la même façon.",
+          "helpFr": "Dis la bande à voix haute, puis le modèle : « rouge, rouge, bleue » ressemble à « banane, banane, mangue ».",
+          "positiveFr": "Oui : chaque bande est sous le modèle qui se répète comme elle.",
+          "retryFr": "Pas encore. Une bande n’est pas à sa place. Compte les objets pareils de chaque morceau.",
+          "params": {
+            "groups": [
+              {
+                "key": "aab",
+                "labelFr": "premier modèle",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AABAAB-REDBALL-BLUEBALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ab",
+                "labelFr": "deuxième modèle",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-REDBALL-BLUEBALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "abb",
+                "labelFr": "troisième modèle",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABBABB-REDBALL-BLUEBALL",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "b1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+                  "version": 1
+                },
+                "groupKey": "ab"
+              },
+              {
+                "key": "b2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AABAAB-CUP-SHELL",
+                  "version": 1
+                },
+                "groupKey": "aab"
+              },
+              {
+                "key": "b3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABBABB-LEAF-FLOWER",
+                  "version": 1
+                },
+                "groupKey": "abb"
+              },
+              {
+                "key": "b4",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-AABAAB-BANANA-MANGO",
+                  "version": 1
+                },
+                "groupKey": "aab"
+              },
+              {
+                "key": "b5",
+                "labelFr": "cinquième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-LEAF-FLOWER",
+                  "version": 1
+                },
+                "groupKey": "ab"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1120-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "GS:gs1120-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-AABAAB-REDBALL-BLUEBALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : balle rouge, balle rouge, balle bleue, balle rouge, balle rouge, balle bleue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-1:choice:aab",
+          "GS:gs1120-3:group:aab"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-REDBALL-BLUEBALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : balle rouge, balle bleue, balle rouge, balle bleue, balle rouge, balle bleue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-1:choice:ab",
+          "GS:gs1120-3:group:ab"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABBABB-REDBALL-BLUEBALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : balle rouge, balle bleue, balle bleue, balle rouge, balle bleue, balle bleue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-1:choice:abb",
+          "GS:gs1120-3:group:abb"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "GS:gs1120-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABBABB-LEAF-FLOWER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : feuille, fleur, fleur, feuille, fleur, fleur.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-2:choice:abb",
+          "GS:gs1120-3:item:b3"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-LEAF-FLOWER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : feuille, fleur, feuille, fleur, feuille, fleur.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-2:choice:ab",
+          "GS:gs1120-3:item:b5"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-AABAAB-LEAF-FLOWER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : feuille, feuille, fleur, feuille, feuille, fleur.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-2:choice:aab"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-AABAAB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : banane, banane, mangue, banane, banane, mangue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-3:intro_illustration",
+          "GS:gs1120-3:item:b4"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : banane, mangue, banane, mangue, banane, mangue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-3:item:b1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-AABAAB-CUP-SHELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : tasse, tasse, coquillage, tasse, tasse, coquillage.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites CUP, SHELL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs1120-3:item:b2"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-1:intro_audio"
+        ],
+        "transcriptFr": "La voix imite le tam-tam : « boum ». Puis la cloche : « ding ». Un rythme qui revient peut aussi se dessiner, avec des balles rouges et bleues."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : boum, ding, boum, ding, boum, ding. Touche la bande qui se répète de la même façon."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-1:help_audio"
+        ],
+        "transcriptFr": "Les sons changent à chaque fois : un, puis l’autre. Cherche des balles qui changent à chaque fois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : rouge, bleue, rouge, bleue. Comme boum, ding, boum, ding."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans ce rythme, il n’y a jamais deux sons pareils de suite. Regarde les balles."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-2:intro_audio"
+        ],
+        "transcriptFr": "Cette fois, la voix fait deux fois la cloche avant le tam-tam. Écoute bien combien de « ding » il y a dans chaque morceau."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : ding, ding, boum, ding, ding, boum. Touche la bande qui se répète de la même façon."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-2:help_audio"
+        ],
+        "transcriptFr": "Chaque morceau a deux sons pareils, puis un autre. Cherche deux images pareilles, puis une autre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : feuille, feuille, fleur. Comme ding, ding, boum."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les images pareilles au début de chaque morceau : il en faut deux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-3:intro_audio"
+        ],
+        "transcriptFr": "Des bandes différentes peuvent se répéter de la même façon : seuls les objets changent. Regarde comment chaque morceau revient."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque bande sous le modèle de balles qui se répète de la même façon."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-3:help_audio"
+        ],
+        "transcriptFr": "Dis la bande à voix haute, puis le modèle : « rouge, rouge, bleue » ressemble à « banane, banane, mangue »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque bande est sous le modèle qui se répète comme elle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1120-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1120-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une bande n’est pas à sa place. Compte les objets pareils de chaque morceau."
+      }
+    ]
+  }
+}

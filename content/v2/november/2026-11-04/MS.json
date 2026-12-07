@@ -1,0 +1,476 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1103",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La chèvre de Nino",
+      "parentSummaryFr": "Votre enfant écoute une courte histoire, « La chèvre de Nino », range les images dans l’ordre de l’histoire, puis retrouve deux moments. À la maison, si vous voulez, demandez-lui de vous raconter l’histoire avec ses mots. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1104-1",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Écoute l’histoire. Le matin, Nino attache sa chèvre à un piquet. La chèvre a faim : elle tire, la corde se détache. Elle va dans le potager et mange les feuilles. Nino et Sara courent pour l’attraper. Puis Nino lui donne de l’eau.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Range les trois images dans l’ordre : ce qui arrive quand la corde se détache.",
+          "helpFr": "La corde se détache, et la chèvre a faim. Où va-t-elle d’abord ? Puis demande-toi : et ensuite ?",
+          "positiveFr": "Oui : d’abord le potager, puis la course, et enfin l’eau.",
+          "retryFr": "Pas encore. La chèvre a faim : elle commence par aller manger.",
+          "params": {
+            "items": [
+              {
+                "key": "potager",
+                "labelFr": "la chèvre au potager",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "course",
+                "labelFr": "Nino et Sara courent",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "eau",
+                "labelFr": "la chèvre boit",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "eau",
+              "potager",
+              "course"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1104-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Rappelle-toi l’histoire. La chèvre avait faim, et elle a tiré fort sur sa corde.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Que fait la chèvre quand la corde se détache ? Touche l’image.",
+          "helpFr": "Elle a faim. Où va une chèvre qui a faim, dans l’histoire ?",
+          "positiveFr": "Oui : elle va dans le potager et mange les feuilles.",
+          "retryFr": "Pas encore. La chèvre a faim : cherche l’image où elle mange.",
+          "params": {
+            "choices": [
+              {
+                "key": "piquet",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "eau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "potager",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "potager"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1104-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "L’histoire finit bien. Écoute encore la dernière phrase : « Puis Nino lui donne de l’eau. »",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Touche l’image de la fin de l’histoire.",
+          "helpFr": "La fin, c’est le dernier moment. Que fait Nino pour sa chèvre, tout à la fin ?",
+          "positiveFr": "Oui : à la fin, Nino donne de l’eau à sa chèvre, et Sara la caresse.",
+          "retryFr": "Pas encore. Tout à la fin, la chèvre est calme. Elle boit.",
+          "params": {
+            "choices": [
+              {
+                "key": "eau",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "course",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "piquet",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "eau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1104-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1104-1:intro_illustration",
+          "MS:ms1104-2:intro_illustration",
+          "MS:ms1104-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La corde s’est détachée : la chèvre mange les feuilles du potager.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 2: the goat is inside the small vegetable garden eating the green leaves of the plants; its rope trails loose on the ground, clearly untied from the stake (the empty stake visible in the background). No person in the scene. Must NOT show: Nino, Sara, anyone chasing.",
+        "usedBy": [
+          "MS:ms1104-1:item:potager",
+          "MS:ms1104-2:choice:potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino et sa sœur Sara courent dans la cour pour attraper la chèvre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 3: Nino and Sara run across the courtyard after the goat, which trots away from the garden with its loose rope; Sara stretches her arms to block the goat's way, Nino reaches for the rope. Friendly, playful mood, nobody hurts the goat. Must NOT show: the goat eating, a water bowl.",
+        "usedBy": [
+          "MS:ms1104-1:item:course",
+          "MS:ms1104-3:choice:course"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino ramène la chèvre près de la maison et lui donne de l’eau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 4: back near the house and the stake, Nino holds the rope and places a bowl of water in front of the goat, which drinks; Sara stands beside them and gently pats the goat. Calm ending. Must NOT show: the garden plants being eaten, anyone running.",
+        "usedBy": [
+          "MS:ms1104-1:item:eau",
+          "MS:ms1104-2:choice:eau",
+          "MS:ms1104-3:choice:eau"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le matin, Nino attache sa chèvre à un piquet, près de la maison.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 1, morning light: Nino ties the goat's rope to a short wooden stake near the house; the goat stands calmly; a little grass around the stake. Sara does not appear. The vegetable garden is visible but far, at the side. Must NOT show: the goat eating garden plants, anyone running.",
+        "usedBy": [
+          "MS:ms1104-2:choice:piquet",
+          "MS:ms1104-3:choice:piquet"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Le matin, Nino attache sa chèvre à un piquet. La chèvre a faim : elle tire, la corde se détache. Elle va dans le potager et mange les feuilles. Nino et Sara courent pour l’attraper. Puis Nino lui donne de l’eau."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les trois images dans l’ordre : ce qui arrive quand la corde se détache."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-1:help_audio"
+        ],
+        "transcriptFr": "La corde se détache, et la chèvre a faim. Où va-t-elle d’abord ? Puis demande-toi : et ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord le potager, puis la course, et enfin l’eau."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La chèvre a faim : elle commence par aller manger."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire. La chèvre avait faim, et elle a tiré fort sur sa corde."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-2:prompt_audio"
+        ],
+        "transcriptFr": "Que fait la chèvre quand la corde se détache ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-2:help_audio"
+        ],
+        "transcriptFr": "Elle a faim. Où va une chèvre qui a faim, dans l’histoire ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : elle va dans le potager et mange les feuilles."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La chèvre a faim : cherche l’image où elle mange."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-3:intro_audio"
+        ],
+        "transcriptFr": "L’histoire finit bien. Écoute encore la dernière phrase : « Puis Nino lui donne de l’eau. »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image de la fin de l’histoire."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-3:help_audio"
+        ],
+        "transcriptFr": "La fin, c’est le dernier moment. Que fait Nino pour sa chèvre, tout à la fin ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : à la fin, Nino donne de l’eau à sa chèvre, et Sara la caresse."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1104-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1104-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tout à la fin, la chèvre est calme. Elle boit."
+      }
+    ]
+  }
+}

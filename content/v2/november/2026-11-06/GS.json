@@ -1,0 +1,506 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1105",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-06",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Boum, ding, ding : le rythme",
+      "parentSummaryFr": "Votre enfant écoute une voix qui imite des instruments (« boum » pour le tam-tam, « ding » pour la cloche, « tchic » pour les maracas) et trouve ce qui vient ensuite dans le motif. Ce sont des imitations par la voix, pas de vrais sons d’instruments. Ensuite, avec vous, il invente un rythme avec les mains, les genoux et les pieds ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.GS.01",
+        "ART.SND.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1106-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Chaque instrument a sa voix. La voix va les imiter : le tam-tam fait « boum », la cloche fait « ding », les maracas font « tchic ». Un motif, c’est un morceau qui revient.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MARACAS",
+            "version": 1
+          },
+          "promptFr": "Écoute : boum, ding, tchic, boum, ding, tchic, boum. Quel instrument joue ensuite ?",
+          "helpFr": "Redis le motif avec moi en tapant doucement. Quel morceau revient toujours ?",
+          "positiveFr": "Oui : le morceau est boum, ding, tchic. Après « boum » vient « ding » : la cloche.",
+          "retryFr": "Pas encore. Écoute le morceau qui revient : il a trois sons. Lequel suit « boum » ?",
+          "params": {
+            "choices": [
+              {
+                "key": "tam-tam",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cloche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cloche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1106-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Ce motif-ci a deux sons pareils, puis un autre. Écoute-le bien jusqu’au bout avant de choisir.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-BELL",
+            "version": 1
+          },
+          "promptFr": "Écoute : boum, boum, tchic, boum, boum, tchic, boum. Qu’est-ce qui vient ensuite ?",
+          "helpFr": "Compte les « boum » de chaque morceau. Combien y en a-t-il avant « tchic » ?",
+          "positiveFr": "Oui : le morceau est boum, boum, tchic. Il faut encore un « boum » : le tam-tam.",
+          "retryFr": "Pas encore. Chaque morceau a deux « boum » avant « tchic ». Ici, on n’en a entendu qu’un.",
+          "params": {
+            "choices": [
+              {
+                "key": "maracas",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cloche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tam-tam"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1106-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.GS.02",
+          "introFr": "Ton corps aussi peut faire de la musique : tes mains, tes genoux, tes pieds. Un grand va inventer un rythme avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Fabrique un motif avec le grand : mains, genoux, pieds. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux commencer par « mains, mains, genoux », et le répéter.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "mains",
+                "labelFr": "Les mains.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pieds",
+                "labelFr": "Les pieds.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "On s’arrête.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Proposez un motif court : tapez deux fois dans les mains, puis une fois sur les genoux, et recommencez. Laissez l’enfant le refaire, puis inventer le sien avec les pieds. Jouez fort puis doucement, vite puis lentement, et parlez de la différence. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1106-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-MARACAS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des maracas.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A pair of maracas, alone.",
+        "usedBy": [
+          "GS:gs1106-1:intro_illustration",
+          "GS:gs1106-2:choice:maracas"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "GS:gs1106-1:choice:tam-tam",
+          "GS:gs1106-2:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "GS:gs1106-1:choice:sifflet",
+          "GS:gs1106-2:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "GS:gs1106-1:choice:cloche",
+          "GS:gs1106-2:intro_illustration",
+          "GS:gs1106-2:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1106-3:intro_illustration",
+          "GS:gs1106-3:item:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1106-3:item:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1106-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-1:intro_audio"
+        ],
+        "transcriptFr": "Chaque instrument a sa voix. La voix va les imiter : le tam-tam fait « boum », la cloche fait « ding », les maracas font « tchic ». Un motif, c’est un morceau qui revient."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : boum, ding, tchic, boum, ding, tchic, boum. Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-1:help_audio"
+        ],
+        "transcriptFr": "Redis le motif avec moi en tapant doucement. Quel morceau revient toujours ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le morceau est boum, ding, tchic. Après « boum » vient « ding » : la cloche."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute le morceau qui revient : il a trois sons. Lequel suit « boum » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-2:intro_audio"
+        ],
+        "transcriptFr": "Ce motif-ci a deux sons pareils, puis un autre. Écoute-le bien jusqu’au bout avant de choisir."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : boum, boum, tchic, boum, boum, tchic, boum. Qu’est-ce qui vient ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-2:help_audio"
+        ],
+        "transcriptFr": "Compte les « boum » de chaque morceau. Combien y en a-t-il avant « tchic » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le morceau est boum, boum, tchic. Il faut encore un « boum » : le tam-tam."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Chaque morceau a deux « boum » avant « tchic ». Ici, on n’en a entendu qu’un."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-3:intro_audio"
+        ],
+        "transcriptFr": "Ton corps aussi peut faire de la musique : tes mains, tes genoux, tes pieds. Un grand va inventer un rythme avec toi."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-3:prompt_audio"
+        ],
+        "transcriptFr": "Fabrique un motif avec le grand : mains, genoux, pieds. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux commencer par « mains, mains, genoux », et le répéter."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1106-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1106-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}
