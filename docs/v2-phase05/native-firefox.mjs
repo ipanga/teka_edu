@@ -16,7 +16,8 @@
  * TEKA_V2_PROBE_MONTH=november (Phase 06-B, 2026-12-07): probes a November 2026 day instead (any day of
  * docs/v2-november/COVERAGE.tsv, its batch from that matrix, content/v2/november/<day>/<grade>.json, lesson key
  * "pilot.november.<lessonId>"); OUTDIR receives <DAY>-b<batch>-native-firefox.json. Unset: exactly the September
- * behaviour above.
+ * behaviour above. TEKA_V2_PROBE_MONTH=january (Phase 06-C) likewise with docs/v2-january/COVERAGE.tsv, days 2027-01-DD,
+ * content/v2/january, "pilot.january.<lessonId>".
  *
  * Not covered, unlike probe-batch-day.cjs: axe, screenshots, media hashes and decoding, audio, touch.
  * The report is NOT read by browser-coverage.cjs and does not stand for the "firefox" engine there.
@@ -29,16 +30,17 @@ import { isAbsolute, join, relative, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const MONTH = process.env.TEKA_V2_PROBE_MONTH ?? "september";
-if (!["september", "november"].includes(MONTH)) throw new Error("TEKA_V2_PROBE_MONTH must be unset or november");
-const COVERAGE = MONTH === "november" ? "docs/v2-november/COVERAGE.tsv" : "docs/v2-phase04/SEPTEMBER-COVERAGE.tsv";
+if (!["september", "november", "january"].includes(MONTH)) throw new Error("TEKA_V2_PROBE_MONTH must be unset, november or january");
+const MATRIX_MONTH = MONTH === "november" || MONTH === "january";
+const COVERAGE = MATRIX_MONTH ? `docs/v2-${MONTH}/COVERAGE.tsv` : "docs/v2-phase04/SEPTEMBER-COVERAGE.tsv";
 const coverageRows = () => {
   const lines = readFileSync(COVERAGE, "utf8").trim().split(/\r?\n/);
   const names = lines.shift().split("\t");
   return lines.map((l) => Object.fromEntries(l.split("\t").map((v, i) => [names[i], v])));
 };
-const DAYS = MONTH === "november" ? [...new Set(coverageRows().map((r) => r.date))] : ["2026-09-16", "2026-09-17", "2026-09-21"];
+const DAYS = MATRIX_MONTH ? [...new Set(coverageRows().map((r) => r.date))] : ["2026-09-16", "2026-09-17", "2026-09-21"];
 const GRADES = ["PS", "MS", "GS"];
-const BATCH = MONTH === "november" ? (coverageRows().find((r) => r.date === process.argv[2])?.batch ?? "x") : "3";
+const BATCH = MATRIX_MONTH ? (coverageRows().find((r) => r.date === process.argv[2])?.batch ?? "x") : "3";
 const SESSION_COOKIE = "teka3e.session_token";
 const EXE = process.env.TEKA_V2_FIREFOX ?? "/Applications/Firefox.app/Contents/MacOS/firefox";
 

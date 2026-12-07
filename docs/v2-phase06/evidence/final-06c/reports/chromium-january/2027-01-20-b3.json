@@ -1,0 +1,122 @@
+{
+  "day": "2027-01-20",
+  "batch": "3",
+  "result": "passed",
+  "checks": 570,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 4,
+        "other": 2,
+        "audio": 10,
+        "maxAudioSeconds": 6.59,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 3,
+          "341x512": 2
+        }
+      },
+      "title": "Que fait Oka ? Dis-le dans ta langue",
+      "lessonId": "pilot.january.LSN2-PS-0112",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 7,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 3,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 1,
+        "other": 10,
+        "audio": 15,
+        "maxAudioSeconds": 10.17,
+        "sizes": {
+          "1024x440": 10,
+          "480x480": 1
+        }
+      },
+      "title": "Le rang et la bande",
+      "lessonId": "pilot.january.LSN2-MS-0112",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 4,
+        "square": 6,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 14,
+        "sizes": {
+          "288x288": 1,
+          "480x480": 1,
+          "768x512": 4,
+          "512x512": 4
+        }
+      },
+      "title": "Raconte l’histoire des poussins",
+      "lessonId": "pilot.january.LSN2-GS-0112",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 38,
+  "hoverChecks": 10
+}

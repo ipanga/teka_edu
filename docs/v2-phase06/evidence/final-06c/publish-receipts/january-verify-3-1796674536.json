@@ -1,0 +1,116 @@
+{
+  "tool": "teka-v2-publish-january/1",
+  "origin": "http://localhost:4430",
+  "batch": 3,
+  "mode": "plan",
+  "scope": "fixture_private_evaluation",
+  "humanMediaApproval": "none",
+  "outcome": "ok",
+  "rows": [
+    {
+      "grade": "PS",
+      "date": "2027-01-18",
+      "candidateSha256": "7428b64d6377588d6bd143e7d2fde3046ffd028743c238a1913fecf131fa0a7a",
+      "contentSha256": "3cbee33f533e6bd96af1f93ad44f2bbc64096fee8e4a5bd65592401648a1a4af",
+      "status": "already_published"
+    },
+    {
+      "grade": "MS",
+      "date": "2027-01-18",
+      "candidateSha256": "bfc6d47a0a93d8b7cf4132b84eeccd678fe5593bbbfa6ab3894b3f7e7d87057a",
+      "contentSha256": "0b2735ce3c5fd4dbd35949dddb743fbfb45ff474f92e9cd2c3efaad62a9f250b",
+      "status": "already_published"
+    },
+    {
+      "grade": "GS",
+      "date": "2027-01-18",
+      "candidateSha256": "1c52fa037c465b7e2e0c5a6321e21e5c0b8d3df1c18f8dc8c652300ba43e365f",
+      "contentSha256": "e2aa59f67ea45381a077eb897d8ae74b7071f706d8334eaf9b7e6d5c87576b41",
+      "status": "already_published"
+    },
+    {
+      "grade": "PS",
+      "date": "2027-01-19",
+      "candidateSha256": "77108077e96830a55148926fdfc23516b29f601bd76efcdc9753312863a8a27b",
+      "contentSha256": "eb639ab4c3d956b37a90148c26a9583d8f146085313a267fbd7438726f01ec6f",
+      "status": "already_published"
+    },
+    {
+      "grade": "MS",
+      "date": "2027-01-19",
+      "candidateSha256": "36df156cf8efd07890c8b02f69487090bfd4a1f75efdde6d7a60e137af985c27",
+      "contentSha256": "8c9df37fec1fa80c91c3bdc8b41988b4440aef449e0b7713a0259588d53cf8d9",
+      "status": "already_published"
+    },
+    {
+      "grade": "GS",
+      "date": "2027-01-19",
+      "candidateSha256": "95b4d8c47f6ea7c33f9be38dd24a7bb159b7d1e0bdfdc413c4668361ae5eeb83",
+      "contentSha256": "f8de4908b10d2219b43f8d01904ce7f291595455925ef19ab775d8e68a749d1f",
+      "status": "already_published"
+    },
+    {
+      "grade": "PS",
+      "date": "2027-01-20",
+      "candidateSha256": "e688e7e1c58af17db9e42362a16b6995bc3ac93672446ca399fa6a66c17a1d63",
+      "contentSha256": "0ff996e652696f16d5a741c4f46a094fc45000bcb6795246b345c6a3bc81ff47",
+      "status": "already_published"
+    },
+    {
+      "grade": "MS",
+      "date": "2027-01-20",
+      "candidateSha256": "fc09ff4f7239fc1f5dd45c4ea32dad6d0a9904505a2b4994a3eef4188846c555",
+      "contentSha256": "52acf7dcd3e2c0ad17c9daada8ba03695a7426866c49a40ea519d685b4072ac5",
+      "status": "already_published"
+    },
+    {
+      "grade": "GS",
+      "date": "2027-01-20",
+      "candidateSha256": "ac399c28842cf7d94f9b1840d73ef9d726c443b0d22178beb23cd9ae3f4b2659",
+      "contentSha256": "88d4fb86f04e7b6fce255cb456a2ea5055f7c4ae86c06d6e13c4146bbc590ec6",
+      "status": "already_published"
+    },
+    {
+      "grade": "PS",
+      "date": "2027-01-21",
+      "candidateSha256": "2125f493a3b7412865f3355c9798bf1ada554c465fff1bcedc7c2b512f64a9f8",
+      "contentSha256": "6632dab182336864022e0fb537fee67432157362c5f89f38f67c2a37228d4f5d",
+      "status": "already_published"
+    },
+    {
+      "grade": "MS",
+      "date": "2027-01-21",
+      "candidateSha256": "4d1a5462f7ecd8ec521a2b036862a7d64811640794f67176fb7c0934a20296c1",
+      "contentSha256": "23ea244f1248dd40d1521039fa2a086218ee03c51a56d2c51bfa8c3fc6e85724",
+      "status": "already_published"
+    },
+    {
+      "grade": "GS",
+      "date": "2027-01-21",
+      "candidateSha256": "61337c8ed52493cc14e216fcc240b45847e72ede383e5b40d4395096233d986f",
+      "contentSha256": "938b1151e5cffa490eeaf610b84c071f944f19ea6567dbbd8d678f051d8933ff",
+      "status": "already_published"
+    },
+    {
+      "grade": "PS",
+      "date": "2027-01-22",
+      "candidateSha256": "a30dcb4066671cd74cc3382f0b9ee6314004887f3b06cf75ead6941399decc48",
+      "contentSha256": "7983bc8d8378b6bb8b63c27b6a2a6e5daa7cf70bcb1f68e2bd522ab1fa0c9279",
+      "status": "already_published"
+    },
+    {
+      "grade": "MS",
+      "date": "2027-01-22",
+      "candidateSha256": "f1eb3e08e54788445e5e55d83a9f384c5b83a182c2cccd21dfd54200fb6ebbe4",
+      "contentSha256": "a56bea5d58aca5c2c77eef1c03860a1024fbc2b1d4474b4679354118586d6b77",
+      "status": "already_published"
+    },
+    {
+      "grade": "GS",
+      "date": "2027-01-22",
+      "candidateSha256": "044c5422a8dff9cf68b328f6bfd186f893135e08a416bf4a053ffd6e650973d2",
+      "contentSha256": "370b27012161491b50f4d4dfa5aba0fc8ad22240c6bd38b90ff71e8ff84ae28c",
+      "status": "already_published"
+    }
+  ]
+}

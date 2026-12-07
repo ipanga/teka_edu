@@ -1,0 +1,69 @@
+{
+  "mode": "keyboard",
+  "day": "2027-01-13",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Une de plus dans le panier",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "keyboard": {
+        "tabPresses": 16,
+        "focusedActivations": 10,
+        "withVisibleFocusStyle": 10
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Sous la table, sur la chaise",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "keyboard": {
+        "tabPresses": 32,
+        "focusedActivations": 18,
+        "withVisibleFocusStyle": 18
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "title": "La graine de haricot",
+      "kinds": [
+        "order_sequence",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "order_sequence",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "keyboard": {
+        "tabPresses": 50,
+        "focusedActivations": 26,
+        "withVisibleFocusStyle": 26
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

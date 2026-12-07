@@ -1,0 +1,19 @@
+January 2027 local fixture browser probe (chromium 156.0.8078.4)
+days passed 4/4; assignments passed 12/12 (PS 4/4, MS 4/4, GS 4/4); checks 2523; axe findings 0
+wrong answers -> retry checked 28; quantity groups drawn checked 6; pictures-on-screen checked 147
+app layout defect observations (lesson still played): {}
+mixed-kind lessons 6/6; sort_by_group with 3 groups 0/0; lessons with 768x512 pictures 3; max audio 14 s (0 lessons > 15 s)
+
+day        b gr result retry max s  kinds
+2027-01-06 1 PS passed 2     5.64   listen_and_choose,listen_and_choose,guided_practice
+2027-01-06 1 MS passed 3     6.2    build_collection,compare_quantities,compare_quantities
+2027-01-06 1 GS passed 3     9.91   listen_and_choose,listen_and_choose,listen_and_choose
+2027-01-13 2 PS passed 2     7.21   listen_and_choose,listen_and_choose,guided_practice
+2027-01-13 2 MS passed 3     8.05   listen_and_choose,listen_and_choose,sort_by_group
+2027-01-13 2 GS passed 3     8.98   order_sequence,sort_by_group,listen_and_choose
+2027-01-20 3 PS passed 0     6.59   guided_practice,guided_practice
+2027-01-20 3 MS passed 3     10.17  listen_and_choose,listen_and_choose,listen_and_choose
+2027-01-20 3 GS passed 2     14     order_sequence,listen_and_choose,guided_practice
+2027-01-28 4 PS passed 2     13.51  listen_and_choose,listen_and_choose,guided_practice
+2027-01-28 4 MS passed 2     11.35  listen_and_choose,sort_by_group,guided_practice
+2027-01-28 4 GS passed 3     8.8    listen_and_choose,order_sequence,listen_and_choose

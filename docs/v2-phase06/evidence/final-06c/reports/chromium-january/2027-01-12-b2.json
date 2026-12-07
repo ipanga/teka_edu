@@ -1,0 +1,127 @@
+{
+  "day": "2027-01-12",
+  "batch": "2",
+  "result": "passed",
+  "checks": 652,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 2,
+        "square": 5,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 11.55,
+        "sizes": {
+          "288x288": 2,
+          "1024x683": 1,
+          "480x480": 1,
+          "512x512": 2,
+          "430x407": 1,
+          "768x512": 2
+        }
+      },
+      "title": "La poule sur son nid",
+      "lessonId": "pilot.january.LSN2-PS-0106",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 11,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.03,
+        "sizes": {
+          "512x512": 10,
+          "480x480": 1
+        }
+      },
+      "title": "Le nombre en points, en mot, en chiffre",
+      "lessonId": "pilot.january.LSN2-MS-0106",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 1,
+        "other": 12,
+        "audio": 15,
+        "maxAudioSeconds": 7.83,
+        "sizes": {
+          "1024x440": 12,
+          "480x480": 1
+        }
+      },
+      "title": "Du plus court au plus long",
+      "lessonId": "pilot.january.LSN2-GS-0106",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 14
+}

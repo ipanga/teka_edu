@@ -1,0 +1,47 @@
+{
+  "engine": "native-firefox-bidi",
+  "day": "2027-01-07",
+  "batch": "1",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Vacances : où se cache la balle ?",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "resumedAfterReload": true
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Vacances : les syllabes des animaux",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "resumedAfterReload": true
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Vacances : promenade sur le plan",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "resumedAfterReload": true
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "failures": [],
+  "month": "january",
+  "origin": "http://localhost:4430",
+  "browserVersion": "Mozilla Firefox 161.0.1"
+}

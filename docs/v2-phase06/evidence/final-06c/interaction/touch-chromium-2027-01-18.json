@@ -1,0 +1,54 @@
+{
+  "mode": "touch",
+  "day": "2027-01-18",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Une file qui recommence",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Le panier de mangues",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Problèmes de poussins",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

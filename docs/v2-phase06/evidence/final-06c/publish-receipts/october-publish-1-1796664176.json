@@ -1,0 +1,53 @@
+{
+  "tool": "teka-v2-publish-october/1",
+  "origin": "http://localhost:4430",
+  "batch": 1,
+  "mode": "publish",
+  "scope": "fixture_private_evaluation",
+  "humanMediaApproval": "none",
+  "outcome": "ok",
+  "rows": [
+    {
+      "grade": "PS",
+      "date": "2026-10-01",
+      "candidateSha256": "4bd168d62e206fcee0f9d02fa3ce80782be1a9c2fce1dffef870a9c4e2941465",
+      "contentSha256": "03343f9b889d1c12507a88d4f99946f74fe53f223e39bbe779070a0625079826",
+      "status": "published"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-10-01",
+      "candidateSha256": "0f4a621f094d2f417c3be6e3a77836d87434b6518d2d2be80ecdec79c1dc2ecc",
+      "contentSha256": "f10050e1d272d56d76088acc0014a6016c5e9446ba55481b9874b4c938636b71",
+      "status": "published"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-10-01",
+      "candidateSha256": "4248f1be8d3f4f4b3d6f44e2f1563ae7e553d05b1d41708dfed6c1fa5de80897",
+      "contentSha256": "d4af7cf3fece47763ab855921a6fec90cb3a364c0c49b3d128239fd35644a4ab",
+      "status": "published"
+    },
+    {
+      "grade": "PS",
+      "date": "2026-10-02",
+      "candidateSha256": "465d9fda58431a0eeded82a5131dfedecec1c1dab974e25c9659384f36cf244c",
+      "contentSha256": "d2d4345681b1ead9bf61dcc4126ca6845e4e05455cbb979c09ffef37a1b211df",
+      "status": "published"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-10-02",
+      "candidateSha256": "a7e77d53b01a50d3c584ac12d8139bde74d56628cbec550ed1a3f8f62c1ab544",
+      "contentSha256": "f0d883044754b1ae9a0490387ba8202b8da541b4c59dc5b7f6828c40113ad079",
+      "status": "published"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-10-02",
+      "candidateSha256": "e0f7f775455edfa9037f295f1b8da77e86399d49cd9b49ff28c51f695d9385ff",
+      "contentSha256": "24b005c31a3442d4741f5844198306a4772f885f176f96bcc723b98b41d1fec7",
+      "status": "published"
+    }
+  ]
+}

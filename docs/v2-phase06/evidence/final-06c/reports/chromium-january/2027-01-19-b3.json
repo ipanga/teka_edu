@@ -1,0 +1,131 @@
+{
+  "day": "2027-01-19",
+  "batch": "3",
+  "result": "passed",
+  "checks": 646,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 9,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 6.99,
+        "sizes": {
+          "256x256": 2,
+          "288x288": 1,
+          "470x318": 1,
+          "512x512": 5,
+          "480x480": 1
+        }
+      },
+      "title": "Deux ou trois ?",
+      "lessonId": "pilot.january.LSN2-PS-0111",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 4,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 7,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 7.58,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 5,
+          "1024x440": 3,
+          "288x288": 1
+        }
+      },
+      "title": "Le motif qui manque",
+      "lessonId": "pilot.january.LSN2-MS-0111",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 4,
+        "other": 7,
+        "audio": 15,
+        "maxAudioSeconds": 8.17,
+        "sizes": {
+          "418x418": 2,
+          "431x406": 1,
+          "416x420": 1,
+          "438x400": 1,
+          "512x512": 1,
+          "480x480": 1,
+          "1024x440": 4
+        }
+      },
+      "title": "La ficelle pour comparer",
+      "lessonId": "pilot.january.LSN2-GS-0111",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}

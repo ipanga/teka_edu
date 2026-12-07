@@ -2,7 +2,8 @@
  * Summarizes the per-day reports of probe-december-day.cjs (one engine) into a small evidence JSON and a text table.
  *   node docs/v2-december/tools/summarize-december-probe.cjs REPORT_DIR OUT.json OUT.txt
  * Reads only <REPORT_DIR>/2026-12-DD.json (or 2026-10-DD.json, October probe reports, Phase 06). Writes public lesson data and counts only.
- * ONE month per summary (review R-05): TEKA_V2_PROBE_MONTH=december (default), october or november (Phase 06-B), the same variable as
+ * ONE month per summary (review R-05): TEKA_V2_PROBE_MONTH=december (default), october or november (Phase 06-B) or january
+ * (Phase 06-C, reports 2027-01-DD.json), the same variable as
  * probe-december-day.cjs; reports of any other month in REPORT_DIR are ignored (and counted in the text output).
  */
 "use strict";
@@ -11,11 +12,11 @@ const path = require("node:path");
 
 const [dir, outJson, outTxt] = process.argv.slice(2);
 if (!dir || !outJson || !outTxt) throw new Error("usage: REPORT_DIR OUT.json OUT.txt");
-const MONTHS = { december: { prefix: "2026-12", label: "December" }, october: { prefix: "2026-10", label: "October" }, november: { prefix: "2026-11", label: "November" } };
+const MONTHS = { december: { prefix: "2026-12", label: "December" }, october: { prefix: "2026-10", label: "October" }, november: { prefix: "2026-11", label: "November" }, january: { prefix: "2027-01", label: "January" } };
 const MONTH = process.env.TEKA_V2_PROBE_MONTH ?? "december";
-if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_PROBE_MONTH must be december, october or november");
+if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_PROBE_MONTH must be december, october, november or january");
 const { prefix, label } = MONTHS[MONTH];
-const all = fs.readdirSync(dir).filter((f) => /^2026-(10|11|12)-\d\d\.json$/.test(f)).sort();
+const all = fs.readdirSync(dir).filter((f) => /^(2026-(10|11|12)|2027-01)-\d\d\.json$/.test(f)).sort();
 const files = all.filter((f) => f.startsWith(`${prefix}-`));
 const otherMonthReports = all.length - files.length;
 const days = [];
@@ -81,7 +82,7 @@ const totals = {
 fs.writeFileSync(outJson, `${JSON.stringify({ tool: "teka-v2-december-probe-summary/1", month: prefix, otherMonthReportsIgnored: otherMonthReports, scope: "local fictional fixture only; media not human-approved; release: none", totals, days, assignments: rows }, null, 2)}\n`);
 const pad = (s, n) => String(s).padEnd(n);
 const lines = [
-  `${label} 2026 local fixture browser probe (${days[0]?.engine ?? "?"} ${days[0]?.browserVersion ?? ""})${otherMonthReports ? `; ${otherMonthReports} report(s) of another month ignored` : ""}`,
+  `${label} ${prefix.slice(0, 4)} local fixture browser probe (${days[0]?.engine ?? "?"} ${days[0]?.browserVersion ?? ""})${otherMonthReports ? `; ${otherMonthReports} report(s) of another month ignored` : ""}`,
   `days passed ${totals.daysPassed}/${totals.days}; assignments passed ${totals.assignmentsPassed}/${totals.assignments} (PS ${totals.perGrade.PS}, MS ${totals.perGrade.MS}, GS ${totals.perGrade.GS}); checks ${totals.checks}; axe findings ${totals.axeFindings}`,
   `wrong answers -> retry checked ${totals.retriesChecked}; quantity groups drawn checked ${totals.groupsChecked}; pictures-on-screen checked ${totals.picturesChecked}`,
   `app layout defect observations (lesson still played): ${JSON.stringify(totals.appDefectObservations)}`,

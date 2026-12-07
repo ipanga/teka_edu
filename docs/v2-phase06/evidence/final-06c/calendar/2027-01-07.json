@@ -1,0 +1,94 @@
+{
+  "day": "2027-01-07",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-07",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 90,
+        "vacationCards": 11,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "MS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-07",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 90,
+        "vacationCards": 11,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "GS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-07",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 90,
+        "vacationCards": 11,
+        "badWords": 0
+      },
+      "isVacation": true
+    }
+  },
+  "nonGetRequests": 0
+}

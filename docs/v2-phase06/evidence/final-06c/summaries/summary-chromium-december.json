@@ -1,0 +1,122 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-12",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 1,
+    "daysPassed": 1,
+    "assignments": 3,
+    "assignmentsPassed": 3,
+    "perGrade": {
+      "PS": "1/1",
+      "MS": "1/1",
+      "GS": "1/1"
+    },
+    "checks": 657,
+    "axeFindings": 0,
+    "retriesChecked": 9,
+    "groupsChecked": 14,
+    "picturesChecked": 33,
+    "mixedKindLessons": 3,
+    "mixedKindLessonsPassed": 3,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 11.01,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "build_collection",
+      "compare_quantities",
+      "match_equal_sets"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "result": "passed",
+      "checks": 657,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Une feuille pour chaque tortue",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "illustrations": 7,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.35,
+      "playerMediaRequests": 12,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Autant de fruits",
+      "kinds": [
+        "build_collection",
+        "match_equal_sets",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 11,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.1,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Jusqu’à dix",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 9,
+      "picturesChecked": 13,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 11.01,
+      "playerMediaRequests": 11,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

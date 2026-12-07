@@ -1,0 +1,126 @@
+{
+  "day": "2027-01-18",
+  "batch": "3",
+  "result": "passed",
+  "checks": 639,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 5,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 7.11,
+        "sizes": {
+          "288x288": 1,
+          "430x407": 1,
+          "480x480": 1,
+          "1024x440": 3,
+          "512x512": 3
+        }
+      },
+      "title": "Une file qui recommence",
+      "lessonId": "pilot.january.LSN2-PS-0110",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 10,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 5.88,
+        "sizes": {
+          "512x512": 9,
+          "430x407": 1,
+          "418x418": 1
+        }
+      },
+      "title": "Le panier de mangues",
+      "lessonId": "pilot.january.LSN2-MS-0110",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 9,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.78,
+        "sizes": {
+          "430x407": 1,
+          "512x512": 7,
+          "480x480": 1,
+          "418x418": 1
+        }
+      },
+      "title": "Problèmes de poussins",
+      "lessonId": "pilot.january.LSN2-GS-0110",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}

@@ -1,0 +1,2 @@
+editionsTruncated=false
+{"status":200,"listed":321,"byMonth":{"2026-09":69,"2026-10":66,"2026-11":63,"2026-12":66,"2027-01":57},"visibleByMonth":{"2026-09":66,"2026-10":66,"2026-11":63,"2026-12":66,"2027-01":57},"routesWithMoreThanOneEdition":3,"editionFields":["activityCount","assignmentDate","calendar","contentSha256","createdAt","createdByMe","gradeCode","id","lessonKey","slot","status","titleFr","versionNo","visible"],"lastListed":"2027-01-29 PS"}

@@ -1,0 +1,123 @@
+{
+  "day": "2027-01-06",
+  "batch": "1",
+  "result": "passed",
+  "checks": 642,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 5.64,
+        "sizes": {
+          "512x512": 8,
+          "480x480": 1
+        }
+      },
+      "title": "Vacances : je bouge, je tape",
+      "lessonId": "pilot.january.LSN2-PS-0102",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.2,
+        "sizes": {
+          "256x256": 3,
+          "418x418": 2,
+          "480x480": 1,
+          "512x512": 3
+        }
+      },
+      "title": "Vacances : encore un, puis encore un",
+      "lessonId": "pilot.january.LSN2-MS-0102",
+      "kinds": [
+        "build_collection",
+        "compare_quantities",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 0,
+        "other": 12,
+        "audio": 15,
+        "maxAudioSeconds": 9.91,
+        "sizes": {
+          "1024x440": 12
+        }
+      },
+      "title": "Vacances : en avant, en arrière",
+      "lessonId": "pilot.january.LSN2-GS-0102",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 42,
+  "failures": [],
+  "sizes": [
+    390,
+    820,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 66,
+  "hoverChecks": 10
+}

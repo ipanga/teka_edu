@@ -1,0 +1,379 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2027-01",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 4,
+    "daysPassed": 4,
+    "assignments": 12,
+    "assignmentsPassed": 12,
+    "perGrade": {
+      "PS": "4/4",
+      "MS": "4/4",
+      "GS": "4/4"
+    },
+    "checks": 2523,
+    "axeFindings": 0,
+    "retriesChecked": 28,
+    "groupsChecked": 6,
+    "picturesChecked": 147,
+    "mixedKindLessons": 6,
+    "mixedKindLessonsPassed": 6,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 3,
+    "maxAudioSeconds": 14,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "build_collection",
+      "compare_quantities",
+      "guided_practice",
+      "listen_and_choose",
+      "order_sequence",
+      "sort_by_group"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2027-01-06",
+      "batch": "1",
+      "result": "passed",
+      "checks": 642,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    },
+    {
+      "day": "2027-01-13",
+      "batch": "2",
+      "result": "passed",
+      "checks": 666,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    },
+    {
+      "day": "2027-01-20",
+      "batch": "3",
+      "result": "passed",
+      "checks": 570,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    },
+    {
+      "day": "2027-01-28",
+      "batch": "4",
+      "result": "passed",
+      "checks": 645,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2027-01-06",
+      "batch": "1",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Vacances : je bouge, je tape",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 5.64,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-06",
+      "batch": "1",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Vacances : encore un, puis encore un",
+      "kinds": [
+        "build_collection",
+        "compare_quantities",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 11,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 6.2,
+      "playerMediaRequests": 12,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-06",
+      "batch": "1",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Vacances : en avant, en arrière",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.91,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-13",
+      "batch": "2",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Une de plus dans le panier",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.21,
+      "playerMediaRequests": 15,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-13",
+      "batch": "2",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Sous la table, sur la chaise",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "illustrations": 14,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.05,
+      "playerMediaRequests": 20,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-13",
+      "batch": "2",
+      "grade": "GS",
+      "result": "passed",
+      "title": "La graine de haricot",
+      "kinds": [
+        "order_sequence",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 18,
+      "illustrations": 13,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.98,
+      "playerMediaRequests": 24,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-20",
+      "batch": "3",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Que fait Oka ? Dis-le dans ta langue",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 7,
+      "illustrations": 6,
+      "widePictures768x512": 0,
+      "audioClips": 10,
+      "maxAudioSeconds": 6.59,
+      "playerMediaRequests": 9,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-20",
+      "batch": "3",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Le rang et la bande",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 11,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.17,
+      "playerMediaRequests": 15,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-20",
+      "batch": "3",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Raconte l’histoire des poussins",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "illustrations": 10,
+      "widePictures768x512": 4,
+      "audioClips": 15,
+      "maxAudioSeconds": 14,
+      "playerMediaRequests": 19,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-28",
+      "batch": "4",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Les poussins ont faim",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "illustrations": 10,
+      "widePictures768x512": 3,
+      "audioClips": 15,
+      "maxAudioSeconds": 13.51,
+      "playerMediaRequests": 16,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-28",
+      "batch": "4",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Poule, boule : l’histoire et ses mots",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 11.35,
+      "playerMediaRequests": 19,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2027-01-28",
+      "batch": "4",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Le chemin et le rang",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 4,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.8,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

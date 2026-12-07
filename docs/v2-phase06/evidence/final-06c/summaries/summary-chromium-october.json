@@ -1,0 +1,121 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-10",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 1,
+    "daysPassed": 1,
+    "assignments": 3,
+    "assignmentsPassed": 3,
+    "perGrade": {
+      "PS": "1/1",
+      "MS": "1/1",
+      "GS": "1/1"
+    },
+    "checks": 646,
+    "axeFindings": 0,
+    "retriesChecked": 9,
+    "groupsChecked": 0,
+    "picturesChecked": 36,
+    "mixedKindLessons": 1,
+    "mixedKindLessonsPassed": 1,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 10.26,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "listen_and_choose",
+      "order_sequence"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-10-01",
+      "batch": "1",
+      "result": "passed",
+      "checks": 646,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-10-01",
+      "batch": "1",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Les objets du jardin d’Oka",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 6.11,
+      "playerMediaRequests": 17,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-10-01",
+      "batch": "1",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Devine l’objet d’Oka",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 6.93,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-10-01",
+      "batch": "1",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Les verbes du potager",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 8,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.26,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

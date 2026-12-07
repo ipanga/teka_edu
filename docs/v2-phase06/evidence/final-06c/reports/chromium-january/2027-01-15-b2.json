@@ -1,0 +1,126 @@
+{
+  "day": "2027-01-15",
+  "batch": "2",
+  "result": "passed",
+  "checks": 622,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 6,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 6.73,
+        "sizes": {
+          "480x480": 1,
+          "415x420": 1,
+          "512x512": 4,
+          "421x415": 1,
+          "430x406": 1,
+          "288x288": 1
+        }
+      },
+      "title": "J’écoute le mot, je le redis",
+      "lessonId": "pilot.january.LSN2-PS-0109",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 4,
+        "square": 6,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 13.4,
+        "sizes": {
+          "288x288": 2,
+          "512x512": 3,
+          "768x512": 4,
+          "480x480": 1
+        }
+      },
+      "title": "Les poussins de la poule",
+      "lessonId": "pilot.january.LSN2-MS-0109",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 10.87,
+        "sizes": {
+          "512x512": 7,
+          "480x480": 1
+        }
+      },
+      "title": "Le chariot, l’arbre et la fusée",
+      "lessonId": "pilot.january.LSN2-GS-0109",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 12
+}

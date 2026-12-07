@@ -1,0 +1,124 @@
+{
+  "day": "2027-01-07",
+  "batch": "1",
+  "result": "passed",
+  "checks": 645,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 9,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.28,
+        "sizes": {
+          "512x512": 8,
+          "438x400": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Vacances : où se cache la balle ?",
+      "lessonId": "pilot.january.LSN2-PS-0103",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 8,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 6.85,
+        "sizes": {
+          "512x512": 6,
+          "430x406": 2,
+          "288x288": 2,
+          "416x421": 1
+        }
+      },
+      "title": "Vacances : les syllabes des animaux",
+      "lessonId": "pilot.january.LSN2-MS-0103",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 10,
+        "square": 0,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.79,
+        "sizes": {
+          "768x512": 10
+        }
+      },
+      "title": "Vacances : promenade sur le plan",
+      "lessonId": "pilot.january.LSN2-GS-0103",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}

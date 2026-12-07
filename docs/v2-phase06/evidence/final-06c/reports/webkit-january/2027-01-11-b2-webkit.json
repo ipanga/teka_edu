@@ -1,0 +1,126 @@
+{
+  "day": "2027-01-11",
+  "batch": "2",
+  "result": "passed",
+  "checks": 689,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 8,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 8.74,
+        "sizes": {
+          "430x407": 4,
+          "288x288": 1,
+          "256x256": 3,
+          "480x480": 1,
+          "512x512": 3
+        }
+      },
+      "title": "Trois, toujours trois",
+      "lessonId": "pilot.january.LSN2-PS-0105",
+      "kinds": [
+        "match_equal_sets",
+        "match_equal_sets",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 4,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 6,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 1,
+        "other": 10,
+        "audio": 15,
+        "maxAudioSeconds": 6.61,
+        "sizes": {
+          "1024x440": 10,
+          "480x480": 1
+        }
+      },
+      "title": "Le ruban le plus long",
+      "lessonId": "pilot.january.LSN2-MS-0105",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 6,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 17,
+        "wide": 0,
+        "square": 17,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.78,
+        "sizes": {
+          "512x512": 17
+        }
+      },
+      "title": "Trois côtés ou quatre côtés ?",
+      "lessonId": "pilot.january.LSN2-GS-0105",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 7,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "match_equal_sets",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 48,
+  "hoverChecks": 14
+}

@@ -1,0 +1,69 @@
+{
+  "mode": "keyboard",
+  "day": "2027-01-06",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Vacances : je bouge, je tape",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "keyboard": {
+        "tabPresses": 18,
+        "focusedActivations": 10,
+        "withVisibleFocusStyle": 10
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Vacances : encore un, puis encore un",
+      "kinds": [
+        "build_collection",
+        "compare_quantities",
+        "compare_quantities"
+      ],
+      "fresh": true,
+      "played": [
+        "build_collection",
+        "compare_quantities",
+        "compare_quantities"
+      ],
+      "keyboard": {
+        "tabPresses": 27,
+        "focusedActivations": 17,
+        "withVisibleFocusStyle": 17
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Vacances : en avant, en arrière",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "keyboard": {
+        "tabPresses": 18,
+        "focusedActivations": 10,
+        "withVisibleFocusStyle": 10
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

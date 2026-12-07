@@ -1,0 +1,131 @@
+{
+  "day": "2027-01-13",
+  "batch": "2",
+  "result": "passed",
+  "checks": 666,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.21,
+        "sizes": {
+          "512x512": 8,
+          "418x418": 1
+        }
+      },
+      "title": "Une de plus dans le panier",
+      "lessonId": "pilot.january.LSN2-PS-0107",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 13,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.05,
+        "sizes": {
+          "512x512": 12,
+          "438x400": 1,
+          "480x480": 1
+        }
+      },
+      "title": "Sous la table, sur la chaise",
+      "lessonId": "pilot.january.LSN2-MS-0107",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 10,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 8.98,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 5,
+          "288x288": 3,
+          "430x406": 1,
+          "431x406": 1,
+          "418x418": 1,
+          "416x420": 1
+        }
+      },
+      "title": "La graine de haricot",
+      "lessonId": "pilot.january.LSN2-GS-0107",
+      "kinds": [
+        "order_sequence",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 18,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 32,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 48,
+  "hoverChecks": 18
+}

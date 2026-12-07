@@ -1,0 +1,20 @@
+ sept_attempts |        sept_attempts_md5         
+---------------+----------------------------------
+           440 | 6760ed81ce004480436650d08b15a2a1
+
+ sept_attempt_events |     sept_attempt_events_md5      
+---------------------+----------------------------------
+                4227 | 1c10aae57ef2bef7b5b5aa2e8b945a59
+
+ sept_editions |        sept_editions_md5         
+---------------+----------------------------------
+            69 | 6f1dcacc3d1b20b0fd824f12e1778ac2
+
+ sept_visible |         sept_visible_md5         
+--------------+----------------------------------
+           66 | 67e5716ec6af79f8443d82b9d736de63
+
+ attempts_oct_or_later 
+-----------------------
+                   158
+

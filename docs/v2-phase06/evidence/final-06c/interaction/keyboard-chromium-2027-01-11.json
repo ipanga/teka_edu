@@ -1,0 +1,69 @@
+{
+  "mode": "keyboard",
+  "day": "2027-01-11",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Trois, toujours trois",
+      "kinds": [
+        "match_equal_sets",
+        "match_equal_sets",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "match_equal_sets",
+        "match_equal_sets",
+        "listen_and_choose"
+      ],
+      "keyboard": {
+        "tabPresses": 16,
+        "focusedActivations": 10,
+        "withVisibleFocusStyle": 10
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Le ruban le plus long",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "keyboard": {
+        "tabPresses": 19,
+        "focusedActivations": 13,
+        "withVisibleFocusStyle": 13
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Trois côtés ou quatre côtés ?",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "keyboard": {
+        "tabPresses": 46,
+        "focusedActivations": 22,
+        "withVisibleFocusStyle": 22
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

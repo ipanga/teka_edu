@@ -1,0 +1,238 @@
+Teka Edu V2 Phase 06-C integration candidate: integrated LOCAL regression September 2026 -> January 2027 (2026-12-07)
+=====================================================================================================================
+
+Scope: local implementation and isolated testing only. Nothing deployed, pushed or published outside the disposable
+local database teka_test_p06c_final; no production or VPS access; no paid service; no signing key. V2 stays disabled
+in production. Every check below was run by the QA agent (Claude Code): SELF-VERIFICATION, NOT an independent review;
+no fresh-context reviewer looked at this run or at its tool changes. No human gate (educator, French listening,
+illustration/rights, supervised child/device tests, owner acceptance) is closed by anything here. January content and
+media are candidates (792 Piper clips nobody has listened to).
+
+Status words: EXECUTED = run in this session on this commit; REUSED = taken from earlier evidence, not re-run;
+NOT EXECUTED = not done.
+
+Candidate: worktree /Users/Apple/.codex/worktrees/teka-v2-int06c/teka_edu, branch claude/v2-integration-06c.
+Integration head b3c3b8d. Tool-only commit 8ede1c7 (publish-december.mjs, probe-december-day.cjs,
+summarize-december-probe.cjs, docs/v2-phase05/native-firefox.mjs accept month january = 2027-01; unset/other months
+unchanged). `git diff b3c3b8d 8ede1c7 -- src` is EMPTY. Build, unit, typecheck, lint and integration all ran on 8ede1c7
+from a clean tree (build-head / static-head: 8ede1c7, no uncommitted change; integration-head: 8ede1c7, only this
+untracked evidence folder).
+Run folder (scripts, verbose logs, private fictional accounts; not committed): /private/tmp/teka-p06c-final/
+(adapted copies of the 06-B scripts in /private/tmp/teka-p06b-final/: DB guard = exactly teka_test_p06c_final, app port
+4430, the child-preview check on 4431, month roots + a "store" mode). Bulky files (full screenshots 1440/820/390, app logs,
+build log, media resolution, visible-edition export, verbose unit/integration logs) in
+/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/final-06c/ (SHA256SUMS there).
+
+Setup
+-----
+- Node 24.23.0. build.sh = `env -i ... next build` (standalone, no runtime env), copied to /private/tmp/teka-p06c-final/
+  standalone. Exit 0 (EXECUTED). Worktree .next deleted at the end.
+- Server: standalone server.js on http://localhost:4430 only, NODE_ENV=production, TEKA_ENV=ci, TEKA_V2_FOUNDATION=fixture,
+  TEKA_EDITORIAL_FEATURE=fixture, phase05b layered local test env retargeted to teka_test_p06c_final; one server per
+  fixture day, stopped after use (pid + cwd checked). Ports used: 4430, 4431 only; all free at the end.
+- Publication used ONE month root per server (editorial media checks use the first manifest of a store, see REVIEW-HUB);
+  every browser check used the multi-month store (below).
+- Local test cluster 127.0.0.1:45530 (PostgreSQL 17). Mailpit container teka-v2-phase04-mailpit-qa started for the
+  fictional editorial owner, kept up for the second fictional household and the integration suite, stopped at the end.
+- Browsers: Playwright 1.64.1 Chromium 156.0.8078.4 and WebKit 27.2 headless (Playwright WebKit is NOT Safari);
+  installed stock Firefox 161.0.1 over WebDriver BiDi (native-firefox.mjs).
+
+1. Database and migrations (EXECUTED)
+-------------------------------------
+- teka_test_p06c_final = pg_dump -Fc of teka_test_phase05b_candidate -> pg_restore --single-transaction (same source and
+  method as 06-B: it carries September 2026, 69 editions / 66 visible, and the fictional family with its 440 September
+  attempts). Per-table row counts equal to the source. Class fictional_fixture, marker 0023_production_purpose.
+  teka_test_p06b_final and teka_test_p06c_multimonth were never opened (the scripts refuse any other name).
+- Normal migrator (repository runner tsx scripts/db/migrate.ts, teka_migrator, one transaction, no override, no manual
+  constraint change): run 1 "applied 1 new migration(s); 28 recorded in total" exit 0; run 2 "applied 0 ...; 28" exit 0.
+- Journal 28 rows; last hash 234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab = sha256 of the current
+  src/server/db/migrations/0027_v2_calendar_learning_days.sql. State diff: CHECK lesson_edition_pilot_window gone,
+  triggers daily_assignment_learning_day and lesson_edition_learning_day added; data unchanged (db/state-*.txt).
+
+2. Publication through the editorial path, plan -> publish -> verify, no SQL write (EXECUTED)
+------------------------------------------------------------------------------------------
+docs/v2-december/tools/publish-december.mjs with TEKA_V2_MONTH, each month on its own root:
+  October  media-root-v1            batches 1-5: 15/15 steps exit 0; verify 66 already_published, lookups exact x5
+  November media-root-v5            batches 1-5: 15/15 steps exit 0; verify 63 already_published, lookups exact x5
+  December r3 media-root            batches 1-5: 15/15 steps exit 0; verify 66 already_published, lookups exact x5
+  January  media-root-v1            batches 1-4: 12/12 steps exit 0; verify 57 already_published, lookups exact x4
+           (batch 5: "candidates:none_in_batch", exit 1, EXPECTED: January has 4 batches, 4/5/5/5 days)
+November: a fresh database holds no earlier November edition, so the current (corrected) November content was published
+as version 1 of each lesson; --correct was not needed (the playbook rule applies to a batch that already holds a
+corrected lesson). The November content is the branch's current files (receipt candidate digests = the files).
+Incident (harness/session, not the app): the 3-hour usage-limit pause expired the fictional editorial owner's session;
+the first November plan answered 401 session_expired before any write (receipt kept, outcome failed; run folder
+expired-1/). A new fictional owner was seeded by the same flow and publication resumed. The same expiry happened before
+the editorial list check (expired-2/); a third fictional owner was seeded for it.
+
+Read-only DB cross-check (verify-publish.sh -> db/publish-db-check.txt): October 66/66, November 63/63, December 66/66,
+January 57/57 receipt rows match exactly one VISIBLE published edition with the same content_sha256; mismatches 0; DB
+editions without a receipt row 0.
+
+RECONCILIATION (db/db-month-counts.txt)
+  | Month   | Learning days | Grades | Expected visible | Editions | Visible | Superseded (history) |
+  |---------|---------------|--------|------------------|----------|---------|----------------------|
+  | 2026-09 | 22            | 3      | 66               | 69       | 66      | 3 (earlier versions) |
+  | 2026-10 | 22            | 3      | 66               | 66       | 66      | 0                    |
+  | 2026-11 | 21            | 3      | 63               | 63       | 63      | 0                    |
+  | 2026-12 | 22            | 3      | 66               | 66       | 66      | 0                    |
+  | 2027-01 | 19            | 3      | 57               | 57       | 57      | 0                    |
+  | Total   | 106           |        | 318              | 321      | 318     | 3                    |
+  Per grade: PS 106, MS 106, GS 106 visible routes, each on 106 distinct dates; per month and grade 22/22/21/22/19.
+  teka_v2.daily_assignment holds 0 rows: the fixture path publishes into teka_v2_pilot.visible_edition; the 318 "visible
+  daily assignments" are these 318 visible routes. 321 - 318 = the 3 September editions superseded in Phase 04/05.
+Editorial home as the owner (editorial-list-check.txt): 200, listed 321 (09:69, 10:66, 11:63, 12:66, 01:57), visible
+  66/66/63/66/57, editionsTruncated=false, 3 routes listed with more than one edition = earlier versions preserved in the
+  history.
+
+3. Multi-month media store (EXECUTED)
+------------------------------------
+docs/v2-phase06/tools/build-media-store.py --out /private/tmp/teka-p06c-final/media-store (media-store-build.txt), exit 0,
+5 manifests, every copied file re-hashed:
+  1 September /private/tmp/teka-v2-phase05b.Wl0K8L/media      185af54c... entries 1278 files 1194
+  2 October   v2-october-2026/media-root-v1                   c263de2d... entries 1368 files 1296
+  3 November  v2-november-2026/media-root-v5                  11ecd292... entries 1343 files 1250
+  4 December  v2-december-2026-r3/media-root                  5ffdea1b... entries 1264 files 1157
+  5 January   v2-january-2027/media-root-v1                   30f83732... entries 1211 files 1138
+Resolution with the APP's code (scripts/resolve-check.ts: loadPilotFixtureIndexes / pilotMediaIndexFor over the 318
+visible editions; media-resolution.json): UNRESOLVED 0.
+  Sep 66/66 (1742 uses, 1243 refs, 1181 files) -> manifest 1; Oct 66/66 (1866/1362/1296) -> 2; Nov 63/63 (1772/1318/1241)
+  -> 3; Dec 66/66 (1793/1258/1157) -> 4; Jan 57/57 (1563/1206/1138) -> 5.
+Library covers (navigation/2027-01-29.json, Chromium, store server, day 2027-01-29): per grade 106 cards = Sep 22 +
+  Oct 22 + Nov 21 + Dec 22 + Jan 19; covers loaded 106/106, broken 0, MISSING 0 (PS: two cards "ambiguous" Sep/Dec =
+  the same title « Les couleurs du marché », O-2 of 06-B, both loaded). Every library-media response 200 (PS 65, MS 69,
+  GS 71 fetched by the page). Also 2027-01-08 (91 cards/grade, 0 missing) and 2026-12-31 (87/grade, 0 missing).
+  One card of EVERY month opened per grade: revision player shows its title, 0 POST.
+
+4. Browser probes (EXECUTED; strict layout: 1440x900 and 390x844 on every practice screen and after every wrong answer +
+   « Réessayer »; axe; media bytes; every scorable activity answered wrong first, then right; store server)
+-----------------------------------------------------------------------------------------------------------------
+| Set                          | Engine           | Days  | Lessons | Checks | Layout | Hover | axe | Failures |
+|------------------------------|------------------|-------|---------|--------|--------|-------|-----|----------|
+| January, ALL days            | Chromium 156     | 19/19 | 57/57   | 12228  | 858    | 266   | 0   | 0        |
+| January + tablet 820x1180    | Chromium 156     | 4/4   | 12/12   | 2523   | 264    | 54    | 0   | 0        |
+| January sample               | WebKit 27.2      | 9/9   | 27/27   | 5869   | 410    | 132   | 0   | 0        |
+| October / Nov / Dec sample   | WebKit 27.2      | 3/3   | 9/9     | 1914   | 130    | 30    | 0   | 0        |
+| October / Nov / Dec sample   | Chromium 156     | 3/3   | 9/9     | 2006   | 140    | 36    | 0   | 0        |
+| January native Firefox       | Firefox 161 BiDi | 3/3   | 9/9     | (play + reload/resume only; no axe/layout/media checks) |
+Chromium January played all 7 kinds (build_collection, compare_quantities, guided_practice, listen_and_choose,
+  match_equal_sets, order_sequence, sort_by_group); wrong->retry checked 143; 717 pictures-on-screen checks; 34/34
+  mixed-kind lessons; max audio 14.05 s (GS 2027-01-14), 0 clips > 15 s; no layout defect observation.
+Days: WebKit January 01-05, 08, 11, 14, 18, 21, 25, 27, 29 (all 4 batches, all grades); WebKit 10-09, 11-18, 12-17;
+  Chromium 10-01, 11-03, 12-02; tablet 01-06, 13, 20, 28 (three sizes 390/820/1440 in one run); Firefox 01-07, 01-14,
+  01-26 (kinds played: guided_practice, listen_and_choose, order_sequence, sort_by_group; resumedAfterReload true).
+Per-set summaries: summaries/summary-<set>.json/.txt (repository summarizer); per-day reports: reports/<set>/;
+  4 compressed screenshots in screenshots/ (full set in the external evidence folder).
+
+5. Interaction coverage (EXECUTED; scripts/interact.cjs, calendar.cjs, nav.cjs, iso3.mjs; store server)
+-------------------------------------------------------------------------------------------------------
+Keyboard only (Chromium 1440x900; Tab / Shift+Tab + Enter, no mouse): 2027-01-06, 01-11, 01-13, 01-15, PS/MS/GS =
+  12/12 lessons completed, fresh runs; ALL 7 mechanics (build_collection, compare_quantities, match_equal_sets,
+  order_sequence, sort_by_group, listen_and_choose, guided_practice); 293 Tab presses, 169 activations, every focused
+  control with a non-"none" outline/box-shadow (observation only, not a visual focus review).
+Touch (emulated hasTouch at 390x844, locator.tap()): Chromium 2027-01-18 PS/MS/GS (listen_and_choose, guided_practice,
+  build_collection) and WebKit 2027-01-19 MS/GS (listen_and_choose, guided_practice, order_sequence): 5/5 completed.
+  Emulated touch only, no real device.
+Audio (Chromium, 2027-01-20 PS/MS/GS; headless: "playing" = play() resolved, nobody listened): « Réécouter » at intro
+  "playing" 3/3; first practice prompt URL aborted before it was requested -> no-sound panel with the text, data-silent
+  true, choices still enabled (2/4/7) 3/3; route removed, « Remettre le son » -> 206, "playing", panel gone 3/3;
+  practice replay "playing" 3/3; reload in the SECOND activity's practice resumes there (activityIndex 1) 3/3.
+No answer disclosure before the response (answers mode, every practice screen before answering): 2027-01-07, 01-12,
+  01-19, 01-25 and 2026-12-03, PS/MS/GS = 15 lessons, 45 practice screens (36 January), kinds compare_quantities,
+  guided_practice, listen_and_choose, match_equal_sets, order_sequence, sort_by_group: 0 is-correct/is-wrong/is-dim/
+  [data-result] markers, 0 « Bravo », 58/58 comparable card sets uniform. (build_collection was not in this sample; it
+  was covered for November in 06-B, REUSED.) The lesson JSON sent to the browser still contains the answer keys.
+Calendar incl. optional vacation days (calendar/<day>.json; Chromium; nothing written, 0 non-GET requests):
+  | Day        | API duringVacation | Child home badge « Jour de vacances : activité facultative » | Parent note + « facultative (vacances) » | overdue/catch-up words | Library vacation cards |
+  | 2027-01-05 | true x3            | 1 x3                                                         | yes x3                                  | 0                      | 9 of 88                |
+  | 2027-01-06 | true x3            | 1 x3                                                         | yes x3                                  | 0                      | 10 of 89               |
+  | 2027-01-07 | true x3            | 1 x3                                                         | yes x3                                  | 0                      | 11 of 90               |
+  | 2027-01-08 | true x3            | 1 x3                                                         | yes x3                                  | 0                      | 12 of 91               |
+  | 2027-01-11 | false x3 (control) | 0                                                            | no                                      | 0                      | 12 of 92               |
+  | 2026-12-23 | true x3            | 1 x3                                                         | yes x3                                  | 0                      | 3 of 82                |
+  | 2026-11-05 | true x3            | 1 x3                                                         | yes x3                                  | 0                      | 1 of 48                |
+  | 2026-10-09 | false x3 (control) | 0                                                            | no                                      | 0                      | 0 of 29                |
+  Words searched: /retard|à rattraper|rattrapage|overdue/i on child home, parent zone and library, after removing the
+  app's own reassuring note (« … aucun retard n'est compté et il n'y a rien à rattraper. »). Vacation card count on
+  01-08 = Nov 5-6 + Dec 23, 24, 28-31 + Jan 5-8 = 12, as expected. Before any lesson of those days was played (first
+  run, calendar/first-run-harness-bug/) the vacation greeting « Bonjour <prénom> ! C'est les vacances. Si tu en as envie,
+  touche le gros bouton vert… » showed for all grades on Jan 5-8; the final run (after the probes) shows the badge with
+  the « Bravo » greeting.
+  Harness corrections, not app defects: run 1 did not normalise the app's U+202F narrow no-break spaces (note not found)
+  and flagged lesson titles such as « La pièce qui manque » (/manqu/); run 2 flagged the November story title « Nino rattrape la
+  chèvre » (bare /rattrap/). Both patterns narrowed; only run 3 is counted (all 8 days passed).
+Library navigation across the 5 months: section 3 (2027-01-29, 2027-01-08, 2026-12-31; day lesson = matrix title 3/3
+  each; one card per month opened per grade, 0 writes).
+Earlier editions preserved: editorial list shows 321 editions incl. the 3 superseded September versions next to the
+  visible ones (section 2); no edition was removed by later publications.
+Household/child isolation, live (isolation/isolation-live.json): a SECOND fictional adult signed up (Mailpit), created
+  its OWN household (201) and child (201), sees its own pilot page (200) and child view (200). For each of the first
+  family's 3 children: child view 404, library page 404, write 404, day media (a digest of that grade's 2027-01-29
+  lesson) 404, library media 404, the same day-media digest asked with its own child id 404; no title/progress in any
+  body. Control: the first family gets the same day and library media 200 with the exact SHA-256 (6/6). PASSED.
+  (A first iso3 run found no media URL in the child view JSON: harness, kept as isolation-live-first-harness-bug.json;
+  fixed by taking digests from the visible edition export.)
+  REUSED as well: integration tests rls/isolation, v2-pilot-family "another household's owner", v2-pilot-library
+  (section 6, re-run on this commit).
+September progress unchanged (db/sept-progress-before.txt = state of the fresh clone before migration; -after.txt after
+  ALL publications and ALL browser runs): attempts 440 md5 6760ed81...; attempt events 4227 md5 1c10aae5...;
+  editions 69 md5 6f1dcacc...; visible 66 md5 67e5716e...: IDENTICAL. Attempts dated October or later 0 -> 158 (this
+  regression's own test runs).
+
+6. Static checks and suites on 8ede1c7 (EXECUTED)
+-------------------------------------------------
+- npm run -s test:unit: 71 files, 1639/1639 passed; typecheck exit 0; lint exit 0.
+- FULL integration suite (repository runner scripts/test/run-redacted.ts, all files, Mailpit up): 51 files passed,
+  1 skipped (production-purpose.test.ts, describe.skipIf(!LAB): needs the dedicated lab cluster, skipped by design);
+  920 tests passed, 21 skipped, 0 failed; redaction 11777 values registered, artifact scan 0 hits; database list identical
+  before and after. A first attempt failed 51 files at setup (DATABASE_ADMIN_URL reset to a non-postgres DB by my
+  script sourcing order): harness bug, no test ran against a database; fixed and re-run; only the re-run is counted
+  (first log kept in the external folder, integration-first-harness-bug/).
+
+7. Child preview (EXECUTED)
+---------------------------
+child-preview.sh --check --media-store /private/tmp/teka-p06c-final/media-store --db teka_test_p06c_final --day
+2027-01-29 --port 4431: exit 0 ("store of 5 month manifests"; / 200, unauthenticated child page 303 -> /connexion,
+/api/health/ready 200), server stopped, port free (child-preview-check.txt, ids redacted). REVIEW-HUB.md « Aperçu enfant »
+now has the 06-C preview as the current one (older entries kept as history); the fictional account file
+/private/tmp/teka-p06c-final/family-private.json is chmod 600 and only its path is written anywhere.
+
+8. Executed / reused / not executed
+-----------------------------------
+| Item                                                             | Status        |
+|------------------------------------------------------------------|---------------|
+| Build on clean tree, src unchanged vs b3c3b8d                    | EXECUTED      |
+| New DB, normal migrator to 0027 (journal 28, hash)               | EXECUTED      |
+| Publish Oct/Nov(v5)/Dec(r3)/Jan(v1), verify, DB cross-check      | EXECUTED      |
+| September editions/progress                                      | REUSED clone of the Phase 05-B fixture (as 06-B); fingerprint EXECUTED |
+| Reconciliation 318 visible                                       | EXECUTED      |
+| Media store 5 months, 0 unresolved, 0 missing covers             | EXECUTED      |
+| Chromium all 57 January lessons (1440+390)                       | EXECUTED      |
+| Tablet 820 sample                                                | EXECUTED      |
+| WebKit 9 January days + 3 earlier days                           | EXECUTED      |
+| Native Firefox January 3 days                                    | EXECUTED      |
+| Playwright Firefox                                               | NOT EXECUTED (fails at launch here, 06-B) |
+| axe (as the probe does)                                          | EXECUTED (0 findings) |
+| Keyboard all 7 mechanics, touch, audio/blocked clip/resume       | EXECUTED (Chromium; touch also WebKit) |
+| No answer disclosure (45 screens, 36 January)                    | EXECUTED      |
+| Calendar + vacation wording                                      | EXECUTED      |
+| Library across 5 months                                          | EXECUTED      |
+| Earlier editions preserved                                       | EXECUTED      |
+| Household/child isolation (live second household + suites)       | EXECUTED      |
+| Unit / typecheck / lint / FULL integration                       | EXECUTED      |
+| child-preview --check with --media-store                         | EXECUTED      |
+| Chromium all days of Sep/Oct/Nov/Dec on this build               | NOT EXECUTED (samples only; full months in 06-B/04/05, REUSED) |
+| Keyboard/audio in WebKit/Firefox                                 | NOT EXECUTED  |
+| Real devices, real Safari/iOS/Android, screen reader             | NOT EXECUTED (human gate) |
+| French listening, educator, rights, owner acceptance             | NOT EXECUTED (human gates) |
+| 05-C release rehearsal at 0027, rollback rehearsal               | NOT EXECUTED here (rollback REUSED from review-fixes) |
+| Fresh-context review of this run and of 8ede1c7                  | NOT EXECUTED  |
+
+Failures: no application or content failure was found. Harness/session problems met and fixed (tool or harness only):
+editorial session expiry after the usage-limit pause (x2, reseeded), calendar word patterns (x2), iso3 media URL
+source, integration env ordering. Expected non-zero exit: January publish batch 5 (none_in_batch).
+
+Databases: teka_test_p06c_final CREATED and KEPT (fictional; 28 migrations; 321 editions, 318 visible; extra fictional
+editorial owners x3 and one second fictional household from this run) for the owner's supervised child preview. No other
+database was created or left behind (DB list before/after: only teka_test_p06c_final added). No app process left on
+4430-4439. Mailpit stopped.

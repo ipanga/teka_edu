@@ -1,0 +1,66 @@
+{
+  "firstFamilyControl": {
+    "PS": {
+      "day": "no-url",
+      "lib": {
+        "status": 200,
+        "digestOk": true,
+        "len": 14786
+      }
+    },
+    "MS": {
+      "day": "no-url",
+      "lib": {
+        "status": 200,
+        "digestOk": true,
+        "len": 21334
+      }
+    },
+    "GS": {
+      "day": "no-url",
+      "lib": {
+        "status": 200,
+        "digestOk": true,
+        "len": 14662
+      }
+    }
+  },
+  "secondAccountSignIn": "signed_in",
+  "householdCreated": 201,
+  "childCreated": 201,
+  "ownPilotPage": 200,
+  "PS": {
+    "view": 404,
+    "viewLeaks": false,
+    "library": 404,
+    "libraryLeaks": false,
+    "write": 404,
+    "writeLeaks": false,
+    "dayMedia": "no-url",
+    "libraryMedia": 404,
+    "dayMediaAsOwnChild": "n/a"
+  },
+  "MS": {
+    "view": 404,
+    "viewLeaks": false,
+    "library": 404,
+    "libraryLeaks": false,
+    "write": 404,
+    "writeLeaks": false,
+    "dayMedia": "no-url",
+    "libraryMedia": 404,
+    "dayMediaAsOwnChild": "n/a"
+  },
+  "GS": {
+    "view": 404,
+    "viewLeaks": false,
+    "library": 404,
+    "libraryLeaks": false,
+    "write": 404,
+    "writeLeaks": false,
+    "dayMedia": "no-url",
+    "libraryMedia": 404,
+    "dayMediaAsOwnChild": "n/a"
+  },
+  "result": "failed"
+}

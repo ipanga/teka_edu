@@ -1,0 +1,127 @@
+{
+  "day": "2027-01-26",
+  "batch": "4",
+  "result": "passed",
+  "checks": 630,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.51,
+        "sizes": {
+          "288x288": 1,
+          "512x512": 7,
+          "480x480": 1
+        }
+      },
+      "title": "J’ai mal, je le dis",
+      "lessonId": "pilot.january.LSN2-PS-0116",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 8.79,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 7
+        }
+      },
+      "title": "Mes sens et mon corps à moi",
+      "lessonId": "pilot.january.LSN2-MS-0116",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 9.38,
+        "sizes": {
+          "430x406": 1,
+          "480x480": 1,
+          "416x420": 1,
+          "512x512": 6,
+          "415x420": 1,
+          "288x288": 2
+        }
+      },
+      "title": "Une lettre, un son du début",
+      "lessonId": "pilot.january.LSN2-GS-0116",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 14
+}

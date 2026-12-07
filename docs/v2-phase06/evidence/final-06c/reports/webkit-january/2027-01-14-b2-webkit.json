@@ -1,0 +1,137 @@
+{
+  "day": "2027-01-14",
+  "batch": "2",
+  "result": "passed",
+  "checks": 687,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 2,
+        "square": 12,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 7.35,
+        "sizes": {
+          "512x512": 8,
+          "480x480": 1,
+          "288x288": 3,
+          "768x512": 2,
+          "512x360": 1,
+          "421x415": 1
+        }
+      },
+      "title": "La chèvre, la tortue et le chat",
+      "lessonId": "pilot.january.LSN2-PS-0108",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 18,
+      "playerMedia": {
+        "requests": 26,
+        "audio": 8,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 8,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 7.59,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 6,
+          "416x420": 2,
+          "430x406": 1,
+          "418x418": 1,
+          "431x406": 2,
+          "415x420": 1
+        }
+      },
+      "title": "Mou ou dur ?",
+      "lessonId": "pilot.january.LSN2-MS-0108",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 16,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 1,
+        "square": 11,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 14.05,
+        "sizes": {
+          "288x288": 2,
+          "512x512": 8,
+          "480x480": 1,
+          "768x512": 1
+        }
+      },
+      "title": "Le chat près du nid",
+      "lessonId": "pilot.january.LSN2-GS-0108",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 7,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 46,
+  "hoverChecks": 16
+}

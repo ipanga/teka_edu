@@ -120,12 +120,42 @@ docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /p
   request. The builder works in a temporary sibling folder and renames it only when everything is verified.
   **January 2027 (later):** once January's media root exists and its lessons are published into the preview database,
   rebuild the store with January's root added at the end (same command, new `--out`); nothing else changes.
+  Done in Phase 06-C (`/private/tmp/teka-p06c-final/media-store`, 5 manifests, November v5; see the current preview below).
 - The server runs in the foreground; Ctrl-C stops it. `--check` starts it and requires `/` = 200, the unauthenticated
   child page = 303/307 to `/connexion`, and `/api/health/ready` = 200 (one database probe); any other answer exits 1.
   Then it stops the server. The server log stays in a private temporary folder outside the repository and is deleted
   at the end, except after a failure (its path is printed).
 
-### Owner: all months together (multi-month preview, fictional account only)
+### Owner: CURRENT preview, September 2026 to January 2027 (fictional account only)
+
+Phase 06-C integration candidate (2026-12-07, `evidence/final-06c/LOCAL-RUN.txt`). Worktree
+`/Users/Apple/.codex/worktrees/teka-v2-int06c/teka_edu` (branch `claude/v2-integration-06c`), already built into
+`/private/tmp/teka-p06c-final/standalone`. Database `teka_test_p06c_final`: disposable, fictional, migrated to 0027 by the
+normal migrator; 321 editions, **318 lessons visible** (Sep 66, Oct 66, Nov 63, Dec 66, Jan 57). Store
+`/private/tmp/teka-p06c-final/media-store` (September, October v1, November v5, December r3, January v1; September first).
+Nothing here is published, deployed or real; V2 stays disabled in production. January content and media are candidates:
+nobody has listened to the clips, no educator or rights review (human gates open).
+
+1. Start (one command; leave the terminal open). Pick any day from 2026-09-01 to 2027-01-29; the « Bibliothèque »
+   then shows every earlier lesson of those months, with its pictures and sounds.
+   ```sh
+   cd /Users/Apple/.codex/worktrees/teka-v2-int06c/teka_edu
+   docs/v2-phase06/tools/child-preview.sh --standalone /private/tmp/teka-p06c-final/standalone \
+     --env /private/tmp/teka-p06c-final/preview-env.sh --db teka_test_p06c_final \
+     --media-store /private/tmp/teka-p06c-final/media-store \
+     --port 4431 --family /private/tmp/teka-p06c-final/family-private.json --day 2027-01-29
+   ```
+   Port 4431 must be free. Vacation days to look at: `--day 2027-01-05` (to 2027-01-08): the child home shows
+   « Jour de vacances : activité facultative ».
+2. Open `http://localhost:4431/connexion` and sign in with the **fictional** family account written in
+   `/private/tmp/teka-p06c-final/family-private.json` (chmod 600; fields `email`, an `@example.test` address, and
+   `password`; open it with a text editor). Then open the child URL the script printed for the grade.
+3. Ctrl-C stops the server. Add `--check` to step 1 to test the start without leaving a server running (passed
+   2026-12-07: `evidence/final-06c/child-preview-check.txt`).
+
+The two sections below are earlier previews, kept as history.
+
+### Owner: all months together (multi-month preview, fictional account only) — history, superseded by the 06-C preview above
 
 TEKA-V2-P06C (2026-12-07). Branch `claude/v2-multimonth-preview` (worktree
 `/Users/Apple/.codex/worktrees/teka-v2-multimonth/teka_edu`), built into `/private/tmp/teka-p06c-multimonth/standalone`.
@@ -151,7 +181,7 @@ covers, each card with its date (« 9 sept. »; the two PS « Les couleurs du ma
 on a vacation day (Nov 5-6, Dec 23-31, later Jan 5-8) the child home shows « Jour de vacances : activité
 facultative » and the parent zone says that nothing is mandatory, late or to be caught up.
 
-### Owner: open the child preview, one month (fictional account only)
+### Owner: open the child preview, one month (fictional account only) — history (Phase 06-B)
 
 Phase 06-B candidate (2026-12-07). Local run folder `/private/tmp/teka-p06b-final/` (already built; nothing real).
 Database `teka_test_p06b_final`: a disposable fictional copy holding September, October, November and December 2026

@@ -1,0 +1,126 @@
+{
+  "day": "2027-01-22",
+  "batch": "3",
+  "result": "passed",
+  "checks": 641,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 11,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.32,
+        "sizes": {
+          "512x512": 11
+        }
+      },
+      "title": "Des ronds dans le sable",
+      "lessonId": "pilot.january.LSN2-PS-0114",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 7,
+        "square": 3,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 8.68,
+        "sizes": {
+          "768x512": 7,
+          "480x480": 1,
+          "512x512": 2
+        }
+      },
+      "title": "Le chemin qu’on m’explique",
+      "lessonId": "pilot.january.LSN2-MS-0114",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 1,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.82,
+        "sizes": {
+          "512x512": 6,
+          "430x407": 1,
+          "480x480": 1,
+          "288x288": 1,
+          "768x512": 1
+        }
+      },
+      "title": "De l’œuf à la poule",
+      "lessonId": "pilot.january.LSN2-GS-0114",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 32,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 16
+}

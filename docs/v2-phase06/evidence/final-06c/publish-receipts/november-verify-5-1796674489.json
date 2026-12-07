@@ -1,0 +1,32 @@
+{
+  "tool": "teka-v2-publish-november/1",
+  "origin": "http://localhost:4430",
+  "batch": 5,
+  "mode": "plan",
+  "scope": "fixture_private_evaluation",
+  "humanMediaApproval": "none",
+  "outcome": "ok",
+  "rows": [
+    {
+      "grade": "PS",
+      "date": "2026-11-30",
+      "candidateSha256": "62e55b579820c70908ff1db981d2c4278c840c027b68d58d59b31a5e0c95ce9a",
+      "contentSha256": "25c4a6ff6bbe37577faf2d2409a00f52a8bf7ff154bd8530198179621d9bce85",
+      "status": "already_published"
+    },
+    {
+      "grade": "MS",
+      "date": "2026-11-30",
+      "candidateSha256": "2eae063b3912dba1c81b68033e53230056bfaa455d1ad8ce4856e419fb55972f",
+      "contentSha256": "24ea7b405657ffac64ff4a2d0b34bac17209e8a327571681629120704e220560",
+      "status": "already_published"
+    },
+    {
+      "grade": "GS",
+      "date": "2026-11-30",
+      "candidateSha256": "b207253d98b98317ad3ca80c8f7cb00718c5655b668af442b537c691fb0e215b",
+      "contentSha256": "bf80b7a8a6d5c90cc71763bcd6bacf1bd3f874628a97e526412f2551ed856f28",
+      "status": "already_published"
+    }
+  ]
+}

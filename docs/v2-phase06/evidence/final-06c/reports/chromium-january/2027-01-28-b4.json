@@ -1,0 +1,130 @@
+{
+  "day": "2027-01-28",
+  "batch": "4",
+  "result": "passed",
+  "checks": 645,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 3,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 13.51,
+        "sizes": {
+          "288x288": 2,
+          "480x480": 1,
+          "512x512": 3,
+          "1024x683": 1,
+          "768x512": 3
+        }
+      },
+      "title": "Les poussins ont faim",
+      "lessonId": "pilot.january.LSN2-PS-0118",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 11.35,
+        "sizes": {
+          "288x288": 4,
+          "430x407": 1,
+          "512x512": 4,
+          "1024x683": 1
+        }
+      },
+      "title": "Poule, boule : l’histoire et ses mots",
+      "lessonId": "pilot.january.LSN2-MS-0118",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 4,
+        "square": 3,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 8.8,
+        "sizes": {
+          "768x512": 4,
+          "1024x440": 5,
+          "512x512": 2,
+          "288x288": 1
+        }
+      },
+      "title": "Le chemin et le rang",
+      "lessonId": "pilot.january.LSN2-GS-0118",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 32,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 16
+}

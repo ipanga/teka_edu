@@ -1,0 +1,10 @@
+October 2026 local fixture browser probe (webkit 27.2)
+days passed 1/1; assignments passed 3/3 (PS 1/1, MS 1/1, GS 1/1); checks 613; axe findings 0
+wrong answers -> retry checked 6; quantity groups drawn checked 0; pictures-on-screen checked 33
+app layout defect observations (lesson still played): {}
+mixed-kind lessons 0/0; sort_by_group with 3 groups 0/0; lessons with 768x512 pictures 0; max audio 10.17 s (0 lessons > 15 s)
+
+day        b gr result retry max s  kinds
+2026-10-09 2 PS passed 2     7.7    listen_and_choose,listen_and_choose,guided_practice
+2026-10-09 2 MS passed 2     9.53   listen_and_choose,listen_and_choose,guided_practice
+2026-10-09 2 GS passed 2     10.17  listen_and_choose,listen_and_choose,guided_practice

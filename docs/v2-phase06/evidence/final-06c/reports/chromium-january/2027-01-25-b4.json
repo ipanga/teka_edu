@@ -1,0 +1,127 @@
+{
+  "day": "2027-01-25",
+  "batch": "4",
+  "result": "passed",
+  "checks": 668,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 6,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 5.33,
+        "sizes": {
+          "430x407": 1,
+          "512x512": 3,
+          "288x288": 3,
+          "1024x683": 1
+        }
+      },
+      "title": "Bêê, ouaf !",
+      "lessonId": "pilot.january.LSN2-PS-0115",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 13,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.53,
+        "sizes": {
+          "288x288": 5,
+          "480x480": 1,
+          "512x512": 7
+        }
+      },
+      "title": "Six en chiffre, six en objets",
+      "lessonId": "pilot.january.LSN2-MS-0115",
+      "kinds": [
+        "match_equal_sets",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 16,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.14,
+        "sizes": {
+          "512x512": 14,
+          "480x480": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Je compose une image avec des formes",
+      "lessonId": "pilot.january.LSN2-GS-0115",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "match_equal_sets",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 32,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 16
+}

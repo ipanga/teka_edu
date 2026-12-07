@@ -1,0 +1,132 @@
+{
+  "day": "2027-01-08",
+  "batch": "1",
+  "result": "passed",
+  "checks": 626,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 5,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 5.63,
+        "sizes": {
+          "288x288": 2,
+          "480x480": 1,
+          "512x512": 2,
+          "430x407": 1
+        }
+      },
+      "title": "Vacances : qui fait « piou-piou » ?",
+      "lessonId": "pilot.january.LSN2-PS-0104",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 10,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 5,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 7.3,
+        "sizes": {
+          "512x512": 4,
+          "480x480": 1,
+          "1024x440": 3,
+          "421x415": 1
+        }
+      },
+      "title": "Vacances : ding, tuiit, boum",
+      "lessonId": "pilot.january.LSN2-MS-0104",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 8,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 7.14,
+        "sizes": {
+          "480x480": 1,
+          "418x418": 1,
+          "288x288": 3,
+          "430x406": 1,
+          "512x512": 3,
+          "437x399": 1,
+          "415x420": 2,
+          "431x406": 1
+        }
+      },
+      "title": "Vacances : des mots qui chantent",
+      "lessonId": "pilot.january.LSN2-GS-0104",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 16,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 14
+}

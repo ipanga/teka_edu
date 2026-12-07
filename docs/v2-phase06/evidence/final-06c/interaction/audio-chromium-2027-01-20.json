@@ -1,0 +1,109 @@
+{
+  "mode": "audio",
+  "day": "2027-01-20",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Que fait Oka ? Dis-le dans ta langue",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "introReplay": "playing",
+      "fallback": {
+        "panel": true,
+        "errorText": true,
+        "aborted": 1,
+        "silent": "true",
+        "choicesEnabled": 2
+      },
+      "recovery": {
+        "status": 206,
+        "replay": "playing",
+        "panelGone": true
+      },
+      "practiceReplay": "playing",
+      "resume": {
+        "via": "direct",
+        "stage": "practice",
+        "activityIndex": 1
+      },
+      "played": [
+        "guided_practice",
+        "guided_practice"
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Le rang et la bande",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "introReplay": "playing",
+      "fallback": {
+        "panel": true,
+        "errorText": true,
+        "aborted": 1,
+        "silent": "true",
+        "choicesEnabled": 4
+      },
+      "recovery": {
+        "status": 206,
+        "replay": "playing",
+        "panelGone": true
+      },
+      "practiceReplay": "playing",
+      "resume": {
+        "via": "direct",
+        "stage": "practice",
+        "activityIndex": 1
+      },
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Raconte l’histoire des poussins",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "introReplay": "playing",
+      "fallback": {
+        "panel": true,
+        "errorText": true,
+        "aborted": 1,
+        "silent": "true",
+        "choicesEnabled": 7
+      },
+      "recovery": {
+        "status": 206,
+        "replay": "playing",
+        "panelGone": true
+      },
+      "practiceReplay": "playing",
+      "resume": {
+        "via": "direct",
+        "stage": "practice",
+        "activityIndex": 1
+      },
+      "played": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}
