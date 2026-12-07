@@ -63,6 +63,9 @@ docker_endpoint_guard() {
   [ -z "${DOCKER_CONTEXT:-}" ] || [[ "$DOCKER_CONTEXT" =~ ^(desktop-linux|default)$ ]] || die "DOCKER_CONTEXT is not a local context: refusing"
   local c; c=$(docker context show 2>/dev/null) || die "docker context unavailable"
   [[ "$c" =~ ^(desktop-linux|default)$ ]] || die "active docker context '$c' is not local (desktop-linux/default): refusing"
+  # Review F-2: the context NAME is not enough (its endpoint can be repointed); the endpoint must be a local unix socket.
+  local ep; ep=$(docker context inspect "$c" --format '{{.Endpoints.docker.Host}}' 2>/dev/null) || die "docker context endpoint unavailable"
+  case "$ep" in unix:///var/run/docker.sock|unix://"$HOME"/.docker/run/docker.sock) ;; *) die "docker context '$c' points at '$ep', not a local socket: refusing";; esac
 }
 # The only docker verbs this file uses are listed here; none of them can pull, push, log in or touch a name outside teka-p05c.
 dk() {
@@ -751,7 +754,7 @@ case "$CMD" in
     [ -z "$RUN" ] && RUN=$(mktemp -d "${TMPDIR:-/tmp}/teka-p05c-smoke.XXXXXX")
     [ ! -e "$RUN/events.jsonl" ] || die "run directory already holds a rehearsal"
     smoke;;
-  down) down_rig;;
-  smoke-down) smoke_down;;
+  down) docker_endpoint_guard; down_rig;;
+  smoke-down) docker_endpoint_guard; smoke_down;;
   *) sed -n '2,30p' "${BASH_SOURCE[0]}"; exit 1;;
 esac

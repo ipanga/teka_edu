@@ -665,6 +665,6 @@ case "$CMD" in
     fi
     operator_stage;;
   stage) operator_stage;;
-  down) smoke_down;;
+  down) docker_endpoint_guard; smoke_down;;
   *) sed -n '2,45p' "${BASH_SOURCE[0]}"; exit 1;;
 esac

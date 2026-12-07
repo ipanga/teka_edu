@@ -375,7 +375,7 @@ function writeReceipt(file, args, rows, outcome) {
     origin: ORIGIN,
     batch: args.batch,
     mode: `${args.correct ? "correct-" : ""}${args.publish ? "publish" : "plan"}`,
-    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort(), servedManifests: 1 + args.served.length } } : {}),
+    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort(), servedManifests: 1 + args.served.length, manifestSha256: [args.manifest, ...args.served].map((m) => ({ path: m, sha256: createHash("sha256").update(readFileSync(m)).digest("hex") })) } } : {}),
     scope: SCOPE,
     humanMediaApproval: "none",
     outcome,

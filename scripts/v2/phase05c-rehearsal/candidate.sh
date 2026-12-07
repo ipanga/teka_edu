@@ -54,6 +54,8 @@ LAST=$(git -C "$REPO" show "$SHA:src/server/db/migrations/meta/_journal.json" | 
 case "${DOCKER_HOST:-}" in ""|unix:///var/run/docker.sock|unix://"$HOME"/.docker/run/docker.sock) ;; *) die "DOCKER_HOST is set to a non-local endpoint: refusing";; esac
 DCTX=$(docker context show) || die "docker context unavailable"
 [[ "$DCTX" =~ ^(desktop-linux|default)$ ]] || die "active docker context '$DCTX' is not local: refusing"
+DEP=$(docker context inspect "$DCTX" --format '{{.Endpoints.docker.Host}}') || die "docker context endpoint unavailable"
+case "$DEP" in unix:///var/run/docker.sock|unix://"$HOME"/.docker/run/docker.sock) ;; *) die "docker context '$DCTX' points at '$DEP', not a local socket: refusing";; esac
 # Review R-6: the kit must be committed (its commit is recorded), unless --allow-dirty-kit (then status + diff are recorded).
 KIT_HEAD=$(git -C "$REPO" rev-parse HEAD)
 KIT_DIRTY=$(git -C "$REPO" status --porcelain -- scripts/v2/phase05c-rehearsal)
@@ -207,7 +209,8 @@ import json, os, re, sys
 work, out = sys.argv[1:3]
 secrets = set()
 for root, _, files in os.walk(work):
-    if "/tree" in root or "/src" in root: continue
+    parts = os.path.relpath(root, work).split(os.sep)
+    if parts[0] == "tree" or "src" in parts: continue  # review F-4: compare path components below WORK, not substrings
     for f in files:
         p = os.path.join(root, f)
         if f in ("tools.env",):
@@ -218,6 +221,7 @@ for root, _, files in os.walk(work):
             except Exception: continue
             for tok in re.findall(r"[A-Za-z0-9+/=_-]{20,}", t): secrets.add(tok)
 secrets = {s for s in secrets if len(s) >= 20}
+if not secrets: sys.exit(4)  # review F-4: a scan that collected nothing is a failed scan, never a pass
 pw = set()
 for s in secrets:
     m = re.match(r"postgres(?:ql)?://[^:]+:([^@]+)@", s)
