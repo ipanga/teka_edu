@@ -5,6 +5,8 @@
  * MONTHS.october, lesson key "pilot.october.<lessonId>"). Unset or "december": exactly the December behaviour.
  * Phase 06-B (2026-12-07): TEKA_V2_MONTH=november (MONTHS.november, "pilot.november.<lessonId>") is accepted the same way;
  * MONTHS already held it, only the messages named two months.
+ * Phase 06-C (2026-12-07): TEKA_V2_MONTH=january (MONTHS.january, 2027-01, "pilot.january.<lessonId>") likewise; only
+ * the messages changed.
  * Correction mode (Phase 06-B follow-up, 2026-12-07; review 06-C fixes N-1..N-3), only with --correct. The decision
  * logic lives in scripts/v2/publish-correction.ts (unit + integration tested). For each batch row whose route already
  * has a VISIBLE published edition of the same lesson key, an identical candidate is "already_current"; a changed
@@ -36,7 +38,7 @@ import { CorrectionRefusal, parseResumeRequest, planCorrect, publishCorrect } fr
 const ORIGIN = process.env.TEKA_V2_PUBLISH_ORIGIN ?? "http://localhost:4368";
 if (!/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN)) throw new Error("TEKA_V2_PUBLISH_ORIGIN must be http://localhost:<port>");
 const MONTH = process.env.TEKA_V2_MONTH ?? "december";
-if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_MONTH must be december, october or november");
+if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_MONTH must be december, october, november or january");
 const API = "/api/v2/pilot/editorial";
 const SCOPE = "fixture_private_evaluation";
 const ELIGIBILITY = "isolated_evaluation_only";
@@ -46,7 +48,7 @@ const LEGACY_LIST_LIMIT = 200; // servers before Phase 06 capped the edition lis
 const FILTER_PROBE_KEY = "pilot.filters.probe"; // a key no edition uses: only asks whether the server echoes `filters`
 const GRADES = ["PS", "MS", "GS"];
 const ROOT = realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
-const USAGE = "usage: [TEKA_V2_MONTH=december|october|november] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish] [--correct [--resume-policy closed|resume_allowed [--old-defects none|<date>/<G>,...] [--served-manifest <abs/manifest.json> ...]]]";
+const USAGE = "usage: [TEKA_V2_MONTH=december|october|november|january] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish] [--correct [--resume-policy closed|resume_allowed [--old-defects none|<date>/<G>,...] [--served-manifest <abs/manifest.json> ...]]]";
 // The API requires review.contentReviewed === true (editorial.ts pilotPublicationBody). For this tool it records only
 // that the automated checks ran; the owner words below say that no human reviewed the content (review 06-C N-8).
 const TOOL_OWNER_WORDS = "Contrôles automatiques seulement : aucune relecture humaine du contenu, médias non approuvés par un humain. Pas pour la production.";
