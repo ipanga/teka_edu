@@ -1,0 +1,493 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0117",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le poussin grandit",
+      "parentSummaryFr": "Votre enfant trouve ce que devient le poussin quand il grandit, puis donne trois graines au poussin et deux feuilles à la chèvre. Si vous voulez, à la maison, parlez des petits des animaux que vous voyez. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.LIFE.PS.01",
+        "MAT.CARD.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0127-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.LIFE.PS.01",
+          "introFr": "Le poussin sort de l’œuf tout petit. Il mange des graines et il grandit, grandit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+            "version": 1
+          },
+          "promptFr": "Quand le poussin sera grand, qui sera-t-il ? Touche.",
+          "helpFr": "Regarde chaque animal. Lequel ressemble le plus au poussin ?",
+          "positiveFr": "Oui : le poussin grandit et devient une poule.",
+          "retryFr": "Pas encore. Cet animal n’a jamais été un poussin. Un poussin a un bec et des plumes, comme sa maman.",
+          "params": {
+            "choices": [
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0127-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Le poussin a faim. Tu vas lui donner des graines, une à la fois.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Donne trois graines au poussin.",
+          "helpFr": "Pose une graine et dis « un ». Pose une autre graine : « deux ». Continue jusqu’au bon nombre.",
+          "positiveFr": "Oui : trois graines pour le poussin.",
+          "retryFr": "Pas encore. Compte les graines du poussin en les montrant, une par une.",
+          "params": {
+            "token": {
+              "labelFr": "une graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+                "version": 1
+              }
+            },
+            "supply": 5,
+            "targets": [
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                },
+                "count": 3
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0127-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "La chèvre aussi a faim. Elle mange des feuilles.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Donne deux feuilles à la chèvre.",
+          "helpFr": "Pose une feuille et dis « un », puis une autre. Arrête-toi au bon nombre.",
+          "positiveFr": "Oui : deux feuilles pour la chèvre.",
+          "retryFr": "Pas encore. Compte les feuilles de la chèvre en les montrant.",
+          "params": {
+            "token": {
+              "labelFr": "une feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            "supply": 4,
+            "targets": [
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                },
+                "count": 2
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0127-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:intro_illustration",
+          "PS:ps0127-2:target:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-2:intro_illustration",
+          "PS:ps0127-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-3:target:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-1:intro_audio"
+        ],
+        "transcriptFr": "Le poussin sort de l’œuf tout petit. Il mange des graines et il grandit, grandit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-1:prompt_audio"
+        ],
+        "transcriptFr": "Quand le poussin sera grand, qui sera-t-il ? Touche."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-1:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque animal. Lequel ressemble le plus au poussin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le poussin grandit et devient une poule."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cet animal n’a jamais été un poussin. Un poussin a un bec et des plumes, comme sa maman."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-2:intro_audio"
+        ],
+        "transcriptFr": "Le poussin a faim. Tu vas lui donner des graines, une à la fois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-2:prompt_audio"
+        ],
+        "transcriptFr": "Donne trois graines au poussin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-2:help_audio"
+        ],
+        "transcriptFr": "Pose une graine et dis « un ». Pose une autre graine : « deux ». Continue jusqu’au bon nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois graines pour le poussin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les graines du poussin en les montrant, une par une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-3:intro_audio"
+        ],
+        "transcriptFr": "La chèvre aussi a faim. Elle mange des feuilles."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-3:prompt_audio"
+        ],
+        "transcriptFr": "Donne deux feuilles à la chèvre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-3:help_audio"
+        ],
+        "transcriptFr": "Pose une feuille et dis « un », puis une autre. Arrête-toi au bon nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux feuilles pour la chèvre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0127-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0127-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les feuilles de la chèvre en les montrant."
+      }
+    ]
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0117",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le nombre sur la bande",
+      "parentSummaryFr": "Votre enfant range des points et des collections sous le bon chiffre (six ou huit), trouve la case vide d’une bande de nombres, puis le chiffre d’un nombre entendu. À la maison, si vous voulez, écrivez les nombres de un à dix sur une bande de papier et cachez-en un. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.03",
+        "MAT.ORD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs0127-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Un même nombre peut se montrer de plusieurs façons : avec un chiffre, avec des points, avec des objets. Quatre points, quatre bananes et le chiffre 4 disent le même nombre.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMERAL-4",
+            "version": 1
+          },
+          "promptFr": "Range chaque carte sous le bon chiffre : six ou huit.",
+          "helpFr": "Compte les points ou les objets de la carte, un par un, sans en oublier.",
+          "positiveFr": "Oui : les cartes de six vont avec le six, celles de huit avec le huit.",
+          "retryFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque objet.",
+          "params": {
+            "groups": [
+              {
+                "key": "six",
+                "labelFr": "le chiffre six",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "huit",
+                "labelFr": "le chiffre huit",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "p8",
+                "labelFr": "première carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-8",
+                  "version": 1
+                },
+                "groupKey": "huit"
+              },
+              {
+                "key": "t6",
+                "labelFr": "deuxième carte",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-CUP-6",
+                  "version": 1
+                },
+                "groupKey": "six"
+              },
+              {
+                "key": "c8",
+                "labelFr": "troisième carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
+                  "version": 1
+                },
+                "groupKey": "huit"
+              },
+              {
+                "key": "p6",
+                "labelFr": "quatrième carte",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-6",
+                  "version": 1
+                },
+                "groupKey": "six"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0127-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Sur la bande des nombres, chaque nombre a sa case, dans l’ordre. Une case vide, c’est un nombre caché.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où il manque le nombre qui vient juste avant quatre.",
+          "helpFr": "Récite les nombres : un, deux, et ainsi de suite. Quel nombre dis-tu juste avant quatre ?",
+          "positiveFr": "Oui : juste avant quatre, il y a trois. Sur cette bande, la case du trois est vide.",
+          "retryFr": "Pas encore. Sur cette bande, lis le nombre juste après la case vide.",
+          "params": {
+            "choices": [
+              {
+                "key": "cinq",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0127-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Chaque nombre a son chiffre. Certains chiffres se ressemblent un peu : il faut bien regarder leur forme.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMERAL-1",
+            "version": 1
+          },
+          "promptFr": "Écoute : huit. Touche le chiffre huit.",
+          "helpFr": "Regarde chaque chiffre, de haut en bas. Lequel est le huit ?",
+          "positiveFr": "Oui : c’est le huit, avec ses deux ronds fermés.",
+          "retryFr": "Pas encore. Ce chiffre n’a pas deux ronds fermés l’un sur l’autre. Regarde encore.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "huit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "huit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0127-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "GS:gs0127-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
+        "usedBy": [
+          "GS:gs0127-1:group:six",
+          "GS:gs0127-3:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 8.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 8, navy ink on cream.",
+        "usedBy": [
+          "GS:gs0127-1:group:huit",
+          "GS:gs0127-3:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec huit points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 8 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs0127-1:item:p8"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-CUP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six tasses.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0127-1:item:t6"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Huit cailloux.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 8 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0127-1:item:c8"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec six points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 6 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs0127-1:item:p6"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0127-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du cinq est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 5 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0127-2:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du trois est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 3 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0127-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du quatre est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 4 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0127-2:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "GS:gs0127-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "GS:gs0127-3:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-1:intro_audio"
+        ],
+        "transcriptFr": "Un même nombre peut se montrer de plusieurs façons : avec un chiffre, avec des points, avec des objets. Quatre points, quatre bananes et le chiffre 4 disent le même nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque carte sous le bon chiffre : six ou huit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-1:help_audio"
+        ],
+        "transcriptFr": "Compte les points ou les objets de la carte, un par un, sans en oublier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les cartes de six vont avec le six, celles de huit avec le huit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque objet."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-2:intro_audio"
+        ],
+        "transcriptFr": "Sur la bande des nombres, chaque nombre a sa case, dans l’ordre. Une case vide, c’est un nombre caché."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où il manque le nombre qui vient juste avant quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-2:help_audio"
+        ],
+        "transcriptFr": "Récite les nombres : un, deux, et ainsi de suite. Quel nombre dis-tu juste avant quatre ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : juste avant quatre, il y a trois. Sur cette bande, la case du trois est vide."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette bande, lis le nombre juste après la case vide."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-3:intro_audio"
+        ],
+        "transcriptFr": "Chaque nombre a son chiffre. Certains chiffres se ressemblent un peu : il faut bien regarder leur forme."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : huit. Touche le chiffre huit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-3:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque chiffre, de haut en bas. Lequel est le huit ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le huit, avec ses deux ronds fermés."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0127-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0127-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce chiffre n’a pas deux ronds fermés l’un sur l’autre. Regarde encore."
+      }
+    ]
+  }
+}

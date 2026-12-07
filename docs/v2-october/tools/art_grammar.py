@@ -20,6 +20,15 @@ Added for November 2026 (ids MED2-NOV-ART-<NAME>; October ids never use them, so
   POS-<ITEM>-<ON|UNDER|NEXT|IN>-<SUPPORT>  a sprite placed on / under / next to / in a support sprite (square)
   SEQ-<S1>-<S2>[-<S3>[-<S4>]]  2–4 library scenes side by side, left to right (wide)
 
+Added for January 2027 (ids MED2-JAN-ART-<NAME>; earlier months never use them, so their output is unchanged):
+  RIBBON-<COL>-<n>             one ribbon on a 10-case track, starting at the start line, covering n cases (1–10) (wide)
+  RIBBONS-<C><n>[S<s>]-…       2–3 ribbons stacked on their own tracks, each starting s cases after the start line
+                               (default 0), e.g. RIBBONS-RED6-BLUE4S2 (wide)
+  CONFIG-<NAME>-WRONG-<PART>   the complete configuration with one part in the wrong colour (only ROCKET-NOSE,
+                               ROCKET-FINS) (square)
+  sprite GRAIN                 maize grains (library MED2-P04-ART-B2-PS-GRAIN), usable in COLL-GRAIN-<n>
+  POS-…-NEXT-TABLE             in a January id the NEXT item sits clear of the table edge (earlier ids unchanged)
+
 Everything else (AI pictures) is described by hand in a grade fragment. Nothing here approves anything.
 """
 import re
@@ -90,6 +99,8 @@ SPRITES = {
     "BUTTON": ("MED2-P04-ART-B4-GS-SHIRT-BUTTON", 1, "un bouton", "boutons", False),
     "PEPPER": ("MED2-P04-ART-B2-PS-PEPPER", 1, "un poivron", "poivrons", False),
     "BREAD": ("MED2-P05B-ART-GS-BREAD", 1, "un pain", "pains", False),
+    # January 2027 addition: maize grains for the chicks (AI review round 1, J1-44: kidney beans are not chick food)
+    "GRAIN": ("MED2-P04-ART-B2-PS-GRAIN", 1, "un grain de maïs", "grains de maïs", False),
     "DRUM": None, "BELL": None,  # placeholders never rendered: DEC instruments are not library pictures
 }
 SPRITES = {k: v for k, v in SPRITES.items() if v is not None}
@@ -112,6 +123,12 @@ CONFIGS = {
                {"NOSE": "Une fusée sans pointe : il manque le triangle du haut.", "FINS": "Une fusée sans ailerons : il manque les deux petits triangles du bas."}),
     "SNAIL": ("Un escargot fait d’un rond orange posé sur un long rectangle vert.",
               {"SHELL": "Un long rectangle vert : il manque la coquille ronde de l’escargot."}),
+}
+# January 2027: complete configurations with one part of the wrong colour (AI review round 1, J1-47: complete but
+# wrong distractors, so the spoken recipe has to be checked). (name, part): alt text.
+CONFIG_WRONG = {
+    ("ROCKET", "NOSE"): "Une fusée faite d’un rectangle jaune, d’un triangle bleu en haut et de deux petits triangles bleus en bas.",
+    ("ROCKET", "FINS"): "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles rouges en bas.",
 }
 LANDMARKS = {"HOUSE": "la maison", "TREE": "le manguier", "TAP": "le robinet", "GATE": "le portail",
              "GARDEN": "le potager", "HENHOUSE": "le poulailler"}
@@ -221,6 +238,9 @@ def parse(mid):
     m = re.fullmatch(r"CONFIG-([A-Z]+)(?:-NO-([A-Z]+))?", n)
     if m and m.group(1) in CONFIGS and (m.group(2) is None or m.group(2) in CONFIGS[m.group(1)][1]):
         return {"kind": "config", "name": m.group(1), "missing": m.group(2)}
+    m = re.fullmatch(r"CONFIG-([A-Z]+)-WRONG-([A-Z]+)", n)
+    if m and (m.group(1), m.group(2)) in CONFIG_WRONG:
+        return {"kind": "config", "name": m.group(1), "missing": None, "wrong": m.group(2)}
     m = re.fullmatch(r"PAT-([ABCX]{3,8})-([A-Z]+)-([A-Z]+)(?:-([A-Z]+))?", n)
     if m:
         letters, toks = m.group(1), [t for t in m.group(2, 3, 4) if t]
@@ -249,6 +269,18 @@ def parse(mid):
         if not all(x in SCENES for x in scenes) or len(set(scenes)) != len(scenes):
             raise ValueError("%s: scenes must be distinct codes of %s" % (mid, sorted(SCENES)))
         return {"kind": "seq", "scenes": scenes}
+    m = re.fullmatch(r"RIBBON-(RED|BLUE|YELLOW|GREEN|ORANGE|PURPLE)-([1-9]|10)", n)
+    if m:
+        return {"kind": "ribbon", "ribbons": [(m.group(1), int(m.group(2)), 0)]}
+    m = re.fullmatch(r"RIBBONS-((?:(?:RED|BLUE|YELLOW|GREEN|ORANGE|PURPLE)(?:10|[1-9])(?:S[1-9])?-){1,2}(?:RED|BLUE|YELLOW|GREEN|ORANGE|PURPLE)(?:10|[1-9])(?:S[1-9])?)", n)
+    if m:
+        rs = []
+        for tok in m.group(1).split("-"):
+            t = re.fullmatch(r"([A-Z]+?)(10|[1-9])(?:S([1-9]))?", tok)
+            rs.append((t.group(1), int(t.group(2)), int(t.group(3) or 0)))
+        if len({c for c, _, _ in rs}) != len(rs) or any(n_ + s_ > 10 for _, n_, s_ in rs):
+            raise ValueError("%s: ribbon colours must differ and every ribbon must end within ten cases" % mid)
+        return {"kind": "ribbons", "ribbons": rs}
     m = re.fullmatch(r"MAP-MARK-([A-Z]+)", n)
     if m and m.group(1) in LANDMARKS:
         return {"kind": "mapmark", "at": m.group(1)}
@@ -304,6 +336,8 @@ def describe(mid):
         return ("La lettre %s en minuscule d’imprimerie." % L.lower(), "Typographic lower-case %s, Geist, heavy stroke, centred." % L.lower(), "square", "local_typographic")
     if k == "config":
         whole, parts = CONFIGS[p["name"]]
+        if p.get("wrong"):
+            return (CONFIG_WRONG[(p["name"], p["wrong"])], "Configuration %s made of flat shapes (complete), the %s drawn in the wrong colour." % (p["name"].lower(), p["wrong"].lower()), "square", "local_geometric")
         if p["missing"] is None:
             return (whole, "Configuration %s made of flat shapes (complete)." % p["name"].lower(), "square", "local_geometric")
         return (parts[p["missing"]], "Configuration %s with the %s missing: its place is a dashed outline." % (p["name"].lower(), p["missing"].lower()), "square", "local_geometric")
@@ -336,6 +370,19 @@ def describe(mid):
         return ("%s images dans l’ordre : %s." % (NUM_F[len(d)].capitalize(), ", puis ".join(d)),
                 "Strip of %d library scenes side by side, left to right: %s; same panel size, thin brown frames, no numbers or arrows." % (len(d), ", ".join(SCENES[x][0] for x in p["scenes"])),
                 "wide", "local_composite")
+    if k in ("ribbon", "ribbons"):
+        def one(c, n_, s_):
+            start = "part du trait" if s_ == 0 else "part de la %s case" % ORD[s_ + 1] if s_ + 1 < len(ORD) else "part plus loin"
+            return "le %s %s et couvre %s case%s" % (COLOURS[c], start, NUM_F[n_], "" if n_ == 1 else "s")
+        rs = p["ribbons"]
+        if k == "ribbon":
+            c, n_, s_ = rs[0]
+            return ("Un ruban %s sur une piste de dix cases : il part du trait et couvre %s case%s." % (COLOURS[c], NUM_F[n_], "" if n_ == 1 else "s"),
+                    "One flat %s ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly %d cases. Same case size and ribbon thickness on every RIBBON card. No numbers." % (c.lower(), n_),
+                    "wide", "local_geometric")
+        return ("%s rubans sur des pistes de dix cases, l’un sous l’autre : %s." % (NUM_M[len(rs)].capitalize(), " ; ".join(one(*r) for r in rs)),
+                "%d flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: %s. Same case size and ribbon thickness as the RIBBON cards. No numbers." % (len(rs), ", ".join("%s covers %d cases starting %d cases after the line" % (c.lower(), n_, s_) for c, n_, s_ in rs)),
+                "wide", "local_geometric")
     if k == "mapmark":
         return ("Sur le plan de la cour, un rond rouge entoure %s." % LANDMARKS[p["at"]],
                 "Courtyard plan %s with a thick red ring around the %s landmark." % (PLAN_ID, p["at"].lower()), "wide", "local_composite")

@@ -1,0 +1,512 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0107",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une de plus dans le panier",
+      "parentSummaryFr": "Votre enfant voit ce qui change quand on ajoute une chose ou quand on en enlève une, puis touche l’image qui montre le résultat. Ensuite, avec vous, il joue avec des cuillères : on en ajoute, on en enlève. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PROB.PS.02",
+        "MAT.PROB.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps0113-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.PS.02",
+          "introFr": "Regarde ces deux tomates. Maman en ajoute une autre.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
+            "version": 1
+          },
+          "promptFr": "Maman ajoute une tomate. Touche l’image qui montre les tomates maintenant.",
+          "helpFr": "Montre les deux tomates. Puis pense à celle que Maman ajoute. Compte-les toutes, une par une.",
+          "positiveFr": "Oui : deux tomates et encore une, cela fait trois tomates.",
+          "retryFr": "Pas encore. Compte les tomates de cette image, une par une. Il y en avait deux, et Maman en ajoute une.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "une",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0113-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.PS.02",
+          "introFr": "Regarde ces trois citrons. Oka va en prendre un.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-COLL-LEMON-3",
+            "version": 1
+          },
+          "promptFr": "Oka prend un citron. Touche l’image qui montre les citrons qui restent.",
+          "helpFr": "Montre les trois citrons. Cache-en un avec ta main. Compte ceux que tu vois encore.",
+          "positiveFr": "Oui : trois citrons, Oka en prend un, il en reste deux.",
+          "retryFr": "Pas encore. Trois citrons, et un s’en va. Montre-le avec tes doigts.",
+          "params": {
+            "choices": [
+              {
+                "key": "un",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-LEMON-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-LEMON-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-LEMON-3",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0113-3",
+          "kind": "guided_practice",
+          "objectiveId": "MAT.PROB.PS.01",
+          "introFr": "Avec un grand, tu vas ajouter et enlever des cuillères, pour de vrai.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SPOON",
+            "version": 1
+          },
+          "promptFr": "Regarde les cuillères. Quand le grand en ajoute ou en enlève une, dis ce qui a changé. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde bien les mains du grand : il en met une, ou il en prend une ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "ajoute",
+                "labelFr": "On en ajoute une.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "enleve",
+                "labelFr": "On en enlève une.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Posez deux cuillères. Ajoutez-en une en disant « j’en ajoute une ». Demandez : « Il y en a plus ou moins ? » Puis enlevez-en une. Restez entre une et trois cuillères. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0113-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-1:intro_illustration",
+          "PS:ps0113-1:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-1:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-1:choice:une"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-LEMON-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois citrons.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-2:intro_illustration",
+          "PS:ps0113-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-LEMON-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-2:choice:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-LEMON-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux citrons.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0113-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka donne une cuillère à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0113-3:item:ajoute"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka prend une cuillère sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0113-3:item:enleve"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde ces deux tomates. Maman en ajoute une autre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-1:prompt_audio"
+        ],
+        "transcriptFr": "Maman ajoute une tomate. Touche l’image qui montre les tomates maintenant."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-1:help_audio"
+        ],
+        "transcriptFr": "Montre les deux tomates. Puis pense à celle que Maman ajoute. Compte-les toutes, une par une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux tomates et encore une, cela fait trois tomates."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les tomates de cette image, une par une. Il y en avait deux, et Maman en ajoute une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-2:intro_audio"
+        ],
+        "transcriptFr": "Regarde ces trois citrons. Oka va en prendre un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka prend un citron. Touche l’image qui montre les citrons qui restent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-2:help_audio"
+        ],
+        "transcriptFr": "Montre les trois citrons. Cache-en un avec ta main. Compte ceux que tu vois encore."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois citrons, Oka en prend un, il en reste deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Trois citrons, et un s’en va. Montre-le avec tes doigts."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-3:intro_audio"
+        ],
+        "transcriptFr": "Avec un grand, tu vas ajouter et enlever des cuillères, pour de vrai."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-3:prompt_audio"
+        ],
+        "transcriptFr": "Regarde les cuillères. Quand le grand en ajoute ou en enlève une, dis ce qui a changé. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-3:help_audio"
+        ],
+        "transcriptFr": "Regarde bien les mains du grand : il en met une, ou il en prend une ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0113-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0113-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

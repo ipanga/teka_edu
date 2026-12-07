@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0102",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-06",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : en avant, en arrière",
+      "parentSummaryFr": "Activité de vacances, à faire seulement si votre enfant en a envie : il retrouve une place dans une file d’animaux à partir d’un repère, puis suit Oka qui avance ou recule sur la bande des nombres. Ce sont des jeux déjà connus ; aucune leçon suivante n’en dépend. À la maison, si vous voulez, faites une petite file de jouets et jouez à « juste après ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.01",
+        "MAT.ORD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs0106-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Dans une file, le premier est tout près du fanion. « Après », c’est plus loin du fanion. Par exemple, deux places après le chat, on compte : un, deux.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la poule est deux places après le chien.",
+          "helpFr": "Trouve le chien. Puis avance de deux places, loin du fanion : une, deux. Qui est là ?",
+          "positiveFr": "Oui : après le chien, il y a la tortue, puis la poule. La poule est deux places après le chien.",
+          "retryFr": "Pas encore. Dans cette file, pars du chien et compte deux places en t’éloignant du fanion.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-TURTLE-HEN-CAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-DOG-HEN-CAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "b"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0106-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Oka joue sur la bande des nombres. Il est sur la case du quatre. Quand il recule, il va vers le un.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-4",
+            "version": 1
+          },
+          "promptFr": "Oka était sur le quatre. Il recule de deux cases. Touche la bande où il est arrivé.",
+          "helpFr": "Pars du quatre et recule d’une case, puis encore d’une case, vers le un.",
+          "positiveFr": "Oui : quatre, puis trois, puis deux. Oka est sur le deux.",
+          "retryFr": "Pas encore. Reculer, c’est aller vers le un. Fais deux petits pas en arrière à partir du quatre.",
+          "params": {
+            "choices": [
+              {
+                "key": "six",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0106-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Sur une bande, les nombres se suivent : un, deux, trois, et ainsi de suite. Quand une case est vide, on cherche le nombre qui va dedans.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où il manque le nombre qui vient juste après huit.",
+          "helpFr": "Récite les nombres depuis un. Arrête-toi à huit : quel nombre vient juste après ?",
+          "positiveFr": "Oui : après huit vient neuf. Sur cette bande, la case du neuf est vide.",
+          "retryFr": "Pas encore. Sur cette bande, regarde quel nombre est juste avant la case vide.",
+          "params": {
+            "choices": [
+              {
+                "key": "neuf",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "huit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "neuf"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0106-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un oiseau, un poisson.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, DOG, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0106-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une tortue, un chien.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, HEN, TURTLE, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0106-1:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-TURTLE-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une tortue, une poule, un chat.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (DOG, TURTLE, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0106-1:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-DOG-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (TURTLE, DOG, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0106-1:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du quatre.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 4.",
+        "usedBy": [
+          "GS:gs0106-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
+        "usedBy": [
+          "GS:gs0106-2:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-NUMSTRIP10-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du trois.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 3.",
+        "usedBy": [
+          "GS:gs0106-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du deux.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 2.",
+        "usedBy": [
+          "GS:gs0106-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Ten equal cream cells in one row, navy numerals 1 to 10 in the numeral-card font; cell 6 empty with a dashed outline. No arrow, no highlight. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
+        "usedBy": [
+          "GS:gs0106-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du neuf est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 9 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0106-3:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 6 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0106-3:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du huit est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 8 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0106-3:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-1:intro_audio"
+        ],
+        "transcriptFr": "Dans une file, le premier est tout près du fanion. « Après », c’est plus loin du fanion. Par exemple, deux places après le chat, on compte : un, deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la poule est deux places après le chien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-1:help_audio"
+        ],
+        "transcriptFr": "Trouve le chien. Puis avance de deux places, loin du fanion : une, deux. Qui est là ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après le chien, il y a la tortue, puis la poule. La poule est deux places après le chien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, pars du chien et compte deux places en t’éloignant du fanion."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-2:intro_audio"
+        ],
+        "transcriptFr": "Oka joue sur la bande des nombres. Il est sur la case du quatre. Quand il recule, il va vers le un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka était sur le quatre. Il recule de deux cases. Touche la bande où il est arrivé."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-2:help_audio"
+        ],
+        "transcriptFr": "Pars du quatre et recule d’une case, puis encore d’une case, vers le un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre, puis trois, puis deux. Oka est sur le deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Reculer, c’est aller vers le un. Fais deux petits pas en arrière à partir du quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-3:intro_audio"
+        ],
+        "transcriptFr": "Sur une bande, les nombres se suivent : un, deux, trois, et ainsi de suite. Quand une case est vide, on cherche le nombre qui va dedans."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où il manque le nombre qui vient juste après huit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-3:help_audio"
+        ],
+        "transcriptFr": "Récite les nombres depuis un. Arrête-toi à huit : quel nombre vient juste après ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : après huit vient neuf. Sur cette bande, la case du neuf est vide."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0106-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0106-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette bande, regarde quel nombre est juste avant la case vide."
+      }
+    ]
+  }
+}

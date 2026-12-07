@@ -1,0 +1,596 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0106",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Du plus court au plus long",
+      "parentSummaryFr": "Votre enfant range des rubans du plus court au plus long, puis du plus long au plus court. Il apprend aussi à ne pas se laisser tromper : un ruban qui va plus loin n’est pas forcément plus long s’il commence plus loin. À la maison, si vous voulez, comparez deux ficelles en les faisant partir du même bord de la table. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.MEAS.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0112-1",
+          "kind": "order_sequence",
+          "objectiveId": "MAT.MEAS.GS.01",
+          "introFr": "Pour comparer des rubans, on les fait partir du même trait. Puis on regarde où chacun s’arrête : celui qui s’arrête le plus loin est le plus long.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-RIBBONS-ORANGE5-YELLOW8",
+            "version": 1
+          },
+          "promptFr": "Range les rubans bleus du plus court au plus long.",
+          "helpFr": "Cherche d’abord le ruban le plus court. Puis, parmi ceux qui restent, encore le plus court.",
+          "positiveFr": "Oui : du plus court au plus long. Chaque ruban dépasse un peu le précédent.",
+          "retryFr": "Pas encore. Compare deux rubans voisins : le plus court doit venir avant.",
+          "params": {
+            "items": [
+              {
+                "key": "r2",
+                "labelFr": "ruban C",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-BLUE-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r4",
+                "labelFr": "ruban A",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-BLUE-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r7",
+                "labelFr": "ruban D",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-BLUE-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r9",
+                "labelFr": "ruban B",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-BLUE-9",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "r7",
+              "r2",
+              "r9",
+              "r4"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0112-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.MEAS.GS.01",
+          "introFr": "Attention : ici, les rubans ne partent pas tous du trait. Pour savoir lequel est le plus long, compte les cases que chaque ruban couvre.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où le ruban jaune est plus long que le ruban orange.",
+          "helpFr": "Ne regarde pas seulement où le ruban s’arrête. Regarde aussi où il commence, et compte ses cases.",
+          "positiveFr": "Oui : le ruban jaune couvre six cases, et l’orange quatre. Le jaune est plus long, même s’il s’arrête avant.",
+          "retryFr": "Pas encore. Sur cette image, compte les cases du ruban jaune, puis celles du ruban orange.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW4S1-ORANGE5S4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW6S1-ORANGE4S5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW3-ORANGE5S2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "c"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0112-3",
+          "kind": "order_sequence",
+          "objectiveId": "MAT.MEAS.GS.01",
+          "introFr": "Maintenant, on change de sens : on commence par le plus long, et on finit par le plus court.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les rubans orange du plus long au plus court.",
+          "helpFr": "Quel ruban s’arrête le plus loin du trait ? Il vient en premier.",
+          "positiveFr": "Oui : du plus long au plus court. Les rubans raccourcissent un à un.",
+          "retryFr": "Pas encore. Cette fois, le plus long vient en premier. Compare deux rubans voisins.",
+          "params": {
+            "items": [
+              {
+                "key": "o8",
+                "labelFr": "ruban G",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "o6",
+                "labelFr": "ruban E",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "o5",
+                "labelFr": "ruban H",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "o3",
+                "labelFr": "ruban F",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-3",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "o5",
+              "o3",
+              "o8",
+              "o6"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0112-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-RIBBONS-ORANGE5-YELLOW8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le orange part du trait et couvre cinq cases ; le jaune part du trait et couvre huit cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: orange covers 5 cases starting 0 cases after the line, yellow covers 8 cases starting 0 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "usedBy": [
+          "GS:gs0112-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-BLUE-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre deux cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 2 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-1:item:r2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-BLUE-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre quatre cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-1:item:r4"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-BLUE-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre sept cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 7 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-1:item:r7"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-BLUE-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre neuf cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 9 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-1:item:r9"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0112-2:intro_illustration",
+          "GS:gs0112-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW4S1-ORANGE5S4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre quatre cases ; le orange part de la cinquième case et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 4 cases starting 1 cases after the line, orange covers 5 cases starting 4 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "usedBy": [
+          "GS:gs0112-2:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW6S1-ORANGE4S5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre six cases ; le orange part de la sixième case et couvre quatre cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 6 cases starting 1 cases after the line, orange covers 4 cases starting 5 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "usedBy": [
+          "GS:gs0112-2:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW3-ORANGE5S2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part du trait et couvre trois cases ; le orange part de la troisième case et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 3 cases starting 0 cases after the line, orange covers 5 cases starting 2 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "usedBy": [
+          "GS:gs0112-2:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre huit cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 8 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-3:item:o8"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre six cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 6 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-3:item:o6"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 5 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-3:item:o5"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre trois cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 3 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0112-3:item:o3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-1:intro_audio"
+        ],
+        "transcriptFr": "Pour comparer des rubans, on les fait partir du même trait. Puis on regarde où chacun s’arrête : celui qui s’arrête le plus loin est le plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les rubans bleus du plus court au plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-1:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord le ruban le plus court. Puis, parmi ceux qui restent, encore le plus court."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : du plus court au plus long. Chaque ruban dépasse un peu le précédent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compare deux rubans voisins : le plus court doit venir avant."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-2:intro_audio"
+        ],
+        "transcriptFr": "Attention : ici, les rubans ne partent pas tous du trait. Pour savoir lequel est le plus long, compte les cases que chaque ruban couvre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où le ruban jaune est plus long que le ruban orange."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-2:help_audio"
+        ],
+        "transcriptFr": "Ne regarde pas seulement où le ruban s’arrête. Regarde aussi où il commence, et compte ses cases."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le ruban jaune couvre six cases, et l’orange quatre. Le jaune est plus long, même s’il s’arrête avant."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette image, compte les cases du ruban jaune, puis celles du ruban orange."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, on change de sens : on commence par le plus long, et on finit par le plus court."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les rubans orange du plus long au plus court."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-3:help_audio"
+        ],
+        "transcriptFr": "Quel ruban s’arrête le plus loin du trait ? Il vient en premier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : du plus long au plus court. Les rubans raccourcissent un à un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0112-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0112-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette fois, le plus long vient en premier. Compare deux rubans voisins."
+      }
+    ]
+  }
+}

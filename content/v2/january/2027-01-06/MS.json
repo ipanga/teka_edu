@@ -1,0 +1,676 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0102",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-06",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : encore un, puis encore un",
+      "parentSummaryFr": "C’est une activité facultative des vacances : elle revoit en jouant ce qui a été fait avant, et rien ne dépend d’elle ensuite. Votre enfant met des perles dans deux bols, avec une perle de plus dans le second, puis compare des groupes de bananes et de bouchons. À la maison, si vous voulez, faites une petite pile de cailloux et ajoutez-en un : « combien maintenant ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0106-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Deux, et encore un : trois.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Mets trois perles dans le premier bol. Dans le second bol, mets une perle de plus.",
+          "helpFr": "Compte les perles du premier bol. Pour une de plus, mets la même chose, puis encore une perle.",
+          "positiveFr": "Oui : trois perles, puis une de plus, cela fait quatre perles.",
+          "retryFr": "Pas encore. Recompte chaque bol. Le second bol a une perle de plus que le premier.",
+          "params": {
+            "token": {
+              "labelFr": "une perle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+                "version": 1
+              }
+            },
+            "supply": 9,
+            "targets": [
+              {
+                "key": "bol-1",
+                "labelFr": "le premier bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 3
+              },
+              {
+                "key": "bol-2",
+                "labelFr": "le second bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 4
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0106-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Pour comparer deux groupes, on compte chaque groupe. Le groupe qui a le nombre qui vient après a un de plus.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le plus de bananes.",
+          "helpFr": "Compte les bananes de chaque groupe, une par une, avec ton doigt.",
+          "positiveFr": "Oui : quatre bananes, c’est plus que trois et que deux.",
+          "retryFr": "Pas encore. Compte encore les bananes de ce groupe, puis des autres.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-4-COMPACT",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0106-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Cette fois, cherche le groupe qui a le moins de bouchons. Compte bien chaque groupe.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le moins de bouchons.",
+          "helpFr": "Compte les bouchons de chaque groupe. Le moins, c’est le plus petit nombre.",
+          "positiveFr": "Oui : deux bouchons, c’est moins que trois et que quatre.",
+          "retryFr": "Pas encore. Recompte ce groupe, puis compare avec les autres.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-4-COMPACT",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0106-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-1:intro_illustration",
+          "MS:ms0106-2:intro_illustration",
+          "MS:ms0106-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une perle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-1:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-1:target:bol-1",
+          "MS:ms0106-1:target:bol-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-4-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-2:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
+          "cells": [
+            [
+              20,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-4-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
+          "cells": [
+            [
+              20,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
+          "cells": [
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0106-3:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-1:intro_audio"
+        ],
+        "transcriptFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Deux, et encore un : trois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets trois perles dans le premier bol. Dans le second bol, mets une perle de plus."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-1:help_audio"
+        ],
+        "transcriptFr": "Compte les perles du premier bol. Pour une de plus, mets la même chose, puis encore une perle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois perles, puis une de plus, cela fait quatre perles."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte chaque bol. Le second bol a une perle de plus que le premier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-2:intro_audio"
+        ],
+        "transcriptFr": "Pour comparer deux groupes, on compte chaque groupe. Le groupe qui a le nombre qui vient après a un de plus."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le plus de bananes."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-2:help_audio"
+        ],
+        "transcriptFr": "Compte les bananes de chaque groupe, une par une, avec ton doigt."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre bananes, c’est plus que trois et que deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte encore les bananes de ce groupe, puis des autres."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-3:intro_audio"
+        ],
+        "transcriptFr": "Cette fois, cherche le groupe qui a le moins de bouchons. Compte bien chaque groupe."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de bouchons."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-3:help_audio"
+        ],
+        "transcriptFr": "Compte les bouchons de chaque groupe. Le moins, c’est le plus petit nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux bouchons, c’est moins que trois et que quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0106-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0106-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte ce groupe, puis compare avec les autres."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

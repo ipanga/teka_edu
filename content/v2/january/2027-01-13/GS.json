@@ -1,0 +1,634 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0107",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La graine de haricot",
+      "parentSummaryFr": "Votre enfant range les étapes de la vie d’un haricot (graine, pousse, jeune plante, plante avec des haricots), classe ce qui est vivant et ce qui ne l’est pas, puis retrouve une étape qu’on lui décrit. À la maison, si vous voulez, posez une graine de haricot sur du coton mouillé et regardez-la changer chaque jour. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.LIFE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0113-1",
+          "kind": "order_sequence",
+          "objectiveId": "VIV.LIFE.GS.01",
+          "introFr": "Une plante est vivante : elle naît, elle grandit et elle change. Tout commence dans la terre.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les images : de la graine jusqu’à la grande plante.",
+          "helpFr": "Par quoi commence une plante ? Et à la fin, qu’est-ce qui pousse sur la grande plante ?",
+          "positiveFr": "Oui : la graine, puis la pousse, puis la jeune plante, et enfin la plante avec ses haricots.",
+          "retryFr": "Pas encore. Pense au début : tout commence par une petite chose cachée dans la terre.",
+          "params": {
+            "items": [
+              {
+                "key": "graine",
+                "labelFr": "la graine",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-SEED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pousse",
+                "labelFr": "la pousse",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jeune",
+                "labelFr": "la jeune plante",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "haricots",
+                "labelFr": "les haricots",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "jeune",
+              "haricots",
+              "graine",
+              "pousse"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0113-2",
+          "kind": "sort_by_group",
+          "objectiveId": "VIV.LIFE.GS.01",
+          "introFr": "Ce qui est vivant naît, grandit, a besoin de manger ou de boire. La tortue est vivante. La chaise n’est pas vivante : elle ne grandit pas.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : avec la tortue, c’est vivant ; avec la chaise, ce n’est pas vivant.",
+          "helpFr": "Demande-toi : est-ce que ça grandit ? Est-ce que ça a besoin de manger ou de boire ?",
+          "positiveFr": "Oui : l’oiseau, la chèvre et la fleur sont vivants. La balle, la tasse et le marteau ne grandissent pas.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Est-ce que cette chose grandit ?",
+          "params": {
+            "groups": [
+              {
+                "key": "vivant",
+                "labelFr": "vivant",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "objet",
+                "labelFr": "pas vivant",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CHAIR",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                },
+                "groupKey": "vivant"
+              },
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+                  "version": 1
+                },
+                "groupKey": "objet"
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                },
+                "groupKey": "vivant"
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+                  "version": 1
+                },
+                "groupKey": "objet"
+              },
+              {
+                "key": "fleur",
+                "labelFr": "la fleur",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-FLOWER",
+                  "version": 2
+                },
+                "groupKey": "vivant"
+              },
+              {
+                "key": "marteau",
+                "labelFr": "le marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                },
+                "groupKey": "objet"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0113-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.LIFE.GS.01",
+          "introFr": "Une graine de haricot change peu à peu. Regarde : voici une pousse qui sort tout juste de la terre.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+            "version": 1
+          },
+          "promptFr": "Après la pousse, la plante grandit et fait des feuilles, mais pas encore de haricots. Touche cette étape.",
+          "helpFr": "Pense à l’ordre : la graine, la pousse, puis ? Regarde chaque plante.",
+          "positiveFr": "Oui : c’est la jeune plante. Elle a des feuilles, mais pas encore de haricots.",
+          "retryFr": "Pas encore. Cette étape vient à un autre moment. Cherche la plante qui a des feuilles, sans haricots.",
+          "params": {
+            "choices": [
+              {
+                "key": "graine",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-SEED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jeune",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "haricots",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "jeune"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0113-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-1:intro_illustration",
+          "GS:gs0113-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-SEED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une graine de haricot dans la terre.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 1: one plump beige bean seed lying in a small hollow at the surface of the soil, half covered with earth. Must NOT show any green shoot or root.",
+        "usedBy": [
+          "GS:gs0113-1:item:graine",
+          "GS:gs0113-3:choice:graine"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une petite pousse de haricot sort de la terre.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 2: a tiny pale-green shoot, bent like a hook, comes out of the soil with two small round seed leaves opening. Must NOT show: true leaves, flowers or pods.",
+        "usedBy": [
+          "GS:gs0113-1:item:pousse",
+          "GS:gs0113-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une jeune plante de haricot avec quelques feuilles.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 3: a young upright bean plant about three times taller than the sprout, with four to six green heart-shaped leaves. Must NOT show: flowers or pods; the plant must look healthy and well watered (damp dark soil).",
+        "usedBy": [
+          "GS:gs0113-1:item:jeune",
+          "GS:gs0113-3:choice:jeune"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une grande plante de haricot avec des haricots verts.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 4: a tall leafy bean plant (filling most of the card height) with several long green bean pods hanging under the leaves. Must NOT show: a person picking, a basket.",
+        "usedBy": [
+          "GS:gs0113-1:item:haricots",
+          "GS:gs0113-3:choice:haricots"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:group:vivant"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chaise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:group:objet"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BIRD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:item:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:item:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:item:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:item:fleur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0113-2:item:marteau"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-1:intro_audio"
+        ],
+        "transcriptFr": "Une plante est vivante : elle naît, elle grandit et elle change. Tout commence dans la terre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les images : de la graine jusqu’à la grande plante."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-1:help_audio"
+        ],
+        "transcriptFr": "Par quoi commence une plante ? Et à la fin, qu’est-ce qui pousse sur la grande plante ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la graine, puis la pousse, puis la jeune plante, et enfin la plante avec ses haricots."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au début : tout commence par une petite chose cachée dans la terre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-2:intro_audio"
+        ],
+        "transcriptFr": "Ce qui est vivant naît, grandit, a besoin de manger ou de boire. La tortue est vivante. La chaise n’est pas vivante : elle ne grandit pas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : avec la tortue, c’est vivant ; avec la chaise, ce n’est pas vivant."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-2:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : est-ce que ça grandit ? Est-ce que ça a besoin de manger ou de boire ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’oiseau, la chèvre et la fleur sont vivants. La balle, la tasse et le marteau ne grandissent pas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Est-ce que cette chose grandit ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-3:intro_audio"
+        ],
+        "transcriptFr": "Une graine de haricot change peu à peu. Regarde : voici une pousse qui sort tout juste de la terre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-3:prompt_audio"
+        ],
+        "transcriptFr": "Après la pousse, la plante grandit et fait des feuilles, mais pas encore de haricots. Touche cette étape."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-3:help_audio"
+        ],
+        "transcriptFr": "Pense à l’ordre : la graine, la pousse, puis ? Regarde chaque plante."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est la jeune plante. Elle a des feuilles, mais pas encore de haricots."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0113-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0113-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette étape vient à un autre moment. Cherche la plante qui a des feuilles, sans haricots."
+      }
+    ]
+  }
+}

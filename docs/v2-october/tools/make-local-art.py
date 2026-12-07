@@ -330,7 +330,7 @@ def render_letter(font_path, ch):
     return im, []
 
 
-def render_config(name, missing):
+def render_config(name, missing, wrong=None):
     im = canvas()
     d = ImageDraw.Draw(im)
 
@@ -354,8 +354,9 @@ def render_config(name, missing):
         nose = [(256, 60), (311, 165), (201, 165)]
         fl, fr = [(201, 320), (201, 420), (141, 420)], [(311, 320), (311, 420), (371, 420)]
         d.rectangle([201, 165, 311, 420], fill=COL["YELLOW"], outline=LINE, width=6)
-        part("NOSE", lambda: poly(d, nose, COL["RED"]), lambda: dashed_path(d, nose))
-        part("FINS", lambda: (poly(d, fl, COL["BLUE"]), poly(d, fr, COL["BLUE"])), lambda: (dashed_path(d, fl), dashed_path(d, fr)))
+        nc, fc = COL["BLUE" if wrong == "NOSE" else "RED"], COL["RED" if wrong == "FINS" else "BLUE"]
+        part("NOSE", lambda: poly(d, nose, nc), lambda: dashed_path(d, nose))
+        part("FINS", lambda: (poly(d, fl, fc), poly(d, fr, fc)), lambda: (dashed_path(d, fl), dashed_path(d, fr)))
     elif name == "SNAIL":
         d.rectangle([76, 370, 436, 430], fill=COL["GREEN"], outline=LINE, width=6)
         part("SHELL", lambda: d.ellipse([196, 170, 396, 370], fill=COL["ORANGE"], outline=LINE, width=6), lambda: dashed_circle(d, 296, 270, 100))
@@ -436,8 +437,35 @@ ON_TOP = {"CHAIR": 0.50, "TABLE": 0.20, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 
 UNDER_CUT = {"CHAIR": 0.55, "TABLE": 0.25}
 
 
-def render_pos(lib, item, rel, sup):
-    """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series."""
+JAN_CLEAN = {"CHICK"}  # January ids only (AI review round 2, J2-17): earlier months' cards are left unchanged
+
+
+def clean_sprite(lib, code):
+    """The sprite keyed with a tighter threshold (no hole in a pale head) and without its pale ground shadow."""
+    key = "clean:" + code
+    if key not in lib.cache:
+        saved = lib.cache.pop(code, None)
+        tile, _ = lib.sprite(code, 10)
+        tile = tile.copy()
+        lib.cache.pop(code, None)
+        if saved is not None:
+            lib.cache[code] = saved
+        px = tile.load()
+        for y in range(int(tile.height * 0.80), tile.height):
+            for x in range(tile.width):
+                r, g, b, a = px[x, y]
+                if a and min(r, g, b) > 170 and max(r, g, b) - min(r, g, b) < 60:
+                    px[x, y] = (r, g, b, 0)
+        bbox = tile.getbbox()
+        lib.cache[key] = tile.crop(bbox) if bbox else tile
+    return lib.cache[key]
+
+
+def render_pos(lib, item, rel, sup, clear_gap=False):
+    """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series.
+
+    clear_gap (January ids only, so earlier months render unchanged): a NEXT item stands clear of a table's leg and
+    top, so it cannot read as « sous » (January AI review round 1, J1-32)."""
     im = canvas()
     d = ImageDraw.Draw(im)
     ground = 450
@@ -445,11 +473,13 @@ def render_pos(lib, item, rel, sup):
     big = {"CHAIR": 300, "TABLE": 280}.get(sup, 200)
     st, sm = lib.sprite(sup, THRESH.get(sup, 34))
     it, imeta = lib.sprite(item, THRESH.get(item, 34))
+    if clear_gap and item in JAN_CLEAN:
+        it = clean_sprite(lib, item)
     stile = fit(st, 360 if sup == "TABLE" else 300, big)
     itile = fit(it, 100, 100)  # one item scale for every relation (AI review round 1, m15)
     if rel == "NEXT":
         paste_bottom(im, stile, 190, ground)
-        paste_bottom(im, itile, 410, ground)
+        paste_bottom(im, itile, 440 if (clear_gap and sup == "TABLE") else 410, ground)
     elif rel == "UNDER":
         # the item stands between the legs; the support's lower part (below the seat or top) is drawn again in front,
         # so the item reads as under it, not in front of it
@@ -498,6 +528,24 @@ def render_seq(lib, scenes):
         im.alpha_composite(t, (x0 + (pw - t.width) // 2, y0 + (ph - t.height) // 2))
         inputs.append({"mediaId": mid, "version": ver, "sha256": sha})
     return im, inputs
+
+
+def render_ribbons(ribbons):
+    """January: ribbons on 10-case tracks from one shared start line (same case size and thickness on every card)."""
+    im = canvas(W, H)
+    d = ImageDraw.Draw(im)
+    case, x0 = 84, 92
+    n = len(ribbons)
+    band = 56
+    gap = (H - n * band) // (n + 1)
+    d.line([(x0, 24), (x0, H - 24)], fill=LINE, width=8)
+    for i, (c, length, start) in enumerate(ribbons):
+        y = gap + i * (band + gap)
+        for k in range(10):
+            d.rectangle([x0 + k * case, y - 6, x0 + (k + 1) * case, y + band + 6], outline=(214, 200, 184, 255), width=2)
+        a, b = x0 + start * case + 4, x0 + (start + length) * case - 4
+        d.rounded_rectangle([a, y, b, y + band], radius=band // 2, fill=COL[c], outline=LINE, width=5)
+    return im, []
 
 
 def render_map(plan, marks, p):
@@ -566,7 +614,7 @@ def main():
         elif k == "letter":
             im, inputs = render_letter(a.font, p["letter"] if p["case"] == "CAP" else p["letter"].lower())
         elif k == "config":
-            im, inputs = render_config(p["name"], p["missing"])
+            im, inputs = render_config(p["name"], p["missing"], p.get("wrong"))
         elif k == "pat":
             im, inputs = render_pat(lib, p["letters"], p["tokens"])
         elif k == "dots":
@@ -574,9 +622,11 @@ def main():
         elif k == "split":
             im, inputs = render_split(lib, p["sprite"], p["a"], p["b"])
         elif k == "pos":
-            im, inputs = render_pos(lib, p["item"], p["rel"], p["support"])
+            im, inputs = render_pos(lib, p["item"], p["rel"], p["support"], clear_gap=r["mediaId"].startswith("MED2-JAN-"))
         elif k == "seq":
             im, inputs = render_seq(lib, p["scenes"])
+        elif k in ("ribbon", "ribbons"):
+            im, inputs = render_ribbons(p["ribbons"])
         elif k in ("mapmark", "maproute"):
             if plan is None or marks is None:
                 waiting.append(r["mediaId"])

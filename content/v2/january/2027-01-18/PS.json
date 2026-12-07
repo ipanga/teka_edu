@@ -1,0 +1,494 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0110",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une file qui recommence",
+      "parentSummaryFr": "Votre enfant écoute une file qui recommence toujours pareil (poussin, poule, poussin, poule) et trouve ce qui vient après, puis il reconnaît une file bien faite. Ensuite, avec vous, il fait une file avec son corps : tape, coucou. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.PS.01",
+        "MAT.PAT.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0118-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Regarde : orange, pomme, orange, pomme. La file recommence toujours pareil.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-PAT-ABABAB-ORANGE-APPLE",
+            "version": 1
+          },
+          "promptFr": "Écoute : poussin, poule, poussin, poule. Qu’est-ce qui vient après ?",
+          "helpFr": "Redis la file avec moi : poussin, poule, poussin, poule. Qu’est-ce qui revient ?",
+          "positiveFr": "Oui : après la poule vient le poussin. La file recommence.",
+          "retryFr": "Pas encore. Écoute encore : poussin, poule, poussin, poule. Après la poule, qui revient ?",
+          "params": {
+            "choices": [
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poussin"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0118-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Une file bien faite recommence toujours de la même façon, jusqu’au bout.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la file qui fait toujours : fleur, balle, fleur, balle.",
+          "helpFr": "Montre chaque objet de la file avec ton doigt et dis son nom. Est-ce toujours fleur, balle ?",
+          "positiveFr": "Oui : fleur, balle, fleur, balle, fleur, balle. Elle recommence toujours pareil.",
+          "retryFr": "Pas encore. Dans cette file, deux fleurs sont côte à côte. Cherche fleur, balle, fleur, balle.",
+          "params": {
+            "choices": [
+              {
+                "key": "aabbaa",
+                "labelFr": "première file",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-AABBAA-FLOWER-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ababab",
+                "labelFr": "deuxième file",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-ABABAB-FLOWER-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ababab"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0118-3",
+          "kind": "guided_practice",
+          "objectiveId": "MAT.PAT.PS.02",
+          "introFr": "Une file peut aussi se faire avec le corps. Avec un grand, tu vas faire : tape, coucou.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Fais comme le grand : tape, coucou, tape, coucou. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Une fois tape dans tes mains, une fois coucou avec ta main. Et on recommence.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "tape",
+                "labelFr": "Tape.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "coucou",
+                "labelFr": "Coucou.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Faites lentement : tapez une fois des mains, puis faites coucou de la main. Dites « tape, coucou ». Recommencez trois fois. Laissez l’enfant continuer seul, puis inventez une autre file ensemble. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0118-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABABAB-ORANGE-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : orange, pomme, orange, pomme, orange, pomme.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites ORANGE, APPLE, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps0118-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-1:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-1:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-AABBAA-FLOWER-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : fleur, fleur, balle, balle, fleur, fleur.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABBAA (X = empty dashed place). Library sprites FLOWER, BALL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps0118-2:choice:aabbaa"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABABAB-FLOWER-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : fleur, balle, fleur, balle, fleur, balle.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites FLOWER, BALL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps0118-2:choice:ababab"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-3:item:tape"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-3:item:coucou"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde : orange, pomme, orange, pomme. La file recommence toujours pareil."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : poussin, poule, poussin, poule. Qu’est-ce qui vient après ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-1:help_audio"
+        ],
+        "transcriptFr": "Redis la file avec moi : poussin, poule, poussin, poule. Qu’est-ce qui revient ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après la poule vient le poussin. La file recommence."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : poussin, poule, poussin, poule. Après la poule, qui revient ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-2:intro_audio"
+        ],
+        "transcriptFr": "Une file bien faite recommence toujours de la même façon, jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file qui fait toujours : fleur, balle, fleur, balle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-2:help_audio"
+        ],
+        "transcriptFr": "Montre chaque objet de la file avec ton doigt et dis son nom. Est-ce toujours fleur, balle ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : fleur, balle, fleur, balle, fleur, balle. Elle recommence toujours pareil."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, deux fleurs sont côte à côte. Cherche fleur, balle, fleur, balle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-3:intro_audio"
+        ],
+        "transcriptFr": "Une file peut aussi se faire avec le corps. Avec un grand, tu vas faire : tape, coucou."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-3:prompt_audio"
+        ],
+        "transcriptFr": "Fais comme le grand : tape, coucou, tape, coucou. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-3:help_audio"
+        ],
+        "transcriptFr": "Une fois tape dans tes mains, une fois coucou avec ta main. Et on recommence."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0118-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0118-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

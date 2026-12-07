@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0109",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le chariot, l’arbre et la fusée",
+      "parentSummaryFr": "Votre enfant écoute de quelles formes est fait un dessin et retrouve ce dessin : un chariot, un arbre, une fusée. Il doit tenir compte de chaque forme, de sa couleur et de leur nombre. À la maison, si vous voulez, faites un petit dessin avec des bouchons et des bâtonnets et demandez-lui de le refaire. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs0115-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.GS.02",
+          "introFr": "Avec des formes, on peut construire des images. Regarde : un rond orange posé sur un long rectangle vert, et voilà un escargot. Il faut bien écouter quelles formes on prend.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
+            "version": 1
+          },
+          "promptFr": "J’ai pris un rectangle bleu et deux ronds jaunes. Touche l’image que j’ai faite.",
+          "helpFr": "Cherche les images qui ont un rectangle bleu. Puis compte leurs ronds jaunes.",
+          "positiveFr": "Oui : le chariot est fait d’un rectangle bleu et de deux ronds jaunes, ses roues.",
+          "retryFr": "Pas encore. Sur cette image, regarde les ronds : combien y en a-t-il, et de quelle couleur ?",
+          "params": {
+            "choices": [
+              {
+                "key": "bateau",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "escargot",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chariot",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-CART",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chariot"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0115-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.GS.02",
+          "introFr": "Deux images peuvent avoir les mêmes formes, mais pas les mêmes couleurs ni la même place. Il faut écouter chaque détail.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "J’ai posé un rond vert sur un rectangle marron. Touche l’image que j’ai faite.",
+          "helpFr": "Cherche d’abord le rond vert. Puis regarde la couleur du rectangle qui est dessous.",
+          "positiveFr": "Oui : c’est l’arbre. Le rond vert est le feuillage, le rectangle marron est le tronc.",
+          "retryFr": "Pas encore. Regarde les couleurs de cette image : le rond est-il vert ? le rectangle est-il marron ?",
+          "params": {
+            "choices": [
+              {
+                "key": "arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-CONFIG-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "escargot",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fusee",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-CONFIG-ROCKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "arbre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0115-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.GS.02",
+          "introFr": "Une fusée, c’est plusieurs pièces : un grand rectangle jaune au milieu, un triangle rouge en haut et deux petits triangles bleus en bas.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la fusée faite exactement comme je l’ai dit.",
+          "helpFr": "Vérifie chaque pièce : sa forme et sa couleur, en haut, au milieu et en bas.",
+          "positiveFr": "Oui : cette fusée a son triangle rouge en haut et ses deux petits triangles bleus en bas.",
+          "retryFr": "Pas encore. Sur cette fusée, une pièce n’a pas la bonne couleur. Vérifie le haut et le bas.",
+          "params": {
+            "choices": [
+              {
+                "key": "pointe-bleue",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-NOSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "complete",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-CONFIG-ROCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ailerons-rouges",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-FINS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "complete"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0115-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un escargot fait d’un rond orange posé sur un long rectangle vert.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration snail made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0115-1:intro_illustration",
+          "GS:gs0115-1:choice:escargot",
+          "GS:gs0115-2:choice:escargot"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bateau fait d’un rectangle bleu et d’un triangle rouge.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration boat made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0115-1:choice:bateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-CART",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chariot fait d’un rectangle bleu et de deux ronds jaunes.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration cart made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0115-1:choice:chariot"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0115-2:intro_illustration",
+          "GS:gs0115-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-CONFIG-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un arbre fait d’un rond vert posé sur un rectangle marron.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Configuration tree made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0115-2:choice:arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-CONFIG-ROCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles bleus en bas.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Configuration rocket made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0115-2:choice:fusee",
+          "GS:gs0115-3:choice:complete"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle bleu en haut et de deux petits triangles bleus en bas.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration rocket made of flat shapes (complete), the nose drawn in the wrong colour.",
+        "usedBy": [
+          "GS:gs0115-3:choice:pointe-bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-FINS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles rouges en bas.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration rocket made of flat shapes (complete), the fins drawn in the wrong colour.",
+        "usedBy": [
+          "GS:gs0115-3:choice:ailerons-rouges"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-1:intro_audio"
+        ],
+        "transcriptFr": "Avec des formes, on peut construire des images. Regarde : un rond orange posé sur un long rectangle vert, et voilà un escargot. Il faut bien écouter quelles formes on prend."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-1:prompt_audio"
+        ],
+        "transcriptFr": "J’ai pris un rectangle bleu et deux ronds jaunes. Touche l’image que j’ai faite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-1:help_audio"
+        ],
+        "transcriptFr": "Cherche les images qui ont un rectangle bleu. Puis compte leurs ronds jaunes."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chariot est fait d’un rectangle bleu et de deux ronds jaunes, ses roues."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette image, regarde les ronds : combien y en a-t-il, et de quelle couleur ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-2:intro_audio"
+        ],
+        "transcriptFr": "Deux images peuvent avoir les mêmes formes, mais pas les mêmes couleurs ni la même place. Il faut écouter chaque détail."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-2:prompt_audio"
+        ],
+        "transcriptFr": "J’ai posé un rond vert sur un rectangle marron. Touche l’image que j’ai faite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-2:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord le rond vert. Puis regarde la couleur du rectangle qui est dessous."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est l’arbre. Le rond vert est le feuillage, le rectangle marron est le tronc."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde les couleurs de cette image : le rond est-il vert ? le rectangle est-il marron ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-3:intro_audio"
+        ],
+        "transcriptFr": "Une fusée, c’est plusieurs pièces : un grand rectangle jaune au milieu, un triangle rouge en haut et deux petits triangles bleus en bas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la fusée faite exactement comme je l’ai dit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-3:help_audio"
+        ],
+        "transcriptFr": "Vérifie chaque pièce : sa forme et sa couleur, en haut, au milieu et en bas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : cette fusée a son triangle rouge en haut et ses deux petits triangles bleus en bas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0115-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0115-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette fusée, une pièce n’a pas la bonne couleur. Vérifie le haut et le bas."
+      }
+    ]
+  }
+}

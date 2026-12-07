@@ -1,0 +1,500 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0115",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Bêê, ouaf !",
+      "parentSummaryFr": "Votre enfant écoute une voix qui imite un animal (« bêê », « ouaf ») et touche l’animal. Ce sont des imitations par la voix, pas de vrais cris d’animaux. Ensuite, avec vous, il imite deux animaux à la suite. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.PS.01",
+        "ART.SND.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0125-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Dans la cour de la poule, il y a d’autres animaux. Écoute leurs voix.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : « bêê, bêê ». Qui fait « bêê » ?",
+          "helpFr": "Redis « bêê » avec ta voix. Pense à chaque animal : lequel fait « bêê » ?",
+          "positiveFr": "Oui : la chèvre fait « bêê ».",
+          "retryFr": "Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "chevre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0125-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Encore une voix qui imite un animal de la cour. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Écoute la voix : « ouaf, ouaf ». Qui fait « ouaf » ?",
+          "helpFr": "Redis « ouaf » avec ta voix. Pense à chaque animal : lequel fait « ouaf » ?",
+          "positiveFr": "Oui : le chien fait « ouaf, ouaf ».",
+          "retryFr": "Pas encore. Écoute encore : « ouaf ». Cet animal-là fait un autre bruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chien"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0125-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.PS.02",
+          "introFr": "Avec ta voix, tu peux faire une petite file de sons d’animaux. Un grand commence.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis refais : « ouaf, cot-cot ». Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "D’abord le chien, ensuite la poule. Puis on recommence.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "chien",
+                "labelFr": "Ouaf.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "Cot-cot.",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « ouaf, cot-cot » en montrant le chien puis la poule. L’enfant refait. Faites-le deux fois de suite : « ouaf, cot-cot, ouaf, cot-cot ». Puis laissez-le choisir deux animaux. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0125-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-1:choice:chien",
+          "PS:ps0125-2:choice:chien",
+          "PS:ps0125-3:item:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-1:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-1:choice:tortue",
+          "PS:ps0125-2:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-2:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-1:intro_audio"
+        ],
+        "transcriptFr": "Dans la cour de la poule, il y a d’autres animaux. Écoute leurs voix."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : « bêê, bêê ». Qui fait « bêê » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-1:help_audio"
+        ],
+        "transcriptFr": "Redis « bêê » avec ta voix. Pense à chaque animal : lequel fait « bêê » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la chèvre fait « bêê »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-2:intro_audio"
+        ],
+        "transcriptFr": "Encore une voix qui imite un animal de la cour. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : « ouaf, ouaf ». Qui fait « ouaf » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-2:help_audio"
+        ],
+        "transcriptFr": "Redis « ouaf » avec ta voix. Pense à chaque animal : lequel fait « ouaf » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chien fait « ouaf, ouaf »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « ouaf ». Cet animal-là fait un autre bruit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-3:intro_audio"
+        ],
+        "transcriptFr": "Avec ta voix, tu peux faire une petite file de sons d’animaux. Un grand commence."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis refais : « ouaf, cot-cot ». Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-3:help_audio"
+        ],
+        "transcriptFr": "D’abord le chien, ensuite la poule. Puis on recommence."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0125-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0125-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

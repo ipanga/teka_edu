@@ -1,0 +1,680 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0101",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : à qui est cette ombre ?",
+      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant retrouve l’ombre d’un objet connu, puis range des ombres grandes et petites avec le bon objet : la taille change, la forme reste la même. Si vous voulez, jouez dehors avec l’ombre d’un arrosoir ou d’une main. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps0105-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Chaque chose a son ombre. Regarde : voici l’ombre d’une feuille. Elle a la même forme que la feuille.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SIL-LEAF",
+            "version": 1
+          },
+          "promptFr": "Touche l’ombre de l’arrosoir.",
+          "helpFr": "Pense à un arrosoir. Regarde chaque ombre : laquelle a la forme d’un arrosoir ?",
+          "positiveFr": "Oui, c’est l’ombre de l’arrosoir : on voit son long bec.",
+          "retryFr": "Pas encore. Cette ombre n’a pas la forme d’un arrosoir. Cherche l’ombre avec un long bec, d’où sort l’eau.",
+          "params": {
+            "choices": [
+              {
+                "key": "arrosoir",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SIL-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "arrosoir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0105-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Une ombre peut être grande ou petite. La forme ne change pas. Ici, voici l’ombre d’une feuille, en petit.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SIL-LEAF-SMALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque ombre : avec la tasse ou avec le parapluie.",
+          "helpFr": "Regarde la forme, pas la taille. La tasse a une anse sur le côté. Le parapluie a un manche.",
+          "positiveFr": "Oui : chaque ombre est avec son objet, grande ou petite.",
+          "retryFr": "Pas encore. Une ombre n’est pas à sa place. Regarde sa forme, pas sa taille.",
+          "params": {
+            "groups": [
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "o1",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+                  "version": 1
+                },
+                "groupKey": "parapluie"
+              },
+              {
+                "key": "o2",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+                  "version": 1
+                },
+                "groupKey": "tasse"
+              },
+              {
+                "key": "o3",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-CUP",
+                  "version": 1
+                },
+                "groupKey": "tasse"
+              },
+              {
+                "key": "o4",
+                "labelFr": "quatrième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+                  "version": 1
+                },
+                "groupKey": "parapluie"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0105-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Encore des ombres à ranger. Cette fois, ce sont des ombres de fruits. Voici l’ombre de la mangue.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-SIL-MANGO",
+            "version": 1
+          },
+          "promptFr": "Range chaque ombre : avec l’ananas ou avec la banane.",
+          "helpFr": "L’ananas a des feuilles pointues en haut. La banane est longue et courbée. Regarde la forme, pas la taille.",
+          "positiveFr": "Oui : les ombres avec des feuilles en haut vont avec l’ananas, les ombres courbées avec la banane.",
+          "retryFr": "Pas encore. Une ombre n’est pas à sa place. A-t-elle des feuilles en haut, ou est-elle courbée ?",
+          "params": {
+            "groups": [
+              {
+                "key": "ananas",
+                "labelFr": "l’ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "o1",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BANANA",
+                  "version": 1
+                },
+                "groupKey": "banane"
+              },
+              {
+                "key": "o2",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+                  "version": 1
+                },
+                "groupKey": "ananas"
+              },
+              {
+                "key": "o3",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-BANANA-SMALL",
+                  "version": 1
+                },
+                "groupKey": "banane"
+              },
+              {
+                "key": "o4",
+                "labelFr": "quatrième ombre",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SIL-PINEAPPLE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ananas"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0105-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une feuille.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un arrosoir.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-GS-WATERING-CAN: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-1:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SIL-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un bol.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BOWL: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-1:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un parapluie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0105-1:choice:parapluie",
+          "PS:ps0105-2:item:o1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une feuille.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0105-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0105-2:group:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0105-2:group:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une tasse.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0105-2:item:o2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une tasse.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-2:item:o3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un parapluie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-2:item:o4"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une mangue.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-MANGO: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0105-3:group:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0105-3:group:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une banane.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-3:item:o1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un ananas.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-PINEAPPLE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-3:item:o2"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-BANANA-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une banane.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0105-3:item:o3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SIL-PINEAPPLE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un ananas.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-PINEAPPLE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0105-3:item:o4"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-1:intro_audio"
+        ],
+        "transcriptFr": "Chaque chose a son ombre. Regarde : voici l’ombre d’une feuille. Elle a la même forme que la feuille."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre de l’arrosoir."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-1:help_audio"
+        ],
+        "transcriptFr": "Pense à un arrosoir. Regarde chaque ombre : laquelle a la forme d’un arrosoir ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre de l’arrosoir : on voit son long bec."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette ombre n’a pas la forme d’un arrosoir. Cherche l’ombre avec un long bec, d’où sort l’eau."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-2:intro_audio"
+        ],
+        "transcriptFr": "Une ombre peut être grande ou petite. La forme ne change pas. Ici, voici l’ombre d’une feuille, en petit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque ombre : avec la tasse ou avec le parapluie."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-2:help_audio"
+        ],
+        "transcriptFr": "Regarde la forme, pas la taille. La tasse a une anse sur le côté. Le parapluie a un manche."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque ombre est avec son objet, grande ou petite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une ombre n’est pas à sa place. Regarde sa forme, pas sa taille."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-3:intro_audio"
+        ],
+        "transcriptFr": "Encore des ombres à ranger. Cette fois, ce sont des ombres de fruits. Voici l’ombre de la mangue."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque ombre : avec l’ananas ou avec la banane."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-3:help_audio"
+        ],
+        "transcriptFr": "L’ananas a des feuilles pointues en haut. La banane est longue et courbée. Regarde la forme, pas la taille."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : les ombres avec des feuilles en haut vont avec l’ananas, les ombres courbées avec la banane."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0105-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0105-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une ombre n’est pas à sa place. A-t-elle des feuilles en haut, ou est-elle courbée ?"
+      }
+    ]
+  }
+}

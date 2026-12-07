@@ -1,0 +1,59 @@
+{
+ "lessons": 57,
+ "byGrade": {
+  "GS": 19,
+  "MS": 19,
+  "PS": 19
+ },
+ "objectivesCovered": {
+  "PS": 19,
+  "MS": 22,
+  "GS": 22
+ },
+ "activities": 169,
+ "activitiesByKind": {
+  "listen_and_choose": 99,
+  "guided_practice": 26,
+  "sort_by_group": 20,
+  "order_sequence": 10,
+  "build_collection": 7,
+  "compare_quantities": 4,
+  "match_equal_sets": 3
+ },
+ "illustrations": {
+  "reused": 233,
+  "reusedBySource": {
+   "december-DEC-ILLUS-01-candidate": 35,
+   "november-NOV-ILLUS-01-candidate": 37,
+   "october-OCT-ILLUS-01-candidate": 79,
+   "september-library": 64,
+   "phase05b": 2,
+   "pilot": 16
+  },
+  "new": 128,
+  "newByProduction": {
+   "local_composite": 82,
+   "local_geometric": 37,
+   "ai_generation": 9
+  },
+  "newByState": {
+   "rendered_candidate": 119,
+   "generated_candidate": 9
+  }
+ },
+ "audio": {
+  "refs": 845,
+  "distinctNewClips": 770,
+  "distinctReusedFromEarlierMonths": 22,
+  "bySpeechClass": {
+   "instruction": 793,
+   "letter_name": 3,
+   "syllable": 15,
+   "syllable+onomatopoeia": 7,
+   "onomatopoeia": 27
+  },
+  "synthesized": 845
+ },
+ "needsSoundAsset": 17,
+ "status": "drafted; technically validated only when the validator passes; not human-reviewed"
+}

@@ -31,7 +31,13 @@ SERIES_REFS = {"FACE": ["MED2-DEC-ART-CHILD-LOOKS@1", "MED2-DEC-ART-CHILD-SMELLS
                # November round 2: the heavy/light bucket pair and the boy leaving for school
                "BUCKET": ["MED2-P04-ART-B3-GS-BUCKET-CARRY@1", "MED2-P04-ART-B3-GS-BUCKET-TAKE@1"],
                "BOY": ["MED2-P04-ART-B3-PS-CHILD-WAKE@1", "MED2-P04-ART-WASH-DAWN@1", "MED2-P04-ART-B4-PS-CHILD-SLEEP@1"],
-               "PORTRAIT": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-DEC-ART-STORY-WASH@1"]}
+               "PORTRAIT": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-DEC-ART-STORY-WASH@1"],
+               # January 2027: hen story (same characters as the November portraits), egg card, bean growth series
+               "HEN": ["MED2-PILOT-ART-HEN@2", "MED2-P04-ART-B2-PS-CHICK@1", "MED2-NOV-ART-GS-PORTRAIT-SARA@1", "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+                       "MED2-PILOT-ART-CAT@2"],
+               # EGG uses the HEN references; BEAN has none of its own (the library seed sprite is a red kidney bean,
+               # which would contradict the beige bean of the brief), so the batch keeps the nine-reference cap
+               "EGG": [], "BEAN": []}
 SIZE = {"square": "square 1:1, 1254x1254", "wide": "landscape 3:2, 1536x1024"}
 STYLE = ("Style: match the attached reference pictures exactly (the approved Teka Edu \"Le jardin d'Oka\" library): professional "
          "preschool picture-book illustration, soft textured gouache/watercolour look, warm natural colours, clean brown outlines, "
@@ -123,7 +129,7 @@ def main():
             cur.append(r)
     if cur:
         batches.append((cur_key, cur))
-    doc, md = [], ["# %s 2026 — consolidated illustration request (%s)" % (M["label"], M["batch"]), "",
+    doc, md = [], ["# %s %s — consolidated illustration request (%s)" % (M["label"], M.get("year", "2026"), M["batch"]), "",
                    "Written by `docs/v2-october/tools/write-illustration-request.py` from `%s/illustration-requests.json`." % M["content"],
                    "Generation route: Codex CLI with the owner's ChatGPT subscription (built-in image generation), exactly as December",
                    "(`codex exec --skip-git-repo-check -C <batch dir> -s workspace-write -i <refs> -o last-<batch>.txt - < prompt-<batch>.txt`).",

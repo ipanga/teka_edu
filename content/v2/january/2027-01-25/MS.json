@@ -1,0 +1,705 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0115",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Six en chiffre, six en objets",
+      "parentSummaryFr": "Votre enfant cherche le groupe qui a autant d’objets qu’un modèle, même quand les objets sont écartés, et l’image qui a autant de tasses que le chiffre 5. Puis il résout un petit problème : il en manque combien ? À la maison, si vous voulez, montrez le chiffre d’une horloge ou d’un calendrier et comptez autant de cuillères. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.03",
+        "MAT.PROB.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0125-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.03",
+          "introFr": "Pour savoir si deux groupes ont autant d’objets, on compte chaque groupe. Serrés ou écartés, on compte de la même façon.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe de coquillages qui en a autant que le modèle.",
+          "helpFr": "Compte les coquillages du modèle. Puis compte chaque groupe, même s’ils sont écartés.",
+          "positiveFr": "Oui : il y a six coquillages dans le modèle et six dans ce groupe. C’est le même nombre.",
+          "retryFr": "Pas encore. Recompte le modèle, puis les coquillages de ce groupe, un par un.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+                "version": 2
+              },
+              "quantity": 6,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+                  "version": 2
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+                  "version": 2
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+                  "version": 2
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0125-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.03",
+          "introFr": "Le chiffre 5 se dit « cinq ». Pour trouver cinq objets, on compte en touchant chaque objet une seule fois.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMERAL-5",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où il y a cinq tasses, autant que le chiffre 5.",
+          "helpFr": "Compte les tasses de chaque image en les touchant une par une. Le dernier nombre dit combien il y en a.",
+          "positiveFr": "Oui : cinq tasses, comme le chiffre 5.",
+          "retryFr": "Pas encore. Recompte les tasses de cette image, une par une.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-CUP-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-CUP-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-1",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-CUP-6",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0125-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.MS.01",
+          "introFr": "Un nombre peut se partager en deux parts. Cinq, par exemple, c’est trois et deux.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Oka a six bananes. Il en a mis quatre dans le panier. Touche l’image des bananes restées sur la table.",
+          "helpFr": "Pars de quatre et compte sur tes doigts jusqu’à six. Combien de doigts as-tu levés ?",
+          "positiveFr": "Oui : quatre dans le panier et deux sur la table, cela fait six bananes.",
+          "retryFr": "Pas encore. Avec cette image, quatre et ces bananes ne font pas six. Compte encore.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0125-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0125-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0125-1:model"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0125-1:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0125-1:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0125-1:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0125-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-CUP-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Cinq tasses.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0125-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-CUP-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Quatre tasses.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0125-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-CUP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Six tasses.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0125-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0125-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Trois bananes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0125-3:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux bananes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0125-3:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0125-3:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-1:intro_audio"
+        ],
+        "transcriptFr": "Pour savoir si deux groupes ont autant d’objets, on compte chaque groupe. Serrés ou écartés, on compte de la même façon."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe de coquillages qui en a autant que le modèle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-1:help_audio"
+        ],
+        "transcriptFr": "Compte les coquillages du modèle. Puis compte chaque groupe, même s’ils sont écartés."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : il y a six coquillages dans le modèle et six dans ce groupe. C’est le même nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte le modèle, puis les coquillages de ce groupe, un par un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-2:intro_audio"
+        ],
+        "transcriptFr": "Le chiffre 5 se dit « cinq ». Pour trouver cinq objets, on compte en touchant chaque objet une seule fois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où il y a cinq tasses, autant que le chiffre 5."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-2:help_audio"
+        ],
+        "transcriptFr": "Compte les tasses de chaque image en les touchant une par une. Le dernier nombre dit combien il y en a."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq tasses, comme le chiffre 5."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les tasses de cette image, une par une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-3:intro_audio"
+        ],
+        "transcriptFr": "Un nombre peut se partager en deux parts. Cinq, par exemple, c’est trois et deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka a six bananes. Il en a mis quatre dans le panier. Touche l’image des bananes restées sur la table."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-3:help_audio"
+        ],
+        "transcriptFr": "Pars de quatre et compte sur tes doigts jusqu’à six. Combien de doigts as-tu levés ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre dans le panier et deux sur la table, cela fait six bananes."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0125-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0125-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Avec cette image, quatre et ces bananes ne font pas six. Compte encore."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0105",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois, toujours trois",
+      "parentSummaryFr": "Votre enfant trouve un groupe de trois, même quand les objets sont serrés ou écartés, puis touche l’image où il y a trois oranges. À la maison, si vous voulez, posez trois cuillères serrées, puis écartez-les et demandez : « Combien maintenant ? » C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0111-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Regarde ce modèle de poissons tout serrés. Dans les groupes, les poissons sont écartés. Serrés ou écartés, on compte de la même façon.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de poissons que le modèle.",
+          "helpFr": "Compte les poissons du modèle en les montrant. Puis compte ceux de chaque groupe.",
+          "positiveFr": "Oui : trois poissons, comme le modèle. Écartés, ils sont toujours trois.",
+          "retryFr": "Pas encore. Recompte le modèle, puis ce groupe-là, un poisson à la fois.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",
+                "version": 1
+              },
+              "quantity": 3,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0111-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Un nouveau modèle : des bananes serrées. Les autres bananes sont écartées.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BANANA",
+            "version": 2
+          },
+          "promptFr": "Touche le groupe qui a autant de bananes que le modèle.",
+          "helpFr": "Montre une banane du modèle, puis une banane d’un groupe, et continue.",
+          "positiveFr": "Oui : trois bananes, comme le modèle.",
+          "retryFr": "Pas encore. Recompte les bananes de ce groupe, une par une.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-COMPACT",
+                "version": 1
+              },
+              "quantity": 3,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD",
+                  "version": 1
+                },
+                "quantity": 1,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0111-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Maintenant, écoute un nombre. Le nombre dit combien il y a de choses.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où il y a trois oranges.",
+          "helpFr": "Montre chaque orange avec ton doigt et compte-les une par une.",
+          "positiveFr": "Oui : il y a trois oranges.",
+          "retryFr": "Pas encore. Compte les oranges de cette image en les montrant, une par une.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "une",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0111-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-1:model"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-1:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-1:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-2:model"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 1,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+          "cells": [
+            [
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0111-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-ORANGE-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois oranges.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0111-3:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-ORANGE-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux oranges.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0111-3:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-ORANGE-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0111-3:choice:une"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde ce modèle de poissons tout serrés. Dans les groupes, les poissons sont écartés. Serrés ou écartés, on compte de la même façon."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de poissons que le modèle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-1:help_audio"
+        ],
+        "transcriptFr": "Compte les poissons du modèle en les montrant. Puis compte ceux de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois poissons, comme le modèle. Écartés, ils sont toujours trois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte le modèle, puis ce groupe-là, un poisson à la fois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-2:intro_audio"
+        ],
+        "transcriptFr": "Un nouveau modèle : des bananes serrées. Les autres bananes sont écartées."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de bananes que le modèle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-2:help_audio"
+        ],
+        "transcriptFr": "Montre une banane du modèle, puis une banane d’un groupe, et continue."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois bananes, comme le modèle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les bananes de ce groupe, une par une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, écoute un nombre. Le nombre dit combien il y a de choses."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où il y a trois oranges."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-3:help_audio"
+        ],
+        "transcriptFr": "Montre chaque orange avec ton doigt et compte-les une par une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : il y a trois oranges."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0111-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0111-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les oranges de cette image en les montrant, une par une."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

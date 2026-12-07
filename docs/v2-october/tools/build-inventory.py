@@ -111,7 +111,7 @@ def main():
             reuse_rows.append([key[0], key[1], sha, src, alt, " ".join(sorted(uses[key]))])
         elif key in earlier and key not in oct_art:
             r, label = earlier[key]
-            src = "%s-%s-candidate" % ({"DEC": "december", "OCT": "october"}.get(label[:3], label), label)
+            src = "%s-%s-candidate" % ({"DEC": "december", "OCT": "october", "NOV": "november"}.get(label[:3], label), label)
             reuse_rows.append([key[0], key[1], dec_sha.get(key, ""), src, r["altFr"], " ".join(sorted(uses[key]))])
         elif key in oct_art:
             r = oct_art[key]

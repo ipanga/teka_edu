@@ -1,0 +1,576 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0103",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : les syllabes des animaux",
+      "parentSummaryFr": "C’est une activité facultative des vacances : elle revoit en jouant ce qui a été fait avant, et rien ne dépend d’elle ensuite. Votre enfant dit le nom d’objets et d’animaux en tapant les morceaux du mot (les syllabes) et range les images : un clap ou deux claps. À la maison, si vous voulez, tapez ensemble le prénom de chaque personne de la famille. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0107-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « loup », un clap. « Pous, sin », deux claps.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps.",
+          "helpFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
+          "positiveFr": "Oui : « pain » et « seau », un clap ; « ci, tron » et « pou, pée », deux claps.",
+          "retryFr": "Pas encore. Redis le nom de cette image en tapant dans tes mains, et compte tes claps.",
+          "params": {
+            "groups": [
+              {
+                "key": "un",
+                "labelFr": "un clap",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deux claps",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                },
+                "groupKey": "un"
+              },
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                },
+                "groupKey": "un"
+              },
+              {
+                "key": "poupee",
+                "labelFr": "la poupée",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0107-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Certains noms d’animaux sont courts, d’autres plus longs. Tape chaque nom dans tes mains.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Touche l’image dont le nom fait deux claps.",
+          "helpFr": "Dis le nom de chaque image en tapant. Laquelle fait deux claps ?",
+          "positiveFr": "Oui : « oi, seau », deux claps.",
+          "retryFr": "Pas encore. Tape le nom de cette image : il fait un seul clap. Essaie un autre nom.",
+          "params": {
+            "choices": [
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "oiseau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0107-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Il y a aussi des noms qui font trois claps. Écoute : « a, na, nas », trois claps.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Touche l’image dont le nom fait trois claps.",
+          "helpFr": "Tape le nom de chaque image et compte tes claps sur tes doigts.",
+          "positiveFr": "Oui : « pa, ra, pluie », trois claps.",
+          "retryFr": "Pas encore. Tape le nom de cette image : compte les claps. Il en faut trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "parapluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0107-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:intro_illustration",
+          "MS:ms0107-2:intro_illustration",
+          "MS:ms0107-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0107-1:group:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0107-1:group:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:item:pain",
+          "MS:ms0107-2:choice:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:item:poupee"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-2:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BIRD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-2:choice:oiseau",
+          "MS:ms0107-3:choice:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-3:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-3:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-1:intro_audio"
+        ],
+        "transcriptFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « loup », un clap. « Pous, sin », deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-1:prompt_audio"
+        ],
+        "transcriptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « pain » et « seau », un clap ; « ci, tron » et « pou, pée », deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis le nom de cette image en tapant dans tes mains, et compte tes claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-2:intro_audio"
+        ],
+        "transcriptFr": "Certains noms d’animaux sont courts, d’autres plus longs. Tape chaque nom dans tes mains."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image dont le nom fait deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-2:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de chaque image en tapant. Laquelle fait deux claps ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « oi, seau », deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tape le nom de cette image : il fait un seul clap. Essaie un autre nom."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-3:intro_audio"
+        ],
+        "transcriptFr": "Il y a aussi des noms qui font trois claps. Écoute : « a, na, nas », trois claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image dont le nom fait trois claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-3:help_audio"
+        ],
+        "transcriptFr": "Tape le nom de chaque image et compte tes claps sur tes doigts."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « pa, ra, pluie », trois claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0107-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0107-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tape le nom de cette image : compte les claps. Il en faut trois."
+      }
+    ]
+  }
+}

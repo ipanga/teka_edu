@@ -1,0 +1,514 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0113",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le poussin dans le panier",
+      "parentSummaryFr": "Votre enfant écoute « dans », « sur » ou « à côté de » et touche l’image où le poussin ou la balle est à cette place. Si vous voulez, à la maison, posez un jouet dans, sur ou à côté d’un bol et demandez où il est. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps0121-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Le poussin joue à cache-cache. Regarde : ici, le poussin est sur le livre.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-POS-CHICK-ON-BOOK",
+            "version": 1
+          },
+          "promptFr": "Touche le poussin dans le panier.",
+          "helpFr": "« Dans », c’est à l’intérieur. Regarde où est le poussin.",
+          "positiveFr": "Oui : le poussin est dans le panier.",
+          "retryFr": "Pas encore. Sur cette image, le poussin n’est pas à l’intérieur du panier.",
+          "params": {
+            "choices": [
+              {
+                "key": "dans",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-CHICK-IN-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-cote",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-CHICK-NEXT-BASKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dans"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0121-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Maintenant, le poussin joue avec une chaise. Écoute bien le petit mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CHAIR",
+            "version": 1
+          },
+          "promptFr": "Touche le poussin sur la chaise.",
+          "helpFr": "« Sur », c’est posé dessus. Regarde où est le poussin sur chaque image.",
+          "positiveFr": "Oui : le poussin est sur la chaise.",
+          "retryFr": "Pas encore. Cherche le poussin posé en haut, sur le siège de la chaise.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-cote",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-CHICK-NEXT-CHAIR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sous",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-CHICK-UNDER-CHAIR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-CHICK-ON-CHAIR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sur"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0121-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "À la balle de jouer. Elle joue avec un bol. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Touche la balle à côté du bol.",
+          "helpFr": "« À côté », c’est tout près, mais pas dedans. Regarde où est la balle.",
+          "positiveFr": "Oui : la balle est à côté du bol.",
+          "retryFr": "Pas encore. Sur cette image, la balle est dans le bol.",
+          "params": {
+            "choices": [
+              {
+                "key": "dans",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-IN-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-cote",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-BOWL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-cote"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0121-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-POS-CHICK-ON-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le poussin est sur le livre.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CHICK placed on the library sprite BOOK, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-CHICK-IN-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le poussin est dans le panier.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CHICK placed in the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-1:choice:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-CHICK-NEXT-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le poussin est à côté du panier.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CHICK placed next the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-1:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chaise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0121-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-CHICK-NEXT-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le poussin est à côté de la chaise.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CHICK placed next the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-2:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-CHICK-UNDER-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le poussin est sous la chaise.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CHICK placed under the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-2:choice:sous"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-CHICK-ON-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le poussin est sur la chaise.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CHICK placed on the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-2:choice:sur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0121-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-IN-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est dans le bol.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed in the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-3:choice:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est à côté du bol.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed next the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0121-3:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-1:intro_audio"
+        ],
+        "transcriptFr": "Le poussin joue à cache-cache. Regarde : ici, le poussin est sur le livre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le poussin dans le panier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-1:help_audio"
+        ],
+        "transcriptFr": "« Dans », c’est à l’intérieur. Regarde où est le poussin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le poussin est dans le panier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette image, le poussin n’est pas à l’intérieur du panier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, le poussin joue avec une chaise. Écoute bien le petit mot."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le poussin sur la chaise."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-2:help_audio"
+        ],
+        "transcriptFr": "« Sur », c’est posé dessus. Regarde où est le poussin sur chaque image."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le poussin est sur la chaise."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le poussin posé en haut, sur le siège de la chaise."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-3:intro_audio"
+        ],
+        "transcriptFr": "À la balle de jouer. Elle joue avec un bol. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle à côté du bol."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-3:help_audio"
+        ],
+        "transcriptFr": "« À côté », c’est tout près, mais pas dedans. Regarde où est la balle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la balle est à côté du bol."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0121-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0121-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette image, la balle est dans le bol."
+      }
+    ]
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-JAN-ART-COLL-CHICK-7",
+      "version": 1,
+      "altFr": "Sept poussins.",
+      "brief": "Exactly 7 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-CHICK-8",
+      "version": 1,
+      "altFr": "Huit poussins.",
+      "brief": "Exactly 8 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-CHICK-9",
+      "version": 1,
+      "altFr": "Neuf poussins.",
+      "brief": "Exactly 9 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-3",
+      "version": 1,
+      "altFr": "Trois grains de maïs.",
+      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-29/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
+      "version": 1,
+      "altFr": "Quatre grains de maïs.",
+      "brief": "Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS",
+        "2027-01-29/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
+      "version": 1,
+      "altFr": "Cinq grains de maïs.",
+      "brief": "Exactly 5 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS",
+        "2027-01-29/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-6",
+      "version": 1,
+      "altFr": "Six grains de maïs.",
+      "brief": "Exactly 6 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+      "version": 1,
+      "altFr": "Un bateau fait d’un rectangle bleu et d’un triangle rouge.",
+      "brief": "Configuration boat made of flat shapes (complete).",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS",
+        "2027-01-25/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-CONFIG-CART",
+      "version": 1,
+      "altFr": "Un chariot fait d’un rectangle bleu et de deux ronds jaunes.",
+      "brief": "Configuration cart made of flat shapes (complete).",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS",
+        "2027-01-25/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-FINS",
+      "version": 1,
+      "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles rouges en bas.",
+      "brief": "Configuration rocket made of flat shapes (complete), the fins drawn in the wrong colour.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-NOSE",
+      "version": 1,
+      "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle bleu en haut et de deux petits triangles bleus en bas.",
+      "brief": "Configuration rocket made of flat shapes (complete), the nose drawn in the wrong colour.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
+      "version": 1,
+      "altFr": "Un escargot fait d’un rond orange posé sur un long rectangle vert.",
+      "brief": "Configuration snail made of flat shapes (complete).",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-MARK-TREE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure le manguier.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the tree landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du portail au potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the garden.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du portail à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS",
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-HENHOUSE-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du poulailler à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the henhouse to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-HENHOUSE-TAP",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du poulailler au robinet.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the henhouse to the tap.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-TAP-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the garden.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-GATE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au portail.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the gate.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du manguier à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS",
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
+      "version": 1,
+      "altFr": "Une file : pomme, pomme, feuille, pomme, pomme, feuille.",
+      "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-21/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-PAT-AABCAABC-BANANA-TOMATO-LEAF",
+      "version": 1,
+      "altFr": "Une file : banane, banane, tomate, feuille, banane, banane, tomate, feuille.",
+      "brief": "Pattern strip of 8 places, left to right: AABCAABC (X = empty dashed place). Library sprites BANANA, TOMATO, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-21/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
+      "version": 1,
+      "altFr": "Une file : pomme, feuille, pomme, feuille, pomme, feuille.",
+      "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-21/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-PAT-ABBABB-APPLE-LEAF",
+      "version": 1,
+      "altFr": "Une file : pomme, feuille, feuille, pomme, feuille, feuille.",
+      "brief": "Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-21/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-PAT-ABBCABBC-BANANA-TOMATO-LEAF",
+      "version": 1,
+      "altFr": "Une file : banane, tomate, tomate, feuille, banane, tomate, tomate, feuille.",
+      "brief": "Pattern strip of 8 places, left to right: ABBCABBC (X = empty dashed place). Library sprites BANANA, TOMATO, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-21/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-PAT-ABCABCAB-BANANA-TOMATO-LEAF",
+      "version": 1,
+      "altFr": "Une file : banane, tomate, feuille, banane, tomate, feuille, banane, tomate.",
+      "brief": "Pattern strip of 8 places, left to right: ABCABCAB (X = empty dashed place). Library sprites BANANA, TOMATO, LEAF, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-21/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-BLUE-2",
+      "version": 1,
+      "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre deux cases.",
+      "brief": "One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 2 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-BLUE-4",
+      "version": 1,
+      "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre quatre cases.",
+      "brief": "One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-BLUE-7",
+      "version": 1,
+      "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre sept cases.",
+      "brief": "One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 7 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-BLUE-9",
+      "version": 1,
+      "altFr": "Un ruban bleu sur une piste de dix cases : il part du trait et couvre neuf cases.",
+      "brief": "One flat blue ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 9 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-3",
+      "version": 1,
+      "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre trois cases.",
+      "brief": "One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 3 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-5",
+      "version": 1,
+      "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre cinq cases.",
+      "brief": "One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 5 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-6",
+      "version": 1,
+      "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre six cases.",
+      "brief": "One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 6 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-ORANGE-8",
+      "version": 1,
+      "altFr": "Un ruban orange sur une piste de dix cases : il part du trait et couvre huit cases.",
+      "brief": "One flat orange ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 8 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-10",
+      "version": 1,
+      "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre dix cases.",
+      "brief": "One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 10 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-19/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-3",
+      "version": 1,
+      "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre trois cases.",
+      "brief": "One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 3 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-19/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-4",
+      "version": 1,
+      "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre quatre cases.",
+      "brief": "One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-19/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-7",
+      "version": 1,
+      "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre sept cases.",
+      "brief": "One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 7 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-19/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBONS-ORANGE5-YELLOW8",
+      "version": 1,
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le orange part du trait et couvre cinq cases ; le jaune part du trait et couvre huit cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: orange covers 5 cases starting 0 cases after the line, yellow covers 8 cases starting 0 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW3-ORANGE5S2",
+      "version": 1,
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part du trait et couvre trois cases ; le orange part de la troisième case et couvre cinq cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 3 cases starting 0 cases after the line, orange covers 5 cases starting 2 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW4S1-ORANGE5S4",
+      "version": 1,
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre quatre cases ; le orange part de la cinquième case et couvre cinq cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 4 cases starting 1 cases after the line, orange covers 5 cases starting 4 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW6S1-ORANGE4S5",
+      "version": 1,
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre six cases ; le orange part de la sixième case et couvre quatre cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 6 cases starting 1 cases after the line, orange covers 4 cases starting 5 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "aspect": "wide",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-ROW-TURTLE-CAT-DOG-HEN-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un chien, une poule, un poisson.",
+      "brief": "Row of 5 library animal sprites (TURTLE, CAT, DOG, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-CAT-HEN-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, un chat, une poule, un poisson.",
+      "brief": "Row of 5 library animal sprites (TURTLE, DOG, CAT, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-HEN-CAT-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat, un poisson.",
+      "brief": "Row of 5 library animal sprites (TURTLE, DOG, HEN, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
+      "version": 1,
+      "altFr": "Un rectangle vert, debout.",
+      "brief": "Flat green rectangle (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-11/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-SPLIT-CHICK-2-1",
+      "version": 1,
+      "altFr": "Deux poussins à gauche et un poussin à droite.",
+      "brief": "Two groups of the library sprite MED2-P04-ART-B2-PS-CHICK separated by a vertical dashed line: 2 on the left, 1 on the right, same item size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+ "schema": "teka-v2-january-illustration-request/1",
+ "batch": "JAN-ILLUS-01",
+ "items": [
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+   "file": "MED2-JAN-ART-GS-BEAN-PODS.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-0107",
+    "LSN2-GS-0114"
+   ],
+   "slots": [
+    "2027-01-13/GS",
+    "2027-01-22/GS"
+   ],
+   "altFr": "Une grande plante de haricot avec des haricots verts.",
+   "brief": "Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 4: a tall leafy bean plant (filling most of the card height) with several long green bean pods hanging under the leaves. Must NOT show: a person picking, a basket.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "VIV.LIFE.GS.01"
+   ],
+   "uses": [
+    "LSN2-GS-0107 gs0113-1 item (VIV.LIFE.GS.01, order_sequence)",
+    "LSN2-GS-0107 gs0113-3 choice (VIV.LIFE.GS.01, listen_and_choose)",
+    "LSN2-GS-0114 gs0122-2 choice (VIV.LIFE.GS.01, listen_and_choose)",
+    "LSN2-GS-0114 gs0122-3 item (VIV.LIFE.GS.01, sort_by_group)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-BEAN-SEED",
+   "file": "MED2-JAN-ART-GS-BEAN-SEED.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-0107"
+   ],
+   "slots": [
+    "2027-01-13/GS"
+   ],
+   "altFr": "Une graine de haricot dans la terre.",
+   "brief": "Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 1: one plump beige bean seed lying in a small hollow at the surface of the soil, half covered with earth. Must NOT show any green shoot or root.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "VIV.LIFE.GS.01"
+   ],
+   "uses": [
+    "LSN2-GS-0107 gs0113-1 item (VIV.LIFE.GS.01, order_sequence)",
+    "LSN2-GS-0107 gs0113-3 choice (VIV.LIFE.GS.01, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+   "file": "MED2-JAN-ART-GS-BEAN-SPROUT.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-0107",
+    "LSN2-GS-0114"
+   ],
+   "slots": [
+    "2027-01-13/GS",
+    "2027-01-22/GS"
+   ],
+   "altFr": "Une petite pousse de haricot sort de la terre.",
+   "brief": "Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 2: a tiny pale-green shoot, bent like a hook, comes out of the soil with two small round seed leaves opening. Must NOT show: true leaves, flowers or pods.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "VIV.LIFE.GS.01"
+   ],
+   "uses": [
+    "LSN2-GS-0107 gs0113-1 item (VIV.LIFE.GS.01, order_sequence)",
+    "LSN2-GS-0107 gs0113-3 intro (VIV.LIFE.GS.01, listen_and_choose)",
+    "LSN2-GS-0114 gs0122-2 choice (answer) (VIV.LIFE.GS.01, listen_and_choose)",
+    "LSN2-GS-0114 gs0122-3 item (VIV.LIFE.GS.01, sort_by_group)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+   "file": "MED2-JAN-ART-GS-BEAN-YOUNG.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-0107",
+    "LSN2-GS-0114"
+   ],
+   "slots": [
+    "2027-01-13/GS",
+    "2027-01-22/GS"
+   ],
+   "altFr": "Une jeune plante de haricot avec quelques feuilles.",
+   "brief": "Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 3: a young upright bean plant about three times taller than the sprout, with four to six green heart-shaped leaves. Must NOT show: flowers or pods; the plant must look healthy and well watered (damp dark soil).",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "VIV.LIFE.GS.01"
+   ],
+   "uses": [
+    "LSN2-GS-0107 gs0113-1 item (VIV.LIFE.GS.01, order_sequence)",
+    "LSN2-GS-0107 gs0113-3 choice (answer) (VIV.LIFE.GS.01, listen_and_choose)",
+    "LSN2-GS-0114 gs0122-2 choice (VIV.LIFE.GS.01, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-EGG",
+   "file": "MED2-JAN-ART-GS-EGG.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-0114",
+    "LSN2-MS-0118"
+   ],
+   "slots": [
+    "2027-01-22/GS",
+    "2027-01-28/MS"
+   ],
+   "altFr": "Un œuf de poule.",
+   "brief": "Growth-stage card, same style and visual weight as the library sprites MED2-PILOT-ART-HEN and MED2-P04-ART-B2-PS-CHICK (one clear subject centred on a plain cream background, soft gouache look, brown outline): one plain white hen's egg lying on its side on a tiny tuft of straw. It is used next to the chick and hen pictures to order the stages egg → chick → hen, so it must be drawn at a comparable visual weight (filling about the same area as the chick sprite). No text. Must NOT show: cracks, a chick, a nest full of eggs, a hen.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "LAN.PHON.MS.01",
+    "VIV.LIFE.GS.01"
+   ],
+   "uses": [
+    "LSN2-GS-0114 gs0122-1 item (VIV.LIFE.GS.01, order_sequence)",
+    "LSN2-MS-0118 ms0128-2 item (LAN.PHON.MS.01, sort_by_group)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-HEN-CAT",
+   "file": "MED2-JAN-ART-GS-HEN-CAT.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-0112",
+    "LSN2-MS-0109",
+    "LSN2-PS-0118"
+   ],
+   "slots": [
+    "2027-01-15/MS",
+    "2027-01-20/GS",
+    "2027-01-28/PS"
+   ],
+   "altFr": "Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous, Sara appelle sa grand-mère.",
+   "brief": "Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 4: the cat creeps towards the nest from the left; the hen spreads her wings wide and the three chicks hide under her wings (their small heads just visible); on the right, Sara stands with one hand cupped at her mouth, calling towards the house, from which the grandmother is coming out of the blue door. Nobody is hurt; the cat is curious, not aggressive. Must NOT show: grains, a water bowl, any blood or fighting.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "LAN.ARTIC.GS.01",
+    "LAN.DISC.GS.01",
+    "LAN.DISC.MS.01",
+    "LAN.DISC.PS.01"
+   ],
+   "uses": [
+    "LSN2-MS-0109 ms0115-3 step (LAN.DISC.MS.01, guided_practice)",
+    "LSN2-GS-0112 gs0120-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-0112 gs0120-3 step (LAN.ARTIC.GS.01, guided_practice)",
+    "LSN2-PS-0118 ps0128-3 step (LAN.DISC.PS.01, guided_practice)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-HEN-FEED",
+   "file": "MED2-JAN-ART-GS-HEN-FEED.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-0112",
+    "LSN2-MS-0109",
+    "LSN2-PS-0118"
+   ],
+   "slots": [
+    "2027-01-15/MS",
+    "2027-01-20/GS",
+    "2027-01-28/PS"
+   ],
+   "altFr": "Sara donne des graines et un petit bol d’eau aux poussins.",
+   "brief": "Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of small yellow maize grains (like MED2-P04-ART-B2-PS-GRAIN, not beans) on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "LAN.DISC.GS.01",
+    "LAN.DISC.PS.01",
+    "LAN.STORY.MS.01"
+   ],
+   "uses": [
+    "LSN2-MS-0109 ms0115-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-GS-0112 gs0120-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-PS-0118 ps0128-3 step (LAN.DISC.PS.01, guided_practice)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+   "file": "MED2-JAN-ART-GS-HEN-HATCH.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-0112",
+    "LSN2-GS-0114",
+    "LSN2-MS-0109",
+    "LSN2-PS-0106"
+   ],
+   "slots": [
+    "2027-01-12/PS",
+    "2027-01-15/MS",
+    "2027-01-20/GS",
+    "2027-01-22/GS"
+   ],
+   "altFr": "Un matin, les œufs craquent : trois poussins sortent de leur coquille.",
+   "brief": "Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 2: early morning light; the hen stands beside the nest; in the nest, three yellow chicks are coming out of cracked white eggshells (one still half inside its shell, two already out). Nobody else in the scene. Must NOT show: Sara, the cat, grains, a bowl.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "LAN.ARTIC.GS.01",
+    "LAN.DISC.GS.01",
+    "LAN.STORY.MS.01",
+    "LAN.STORY.PS.02",
+    "VIV.LIFE.GS.01"
+   ],
+   "uses": [
+    "LSN2-PS-0106 ps0112-3 step (LAN.STORY.PS.02, guided_practice)",
+    "LSN2-MS-0109 ms0115-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-GS-0112 gs0120-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-0112 gs0120-3 intro (LAN.ARTIC.GS.01, guided_practice)",
+    "LSN2-GS-0112 gs0120-3 step (LAN.ARTIC.GS.01, guided_practice)",
+    "LSN2-GS-0114 gs0122-1 intro (VIV.LIFE.GS.01, order_sequence)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+   "file": "MED2-JAN-ART-GS-HEN-NEST.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-0108",
+    "LSN2-GS-0112",
+    "LSN2-MS-0109",
+    "LSN2-PS-0106",
+    "LSN2-PS-0108",
+    "LSN2-PS-0118"
+   ],
+   "slots": [
+    "2027-01-12/PS",
+    "2027-01-14/GS",
+    "2027-01-14/PS",
+    "2027-01-15/MS",
+    "2027-01-20/GS",
+    "2027-01-28/PS"
+   ],
+   "altFr": "Sous le manguier, la poule couve ses œufs dans un nid de paille.",
+   "brief": "Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 1: the hen sits calmly on her straw nest under the mango tree, eyes half closed; the edges of two or three white eggs peep out from under her feathers. Nobody else in the scene. Must NOT show: chicks, Sara, the cat, broken shells.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-PILOT-ART-HEN@2",
+    "MED2-P04-ART-B2-PS-CHICK@1",
+    "MED2-NOV-ART-GS-PORTRAIT-SARA@1",
+    "MED2-NOV-ART-GS-PORTRAIT-GRANDMA@1",
+    "MED2-PILOT-ART-CAT@2"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)",
+   "objectives": [
+    "LAN.ARTIC.GS.01",
+    "LAN.DISC.GS.01",
+    "LAN.DISC.MS.01",
+    "LAN.DISC.PS.01",
+    "LAN.STORY.GS.01",
+    "LAN.STORY.MS.01",
+    "LAN.STORY.PS.02",
+    "VIV.LIFE.PS.01"
+   ],
+   "uses": [
+    "LSN2-PS-0106 ps0112-3 step (LAN.STORY.PS.02, guided_practice)",
+    "LSN2-GS-0108 gs0114-1 intro (LAN.STORY.GS.01, listen_and_choose)",
+    "LSN2-PS-0108 ps0114-3 item (VIV.LIFE.PS.01, sort_by_group)",
+    "LSN2-MS-0109 ms0115-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-MS-0109 ms0115-3 step (LAN.DISC.MS.01, guided_practice)",
+    "LSN2-GS-0112 gs0120-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-0112 gs0120-3 step (LAN.ARTIC.GS.01, guided_practice)",
+    "LSN2-PS-0118 ps0128-3 intro (LAN.DISC.PS.01, guided_practice)"
+   ]
+  }
+ ]
+}

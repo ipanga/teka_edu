@@ -1,0 +1,512 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0104",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : ding, tuiit, boum",
+      "parentSummaryFr": "Activité facultative des vacances, rien ne dépend d’elle ensuite. Votre enfant écoute une voix qui imite des instruments (« ding », « tuiit », « boum ») et trouve la suite du motif : ce sont des imitations par la voix, pas de vrais sons. Puis il tape fort, puis doucement, avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.MS.01",
+        "ART.SND.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0108-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.MS.01",
+          "introFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », le sifflet fait « tuiit ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute : ding, ding, tuiit, tuiit, ding, ding, tuiit. Quel instrument joue ensuite ?",
+          "helpFr": "Redis le motif avec moi en tapant doucement : deux « ding », deux « tuiit ». Combien de « tuiit » as-tu entendu à la fin ?",
+          "positiveFr": "Oui : les « tuiit » vont toujours par deux. Après un « tuiit », il en vient encore un : c’est le sifflet.",
+          "retryFr": "Pas encore. Redis le motif avec moi : ding, ding, tuiit, tuiit. Puis écoute bien la fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "le sifflet",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sifflet"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0108-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.MS.01",
+          "introFr": "On peut dessiner un motif de sons avec des fruits : un son, un fruit. Quand le son revient, le même fruit revient.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute : boum, boum, ding, boum, boum, ding. Touche la file qui va comme les sons.",
+          "helpFr": "Un son, un fruit. Suis la file avec ton doigt en redisant les sons : boum, boum, ding.",
+          "positiveFr": "Oui : banane, banane, mangue, comme boum, boum, ding.",
+          "retryFr": "Pas encore. Dans cette file, le morceau qui revient n’est pas boum, boum, ding. Suis-la avec ton doigt.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-ABBABB-BANANA-MANGO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-AABAAB-BANANA-MANGO",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0108-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.MS.02",
+          "introFr": "Avec un grand, tu vas jouer à taper fort, puis tout doucement, comme une pluie qui commence et qui s’arrête.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Tape comme le grand : fort, puis doucement. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien le grand. Quand il tape doucement, tes mains se touchent à peine.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "fort",
+                "labelFr": "Tape fort.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "doux",
+                "labelFr": "Tape tout doucement : le chat dort.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Tapez quatre fois fort dans vos mains, puis quatre fois tout doucement ; l’enfant refait. Inversez, puis laissez-le choisir et refaites après lui. Dites « fort » ou « doux » ensemble. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0108-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0108-1:intro_illustration",
+          "MS:ms0108-3:intro_illustration",
+          "MS:ms0108-3:item:fort"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "MS:ms0108-1:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "MS:ms0108-1:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "MS:ms0108-1:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0108-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file : banane, mangue, banane, mangue, banane, mangue.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "MS:ms0108-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABBABB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file : banane, mangue, mangue, banane, mangue, mangue.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "MS:ms0108-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-AABAAB-BANANA-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file : banane, banane, mangue, banane, banane, mangue.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "MS:ms0108-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat dort.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0108-3:item:doux"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-1:intro_audio"
+        ],
+        "transcriptFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », le sifflet fait « tuiit »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : ding, ding, tuiit, tuiit, ding, ding, tuiit. Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-1:help_audio"
+        ],
+        "transcriptFr": "Redis le motif avec moi en tapant doucement : deux « ding », deux « tuiit ». Combien de « tuiit » as-tu entendu à la fin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les « tuiit » vont toujours par deux. Après un « tuiit », il en vient encore un : c’est le sifflet."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis le motif avec moi : ding, ding, tuiit, tuiit. Puis écoute bien la fin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-2:intro_audio"
+        ],
+        "transcriptFr": "On peut dessiner un motif de sons avec des fruits : un son, un fruit. Quand le son revient, le même fruit revient."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : boum, boum, ding, boum, boum, ding. Touche la file qui va comme les sons."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-2:help_audio"
+        ],
+        "transcriptFr": "Un son, un fruit. Suis la file avec ton doigt en redisant les sons : boum, boum, ding."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : banane, banane, mangue, comme boum, boum, ding."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, le morceau qui revient n’est pas boum, boum, ding. Suis-la avec ton doigt."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-3:intro_audio"
+        ],
+        "transcriptFr": "Avec un grand, tu vas jouer à taper fort, puis tout doucement, comme une pluie qui commence et qui s’arrête."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-3:prompt_audio"
+        ],
+        "transcriptFr": "Tape comme le grand : fort, puis doucement. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-3:help_audio"
+        ],
+        "transcriptFr": "Écoute bien le grand. Quand il tape doucement, tes mains se touchent à peine."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0108-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0108-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

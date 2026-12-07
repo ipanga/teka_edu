@@ -1,0 +1,561 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0118",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le chemin et le rang",
+      "parentSummaryFr": "Votre enfant choisit sur le plan le chemin qui part du manguier et va au potager, place des animaux dans une file selon ce qu’il entend, puis trouve une place à partir d’un repère (« juste avant »). À la maison, si vous voulez, alignez quelques jouets et demandez « Qui est juste avant le chat ? ». C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.GS.01",
+        "MAT.ORD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0128-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Sur le plan de la cour vu d’en haut, on part d’un endroit et on arrive à un autre. Le chemin rouge relie les deux.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Tu es au manguier. Tu vas jusqu’au portail. Touche ton chemin.",
+          "helpFr": "Trouve les chemins qui partent du manguier. Puis regarde où chacun arrive.",
+          "positiveFr": "Oui : ce chemin part du manguier et arrive au portail.",
+          "retryFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le portail.",
+          "params": {
+            "choices": [
+              {
+                "key": "manguier-maison",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manguier-portail",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-GATE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-portail",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-HOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "manguier-portail"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0128-2",
+          "kind": "order_sequence",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "On forme une file depuis le fanion. Le premier est tout près du fanion. Écoute bien où va chaque animal.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
+            "version": 1
+          },
+          "promptFr": "Le chien est le premier. La chèvre est juste après le chien. Le chat est le dernier. Range la file.",
+          "helpFr": "Qui est tout près du fanion ? Qui vient juste après lui ?",
+          "positiveFr": "Oui : le chien en premier, puis la chèvre, puis le chat, le dernier.",
+          "retryFr": "Pas encore. Qui est juste après le chien ? Écoute encore la consigne.",
+          "params": {
+            "items": [
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              }
+            ],
+            "startOrder": [
+              "chat",
+              "chien",
+              "chevre"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0128-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "« Juste avant », c’est la place d’à côté, du côté du fanion. Par exemple, dans une file, celui qui est juste avant le chat est plus près du fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le chat est juste avant la poule.",
+          "helpFr": "Trouve la poule. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?",
+          "positiveFr": "Oui : dans cette file, le chat est juste avant la poule, du côté du fanion.",
+          "retryFr": "Pas encore. Dans cette file, regarde qui est juste à côté de la poule, du côté du fanion.",
+          "params": {
+            "choices": [
+              {
+                "key": "juste-avant",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-CAT-HEN-FISH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux-avant",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-ROW-TURTLE-CAT-DOG-HEN-FISH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "apres",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-HEN-CAT-FISH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "juste-avant"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0128-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+        "usedBy": [
+          "GS:gs0128-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier à la maison.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the house.",
+        "usedBy": [
+          "GS:gs0128-1:choice:manguier-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-GATE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au portail.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the gate.",
+        "usedBy": [
+          "GS:gs0128-1:choice:manguier-portail"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du portail à la maison.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the house.",
+        "usedBy": [
+          "GS:gs0128-1:choice:maison-portail"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la troisième case.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+        "usedBy": [
+          "GS:gs0128-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0128-2:item:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0128-2:item:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0128-2:item:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un oiseau, un poisson.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, DOG, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0128-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-CAT-HEN-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, un chat, une poule, un poisson.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, DOG, CAT, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0128-3:choice:juste-avant"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-ROW-TURTLE-CAT-DOG-HEN-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un chien, une poule, un poisson.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, CAT, DOG, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0128-3:choice:deux-avant"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-HEN-CAT-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat, un poisson.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, DOG, HEN, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs0128-3:choice:apres"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-1:intro_audio"
+        ],
+        "transcriptFr": "Sur le plan de la cour vu d’en haut, on part d’un endroit et on arrive à un autre. Le chemin rouge relie les deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-1:prompt_audio"
+        ],
+        "transcriptFr": "Tu es au manguier. Tu vas jusqu’au portail. Touche ton chemin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-1:help_audio"
+        ],
+        "transcriptFr": "Trouve les chemins qui partent du manguier. Puis regarde où chacun arrive."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce chemin part du manguier et arrive au portail."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le portail."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-2:intro_audio"
+        ],
+        "transcriptFr": "On forme une file depuis le fanion. Le premier est tout près du fanion. Écoute bien où va chaque animal."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-2:prompt_audio"
+        ],
+        "transcriptFr": "Le chien est le premier. La chèvre est juste après le chien. Le chat est le dernier. Range la file."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-2:help_audio"
+        ],
+        "transcriptFr": "Qui est tout près du fanion ? Qui vient juste après lui ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chien en premier, puis la chèvre, puis le chat, le dernier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Qui est juste après le chien ? Écoute encore la consigne."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-3:intro_audio"
+        ],
+        "transcriptFr": "« Juste avant », c’est la place d’à côté, du côté du fanion. Par exemple, dans une file, celui qui est juste avant le chat est plus près du fanion."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le chat est juste avant la poule."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-3:help_audio"
+        ],
+        "transcriptFr": "Trouve la poule. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : dans cette file, le chat est juste avant la poule, du côté du fanion."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0128-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0128-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, regarde qui est juste à côté de la poule, du côté du fanion."
+      }
+    ]
+  }
+}

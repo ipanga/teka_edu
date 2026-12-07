@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0118",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Poule, boule : l’histoire et ses mots",
+      "parentSummaryFr": "Votre enfant se souvient de qui fait quoi dans l’histoire de la poule, puis tape les syllabes de mots de l’histoire et de noms d’animaux (un ou deux claps ; on tape les syllabes qu’on entend à l’oral). Avec vous, il redit bien clairement des mots presque pareils, comme « poule » et « boule » ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.MS.01",
+        "LAN.PHON.MS.01",
+        "LAN.ARTIC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0128-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Souviens-toi de l’histoire. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte à manger. Puis un chat s’approche, et la grand-mère le fait partir.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Dans l’histoire, qui couve les œufs pour les garder au chaud ?",
+          "helpFr": "Repense au tout début de l’histoire : qui est assis sur le nid ?",
+          "positiveFr": "Oui : la poule couve ses œufs pour les garder au chaud.",
+          "retryFr": "Pas encore. Cet animal ne couve pas les œufs. Repense au tout début de l’histoire.",
+          "params": {
+            "choices": [
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0128-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Tape des mots dans tes mains : des mots de l’histoire, et des noms d’animaux. Écoute : « nid », un clap. « Ma, man », deux claps.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Dis le nom de chaque image en tapant. Range-la : un clap ou deux claps.",
+          "helpFr": "Dis le mot tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
+          "positiveFr": "Oui : « œuf » et « chat », un clap ; « oi, seau » et « tor, tue », deux claps.",
+          "retryFr": "Pas encore. Redis ce mot en tapant dans tes mains, et compte tes claps.",
+          "params": {
+            "groups": [
+              {
+                "key": "un",
+                "labelFr": "un clap",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deux claps",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "oeuf",
+                "labelFr": "l’œuf",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-EGG",
+                  "version": 1
+                },
+                "groupKey": "un"
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "groupKey": "un"
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "groupKey": "deux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0128-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.MS.01",
+          "introFr": "Certains mots se ressemblent beaucoup : « poule » et « boule ». Avec un grand, tu vas les écouter et les redire bien clairement.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-HEN",
+            "version": 2
+          },
+          "promptFr": "Écoute le grand dire deux mots, puis redis-les. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche du grand. Pour « poule », les lèvres font un petit souffle.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "poule",
+                "labelFr": "poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement « poule », puis « boule » ; l’enfant redit. Puis « poussin » et « coussin ». Demandez lequel est l’animal. Exagérez un peu le début du mot. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0128-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-1:choice:poussin",
+          "MS:ms0128-3:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-1:choice:poule",
+          "MS:ms0128-3:intro_illustration",
+          "MS:ms0128-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-1:choice:chat",
+          "MS:ms0128-2:item:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0128-2:group:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0128-2:group:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-EGG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un œuf de poule.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Growth-stage card, same style and visual weight as the library sprites MED2-PILOT-ART-HEN and MED2-P04-ART-B2-PS-CHICK (one clear subject centred on a plain cream background, soft gouache look, brown outline): one plain white hen's egg lying on its side on a tiny tuft of straw. It is used next to the chick and hen pictures to order the stages egg → chick → hen, so it must be drawn at a comparable visual weight (filling about the same area as the chick sprite). No text. Must NOT show: cracks, a chick, a nest full of eggs, a hen.",
+        "usedBy": [
+          "MS:ms0128-2:item:oeuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BIRD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-2:item:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0128-2:item:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-1:intro_audio"
+        ],
+        "transcriptFr": "Souviens-toi de l’histoire. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte à manger. Puis un chat s’approche, et la grand-mère le fait partir."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-1:prompt_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, qui couve les œufs pour les garder au chaud ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-1:help_audio"
+        ],
+        "transcriptFr": "Repense au tout début de l’histoire : qui est assis sur le nid ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la poule couve ses œufs pour les garder au chaud."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cet animal ne couve pas les œufs. Repense au tout début de l’histoire."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-2:intro_audio"
+        ],
+        "transcriptFr": "Tape des mots dans tes mains : des mots de l’histoire, et des noms d’animaux. Écoute : « nid », un clap. « Ma, man », deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-2:prompt_audio"
+        ],
+        "transcriptFr": "Dis le nom de chaque image en tapant. Range-la : un clap ou deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-2:help_audio"
+        ],
+        "transcriptFr": "Dis le mot tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « œuf » et « chat », un clap ; « oi, seau » et « tor, tue », deux claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis ce mot en tapant dans tes mains, et compte tes claps."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-3:intro_audio"
+        ],
+        "transcriptFr": "Certains mots se ressemblent beaucoup : « poule » et « boule ». Avec un grand, tu vas les écouter et les redire bien clairement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand dire deux mots, puis redis-les. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche du grand. Pour « poule », les lèvres font un petit souffle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0128-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0128-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

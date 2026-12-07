@@ -1,0 +1,548 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0105",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le ruban le plus long",
+      "parentSummaryFr": "Votre enfant compare des rubans qui partent tous du même trait : il trouve le plus long, le plus court, puis il les range du plus court au plus long. À la maison, si vous voulez, posez deux ficelles ou deux bâtons côte à côte, bien alignés au départ, et demandez lequel est le plus long. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.MEAS.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0111-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.MEAS.MS.01",
+          "introFr": "Regarde : les deux rubans partent du même trait. Le ruban violet va plus loin que le vert : il est plus long.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-RIBBONS-GREEN3-PURPLE6",
+            "version": 1
+          },
+          "promptFr": "Touche le ruban le plus long.",
+          "helpFr": "Tous les rubans partent du trait. Regarde où chaque ruban s’arrête : lequel va le plus loin ?",
+          "positiveFr": "Oui : ce ruban va le plus loin. C’est le plus long.",
+          "retryFr": "Pas encore. Ce ruban s’arrête avant un autre. Cherche celui qui va le plus loin.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-RED-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-1",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-RED-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-RED-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0111-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.MEAS.MS.01",
+          "introFr": "Le plus court, c’est le ruban qui s’arrête le plus tôt, le plus près du trait.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le ruban le plus court.",
+          "helpFr": "Regarde la fin de chaque ruban. Lequel s’arrête le plus près du trait ?",
+          "positiveFr": "Oui : ce ruban s’arrête le plus tôt. C’est le plus court.",
+          "retryFr": "Pas encore. Ce ruban va plus loin qu’un autre. Cherche celui qui s’arrête le plus tôt.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-GREEN-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-GREEN-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-GREEN-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0111-3",
+          "kind": "order_sequence",
+          "objectiveId": "MAT.MEAS.MS.01",
+          "introFr": "On peut ranger des rubans : d’abord le plus court, puis un plus long, et enfin le plus long de tous.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les rubans du plus court au plus long.",
+          "helpFr": "Qu’est-ce qui vient en premier ? Cherche le ruban qui s’arrête le plus tôt.",
+          "positiveFr": "Oui : du plus court au plus long, les rubans vont de plus en plus loin.",
+          "retryFr": "Pas encore. Commence par le ruban qui s’arrête le plus près du trait.",
+          "params": {
+            "items": [
+              {
+                "key": "court",
+                "labelFr": "ruban B",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "moyen",
+                "labelFr": "ruban C",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "long",
+                "labelFr": "ruban A",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-8",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "long",
+              "court",
+              "moyen"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0111-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-RIBBONS-GREEN3-PURPLE6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le vert part du trait et couvre trois cases ; le violet part du trait et couvre six cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: green covers 3 cases starting 0 cases after the line, purple covers 6 cases starting 0 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "usedBy": [
+          "MS:ms0111-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-RED-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban rouge sur une piste de dix cases : il part du trait et couvre sept cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat red ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 7 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-1:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-RED-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban rouge sur une piste de dix cases : il part du trait et couvre quatre cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat red ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-1:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-RED-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban rouge sur une piste de dix cases : il part du trait et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat red ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 5 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-1:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0111-2:intro_illustration",
+          "MS:ms0111-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-GREEN-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban vert sur une piste de dix cases : il part du trait et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat green ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 5 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-GREEN-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban vert sur une piste de dix cases : il part du trait et couvre huit cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat green ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 8 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-GREEN-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban vert sur une piste de dix cases : il part du trait et couvre deux cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat green ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 2 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre trois cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 3 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-3:item:court"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 5 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-3:item:moyen"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre huit cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 8 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-3:item:long"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde : les deux rubans partent du même trait. Le ruban violet va plus loin que le vert : il est plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le ruban le plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-1:help_audio"
+        ],
+        "transcriptFr": "Tous les rubans partent du trait. Regarde où chaque ruban s’arrête : lequel va le plus loin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce ruban va le plus loin. C’est le plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce ruban s’arrête avant un autre. Cherche celui qui va le plus loin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-2:intro_audio"
+        ],
+        "transcriptFr": "Le plus court, c’est le ruban qui s’arrête le plus tôt, le plus près du trait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le ruban le plus court."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-2:help_audio"
+        ],
+        "transcriptFr": "Regarde la fin de chaque ruban. Lequel s’arrête le plus près du trait ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce ruban s’arrête le plus tôt. C’est le plus court."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce ruban va plus loin qu’un autre. Cherche celui qui s’arrête le plus tôt."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-3:intro_audio"
+        ],
+        "transcriptFr": "On peut ranger des rubans : d’abord le plus court, puis un plus long, et enfin le plus long de tous."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les rubans du plus court au plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-3:help_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui vient en premier ? Cherche le ruban qui s’arrête le plus tôt."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : du plus court au plus long, les rubans vont de plus en plus loin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0111-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0111-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Commence par le ruban qui s’arrête le plus près du trait."
+      }
+    ]
+  }
+}

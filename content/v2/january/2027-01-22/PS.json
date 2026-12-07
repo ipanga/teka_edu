@@ -1,0 +1,545 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0114",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Des ronds dans le sable",
+      "parentSummaryFr": "Votre enfant retrouve l’ombre d’un objet, même plus petite. Ensuite, avec vous, il dessine avec le doigt des ronds et des traits, longs et courts, dans le sable ou dans un peu de farine sur une assiette. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01",
+        "ART.VIS.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps0122-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Une ombre peut être grande ou petite : sa forme reste la même. Regarde : l’ombre du chat, en petit.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SIL-CAT-SMALL",
+            "version": 1
+          },
+          "promptFr": "Touche l’ombre de la tasse.",
+          "helpFr": "Regarde le côté de chaque ombre. Laquelle ressemble à une tasse ? La taille ne compte pas.",
+          "positiveFr": "Oui : c’est l’ombre de la tasse, même petite.",
+          "retryFr": "Pas encore. Cherche l’ombre avec une anse sur le côté.",
+          "params": {
+            "choices": [
+              {
+                "key": "tasse",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SIL-BOWL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tasse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0122-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Encore une ombre à trouver. Regarde bien la forme de chaque ombre.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SIL-LEAF",
+            "version": 1
+          },
+          "promptFr": "Touche l’ombre de la pomme.",
+          "helpFr": "Regarde le haut de chaque ombre. Laquelle ressemble à une pomme ?",
+          "positiveFr": "Oui : c’est l’ombre de la pomme, avec sa petite queue.",
+          "retryFr": "Pas encore. Cherche l’ombre ronde avec une petite queue en haut.",
+          "params": {
+            "choices": [
+              {
+                "key": "ananas",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SIL-BALL-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-APPLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pomme"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0122-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.PS.01",
+          "introFr": "Avec ton doigt, tu peux dessiner : des ronds, des traits longs, des traits courts.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+            "version": 1
+          },
+          "promptFr": "Dessine des ronds et des traits avec ton doigt, avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Fais tourner ton doigt pour un rond. Tire ton doigt tout droit pour un trait.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "sable",
+                "labelFr": "Dans le sable.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "traits",
+                "labelFr": "Des traits.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "Un rond.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dehors dans le sable, ou avec un peu de farine sur une assiette : dessinez un rond avec le doigt, puis un trait long et un trait court. L’enfant dessine à son tour, comme il veut. Effacez et recommencez. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0122-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CAT-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un chat.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-CAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0122-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une tasse.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0122-1:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un seau.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0122-1:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SIL-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un bol.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BOWL: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0122-1:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une feuille.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0122-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un ananas.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-PINEAPPLE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0122-2:choice:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SIL-BALL-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une balle.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BALL: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0122-2:choice:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une pomme.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-APPLE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0122-2:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois bandes de papier : des traits droits, des vagues et des points.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Three paper strips, each filled with one kind of mark in the same blue: straight strokes, wavy lines, dots. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
+        "usedBy": [
+          "PS:ps0122-3:intro_illustration",
+          "PS:ps0122-3:item:traits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0122-3:item:sable"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps0122-3:item:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-1:intro_audio"
+        ],
+        "transcriptFr": "Une ombre peut être grande ou petite : sa forme reste la même. Regarde : l’ombre du chat, en petit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre de la tasse."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-1:help_audio"
+        ],
+        "transcriptFr": "Regarde le côté de chaque ombre. Laquelle ressemble à une tasse ? La taille ne compte pas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est l’ombre de la tasse, même petite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’ombre avec une anse sur le côté."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-2:intro_audio"
+        ],
+        "transcriptFr": "Encore une ombre à trouver. Regarde bien la forme de chaque ombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre de la pomme."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-2:help_audio"
+        ],
+        "transcriptFr": "Regarde le haut de chaque ombre. Laquelle ressemble à une pomme ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est l’ombre de la pomme, avec sa petite queue."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’ombre ronde avec une petite queue en haut."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-3:intro_audio"
+        ],
+        "transcriptFr": "Avec ton doigt, tu peux dessiner : des ronds, des traits longs, des traits courts."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-3:prompt_audio"
+        ],
+        "transcriptFr": "Dessine des ronds et des traits avec ton doigt, avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-3:help_audio"
+        ],
+        "transcriptFr": "Fais tourner ton doigt pour un rond. Tire ton doigt tout droit pour un trait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0122-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0122-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

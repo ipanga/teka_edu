@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0114",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le chemin qu’on m’explique",
+      "parentSummaryFr": "Votre enfant écoute un chemin raconté (d’où part Oka, où il va) et choisit le chemin dessiné sur le plan de la cour. Puis, avec vous, il suit un chemin que vous lui expliquez dans la maison ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.MS.01",
+        "LAN.DISC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0122-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.MS.01",
+          "introFr": "Voici le plan de la cour, vu d’en haut, comme un oiseau. On voit la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Oka part de la maison et va jusqu’au robinet. Touche son chemin.",
+          "helpFr": "Trouve d’abord la maison sur chaque plan. Puis suis le chemin rouge avec ton doigt : où arrive-t-il ?",
+          "positiveFr": "Oui : ce chemin part de la maison et arrive au robinet.",
+          "retryFr": "Pas encore. Ce chemin n’arrive pas au robinet. Suis-le avec ton doigt jusqu’au bout.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-1",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-MAP-ROUTE-HOUSE-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0122-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.MS.01",
+          "introFr": "Un chemin a un départ et une arrivée. Pour le suivre, on part du départ.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Oka part du manguier et va jusqu’au poulailler. Touche son chemin.",
+          "helpFr": "Trouve le manguier sur chaque plan. Suis le chemin rouge : où arrive-t-il ?",
+          "positiveFr": "Oui : ce chemin part du manguier et arrive au poulailler.",
+          "retryFr": "Pas encore. Ce chemin ne va pas du manguier au poulailler. Suis-le jusqu’au bout.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0122-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.MS.01",
+          "introFr": "Un grand va t’expliquer un petit chemin dans la maison. Écoute bien jusqu’au bout, puis fais le chemin.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Écoute le chemin du grand, puis fais-le. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute d’où tu pars, par où tu passes et où tu arrives.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "marche",
+                "labelFr": "Je marche.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "J’arrive.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Expliquez un chemin court et sûr : « Pars de la porte, passe à côté de la table, arrête-toi près de la fenêtre. » L’enfant le fait. Puis il explique un chemin et vous le faites. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0122-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+        "usedBy": [
+          "MS:ms0122-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au robinet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tap.",
+        "usedBy": [
+          "MS:ms0122-1:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
+        "usedBy": [
+          "MS:ms0122-1:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-MAP-ROUTE-HOUSE-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au manguier.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tree.",
+        "usedBy": [
+          "MS:ms0122-1:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0122-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au potager.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the garden.",
+        "usedBy": [
+          "MS:ms0122-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
+        "usedBy": [
+          "MS:ms0122-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au manguier.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the tree.",
+        "usedBy": [
+          "MS:ms0122-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0122-3:intro_illustration",
+          "MS:ms0122-3:item:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0122-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-1:intro_audio"
+        ],
+        "transcriptFr": "Voici le plan de la cour, vu d’en haut, comme un oiseau. On voit la maison, le manguier, le robinet, le portail, le potager et le poulailler."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka part de la maison et va jusqu’au robinet. Touche son chemin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-1:help_audio"
+        ],
+        "transcriptFr": "Trouve d’abord la maison sur chaque plan. Puis suis le chemin rouge avec ton doigt : où arrive-t-il ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce chemin part de la maison et arrive au robinet."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce chemin n’arrive pas au robinet. Suis-le avec ton doigt jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-2:intro_audio"
+        ],
+        "transcriptFr": "Un chemin a un départ et une arrivée. Pour le suivre, on part du départ."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka part du manguier et va jusqu’au poulailler. Touche son chemin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-2:help_audio"
+        ],
+        "transcriptFr": "Trouve le manguier sur chaque plan. Suis le chemin rouge : où arrive-t-il ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce chemin part du manguier et arrive au poulailler."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce chemin ne va pas du manguier au poulailler. Suis-le jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-3:intro_audio"
+        ],
+        "transcriptFr": "Un grand va t’expliquer un petit chemin dans la maison. Écoute bien jusqu’au bout, puis fais le chemin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le chemin du grand, puis fais-le. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-3:help_audio"
+        ],
+        "transcriptFr": "Écoute d’où tu pars, par où tu passes et où tu arrives."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0122-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0122-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

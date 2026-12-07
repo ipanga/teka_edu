@@ -1,0 +1,568 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0114",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "De l’œuf à la poule",
+      "parentSummaryFr": "Votre enfant range les étapes de la vie d’une poule (l’œuf, le poussin, la poule), trouve ce qui sort en premier d’une graine de haricot, puis range des images : au début de sa vie, ou déjà grand. À la maison, si vous voulez, parlez de ce dont un animal de la maison ou une plante a besoin pour vivre. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.LIFE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0122-1",
+          "kind": "order_sequence",
+          "objectiveId": "VIV.LIFE.GS.01",
+          "introFr": "Les animaux aussi naissent et grandissent. Regarde : dans le nid, les œufs craquent et des poussins sortent.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+            "version": 1
+          },
+          "promptFr": "Range les images : de l’œuf jusqu’à la grande poule.",
+          "helpFr": "Qu’est-ce qui vient en premier, avant le poussin ?",
+          "positiveFr": "Oui : d’abord l’œuf, puis le poussin, puis la poule. Le poussin grandit et devient une poule.",
+          "retryFr": "Pas encore. Pense au début : d’où sort le poussin ?",
+          "params": {
+            "items": [
+              {
+                "key": "oeuf",
+                "labelFr": "l’œuf",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-EGG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "startOrder": [
+              "poule",
+              "oeuf",
+              "poussin"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0122-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.LIFE.GS.01",
+          "introFr": "La poule sort d’un œuf, puis elle grandit. Le haricot aussi commence tout petit, dans une graine.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche ce qui sort de la graine de haricot en tout premier.",
+          "helpFr": "Pense au poussin qui sort de l’œuf. Pour le haricot, qu’est-ce qui sort de la graine au début ?",
+          "positiveFr": "Oui : la pousse sort de la graine en premier. Ensuite, elle grandit.",
+          "retryFr": "Pas encore. Cette plante est déjà grande. Cherche ce qui sort de la graine au tout début.",
+          "params": {
+            "choices": [
+              {
+                "key": "haricots",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jeune",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pousse",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pousse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0122-3",
+          "kind": "sort_by_group",
+          "objectiveId": "VIV.LIFE.GS.01",
+          "introFr": "Les animaux et les plantes commencent petits, puis ils grandissent. Le poussin est au début de sa vie ; la poule est déjà grande.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : au début de sa vie, comme le poussin, ou déjà grand, comme la poule.",
+          "helpFr": "Demande-toi : est-ce que ça va encore beaucoup grandir ?",
+          "positiveFr": "Oui : la pousse et les petits poussins sont au début de leur vie ; la plante avec ses haricots et la poule sont déjà grandes.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Est-ce au début de sa vie, ou est-ce déjà grand ?",
+          "params": {
+            "groups": [
+              {
+                "key": "debut",
+                "labelFr": "au début de sa vie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "grand",
+                "labelFr": "déjà grand",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pousse",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+                  "version": 1
+                },
+                "groupKey": "debut"
+              },
+              {
+                "key": "haricots",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+                  "version": 1
+                },
+                "groupKey": "grand"
+              },
+              {
+                "key": "poussins",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+                  "version": 1
+                },
+                "groupKey": "debut"
+              },
+              {
+                "key": "poule",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-HEN-SMALL",
+                  "version": 1
+                },
+                "groupKey": "grand"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0122-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un matin, les œufs craquent : trois poussins sortent de leur coquille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 2: early morning light; the hen stands beside the nest; in the nest, three yellow chicks are coming out of cracked white eggshells (one still half inside its shell, two already out). Nobody else in the scene. Must NOT show: Sara, the cat, grains, a bowl.",
+        "usedBy": [
+          "GS:gs0122-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-EGG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un œuf de poule.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Growth-stage card, same style and visual weight as the library sprites MED2-PILOT-ART-HEN and MED2-P04-ART-B2-PS-CHICK (one clear subject centred on a plain cream background, soft gouache look, brown outline): one plain white hen's egg lying on its side on a tiny tuft of straw. It is used next to the chick and hen pictures to order the stages egg → chick → hen, so it must be drawn at a comparable visual weight (filling about the same area as the chick sprite). No text. Must NOT show: cracks, a chick, a nest full of eggs, a hen.",
+        "usedBy": [
+          "GS:gs0122-1:item:oeuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0122-1:item:poussin",
+          "GS:gs0122-3:group:debut"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0122-1:item:poule",
+          "GS:gs0122-3:group:grand"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0122-2:intro_illustration",
+          "GS:gs0122-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une grande plante de haricot avec des haricots verts.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 4: a tall leafy bean plant (filling most of the card height) with several long green bean pods hanging under the leaves. Must NOT show: a person picking, a basket.",
+        "usedBy": [
+          "GS:gs0122-2:choice:haricots",
+          "GS:gs0122-3:item:haricots"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une jeune plante de haricot avec quelques feuilles.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 3: a young upright bean plant about three times taller than the sprout, with four to six green heart-shaped leaves. Must NOT show: flowers or pods; the plant must look healthy and well watered (damp dark soil).",
+        "usedBy": [
+          "GS:gs0122-2:choice:jeune"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une petite pousse de haricot sort de la terre.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 2: a tiny pale-green shoot, bent like a hook, comes out of the soil with two small round seed leaves opening. Must NOT show: true leaves, flowers or pods.",
+        "usedBy": [
+          "GS:gs0122-2:choice:pousse",
+          "GS:gs0122-3:item:pousse"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Trois poussins.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0122-3:item:poussins"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-HEN-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La petite silhouette d’une poule.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-HEN: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "GS:gs0122-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-1:intro_audio"
+        ],
+        "transcriptFr": "Les animaux aussi naissent et grandissent. Regarde : dans le nid, les œufs craquent et des poussins sortent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les images : de l’œuf jusqu’à la grande poule."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-1:help_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui vient en premier, avant le poussin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord l’œuf, puis le poussin, puis la poule. Le poussin grandit et devient une poule."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au début : d’où sort le poussin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-2:intro_audio"
+        ],
+        "transcriptFr": "La poule sort d’un œuf, puis elle grandit. Le haricot aussi commence tout petit, dans une graine."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce qui sort de la graine de haricot en tout premier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-2:help_audio"
+        ],
+        "transcriptFr": "Pense au poussin qui sort de l’œuf. Pour le haricot, qu’est-ce qui sort de la graine au début ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pousse sort de la graine en premier. Ensuite, elle grandit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette plante est déjà grande. Cherche ce qui sort de la graine au tout début."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-3:intro_audio"
+        ],
+        "transcriptFr": "Les animaux et les plantes commencent petits, puis ils grandissent. Le poussin est au début de sa vie ; la poule est déjà grande."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : au début de sa vie, comme le poussin, ou déjà grand, comme la poule."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-3:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : est-ce que ça va encore beaucoup grandir ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pousse et les petits poussins sont au début de leur vie ; la plante avec ses haricots et la poule sont déjà grandes."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0122-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0122-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Est-ce au début de sa vie, ou est-ce déjà grand ?"
+      }
+    ]
+  }
+}

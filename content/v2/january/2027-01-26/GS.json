@@ -1,0 +1,609 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0116",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une lettre, un son du début",
+      "parentSummaryFr": "Votre enfant range des images selon la lettre du début de leur nom (M ou S), cherche un mot qui commence comme « tomate », puis la lettre qui écrit ce début. On écoute des mots entiers, jamais un son tout seul. C’est un entraînement, pas une lecture. À la maison, si vous voulez, cherchez des objets qui commencent comme son prénom. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01",
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0126-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « maman » et « moto » commencent pareil, avec la lettre M ; « soleil » et « salade », avec la lettre S.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image avec la lettre du début de son nom : M ou S.",
+          "helpFr": "Dis le nom de l’image tout doucement. Commence-t-il comme « maman » ou comme « soleil » ?",
+          "positiveFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sifflet » et « scie » commencent par S.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « maman » et « soleil ».",
+          "params": {
+            "groups": [
+              {
+                "key": "m",
+                "labelFr": "la lettre M",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "s",
+                "labelFr": "la lettre S",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "marteau",
+                "labelFr": "première carte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                },
+                "groupKey": "m"
+              },
+              {
+                "key": "seau",
+                "labelFr": "deuxième carte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                },
+                "groupKey": "s"
+              },
+              {
+                "key": "mains",
+                "labelFr": "troisième carte",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                },
+                "groupKey": "m"
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "quatrième carte",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                },
+                "groupKey": "s"
+              },
+              {
+                "key": "mangue",
+                "labelFr": "cinquième carte",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                },
+                "groupKey": "m"
+              },
+              {
+                "key": "scie",
+                "labelFr": "sixième carte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAW",
+                  "version": 1
+                },
+                "groupKey": "s"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0126-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Deux mots commencent pareil quand leur début se dit de la même façon. Écoute : « table », « tasse ». Ils commencent pareil.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence comme « tomate » ?",
+          "helpFr": "Dis « tomate », puis le nom de chaque image. Écoute seulement le début.",
+          "positiveFr": "Oui : « tortue » commence comme « tomate ».",
+          "retryFr": "Pas encore. Redis « tomate », puis le nom de cette image : le début n’est pas le même.",
+          "params": {
+            "choices": [
+              {
+                "key": "tortue",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "tortue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0126-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Écoute : « tortue », « tomate », « table ». Ils commencent pareil. Quelle lettre écrit ce début ?",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-TURTLE",
+            "version": 2
+          },
+          "promptFr": "Touche la lettre du début de « tortue ».",
+          "helpFr": "Redis « tortue » tout doucement. Pense à la lettre que tu as vue au début de « tomate » ou de « table ».",
+          "positiveFr": "Oui : c’est le T. « Tortue » commence par T.",
+          "retryFr": "Pas encore. Cette lettre écrit un autre son. Redis « tortue », puis pense à la lettre du début de « table ».",
+          "params": {
+            "choices": [
+              {
+                "key": "m",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "s",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "t",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "t"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0126-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-1:intro_illustration",
+          "GS:gs0126-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre M en capitale d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital M, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs0126-1:group:m",
+          "GS:gs0126-3:choice:m"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre S en capitale d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital S, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs0126-1:group:s",
+          "GS:gs0126-3:choice:s"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-1:item:marteau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-1:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "GS:gs0126-1:item:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "GS:gs0126-1:item:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-1:item:mangue",
+          "GS:gs0126-2:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une scie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-1:item:scie"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-2:choice:tortue",
+          "GS:gs0126-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-2:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre T en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs0126-3:choice:t"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-1:intro_audio"
+        ],
+        "transcriptFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « maman » et « moto » commencent pareil, avec la lettre M ; « soleil » et « salade », avec la lettre S."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image avec la lettre du début de son nom : M ou S."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de l’image tout doucement. Commence-t-il comme « maman » ou comme « soleil » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sifflet » et « scie » commencent par S."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « maman » et « soleil »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-2:intro_audio"
+        ],
+        "transcriptFr": "Deux mots commencent pareil quand leur début se dit de la même façon. Écoute : « table », « tasse ». Ils commencent pareil."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-2:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence comme « tomate » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-2:help_audio"
+        ],
+        "transcriptFr": "Dis « tomate », puis le nom de chaque image. Écoute seulement le début."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « tortue » commence comme « tomate »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis « tomate », puis le nom de cette image : le début n’est pas le même."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute : « tortue », « tomate », « table ». Ils commencent pareil. Quelle lettre écrit ce début ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre du début de « tortue »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-3:help_audio"
+        ],
+        "transcriptFr": "Redis « tortue » tout doucement. Pense à la lettre que tu as vue au début de « tomate » ou de « table »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le T. « Tortue » commence par T."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0126-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0126-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette lettre écrit un autre son. Redis « tortue », puis pense à la lettre du début de « table »."
+      }
+    ]
+  }
+}
