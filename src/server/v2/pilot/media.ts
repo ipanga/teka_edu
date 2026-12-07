@@ -296,6 +296,14 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
     if (own === null) return { ok: false, reason: "root_invalid" };
     dir = own;
   }
+  // Fixture store only (review 06-C S-2): an unchanged manifest file (same dev, inode, size, mtime, ctime as when its
+  // bytes were last read, hashed to the listed digest and validated) is not re-read. Asset bytes are still read and
+  // SHA-256-verified on every request. The canonical store and the single-root fixture always re-read.
+  const stamp = store !== null ? await fileStamp(dir, PILOT_MEDIA_MANIFEST_FILE) : null;
+  if (stamp !== null) {
+    const hit = storeStampCache.get(dir);
+    if (hit && hit.stamp === stamp && hit.index.manifestSha256 === approved) return { ok: true, index: hit.index };
+  }
   const read = await readRegularFile(dir, PILOT_MEDIA_MANIFEST_FILE, null, PILOT_MEDIA_MANIFEST_MAX_BYTES);
   if (read === "too_large") return { ok: false, reason: "manifest_too_large" };
   if (read === "unavailable") return { ok: false, reason: "manifest_unreadable" };
@@ -307,6 +315,7 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
   indexCache.delete(key);
   if (cached && cached.digest === digest) {
     indexCache.set(key, cached);
+    if (stamp !== null) rememberStamp(dir, stamp, cached.index);
     return { ok: true, index: cached.index };
   }
   let raw: unknown;
@@ -319,6 +328,7 @@ export async function loadPilotMediaIndex(env: Readonly<Record<string, string | 
   if (!parsed.ok) return { ok: false, reason: "manifest_invalid", issues: parsed.issues };
   const index = buildIndex(parsed.manifest, dir, release || store !== null ? digest : undefined);
   indexCache.set(key, { digest, index });
+  if (stamp !== null) rememberStamp(dir, stamp, index);
   if (indexCache.size > INDEX_CACHE_MAX) indexCache.delete(indexCache.keys().next().value!);
   return { ok: true, index };
 }
@@ -345,6 +355,25 @@ async function approvedDirectory(root: string, sha: string, fallback: boolean): 
  * asset bytes are still read and verified on every request. Refusals are not cached.
  */
 const indexCache = new Map<string, { digest: string; index: PilotMediaIndex }>();
+
+/** Fixture store: the lstat identity of a store manifest when it was last read and accepted (bounded like indexCache). */
+const storeStampCache = new Map<string, { stamp: string; index: PilotMediaIndex }>();
+function rememberStamp(dir: string, stamp: string, index: PilotMediaIndex): void {
+  storeStampCache.delete(dir);
+  storeStampCache.set(dir, { stamp, index });
+  if (storeStampCache.size > INDEX_CACHE_MAX) storeStampCache.delete(storeStampCache.keys().next().value!);
+}
+
+/** "dev:ino:size:mtimeNs:ctimeNs" of a regular, non-symlink file directly in `dir`, or null. Never throws. */
+async function fileStamp(dir: string, name: string): Promise<string | null> {
+  try {
+    const l = await lstat(path.join(dir, name), { bigint: true });
+    if (!l.isFile() || l.isSymbolicLink()) return null;
+    return `${l.dev}:${l.ino}:${l.size}:${l.mtimeNs}:${l.ctimeNs}`;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * A release manifest has the fixture entry shape with its own schema and eligibility. Both are required exactly
@@ -515,6 +544,8 @@ export async function servePilotMedia(grant: PilotMediaGrant, req: Request, requ
   try {
     const store = pilotFixtureManifests(env);
     if (store === "invalid") return problem(404, "not_found", { requestId });
+    // Fixture store: closed as a whole, like the pages (review 06-C S-6): any listed manifest that does not load -> 404.
+    if (store !== null && !(await loadPilotFixtureIndexes(env))?.ok) return problem(404, "not_found", { requestId });
     const candidates: readonly { manifest: string | undefined; grant: PilotMediaGrant }[] = canUseV2Release(env)
       ? (grant.approvals ?? []).slice(0, PILOT_MEDIA_MAX_MANIFEST_CANDIDATES).map((a) => ({ manifest: a.manifestSha256, grant: { sha256: grant.sha256, refs: a.refs } }))
       : store !== null

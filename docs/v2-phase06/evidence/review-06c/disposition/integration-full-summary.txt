@@ -1,0 +1,13 @@
+     × an outbox notice reaches Mailpit exactly once, with the local footer and no link 2432ms
+ Test Files  1 failed | 50 passed | 1 skipped (52)
+      Tests  1 failed | 918 passed | 21 skipped (940)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |integration| tests/integration/mail-outbox.test.ts > real local Mailpit inbox (SMTP, no idempotency) > an outbox notice reaches Mailpit exactly once, with the local footer and no link
+[integration] output redaction: 11777 registered value(s); artifact scan: 0 hit(s)
+AssertionError: expected 'abandoned_not_accepted' to be 'accepted' // Object.is equality
+
+Expected: "accepted"
+Received: "abandoned_not_accepted"
+
+ ❯ tests/integration/mail-outbox.test.ts:925:45
+    923|       const outbox = createNoticeOutbox({ db: t.handle.db, mailer, sec…

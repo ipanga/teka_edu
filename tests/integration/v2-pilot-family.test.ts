@@ -443,7 +443,7 @@ describe("GET view", () => {
     });
     expect(v.placement.enrollmentId).toMatch(/^[0-9a-f-]{36}$/);
     expect(v.plans).toEqual([
-      { lessonVersionId: edMain, slot: 1, gradeCode: "PS", date: "2026-09-03", titleFr: LESSON.titleFr, summaryFr: LESSON.parentSummaryFr, activityCount: 3, run: null },
+      { lessonVersionId: edMain, slot: 1, gradeCode: "PS", date: "2026-09-03", titleFr: LESSON.titleFr, summaryFr: LESSON.parentSummaryFr, activityCount: 3, duringVacation: false, run: null },
       expect.objectContaining({ lessonVersionId: edClosed, slot: 2, run: null }),
       expect.objectContaining({ lessonVersionId: edResume, slot: 3, run: null }),
     ]);

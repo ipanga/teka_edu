@@ -291,3 +291,42 @@ describe("fixture store: lesson resolution and serving", () => {
     expect(body).not.toContain(path.basename(tampered));
   });
 });
+
+describe("fixture store: manifest re-read cache and fail-closed serving (review 06-C S-2, S-6)", () => {
+  it("reuses an unchanged manifest; any in-place change, swap or removal is re-read and checked again", async () => {
+    const root = store(SEP, DEC);
+    const e = env(root, `${SEP.digest},${DEC.digest}`);
+    const first = await media.loadPilotMediaIndex(e, DEC.digest);
+    const again = await media.loadPilotMediaIndex(e, DEC.digest);
+    expect(first.ok && again.ok && first.index === again.index).toBe(true);
+
+    const file = path.join(root, DEC.digest, "manifest.json");
+    // Same size, different bytes: no longer hashes to its directory name.
+    writeFileSync(file, DEC.manifest.replace("Image CHAT.", "Image CHAX."));
+    expect(await media.loadPilotMediaIndex(e, DEC.digest)).toMatchObject({ ok: false, reason: "manifest_invalid", issues: ["sha256:not_approved"] });
+    // Restored bytes are accepted again; a symlinked manifest is refused even right after a cached success.
+    writeFileSync(file, DEC.manifest);
+    expect((await media.loadPilotMediaIndex(e, DEC.digest)).ok).toBe(true);
+    rmSync(file);
+    symlinkSync(path.join(fresh(), "x"), file);
+    expect(await media.loadPilotMediaIndex(e, DEC.digest)).toMatchObject({ ok: false, reason: "manifest_unreadable" });
+  });
+
+  it("serving refuses everything when one listed manifest does not load, as the pages do", async () => {
+    const root = store(SEP, DEC);
+    const ok = env(root, `${SEP.digest},${DEC.digest}`);
+    expect((await media.servePilotMedia(grantOf(SEP, "CHAT", "illustration"), req(), "r", ok)).status).toBe(200);
+    const broken = env(root, `${SEP.digest},${DEC.digest},${"0".repeat(64)}`);
+    expect((await media.servePilotMedia(grantOf(SEP, "CHAT", "illustration"), req(), "r", broken)).status).toBe(404);
+    expect(await media.loadPilotFixtureIndexes(broken)).toEqual({ ok: false, reason: "root_invalid" });
+  });
+
+  it("asset bytes are still verified on every request after a cached manifest", async () => {
+    const root = store(SEP, DEC);
+    const e = env(root, `${SEP.digest},${DEC.digest}`);
+    expect((await media.servePilotMedia(grantOf(DEC, "CHIEN", "illustration"), req(), "r", e)).status).toBe(200);
+    const a = DEC.assets.find((x) => x.mediaId === "MED2-DEC-CHIEN")!;
+    writeFileSync(path.join(root, DEC.digest, `${a.sha256}.png`), Buffer.from("fictional DEC CHIEX"));
+    expect((await media.servePilotMedia(grantOf(DEC, "CHIEN", "illustration"), req(), "r", e)).status).toBe(500);
+  });
+});
