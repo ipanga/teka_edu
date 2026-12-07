@@ -27,38 +27,38 @@
             "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
             "version": 1
           },
-          "promptFr": "Tu es au manguier. Tu vas jusqu’au potager. Touche ton chemin.",
+          "promptFr": "Tu es au manguier. Tu vas jusqu’au portail. Touche ton chemin.",
           "helpFr": "Trouve les chemins qui partent du manguier. Puis regarde où chacun arrive.",
-          "positiveFr": "Oui : ce chemin part du manguier et arrive au potager.",
-          "retryFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le potager.",
+          "positiveFr": "Oui : ce chemin part du manguier et arrive au portail.",
+          "retryFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le portail.",
           "params": {
             "choices": [
               {
-                "key": "manguier-poulailler",
+                "key": "manguier-maison",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+                  "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-HOUSE",
                   "version": 1
                 }
               },
               {
-                "key": "manguier-potager",
+                "key": "manguier-portail",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+                  "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-GATE",
                   "version": 1
                 }
               },
               {
-                "key": "maison-potager",
+                "key": "maison-portail",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+                  "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-HOUSE",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "manguier-potager"
+            "correctKey": "manguier-portail"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0128-1-INTRO",
@@ -157,38 +157,38 @@
             "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
             "version": 1
           },
-          "promptFr": "Touche la file où le poisson est juste avant la tortue.",
-          "helpFr": "Trouve la tortue. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?",
-          "positiveFr": "Oui : dans cette file, le poisson est juste avant la tortue, du côté du fanion.",
-          "retryFr": "Pas encore. Dans cette file, regarde qui est juste à côté de la tortue, du côté du fanion.",
+          "promptFr": "Touche la file où le chat est juste avant la poule.",
+          "helpFr": "Trouve la poule. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?",
+          "positiveFr": "Oui : dans cette file, le chat est juste avant la poule, du côté du fanion.",
+          "retryFr": "Pas encore. Dans cette file, regarde qui est juste à côté de la poule, du côté du fanion.",
           "params": {
             "choices": [
               {
-                "key": "c",
+                "key": "juste-avant",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+                  "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-CAT-HEN-FISH",
                   "version": 1
                 }
               },
               {
-                "key": "b",
+                "key": "deux-avant",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-FISH-DOG-TURTLE-CAT-HEN",
+                  "mediaId": "MED2-JAN-ART-ROW-TURTLE-CAT-DOG-HEN-FISH",
                   "version": 1
                 }
               },
               {
-                "key": "a",
+                "key": "apres",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+                  "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-HEN-CAT-FISH",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "c"
+            "correctKey": "juste-avant"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0128-3-INTRO",
@@ -234,42 +234,42 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+        "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-HOUSE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au poulailler.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier à la maison.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the house.",
         "usedBy": [
-          "GS:gs0128-1:choice:manguier-poulailler"
+          "GS:gs0128-1:choice:manguier-maison"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+        "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-GATE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au potager.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the garden.",
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au portail.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the gate.",
         "usedBy": [
-          "GS:gs0128-1:choice:manguier-potager"
+          "GS:gs0128-1:choice:manguier-portail"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+        "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-HOUSE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
+        "altFr": "Sur le plan de la cour, un chemin rouge va du portail à la maison.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the house.",
         "usedBy": [
-          "GS:gs0128-1:choice:maison-potager"
+          "GS:gs0128-1:choice:maison-portail"
         ]
       },
       {
@@ -338,42 +338,42 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+        "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-CAT-HEN-FISH",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poisson, une tortue, un chat, une poule.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (DOG, FISH, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, un chat, une poule, un poisson.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, DOG, CAT, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "GS:gs0128-3:choice:c"
+          "GS:gs0128-3:choice:juste-avant"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-ROW-FISH-DOG-TURTLE-CAT-HEN",
+        "mediaId": "MED2-JAN-ART-ROW-TURTLE-CAT-DOG-HEN-FISH",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poisson, un chien, une tortue, un chat, une poule.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (FISH, DOG, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un chien, une poule, un poisson.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, CAT, DOG, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "GS:gs0128-3:choice:b"
+          "GS:gs0128-3:choice:deux-avant"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+        "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-HEN-CAT-FISH",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une tortue, un poisson, une poule.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (DOG, CAT, TURTLE, FISH, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat, un poisson.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, DOG, HEN, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "GS:gs0128-3:choice:a"
+          "GS:gs0128-3:choice:apres"
         ]
       },
       {
@@ -398,7 +398,7 @@
         "usedBy": [
           "GS:gs0128-1:prompt_audio"
         ],
-        "transcriptFr": "Tu es au manguier. Tu vas jusqu’au potager. Touche ton chemin."
+        "transcriptFr": "Tu es au manguier. Tu vas jusqu’au portail. Touche ton chemin."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-1-HELP",
@@ -422,7 +422,7 @@
         "usedBy": [
           "GS:gs0128-1:positive_audio"
         ],
-        "transcriptFr": "Oui : ce chemin part du manguier et arrive au potager."
+        "transcriptFr": "Oui : ce chemin part du manguier et arrive au portail."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-1-RETRY",
@@ -434,7 +434,7 @@
         "usedBy": [
           "GS:gs0128-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le potager."
+        "transcriptFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le portail."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-2-INTRO",
@@ -518,7 +518,7 @@
         "usedBy": [
           "GS:gs0128-3:prompt_audio"
         ],
-        "transcriptFr": "Touche la file où le poisson est juste avant la tortue."
+        "transcriptFr": "Touche la file où le chat est juste avant la poule."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-3-HELP",
@@ -530,7 +530,7 @@
         "usedBy": [
           "GS:gs0128-3:help_audio"
         ],
-        "transcriptFr": "Trouve la tortue. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?"
+        "transcriptFr": "Trouve la poule. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-3-POS",
@@ -542,7 +542,7 @@
         "usedBy": [
           "GS:gs0128-3:positive_audio"
         ],
-        "transcriptFr": "Oui : dans cette file, le poisson est juste avant la tortue, du côté du fanion."
+        "transcriptFr": "Oui : dans cette file, le chat est juste avant la poule, du côté du fanion."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-3-RETRY",
@@ -554,7 +554,7 @@
         "usedBy": [
           "GS:gs0128-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dans cette file, regarde qui est juste à côté de la tortue, du côté du fanion."
+        "transcriptFr": "Pas encore. Dans cette file, regarde qui est juste à côté de la poule, du côté du fanion."
       }
     ]
   }

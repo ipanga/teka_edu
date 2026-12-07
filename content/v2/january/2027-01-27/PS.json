@@ -28,7 +28,7 @@
             "version": 1
           },
           "promptFr": "Quand le poussin sera grand, qui sera-t-il ? Touche.",
-          "helpFr": "Regarde chaque animal : lequel a un bec et des plumes, comme le poussin ?",
+          "helpFr": "Regarde chaque animal. Lequel ressemble le plus au poussin ?",
           "positiveFr": "Oui : le poussin grandit et devient une poule.",
           "retryFr": "Pas encore. Cet animal n’a jamais été un poussin. Un poussin a un bec et des plumes, comme sa maman.",
           "params": {
@@ -342,7 +342,7 @@
         "usedBy": [
           "PS:ps0127-1:help_audio"
         ],
-        "transcriptFr": "Regarde chaque animal : lequel a un bec et des plumes, comme le poussin ?"
+        "transcriptFr": "Regarde chaque animal. Lequel ressemble le plus au poussin ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-1-POS",

@@ -112,7 +112,7 @@
                 "key": "a",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW5S4-ORANGE7",
+                  "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW4S1-ORANGE5S4",
                   "version": 1
                 }
               },
@@ -321,14 +321,14 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW5S4-ORANGE7",
+        "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW4S1-ORANGE5S4",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la cinquième case et couvre cinq cases ; le orange part du trait et couvre sept cases.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 5 cases starting 4 cases after the line, orange covers 7 cases starting 0 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre quatre cases ; le orange part de la cinquième case et couvre cinq cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 4 cases starting 1 cases after the line, orange covers 5 cases starting 4 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
         "usedBy": [
           "GS:gs0112-2:choice:a"
         ]

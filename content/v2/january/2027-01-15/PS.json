@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "J’écoute le mot, je le redis",
-      "parentSummaryFr": "Votre enfant écoute un mot et le retrouve parmi des mots qui sonnent un peu pareil (« balle », « bol » ; « chat », « chapeau », « chaussettes »). Ensuite, avec vous, il redit des mots bien clairement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute un mot et le retrouve parmi des mots qui sonnent un peu pareil (« pain », « main » ; « chat », « chapeau », « chaussettes »). Ensuite, avec vous, il redit des mots bien clairement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.PS.01",
         "LAN.ARTIC.PS.01"
@@ -27,30 +27,30 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Écoute bien : « balle ». Touche cette image.",
-          "helpFr": "Écoute les deux mots : « balle », « bol ». Ils ne sonnent pas pareil.",
-          "positiveFr": "Oui : c’est la balle.",
-          "retryFr": "Pas encore. Cette image, c’est « bol ». Écoute encore : « balle ».",
+          "promptFr": "Écoute bien : « pain ». Touche cette image.",
+          "helpFr": "Écoute les deux mots : « pain », « main ». Ils ne sonnent pas pareil.",
+          "positiveFr": "Oui : c’est le pain.",
+          "retryFr": "Pas encore. Cette image, c’est « main ». Écoute encore : « pain ».",
           "params": {
             "choices": [
               {
-                "key": "bol",
+                "key": "main",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-BOWL",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
                   "version": 1
                 }
               },
               {
-                "key": "balle",
+                "key": "pain",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-BALL",
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "balle"
+            "correctKey": "pain"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0115-1-INTRO",
@@ -222,29 +222,31 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-BOWL",
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un bol.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "PS:ps0115-1:choice:bol"
+          "PS:ps0115-1:choice:main",
+          "PS:ps0115-3:item:main"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-BALL",
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une balle.",
+        "altFr": "Un pain.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-1:choice:balle"
+          "PS:ps0115-1:choice:pain",
+          "PS:ps0115-3:item:pain"
         ]
       },
       {
@@ -313,32 +315,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P05B-ART-GS-BREAD",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un pain.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0115-3:item:pain"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Les deux mains d’un enfant, ouvertes.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "PS:ps0115-3:item:main"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B3-PS-GOAT",
         "version": 1,
         "kind": "illustration",
@@ -373,7 +349,7 @@
         "usedBy": [
           "PS:ps0115-1:prompt_audio"
         ],
-        "transcriptFr": "Écoute bien : « balle ». Touche cette image."
+        "transcriptFr": "Écoute bien : « pain ». Touche cette image."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-HELP",
@@ -385,7 +361,7 @@
         "usedBy": [
           "PS:ps0115-1:help_audio"
         ],
-        "transcriptFr": "Écoute les deux mots : « balle », « bol ». Ils ne sonnent pas pareil."
+        "transcriptFr": "Écoute les deux mots : « pain », « main ». Ils ne sonnent pas pareil."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-POS",
@@ -397,7 +373,7 @@
         "usedBy": [
           "PS:ps0115-1:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est la balle."
+        "transcriptFr": "Oui : c’est le pain."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-RETRY",
@@ -409,7 +385,7 @@
         "usedBy": [
           "PS:ps0115-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette image, c’est « bol ». Écoute encore : « balle »."
+        "transcriptFr": "Pas encore. Cette image, c’est « main ». Écoute encore : « pain »."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-2-INTRO",

@@ -93,7 +93,7 @@
           },
           "promptFr": "Range chaque objet : lourd à porter, comme le seau plein, ou léger, comme le seau vide.",
           "helpFr": "Imagine que tu soulèves l’objet. Est-ce difficile, ou très facile ?",
-          "positiveFr": "Oui : la table et la chaise sont lourdes à porter ; la feuille et la perle sont légères.",
+          "positiveFr": "Oui : la table et la chaise sont lourdes à porter ; la feuille et le pompon sont légers.",
           "retryFr": "Pas encore. Une image n’est pas à sa place. Imagine que tu la portes : est-ce lourd ou léger ?",
           "params": {
             "groups": [
@@ -134,10 +134,10 @@
                 "groupKey": "lourd"
               },
               {
-                "key": "perle",
-                "labelFr": "la perle",
+                "key": "pompon",
+                "labelFr": "le pompon",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON",
                   "version": 1
                 },
                 "groupKey": "leger"
@@ -344,16 +344,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+        "mediaId": "MED2-P04-ART-B5-MS-POMPON",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une perle rouge.",
+        "altFr": "Un pompon en laine violet.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0129-2:item:perle"
+          "MS:ms0129-2:item:pompon"
         ]
       },
       {
@@ -502,7 +502,7 @@
         "usedBy": [
           "MS:ms0129-2:positive_audio"
         ],
-        "transcriptFr": "Oui : la table et la chaise sont lourdes à porter ; la feuille et la perle sont légères."
+        "transcriptFr": "Oui : la table et la chaise sont lourdes à porter ; la feuille et le pompon sont légers."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0129-2-RETRY",

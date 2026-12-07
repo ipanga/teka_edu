@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Le rang et la bande",
-      "parentSummaryFr": "Votre enfant trouve la file où un animal est à un rang donné (troisième, dernier), en comptant à partir du fanion, puis il fait avancer Oka sur une bande de nombres. À la maison, si vous voulez, alignez des objets et demandez « qui est le deuxième ? ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant trouve la file où un animal est à un rang donné (troisième, dernier), en comptant à partir du fanion, puis il fait avancer ou reculer Oka sur une bande de nombres. À la maison, si vous voulez, alignez des objets et demandez « qui est le deuxième ? ». C’est facultatif.",
       "objectiveIds": [
         "MAT.ORD.MS.01",
         "MAT.ORD.MS.02"
@@ -148,9 +148,9 @@
           "key": "ms0120-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.02",
-          "introFr": "Sur la bande des nombres, Oka avance case par case. Regarde : il est sur la case un. S’il avance d’une case, il arrive sur la case deux.",
+          "introFr": "Sur la bande des nombres, Oka avance ou recule case par case. Regarde : il est sur la case trois. S’il recule d’une case, il arrive sur la case deux.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Oka part de la case cinq. Il recule de deux cases. Touche la bande où il est arrivé.",
@@ -278,7 +278,8 @@
         "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0120-2:intro_illustration"
+          "MS:ms0120-2:intro_illustration",
+          "MS:ms0120-3:intro_illustration"
         ]
       },
       {
@@ -321,20 +322,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du un.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 1.",
-        "usedBy": [
-          "MS:ms0120-3:intro_illustration",
-          "MS:ms0120-3:choice:img-3"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
         "version": 1,
         "kind": "illustration",
@@ -345,6 +332,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
         "usedBy": [
           "MS:ms0120-3:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du un.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 1.",
+        "usedBy": [
+          "MS:ms0120-3:choice:img-3"
         ]
       },
       {
@@ -490,7 +490,7 @@
         "usedBy": [
           "MS:ms0120-3:intro_audio"
         ],
-        "transcriptFr": "Sur la bande des nombres, Oka avance case par case. Regarde : il est sur la case un. S’il avance d’une case, il arrive sur la case deux."
+        "transcriptFr": "Sur la bande des nombres, Oka avance ou recule case par case. Regarde : il est sur la case trois. S’il recule d’une case, il arrive sur la case deux."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0120-3-PROMPT",

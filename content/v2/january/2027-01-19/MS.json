@@ -86,30 +86,22 @@
           "key": "ms0119-2",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.MS.01",
-          "introFr": "Écoute la voix qui imite des instruments : le tam-tam fait « boum », le sifflet fait « tuiit ». Dans un motif, le morceau revient.",
+          "introFr": "Écoute la voix qui imite des instruments : la cloche fait « ding », les maracas font « tchic ». Dans un motif, le morceau revient.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Écoute : boum, boum, tuiit, boum, boum, tuiit, boum, boum. Quel instrument joue ensuite ?",
-          "helpFr": "Redis le morceau avec moi : boum, boum, tuiit. Qu’est-ce qui vient après deux « boum » ?",
-          "positiveFr": "Oui : après deux « boum » vient « tuiit ». C’est le sifflet.",
-          "retryFr": "Pas encore. Compte les « boum » : il y en a déjà deux. Qu’est-ce qui vient ensuite ?",
+          "promptFr": "Écoute : ding, tchic, tchic, ding, tchic, tchic, ding, tchic. Quel instrument joue ensuite ?",
+          "helpFr": "Redis le morceau avec moi : ding, tchic, tchic. Puis écoute bien la fin.",
+          "positiveFr": "Oui : après « ding » viennent deux « tchic ». Il en manquait un : ce sont les maracas.",
+          "retryFr": "Pas encore. Après « ding », combien de « tchic » viennent ? Compte ceux de la fin.",
           "params": {
             "choices": [
               {
-                "key": "tam-tam",
-                "labelFr": "le tam-tam",
+                "key": "cloche",
+                "labelFr": "la cloche",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-DRUM",
-                  "version": 1
-                }
-              },
-              {
-                "key": "sifflet",
-                "labelFr": "le sifflet",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "mediaId": "MED2-DEC-ART-BELL",
                   "version": 1
                 }
               },
@@ -122,7 +114,7 @@
                 }
               }
             ],
-            "correctKey": "sifflet"
+            "correctKey": "maracas"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0119-2-INTRO",
@@ -275,29 +267,16 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-DRUM",
+        "mediaId": "MED2-DEC-ART-BELL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un tam-tam.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
         "usedBy": [
-          "MS:ms0119-2:choice:tam-tam"
-        ]
-      },
-      {
-        "mediaId": "MED2-DEC-ART-WHISTLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un sifflet.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
-        "usedBy": [
-          "MS:ms0119-2:choice:sifflet"
+          "MS:ms0119-2:choice:cloche"
         ]
       },
       {
@@ -422,7 +401,7 @@
         "usedBy": [
           "MS:ms0119-2:intro_audio"
         ],
-        "transcriptFr": "Écoute la voix qui imite des instruments : le tam-tam fait « boum », le sifflet fait « tuiit ». Dans un motif, le morceau revient."
+        "transcriptFr": "Écoute la voix qui imite des instruments : la cloche fait « ding », les maracas font « tchic ». Dans un motif, le morceau revient."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-PROMPT",
@@ -434,7 +413,7 @@
         "usedBy": [
           "MS:ms0119-2:prompt_audio"
         ],
-        "transcriptFr": "Écoute : boum, boum, tuiit, boum, boum, tuiit, boum, boum. Quel instrument joue ensuite ?"
+        "transcriptFr": "Écoute : ding, tchic, tchic, ding, tchic, tchic, ding, tchic. Quel instrument joue ensuite ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-HELP",
@@ -446,7 +425,7 @@
         "usedBy": [
           "MS:ms0119-2:help_audio"
         ],
-        "transcriptFr": "Redis le morceau avec moi : boum, boum, tuiit. Qu’est-ce qui vient après deux « boum » ?"
+        "transcriptFr": "Redis le morceau avec moi : ding, tchic, tchic. Puis écoute bien la fin."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-POS",
@@ -458,7 +437,7 @@
         "usedBy": [
           "MS:ms0119-2:positive_audio"
         ],
-        "transcriptFr": "Oui : après deux « boum » vient « tuiit ». C’est le sifflet."
+        "transcriptFr": "Oui : après « ding » viennent deux « tchic ». Il en manquait un : ce sont les maracas."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-RETRY",
@@ -470,7 +449,7 @@
         "usedBy": [
           "MS:ms0119-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les « boum » : il y en a déjà deux. Qu’est-ce qui vient ensuite ?"
+        "transcriptFr": "Pas encore. Après « ding », combien de « tchic » viennent ? Compte ceux de la fin."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-3-INTRO",

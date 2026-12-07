@@ -34,7 +34,7 @@
             "choices": [
               {
                 "key": "pomme",
-                "labelFr": "la pomme",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-APPLE",
                   "version": 2
@@ -42,7 +42,7 @@
               },
               {
                 "key": "balle",
-                "labelFr": "la balle",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
@@ -50,7 +50,7 @@
               },
               {
                 "key": "poule",
-                "labelFr": "la poule",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-HEN",
                   "version": 2
@@ -97,7 +97,7 @@
             "choices": [
               {
                 "key": "poule",
-                "labelFr": "la poule",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-HEN",
                   "version": 2
@@ -105,7 +105,7 @@
               },
               {
                 "key": "chaussettes",
-                "labelFr": "les chaussettes",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
                   "version": 1
@@ -113,7 +113,7 @@
               },
               {
                 "key": "chien",
-                "labelFr": "le chien",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
@@ -178,7 +178,7 @@
             "items": [
               {
                 "key": "rateau",
-                "labelFr": "le râteau",
+                "labelFr": "première carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-GS-RAKE",
                   "version": 1
@@ -187,7 +187,7 @@
               },
               {
                 "key": "parapluie",
-                "labelFr": "le parapluie",
+                "labelFr": "deuxième carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
                   "version": 1
@@ -196,7 +196,7 @@
               },
               {
                 "key": "oiseau",
-                "labelFr": "l’oiseau",
+                "labelFr": "troisième carte",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-BIRD",
                   "version": 2
@@ -205,7 +205,7 @@
               },
               {
                 "key": "pluie",
-                "labelFr": "la pluie",
+                "labelFr": "quatrième carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-RAIN",
                   "version": 1
@@ -214,7 +214,7 @@
               },
               {
                 "key": "chapeau",
-                "labelFr": "le chapeau",
+                "labelFr": "cinquième carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-HAT",
                   "version": 1

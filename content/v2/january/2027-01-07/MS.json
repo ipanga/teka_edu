@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Vacances : les syllabes des animaux",
-      "parentSummaryFr": "C’est une activité facultative des vacances : elle revoit en jouant ce qui a été fait avant, et rien ne dépend d’elle ensuite. Votre enfant dit le nom d’animaux en tapant les morceaux du mot (les syllabes) et range les images : un clap ou deux claps. À la maison, si vous voulez, tapez ensemble le prénom de chaque personne de la famille. C’est facultatif.",
+      "parentSummaryFr": "C’est une activité facultative des vacances : elle revoit en jouant ce qui a été fait avant, et rien ne dépend d’elle ensuite. Votre enfant dit le nom d’objets et d’animaux en tapant les morceaux du mot (les syllabes) et range les images : un clap ou deux claps. À la maison, si vous voulez, tapez ensemble le prénom de chaque personne de la famille. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.MS.01"
       ],
@@ -26,10 +26,10 @@
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Dis le nom de chaque animal en tapant dans tes mains. Range-le : un clap ou deux claps.",
+          "promptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps.",
           "helpFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
-          "positiveFr": "Oui : « chien » et « chat », un clap ; « tor, tue » et « oi, seau », deux claps.",
-          "retryFr": "Pas encore. Redis le nom de cet animal en tapant dans tes mains, et compte tes claps.",
+          "positiveFr": "Oui : « pain » et « seau », un clap ; « ci, tron » et « pou, pée », deux claps.",
+          "retryFr": "Pas encore. Redis le nom de cette image en tapant dans tes mains, et compte tes claps.",
           "params": {
             "groups": [
               {
@@ -51,38 +51,38 @@
             ],
             "items": [
               {
-                "key": "chien",
-                "labelFr": "le chien",
+                "key": "pain",
+                "labelFr": "le pain",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
                   "version": 1
                 },
                 "groupKey": "un"
               },
               {
-                "key": "tortue",
-                "labelFr": "la tortue",
+                "key": "citron",
+                "labelFr": "le citron",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-TURTLE",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
                 },
                 "groupKey": "deux"
               },
               {
-                "key": "chat",
-                "labelFr": "le chat",
+                "key": "seau",
+                "labelFr": "le seau",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-CAT",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
                 },
                 "groupKey": "un"
               },
               {
-                "key": "oiseau",
-                "labelFr": "l’oiseau",
+                "key": "poupee",
+                "labelFr": "la poupée",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-BIRD",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
                 },
                 "groupKey": "deux"
               }
@@ -118,12 +118,20 @@
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Touche l’animal dont le nom fait deux claps.",
-          "helpFr": "Dis le nom de chaque animal en tapant. Lequel fait deux claps ?",
-          "positiveFr": "Oui : « pois, son », deux claps.",
-          "retryFr": "Pas encore. Tape le nom de cet animal : il fait un seul clap. Essaie un autre nom.",
+          "promptFr": "Touche l’image dont le nom fait deux claps.",
+          "helpFr": "Dis le nom de chaque image en tapant. Laquelle fait deux claps ?",
+          "positiveFr": "Oui : « oi, seau », deux claps.",
+          "retryFr": "Pas encore. Tape le nom de cette image : il fait un seul clap. Essaie un autre nom.",
           "params": {
             "choices": [
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              },
               {
                 "key": "chat",
                 "labelFr": "le chat",
@@ -133,23 +141,15 @@
                 }
               },
               {
-                "key": "chien",
-                "labelFr": "le chien",
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
-                  "version": 1
-                }
-              },
-              {
-                "key": "poisson",
-                "labelFr": "le poisson",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
                 }
               }
             ],
-            "correctKey": "poisson"
+            "correctKey": "oiseau"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0107-2-INTRO",
@@ -286,31 +286,56 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un chien.",
+        "altFr": "Un pain.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0107-1:item:chien",
-          "MS:ms0107-2:choice:chien",
-          "MS:ms0107-3:choice:chien"
+          "MS:ms0107-1:item:pain",
+          "MS:ms0107-2:choice:pain"
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-TURTLE",
-        "version": 2,
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tortue.",
+        "altFr": "Un citron.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0107-1:item:tortue"
+          "MS:ms0107-1:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-1:item:poupee"
         ]
       },
       {
@@ -323,7 +348,6 @@
         "altFr": "Un chat assis.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0107-1:item:chat",
           "MS:ms0107-2:choice:chat"
         ]
       },
@@ -337,21 +361,8 @@
         "altFr": "Un petit oiseau.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0107-1:item:oiseau",
+          "MS:ms0107-2:choice:oiseau",
           "MS:ms0107-3:choice:oiseau"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un poisson.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms0107-2:choice:poisson"
         ]
       },
       {
@@ -365,6 +376,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms0107-3:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0107-3:choice:chien"
         ]
       },
       {
@@ -389,7 +413,7 @@
         "usedBy": [
           "MS:ms0107-1:prompt_audio"
         ],
-        "transcriptFr": "Dis le nom de chaque animal en tapant dans tes mains. Range-le : un clap ou deux claps."
+        "transcriptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-1-HELP",
@@ -413,7 +437,7 @@
         "usedBy": [
           "MS:ms0107-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « chien » et « chat », un clap ; « tor, tue » et « oi, seau », deux claps."
+        "transcriptFr": "Oui : « pain » et « seau », un clap ; « ci, tron » et « pou, pée », deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-1-RETRY",
@@ -425,7 +449,7 @@
         "usedBy": [
           "MS:ms0107-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Redis le nom de cet animal en tapant dans tes mains, et compte tes claps."
+        "transcriptFr": "Pas encore. Redis le nom de cette image en tapant dans tes mains, et compte tes claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-2-INTRO",
@@ -449,7 +473,7 @@
         "usedBy": [
           "MS:ms0107-2:prompt_audio"
         ],
-        "transcriptFr": "Touche l’animal dont le nom fait deux claps."
+        "transcriptFr": "Touche l’image dont le nom fait deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-2-HELP",
@@ -461,7 +485,7 @@
         "usedBy": [
           "MS:ms0107-2:help_audio"
         ],
-        "transcriptFr": "Dis le nom de chaque animal en tapant. Lequel fait deux claps ?"
+        "transcriptFr": "Dis le nom de chaque image en tapant. Laquelle fait deux claps ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-2-POS",
@@ -473,7 +497,7 @@
         "usedBy": [
           "MS:ms0107-2:positive_audio"
         ],
-        "transcriptFr": "Oui : « pois, son », deux claps."
+        "transcriptFr": "Oui : « oi, seau », deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-2-RETRY",
@@ -485,7 +509,7 @@
         "usedBy": [
           "MS:ms0107-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Tape le nom de cet animal : il fait un seul clap. Essaie un autre nom."
+        "transcriptFr": "Pas encore. Tape le nom de cette image : il fait un seul clap. Essaie un autre nom."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-3-INTRO",

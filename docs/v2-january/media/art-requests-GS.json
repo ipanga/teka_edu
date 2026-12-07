@@ -149,6 +149,104 @@
       ]
     },
     {
+      "mediaId": "MED2-JAN-ART-MAP-MARK-TREE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure le manguier.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the tree landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du portail au potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the garden.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-GATE-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du portail à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS",
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-HENHOUSE-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du poulailler à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the henhouse to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-HENHOUSE-TAP",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du poulailler au robinet.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the henhouse to the tap.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-TAP-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the garden.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-GATE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au portail.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the gate.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-MAP-ROUTE-TREE-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du manguier à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-07/GS",
+        "2027-01-28/GS"
+      ]
+    },
+    {
       "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
       "version": 1,
       "altFr": "Une file : pomme, pomme, feuille, pomme, pomme, feuille.",
@@ -389,10 +487,10 @@
       ]
     },
     {
-      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW5S4-ORANGE7",
+      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW4S1-ORANGE5S4",
       "version": 1,
-      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la cinquième case et couvre cinq cases ; le orange part du trait et couvre sept cases.",
-      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 5 cases starting 4 cases after the line, orange covers 7 cases starting 0 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre quatre cases ; le orange part de la cinquième case et couvre cinq cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 4 cases starting 1 cases after the line, orange covers 5 cases starting 4 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
       "aspect": "wide",
       "production": "local_geometric",
       "status": "requested",
@@ -410,6 +508,42 @@
       "status": "requested",
       "neededBy": [
         "2027-01-12/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-ROW-TURTLE-CAT-DOG-HEN-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un chien, une poule, un poisson.",
+      "brief": "Row of 5 library animal sprites (TURTLE, CAT, DOG, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-CAT-HEN-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, un chat, une poule, un poisson.",
+      "brief": "Row of 5 library animal sprites (TURTLE, DOG, CAT, HEN, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-ROW-TURTLE-DOG-HEN-CAT-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat, un poisson.",
+      "brief": "Row of 5 library animal sprites (TURTLE, DOG, HEN, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-28/GS"
       ]
     },
     {

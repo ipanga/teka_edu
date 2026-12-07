@@ -29,7 +29,7 @@
           },
           "promptFr": "Range chaque image avec la lettre du début de son nom : M ou S.",
           "helpFr": "Dis le nom de l’image tout doucement. Commence-t-il comme « maman » ou comme « soleil » ?",
-          "positiveFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sandales » et « scie » commencent par S.",
+          "positiveFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sifflet » et « scie » commencent par S.",
           "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « maman » et « soleil ».",
           "params": {
             "groups": [
@@ -53,7 +53,7 @@
             "items": [
               {
                 "key": "marteau",
-                "labelFr": "le marteau",
+                "labelFr": "première carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
                   "version": 1
@@ -62,7 +62,7 @@
               },
               {
                 "key": "seau",
-                "labelFr": "le seau",
+                "labelFr": "deuxième carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
                   "version": 1
@@ -71,7 +71,7 @@
               },
               {
                 "key": "mains",
-                "labelFr": "les mains",
+                "labelFr": "troisième carte",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
                   "version": 1
@@ -79,17 +79,17 @@
                 "groupKey": "m"
               },
               {
-                "key": "sandales",
-                "labelFr": "les sandales",
+                "key": "sifflet",
+                "labelFr": "quatrième carte",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
                   "version": 1
                 },
                 "groupKey": "s"
               },
               {
                 "key": "mangue",
-                "labelFr": "la mangue",
+                "labelFr": "cinquième carte",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-MANGO",
                   "version": 2
@@ -98,7 +98,7 @@
               },
               {
                 "key": "scie",
-                "labelFr": "la scie",
+                "labelFr": "sixième carte",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-SAW",
                   "version": 1
@@ -145,7 +145,7 @@
             "choices": [
               {
                 "key": "tortue",
-                "labelFr": "la tortue",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-TURTLE",
                   "version": 2
@@ -153,7 +153,7 @@
               },
               {
                 "key": "chien",
-                "labelFr": "le chien",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
@@ -161,7 +161,7 @@
               },
               {
                 "key": "mangue",
-                "labelFr": "la mangue",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-MANGO",
                   "version": 2
@@ -345,16 +345,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+        "mediaId": "MED2-DEC-ART-WHISTLE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Des sandales décorées de ronds.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Un sifflet.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
         "usedBy": [
-          "GS:gs0126-1:item:sandales"
+          "GS:gs0126-1:item:sifflet"
         ]
       },
       {
@@ -470,7 +470,7 @@
         "usedBy": [
           "GS:gs0126-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sandales » et « scie » commencent par S."
+        "transcriptFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sifflet » et « scie » commencent par S."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-1-RETRY",

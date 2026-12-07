@@ -22,7 +22,7 @@
           "key": "ms0118-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.MS.01",
-          "introFr": "Regarde ces trois mangues : elles sont dans le panier. Maman va en mettre encore deux.",
+          "introFr": "Regarde : voici trois mangues. Maman va en mettre encore deux avec elles.",
           "introIllustration": {
             "mediaId": "MED2-JAN-ART-COLL-MANGO-3",
             "version": 1
@@ -362,7 +362,7 @@
         "usedBy": [
           "MS:ms0118-1:intro_audio"
         ],
-        "transcriptFr": "Regarde ces trois mangues : elles sont dans le panier. Maman va en mettre encore deux."
+        "transcriptFr": "Regarde : voici trois mangues. Maman va en mettre encore deux avec elles."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-1-PROMPT",

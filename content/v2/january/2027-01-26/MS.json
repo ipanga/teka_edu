@@ -27,7 +27,7 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Les yeux fermés, tu goûtes une petite cuillère. Tu sais tout de suite si c’est sucré ou salé. Grâce à quelle partie du corps ?",
+          "promptFr": "Les yeux fermés, tu goûtes une petite cuillerée de quelque chose. Tu sais tout de suite si c’est sucré ou salé. Grâce à quelle partie du corps ?",
           "helpFr": "Tu ne vois rien. Pense à chaque partie du corps : laquelle peut te dire si c’est sucré ou salé ?",
           "positiveFr": "Oui : on sent le goût avec la bouche, même les yeux fermés.",
           "retryFr": "Pas encore. Cette partie du corps ne te dit pas le goût. Essaie une autre.",
@@ -337,7 +337,7 @@
         "usedBy": [
           "MS:ms0126-1:prompt_audio"
         ],
-        "transcriptFr": "Les yeux fermés, tu goûtes une petite cuillère. Tu sais tout de suite si c’est sucré ou salé. Grâce à quelle partie du corps ?"
+        "transcriptFr": "Les yeux fermés, tu goûtes une petite cuillerée de quelque chose. Tu sais tout de suite si c’est sucré ou salé. Grâce à quelle partie du corps ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-1-HELP",

@@ -480,18 +480,6 @@
       "neededBy": [
         "2027-01-20/MS"
       ]
-    },
-    {
-      "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-RED-SMALL",
-      "version": 1,
-      "altFr": "Un petit triangle rouge.",
-      "brief": "Flat red triangle (small) card.",
-      "aspect": "square",
-      "production": "local_geometric",
-      "status": "requested",
-      "neededBy": [
-        "2027-01-05/MS"
-      ]
     }
   ]
 }

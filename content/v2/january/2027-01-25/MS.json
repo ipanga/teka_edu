@@ -112,10 +112,10 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-2",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-CUP-6",
+                  "mediaId": "MED2-NOV-ART-COLL-CUP-5",
                   "version": 1
                 }
               },
@@ -128,10 +128,10 @@
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-1",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-COLL-CUP-5",
+                  "mediaId": "MED2-JAN-ART-COLL-CUP-6",
                   "version": 1
                 }
               }
@@ -414,16 +414,16 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-CUP-6",
+        "mediaId": "MED2-NOV-ART-COLL-CUP-5",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Six tasses.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "altFr": "Cinq tasses.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "MS:ms0125-2:choice:img-1"
+          "MS:ms0125-2:choice:img-2"
         ]
       },
       {
@@ -440,16 +440,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-COLL-CUP-5",
+        "mediaId": "MED2-JAN-ART-COLL-CUP-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Cinq tasses.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
+        "altFr": "Six tasses.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "MS:ms0125-2:choice:img-2"
+          "MS:ms0125-2:choice:img-1"
         ]
       },
       {

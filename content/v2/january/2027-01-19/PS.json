@@ -93,23 +93,23 @@
             "target": "fewest",
             "groups": [
               {
-                "key": "groupe-1",
-                "labelFr": "le premier groupe",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
-                  "version": 1
-                },
-                "quantity": 3,
-                "distribution": "compact"
-              },
-              {
                 "key": "groupe-2",
-                "labelFr": "le deuxième groupe",
+                "labelFr": "le premier groupe",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
                   "version": 1
                 },
                 "quantity": 2,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-1",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
                 "distribution": "compact"
               }
             ]
@@ -294,6 +294,34 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
+          "cells": [
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ]
+          ]
+        }
+      },
+      {
         "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
         "version": 1,
         "kind": "illustration",
@@ -321,34 +349,6 @@
             [
               20,
               24
-            ]
-          ]
-        }
-      },
-      {
-        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un bouchon de bouteille rouge.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0119-2:group:groupe-2"
-        ],
-        "group": {
-          "quantity": 2,
-          "layout": "COMPACT",
-          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
-          "cells": [
-            [
-              16,
-              20
-            ],
-            [
-              24,
-              20
             ]
           ]
         }
