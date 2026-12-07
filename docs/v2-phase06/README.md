@@ -50,3 +50,22 @@ Owner order "Phase 06-B": November production + integration QA, local only.
 | Next month | `JANUARY-PROPOSAL.md` (19 dates, 57 assignments; not authorized) |
 
 Workflow for the next months: `MONTHLY-PLAYBOOK.md`. Gates: `OPEN-GATES.md`. G6 procedure: `G6-CAPTURE-PROCEDURE.md`.
+
+## Phase 06-C (2026-12-07): January 2027, sound registry, multi-month preview, release rehearsal at 0027
+
+Owner order "Phase 06-C": January 2027 production + integrated release readiness, local only. Owner decisions recorded
+in `docs/DECISIONS.md` (January authorized; 5–6 Nov and 5–8 Jan optional vacation activities; duplicate PS title kept
+and distinguished by date in the library; visual identity and VPS unchanged).
+
+| Item | Result |
+| --- | --- |
+| January 2027 | 57 lessons (19 dates × 3; 5–8 Jan optional revision), PS 19 / MS 22 / GS 22 objectives; AI review round 1 (6 blockers, 17 majors), round 2 (0 blockers, 6 majors), verification (0/0, 12 minors) — all blockers/majors fixed, dispositions in `docs/v2-january/`; validator gained near-duplicate, answer-position, label-order and in-month repeat rules. Media root `teka_edu-evidence/v2-january-2027/media-root-v1` (1211 assets; 233 pictures reused, 119 local cards, 9 Codex/ChatGPT scenes accepted as candidates; 792 Piper clips, longest 14.05 s); 17 sound-asset needs |
+| November follow-up | Fresh review of phase D/E + `--correct` (1 major: resume of superseded editions) → fixes F/F2 (correction mode defaults to `closed`, resume only with the server's own media check; O-3 enforced by `--prior-root`; media-root-v5 keeps old entries); verified twice by fresh reviewers |
+| Correction-mode tests | `tests/unit/v2-publish-correction.test.ts` (21), `tests/integration/v2-publish-correction.test.ts` (6, incl. mixed batch); mutation checks recorded |
+| Multi-month child preview | Fixture-only multi-manifest media store (`TEKA_V2_PILOT_MEDIA_MANIFESTS`, `build-media-store.py`, `child-preview.sh --media-store`); production paths unchanged (security review: 0 blockers); vacation label « Jour de vacances : activité facultative »; library dates |
+| Sound registry | `SOUND-REGISTRY.md`, `sound-registry/` (v2: 4499 audio files, 230 sound-sensitive, 27 recording requests, 18 blocking), French request `DEMANDE-ENREGISTREMENTS.md` |
+| Rights | `QUESTIONNAIRE-DROITS.md` (French, 6 blocks); 3 of 10 questions resolved by licence evidence, 7 need the owner (`RIGHTS-EVIDENCE.md` § Phase 06-C) |
+| Release rehearsal at 0027 | `evidence/rehearsal-0027/REHEARSAL.md` (runs on 54850b8, 79dff14 with learner data, and the final tree); two fresh reviews + disposition |
+| Integrated regression | `evidence/final-06c/LOCAL-RUN.txt`: `teka_test_p06c_final`, 321 editions / **318 visible** (3 × 106 days); Chromium all 57 January lessons (12228 checks, 0 failures, 0 axe findings), WebKit/tablet/Firefox samples, keyboard, touch (emulated), audio, isolation, history, calendar incl. vacation labels, 5-month library 0 missing covers; unit 1639/1639, integration 920 passed |
+| Review hub | Sept 2026 → Jan 2027, 5188 active files; filters by month, grade, activity type, status, new/changed/optional; outstanding per month and per gate; previous build kept (`relecture.r6`) |
+| Next month | `FEBRUARY-PROPOSAL.md` (20 dates, 60 assignments; not authorized) |

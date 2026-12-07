@@ -1,6 +1,6 @@
 # TEKA EDU - PROJECT CONTEXT / SOURCE OF TRUTH
 
-## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07)
+## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07, Phase 06-C)
 
 Read this first; everything below it is dated history unless a later note says otherwise. Sources are cited; where
 documents disagreed, the reconciliation is stated and nothing new is decided here.
@@ -32,12 +32,14 @@ documents disagreed, the reconciliation is stated and nothing new is decided her
   tests, owner acceptance) are never closed by an agent.
 - **September package.** 22 dates × 3 grades = 66 assignments (3 September = the pilot), 7 activity kinds; 22 lessons
   corrected in Phase 05-B (`content/v2/phase05b/`). Local fixtures only: V2 is **disabled in production**.
-  **Status 2026-12-07:** December (66), October (66) and November (63) packages are integrated on the local branch
-  `claude/v2-phase06-candidate` (records `docs/v2-december/`, `docs/v2-october/`, `docs/v2-november/`, status
-  `docs/v2-phase06/README.md`): drafted, technically validated and AI-reviewed; no human review, rights open, nothing
-  published. Migration 0027 (calendar-driven learning days, no per-month migration) is rehearsed locally only; its
-  production application is a separate owner-signed stage. January 2027 is proposed, not authorized
-  (`docs/v2-phase06/JANUARY-PROPOSAL.md`). How to produce a month: `docs/v2-phase06/MONTHLY-PLAYBOOK.md`.
+  **Status 2026-12-07 (Phase 06-C):** October (66), November (63), December (66) and January 2027 (57) packages are
+  integrated on the local branch `claude/v2-phase06-candidate` (records `docs/v2-<month>/`, status
+  `docs/v2-phase06/README.md`, gates `docs/v2-phase06/OPEN-GATES.md`): drafted, technically validated and AI-reviewed;
+  no human review, rights open, nothing published; 318 daily assignments Sep 2026 → Jan 2027 on a disposable database.
+  Vacation weekdays (5–6 Nov, 23–31 Dec, 5–8 Jan) are optional activities (owner decision). Migration 0027 and the
+  release/rollback kit are rehearsed locally only; production application is a separate owner-signed stage.
+  February 2027 is proposed, not authorized (`docs/v2-phase06/FEBRUARY-PROPOSAL.md`). How to produce a month:
+  `docs/v2-phase06/MONTHLY-PLAYBOOK.md`; sounds: `docs/v2-phase06/SOUND-REGISTRY.md`.
 - **Architecture.** Same Next.js / PostgreSQL stack as V1; V2 server in `src/server/v2`, player and kinds in
   `src/components/v2/pilot*`; schema `teka_v2` (migrations 0024–0026, additive); default-closed release with two DB
   switches, a signed owner operator, a cap of five invited households and an exact V1 rollback image.

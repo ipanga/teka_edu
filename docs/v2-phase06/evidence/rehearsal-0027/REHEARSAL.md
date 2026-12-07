@@ -135,6 +135,27 @@ The commit must be present in the repository. `--out` must not exist or must be 
 
 If the final tree adds a migration, set `TEKA_RB_EXPECT_FINAL_TAG` to its tag. The B2 down-script check is specific to 0027 and would need review. A run takes about 9 minutes with a warm build cache.
 
+## Final-tree run (review R-2 closed): d0d327e, 2026-12-07 21:12–21:19 UTC
+
+Candidate `d0d327eb8d726b6d69d0e0fd79d6188e788a68b4` (the integrated Phase 06-C tree with January 2027, the final-fix
+set F-1…F-4 and the integrated regression evidence), expected final tag `0027_v2_calendar_learning_days`.
+
+| Stage | Verdict | Failed | Steps passed | Not executed (structural, as in earlier runs) |
+| --- | --- | --- | --- | --- |
+| `run.sh run` | PASS_WITH_BLOCKERS | none | 72/72 (RTO 10817 ms, RPO 953 ms) | `v1_rollback_exact_image` (covered by the smoke rig) |
+| `run.sh smoke` (exact V1 image on a database at 0027) | PASS_WITH_BLOCKERS | none | 30/30 | `v2_progress_replay` |
+| `operator.sh` (signed operator + B2) | PASS_WITH_BLOCKERS | none | 67/67 | `b2_exact_v1_migrator_refusal` |
+
+- V1 gate `EXACT_VERIFIED`: image `sha256:f3000c6b…ec7d`, linux/amd64, attested revision 17d3b785, archive
+  `sha256:d297b05f…e2143`.
+- Secret scan: 47 secrets checked, 0 hits (with the F-4 minimum-count rule). Docker endpoint guard (F-2) passed.
+- Evidence: `teka_edu-evidence/rehearsal-0027-2026-12-07-d0d327e-r2/`, SHA256SUMS SHA-256 `c0813241…e2e4`
+  (full: `c08132419714b1887516f89d5eb69cfe8bddb3662c12ac4cac447fda2b48122e`).
+- First attempt at 21:08 (`…-d0d327e/`, kept): exit 14 before any stage, `image_not_present_locally`. The exact V1
+  image had left the local Docker store since run 2. It was restored with `docker load` from the local archive after
+  re-hashing it (`d297b05f…`, unchanged); the loaded ID equals the attested ID. No pull, registry or network access.
+  The kit's refusal to use any other image worked as designed.
+
 ## Earlier runs (kept for the record)
 - **54850b8** (first run, 15:24–15:32 UTC): exit 0. PASS counts 61 / 30 / 62. No learner rows, which is review R-1. Evidence is in `…/rehearsal-0027-2026-12-07/`, whose SHA256SUMS has SHA-256 `afda0131…a6702`. The fresh-context review covers that run.
 - **efa37d5**: run rig FAIL at `learner_v1`, because vitest tried to write its cache in the read-only tree. Operator B2 FAIL at the first R-13 probe, because V1 allows only one household per adult (409); it was replaced by the read-back probe. The secret scan crashed, because a `chmod` line had been placed inside the scan's heredoc, and was reported as a quarantine. Evidence directory `…-efa37d5/` (quarantined).

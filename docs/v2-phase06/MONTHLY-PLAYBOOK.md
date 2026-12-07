@@ -1,6 +1,6 @@
 # Monthly V2 package playbook (resume here; no need to reread project history)
 
-Proven on October (66) and November (63), 2026-12-07. Each month needs its own owner authorization.
+Proven on October (66), November (63) and January 2027 (57), 2026-12-07. Each month needs its own owner authorization.
 
 | Step | What | Tool / file |
 | --- | --- | --- |
@@ -68,3 +68,8 @@ root, with the same bytes.
 - A visible edition whose media no longer resolve shows nothing until it is corrected; a superseded edition with
   `resume_allowed` loses its open runs. Check before switching: the correction tool's `resume_allowed` check, or
   `pilotMediaIssues` over the database's editions.
+
+January additions (2026-12-07): the month validator rejects near-duplicates of earlier months and of earlier January
+dates, unbalanced answer positions and same-position runs, and labels whose order encodes the answer; vacation weekdays
+are optional revision (nothing later depends on them, no obligation wording); add the month to the sound registry
+(`scripts/v2/sound-registry.ts --month <m>=<root>`), the review hub and the multi-month preview store.
