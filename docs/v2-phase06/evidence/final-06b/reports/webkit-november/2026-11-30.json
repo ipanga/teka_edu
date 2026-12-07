@@ -1,0 +1,127 @@
+{
+  "day": "2026-11-30",
+  "batch": "5",
+  "result": "passed",
+  "checks": 676,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 7,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 7.27,
+        "sizes": {
+          "512x512": 7,
+          "1024x440": 4,
+          "430x406": 2
+        }
+      },
+      "title": "Le grand jeu de novembre",
+      "lessonId": "pilot.november.LSN2-PS-1121",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 3,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.67,
+        "sizes": {
+          "512x512": 5,
+          "418x418": 2,
+          "768x512": 3
+        }
+      },
+      "title": "Au revoir novembre : compter et raconter",
+      "lessonId": "pilot.november.LSN2-MS-1121",
+      "kinds": [
+        "build_collection",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 8,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 15,
+        "wide": 0,
+        "square": 15,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 8.05,
+        "sizes": {
+          "512x512": 14,
+          "480x480": 1
+        }
+      },
+      "title": "Au revoir novembre : nombres et histoires",
+      "lessonId": "pilot.november.LSN2-GS-1121",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 23,
+        "audio": 7,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 48,
+  "hoverChecks": 16
+}

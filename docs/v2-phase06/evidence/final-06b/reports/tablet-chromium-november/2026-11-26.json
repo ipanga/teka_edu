@@ -1,0 +1,129 @@
+{
+  "day": "2026-11-26",
+  "batch": "4",
+  "result": "passed",
+  "checks": 624,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 7,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.48,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 3,
+          "288x288": 3,
+          "1024x683": 1
+        }
+      },
+      "title": "Qui fait « cot-cot » dans l’histoire ?",
+      "lessonId": "pilot.november.LSN2-PS-1119",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 3,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 10.69,
+        "sizes": {
+          "512x260": 1,
+          "512x512": 1,
+          "512x350": 1,
+          "418x418": 2,
+          "430x407": 3
+        }
+      },
+      "title": "Six bouchons, pas un de plus",
+      "lessonId": "pilot.november.LSN2-MS-1119",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 3,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.36,
+        "sizes": {
+          "430x406": 1,
+          "480x480": 1,
+          "512x512": 5,
+          "768x512": 3
+        }
+      },
+      "title": "Un mot, une phrase, un sens",
+      "lessonId": "pilot.november.LSN2-GS-1119",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 42,
+  "failures": [],
+  "sizes": [
+    390,
+    820,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 66,
+  "hoverChecks": 10
+}

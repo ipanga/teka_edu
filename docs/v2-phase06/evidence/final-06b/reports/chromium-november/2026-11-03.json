@@ -1,0 +1,131 @@
+{
+  "day": "2026-11-03",
+  "batch": "1",
+  "result": "passed",
+  "checks": 703,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 4,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.77,
+        "sizes": {
+          "288x288": 1,
+          "256x256": 2,
+          "512x260": 1,
+          "512x512": 1,
+          "470x318": 1
+        }
+      },
+      "title": "Une graine pour chaque poule",
+      "lessonId": "pilot.november.LSN2-PS-1102",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 20,
+        "wide": 0,
+        "square": 18,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 10.88,
+        "sizes": {
+          "512x512": 15,
+          "512x350": 1,
+          "288x288": 3,
+          "470x318": 1
+        }
+      },
+      "title": "Cinq en points, cinq en chiffre",
+      "lessonId": "pilot.november.LSN2-MS-1102",
+      "kinds": [
+        "sort_by_group",
+        "match_equal_sets",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 20,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 16,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.85,
+        "sizes": {
+          "512x512": 16
+        }
+      },
+      "title": "Le nombre sous toutes ses formes",
+      "lessonId": "pilot.november.LSN2-GS-1102",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "listen_and_choose",
+    "match_equal_sets",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 48,
+  "hoverChecks": 16
+}

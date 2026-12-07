@@ -1,0 +1,128 @@
+{
+  "day": "2026-10-29",
+  "batch": "5",
+  "result": "passed",
+  "checks": 645,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 9,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.69,
+        "sizes": {
+          "512x512": 6,
+          "288x288": 1,
+          "470x318": 1,
+          "256x256": 2
+        }
+      },
+      "title": "Combien de poussins ?",
+      "lessonId": "pilot.october.LSN2-PS-1021",
+      "kinds": [
+        "listen_and_choose",
+        "compare_quantities",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 10,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.3,
+        "sizes": {
+          "512x512": 7,
+          "288x288": 2,
+          "480x480": 1,
+          "416x420": 1,
+          "421x415": 1
+        }
+      },
+      "title": "Écoute, tape, compte",
+      "lessonId": "pilot.october.LSN2-MS-1021",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.64,
+        "sizes": {
+          "480x480": 1,
+          "512x384": 2,
+          "512x512": 5,
+          "418x418": 2
+        }
+      },
+      "title": "Ranger ensemble, chacun son rôle",
+      "lessonId": "pilot.october.LSN2-GS-1021",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 12
+}

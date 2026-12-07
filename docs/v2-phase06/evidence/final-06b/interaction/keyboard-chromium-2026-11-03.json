@@ -1,0 +1,69 @@
+{
+  "mode": "keyboard",
+  "day": "2026-11-03",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Une graine pour chaque poule",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "fresh": true,
+      "played": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "keyboard": {
+        "tabPresses": 26,
+        "focusedActivations": 15,
+        "withVisibleFocusStyle": 15
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Cinq en points, cinq en chiffre",
+      "kinds": [
+        "sort_by_group",
+        "match_equal_sets",
+        "match_equal_sets"
+      ],
+      "fresh": true,
+      "played": [
+        "sort_by_group",
+        "match_equal_sets",
+        "match_equal_sets"
+      ],
+      "keyboard": {
+        "tabPresses": 51,
+        "focusedActivations": 22,
+        "withVisibleFocusStyle": 22
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Le nombre sous toutes ses formes",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "fresh": true,
+      "played": [
+        "sort_by_group",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "keyboard": {
+        "tabPresses": 51,
+        "focusedActivations": 28,
+        "withVisibleFocusStyle": 28
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

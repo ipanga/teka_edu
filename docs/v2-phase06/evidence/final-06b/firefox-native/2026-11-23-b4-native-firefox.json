@@ -1,0 +1,47 @@
+{
+  "engine": "native-firefox-bidi",
+  "day": "2026-11-23",
+  "batch": "4",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Je dis « stop »",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Chacun son tour pour se laver",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Six, c’est quatre et deux",
+      "kinds": [
+        "build_collection",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "resumedAfterReload": true
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "failures": [],
+  "month": "november",
+  "origin": "http://localhost:4397",
+  "browserVersion": "Mozilla Firefox 161.0.1"
+}

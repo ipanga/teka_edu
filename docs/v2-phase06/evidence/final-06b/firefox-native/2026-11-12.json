@@ -1,0 +1,47 @@
+{
+  "engine": "native-firefox-bidi",
+  "day": "2026-11-12",
+  "batch": "2",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Boum, fait le tam-tam",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Ce que je ressens",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Du robinet au poulailler",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "resumedAfterReload": true
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "failures": [],
+  "month": "november",
+  "origin": "http://localhost:4397",
+  "browserVersion": "Mozilla Firefox 161.0.1"
+}

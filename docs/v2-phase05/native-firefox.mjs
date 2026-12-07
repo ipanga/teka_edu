@@ -13,6 +13,11 @@
  *
  * TEKA_V2_FIREFOX overrides the Firefox executable path.
  *
+ * TEKA_V2_PROBE_MONTH=november (Phase 06-B, 2026-12-07): probes a November 2026 day instead (any day of
+ * docs/v2-november/COVERAGE.tsv, its batch from that matrix, content/v2/november/<day>/<grade>.json, lesson key
+ * "pilot.november.<lessonId>"); OUTDIR receives <DAY>-b<batch>-native-firefox.json. Unset: exactly the September
+ * behaviour above.
+ *
  * Not covered, unlike probe-batch-day.cjs: axe, screenshots, media hashes and decoding, audio, touch.
  * The report is NOT read by browser-coverage.cjs and does not stand for the "firefox" engine there.
  * Error text from the browser or app is never printed.
@@ -23,15 +28,24 @@ import { createServer } from "node:net";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
-const DAYS = ["2026-09-16", "2026-09-17", "2026-09-21"];
+const MONTH = process.env.TEKA_V2_PROBE_MONTH ?? "september";
+if (!["september", "november"].includes(MONTH)) throw new Error("TEKA_V2_PROBE_MONTH must be unset or november");
+const COVERAGE = MONTH === "november" ? "docs/v2-november/COVERAGE.tsv" : "docs/v2-phase04/SEPTEMBER-COVERAGE.tsv";
+const coverageRows = () => {
+  const lines = readFileSync(COVERAGE, "utf8").trim().split(/\r?\n/);
+  const names = lines.shift().split("\t");
+  return lines.map((l) => Object.fromEntries(l.split("\t").map((v, i) => [names[i], v])));
+};
+const DAYS = MONTH === "november" ? [...new Set(coverageRows().map((r) => r.date))] : ["2026-09-16", "2026-09-17", "2026-09-21"];
 const GRADES = ["PS", "MS", "GS"];
-const BATCH = "3";
+const BATCH = MONTH === "november" ? (coverageRows().find((r) => r.date === process.argv[2])?.batch ?? "x") : "3";
 const SESSION_COOKIE = "teka3e.session_token";
 const EXE = process.env.TEKA_V2_FIREFOX ?? "/Applications/Firefox.app/Contents/MacOS/firefox";
 
 const [day, fixtureFile, outDir, portArg = "4369"] = process.argv.slice(2);
 const report = { engine: "native-firefox-bidi", day, batch: BATCH, result: "failed", step: "arguments", grades: {}, kindsPlayed: [], failures: [] };
 const kindsPlayed = new Set();
+if (MONTH !== "september") report.month = MONTH;
 
 /** The only errors whose text is reported: our own fixed messages. */
 class CheckFailed extends Error {}
@@ -65,17 +79,15 @@ function loadInputs() {
     return { grade, id: own[0].id.toLowerCase() };
   });
 
-  const lines = readFileSync("docs/v2-phase04/SEPTEMBER-COVERAGE.tsv", "utf8").trim().split(/\r?\n/);
-  const names = lines.shift().split("\t");
-  const rows = lines.map((l) => Object.fromEntries(l.split("\t").map((v, i) => [names[i], v])));
+  const rows = coverageRows();
   const expected = Object.fromEntries(
     GRADES.map((grade) => {
       const own = rows.filter((r) => r.date === day && r.batch === BATCH && r.grade === grade);
       check(own.length === 1, `matrix needs exactly one ${grade} row`);
-      const candidate = readJson(`content/v2/september/${day}/${grade}.json`);
+      const candidate = readJson(`content/v2/${MONTH}/${day}/${grade}.json`);
       const { lesson } = candidate.fixture;
       check(lesson.titleFr === own[0].title, `${grade} matrix and candidate titles agree`);
-      return [grade, { lessonId: `pilot.september.${candidate.lessonId}`, lesson }];
+      return [grade, { lessonId: `pilot.${MONTH}.${candidate.lessonId}`, lesson }];
     }),
   );
 

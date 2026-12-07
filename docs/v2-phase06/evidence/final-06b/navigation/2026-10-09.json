@@ -1,0 +1,146 @@
+{
+  "day": "2026-10-09",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "dayView": {
+        "day": "2026-10-09",
+        "plans": 1,
+        "titleMatches": true
+      },
+      "libraryStatus": 200,
+      "library": {
+        "2026-09": {
+          "listed": 21,
+          "coversLoaded": 0,
+          "coversBroken": 0,
+          "noCover": 21,
+          "playable": 21,
+          "sample": "Bonjour, les objets d’Oka"
+        },
+        "ambiguous:2026-09+2026-12": {
+          "listed": 1,
+          "coversLoaded": 0,
+          "coversBroken": 0,
+          "noCover": 1,
+          "playable": 1,
+          "sample": "Les couleurs du marché"
+        },
+        "2026-10": {
+          "listed": 7,
+          "coversLoaded": 7,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 7,
+          "sample": "Les objets du jardin d’Oka"
+        }
+      },
+      "libraryMediaStatuses": {
+        "200": 7
+      },
+      "opened": {
+        "2026-09": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "ambiguous:2026-09+2026-12": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-10": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        }
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "dayView": {
+        "day": "2026-10-09",
+        "plans": 1,
+        "titleMatches": true
+      },
+      "libraryStatus": 200,
+      "library": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 0,
+          "coversBroken": 0,
+          "noCover": 22,
+          "playable": 22,
+          "sample": "Qui fait quoi dans la cour ?"
+        },
+        "2026-10": {
+          "listed": 7,
+          "coversLoaded": 7,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 7,
+          "sample": "Devine l’objet d’Oka"
+        }
+      },
+      "libraryMediaStatuses": {
+        "200": 7
+      },
+      "opened": {
+        "2026-09": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-10": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        }
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "dayView": {
+        "day": "2026-10-09",
+        "plans": 1,
+        "titleMatches": true
+      },
+      "libraryStatus": 200,
+      "library": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 0,
+          "coversBroken": 0,
+          "noCover": 22,
+          "playable": 22,
+          "sample": "Les mots précis d’Oka"
+        },
+        "2026-10": {
+          "listed": 7,
+          "coversLoaded": 7,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 7,
+          "sample": "Les verbes du potager"
+        }
+      },
+      "libraryMediaStatuses": {
+        "200": 7
+      },
+      "opened": {
+        "2026-09": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-10": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        }
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

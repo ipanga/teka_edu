@@ -1,0 +1,48 @@
+{
+  "engine": "native-firefox-bidi",
+  "day": "2026-11-04",
+  "batch": "1",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "La poule cherche son poussin",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "MS": {
+      "result": "passed",
+      "title": "La chèvre de Nino",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "resumedAfterReload": true
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Ça commence comme « balle »",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "resumedAfterReload": true
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "failures": [],
+  "month": "november",
+  "origin": "http://localhost:4397",
+  "browserVersion": "Mozilla Firefox 161.0.1"
+}

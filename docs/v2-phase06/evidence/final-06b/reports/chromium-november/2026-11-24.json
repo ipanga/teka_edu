@@ -1,0 +1,131 @@
+{
+  "day": "2026-11-24",
+  "batch": "4",
+  "result": "passed",
+  "checks": 644,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 5,
+        "wide": 0,
+        "square": 4,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.69,
+        "sizes": {
+          "288x288": 3,
+          "512x512": 1,
+          "470x318": 1
+        }
+      },
+      "title": "Trois feuilles pour la chèvre",
+      "lessonId": "pilot.november.LSN2-PS-1117",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 20,
+        "wide": 0,
+        "square": 12,
+        "other": 8,
+        "audio": 15,
+        "maxAudioSeconds": 9.78,
+        "sizes": {
+          "288x288": 3,
+          "431x406": 2,
+          "416x420": 4,
+          "480x480": 1,
+          "512x512": 8,
+          "430x406": 1,
+          "437x399": 1
+        }
+      },
+      "title": "Fruits, outils ou habits ?",
+      "lessonId": "pilot.november.LSN2-MS-1117",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        3,
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 23,
+      "playerMedia": {
+        "requests": 28,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 1,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 13.61,
+        "sizes": {
+          "480x480": 1,
+          "1024x440": 5
+        }
+      },
+      "title": "Lundi, mardi, mercredi",
+      "lessonId": "pilot.november.LSN2-GS-1117",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 3,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 12
+}

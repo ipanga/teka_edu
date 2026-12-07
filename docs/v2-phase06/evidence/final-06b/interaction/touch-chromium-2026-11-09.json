@@ -1,0 +1,54 @@
+{
+  "mode": "touch",
+  "day": "2026-11-09",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Mon corps et mes émotions",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "sort_by_group",
+        "guided_practice"
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Devine ce que je décris",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Un de plus, un de moins",
+      "kinds": [
+        "listen_and_choose",
+        "build_collection",
+        "build_collection"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "build_collection",
+        "build_collection"
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

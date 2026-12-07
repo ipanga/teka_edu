@@ -1,0 +1,120 @@
+{
+  "day": "2026-11-23",
+  "batch": "4",
+  "result": "passed",
+  "checks": 573,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 6,
+        "other": 0,
+        "audio": 10,
+        "maxAudioSeconds": 8.71,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 5
+        }
+      },
+      "title": "Je dis « stop »",
+      "lessonId": "pilot.november.LSN2-PS-1116",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 8,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 3,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 13,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.56,
+        "sizes": {
+          "418x418": 1,
+          "512x512": 12
+        }
+      },
+      "title": "Chacun son tour pour se laver",
+      "lessonId": "pilot.november.LSN2-MS-1116",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.14,
+        "sizes": {
+          "288x288": 3,
+          "512x512": 5
+        }
+      },
+      "title": "Six, c’est quatre et deux",
+      "lessonId": "pilot.november.LSN2-GS-1116",
+      "kinds": [
+        "build_collection",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 38,
+  "hoverChecks": 10
+}

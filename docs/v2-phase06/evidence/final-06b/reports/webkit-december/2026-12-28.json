@@ -1,0 +1,126 @@
+{
+  "day": "2026-12-28",
+  "batch": "5",
+  "result": "passed",
+  "checks": 647,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 13,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.37,
+        "sizes": {
+          "512x512": 13,
+          "341x512": 1
+        }
+      },
+      "title": "Le matin, le soir",
+      "lessonId": "pilot.december.LSN2-PS-1219",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 23,
+        "audio": 8,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 10,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.7,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 9,
+          "1024x683": 1
+        }
+      },
+      "title": "Mes émotions et les règles",
+      "lessonId": "pilot.december.LSN2-MS-1219",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 5,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 15.19,
+        "sizes": {
+          "504x142": 3,
+          "512x512": 5,
+          "504x288": 1
+        }
+      },
+      "title": "Les jours de la semaine",
+      "lessonId": "pilot.december.LSN2-GS-1219",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 40,
+  "hoverChecks": 12
+}

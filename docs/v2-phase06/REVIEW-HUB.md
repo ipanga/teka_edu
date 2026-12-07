@@ -100,23 +100,33 @@ docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /p
 
 ### Owner: open the child preview (fictional account only)
 
-On the owner's Mac, with the Phase 06 local run folder `/private/tmp/teka-p06-final/` (already built; nothing real):
+Phase 06-B candidate (2026-12-07). Local run folder `/private/tmp/teka-p06b-final/` (already built; nothing real).
+Database `teka_test_p06b_final`: a disposable fictional copy holding September, October, November and December 2026
+(264 editions, 261 lessons visible). Earlier folder `/private/tmp/teka-p06-final/` and `teka_test_p06_final` are
+older (no November, previous 0027 file): do not use them.
 
-1. Start (one command; leave the terminal open):
+1. Start (one command; leave the terminal open). Pick ONE month: its media folder and a day of that month.
    ```sh
    cd /Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu
-   docs/v2-phase06/tools/child-preview.sh --standalone /private/tmp/teka-p06-final/standalone \
-     --env /private/tmp/teka-p06-final/preview-env.sh --db teka_test_p06_final \
-     --media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/media-root-v1 \
-     --port 4397 --family /private/tmp/teka-p06-final/family-private.json --day 2026-10-09
+   docs/v2-phase06/tools/child-preview.sh --standalone /private/tmp/teka-p06b-final/standalone \
+     --env /private/tmp/teka-p06b-final/preview-env.sh --db teka_test_p06b_final \
+     --media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v1 \
+     --port 4397 --family /private/tmp/teka-p06b-final/family-private.json --day 2026-11-09
    ```
-   (December: `--media-root .../v2-december-2026-r3/media-root --day 2026-12-02`.) Port 4397 must be free.
+   Other months (change only the two last-but-one values):
+   - October: `--media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/media-root-v1 --day 2026-10-09`
+   - December: `--media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-december-2026-r3/media-root --day 2026-12-02`
+
+   Port 4397 must be free. One server shows one month's pictures and sounds (one media folder per server); the
+   « Bibliothèque » also lists earlier months, but their pictures and sounds only show when their month's folder is the
+   one in use (see `evidence/final-06b/LOCAL-RUN.txt`).
 2. Open `http://localhost:4397/connexion` in the browser.
-3. Sign in with the **fictional** family account written in `/private/tmp/teka-p06-final/family-private.json`
+3. Sign in with the **fictional** family account written in `/private/tmp/teka-p06b-final/family-private.json`
    (fields `email`, an `@example.test` address, and `password`; open it with a text editor; never a real address).
 4. Open the child URL the script printed for the grade (`http://localhost:4397/app/pilote/<child id>`) and hand the
    device to the child, with the adult present.
-5. To finish: Ctrl-C in the terminal. Nothing is published and no real data is involved.
+5. To stop: Ctrl-C in the terminal (or close it). Nothing is published and no real data is involved.
+   Check first, without leaving a server running: add `--check` to the command in step 1.
 - The child player never shows the answer before the child responds: feedback classes (`is-correct`, `is-dim`,
   `is-wrong`) come only from the child's own tap and the stored result. Checked on 2026-12-07 on the first practice
   screen of 15 lessons covering all 7 activity kinds (`evidence/final/answer-check/`, one JSON file per checked day: 2026-10-02, 2026-12-02, 2026-12-10, 2026-12-15, 2026-12-22). The lesson JSON delivered

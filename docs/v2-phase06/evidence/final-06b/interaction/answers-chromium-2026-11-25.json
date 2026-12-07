@@ -1,0 +1,50 @@
+{
+  "mode": "answers",
+  "day": "2026-11-25",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "GS": {
+      "result": "passed",
+      "title": "Le linge et la pluie",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "order_sequence",
+          "markers": 0,
+          "bravo": false,
+          "cards": 13,
+          "sets": 2,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

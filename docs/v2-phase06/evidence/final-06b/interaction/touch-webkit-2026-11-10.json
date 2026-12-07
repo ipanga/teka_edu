@@ -1,0 +1,39 @@
+{
+  "mode": "touch",
+  "day": "2026-11-10",
+  "engine": "webkit",
+  "result": "passed",
+  "grades": {
+    "MS": {
+      "result": "passed",
+      "title": "Encore un : combien ?",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Les lettres N et U",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ]
+    }
+  },
+  "browserVersion": "27.2"
+}

@@ -1,0 +1,111 @@
+{
+  "mode": "audio",
+  "day": "2026-11-02",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Les voix des animaux de la cour",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "introReplay": "playing",
+      "fallback": {
+        "panel": true,
+        "errorText": true,
+        "aborted": 1,
+        "silent": "true",
+        "choicesEnabled": 4
+      },
+      "recovery": {
+        "status": 206,
+        "replay": "playing",
+        "panelGone": true
+      },
+      "practiceReplay": "playing",
+      "resume": {
+        "via": "direct",
+        "stage": "practice",
+        "activityIndex": 1
+      },
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Je sens, je goûte, j’écoute",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "introReplay": "playing",
+      "fallback": {
+        "panel": true,
+        "errorText": true,
+        "aborted": 1,
+        "silent": "true",
+        "choicesEnabled": 4
+      },
+      "recovery": {
+        "status": 206,
+        "replay": "playing",
+        "panelGone": true
+      },
+      "practiceReplay": "playing",
+      "resume": {
+        "via": "direct",
+        "stage": "practice",
+        "activityIndex": 1
+      },
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Pourquoi la chèvre est-elle partie ?",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "introReplay": "playing",
+      "fallback": {
+        "panel": true,
+        "errorText": true,
+        "aborted": 1,
+        "silent": "true",
+        "choicesEnabled": 7
+      },
+      "recovery": {
+        "status": 206,
+        "replay": "playing",
+        "panelGone": true
+      },
+      "practiceReplay": "playing",
+      "resume": {
+        "via": "direct",
+        "stage": "practice",
+        "activityIndex": 1
+      },
+      "played": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

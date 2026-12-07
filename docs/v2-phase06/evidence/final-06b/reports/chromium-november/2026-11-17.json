@@ -1,0 +1,125 @@
+{
+  "day": "2026-11-17",
+  "batch": "3",
+  "result": "passed",
+  "checks": 667,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 5,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 7.73,
+        "sizes": {
+          "418x418": 3,
+          "1024x440": 4,
+          "512x512": 2
+        }
+      },
+      "title": "Tape, marche, tape, marche",
+      "lessonId": "pilot.november.LSN2-PS-1112",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 13,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.71,
+        "sizes": {
+          "512x512": 10,
+          "256x256": 1,
+          "480x480": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Quatre, c’est deux et deux",
+      "lessonId": "pilot.november.LSN2-MS-1112",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 12,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.46,
+        "sizes": {
+          "512x512": 7,
+          "288x288": 4,
+          "480x480": 1
+        }
+      },
+      "title": "Compare jusqu’à dix",
+      "lessonId": "pilot.november.LSN2-GS-1112",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 9,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 10,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose",
+    "match_equal_sets"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}

@@ -1,0 +1,120 @@
+{
+  "day": "2026-10-21",
+  "batch": "4",
+  "result": "passed",
+  "checks": 623,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 4.75,
+        "sizes": {
+          "512x512": 6,
+          "418x418": 1
+        }
+      },
+      "title": "Le soir, avant de dormir",
+      "lessonId": "pilot.october.LSN2-PS-1015",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 3,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.24,
+        "sizes": {
+          "418x418": 3,
+          "512x512": 4
+        }
+      },
+      "title": "La boule, le cube, le cylindre",
+      "lessonId": "pilot.october.LSN2-MS-1015",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 3,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 12,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.52,
+        "sizes": {
+          "480x480": 1,
+          "288x288": 1,
+          "512x512": 10
+        }
+      },
+      "title": "Que veut dire ce mot ?",
+      "lessonId": "pilot.october.LSN2-GS-1015",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 8
+}

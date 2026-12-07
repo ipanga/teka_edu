@@ -1,0 +1,141 @@
+{
+  "day": "2026-10-19",
+  "batch": "4",
+  "result": "passed",
+  "checks": 688,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 9,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 9.63,
+        "sizes": {
+          "512x512": 5,
+          "288x288": 3,
+          "430x406": 2,
+          "416x420": 2,
+          "480x480": 1,
+          "415x421": 1
+        }
+      },
+      "title": "À manger ou à porter ?",
+      "lessonId": "pilot.october.LSN2-PS-1013",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "playerMedia": {
+        "requests": 22,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 17,
+        "wide": 0,
+        "square": 8,
+        "other": 9,
+        "audio": 15,
+        "maxAudioSeconds": 7.11,
+        "sizes": {
+          "431x406": 2,
+          "512x512": 7,
+          "418x418": 1,
+          "415x421": 1,
+          "416x420": 2,
+          "430x406": 2,
+          "1024x683": 1,
+          "415x420": 1
+        }
+      },
+      "title": "Les objets de la cuisine",
+      "lessonId": "pilot.october.LSN2-MS-1013",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 24,
+      "playerMedia": {
+        "requests": 25,
+        "audio": 8,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 10,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.73,
+        "sizes": {
+          "437x399": 1,
+          "512x512": 9,
+          "418x418": 1
+        }
+      },
+      "title": "Vu d’en haut, vu de côté",
+      "lessonId": "pilot.october.LSN2-GS-1013",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 7,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 44,
+  "hoverChecks": 14
+}

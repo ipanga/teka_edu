@@ -1,0 +1,122 @@
+{
+  "day": "2026-11-18",
+  "batch": "3",
+  "result": "passed",
+  "checks": 646,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 12,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 6.21,
+        "sizes": {
+          "418x418": 1,
+          "512x512": 11,
+          "341x512": 2
+        }
+      },
+      "title": "Pose la tasse sur la natte",
+      "lessonId": "pilot.november.LSN2-PS-1113",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 20,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 4,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 7.73,
+        "sizes": {
+          "512x512": 4,
+          "1024x440": 6
+        }
+      },
+      "title": "Le motif des sons",
+      "lessonId": "pilot.november.LSN2-MS-1113",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 1,
+        "other": 7,
+        "audio": 15,
+        "maxAudioSeconds": 7.2,
+        "sizes": {
+          "1024x440": 7,
+          "480x480": 1
+        }
+      },
+      "title": "Oka saute de deux cases",
+      "lessonId": "pilot.november.LSN2-GS-1113",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

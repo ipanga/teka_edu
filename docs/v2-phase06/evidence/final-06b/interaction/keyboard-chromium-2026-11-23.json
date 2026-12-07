@@ -1,0 +1,67 @@
+{
+  "mode": "keyboard",
+  "day": "2026-11-23",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Je dis « stop »",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "keyboard": {
+        "tabPresses": 11,
+        "focusedActivations": 7,
+        "withVisibleFocusStyle": 7
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Chacun son tour pour se laver",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "keyboard": {
+        "tabPresses": 22,
+        "focusedActivations": 18,
+        "withVisibleFocusStyle": 18
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Six, c’est quatre et deux",
+      "kinds": [
+        "build_collection",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "fresh": true,
+      "played": [
+        "build_collection",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "keyboard": {
+        "tabPresses": 32,
+        "focusedActivations": 22,
+        "withVisibleFocusStyle": 22
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

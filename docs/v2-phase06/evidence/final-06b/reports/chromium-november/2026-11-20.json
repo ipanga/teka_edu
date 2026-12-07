@@ -1,0 +1,129 @@
+{
+  "day": "2026-11-20",
+  "batch": "3",
+  "result": "passed",
+  "checks": 684,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 20,
+        "wide": 0,
+        "square": 16,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 8.41,
+        "sizes": {
+          "430x406": 2,
+          "418x418": 5,
+          "512x512": 7,
+          "256x256": 3,
+          "288x288": 1,
+          "437x399": 1,
+          "416x421": 1
+        }
+      },
+      "title": "Rouge, jaune, bleu : on range",
+      "lessonId": "pilot.november.LSN2-PS-1115",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        3,
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 22,
+      "playerMedia": {
+        "requests": 26,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 12,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.39,
+        "sizes": {
+          "512x512": 11,
+          "480x480": 1
+        }
+      },
+      "title": "Je finis la fusée",
+      "lessonId": "pilot.november.LSN2-MS-1115",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 5,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 10.62,
+        "sizes": {
+          "512x512": 4,
+          "1024x440": 6,
+          "480x480": 1
+        }
+      },
+      "title": "Le rythme qui revient",
+      "lessonId": "pilot.november.LSN2-GS-1115",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 12
+}

@@ -1,0 +1,105 @@
+{
+  "day": "2026-11-25",
+  "batch": "4",
+  "result": "failed",
+  "checks": 505,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 5,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 6.32,
+        "sizes": {
+          "288x288": 1,
+          "512x512": 2,
+          "480x480": 1,
+          "430x407": 2,
+          "416x421": 1,
+          "430x406": 1,
+          "437x399": 1,
+          "418x418": 1
+        }
+      },
+      "title": "J’écoute bien, je dis bien",
+      "lessonId": "pilot.november.LSN2-PS-1118",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 3,
+        "square": 4,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 10.55,
+        "sizes": {
+          "1024x440": 4,
+          "512x512": 4,
+          "768x512": 3
+        }
+      },
+      "title": "Qui est arrivé le premier ?",
+      "lessonId": "pilot.november.LSN2-MS-1118",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "failed"
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 20,
+  "failures": [
+    {
+      "grade": "GS",
+      "step": "media",
+      "reason": "audio at most 17 s: MED2-NOV-V-GS-1125-1-INTRO@1",
+      "screenshot": "2026-11-25-GS-failure.png"
+    }
+  ],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 30,
+  "hoverChecks": 8
+}

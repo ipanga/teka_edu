@@ -1,0 +1,123 @@
+{
+  "day": "2026-11-02",
+  "batch": "1",
+  "result": "passed",
+  "checks": 614,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 5.84,
+        "sizes": {
+          "288x288": 3,
+          "512x512": 3,
+          "1024x683": 1
+        }
+      },
+      "title": "Les voix des animaux de la cour",
+      "lessonId": "pilot.november.LSN2-PS-1101",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 8.03,
+        "sizes": {
+          "288x288": 2,
+          "512x512": 6
+        }
+      },
+      "title": "Je sens, je goûte, j’écoute",
+      "lessonId": "pilot.november.LSN2-MS-1101",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 4,
+        "square": 5,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 16.56,
+        "sizes": {
+          "512x512": 3,
+          "768x512": 4,
+          "480x480": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Pourquoi la chèvre est-elle partie ?",
+      "lessonId": "pilot.november.LSN2-GS-1101",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 6,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 44,
+  "hoverChecks": 8
+}

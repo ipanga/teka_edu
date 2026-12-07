@@ -1,0 +1,117 @@
+{
+  "day": "2026-11-12",
+  "batch": "2",
+  "result": "passed",
+  "checks": 622,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 6,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.95,
+        "sizes": {
+          "512x512": 6
+        }
+      },
+      "title": "Boum, fait le tam-tam",
+      "lessonId": "pilot.november.LSN2-PS-1109",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 10,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.3,
+        "sizes": {
+          "512x512": 10
+        }
+      },
+      "title": "Ce que je ressens",
+      "lessonId": "pilot.november.LSN2-MS-1109",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 11,
+        "square": 0,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.73,
+        "sizes": {
+          "768x512": 11
+        }
+      },
+      "title": "Du robinet au poulailler",
+      "lessonId": "pilot.november.LSN2-GS-1109",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 12
+}

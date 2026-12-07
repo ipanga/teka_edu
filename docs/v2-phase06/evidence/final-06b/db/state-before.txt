@@ -1,0 +1,37 @@
+          db          |       class       |         marker          
+----------------------+-------------------+-------------------------
+ teka_test_p06b_final | fictional_fixture | 0023_production_purpose
+
+ journal_rows |   last_when   
+--------------+---------------
+           27 | 1797000000000
+
+ editions | events | visible | attempts | attempt_events | assignments 
+----------+--------+---------+----------+----------------+-------------
+       69 |     72 |      66 |      440 |           4227 |           0
+
+           editions_md5           
+----------------------------------
+ 6f1dcacc3d1b20b0fd824f12e1778ac2
+
+           attempts_md5           
+----------------------------------
+ 6760ed81ce004480436650d08b15a2a1
+
+           visible_md5            
+----------------------------------
+ 67e5716ec6af79f8443d82b9d736de63
+
+           conname           
+-----------------------------
+ lesson_edition_date_in_year
+ lesson_edition_pilot_window
+
+             tgname             
+--------------------------------
+ daily_assignment_content_guard
+ daily_assignment_no_truncate
+ lesson_edition_guard
+ lesson_edition_no_truncate
+ lesson_edition_release_origin
+

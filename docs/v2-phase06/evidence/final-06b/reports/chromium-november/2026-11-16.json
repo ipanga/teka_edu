@@ -1,0 +1,128 @@
+{
+  "day": "2026-11-16",
+  "batch": "3",
+  "result": "passed",
+  "checks": 640,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 10.84,
+        "sizes": {
+          "418x418": 1,
+          "512x512": 4,
+          "288x288": 2,
+          "480x480": 1,
+          "1024x683": 1,
+          "341x512": 1
+        }
+      },
+      "title": "Oka cherche sa balle",
+      "lessonId": "pilot.november.LSN2-PS-1111",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 3,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 15.36,
+        "sizes": {
+          "418x418": 1,
+          "768x512": 3,
+          "512x512": 4,
+          "288x288": 1,
+          "437x399": 1
+        }
+      },
+      "title": "Qui a fait quoi dans l’histoire ?",
+      "lessonId": "pilot.november.LSN2-MS-1111",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 4,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.86,
+        "sizes": {
+          "512x512": 6,
+          "480x480": 1,
+          "768x512": 4
+        }
+      },
+      "title": "Nino rattrape la chèvre",
+      "lessonId": "pilot.november.LSN2-GS-1111",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

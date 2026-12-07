@@ -1,0 +1,132 @@
+{
+  "day": "2026-11-04",
+  "batch": "1",
+  "result": "passed",
+  "checks": 631,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 6,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 9.43,
+        "sizes": {
+          "480x480": 1,
+          "1024x683": 1,
+          "288x288": 2,
+          "512x512": 3,
+          "421x415": 1
+        }
+      },
+      "title": "La poule cherche son poussin",
+      "lessonId": "pilot.november.LSN2-PS-1103",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 5,
+        "wide": 4,
+        "square": 1,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 14.29,
+        "sizes": {
+          "512x512": 1,
+          "768x512": 4
+        }
+      },
+      "title": "La chèvre de Nino",
+      "lessonId": "pilot.november.LSN2-MS-1103",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 15,
+        "wide": 0,
+        "square": 11,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 11.01,
+        "sizes": {
+          "418x418": 5,
+          "288x288": 4,
+          "430x406": 2,
+          "512x512": 1,
+          "437x399": 1,
+          "480x480": 1,
+          "416x421": 1
+        }
+      },
+      "title": "Ça commence comme « balle »",
+      "lessonId": "pilot.november.LSN2-GS-1103",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 45,
+  "failures": [],
+  "sizes": [
+    390,
+    820,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 69,
+  "hoverChecks": 14
+}

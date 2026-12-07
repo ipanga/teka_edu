@@ -1,0 +1,135 @@
+{
+  "day": "2026-11-11",
+  "batch": "2",
+  "result": "passed",
+  "checks": 679,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 7.06,
+        "sizes": {
+          "480x480": 1,
+          "418x418": 2,
+          "512x512": 5,
+          "416x420": 2
+        }
+      },
+      "title": "Les mots du repas",
+      "lessonId": "pilot.november.LSN2-PS-1108",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 18,
+        "wide": 0,
+        "square": 13,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 10.17,
+        "sizes": {
+          "512x512": 7,
+          "418x418": 2,
+          "288x288": 2,
+          "430x406": 2,
+          "256x256": 1,
+          "430x407": 2,
+          "480x480": 1,
+          "416x421": 1
+        }
+      },
+      "title": "Je compte les syllabes des fruits",
+      "lessonId": "pilot.november.LSN2-MS-1108",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 12.54,
+        "sizes": {
+          "512x512": 8,
+          "1024x440": 3,
+          "480x480": 1
+        }
+      },
+      "title": "Raconte la matinée de la fille au seau",
+      "lessonId": "pilot.november.LSN2-GS-1108",
+      "kinds": [
+        "listen_and_choose",
+        "order_sequence",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 32,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 18
+}

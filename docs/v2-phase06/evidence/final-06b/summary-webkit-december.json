@@ -1,0 +1,215 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-12",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 2,
+    "daysPassed": 2,
+    "assignments": 6,
+    "assignmentsPassed": 6,
+    "perGrade": {
+      "PS": "2/2",
+      "MS": "2/2",
+      "GS": "2/2"
+    },
+    "checks": 1290,
+    "axeFindings": 0,
+    "retriesChecked": 15,
+    "groupsChecked": 0,
+    "picturesChecked": 90,
+    "mixedKindLessons": 3,
+    "mixedKindLessonsPassed": 3,
+    "sortWith3Groups": 2,
+    "sortWith3GroupsPassed": 2,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 15.19,
+    "lessonsWithAudioOver15s": 1,
+    "kinds": [
+      "guided_practice",
+      "listen_and_choose",
+      "order_sequence",
+      "sort_by_group"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "result": "passed",
+      "checks": 643,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "result": "passed",
+      "checks": 647,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "grade": "PS",
+      "result": "passed",
+      "title": "La même forme",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 21,
+      "illustrations": 11,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.83,
+      "playerMediaRequests": 20,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Les formes qui tournent",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "illustrations": 15,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.46,
+      "playerMediaRequests": 23,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Deux cases après la fleur",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 5,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 13.33,
+      "playerMediaRequests": 8,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Le matin, le soir",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "illustrations": 14,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.37,
+      "playerMediaRequests": 23,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Mes émotions et les règles",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 11,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.7,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Les jours de la semaine",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 15.19,
+      "playerMediaRequests": 15,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

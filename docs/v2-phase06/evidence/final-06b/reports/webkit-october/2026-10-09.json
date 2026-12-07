@@ -1,0 +1,118 @@
+{
+  "day": "2026-10-09",
+  "batch": "2",
+  "result": "passed",
+  "checks": 613,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 5,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 7.7,
+        "sizes": {
+          "341x512": 3,
+          "512x512": 5
+        }
+      },
+      "title": "Oka pousse, Oka porte",
+      "lessonId": "pilot.october.LSN2-PS-1007",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 10,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.53,
+        "sizes": {
+          "512x512": 10
+        }
+      },
+      "title": "Où lit la fille ?",
+      "lessonId": "pilot.october.LSN2-MS-1007",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 10.17,
+        "sizes": {
+          "512x512": 8
+        }
+      },
+      "title": "Mais, alors, parce que",
+      "lessonId": "pilot.october.LSN2-GS-1007",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 6,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 42,
+  "hoverChecks": 12
+}

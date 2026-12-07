@@ -1,0 +1,122 @@
+{
+  "mode": "answers",
+  "day": "2026-11-23",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Je dis « stop »",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "disclosures": [
+        {
+          "kind": "guided_practice",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "guided_practice",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Chacun son tour pour se laver",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "disclosures": [
+        {
+          "kind": "order_sequence",
+          "markers": 0,
+          "bravo": false,
+          "cards": 13,
+          "sets": 2,
+          "uniform": true
+        },
+        {
+          "kind": "order_sequence",
+          "markers": 0,
+          "bravo": false,
+          "cards": 13,
+          "sets": 2,
+          "uniform": true
+        },
+        {
+          "kind": "guided_practice",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Six, c’est quatre et deux",
+      "kinds": [
+        "build_collection",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "fresh": true,
+      "played": [
+        "build_collection",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "disclosures": [
+        {
+          "kind": "build_collection",
+          "markers": 0,
+          "bravo": false,
+          "cards": 5,
+          "sets": 2,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "build_collection",
+          "markers": 0,
+          "bravo": false,
+          "cards": 5,
+          "sets": 2,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

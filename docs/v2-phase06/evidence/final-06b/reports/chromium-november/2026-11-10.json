@@ -1,0 +1,125 @@
+{
+  "day": "2026-11-10",
+  "batch": "2",
+  "result": "passed",
+  "checks": 653,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 6.85,
+        "sizes": {
+          "430x407": 2,
+          "512x512": 4,
+          "418x418": 2,
+          "480x480": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Poisson ou poussin ?",
+      "lessonId": "pilot.november.LSN2-PS-1107",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 9,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.05,
+        "sizes": {
+          "512x512": 7,
+          "430x407": 1,
+          "418x418": 2
+        }
+      },
+      "title": "Encore un : combien ?",
+      "lessonId": "pilot.november.LSN2-MS-1107",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 13,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.42,
+        "sizes": {
+          "512x512": 13
+        }
+      },
+      "title": "Les lettres N et U",
+      "lessonId": "pilot.november.LSN2-GS-1107",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}
