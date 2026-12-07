@@ -20,7 +20,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import stat
+import tempfile
 import subprocess
 import sys
 
@@ -54,6 +56,15 @@ def sha_of(path):
 
 
 def main():
+    try:
+        run()
+    except OSError as e:
+        fail(f"I/O error: {e.strerror or e.__class__.__name__}")
+    except subprocess.CalledProcessError:
+        fail("copying files failed")
+
+
+def run():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("roots", nargs="+")
@@ -80,14 +91,27 @@ def main():
             fail(f"{root}: manifest larger than {MAX_MANIFEST_BYTES} bytes")
         raw = open(mpath, "rb").read()
         digest = hashlib.sha256(raw).hexdigest()
-        m = json.loads(raw.decode("utf-8"))
+        try:
+            m = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            fail(f"{root}: manifest.json is not UTF-8 JSON")
         assets = m.get("assets") if isinstance(m, dict) else None
-        if m.get("schema") != SCHEMA or not isinstance(assets, list) or not 1 <= len(assets) <= MAX_ASSETS:
+        if not isinstance(m, dict) or m.get("schema") != SCHEMA or not isinstance(assets, list) or not 1 <= len(assets) <= MAX_ASSETS:
             fail(f"{root}: not a fixture manifest of 1..{MAX_ASSETS} entries")
         files = {}
-        for e in assets:
-            if e.get("releaseEligibility") != ELIGIBILITY or not SHA_RE.match(str(e.get("sha256"))) or e.get("mime") not in EXT:
-                fail(f"{root}: entry {e.get('mediaId')} is not a fixture entry")
+        for i, e in enumerate(assets):
+            if not isinstance(e, dict):
+                fail(f"{root}: entry {i} is not an object")
+            size = e.get("bytes")
+            if (
+                e.get("releaseEligibility") != ELIGIBILITY
+                or not SHA_RE.match(str(e.get("sha256")))
+                or e.get("mime") not in EXT
+                or not isinstance(size, int)
+                or isinstance(size, bool)
+                or size < 1
+            ):
+                fail(f"{root}: entry {i} is not a fixture entry")
             name = f"{e['sha256']}.{EXT[e['mime']]}"
             if files.setdefault(name, e["bytes"]) != e["bytes"]:
                 fail(f"{root}: aliases of {name} disagree on size")
@@ -95,7 +119,21 @@ def main():
             fail(f"{root}: the same manifest is given twice")
         plan.append((root, digest, raw, files, len(assets)))
 
-    os.makedirs(out, mode=0o700)
+    # Atomic: everything is built and verified in a private sibling directory, renamed to --out only at the end; any
+    # failure (refusal, I/O error, interruption) removes it, so no partial store is ever left behind.
+    work = tempfile.mkdtemp(prefix=".build-media-store-", dir=parent)
+    try:
+        build(plan, work)
+        os.rename(work, out)
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+    for root, digest, _raw, files, entries in plan:
+        print(f"{digest}  entries={entries} files={len(files)} verified={len(files)}  from {root}")
+    print(f"store {out}: {len(plan)} manifests (manifests.txt, first = shared art)")
+
+
+def build(plan, out):
     for root, digest, raw, files, entries in plan:
         dest = os.path.join(out, digest)
         os.mkdir(dest, 0o700)
@@ -116,10 +154,8 @@ def main():
         bad = [n for n in names if os.path.getsize(os.path.join(dest, n)) != files[n] or sha_of(os.path.join(dest, n)) != n.split(".")[0]]
         if bad or sha_of(os.path.join(dest, "manifest.json")) != digest:
             fail(f"{root}: {len(bad)} copied file(s) failed verification")
-        print(f"{digest}  entries={entries} files={len(names)} verified={len(names)}  from {root}")
     with open(os.path.join(out, "manifests.txt"), "w") as f:
         f.write("".join(p[1] + "\n" for p in plan))
-    print(f"store {out}: {len(plan)} manifests (manifests.txt, first = shared art)")
 
 
 if __name__ == "__main__":

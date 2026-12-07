@@ -1,0 +1,14 @@
+== badjson: build-media-store: <scratch>/badjson: manifest.json is not UTF-8 JSON exit=0 left=0
+== latin: build-media-store: <scratch>/latin: manifest.json is not UTF-8 JSON exit=0 left=0
+== list: build-media-store: <scratch>/list: not a fixture manifest of 1..2048 entries exit=0 left=0
+== entry: build-media-store: <scratch>/entry: entry 0 is not an object exit=0 left=0
+== bytes: build-media-store: <scratch>/bytes: entry 0 is not a fixture entry exit=0 left=0
+== missing file in second root: build-media-store: <scratch>/missing: 12bbe8bb4d01457247e05364b1759e6d709dde808f43bdfdc54bb6d80f719288.png missing or not a regular file left=0
+== ok:
+f1d46ff5d3238b2d394935c466328b1ee98b357bd6a80a66698a48b35a19645f  entries=2 files=2 verified=2  from <scratch>/a
+225270221550bae3c3b8998c54645f8e529e3ecc2005ca1148e8deaff46c5fcb  entries=2 files=2 verified=2  from <scratch>/b
+store <scratch>/out-ok: 2 manifests (manifests.txt, first = shared art)
+225270221550bae3c3b8998c54645f8e529e3ecc2005ca1148e8deaff46c5fcb
+f1d46ff5d3238b2d394935c466328b1ee98b357bd6a80a66698a48b35a19645f
+manifests.txt
+0

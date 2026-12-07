@@ -4,7 +4,7 @@
  * All fixtures are FICTIF (same recipe as v2-pilot-family.test.ts).
  */
 import { createHash, randomUUID } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import pg from "pg";
@@ -24,9 +24,9 @@ import { withActor } from "@/server/http/route";
 import { learningAbort } from "@/server/learning/http";
 import { pilotLibraryView } from "@/server/v2/pilot/library";
 import { PILOT_FIXTURE_DAY_ENV } from "@/server/v2/pilot/fixture-day";
-import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_ROOT_ENV } from "@/server/v2/pilot/media";
+import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_FIXTURE_MANIFESTS_ENV, PILOT_MEDIA_ROOT_ENV } from "@/server/v2/pilot/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "@/shared/contracts/v2/pilot";
-import { PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_FIXTURE_DAY, pilotOpenResultWire, pilotTransitionOutcomeWire } from "@/shared/contracts/v2/pilot-transport";
+import { PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_FIXTURE_DAY, pilotChildViewWire, pilotOpenResultWire, pilotTransitionOutcomeWire } from "@/shared/contracts/v2/pilot-transport";
 import { createHarness, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { resetRateLimits, verifiedAdult } from "./helpers/flows";
 import { fixtureCaregiver, fixtureExec, fixtureGrant } from "./helpers/scenario";
@@ -266,6 +266,7 @@ const savedEnv = {
   TEKA_ENV: process.env.TEKA_ENV,
   TEKA_V2_FOUNDATION: process.env.TEKA_V2_FOUNDATION,
   [PILOT_MEDIA_ROOT_ENV]: process.env[PILOT_MEDIA_ROOT_ENV],
+  [PILOT_MEDIA_FIXTURE_MANIFESTS_ENV]: process.env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV],
   [PILOT_FIXTURE_DAY_ENV]: process.env[PILOT_FIXTURE_DAY_ENV],
 };
 
@@ -278,6 +279,7 @@ beforeAll(async () => {
   process.env.TEKA_ENV = "test";
   process.env.TEKA_V2_FOUNDATION = "fixture";
   delete process.env[PILOT_MEDIA_ROOT_ENV];
+  delete process.env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV];
   delete process.env[PILOT_FIXTURE_DAY_ENV];
   resetEnvCacheForTests();
   delete (globalThis as Record<symbol, unknown>)[Symbol.for("teka.db")];
@@ -466,5 +468,126 @@ describe("earlier September dates", () => {
     expect(ids(await view(ownerA, cid))).toContain(future);
     expect((await media(libraryMediaRoute, ownerA, cid, digest(FUTURE))).status).toBe(200);
     expect((await daily(cid)).attempts).toEqual([]);
+  });
+});
+
+/*
+ * TEKA-V2-P06C fixture media store (review 06-C S-3): the library view and the family player resolve each lesson
+ * against the listed manifest that holds ALL of its media (never a merge), and a store that does not load gives no
+ * media at all. Two fictional "months": A = the packaged lesson + PAST, B = FUTURE (its intro picture exists only in B).
+ */
+describe("multi-month fixture store (per-manifest directories)", () => {
+  let store: string;
+  let shaA: string;
+  let shaB: string;
+  let mixed: string;
+  let futureId: string;
+  const ref = (id: string) => ({ mediaId: id, version: 1, sha256: createHash("sha256").update(`${id}@1`).digest("hex") });
+  const withIntro = (id: string, second?: string) => {
+    const [first, next, ...rest] = LESSON.activities;
+    const acts = [{ ...first!, introIllustration: ref(id) }, ...(next ? [second ? { ...next, introIllustration: ref(second) } : next] : []), ...rest];
+    return pilotLesson.parse({ ...LESSON, activities: acts });
+  };
+  const PAST = withIntro("MED2-FX-PAST");
+  const FUTURE = withIntro("MED2-FX-FUTURE");
+  /** Intro of activity 1 only in A, intro of activity 2 only in B: resolvable in neither. */
+  const MIXED = withIntro("MED2-FX-PAST", "MED2-FX-FUTURE");
+  const intro = (l: PilotLesson) => l.activities[0]!.introIllustration.sha256;
+
+  /** One month directory <store>/<sha256 of manifest.json>/ holding every ref of `lessons`; returns the digest. */
+  function month(lessons: PilotLesson[]): string {
+    const tmp = mkdtempSync(path.join(store, "tmp-"));
+    const assets = new Map<string, Record<string, unknown>>();
+    for (const lesson of lessons) {
+      for (const u of pilotMediaUses(lesson)) {
+        const key = `${u.ref.mediaId}@${u.ref.version}`;
+        const audio = u.kind === "audio";
+        const field = PILOT_AUDIO_TEXT_FIELD[u.role as keyof typeof PILOT_AUDIO_TEXT_FIELD];
+        const text = field ? lesson.activities.find((a) => a.key === u.activityKey)![field] : "FICTIF";
+        assets.set(key, {
+          mediaId: u.ref.mediaId,
+          version: u.ref.version,
+          sha256: u.ref.sha256,
+          kind: u.kind,
+          bytes: Buffer.byteLength(key),
+          releaseEligibility: "isolated_evaluation_only",
+          ...(audio ? { mime: "audio/mpeg", transcriptFr: text, durationMs: 1000 } : { mime: "image/png", altFr: "FICTIF image", widthPx: 64, heightPx: 64 }),
+        });
+        writeFileSync(path.join(tmp, `${u.ref.sha256}.${audio ? "mp3" : "png"}`), key);
+      }
+    }
+    const manifest = JSON.stringify({ schema: "teka-v2-pilot-media/1", assets: [...assets.values()] });
+    writeFileSync(path.join(tmp, "manifest.json"), manifest);
+    const sha = createHash("sha256").update(manifest).digest("hex");
+    mkdirSync(path.join(store, sha));
+    for (const f of readdirSync(tmp)) writeFileSync(path.join(store, sha, f), readFileSync(path.join(tmp, f)));
+    rmSync(tmp, { recursive: true, force: true });
+    return sha;
+  }
+
+  const libMedia = (cid: string, sha256: string) => libraryMediaRoute.GET(req("GET", `/api/v2/pilot/library-media/${sha256}?child=${cid}`, { cookie: ownerA.cookie }), P({ sha256 }));
+  const dayMedia = (cid: string, sha256: string) => dailyMediaRoute.GET(req("GET", `/api/v2/pilot/media/${sha256}?child=${cid}`, { cookie: ownerA.cookie }), P({ sha256 }));
+  const playerView = async (cid: string, lessonVersionId: string) =>
+    pilotChildViewWire.parse(await body<unknown>(await pilotRoute.GET(req("GET", `/api/v2/pilot/children/${cid}?lessonVersionId=${lessonVersionId}`, { cookie: ownerA.cookie }), P({ childId: cid }))));
+
+  beforeAll(async () => {
+    store = mkdtempSync(path.join(tmpdir(), "teka-v2-library-store-"));
+    shaA = month([LESSON, PAST]);
+    shaB = month([FUTURE]);
+    process.env[PILOT_MEDIA_ROOT_ENV] = store;
+    process.env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV] = `${shaA},${shaB}`;
+    process.env[PILOT_FIXTURE_DAY_ENV] = "2026-09-04";
+    mixed = await publishEdition("fx-store-ps-melange", 1, 1, MIXED, null, "2026-09-02");
+    // The earlier describe published FUTURE content on 2026-09-04 slot 1 with another digest; supersede-free: use slot 2.
+    futureId = await publishEdition("fx-store-ps-mois-b", 1, 2, FUTURE, null, "2026-09-04");
+  });
+
+  afterAll(() => {
+    delete process.env[PILOT_MEDIA_ROOT_ENV];
+    delete process.env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV];
+    delete process.env[PILOT_FIXTURE_DAY_ENV];
+    rmSync(store, { recursive: true, force: true });
+  });
+
+  it("library: each lesson resolves against its own month; a lesson spanning two manifests gets no media", async () => {
+    const cid = await child("Lib Magasin");
+    const v = await view(ownerA, cid);
+    const entry = (id: string) => v.entries.find((e) => e.lessonVersionId === id)!;
+    // Month B only: FUTURE's intro picture is in no other manifest.
+    expect(entry(futureId).cover!.src).toBe(`/api/v2/pilot/library-media/${intro(FUTURE)}?child=${cid}`);
+    expect((await libMedia(cid, intro(FUTURE))).status).toBe(200);
+    // Month A: the packaged lessons of 2026-09-03.
+    const sept = v.entries.filter((e) => e.date === "2026-09-03");
+    expect(sept.length).toBeGreaterThan(0);
+    expect(sept.every((e) => e.cover !== null && Object.keys(e.play!.media.audio).length > 0)).toBe(true);
+    // All-or-nothing: the mixed lesson is listed and playable as text, with no picture and no sound.
+    expect(entry(mixed)).toMatchObject({ cover: null, intro: null });
+    expect(entry(mixed).play!.media).toEqual({ illustrations: {}, audio: {} });
+    expect((await daily(cid)).attempts).toEqual([]);
+  });
+
+  it("family player: the day's lesson gets its media from the second manifest; daily media route serves it", async () => {
+    const cid = await child("Joueur Magasin");
+    const v = await playerView(cid, futureId);
+    expect(v.session?.lessonVersionId).toBe(futureId);
+    const key = `${FUTURE.activities[0]!.introIllustration.mediaId}@1`;
+    expect(v.session!.media.illustrations[key]?.src).toBe(`/api/v2/pilot/media/${intro(FUTURE)}?child=${cid}`);
+    expect(Object.keys(v.session!.media.audio).length).toBeGreaterThan(0);
+    const r = await dayMedia(cid, intro(FUTURE));
+    expect(r.status).toBe(200);
+    expect(createHash("sha256").update(Buffer.from(await r.arrayBuffer())).digest("hex")).toBe(intro(FUTURE));
+  });
+
+  it("a store that does not load (a listed month missing, or a malformed list) gives no media anywhere", async () => {
+    const cid = await child("Lib Magasin Casse");
+    for (const list of [`${shaA},${shaB},${"0".repeat(64)}`, `${shaA};${shaB}`]) {
+      process.env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV] = list;
+      const v = await view(ownerA, cid);
+      expect(v.entries.length).toBeGreaterThan(0);
+      expect(v.entries.every((e) => e.cover === null && e.intro === null)).toBe(true);
+      const p = await playerView(cid, futureId);
+      expect(p.session!.media).toEqual({ illustrations: {}, audio: {} });
+    }
+    process.env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV] = `${shaA},${shaB}`;
   });
 });

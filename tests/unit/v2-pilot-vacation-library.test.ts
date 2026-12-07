@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { FAMILY_COPY, libraryDateFr, pilotShortDayFr } from "@/components/v2/pilot-family/copy";
+import { FAMILY_COPY, libraryCardNameFr, libraryDateFr, pilotShortDayFr } from "@/components/v2/pilot-family/copy";
 import { expandCalendar, isVacationLearningDay } from "@/server/v2/planning/calendar";
 import { calendarConfig } from "@/shared/contracts/v2/calendar";
 import { pilotPlanWire } from "@/shared/contracts/v2/pilot-transport";
@@ -87,7 +87,11 @@ describe("library: lessons sharing a title are told apart by their date", () => 
     expect(pilotShortDayFr("2026-09-09")).toBe("9 sept.");
     expect(pilotShortDayFr("2026-12-01")).toBe("1 déc.");
     expect(libraryDateFr({ date: "2026-09-09" })).toBe("9 sept.");
-    expect(libraryDateFr({ date: "2026-12-23", duringVacation: true })).toBe("23 déc. · vacances, facultatif");
+    expect(libraryDateFr({ date: "2026-12-23", duringVacation: true })).toBe("23 déc. · vacances · activité facultative");
+    // The accessible name reads the full date (no abbreviation) and the status.
+    expect(libraryCardNameFr({ titleFr: "Les couleurs du marché", date: "2026-12-07" }, "Nouveau")).toBe("Les couleurs du marché, lundi 7 décembre 2026, Nouveau");
+    expect(libraryCardNameFr({ titleFr: "Au revoir décembre", date: "2026-12-23", duringVacation: true }, "Fini")).toBe("Au revoir décembre, mercredi 23 décembre 2026, jour de vacances\u202f: activité facultative, Fini");
+    expect(libraryCardNameFr({ titleFr: "Sans date" }, "Nouveau")).toBe("Sans date, Nouveau");
     expect(libraryDateFr({})).toBe("");
     // Same title, two dates: two different visible lines.
     expect(libraryDateFr({ date: "2026-09-09" })).not.toBe(libraryDateFr({ date: "2026-12-09" }));
@@ -96,6 +100,7 @@ describe("library: lessons sharing a title are told apart by their date", () => 
   it("the card shows the date line and the server sends date + duringVacation (no content change)", () => {
     const card = read("src/components/v2/pilot-library/PilotLibrary.tsx");
     expect(card).toMatch(/<span className="muted" data-lesson-date=\{e\.date\}>\s*\{libraryDateFr\(e\)\}/);
+    expect(card).toContain("aria-label={libraryCardNameFr(e, STATUS_FR[e.status])}");
     const server = read("src/server/v2/pilot/library.ts");
     expect(server).toContain("date: row.assignment_date,");
     expect(server).toContain("duringVacation: scope.vacation(row.assignment_date),");

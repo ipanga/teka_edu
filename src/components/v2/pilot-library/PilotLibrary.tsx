@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPilotAudioController } from "@/components/v2/pilot/audio";
 import { CoverFrame } from "@/components/v2/pilot/PilotIntro";
 import { PilotPlayer } from "@/components/v2/pilot/PilotPlayer";
-import { libraryDateFr } from "@/components/v2/pilot-family/copy";
+import { libraryCardNameFr, libraryDateFr } from "@/components/v2/pilot-family/copy";
 import { OriginalIcon } from "@/components/v2/pilot-family/original";
 import "@/components/v2/pilot-phase01/phase01.css";
 import "@/components/v2/pilot-family/pilot-immersive.css";
@@ -146,7 +146,7 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc }: PilotLib
             <ul className="act-list" role="list">
               {shelf.entries.map((e) => (
                 <li key={e.lessonVersionId} className="act-item">
-                  <button type="button" className="act-card" data-activity={e.lessonVersionId} disabled={!e.play} onClick={() => start(e)}>
+                  <button type="button" className="act-card" data-activity={e.lessonVersionId} aria-label={libraryCardNameFr(e, STATUS_FR[e.status])} disabled={!e.play} onClick={() => start(e)}>
                     <span className="act-card__art">
                       {e.cover ? (
                         <CoverFrame>

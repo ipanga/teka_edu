@@ -113,6 +113,11 @@ docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /p
   September's root (manifest `185af54c…`, 1278 entries) exists only in the temporary folder
   `/private/tmp/teka-v2-phase05b.Wl0K8L/media` (also in `teka-v2-phase04.CpVzy9`, `teka-v2-phase05.TFixoa`): a reboot
   can erase it. Copy it to the evidence folder before relying on it (owner decision; not done here).
+  Limits (review 06-C): shared art and the editorial media checks use the FIRST listed manifest only, so editorial
+  media badges of other months are not meaningful in a store-backed server (use a one-month root for editorial work);
+  a store whose listed manifest does not load shows no pictures or sounds at all (pages and media URLs). An unchanged
+  manifest file is not re-read per request (same inode, size and timestamps); media files are still hashed on every
+  request. The builder works in a temporary sibling folder and renames it only when everything is verified.
   **January 2027 (later):** once January's media root exists and its lessons are published into the preview database,
   rebuild the store with January's root added at the end (same command, new `--out`); nothing else changes.
 - The server runs in the foreground; Ctrl-C stops it. `--check` starts it and requires `/` = 200, the unauthenticated

@@ -1,0 +1,34 @@
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > feature gate and database gate (default-off) > feature gate off: every method is the 404 of an absent path, before identity or database; nothing written 58ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > feature gate and database gate (default-off) > production is never enabled, whatever the flag 28ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > feature gate and database gate (default-off) > family_read off (migration default): the view says disabled with nothing else; writes are 404 v2_pilot_unavailable 59ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > feature gate and database gate (default-off) > family_progress off: read-only view (canWrite false), writes refused, nothing written 59ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > GET view > owner: fixture day, V2 placement, fixture-calendar offer, three plans without runs; naming a plan is a pure read 67ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > GET view > 422 for an invalid or repeated lessonVersionId (after identity); an unknown one is simply no session 59ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > GET view > a V1-only child: v1_level_mapping placement, no plans; open is 409 enrollment_closed 52ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > session media (fixture manifest) > a valid manifest: GET session and POST open carry every pinned ref as a same-origin src for THIS child, no path 141ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > session media (fixture manifest) > no manifest file, an invalid manifest, or one missing a pinned ref: empty media (all-or-nothing), never an error 123ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > households, grants and roles > another household's owner: the same 404 for view and writes, nothing learned, nothing written 280ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > households, grants and roles > read-grant caregiver: sees plans and run summaries read-only (no enrollment id), may not open or transition (403) 131ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > households, grants and roles > record-grant caregiver: may start and progress a run (recorded as themselves), but never enroll 134ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > households, grants and roles > mutating guards: a foreign Origin and an unknown body field are refused before any transaction 55ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > open creates run 1 (201), a resend resumes it (200); a full play completes it with a de-identified summary 500ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > never trusts the client: stale or ahead revision / sequence, wrong activity, invalid answer 247ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > an identical resend is answered with the same snapshot and writes nothing (Idempotent-Replay) 117ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > concurrent identical transitions apply once; concurrent opens create one run 211ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > replay: bound to a completed run key; refused before completion; after it a NEW run (201) next to the untouched completed one; a resend answers the same run (200) 624ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > concurrent replays of the same completed run create ONE run; every answer names it 473ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > open, transitions, idempotency and concurrency > a delayed resend after the replay run finished answers that finished run (no third run); a further replay needs the newest run's key 958ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > superseded editions (resume policy decided by SQL) > closed: the in-progress run stays offered, its next write ends it as-is (409 lesson_not_available, kept); the successor is then offered; history stays readable 355ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > superseded editions (resume policy decided by SQL) > resume_allowed: the run on the superseded edition continues to completion 417ms
+ ✓ |integration| tests/integration/v2-pilot-family.test.ts > superseded editions (resume policy decided by SQL) > history is kept across versions: both runs of the old version stay readable, a late resend still answers its successor, a new replay of the old version is not offered 1226ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > authorisation > owner and record grant may play; read grant lists without lesson content; others learn nothing 146ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > authorisation > another grade has none of these editions; a closed read gate lists nothing 58ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > daily history invariance > reading the library and playing a revision leave every daily row unchanged 440ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > superseded editions > are never listed, even with a run in progress or completed on them 517ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > earlier September dates > lists and serves a past visible edition through the library route only, writing nothing 192ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > earlier September dates > refuses future, other grade, no access, cross-site and an invalid fixture day 322ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > multi-month fixture store (per-manifest directories) > library: each lesson resolves against its own month; a lesson spanning two manifests gets no media 102ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > multi-month fixture store (per-manifest directories) > family player: the day's lesson gets its media from the second manifest; daily media route serves it 61ms
+ ✓ |integration| tests/integration/v2-pilot-library.test.ts > multi-month fixture store (per-manifest directories) > a store that does not load (a listed month missing, or a malformed list) gives no media anywhere 115ms
+ Test Files  2 passed (2)
+      Tests  32 passed (32)

@@ -21,10 +21,22 @@ export function pilotShortDayFr(day: string): string {
   return SHORT_DAY_FR.format(new Date(`${day}T00:00:00Z`));
 }
 
-/** A library card's date line: « 9 sept. », or « 23 déc. · vacances, facultatif » on a vacation learning day. */
+/** A library card's date line: « 9 sept. », or « 23 déc. · vacances · activité facultative » on a vacation learning day. */
 export function libraryDateFr(e: { date?: string; duringVacation?: boolean }): string {
   if (!e.date) return "";
-  return e.duringVacation ? `${pilotShortDayFr(e.date)} · vacances, facultatif` : pilotShortDayFr(e.date);
+  return e.duringVacation ? `${pilotShortDayFr(e.date)} · vacances · activité facultative` : pilotShortDayFr(e.date);
+}
+
+/**
+ * Accessible name of a library card: the title, the FULL date (no abbreviation), the vacation mention and the status,
+ * e.g. « Les couleurs du marché, lundi 7 décembre 2026, Nouveau ».
+ */
+export function libraryCardNameFr(e: { titleFr: string; date?: string; duringVacation?: boolean }, statusFr: string): string {
+  const parts = [e.titleFr];
+  if (e.date) parts.push(pilotDayFr(e.date));
+  if (e.date && e.duringVacation) parts.push("jour de vacances : activité facultative");
+  parts.push(statusFr);
+  return parts.join(", ");
 }
 
 /** "2026-09-03" -> "jeudi 3 septembre 2026" (a civil day, no time zone shift). */
