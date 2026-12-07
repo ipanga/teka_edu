@@ -1,0 +1,273 @@
+{
+ "verdict": "PASS_WITH_BLOCKERS",
+ "failed": [],
+ "notExecutedOrBlocked": [
+  "b2_exact_v1_migrator_refusal"
+ ],
+ "v1": {
+  "status": "EXACT_VERIFIED",
+  "image": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "imageId": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "platform": "linux/amd64",
+  "proof": {
+   "ok": true,
+   "problems": [],
+   "migrationTag": "0023_production_purpose",
+   "form": "bare_image_id",
+   "attestedRevision": "17d3b785537f8e0f70661386e819fdc2bfcdbef1"
+  }
+ },
+ "rtoMs": null,
+ "rpoMs": null,
+ "steps": {
+  "op_gate_smoke": {
+   "ms": 139,
+   "status": "PASS"
+  },
+  "op_gate_lab": {
+   "ms": 324,
+   "status": "PASS"
+  },
+  "op_image_identity": {
+   "ms": 182,
+   "status": "PASS"
+  },
+  "op_image_has_cli": {
+   "ms": 238,
+   "status": "PASS"
+  },
+  "op_image_verify": {
+   "ms": 8133,
+   "status": "PASS"
+  },
+  "op_baseline": {
+   "ms": 261,
+   "status": "PASS"
+  },
+  "op_materials": {
+   "ms": 2845,
+   "status": "PASS"
+  },
+  "op_dry_calendar": {
+   "ms": 10067,
+   "status": "PASS"
+  },
+  "op_env_calendar": {
+   "ms": 1069,
+   "status": "PASS"
+  },
+  "op_neg_non_tty": {
+   "ms": 10034,
+   "status": "PASS"
+  },
+  "op_neg_expired": {
+   "ms": 13542,
+   "status": "PASS"
+  },
+  "op_neg_no_backup_receipt": {
+   "ms": 11608,
+   "status": "PASS"
+  },
+  "op_neg_unpinned_key": {
+   "ms": 10417,
+   "status": "PASS"
+  },
+  "op_neg_wrong_cluster_in_envelope": {
+   "ms": 10102,
+   "status": "PASS"
+  },
+  "op_neg_wrong_database_arg": {
+   "ms": 9044,
+   "status": "PASS"
+  },
+  "op_neg_wrong_phrase": {
+   "ms": 10450,
+   "status": "PASS"
+  },
+  "op_neg_wrong_system_identifier": {
+   "ms": 10733,
+   "status": "PASS"
+  },
+  "op_exec_calendar": {
+   "ms": 10350,
+   "status": "PASS"
+  },
+  "op_exec_off_immediate": {
+   "ms": 9699,
+   "status": "PASS"
+  },
+  "op_exec_publish": {
+   "ms": 18597,
+   "status": "PASS"
+  },
+  "op_neg_switch_skip_readonly": {
+   "ms": 19373,
+   "status": "PASS"
+  },
+  "op_neg_no_household": {
+   "ms": 19230,
+   "status": "PASS"
+  },
+  "op_exec_invite": {
+   "ms": 20748,
+   "status": "PASS"
+  },
+  "op_exec_read_only": {
+   "ms": 19886,
+   "status": "PASS"
+  },
+  "op_exec_on": {
+   "ms": 17079,
+   "status": "PASS"
+  },
+  "op_exec_revoke": {
+   "ms": 8469,
+   "status": "PASS"
+  },
+  "op_exec_off_final": {
+   "ms": 8279,
+   "status": "PASS"
+  },
+  "op_least_privilege": {
+   "ms": 1134,
+   "status": "PASS"
+  },
+  "op_no_leftovers": {
+   "ms": 97,
+   "status": "PASS"
+  },
+  "b2_v1_serving_on_migrated_db": {
+   "ms": 1286,
+   "status": "PASS"
+  },
+  "b2_fingerprint_entry": {
+   "ms": 180,
+   "status": "PASS"
+  },
+  "b2_journal_before": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "b2_db_head_is_expected_tag": {
+   "ms": 176,
+   "status": "PASS"
+  },
+  "b2_newer_migrator_verify_after_rollback": {
+   "ms": 2731,
+   "status": "PASS"
+  },
+  "b2_backup_encrypted": {
+   "ms": 314,
+   "status": "PASS"
+  },
+  "b2_backup_verified": {
+   "ms": 187,
+   "status": "PASS"
+  },
+  "b2_newer_migrator_migrate_is_noop": {
+   "ms": 2814,
+   "status": "PASS"
+  },
+  "b2_newer_migrator_migrate_repeat_is_noop": {
+   "ms": 2742,
+   "status": "PASS"
+  },
+  "b2_migrate_wrong_tag_refused": {
+   "ms": 3056,
+   "status": "PASS"
+  },
+  "b2_changed_applied_digest_refused": {
+   "ms": 3382,
+   "status": "PASS"
+  },
+  "b2_changed_head_digest_refused": {
+   "ms": 3441,
+   "status": "PASS"
+  },
+  "b2_journal_after_tools": {
+   "ms": 140,
+   "status": "PASS"
+  },
+  "b2_journal_unchanged_by_tools": {
+   "ms": 144,
+   "status": "PASS"
+  },
+  "b2_fingerprint_after_tools": {
+   "ms": 190,
+   "status": "PASS"
+  },
+  "b2_data_unchanged_by_tools": {
+   "ms": 146,
+   "status": "PASS"
+  },
+  "b2_restore_fresh_db": {
+   "ms": 529,
+   "status": "PASS"
+  },
+  "b2_fingerprint_restored": {
+   "ms": 178,
+   "status": "PASS"
+  },
+  "b2_restored_equals_backup_source": {
+   "ms": 154,
+   "status": "PASS"
+  },
+  "b2_journal_restored": {
+   "ms": 136,
+   "status": "PASS"
+  },
+  "b2_restored_journal_equal": {
+   "ms": 141,
+   "status": "PASS"
+  },
+  "b2_down_0027_on_restored_copy": {
+   "ms": 309,
+   "status": "PASS"
+  },
+  "b2_fingerprint_copy_after_down": {
+   "ms": 188,
+   "status": "PASS"
+  },
+  "b2_down_0027_kept_all_rows": {
+   "ms": 144,
+   "status": "PASS"
+  },
+  "b2_forward_deploy": {
+   "ms": 10572,
+   "status": "PASS"
+  },
+  "b2_journal_after_forward": {
+   "ms": 136,
+   "status": "PASS"
+  },
+  "b2_journal_unchanged_by_forward": {
+   "ms": 142,
+   "status": "PASS"
+  },
+  "b2_forward_verify": {
+   "ms": 2736,
+   "status": "PASS"
+  },
+  "b2_fingerprint_after_forward": {
+   "ms": 183,
+   "status": "PASS"
+  },
+  "b2_v2_rows_unchanged_by_forward": {
+   "ms": 148,
+   "status": "PASS"
+  },
+  "b2_v1_rows_not_lost_by_forward": {
+   "ms": 146,
+   "status": "PASS"
+  },
+  "b2_household_rows_unchanged_since_smoke": {
+   "ms": 583,
+   "status": "PASS"
+  },
+  "b2_forward_toggles_closed": {
+   "ms": 142,
+   "status": "PASS"
+  }
+ },
+ "scope": "synthetic local Docker rig teka-p05c; timings are NOT a production recovery-time estimate"
+}

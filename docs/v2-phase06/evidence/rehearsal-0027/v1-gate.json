@@ -1,0 +1,2 @@
+{"status":"EXACT_VERIFIED","image":"sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d","imageId":"sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d","platform":"linux/amd64","proof":{"ok": true, "problems": [], "migrationTag": "0023_production_purpose", "form": "bare_image_id", "attestedRevision": "17d3b785537f8e0f70661386e819fdc2bfcdbef1"}}
+

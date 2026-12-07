@@ -1,0 +1,17 @@
+{
+  "commit": "54850b87238c651c361919a3fcacd0b45fa8a756",
+  "exit": 0,
+  "finishedAt": "2026-12-07T15:32:26Z",
+  "run": {
+    "verdict": "PASS_WITH_BLOCKERS",
+    "failed": []
+  },
+  "smoke": {
+    "verdict": "PASS_WITH_BLOCKERS",
+    "failed": []
+  },
+  "operator": {
+    "verdict": "PASS_WITH_BLOCKERS",
+    "failed": []
+  }
+}
