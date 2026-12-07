@@ -1,8 +1,8 @@
-# January 2027 V2 package — status (phase A: planning and drafting)
+# January 2027 V2 package — status (phase A drafting, phase B1 corrections after AI review 1)
 
 Branch `claude/v2-january-2027` (local, from 54850b8, never pushed). Owner authorization 2026-12-07: local production
-of January 2027 only. **Levels reached: drafted / technically validated / NOT AI-reviewed / NOT human-reviewed /
-rights open.** No picture has been generated, no clip synthesized, nothing published, released, deployed or migrated.
+of January 2027 only. **Levels reached: drafted / technically validated / AI review 1 done (87a5dda) and corrected by the author (B1,
+not independently re-reviewed) / NOT human-reviewed / rights open.** No picture has been generated, no clip synthesized, nothing published, released, deployed or migrated.
 
 ## Done (phase A, 2026-12-07)
 
@@ -50,13 +50,34 @@ rights open.** No picture has been generated, no clip synthesized, nothing publi
   `checks-a/` failed (exit 2 / 1 / 127) because `tools/test-runner/node_modules` was missing in this worktree; it was
   APFS-cloned from the November worktree (identical lockfile) and the three checks rerun in `checks-b/`.
 
-## Points recorded for the reviewers (factual, not resolved)
+## Phase B1 (2026-12-07): corrections after AI review 1
+
+Self-applied by the author (Claude Code); **not an independent review**. Row-by-row disposition in
+`AI-REVIEW-1-DISPOSITION.md`: 51 findings → fixed 45, partly 6 (J1-7, J1-22, J1-23, J1-26, J1-39, J1-40), not 0.
+
+- **Lessons:** 46 of 57 lesson files changed (prompts, helps, retries, intros, choice sets, nine titles, summaries); same
+  mechanics count per grade (PS 56, MS 56, GS 57 activities). COVERAGE titles, two mechanics (GS 01-13, 01-22) and 11
+  learning intents updated to match.
+- **Validator:** January-only near-duplicate rules in `scripts/v2/month.ts` (same scored item modulo month prefix,
+  layout words and shape/ribbon colour; or same answer, one choice different and a similar prompt) with a unit test.
+  Their first run flagged near-repeats beyond the review; all were redesigned (listed in the disposition).
+- **Open decisions recorded, not taken:** `gs0113-2` (living / not living, scored under VIV.LIFE.GS.01) needs an
+  educator or owner decision; the phonology items (`ps0115-1/2`, `gs0108-3`, `gs0126-1/2`) rest on whole-word contrasts
+  but stay under the French-listening gate with human recordings requested.
+- **Pictures:** 368 distinct: 250 reused, 109 local cards (re-rendered to `local-art-v2/`, exit 0; GRAIN, ROCKET-WRONG
+  and NEXT-TABLE cards looked at), 9 AI scenes requested (BEAN-WILTED dropped; `illus-batch-v2/`). Nothing generated.
+- **Sound needs:** 17 rows, 8 updated to the new words / sounds. Audio: 845 clip references, none synthesized.
+- **Checks** (`teka_edu-evidence/v2-january-2027/checks-b1-final/`, every receipt exit=0): january / december /
+  november / october full OK (57 / 66 / 63 / 66 rows); typecheck passed; lint passed; unit 67 files / 1574 tests
+  passed. (`checks-b1/` holds an earlier run of the same script whose typecheck / lint failed on the new test; fixed
+  and rerun.)
+
+## Points recorded for the reviewers (factual, not resolved; phase A)
 
 - Local cards: in `POS-CHICK-IN-BASKET` the chick sits high in the basket opening; in `POS-CHICK-UNDER-CHAIR` the chick
   stands at the front legs; `SIL-BALL-SMALL` is a plain disc of about the same size as other silhouettes.
-- `COLL-SEED-*` cards show red kidney beans (library seed sprite); the requested BEAN series is a beige bean.
-- PS 01-15 word pairs « pain » / « main » and « chat » / « chaise » / « chèvre » are whole-word contrasts; human
-  recordings are requested.
+- `COLL-SEED-*` cards (red kidney beans) are no longer used: the chicks' grains are maize (`COLL-GRAIN-*`) since B1.
+- PS 01-15 now uses « balle » / « bol » and « chat » / « chaussettes » / « chapeau » (B1); human recordings are requested.
 - GS 01-19: the ribbons ordered there all start at the line; non-aligned starts are only in GS 01-12 and in intros.
 - GS 01-14 / 01-20 use the four November portraits as choices, so Sara is a distractor in « Qui Sara appelle-t-elle ? ».
 - MS 01-25: a numeral or dot card cannot be a `match_equal_sets` model (validator `group_layout_missing`); the model is
@@ -66,7 +87,7 @@ rights open.** No picture has been generated, no clip synthesized, nothing publi
 
 ## Not done / next (each needs its own step)
 
-Two fresh-context AI pedagogical review rounds and a verification pass (before any media), then picture generation
+A second fresh-context AI pedagogical review round and a verification pass (before any media), then picture generation
 (Codex on the owner's subscription), Piper synthesis, media root, review hub, integration and probes. Human gates
 (educator review, French listening, illustration and rights review, supervised child / device tests, owner acceptance)
 are all open.
