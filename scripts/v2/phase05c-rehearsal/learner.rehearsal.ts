@@ -213,7 +213,7 @@ describe.runIf(PHASE === "v2")("learner v2: V2 attempts through the real pilot r
     const step = async (transition: Record<string, unknown>) => {
       const x = await post({ type: "transition", request: { key: s.key, revision: s.revision, sequence: s.sequence + 1, transition } });
       expect(x.status).toBe(200);
-      s = pilotTransitionOutcomeWire.parse(await x.json()).outcome.snapshot as Snap;
+      s = pilotTransitionOutcomeWire.parse(await x.json()).outcome.snapshot;
     };
     for (const a of ed.content.activities) {
       if (a.kind !== "listen_and_choose" || !a.params.correctKey) throw new Error("rig edition expects listen_and_choose activities");

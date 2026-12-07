@@ -254,8 +254,9 @@ describe("January by one --month argument", () => {
     expect(out.registry.assets).toHaveLength(1);
     expect(out.registry.assets[0]).toMatchObject({ sourceKind: "piper-tts", durationMs: 800, synthesis: { lengthScale: 1.15, noiseScale: null, settingsFromTool: false } });
     expect(measure(path.join(root, `${sha}.wav`), sha).bytes).toBe(clip.length);
-    // This branch has no content/v2/january yet: the gap is reported, not hidden.
-    expect(loaderWarnings.join("\n")).toMatch(/january: no lesson files/);
+    // The lessons (content/v2/january, when present) name media this one-clip test root lacks; without lessons the
+    // loader reports that instead. Either way the gap is reported, not hidden.
+    expect(loaderWarnings.join("\n")).toMatch(/january: (no lesson files|.* absent from input:manifest\.json)/);
     expect(() => parseArgs(["--month", "janvier=/x"])).toThrow(/known month/);
   });
 });
