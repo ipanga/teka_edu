@@ -1,10 +1,40 @@
-# November 2026 V2 package — status (phases A, B1, B2, C and D)
+# November 2026 V2 package — status (phases A to F)
+
+## Phase F (2026-12-07): review 06-C fixes — current media root `media-root-v4`
+
+`docs/v2-phase06/evidence/review-06c/REVIEW-06C-NOV-DE.md` (fresh-context AI review: 0 BLOCKER, 1 MAJOR, 6 MINOR,
+6 NOTE) is answered in `docs/v2-phase06/evidence/review-06c/DISPOSITION.md`: the major and all 6 minors fixed, notes
+N-11/12/13 fixed, N-8 partly (the API requires `contentReviewed: true`; owner words now say no human review), N-9 and
+N-10 not fixed (server change / educator decision). Branch `claude/v2-nov-06c-fixes` (77f254f, 8d18638, 1e4f2d6 and
+the STATUS commit). **Self-applied; not re-reviewed; no human gate closed; nothing published or pushed.**
+
+- **Content:** gs1113-1 asks « étendre » on WASH-CLOUDS / HANG / FOLD and no longer teaches « décrocher » (N-5, N-6;
+  title « Des verbes précis : étendre, débarrasser »); ms1106-3 distractors are the ms1106-2 answer row and a new local
+  ROW card (N-7); gs1125-1 intro starts « Écoute l’histoire. » (N-13, 14.28 s).
+- **Rule O-3 (N-4):** `media/media-versions.json` puts 16 clips at `@2` (14 changed in phases D/E under `@1`, plus 2 new
+  gs1113-1 clips); `fill-media.py` reads it; `build-october-media.py --prior-root` refuses any id@version whose bytes
+  changed against an earlier root.
+- **Audio:** 6 clips re-synthesized (same pinned Piper setup, offline container, `audio-ws/receipt.txt` synth-5
+  exit=0): 940 refs, 885 distinct. Phase E records kept as `audio-ws/november-audio-phaseE.json`.
+- **Local art** `local-art-v7/` (exit=0): 117 cards, only `ROW-CAT-HEN-GOAT-TURTLE-DOG-BIRD` new, the 116 others
+  byte-identical to v6.
+- **Media root `teka_edu-evidence/v2-november-2026/media-root-v4/`: 1324 assets (384 illustrations, 940 audio), 1241
+  files, missing 0**, built with `--prior-root` v1, v2, v3: 0 O-3 conflicts. v1–v3 kept unchanged (verified against
+  the previous SHA256SUMS). Inventories regenerated (132 new pictures: 117 rendered, 15 generated);
+  `audio-sound-sensitive.tsv` 103 texts (stale ps1126-2 rows removed, N-11); `SHA256SUMS` rewritten over the folder.
+- **Publish tool (N-1/N-2/N-3):** `--correct` closes resume by default; `resume_allowed` only on request with declared
+  defects and all old media served; mixed batches allowed; logic in `scripts/v2/publish-correction.ts`, unit and
+  integration tests. A publication from this tree uses `--manifest …/media-root-v4/manifest.json` and a server
+  serving media-root-v4 (the owner preview DB `teka_test_p06b_final` still serves v3 and was not touched).
+- **Checks** (`checks-f/receipt.txt`, all exit=0): `month.ts` november OK 63 authored_valid, october OK 66, december
+  OK 66; unit 67 files / 1578 tests; typecheck; lint; integration `v2-publish-correction` + `v2-pilot-editorial` 18/18
+  (disposable DBs). No browser probe was rerun in phase F.
 
 **Levels reached:** drafted / technically validated / AI-reviewed twice (two fresh-context AI pedagogical review rounds,
 fixes self-applied) / **not human-reviewed** / **rights open**. Media are local candidates: no picture has had a human
 illustration review, no clip has been listened to, nothing is published, released or pushed.
 
-## Phase E (2026-12-07): gs1125-1 intro shortened (17.49 s → 12.71 s); current media root `media-root-v3` (1323 assets, missing 0; v2 kept). See `AI-REVIEW-3-DISPOSITION.md` § Phase E.
+## Phase E (2026-12-07): gs1125-1 intro shortened (17.49 s → 12.71 s); media root `media-root-v3` (1323 assets, missing 0; v2 kept; superseded by v4 in phase F). See `AI-REVIEW-3-DISPOSITION.md` § Phase E.
 
 ## Phase D (2026-12-07): verification round 3 applied — media root `media-root-v2`
 
