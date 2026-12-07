@@ -104,24 +104,24 @@
             "version": 1
           },
           "promptFr": "Pourquoi la chèvre est-elle allée dans le potager ? Touche ce qu’elle cherchait.",
-          "helpFr": "Rappelle-toi ce qui manquait près du piquet. Dans le potager, il y a beaucoup de plantes.",
+          "helpFr": "Rappelle-toi l’indice : qu’est-ce qui manquait près du piquet ?",
           "positiveFr": "Oui : elle cherchait à manger. Dans le potager, il y a de bonnes feuilles.",
-          "retryFr": "Pas encore. Près du piquet, il n’y avait presque plus d’herbe. Que mange une chèvre ?",
+          "retryFr": "Pas encore. L’indice, c’est l’herbe : près du piquet, il n’y en avait presque plus. Qu’est-ce que la chèvre cherchait ?",
           "params": {
             "choices": [
               {
-                "key": "balle",
+                "key": "eau",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+                  "mediaId": "MED2-P04-ART-B2-PS-WATER",
                   "version": 1
                 }
               },
               {
-                "key": "natte",
+                "key": "ombre",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-MAT",
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
                   "version": 1
                 }
               },
@@ -311,29 +311,29 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+        "mediaId": "MED2-P04-ART-B2-PS-WATER",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une balle.",
+        "altFr": "De l’eau coule.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1102-2:choice:balle"
+          "GS:gs1102-2:choice:eau"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-MAT",
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une natte.",
+        "altFr": "Une fille dort sous un arbre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1102-2:choice:natte"
+          "GS:gs1102-2:choice:ombre"
         ]
       },
       {
@@ -456,7 +456,7 @@
         "usedBy": [
           "GS:gs1102-2:help_audio"
         ],
-        "transcriptFr": "Rappelle-toi ce qui manquait près du piquet. Dans le potager, il y a beaucoup de plantes."
+        "transcriptFr": "Rappelle-toi l’indice : qu’est-ce qui manquait près du piquet ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1102-2-POS",
@@ -480,7 +480,7 @@
         "usedBy": [
           "GS:gs1102-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Près du piquet, il n’y avait presque plus d’herbe. Que mange une chèvre ?"
+        "transcriptFr": "Pas encore. L’indice, c’est l’herbe : près du piquet, il n’y en avait presque plus. Qu’est-ce que la chèvre cherchait ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1102-3-INTRO",

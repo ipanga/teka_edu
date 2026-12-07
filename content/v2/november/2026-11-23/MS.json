@@ -28,9 +28,9 @@
             "version": 1
           },
           "promptFr": "Range dans l’ordre ce que fait Oka : du premier au dernier moment.",
-          "helpFr": "Pense au début : que fait-on avant de toucher la nourriture ? Et quand il fait nuit ?",
+          "helpFr": "Regarde chaque image. Qu’est-ce qu’Oka fait en premier ? Et tout à la fin de la journée ?",
           "positiveFr": "Oui : Oka se lave les mains, il mange, il range son bol, et le soir il dort.",
-          "retryFr": "Pas encore. Avant de manger, on se lave les mains. On dort quand la lune brille.",
+          "retryFr": "Pas encore. Oka dort tout à la fin de la journée. Qu’est-ce qui vient avant ?",
           "params": {
             "items": [
               {
@@ -103,15 +103,15 @@
             "mediaId": "MED2-P04-ART-SKY-MORNING",
             "version": 1
           },
-          "promptFr": "Range la journée de l’enfant : du réveil jusqu’au soir.",
-          "helpFr": "Regarde le ciel et la lumière de chaque image : le lever du jour, puis la nuit.",
-          "positiveFr": "Oui : il se réveille, il part à l’école, il dîne à la lampe, puis il met son pyjama.",
-          "retryFr": "Pas encore. Le réveil est au tout début. Le pyjama est à la toute fin.",
+          "promptFr": "Range la journée de l’enfant : du réveil jusqu’à la nuit.",
+          "helpFr": "Regarde chaque image : le ciel, la lumière, ce que fait l’enfant. Qu’est-ce qui vient en premier ?",
+          "positiveFr": "Oui : l’enfant se réveille, part à l’école, dîne à la lampe, puis il dort.",
+          "retryFr": "Pas encore. La journée commence au réveil. Qu’est-ce qui vient ensuite ?",
           "params": {
             "items": [
               {
                 "key": "reveil",
-                "labelFr": "il se réveille",
+                "labelFr": "l’enfant se réveille",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
                   "version": 1
@@ -119,7 +119,7 @@
               },
               {
                 "key": "ecole",
-                "labelFr": "il part à l’école",
+                "labelFr": "l’enfant part à l’école",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
                   "version": 1
@@ -127,17 +127,17 @@
               },
               {
                 "key": "diner",
-                "labelFr": "il dîne",
+                "labelFr": "l’enfant dîne",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-SUPPER-LAMP",
                   "version": 1
                 }
               },
               {
-                "key": "pyjama",
-                "labelFr": "il met son pyjama",
+                "key": "dormir",
+                "labelFr": "l’enfant dort",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
                   "version": 1
                 }
               }
@@ -145,7 +145,7 @@
             "startOrder": [
               "diner",
               "reveil",
-              "pyjama",
+              "dormir",
               "ecole"
             ]
           },
@@ -360,16 +360,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+        "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un enfant met son pyjama à la nuit tombée.",
+        "altFr": "Un enfant dort la nuit.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1123-2:item:pyjama"
+          "MS:ms1123-2:item:dormir"
         ]
       },
       {
@@ -446,7 +446,7 @@
         "usedBy": [
           "MS:ms1123-1:help_audio"
         ],
-        "transcriptFr": "Pense au début : que fait-on avant de toucher la nourriture ? Et quand il fait nuit ?"
+        "transcriptFr": "Regarde chaque image. Qu’est-ce qu’Oka fait en premier ? Et tout à la fin de la journée ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1123-1-POS",
@@ -470,7 +470,7 @@
         "usedBy": [
           "MS:ms1123-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Avant de manger, on se lave les mains. On dort quand la lune brille."
+        "transcriptFr": "Pas encore. Oka dort tout à la fin de la journée. Qu’est-ce qui vient avant ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1123-2-INTRO",
@@ -494,7 +494,7 @@
         "usedBy": [
           "MS:ms1123-2:prompt_audio"
         ],
-        "transcriptFr": "Range la journée de l’enfant : du réveil jusqu’au soir."
+        "transcriptFr": "Range la journée de l’enfant : du réveil jusqu’à la nuit."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1123-2-HELP",
@@ -506,7 +506,7 @@
         "usedBy": [
           "MS:ms1123-2:help_audio"
         ],
-        "transcriptFr": "Regarde le ciel et la lumière de chaque image : le lever du jour, puis la nuit."
+        "transcriptFr": "Regarde chaque image : le ciel, la lumière, ce que fait l’enfant. Qu’est-ce qui vient en premier ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1123-2-POS",
@@ -518,7 +518,7 @@
         "usedBy": [
           "MS:ms1123-2:positive_audio"
         ],
-        "transcriptFr": "Oui : il se réveille, il part à l’école, il dîne à la lampe, puis il met son pyjama."
+        "transcriptFr": "Oui : l’enfant se réveille, part à l’école, dîne à la lampe, puis il dort."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1123-2-RETRY",
@@ -530,7 +530,7 @@
         "usedBy": [
           "MS:ms1123-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Le réveil est au tout début. Le pyjama est à la toute fin."
+        "transcriptFr": "Pas encore. La journée commence au réveil. Qu’est-ce qui vient ensuite ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1123-3-INTRO",

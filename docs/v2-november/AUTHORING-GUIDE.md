@@ -82,6 +82,20 @@ style and weight (all four scenes of one series, or all portraits).
 - **Numbers.** PS ≤ 3 (4 when ready), MS ≤ 6, GS ≤ 10. MS « 5 across word, dots and numeral »: numerals are December
   `MED2-DEC-ART-NUMERAL-n`. compare_quantities and match_equal_sets use library quantity aliases (`*-N-COMPACT|SPREAD`,
   …) only; no answer may be the only group with a different layout (compact vs spread) or a different sprite.
+- **Quantity-model pictures (validator rule `media_definition_conflict`, written here after AI review round 1).** A
+  quantity alias (`<X>-N-COMPACT|SPREAD`) is drawn by the player from its style-master sprite (`<X>`, e.g.
+  `MED2-PILOT-ART-SHELL` for `MED2-PILOT-ART-GROUP-*`). Within one month a style master must **not** also be used as a
+  direct picture (intro, choice, group, item, step): `fill-media.py` stops with « is both a style master and a direct
+  picture » and the validator reports `media_definition_conflict`. Use another picture of the same object (e.g.
+  `PILOT-ART-OKA-WAVE` or an `*-ITEM` card) for intros. `build_collection` also requires the model quantity to equal the
+  target count.
+- **Two-choice retries.** With two choices, the retry only plays after the wrong one: describe « cette file / cette
+  image » (the one chosen), never « l’autre ».
+- **Help and retry stay on the skill.** Phonology and sound items: repeat and contrast the heard words or sounds,
+  never a meaning cue (« un légume », « a des cornes »). Order tasks: the help asks (« Qu’est-ce qui vient en
+  premier ? ») and the retry keeps at most one anchor, never the whole sequence. Story items: no answer, pronoun or
+  relation cue in the intro or help of the same activity. Sort groups are told apart by their picture (or the intro
+  says which picture is which group), never by a printed label alone.
 - **Patterns (PS AB first; MS AB/AAB/ABB; GS AAB/ABC and structure transfer; growing patterns are GS only).** During
   the question only the choices are visible: either say the motif aloud in the prompt (« Écoute : banane, mangue,
   banane, mangue. Qu’est-ce qui vient après ? ») or make the strips themselves the choices.

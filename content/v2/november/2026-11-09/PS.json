@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Mon corps et mes émotions",
-      "parentSummaryFr": "Votre enfant touche la partie du corps qui sert à une action : les mains pour prendre, les pieds pour marcher. Ensuite, avec vous, il apprend à dire « stop » quand quelque chose ne lui plaît pas, et à demander de l’aide. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant touche la partie du corps qui sert à prendre une tasse, puis range des gestes : avec les mains (donner, taper) ou avec les pieds (marcher, courir). Ensuite, avec vous, il apprend à dire « stop » quand quelque chose ne lui plaît pas, et à demander de l’aide. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "VIV.BODY.PS.01",
         "EVAR.REL.PS.01"
@@ -27,7 +27,7 @@
             "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
             "version": 1
           },
-          "promptFr": "Pour prendre une tasse, avec quoi fais-tu ?",
+          "promptFr": "Avec quoi prends-tu une tasse ?",
           "helpFr": "Fais semblant de prendre une tasse. Qu’est-ce qui bouge ?",
           "positiveFr": "Oui : on prend avec ses mains.",
           "retryFr": "Pas encore. Fais semblant de prendre une tasse, et regarde ce qui la tient.",
@@ -83,19 +83,27 @@
         },
         {
           "key": "ps1109-2",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "VIV.BODY.PS.01",
-          "introFr": "Regarde : Oka marche dans la cour. Pour marcher, on utilise une autre partie du corps.",
+          "introFr": "Pour marcher ou courir, on utilise une partie du corps. Pour prendre ou donner, on en utilise une autre.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
             "version": 1
           },
-          "promptFr": "Pour marcher, avec quoi fais-tu ?",
-          "helpFr": "Lève-toi et fais trois pas. Qu’est-ce qui touche le sol ?",
-          "positiveFr": "Oui : on marche avec ses pieds.",
-          "retryFr": "Pas encore. Fais trois pas. Qu’est-ce qui touche le sol ?",
+          "promptFr": "Range chaque image : avec les mains, ou avec les pieds.",
+          "helpFr": "Fais le geste de l’image. Qu’est-ce qui bouge : tes mains, ou tes pieds ?",
+          "positiveFr": "Oui : on donne et on tape avec les mains. On marche et on court avec les pieds.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Fais le geste : qu’est-ce qui bouge ?",
           "params": {
-            "choices": [
+            "groups": [
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              },
               {
                 "key": "pieds",
                 "labelFr": "les pieds",
@@ -103,25 +111,46 @@
                   "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
                   "version": 1
                 }
-              },
-              {
-                "key": "yeux",
-                "labelFr": "les yeux",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
-                  "version": 1
-                }
-              },
-              {
-                "key": "bouche",
-                "labelFr": "la bouche",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "pieds"
+            "items": [
+              {
+                "key": "marche",
+                "labelFr": "Oka marche",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                },
+                "groupKey": "pieds"
+              },
+              {
+                "key": "donne",
+                "labelFr": "Oka donne",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
+                  "version": 1
+                },
+                "groupKey": "mains"
+              },
+              {
+                "key": "court",
+                "labelFr": "l’enfant court",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-RUN",
+                  "version": 1
+                },
+                "groupKey": "pieds"
+              },
+              {
+                "key": "tape",
+                "labelFr": "Oka tape",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                },
+                "groupKey": "mains"
+              }
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1109-2-INTRO",
@@ -184,7 +213,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Montrez Oka qui a un peu peur. Dites : « Quand on n’aime pas, on dit stop. » L’enfant lève la main et dit « Stop ! ». Vous vous arrêtez tout de suite. Puis il dit « Aide-moi » à un adulte qu’il connaît. Sans noter."
+            "adultPromptFr": "Montrez Oka qui a un peu peur. Dites : « Quand on n’aime pas, on dit stop. » Faites semblant de prendre son jouet. Quand il lève la main et dit « Stop ! », arrêtez tout de suite. Puis il dit « Aide-moi » à un adulte qu’il connaît. Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1109-3-INTRO",
@@ -240,7 +269,7 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
           "PS:ps1109-1:choice:pieds",
-          "PS:ps1109-2:choice:pieds"
+          "PS:ps1109-2:group:pieds"
         ]
       },
       {
@@ -266,7 +295,8 @@
         "altFr": "Les deux mains d’un enfant, ouvertes.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "PS:ps1109-1:choice:mains"
+          "PS:ps1109-1:choice:mains",
+          "PS:ps1109-2:group:mains"
         ]
       },
       {
@@ -279,33 +309,47 @@
         "altFr": "Oka marche.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1109-2:intro_illustration"
+          "PS:ps1109-2:intro_illustration",
+          "PS:ps1109-2:item:marche"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Les deux yeux d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "altFr": "Oka donne une cuillère à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1109-2:choice:yeux"
+          "PS:ps1109-2:item:donne"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+        "mediaId": "MED2-P04-ART-RUN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "altFr": "Un enfant court.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1109-2:choice:bouche"
+          "PS:ps1109-2:item:court"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1109-2:item:tape"
         ]
       },
       {
@@ -370,7 +414,7 @@
         "usedBy": [
           "PS:ps1109-1:prompt_audio"
         ],
-        "transcriptFr": "Pour prendre une tasse, avec quoi fais-tu ?"
+        "transcriptFr": "Avec quoi prends-tu une tasse ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1109-1-HELP",
@@ -418,7 +462,7 @@
         "usedBy": [
           "PS:ps1109-2:intro_audio"
         ],
-        "transcriptFr": "Regarde : Oka marche dans la cour. Pour marcher, on utilise une autre partie du corps."
+        "transcriptFr": "Pour marcher ou courir, on utilise une partie du corps. Pour prendre ou donner, on en utilise une autre."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1109-2-PROMPT",
@@ -430,7 +474,7 @@
         "usedBy": [
           "PS:ps1109-2:prompt_audio"
         ],
-        "transcriptFr": "Pour marcher, avec quoi fais-tu ?"
+        "transcriptFr": "Range chaque image : avec les mains, ou avec les pieds."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1109-2-HELP",
@@ -442,7 +486,7 @@
         "usedBy": [
           "PS:ps1109-2:help_audio"
         ],
-        "transcriptFr": "Lève-toi et fais trois pas. Qu’est-ce qui touche le sol ?"
+        "transcriptFr": "Fais le geste de l’image. Qu’est-ce qui bouge : tes mains, ou tes pieds ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1109-2-POS",
@@ -454,7 +498,7 @@
         "usedBy": [
           "PS:ps1109-2:positive_audio"
         ],
-        "transcriptFr": "Oui : on marche avec ses pieds."
+        "transcriptFr": "Oui : on donne et on tape avec les mains. On marche et on court avec les pieds."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1109-2-RETRY",
@@ -466,7 +510,7 @@
         "usedBy": [
           "PS:ps1109-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Fais trois pas. Qu’est-ce qui touche le sol ?"
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Fais le geste : qu’est-ce qui bouge ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1109-3-INTRO",

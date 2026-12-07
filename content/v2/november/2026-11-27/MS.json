@@ -30,7 +30,7 @@
           "promptFr": "Avec quoi entends-tu le tam-tam ? Touche l’image.",
           "helpFr": "Tu as fermé les yeux, et pourtant le « boum » arrive jusqu’à toi. Par quelle partie de ton corps ?",
           "positiveFr": "Oui : on entend avec les oreilles.",
-          "retryFr": "Pas encore. Bouche tes oreilles avec tes mains : le « boum » devient tout petit.",
+          "retryFr": "Pas encore. Pose tes mains sur les côtés de ta tête : le « boum » devient tout petit.",
           "params": {
             "choices": [
               {
@@ -439,7 +439,7 @@
         "usedBy": [
           "MS:ms1127-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Bouche tes oreilles avec tes mains : le « boum » devient tout petit."
+        "transcriptFr": "Pas encore. Pose tes mains sur les côtés de ta tête : le « boum » devient tout petit."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1127-2-INTRO",

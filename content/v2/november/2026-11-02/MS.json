@@ -26,7 +26,7 @@
             "mediaId": "MED2-PILOT-ART-FLOWER",
             "version": 2
           },
-          "promptFr": "Pour sentir la fleur, avec quoi fais-tu ? Touche l’image.",
+          "promptFr": "Avec quoi sens-tu l’odeur de la fleur ? Touche l’image.",
           "helpFr": "Pense à ce que tu fais quand une odeur est bonne : tu respires fort. Par où l’air entre-t-il ?",
           "positiveFr": "Oui : on sent avec le nez.",
           "retryFr": "Pas encore. Respire fort, la bouche fermée. Qu’est-ce qui travaille ?",
@@ -152,7 +152,7 @@
             "mediaId": "MED2-PILOT-ART-MANGO",
             "version": 2
           },
-          "promptFr": "Pour goûter la mangue, avec quoi fais-tu ? Touche l’image.",
+          "promptFr": "Avec quoi goûtes-tu la mangue ? Touche l’image.",
           "helpFr": "Pour savoir si c’est sucré, il faut le mettre là où on mange.",
           "positiveFr": "Oui : on goûte avec la bouche, et la langue dedans.",
           "retryFr": "Pas encore. Où mets-tu le morceau de mangue pour le manger ?",
@@ -345,7 +345,7 @@
         "usedBy": [
           "MS:ms1102-1:prompt_audio"
         ],
-        "transcriptFr": "Pour sentir la fleur, avec quoi fais-tu ? Touche l’image."
+        "transcriptFr": "Avec quoi sens-tu l’odeur de la fleur ? Touche l’image."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1102-1-HELP",
@@ -465,7 +465,7 @@
         "usedBy": [
           "MS:ms1102-3:prompt_audio"
         ],
-        "transcriptFr": "Pour goûter la mangue, avec quoi fais-tu ? Touche l’image."
+        "transcriptFr": "Avec quoi goûtes-tu la mangue ? Touche l’image."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1102-3-HELP",

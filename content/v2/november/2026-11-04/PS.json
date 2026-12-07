@@ -30,7 +30,7 @@
           "promptFr": "Qui cherche son poussin ?",
           "helpFr": "Pense à l’histoire : un animal dort, un animal court, un animal cherche.",
           "positiveFr": "Oui : la poule cherche son poussin.",
-          "retryFr": "Pas encore. Écoute : la poule cherche son poussin. Touche la poule.",
+          "retryFr": "Pas encore. Écoute encore l’histoire : un animal dort, un animal court, un animal appelle « cot-cot ».",
           "params": {
             "choices": [
               {
@@ -373,7 +373,7 @@
         "usedBy": [
           "PS:ps1104-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : la poule cherche son poussin. Touche la poule."
+        "transcriptFr": "Pas encore. Écoute encore l’histoire : un animal dort, un animal court, un animal appelle « cot-cot »."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1104-2-INTRO",

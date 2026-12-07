@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Poisson ou poussin ?",
-      "parentSummaryFr": "Votre enfant écoute des mots qui se ressemblent beaucoup (poisson, poussin ; pelle, perle ; louche, bouche) et touche l’image du mot entendu. Il écoute le mot entier. À la maison, si vous voulez, dites deux mots presque pareils et laissez-le montrer le bon objet. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute des mots qui se ressemblent beaucoup, comme « poussin » et « poisson », « bol » et « balle », « louche » et « bouche », et touche celui qu’il entend. On écoute toujours des mots entiers. À la maison, si vous voulez, dites deux mots qui se ressemblent et laissez-le montrer l’objet. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.PS.01"
       ],
@@ -27,9 +27,9 @@
             "version": 1
           },
           "promptFr": "Touche le poussin.",
-          "helpFr": "Écoute bien : « poussin ». Ce n’est pas un animal qui nage.",
+          "helpFr": "Écoute bien : « poussin ». Pas « poisson ». Redis-le avec moi.",
           "positiveFr": "Oui, c’est le poussin.",
-          "retryFr": "Pas encore. Écoute : « poussin ». Le poussin a des plumes jaunes.",
+          "retryFr": "Pas encore. Écoute : « poussin », « poisson ». Ils se ressemblent. Redis « poussin » tout doucement.",
           "params": {
             "choices": [
               {
@@ -76,35 +76,35 @@
           "key": "ps1110-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.PS.01",
-          "introFr": "Écoute encore deux mots presque pareils. Un seul son change au milieu.",
+          "introFr": "Écoute encore deux mots presque pareils.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Touche la perle.",
-          "helpFr": "Écoute : « perle ». La perle est petite et ronde. On l’enfile sur un fil.",
-          "positiveFr": "Oui, c’est la perle.",
-          "retryFr": "Pas encore. Écoute : « perle ». Cherche la petite chose ronde.",
+          "promptFr": "Touche le bol.",
+          "helpFr": "Écoute bien : « bol ». Pas « balle ». Redis-le avec moi.",
+          "positiveFr": "Oui, c’est le bol.",
+          "retryFr": "Pas encore. Écoute : « bol », « balle ». Ils se ressemblent. Redis « bol » tout doucement.",
           "params": {
             "choices": [
               {
-                "key": "perle",
+                "key": "balle",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+                  "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
                 }
               },
               {
-                "key": "pelle",
+                "key": "bol",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "mediaId": "MED2-P04-ART-BOWL",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "perle"
+            "correctKey": "bol"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1110-2-INTRO",
@@ -137,9 +137,9 @@
             "version": 1
           },
           "promptFr": "Touche la louche.",
-          "helpFr": "Écoute : « louche ». C’est une grande cuillère pour servir la soupe.",
-          "positiveFr": "Oui, c’est la louche. Elle sert la soupe.",
-          "retryFr": "Pas encore. Écoute : « louche », pas « bouche ». Cherche ce qui sert la soupe.",
+          "helpFr": "Écoute : « louche ». Redis-le : « louche », pas « bouche ».",
+          "positiveFr": "Oui, c’est la louche.",
+          "retryFr": "Pas encore. Écoute encore : « louche ». Redis-le tout doucement, jusqu’au bout.",
           "params": {
             "choices": [
               {
@@ -151,11 +151,11 @@
                 }
               },
               {
-                "key": "cuillere",
+                "key": "chat",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-SPOON",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
                 }
               },
               {
@@ -252,29 +252,29 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+        "mediaId": "MED2-P04-ART-BALL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une perle rouge.",
+        "altFr": "Une balle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1110-2:choice:perle"
+          "PS:ps1110-2:choice:balle"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "mediaId": "MED2-P04-ART-BOWL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une pelle.",
+        "altFr": "Un bol.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1110-2:choice:pelle"
+          "PS:ps1110-2:choice:bol"
         ]
       },
       {
@@ -304,16 +304,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-SPOON",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une cuillère.",
+        "altFr": "Un chat assis.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1110-3:choice:cuillere"
+          "PS:ps1110-3:choice:chat"
         ]
       },
       {
@@ -363,7 +363,7 @@
         "usedBy": [
           "PS:ps1110-1:help_audio"
         ],
-        "transcriptFr": "Écoute bien : « poussin ». Ce n’est pas un animal qui nage."
+        "transcriptFr": "Écoute bien : « poussin ». Pas « poisson ». Redis-le avec moi."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-1-POS",
@@ -387,7 +387,7 @@
         "usedBy": [
           "PS:ps1110-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « poussin ». Le poussin a des plumes jaunes."
+        "transcriptFr": "Pas encore. Écoute : « poussin », « poisson ». Ils se ressemblent. Redis « poussin » tout doucement."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-2-INTRO",
@@ -399,7 +399,7 @@
         "usedBy": [
           "PS:ps1110-2:intro_audio"
         ],
-        "transcriptFr": "Écoute encore deux mots presque pareils. Un seul son change au milieu."
+        "transcriptFr": "Écoute encore deux mots presque pareils."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-2-PROMPT",
@@ -411,7 +411,7 @@
         "usedBy": [
           "PS:ps1110-2:prompt_audio"
         ],
-        "transcriptFr": "Touche la perle."
+        "transcriptFr": "Touche le bol."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-2-HELP",
@@ -423,7 +423,7 @@
         "usedBy": [
           "PS:ps1110-2:help_audio"
         ],
-        "transcriptFr": "Écoute : « perle ». La perle est petite et ronde. On l’enfile sur un fil."
+        "transcriptFr": "Écoute bien : « bol ». Pas « balle ». Redis-le avec moi."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-2-POS",
@@ -435,7 +435,7 @@
         "usedBy": [
           "PS:ps1110-2:positive_audio"
         ],
-        "transcriptFr": "Oui, c’est la perle."
+        "transcriptFr": "Oui, c’est le bol."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-2-RETRY",
@@ -447,7 +447,7 @@
         "usedBy": [
           "PS:ps1110-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « perle ». Cherche la petite chose ronde."
+        "transcriptFr": "Pas encore. Écoute : « bol », « balle ». Ils se ressemblent. Redis « bol » tout doucement."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-3-INTRO",
@@ -483,7 +483,7 @@
         "usedBy": [
           "PS:ps1110-3:help_audio"
         ],
-        "transcriptFr": "Écoute : « louche ». C’est une grande cuillère pour servir la soupe."
+        "transcriptFr": "Écoute : « louche ». Redis-le : « louche », pas « bouche »."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-3-POS",
@@ -495,7 +495,7 @@
         "usedBy": [
           "PS:ps1110-3:positive_audio"
         ],
-        "transcriptFr": "Oui, c’est la louche. Elle sert la soupe."
+        "transcriptFr": "Oui, c’est la louche."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1110-3-RETRY",
@@ -507,7 +507,7 @@
         "usedBy": [
           "PS:ps1110-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « louche », pas « bouche ». Cherche ce qui sert la soupe."
+        "transcriptFr": "Pas encore. Écoute encore : « louche ». Redis-le tout doucement, jusqu’au bout."
       }
     ]
   }

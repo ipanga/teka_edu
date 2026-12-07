@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Un de plus, un de moins",
-      "parentSummaryFr": "Votre enfant trouve le nombre d’après (six cailloux et encore un), met dans un panier une banane de moins que les neuf bananes de Nino, puis une pomme de plus que les sept pommes de Sara. À la maison, si vous voulez, jouez à « un de plus, un de moins » avec des cuillères. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant trouve le nombre d’après (six cailloux et encore un), met dans un panier une banane de moins que les neuf bananes de Nino, puis une pomme de plus que les six pommes de Sara. À la maison, si vous voulez, jouez à « un de plus, un de moins » avec des cuillères. C’est facultatif.",
       "objectiveIds": [
         "MAT.CARD.GS.02"
       ],
@@ -140,15 +140,15 @@
           "key": "gs1109-3",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.GS.02",
-          "introFr": "Sara a ramassé sept pommes. Oka veut en avoir une de plus qu’elle.",
+          "introFr": "Sara a ramassé six pommes. Oka veut en avoir une de plus qu’elle.",
           "introIllustration": {
-            "mediaId": "MED2-NOV-ART-COLL-APPLE-7",
+            "mediaId": "MED2-NOV-ART-COLL-APPLE-6",
             "version": 1
           },
           "promptFr": "Mets dans le panier d’Oka une pomme de plus que Sara.",
-          "helpFr": "Sara en a sept. Une de plus, c’est le nombre d’après sept. Compte en posant chaque pomme.",
+          "helpFr": "Sara en a six. Une de plus, c’est le nombre d’après six. Compte en posant chaque pomme.",
           "positiveFr": "Oui : sept et encore une, cela fait huit pommes pour Oka.",
-          "retryFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que sept.",
+          "retryFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que six.",
           "params": {
             "token": {
               "labelFr": "une pomme",
@@ -166,7 +166,7 @@
                   "mediaId": "MED2-PILOT-ART-BASKET",
                   "version": 2
                 },
-                "count": 8
+                "count": 7
               }
             ],
             "showNumbers": false
@@ -294,14 +294,14 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-COLL-APPLE-7",
+        "mediaId": "MED2-NOV-ART-COLL-APPLE-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sept pommes.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 7 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "altFr": "Six pommes.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
         "usedBy": [
           "GS:gs1109-3:intro_illustration"
         ]
@@ -449,7 +449,7 @@
         "usedBy": [
           "GS:gs1109-3:intro_audio"
         ],
-        "transcriptFr": "Sara a ramassé sept pommes. Oka veut en avoir une de plus qu’elle."
+        "transcriptFr": "Sara a ramassé six pommes. Oka veut en avoir une de plus qu’elle."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1109-3-PROMPT",
@@ -473,7 +473,7 @@
         "usedBy": [
           "GS:gs1109-3:help_audio"
         ],
-        "transcriptFr": "Sara en a sept. Une de plus, c’est le nombre d’après sept. Compte en posant chaque pomme."
+        "transcriptFr": "Sara en a six. Une de plus, c’est le nombre d’après six. Compte en posant chaque pomme."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1109-3-POS",
@@ -497,7 +497,7 @@
         "usedBy": [
           "GS:gs1109-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que sept."
+        "transcriptFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que six."
       }
     ]
   }

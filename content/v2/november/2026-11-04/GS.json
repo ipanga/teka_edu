@@ -84,7 +84,7 @@
           "key": "gs1104-2",
           "kind": "sort_by_group",
           "objectiveId": "LAN.PHON.GS.01",
-          "introFr": "Attention, certains mots commencent presque pareil : « poule » et « boule » ne commencent pas de la même façon. Écoute bien.",
+          "introFr": "Attention, certains mots commencent presque pareil : « poule » et « boule » ne commencent pas de la même façon. La balle, c’est pour les mots qui commencent comme « balle ». Le panier vide, c’est pour les autres.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
             "version": 1
@@ -92,23 +92,23 @@
           "promptFr": "Range chaque image : son nom commence comme « balle », ou il commence autrement.",
           "helpFr": "Dis le nom de l’image, puis « balle ». Le tout début est-il pareil ?",
           "positiveFr": "Oui : « bol », « bouton » et « balai » commencent comme « balle ». « Poule », « pain » et « citron », non.",
-          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « balle ».",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « balle ».",
           "params": {
             "groups": [
               {
                 "key": "pareil",
                 "labelFr": "comme « balle »",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
                 }
               },
               {
                 "key": "autre",
-                "labelFr": "autrement",
+                "labelFr": "autrement : le panier vide",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
                 }
               }
             ],
@@ -272,7 +272,8 @@
         "altFr": "Une balle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1104-1:intro_illustration"
+          "GS:gs1104-1:intro_illustration",
+          "GS:gs1104-2:group:pareil"
         ]
       },
       {
@@ -328,26 +329,13 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un panier rouge.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1104-2:group:pareil"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un panier jaune.",
+        "altFr": "Un panier tressé, vide.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1104-2:group:autre"
@@ -541,7 +529,7 @@
         "usedBy": [
           "GS:gs1104-2:intro_audio"
         ],
-        "transcriptFr": "Attention, certains mots commencent presque pareil : « poule » et « boule » ne commencent pas de la même façon. Écoute bien."
+        "transcriptFr": "Attention, certains mots commencent presque pareil : « poule » et « boule » ne commencent pas de la même façon. La balle, c’est pour les mots qui commencent comme « balle ». Le panier vide, c’est pour les autres."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1104-2-PROMPT",
@@ -589,7 +577,7 @@
         "usedBy": [
           "GS:gs1104-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « balle »."
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « balle »."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1104-3-INTRO",

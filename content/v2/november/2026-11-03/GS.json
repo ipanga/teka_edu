@@ -121,7 +121,7 @@
           "promptFr": "Écoute bien : « dix ». Touche ce nombre.",
           "helpFr": "Redis le mot tout doucement. Il y a des nombres qui sonnent presque pareil.",
           "positiveFr": "Oui : « dix » s’écrit avec un un et un zéro.",
-          "retryFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Cherche le nombre écrit avec deux chiffres.",
+          "retryFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Redis-le tout doucement, puis cherche.",
           "params": {
             "choices": [
               {
@@ -611,7 +611,7 @@
         "usedBy": [
           "GS:gs1103-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Cherche le nombre écrit avec deux chiffres."
+        "transcriptFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Redis-le tout doucement, puis cherche."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",

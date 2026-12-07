@@ -28,9 +28,9 @@
             "version": 2
           },
           "promptFr": "Qui fait « cot-cot » ?",
-          "helpFr": "Cet animal a des plumes et pond des œufs.",
+          "helpFr": "Redis « cot-cot » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cot-cot » ?",
           "positiveFr": "Oui : la poule fait « cot-cot ».",
-          "retryFr": "Pas encore. Écoute : « cot-cot ». Cherche l’animal qui pond des œufs.",
+          "retryFr": "Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -154,9 +154,9 @@
             "version": 1
           },
           "promptFr": "Dans l’histoire, qui fait « cui-cui » ?",
-          "helpFr": "Il chante dans le manguier. Il a des ailes.",
+          "helpFr": "Rappelle-toi l’histoire : la poule fait « cot-cot », la chèvre fait « bêê ». Qui fait « cui-cui » ?",
           "positiveFr": "Oui : l’oiseau fait « cui-cui » dans le manguier.",
-          "retryFr": "Pas encore. Écoute : « cui-cui ». Cherche l’animal qui a des ailes.",
+          "retryFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -358,7 +358,7 @@
         "usedBy": [
           "PS:ps1126-1:help_audio"
         ],
-        "transcriptFr": "Cet animal a des plumes et pond des œufs."
+        "transcriptFr": "Redis « cot-cot » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cot-cot » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-1-POS",
@@ -382,7 +382,7 @@
         "usedBy": [
           "PS:ps1126-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « cot-cot ». Cherche l’animal qui pond des œufs."
+        "transcriptFr": "Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-2-INTRO",
@@ -478,7 +478,7 @@
         "usedBy": [
           "PS:ps1126-3:help_audio"
         ],
-        "transcriptFr": "Il chante dans le manguier. Il a des ailes."
+        "transcriptFr": "Rappelle-toi l’histoire : la poule fait « cot-cot », la chèvre fait « bêê ». Qui fait « cui-cui » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-3-POS",
@@ -502,7 +502,7 @@
         "usedBy": [
           "PS:ps1126-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « cui-cui ». Cherche l’animal qui a des ailes."
+        "transcriptFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit."
       }
     ]
   }

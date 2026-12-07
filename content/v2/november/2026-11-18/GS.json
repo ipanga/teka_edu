@@ -90,7 +90,7 @@
             "version": 1
           },
           "promptFr": "Oka saute de deux cases. Touche la bande où il arrive.",
-          "helpFr": "Tu es sur six. Continue : sept, huit.",
+          "helpFr": "Pose ton doigt sur six. Avance d’une case à chaque saut : deux sauts. Où arrives-tu ?",
           "positiveFr": "Oui : six, puis sept, puis huit. Oka arrive sur huit.",
           "retryFr": "Pas encore. Pars de six et avance de deux cases, pas une, pas trois.",
           "params": {
@@ -153,7 +153,7 @@
             "version": 1
           },
           "promptFr": "Touche la bande qui montre d’où Oka est parti.",
-          "helpFr": "Pars de huit et recule de deux cases : sept, six.",
+          "helpFr": "Pose ton doigt sur huit. Recule d’une case à chaque saut : deux sauts. Où arrives-tu ?",
           "positiveFr": "Oui : Oka était sur six. Six, sept, huit : deux cases en avant.",
           "retryFr": "Pas encore. Recule de deux cases à partir de huit, vers les petits nombres.",
           "params": {
@@ -417,7 +417,7 @@
         "usedBy": [
           "GS:gs1118-2:help_audio"
         ],
-        "transcriptFr": "Tu es sur six. Continue : sept, huit."
+        "transcriptFr": "Pose ton doigt sur six. Avance d’une case à chaque saut : deux sauts. Où arrives-tu ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1118-2-POS",
@@ -477,7 +477,7 @@
         "usedBy": [
           "GS:gs1118-3:help_audio"
         ],
-        "transcriptFr": "Pars de huit et recule de deux cases : sept, six."
+        "transcriptFr": "Pose ton doigt sur huit. Recule d’une case à chaque saut : deux sauts. Où arrives-tu ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1118-3-POS",

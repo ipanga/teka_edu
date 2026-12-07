@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Le dernier de la file",
-      "parentSummaryFr": "Votre enfant retrouve la place d’un animal dans une file qui part d’un fanion : le dernier, le premier, le quatrième. À la maison, si vous voulez, alignez quelques jouets et demandez « Qui est le dernier ? Qui est le quatrième ? ». C’est facultatif.",
+      "titleFr": "Premier, deuxième, troisième : le rang dans la file",
+      "parentSummaryFr": "Votre enfant retrouve la place d’un animal dans une file qui part d’un fanion : le troisième, le deuxième, le quatrième. On compte toujours depuis le fanion. À la maison, si vous voulez, alignez quelques jouets et demandez « Qui est le troisième ? Qui est le quatrième ? ». C’est facultatif.",
       "objectiveIds": [
         "MAT.ORD.MS.01"
       ],
@@ -21,22 +21,22 @@
           "key": "ms1106-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.01",
-          "introFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Le dernier est tout au bout de la file, le plus loin du fanion. Personne ne vient après lui.",
+          "introFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Ensuite viennent le deuxième, puis le troisième.",
           "introIllustration": {
             "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
             "version": 1
           },
-          "promptFr": "Touche la file où la tortue est la dernière.",
-          "helpFr": "Suis la file avec ton doigt, depuis le fanion, jusqu’au bout. Qui est tout au bout ?",
-          "positiveFr": "Oui : tout au bout, loin du fanion, c’est la tortue. Elle est la dernière.",
-          "retryFr": "Pas encore. Va jusqu’au bout de chaque file. Le dernier est celui qui est tout au bout.",
+          "promptFr": "Touche la file où la tortue est la troisième.",
+          "helpFr": "Pose ton doigt sur le fanion. Compte les animaux en les touchant : un, deux, trois.",
+          "positiveFr": "Oui : un, deux, trois. Depuis le fanion, la tortue est la troisième.",
+          "retryFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à trois.",
           "params": {
             "choices": [
               {
-                "key": "tortue-1",
+                "key": "tortue-2",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CAT-DOG",
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
                   "version": 1
                 }
               },
@@ -49,15 +49,15 @@
                 }
               },
               {
-                "key": "tortue-2",
+                "key": "tortue-3",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "tortue-4"
+            "correctKey": "tortue-3"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-1-INTRO",
@@ -231,16 +231,16 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CAT-DOG",
+        "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un chat, un chien.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (TURTLE, HEN, CAT, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une tortue, une poule, un chien.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, TURTLE, HEN, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-1:choice:tortue-1"
+          "MS:ms1106-1:choice:tortue-2"
         ]
       },
       {
@@ -257,16 +257,16 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
+        "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une tortue, une poule, un chien.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, TURTLE, HEN, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une tortue, un chien.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, HEN, TURTLE, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-1:choice:tortue-2"
+          "MS:ms1106-1:choice:tortue-3"
         ]
       },
       {
@@ -357,7 +357,7 @@
         "usedBy": [
           "MS:ms1106-1:intro_audio"
         ],
-        "transcriptFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Le dernier est tout au bout de la file, le plus loin du fanion. Personne ne vient après lui."
+        "transcriptFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Ensuite viennent le deuxième, puis le troisième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-PROMPT",
@@ -369,7 +369,7 @@
         "usedBy": [
           "MS:ms1106-1:prompt_audio"
         ],
-        "transcriptFr": "Touche la file où la tortue est la dernière."
+        "transcriptFr": "Touche la file où la tortue est la troisième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-HELP",
@@ -381,7 +381,7 @@
         "usedBy": [
           "MS:ms1106-1:help_audio"
         ],
-        "transcriptFr": "Suis la file avec ton doigt, depuis le fanion, jusqu’au bout. Qui est tout au bout ?"
+        "transcriptFr": "Pose ton doigt sur le fanion. Compte les animaux en les touchant : un, deux, trois."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-POS",
@@ -393,7 +393,7 @@
         "usedBy": [
           "MS:ms1106-1:positive_audio"
         ],
-        "transcriptFr": "Oui : tout au bout, loin du fanion, c’est la tortue. Elle est la dernière."
+        "transcriptFr": "Oui : un, deux, trois. Depuis le fanion, la tortue est la troisième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-RETRY",
@@ -405,7 +405,7 @@
         "usedBy": [
           "MS:ms1106-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Va jusqu’au bout de chaque file. Le dernier est celui qui est tout au bout."
+        "transcriptFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à trois."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-INTRO",

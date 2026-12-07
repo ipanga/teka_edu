@@ -21,7 +21,7 @@
           "key": "ps1124-1",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.PS.01",
-          "introFr": "Regarde le modèle en haut : ce sont des feuilles. La chèvre veut autant de feuilles que le modèle.",
+          "introFr": "La chèvre a faim. Tu vas voir un modèle de feuilles en haut. La chèvre veut autant de feuilles que le modèle.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-PS-GOAT",
             "version": 1
@@ -328,7 +328,7 @@
         "usedBy": [
           "PS:ps1124-1:intro_audio"
         ],
-        "transcriptFr": "Regarde le modèle en haut : ce sont des feuilles. La chèvre veut autant de feuilles que le modèle."
+        "transcriptFr": "La chèvre a faim. Tu vas voir un modèle de feuilles en haut. La chèvre veut autant de feuilles que le modèle."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1124-1-PROMPT",

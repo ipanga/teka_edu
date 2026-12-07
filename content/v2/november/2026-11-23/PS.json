@@ -121,7 +121,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Dites une phrase, l’enfant la répète : « Stop, je n’aime pas. » Jouez : vous chatouillez un peu, il dit « Stop », vous arrêtez tout de suite. Puis « Aide-moi, s’il te plaît » et « Merci ». Sans noter."
+            "adultPromptFr": "Dites une phrase, l’enfant la répète : « Stop, je n’aime pas. » Jouez, seulement si votre enfant aime ce jeu : vous le chatouillez un peu, il dit « Stop », vous arrêtez tout de suite. Sinon, faites semblant de prendre son jouet. Puis « Aide-moi, s’il te plaît » et « Merci ». Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1123-2-INTRO",

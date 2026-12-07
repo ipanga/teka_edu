@@ -132,7 +132,7 @@
           "key": "gs1130-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.02",
-          "introFr": "Rappelle-toi l’histoire de la chèvre. Le matin, quelqu’un attache la chèvre à un piquet, près de la maison. C’est sa chèvre à lui.",
+          "introFr": "Rappelle-toi l’histoire de la chèvre. Le matin, quelqu’un attache la chèvre à un piquet, près de la maison.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-PS-GOAT",
             "version": 1
@@ -140,7 +140,7 @@
           "promptFr": "Qui a attaché la chèvre, le matin ? Touche son portrait.",
           "helpFr": "Pense au tout début de l’histoire, le matin, près de la maison. Qui était là ?",
           "positiveFr": "Oui : c’est Nino. C’est sa chèvre.",
-          "retryFr": "Pas encore. Sara aide à rattraper la chèvre, mais la chèvre est à son petit frère.",
+          "retryFr": "Pas encore. Pense au tout début de l’histoire : qui attache la corde au piquet ?",
           "params": {
             "choices": [
               {
@@ -201,9 +201,9 @@
             "version": 1
           },
           "promptFr": "Qui étend le linge avec Sara ? Touche son portrait.",
-          "helpFr": "Ce n’est pas Nino : il n’est pas dans cette histoire. C’est une grande personne.",
+          "helpFr": "Pense au début de l’histoire du linge : qui tient la corde avec Sara ?",
           "positiveFr": "Oui : Sara étend le linge avec sa grand-mère.",
-          "retryFr": "Pas encore. Dans l’histoire du linge, Sara est avec une grande personne de sa famille.",
+          "retryFr": "Pas encore. Pense au soleil, au début de l’histoire du linge. Qui étend le linge avec Sara ?",
           "params": {
             "choices": [
               {
@@ -215,10 +215,10 @@
                 }
               },
               {
-                "key": "sara",
-                "labelFr": "Sara",
+                "key": "maman",
+                "labelFr": "la maman",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
                   "version": 1
                 }
               },
@@ -401,10 +401,9 @@
           "GS"
         ],
         "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
-        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
         "usedBy": [
-          "GS:gs1130-2:choice:sara",
-          "GS:gs1130-3:choice:sara"
+          "GS:gs1130-2:choice:sara"
         ]
       },
       {
@@ -415,7 +414,7 @@
           "GS"
         ],
         "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
-        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
         "usedBy": [
           "GS:gs1130-2:choice:nino",
           "GS:gs1130-3:choice:nino"
@@ -429,7 +428,7 @@
           "GS"
         ],
         "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
         "usedBy": [
           "GS:gs1130-2:choice:grandma",
           "GS:gs1130-3:choice:grandma"
@@ -446,6 +445,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1130-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+        "usedBy": [
+          "GS:gs1130-3:choice:maman"
         ]
       },
       {
@@ -518,7 +530,7 @@
         "usedBy": [
           "GS:gs1130-2:intro_audio"
         ],
-        "transcriptFr": "Rappelle-toi l’histoire de la chèvre. Le matin, quelqu’un attache la chèvre à un piquet, près de la maison. C’est sa chèvre à lui."
+        "transcriptFr": "Rappelle-toi l’histoire de la chèvre. Le matin, quelqu’un attache la chèvre à un piquet, près de la maison."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1130-2-PROMPT",
@@ -566,7 +578,7 @@
         "usedBy": [
           "GS:gs1130-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Sara aide à rattraper la chèvre, mais la chèvre est à son petit frère."
+        "transcriptFr": "Pas encore. Pense au tout début de l’histoire : qui attache la corde au piquet ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1130-3-INTRO",
@@ -602,7 +614,7 @@
         "usedBy": [
           "GS:gs1130-3:help_audio"
         ],
-        "transcriptFr": "Ce n’est pas Nino : il n’est pas dans cette histoire. C’est une grande personne."
+        "transcriptFr": "Pense au début de l’histoire du linge : qui tient la corde avec Sara ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1130-3-POS",
@@ -626,7 +638,7 @@
         "usedBy": [
           "GS:gs1130-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dans l’histoire du linge, Sara est avec une grande personne de sa famille."
+        "transcriptFr": "Pas encore. Pense au soleil, au début de l’histoire du linge. Qui étend le linge avec Sara ?"
       }
     ]
   }

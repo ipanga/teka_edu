@@ -168,7 +168,7 @@
           "promptFr": "Où y a-t-il le moins de bananes ?",
           "helpFr": "Prends une banane ici et une banane là. De quel côté n’en reste-t-il pas ?",
           "positiveFr": "Oui, ici il y a moins de bananes : une seule.",
-          "retryFr": "Pas encore. Une banane avec une banane : de quel côté en reste-t-il ? Ce n’est pas celui-là.",
+          "retryFr": "Pas encore. Mets une banane d’ici avec une banane de là. Quel côté n’a plus de banane ?",
           "params": {
             "target": "fewest",
             "groups": [
@@ -528,7 +528,7 @@
         "usedBy": [
           "PS:ps1103-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une banane avec une banane : de quel côté en reste-t-il ? Ce n’est pas celui-là."
+        "transcriptFr": "Pas encore. Mets une banane d’ici avec une banane de là. Quel côté n’a plus de banane ?"
       }
     ],
     "groupCanvas": {

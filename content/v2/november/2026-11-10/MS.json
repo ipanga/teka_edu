@@ -84,9 +84,9 @@
           "key": "ms1110-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.CARD.MS.02",
-          "introFr": "Dans le seau, il y a des poissons. Un pêcheur en apporte encore un. Pour trouver combien il y en a, on dit le nombre d’après.",
+          "introFr": "Voici un poisson. Un pêcheur a des poissons dans son seau, et il en attrape encore un. Pour trouver combien il y en a, on dit le nombre d’après.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+            "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
             "version": 1
           },
           "promptFr": "Il y a deux poissons. Il en arrive un de plus. Touche le chiffre qui dit combien il y en a maintenant.",
@@ -147,7 +147,7 @@
           "key": "ms1110-3",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.MS.02",
-          "introFr": "Oka range des perles pour faire un collier. Il en a déjà trois dans son panier. Il en veut une de plus.",
+          "introFr": "Oka fait un collier. Il veut trois perles, et encore une de plus.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B4-GS-STRING",
             "version": 1
@@ -261,13 +261,13 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un seau.",
+        "altFr": "Un poisson.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1110-2:intro_illustration"
@@ -421,7 +421,7 @@
         "usedBy": [
           "MS:ms1110-2:intro_audio"
         ],
-        "transcriptFr": "Dans le seau, il y a des poissons. Un pêcheur en apporte encore un. Pour trouver combien il y en a, on dit le nombre d’après."
+        "transcriptFr": "Voici un poisson. Un pêcheur a des poissons dans son seau, et il en attrape encore un. Pour trouver combien il y en a, on dit le nombre d’après."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1110-2-PROMPT",
@@ -481,7 +481,7 @@
         "usedBy": [
           "MS:ms1110-3:intro_audio"
         ],
-        "transcriptFr": "Oka range des perles pour faire un collier. Il en a déjà trois dans son panier. Il en veut une de plus."
+        "transcriptFr": "Oka fait un collier. Il veut trois perles, et encore une de plus."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1110-3-PROMPT",

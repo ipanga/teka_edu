@@ -27,7 +27,7 @@
             "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
             "version": 1
           },
-          "promptFr": "Avec quoi sens-tu que l’éponge est mouillée ? Touche l’image.",
+          "promptFr": "Avec quoi touches-tu l’éponge pour savoir si elle est mouillée ? Touche l’image.",
           "helpFr": "Quand tu prends l’éponge, elle est froide et pleine d’eau. Quelle partie de ton corps le sent ?",
           "positiveFr": "Oui : on touche avec les mains, et on sent que c’est mouillé.",
           "retryFr": "Pas encore. Pour prendre l’éponge, que tends-tu vers elle ?",
@@ -93,7 +93,7 @@
           "promptFr": "Avec quoi sais-tu que les nuages sont là ? Touche l’image.",
           "helpFr": "Les nuages ne font pas de bruit : on ne les entend pas. Il faut lever la tête vers le ciel.",
           "positiveFr": "Oui : on voit les nuages avec les yeux.",
-          "retryFr": "Pas encore. Ferme les yeux, puis ouvre-les : que fais-tu pour voir les nuages ?",
+          "retryFr": "Pas encore. Lève la tête vers le ciel. Qu’est-ce qui te montre les nuages ?",
           "params": {
             "choices": [
               {
@@ -370,7 +370,7 @@
         "usedBy": [
           "MS:ms1112-1:prompt_audio"
         ],
-        "transcriptFr": "Avec quoi sens-tu que l’éponge est mouillée ? Touche l’image."
+        "transcriptFr": "Avec quoi touches-tu l’éponge pour savoir si elle est mouillée ? Touche l’image."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1112-1-HELP",
@@ -466,7 +466,7 @@
         "usedBy": [
           "MS:ms1112-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ferme les yeux, puis ouvre-les : que fais-tu pour voir les nuages ?"
+        "transcriptFr": "Pas encore. Lève la tête vers le ciel. Qu’est-ce qui te montre les nuages ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1112-3-INTRO",

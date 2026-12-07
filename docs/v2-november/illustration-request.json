@@ -215,7 +215,7 @@
     "2026-11-30/GS"
    ],
    "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-   "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
    "styleReferences": [
     "MED2-PILOT-GARDEN@2",
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
@@ -245,6 +245,45 @@
   },
   {
    "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+   "file": "MED2-NOV-ART-GS-PORTRAIT-MAMA.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1121"
+   ],
+   "slots": [
+    "2026-11-30/GS"
+   ],
+   "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1121 gs1130-3 choice (LAN.STORY.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
    "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
    "file": "MED2-NOV-ART-GS-PORTRAIT-NINO.png",
    "aspect": "square",
@@ -258,7 +297,7 @@
     "2026-11-30/GS"
    ],
    "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
-   "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
    "styleReferences": [
     "MED2-PILOT-GARDEN@2",
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
@@ -301,7 +340,7 @@
     "2026-11-30/GS"
    ],
    "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
-   "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
    "styleReferences": [
     "MED2-PILOT-GARDEN@2",
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
@@ -325,8 +364,7 @@
    ],
    "uses": [
     "LSN2-GS-1111 gs1116-1 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
-    "LSN2-GS-1121 gs1130-2 choice (LAN.STORY.GS.02, listen_and_choose)",
-    "LSN2-GS-1121 gs1130-3 choice (LAN.STORY.GS.02, listen_and_choose)"
+    "LSN2-GS-1121 gs1130-2 choice (LAN.STORY.GS.02, listen_and_choose)"
    ]
   },
   {
@@ -441,7 +479,6 @@
    "aspect": "wide",
    "size": "landscape 3:2, 1536x1024",
    "lessons": [
-    "LSN2-GS-1114",
     "LSN2-GS-1118",
     "LSN2-GS-1119",
     "LSN2-MS-1111",
@@ -449,7 +486,6 @@
    ],
    "slots": [
     "2026-11-16/MS",
-    "2026-11-19/GS",
     "2026-11-25/GS",
     "2026-11-26/GS",
     "2026-11-30/MS"
@@ -477,12 +513,10 @@
    "objectives": [
     "LAN.DISC.GS.01",
     "LAN.STORY.MS.01",
-    "LAN.SYN.GS.01",
     "LAN.VOC.GS.02"
    ],
    "uses": [
     "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
-    "LSN2-GS-1114 gs1119-2 choice (LAN.SYN.GS.01, listen_and_choose)",
     "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
     "LSN2-GS-1119 gs1126-1 choice (LAN.VOC.GS.02, listen_and_choose)",
     "LSN2-MS-1121 ms1130-3 choice (LAN.STORY.MS.01, listen_and_choose)"
@@ -495,12 +529,14 @@
    "aspect": "wide",
    "size": "landscape 3:2, 1536x1024",
    "lessons": [
+    "LSN2-GS-1114",
     "LSN2-GS-1118",
     "LSN2-GS-1119",
     "LSN2-MS-1111"
    ],
    "slots": [
     "2026-11-16/MS",
+    "2026-11-19/GS",
     "2026-11-25/GS",
     "2026-11-26/GS"
    ],
@@ -527,10 +563,12 @@
    "objectives": [
     "LAN.DISC.GS.01",
     "LAN.STORY.MS.01",
+    "LAN.SYN.GS.01",
     "LAN.VOC.GS.02"
    ],
    "uses": [
     "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-GS-1114 gs1119-2 choice (LAN.SYN.GS.01, listen_and_choose)",
     "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
     "LSN2-GS-1118 gs1125-3 choice (answer) (LAN.DISC.GS.01, listen_and_choose)",
     "LSN2-GS-1119 gs1126-1 choice (answer) (LAN.VOC.GS.02, listen_and_choose)"

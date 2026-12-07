@@ -28,9 +28,9 @@
             "version": 1
           },
           "promptFr": "Range les trois images dans l’ordre de l’histoire.",
-          "helpFr": "Au début, il fait soleil. À la fin, elles sont dans la maison. Que se passe-t-il entre les deux ?",
+          "helpFr": "Écoute encore l’histoire dans ta tête. Qu’est-ce qui arrive en premier ? Regarde chaque image.",
           "positiveFr": "Oui : d’abord elles étendent le linge, puis elles le décrochent sous la pluie, enfin elles le plient.",
-          "retryFr": "Pas encore. Commence par le soleil. Finis dans la maison.",
+          "retryFr": "Pas encore. L’histoire commence au soleil. Qu’est-ce qui arrive ensuite ?",
           "params": {
             "items": [
               {
@@ -95,7 +95,7 @@
             "version": 1
           },
           "promptFr": "Dans l’histoire, que montre Sara à sa grand-mère ?",
-          "helpFr": "Écoute encore : « De gros nuages gris arrivent. » Ensuite, la pluie tombe.",
+          "helpFr": "Écoute : Sara lève la tête vers le ciel. Qu’est-ce qui arrive dans le ciel ?",
           "positiveFr": "Oui : Sara montre les gros nuages dans le ciel. La pluie va tomber.",
           "retryFr": "Pas encore. Sara regarde en l’air, vers le ciel. Qu’est-ce qui arrive ?",
           "params": {
@@ -386,7 +386,7 @@
         "usedBy": [
           "MS:ms1116-1:help_audio"
         ],
-        "transcriptFr": "Au début, il fait soleil. À la fin, elles sont dans la maison. Que se passe-t-il entre les deux ?"
+        "transcriptFr": "Écoute encore l’histoire dans ta tête. Qu’est-ce qui arrive en premier ? Regarde chaque image."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1116-1-POS",
@@ -410,7 +410,7 @@
         "usedBy": [
           "MS:ms1116-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Commence par le soleil. Finis dans la maison."
+        "transcriptFr": "Pas encore. L’histoire commence au soleil. Qu’est-ce qui arrive ensuite ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1116-2-INTRO",
@@ -446,7 +446,7 @@
         "usedBy": [
           "MS:ms1116-2:help_audio"
         ],
-        "transcriptFr": "Écoute encore : « De gros nuages gris arrivent. » Ensuite, la pluie tombe."
+        "transcriptFr": "Écoute : Sara lève la tête vers le ciel. Qu’est-ce qui arrive dans le ciel ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1116-2-POS",

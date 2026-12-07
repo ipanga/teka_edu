@@ -28,9 +28,9 @@
             "version": 1
           },
           "promptFr": "Écoute la voix : « ding, ding ». Quel instrument fait « ding » ?",
-          "helpFr": "Cet instrument est en métal. On le secoue et il sonne.",
+          "helpFr": "Redis « ding » tout doucement, avec la voix. Pense à chaque instrument : lequel fait « ding » ?",
           "positiveFr": "Oui : la cloche fait « ding, ding ».",
-          "retryFr": "Pas encore. Écoute : « ding, ding ». Cherche l’instrument en métal qui sonne.",
+          "retryFr": "Pas encore. Écoute encore : « ding ». Cet instrument-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -91,9 +91,9 @@
             "version": 1
           },
           "promptFr": "Écoute la voix : « tchic, tchic ». Quel instrument fait « tchic » ?",
-          "helpFr": "On le secoue, et les petites graines dedans bougent.",
+          "helpFr": "Redis « tchic » tout doucement, avec la voix. Pense à chaque instrument : lequel fait « tchic » ?",
           "positiveFr": "Oui : les maracas font « tchic, tchic ».",
-          "retryFr": "Pas encore. Écoute : « tchic, tchic ». Cherche ce qu’on secoue, avec des graines dedans.",
+          "retryFr": "Pas encore. Écoute encore : « tchic ». Cet instrument-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -325,7 +325,7 @@
         "usedBy": [
           "PS:ps1112-1:help_audio"
         ],
-        "transcriptFr": "Cet instrument est en métal. On le secoue et il sonne."
+        "transcriptFr": "Redis « ding » tout doucement, avec la voix. Pense à chaque instrument : lequel fait « ding » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1112-1-POS",
@@ -349,7 +349,7 @@
         "usedBy": [
           "PS:ps1112-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « ding, ding ». Cherche l’instrument en métal qui sonne."
+        "transcriptFr": "Pas encore. Écoute encore : « ding ». Cet instrument-là fait un autre bruit."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1112-2-INTRO",
@@ -385,7 +385,7 @@
         "usedBy": [
           "PS:ps1112-2:help_audio"
         ],
-        "transcriptFr": "On le secoue, et les petites graines dedans bougent."
+        "transcriptFr": "Redis « tchic » tout doucement, avec la voix. Pense à chaque instrument : lequel fait « tchic » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1112-2-POS",
@@ -409,7 +409,7 @@
         "usedBy": [
           "PS:ps1112-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « tchic, tchic ». Cherche ce qu’on secoue, avec des graines dedans."
+        "transcriptFr": "Pas encore. Écoute encore : « tchic ». Cet instrument-là fait un autre bruit."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1112-3-INTRO",

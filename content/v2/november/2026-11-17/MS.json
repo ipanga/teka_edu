@@ -50,10 +50,10 @@
                 }
               },
               {
-                "key": "trois",
+                "key": "six",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-SPLIT-MANGO-1-2",
+                  "mediaId": "MED2-NOV-ART-SPLIT-MANGO-3-3",
                   "version": 1
                 }
               }
@@ -100,7 +100,7 @@
                 "key": "quatre",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-SPLIT-BANANA-2-2",
+                  "mediaId": "MED2-NOV-ART-SPLIT-BANANA-3-1",
                   "version": 1
                 }
               },
@@ -108,7 +108,7 @@
                 "key": "six",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-SPLIT-BANANA-3-3",
+                  "mediaId": "MED2-NOV-ART-SPLIT-BANANA-4-2",
                   "version": 1
                 }
               },
@@ -150,7 +150,7 @@
           "objectiveId": "MAT.CARD.MS.01",
           "introFr": "Voici un modèle de coquillages, tout serrés. Les groupes de cailloux, eux, sont écartés. Il faut compter pour comparer.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Touche le groupe de cailloux qui en a autant que les coquillages.",
@@ -271,16 +271,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-SPLIT-MANGO-1-2",
+        "mediaId": "MED2-NOV-ART-SPLIT-MANGO-3-3",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une mangue à gauche et deux mangues à droite.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 1 on the left, 2 on the right, same item size.",
+        "altFr": "Trois mangues à gauche et trois mangues à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 3 on the left, 3 on the right, same item size.",
         "usedBy": [
-          "MS:ms1117-1:choice:trois"
+          "MS:ms1117-1:choice:six"
         ]
       },
       {
@@ -297,27 +297,27 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-SPLIT-BANANA-2-2",
+        "mediaId": "MED2-NOV-ART-SPLIT-BANANA-3-1",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Deux bananes à gauche et deux bananes à droite.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE separated by a vertical dashed line: 2 on the left, 2 on the right, same item size.",
+        "altFr": "Trois bananes à gauche et une banane à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE separated by a vertical dashed line: 3 on the left, 1 on the right, same item size.",
         "usedBy": [
           "MS:ms1117-2:choice:quatre"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-SPLIT-BANANA-3-3",
+        "mediaId": "MED2-NOV-ART-SPLIT-BANANA-4-2",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Trois bananes à gauche et trois bananes à droite.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE separated by a vertical dashed line: 3 on the left, 3 on the right, same item size.",
+        "altFr": "Quatre bananes à gauche et deux bananes à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE separated by a vertical dashed line: 4 on the left, 2 on the right, same item size.",
         "usedBy": [
           "MS:ms1117-2:choice:six"
         ]
@@ -336,13 +336,13 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1117-3:intro_illustration"

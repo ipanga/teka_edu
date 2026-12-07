@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Pose la tasse sur la table",
-      "parentSummaryFr": "Votre enfant écoute une petite phrase d’action (« Oka pose la tasse sur la natte ») et touche l’image qui va avec. Puis il retrouve où sont le chien et la banane : sur, à côté de. À la maison, si vous voulez, demandez-lui de poser un objet sur la table, puis à côté. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute une petite phrase d’action (« Oka pose la tasse sur la natte ») et touche l’image qui va avec. Puis il retrouve le chien qui est sur la chaise, et range des images : la banane dans un objet, ou à côté. À la maison, si vous voulez, demandez-lui de poser un objet dans une boîte, puis à côté. C’est facultatif.",
       "objectiveIds": [
         "TEM.SPACE.PS.01",
         "LAN.SYN.PS.01"
@@ -24,7 +24,7 @@
           "objectiveId": "LAN.SYN.PS.01",
           "introFr": "Oka joue avec une tasse. Il fait des choses différentes. Écoute bien ce qu’il fait.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "mediaId": "MED2-P04-ART-CUP",
             "version": 1
           },
           "promptFr": "Touche : Oka pose la tasse sur la natte.",
@@ -146,37 +146,74 @@
         },
         {
           "key": "ps1118-3",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "TEM.SPACE.PS.01",
           "introFr": "Rappelle-toi : « à côté », c’est tout près, sur le côté.",
           "introIllustration": {
             "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
             "version": 1
           },
-          "promptFr": "Touche la banane qui est à côté du bol.",
-          "helpFr": "À côté, ce n’est pas dedans. La banane est par terre, tout près.",
-          "positiveFr": "Oui : la banane est à côté du bol.",
-          "retryFr": "Pas encore. Cherche la banane qui n’est pas dedans, mais tout près.",
+          "promptFr": "Range chaque image : avec « dans » ou avec « à côté ».",
+          "helpFr": "« Dans », c’est à l’intérieur. « À côté », c’est tout près, dehors.",
+          "positiveFr": "Oui : dans le bol et dans le seau, c’est « dans ». Près du bol et près du panier, c’est « à côté ».",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Est-ce à l’intérieur, ou tout près ?",
           "params": {
-            "choices": [
+            "groups": [
               {
-                "key": "a-cote",
-                "labelFr": "première image",
+                "key": "dans",
+                "labelFr": "dans",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BOWL",
+                  "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
                   "version": 1
                 }
               },
               {
-                "key": "dans",
-                "labelFr": "deuxième image",
+                "key": "a-cote",
+                "labelFr": "à côté",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BOWL",
+                  "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "a-cote"
+            "items": [
+              {
+                "key": "bol-dans",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BOWL",
+                  "version": 1
+                },
+                "groupKey": "dans"
+              },
+              {
+                "key": "bol-cote",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BOWL",
+                  "version": 1
+                },
+                "groupKey": "a-cote"
+              },
+              {
+                "key": "panier-cote",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BASKET",
+                  "version": 1
+                },
+                "groupKey": "a-cote"
+              },
+              {
+                "key": "seau-dans",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "dans"
+              }
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1118-3-INTRO",
@@ -209,13 +246,13 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "mediaId": "MED2-P04-ART-CUP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka est dans la maison.",
+        "altFr": "Une tasse.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps1118-1:intro_illustration"
@@ -322,20 +359,21 @@
         "altFr": "Une balle rouge à côté du panier.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Same red ball and same woven basket; the ball lies on the ground beside the basket, not touching it. Nothing else.",
         "usedBy": [
-          "PS:ps1118-3:intro_illustration"
+          "PS:ps1118-3:intro_illustration",
+          "PS:ps1118-3:group:a-cote"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BOWL",
+        "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "La banane est à côté du bol.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed next the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
+        "altFr": "Une balle rouge dans le panier.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): The same red ball and the same empty woven basket as the library pictures; the ball sits inside the basket, clearly visible over the rim. Nothing else.",
         "usedBy": [
-          "PS:ps1118-3:choice:a-cote"
+          "PS:ps1118-3:group:dans"
         ]
       },
       {
@@ -348,7 +386,46 @@
         "altFr": "La banane est dans le bol.",
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed in the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
         "usedBy": [
-          "PS:ps1118-3:choice:dans"
+          "PS:ps1118-3:item:bol-dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La banane est à côté du bol.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed next the library sprite BOWL, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1118-3:item:bol-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BANANA-NEXT-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La banane est à côté du panier.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed next the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1118-3:item:panier-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La banane est dans le seau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed in the library sprite BUCKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1118-3:item:seau-dans"
         ]
       },
       {
@@ -493,7 +570,7 @@
         "usedBy": [
           "PS:ps1118-3:prompt_audio"
         ],
-        "transcriptFr": "Touche la banane qui est à côté du bol."
+        "transcriptFr": "Range chaque image : avec « dans » ou avec « à côté »."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1118-3-HELP",
@@ -505,7 +582,7 @@
         "usedBy": [
           "PS:ps1118-3:help_audio"
         ],
-        "transcriptFr": "À côté, ce n’est pas dedans. La banane est par terre, tout près."
+        "transcriptFr": "« Dans », c’est à l’intérieur. « À côté », c’est tout près, dehors."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1118-3-POS",
@@ -517,7 +594,7 @@
         "usedBy": [
           "PS:ps1118-3:positive_audio"
         ],
-        "transcriptFr": "Oui : la banane est à côté du bol."
+        "transcriptFr": "Oui : dans le bol et dans le seau, c’est « dans ». Près du bol et près du panier, c’est « à côté »."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1118-3-RETRY",
@@ -529,7 +606,7 @@
         "usedBy": [
           "PS:ps1118-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche la banane qui n’est pas dedans, mais tout près."
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Est-ce à l’intérieur, ou tout près ?"
       }
     ]
   }

@@ -22,15 +22,15 @@
           "key": "gs1116-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.02",
-          "introFr": "Rappelle-toi l’histoire. Nino a une grande sœur, Sara. La chèvre est partie dans le potager. Les deux enfants courent pour l’attraper. La sœur de Nino lui barre le chemin, et Nino attrape la corde.",
+          "introFr": "Rappelle-toi l’histoire. La chèvre est partie dans le potager. Les deux enfants courent pour l’attraper.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-PS-GOAT",
             "version": 1
           },
           "promptFr": "Qui barre le chemin à la chèvre ? Touche son portrait.",
-          "helpFr": "Ce n’est pas celui qui attrape la corde. C’est la grande sœur de Nino.",
+          "helpFr": "Deux enfants s’aident : l’un attrape la corde, l’autre se met devant la chèvre. Qui se met devant ?",
           "positiveFr": "Oui : Sara barre le chemin. Elle aide son petit frère.",
-          "retryFr": "Pas encore. Nino attrape la corde. Qui est la grande sœur de Nino ?",
+          "retryFr": "Pas encore. Nino attrape la corde. Qui se met devant la chèvre pour lui barrer le chemin ?",
           "params": {
             "choices": [
               {
@@ -85,7 +85,7 @@
           "key": "gs1116-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.02",
-          "introFr": "Quand la chèvre est rattrapée, l’histoire n’est pas tout à fait finie. Nino ramène la chèvre près de la maison. Il lui donne de l’eau, et Sara la caresse.",
+          "introFr": "Quand la chèvre est rattrapée, l’histoire n’est pas tout à fait finie. Écoute la question.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
@@ -93,7 +93,7 @@
           "promptFr": "Touche l’image de la fin de l’histoire.",
           "helpFr": "À la fin, la chèvre n’est plus dans le potager. Les enfants s’occupent d’elle.",
           "positiveFr": "Oui : c’est la fin. La chèvre boit, et Sara la caresse.",
-          "retryFr": "Pas encore. Cette image est un autre moment de l’histoire. Cherche quand la chèvre boit.",
+          "retryFr": "Pas encore. Cette image est un autre moment de l’histoire. Pense à ce qui arrive tout à la fin.",
           "params": {
             "choices": [
               {
@@ -229,7 +229,7 @@
           "GS"
         ],
         "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
         "usedBy": [
           "GS:gs1116-1:choice:grandma"
         ]
@@ -242,7 +242,7 @@
           "GS"
         ],
         "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
-        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
         "usedBy": [
           "GS:gs1116-1:choice:nino"
         ]
@@ -255,7 +255,7 @@
           "GS"
         ],
         "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
-        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
         "usedBy": [
           "GS:gs1116-1:choice:sara"
         ]
@@ -349,7 +349,7 @@
         "usedBy": [
           "GS:gs1116-1:intro_audio"
         ],
-        "transcriptFr": "Rappelle-toi l’histoire. Nino a une grande sœur, Sara. La chèvre est partie dans le potager. Les deux enfants courent pour l’attraper. La sœur de Nino lui barre le chemin, et Nino attrape la corde."
+        "transcriptFr": "Rappelle-toi l’histoire. La chèvre est partie dans le potager. Les deux enfants courent pour l’attraper."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1116-1-PROMPT",
@@ -373,7 +373,7 @@
         "usedBy": [
           "GS:gs1116-1:help_audio"
         ],
-        "transcriptFr": "Ce n’est pas celui qui attrape la corde. C’est la grande sœur de Nino."
+        "transcriptFr": "Deux enfants s’aident : l’un attrape la corde, l’autre se met devant la chèvre. Qui se met devant ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1116-1-POS",
@@ -397,7 +397,7 @@
         "usedBy": [
           "GS:gs1116-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Nino attrape la corde. Qui est la grande sœur de Nino ?"
+        "transcriptFr": "Pas encore. Nino attrape la corde. Qui se met devant la chèvre pour lui barrer le chemin ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1116-2-INTRO",
@@ -409,7 +409,7 @@
         "usedBy": [
           "GS:gs1116-2:intro_audio"
         ],
-        "transcriptFr": "Quand la chèvre est rattrapée, l’histoire n’est pas tout à fait finie. Nino ramène la chèvre près de la maison. Il lui donne de l’eau, et Sara la caresse."
+        "transcriptFr": "Quand la chèvre est rattrapée, l’histoire n’est pas tout à fait finie. Écoute la question."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1116-2-PROMPT",
@@ -457,7 +457,7 @@
         "usedBy": [
           "GS:gs1116-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette image est un autre moment de l’histoire. Cherche quand la chèvre boit."
+        "transcriptFr": "Pas encore. Cette image est un autre moment de l’histoire. Pense à ce qui arrive tout à la fin."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1116-3-INTRO",

@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "La lettre et le son",
-      "parentSummaryFr": "Votre enfant trouve le N du début de « Nino » et le u du début de « une », puis range des images selon le début de leur nom : comme « balle » ou comme « pomme ». On écoute des mots entiers, jamais un son tout seul. À la maison, si vous voulez, cherchez la première lettre de son prénom. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant s’exerce à repérer la lettre du début de « Nino » et de « une » parmi des lettres qui se ressemblent, puis range des images selon le début de leur nom : comme « balle » ou comme « pomme ». On écoute des mots entiers, jamais un son tout seul. C’est un entraînement, pas une lecture. À la maison, si vous voulez, cherchez la première lettre de son prénom. C’est facultatif.",
       "objectiveIds": [
         "LAN.LET.GS.01",
         "LAN.PHON.GS.01"
@@ -22,15 +22,15 @@
           "key": "gs1127-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "Un prénom s’écrit avec une capitale au début. Le prénom « Nino » commence par la lettre N.",
+          "introFr": "Un prénom s’écrit avec une capitale au début. Écoute : « Nino ». Quelle lettre est au début ?",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Touche la lettre du début de « Nino ».",
-          "helpFr": "Le N a deux bâtons debout, reliés par un trait penché.",
+          "helpFr": "Dis le nom de chaque lettre, puis dis « Nino ». Quelle lettre entends-tu au début ?",
           "positiveFr": "Oui : « Nino » commence par la lettre N.",
-          "retryFr": "Pas encore. Cherche la lettre avec deux bâtons et un trait penché.",
+          "retryFr": "Pas encore. Redis « Nino » tout doucement, puis le nom de chaque lettre.",
           "params": {
             "choices": [
               {
@@ -85,15 +85,15 @@
           "key": "gs1127-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "Le petit mot « une » s’écrit avec trois lettres minuscules. La première est la lettre u.",
+          "introFr": "Le petit mot « une » s’écrit avec trois lettres minuscules. Écoute : « une ». Quelle lettre est au début ?",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche la lettre u minuscule.",
-          "helpFr": "Le u minuscule est ouvert en haut, comme un petit pot.",
+          "promptFr": "Touche la première lettre du mot « une ».",
+          "helpFr": "Dis « une » tout doucement. Le mot commence comme le nom d’une lettre : laquelle ?",
           "positiveFr": "Oui : c’est le u, ouvert en haut.",
-          "retryFr": "Pas encore. Le n est ouvert en bas. Cherche la lettre ouverte en haut.",
+          "retryFr": "Pas encore. Redis « une » : son début s’entend comme le nom d’une lettre. Cherche-la.",
           "params": {
             "choices": [
               {
@@ -105,18 +105,18 @@
                 }
               },
               {
-                "key": "e",
+                "key": "u",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
                   "version": 1
                 }
               },
               {
-                "key": "u",
+                "key": "m",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+                  "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
                   "version": 1
                 }
               }
@@ -273,7 +273,8 @@
         "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1127-1:intro_illustration"
+          "GS:gs1127-1:intro_illustration",
+          "GS:gs1127-2:intro_illustration"
         ]
       },
       {
@@ -316,20 +317,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre e en minuscule d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic lower-case e, Geist, heavy stroke, centred.",
-        "usedBy": [
-          "GS:gs1127-2:intro_illustration",
-          "GS:gs1127-2:choice:e"
-        ]
-      },
-      {
         "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
         "version": 1,
         "kind": "illustration",
@@ -353,6 +340,19 @@
         "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic lower-case u, Geist, heavy stroke, centred.",
         "usedBy": [
           "GS:gs1127-2:choice:u"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre m en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case m, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1127-2:choice:m"
         ]
       },
       {
@@ -470,7 +470,7 @@
         "usedBy": [
           "GS:gs1127-1:intro_audio"
         ],
-        "transcriptFr": "Un prénom s’écrit avec une capitale au début. Le prénom « Nino » commence par la lettre N."
+        "transcriptFr": "Un prénom s’écrit avec une capitale au début. Écoute : « Nino ». Quelle lettre est au début ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-1-PROMPT",
@@ -494,7 +494,7 @@
         "usedBy": [
           "GS:gs1127-1:help_audio"
         ],
-        "transcriptFr": "Le N a deux bâtons debout, reliés par un trait penché."
+        "transcriptFr": "Dis le nom de chaque lettre, puis dis « Nino ». Quelle lettre entends-tu au début ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-1-POS",
@@ -518,7 +518,7 @@
         "usedBy": [
           "GS:gs1127-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche la lettre avec deux bâtons et un trait penché."
+        "transcriptFr": "Pas encore. Redis « Nino » tout doucement, puis le nom de chaque lettre."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-2-INTRO",
@@ -530,7 +530,7 @@
         "usedBy": [
           "GS:gs1127-2:intro_audio"
         ],
-        "transcriptFr": "Le petit mot « une » s’écrit avec trois lettres minuscules. La première est la lettre u."
+        "transcriptFr": "Le petit mot « une » s’écrit avec trois lettres minuscules. Écoute : « une ». Quelle lettre est au début ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-2-PROMPT",
@@ -542,7 +542,7 @@
         "usedBy": [
           "GS:gs1127-2:prompt_audio"
         ],
-        "transcriptFr": "Touche la lettre u minuscule."
+        "transcriptFr": "Touche la première lettre du mot « une »."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-2-HELP",
@@ -554,7 +554,7 @@
         "usedBy": [
           "GS:gs1127-2:help_audio"
         ],
-        "transcriptFr": "Le u minuscule est ouvert en haut, comme un petit pot."
+        "transcriptFr": "Dis « une » tout doucement. Le mot commence comme le nom d’une lettre : laquelle ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-2-POS",
@@ -578,7 +578,7 @@
         "usedBy": [
           "GS:gs1127-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Le n est ouvert en bas. Cherche la lettre ouverte en haut."
+        "transcriptFr": "Pas encore. Redis « une » : son début s’entend comme le nom d’une lettre. Cherche-la."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-3-INTRO",

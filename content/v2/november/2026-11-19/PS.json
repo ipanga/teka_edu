@@ -27,9 +27,9 @@
             "version": 1
           },
           "promptFr": "Mets le matin de l’enfant dans l’ordre.",
-          "helpFr": "D’abord l’enfant se prépare, ensuite il mange. Et après, où va-t-il ?",
+          "helpFr": "Regarde chaque image. Qu’est-ce que l’enfant fait en premier, quand il vient de se lever ?",
           "positiveFr": "Oui : il se lave le visage, il mange, puis il part à l’école.",
-          "retryFr": "Pas encore. D’abord on se prépare, ensuite on mange, et après on part.",
+          "retryFr": "Pas encore. Il part à l’école tout à la fin. Qu’est-ce qu’il fait avant ?",
           "params": {
             "items": [
               {
@@ -179,10 +179,10 @@
                 }
               },
               {
-                "key": "laver",
+                "key": "reveil",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+                  "mediaId": "MED2-P04-ART-WAKE",
                   "version": 1
                 }
               }
@@ -229,7 +229,8 @@
         "altFr": "Oka se réveille. Le soleil se lève.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1119-1:intro_illustration"
+          "PS:ps1119-1:intro_illustration",
+          "PS:ps1119-3:choice:reveil"
         ]
       },
       {
@@ -307,8 +308,7 @@
         "altFr": "Oka se lave les mains avant le repas.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1119-2:choice:laver",
-          "PS:ps1119-3:choice:laver"
+          "PS:ps1119-2:choice:laver"
         ]
       },
       {
@@ -385,7 +385,7 @@
         "usedBy": [
           "PS:ps1119-1:help_audio"
         ],
-        "transcriptFr": "D’abord l’enfant se prépare, ensuite il mange. Et après, où va-t-il ?"
+        "transcriptFr": "Regarde chaque image. Qu’est-ce que l’enfant fait en premier, quand il vient de se lever ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1119-1-POS",
@@ -409,7 +409,7 @@
         "usedBy": [
           "PS:ps1119-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. D’abord on se prépare, ensuite on mange, et après on part."
+        "transcriptFr": "Pas encore. Il part à l’école tout à la fin. Qu’est-ce qu’il fait avant ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1119-2-INTRO",

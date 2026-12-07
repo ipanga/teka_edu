@@ -22,7 +22,7 @@
           "key": "ms1130-1",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.MS.02",
-          "introFr": "Sara garde des graines dans un bol. Elle en a déjà quatre. Sa grand-mère lui en donne une de plus.",
+          "introFr": "Sara veut garder quatre graines, et sa grand-mère lui en donne une de plus.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-GS-SEED",
             "version": 1
@@ -350,7 +350,7 @@
         "usedBy": [
           "MS:ms1130-1:intro_audio"
         ],
-        "transcriptFr": "Sara garde des graines dans un bol. Elle en a déjà quatre. Sa grand-mère lui en donne une de plus."
+        "transcriptFr": "Sara veut garder quatre graines, et sa grand-mère lui en donne une de plus."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1130-1-PROMPT",

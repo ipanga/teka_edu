@@ -92,7 +92,7 @@
           "promptFr": "Touche la file où banane et mangue reviennent chacune à son tour.",
           "helpFr": "Montre les fruits un par un : banane, mangue, banane, mangue. Est-ce toujours comme ça ?",
           "positiveFr": "Oui : banane, mangue, banane, mangue. Chacune revient à son tour.",
-          "retryFr": "Pas encore. Dans l’autre file, les bananes sont toutes ensemble. Cherche banane, mangue, banane, mangue.",
+          "retryFr": "Pas encore. Dans cette file, les bananes sont toutes ensemble. Cherche banane, mangue, banane, mangue.",
           "params": {
             "choices": [
               {
@@ -468,7 +468,7 @@
         "usedBy": [
           "PS:ps1105-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dans l’autre file, les bananes sont toutes ensemble. Cherche banane, mangue, banane, mangue."
+        "transcriptFr": "Pas encore. Dans cette file, les bananes sont toutes ensemble. Cherche banane, mangue, banane, mangue."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1105-3-INTRO",

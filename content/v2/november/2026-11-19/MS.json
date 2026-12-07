@@ -86,41 +86,41 @@
           "objectiveId": "MAT.ORD.MS.02",
           "introFr": "Oka joue sur une bande de six cases. Avancer de deux cases, c’est faire deux pas, une case à chaque pas.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+            "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
             "version": 1
           },
-          "promptFr": "Oka est sur la deuxième case. Il avance de deux cases. Touche la bande où il arrive.",
-          "helpFr": "Pose ton doigt sur la deuxième case. Puis fais deux pas : un, deux.",
-          "positiveFr": "Oui : de la deuxième case, un, deux. Oka arrive sur la quatrième case.",
-          "retryFr": "Pas encore. Pars de la deuxième case et fais exactement deux pas.",
+          "promptFr": "Oka est sur la troisième case. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Pose ton doigt sur la troisième case. Puis fais deux pas, une case à chaque pas.",
+          "positiveFr": "Oui : de la troisième case, un, deux. Oka arrive sur la cinquième case.",
+          "retryFr": "Pas encore. Pars de la troisième case et fais exactement deux pas.",
           "params": {
             "choices": [
               {
-                "key": "case-2",
+                "key": "case-3",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-6",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
                   "version": 1
                 }
               },
               {
                 "key": "case-5",
-                "labelFr": "deuxième image",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
                   "version": 1
                 }
-              },
-              {
-                "key": "case-4",
-                "labelFr": "troisième image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "case-4"
+            "correctKey": "case-5"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-MS-1119-2-INTRO",
@@ -147,43 +147,43 @@
           "key": "ms1119-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.02",
-          "introFr": "Maintenant, Oka saute au-dessus d’une bande de nombres. Il part du deux.",
+          "introFr": "Maintenant, Oka saute au-dessus d’une bande de nombres. Il part du un.",
           "introIllustration": {
             "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
             "version": 1
           },
-          "promptFr": "Oka est au-dessus du deux. Il avance de deux cases. Touche la bande où il arrive.",
-          "helpFr": "Trouve le deux. Puis avance de deux nombres : un pas, deux pas.",
-          "positiveFr": "Oui : du deux, un pas, deux pas. Oka arrive au-dessus du quatre.",
-          "retryFr": "Pas encore. Pars du deux, et avance d’une case à chaque pas : deux pas.",
+          "promptFr": "Oka est au-dessus du un. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Trouve le un. Puis avance de deux nombres : un pas, deux pas.",
+          "positiveFr": "Oui : du un, un pas, deux pas. Oka arrive au-dessus du trois.",
+          "retryFr": "Pas encore. Pars du un, et avance d’une case à chaque pas : deux pas.",
           "params": {
             "choices": [
               {
-                "key": "oka-4",
-                "labelFr": "première image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
-                  "version": 1
-                }
-              },
-              {
                 "key": "oka-3",
-                "labelFr": "deuxième image",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
                   "version": 1
                 }
               },
               {
-                "key": "oka-5",
+                "key": "oka-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oka-4",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "oka-4"
+            "correctKey": "oka-3"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-MS-1119-3-INTRO",
@@ -269,6 +269,32 @@
         ]
       },
       {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la première case.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
+        "usedBy": [
+          "MS:ms1119-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la troisième case.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+        "usedBy": [
+          "MS:ms1119-2:choice:case-3"
+        ]
+      },
+      {
         "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
         "version": 1,
         "kind": "illustration",
@@ -278,20 +304,7 @@
         "altFr": "Une bande de six cases qui part du fanion : Oka est sur la sixième case.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
         "usedBy": [
-          "MS:ms1119-2:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la deuxième case.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
-        "usedBy": [
-          "MS:ms1119-2:choice:case-2"
+          "MS:ms1119-2:choice:case-6"
         ]
       },
       {
@@ -308,32 +321,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la quatrième case.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
-        "usedBy": [
-          "MS:ms1119-2:choice:case-4"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du quatre.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
-        "usedBy": [
-          "MS:ms1119-3:choice:oka-4"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
         "version": 1,
         "kind": "illustration",
@@ -347,16 +334,29 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
+        "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-2",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du cinq.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 5.",
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du deux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 2.",
         "usedBy": [
-          "MS:ms1119-3:choice:oka-5"
+          "MS:ms1119-3:choice:oka-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du quatre.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
+        "usedBy": [
+          "MS:ms1119-3:choice:oka-4"
         ]
       },
       {
@@ -441,7 +441,7 @@
         "usedBy": [
           "MS:ms1119-2:prompt_audio"
         ],
-        "transcriptFr": "Oka est sur la deuxième case. Il avance de deux cases. Touche la bande où il arrive."
+        "transcriptFr": "Oka est sur la troisième case. Il avance de deux cases. Touche la bande où il arrive."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-2-HELP",
@@ -453,7 +453,7 @@
         "usedBy": [
           "MS:ms1119-2:help_audio"
         ],
-        "transcriptFr": "Pose ton doigt sur la deuxième case. Puis fais deux pas : un, deux."
+        "transcriptFr": "Pose ton doigt sur la troisième case. Puis fais deux pas, une case à chaque pas."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-2-POS",
@@ -465,7 +465,7 @@
         "usedBy": [
           "MS:ms1119-2:positive_audio"
         ],
-        "transcriptFr": "Oui : de la deuxième case, un, deux. Oka arrive sur la quatrième case."
+        "transcriptFr": "Oui : de la troisième case, un, deux. Oka arrive sur la cinquième case."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-2-RETRY",
@@ -477,7 +477,7 @@
         "usedBy": [
           "MS:ms1119-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pars de la deuxième case et fais exactement deux pas."
+        "transcriptFr": "Pas encore. Pars de la troisième case et fais exactement deux pas."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-3-INTRO",
@@ -489,7 +489,7 @@
         "usedBy": [
           "MS:ms1119-3:intro_audio"
         ],
-        "transcriptFr": "Maintenant, Oka saute au-dessus d’une bande de nombres. Il part du deux."
+        "transcriptFr": "Maintenant, Oka saute au-dessus d’une bande de nombres. Il part du un."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-3-PROMPT",
@@ -501,7 +501,7 @@
         "usedBy": [
           "MS:ms1119-3:prompt_audio"
         ],
-        "transcriptFr": "Oka est au-dessus du deux. Il avance de deux cases. Touche la bande où il arrive."
+        "transcriptFr": "Oka est au-dessus du un. Il avance de deux cases. Touche la bande où il arrive."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-3-HELP",
@@ -513,7 +513,7 @@
         "usedBy": [
           "MS:ms1119-3:help_audio"
         ],
-        "transcriptFr": "Trouve le deux. Puis avance de deux nombres : un pas, deux pas."
+        "transcriptFr": "Trouve le un. Puis avance de deux nombres : un pas, deux pas."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-3-POS",
@@ -525,7 +525,7 @@
         "usedBy": [
           "MS:ms1119-3:positive_audio"
         ],
-        "transcriptFr": "Oui : du deux, un pas, deux pas. Oka arrive au-dessus du quatre."
+        "transcriptFr": "Oui : du un, un pas, deux pas. Oka arrive au-dessus du trois."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1119-3-RETRY",
@@ -537,7 +537,7 @@
         "usedBy": [
           "MS:ms1119-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pars du deux, et avance d’une case à chaque pas : deux pas."
+        "transcriptFr": "Pas encore. Pars du un, et avance d’une case à chaque pas : deux pas."
       }
     ]
   }

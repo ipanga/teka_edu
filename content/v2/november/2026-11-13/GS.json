@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Les verbes de la cuisine",
-      "parentSummaryFr": "Votre enfant choisit l’image qui va avec un verbe précis de la cuisine : Oka pose la tasse (il ne la prend pas, il ne la lève pas), l’enfant débarrasse son bol (il ne range pas une balle). Ensuite, avec vous, il écoute et répète de petites phrases où un seul son change (« Je bois », « Je pose ») ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant choisit l’image qui va avec un verbe précis : Oka donne la cuillère (il ne la prend pas, il ne la lève pas), l’enfant débarrasse son bol (il ne range pas une balle). Ensuite, avec vous, il écoute et répète des mots où seul le début change (« boire », « poire » ; « un pain », « un bain ») ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.VOC.GS.01",
         "LAN.ARTIC.GS.01"
@@ -22,43 +22,43 @@
           "key": "gs1113-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.GS.01",
-          "introFr": "À la cuisine, chaque geste a son verbe précis. Avec une même tasse, on peut faire des gestes différents. Écoute bien le verbe de la question.",
+          "introFr": "À la cuisine, chaque geste a son verbe précis. Avec une même cuillère, on peut faire des gestes différents : prendre, lever, donner. Écoute bien le verbe de la question.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-CUP",
+            "mediaId": "MED2-P04-ART-SPOON",
             "version": 1
           },
-          "promptFr": "Touche l’image où Oka pose la tasse.",
-          "helpFr": "Poser, c’est mettre une chose sur une autre et la lâcher.",
-          "positiveFr": "Oui : Oka pose la tasse sur la natte.",
-          "retryFr": "Pas encore. Ici, Oka garde la tasse dans sa main. Cherche le moment où il la met sur la natte.",
+          "promptFr": "Touche l’image où Oka donne la cuillère.",
+          "helpFr": "Donner, c’est tendre une chose à quelqu’un pour qu’il la garde.",
+          "positiveFr": "Oui : Oka donne la cuillère à son ami.",
+          "retryFr": "Pas encore. Ici, Oka garde la cuillère pour lui. Cherche le moment où il la tend à quelqu’un.",
           "params": {
             "choices": [
               {
-                "key": "leve",
+                "key": "prend",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
                   "version": 1
                 }
               },
               {
-                "key": "prend",
+                "key": "donne",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
                   "version": 1
                 }
               },
               {
-                "key": "pose",
+                "key": "leve",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "pose"
+            "correctKey": "donne"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1113-1-INTRO",
@@ -161,17 +161,9 @@
             "steps": [
               {
                 "key": "bois",
-                "labelFr": "Je bois.",
+                "labelFr": "Boire.",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
-                  "version": 1
-                }
-              },
-              {
-                "key": "pose",
-                "labelFr": "Je pose.",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
                   "version": 1
                 }
               },
@@ -184,7 +176,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Dites lentement : « Je bois. », puis « Je pose. ». L’enfant répète. Puis « un pain », « un bain ». Écoutez ensemble ce qui change au début, sans corriger : redites juste la phrase avec lui. Sans noter."
+            "adultPromptFr": "Dites lentement : « boire », puis « poire ». L’enfant répète. Puis « un pain », « un bain ». Écoutez ensemble ce qui change au début, sans corriger : redites juste le mot avec lui. Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1113-3-INTRO",
@@ -217,57 +209,55 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-CUP",
+        "mediaId": "MED2-P04-ART-SPOON",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une tasse.",
+        "altFr": "Une cuillère.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1113-1:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Oka lève une tasse au-dessus d’une natte.",
+        "altFr": "Oka prend une cuillère sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-1:choice:prend"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka donne une cuillère à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-1:choice:donne"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka lève une cuillère.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1113-1:choice:leve"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Oka prend une tasse sur la table.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1113-1:choice:prend",
-          "GS:gs1113-3:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Oka pose une tasse sur une natte.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1113-1:choice:pose",
-          "GS:gs1113-3:item:pose"
         ]
       },
       {
@@ -323,6 +313,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka prend une tasse sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1113-3:intro_illustration"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
         "version": 1,
         "kind": "illustration",
@@ -358,7 +361,7 @@
         "usedBy": [
           "GS:gs1113-1:intro_audio"
         ],
-        "transcriptFr": "À la cuisine, chaque geste a son verbe précis. Avec une même tasse, on peut faire des gestes différents. Écoute bien le verbe de la question."
+        "transcriptFr": "À la cuisine, chaque geste a son verbe précis. Avec une même cuillère, on peut faire des gestes différents : prendre, lever, donner. Écoute bien le verbe de la question."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-PROMPT",
@@ -370,7 +373,7 @@
         "usedBy": [
           "GS:gs1113-1:prompt_audio"
         ],
-        "transcriptFr": "Touche l’image où Oka pose la tasse."
+        "transcriptFr": "Touche l’image où Oka donne la cuillère."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-HELP",
@@ -382,7 +385,7 @@
         "usedBy": [
           "GS:gs1113-1:help_audio"
         ],
-        "transcriptFr": "Poser, c’est mettre une chose sur une autre et la lâcher."
+        "transcriptFr": "Donner, c’est tendre une chose à quelqu’un pour qu’il la garde."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-POS",
@@ -394,7 +397,7 @@
         "usedBy": [
           "GS:gs1113-1:positive_audio"
         ],
-        "transcriptFr": "Oui : Oka pose la tasse sur la natte."
+        "transcriptFr": "Oui : Oka donne la cuillère à son ami."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-RETRY",
@@ -406,7 +409,7 @@
         "usedBy": [
           "GS:gs1113-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ici, Oka garde la tasse dans sa main. Cherche le moment où il la met sur la natte."
+        "transcriptFr": "Pas encore. Ici, Oka garde la cuillère pour lui. Cherche le moment où il la tend à quelqu’un."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-2-INTRO",

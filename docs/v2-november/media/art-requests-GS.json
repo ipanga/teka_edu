@@ -1,18 +1,6 @@
 {
   "requests": [
     {
-      "mediaId": "MED2-NOV-ART-COLL-APPLE-7",
-      "version": 1,
-      "altFr": "Sept pommes.",
-      "brief": "Exactly 7 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
-      "aspect": "square",
-      "production": "local_composite",
-      "status": "requested",
-      "neededBy": [
-        "2026-11-09/GS"
-      ]
-    },
-    {
       "mediaId": "MED2-NOV-ART-COLL-BANANA-9",
       "version": 1,
       "altFr": "Neuf bananes.",
@@ -47,7 +35,6 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2026-11-03/GS",
         "2026-11-09/GS"
       ]
     },
@@ -159,7 +146,7 @@
       "production": "local_geometric",
       "status": "requested",
       "neededBy": [
-        "2026-11-03/GS"
+        "2026-11-03/MS"
       ]
     },
     {
@@ -203,7 +190,7 @@
       "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
       "version": 1,
       "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-      "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+      "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
@@ -213,10 +200,22 @@
       ]
     },
     {
+      "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+      "version": 1,
+      "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+      "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-30/GS"
+      ]
+    },
+    {
       "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
       "version": 1,
       "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
-      "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+      "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
@@ -229,7 +228,7 @@
       "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
       "version": 1,
       "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
-      "brief": "Series of three character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the three, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+      "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
@@ -351,10 +350,10 @@
       ]
     },
     {
-      "mediaId": "MED2-NOV-ART-PAT-AABAAB-BANANA-MANGO",
+      "mediaId": "MED2-NOV-ART-PAT-AAABAAAB-LEAF-FLOWER",
       "version": 1,
-      "altFr": "Une file : banane, banane, mangue, banane, banane, mangue.",
-      "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites BANANA, MANGO, same size, evenly spaced on one line. No numbers.",
+      "altFr": "Une file : feuille, feuille, feuille, fleur, feuille, feuille, feuille, fleur.",
+      "brief": "Pattern strip of 8 places, left to right: AAABAAAB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested",
@@ -371,7 +370,7 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2026-11-20/GS"
+        "2026-11-27/MS"
       ]
     },
     {
@@ -383,7 +382,7 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2026-11-20/GS"
+        "2026-11-18/MS"
       ]
     },
     {
@@ -391,6 +390,30 @@
       "version": 1,
       "altFr": "Une file : balle rouge, balle rouge, balle bleue, balle rouge, balle rouge, balle bleue.",
       "brief": "Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABBAABB-LEAF-FLOWER",
+      "version": 1,
+      "altFr": "Une file : feuille, feuille, fleur, fleur, feuille, feuille, fleur, fleur.",
+      "brief": "Pattern strip of 8 places, left to right: AABBAABB (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-AABCAABC-CUP-SPOON-BOWL",
+      "version": 1,
+      "altFr": "Une file : tasse, tasse, cuillère, bol, tasse, tasse, cuillère, bol.",
+      "brief": "Pattern strip of 8 places, left to right: AABCAABC (X = empty dashed place). Library sprites CUP, SPOON, BOWL, same size, evenly spaced on one line. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested",
@@ -407,7 +430,8 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2026-11-20/GS"
+        "2026-11-05/PS",
+        "2026-11-17/PS"
       ]
     },
     {
@@ -419,7 +443,7 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2026-11-20/GS"
+        "2026-11-18/MS"
       ]
     },
     {
@@ -427,6 +451,18 @@
       "version": 1,
       "altFr": "Une file : balle rouge, balle bleue, balle rouge, balle bleue, balle rouge, balle bleue.",
       "brief": "Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABBAABBA-LEAF-FLOWER",
+      "version": 1,
+      "altFr": "Une file : feuille, fleur, fleur, feuille, feuille, fleur, fleur, feuille.",
+      "brief": "Pattern strip of 8 places, left to right: ABBAABBA (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested",
@@ -443,7 +479,7 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2026-11-20/GS"
+        "2026-11-18/MS"
       ]
     },
     {
@@ -451,6 +487,30 @@
       "version": 1,
       "altFr": "Une file : balle rouge, balle bleue, balle bleue, balle rouge, balle bleue, balle bleue.",
       "brief": "Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites REDBALL, BLUEBALL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-18/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABCABCAB-CUP-SPOON-BOWL",
+      "version": 1,
+      "altFr": "Une file : tasse, cuillère, bol, tasse, cuillère, bol, tasse, cuillère.",
+      "brief": "Pattern strip of 8 places, left to right: ABCABCAB (X = empty dashed place). Library sprites CUP, SPOON, BOWL, same size, evenly spaced on one line. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-20/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-PAT-ABCBABCB-CUP-SPOON-BOWL",
+      "version": 1,
+      "altFr": "Une file : tasse, cuillère, bol, cuillère, tasse, cuillère, bol, cuillère.",
+      "brief": "Pattern strip of 8 places, left to right: ABCBABCB (X = empty dashed place). Library sprites CUP, SPOON, BOWL, same size, evenly spaced on one line. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested",
@@ -611,6 +671,7 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
+        "2026-11-17/MS",
         "2026-11-23/GS"
       ]
     },
@@ -667,18 +728,6 @@
       "version": 1,
       "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la première case.",
       "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
-      "aspect": "wide",
-      "production": "local_composite",
-      "status": "requested",
-      "neededBy": [
-        "2026-11-24/GS"
-      ]
-    },
-    {
-      "mediaId": "MED2-NOV-ART-STRIP7-OKA-2",
-      "version": 1,
-      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la deuxième case.",
-      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested",

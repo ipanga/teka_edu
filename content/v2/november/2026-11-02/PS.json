@@ -27,9 +27,9 @@
             "version": 2
           },
           "promptFr": "Écoute : « cui-cui, cui-cui ». Qui fait « cui-cui » ?",
-          "helpFr": "C’est un petit animal qui chante dans l’arbre.",
+          "helpFr": "Redis « cui-cui » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cui-cui » ?",
           "positiveFr": "Oui : l’oiseau fait « cui-cui ».",
-          "retryFr": "Pas encore. Écoute encore : « cui-cui ». Cherche le petit animal qui chante.",
+          "retryFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -90,9 +90,9 @@
             "version": 2
           },
           "promptFr": "Écoute : « bêê, bêê ». Qui fait « bêê » ?",
-          "helpFr": "C’est un animal avec des cornes. Il mange de l’herbe.",
+          "helpFr": "Redis « bêê » tout doucement, avec la voix. Pense à chaque animal : lequel fait « bêê » ?",
           "positiveFr": "Oui : la chèvre fait « bêê ».",
-          "retryFr": "Pas encore. Écoute encore : « bêê ». Cherche l’animal qui a des cornes.",
+          "retryFr": "Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -153,9 +153,9 @@
             "version": 1
           },
           "promptFr": "Écoute : « ouaf, ouaf ». Qui fait « ouaf » ?",
-          "helpFr": "Cet animal aboie quand quelqu’un arrive au portail.",
+          "helpFr": "Redis « ouaf » tout doucement, avec la voix. Pense à chaque animal : lequel fait « ouaf » ?",
           "positiveFr": "Oui : le chien fait « ouaf, ouaf ».",
-          "retryFr": "Pas encore. Écoute : « ouaf, ouaf ». Qui aboie ?",
+          "retryFr": "Pas encore. Écoute encore : « ouaf ». Cet animal-là fait un autre bruit.",
           "params": {
             "choices": [
               {
@@ -345,7 +345,7 @@
         "usedBy": [
           "PS:ps1102-1:help_audio"
         ],
-        "transcriptFr": "C’est un petit animal qui chante dans l’arbre."
+        "transcriptFr": "Redis « cui-cui » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cui-cui » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1102-1-POS",
@@ -369,7 +369,7 @@
         "usedBy": [
           "PS:ps1102-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore : « cui-cui ». Cherche le petit animal qui chante."
+        "transcriptFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1102-2-INTRO",
@@ -405,7 +405,7 @@
         "usedBy": [
           "PS:ps1102-2:help_audio"
         ],
-        "transcriptFr": "C’est un animal avec des cornes. Il mange de l’herbe."
+        "transcriptFr": "Redis « bêê » tout doucement, avec la voix. Pense à chaque animal : lequel fait « bêê » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1102-2-POS",
@@ -429,7 +429,7 @@
         "usedBy": [
           "PS:ps1102-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore : « bêê ». Cherche l’animal qui a des cornes."
+        "transcriptFr": "Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1102-3-INTRO",
@@ -465,7 +465,7 @@
         "usedBy": [
           "PS:ps1102-3:help_audio"
         ],
-        "transcriptFr": "Cet animal aboie quand quelqu’un arrive au portail."
+        "transcriptFr": "Redis « ouaf » tout doucement, avec la voix. Pense à chaque animal : lequel fait « ouaf » ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1102-3-POS",
@@ -489,7 +489,7 @@
         "usedBy": [
           "PS:ps1102-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « ouaf, ouaf ». Qui aboie ?"
+        "transcriptFr": "Pas encore. Écoute encore : « ouaf ». Cet animal-là fait un autre bruit."
       }
     ]
   }

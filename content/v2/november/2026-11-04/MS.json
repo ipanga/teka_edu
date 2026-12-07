@@ -151,7 +151,7 @@
           "key": "ms1104-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.MS.01",
-          "introFr": "L’histoire finit bien. Écoute encore la dernière phrase : « Puis Nino lui donne de l’eau. »",
+          "introFr": "L’histoire finit bien. Pense à ce qui arrive tout à la fin.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-PS-GOAT",
             "version": 1
@@ -159,7 +159,7 @@
           "promptFr": "Touche l’image de la fin de l’histoire.",
           "helpFr": "La fin, c’est le dernier moment. Que fait Nino pour sa chèvre, tout à la fin ?",
           "positiveFr": "Oui : à la fin, Nino donne de l’eau à sa chèvre, et Sara la caresse.",
-          "retryFr": "Pas encore. Tout à la fin, la chèvre est calme. Elle boit.",
+          "retryFr": "Pas encore. À la fin, la chèvre n’est plus dans le potager : elle est revenue près de la maison.",
           "params": {
             "choices": [
               {
@@ -421,7 +421,7 @@
         "usedBy": [
           "MS:ms1104-3:intro_audio"
         ],
-        "transcriptFr": "L’histoire finit bien. Écoute encore la dernière phrase : « Puis Nino lui donne de l’eau. »"
+        "transcriptFr": "L’histoire finit bien. Pense à ce qui arrive tout à la fin."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1104-3-PROMPT",
@@ -469,7 +469,7 @@
         "usedBy": [
           "MS:ms1104-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Tout à la fin, la chèvre est calme. Elle boit."
+        "transcriptFr": "Pas encore. À la fin, la chèvre n’est plus dans le potager : elle est revenue près de la maison."
       }
     ]
   }

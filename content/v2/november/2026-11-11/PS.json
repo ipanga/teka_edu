@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Les mots du repas",
-      "parentSummaryFr": "Votre enfant écoute des mots du repas (le pain, la marmite) et touche la bonne image. Ensuite, avec vous, il entend des mots bien dits et les répète s’il en a envie. Ce moment se fait avec vous ; l’application n’écoute pas votre enfant. À table, si vous voulez, nommez les objets avec lui. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute des mots du repas et touche la bonne image, puis range des objets de la maison : à la cuisine (la marmite, la cuillère) ou avec les habits (la chemise, le pantalon). Ensuite, avec vous, il entend des mots bien dits et les répète s’il en a envie. Ce moment se fait avec vous ; l’application n’écoute pas votre enfant. C’est facultatif.",
       "objectiveIds": [
         "LAN.VOC.PS.01",
         "LAN.ARTIC.PS.01"
@@ -83,45 +83,74 @@
         },
         {
           "key": "ps1111-2",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "LAN.VOC.PS.01",
-          "introFr": "Maman fait cuire le riz sur le feu. Écoute le nom d’un autre objet de la cuisine.",
+          "introFr": "Dans la maison, chaque chose a sa place. Les choses pour cuisiner vont à la cuisine. Les habits vont avec les habits.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche la marmite.",
-          "helpFr": "La marmite est grande. On y fait cuire le repas.",
-          "positiveFr": "Oui, c’est la marmite.",
-          "retryFr": "Pas encore. Écoute : « la marmite ». Cherche la grande chose pour cuire.",
+          "promptFr": "Range chaque chose : à la cuisine, ou avec les habits.",
+          "helpFr": "Écoute le nom de chaque chose. Est-ce qu’on cuisine avec, ou est-ce qu’on le met sur soi ?",
+          "positiveFr": "Oui : la marmite et la cuillère vont à la cuisine. La chemise et le pantalon vont avec les habits.",
+          "retryFr": "Pas encore. Une chose n’est pas à sa place. Est-ce qu’on cuisine avec, ou est-ce qu’on le met sur soi ?",
           "params": {
-            "choices": [
+            "groups": [
               {
-                "key": "marmite",
-                "labelFr": "première image",
+                "key": "cuisine",
+                "labelFr": "la cuisine",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
                   "version": 1
                 }
               },
               {
-                "key": "tasse",
-                "labelFr": "deuxième image",
+                "key": "habits",
+                "labelFr": "les habits",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-CUP",
-                  "version": 1
-                }
-              },
-              {
-                "key": "cuillere",
-                "labelFr": "troisième image",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-SPOON",
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "marmite"
+            "items": [
+              {
+                "key": "marmite",
+                "labelFr": "la marmite",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "chemise",
+                "labelFr": "la chemise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              }
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1111-2-INTRO",
@@ -254,7 +283,7 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps1111-1:choice:marmite",
-          "PS:ps1111-2:choice:marmite"
+          "PS:ps1111-2:item:marmite"
         ]
       },
       {
@@ -272,6 +301,20 @@
         ]
       },
       {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-2:intro_illustration",
+          "PS:ps1111-3:intro_illustration"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
         "version": 1,
         "kind": "illustration",
@@ -281,20 +324,33 @@
         "altFr": "Un coin cuisine.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1111-2:intro_illustration"
+          "PS:ps1111-2:group:cuisine"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-CUP",
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une tasse.",
+        "altFr": "Un coin pour les habits.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1111-2:choice:tasse"
+          "PS:ps1111-2:group:habits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1111-2:item:chemise"
         ]
       },
       {
@@ -307,21 +363,21 @@
         "altFr": "Une cuillère.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1111-2:choice:cuillere",
+          "PS:ps1111-2:item:cuillere",
           "PS:ps1111-3:item:cuillere"
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "altFr": "Un pantalon.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1111-3:intro_illustration"
+          "PS:ps1111-2:item:pantalon"
         ]
       },
       {
@@ -394,7 +450,7 @@
         "usedBy": [
           "PS:ps1111-2:intro_audio"
         ],
-        "transcriptFr": "Maman fait cuire le riz sur le feu. Écoute le nom d’un autre objet de la cuisine."
+        "transcriptFr": "Dans la maison, chaque chose a sa place. Les choses pour cuisiner vont à la cuisine. Les habits vont avec les habits."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-2-PROMPT",
@@ -406,7 +462,7 @@
         "usedBy": [
           "PS:ps1111-2:prompt_audio"
         ],
-        "transcriptFr": "Touche la marmite."
+        "transcriptFr": "Range chaque chose : à la cuisine, ou avec les habits."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-2-HELP",
@@ -418,7 +474,7 @@
         "usedBy": [
           "PS:ps1111-2:help_audio"
         ],
-        "transcriptFr": "La marmite est grande. On y fait cuire le repas."
+        "transcriptFr": "Écoute le nom de chaque chose. Est-ce qu’on cuisine avec, ou est-ce qu’on le met sur soi ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-2-POS",
@@ -430,7 +486,7 @@
         "usedBy": [
           "PS:ps1111-2:positive_audio"
         ],
-        "transcriptFr": "Oui, c’est la marmite."
+        "transcriptFr": "Oui : la marmite et la cuillère vont à la cuisine. La chemise et le pantalon vont avec les habits."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-2-RETRY",
@@ -442,7 +498,7 @@
         "usedBy": [
           "PS:ps1111-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « la marmite ». Cherche la grande chose pour cuire."
+        "transcriptFr": "Pas encore. Une chose n’est pas à sa place. Est-ce qu’on cuisine avec, ou est-ce qu’on le met sur soi ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-3-INTRO",

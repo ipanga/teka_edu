@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "J’écoute bien, je dis bien",
-      "parentSummaryFr": "Votre enfant écoute des mots qui commencent presque pareil (balle, balai ; poisson, poivron) et touche l’image du mot entendu. Ensuite, avec vous, il entend ces mots bien dits et les répète s’il en a envie. Ce moment se fait avec vous ; l’application n’écoute pas votre enfant. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute des mots qui commencent pareil (poule, poupée, poussin ; poisson, poivron) et touche l’image du mot entendu. Ensuite, avec vous, il entend des mots bien dits et les répète s’il en a envie. Ce moment se fait avec vous ; l’application n’écoute pas votre enfant. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.PS.01",
         "LAN.ARTIC.PS.01"
@@ -22,35 +22,43 @@
           "key": "ps1125-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.PS.01",
-          "introFr": "Deux mots peuvent commencer pareil et finir autrement. Écoute bien la fin du mot.",
+          "introFr": "Des mots peuvent commencer pareil et finir autrement. Écoute bien chaque mot jusqu’au bout.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche le balai.",
-          "helpFr": "Écoute : « balai ». Le balai sert à nettoyer le sol.",
-          "positiveFr": "Oui, c’est le balai.",
-          "retryFr": "Pas encore. Écoute : « balai », jusqu’au bout. Cherche ce qui nettoie le sol.",
+          "promptFr": "Touche la poupée.",
+          "helpFr": "Écoute bien : « poupée ». Redis-le avec moi, jusqu’au bout.",
+          "positiveFr": "Oui, c’est la poupée.",
+          "retryFr": "Pas encore. Écoute encore : « poupée ». Les trois mots commencent pareil : écoute bien la fin.",
           "params": {
             "choices": [
               {
-                "key": "balle",
+                "key": "poule",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-BALL",
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poupee",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
                   "version": 1
                 }
               },
               {
-                "key": "balai",
-                "labelFr": "deuxième image",
+                "key": "poussin",
+                "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "balai"
+            "correctKey": "poupee"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-PS-1125-1-INTRO",
@@ -83,9 +91,9 @@
             "version": 1
           },
           "promptFr": "Touche le poivron.",
-          "helpFr": "Écoute : « poivron ». C’est un légume vert ou rouge.",
+          "helpFr": "Écoute bien : « poivron ». Pas « poisson ». Redis-le avec moi, jusqu’au bout.",
           "positiveFr": "Oui, c’est le poivron.",
-          "retryFr": "Pas encore. Écoute : « poivron », pas « poisson ». Cherche le légume.",
+          "retryFr": "Pas encore. Écoute encore : « poivron ». Redis-le tout doucement, jusqu’au bout.",
           "params": {
             "choices": [
               {
@@ -217,44 +225,56 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka balaie.",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1125-1:intro_illustration"
+          "PS:ps1125-1:intro_illustration",
+          "PS:ps1125-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-BALL",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une balle.",
+        "altFr": "Une poule.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1125-1:choice:balle",
-          "PS:ps1125-3:item:balle"
+          "PS:ps1125-1:choice:poule"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un balai.",
+        "altFr": "Une poupée.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1125-1:choice:balai",
-          "PS:ps1125-3:item:balai"
+          "PS:ps1125-1:choice:poupee"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-1:choice:poussin"
         ]
       },
       {
@@ -312,16 +332,29 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "mediaId": "MED2-P04-ART-BALL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "altFr": "Une balle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1125-3:intro_illustration"
+          "PS:ps1125-3:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-3:item:balai"
         ]
       },
       {
@@ -334,7 +367,7 @@
         "usedBy": [
           "PS:ps1125-1:intro_audio"
         ],
-        "transcriptFr": "Deux mots peuvent commencer pareil et finir autrement. Écoute bien la fin du mot."
+        "transcriptFr": "Des mots peuvent commencer pareil et finir autrement. Écoute bien chaque mot jusqu’au bout."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-1-PROMPT",
@@ -346,7 +379,7 @@
         "usedBy": [
           "PS:ps1125-1:prompt_audio"
         ],
-        "transcriptFr": "Touche le balai."
+        "transcriptFr": "Touche la poupée."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-1-HELP",
@@ -358,7 +391,7 @@
         "usedBy": [
           "PS:ps1125-1:help_audio"
         ],
-        "transcriptFr": "Écoute : « balai ». Le balai sert à nettoyer le sol."
+        "transcriptFr": "Écoute bien : « poupée ». Redis-le avec moi, jusqu’au bout."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-1-POS",
@@ -370,7 +403,7 @@
         "usedBy": [
           "PS:ps1125-1:positive_audio"
         ],
-        "transcriptFr": "Oui, c’est le balai."
+        "transcriptFr": "Oui, c’est la poupée."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-1-RETRY",
@@ -382,7 +415,7 @@
         "usedBy": [
           "PS:ps1125-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « balai », jusqu’au bout. Cherche ce qui nettoie le sol."
+        "transcriptFr": "Pas encore. Écoute encore : « poupée ». Les trois mots commencent pareil : écoute bien la fin."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-2-INTRO",
@@ -418,7 +451,7 @@
         "usedBy": [
           "PS:ps1125-2:help_audio"
         ],
-        "transcriptFr": "Écoute : « poivron ». C’est un légume vert ou rouge."
+        "transcriptFr": "Écoute bien : « poivron ». Pas « poisson ». Redis-le avec moi, jusqu’au bout."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-2-POS",
@@ -442,7 +475,7 @@
         "usedBy": [
           "PS:ps1125-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « poivron », pas « poisson ». Cherche le légume."
+        "transcriptFr": "Pas encore. Écoute encore : « poivron ». Redis-le tout doucement, jusqu’au bout."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1125-3-INTRO",

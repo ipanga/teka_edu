@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Fruits, légumes ou outils ?",
-      "parentSummaryFr": "Votre enfant range des images en familles : les fruits, les légumes, les outils, puis ce qui sert au jardin et ce qui sert à la cuisine. Ensuite, avec vous, il dit une phrase plus longue avec « dans » ou « parce que » : l’application ne l’observe pas. C’est facultatif.",
+      "titleFr": "Fruits, outils ou habits ?",
+      "parentSummaryFr": "Votre enfant range des images en familles : les fruits, les outils, les habits, puis ce qui sert au jardin et ce qui sert à la cuisine. Ensuite, avec vous, il dit une phrase plus longue avec « dans » ou « parce que » : l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.VOC.MS.02",
         "LAN.SYN.MS.02"
@@ -22,39 +22,39 @@
           "key": "ms1124-1",
           "kind": "sort_by_group",
           "objectiveId": "LAN.VOC.MS.02",
-          "introFr": "Les mots vont en familles. La banane est un fruit. Le marteau est un outil : on s’en sert pour travailler.",
+          "introFr": "Les mots vont en familles. La banane est un fruit. Le marteau est un outil : on s’en sert pour travailler. La robe est un habit : on la met sur soi.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range chaque image : fruit, légume ou outil.",
-          "helpFr": "Demande-toi : est-ce qu’on le mange ? Fruit sucré, ou légume ? Ou est-ce qu’on s’en sert pour travailler ?",
-          "positiveFr": "Oui : la pomme, le citron et l’ananas sont des fruits. Le poivron est un légume. La pince et le râteau sont des outils.",
-          "retryFr": "Pas encore. Une image n’est pas dans sa famille. Est-ce qu’on la mange ?",
+          "promptFr": "Range chaque image : fruit, outil ou habit.",
+          "helpFr": "Demande-toi : est-ce qu’on le mange ? Est-ce qu’on s’en sert pour travailler ? Ou est-ce qu’on le met sur soi ?",
+          "positiveFr": "Oui : la pomme, le citron et l’ananas sont des fruits. La pince et le râteau sont des outils. La chemise et le pantalon sont des habits.",
+          "retryFr": "Pas encore. Une image n’est pas dans sa famille. Se mange-t-elle, sert-elle à travailler, ou la met-on sur soi ?",
           "params": {
             "groups": [
               {
                 "key": "fruits",
-                "labelFr": "les fruits",
+                "labelFr": "les fruits, comme la banane",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
-                  "version": 1
-                }
-              },
-              {
-                "key": "legumes",
-                "labelFr": "les légumes",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
                 }
               },
               {
                 "key": "outils",
-                "labelFr": "les outils",
+                "labelFr": "les outils, comme le marteau",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-BASKET",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "habits",
+                "labelFr": "les habits, comme la robe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+                  "version": 1
                 }
               }
             ],
@@ -78,13 +78,13 @@
                 "groupKey": "outils"
               },
               {
-                "key": "poivron",
-                "labelFr": "le poivron",
+                "key": "chemise",
+                "labelFr": "la chemise",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
                   "version": 1
                 },
-                "groupKey": "legumes"
+                "groupKey": "habits"
               },
               {
                 "key": "citron",
@@ -103,6 +103,15 @@
                   "version": 1
                 },
                 "groupKey": "outils"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "habits"
               },
               {
                 "key": "ananas",
@@ -310,6 +319,33 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:intro_illustration",
+          "MS:ms1124-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:group:fruits"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
         "version": 1,
         "kind": "illustration",
@@ -319,48 +355,21 @@
         "altFr": "Un marteau.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1124-1:intro_illustration",
+          "MS:ms1124-1:group:outils",
           "MS:ms1124-3:item:marteau"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "mediaId": "MED2-P04-ART-B2-MS-DRESS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un panier rouge.",
+        "altFr": "Une robe.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1124-1:group:fruits"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un panier jaune.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1124-1:group:legumes"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-ART-BASKET",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un panier tressé, vide.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1124-1:group:outils",
-          "MS:ms1124-3:item:panier"
+          "MS:ms1124-1:group:habits"
         ]
       },
       {
@@ -391,16 +400,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un poivron.",
+        "altFr": "Une chemise.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1124-1:item:poivron"
+          "MS:ms1124-1:item:chemise"
         ]
       },
       {
@@ -427,6 +436,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1124-1:item:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1124-1:item:pantalon"
         ]
       },
       {
@@ -547,16 +569,16 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "altFr": "Un panier tressé, vide.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1124-3:intro_illustration"
+          "MS:ms1124-3:item:panier"
         ]
       },
       {
@@ -569,7 +591,7 @@
         "usedBy": [
           "MS:ms1124-1:intro_audio"
         ],
-        "transcriptFr": "Les mots vont en familles. La banane est un fruit. Le marteau est un outil : on s’en sert pour travailler."
+        "transcriptFr": "Les mots vont en familles. La banane est un fruit. Le marteau est un outil : on s’en sert pour travailler. La robe est un habit : on la met sur soi."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1124-1-PROMPT",
@@ -581,7 +603,7 @@
         "usedBy": [
           "MS:ms1124-1:prompt_audio"
         ],
-        "transcriptFr": "Range chaque image : fruit, légume ou outil."
+        "transcriptFr": "Range chaque image : fruit, outil ou habit."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1124-1-HELP",
@@ -593,7 +615,7 @@
         "usedBy": [
           "MS:ms1124-1:help_audio"
         ],
-        "transcriptFr": "Demande-toi : est-ce qu’on le mange ? Fruit sucré, ou légume ? Ou est-ce qu’on s’en sert pour travailler ?"
+        "transcriptFr": "Demande-toi : est-ce qu’on le mange ? Est-ce qu’on s’en sert pour travailler ? Ou est-ce qu’on le met sur soi ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1124-1-POS",
@@ -605,7 +627,7 @@
         "usedBy": [
           "MS:ms1124-1:positive_audio"
         ],
-        "transcriptFr": "Oui : la pomme, le citron et l’ananas sont des fruits. Le poivron est un légume. La pince et le râteau sont des outils."
+        "transcriptFr": "Oui : la pomme, le citron et l’ananas sont des fruits. La pince et le râteau sont des outils. La chemise et le pantalon sont des habits."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1124-1-RETRY",
@@ -617,7 +639,7 @@
         "usedBy": [
           "MS:ms1124-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une image n’est pas dans sa famille. Est-ce qu’on la mange ?"
+        "transcriptFr": "Pas encore. Une image n’est pas dans sa famille. Se mange-t-elle, sert-elle à travailler, ou la met-on sur soi ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1124-2-INTRO",

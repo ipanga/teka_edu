@@ -93,7 +93,7 @@
           "promptFr": "Touche la file où fleur et feuille reviennent chacune à son tour.",
           "helpFr": "Montre chaque image : fleur, feuille, fleur, feuille. Est-ce toujours comme ça ?",
           "positiveFr": "Oui : fleur, feuille, fleur, feuille. Chacune revient à son tour.",
-          "retryFr": "Pas encore. Dans l’autre file, il y a deux fleurs ensemble. Cherche fleur, feuille, fleur, feuille.",
+          "retryFr": "Pas encore. Dans cette file, il y a deux fleurs ensemble. Cherche fleur, feuille, fleur, feuille.",
           "params": {
             "choices": [
               {
@@ -436,7 +436,7 @@
         "usedBy": [
           "PS:ps1117-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dans l’autre file, il y a deux fleurs ensemble. Cherche fleur, feuille, fleur, feuille."
+        "transcriptFr": "Pas encore. Dans cette file, il y a deux fleurs ensemble. Cherche fleur, feuille, fleur, feuille."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1117-3-INTRO",

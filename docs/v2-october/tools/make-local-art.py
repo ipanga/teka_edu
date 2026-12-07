@@ -432,6 +432,9 @@ def render_split(lib, code, a, b):
 ON_TOP = {"CHAIR": 0.50, "TABLE": 0.12, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 0.15, "BOOK": 0.10}
 
 
+UNDER_CUT = {"CHAIR": 0.55, "TABLE": 0.25}
+
+
 def render_pos(lib, item, rel, sup):
     """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series."""
     im = canvas()
@@ -442,14 +445,24 @@ def render_pos(lib, item, rel, sup):
     st, sm = lib.sprite(sup, THRESH.get(sup, 34))
     it, imeta = lib.sprite(item, THRESH.get(item, 34))
     stile = fit(st, 360 if sup == "TABLE" else 300, big)
-    itile = fit(it, 120, 120)
+    itile = fit(it, 100, 100)  # one item scale for every relation (AI review round 1, m15)
     if rel == "NEXT":
         paste_bottom(im, stile, 190, ground)
         paste_bottom(im, itile, 410, ground)
     elif rel == "UNDER":
+        # the item stands between the legs; the support's lower part (below the seat or top) is drawn again in front,
+        # so the item reads as under it, not in front of it
         paste_bottom(im, stile, S // 2, ground)
-        paste_bottom(im, fit(it, 100, 100), S // 2, ground)
-        # the support legs are drawn again in front would hide the item; keep the item fully visible under the seat
+        paste_bottom(im, fit(it, 90, 90), S // 2, ground)
+        top = ground - stile.height
+        cut = int(stile.height * UNDER_CUT.get(sup, 0.55))
+        front = stile.crop((0, cut, stile.width, stile.height))
+        legs = Image.new("RGBA", front.size, (0, 0, 0, 0))
+        # keep only the outer quarters (the legs), so the item stays visible between them
+        q = front.width // 4
+        legs.alpha_composite(front.crop((0, 0, q, front.height)), (0, 0))
+        legs.alpha_composite(front.crop((front.width - q, 0, front.width, front.height)), (front.width - q, 0))
+        im.alpha_composite(legs, (int(S // 2 - stile.width / 2), int(top + cut)))
     elif rel == "ON":
         paste_bottom(im, stile, S // 2, ground)
         top = ground - stile.height + stile.height * ON_TOP.get(sup, 0.1)

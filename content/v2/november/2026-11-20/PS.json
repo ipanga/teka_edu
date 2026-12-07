@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Rouge, jaune, bleu : on range",
-      "parentSummaryFr": "Votre enfant range des objets selon leur couleur (rouge ou jaune), puis selon leur famille (les fruits ou les jouets). Ensuite, avec vous, il joue à commencer, s’arrêter et demander de l’aide pendant le rangement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant range des objets selon leur couleur (rouge, jaune ou bleu), puis selon leur famille (les fruits ou les jouets). Ensuite, avec vous, il joue à commencer, s’arrêter et demander de l’aide pendant le rangement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.VOC.PS.02",
         "C1.VIVRE.PS.01"
@@ -22,40 +22,48 @@
           "key": "ps1120-1",
           "kind": "sort_by_group",
           "objectiveId": "LAN.VOC.PS.02",
-          "introFr": "Oka range sa chambre. Il a un panier rouge et un panier jaune. Chaque chose va dans le panier de sa couleur.",
+          "introFr": "Un enfant range ses affaires. Chaque chose va avec la balle de sa couleur : rouge, jaune ou bleue.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
             "version": 1
           },
-          "promptFr": "Range chaque chose dans le panier de sa couleur.",
-          "helpFr": "Regarde la couleur de la chose, puis la couleur du panier.",
-          "positiveFr": "Oui : les choses rouges dans le panier rouge, les jaunes dans le panier jaune.",
-          "retryFr": "Pas encore. Une chose n’est pas dans le panier de sa couleur. Regarde bien.",
+          "promptFr": "Range chaque chose avec la balle de sa couleur.",
+          "helpFr": "Regarde la couleur de la chose, puis la couleur de la balle.",
+          "positiveFr": "Oui : la tomate et le tissu sont rouges, le citron et la banane sont jaunes, la tasse et le seau sont bleus.",
+          "retryFr": "Pas encore. Une chose n’est pas avec la balle de sa couleur. Regarde bien.",
           "params": {
             "groups": [
               {
                 "key": "rouge",
-                "labelFr": "le panier rouge",
+                "labelFr": "la balle rouge",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
                   "version": 1
                 }
               },
               {
                 "key": "jaune",
-                "labelFr": "le panier jaune",
+                "labelFr": "la balle jaune",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bleu",
+                "labelFr": "la balle bleue",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
                   "version": 1
                 }
               }
             ],
             "items": [
               {
-                "key": "balle",
-                "labelFr": "la balle",
+                "key": "tomate",
+                "labelFr": "la tomate",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
                   "version": 1
                 },
                 "groupKey": "rouge"
@@ -70,22 +78,13 @@
                 "groupKey": "jaune"
               },
               {
-                "key": "tomate",
-                "labelFr": "la tomate",
+                "key": "tasse",
+                "labelFr": "la tasse",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "mediaId": "MED2-P04-ART-CUP",
                   "version": 1
                 },
-                "groupKey": "rouge"
-              },
-              {
-                "key": "eponge",
-                "labelFr": "l’éponge",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
-                  "version": 1
-                },
-                "groupKey": "jaune"
+                "groupKey": "bleu"
               },
               {
                 "key": "tissu",
@@ -104,6 +103,15 @@
                   "version": 1
                 },
                 "groupKey": "jaune"
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "bleu"
               }
             ]
           },
@@ -316,32 +324,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un panier rouge.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps1120-1:group:rouge"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un panier jaune.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps1120-1:group:jaune"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
         "version": 1,
         "kind": "illustration",
@@ -351,20 +333,33 @@
         "altFr": "Une balle rouge.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1120-1:item:balle"
+          "PS:ps1120-1:group:rouge"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un citron.",
+        "altFr": "Une balle jaune.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1120-1:item:citron"
+          "PS:ps1120-1:group:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:group:bleu"
         ]
       },
       {
@@ -381,16 +376,29 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une éponge de cuisine jaune.",
+        "altFr": "Un citron.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1120-1:item:eponge"
+          "PS:ps1120-1:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:tasse"
         ]
       },
       {
@@ -417,6 +425,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps1120-1:item:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:seau"
         ]
       },
       {
@@ -560,7 +581,7 @@
         "usedBy": [
           "PS:ps1120-1:intro_audio"
         ],
-        "transcriptFr": "Oka range sa chambre. Il a un panier rouge et un panier jaune. Chaque chose va dans le panier de sa couleur."
+        "transcriptFr": "Un enfant range ses affaires. Chaque chose va avec la balle de sa couleur : rouge, jaune ou bleue."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1120-1-PROMPT",
@@ -572,7 +593,7 @@
         "usedBy": [
           "PS:ps1120-1:prompt_audio"
         ],
-        "transcriptFr": "Range chaque chose dans le panier de sa couleur."
+        "transcriptFr": "Range chaque chose avec la balle de sa couleur."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1120-1-HELP",
@@ -584,7 +605,7 @@
         "usedBy": [
           "PS:ps1120-1:help_audio"
         ],
-        "transcriptFr": "Regarde la couleur de la chose, puis la couleur du panier."
+        "transcriptFr": "Regarde la couleur de la chose, puis la couleur de la balle."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1120-1-POS",
@@ -596,7 +617,7 @@
         "usedBy": [
           "PS:ps1120-1:positive_audio"
         ],
-        "transcriptFr": "Oui : les choses rouges dans le panier rouge, les jaunes dans le panier jaune."
+        "transcriptFr": "Oui : la tomate et le tissu sont rouges, le citron et la banane sont jaunes, la tasse et le seau sont bleus."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1120-1-RETRY",
@@ -608,7 +629,7 @@
         "usedBy": [
           "PS:ps1120-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une chose n’est pas dans le panier de sa couleur. Regarde bien."
+        "transcriptFr": "Pas encore. Une chose n’est pas avec la balle de sa couleur. Regarde bien."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1120-2-INTRO",

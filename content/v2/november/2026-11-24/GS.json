@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Lundi, mardi, mercredi",
-      "parentSummaryFr": "Votre enfant utilise une bande de sept cases pour les sept jours de la semaine, de lundi à dimanche : il trouve le jour d’après mardi, range lundi, mardi, mercredi, puis hier, aujourd’hui et demain quand on est jeudi. À la maison, si vous voulez, dites chaque matin le nom du jour. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant utilise une bande de sept cases pour les sept jours de la semaine, de lundi à dimanche : il trouve le jour d’après mardi, retrouve la case de jeudi en disant les jours, puis trouve hier quand on est samedi. À la maison, si vous voulez, dites chaque matin le nom du jour. C’est facultatif.",
       "objectiveIds": [
         "TEM.TIME.GS.01"
       ],
@@ -26,7 +26,7 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Demain, c’est le jour d’après mardi. Touche la bande où Oka est sur demain.",
+          "promptFr": "Demain, c’est le jour d’après mardi. Touche la bande où Oka est sur le jour de demain.",
           "helpFr": "Dis les jours un par un depuis lundi. Quel jour vient juste après mardi ?",
           "positiveFr": "Oui : après mardi vient mercredi, la troisième case.",
           "retryFr": "Pas encore. Demain, c’est une seule case après mardi.",
@@ -82,49 +82,45 @@
         },
         {
           "key": "gs1124-2",
-          "kind": "order_sequence",
+          "kind": "listen_and_choose",
           "objectiveId": "TEM.TIME.GS.01",
-          "introFr": "Les jours de la semaine reviennent toujours dans le même ordre : lundi, mardi, mercredi, et ainsi de suite.",
+          "introFr": "Les jours de la semaine reviennent toujours dans le même ordre. Sur la bande, la première case, c’est lundi.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range les bandes dans l’ordre des jours : lundi, mardi, mercredi.",
-          "helpFr": "Lundi, c’est la première case. Cherche la bande où Oka est tout au début.",
-          "positiveFr": "Oui : lundi, mardi, mercredi. Oka avance d’une case chaque jour.",
-          "retryFr": "Pas encore. Dis les jours depuis lundi et regarde où est Oka sur chaque bande.",
+          "promptFr": "Touche la bande où Oka est sur jeudi.",
+          "helpFr": "Pose ton doigt sur la première case, lundi. Dis les jours, une case à chaque jour, jusqu’à jeudi.",
+          "positiveFr": "Oui : lundi, mardi, mercredi, jeudi. Jeudi est la quatrième case.",
+          "retryFr": "Pas encore. Redis les jours depuis lundi, une case à chaque jour. Où arrive jeudi ?",
           "params": {
-            "items": [
-              {
-                "key": "lundi",
-                "labelFr": "lundi",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-STRIP7-OKA-1",
-                  "version": 1
-                }
-              },
-              {
-                "key": "mardi",
-                "labelFr": "mardi",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-STRIP7-OKA-2",
-                  "version": 1
-                }
-              },
+            "choices": [
               {
                 "key": "mercredi",
-                "labelFr": "mercredi",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
                   "version": 1
                 }
+              },
+              {
+                "key": "vendredi",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jeudi",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-4",
+                  "version": 1
+                }
               }
             ],
-            "startOrder": [
-              "mercredi",
-              "lundi",
-              "mardi"
-            ]
+            "correctKey": "jeudi"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1124-2-INTRO",
@@ -149,49 +145,45 @@
         },
         {
           "key": "gs1124-3",
-          "kind": "order_sequence",
+          "kind": "listen_and_choose",
           "objectiveId": "TEM.TIME.GS.01",
-          "introFr": "Aujourd’hui, c’est jeudi. Hier, c’était le jour d’avant. Demain, ce sera le jour d’après.",
+          "introFr": "Aujourd’hui, c’est samedi. Hier, c’était le jour d’avant. Demain, ce sera le jour d’après.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range les bandes : hier, aujourd’hui, puis demain.",
-          "helpFr": "Jeudi est au milieu. Quel jour vient juste avant jeudi ? Et juste après ?",
-          "positiveFr": "Oui : hier mercredi, aujourd’hui jeudi, demain vendredi.",
-          "retryFr": "Pas encore. Hier vient avant aujourd’hui. Cherche le jour d’avant jeudi.",
+          "promptFr": "Aujourd’hui, c’est samedi. Touche la bande où Oka est sur hier.",
+          "helpFr": "Hier, c’est le jour juste avant aujourd’hui. Dis les jours jusqu’à samedi : lequel vient juste avant ?",
+          "positiveFr": "Oui : hier, c’était vendredi, la cinquième case.",
+          "retryFr": "Pas encore. Hier, c’est le jour d’avant, pas le jour d’après. Dis les jours jusqu’à samedi.",
           "params": {
-            "items": [
+            "choices": [
               {
-                "key": "hier",
-                "labelFr": "mercredi",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
-                  "version": 1
-                }
-              },
-              {
-                "key": "aujourdhui",
-                "labelFr": "jeudi",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-4",
-                  "version": 1
-                }
-              },
-              {
-                "key": "demain",
-                "labelFr": "vendredi",
+                "key": "vendredi",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-STRIP7-OKA-5",
                   "version": 1
                 }
+              },
+              {
+                "key": "samedi",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jeudi",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-4",
+                  "version": 1
+                }
               }
             ],
-            "startOrder": [
-              "demain",
-              "hier",
-              "aujourdhui"
-            ]
+            "correctKey": "vendredi"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1124-3-INTRO",
@@ -248,8 +240,7 @@
         "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la première case.",
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
         "usedBy": [
-          "GS:gs1124-1:choice:lundi",
-          "GS:gs1124-2:item:lundi"
+          "GS:gs1124-1:choice:lundi"
         ]
       },
       {
@@ -263,8 +254,7 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
         "usedBy": [
           "GS:gs1124-1:choice:mercredi",
-          "GS:gs1124-2:item:mercredi",
-          "GS:gs1124-3:item:hier"
+          "GS:gs1124-2:choice:mercredi"
         ]
       },
       {
@@ -278,20 +268,8 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
         "usedBy": [
           "GS:gs1124-1:choice:jeudi",
-          "GS:gs1124-3:item:aujourdhui"
-        ]
-      },
-      {
-        "mediaId": "MED2-NOV-ART-STRIP7-OKA-2",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la deuxième case.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
-        "usedBy": [
-          "GS:gs1124-2:item:mardi"
+          "GS:gs1124-2:choice:jeudi",
+          "GS:gs1124-3:choice:jeudi"
         ]
       },
       {
@@ -304,7 +282,21 @@
         "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la cinquième case.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
         "usedBy": [
-          "GS:gs1124-3:item:demain"
+          "GS:gs1124-2:choice:vendredi",
+          "GS:gs1124-3:choice:vendredi"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP7-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la sixième case.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+        "usedBy": [
+          "GS:gs1124-3:choice:samedi"
         ]
       },
       {
@@ -329,7 +321,7 @@
         "usedBy": [
           "GS:gs1124-1:prompt_audio"
         ],
-        "transcriptFr": "Demain, c’est le jour d’après mardi. Touche la bande où Oka est sur demain."
+        "transcriptFr": "Demain, c’est le jour d’après mardi. Touche la bande où Oka est sur le jour de demain."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-1-HELP",
@@ -377,7 +369,7 @@
         "usedBy": [
           "GS:gs1124-2:intro_audio"
         ],
-        "transcriptFr": "Les jours de la semaine reviennent toujours dans le même ordre : lundi, mardi, mercredi, et ainsi de suite."
+        "transcriptFr": "Les jours de la semaine reviennent toujours dans le même ordre. Sur la bande, la première case, c’est lundi."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-2-PROMPT",
@@ -389,7 +381,7 @@
         "usedBy": [
           "GS:gs1124-2:prompt_audio"
         ],
-        "transcriptFr": "Range les bandes dans l’ordre des jours : lundi, mardi, mercredi."
+        "transcriptFr": "Touche la bande où Oka est sur jeudi."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-2-HELP",
@@ -401,7 +393,7 @@
         "usedBy": [
           "GS:gs1124-2:help_audio"
         ],
-        "transcriptFr": "Lundi, c’est la première case. Cherche la bande où Oka est tout au début."
+        "transcriptFr": "Pose ton doigt sur la première case, lundi. Dis les jours, une case à chaque jour, jusqu’à jeudi."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-2-POS",
@@ -413,7 +405,7 @@
         "usedBy": [
           "GS:gs1124-2:positive_audio"
         ],
-        "transcriptFr": "Oui : lundi, mardi, mercredi. Oka avance d’une case chaque jour."
+        "transcriptFr": "Oui : lundi, mardi, mercredi, jeudi. Jeudi est la quatrième case."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-2-RETRY",
@@ -425,7 +417,7 @@
         "usedBy": [
           "GS:gs1124-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dis les jours depuis lundi et regarde où est Oka sur chaque bande."
+        "transcriptFr": "Pas encore. Redis les jours depuis lundi, une case à chaque jour. Où arrive jeudi ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-3-INTRO",
@@ -437,7 +429,7 @@
         "usedBy": [
           "GS:gs1124-3:intro_audio"
         ],
-        "transcriptFr": "Aujourd’hui, c’est jeudi. Hier, c’était le jour d’avant. Demain, ce sera le jour d’après."
+        "transcriptFr": "Aujourd’hui, c’est samedi. Hier, c’était le jour d’avant. Demain, ce sera le jour d’après."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-3-PROMPT",
@@ -449,7 +441,7 @@
         "usedBy": [
           "GS:gs1124-3:prompt_audio"
         ],
-        "transcriptFr": "Range les bandes : hier, aujourd’hui, puis demain."
+        "transcriptFr": "Aujourd’hui, c’est samedi. Touche la bande où Oka est sur hier."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-3-HELP",
@@ -461,7 +453,7 @@
         "usedBy": [
           "GS:gs1124-3:help_audio"
         ],
-        "transcriptFr": "Jeudi est au milieu. Quel jour vient juste avant jeudi ? Et juste après ?"
+        "transcriptFr": "Hier, c’est le jour juste avant aujourd’hui. Dis les jours jusqu’à samedi : lequel vient juste avant ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-3-POS",
@@ -473,7 +465,7 @@
         "usedBy": [
           "GS:gs1124-3:positive_audio"
         ],
-        "transcriptFr": "Oui : hier mercredi, aujourd’hui jeudi, demain vendredi."
+        "transcriptFr": "Oui : hier, c’était vendredi, la cinquième case."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1124-3-RETRY",
@@ -485,7 +477,7 @@
         "usedBy": [
           "GS:gs1124-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Hier vient avant aujourd’hui. Cherche le jour d’avant jeudi."
+        "transcriptFr": "Pas encore. Hier, c’est le jour d’avant, pas le jour d’après. Dis les jours jusqu’à samedi."
       }
     ]
   }

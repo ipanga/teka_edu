@@ -21,9 +21,9 @@
           "key": "ms1113-1",
           "kind": "sort_by_group",
           "objectiveId": "MAT.SHAPE.MS.01",
-          "introFr": "Une forme plate est toute mince, comme dessinée sur une feuille. Un objet en volume est épais : on peut le prendre dans la main et en faire le tour.",
+          "introFr": "Une forme plate est toute mince, comme dessinée sur une feuille. Un objet en volume est épais : on peut le prendre dans la main et en faire le tour. La feuille de papier, c’est pour les formes plates. La boîte, c’est pour les objets en volume.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Range chaque image : forme plate, ou objet en volume.",
@@ -34,17 +34,17 @@
             "groups": [
               {
                 "key": "plat",
-                "labelFr": "plat",
+                "labelFr": "plat, comme la feuille",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
                   "version": 1
                 }
               },
               {
                 "key": "volume",
-                "labelFr": "en volume",
+                "labelFr": "en volume, comme la boîte",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
                   "version": 1
                 }
               }
@@ -301,6 +301,19 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1113-1:intro_illustration"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
         "version": 1,
         "kind": "illustration",
@@ -310,31 +323,18 @@
         "altFr": "Une feuille de papier.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1113-1:intro_illustration",
+          "MS:ms1113-1:group:plat",
           "MS:ms1113-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un panier rouge.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1113-1:group:plat"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un panier jaune.",
+        "altFr": "Une grande boîte carrée près d’un tabouret.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1113-1:group:volume"
@@ -523,7 +523,7 @@
         "usedBy": [
           "MS:ms1113-1:intro_audio"
         ],
-        "transcriptFr": "Une forme plate est toute mince, comme dessinée sur une feuille. Un objet en volume est épais : on peut le prendre dans la main et en faire le tour."
+        "transcriptFr": "Une forme plate est toute mince, comme dessinée sur une feuille. Un objet en volume est épais : on peut le prendre dans la main et en faire le tour. La feuille de papier, c’est pour les formes plates. La boîte, c’est pour les objets en volume."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1113-1-PROMPT",

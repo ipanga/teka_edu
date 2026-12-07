@@ -22,15 +22,15 @@
           "key": "gs1125-1",
           "kind": "order_sequence",
           "objectiveId": "LAN.DISC.GS.01",
-          "introFr": "Écoute l’histoire. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent : Sara montre le ciel. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut.",
+          "introFr": "Écoute toute l’histoire du linge. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent : Sara montre le ciel. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Range les images dans l’ordre de l’histoire.",
-          "helpFr": "Au début, il fait soleil. À la fin, elles sont dans la maison.",
+          "helpFr": "Redis l’histoire dans ta tête. Qu’est-ce qui arrive en premier ? Regarde chaque image.",
           "positiveFr": "Oui : le linge au soleil, les nuages, les gouttes, puis le linge plié.",
-          "retryFr": "Pas encore. Pense au temps qu’il fait : d’abord le soleil, puis les nuages, puis la pluie.",
+          "retryFr": "Pas encore. L’histoire commence au soleil. Pense au temps qu’il fait ensuite.",
           "params": {
             "items": [
               {
@@ -104,17 +104,17 @@
             "version": 1
           },
           "promptFr": "Qu’est-ce que grand-mère doit prendre pour sortir ? Touche-le.",
-          "helpFr": "Il pleut. Qu’est-ce qui protège de la pluie ?",
+          "helpFr": "Pense à ce qu’il fait dehors. De quoi grand-mère a-t-elle besoin pour traverser la cour ?",
           "positiveFr": "Oui : avec un parapluie, grand-mère ne sera pas mouillée.",
-          "retryFr": "Pas encore. Cet objet ne protège pas de la pluie. Il pleut dehors : que faut-il ?",
+          "retryFr": "Pas encore. Cet objet ne l’aidera pas dehors. Que se passe-t-il dehors, à la fin de l’histoire ?",
           "params": {
             "choices": [
               {
-                "key": "balle",
-                "labelFr": "la balle",
+                "key": "panier",
+                "labelFr": "le panier",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
                 }
               },
               {
@@ -300,16 +300,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une balle.",
+        "altFr": "Un panier tressé, vide.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1125-2:choice:balle"
+          "GS:gs1125-2:choice:panier"
         ]
       },
       {
@@ -348,7 +348,7 @@
         "usedBy": [
           "GS:gs1125-1:intro_audio"
         ],
-        "transcriptFr": "Écoute l’histoire. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent : Sara montre le ciel. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut."
+        "transcriptFr": "Écoute toute l’histoire du linge. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent : Sara montre le ciel. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-1-PROMPT",
@@ -372,7 +372,7 @@
         "usedBy": [
           "GS:gs1125-1:help_audio"
         ],
-        "transcriptFr": "Au début, il fait soleil. À la fin, elles sont dans la maison."
+        "transcriptFr": "Redis l’histoire dans ta tête. Qu’est-ce qui arrive en premier ? Regarde chaque image."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-1-POS",
@@ -396,7 +396,7 @@
         "usedBy": [
           "GS:gs1125-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pense au temps qu’il fait : d’abord le soleil, puis les nuages, puis la pluie."
+        "transcriptFr": "Pas encore. L’histoire commence au soleil. Pense au temps qu’il fait ensuite."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-2-INTRO",
@@ -432,7 +432,7 @@
         "usedBy": [
           "GS:gs1125-2:help_audio"
         ],
-        "transcriptFr": "Il pleut. Qu’est-ce qui protège de la pluie ?"
+        "transcriptFr": "Pense à ce qu’il fait dehors. De quoi grand-mère a-t-elle besoin pour traverser la cour ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-2-POS",
@@ -456,7 +456,7 @@
         "usedBy": [
           "GS:gs1125-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cet objet ne protège pas de la pluie. Il pleut dehors : que faut-il ?"
+        "transcriptFr": "Pas encore. Cet objet ne l’aidera pas dehors. Que se passe-t-il dehors, à la fin de l’histoire ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-3-INTRO",

@@ -109,8 +109,8 @@ Off-screen (X) November objectives, not authored as activities (adult observatio
 introduced PS ARTIC/PHON/SHAPE/BODY, MS ARTIC/PHON/ORD/SHAPE, GS ARTIC/PHON/LET/ORD/SPACE.
 
 **What November does.**
-- *Practises* every October introduction with new items: PS whole-word sound contrasts (poisson / poussin, pelle /
-  perle, louche / bouche), silhouettes of new objects, body parts by use; MS syllable counting of new words, rank to six
+- *Practises* every October introduction with new items: PS whole-word sound contrasts (poisson / poussin, bol /
+  balle, louche / bouche), silhouettes of new objects, body parts by use; MS syllable counting of new words, rank to six
   and early strips, flat shapes vs solids, configurations with other missing parts; GS initial sound [b] by model
   words, letters N and U beside I T E F H, rank from a reference, moves of two on the strip, new routes on the October
   courtyard plan.
@@ -118,9 +118,17 @@ introduced PS ARTIC/PHON/SHAPE/BODY, MS ARTIC/PHON/ORD/SHAPE, GS ARTIC/PHON/LET/
   days of the week (the October AI review found that only morning/evening logic had been used).
 - *Introduces* what the annual plan places in November and December then practises: LAN.STORY (all grades: two told
   stories with shared scenes), LAN.DISC (MS guided description, GS sequence consistent with an account), ART.SND (sound
-  sources and voice-named sound patterns), MAT.PAT.PS (AB pair), TEM.SPACE.PS (sur / dans / à côté de), VIV.BODY.MS
+  sources and voice-named sound patterns, see the coverage note below), MAT.PAT.PS (AB pair), TEM.SPACE.PS (sur / dans / à côté de), VIV.BODY.MS
   (senses), MAT.CARD.MS.02 (successor, compose 4–5), MAT.CARD.GS.02–03 (one more / one less, compose to ten; numerals,
   number words, dot cards and collections), EVAR.REL (feelings, permission, roles; guided).
+
+**ART.SND coverage note (AI review round 1, M1).** No real sound is played in November. Every scored sound item uses
+a TTS voice imitation (« cui-cui », « boum », « tchic »), as the owner's sound rule requires. What is practised is
+the link between an onomatopoeia and its source, and the STRUCTURE of voice-named patterns (MS: AB, AAB, ABB; GS:
+ABC, AABB, AABC, by picture strip and by ear). ART.SND.PS.01 « identify a familiar sound source », ART.SND.MS.01 and
+ART.SND.GS.01 « contrasting qualities » (loud / soft, high / low) are therefore only **partially covered**: real
+sounds and qualities need the recorded sounds listed in `media/needs-sound-asset.tsv`, and loud / soft, fast / slow
+are practised only off-screen with the adult (MS 11-05, GS 11-06). No summary claims real-sound discrimination.
 
 **What it prepares in December.** December was authored first; its items for these families stand as practice after
 November: PS 12-08 « Dans le panier ou à côté ? » and 12-30 (positions with the AI ball/basket/stool set: November uses

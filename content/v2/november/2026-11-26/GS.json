@@ -91,9 +91,9 @@
             "version": 1
           },
           "promptFr": "Touche la fille qui porte un seau lourd.",
-          "helpFr": "Grand-mère dit pourquoi le seau est lourd : il est plein d’eau.",
+          "helpFr": "Écoute encore la phrase de grand-mère. Pourquoi le seau est-il lourd ?",
           "positiveFr": "Oui : le seau plein d’eau est lourd, difficile à porter.",
-          "retryFr": "Pas encore. Ce seau-là est vide. Cherche le seau plein d’eau.",
+          "retryFr": "Pas encore. Ce seau-là est vide : il est léger. Cherche le seau lourd.",
           "params": {
             "choices": [
               {
@@ -433,7 +433,7 @@
         "usedBy": [
           "GS:gs1126-2:help_audio"
         ],
-        "transcriptFr": "Grand-mère dit pourquoi le seau est lourd : il est plein d’eau."
+        "transcriptFr": "Écoute encore la phrase de grand-mère. Pourquoi le seau est-il lourd ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1126-2-POS",
@@ -457,7 +457,7 @@
         "usedBy": [
           "GS:gs1126-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ce seau-là est vide. Cherche le seau plein d’eau."
+        "transcriptFr": "Pas encore. Ce seau-là est vide : il est léger. Cherche le seau lourd."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1126-3-INTRO",
