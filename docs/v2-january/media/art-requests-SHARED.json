@@ -8,7 +8,9 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-13/GS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-BEAN-SEED",
@@ -18,7 +20,9 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-13/GS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
@@ -28,7 +32,11 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-13/GS",
+        "2027-01-14/PS",
+        "2027-01-22/GS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-BEAN-WILTED",
@@ -38,7 +46,10 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-13/GS",
+        "2027-01-22/GS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
@@ -48,7 +59,10 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-13/GS",
+        "2027-01-22/GS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-EGG",
@@ -58,7 +72,9 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-22/GS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-HEN-CAT",
@@ -68,7 +84,11 @@
       "aspect": "wide",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-15/MS",
+        "2027-01-20/GS",
+        "2027-01-28/PS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-HEN-FEED",
@@ -78,7 +98,11 @@
       "aspect": "wide",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-15/MS",
+        "2027-01-20/GS",
+        "2027-01-28/PS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
@@ -88,7 +112,13 @@
       "aspect": "wide",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-12/PS",
+        "2027-01-15/MS",
+        "2027-01-20/GS",
+        "2027-01-22/GS",
+        "2027-01-28/MS"
+      ]
     },
     {
       "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
@@ -98,7 +128,14 @@
       "aspect": "wide",
       "production": "ai_generation",
       "status": "requested",
-      "neededBy": []
+      "neededBy": [
+        "2027-01-12/PS",
+        "2027-01-14/GS",
+        "2027-01-14/PS",
+        "2027-01-15/MS",
+        "2027-01-20/GS",
+        "2027-01-28/PS"
+      ]
     }
   ]
 }

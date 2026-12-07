@@ -1,0 +1,512 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0106",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La poule sur son nid",
+      "parentSummaryFr": "Votre enfant écoute le début de l’histoire « Les poussins de la poule » et touche le bon animal. Ensuite, avec vous, il met deux images dans l’ordre : d’abord, ensuite. Ce moment se fait avec vous ; l’application ne l’observe pas. Le soir, si vous voulez, redites l’histoire et demandez : « Qui est sorti des œufs ? » C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.PS.01",
+        "LAN.STORY.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0112-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.PS.01",
+          "introFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille. Elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent de leur coquille.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Qui sort des œufs ?",
+          "helpFr": "Pense à l’histoire : un animal est assis sur les œufs, et des petits sortent des coquilles.",
+          "positiveFr": "Oui : les poussins sortent des œufs.",
+          "retryFr": "Pas encore. Écoute encore : les œufs craquent, et des petits sortent.",
+          "params": {
+            "choices": [
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poussin"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0112-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.PS.01",
+          "introFr": "Rappelle-toi l’histoire de la poule et de ses œufs. Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Qui reste assise sur les œufs pour les garder au chaud ?",
+          "helpFr": "Dans l’histoire, un animal ne bouge pas du nid, avant que les œufs craquent.",
+          "positiveFr": "Oui : la poule reste sur ses œufs pour les garder au chaud.",
+          "retryFr": "Pas encore. Avant que les œufs craquent, qui est assis sur le nid ?",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0112-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.STORY.PS.02",
+          "introFr": "Une histoire a un début et une suite. Avec un grand, tu vas mettre deux images dans l’ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+            "version": 1
+          },
+          "promptFr": "Montre l’image qui vient d’abord, puis celle qui vient ensuite. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "D’abord, la poule couve ses œufs. Ensuite, les œufs craquent.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "nid",
+                "labelFr": "D’abord, elle couve.",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+                  "version": 1
+                }
+              },
+              {
+                "key": "eclosion",
+                "labelFr": "Ensuite, ça craque.",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez les deux images. Dites : « D’abord, la poule couve. Ensuite, les poussins sortent. » Demandez : « Qu’est-ce qui vient d’abord ? » L’enfant montre. Inversez les images en riant et laissez-le corriger. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0112-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-1:choice:poule",
+          "PS:ps0112-2:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-1:choice:poussin",
+          "PS:ps0112-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-1:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-2:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0112-2:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Sous le manguier, la poule couve ses œufs dans un nid de paille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 1: the hen sits calmly on her straw nest under the mango tree, eyes half closed; the edges of two or three white eggs peep out from under her feathers. Nobody else in the scene. Must NOT show: chicks, Sara, the cat, broken shells.",
+        "usedBy": [
+          "PS:ps0112-3:item:nid"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un matin, les œufs craquent : trois poussins sortent de leur coquille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 2: early morning light; the hen stands beside the nest; in the nest, three yellow chicks are coming out of cracked white eggshells (one still half inside its shell, two already out). Nobody else in the scene. Must NOT show: Sara, the cat, grains, a bowl.",
+        "usedBy": [
+          "PS:ps0112-3:item:eclosion"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille. Elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent de leur coquille."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui sort des œufs ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-1:help_audio"
+        ],
+        "transcriptFr": "Pense à l’histoire : un animal est assis sur les œufs, et des petits sortent des coquilles."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les poussins sortent des œufs."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : les œufs craquent, et des petits sortent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire de la poule et de ses œufs. Écoute la question."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-2:prompt_audio"
+        ],
+        "transcriptFr": "Qui reste assise sur les œufs pour les garder au chaud ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-2:help_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, un animal ne bouge pas du nid, avant que les œufs craquent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la poule reste sur ses œufs pour les garder au chaud."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Avant que les œufs craquent, qui est assis sur le nid ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-3:intro_audio"
+        ],
+        "transcriptFr": "Une histoire a un début et une suite. Avec un grand, tu vas mettre deux images dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-3:prompt_audio"
+        ],
+        "transcriptFr": "Montre l’image qui vient d’abord, puis celle qui vient ensuite. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-3:help_audio"
+        ],
+        "transcriptFr": "D’abord, la poule couve ses œufs. Ensuite, les œufs craquent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0112-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0112-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0109",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les poussins de la poule",
+      "parentSummaryFr": "Votre enfant écoute l’histoire de la poule et de ses poussins, range trois images dans l’ordre, puis dit qui a fait partir le chat. Ensuite, avec vous, il retrouve une image que vous décrivez ; ce moment se fait avec vous et l’application ne l’observe pas. À la maison, si vous voulez, demandez-lui de vous raconter l’histoire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.MS.01",
+        "LAN.DISC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0115-1",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille : elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et de l’eau.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-HEN",
+            "version": 2
+          },
+          "promptFr": "Range les images dans l’ordre de l’histoire.",
+          "helpFr": "Qu’est-ce qui vient en premier dans l’histoire ? Pense à ce que fait la poule au début.",
+          "positiveFr": "Oui : la poule couve, les œufs craquent, puis Sara donne à manger aux poussins.",
+          "retryFr": "Pas encore. Au début, les poussins ne sont pas encore sortis des œufs.",
+          "params": {
+            "items": [
+              {
+                "key": "couve",
+                "labelFr": "la poule couve",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+                  "version": 1
+                }
+              },
+              {
+                "key": "craquent",
+                "labelFr": "les œufs craquent",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "graines",
+                "labelFr": "Sara et les graines",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-FEED",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "graines",
+              "couve",
+              "craquent"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0115-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Écoute la fin de l’histoire. Un chat s’approche du nid. La poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle quelqu’un à l’aide.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-CAT",
+            "version": 2
+          },
+          "promptFr": "Qui fait partir le chat doucement ?",
+          "helpFr": "Repense à la fin : Sara appelle quelqu’un de sa famille. Qui vient ?",
+          "positiveFr": "Oui : la grand-mère de Sara fait partir le chat doucement.",
+          "retryFr": "Pas encore. Cette personne ne vient pas dans l’histoire. Sara appelle sa grand-mère.",
+          "params": {
+            "choices": [
+              {
+                "key": "sara",
+                "labelFr": "Sara",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maman",
+                "labelFr": "la maman",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "grand-mere",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "grand-mere"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0115-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.MS.01",
+          "introFr": "Un grand va décrire une image de l’histoire, sans dire son nom. Écoute bien, puis montre l’image.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand décrire une image, puis montre-la. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute qui est sur l’image et ce qu’il fait.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "nid",
+                "labelFr": "la poule sur son nid",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat arrive",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-GS-HEN-CAT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Décrivez une des deux images sans la nommer : « Je vois une poule qui ouvre ses ailes… ». L’enfant montre l’image. Puis il décrit l’autre image à son tour, et vous la montrez. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0115-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0115-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sous le manguier, la poule couve ses œufs dans un nid de paille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 1: the hen sits calmly on her straw nest under the mango tree, eyes half closed; the edges of two or three white eggs peep out from under her feathers. Nobody else in the scene. Must NOT show: chicks, Sara, the cat, broken shells.",
+        "usedBy": [
+          "MS:ms0115-1:item:couve",
+          "MS:ms0115-3:item:nid"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un matin, les œufs craquent : trois poussins sortent de leur coquille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 2: early morning light; the hen stands beside the nest; in the nest, three yellow chicks are coming out of cracked white eggshells (one still half inside its shell, two already out). Nobody else in the scene. Must NOT show: Sara, the cat, grains, a bowl.",
+        "usedBy": [
+          "MS:ms0115-1:item:craquent"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-FEED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sara donne des graines et un petit bol d’eau aux poussins.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of grains on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
+        "usedBy": [
+          "MS:ms0115-1:item:graines"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0115-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "usedBy": [
+          "MS:ms0115-2:choice:sara"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+        "usedBy": [
+          "MS:ms0115-2:choice:maman"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "usedBy": [
+          "MS:ms0115-2:choice:grand-mere"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0115-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous, Sara appelle sa grand-mère.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 4: the cat creeps towards the nest from the left; the hen spreads her wings wide and the three chicks hide under her wings (their small heads just visible); on the right, Sara stands with one hand cupped at her mouth, calling towards the house, from which the grandmother is coming out of the blue door. Nobody is hurt; the cat is curious, not aggressive. Must NOT show: grains, a water bowl, any blood or fighting.",
+        "usedBy": [
+          "MS:ms0115-3:item:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille : elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et de l’eau."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les images dans l’ordre de l’histoire."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-1:help_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui vient en premier dans l’histoire ? Pense à ce que fait la poule au début."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la poule couve, les œufs craquent, puis Sara donne à manger aux poussins."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Au début, les poussins ne sont pas encore sortis des œufs."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute la fin de l’histoire. Un chat s’approche du nid. La poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle quelqu’un à l’aide."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-2:prompt_audio"
+        ],
+        "transcriptFr": "Qui fait partir le chat doucement ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-2:help_audio"
+        ],
+        "transcriptFr": "Repense à la fin : Sara appelle quelqu’un de sa famille. Qui vient ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la grand-mère de Sara fait partir le chat doucement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette personne ne vient pas dans l’histoire. Sara appelle sa grand-mère."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-3:intro_audio"
+        ],
+        "transcriptFr": "Un grand va décrire une image de l’histoire, sans dire son nom. Écoute bien, puis montre l’image."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand décrire une image, puis montre-la. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-3:help_audio"
+        ],
+        "transcriptFr": "Écoute qui est sur l’image et ce qu’il fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0115-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0115-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

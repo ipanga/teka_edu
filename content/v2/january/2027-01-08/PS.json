@@ -1,0 +1,476 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0104",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : qui fait « piou-piou » ?",
+      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant écoute une voix qui imite un animal (« piou-piou », « miaou ») et touche l’animal. Ce sont des imitations par la voix, pas de vrais cris d’animaux. Ensuite, avec vous, il imite deux animaux à la suite. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.PS.01",
+        "ART.SND.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0108-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Chaque animal a sa voix. Écoute la voix qui imite la poule : « cot-cot, cot-cot ».",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-HEN",
+            "version": 2
+          },
+          "promptFr": "Écoute la voix qui imite un animal : « piou-piou ». Qui fait « piou-piou » ?",
+          "helpFr": "Redis « piou-piou » tout doucement. Pense à chaque animal : lequel fait « piou-piou » ?",
+          "positiveFr": "Oui : le poussin fait « piou-piou ».",
+          "retryFr": "Pas encore. Écoute encore : « piou-piou ». Cet animal-là fait un autre bruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poussin"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0108-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Bravo pour ton écoute. Une autre voix imite un autre animal.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : « miaou, miaou ». Qui fait « miaou » ?",
+          "helpFr": "Redis « miaou » avec ta voix. Pense à chaque animal : lequel fait « miaou » ?",
+          "positiveFr": "Oui : le chat fait « miaou ».",
+          "retryFr": "Pas encore. Écoute encore : « miaou ». Cet animal-là fait un autre bruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chat"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0108-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.PS.02",
+          "introFr": "Toi aussi, tu peux imiter les animaux avec ta voix. Un grand va commencer.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis refais : « piou-piou, cot-cot ». Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "D’abord le poussin, ensuite la poule. Une voix fine, puis une voix plus grave.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "poussin",
+                "labelFr": "Piou-piou.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "Cot-cot.",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « piou-piou, cot-cot » en montrant le poussin puis la poule. L’enfant refait après vous. Changez l’ordre : « cot-cot, piou-piou ». Laissez-le inventer à son tour. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0108-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0108-1:intro_illustration",
+          "PS:ps0108-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0108-1:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0108-1:choice:chat",
+          "PS:ps0108-2:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0108-1:choice:poussin",
+          "PS:ps0108-2:choice:poussin",
+          "PS:ps0108-3:intro_illustration",
+          "PS:ps0108-3:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0108-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0108-2:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-1:intro_audio"
+        ],
+        "transcriptFr": "Chaque animal a sa voix. Écoute la voix qui imite la poule : « cot-cot, cot-cot »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix qui imite un animal : « piou-piou ». Qui fait « piou-piou » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-1:help_audio"
+        ],
+        "transcriptFr": "Redis « piou-piou » tout doucement. Pense à chaque animal : lequel fait « piou-piou » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le poussin fait « piou-piou »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « piou-piou ». Cet animal-là fait un autre bruit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-2:intro_audio"
+        ],
+        "transcriptFr": "Bravo pour ton écoute. Une autre voix imite un autre animal."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : « miaou, miaou ». Qui fait « miaou » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-2:help_audio"
+        ],
+        "transcriptFr": "Redis « miaou » avec ta voix. Pense à chaque animal : lequel fait « miaou » ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chat fait « miaou »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « miaou ». Cet animal-là fait un autre bruit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-3:intro_audio"
+        ],
+        "transcriptFr": "Toi aussi, tu peux imiter les animaux avec ta voix. Un grand va commencer."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis refais : « piou-piou, cot-cot ». Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-3:help_audio"
+        ],
+        "transcriptFr": "D’abord le poussin, ensuite la poule. Une voix fine, puis une voix plus grave."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0108-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0108-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

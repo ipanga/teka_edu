@@ -1,0 +1,349 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0112",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Que fait Oka ? Dis-le dans ta langue",
+      "parentSummaryFr": "Ce jour-là, tout se fait avec vous. Vous dites ce que fait Oka et votre enfant montre l’image. Puis vous dites « bonjour » et « merci » dans une langue de la famille, et il répète s’il le veut. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.DISC.PS.01",
+        "LAN.LANG.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps0120-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.PS.01",
+          "introFr": "Oka fait plein de choses. Un grand va dire ce que fait Oka. Toi, tu montres la bonne image.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis montre l’image. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien le mot qui dit ce que fait Oka : balaie, porte, pousse.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "balaie",
+                "labelFr": "Oka balaie.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porte",
+                "labelFr": "Oka porte la balle.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pousse",
+                "labelFr": "Oka pousse la balle.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites une phrase : « Oka pousse la balle. » L’enfant montre l’image. Changez de phrase. Puis montrez une image et demandez : « Que fait Oka ? » Toute réponse est bienvenue. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0120-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.PS.01",
+          "introFr": "Dans ta famille, on parle peut-être plusieurs langues. Un grand va dire des mots dans une autre langue.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand dire « bonjour » et « merci » dans sa langue. Répète si tu veux. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien, puis essaie, tout doucement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "bonjour",
+                "labelFr": "Bonjour.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "merci",
+                "labelFr": "Merci.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « bonjour » puis « merci » dans une langue de la famille (par exemple en lingala « mbote », « matondi »), en faisant un geste. L’enfant répète s’il le veut. Dites aussi le mot en français. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0120-2-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0120-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka balaie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0120-1:item:balaie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka porte une balle dans ses bras.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0120-1:item:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka pousse une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0120-1:item:pousse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0120-2:intro_illustration",
+          "PS:ps0120-2:item:bonjour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un adulte donne la tasse à l’enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0120-2:item:merci"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-1:intro_audio"
+        ],
+        "transcriptFr": "Oka fait plein de choses. Un grand va dire ce que fait Oka. Toi, tu montres la bonne image."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis montre l’image. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-1:help_audio"
+        ],
+        "transcriptFr": "Écoute bien le mot qui dit ce que fait Oka : balaie, porte, pousse."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-2:intro_audio"
+        ],
+        "transcriptFr": "Dans ta famille, on parle peut-être plusieurs langues. Un grand va dire des mots dans une autre langue."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand dire « bonjour » et « merci » dans sa langue. Répète si tu veux. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-2:help_audio"
+        ],
+        "transcriptFr": "Écoute bien, puis essaie, tout doucement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0120-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0120-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

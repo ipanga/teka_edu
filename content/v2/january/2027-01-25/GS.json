@@ -1,0 +1,658 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0115",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je compose une image avec des formes",
+      "parentSummaryFr": "Votre enfant range des formes selon qu’elles ont des coins ou non, même grandes, petites ou tournées, puis retrouve l’image construite avec des pièces annoncées. Ensuite, avec vous, il compose une image avec des feuilles, des cailloux ou des bâtonnets, en disant ce qu’il veut montrer. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.GS.01",
+        "MAT.SHAPE.GS.02",
+        "ART.VIS.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0125-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.GS.01",
+          "introFr": "Certaines formes ont des coins, des petites pointes. D’autres ont un bord tout arrondi, sans aucun coin. La taille et la couleur ne comptent pas.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme : avec des coins, comme le carré, ou sans coin, comme le rond.",
+          "helpFr": "Passe ton doigt sur le bord de la forme. Est-ce qu’il rencontre une pointe ?",
+          "positiveFr": "Oui : les ronds n’ont pas de coin, même grands ou petits. Le triangle, le rectangle et le carré ont des coins.",
+          "retryFr": "Pas encore. Une forme n’est pas à sa place. Cherche s’il y a une pointe sur son bord.",
+          "params": {
+            "groups": [
+              {
+                "key": "coins",
+                "labelFr": "avec des coins",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "sans coin",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "a",
+                "labelFr": "forme A",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-SMALL",
+                  "version": 1
+                },
+                "groupKey": "rond"
+              },
+              {
+                "key": "b",
+                "labelFr": "forme B",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                },
+                "groupKey": "coins"
+              },
+              {
+                "key": "c",
+                "labelFr": "forme C",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-BIG",
+                  "version": 1
+                },
+                "groupKey": "rond"
+              },
+              {
+                "key": "d",
+                "labelFr": "forme D",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+                  "version": 1
+                },
+                "groupKey": "coins"
+              },
+              {
+                "key": "e",
+                "labelFr": "forme E",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-ORANGE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "coins"
+              },
+              {
+                "key": "f",
+                "labelFr": "forme F",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+                  "version": 1
+                },
+                "groupKey": "rond"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0125-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.GS.02",
+          "introFr": "Avec les mêmes pièces, on ne fait pas toujours la même image : la place de chaque pièce compte aussi.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "J’ai pris un triangle rouge et un rectangle bleu, posé dessous. Touche l’image que j’ai faite.",
+          "helpFr": "Cherche le triangle rouge. Puis regarde la pièce qui est dessous : est-ce un rectangle bleu ?",
+          "positiveFr": "Oui : c’est le bateau. Le triangle rouge est la voile, le rectangle bleu est la coque.",
+          "retryFr": "Pas encore. Regarde la pièce sous le triangle rouge, ou cherche s’il y a bien un triangle.",
+          "params": {
+            "choices": [
+              {
+                "key": "maison",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chariot",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-CART",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bateau",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bateau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0125-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.GS.01",
+          "introFr": "Les artistes choisissent leurs formes et leurs couleurs pour montrer quelque chose. À toi de composer une image.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Avec ton grand, fais une image avec des feuilles, des cailloux ou des bâtonnets. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Décide d’abord ce que tu veux montrer : une maison, un soleil, un bateau ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "choisir",
+                "labelFr": "Je choisis.",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poser",
+                "labelFr": "Je pose.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "montrer",
+                "labelFr": "Je montre.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dehors ou sur une natte, rassemblez quelques feuilles, cailloux ou bâtonnets. Demandez : « Que veux-tu montrer ? » L’enfant compose son image. Demandez-lui pourquoi il a placé telle pièce là. Proposez un changement et comparez ensemble. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0125-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "GS:gs0125-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré jaune.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow square card.",
+        "usedBy": [
+          "GS:gs0125-1:group:coins"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "GS:gs0125-1:group:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit rond vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green circle (small) card.",
+        "usedBy": [
+          "GS:gs0125-1:item:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "GS:gs0125-1:item:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand rond orange.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat orange circle (big) card.",
+        "usedBy": [
+          "GS:gs0125-1:item:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rectangle bleu.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat blue rectangle card.",
+        "usedBy": [
+          "GS:gs0125-1:item:d"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-ORANGE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit carré orange.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat orange square (small) card.",
+        "usedBy": [
+          "GS:gs0125-1:item:e"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand rond violet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple circle (big) card.",
+        "usedBy": [
+          "GS:gs0125-1:item:f"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0125-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "GS:gs0125-2:choice:maison",
+          "GS:gs0125-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-CART",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chariot fait d’un rectangle bleu et de deux ronds jaunes.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration cart made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0125-2:choice:chariot"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bateau fait d’un rectangle bleu et d’un triangle rouge.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration boat made of flat shapes (complete).",
+        "usedBy": [
+          "GS:gs0125-2:choice:bateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0125-3:item:choisir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0125-3:item:poser"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0125-3:item:montrer"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-1:intro_audio"
+        ],
+        "transcriptFr": "Certaines formes ont des coins, des petites pointes. D’autres ont un bord tout arrondi, sans aucun coin. La taille et la couleur ne comptent pas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme : avec des coins, comme le carré, ou sans coin, comme le rond."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-1:help_audio"
+        ],
+        "transcriptFr": "Passe ton doigt sur le bord de la forme. Est-ce qu’il rencontre une pointe ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les ronds n’ont pas de coin, même grands ou petits. Le triangle, le rectangle et le carré ont des coins."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une forme n’est pas à sa place. Cherche s’il y a une pointe sur son bord."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-2:intro_audio"
+        ],
+        "transcriptFr": "Avec les mêmes pièces, on ne fait pas toujours la même image : la place de chaque pièce compte aussi."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-2:prompt_audio"
+        ],
+        "transcriptFr": "J’ai pris un triangle rouge et un rectangle bleu, posé dessous. Touche l’image que j’ai faite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-2:help_audio"
+        ],
+        "transcriptFr": "Cherche le triangle rouge. Puis regarde la pièce qui est dessous : est-ce un rectangle bleu ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le bateau. Le triangle rouge est la voile, le rectangle bleu est la coque."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde la pièce sous le triangle rouge, ou cherche s’il y a bien un triangle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-3:intro_audio"
+        ],
+        "transcriptFr": "Les artistes choisissent leurs formes et leurs couleurs pour montrer quelque chose. À toi de composer une image."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec ton grand, fais une image avec des feuilles, des cailloux ou des bâtonnets. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-3:help_audio"
+        ],
+        "transcriptFr": "Décide d’abord ce que tu veux montrer : une maison, un soleil, un bateau ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0125-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0125-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

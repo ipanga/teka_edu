@@ -1,0 +1,546 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0108",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Pourquoi la poule ouvre-t-elle ses ailes ?",
+      "parentSummaryFr": "Votre enfant écoute l’histoire « Les poussins de la poule ». Il trouve ce qui fait peur aux poussins (ce n’est pas dit : il faut le déduire), puis qui Sara appelle. Ensuite, avec vous, il parle des adultes à qui l’on peut demander de l’aide. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.GS.01",
+        "LAN.STORY.GS.02",
+        "EVAR.REL.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0114-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.01",
+          "introFr": "Écoute. Sous le manguier, la poule couve ses œufs dans un nid de paille, pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche. Alors la poule ouvre ses ailes, et les poussins se cachent dessous.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+            "version": 1
+          },
+          "promptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche-le.",
+          "helpFr": "Rappelle-toi : qui arrive juste avant que les poussins se cachent ?",
+          "positiveFr": "Oui : le chat s’approche, alors les poussins se cachent sous les ailes de leur maman poule.",
+          "retryFr": "Pas encore. Cet animal n’est pas dans l’histoire. Qui s’approche du nid ?",
+          "params": {
+            "choices": [
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chat"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0114-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.02",
+          "introFr": "À la fin de l’histoire, Sara voit le chat près des poussins. Elle ne le chasse pas toute seule : elle appelle quelqu’un de la maison, qui fait partir le chat doucement.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Qui Sara appelle-t-elle ? Touche cette personne.",
+          "helpFr": "Pense à la fin de l’histoire : qui sort de la maison pour aider Sara ?",
+          "positiveFr": "Oui : Sara appelle sa grand-mère. Sa grand-mère fait partir le chat doucement.",
+          "retryFr": "Pas encore. Ce n’est pas cette personne que Sara appelle. Qui sort de la maison à la fin ?",
+          "params": {
+            "choices": [
+              {
+                "key": "maman",
+                "labelFr": "la maman",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "grand-mere",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nino",
+                "labelFr": "Nino",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sara",
+                "labelFr": "Sara",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "grand-mere"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0114-3",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.GS.01",
+          "introFr": "Sara a eu raison : quand quelque chose fait peur, on peut demander de l’aide à un adulte de confiance.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+            "version": 1
+          },
+          "promptFr": "Parle avec ton grand : à qui peux-tu demander de l’aide ? Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Pense aux grandes personnes que tu connais bien, à la maison ou à l’école.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "demande",
+                "labelFr": "Je demande de l’aide.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "adulte",
+                "labelFr": "Un adulte m’aide.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Demandez : « Si quelque chose te fait peur, à qui peux-tu le dire ? » Nommez ensemble deux ou trois adultes de confiance (maman, papa, grand-mère, la maîtresse). Jouez la phrase : « J’ai besoin d’aide, s’il te plaît. » Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0114-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sous le manguier, la poule couve ses œufs dans un nid de paille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 1: the hen sits calmly on her straw nest under the mango tree, eyes half closed; the edges of two or three white eggs peep out from under her feathers. Nobody else in the scene. Must NOT show: chicks, Sara, the cat, broken shells.",
+        "usedBy": [
+          "GS:gs0114-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-1:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-1:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-1:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+        "usedBy": [
+          "GS:gs0114-2:choice:maman"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "usedBy": [
+          "GS:gs0114-2:choice:grand-mere"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+        "usedBy": [
+          "GS:gs0114-2:choice:nino"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "usedBy": [
+          "GS:gs0114-2:choice:sara"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-3:intro_illustration",
+          "GS:gs0114-3:item:demande"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un adulte donne la tasse à l’enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-3:item:adulte"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute. Sous le manguier, la poule couve ses œufs dans un nid de paille, pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche. Alors la poule ouvre ses ailes, et les poussins se cachent dessous."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-1:prompt_audio"
+        ],
+        "transcriptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche-le."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-1:help_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : qui arrive juste avant que les poussins se cachent ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chat s’approche, alors les poussins se cachent sous les ailes de leur maman poule."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cet animal n’est pas dans l’histoire. Qui s’approche du nid ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-2:intro_audio"
+        ],
+        "transcriptFr": "À la fin de l’histoire, Sara voit le chat près des poussins. Elle ne le chasse pas toute seule : elle appelle quelqu’un de la maison, qui fait partir le chat doucement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-2:prompt_audio"
+        ],
+        "transcriptFr": "Qui Sara appelle-t-elle ? Touche cette personne."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-2:help_audio"
+        ],
+        "transcriptFr": "Pense à la fin de l’histoire : qui sort de la maison pour aider Sara ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara appelle sa grand-mère. Sa grand-mère fait partir le chat doucement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce n’est pas cette personne que Sara appelle. Qui sort de la maison à la fin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-3:intro_audio"
+        ],
+        "transcriptFr": "Sara a eu raison : quand quelque chose fait peur, on peut demander de l’aide à un adulte de confiance."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-3:prompt_audio"
+        ],
+        "transcriptFr": "Parle avec ton grand : à qui peux-tu demander de l’aide ? Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-3:help_audio"
+        ],
+        "transcriptFr": "Pense aux grandes personnes que tu connais bien, à la maison ou à l’école."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0114-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0114-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

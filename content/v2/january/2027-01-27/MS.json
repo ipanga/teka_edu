@@ -1,0 +1,625 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0117",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Formes, solides et pièces",
+      "parentSummaryFr": "Votre enfant range des triangles et des carrés, même tournés ou de tailles différentes ; il trouve la pièce qui manque à un escargot fait de formes, puis le rectangle parmi d’autres formes. À la maison, si vous voulez, cherchez des carrés et des ronds dans la maison. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.01",
+        "MAT.SHAPE.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0127-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Un triangle a trois côtés. Un carré a quatre côtés pareils. Même tourné, même petit, il garde son nom.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme : avec le triangle ou avec le carré.",
+          "helpFr": "Compte les côtés de la forme avec ton doigt : trois ou quatre ?",
+          "positiveFr": "Oui : les formes à trois côtés vont avec le triangle, celles à quatre côtés pareils avec le carré.",
+          "retryFr": "Pas encore. Compte encore les côtés de cette forme, en suivant le bord.",
+          "params": {
+            "groups": [
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "forme-1",
+                "labelFr": "première forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "forme-2",
+                "labelFr": "deuxième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "forme-3",
+                "labelFr": "troisième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL-SIDE",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "forme-4",
+                "labelFr": "quatrième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0127-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Voici un escargot fait de formes. Il lui manque une pièce : sa coquille. À sa place, il y a des pointillés.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+            "version": 1
+          },
+          "promptFr": "Quelle pièce faut-il pour finir la coquille de l’escargot ?",
+          "helpFr": "Repense aux pointillés : la place de la coquille est toute ronde, sans coin.",
+          "positiveFr": "Oui : la coquille est un rond.",
+          "retryFr": "Pas encore. Cette pièce a des coins. La place de la coquille est toute ronde.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SHAPE-SQUARE-ORANGE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SHAPE-CIRCLE-ORANGE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-ORANGE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0127-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Un rectangle a quatre côtés, deux longs et deux courts, comme une porte.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+            "version": 1
+          },
+          "promptFr": "Touche le rectangle.",
+          "helpFr": "Suis les côtés avec ton doigt : y a-t-il deux côtés longs et deux côtés courts ?",
+          "positiveFr": "Oui : c’est un rectangle, avec deux côtés longs et deux côtés courts.",
+          "retryFr": "Pas encore. Cette forme n’a pas deux côtés longs et deux côtés courts.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0127-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rectangle jaune.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow rectangle (small) card.",
+        "usedBy": [
+          "MS:ms0127-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green triangle card.",
+        "usedBy": [
+          "MS:ms0127-1:group:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square card.",
+        "usedBy": [
+          "MS:ms0127-1:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle violet, la pointe sur le côté.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple triangle (side) card.",
+        "usedBy": [
+          "MS:ms0127-1:item:forme-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré jaune, posé sur une pointe.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow square (small) (turned) card.",
+        "usedBy": [
+          "MS:ms0127-1:item:forme-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit triangle bleu, la pointe sur le côté.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat blue triangle (small) (side) card.",
+        "usedBy": [
+          "MS:ms0127-1:item:forme-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré rouge, posé sur une pointe.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red square (turned) card.",
+        "usedBy": [
+          "MS:ms0127-1:item:forme-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration snail with the shell missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms0127-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SHAPE-SQUARE-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré orange.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat orange square card.",
+        "usedBy": [
+          "MS:ms0127-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SHAPE-CIRCLE-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond orange.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat orange circle card.",
+        "usedBy": [
+          "MS:ms0127-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle orange.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat orange triangle card.",
+        "usedBy": [
+          "MS:ms0127-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle bleu.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat blue rectangle card.",
+        "usedBy": [
+          "MS:ms0127-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand carré vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square (big) card.",
+        "usedBy": [
+          "MS:ms0127-3:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond violet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple circle (big) card.",
+        "usedBy": [
+          "MS:ms0127-3:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rectangle orange.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat orange rectangle (big) card.",
+        "usedBy": [
+          "MS:ms0127-3:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-1:intro_audio"
+        ],
+        "transcriptFr": "Un triangle a trois côtés. Un carré a quatre côtés pareils. Même tourné, même petit, il garde son nom."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme : avec le triangle ou avec le carré."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-1:help_audio"
+        ],
+        "transcriptFr": "Compte les côtés de la forme avec ton doigt : trois ou quatre ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les formes à trois côtés vont avec le triangle, celles à quatre côtés pareils avec le carré."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte encore les côtés de cette forme, en suivant le bord."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-2:intro_audio"
+        ],
+        "transcriptFr": "Voici un escargot fait de formes. Il lui manque une pièce : sa coquille. À sa place, il y a des pointillés."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-2:prompt_audio"
+        ],
+        "transcriptFr": "Quelle pièce faut-il pour finir la coquille de l’escargot ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-2:help_audio"
+        ],
+        "transcriptFr": "Repense aux pointillés : la place de la coquille est toute ronde, sans coin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la coquille est un rond."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette pièce a des coins. La place de la coquille est toute ronde."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-3:intro_audio"
+        ],
+        "transcriptFr": "Un rectangle a quatre côtés, deux longs et deux courts, comme une porte."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le rectangle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-3:help_audio"
+        ],
+        "transcriptFr": "Suis les côtés avec ton doigt : y a-t-il deux côtés longs et deux côtés courts ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est un rectangle, avec deux côtés longs et deux côtés courts."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0127-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0127-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette forme n’a pas deux côtés longs et deux côtés courts."
+      }
+    ]
+  }
+}

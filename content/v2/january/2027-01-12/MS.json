@@ -1,0 +1,577 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0106",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le nombre en points, en mot, en chiffre",
+      "parentSummaryFr": "Votre enfant relie un nombre dit à voix haute, une carte de points, une collection et un chiffre écrit, jusqu’à six ; il cherche aussi le nombre qui vient juste après. À la maison, si vous voulez, montrez trois doigts et demandez de montrer « un de plus ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.03",
+        "MAT.CARD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0112-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.MS.03",
+          "introFr": "Un même nombre peut s’écrire avec un chiffre, se montrer avec des points ou avec des objets. On compte pour savoir où il va.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Compte chaque carte. Range-la sous le bon chiffre : trois ou cinq.",
+          "helpFr": "Touche chaque point ou chaque objet en comptant. Le dernier nombre dit combien il y en a.",
+          "positiveFr": "Oui : trois points et trois poussins vont avec le 3 ; cinq points et cinq tomates vont avec le 5.",
+          "retryFr": "Pas encore. Recompte cette carte, un par un, puis regarde le chiffre.",
+          "params": {
+            "groups": [
+              {
+                "key": "trois",
+                "labelFr": "le chiffre 3",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "le chiffre 5",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "points-3",
+                "labelFr": "trois points",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-DOTS-3",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "tomates-5",
+                "labelFr": "les tomates",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-5",
+                  "version": 1
+                },
+                "groupKey": "cinq"
+              },
+              {
+                "key": "poussins-3",
+                "labelFr": "les poussins",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "points-5",
+                "labelFr": "cinq points",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-5",
+                  "version": 1
+                },
+                "groupKey": "cinq"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0112-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.03",
+          "introFr": "Écoute bien le nombre dit, puis compte les points de chaque carte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Touche la carte qui a quatre points.",
+          "helpFr": "Compte les points de chaque carte en les touchant un par un.",
+          "positiveFr": "Oui : cette carte a quatre points.",
+          "retryFr": "Pas encore. Compte encore les points de cette carte : quatre, c’est un de plus que trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0112-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Trois, et encore un : quatre.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Cinq, et encore un. Touche le chiffre de ce nombre.",
+          "helpFr": "Compte jusqu’à cinq sur tes doigts, puis lève encore un doigt. Quel nombre dis-tu ?",
+          "positiveFr": "Oui : cinq, et encore un, cela fait six. C’est le 6.",
+          "retryFr": "Pas encore. Ce chiffre n’est pas juste après cinq. Compte : quatre, cinq, et après ?",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0112-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0112-1:intro_illustration",
+          "MS:ms0112-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0112-1:group:trois",
+          "MS:ms0112-3:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0112-1:group:cinq",
+          "MS:ms0112-3:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-DOTS-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec trois points.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Dot card: 3 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms0112-1:item:points-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Cinq tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0112-1:item:tomates-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Trois poussins.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0112-1:item:poussins-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec cinq points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 5 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms0112-1:item:points-5",
+          "MS:ms0112-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0112-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec six points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 6 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms0112-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une carte avec quatre points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 4 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "MS:ms0112-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
+        "usedBy": [
+          "MS:ms0112-3:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-1:intro_audio"
+        ],
+        "transcriptFr": "Un même nombre peut s’écrire avec un chiffre, se montrer avec des points ou avec des objets. On compte pour savoir où il va."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-1:prompt_audio"
+        ],
+        "transcriptFr": "Compte chaque carte. Range-la sous le bon chiffre : trois ou cinq."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-1:help_audio"
+        ],
+        "transcriptFr": "Touche chaque point ou chaque objet en comptant. Le dernier nombre dit combien il y en a."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois points et trois poussins vont avec le 3 ; cinq points et cinq tomates vont avec le 5."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte cette carte, un par un, puis regarde le chiffre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute bien le nombre dit, puis compte les points de chaque carte."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la carte qui a quatre points."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-2:help_audio"
+        ],
+        "transcriptFr": "Compte les points de chaque carte en les touchant un par un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : cette carte a quatre points."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte encore les points de cette carte : quatre, c’est un de plus que trois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-3:intro_audio"
+        ],
+        "transcriptFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Trois, et encore un : quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-3:prompt_audio"
+        ],
+        "transcriptFr": "Cinq, et encore un. Touche le chiffre de ce nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-3:help_audio"
+        ],
+        "transcriptFr": "Compte jusqu’à cinq sur tes doigts, puis lève encore un doigt. Quel nombre dis-tu ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq, et encore un, cela fait six. C’est le 6."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0112-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0112-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce chiffre n’est pas juste après cinq. Compte : quatre, cinq, et après ?"
+      }
+    ]
+  }
+}

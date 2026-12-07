@@ -1,0 +1,618 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0111",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-19",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Deux ou trois ?",
+      "parentSummaryFr": "Votre enfant compare deux groupes pour trouver où il y en a le plus, puis où il y en a le moins. Ensuite, il écoute le mot « deux » et touche l’image où il y a deux pommes. À la maison, si vous voulez, mettez deux cuillères d’un côté et trois de l’autre. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps0119-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Pour savoir où il y en a le plus, on prend un poisson d’ici avec un poisson de là. Le groupe où il en reste a le plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le plus de poissons ?",
+          "helpFr": "Prends un poisson ici et un poisson là, avec tes doigts. De quel côté en reste-t-il ?",
+          "positiveFr": "Oui : ici, il y a plus de poissons : trois, c’est plus que deux.",
+          "retryFr": "Pas encore. Un poisson avec un poisson : de quel côté en reste-t-il un ?",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0119-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Maintenant, on cherche le groupe où il y en a le moins : celui qui n’en a pas assez pour faire des paires avec l’autre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le moins de bouchons ?",
+          "helpFr": "Un bouchon ici, un bouchon là. Quel groupe est fini le premier ?",
+          "positiveFr": "Oui : ici, il y a moins de bouchons : deux, c’est moins que trois.",
+          "retryFr": "Pas encore. Fais des paires : quel groupe n’a plus de bouchon en premier ?",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0119-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.02",
+          "introFr": "Écoute bien le nombre. Il dit combien de pommes il faut trouver.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où il y a deux pommes.",
+          "helpFr": "Compte les pommes de chaque image en les montrant une par une.",
+          "positiveFr": "Oui : il y a deux pommes.",
+          "retryFr": "Pas encore. Compte les pommes de cette image, une par une, avec ton doigt.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-APPLE-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "une",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-APPLE-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-APPLE-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0119-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-1:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-1:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON",
+          "cells": [
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0119-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-APPLE-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois pommes.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0119-3:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-APPLE-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0119-3:choice:une"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-APPLE-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux pommes.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0119-3:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-1:intro_audio"
+        ],
+        "transcriptFr": "Pour savoir où il y en a le plus, on prend un poisson d’ici avec un poisson de là. Le groupe où il en reste a le plus."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-1:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le plus de poissons ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-1:help_audio"
+        ],
+        "transcriptFr": "Prends un poisson ici et un poisson là, avec tes doigts. De quel côté en reste-t-il ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ici, il y a plus de poissons : trois, c’est plus que deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un poisson avec un poisson : de quel côté en reste-t-il un ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, on cherche le groupe où il y en a le moins : celui qui n’en a pas assez pour faire des paires avec l’autre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-2:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le moins de bouchons ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-2:help_audio"
+        ],
+        "transcriptFr": "Un bouchon ici, un bouchon là. Quel groupe est fini le premier ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : ici, il y a moins de bouchons : deux, c’est moins que trois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Fais des paires : quel groupe n’a plus de bouchon en premier ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute bien le nombre. Il dit combien de pommes il faut trouver."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où il y a deux pommes."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-3:help_audio"
+        ],
+        "transcriptFr": "Compte les pommes de chaque image en les montrant une par une."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : il y a deux pommes."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0119-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0119-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les pommes de cette image, une par une, avec ton doigt."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

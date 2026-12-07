@@ -1,0 +1,668 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0105",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois côtés ou quatre côtés ?",
+      "parentSummaryFr": "Votre enfant classe des formes selon leur nombre de côtés, même quand elles sont tournées, grandes ou petites, puis cherche une forme sans aucun coin et une forme dont les quatre côtés sont pareils. À la maison, si vous voulez, cherchez des objets carrés ou ronds et comptez leurs côtés avec le doigt. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0111-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.GS.01",
+          "introFr": "Un côté, c’est un trait droit du bord de la forme. Suis le bord avec ton doigt et compte les côtés. La couleur, la taille et la façon dont la forme est tournée ne changent rien.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-SHAPE-SQUARE-RED",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme : avec trois côtés, ou avec quatre côtés.",
+          "helpFr": "Pose ton doigt sur un coin et fais le tour de la forme en comptant chaque trait droit.",
+          "positiveFr": "Oui : les trois triangles ont trois côtés ; le carré et les rectangles en ont quatre, même tournés.",
+          "retryFr": "Pas encore. Une forme n’est pas à sa place. Recompte ses côtés en faisant le tour avec ton doigt.",
+          "params": {
+            "groups": [
+              {
+                "key": "trois",
+                "labelFr": "trois côtés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "quatre côtés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "f1",
+                "labelFr": "forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "f2",
+                "labelFr": "forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "f3",
+                "labelFr": "forme verte",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "f4",
+                "labelFr": "forme violette",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "f5",
+                "labelFr": "forme orange",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "f6",
+                "labelFr": "forme bleue",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0111-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.GS.01",
+          "introFr": "Un coin, c’est l’endroit où deux côtés se rencontrent. Ça fait une petite pointe. Certaines formes ont des coins, d’autres n’en ont pas.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
+            "version": 1
+          },
+          "promptFr": "Touche la forme qui n’a aucun coin.",
+          "helpFr": "Passe ton doigt sur le bord de chaque forme. Est-ce qu’il rencontre une pointe ?",
+          "positiveFr": "Oui : le rond n’a aucun coin. Son bord tourne sans jamais faire de pointe.",
+          "retryFr": "Pas encore. Cette forme a des pointes : ce sont des coins. Cherche un bord tout arrondi.",
+          "params": {
+            "choices": [
+              {
+                "key": "triangle",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rond"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0111-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.GS.01",
+          "introFr": "Le carré et le rectangle ont tous les deux quatre côtés. Mais dans le carré, les quatre côtés ont la même longueur. Dans le rectangle, deux côtés sont plus longs.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+            "version": 1
+          },
+          "promptFr": "Touche la forme qui a quatre côtés tous de la même longueur.",
+          "helpFr": "Compte d’abord les côtés. Puis compare leurs longueurs : sont-ils tous pareils ?",
+          "positiveFr": "Oui : c’est le carré. Il est posé sur une pointe, mais ses quatre côtés sont pareils.",
+          "retryFr": "Pas encore. Compare les côtés de cette forme : sont-ils tous de la même longueur ?",
+          "params": {
+            "choices": [
+              {
+                "key": "rectangle",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "carre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0111-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-SHAPE-SQUARE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré rouge.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Flat red square card.",
+        "usedBy": [
+          "GS:gs0111-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "GS:gs0111-1:group:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "GS:gs0111-1:group:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle jaune, la pointe en bas.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow triangle (turned) card.",
+        "usedBy": [
+          "GS:gs0111-1:item:f1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rectangle rouge, debout.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red rectangle (turned) card.",
+        "usedBy": [
+          "GS:gs0111-1:item:f2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand triangle vert, la pointe sur le côté.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green triangle (big) (side) card.",
+        "usedBy": [
+          "GS:gs0111-1:item:f3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré violet, posé sur une pointe.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple square (turned) card.",
+        "usedBy": [
+          "GS:gs0111-1:item:f4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand rectangle orange.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat orange rectangle (big) card.",
+        "usedBy": [
+          "GS:gs0111-1:item:f5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit triangle bleu.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat blue triangle (small) card.",
+        "usedBy": [
+          "GS:gs0111-1:item:f6"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle vert, la pointe en haut.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium green triangle, point up, same colour and size as SHAPE-TRIANGLE-GREEN-TURNED, so ms1211-3 choices differ only by shape and orientation. Added after the second fresh-context review (2026-12-06).",
+        "usedBy": [
+          "GS:gs0111-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle violet, la pointe sur le côté.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple triangle (side) card.",
+        "usedBy": [
+          "GS:gs0111-2:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré violet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple square card.",
+        "usedBy": [
+          "GS:gs0111-2:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rond violet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple circle card.",
+        "usedBy": [
+          "GS:gs0111-2:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand carré vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square (big) card.",
+        "usedBy": [
+          "GS:gs0111-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rectangle vert, debout.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat green rectangle (turned) card.",
+        "usedBy": [
+          "GS:gs0111-3:choice:rectangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré vert posé sur une pointe.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green square rotated 45 degrees (diamond orientation).",
+        "usedBy": [
+          "GS:gs0111-3:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle vert, la pointe en bas.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green equilateral triangle, point down (rotated).",
+        "usedBy": [
+          "GS:gs0111-3:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-1:intro_audio"
+        ],
+        "transcriptFr": "Un côté, c’est un trait droit du bord de la forme. Suis le bord avec ton doigt et compte les côtés. La couleur, la taille et la façon dont la forme est tournée ne changent rien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme : avec trois côtés, ou avec quatre côtés."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur un coin et fais le tour de la forme en comptant chaque trait droit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les trois triangles ont trois côtés ; le carré et les rectangles en ont quatre, même tournés."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une forme n’est pas à sa place. Recompte ses côtés en faisant le tour avec ton doigt."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-2:intro_audio"
+        ],
+        "transcriptFr": "Un coin, c’est l’endroit où deux côtés se rencontrent. Ça fait une petite pointe. Certaines formes ont des coins, d’autres n’en ont pas."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la forme qui n’a aucun coin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-2:help_audio"
+        ],
+        "transcriptFr": "Passe ton doigt sur le bord de chaque forme. Est-ce qu’il rencontre une pointe ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le rond n’a aucun coin. Son bord tourne sans jamais faire de pointe."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette forme a des pointes : ce sont des coins. Cherche un bord tout arrondi."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-3:intro_audio"
+        ],
+        "transcriptFr": "Le carré et le rectangle ont tous les deux quatre côtés. Mais dans le carré, les quatre côtés ont la même longueur. Dans le rectangle, deux côtés sont plus longs."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la forme qui a quatre côtés tous de la même longueur."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-3:help_audio"
+        ],
+        "transcriptFr": "Compte d’abord les côtés. Puis compare leurs longueurs : sont-ils tous pareils ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le carré. Il est posé sur une pointe, mais ses quatre côtés sont pareils."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0111-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0111-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compare les côtés de cette forme : sont-ils tous de la même longueur ?"
+      }
+    ]
+  }
+}

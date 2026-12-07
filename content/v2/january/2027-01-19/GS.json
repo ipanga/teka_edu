@@ -1,0 +1,558 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0111",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-19",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La ficelle pour comparer",
+      "parentSummaryFr": "Votre enfant compare des longueurs avec une ficelle quand on ne peut pas mettre les objets côte à côte : il écoute ce que la ficelle a montré et en tire la réponse. Puis il range des rubans du plus long au plus court. À la maison, si vous voulez, mesurez la table et le lit avec une même ficelle. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.MEAS.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0119-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.MEAS.GS.01",
+          "introFr": "Nino veut comparer la natte et la table, mais elles ne sont pas dans la même pièce. Il prend une ficelle et la pose le long de chacune.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-STRING",
+            "version": 1
+          },
+          "promptFr": "La ficelle est plus longue que la table, mais plus courte que la natte. Qu’est-ce qui est le plus long ?",
+          "helpFr": "Mets les trois dans l’ordre : la table est plus courte que la ficelle, et la ficelle ?",
+          "positiveFr": "Oui : la natte est plus longue que la ficelle, qui est plus longue que la table. La natte est la plus longue.",
+          "retryFr": "Pas encore. Écoute encore : la ficelle est plus courte que quelque chose. Qu’est-ce que c’est ?",
+          "params": {
+            "choices": [
+              {
+                "key": "table",
+                "labelFr": "la table",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "natte",
+                "labelFr": "la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ficelle",
+                "labelFr": "la ficelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "natte"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0119-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.MEAS.GS.01",
+          "introFr": "Sara mesure les outils du jardin avec la même ficelle. Les images ne sont pas à la même taille : il faut écouter ce que la ficelle a montré.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Le râteau est plus long que la ficelle. La pelle est plus courte que la ficelle. Qu’est-ce qui est le plus court ?",
+          "helpFr": "Qui est plus court que la ficelle ? Et la ficelle, est-elle plus courte que le râteau ?",
+          "positiveFr": "Oui : la pelle est plus courte que la ficelle, et la ficelle plus courte que le râteau. La pelle est la plus courte.",
+          "retryFr": "Pas encore. Écoute encore : quel outil est plus court que la ficelle ?",
+          "params": {
+            "choices": [
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ficelle",
+                "labelFr": "la ficelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pelle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0119-3",
+          "kind": "order_sequence",
+          "objectiveId": "MAT.MEAS.GS.01",
+          "introFr": "Ces rubans partent tous du même trait. On peut donc les comparer en regardant où ils s’arrêtent.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les rubans jaunes du plus long au plus court.",
+          "helpFr": "Trouve le ruban qui s’arrête le plus loin du trait : il vient en premier.",
+          "positiveFr": "Oui : du plus long au plus court. Le dernier ruban est tout petit.",
+          "retryFr": "Pas encore. Compare deux rubans voisins : le plus long doit venir avant.",
+          "params": {
+            "items": [
+              {
+                "key": "y10",
+                "labelFr": "ruban I",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-10",
+                  "version": 1
+                }
+              },
+              {
+                "key": "y7",
+                "labelFr": "ruban J",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "y4",
+                "labelFr": "ruban K",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "y3",
+                "labelFr": "ruban L",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-3",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "y4",
+              "y10",
+              "y3",
+              "y7"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0119-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-STRING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fil à enfiler.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-1:intro_illustration",
+          "GS:gs0119-1:choice:ficelle",
+          "GS:gs0119-2:choice:ficelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-1:choice:table"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-1:choice:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-2:choice:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-2:choice:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0119-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre dix cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 10 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0119-3:item:y10"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre sept cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 7 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0119-3:item:y7"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre quatre cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0119-3:item:y4"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un ruban jaune sur une piste de dix cases : il part du trait et couvre trois cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat yellow ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 3 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "GS:gs0119-3:item:y3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-1:intro_audio"
+        ],
+        "transcriptFr": "Nino veut comparer la natte et la table, mais elles ne sont pas dans la même pièce. Il prend une ficelle et la pose le long de chacune."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-1:prompt_audio"
+        ],
+        "transcriptFr": "La ficelle est plus longue que la table, mais plus courte que la natte. Qu’est-ce qui est le plus long ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-1:help_audio"
+        ],
+        "transcriptFr": "Mets les trois dans l’ordre : la table est plus courte que la ficelle, et la ficelle ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la natte est plus longue que la ficelle, qui est plus longue que la table. La natte est la plus longue."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : la ficelle est plus courte que quelque chose. Qu’est-ce que c’est ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-2:intro_audio"
+        ],
+        "transcriptFr": "Sara mesure les outils du jardin avec la même ficelle. Les images ne sont pas à la même taille : il faut écouter ce que la ficelle a montré."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-2:prompt_audio"
+        ],
+        "transcriptFr": "Le râteau est plus long que la ficelle. La pelle est plus courte que la ficelle. Qu’est-ce qui est le plus court ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-2:help_audio"
+        ],
+        "transcriptFr": "Qui est plus court que la ficelle ? Et la ficelle, est-elle plus courte que le râteau ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pelle est plus courte que la ficelle, et la ficelle plus courte que le râteau. La pelle est la plus courte."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : quel outil est plus court que la ficelle ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-3:intro_audio"
+        ],
+        "transcriptFr": "Ces rubans partent tous du même trait. On peut donc les comparer en regardant où ils s’arrêtent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les rubans jaunes du plus long au plus court."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-3:help_audio"
+        ],
+        "transcriptFr": "Trouve le ruban qui s’arrête le plus loin du trait : il vient en premier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : du plus long au plus court. Le dernier ruban est tout petit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0119-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0119-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compare deux rubans voisins : le plus long doit venir avant."
+      }
+    ]
+  }
+}

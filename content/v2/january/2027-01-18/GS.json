@@ -1,0 +1,525 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0110",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Problèmes de poussins",
+      "parentSummaryFr": "Votre enfant résout de petits problèmes racontés : des poussins arrivent, Sara donne des graines. Il cherche combien il y en a maintenant, puis met une graine de moins qu’un nombre donné. À la maison, si vous voulez, racontez un petit problème avec des cuillères : « J’en ai cinq, j’en ajoute deux, combien ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PROB.GS.01",
+        "MAT.CARD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs0118-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.GS.01",
+          "introFr": "Regarde : deux poussins sont dans la cour, et un autre arrive. Deux et encore un, cela fait trois poussins.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-SPLIT-CHICK-2-1",
+            "version": 1
+          },
+          "promptFr": "Cinq poussins sont dans la cour. Trois autres arrivent. Touche l’image qui montre tous les poussins.",
+          "helpFr": "Garde cinq dans ta tête, puis continue à compter trois de plus : six, sept, et ainsi de suite.",
+          "positiveFr": "Oui : cinq et encore trois, cela fait huit poussins.",
+          "retryFr": "Pas encore. Compte les poussins de cette image. Puis pars de cinq et ajoute trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "sept",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-CHICK-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "neuf",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-CHICK-9",
+                  "version": 1
+                }
+              },
+              {
+                "key": "huit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-CHICK-8",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "huit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0118-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.GS.01",
+          "introFr": "Quand on donne des choses, on en a moins. Par exemple, Sara a trois graines ; elle en donne une : il lui en reste deux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-SEED",
+            "version": 1
+          },
+          "promptFr": "Sara a neuf graines. Elle en donne quatre aux poussins. Touche ce qu’il lui reste.",
+          "helpFr": "Montre neuf doigts. Baisse quatre doigts. Combien de doigts sont encore levés ?",
+          "positiveFr": "Oui : neuf, moins quatre, il reste cinq graines.",
+          "retryFr": "Pas encore. Compte les graines de cette image. Puis recommence avec tes doigts : neuf, et on en enlève quatre.",
+          "params": {
+            "choices": [
+              {
+                "key": "quatre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-SEED-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-SEED-6",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cinq"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0118-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Un de moins, c’est le nombre juste avant. Par exemple, un de moins que cinq, c’est quatre.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "La poule a huit graines. Mets dans le bol une graine de moins qu’elle.",
+          "helpFr": "Récite les nombres jusqu’à huit. Le nombre juste avant huit, c’est combien ?",
+          "positiveFr": "Oui : sept graines. C’est une de moins que huit.",
+          "retryFr": "Pas encore. Compte les graines du bol. Il en faut une de moins que huit.",
+          "params": {
+            "token": {
+              "labelFr": "une graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "version": 1
+              }
+            },
+            "supply": 10,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 7
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0118-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-SPLIT-CHICK-2-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux poussins à gauche et un poussin à droite.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Two groups of the library sprite MED2-P04-ART-B2-PS-CHICK separated by a vertical dashed line: 2 on the left, 1 on the right, same item size.",
+        "usedBy": [
+          "GS:gs0118-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-CHICK-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sept poussins.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 7 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-1:choice:sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-CHICK-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Neuf poussins.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 9 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-1:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-CHICK-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Huit poussins.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 8 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-1:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SEED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une graine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0118-2:intro_illustration",
+          "GS:gs0118-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Quatre graines.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-2:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-SEED-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Cinq graines.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-2:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-SEED-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six graines.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-2:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0118-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0118-3:target:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde : deux poussins sont dans la cour, et un autre arrive. Deux et encore un, cela fait trois poussins."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-1:prompt_audio"
+        ],
+        "transcriptFr": "Cinq poussins sont dans la cour. Trois autres arrivent. Touche l’image qui montre tous les poussins."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-1:help_audio"
+        ],
+        "transcriptFr": "Garde cinq dans ta tête, puis continue à compter trois de plus : six, sept, et ainsi de suite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq et encore trois, cela fait huit poussins."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les poussins de cette image. Puis pars de cinq et ajoute trois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-2:intro_audio"
+        ],
+        "transcriptFr": "Quand on donne des choses, on en a moins. Par exemple, Sara a trois graines ; elle en donne une : il lui en reste deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-2:prompt_audio"
+        ],
+        "transcriptFr": "Sara a neuf graines. Elle en donne quatre aux poussins. Touche ce qu’il lui reste."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-2:help_audio"
+        ],
+        "transcriptFr": "Montre neuf doigts. Baisse quatre doigts. Combien de doigts sont encore levés ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : neuf, moins quatre, il reste cinq graines."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les graines de cette image. Puis recommence avec tes doigts : neuf, et on en enlève quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-3:intro_audio"
+        ],
+        "transcriptFr": "Un de moins, c’est le nombre juste avant. Par exemple, un de moins que cinq, c’est quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-3:prompt_audio"
+        ],
+        "transcriptFr": "La poule a huit graines. Mets dans le bol une graine de moins qu’elle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-3:help_audio"
+        ],
+        "transcriptFr": "Récite les nombres jusqu’à huit. Le nombre juste avant huit, c’est combien ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : sept graines. C’est une de moins que huit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0118-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0118-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les graines du bol. Il en faut une de moins que huit."
+      }
+    ]
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0108",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Doux ou dur ?",
+      "parentSummaryFr": "Votre enfant range des objets : doux comme un pompon, ou durs comme un caillou. Puis il choisit l’outil qui sert pour une action, après un exemple montré. À la maison, si vous voulez, faites toucher une éponge et une cuillère, et demandez « doux ou dur ? ». C’est facultatif.",
+      "objectiveIds": [
+        "VIV.MAT.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0114-1",
+          "kind": "sort_by_group",
+          "objectiveId": "VIV.MAT.MS.01",
+          "introFr": "Un objet doux s’écrase un peu quand on le serre, comme un pompon. Un objet dur ne s’écrase pas, comme un caillou.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque objet : doux comme le pompon, ou dur comme le caillou.",
+          "helpFr": "Imagine que tu serres l’objet dans ta main. Est-ce qu’il s’écrase un peu ?",
+          "positiveFr": "Oui : l’éponge, le tissu et les chaussettes sont doux ; le marteau et la cuillère sont durs.",
+          "retryFr": "Pas encore. Imagine que tu serres cet objet : s’écrase-t-il, ou reste-t-il pareil ?",
+          "params": {
+            "groups": [
+              {
+                "key": "doux",
+                "labelFr": "doux",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dur",
+                "labelFr": "dur",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "eponge",
+                "labelFr": "l’éponge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+                  "version": 1
+                },
+                "groupKey": "doux"
+              },
+              {
+                "key": "marteau",
+                "labelFr": "le marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                },
+                "groupKey": "dur"
+              },
+              {
+                "key": "tissu",
+                "labelFr": "le tissu",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+                  "version": 1
+                },
+                "groupKey": "doux"
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                },
+                "groupKey": "dur"
+              },
+              {
+                "key": "chaussettes",
+                "labelFr": "les chaussettes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                },
+                "groupKey": "doux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0114-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.MAT.MS.01",
+          "introFr": "Chaque outil sert à quelque chose. Regarde : pour arroser les plantes, on prend l’arrosoir. L’eau sort par les petits trous.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+            "version": 1
+          },
+          "promptFr": "Sara veut faire un trou dans la terre pour planter. Quel outil prend-elle ?",
+          "helpFr": "Pense au geste : pour faire un trou, il faut un outil qui enfonce et soulève la terre.",
+          "positiveFr": "Oui : la pelle sert à creuser la terre.",
+          "retryFr": "Pas encore. Cet outil sert à autre chose. Lequel peut enfoncer et soulever la terre ?",
+          "params": {
+            "choices": [
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "scie",
+                "labelFr": "la scie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pelle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0114-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.MAT.MS.01",
+          "introFr": "Regarde encore : pour taper sur un clou, on prend le marteau. Il est lourd et dur.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+            "version": 1
+          },
+          "promptFr": "Grand-mère veut recoudre un bouton sur une chemise. Quel outil prend-elle ?",
+          "helpFr": "Pour coudre, il faut un outil très fin qui passe dans le tissu, avec du fil.",
+          "positiveFr": "Oui : l’aiguille et son fil servent à coudre.",
+          "retryFr": "Pas encore. Cet outil ne peut pas passer dans le tissu. Cherche un outil très fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pince",
+                "labelFr": "la pince",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aiguille",
+                "labelFr": "l’aiguille",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-NEEDLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "aiguille"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0114-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pompon en laine violet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:group:doux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:group:dur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une éponge de cuisine jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:item:eponge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:item:marteau",
+          "MS:ms0114-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tissu rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:item:tissu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:item:cuillere",
+          "MS:ms0114-3:choice:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des chaussettes.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-1:item:chaussettes"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-2:choice:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-2:choice:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une scie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-2:choice:scie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pince.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-3:choice:pince"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-NEEDLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une aiguille avec du fil.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-3:choice:aiguille"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-1:intro_audio"
+        ],
+        "transcriptFr": "Un objet doux s’écrase un peu quand on le serre, comme un pompon. Un objet dur ne s’écrase pas, comme un caillou."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque objet : doux comme le pompon, ou dur comme le caillou."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-1:help_audio"
+        ],
+        "transcriptFr": "Imagine que tu serres l’objet dans ta main. Est-ce qu’il s’écrase un peu ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’éponge, le tissu et les chaussettes sont doux ; le marteau et la cuillère sont durs."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Imagine que tu serres cet objet : s’écrase-t-il, ou reste-t-il pareil ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-2:intro_audio"
+        ],
+        "transcriptFr": "Chaque outil sert à quelque chose. Regarde : pour arroser les plantes, on prend l’arrosoir. L’eau sort par les petits trous."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-2:prompt_audio"
+        ],
+        "transcriptFr": "Sara veut faire un trou dans la terre pour planter. Quel outil prend-elle ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-2:help_audio"
+        ],
+        "transcriptFr": "Pense au geste : pour faire un trou, il faut un outil qui enfonce et soulève la terre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pelle sert à creuser la terre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cet outil sert à autre chose. Lequel peut enfoncer et soulever la terre ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-3:intro_audio"
+        ],
+        "transcriptFr": "Regarde encore : pour taper sur un clou, on prend le marteau. Il est lourd et dur."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-3:prompt_audio"
+        ],
+        "transcriptFr": "Grand-mère veut recoudre un bouton sur une chemise. Quel outil prend-elle ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-3:help_audio"
+        ],
+        "transcriptFr": "Pour coudre, il faut un outil très fin qui passe dans le tissu, avec du fil."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’aiguille et son fil servent à coudre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0114-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0114-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cet outil ne peut pas passer dans le tissu. Cherche un outil très fin."
+      }
+    ]
+  }
+}

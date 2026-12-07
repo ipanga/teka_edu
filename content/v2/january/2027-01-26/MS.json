@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0116",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mes sens et mon corps à moi",
+      "parentSummaryFr": "Votre enfant relie une situation (une bonne odeur, une peau douce) à la partie du corps qui la sent. Puis, avec vous, il parle de son corps : il est à lui, on demande avant de toucher quelqu’un, et on peut dire « non » et demander de l’aide à un adulte. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.MS.01",
+        "EVAR.REL.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0126-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Notre corps nous aide à connaître le monde : on voit, on entend, on sent les odeurs, on goûte et on touche.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Le pain chaud sort du four : il sent très bon. Avec quelle partie du corps sens-tu son odeur ?",
+          "helpFr": "Une odeur entre quand on respire. Par où respires-tu ?",
+          "positiveFr": "Oui : on sent les odeurs avec le nez.",
+          "retryFr": "Pas encore. Cette partie du corps ne sent pas les odeurs. Respire fort : par où l’air entre-t-il ?",
+          "params": {
+            "choices": [
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pieds",
+                "labelFr": "les pieds",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nez",
+                "labelFr": "le nez",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "nez"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0126-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Toucher, c’est sentir si une chose est douce, piquante, chaude ou froide.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+            "version": 1
+          },
+          "promptFr": "Tu caresses doucement les plumes d’un poussin. Avec quelle partie du corps sens-tu qu’elles sont douces ?",
+          "helpFr": "Pense au geste : pour caresser, qu’est-ce que tu poses sur le poussin ?",
+          "positiveFr": "Oui : on touche et on caresse avec les mains.",
+          "retryFr": "Pas encore. On ne caresse pas avec cette partie du corps. Fais le geste de caresser.",
+          "params": {
+            "choices": [
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "l’oreille",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouche",
+                "labelFr": "la bouche",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mains"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0126-3",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.MS.01",
+          "introFr": "Ton corps est à toi. Avant de toucher quelqu’un, on lui demande. Si quelqu’un te touche et que tu n’aimes pas, tu peux dire « non » et aller voir un adulte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+            "version": 1
+          },
+          "promptFr": "Parle avec le grand de ce que tu fais quand tu n’aimes pas un geste. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire « non, stop » et aller voir un adulte que tu connais bien.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "stop",
+                "labelFr": "Je dis « stop ».",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "adulte",
+                "labelFr": "Je vais voir un adulte.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Racontez une petite histoire inventée : « Un enfant veut un câlin, l’autre ne veut pas. » Demandez : que peut-il dire ? Entraînez-vous à dire « non, stop » et à nommer un adulte de confiance. Rassurez. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0126-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0126-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-1:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux pieds nus d’un enfant.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-1:choice:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-1:choice:nez"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0126-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-2:choice:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-2:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-2:choice:bouche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0126-3:intro_illustration",
+          "MS:ms0126-3:item:adulte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0126-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-1:intro_audio"
+        ],
+        "transcriptFr": "Notre corps nous aide à connaître le monde : on voit, on entend, on sent les odeurs, on goûte et on touche."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-1:prompt_audio"
+        ],
+        "transcriptFr": "Le pain chaud sort du four : il sent très bon. Avec quelle partie du corps sens-tu son odeur ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-1:help_audio"
+        ],
+        "transcriptFr": "Une odeur entre quand on respire. Par où respires-tu ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : on sent les odeurs avec le nez."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette partie du corps ne sent pas les odeurs. Respire fort : par où l’air entre-t-il ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-2:intro_audio"
+        ],
+        "transcriptFr": "Toucher, c’est sentir si une chose est douce, piquante, chaude ou froide."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-2:prompt_audio"
+        ],
+        "transcriptFr": "Tu caresses doucement les plumes d’un poussin. Avec quelle partie du corps sens-tu qu’elles sont douces ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-2:help_audio"
+        ],
+        "transcriptFr": "Pense au geste : pour caresser, qu’est-ce que tu poses sur le poussin ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on touche et on caresse avec les mains."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On ne caresse pas avec cette partie du corps. Fais le geste de caresser."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-3:intro_audio"
+        ],
+        "transcriptFr": "Ton corps est à toi. Avant de toucher quelqu’un, on lui demande. Si quelqu’un te touche et que tu n’aimes pas, tu peux dire « non » et aller voir un adulte."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-3:prompt_audio"
+        ],
+        "transcriptFr": "Parle avec le grand de ce que tu fais quand tu n’aimes pas un geste. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire « non, stop » et aller voir un adulte que tu connais bien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0126-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0126-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

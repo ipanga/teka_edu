@@ -1,0 +1,593 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0119",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir janvier : longueurs et matières",
+      "parentSummaryFr": "Pour finir janvier, votre enfant trouve le ruban le plus long, puis range des outils : pour le jardin ou pour la cuisine. Avec vous, il dit « au revoir » et « merci » dans les langues de la famille ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.MEAS.MS.01",
+        "VIV.MAT.MS.01",
+        "LAN.LANG.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0129-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.MEAS.MS.01",
+          "introFr": "Regarde : les deux rubans partent du même trait. Le rouge va plus loin que le vert : il est plus long.",
+          "introIllustration": {
+            "mediaId": "MED2-JAN-ART-RIBBONS-RED5-GREEN2",
+            "version": 1
+          },
+          "promptFr": "Touche le ruban le plus long.",
+          "helpFr": "Tous les rubans partent du trait. Regarde où chacun s’arrête.",
+          "positiveFr": "Oui : ce ruban va le plus loin. C’est le plus long.",
+          "retryFr": "Pas encore. Un autre ruban va plus loin que celui-ci. Regarde la fin de chaque ruban.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-9",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0129-2",
+          "kind": "sort_by_group",
+          "objectiveId": "VIV.MAT.MS.01",
+          "introFr": "Chaque outil a son travail. L’arrosoir sert au jardin. La marmite sert à la cuisine.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque outil : pour le jardin, avec l’arrosoir, ou pour la cuisine, avec la marmite.",
+          "helpFr": "Pense au geste fait avec l’outil : dans la terre, ou pour préparer à manger ?",
+          "positiveFr": "Oui : le râteau et la pelle vont au jardin ; la louche et la cuillère vont à la cuisine.",
+          "retryFr": "Pas encore. Pense à ce qu’on fait avec cet outil : dans la terre ou avec la nourriture ?",
+          "params": {
+            "groups": [
+              {
+                "key": "jardin",
+                "labelFr": "pour le jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuisine",
+                "labelFr": "pour la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "louche",
+                "labelFr": "la louche",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-LADLE",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0129-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.MS.01",
+          "introFr": "Dans les familles, on parle souvent plusieurs langues. Avec un grand, tu vas dire « au revoir » et « merci » dans les langues de ta famille.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand dire « au revoir » et « merci » dans une autre langue, puis redis. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien : est-ce que les mots se ressemblent d’une langue à l’autre ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "au-revoir",
+                "labelFr": "Au revoir.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "merci",
+                "labelFr": "Merci.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « au revoir » et « merci » dans une langue de la famille (lingala, swahili, kikongo, tshiluba…), puis en français. L’enfant redit s’il le souhaite. Comparez : les mots se ressemblent-ils ? Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0129-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-JAN-ART-RIBBONS-RED5-GREEN2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le rouge part du trait et couvre cinq cases ; le vert part du trait et couvre deux cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): 2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: red covers 5 cases starting 0 cases after the line, green covers 2 cases starting 0 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+        "usedBy": [
+          "MS:ms0129-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre six cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 6 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0129-1:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre quatre cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0129-1:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre neuf cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 9 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0129-1:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:group:jardin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:group:cuisine"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-LADLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une louche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:item:louche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:item:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:item:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-2:item:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-3:intro_illustration",
+          "MS:ms0129-3:item:au-revoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un adulte donne la tasse à l’enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0129-3:item:merci"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde : les deux rubans partent du même trait. Le rouge va plus loin que le vert : il est plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le ruban le plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-1:help_audio"
+        ],
+        "transcriptFr": "Tous les rubans partent du trait. Regarde où chacun s’arrête."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce ruban va le plus loin. C’est le plus long."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un autre ruban va plus loin que celui-ci. Regarde la fin de chaque ruban."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-2:intro_audio"
+        ],
+        "transcriptFr": "Chaque outil a son travail. L’arrosoir sert au jardin. La marmite sert à la cuisine."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque outil : pour le jardin, avec l’arrosoir, ou pour la cuisine, avec la marmite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-2:help_audio"
+        ],
+        "transcriptFr": "Pense au geste fait avec l’outil : dans la terre, ou pour préparer à manger ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le râteau et la pelle vont au jardin ; la louche et la cuillère vont à la cuisine."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense à ce qu’on fait avec cet outil : dans la terre ou avec la nourriture ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-3:intro_audio"
+        ],
+        "transcriptFr": "Dans les familles, on parle souvent plusieurs langues. Avec un grand, tu vas dire « au revoir » et « merci » dans les langues de ta famille."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand dire « au revoir » et « merci » dans une autre langue, puis redis. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-3:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : est-ce que les mots se ressemblent d’une langue à l’autre ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0129-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0129-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

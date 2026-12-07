@@ -1,0 +1,72 @@
+# January 2027 V2 package — status (phase A: planning and drafting)
+
+Branch `claude/v2-january-2027` (local, from 54850b8, never pushed). Owner authorization 2026-12-07: local production
+of January 2027 only. **Levels reached: drafted / technically validated / NOT AI-reviewed / NOT human-reviewed /
+rights open.** No picture has been generated, no clip synthesized, nothing published, released, deployed or migrated.
+
+## Done (phase A, 2026-12-07)
+
+- **Calendar:** `learningDayRefusal` on `calendar-drc-2026-2027.json` gives 19 eligible dates (5–8, 11–15, 18–22,
+  25–29 January 2027) → 57 assignments. 1 and 4 January: statutory holidays; 16–17 January: weekend. 5–8 January
+  (`vacances-t1`) are **optional vacation activities** (owner decision), recorded in `CURRICULUM-MAP.md`.
+- **Validator config:** `scripts/v2/month.ts` `january` (2027-01, code JAN, batches 4/5/5/5, reuses December, October
+  and November art, title / scored-item duplicate check against September–December). New
+  `tests/unit/v2-january.test.ts` (dates across the year boundary, batches, matrix, ids, duplicates, reuse). The
+  October test's unknown-month probe now uses `february`.
+- **Shared tools** (`docs/v2-october/tools/*`): `--month january` (year 2027); new local kinds `RIBBON-<COL>-<n>` and
+  `RIBBONS-<C><n>[S<s>]-…` (lengths on a 10-case track from a start line); November media root added to the
+  read-only lookup roots; January series references in `write-illustration-request.py`. October, November and December
+  validators still pass.
+- **Plan:** `COVERAGE.tsv` (57 rows) and `CURRICULUM-MAP.md`. January non-X objectives all assigned: **PS 19, MS 22,
+  GS 22**; each one also on a non-vacation date. February objectives and the January lessons that prepare them are
+  listed in the map (including the ones January does not prepare directly).
+- **Lessons:** 57 drafted with the seven existing mechanics, 169 activities.
+
+| Grade | Activities | listen_and_choose | Others |
+| --- | --- | --- | --- |
+| PS | 56 | 33 (59 %) | guided 12, sort 4, build 3, match 2, compare 2 |
+| MS | 56 | 32 (57 %) | guided 9, sort 8, build 2, compare 2, order 2, match 1 |
+| GS | 57 | 34 (60 %) | sort 8, order 8, guided 5, build 2 |
+
+  Guided-only lessons with two activities: PS 01-20, MS 01-21.
+- **Pictures:** 370 distinct pictures.
+  - 250 reused: library 88 (P04 69, PILOT 16, P05B 3), October 83, November 44, December 35.
+  - 110 new local deterministic cards (collections, positions, pattern strips, ribbons, shapes, configurations, rows,
+    silhouettes, a dot card, a split card), rendered to `teka_edu-evidence/v2-january-2027/local-art-v1/`
+    (`local-art-v1.exit` = 0); contact sheets `contact-sheets-v1/` (6 sheets) looked at.
+  - 10 new AI scenes, **requested only**: the story « Les poussins de la poule » (HEN-NEST, HEN-HATCH, HEN-FEED,
+    HEN-CAT), an egg card (EGG) and the bean growth series (BEAN-SEED, -SPROUT, -YOUNG, -PODS, -WILTED). Consolidated
+    request: `ILLUSTRATION-REQUEST.md` / `illustration-request.json` (one batch B01-GS of 10, 9 style references);
+    Codex prompt and references in `teka_edu-evidence/v2-january-2027/illus-batch-v1/`. Nothing generated.
+- **WAITING_FOR_ILLUSTRATIONS** (use requested AI scenes): PS 01-12, 01-14, 01-28; MS 01-15, 01-28; GS 01-13, 01-14,
+  01-20, 01-22.
+- **Sound needs:** `media/needs-sound-asset.tsv`, 17 rows (8 real sounds, 3 body-percussion models for guided practice,
+  6 phoneme-sensitive human word models); per grade `media/sound-needs-{PS,MS,GS}.tsv`. Scored sound items use voice
+  imitation only; no scored item depends on a missing recording.
+- **Audio planned, not produced:** 845 Piper clip references (none synthesized).
+- **Checks** (`teka_edu-evidence/v2-january-2027/checks-a/` validators, `checks-b/` the rest; every receipt exit=0):
+  `month.ts january full` OK, 57 authored_valid; october / november / december full OK; `npm run typecheck` passed;
+  `npm run lint` passed; `npm run test:unit` 67 files / 1573 tests passed. The first typecheck / lint / unit run in
+  `checks-a/` failed (exit 2 / 1 / 127) because `tools/test-runner/node_modules` was missing in this worktree; it was
+  APFS-cloned from the November worktree (identical lockfile) and the three checks rerun in `checks-b/`.
+
+## Points recorded for the reviewers (factual, not resolved)
+
+- Local cards: in `POS-CHICK-IN-BASKET` the chick sits high in the basket opening; in `POS-CHICK-UNDER-CHAIR` the chick
+  stands at the front legs; `SIL-BALL-SMALL` is a plain disc of about the same size as other silhouettes.
+- `COLL-SEED-*` cards show red kidney beans (library seed sprite); the requested BEAN series is a beige bean.
+- PS 01-15 word pairs « pain » / « main » and « chat » / « chaise » / « chèvre » are whole-word contrasts; human
+  recordings are requested.
+- GS 01-19: the ribbons ordered there all start at the line; non-aligned starts are only in GS 01-12 and in intros.
+- GS 01-14 / 01-20 use the four November portraits as choices, so Sara is a distractor in « Qui Sara appelle-t-elle ? ».
+- MS 01-25: a numeral or dot card cannot be a `match_equal_sets` model (validator `group_layout_missing`); the model is
+  a shell group and the numeral link is a listen_and_choose item.
+- Several PS / MS / GS item sets were changed during drafting because the validator found a repeat of an earlier month
+  or of another January grade; the final run has none.
+
+## Not done / next (each needs its own step)
+
+Two fresh-context AI pedagogical review rounds and a verification pass (before any media), then picture generation
+(Codex on the owner's subscription), Piper synthesis, media root, review hub, integration and probes. Human gates
+(educator review, French listening, illustration and rights review, supervised child / device tests, owner acceptance)
+are all open.

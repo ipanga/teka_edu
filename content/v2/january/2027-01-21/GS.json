@@ -1,0 +1,546 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0113",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le motif voyage",
+      "parentSummaryFr": "Votre enfant écoute un motif de sons dit par une voix (« boum, boum, ding ») et retrouve la file d’objets qui se répète de la même façon, puis transporte un motif de trois objets sur d’autres objets. Ensuite, avec vous, il invente un motif avec ses mains et sa voix. Ce moment se fait avec vous ; l’application ne l’observe pas. Les sons sont imités par une voix. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.GS.01",
+        "ART.SND.GS.01",
+        "ART.SND.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs0121-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Un motif de sons peut se dessiner avec des objets. Chaque son devient un objet, et on garde la même façon de se répéter.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-DRUM",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : « boum, boum, ding ; boum, boum, ding ». Touche la file qui se répète pareil.",
+          "helpFr": "Combien de « boum » avant le « ding » ? Cherche la file avec autant d’objets pareils avant l’autre.",
+          "positiveFr": "Oui : deux pommes puis une feuille, et ça recommence, comme « boum, boum, ding ».",
+          "retryFr": "Pas encore. Dans cette file, compte les objets pareils avant le changement. Redis « boum, boum, ding ».",
+          "params": {
+            "choices": [
+              {
+                "key": "abab",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
+                  "version": 1
+                }
+              },
+              {
+                "key": "abb",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-ABBABB-APPLE-LEAF",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aab",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "aab"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0121-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.GS.01",
+          "introFr": "Voici un modèle : une tasse, une cuillère, un bol, et ça recommence. Trois objets différents, toujours dans le même ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-ABCABCAB-CUP-SPOON-BOWL",
+            "version": 1
+          },
+          "promptFr": "Le modèle : tasse, cuillère, bol, et ça recommence. Touche la file de fruits faite de la même façon.",
+          "helpFr": "Dans le modèle, les trois objets sont tous différents et ne se répètent jamais deux fois de suite.",
+          "positiveFr": "Oui : banane, tomate, feuille, et ça recommence. Trois objets différents, comme tasse, cuillère, bol.",
+          "retryFr": "Pas encore. Dans cette file, un objet revient deux fois de suite. Dans le modèle, jamais.",
+          "params": {
+            "choices": [
+              {
+                "key": "aabc",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-AABCAABC-BANANA-TOMATO-LEAF",
+                  "version": 1
+                }
+              },
+              {
+                "key": "abc",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-ABCABCAB-BANANA-TOMATO-LEAF",
+                  "version": 1
+                }
+              },
+              {
+                "key": "abbc",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-PAT-ABBCABBC-BANANA-TOMATO-LEAF",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "abc"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0121-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.GS.02",
+          "introFr": "Avec tes mains et ta voix, tu peux faire de la musique et inventer un motif.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Invente un motif avec ton grand : des tapes et un petit son de voix. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Choisis deux sons, puis répète-les toujours dans le même ordre.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "tape",
+                "labelFr": "Je tape.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "Je marche.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "Je m’arrête.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Proposez un motif : tape, tape, « ding » avec la voix, et recommencez. L’enfant le refait, puis invente le sien et vous le refaites. Essayez-le fort puis doucement, vite puis lentement. Parlez-en : « Qu’est-ce qui revient ? » Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0121-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "GS:gs0121-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : pomme, feuille, pomme, feuille, pomme, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-1:choice:abab"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABBABB-APPLE-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : pomme, feuille, feuille, pomme, feuille, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-1:choice:abb"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : pomme, pomme, feuille, pomme, pomme, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-1:choice:aab"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABCABCAB-CUP-SPOON-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : tasse, cuillère, bol, tasse, cuillère, bol, tasse, cuillère.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Pattern strip of 8 places, left to right: ABCABCAB (X = empty dashed place). Library sprites CUP, SPOON, BOWL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-AABCAABC-BANANA-TOMATO-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : banane, banane, tomate, feuille, banane, banane, tomate, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 8 places, left to right: AABCAABC (X = empty dashed place). Library sprites BANANA, TOMATO, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-2:choice:aabc"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABCABCAB-BANANA-TOMATO-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : banane, tomate, feuille, banane, tomate, feuille, banane, tomate.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 8 places, left to right: ABCABCAB (X = empty dashed place). Library sprites BANANA, TOMATO, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-2:choice:abc"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-PAT-ABBCABBC-BANANA-TOMATO-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file : banane, tomate, tomate, feuille, banane, tomate, tomate, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 8 places, left to right: ABBCABBC (X = empty dashed place). Library sprites BANANA, TOMATO, LEAF, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "GS:gs0121-2:choice:abbc"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0121-3:intro_illustration",
+          "GS:gs0121-3:item:tape"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0121-3:item:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0121-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-1:intro_audio"
+        ],
+        "transcriptFr": "Un motif de sons peut se dessiner avec des objets. Chaque son devient un objet, et on garde la même façon de se répéter."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : « boum, boum, ding ; boum, boum, ding ». Touche la file qui se répète pareil."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-1:help_audio"
+        ],
+        "transcriptFr": "Combien de « boum » avant le « ding » ? Cherche la file avec autant d’objets pareils avant l’autre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux pommes puis une feuille, et ça recommence, comme « boum, boum, ding »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, compte les objets pareils avant le changement. Redis « boum, boum, ding »."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-2:intro_audio"
+        ],
+        "transcriptFr": "Voici un modèle : une tasse, une cuillère, un bol, et ça recommence. Trois objets différents, toujours dans le même ordre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-2:prompt_audio"
+        ],
+        "transcriptFr": "Le modèle : tasse, cuillère, bol, et ça recommence. Touche la file de fruits faite de la même façon."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-2:help_audio"
+        ],
+        "transcriptFr": "Dans le modèle, les trois objets sont tous différents et ne se répètent jamais deux fois de suite."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : banane, tomate, feuille, et ça recommence. Trois objets différents, comme tasse, cuillère, bol."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, un objet revient deux fois de suite. Dans le modèle, jamais."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-3:intro_audio"
+        ],
+        "transcriptFr": "Avec tes mains et ta voix, tu peux faire de la musique et inventer un motif."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-3:prompt_audio"
+        ],
+        "transcriptFr": "Invente un motif avec ton grand : des tapes et un petit son de voix. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-3:help_audio"
+        ],
+        "transcriptFr": "Choisis deux sons, puis répète-les toujours dans le même ordre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0121-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0121-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0113",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Des traits et une image",
+      "parentSummaryFr": "Avec vous, votre enfant trace des traits dans le sable (ou dans un peu de farine sur une assiette) avec le doigt, un bâton ou une feuille, et compare ce qu’ils donnent. Puis il compose une petite image avec des cailloux et des feuilles, pour montrer quelque chose qu’il a choisi. Ces moments se font avec vous ; l’application ne les observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.VIS.MS.01",
+        "ART.VIS.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0121-1",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.MS.01",
+          "introFr": "Un doigt, un bâton ou une feuille ne laissent pas la même trace. Avec un grand, tu vas essayer et comparer.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+            "version": 1
+          },
+          "promptFr": "Trace dans le sable avec ton doigt, puis avec un bâton ou une feuille. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde les traces : laquelle est fine ? laquelle est large ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "sable",
+                "labelFr": "le sable",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "feuille",
+                "labelFr": "la feuille",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
+                }
+              },
+              {
+                "key": "traits",
+                "labelFr": "des traits",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dans un coin de sable, ou avec de la farine sur une assiette, tracez une ligne avec le doigt, puis avec un petit bâton ou une feuille. Demandez : « Laquelle est fine ? Laquelle est large ? » Essayez des vagues et des points. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0121-2",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.MS.02",
+          "introFr": "On peut faire une image avec des cailloux et des feuilles : un soleil, une maison, un visage. Tu choisis ce que tu veux montrer.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-FLOWER",
+            "version": 2
+          },
+          "promptFr": "Fais une image avec des cailloux et des feuilles, puis dis ce qu’elle montre. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Choisis d’abord ce que tu veux faire. Puis pose les cailloux pour le dessiner.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "caillou",
+                "labelFr": "un caillou",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fleur",
+                "labelFr": "une fleur",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-FLOWER",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Ramassez quelques cailloux et feuilles. Demandez à l’enfant ce qu’il veut faire (un soleil, une maison…), puis laissez-le poser les objets. Demandez-lui de raconter son image. Rangez ensemble. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0121-2-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Trois bandes de papier : des traits droits, des vagues et des points.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Three paper strips, each filled with one kind of mark in the same blue: straight strokes, wavy lines, dots. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
+        "usedBy": [
+          "MS:ms0121-1:intro_illustration",
+          "MS:ms0121-1:item:traits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0121-1:item:sable"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0121-1:item:feuille"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0121-2:intro_illustration",
+          "MS:ms0121-2:item:fleur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0121-2:item:caillou"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-1:intro_audio"
+        ],
+        "transcriptFr": "Un doigt, un bâton ou une feuille ne laissent pas la même trace. Avec un grand, tu vas essayer et comparer."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-1:prompt_audio"
+        ],
+        "transcriptFr": "Trace dans le sable avec ton doigt, puis avec un bâton ou une feuille. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-1:help_audio"
+        ],
+        "transcriptFr": "Regarde les traces : laquelle est fine ? laquelle est large ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-2:intro_audio"
+        ],
+        "transcriptFr": "On peut faire une image avec des cailloux et des feuilles : un soleil, une maison, un visage. Tu choisis ce que tu veux montrer."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-2:prompt_audio"
+        ],
+        "transcriptFr": "Fais une image avec des cailloux et des feuilles, puis dis ce qu’elle montre. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-2:help_audio"
+        ],
+        "transcriptFr": "Choisis d’abord ce que tu veux faire. Puis pose les cailloux pour le dessiner."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0121-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0121-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

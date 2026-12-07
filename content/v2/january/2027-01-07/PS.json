@@ -1,0 +1,514 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-0103",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2027-01-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : où se cache la balle ?",
+      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant écoute « dans », « sur » ou « à côté de » et touche l’image où la balle est à cette place. Si vous voulez, cachez une balle ou un fruit dans, sur ou à côté d’un panier et demandez où il est. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps0107-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "La balle joue à cache-cache. Regarde : ici, la balle est sur la chaise.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-POS-BALL-ON-CHAIR",
+            "version": 1
+          },
+          "promptFr": "Touche la balle dans le seau.",
+          "helpFr": "« Dans », c’est à l’intérieur. Regarde où est la balle, puis où est le seau.",
+          "positiveFr": "Oui : la balle est dans le seau.",
+          "retryFr": "Pas encore. Sur cette image, la balle n’est pas à l’intérieur du seau.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-cote",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dans",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-IN-BUCKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dans"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0107-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Maintenant, la balle joue avec la table. Écoute bien le petit mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+            "version": 1
+          },
+          "promptFr": "Touche la balle à côté de la table.",
+          "helpFr": "« À côté », c’est tout près, sur le sol, ni dessus ni dessous. Regarde où est la balle sur chaque image.",
+          "positiveFr": "Oui : la balle est à côté de la table.",
+          "retryFr": "Pas encore. Cherche la balle posée par terre, tout près de la table.",
+          "params": {
+            "choices": [
+              {
+                "key": "sous",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-UNDER-TABLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-ON-TABLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-cote",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-TABLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-cote"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps0107-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Dernière cachette. La balle joue avec un panier. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Touche la balle à côté du panier.",
+          "helpFr": "« À côté », c’est tout près, mais pas dedans. Regarde où est la balle.",
+          "positiveFr": "Oui : la balle est à côté du panier.",
+          "retryFr": "Pas encore. Sur cette image, la balle est dans le panier.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-cote",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dans",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BALL-IN-BASKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-cote"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-PS-0107-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-POS-BALL-ON-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est sur la chaise.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Library sprite BALL placed on the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est à côté du seau.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed next the library sprite BUCKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-1:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-IN-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est dans le seau.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed in the library sprite BUCKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-1:choice:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0107-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-UNDER-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est sous la table.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed under the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-2:choice:sous"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-ON-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est sur la table.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed on the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-2:choice:sur"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est à côté de la table.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed next the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-2:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0107-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est à côté du panier.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed next the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-3:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BALL-IN-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est dans le panier.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Library sprite BALL placed in the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps0107-3:choice:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-1:intro_audio"
+        ],
+        "transcriptFr": "La balle joue à cache-cache. Regarde : ici, la balle est sur la chaise."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle dans le seau."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-1:help_audio"
+        ],
+        "transcriptFr": "« Dans », c’est à l’intérieur. Regarde où est la balle, puis où est le seau."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la balle est dans le seau."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette image, la balle n’est pas à l’intérieur du seau."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, la balle joue avec la table. Écoute bien le petit mot."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle à côté de la table."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-2:help_audio"
+        ],
+        "transcriptFr": "« À côté », c’est tout près, sur le sol, ni dessus ni dessous. Regarde où est la balle sur chaque image."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la balle est à côté de la table."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la balle posée par terre, tout près de la table."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-3:intro_audio"
+        ],
+        "transcriptFr": "Dernière cachette. La balle joue avec un panier. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle à côté du panier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-3:help_audio"
+        ],
+        "transcriptFr": "« À côté », c’est tout près, mais pas dedans. Regarde où est la balle."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la balle est à côté du panier."
+      },
+      {
+        "mediaId": "MED2-JAN-V-PS-0107-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps0107-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sur cette image, la balle est dans le panier."
+      }
+    ]
+  }
+}

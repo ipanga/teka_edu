@@ -1,0 +1,537 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-0110",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2027-01-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le panier de mangues",
+      "parentSummaryFr": "Votre enfant écoute de petits problèmes : on ajoute ou on enlève des fruits, et il choisit l’image qui montre le résultat. Puis il met un grain de plus dans un bol. À la maison, si vous voulez, mettez quatre cuillères sur la table, ajoutez-en une ou enlevez-en deux, et demandez combien il en reste. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PROB.MS.01",
+        "MAT.CARD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0118-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.MS.01",
+          "introFr": "Écoute un exemple : dans le panier, il y a deux mangues. Maman en met encore une. Deux, et encore une : cela fait trois mangues.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Dans le panier, il y a trois mangues. Maman en met encore deux. Touche l’image du panier maintenant.",
+          "helpFr": "Tu as déjà trois mangues dans ta tête. Continue avec tes doigts : quatre, cinq.",
+          "positiveFr": "Oui : trois mangues, et encore deux, cela fait cinq mangues.",
+          "retryFr": "Pas encore. Compte les mangues de cette image. Pars de trois et ajoute deux.",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-MANGO-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-MANGO-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-MANGO-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0118-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.MS.01",
+          "introFr": "On peut aussi enlever. Quand on enlève, il en reste moins qu’au début.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Sur la table, il y a cinq tomates. Sara en prend deux pour la soupe. Touche l’image des tomates qui restent.",
+          "helpFr": "Montre cinq doigts. Baisse deux doigts. Combien de doigts restent levés ?",
+          "positiveFr": "Oui : cinq tomates, Sara en prend deux, il en reste trois.",
+          "retryFr": "Pas encore. Compte les tomates de cette image. Est-ce cinq moins deux ?",
+          "params": {
+            "choices": [
+              {
+                "key": "img-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-TOMATO-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "img-1"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms0118-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Un de plus, c’est le nombre qui vient juste après. Quatre, et encore un : cinq.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "La poule a quatre grains de maïs. Elle en veut un de plus. Mets dans le bol tous ses grains.",
+          "helpFr": "Pose quatre grains en comptant. Puis ajoute-en encore un.",
+          "positiveFr": "Oui : quatre grains, et encore un, cela fait cinq grains.",
+          "retryFr": "Pas encore. Compte les grains du bol. Il en faut un de plus que quatre.",
+          "params": {
+            "token": {
+              "labelFr": "un grain",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+                "version": 1
+              }
+            },
+            "supply": 9,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 5
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-MS-0118-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0118-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-MANGO-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Quatre mangues.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0118-1:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-MANGO-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Six mangues.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0118-1:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-MANGO-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Cinq mangues.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0118-1:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0118-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Trois tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0118-2:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-TOMATO-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Quatre tomates.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0118-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms0118-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0118-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0118-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0118-3:target:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute un exemple : dans le panier, il y a deux mangues. Maman en met encore une. Deux, et encore une : cela fait trois mangues."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-1:prompt_audio"
+        ],
+        "transcriptFr": "Dans le panier, il y a trois mangues. Maman en met encore deux. Touche l’image du panier maintenant."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-1:help_audio"
+        ],
+        "transcriptFr": "Tu as déjà trois mangues dans ta tête. Continue avec tes doigts : quatre, cinq."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois mangues, et encore deux, cela fait cinq mangues."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les mangues de cette image. Pars de trois et ajoute deux."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-2:intro_audio"
+        ],
+        "transcriptFr": "On peut aussi enlever. Quand on enlève, il en reste moins qu’au début."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-2:prompt_audio"
+        ],
+        "transcriptFr": "Sur la table, il y a cinq tomates. Sara en prend deux pour la soupe. Touche l’image des tomates qui restent."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-2:help_audio"
+        ],
+        "transcriptFr": "Montre cinq doigts. Baisse deux doigts. Combien de doigts restent levés ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq tomates, Sara en prend deux, il en reste trois."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les tomates de cette image. Est-ce cinq moins deux ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-3:intro_audio"
+        ],
+        "transcriptFr": "Un de plus, c’est le nombre qui vient juste après. Quatre, et encore un : cinq."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-3:prompt_audio"
+        ],
+        "transcriptFr": "La poule a quatre grains de maïs. Elle en veut un de plus. Mets dans le bol tous ses grains."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-3:help_audio"
+        ],
+        "transcriptFr": "Pose quatre grains en comptant. Puis ajoute-en encore un."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre grains, et encore un, cela fait cinq grains."
+      },
+      {
+        "mediaId": "MED2-JAN-V-MS-0118-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0118-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les grains du bol. Il en faut un de plus que quatre."
+      }
+    ]
+  }
+}

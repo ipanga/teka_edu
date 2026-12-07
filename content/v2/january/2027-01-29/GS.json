@@ -1,0 +1,505 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0119",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir janvier : compter dans nos langues",
+      "parentSummaryFr": "Pour finir janvier, votre enfant résout un petit problème (dix graines dans deux mains : combien dans l’autre ?), puis met un poussin de plus qu’un nombre donné. Ensuite, avec vous, il compte jusqu’à cinq dans une langue de la famille. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PROB.GS.01",
+        "MAT.CARD.GS.02",
+        "LAN.LANG.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0129-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.GS.01",
+          "introFr": "Un nombre peut se partager en deux parties. Regarde : six coquillages à gauche, deux à droite. Six et deux, cela fait huit.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-SPLIT-SHELL-6-2",
+            "version": 1
+          },
+          "promptFr": "Sara a dix graines dans ses deux mains. Dans une main, il y en a six. Touche les graines de l’autre main.",
+          "helpFr": "Pars de six et compte jusqu’à dix sur tes doigts : sept, huit, et ainsi de suite. Combien de doigts as-tu levés ?",
+          "positiveFr": "Oui : six et quatre, cela fait dix. Dans l’autre main, il y a quatre graines.",
+          "retryFr": "Pas encore. Compte les graines de cette image. Puis vérifie : six et ce nombre, est-ce que ça fait dix ?",
+          "params": {
+            "choices": [
+              {
+                "key": "cinq",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-SEED-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-JAN-ART-COLL-SEED-3",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "quatre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0129-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Un de plus, c’est le nombre juste après. Par exemple, un de plus que trois, c’est quatre.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Mets sur la natte un poussin de plus que cinq.",
+          "helpFr": "Récite les nombres jusqu’à cinq, puis dis encore un nombre.",
+          "positiveFr": "Oui : six poussins. C’est un de plus que cinq.",
+          "retryFr": "Pas encore. Compte les poussins de la natte. Il en faut juste un de plus que cinq.",
+          "params": {
+            "token": {
+              "labelFr": "un poussin",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                "version": 1
+              }
+            },
+            "supply": 9,
+            "targets": [
+              {
+                "key": "natte",
+                "labelFr": "la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                },
+                "count": 6
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0129-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.GS.01",
+          "introFr": "On peut compter dans beaucoup de langues. Ton grand va compter jusqu’à cinq dans une langue de la famille.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute ton grand compter, puis compte avec lui sur tes doigts. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Lève un doigt pour chaque nombre que tu entends.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "ecoute",
+                "labelFr": "J’écoute.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "compte",
+                "labelFr": "Je compte.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Comptez jusqu’à cinq dans une langue que vous parlez (par exemple en lingala : moko, mibale, misato, minei, mitano ; en swahili : moja, mbili, tatu, nne, tano). L’enfant lève un doigt par nombre. Écoutez ensemble ce qui sonne pareil ou différent du français. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0129-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-SPLIT-SHELL-6-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six coquillages à gauche et deux coquillages à droite.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Two groups of the library sprite MED2-PILOT-ART-SHELL separated by a vertical dashed line: 6 on the left, 2 on the right, same item size.",
+        "usedBy": [
+          "GS:gs0129-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-SEED-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Cinq graines.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0129-1:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Quatre graines.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0129-1:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-SEED-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Trois graines.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0129-1:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0129-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0129-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0129-2:target:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0129-3:intro_illustration",
+          "GS:gs0129-3:item:compte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0129-3:item:ecoute"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-1:intro_audio"
+        ],
+        "transcriptFr": "Un nombre peut se partager en deux parties. Regarde : six coquillages à gauche, deux à droite. Six et deux, cela fait huit."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-1:prompt_audio"
+        ],
+        "transcriptFr": "Sara a dix graines dans ses deux mains. Dans une main, il y en a six. Touche les graines de l’autre main."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-1:help_audio"
+        ],
+        "transcriptFr": "Pars de six et compte jusqu’à dix sur tes doigts : sept, huit, et ainsi de suite. Combien de doigts as-tu levés ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six et quatre, cela fait dix. Dans l’autre main, il y a quatre graines."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les graines de cette image. Puis vérifie : six et ce nombre, est-ce que ça fait dix ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-2:intro_audio"
+        ],
+        "transcriptFr": "Un de plus, c’est le nombre juste après. Par exemple, un de plus que trois, c’est quatre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets sur la natte un poussin de plus que cinq."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-2:help_audio"
+        ],
+        "transcriptFr": "Récite les nombres jusqu’à cinq, puis dis encore un nombre."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : six poussins. C’est un de plus que cinq."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les poussins de la natte. Il en faut juste un de plus que cinq."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-3:intro_audio"
+        ],
+        "transcriptFr": "On peut compter dans beaucoup de langues. Ton grand va compter jusqu’à cinq dans une langue de la famille."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute ton grand compter, puis compte avec lui sur tes doigts. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-3:help_audio"
+        ],
+        "transcriptFr": "Lève un doigt pour chaque nombre que tu entends."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0129-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0129-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

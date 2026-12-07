@@ -1,0 +1,536 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-0103",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2027-01-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Vacances : promenade sur le plan",
+      "parentSummaryFr": "Activité de vacances, à faire seulement si votre enfant en a envie : il retrouve le plan de la cour vu d’en haut, choisit le chemin qu’on lui décrit, puis remet dans l’ordre les endroits d’une promenade entendue. Aucune leçon suivante n’en dépend. À la maison, si vous voulez, décrivez un petit trajet dans la maison et laissez-le le faire. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs0107-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Voici le plan de la cour, vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler. Un chemin rouge montre où l’on marche.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Sara va du manguier au poulailler. Touche ce chemin.",
+          "helpFr": "Trouve d’abord le manguier, là où le chemin commence. Puis regarde où il s’arrête.",
+          "positiveFr": "Oui : ce chemin part du manguier et va jusqu’au poulailler.",
+          "retryFr": "Pas encore. Ce chemin ne va pas du manguier au poulailler. Regarde bien ses deux bouts.",
+          "params": {
+            "choices": [
+              {
+                "key": "arbre-potager",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "robinet-poulailler",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-MAP-ROUTE-TAP-HENHOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arbre-poulailler",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "arbre-poulailler"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0107-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Sur le plan, chaque chemin a un début et une fin. Le début, c’est l’endroit d’où l’on part.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Nino part du portail et va jusqu’au robinet. Touche son chemin.",
+          "helpFr": "Cherche les chemins qui partent du portail. Lequel arrive au robinet ?",
+          "positiveFr": "Oui : ce chemin part du portail et arrive au robinet.",
+          "retryFr": "Pas encore. Ce chemin ne part pas du portail, ou il n’arrive pas au robinet.",
+          "params": {
+            "choices": [
+              {
+                "key": "portail-robinet",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-robinet",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "portail-poulailler",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-HENHOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "portail-robinet"
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs0107-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Oka fait une promenade dans la cour. Écoute bien où il passe : il part de la maison, il va boire au robinet, puis il va voir les poules au poulailler.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Range les endroits dans l’ordre de la promenade d’Oka.",
+          "helpFr": "D’où part Oka ? Où va-t-il boire ? Où finit-il sa promenade ?",
+          "positiveFr": "Oui : la maison, puis le robinet, puis le poulailler.",
+          "retryFr": "Pas encore. Pense au début : Oka part de chez lui. Et où va-t-il pour boire ?",
+          "params": {
+            "items": [
+              {
+                "key": "maison",
+                "labelFr": "la maison",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "robinet",
+                "labelFr": "le robinet",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poulailler",
+                "labelFr": "le poulailler",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-HENHOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "poulailler",
+              "maison",
+              "robinet"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-JAN-V-GS-0107-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are JAN-ILLUS-01 candidates; reused DEC-ILLUS-01, OCT-ILLUS-01 and NOV-ILLUS-01 pictures are December, October and November candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+        "usedBy": [
+          "GS:gs0107-1:intro_illustration",
+          "GS:gs0107-2:intro_illustration",
+          "GS:gs0107-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au potager.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the garden.",
+        "usedBy": [
+          "GS:gs0107-1:choice:arbre-potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-MAP-ROUTE-TAP-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au poulailler.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the henhouse.",
+        "usedBy": [
+          "GS:gs0107-1:choice:robinet-poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
+        "usedBy": [
+          "GS:gs0107-1:choice:arbre-poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du portail au robinet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the tap.",
+        "usedBy": [
+          "GS:gs0107-2:choice:portail-robinet"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au robinet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tap.",
+        "usedBy": [
+          "GS:gs0107-2:choice:maison-robinet"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du portail au poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the henhouse.",
+        "usedBy": [
+          "GS:gs0107-2:choice:portail-poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure la maison.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the house landmark.",
+        "usedBy": [
+          "GS:gs0107-3:item:maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure le robinet.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the tap landmark.",
+        "usedBy": [
+          "GS:gs0107-3:item:robinet"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure le poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the henhouse landmark.",
+        "usedBy": [
+          "GS:gs0107-3:item:poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-1:intro_audio"
+        ],
+        "transcriptFr": "Voici le plan de la cour, vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler. Un chemin rouge montre où l’on marche."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-1:prompt_audio"
+        ],
+        "transcriptFr": "Sara va du manguier au poulailler. Touche ce chemin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-1:help_audio"
+        ],
+        "transcriptFr": "Trouve d’abord le manguier, là où le chemin commence. Puis regarde où il s’arrête."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce chemin part du manguier et va jusqu’au poulailler."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce chemin ne va pas du manguier au poulailler. Regarde bien ses deux bouts."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-2:intro_audio"
+        ],
+        "transcriptFr": "Sur le plan, chaque chemin a un début et une fin. Le début, c’est l’endroit d’où l’on part."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-2:prompt_audio"
+        ],
+        "transcriptFr": "Nino part du portail et va jusqu’au robinet. Touche son chemin."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-2:help_audio"
+        ],
+        "transcriptFr": "Cherche les chemins qui partent du portail. Lequel arrive au robinet ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce chemin part du portail et arrive au robinet."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce chemin ne part pas du portail, ou il n’arrive pas au robinet."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-3:intro_audio"
+        ],
+        "transcriptFr": "Oka fait une promenade dans la cour. Écoute bien où il passe : il part de la maison, il va boire au robinet, puis il va voir les poules au poulailler."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les endroits dans l’ordre de la promenade d’Oka."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-3:help_audio"
+        ],
+        "transcriptFr": "D’où part Oka ? Où va-t-il boire ? Où finit-il sa promenade ?"
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la maison, puis le robinet, puis le poulailler."
+      },
+      {
+        "mediaId": "MED2-JAN-V-GS-0107-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs0107-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au début : Oka part de chez lui. Et où va-t-il pour boire ?"
+      }
+    ]
+  }
+}
