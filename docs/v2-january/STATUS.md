@@ -72,6 +72,23 @@ Self-applied by the author (Claude Code); **not an independent review**. Row-by-
   passed. (`checks-b1/` holds an earlier run of the same script whose typecheck / lint failed on the new test; fixed
   and rerun.)
 
+## Phase C1 (2026-12-07): AI pictures generated as candidates
+
+- **Generation:** the 9 requested AI pictures of batch B01-GS were generated with the Codex CLI 0.172.0 on the
+  owner's ChatGPT login (`codex login status`: « Logged in using ChatGPT »; no API key, no credits). Prompt
+  `illus-batch-v2/prompt-B01-GS.txt`, script `run-group.sh` (same as November), receipt `receipts.txt`:
+  `group=B01-GS exit=0`. Codex made 11 images; 2 were its own retries (BEAN-YOUNG, HEN-FEED), so 9 were kept.
+- **Review:** every picture was looked at against its brief: 9 accepted as candidates, 0 regenerated, 0 rejected
+  (`media/generated-art-review.tsv`). This is the author session's AI check, not a human illustration review. The
+  BEAN-SEED and BEAN-SPROUT subjects are small at card size because the brief fixes the same framing for all four
+  stages. Human review should check this on a phone.
+- **Import:** `import-generated-art.py --month january` → `teka_edu-evidence/v2-january-2027/generated-art-v1/`
+  (9 WebP, 512² / 768×512). Each copy was sha256-verified against the Codex original (`verifiedAgainstOriginal`
+  true for 9/9); `SHA256SUMS` was written.
+- **Not done:** the request status stays `requested`, as in November, and no media root was built. The lessons that
+  use these scenes (PS 01-12, 01-14, 01-28; MS 01-15, 01-28; GS 01-13, 01-14, 01-20, 01-22) now have candidates. The
+  illustration and rights review (human) is still open. No Piper audio was produced.
+
 ## Points recorded for the reviewers (factual, not resolved; phase A)
 
 - Local cards: in `POS-CHICK-IN-BASKET` the chick sits high in the basket opening; in `POS-CHICK-UNDER-CHAIR` the chick
