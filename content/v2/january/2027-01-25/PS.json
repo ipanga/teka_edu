@@ -42,19 +42,19 @@
                 }
               },
               {
-                "key": "tortue",
-                "labelFr": "la tortue",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-TURTLE",
-                  "version": 2
-                }
-              },
-              {
                 "key": "chevre",
                 "labelFr": "la chèvre",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-GOAT",
                   "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
                 }
               }
             ],
@@ -237,6 +237,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-1:choice:chevre"
+        ]
+      },
+      {
         "mediaId": "MED2-PILOT-ART-TURTLE",
         "version": 2,
         "kind": "illustration",
@@ -248,19 +261,6 @@
         "usedBy": [
           "PS:ps0125-1:choice:tortue",
           "PS:ps0125-2:choice:tortue"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une chèvre.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0125-1:choice:chevre"
         ]
       },
       {

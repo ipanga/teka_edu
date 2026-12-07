@@ -31,17 +31,9 @@
           "promptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche cet animal.",
           "helpFr": "Rappelle-toi : qui arrive juste avant que les poussins se cachent ?",
           "positiveFr": "Oui : le chat s’approche, alors les poussins se cachent sous les ailes de leur maman poule.",
-          "retryFr": "Pas encore. Cet animal n’est pas dans l’histoire. Qui s’approche du nid ?",
+          "retryFr": "Pas encore. Les poussins se cachent sous les ailes de leur maman : qui arrive juste avant ?",
           "params": {
             "choices": [
-              {
-                "key": "chien",
-                "labelFr": "le chien",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
-                  "version": 1
-                }
-              },
               {
                 "key": "chat",
                 "labelFr": "le chat",
@@ -51,10 +43,26 @@
                 }
               },
               {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
                 "key": "chevre",
                 "labelFr": "la chèvre",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
               }
@@ -106,18 +114,18 @@
                 }
               },
               {
-                "key": "grand-mere",
-                "labelFr": "la grand-mère",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
-                  "version": 1
-                }
-              },
-              {
                 "key": "nino",
                 "labelFr": "Nino",
                 "illustration": {
                   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "grand-mere",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
                   "version": 1
                 }
               },
@@ -231,19 +239,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-DOG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un chien.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0114-1:choice:chien"
-        ]
-      },
-      {
         "mediaId": "MED2-PILOT-ART-CAT",
         "version": 2,
         "kind": "illustration",
@@ -257,6 +252,19 @@
         ]
       },
       {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-1:choice:poule"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B3-PS-GOAT",
         "version": 1,
         "kind": "illustration",
@@ -267,6 +275,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs0114-1:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0114-1:choice:chien"
         ]
       },
       {
@@ -296,19 +317,6 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
-        "usedBy": [
-          "GS:gs0114-2:choice:grand-mere"
-        ]
-      },
-      {
         "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
         "version": 1,
         "kind": "illustration",
@@ -319,6 +327,19 @@
         "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
         "usedBy": [
           "GS:gs0114-2:choice:nino"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "usedBy": [
+          "GS:gs0114-2:choice:grand-mere"
         ]
       },
       {
@@ -419,7 +440,7 @@
         "usedBy": [
           "GS:gs0114-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cet animal n’est pas dans l’histoire. Qui s’approche du nid ?"
+        "transcriptFr": "Pas encore. Les poussins se cachent sous les ailes de leur maman : qui arrive juste avant ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-2-INTRO",

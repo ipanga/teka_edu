@@ -101,10 +101,10 @@
           "params": {
             "choices": [
               {
-                "key": "sara",
-                "labelFr": "Sara",
+                "key": "grand-mere",
+                "labelFr": "la grand-mère",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
                   "version": 1
                 }
               },
@@ -117,10 +117,10 @@
                 }
               },
               {
-                "key": "grand-mere",
-                "labelFr": "la grand-mère",
+                "key": "sara",
+                "labelFr": "Sara",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
                   "version": 1
                 }
               }
@@ -279,16 +279,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
         "usedBy": [
-          "MS:ms0115-2:choice:sara"
+          "MS:ms0115-2:choice:grand-mere"
         ]
       },
       {
@@ -305,16 +305,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
         "usedBy": [
-          "MS:ms0115-2:choice:grand-mere"
+          "MS:ms0115-2:choice:sara"
         ]
       },
       {

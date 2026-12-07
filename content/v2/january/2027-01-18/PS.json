@@ -34,19 +34,19 @@
           "params": {
             "choices": [
               {
-                "key": "poule",
-                "labelFr": "la poule",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
-                  "version": 2
-                }
-              },
-              {
                 "key": "poussin",
                 "labelFr": "le poussin",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-PS-CHICK",
                   "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
                 }
               }
             ],
@@ -206,19 +206,6 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-HEN",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une poule.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0118-1:choice:poule"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B2-PS-CHICK",
         "version": 1,
         "kind": "illustration",
@@ -229,6 +216,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0118-1:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0118-1:choice:poule"
         ]
       },
       {

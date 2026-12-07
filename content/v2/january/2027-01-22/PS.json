@@ -34,18 +34,18 @@
           "params": {
             "choices": [
               {
-                "key": "seau",
+                "key": "tasse",
                 "labelFr": "première ombre",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+                  "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
                   "version": 1
                 }
               },
               {
-                "key": "tasse",
+                "key": "seau",
                 "labelFr": "deuxième ombre",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+                  "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
                   "version": 1
                 }
               },
@@ -230,19 +230,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La petite silhouette d’un seau.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
-        "usedBy": [
-          "PS:ps0122-1:choice:seau"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
         "version": 1,
         "kind": "illustration",
@@ -253,6 +240,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
         "usedBy": [
           "PS:ps0122-1:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un seau.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps0122-1:choice:seau"
         ]
       },
       {

@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Au revoir janvier : longueurs et outils",
-      "parentSummaryFr": "Pour finir janvier, votre enfant trouve le ruban le plus long, puis range des outils : pour le jardin ou pour la cuisine. Avec vous, il dit « au revoir » et « merci » dans les langues de la famille ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
+      "titleFr": "Au revoir janvier : long, lourd, léger",
+      "parentSummaryFr": "Pour finir janvier, votre enfant trouve le ruban le plus long, puis range des objets : lourds ou légers à porter. Avec vous, il dit « au revoir » et « merci » dans les langues de la famille ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "MAT.MEAS.MS.01",
         "VIV.MAT.MS.01",
@@ -35,10 +35,10 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-3",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-6",
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-9",
                   "version": 1
                 }
               },
@@ -51,10 +51,10 @@
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-1",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-9",
+                  "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-6",
                   "version": 1
                 }
               }
@@ -86,70 +86,70 @@
           "key": "ms0129-2",
           "kind": "sort_by_group",
           "objectiveId": "VIV.MAT.MS.01",
-          "introFr": "Chaque outil a son travail. L’arrosoir sert au jardin. La marmite sert à la cuisine.",
+          "introFr": "Certains objets sont lourds : on a du mal à les porter. D’autres sont légers : on les soulève sans effort. Regarde le seau plein et le seau vide.",
           "introIllustration": {
-            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
             "version": 1
           },
-          "promptFr": "Range chaque outil : pour le jardin, avec l’arrosoir, ou pour la cuisine, avec la marmite.",
-          "helpFr": "Pense au geste fait avec l’outil : dans la terre, ou pour préparer à manger ?",
-          "positiveFr": "Oui : le râteau et la pelle vont au jardin ; la louche et la cuillère vont à la cuisine.",
-          "retryFr": "Pas encore. Pense à ce qu’on fait avec cet outil : dans la terre ou avec la nourriture ?",
+          "promptFr": "Range chaque objet : lourd à porter, comme le seau plein, ou léger, comme le seau vide.",
+          "helpFr": "Imagine que tu soulèves l’objet. Est-ce difficile, ou très facile ?",
+          "positiveFr": "Oui : la table et la chaise sont lourdes à porter ; la feuille et la perle sont légères.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Imagine que tu la portes : est-ce lourd ou léger ?",
           "params": {
             "groups": [
               {
-                "key": "jardin",
-                "labelFr": "pour le jardin",
+                "key": "lourd",
+                "labelFr": "lourd",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
                   "version": 1
                 }
               },
               {
-                "key": "cuisine",
-                "labelFr": "pour la cuisine",
+                "key": "leger",
+                "labelFr": "léger",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
                   "version": 1
                 }
               }
             ],
             "items": [
               {
-                "key": "louche",
-                "labelFr": "la louche",
+                "key": "feuille",
+                "labelFr": "la feuille",
                 "illustration": {
-                  "mediaId": "MED2-P05B-ART-MS-LADLE",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
                 },
-                "groupKey": "cuisine"
+                "groupKey": "leger"
               },
               {
-                "key": "rateau",
-                "labelFr": "le râteau",
+                "key": "table",
+                "labelFr": "la table",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "mediaId": "MED2-P04-ART-B3-MS-TABLE",
                   "version": 1
                 },
-                "groupKey": "jardin"
+                "groupKey": "lourd"
               },
               {
-                "key": "cuillere",
-                "labelFr": "la cuillère",
+                "key": "perle",
+                "labelFr": "la perle",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-SPOON",
+                  "mediaId": "MED2-P04-ART-B4-GS-BEAD",
                   "version": 1
                 },
-                "groupKey": "cuisine"
+                "groupKey": "leger"
               },
               {
-                "key": "pelle",
-                "labelFr": "la pelle",
+                "key": "chaise",
+                "labelFr": "la chaise",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "mediaId": "MED2-P04-ART-CHAIR",
                   "version": 1
                 },
-                "groupKey": "jardin"
+                "groupKey": "lourd"
               }
             ]
           },
@@ -252,16 +252,16 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-6",
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-9",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre six cases.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 6 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre neuf cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 9 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
         "usedBy": [
-          "MS:ms0129-1:choice:img-1"
+          "MS:ms0129-1:choice:img-3"
         ]
       },
       {
@@ -278,107 +278,95 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-9",
+        "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre neuf cases.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 9 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "altFr": "Un ruban violet sur une piste de dix cases : il part du trait et couvre six cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat purple ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 6 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
         "usedBy": [
-          "MS:ms0129-1:choice:img-3"
+          "MS:ms0129-1:choice:img-1"
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "La fille porte un seau plein d’eau, lourd, à deux mains.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Matched pair with MED2-NOV-ART-GS-BUCKET-LIGHT for the word « lourd » (heavy). Same girl as the October bucket pictures (MED2-P04-ART-B3-GS-BUCKET-CARRY: about 7, braids with beads, mint T-shirt, coral skirt, sandals), same blue bucket, same garden path, same framing and scale in both pictures; only the load and the posture differ. HERE: the bucket is filled to the brim, water clearly visible from above and a few drops splashing over the rim; she carries it with BOTH hands in front of her, knees bent, body leaning back, cheeks puffed with effort, small careful steps. The heaviness must be readable at 150 px. No text, no other person. Must NOT smile broadly or walk upright with one arm.",
         "usedBy": [
-          "MS:ms0129-2:intro_illustration"
+          "MS:ms0129-2:intro_illustration",
+          "MS:ms0129-2:group:lourd"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un arrosoir.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "La fille porte un seau vide, léger, d’une seule main.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Matched pair with MED2-NOV-ART-GS-BUCKET-HEAVY for the word « léger » (light). Same girl, same blue bucket, same garden path, same framing and scale as the HEAVY picture; only the load and the posture differ. HERE: the bucket is clearly EMPTY (inside visible, dry, no water); she swings it lightly at arm's length with ONE hand, walking upright and easily, relaxed smile. No text, no other person. Must NOT show any water in or around the bucket.",
         "usedBy": [
-          "MS:ms0129-2:group:jardin"
+          "MS:ms0129-2:group:leger"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-POT",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une marmite.",
+        "altFr": "Une feuille verte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0129-2:group:cuisine"
+          "MS:ms0129-2:item:feuille"
         ]
       },
       {
-        "mediaId": "MED2-P05B-ART-MS-LADLE",
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une louche.",
+        "altFr": "Une table vide.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0129-2:item:louche"
+          "MS:ms0129-2:item:table"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "mediaId": "MED2-P04-ART-B4-GS-BEAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un râteau.",
+        "altFr": "Une perle rouge.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0129-2:item:rateau"
+          "MS:ms0129-2:item:perle"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-SPOON",
+        "mediaId": "MED2-P04-ART-CHAIR",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une cuillère.",
+        "altFr": "Une chaise.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0129-2:item:cuillere"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une pelle.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms0129-2:item:pelle"
+          "MS:ms0129-2:item:chaise"
         ]
       },
       {
@@ -478,7 +466,7 @@
         "usedBy": [
           "MS:ms0129-2:intro_audio"
         ],
-        "transcriptFr": "Chaque outil a son travail. L’arrosoir sert au jardin. La marmite sert à la cuisine."
+        "transcriptFr": "Certains objets sont lourds : on a du mal à les porter. D’autres sont légers : on les soulève sans effort. Regarde le seau plein et le seau vide."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0129-2-PROMPT",
@@ -490,7 +478,7 @@
         "usedBy": [
           "MS:ms0129-2:prompt_audio"
         ],
-        "transcriptFr": "Range chaque outil : pour le jardin, avec l’arrosoir, ou pour la cuisine, avec la marmite."
+        "transcriptFr": "Range chaque objet : lourd à porter, comme le seau plein, ou léger, comme le seau vide."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0129-2-HELP",
@@ -502,7 +490,7 @@
         "usedBy": [
           "MS:ms0129-2:help_audio"
         ],
-        "transcriptFr": "Pense au geste fait avec l’outil : dans la terre, ou pour préparer à manger ?"
+        "transcriptFr": "Imagine que tu soulèves l’objet. Est-ce difficile, ou très facile ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0129-2-POS",
@@ -514,7 +502,7 @@
         "usedBy": [
           "MS:ms0129-2:positive_audio"
         ],
-        "transcriptFr": "Oui : le râteau et la pelle vont au jardin ; la louche et la cuillère vont à la cuisine."
+        "transcriptFr": "Oui : la table et la chaise sont lourdes à porter ; la feuille et la perle sont légères."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0129-2-RETRY",
@@ -526,7 +514,7 @@
         "usedBy": [
           "MS:ms0129-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pense à ce qu’on fait avec cet outil : dans la terre ou avec la nourriture ?"
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Imagine que tu la portes : est-ce lourd ou léger ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0129-3-INTRO",

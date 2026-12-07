@@ -41,18 +41,18 @@
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-3",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-POS-CAT-NEXT-TABLE",
+                  "mediaId": "MED2-JAN-ART-POS-CAT-UNDER-TABLE",
                   "version": 1
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-2",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-POS-CAT-UNDER-TABLE",
+                  "mediaId": "MED2-JAN-ART-POS-CAT-NEXT-TABLE",
                   "version": 1
                 }
               }
@@ -104,18 +104,18 @@
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-3",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-POS-BALL-ON-TABLE",
+                  "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-TABLE",
                   "version": 1
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-2",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-TABLE",
+                  "mediaId": "MED2-JAN-ART-POS-BALL-ON-TABLE",
                   "version": 1
                 }
               }
@@ -272,19 +272,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-POS-CAT-NEXT-TABLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Le chat est à côté de la table.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CAT placed next the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
-        "usedBy": [
-          "MS:ms0113-1:choice:img-2"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-POS-CAT-UNDER-TABLE",
         "version": 1,
         "kind": "illustration",
@@ -295,6 +282,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CAT placed under the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
         "usedBy": [
           "MS:ms0113-1:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-CAT-NEXT-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chat est à côté de la table.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite CAT placed next the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "MS:ms0113-1:choice:img-2"
         ]
       },
       {
@@ -324,19 +324,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-POS-BALL-ON-TABLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "La balle est sur la table.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed on the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
-        "usedBy": [
-          "MS:ms0113-2:choice:img-2"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-POS-BALL-NEXT-TABLE",
         "version": 1,
         "kind": "illustration",
@@ -347,6 +334,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed next the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
         "usedBy": [
           "MS:ms0113-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-POS-BALL-ON-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La balle est sur la table.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Library sprite BALL placed on the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "MS:ms0113-2:choice:img-2"
         ]
       },
       {

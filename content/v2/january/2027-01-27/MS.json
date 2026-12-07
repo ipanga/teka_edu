@@ -134,18 +134,18 @@
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-3",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
                   "version": 1
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-2",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
                   "version": 1
                 }
               }
@@ -179,7 +179,7 @@
           "objectiveId": "MAT.SHAPE.MS.01",
           "introFr": "Un rectangle a quatre côtés, deux longs et deux courts, comme une porte.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Touche le rectangle.",
@@ -189,10 +189,10 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-3",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
                   "version": 1
                 }
               },
@@ -205,10 +205,10 @@
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-1",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
                   "version": 1
                 }
               }
@@ -377,29 +377,29 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un rectangle vert.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green rectangle, twice as wide as tall.",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms0127-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un grand carré vert.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square (big) card.",
+        "altFr": "Un grand rectangle orange.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat orange rectangle (big) card.",
         "usedBy": [
-          "MS:ms0127-3:choice:img-1"
+          "MS:ms0127-3:choice:img-3"
         ]
       },
       {
@@ -416,16 +416,16 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un grand rectangle orange.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat orange rectangle (big) card.",
+        "altFr": "Un grand carré vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square (big) card.",
         "usedBy": [
-          "MS:ms0127-3:choice:img-3"
+          "MS:ms0127-3:choice:img-1"
         ]
       },
       {

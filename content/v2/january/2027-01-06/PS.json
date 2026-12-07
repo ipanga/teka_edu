@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Vacances : je bouge, je tape",
-      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant touche la partie du corps qui sert à caresser, puis celle qui sert à écouter. Ensuite, avec vous, il fait une petite file : taper des mains, marcher, taper, marcher. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant touche la partie du corps qui sert à taper par terre, puis celle qui sert à écouter. Ensuite, avec vous, il fait une petite file : taper des mains, marcher, taper, marcher. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "VIV.BODY.PS.01",
         "MAT.PAT.PS.02"
@@ -22,17 +22,33 @@
           "key": "ps0106-1",
           "kind": "listen_and_choose",
           "objectiveId": "VIV.BODY.PS.01",
-          "introFr": "Oka marche avec ses pieds. Ton corps t’aide à faire plein de choses.",
+          "introFr": "Ton corps t’aide à faire plein de choses : bouger, taper, sentir, regarder.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Avec quoi caresses-tu le chat tout doux ? Touche.",
-          "helpFr": "Fais le geste de caresser un chat. Quelle partie de ton corps bouge ?",
-          "positiveFr": "Oui : tu caresses avec tes mains.",
-          "retryFr": "Pas encore. On ne caresse pas avec cette partie du corps. Fais le geste de caresser.",
+          "promptFr": "Avec quoi tapes-tu par terre pour faire « boum, boum » ? Touche.",
+          "helpFr": "Lève-toi et fais « boum, boum » par terre. Quelle partie de ton corps tape ?",
+          "positiveFr": "Oui : tu tapes par terre avec tes pieds.",
+          "retryFr": "Pas encore. Cette partie du corps ne tape pas par terre. Essaie une autre.",
           "params": {
             "choices": [
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nez",
+                "labelFr": "le nez",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              },
               {
                 "key": "pieds",
                 "labelFr": "les pieds",
@@ -40,25 +56,9 @@
                   "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
                   "version": 1
                 }
-              },
-              {
-                "key": "mains",
-                "labelFr": "les mains",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
-                  "version": 1
-                }
-              },
-              {
-                "key": "bouche",
-                "labelFr": "la bouche",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "mains"
+            "correctKey": "pieds"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0106-1-INTRO",
@@ -105,18 +105,18 @@
                 }
               },
               {
-                "key": "bouche",
-                "labelFr": "la bouche",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
-                  "version": 1
-                }
-              },
-              {
                 "key": "oreille",
                 "labelFr": "l’oreille",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouche",
+                "labelFr": "la bouche",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
                   "version": 1
                 }
               }
@@ -209,17 +209,44 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka marche.",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0106-1:intro_illustration",
-          "PS:ps0106-3:item:marche"
+          "PS:ps0106-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps0106-1:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps0106-1:choice:nez",
+          "PS:ps0106-2:choice:nez"
         ]
       },
       {
@@ -236,33 +263,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Les deux mains d’un enfant, ouvertes.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "PS:ps0106-1:choice:mains"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "PS:ps0106-1:choice:bouche",
-          "PS:ps0106-2:choice:bouche"
-        ]
-      },
-      {
         "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
         "version": 1,
         "kind": "illustration",
@@ -273,19 +273,6 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
         "usedBy": [
           "PS:ps0106-2:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Le nez d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "PS:ps0106-2:choice:nez"
         ]
       },
       {
@@ -302,16 +289,16 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "PS:ps0106-3:intro_illustration"
+          "PS:ps0106-2:choice:bouche"
         ]
       },
       {
@@ -328,6 +315,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0106-3:item:marche"
+        ]
+      },
+      {
         "mediaId": "MED2-JAN-V-PS-0106-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -337,7 +337,7 @@
         "usedBy": [
           "PS:ps0106-1:intro_audio"
         ],
-        "transcriptFr": "Oka marche avec ses pieds. Ton corps t’aide à faire plein de choses."
+        "transcriptFr": "Ton corps t’aide à faire plein de choses : bouger, taper, sentir, regarder."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0106-1-PROMPT",
@@ -349,7 +349,7 @@
         "usedBy": [
           "PS:ps0106-1:prompt_audio"
         ],
-        "transcriptFr": "Avec quoi caresses-tu le chat tout doux ? Touche."
+        "transcriptFr": "Avec quoi tapes-tu par terre pour faire « boum, boum » ? Touche."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0106-1-HELP",
@@ -361,7 +361,7 @@
         "usedBy": [
           "PS:ps0106-1:help_audio"
         ],
-        "transcriptFr": "Fais le geste de caresser un chat. Quelle partie de ton corps bouge ?"
+        "transcriptFr": "Lève-toi et fais « boum, boum » par terre. Quelle partie de ton corps tape ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0106-1-POS",
@@ -373,7 +373,7 @@
         "usedBy": [
           "PS:ps0106-1:positive_audio"
         ],
-        "transcriptFr": "Oui : tu caresses avec tes mains."
+        "transcriptFr": "Oui : tu tapes par terre avec tes pieds."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0106-1-RETRY",
@@ -385,7 +385,7 @@
         "usedBy": [
           "PS:ps0106-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. On ne caresse pas avec cette partie du corps. Fais le geste de caresser."
+        "transcriptFr": "Pas encore. Cette partie du corps ne tape pas par terre. Essaie une autre."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0106-2-INTRO",

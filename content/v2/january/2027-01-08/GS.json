@@ -41,19 +41,19 @@
                 }
               },
               {
-                "key": "poule",
-                "labelFr": "la poule",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
-                  "version": 2
-                }
-              },
-              {
                 "key": "balle",
                 "labelFr": "la balle",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
                 }
               }
             ],
@@ -104,18 +104,18 @@
                 }
               },
               {
-                "key": "chien",
-                "labelFr": "le chien",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
-                  "version": 1
-                }
-              },
-              {
                 "key": "chaussettes",
                 "labelFr": "les chaussettes",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
               }
@@ -282,6 +282,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0108-1:choice:balle"
+        ]
+      },
+      {
         "mediaId": "MED2-PILOT-ART-HEN",
         "version": 2,
         "kind": "illustration",
@@ -296,16 +309,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-BALL",
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une balle.",
+        "altFr": "Des chaussettes.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0108-1:choice:balle"
+          "GS:gs0108-2:choice:chaussettes"
         ]
       },
       {
@@ -319,19 +332,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs0108-2:choice:chien"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Des chaussettes.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0108-2:choice:chaussettes"
         ]
       },
       {

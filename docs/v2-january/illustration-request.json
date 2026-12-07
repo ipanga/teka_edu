@@ -37,7 +37,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "VIV.LIFE.GS.01"
    ],
@@ -81,7 +81,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "VIV.LIFE.GS.01"
    ],
@@ -125,7 +125,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "VIV.LIFE.GS.01"
    ],
@@ -171,7 +171,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "VIV.LIFE.GS.01"
    ],
@@ -188,10 +188,12 @@
    "aspect": "square",
    "size": "square 1:1, 1254x1254",
    "lessons": [
-    "LSN2-GS-0114"
+    "LSN2-GS-0114",
+    "LSN2-MS-0118"
    ],
    "slots": [
-    "2027-01-22/GS"
+    "2027-01-22/GS",
+    "2027-01-28/MS"
    ],
    "altFr": "Un œuf de poule.",
    "brief": "Growth-stage card, same style and visual weight as the library sprites MED2-PILOT-ART-HEN and MED2-P04-ART-B2-PS-CHICK (one clear subject centred on a plain cream background, soft gouache look, brown outline): one plain white hen's egg lying on its side on a tiny tuft of straw. It is used next to the chick and hen pictures to order the stages egg → chick → hen, so it must be drawn at a comparable visual weight (filling about the same area as the chick sprite). No text. Must NOT show: cracks, a chick, a nest full of eggs, a hen.",
@@ -214,12 +216,14 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
+    "LAN.PHON.MS.01",
     "VIV.LIFE.GS.01"
    ],
    "uses": [
-    "LSN2-GS-0114 gs0122-1 item (VIV.LIFE.GS.01, order_sequence)"
+    "LSN2-GS-0114 gs0122-1 item (VIV.LIFE.GS.01, order_sequence)",
+    "LSN2-MS-0118 ms0128-2 item (LAN.PHON.MS.01, sort_by_group)"
    ]
   },
   {
@@ -259,7 +263,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "LAN.ARTIC.GS.01",
     "LAN.DISC.GS.01",
@@ -310,7 +314,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "LAN.DISC.GS.01",
     "LAN.DISC.PS.01",
@@ -361,7 +365,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "LAN.ARTIC.GS.01",
     "LAN.DISC.GS.01",
@@ -421,7 +425,7 @@
     "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
     "child-safe; Congolese everyday context; no brand, no religious symbol"
    ],
-   "state": "to generate",
+   "state": "generated (candidate)",
    "objectives": [
     "LAN.ARTIC.GS.01",
     "LAN.DISC.GS.01",

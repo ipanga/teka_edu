@@ -142,18 +142,18 @@
                 }
               },
               {
-                "key": "pelle",
-                "labelFr": "la pelle",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
-                  "version": 1
-                }
-              },
-              {
                 "key": "scie",
                 "labelFr": "la scie",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-SAW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
                   "version": 1
                 }
               }
@@ -205,18 +205,18 @@
                 }
               },
               {
-                "key": "pince",
-                "labelFr": "la pince",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
-                  "version": 1
-                }
-              },
-              {
                 "key": "aiguille",
                 "labelFr": "l’aiguille",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-GS-NEEDLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pince",
+                "labelFr": "la pince",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
                   "version": 1
                 }
               }
@@ -386,19 +386,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une pelle.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms0114-2:choice:pelle"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B2-GS-SAW",
         "version": 1,
         "kind": "illustration",
@@ -412,16 +399,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une pince.",
+        "altFr": "Une pelle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0114-3:choice:pince"
+          "MS:ms0114-2:choice:pelle"
         ]
       },
       {
@@ -435,6 +422,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms0114-3:choice:aiguille"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pince.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms0114-3:choice:pince"
         ]
       },
       {

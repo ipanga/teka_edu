@@ -34,18 +34,18 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-2",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
                   "version": 1
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-1",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
                   "version": 1
                 }
               },
@@ -105,18 +105,18 @@
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-3",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
                   "version": 1
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-2",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
                   "version": 1
                 }
               }
@@ -222,19 +222,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
-        "usedBy": [
-          "MS:ms0122-1:choice:img-1"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
         "version": 1,
         "kind": "illustration",
@@ -245,6 +232,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tap.",
         "usedBy": [
           "MS:ms0122-1:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
+        "usedBy": [
+          "MS:ms0122-1:choice:img-1"
         ]
       },
       {
@@ -287,19 +287,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au manguier.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the tree.",
-        "usedBy": [
-          "MS:ms0122-2:choice:img-2"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
         "version": 1,
         "kind": "illustration",
@@ -310,6 +297,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
         "usedBy": [
           "MS:ms0122-2:choice:img-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au manguier.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the tree.",
+        "usedBy": [
+          "MS:ms0122-2:choice:img-2"
         ]
       },
       {

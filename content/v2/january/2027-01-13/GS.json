@@ -227,18 +227,18 @@
                 }
               },
               {
-                "key": "haricots",
+                "key": "jeune",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
                   "version": 1
                 }
               },
               {
-                "key": "jeune",
+                "key": "haricots",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-PODS",
                   "version": 1
                 }
               }

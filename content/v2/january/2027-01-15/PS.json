@@ -89,11 +89,11 @@
           "params": {
             "choices": [
               {
-                "key": "chat",
+                "key": "chapeau",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-CAT",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
+                  "version": 1
                 }
               },
               {
@@ -105,11 +105,11 @@
                 }
               },
               {
-                "key": "chapeau",
+                "key": "chat",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
                 }
               }
             ],
@@ -261,16 +261,16 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-CAT",
-        "version": 2,
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un chat assis.",
+        "altFr": "Un chapeau avec une bande de triangles.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-2:choice:chat"
+          "PS:ps0115-2:choice:chapeau"
         ]
       },
       {
@@ -287,16 +287,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-HAT",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un chapeau avec une bande de triangles.",
+        "altFr": "Un chat assis.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-2:choice:chapeau"
+          "PS:ps0115-2:choice:chat"
         ]
       },
       {

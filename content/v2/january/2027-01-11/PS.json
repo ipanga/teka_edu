@@ -169,10 +169,10 @@
           "params": {
             "choices": [
               {
-                "key": "une",
+                "key": "trois",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-1",
+                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-3",
                   "version": 1
                 }
               },
@@ -185,10 +185,10 @@
                 }
               },
               {
-                "key": "trois",
+                "key": "une",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-3",
+                  "mediaId": "MED2-JAN-ART-COLL-ORANGE-1",
                   "version": 1
                 }
               }
@@ -445,16 +445,16 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-ORANGE-1",
+        "mediaId": "MED2-JAN-ART-COLL-ORANGE-3",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une orange.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
+        "altFr": "Trois oranges.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "PS:ps0111-3:choice:une"
+          "PS:ps0111-3:choice:trois"
         ]
       },
       {
@@ -471,16 +471,16 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-ORANGE-3",
+        "mediaId": "MED2-JAN-ART-COLL-ORANGE-1",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Trois oranges.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
+        "altFr": "Une orange.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-ORANGE, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "PS:ps0111-3:choice:trois"
+          "PS:ps0111-3:choice:une"
         ]
       },
       {

@@ -97,18 +97,18 @@
           "params": {
             "choices": [
               {
-                "key": "quatre",
+                "key": "cinq",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
+                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
                   "version": 1
                 }
               },
               {
-                "key": "cinq",
+                "key": "quatre",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
+                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
                   "version": 1
                 }
               },
@@ -276,19 +276,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Quatre grains de maïs.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "GS:gs0118-2:choice:quatre"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
         "version": 1,
         "kind": "illustration",
@@ -299,6 +286,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
         "usedBy": [
           "GS:gs0118-2:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Quatre grains de maïs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs0118-2:choice:quatre"
         ]
       },
       {

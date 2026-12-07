@@ -29,7 +29,7 @@
           },
           "promptFr": "Range chaque image avec la lettre du début de son nom : M ou S.",
           "helpFr": "Dis le nom de l’image tout doucement. Commence-t-il comme « maman » ou comme « soleil » ?",
-          "positiveFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sac » et « scie » commencent par S.",
+          "positiveFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sandales » et « scie » commencent par S.",
           "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « maman » et « soleil ».",
           "params": {
             "groups": [
@@ -79,10 +79,10 @@
                 "groupKey": "m"
               },
               {
-                "key": "sac",
-                "labelFr": "le sac",
+                "key": "sandales",
+                "labelFr": "les sandales",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+                  "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
                   "version": 1
                 },
                 "groupKey": "s"
@@ -144,10 +144,10 @@
           "params": {
             "choices": [
               {
-                "key": "mangue",
-                "labelFr": "la mangue",
+                "key": "tortue",
+                "labelFr": "la tortue",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
                   "version": 2
                 }
               },
@@ -160,10 +160,10 @@
                 }
               },
               {
-                "key": "tortue",
-                "labelFr": "la tortue",
+                "key": "mangue",
+                "labelFr": "la mangue",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "mediaId": "MED2-PILOT-ART-MANGO",
                   "version": 2
                 }
               }
@@ -215,18 +215,18 @@
                 }
               },
               {
-                "key": "t",
+                "key": "s",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
                   "version": 1
                 }
               },
               {
-                "key": "s",
+                "key": "t",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
                   "version": 1
                 }
               }
@@ -345,16 +345,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+        "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un sac.",
+        "altFr": "Des sandales décorées de ronds.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0126-1:item:sac"
+          "GS:gs0126-1:item:sandales"
         ]
       },
       {
@@ -385,19 +385,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-DOG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un chien.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0126-2:choice:chien"
-        ]
-      },
-      {
         "mediaId": "MED2-PILOT-ART-TURTLE",
         "version": 2,
         "kind": "illustration",
@@ -409,6 +396,19 @@
         "usedBy": [
           "GS:gs0126-2:choice:tortue",
           "GS:gs0126-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0126-2:choice:chien"
         ]
       },
       {
@@ -470,7 +470,7 @@
         "usedBy": [
           "GS:gs0126-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sac » et « scie » commencent par S."
+        "transcriptFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sandales » et « scie » commencent par S."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-1-RETRY",

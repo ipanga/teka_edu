@@ -33,18 +33,18 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-2",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-RIBBON-RED-4",
+                  "mediaId": "MED2-JAN-ART-RIBBON-RED-7",
                   "version": 1
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-1",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-RIBBON-RED-7",
+                  "mediaId": "MED2-JAN-ART-RIBBON-RED-4",
                   "version": 1
                 }
               },
@@ -160,7 +160,7 @@
             "items": [
               {
                 "key": "court",
-                "labelFr": "ruban A",
+                "labelFr": "ruban B",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-3",
                   "version": 1
@@ -168,7 +168,7 @@
               },
               {
                 "key": "moyen",
-                "labelFr": "ruban B",
+                "labelFr": "ruban C",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-5",
                   "version": 1
@@ -176,7 +176,7 @@
               },
               {
                 "key": "long",
-                "labelFr": "ruban C",
+                "labelFr": "ruban A",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-8",
                   "version": 1
@@ -233,19 +233,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-RIBBON-RED-4",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un ruban rouge sur une piste de dix cases : il part du trait et couvre quatre cases.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat red ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
-        "usedBy": [
-          "MS:ms0111-1:choice:img-1"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-RIBBON-RED-7",
         "version": 1,
         "kind": "illustration",
@@ -256,6 +243,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat red ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 7 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
         "usedBy": [
           "MS:ms0111-1:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-RIBBON-RED-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ruban rouge sur une piste de dix cases : il part du trait et couvre quatre cases.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): One flat red ribbon (thick band, rounded ends) on a faint track of 10 equal cases that starts at a vertical start line on the left; the ribbon starts at the line and covers exactly 4 cases. Same case size and ribbon thickness on every RIBBON card. No numbers.",
+        "usedBy": [
+          "MS:ms0111-1:choice:img-1"
         ]
       },
       {

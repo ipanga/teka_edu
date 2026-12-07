@@ -34,18 +34,18 @@
           "params": {
             "choices": [
               {
-                "key": "une",
+                "key": "trois",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-1",
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
                   "version": 1
                 }
               },
               {
-                "key": "trois",
+                "key": "une",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
+                  "mediaId": "MED2-JAN-ART-COLL-TOMATO-1",
                   "version": 1
                 }
               },
@@ -97,18 +97,18 @@
           "params": {
             "choices": [
               {
-                "key": "deux",
+                "key": "un",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-LEMON-2",
+                  "mediaId": "MED2-JAN-ART-COLL-LEMON-1",
                   "version": 1
                 }
               },
               {
-                "key": "un",
+                "key": "deux",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-LEMON-1",
+                  "mediaId": "MED2-JAN-ART-COLL-LEMON-2",
                   "version": 1
                 }
               },
@@ -223,19 +223,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-TOMATO-1",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une tomate.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "PS:ps0113-1:choice:une"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-COLL-TOMATO-3",
         "version": 1,
         "kind": "illustration",
@@ -246,6 +233,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
         "usedBy": [
           "PS:ps0113-1:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-1:choice:une"
         ]
       },
       {
@@ -263,19 +263,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-LEMON-2",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Deux citrons.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "PS:ps0113-2:choice:deux"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-COLL-LEMON-1",
         "version": 1,
         "kind": "illustration",
@@ -286,6 +273,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
         "usedBy": [
           "PS:ps0113-2:choice:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-LEMON-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux citrons.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0113-2:choice:deux"
         ]
       },
       {

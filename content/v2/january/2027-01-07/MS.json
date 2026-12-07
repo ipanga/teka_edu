@@ -133,18 +133,18 @@
                 }
               },
               {
-                "key": "poisson",
-                "labelFr": "le poisson",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-                  "version": 1
-                }
-              },
-              {
                 "key": "chien",
                 "labelFr": "le chien",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "le poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
                   "version": 1
                 }
               }
@@ -188,10 +188,10 @@
           "params": {
             "choices": [
               {
-                "key": "chien",
-                "labelFr": "le chien",
+                "key": "parapluie",
+                "labelFr": "le parapluie",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
                   "version": 1
                 }
               },
@@ -204,10 +204,10 @@
                 }
               },
               {
-                "key": "parapluie",
-                "labelFr": "le parapluie",
+                "key": "chien",
+                "labelFr": "le chien",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
               }

@@ -22,7 +22,7 @@
           "key": "ps0128-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.PS.01",
-          "introFr": "Écoute la suite de l’histoire. Sara apporte des graines et un petit bol d’eau. Les poussins mangent et boivent. Un chat s’approche : la poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement.",
+          "introFr": "Écoute la suite de l’histoire. Sara, la petite fille de la maison, apporte des graines et un petit bol d’eau. Les poussins mangent et boivent. Un chat s’approche : la poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-GARDEN",
             "version": 2
@@ -34,18 +34,18 @@
           "params": {
             "choices": [
               {
-                "key": "grand-mere",
-                "labelFr": "la grand-mère",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
-                  "version": 1
-                }
-              },
-              {
                 "key": "sara",
                 "labelFr": "Sara",
                 "illustration": {
                   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "grand-mere",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
                   "version": 1
                 }
               }
@@ -97,19 +97,19 @@
                 }
               },
               {
-                "key": "chien",
-                "labelFr": "le chien",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
-                  "version": 1
-                }
-              },
-              {
                 "key": "chat",
                 "labelFr": "le chat",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-CAT",
                   "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
                 }
               }
             ],
@@ -214,19 +214,6 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
-        "usedBy": [
-          "PS:ps0128-1:choice:grand-mere"
-        ]
-      },
-      {
         "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
         "version": 1,
         "kind": "illustration",
@@ -237,6 +224,19 @@
         "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
         "usedBy": [
           "PS:ps0128-1:choice:sara"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "usedBy": [
+          "PS:ps0128-1:choice:grand-mere"
         ]
       },
       {
@@ -266,19 +266,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-DOG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un chien.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0128-2:choice:chien"
-        ]
-      },
-      {
         "mediaId": "MED2-PILOT-ART-CAT",
         "version": 2,
         "kind": "illustration",
@@ -289,6 +276,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0128-2:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0128-2:choice:chien"
         ]
       },
       {
@@ -312,7 +312,7 @@
           "PS"
         ],
         "altFr": "Sara donne des graines et un petit bol d’eau aux poussins.",
-        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of grains on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of small yellow maize grains (like MED2-P04-ART-B2-PS-GRAIN, not beans) on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
         "usedBy": [
           "PS:ps0128-3:item:graines"
         ]
@@ -340,7 +340,7 @@
         "usedBy": [
           "PS:ps0128-1:intro_audio"
         ],
-        "transcriptFr": "Écoute la suite de l’histoire. Sara apporte des graines et un petit bol d’eau. Les poussins mangent et boivent. Un chat s’approche : la poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement."
+        "transcriptFr": "Écoute la suite de l’histoire. Sara, la petite fille de la maison, apporte des graines et un petit bol d’eau. Les poussins mangent et boivent. Un chat s’approche : la poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0128-1-PROMPT",

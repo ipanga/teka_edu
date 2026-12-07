@@ -145,10 +145,10 @@
           "params": {
             "choices": [
               {
-                "key": "maison",
+                "key": "bateau",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+                  "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
                   "version": 1
                 }
               },
@@ -161,10 +161,10 @@
                 }
               },
               {
-                "key": "bateau",
+                "key": "maison",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+                  "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
                   "version": 1
                 }
               }
@@ -395,17 +395,16 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "altFr": "Un bateau fait d’un rectangle bleu et d’un triangle rouge.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration boat made of flat shapes (complete).",
         "usedBy": [
-          "GS:gs0125-2:choice:maison",
-          "GS:gs0125-3:intro_illustration"
+          "GS:gs0125-2:choice:bateau"
         ]
       },
       {
@@ -422,16 +421,17 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-CONFIG-BOAT",
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un bateau fait d’un rectangle bleu et d’un triangle rouge.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration boat made of flat shapes (complete).",
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
         "usedBy": [
-          "GS:gs0125-2:choice:bateau"
+          "GS:gs0125-2:choice:maison",
+          "GS:gs0125-3:intro_illustration"
         ]
       },
       {

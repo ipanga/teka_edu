@@ -377,10 +377,10 @@
       ]
     },
     {
-      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW3S6-ORANGE5S1",
+      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW3-ORANGE5S2",
       "version": 1,
-      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la septième case et couvre trois cases ; le orange part de la deuxième case et couvre cinq cases.",
-      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 3 cases starting 6 cases after the line, orange covers 5 cases starting 1 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part du trait et couvre trois cases ; le orange part de la troisième case et couvre cinq cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 3 cases starting 0 cases after the line, orange covers 5 cases starting 2 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
       "aspect": "wide",
       "production": "local_geometric",
       "status": "requested",
@@ -401,10 +401,10 @@
       ]
     },
     {
-      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW6-ORANGE4S4",
+      "mediaId": "MED2-JAN-ART-RIBBONS-YELLOW6S1-ORANGE4S5",
       "version": 1,
-      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part du trait et couvre six cases ; le orange part de la cinquième case et couvre quatre cases.",
-      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 6 cases starting 0 cases after the line, orange covers 4 cases starting 4 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
+      "altFr": "Deux rubans sur des pistes de dix cases, l’un sous l’autre : le jaune part de la deuxième case et couvre six cases ; le orange part de la sixième case et couvre quatre cases.",
+      "brief": "2 flat ribbons stacked one under the other, each on its own faint track of 10 equal cases that starts at one shared vertical start line on the left: yellow covers 6 cases starting 1 cases after the line, orange covers 4 cases starting 5 cases after the line. Same case size and ribbon thickness as the RIBBON cards. No numbers.",
       "aspect": "wide",
       "production": "local_geometric",
       "status": "requested",

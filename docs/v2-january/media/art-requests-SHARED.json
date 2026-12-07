@@ -60,7 +60,8 @@
       "production": "ai_generation",
       "status": "requested",
       "neededBy": [
-        "2027-01-22/GS"
+        "2027-01-22/GS",
+        "2027-01-28/MS"
       ]
     },
     {

@@ -108,18 +108,18 @@
                 }
               },
               {
-                "key": "pousse",
+                "key": "jeune",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
                   "version": 1
                 }
               },
               {
-                "key": "jeune",
+                "key": "pousse",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+                  "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
                   "version": 1
                 }
               }
@@ -331,6 +331,19 @@
         ]
       },
       {
+        "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une jeune plante de haricot avec quelques feuilles.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 3: a young upright bean plant about three times taller than the sprout, with four to six green heart-shaped leaves. Must NOT show: flowers or pods; the plant must look healthy and well watered (damp dark soil).",
+        "usedBy": [
+          "GS:gs0122-2:choice:jeune"
+        ]
+      },
+      {
         "mediaId": "MED2-JAN-ART-GS-BEAN-SPROUT",
         "version": 1,
         "kind": "illustration",
@@ -342,19 +355,6 @@
         "usedBy": [
           "GS:gs0122-2:choice:pousse",
           "GS:gs0122-3:item:pousse"
-        ]
-      },
-      {
-        "mediaId": "MED2-JAN-ART-GS-BEAN-YOUNG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une jeune plante de haricot avec quelques feuilles.",
-        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « La graine de haricot » (4 square stage cards, identical framing, scale and viewpoint: a side view of the same small square patch of dark brown garden soil, seen at ground level, on a plain cream background, soft gouache look, brown outlines, same light). Only the plant stage changes between the cards; nothing else (no person, no tool, no watering can, no sun, no text). Stage 3: a young upright bean plant about three times taller than the sprout, with four to six green heart-shaped leaves. Must NOT show: flowers or pods; the plant must look healthy and well watered (damp dark soil).",
-        "usedBy": [
-          "GS:gs0122-2:choice:jeune"
         ]
       },
       {

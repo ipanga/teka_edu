@@ -113,30 +113,30 @@
           "key": "ms0105-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.SHAPE.MS.01",
-          "introFr": "Un rectangle est plat. Une balle, un cube et un cylindre ont un volume : on peut les prendre dans la main.",
+          "introFr": "Un triangle est plat. Un cône a un volume : il a une pointe et un fond rond, on peut le prendre dans la main.",
           "introIllustration": {
             "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-RED-SMALL",
             "version": 1
           },
-          "promptFr": "Touche le cylindre.",
-          "helpFr": "Regarde chaque forme en volume. Laquelle ressemble à une boîte de conserve ?",
-          "positiveFr": "Oui, c’est le cylindre : il a deux fonds ronds et il peut rouler.",
-          "retryFr": "Pas encore. Cette forme n’est pas un cylindre. Un cylindre a deux fonds ronds et il peut rouler.",
+          "promptFr": "Touche le cône.",
+          "helpFr": "Regarde chaque forme : laquelle est plate, lesquelles ont un volume ? Laquelle ressemble à un chapeau pointu ?",
+          "positiveFr": "Oui, c’est le cône : une pointe en haut et un fond rond.",
+          "retryFr": "Pas encore. Cette forme n’est pas un cône. Un cône a une pointe en haut et un fond rond.",
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-2",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-BALL",
+                  "mediaId": "MED2-DEC-ART-SOLID-CONE",
                   "version": 1
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-1",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
                   "version": 1
                 }
               },
@@ -144,12 +144,12 @@
                 "key": "img-3",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+                  "mediaId": "MED2-DEC-ART-SOLID-CUBE",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "img-3"
+            "correctKey": "img-2"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0105-2-INTRO",
@@ -280,7 +280,8 @@
         "altFr": "Un cube en bois.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cube in simple perspective so it reads as a solid.",
         "usedBy": [
-          "MS:ms0105-1:group:volume"
+          "MS:ms0105-1:group:volume",
+          "MS:ms0105-2:choice:img-3"
         ]
       },
       {
@@ -306,8 +307,7 @@
         "altFr": "Un cylindre en bois.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cylinder standing upright, simple perspective.",
         "usedBy": [
-          "MS:ms0105-1:item:cylindre",
-          "MS:ms0105-2:choice:img-3"
+          "MS:ms0105-1:item:cylindre"
         ]
       },
       {
@@ -333,7 +333,8 @@
         "altFr": "Un cône en bois.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cone standing on its base, simple perspective.",
         "usedBy": [
-          "MS:ms0105-1:item:cone"
+          "MS:ms0105-1:item:cone",
+          "MS:ms0105-2:choice:img-2"
         ]
       },
       {
@@ -350,29 +351,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-BALL",
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une balle.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Un triangle vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green triangle card.",
         "usedBy": [
           "MS:ms0105-2:choice:img-1"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un rectangle vert.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green rectangle card.",
-        "usedBy": [
-          "MS:ms0105-2:choice:img-2"
         ]
       },
       {
@@ -497,7 +485,7 @@
         "usedBy": [
           "MS:ms0105-2:intro_audio"
         ],
-        "transcriptFr": "Un rectangle est plat. Une balle, un cube et un cylindre ont un volume : on peut les prendre dans la main."
+        "transcriptFr": "Un triangle est plat. Un cône a un volume : il a une pointe et un fond rond, on peut le prendre dans la main."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0105-2-PROMPT",
@@ -509,7 +497,7 @@
         "usedBy": [
           "MS:ms0105-2:prompt_audio"
         ],
-        "transcriptFr": "Touche le cylindre."
+        "transcriptFr": "Touche le cône."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0105-2-HELP",
@@ -521,7 +509,7 @@
         "usedBy": [
           "MS:ms0105-2:help_audio"
         ],
-        "transcriptFr": "Regarde chaque forme en volume. Laquelle ressemble à une boîte de conserve ?"
+        "transcriptFr": "Regarde chaque forme : laquelle est plate, lesquelles ont un volume ? Laquelle ressemble à un chapeau pointu ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0105-2-POS",
@@ -533,7 +521,7 @@
         "usedBy": [
           "MS:ms0105-2:positive_audio"
         ],
-        "transcriptFr": "Oui, c’est le cylindre : il a deux fonds ronds et il peut rouler."
+        "transcriptFr": "Oui, c’est le cône : une pointe en haut et un fond rond."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0105-2-RETRY",
@@ -545,7 +533,7 @@
         "usedBy": [
           "MS:ms0105-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette forme n’est pas un cylindre. Un cylindre a deux fonds ronds et il peut rouler."
+        "transcriptFr": "Pas encore. Cette forme n’est pas un cône. Un cône a une pointe en haut et un fond rond."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0105-3-INTRO",

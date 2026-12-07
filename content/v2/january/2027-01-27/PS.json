@@ -28,7 +28,7 @@
             "version": 1
           },
           "promptFr": "Quand le poussin sera grand, qui sera-t-il ? Touche.",
-          "helpFr": "Le poussin est un bébé. Qui est sa maman ?",
+          "helpFr": "Regarde chaque animal : lequel a un bec et des plumes, comme le poussin ?",
           "positiveFr": "Oui : le poussin grandit et devient une poule.",
           "retryFr": "Pas encore. Cet animal n’a jamais été un poussin. Un poussin a un bec et des plumes, comme sa maman.",
           "params": {
@@ -42,19 +42,19 @@
                 }
               },
               {
-                "key": "poule",
-                "labelFr": "la poule",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
-                  "version": 2
-                }
-              },
-              {
                 "key": "chien",
                 "labelFr": "le chien",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
                 }
               }
             ],
@@ -230,19 +230,6 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-HEN",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une poule.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0127-1:choice:poule"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B3-PS-DOG",
         "version": 1,
         "kind": "illustration",
@@ -253,6 +240,19 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0127-1:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:choice:poule"
         ]
       },
       {
@@ -342,7 +342,7 @@
         "usedBy": [
           "PS:ps0127-1:help_audio"
         ],
-        "transcriptFr": "Le poussin est un bébé. Qui est sa maman ?"
+        "transcriptFr": "Regarde chaque animal : lequel a un bec et des plumes, comme le poussin ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-1-POS",

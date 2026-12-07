@@ -41,18 +41,18 @@
                 }
               },
               {
-                "key": "natte",
-                "labelFr": "la natte",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-MAT",
-                  "version": 1
-                }
-              },
-              {
                 "key": "ficelle",
                 "labelFr": "la ficelle",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B4-GS-STRING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "natte",
+                "labelFr": "la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
                   "version": 1
                 }
               }
@@ -104,18 +104,18 @@
                 }
               },
               {
-                "key": "ficelle",
-                "labelFr": "la ficelle",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
-                  "version": 1
-                }
-              },
-              {
                 "key": "pelle",
                 "labelFr": "la pelle",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ficelle",
+                "labelFr": "la ficelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
                   "version": 1
                 }
               }
@@ -160,7 +160,7 @@
             "items": [
               {
                 "key": "y10",
-                "labelFr": "ruban I",
+                "labelFr": "ruban K",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-10",
                   "version": 1
@@ -168,7 +168,7 @@
               },
               {
                 "key": "y7",
-                "labelFr": "ruban J",
+                "labelFr": "ruban I",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-7",
                   "version": 1
@@ -176,7 +176,7 @@
               },
               {
                 "key": "y4",
-                "labelFr": "ruban K",
+                "labelFr": "ruban L",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-4",
                   "version": 1
@@ -184,7 +184,7 @@
               },
               {
                 "key": "y3",
-                "labelFr": "ruban L",
+                "labelFr": "ruban J",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-YELLOW-3",
                   "version": 1

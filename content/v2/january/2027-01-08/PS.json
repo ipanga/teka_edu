@@ -34,10 +34,10 @@
           "params": {
             "choices": [
               {
-                "key": "chien",
-                "labelFr": "le chien",
+                "key": "poussin",
+                "labelFr": "le poussin",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
                   "version": 1
                 }
               },
@@ -50,10 +50,10 @@
                 }
               },
               {
-                "key": "poussin",
-                "labelFr": "le poussin",
+                "key": "chien",
+                "labelFr": "le chien",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
               }
@@ -97,19 +97,19 @@
           "params": {
             "choices": [
               {
-                "key": "chat",
-                "labelFr": "le chat",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-CAT",
-                  "version": 2
-                }
-              },
-              {
                 "key": "chevre",
                 "labelFr": "la chèvre",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-GOAT",
                   "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
                 }
               },
               {
@@ -223,16 +223,19 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un chien.",
+        "altFr": "Un poussin.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0108-1:choice:chien"
+          "PS:ps0108-1:choice:poussin",
+          "PS:ps0108-2:choice:poussin",
+          "PS:ps0108-3:intro_illustration",
+          "PS:ps0108-3:item:poussin"
         ]
       },
       {
@@ -250,19 +253,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un poussin.",
+        "altFr": "Un chien.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0108-1:choice:poussin",
-          "PS:ps0108-2:choice:poussin",
-          "PS:ps0108-3:intro_illustration",
-          "PS:ps0108-3:item:poussin"
+          "PS:ps0108-1:choice:chien"
         ]
       },
       {

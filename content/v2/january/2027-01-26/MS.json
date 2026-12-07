@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Mes sens et mon corps à moi",
-      "parentSummaryFr": "Votre enfant trouve quelle partie du corps l’aide à savoir ce qui se passe quand il ne voit pas : une bonne odeur dans le noir, un tam-tam derrière la maison. Puis, avec vous, il parle de son corps : il est à lui, on demande avant de toucher quelqu’un, et on peut dire « non » et demander de l’aide à un adulte. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant trouve quelle partie du corps l’aide à savoir ce qui se passe quand il ne voit pas : un goût les yeux fermés, un objet doux ou piquant dans un sac. Puis, avec vous, il parle de son corps : il est à lui, on demande avant de toucher quelqu’un, et on peut dire « non » et demander de l’aide à un adulte. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "VIV.BODY.MS.01",
         "EVAR.REL.MS.01"
@@ -27,25 +27,25 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Dans le noir, sans rien toucher, tu sais que le pain chaud est sur la table. Grâce à quelle partie du corps ?",
-          "helpFr": "Tu ne vois rien et tu ne touches rien. Pense à chaque partie du corps : laquelle peut quand même te dire où est le pain ?",
-          "positiveFr": "Oui : on sent les odeurs avec le nez.",
-          "retryFr": "Pas encore. Dans le noir, cette partie du corps ne t’aide pas. Respire fort : par où l’air entre-t-il ?",
+          "promptFr": "Les yeux fermés, tu goûtes une petite cuillère. Tu sais tout de suite si c’est sucré ou salé. Grâce à quelle partie du corps ?",
+          "helpFr": "Tu ne vois rien. Pense à chaque partie du corps : laquelle peut te dire si c’est sucré ou salé ?",
+          "positiveFr": "Oui : on sent le goût avec la bouche, même les yeux fermés.",
+          "retryFr": "Pas encore. Cette partie du corps ne te dit pas le goût. Essaie une autre.",
           "params": {
             "choices": [
               {
-                "key": "yeux",
-                "labelFr": "les yeux",
+                "key": "bouche",
+                "labelFr": "la bouche",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
                   "version": 1
                 }
               },
               {
-                "key": "nez",
-                "labelFr": "le nez",
+                "key": "pieds",
+                "labelFr": "les pieds",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
                   "version": 1
                 }
               },
@@ -58,7 +58,7 @@
                 }
               }
             ],
-            "correctKey": "nez"
+            "correctKey": "bouche"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0126-1-INTRO",
@@ -90,28 +90,12 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Le tam-tam joue derrière la maison. Tu ne le vois pas, mais tu sais qu’il joue. Grâce à quelle partie du corps ?",
-          "helpFr": "Tu ne vois pas le tam-tam, et tu ne le touches pas. Qu’est-ce qui t’aide quand même ?",
-          "positiveFr": "Oui : tu entends le tam-tam avec tes oreilles, même sans le voir.",
-          "retryFr": "Pas encore. Cette partie du corps ne t’aide pas à savoir que le tam-tam joue. Pense à son bruit.",
+          "promptFr": "Dans un sac, sans regarder, tu sais si l’objet est doux ou s’il pique. Grâce à quelle partie du corps ?",
+          "helpFr": "Tu ne vois pas l’objet. Pense à chaque partie du corps : laquelle peut te dire s’il est doux ?",
+          "positiveFr": "Oui : tu touches avec tes mains, même sans regarder.",
+          "retryFr": "Pas encore. Cette partie du corps ne peut pas toucher l’objet dans le sac. Essaie une autre.",
           "params": {
             "choices": [
-              {
-                "key": "nez",
-                "labelFr": "le nez",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
-                  "version": 1
-                }
-              },
-              {
-                "key": "oreille",
-                "labelFr": "l’oreille",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
-                  "version": 1
-                }
-              },
               {
                 "key": "pieds",
                 "labelFr": "les pieds",
@@ -119,9 +103,25 @@
                   "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
                   "version": 1
                 }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
               }
             ],
-            "correctKey": "oreille"
+            "correctKey": "mains"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0126-2-INTRO",
@@ -223,44 +223,16 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Les deux yeux d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "MS:ms0126-1:choice:yeux"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Le nez d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "MS:ms0126-1:choice:nez",
-          "MS:ms0126-2:choice:nez"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "L’oreille d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "MS:ms0126-1:choice:oreille",
-          "MS:ms0126-2:choice:oreille"
+          "MS:ms0126-1:choice:bouche"
         ]
       },
       {
@@ -273,7 +245,47 @@
         "altFr": "Les deux pieds nus d’un enfant.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
+          "MS:ms0126-1:choice:pieds",
           "MS:ms0126-2:choice:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-1:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-2:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms0126-2:choice:mains"
         ]
       },
       {
@@ -325,7 +337,7 @@
         "usedBy": [
           "MS:ms0126-1:prompt_audio"
         ],
-        "transcriptFr": "Dans le noir, sans rien toucher, tu sais que le pain chaud est sur la table. Grâce à quelle partie du corps ?"
+        "transcriptFr": "Les yeux fermés, tu goûtes une petite cuillère. Tu sais tout de suite si c’est sucré ou salé. Grâce à quelle partie du corps ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-1-HELP",
@@ -337,7 +349,7 @@
         "usedBy": [
           "MS:ms0126-1:help_audio"
         ],
-        "transcriptFr": "Tu ne vois rien et tu ne touches rien. Pense à chaque partie du corps : laquelle peut quand même te dire où est le pain ?"
+        "transcriptFr": "Tu ne vois rien. Pense à chaque partie du corps : laquelle peut te dire si c’est sucré ou salé ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-1-POS",
@@ -349,7 +361,7 @@
         "usedBy": [
           "MS:ms0126-1:positive_audio"
         ],
-        "transcriptFr": "Oui : on sent les odeurs avec le nez."
+        "transcriptFr": "Oui : on sent le goût avec la bouche, même les yeux fermés."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-1-RETRY",
@@ -361,7 +373,7 @@
         "usedBy": [
           "MS:ms0126-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dans le noir, cette partie du corps ne t’aide pas. Respire fort : par où l’air entre-t-il ?"
+        "transcriptFr": "Pas encore. Cette partie du corps ne te dit pas le goût. Essaie une autre."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-2-INTRO",
@@ -385,7 +397,7 @@
         "usedBy": [
           "MS:ms0126-2:prompt_audio"
         ],
-        "transcriptFr": "Le tam-tam joue derrière la maison. Tu ne le vois pas, mais tu sais qu’il joue. Grâce à quelle partie du corps ?"
+        "transcriptFr": "Dans un sac, sans regarder, tu sais si l’objet est doux ou s’il pique. Grâce à quelle partie du corps ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-2-HELP",
@@ -397,7 +409,7 @@
         "usedBy": [
           "MS:ms0126-2:help_audio"
         ],
-        "transcriptFr": "Tu ne vois pas le tam-tam, et tu ne le touches pas. Qu’est-ce qui t’aide quand même ?"
+        "transcriptFr": "Tu ne vois pas l’objet. Pense à chaque partie du corps : laquelle peut te dire s’il est doux ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-2-POS",
@@ -409,7 +421,7 @@
         "usedBy": [
           "MS:ms0126-2:positive_audio"
         ],
-        "transcriptFr": "Oui : tu entends le tam-tam avec tes oreilles, même sans le voir."
+        "transcriptFr": "Oui : tu touches avec tes mains, même sans regarder."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-2-RETRY",
@@ -421,7 +433,7 @@
         "usedBy": [
           "MS:ms0126-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette partie du corps ne t’aide pas à savoir que le tam-tam joue. Pense à son bruit."
+        "transcriptFr": "Pas encore. Cette partie du corps ne peut pas toucher l’objet dans le sac. Essaie une autre."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0126-3-INTRO",

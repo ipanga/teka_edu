@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Le nombre sur la bande",
-      "parentSummaryFr": "Votre enfant range des points et des collections sous le bon chiffre (sept ou neuf), trouve la case vide d’une bande de nombres, puis le chiffre d’un nombre entendu. À la maison, si vous voulez, écrivez les nombres de un à dix sur une bande de papier et cachez-en un. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant range des points et des collections sous le bon chiffre (six ou huit), trouve la case vide d’une bande de nombres, puis le chiffre d’un nombre entendu. À la maison, si vous voulez, écrivez les nombres de un à dix sur une bande de papier et cachez-en un. C’est facultatif.",
       "objectiveIds": [
         "MAT.CARD.GS.03",
         "MAT.ORD.GS.02"
@@ -27,65 +27,65 @@
             "mediaId": "MED2-DEC-ART-NUMERAL-4",
             "version": 1
           },
-          "promptFr": "Range chaque carte sous le bon chiffre : sept ou neuf.",
+          "promptFr": "Range chaque carte sous le bon chiffre : six ou huit.",
           "helpFr": "Compte les points ou les objets de la carte, un par un, sans en oublier.",
-          "positiveFr": "Oui : les cartes de sept vont avec le sept, celles de neuf avec le neuf.",
+          "positiveFr": "Oui : les cartes de six vont avec le six, celles de huit avec le huit.",
           "retryFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque objet.",
           "params": {
             "groups": [
               {
-                "key": "sept",
-                "labelFr": "le chiffre sept",
+                "key": "six",
+                "labelFr": "le chiffre six",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-7",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
                   "version": 1
                 }
               },
               {
-                "key": "neuf",
-                "labelFr": "le chiffre neuf",
+                "key": "huit",
+                "labelFr": "le chiffre huit",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-9",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
                   "version": 1
                 }
               }
             ],
             "items": [
               {
-                "key": "p7",
+                "key": "p8",
                 "labelFr": "première carte",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-DOTS-7",
+                  "mediaId": "MED2-NOV-ART-DOTS-8",
                   "version": 1
                 },
-                "groupKey": "sept"
+                "groupKey": "huit"
               },
               {
-                "key": "b9",
+                "key": "t6",
                 "labelFr": "deuxième carte",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-COLL-BANANA-9",
+                  "mediaId": "MED2-JAN-ART-COLL-CUP-6",
                   "version": 1
                 },
-                "groupKey": "neuf"
+                "groupKey": "six"
               },
               {
-                "key": "c7",
+                "key": "c8",
                 "labelFr": "troisième carte",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
                   "version": 1
                 },
-                "groupKey": "sept"
+                "groupKey": "huit"
               },
               {
-                "key": "p9",
+                "key": "p6",
                 "labelFr": "quatrième carte",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-DOTS-9",
+                  "mediaId": "MED2-NOV-ART-DOTS-6",
                   "version": 1
                 },
-                "groupKey": "neuf"
+                "groupKey": "six"
               }
             ]
           },
@@ -259,81 +259,83 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-7",
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Le chiffre 7.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 7, navy ink on cream.",
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
         "usedBy": [
-          "GS:gs0127-1:group:sept"
+          "GS:gs0127-1:group:six",
+          "GS:gs0127-3:choice:six"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-9",
+        "mediaId": "MED2-DEC-ART-NUMERAL-8",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Le chiffre 9.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 9, navy ink on cream.",
+        "altFr": "Le chiffre 8.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 8, navy ink on cream.",
         "usedBy": [
-          "GS:gs0127-1:group:neuf"
+          "GS:gs0127-1:group:huit",
+          "GS:gs0127-3:choice:huit"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-DOTS-7",
+        "mediaId": "MED2-NOV-ART-DOTS-8",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une carte avec sept points.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 7 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "altFr": "Une carte avec huit points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 8 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
         "usedBy": [
-          "GS:gs0127-1:item:p7"
+          "GS:gs0127-1:item:p8"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-COLL-BANANA-9",
+        "mediaId": "MED2-JAN-ART-COLL-CUP-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Neuf bananes.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 9 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "altFr": "Six tasses.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-CUP, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "GS:gs0127-1:item:b9"
+          "GS:gs0127-1:item:t6"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sept cailloux.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 7 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "altFr": "Huit cailloux.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Exactly 8 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "GS:gs0127-1:item:c7"
+          "GS:gs0127-1:item:c8"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-DOTS-9",
+        "mediaId": "MED2-NOV-ART-DOTS-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une carte avec neuf points.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 9 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "altFr": "Une carte avec six points.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_geometric): Dot card: 6 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
         "usedBy": [
-          "GS:gs0127-1:item:p9"
+          "GS:gs0127-1:item:p6"
         ]
       },
       {
@@ -415,32 +417,6 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-6",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Le chiffre 6.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
-        "usedBy": [
-          "GS:gs0127-3:choice:six"
-        ]
-      },
-      {
-        "mediaId": "MED2-DEC-ART-NUMERAL-8",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Le chiffre 8.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 8, navy ink on cream.",
-        "usedBy": [
-          "GS:gs0127-3:choice:huit"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-V-GS-0127-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -462,7 +438,7 @@
         "usedBy": [
           "GS:gs0127-1:prompt_audio"
         ],
-        "transcriptFr": "Range chaque carte sous le bon chiffre : sept ou neuf."
+        "transcriptFr": "Range chaque carte sous le bon chiffre : six ou huit."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0127-1-HELP",
@@ -486,7 +462,7 @@
         "usedBy": [
           "GS:gs0127-1:positive_audio"
         ],
-        "transcriptFr": "Oui : les cartes de sept vont avec le sept, celles de neuf avec le neuf."
+        "transcriptFr": "Oui : les cartes de six vont avec le six, celles de huit avec le huit."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0127-1-RETRY",

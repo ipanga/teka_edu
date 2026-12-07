@@ -160,18 +160,18 @@
           "params": {
             "choices": [
               {
-                "key": "six",
+                "key": "neuf",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
                   "version": 1
                 }
               },
               {
-                "key": "neuf",
+                "key": "six",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
                   "version": 1
                 }
               },
@@ -334,19 +334,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 6 is an empty dashed box.",
-        "usedBy": [
-          "GS:gs0106-3:choice:six"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
         "version": 1,
         "kind": "illustration",
@@ -357,6 +344,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 9 is an empty dashed box.",
         "usedBy": [
           "GS:gs0106-3:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 6 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0106-3:choice:six"
         ]
       },
       {

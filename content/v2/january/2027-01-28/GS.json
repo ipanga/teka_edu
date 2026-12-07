@@ -164,10 +164,10 @@
           "params": {
             "choices": [
               {
-                "key": "a",
+                "key": "c",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+                  "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
                   "version": 1
                 }
               },
@@ -180,10 +180,10 @@
                 }
               },
               {
-                "key": "c",
+                "key": "a",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+                  "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
                   "version": 1
                 }
               }
@@ -338,16 +338,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+        "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une tortue, un poisson, une poule.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (DOG, CAT, TURTLE, FISH, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poisson, une tortue, un chat, une poule.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (DOG, FISH, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "GS:gs0128-3:choice:a"
+          "GS:gs0128-3:choice:c"
         ]
       },
       {
@@ -364,16 +364,16 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+        "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poisson, une tortue, un chat, une poule.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (DOG, FISH, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une tortue, un poisson, une poule.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (DOG, CAT, TURTLE, FISH, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "GS:gs0128-3:choice:c"
+          "GS:gs0128-3:choice:a"
         ]
       },
       {

@@ -206,18 +206,18 @@
           "params": {
             "choices": [
               {
-                "key": "rectangle",
+                "key": "carre",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
                   "version": 1
                 }
               },
               {
-                "key": "carre",
+                "key": "rectangle",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+                  "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
                   "version": 1
                 }
               },
@@ -445,19 +445,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un rectangle vert, debout.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat green rectangle (turned) card.",
-        "usedBy": [
-          "GS:gs0111-3:choice:rectangle"
-        ]
-      },
-      {
         "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
         "version": 1,
         "kind": "illustration",
@@ -468,6 +455,19 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green square rotated 45 degrees (diamond orientation).",
         "usedBy": [
           "GS:gs0111-3:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SHAPE-RECTANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rectangle vert, debout.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat green rectangle (turned) card.",
+        "usedBy": [
+          "GS:gs0111-3:choice:rectangle"
         ]
       },
       {

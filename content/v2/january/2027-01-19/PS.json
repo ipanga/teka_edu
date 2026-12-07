@@ -159,18 +159,18 @@
                 }
               },
               {
-                "key": "une",
+                "key": "deux",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-APPLE-1",
+                  "mediaId": "MED2-JAN-ART-COLL-APPLE-2",
                   "version": 1
                 }
               },
               {
-                "key": "deux",
+                "key": "une",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-APPLE-2",
+                  "mediaId": "MED2-JAN-ART-COLL-APPLE-1",
                   "version": 1
                 }
               }
@@ -380,19 +380,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-APPLE-1",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une pomme.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "PS:ps0119-3:choice:une"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-COLL-APPLE-2",
         "version": 1,
         "kind": "illustration",
@@ -403,6 +390,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
         "usedBy": [
           "PS:ps0119-3:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-COLL-APPLE-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps0119-3:choice:une"
         ]
       },
       {

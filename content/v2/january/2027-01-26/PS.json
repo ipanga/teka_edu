@@ -34,10 +34,10 @@
           "params": {
             "choices": [
               {
-                "key": "oreille",
-                "labelFr": "l’oreille",
+                "key": "nez",
+                "labelFr": "le nez",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
                   "version": 1
                 }
               },
@@ -50,10 +50,10 @@
                 }
               },
               {
-                "key": "nez",
-                "labelFr": "le nez",
+                "key": "oreille",
+                "labelFr": "l’oreille",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
                   "version": 1
                 }
               }
@@ -97,18 +97,10 @@
           "params": {
             "choices": [
               {
-                "key": "bouche",
-                "labelFr": "la bouche",
+                "key": "nez",
+                "labelFr": "le nez",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
-                  "version": 1
-                }
-              },
-              {
-                "key": "pieds",
-                "labelFr": "les pieds",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
                   "version": 1
                 }
               },
@@ -117,6 +109,14 @@
                 "labelFr": "les yeux",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pieds",
+                "labelFr": "les pieds",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
                   "version": 1
                 }
               }
@@ -222,16 +222,17 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "L’oreille d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "PS:ps0126-1:choice:oreille"
+          "PS:ps0126-1:choice:nez",
+          "PS:ps0126-2:choice:nez"
         ]
       },
       {
@@ -249,16 +250,16 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Le nez d’un enfant, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "PS:ps0126-1:choice:nez"
+          "PS:ps0126-1:choice:oreille"
         ]
       },
       {
@@ -272,19 +273,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0126-2:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
-        "usedBy": [
-          "PS:ps0126-2:choice:bouche"
         ]
       },
       {

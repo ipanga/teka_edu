@@ -437,6 +437,30 @@ ON_TOP = {"CHAIR": 0.50, "TABLE": 0.20, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 
 UNDER_CUT = {"CHAIR": 0.55, "TABLE": 0.25}
 
 
+JAN_CLEAN = {"CHICK"}  # January ids only (AI review round 2, J2-17): earlier months' cards are left unchanged
+
+
+def clean_sprite(lib, code):
+    """The sprite keyed with a tighter threshold (no hole in a pale head) and without its pale ground shadow."""
+    key = "clean:" + code
+    if key not in lib.cache:
+        saved = lib.cache.pop(code, None)
+        tile, _ = lib.sprite(code, 10)
+        tile = tile.copy()
+        lib.cache.pop(code, None)
+        if saved is not None:
+            lib.cache[code] = saved
+        px = tile.load()
+        for y in range(int(tile.height * 0.80), tile.height):
+            for x in range(tile.width):
+                r, g, b, a = px[x, y]
+                if a and min(r, g, b) > 170 and max(r, g, b) - min(r, g, b) < 60:
+                    px[x, y] = (r, g, b, 0)
+        bbox = tile.getbbox()
+        lib.cache[key] = tile.crop(bbox) if bbox else tile
+    return lib.cache[key]
+
+
 def render_pos(lib, item, rel, sup, clear_gap=False):
     """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series.
 
@@ -449,6 +473,8 @@ def render_pos(lib, item, rel, sup, clear_gap=False):
     big = {"CHAIR": 300, "TABLE": 280}.get(sup, 200)
     st, sm = lib.sprite(sup, THRESH.get(sup, 34))
     it, imeta = lib.sprite(item, THRESH.get(item, 34))
+    if clear_gap and item in JAN_CLEAN:
+        it = clean_sprite(lib, item)
     stile = fit(st, 360 if sup == "TABLE" else 300, big)
     itile = fit(it, 100, 100)  # one item scale for every relation (AI review round 1, m15)
     if rel == "NEXT":

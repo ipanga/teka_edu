@@ -35,10 +35,10 @@
           "params": {
             "choices": [
               {
-                "key": "abab",
+                "key": "aab",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
+                  "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
                   "version": 1
                 }
               },
@@ -51,10 +51,10 @@
                 }
               },
               {
-                "key": "aab",
+                "key": "abab",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
+                  "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
                   "version": 1
                 }
               }
@@ -223,16 +223,16 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
+        "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file : pomme, feuille, pomme, feuille, pomme, feuille.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+        "altFr": "Une file : pomme, pomme, feuille, pomme, pomme, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
         "usedBy": [
-          "GS:gs0121-1:choice:abab"
+          "GS:gs0121-1:choice:aab"
         ]
       },
       {
@@ -249,16 +249,16 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-PAT-AABAAB-APPLE-LEAF",
+        "mediaId": "MED2-JAN-ART-PAT-ABABAB-APPLE-LEAF",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file : pomme, pomme, feuille, pomme, pomme, feuille.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: AABAAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
+        "altFr": "Une file : pomme, feuille, pomme, feuille, pomme, feuille.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites APPLE, LEAF, same size, evenly spaced on one line. No numbers.",
         "usedBy": [
-          "GS:gs0121-1:choice:aab"
+          "GS:gs0121-1:choice:abab"
         ]
       },
       {

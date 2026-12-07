@@ -97,18 +97,18 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-2",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-ROW-HEN-GOAT-DOG-BIRD-CAT",
+                  "mediaId": "MED2-JAN-ART-ROW-HEN-CAT-DOG-BIRD-GOAT",
                   "version": 1
                 }
               },
               {
-                "key": "img-2",
+                "key": "img-1",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-ROW-HEN-CAT-DOG-BIRD-GOAT",
+                  "mediaId": "MED2-JAN-ART-ROW-HEN-GOAT-DOG-BIRD-CAT",
                   "version": 1
                 }
               },
@@ -153,38 +153,38 @@
             "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
             "version": 1
           },
-          "promptFr": "Oka part de la case deux. Il avance de deux cases. Touche la bande où il est arrivé.",
-          "helpFr": "Mets ton doigt sur la case deux. Avance d’une case, puis encore d’une case.",
-          "positiveFr": "Oui : de la case deux, deux cases plus loin, Oka arrive sur la case quatre.",
-          "retryFr": "Pas encore. Sur cette bande, Oka n’est pas deux cases après la case deux. Recompte les sauts.",
+          "promptFr": "Oka part de la case cinq. Il recule de deux cases. Touche la bande où il est arrivé.",
+          "helpFr": "Mets ton doigt sur la case cinq. Recule d’une case, puis encore d’une case.",
+          "positiveFr": "Oui : de la case cinq, deux cases en arrière, Oka arrive sur la case trois.",
+          "retryFr": "Pas encore. Sur cette bande, Oka n’est pas deux cases avant la case cinq. Recompte les sauts en arrière.",
           "params": {
             "choices": [
               {
                 "key": "img-1",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
-                  "version": 1
-                }
-              },
-              {
-                "key": "img-2",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-6",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
                   "version": 1
                 }
               },
               {
                 "key": "img-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "img-2",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "img-3"
+            "correctKey": "img-2"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0120-3-INTRO",
@@ -282,19 +282,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-ROW-HEN-GOAT-DOG-BIRD-CAT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, un chien, un oiseau, un chat.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, GOAT, DOG, BIRD, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms0120-2:choice:img-1"
-        ]
-      },
-      {
         "mediaId": "MED2-JAN-ART-ROW-HEN-CAT-DOG-BIRD-GOAT",
         "version": 1,
         "kind": "illustration",
@@ -305,6 +292,19 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, CAT, DOG, BIRD, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
           "MS:ms0120-2:choice:img-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-ROW-HEN-GOAT-DOG-BIRD-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, un chien, un oiseau, un chat.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, GOAT, DOG, BIRD, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms0120-2:choice:img-1"
         ]
       },
       {
@@ -330,33 +330,8 @@
         "altFr": "Une bande de nombres de un à six : Oka est au-dessus du un.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 1.",
         "usedBy": [
-          "MS:ms0120-3:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du cinq.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 5.",
-        "usedBy": [
-          "MS:ms0120-3:choice:img-1"
-        ]
-      },
-      {
-        "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-6",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du six.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 6.",
-        "usedBy": [
-          "MS:ms0120-3:choice:img-2"
+          "MS:ms0120-3:intro_illustration",
+          "MS:ms0120-3:choice:img-3"
         ]
       },
       {
@@ -369,7 +344,20 @@
         "altFr": "Une bande de nombres de un à six : Oka est au-dessus du quatre.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
         "usedBy": [
-          "MS:ms0120-3:choice:img-3"
+          "MS:ms0120-3:choice:img-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du trois.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 3.",
+        "usedBy": [
+          "MS:ms0120-3:choice:img-2"
         ]
       },
       {
@@ -514,7 +502,7 @@
         "usedBy": [
           "MS:ms0120-3:prompt_audio"
         ],
-        "transcriptFr": "Oka part de la case deux. Il avance de deux cases. Touche la bande où il est arrivé."
+        "transcriptFr": "Oka part de la case cinq. Il recule de deux cases. Touche la bande où il est arrivé."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0120-3-HELP",
@@ -526,7 +514,7 @@
         "usedBy": [
           "MS:ms0120-3:help_audio"
         ],
-        "transcriptFr": "Mets ton doigt sur la case deux. Avance d’une case, puis encore d’une case."
+        "transcriptFr": "Mets ton doigt sur la case cinq. Recule d’une case, puis encore d’une case."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0120-3-POS",
@@ -538,7 +526,7 @@
         "usedBy": [
           "MS:ms0120-3:positive_audio"
         ],
-        "transcriptFr": "Oui : de la case deux, deux cases plus loin, Oka arrive sur la case quatre."
+        "transcriptFr": "Oui : de la case cinq, deux cases en arrière, Oka arrive sur la case trois."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0120-3-RETRY",
@@ -550,7 +538,7 @@
         "usedBy": [
           "MS:ms0120-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Sur cette bande, Oka n’est pas deux cases après la case deux. Recompte les sauts."
+        "transcriptFr": "Pas encore. Sur cette bande, Oka n’est pas deux cases avant la case cinq. Recompte les sauts en arrière."
       }
     ]
   }

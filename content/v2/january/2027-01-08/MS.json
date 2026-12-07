@@ -42,18 +42,18 @@
                 }
               },
               {
-                "key": "tam-tam",
-                "labelFr": "le tam-tam",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-DRUM",
-                  "version": 1
-                }
-              },
-              {
                 "key": "sifflet",
                 "labelFr": "le sifflet",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
                   "version": 1
                 }
               }
@@ -237,19 +237,6 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-DRUM",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un tam-tam.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
-        "usedBy": [
-          "MS:ms0108-1:choice:tam-tam"
-        ]
-      },
-      {
         "mediaId": "MED2-DEC-ART-WHISTLE",
         "version": 1,
         "kind": "illustration",
@@ -260,6 +247,19 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
         "usedBy": [
           "MS:ms0108-1:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "MS:ms0108-1:choice:tam-tam"
         ]
       },
       {

@@ -100,11 +100,30 @@ Self-applied by the author (Claude Code); **not an independent review**. Row-by-
 - MS 01-25: a numeral or dot card cannot be a `match_equal_sets` model (validator `group_layout_missing`); the model is
   a shell group and the numeral link is a listen_and_choose item.
 - Several PS / MS / GS item sets were changed during drafting because the validator found a repeat of an earlier month
-  or of another January grade; the final run has none.
+  or of another January grade; the final run has none. (Round 2 showed this held for the narrow rule only; see B2.)
+
+## Phase B2: round-2 corrections (Claude Code, 2026-12-07; not an independent review)
+
+- **Source:** `AI-REVIEW-2.md` (396fb6c): 0 BLOCKER, 6 MAJOR, 11 MINOR. Disposition: `AI-REVIEW-2-DISPOSITION.md`
+  (fixed 14, partly 2: J2-7, J2-8; not 1: J2-10), which also corrects the four over-claimed round-1 rows (J1-12,
+  J1-15, J1-17, « no hit »).
+- **Validator (`scripts/v2/month.ts`):** answer-position band per grade and choice count, rank labels that sort into
+  the answer order (both January only, `structuralCues`); same objective + same answer counts as a near-repeat
+  (story objectives exempt); scored sorts sharing ≥ 2 item/group pairs with ≤ 2 items changed. The final rules, run
+  on the B1 content, report all four targeted repeats (`gs0127-1`, `ms0126-1/2`, `ms0128-2`, `ms0129-2`) plus
+  `ps0106-1`, `ps0126-2`, four label items and four position imbalances; after B2 the month passes.
+- **Content:** the majors redesigned (`gs0127-1` six/huit; `ms0126-1/2` taste and touch; `ms0128-2` new words;
+  `ms0129-2` heavy/light per COVERAGE); `ps0126-2` and `gs0114-1` choice sets changed after the widened rule; every
+  listen_and_choose answer moved to a balanced position (no player shuffle; earlier months unchanged); cheap minors
+  per the disposition. COVERAGE titles and intents, parent summaries and art requests (118; 2 ribbon cards added,
+  2 dropped) updated. AI scene briefs unchanged, so no picture was regenerated.
+- **Local cards:** re-rendered to `local-art-v3` (109 cards, exit 0); the new ribbon cards and the chick ON/UNDER
+  chair cards were looked at.
+- **Checks (`checks-b2/`, all exit 0):** validators january / december / november / october full OK; typecheck;
+  lint; unit 67 files, 1576 tests.
 
 ## Not done / next (each needs its own step)
 
-A second fresh-context AI pedagogical review round and a verification pass (before any media), then picture generation
-(Codex on the owner's subscription), Piper synthesis, media root, review hub, integration and probes. Human gates
+A verification pass by a fresh reviewer on the B2 content (before any media), then Piper synthesis, media root, review hub, integration and probes. Human gates
 (educator review, French listening, illustration and rights review, supervised child / device tests, owner acceptance)
 are all open.

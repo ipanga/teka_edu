@@ -33,18 +33,18 @@
           "params": {
             "choices": [
               {
-                "key": "bol",
+                "key": "arrosoir",
                 "labelFr": "première ombre",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-SIL-BOWL",
+                  "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
                   "version": 1
                 }
               },
               {
-                "key": "arrosoir",
+                "key": "bol",
                 "labelFr": "deuxième ombre",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+                  "mediaId": "MED2-JAN-ART-SIL-BOWL",
                   "version": 1
                 }
               },
@@ -287,19 +287,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-SIL-BOWL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La silhouette d’un bol.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BOWL: its outline filled with one flat dark slate colour, no inner detail.",
-        "usedBy": [
-          "PS:ps0105-1:choice:bol"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
         "version": 1,
         "kind": "illustration",
@@ -310,6 +297,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-GS-WATERING-CAN: its outline filled with one flat dark slate colour, no inner detail.",
         "usedBy": [
           "PS:ps0105-1:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SIL-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un bol.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BOWL: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-1:choice:bol"
         ]
       },
       {

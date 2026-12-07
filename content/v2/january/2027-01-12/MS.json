@@ -189,10 +189,10 @@
           "params": {
             "choices": [
               {
-                "key": "img-1",
+                "key": "img-3",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
                   "version": 1
                 }
               },
@@ -205,10 +205,10 @@
                 }
               },
               {
-                "key": "img-3",
+                "key": "img-1",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
                   "version": 1
                 }
               }
