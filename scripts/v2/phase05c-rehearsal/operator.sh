@@ -42,7 +42,7 @@ eval "$(awk '/^# -+ entry$/ {exit} {print}' "$RUNSH")"
 # The eval must not decide where things are: recompute from THIS file.
 HERE=$SELF; REPO=$(cd "$SELF/../../.." && pwd); EV="python3 -I $HERE/evidence.py"
 
-OP_IMAGE_REF="teka-p05c-operator:local"
+OP_IMAGE_REF="$OPERATOR_IMAGE"   # Phase 06: defaults to run.sh's (TEKA_RH_OPERATOR_IMAGE or teka-p05c-operator:local)
 SCOPE=full
 SMOKE_ARGS=()
 OP_IMAGE_ID="" OP_PLATFORM="" OP_PIN="" OP_SYSID="" OP_SYSID_WRONG=""
@@ -79,16 +79,16 @@ op_cli_args() { # appended after op_args: the compose entrypoint, then the CLI a
 # op_plain NAME MODE cli...: no terminal (stdin closed). Always records the exit code; the caller's check decides.
 op_plain() {
   local name=$1 mode=$2 rc=0; shift 2
-  op_args "$mode" "teka-p05c-rb-op-$name-$$" 0 v2; op_cli_args "$@"
+  op_args "$mode" "$RBP-op-$name-$$" 0 v2; op_cli_args "$@"
   dk "${OPA[@]:1}" >"$RUN/evidence/$name.txt" 2>&1 </dev/null || rc=$?
   printf '{"exit":%s,"answersMatched":0,"answersTotal":0,"timedOut":false}\n' "$rc" >"$RUN/evidence/$name.result.json"
 }
 # op_tty NAME MODE ANSWERS cli...: a real pty; the answers are typed by tty-drive.py after their prompts appear.
 op_tty() {
   local name=$1 mode=$2 answers=$3; shift 3
-  op_args "$mode" "teka-p05c-rb-op-$name-$$" 1 v2; op_cli_args "$@"
-  python3 -I "$HERE/tty-drive.py" --answers "$answers" --transcript "$RUN/evidence/$name.txt" --result "$RUN/evidence/$name.result.json" --idle 180 -- "${OPA[@]}" >/dev/null
-  dk rm -f "teka-p05c-rb-op-$name-$$" >/dev/null 2>&1 || true
+  op_args "$mode" "$RBP-op-$name-$$" 1 v2; op_cli_args "$@"
+  python3 -I "$HERE/tty-drive.py" --lab-network "$RB_NET_DB" --answers "$answers" --transcript "$RUN/evidence/$name.txt" --result "$RUN/evidence/$name.result.json" --idle 180 -- "${OPA[@]}" >/dev/null
+  dk rm -f "$RBP-op-$name-$$" >/dev/null 2>&1 || true
 }
 op_answers() { # op_answers NAME (EXPECT SEND HIDDEN)...  -> path of the answers file
   local f="$RUN/opwork/$1.answers.json"; shift
@@ -123,7 +123,7 @@ print(v)' "$RUN/evidence/$1.txt" "$2"
 
 # ------------------------------------------------------------------------------------------------ materials (offline tools container)
 op_mat() {
-  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-opmat-$$-$RANDOM" --network none --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true \
+  dk run --rm --pull never --label "$RB_LABEL" --name "$RBP-opmat-$$-$RANDOM" --network none --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true \
     -e HOME=/tmp -v "$RUN/src:/repo:ro" -v "$RUN/opwork:/work" -w /repo --entrypoint /repo/node_modules/.bin/tsx "$TOOLS_IMAGE" scripts/v2/phase05c-rehearsal/operator-materials.ts "$@"
 }
 op_materials() {
@@ -192,12 +192,12 @@ sys.exit(0 if ok else 1)
 PY
 }
 op_gate_lab() { # the pre-existing lab: internal networks, the labelled database at the pinned address
-  [ "$(dk network inspect -f '{{.Internal}}|{{index .Labels "teka.p05c.rb"}}|{{(index .IPAM.Config 0).Subnet}}' "$RB_NET_DB")" = "true|1|10.20.0.0/24" ] || { echo "lab database network is not the internal 10.20.0.0/24 smoke network"; return 1; }
-  [ "$(dk network inspect -f '{{.Internal}}|{{index .Labels "teka.p05c.rb"}}' "$RB_NET_EDGE")" = "true|1" ] || { echo "lab edge network is not the internal smoke network"; return 1; }
-  [ "$(dk inspect -f '{{index .Config.Labels "teka.p05c.rb"}}|{{.State.Running}}|{{(index .NetworkSettings.Networks "teka-p05c-rb-db").IPAddress}}' "$RB_PG")" = "1|true|10.20.0.2" ] || { echo "lab database is not the labelled running container at 10.20.0.2"; return 1; }
+  [ "$(dk network inspect -f "{{.Internal}}|{{index .Labels \"$RB_LABEL_KEY\"}}|{{(index .IPAM.Config 0).Subnet}}" "$RB_NET_DB")" = "true|1|10.20.0.0/24" ] || { echo "lab database network is not the internal 10.20.0.0/24 smoke network"; return 1; }
+  [ "$(dk network inspect -f "{{.Internal}}|{{index .Labels \"$RB_LABEL_KEY\"}}" "$RB_NET_EDGE")" = "true|1" ] || { echo "lab edge network is not the internal smoke network"; return 1; }
+  [ "$(dk inspect -f "{{index .Config.Labels \"$RB_LABEL_KEY\"}}|{{.State.Running}}|{{(index .NetworkSettings.Networks \"$RB_NET_DB\").IPAddress}}" "$RB_PG")" = "1|true|10.20.0.2" ] || { echo "lab database is not the labelled running container at 10.20.0.2"; return 1; }
   dk volume inspect "$RB_VOL_MIGSEC" >/dev/null
   # The rig must be the one THIS run directory created: its server certificate must verify against this run's ephemeral CA.
-  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-opbind-$$-$RANDOM" --network none --entrypoint cat -v "$RB_VOL_TLS:/tls:ro" "$PG_IMAGE" /tls/server.crt | openssl verify -CAfile "$RUN/certs/ca.pem" >/dev/null
+  dk run --rm --pull never --label "$RB_LABEL" --name "$RBP-opbind-$$-$RANDOM" --network none --entrypoint cat -v "$RB_VOL_TLS:/tls:ro" "$PG_IMAGE" /tls/server.crt | openssl verify -CAfile "$RUN/certs/ca.pem" >/dev/null
   [ -d "$RUN/src" ] && [ -f "$RUN/rbsec/mig/teka_migrator_database_url" ]
 }
 op_image_identity() { # local build, linux, the production-migrator image
@@ -205,12 +205,12 @@ op_image_identity() { # local build, linux, the production-migrator image
   python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d["os"]=="linux" and d["title"]=="teka-edu-production-migrator" and d["entrypoint"]=="node_modules/.bin/tsx scripts/db/production/run.ts" else 1)' "$RUN/evidence/op_image.json"
 }
 op_image_has_cli() {
-  op_args none "teka-p05c-rb-opimg-$$-$RANDOM" 0 ops
+  op_args none "$RBP-opimg-$$-$RANDOM" 0 ops
   OPA+=(--entrypoint test "$OP_IMAGE_ID" -f scripts/operator/v2-release.ts -a -f scripts/v2/release-lib.ts -a -f content/v2/foundations/curriculum-release.json)
   dk "${OPA[@]:1}"
 }
 op_image_verify() { # the image's own read-only audit against the lab database over the pinned TLS path, before anything is signed
-  op_args lab "teka-p05c-rb-opverify-$$-$RANDOM" 0 ops
+  op_args lab "$RBP-opverify-$$-$RANDOM" 0 ops
   OPA+=("$OP_IMAGE_ID" verify)
   dk "${OPA[@]:1}"
 }
@@ -367,13 +367,13 @@ op_least_privilege() { # the runtime role can neither write the release tables n
     and (has_any_column_privilege('teka_app', k.oid, 'INSERT') or has_any_column_privilege('teka_app', k.oid, 'UPDATE') or has_table_privilege('teka_app', k.oid, 'DELETE') or has_table_privilege('teka_app', k.oid, 'TRUNCATE'))) = 0" "teka_app has no write path to the release tables"
   rb_app_facts
 }
-op_no_leftovers() { [ "$(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^teka-p05c-rb-op" | wc -l | tr -d ' ')" = 0 ]; }
+op_no_leftovers() { [ "$(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^$RBP-op" | wc -l | tr -d ' ')" = 0 ]; }
 
 # ------------------------------------------------------------------------------------------------ B2: operational rollback
 # Closure 2026-12-06. State on entry: the web is the exact V1 image (the smoke's rollback), the database is at 0026 with the
 # operator's V2 rows, V2 switched off. Database tooling keeps the NEWER, schema-compatible production migrator (the exact
 # V1 migrator refuses the extra V2 schemas; that image is not in the archive, so its refusal is not re-executed here).
-B2_CAND_REF="teka-p05c-web:local"
+B2_CAND_REF="${TEKA_RH_CANDIDATE_WEB_IMAGE:-teka-p05c-web:local}"   # Phase 06: the candidate-built web image may be named
 b2_v1_serving() { docker inspect -f '{{.Image}}' "$RB_WEB" | grep -qx "$V1_ID" && rb_ready_private; }
 b2_backup() { # encrypted custom-format dump of the rolled-back database, ciphertext digest recorded (no plaintext file)
   local b="$RUN/backups/b2"; mkdir -p "$b" "$RUN/keys"; chmod 700 "$RUN/keys"
@@ -402,20 +402,116 @@ b2_forward_deploy() { # forward again: the candidate web image on the same datab
   if docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$RB_WEB" | grep -q '^TEKA_V2_RELEASE'; then echo "V2 settings present after forward deploy"; return 1; fi
   echo "forward deploy ok: candidate $cand ready, no V2 settings"
 }
+# ---- Phase 06 additions (rehearsal at 0027). Each is a deterministic check on the same rig, recorded as its own step.
+# b2_head_is_expected: the database head (journal) is exactly TEKA_RB_EXPECT_FINAL_TAG of THIS tree (its `when` and the sha256 of its file).
+b2_head_is_expected() { # b2_head_is_expected JOURNAL_JSON
+  local t; t=$(expect_final_tag) || { echo "$t"; return 1; }
+  python3 -I - "$REPO/src/server/db/migrations" "$1" "$t" <<'PY2'
+import hashlib, json, os, sys
+folder, jpath, tag = sys.argv[1:4]
+entries = json.load(open(os.path.join(folder, "meta", "_journal.json")))["entries"]
+applied = json.load(open(jpath))
+want = [e for e in entries if e["tag"] == tag]
+assert len(want) == 1 and entries[-1]["tag"] == tag, "tree journal does not end at the expected tag"
+h = hashlib.sha256(open(os.path.join(folder, tag + ".sql"), "rb").read()).hexdigest()
+head = max(applied, key=lambda r: int(r["createdAt"]))
+ok = int(head["createdAt"]) == int(want[0]["when"]) and head["hash"] == h and len(applied) == len(entries)
+print(json.dumps({"ok": ok, "expectedTag": tag, "fileSha256": h, "headCreatedAt": head["createdAt"], "applied": len(applied), "treeEntries": len(entries)}))
+sys.exit(0 if ok else 1)
+PY2
+}
+# b2_refused NAME EXPECT_REGEX cli...: the migrator must exit non-zero with the expected refusal, and change nothing (journal identical).
+b2_refused() {
+  local name=$1 rx=$2 out rc=0; shift 2
+  rb_journal "$RUN/opwork/j.$name.before"
+  out=$("$@" 2>&1) || rc=$?
+  printf '%s\n' "$out" >"$RUN/evidence/$name.txt"
+  rb_journal "$RUN/opwork/j.$name.after"
+  [ "$rc" != 0 ] || { echo "not refused (exit 0)"; return 1; }
+  printf '%s\n' "$out" | grep -Eq "$rx" || { echo "refusal text not found: $rx"; printf '%s\n' "$out" | tail -3; return 1; }
+  $EV list-equal "$RUN/opwork/j.$name.before" "$RUN/opwork/j.$name.after"
+  echo "refused as expected (exit $rc): $(printf '%s\n' "$out" | grep -E "$rx" | head -1 | cut -c1-200)"
+}
+b2_wrong_tag() { # a migrate pinned to an earlier tag than the tree's journal end is refused before any change
+  local t; t=$(expect_final_tag) || return 1
+  [ "$t" != 0026_v2_release ] || { echo "the expected tag is 0026_v2_release: wrong-tag probe needs another tag"; return 1; }
+  b2_refused b2_migrate_wrong_tag 'refused: target_mismatch' prodops migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" --expect-final-tag 0026_v2_release
+}
+# b2_tamper INDEX NAME: replace the recorded digest of one applied migration (journal row by application order, 1-based from the end), run
+# the pinned migrate, expect digest_mismatch, then put the digest back (always) and require the journal to be identical to before.
+b2_tamper() {
+  local back=$1 name=$2 id orig rc=0
+  id=$(rbsql -c "select id from drizzle.__drizzle_migrations order by id desc offset $((back - 1)) limit 1")
+  orig=$(rbsql -c "select hash from drizzle.__drizzle_migrations where id = $id")
+  [[ "$orig" =~ ^[0-9a-f]{64}$ ]] || { echo "no journal row $back"; return 1; }
+  rb_journal "$RUN/opwork/j.$name.orig"
+  rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
+  b2_refused "$name" 'refused: digest_mismatch' prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" || rc=$?
+  rbsql -c "update drizzle.__drizzle_migrations set hash = '$orig' where id = $id" >/dev/null
+  rb_journal "$RUN/opwork/j.$name.restored"
+  $EV list-equal "$RUN/opwork/j.$name.orig" "$RUN/opwork/j.$name.restored" || { echo "journal not restored"; return 1; }
+  return $rc
+}
+B2_RESTORE_DB=teka_p06c_restore
+b2_on_copy() { RB_SQLDB=$B2_RESTORE_DB "$@"; }   # b2_on_copy rb_fingerprint|rb_journal FILE: the same reader on the restored copy
+b2_restore_fresh() { # the encrypted B2 dump restored into a NEW database of the same cluster (owners kept); a wrong key was already refused
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "create database $B2_RESTORE_DB template template0 encoding 'UTF8'" </dev/null
+  age -d -i "$RUN/keys/b2.agekey" "$RUN/backups/b2/db.dump.age" | rbpg pg_restore -U postgres -d "$B2_RESTORE_DB" --exit-on-error
+}
+# The reviewed emergency down script of 0027, on the RESTORED COPY only (never on the rig's teka_production), as teka_migrator:
+# it must apply in one transaction, leave the 0026 constraint and a 27-entry journal, and change no row.
+b2_down_0027_copy() {
+  rbpg sh -c 'cat >/tmp/rollback-0027.sql' <"$REPO/docs/v2-phase06/rollback-0027.sql"
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_RESTORE_DB" -c "set role teka_migrator" -f /tmp/rollback-0027.sql </dev/null
+  local r; r=$(RB_SQLDB=$B2_RESTORE_DB rbsql -c "select (select count(*) from drizzle.__drizzle_migrations)::text || '|' || (select count(*) from pg_constraint where conname = 'lesson_edition_pilot_window')::text || '|' || (pg_catalog.to_regprocedure('teka_v2.calendar_day_refusal(jsonb,date)') is null)::text")
+  echo "copy after down script: journal|constraint|function-gone = $r"
+  [ "$r" = "$(( $(python3 -I -c 'import json,sys;print(len(json.load(open(sys.argv[1]))["entries"]))' "$REPO/src/server/db/migrations/meta/_journal.json") - 1 ))|1|true" ]
+}
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
-  step b2_v1_serving_on_0026 b2_v1_serving
+  # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
+  step b2_v1_serving_on_migrated_db b2_v1_serving
+  step b2_fingerprint_entry rb_fingerprint "$RUN/evidence/b2-fp-entry.json"
   step b2_journal_before rb_journal "$RUN/evidence/b2-j-before.json"
+  stagejson b2_db_head_is_expected_tag b2_head_is_expected "$RUN/evidence/b2-j-before.json"
   step b2_newer_migrator_verify_after_rollback prodops verify
   step b2_backup_encrypted b2_backup
   step b2_backup_verified b2_verify_backup
   step b2_newer_migrator_migrate_is_noop b2_migrate_noop
+  step b2_newer_migrator_migrate_repeat_is_noop b2_migrate_noop
+  step b2_migrate_wrong_tag_refused b2_wrong_tag
+  step b2_changed_applied_digest_refused b2_tamper 2 b2_tamper_applied
+  step b2_changed_head_digest_refused b2_tamper 1 b2_tamper_head
   step b2_journal_after_tools rb_journal "$RUN/evidence/b2-j-tools.json"
   step b2_journal_unchanged_by_tools $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-tools.json"
+  step b2_fingerprint_after_tools rb_fingerprint "$RUN/evidence/b2-fp-tools.json"
+  step b2_data_unchanged_by_tools $EV fp-equal "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-tools.json"
+  step b2_restore_fresh_db b2_restore_fresh
+  step b2_fingerprint_restored b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-restored.json"
+  step b2_restored_equals_backup_source $EV fp-equal "$RUN/evidence/b2-fp-tools.json" "$RUN/evidence/b2-fp-restored.json"
+  step b2_journal_restored b2_on_copy rb_journal "$RUN/evidence/b2-j-restored.json"
+  step b2_restored_journal_equal $EV list-equal "$RUN/evidence/b2-j-tools.json" "$RUN/evidence/b2-j-restored.json"
+  step b2_down_0027_on_restored_copy b2_down_0027_copy
+  step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
+  step b2_down_0027_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json"
   step b2_forward_deploy b2_forward_deploy
   step b2_journal_after_forward rb_journal "$RUN/evidence/b2-j-forward.json"
   step b2_journal_unchanged_by_forward $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-forward.json"
+  step b2_forward_verify prodops verify
+  step b2_fingerprint_after_forward rb_fingerprint "$RUN/evidence/b2-fp-forward.json"
+  step b2_v2_rows_unchanged_by_forward $EV fp-equal "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json" teka_v2
+  step b2_v1_rows_not_lost_by_forward $EV fp-no-row-loss "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json" public.
+  step b2_household_rows_unchanged_since_smoke b2_household_equal "$RUN/evidence/fp-after.json" "$RUN/evidence/b2-fp-forward.json"
+  step b2_forward_toggles_closed op_toggles_are closed
   skip b2_exact_v1_migrator_refusal NOT_EXECUTED "the exact V1 migrator image is not in the archived release evidence; its refusal of the V2 schemas is a code finding (run.ts v1 rule), not re-observed"
+}
+# Household / child / enrolment / invitation / membership relations (the fictional V1 fixture plus the smoke's own V1 adult): identical
+# rows and digests between the two fingerprints (the operator and every B2 step must not have changed any of them).
+b2_household_equal() {
+  local r; for r in public.household public.household_membership public.household_invitation public.child_profile public.child_enrollment public.child_grant public.invitation_child_grant; do
+    $EV fp-equal "$1" "$2" "$r" >/dev/null || { echo "changed: $r"; return 1; }
+  done
+  echo "household/child relations identical"
 }
 
 # ------------------------------------------------------------------------------------------------ driver
@@ -435,7 +531,7 @@ operator_stage() {
   [ -n "$RUN" ] && [ -d "$RUN/evidence" ] || die "--run-dir must be the directory of a finished 'run.sh smoke --keep' (no evidence found)"
   [ ! -e "$RUN/operator-events.jsonl" ] || die "this run directory already holds an operator rehearsal (the database state is one-shot): run a fresh smoke"
   command -v docker >/dev/null && command -v python3 >/dev/null || die "docker and python3 are required"
-  [[ "$OP_IMAGE_REF" =~ ^teka-p05c-operator(:[A-Za-z0-9._-]+)?$ ]] || die "operator image must be a local teka-p05c-operator image (it is never pulled)"
+  [[ "$OP_IMAGE_REF" =~ ^teka-p[0-9]{2}c(-rh)?-operator(:[A-Za-z0-9._-]+)?$ ]] || die "operator image must be a local teka-pNNc[-rh]-operator image (it is never pulled)"
   case "$SCOPE" in full|calendar-off) ;; *) die "--scope is full or calendar-off";; esac
   dk image inspect "$OP_IMAGE_REF" >/dev/null 2>&1 || die "operator image $OP_IMAGE_REF is not present locally (no pull is performed)"
   OP_IMAGE_ID=$(dk image inspect --format '{{.Id}}' "$OP_IMAGE_REF")

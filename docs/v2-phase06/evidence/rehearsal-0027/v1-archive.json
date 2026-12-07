@@ -1,0 +1,9 @@
+{
+  "archive": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase05c-2026-12-06/v1-production-linux-amd64.tar",
+  "archiveSha256": "d297b05f172c38f9912d0ed72b618cba279e2cce85a3089696e71befe8ce2143",
+  "proofArchiveSha256": "d297b05f172c38f9912d0ed72b618cba279e2cce85a3089696e71befe8ce2143",
+  "manifest": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "release": "17d3b785537f8e0f70661386e819fdc2bfcdbef1",
+  "image": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "ok": true
+}

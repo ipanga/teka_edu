@@ -1,0 +1,165 @@
+{
+  "commit": "54850b87238c651c361919a3fcacd0b45fa8a756",
+  "gitArchiveSha256": "47764a2e7d6a76a0f0873eab998dd0f329b9c7e9fd983cd4ddc91c8634d32b98",
+  "expectFinalTag": "0027_v2_calendar_learning_days",
+  "journal": {
+    "path": "src/server/db/migrations/meta/_journal.json",
+    "sha256": "ae1bc7cf6b2a4fd663f54774f284269176818a4acbfb0319696cfd087323f4ed",
+    "entries": 28,
+    "lastTag": "0027_v2_calendar_learning_days"
+  },
+  "migrations": [
+    {
+      "tag": "0000_foundation_schema",
+      "when": 1792970591053,
+      "sha256": "f81434e452b1c1f17df12b2d8bd2cb27ae119a13d3bd09086939a0eb7f467498"
+    },
+    {
+      "tag": "0001_security_invariants_and_grants",
+      "when": 1792970635058,
+      "sha256": "c9db79bbfe8b87d7a5929018363f990cdde5f2432c1f92affefbe1a7eb41502e"
+    },
+    {
+      "tag": "0002_auth_id_defaults_and_insert_guard",
+      "when": 1792972863522,
+      "sha256": "c212bcfaf24de47be997207a95ef2aba3ab690c15ecc331ccf9fff16d4494c32"
+    },
+    {
+      "tag": "0003_children_enrollments_grants",
+      "when": 1792991970390,
+      "sha256": "3b6902fca4a88afa929b6dc3a464528862bc5385b9c2ba3c91579525e29b026d"
+    },
+    {
+      "tag": "0004_rls_context_and_policies",
+      "when": 1792992008009,
+      "sha256": "704c844b11054f7ca8b8e1202b17ffd73a58c7dcd98360e744ef4b77cf05cd46"
+    },
+    {
+      "tag": "0005_invitations_and_membership_links",
+      "when": 1793011066410,
+      "sha256": "e136ae38fc43a856cb5df4cb1940195902d16db1e93b9b4fb3de7eead121fcc1"
+    },
+    {
+      "tag": "0006_invitation_rls_context_and_grants",
+      "when": 1793011089296,
+      "sha256": "cb74e159e7d335101deb45f6615390e1585514e161dec75fd7dd31f768187037"
+    },
+    {
+      "tag": "0007_account_and_staff_mfa",
+      "when": 1793040650787,
+      "sha256": "b4911e4fc2db4f75957efa014c45cd81cad1ca79af5f68963894dc5642811404"
+    },
+    {
+      "tag": "0008_mfa_invariants_and_grants",
+      "when": 1793040651476,
+      "sha256": "b954a50cc9706d85ae0f15fe6531795a28ebdb0664c9471199d8b415f33fb7ae"
+    },
+    {
+      "tag": "0009_curriculum_projection",
+      "when": 1793100667778,
+      "sha256": "90d6c83e68f9fce677496bd51976da4999c03ab65565a96b2af4c039a8c26853"
+    },
+    {
+      "tag": "0010_curriculum_invariants_and_grants",
+      "when": 1793100669227,
+      "sha256": "2377443c1bb7f6449067a10e25a751a455d0689cad6a1f302ad92b6ea2544fae"
+    },
+    {
+      "tag": "0011_publication_and_sessions",
+      "when": 1793104426978,
+      "sha256": "fc0a8a2521e12222498903d61bd7783e4b80157aa83eb368ce18eebddf2068c8"
+    },
+    {
+      "tag": "0012_learning_rls_and_invariants",
+      "when": 1793104470462,
+      "sha256": "2c31ae48467a250590871e6dce3918ee10ea03e1960b6f14ee95571ed94447cd"
+    },
+    {
+      "tag": "0013_observations",
+      "when": 1793118963047,
+      "sha256": "a4761cad60c4e08edf0425e4b715c6ef0703e42a80132b5650f91e049f23f478"
+    },
+    {
+      "tag": "0014_observation_rls_and_invariants",
+      "when": 1793118991827,
+      "sha256": "cf2f02b3fffd492ce6619d4fae8b19b9ebaafc86ec5d13f19d59c49a620e7a8c"
+    },
+    {
+      "tag": "0015_learning_reference_guards",
+      "when": 1793119628433,
+      "sha256": "d7b0e9b10b96ab7ef21442dd7a215908d32756d6446c6cca64a3a4c39ff93c3b"
+    },
+    {
+      "tag": "0016_mail_outbox",
+      "when": 1793163213793,
+      "sha256": "ef2257687d11c1a15cc12e1333b70d7e634872def7e18a6e9eb6cc993e8bff3f"
+    },
+    {
+      "tag": "0017_editorial_workflow",
+      "when": 1793187941412,
+      "sha256": "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e"
+    },
+    {
+      "tag": "0018_editorial_roles_and_functions",
+      "when": 1793187942766,
+      "sha256": "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c"
+    },
+    {
+      "tag": "0019_editorial_withdraw_record_variable",
+      "when": 1793204840000,
+      "sha256": "ad3fd91507fe60b8b2870649136e90195cab1cb5f540c1b8e42c712ffbfa35ec"
+    },
+    {
+      "tag": "0020_editorial_lesson_rules_v2",
+      "when": 1793308800000,
+      "sha256": "0e3deab4b76673e9026018953f16554fbfe205d2e8f147849c9f9556a2227445"
+    },
+    {
+      "tag": "0021_editorial_lesson_rules_effective",
+      "when": 1793310066000,
+      "sha256": "0ac1b052f44787c6af654d52b364304e9ae54e4d029f51074b0e307b3ba665b8"
+    },
+    {
+      "tag": "0022_editorial_canonical_readiness",
+      "when": 1793315520000,
+      "sha256": "6f49244a77724ddb32474f97db9fa9cf58c7671c42c612360e6cf2c7d900abdd"
+    },
+    {
+      "tag": "0023_production_purpose",
+      "when": 1795040260942,
+      "sha256": "d4d6c3db04fb083ddaeccbd46e511710d3321377fa6dfdd8c43835b7bde008ea"
+    },
+    {
+      "tag": "0024_v2_foundations",
+      "when": 1796336400000,
+      "sha256": "ed142241b7a12394480858e7ad027fcef33b7d608d4045b2b6d253a83708e00e"
+    },
+    {
+      "tag": "0025_v2_pilot",
+      "when": 1796940000000,
+      "sha256": "76d5bdb2a2afc65c758778f637071670d4e365deb6137f30ccc406e01058eeb0"
+    },
+    {
+      "tag": "0026_v2_release",
+      "when": 1797000000000,
+      "sha256": "cfd6a59128d79508d48f7f3c8c60bacdb9824c7fd79bbd38c55e16d05526d147"
+    },
+    {
+      "tag": "0027_v2_calendar_learning_days",
+      "when": 1797100000000,
+      "sha256": "234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab"
+    }
+  ],
+  "files": {
+    "docs/v2-phase06/rollback-0027.sql": "d12c3f64fb44f649d2b9aefd2d66689f5ba046f3ed74abb8d91a879c29e0f103",
+    "deploy/ovh/db/provision-teka-production.sql": "c4472871bc3a63a35c4fac8c4b95f304ffda187e374cf87c8cb2ac816d0368d5",
+    "deploy/ovh/backup/tests/fixtures/recovery_source_data.sql": "f666e99a7463d91ba642875ddc8fd4f5771d52d782cba0bec84be0351e00b8ae",
+    "Dockerfile": "aa5b234ef1c8a5ee8bf3268b1cc97f9bab3dde6c695e7862cbe5c328bbfc728f",
+    "package-lock.json": "1f2459b3cfa8b03b9a96f4668f3f08e79099c16b361469f8528faf4a6b44b3d0",
+    "tools/production-migrator/package-lock.json": "24baa8409ac88f4e749d03ea32b1669760324c6f64d5a9b4f5eaf04de1e08e7f",
+    "deploy/ovh/compose.production.yaml": "51150d3dadbab3c364b1a59da559eddee999faf583d6310043a6891b35731ebd",
+    "deploy/ovh/compose.migrator-v2.yaml": "322ba32ca81691f6240fdb95819beb04f0508820081155766f0af75b45373186",
+    "scripts/db/production/run.ts": "5863a60cf6e3fecf90e6bf74b93c2b1ff29fd0f0685141de16f90efab3c1cd93",
+    "scripts/db/production/run-lib.ts": "40b4ccc4c8072c5b21eb6112f72c7bf00f37ec4b887d31727d2fb1101cae007d"
+  }
+}
