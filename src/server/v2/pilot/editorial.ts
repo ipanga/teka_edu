@@ -424,9 +424,19 @@ function summaryOf(r: EditionRow, actor: Pick<Actor, "userId">): PilotEditionSum
   };
 }
 
-export async function listPilotEditions(tx: ContextTx, actor: Pick<Actor, "userId">): Promise<PilotEditionSummary[]> {
-  const r = await tx.execute<EditionRow>(sql`${editionSelect} order by e.assignment_date, e.grade_code, e.slot, e.lesson_key, e.version_no desc limit 200`);
-  return r.rows.map((x) => summaryOf(x, actor));
+/**
+ * Bound of the editorial home list. A full academic year of three grades with a few versions per route stays far below
+ * it (≈213 learning days × 3 grades); one extra row is read so a longer list is reported as truncated, never silently cut
+ * (Phase 06 final regression: the former fixed 200 dropped an edition once three months were published).
+ */
+export const PILOT_EDITION_LIST_LIMIT = 2000;
+
+export async function listPilotEditions(tx: ContextTx, actor: Pick<Actor, "userId">): Promise<{ editions: PilotEditionSummary[]; truncated: boolean }> {
+  const r = await tx.execute<EditionRow>(
+    sql`${editionSelect} order by e.assignment_date, e.grade_code, e.slot, e.lesson_key, e.version_no desc limit ${PILOT_EDITION_LIST_LIMIT + 1}`,
+  );
+  const truncated = r.rows.length > PILOT_EDITION_LIST_LIMIT;
+  return { editions: r.rows.slice(0, PILOT_EDITION_LIST_LIMIT).map((x) => summaryOf(x, actor)), truncated };
 }
 
 export type PilotEditionEvent = { seq: number; kind: string; actorRole: string; byMe: boolean; reason: string | null; resumePolicy: string | null; supersedesEditionId: string | null; recordedAt: string };
@@ -734,17 +744,19 @@ const def = (method: Def["method"], p: string, names: string[], roles: readonly 
 const notFound = (c: PilotCtx) => problem(404, "not_found", { requestId: c.requestId });
 
 const ROUTES: Def[] = [
-  def("GET", "/", [], ANY_ROLE, async (c) =>
-    json(200, {
+  def("GET", "/", [], ANY_ROLE, async (c) => {
+    const list = await listPilotEditions(c.tx, c.actor);
+    return json(200, {
       editorial: "v2_pilot_editorial",
       mode: "fixture",
       contentOrigin: PILOT_CONTENT_ORIGIN,
       publicationScope: PILOT_PUBLICATION_SCOPE,
       mediaEligibility: PILOT_MEDIA_ELIGIBILITY,
       roles: c.roles,
-      editions: await listPilotEditions(c.tx, c.actor),
-    }),
-  ),
+      editions: list.editions,
+      editionsTruncated: list.truncated,
+    });
+  }),
   def("GET", `/editions/${UUID_SEG}`, ["editionId"], ANY_ROLE, async (c, p) => {
     const v = await pilotEditionView(c.tx, c.actor, p.editionId!);
     return v ? json(200, v) : notFound(c);

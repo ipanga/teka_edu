@@ -146,3 +146,18 @@ OPEN-2: human gates as listed above; owner visual acceptance of the player at bo
 
 Databases left: teka_test_p06_final (fixture, 28 migrations, 201 editions; kept for the supervised child preview).
 teka_test_p06_rb_clean and teka_test_p06_rb_dec were dropped after the receipts were taken. No other database touched.
+
+== Correction after the run (2026-12-07): editorial list cap ==
+Defect: listPilotEditions had a fixed `limit 200` with no truncation signal; with 69 Sep + 66 Oct + 66 Dec = 201
+editions the editorial home silently omitted 2026-12-31 GS and the publish tool refused (edition_list_missing_or_truncated).
+Fix (src/server/v2/pilot/editorial.ts, src/app/pedagogie/pilote/page.tsx): limit raised to 2000 (a full year of three
+grades with several versions stays below it), one extra row read, `editionsTruncated` returned by the API and shown on
+the page. Publish tools (publish-december.mjs, phase04 publish-batch.mjs) use `editionsTruncated` when present and
+keep the old length rule for older servers.
+Re-run on the same teka_test_p06_final (201 editions), rebuilt standalone at the fixed tree, :4397:
+ - the first session had expired (401); a new fictional editorial owner was created by the same seed flow (Mailpit
+   container restarted for it, then stopped again);
+ - editorial home: 201 listed (09:69, 10:66, 12:66), editionsTruncated=false (editorial-list-check-fixed.txt);
+ - verify (plan after publication) October batches 1–5 and December batches 1–5: all exit 0
+   (publish-receipts/after-list-fix/).
+Not re-run after this fix: the browser probe (player code unchanged by it) and the integration suite.

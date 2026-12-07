@@ -23,11 +23,12 @@ export default async function PilotEditorialHome({ searchParams }: { searchParam
   const from = typeof sp.depuis === "string" ? sp.depuis : null;
   const page = await withEditorialPage(async ({ tx, actor, scope }) => {
     const gate = await pilotPageState(tx, scope);
-    if (gate.state !== "ok") return { gate, editions: [], from: null };
-    return { gate, editions: await listPilotEditions(tx, actor), from: from ? await pilotEditionView(tx, actor, from) : null };
+    if (gate.state !== "ok") return { gate, editions: [], truncated: false, from: null };
+    const list = await listPilotEditions(tx, actor);
+    return { gate, editions: list.editions, truncated: list.truncated, from: from ? await pilotEditionView(tx, actor, from) : null };
   });
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
-  const { gate, editions, from: base } = page.data;
+  const { gate, editions, truncated, from: base } = page.data;
   const crumbs = [{ href: "/pedagogie", label: "Paquets mensuels" }];
 
   if (gate.state !== "ok") {
@@ -88,6 +89,7 @@ export default async function PilotEditorialHome({ searchParams }: { searchParam
       </div>
       <section className="card stack" aria-labelledby="eds-h">
         <h2 id="eds-h">Éditions ({editions.length})</h2>
+        {truncated ? <p role="status">Liste tronquée : seules les {editions.length} premières éditions sont affichées.</p> : null}
         {editions.length === 0 ? (
           <p className="small muted">Aucune édition.</p>
         ) : (

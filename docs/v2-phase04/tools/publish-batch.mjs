@@ -174,7 +174,9 @@ async function listEditions(call) {
   const enabled = home.editorial === "v2_pilot_editorial" && home.mode === "fixture" && home.contentOrigin === "fictional_fixture";
   if (!enabled || home.publicationScope !== SCOPE || home.mediaEligibility !== ELIGIBILITY) refuse("server:not_the_enabled_fictional_fixture");
   if (!Array.isArray(home.roles) || !home.roles.includes("editorial_owner")) refuse("server:session_is_not_editorial_owner");
-  if (!Array.isArray(home.editions) || home.editions.length >= LIST_LIMIT) refuse("server:edition_list_missing_or_truncated");
+  // Servers since Phase 06 report truncation explicitly; older servers capped silently at LIST_LIMIT.
+  const truncated = typeof home.editionsTruncated === "boolean" ? home.editionsTruncated : Array.isArray(home.editions) && home.editions.length >= LIST_LIMIT;
+  if (!Array.isArray(home.editions) || truncated) refuse("server:edition_list_missing_or_truncated");
   return home.editions;
 }
 
