@@ -26,10 +26,10 @@ from PIL import Image, ImageDraw, ImageFont, __version__ as PIL_VERSION
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import art_grammar as G  # noqa: E402
+import month_cfg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
-ROOTS = [Path("/private/tmp/teka-v2-phase05b.Wl0K8L/media"), ROOT / "content/v2/phase05b/generated",
-         Path("/private/tmp/teka-v2-december.4UZ7zd/media-v2")]
+ROOTS = month_cfg.MEDIA_ROOTS  # read-only; bytes are re-hashed against the library index
 CREAM = (252, 246, 239, 255)
 PAPER = (255, 252, 246, 255)
 INK = (31, 42, 68, 255)
@@ -137,7 +137,7 @@ class Library:
         return self.cache[code]
 
 
-THRESH = {"SHELL": 14}
+THRESH = {"SHELL": 14, "MANGO": 14}  # MANGO: November only (October rendered no mango sprite)
 
 
 def fit(tile, box_w, box_h):
@@ -364,6 +364,142 @@ def render_config(name, missing):
     return im, []
 
 
+def render_pat(lib, letters, tokens):
+    """November: a pattern strip, every place the same size; X is an empty dashed place."""
+    im = canvas(W, H)
+    d = ImageDraw.Draw(im)
+    n = len(letters)
+    cell = min(150, (W - 40) // n)
+    x0 = (W - n * cell) // 2
+    ground = H // 2 + cell // 2
+    inputs, seen = [], set()
+    for i, L in enumerate(letters):
+        box = (x0 + i * cell + 8, ground - cell + 16, x0 + (i + 1) * cell - 8, ground)
+        if L == "X":
+            dashed_box(d, box)
+            continue
+        code = tokens["ABC".index(L)]
+        t, meta = lib.sprite(code, THRESH.get(code, 34))
+        tt = fit(t, cell - 30, cell - 30)
+        im.alpha_composite(tt, (int((box[0] + box[2] - tt.width) / 2), int((box[1] + box[3] - tt.height) / 2)))
+        if code not in seen:
+            inputs.append(meta)
+            seen.add(code)
+    return im, inputs
+
+
+DICE = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
+        5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}
+
+
+def render_dots(n):
+    im = canvas()
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([56, 106, 456, 406] if n > 6 else [86, 86, 426, 426], radius=36, fill=PAPER, outline=LINE, width=6)
+    r = 26
+    if n <= 6:
+        pts = [(256 + 100 * x, 256 + 100 * y) for x, y in DICE[n]]
+    else:
+        top = 5
+        pts = [(256 + 76 * (i - 2), 196) for i in range(top)] + [(256 + 76 * (i - 2), 316) for i in range(n - top)]
+    for x, y in pts:
+        d.ellipse([x - r, y - r, x + r, y + r], fill=INK)
+    return im, []
+
+
+def render_split(lib, code, a, b):
+    im = canvas()
+    d = ImageDraw.Draw(im)
+    tile, meta = lib.sprite(code, THRESH.get(code, 34))
+    cell = 92
+    t = fit(tile, cell - 14, cell - 14)
+    for k in range(40, S - 40, 22):
+        d.line([(S // 2, k), (S // 2, k + 11)], fill=LINE, width=5)
+    for side, n in ((0, a), (1, b)):
+        cols = 1 if n == 1 else 2
+        rows = -(-n // cols)
+        cx = S // 4 + side * S // 2
+        y0 = (S - rows * cell) // 2
+        for i in range(n):
+            r_, c = divmod(i, cols)
+            in_row = min(cols, n - r_ * cols)
+            x = cx - in_row * cell // 2 + c * cell
+            im.alpha_composite(t, (x + (cell - t.width) // 2, y0 + r_ * cell + (cell - t.height) // 2))
+    return im, [dict(meta, copies=a + b)]
+
+
+# Support geometry (fractions of the support picture): where an item rests ON it.
+ON_SINK = {"BANANA": 0.16}
+ON_TOP = {"CHAIR": 0.50, "TABLE": 0.20, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 0.15, "BOOK": 0.10}
+
+
+UNDER_CUT = {"CHAIR": 0.55, "TABLE": 0.25}
+
+
+def render_pos(lib, item, rel, sup):
+    """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series."""
+    im = canvas()
+    d = ImageDraw.Draw(im)
+    ground = 450
+    d.line([(30, ground + 4), (S - 30, ground + 4)], fill=LINE, width=4)
+    big = {"CHAIR": 300, "TABLE": 280}.get(sup, 200)
+    st, sm = lib.sprite(sup, THRESH.get(sup, 34))
+    it, imeta = lib.sprite(item, THRESH.get(item, 34))
+    stile = fit(st, 360 if sup == "TABLE" else 300, big)
+    itile = fit(it, 100, 100)  # one item scale for every relation (AI review round 1, m15)
+    if rel == "NEXT":
+        paste_bottom(im, stile, 190, ground)
+        paste_bottom(im, itile, 410, ground)
+    elif rel == "UNDER":
+        # the item stands between the legs; the support's lower part (below the seat or top) is drawn again in front,
+        # so the item reads as under it, not in front of it
+        paste_bottom(im, stile, S // 2, ground)
+        paste_bottom(im, fit(it, 90, 90), S // 2, ground)
+        top = ground - stile.height
+        cut = int(stile.height * UNDER_CUT.get(sup, 0.55))
+        front = stile.crop((0, cut, stile.width, stile.height))
+        legs = Image.new("RGBA", front.size, (0, 0, 0, 0))
+        # keep only the outer quarters (the legs), so the item stays visible between them
+        q = front.width // 4
+        legs.alpha_composite(front.crop((0, 0, q, front.height)), (0, 0))
+        legs.alpha_composite(front.crop((front.width - q, 0, front.width, front.height)), (front.width - q, 0))
+        im.alpha_composite(legs, (int(S // 2 - stile.width / 2), int(top + cut)))
+    elif rel == "ON":
+        paste_bottom(im, stile, S // 2, ground)
+        top = ground - stile.height + stile.height * ON_TOP.get(sup, 0.1)
+        # some sprites carry their own ground shadow below the object (the banana): sink them so the object itself
+        # touches the surface (AI review round 2, m17)
+        paste_bottom(im, itile, S // 2, top + 6 + itile.height * ON_SINK.get(item, 0))
+    else:  # IN: the item sinks into the container; the container's lower part is drawn again in front of it
+        paste_bottom(im, stile, S // 2, ground)
+        top = ground - stile.height
+        paste_bottom(im, itile, S // 2, top + itile.height * 0.75)
+        front = stile.crop((0, int(stile.height * 0.30), stile.width, stile.height))
+        im.alpha_composite(front, (int(S // 2 - stile.width / 2), int(top + stile.height * 0.30)))
+    return im, [imeta, sm]
+
+
+def render_seq(lib, scenes):
+    n = len(scenes)
+    im = canvas(W, H)
+    d = ImageDraw.Draw(im)
+    gap = 16
+    pw = (W - gap * (n + 1)) // n
+    ph = min(pw, H - 40)
+    y0 = (H - ph) // 2
+    inputs = []
+    for i, code in enumerate(scenes):
+        mid, ver, _ = G.SCENES[code]
+        src, sha = lib.image(mid, ver)
+        src = src.crop((16, 16, src.width - 16, src.height - 16))
+        t = fit(src, pw - 12, ph - 12)
+        x0 = gap + i * (pw + gap)
+        d.rounded_rectangle([x0, y0, x0 + pw, y0 + ph], radius=12, fill=PAPER, outline=LINE, width=5)
+        im.alpha_composite(t, (x0 + (pw - t.width) // 2, y0 + (ph - t.height) // 2))
+        inputs.append({"mediaId": mid, "version": ver, "sha256": sha})
+    return im, inputs
+
+
 def render_map(plan, marks, p):
     im = plan.copy().convert("RGBA")
     d = ImageDraw.Draw(im)
@@ -389,21 +525,23 @@ def render_map(plan, marks, p):
 
 
 def main():
+    M, argv = month_cfg.pop_month(sys.argv[1:])
     ap = argparse.ArgumentParser()
     ap.add_argument("--font", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--plan")
     ap.add_argument("--landmarks")
     ap.add_argument("--ids", nargs="*", help="preview only: render these ids instead of the manifest requests")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
     font_sha = hashlib.sha256(Path(a.font).read_bytes()).hexdigest()
     lib = Library()
     plan = Image.open(a.plan) if a.plan else None
     marks = json.loads(Path(a.landmarks).read_text(encoding="utf-8")) if a.landmarks else None
-    manifest = json.loads((ROOT / "content/v2/october/illustration-requests.json").read_text(encoding="utf-8"))
-    if a.ids:
+    if not a.ids:
+        manifest = json.loads((ROOT / M["content"] / "illustration-requests.json").read_text(encoding="utf-8"))
+    else:
         manifest = {"requests": [dict(zip(("altFr", "brief", "aspect", "production"), G.describe(i)), mediaId=i, status="preview") for i in a.ids]}
     records, waiting = [], []
     for r in manifest["requests"]:
@@ -429,6 +567,16 @@ def main():
             im, inputs = render_letter(a.font, p["letter"] if p["case"] == "CAP" else p["letter"].lower())
         elif k == "config":
             im, inputs = render_config(p["name"], p["missing"])
+        elif k == "pat":
+            im, inputs = render_pat(lib, p["letters"], p["tokens"])
+        elif k == "dots":
+            im, inputs = render_dots(p["n"])
+        elif k == "split":
+            im, inputs = render_split(lib, p["sprite"], p["a"], p["b"])
+        elif k == "pos":
+            im, inputs = render_pos(lib, p["item"], p["rel"], p["support"])
+        elif k == "seq":
+            im, inputs = render_seq(lib, p["scenes"])
         elif k in ("mapmark", "maproute"):
             if plan is None or marks is None:
                 waiting.append(r["mediaId"])

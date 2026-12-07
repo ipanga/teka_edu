@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1104",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois places après le chien",
+      "parentSummaryFr": "Votre enfant trouve une place dans une file d’animaux à partir d’un repère : deux places après le chien, trois places après le chat, puis deux places avant la tortue. « Après » veut dire plus loin du fanion, « avant » plus près. À la maison, si vous voulez, alignez des objets et demandez « qu’y a-t-il deux places après la tasse ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1105-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Une file part toujours du fanion. « Après » un animal, c’est plus loin du fanion, vers la droite. On part de l’animal repère et on compte les places.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-HEN-TURTLE",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la poule est deux places après le chien.",
+          "helpFr": "Pose ton doigt sur le chien. Avance vers la droite : une place, deux places.",
+          "positiveFr": "Oui : après le chien, une place, deux places. C’est la poule.",
+          "retryFr": "Pas encore. Pars du chien, pas du fanion. Avance de deux places seulement.",
+          "params": {
+            "choices": [
+              {
+                "key": "une-place",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-HEN-TURTLE-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois-places",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-TURTLE-GOAT-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux-places",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-TURTLE-HEN-GOAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux-places"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1105-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Cette fois, le repère est le chat. On compte toujours depuis l’animal repère, jamais depuis le fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la chèvre est trois places après le chat.",
+          "helpFr": "Trouve le chat. Avance vers la droite en comptant : une, deux, trois places.",
+          "positiveFr": "Oui : une, deux, trois places après le chat. C’est la chèvre.",
+          "retryFr": "Pas encore. Compte les places à partir du chat, sans compter le chat lui-même.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois-places",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-HEN-CAT-FISH-CHICK-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux-places",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-HEN-CAT-FISH-GOAT-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "avant",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-HEN-GOAT-CAT-FISH-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois-places"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1105-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "« Avant » un animal, c’est plus près du fanion, vers la gauche. Cette fois, on part de la tortue et on recule vers le fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-TURTLE",
+            "version": 2
+          },
+          "promptFr": "Touche la file où le poisson est deux places avant la tortue.",
+          "helpFr": "Pose ton doigt sur la tortue. Recule vers le fanion : une place, deux places.",
+          "positiveFr": "Oui : avant la tortue, une place, deux places. C’est le poisson.",
+          "retryFr": "Pas encore. Pars de la tortue et va vers le fanion, de deux places.",
+          "params": {
+            "choices": [
+              {
+                "key": "une-place",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux-places",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-FISH-DOG-TURTLE-CAT-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "apres",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux-places"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1105-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-HEN-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, une poule, une tortue.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 3 library animal sprites (GOAT, HEN, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-HEN-TURTLE-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une poule, une tortue, une chèvre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (BIRD, DOG, HEN, TURTLE, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-1:choice:une-place"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-TURTLE-GOAT-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une tortue, une chèvre, une poule.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (BIRD, DOG, TURTLE, GOAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-1:choice:trois-places"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-TURTLE-HEN-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une tortue, une poule, une chèvre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (BIRD, DOG, TURTLE, HEN, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-1:choice:deux-places"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1105-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-HEN-CAT-FISH-CHICK-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un chat, un poisson, un poussin, une chèvre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, CAT, FISH, CHICK, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-2:choice:trois-places"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-HEN-CAT-FISH-GOAT-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un chat, un poisson, une chèvre, un poussin.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, CAT, FISH, GOAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-2:choice:deux-places"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-HEN-GOAT-CAT-FISH-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, un chat, un poisson, un poussin.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, GOAT, CAT, FISH, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-2:choice:avant"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1105-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-DOG-FISH-TURTLE-CAT-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poisson, une tortue, un chat, une poule.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (DOG, FISH, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-3:choice:une-place"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-FISH-DOG-TURTLE-CAT-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poisson, un chien, une tortue, un chat, une poule.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (FISH, DOG, TURTLE, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-3:choice:deux-places"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-DOG-CAT-TURTLE-FISH-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une tortue, un poisson, une poule.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (DOG, CAT, TURTLE, FISH, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1105-3:choice:apres"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-1:intro_audio"
+        ],
+        "transcriptFr": "Une file part toujours du fanion. « Après » un animal, c’est plus loin du fanion, vers la droite. On part de l’animal repère et on compte les places."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la poule est deux places après le chien."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le chien. Avance vers la droite : une place, deux places."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après le chien, une place, deux places. C’est la poule."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars du chien, pas du fanion. Avance de deux places seulement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-2:intro_audio"
+        ],
+        "transcriptFr": "Cette fois, le repère est le chat. On compte toujours depuis l’animal repère, jamais depuis le fanion."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la chèvre est trois places après le chat."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-2:help_audio"
+        ],
+        "transcriptFr": "Trouve le chat. Avance vers la droite en comptant : une, deux, trois places."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : une, deux, trois places après le chat. C’est la chèvre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les places à partir du chat, sans compter le chat lui-même."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-3:intro_audio"
+        ],
+        "transcriptFr": "« Avant » un animal, c’est plus près du fanion, vers la gauche. Cette fois, on part de la tortue et on recule vers le fanion."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le poisson est deux places avant la tortue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la tortue. Recule vers le fanion : une place, deux places."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : avant la tortue, une place, deux places. C’est le poisson."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1105-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1105-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de la tortue et va vers le fanion, de deux places."
+      }
+    ]
+  }
+}

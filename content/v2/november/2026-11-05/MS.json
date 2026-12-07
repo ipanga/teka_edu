@@ -1,0 +1,497 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1104",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Tchic, tchic, boum",
+      "parentSummaryFr": "Votre enfant écoute une voix qui imite des instruments (« tchic » pour les maracas, « boum » pour le tam-tam, « ding » pour la cloche) et trouve l’instrument qui vient ensuite dans le motif. Ce sont des imitations par la voix, pas de vrais sons. Ensuite, avec vous, il tape fort puis doucement, vite puis lentement : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.MS.01",
+        "ART.SND.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1105-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.MS.01",
+          "introFr": "Oka joue avec des sons. Un motif, c’est un petit morceau qui revient toujours pareil. Écoute Oka taper : clap, stop, clap, stop.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute la voix : tchic, boum, tchic, boum, tchic. Quel instrument joue ensuite ?",
+          "helpFr": "Les maracas font « tchic », le tam-tam fait « boum ». Redis le motif tout bas, et continue.",
+          "positiveFr": "Oui : après « tchic » vient « boum ». C’est le tam-tam.",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
+          "params": {
+            "choices": [
+              {
+                "key": "maracas",
+                "labelFr": "les maracas",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "le sifflet",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tam-tam"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1105-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.MS.01",
+          "introFr": "Ce motif est plus long : un son revient deux fois de suite, puis un autre son arrive. Écoute bien le morceau qui se répète.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+            "version": 1
+          },
+          "promptFr": "Écoute : ding, ding, tchic, ding, ding, tchic, ding, ding. Quel instrument joue ensuite ?",
+          "helpFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?",
+          "positiveFr": "Oui : après deux « ding » vient « tchic ». Ce sont les maracas.",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
+          "params": {
+            "choices": [
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maracas",
+                "labelFr": "les maracas",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "maracas"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1105-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.MS.02",
+          "introFr": "Maintenant, tu joues avec un grand. Vous allez taper dans vos mains : fort, puis doucement, vite, puis lentement.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand taper, puis tape comme lui. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute d’abord, sans taper. Puis fais pareil : fort ou doucement, vite ou lentement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "fort",
+                "labelFr": "Tape fort.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lent",
+                "labelFr": "Tape lentement, comme des pas tranquilles.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "Stop !",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Tapez trois fois fort, puis trois fois doucement : l’enfant imite. Puis vite, puis lentement. Demandez : « C’était fort ou doucement ? Vite ou lentement ? ». Changez de rôle : l’enfant tape, vous imitez. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1105-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1105-1:intro_illustration",
+          "MS:ms1105-3:intro_illustration",
+          "MS:ms1105-3:item:fort"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MARACAS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des maracas.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A pair of maracas, alone.",
+        "usedBy": [
+          "MS:ms1105-1:choice:maracas",
+          "MS:ms1105-2:choice:maracas"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "MS:ms1105-1:choice:tam-tam",
+          "MS:ms1105-2:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "MS:ms1105-1:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1105-2:intro_illustration",
+          "MS:ms1105-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "MS:ms1105-2:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1105-3:item:lent"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-1:intro_audio"
+        ],
+        "transcriptFr": "Oka joue avec des sons. Un motif, c’est un petit morceau qui revient toujours pareil. Écoute Oka taper : clap, stop, clap, stop."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la voix : tchic, boum, tchic, boum, tchic. Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-1:help_audio"
+        ],
+        "transcriptFr": "Les maracas font « tchic », le tam-tam fait « boum ». Redis le motif tout bas, et continue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après « tchic » vient « boum ». C’est le tam-tam."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-2:intro_audio"
+        ],
+        "transcriptFr": "Ce motif est plus long : un son revient deux fois de suite, puis un autre son arrive. Écoute bien le morceau qui se répète."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : ding, ding, tchic, ding, ding, tchic, ding, ding. Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-2:help_audio"
+        ],
+        "transcriptFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : après deux « ding » vient « tchic ». Ce sont les maracas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, tu joues avec un grand. Vous allez taper dans vos mains : fort, puis doucement, vite, puis lentement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand taper, puis tape comme lui. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-3:help_audio"
+        ],
+        "transcriptFr": "Écoute d’abord, sans taper. Puis fais pareil : fort ou doucement, vite ou lentement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1105-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1105-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,724 @@
+{
+ "schema": "teka-v2-november-illustration-request/1",
+ "batch": "NOV-ILLUS-01",
+ "items": [
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
+   "file": "MED2-NOV-ART-GS-BUCKET-HEAVY.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1119"
+   ],
+   "slots": [
+    "2026-11-26/GS"
+   ],
+   "altFr": "La fille porte un seau plein d’eau, lourd, à deux mains.",
+   "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-LIGHT for the word « lourd » (heavy). Same girl as the October bucket pictures (MED2-P04-ART-B3-GS-BUCKET-CARRY: about 7, braids with beads, mint T-shirt, coral skirt, sandals), same blue bucket, same garden path, same framing and scale in both pictures; only the load and the posture differ. HERE: the bucket is filled to the brim, water clearly visible from above and a few drops splashing over the rim; she carries it with BOTH hands in front of her, knees bent, body leaning back, cheeks puffed with effort, small careful steps. The heaviness must be readable at 150 px. No text, no other person. Must NOT smile broadly or walk upright with one arm.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1119 gs1126-2 choice (answer) (LAN.VOC.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
+   "file": "MED2-NOV-ART-GS-BUCKET-LIGHT.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1119"
+   ],
+   "slots": [
+    "2026-11-26/GS"
+   ],
+   "altFr": "La fille porte un seau vide, léger, d’une seule main.",
+   "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-HEAVY for the word « léger » (light). Same girl, same blue bucket, same garden path, same framing and scale as the HEAVY picture; only the load and the posture differ. HERE: the bucket is clearly EMPTY (inside visible, dry, no water); she swings it lightly at arm's length with ONE hand, walking upright and easily, relaxed smile. No text, no other person. Must NOT show any water in or around the bucket.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1119 gs1126-2 choice (LAN.VOC.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+   "file": "MED2-NOV-ART-GS-GOAT-BACK.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1101",
+    "LSN2-GS-1111",
+    "LSN2-MS-1103"
+   ],
+   "slots": [
+    "2026-11-02/GS",
+    "2026-11-04/MS",
+    "2026-11-16/GS"
+   ],
+   "altFr": "Nino ramène la chèvre près de la maison et lui donne de l’eau.",
+   "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 4: back near the house and the stake, Nino holds the rope and places a bowl of water in front of the goat, which drinks; Sara stands beside them and gently pats the goat. Calm ending. Must NOT show: the garden plants being eaten, anyone running.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02",
+    "LAN.STORY.MS.01"
+   ],
+   "uses": [
+    "LSN2-GS-1101 gs1102-1 item (LAN.STORY.GS.02, order_sequence)",
+    "LSN2-GS-1101 gs1102-3 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-MS-1103 ms1104-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-MS-1103 ms1104-2 choice (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-MS-1103 ms1104-3 choice (answer) (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-GS-1111 gs1116-2 choice (LAN.STORY.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+   "file": "MED2-NOV-ART-GS-GOAT-CHASE.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1101",
+    "LSN2-MS-1103",
+    "LSN2-MS-1118"
+   ],
+   "slots": [
+    "2026-11-02/GS",
+    "2026-11-04/MS",
+    "2026-11-25/MS"
+   ],
+   "altFr": "Nino et sa sœur Sara courent dans la cour pour attraper la chèvre.",
+   "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 3: Nino and Sara run across the courtyard after the goat, which trots away from the garden with its loose rope; Sara stretches her arms to block the goat's way, Nino reaches for the rope. Friendly, playful mood, nobody hurts the goat. Must NOT show: the goat eating, a water bowl.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02",
+    "LAN.STORY.MS.01"
+   ],
+   "uses": [
+    "LSN2-GS-1101 gs1102-1 item (LAN.STORY.GS.02, order_sequence)",
+    "LSN2-GS-1101 gs1102-3 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-MS-1103 ms1104-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-MS-1103 ms1104-3 choice (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-GS-1111 gs1116-2 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-MS-1118 ms1125-2 item (LAN.STORY.MS.01, order_sequence)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+   "file": "MED2-NOV-ART-GS-GOAT-GARDEN.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1101",
+    "LSN2-GS-1111",
+    "LSN2-MS-1103",
+    "LSN2-MS-1118"
+   ],
+   "slots": [
+    "2026-11-02/GS",
+    "2026-11-04/MS",
+    "2026-11-16/GS",
+    "2026-11-25/MS"
+   ],
+   "altFr": "La corde s’est détachée : la chèvre mange les feuilles du potager.",
+   "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 2: the goat is inside the small vegetable garden eating the green leaves of the plants; its rope trails loose on the ground, clearly untied from the stake (the empty stake visible in the background). No person in the scene. Must NOT show: Nino, Sara, anyone chasing.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02",
+    "LAN.STORY.MS.01"
+   ],
+   "uses": [
+    "LSN2-GS-1101 gs1102-1 item (LAN.STORY.GS.02, order_sequence)",
+    "LSN2-MS-1103 ms1104-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-MS-1103 ms1104-2 choice (answer) (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-GS-1111 gs1116-2 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-MS-1118 ms1125-2 item (LAN.STORY.MS.01, order_sequence)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+   "file": "MED2-NOV-ART-GS-GOAT-TIE.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1101",
+    "LSN2-GS-1111",
+    "LSN2-MS-1103",
+    "LSN2-MS-1118"
+   ],
+   "slots": [
+    "2026-11-02/GS",
+    "2026-11-04/MS",
+    "2026-11-16/GS",
+    "2026-11-25/MS"
+   ],
+   "altFr": "Le matin, Nino attache sa chèvre à un piquet, près de la maison.",
+   "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 1, morning light: Nino ties the goat's rope to a short wooden stake near the house; the goat stands calmly; a little grass around the stake. Sara does not appear. The vegetable garden is visible but far, at the side. Must NOT show: the goat eating garden plants, anyone running.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02",
+    "LAN.STORY.MS.01"
+   ],
+   "uses": [
+    "LSN2-GS-1101 gs1102-1 item (LAN.STORY.GS.02, order_sequence)",
+    "LSN2-GS-1101 gs1102-3 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-MS-1103 ms1104-2 choice (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-MS-1103 ms1104-3 choice (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-GS-1111 gs1116-2 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-MS-1118 ms1125-2 item (LAN.STORY.MS.01, order_sequence)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+   "file": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1111",
+    "LSN2-GS-1121"
+   ],
+   "slots": [
+    "2026-11-16/GS",
+    "2026-11-30/GS"
+   ],
+   "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1111 gs1116-1 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-GS-1121 gs1130-2 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-GS-1121 gs1130-3 choice (answer) (LAN.STORY.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+   "file": "MED2-NOV-ART-GS-PORTRAIT-MAMA.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1121"
+   ],
+   "slots": [
+    "2026-11-30/GS"
+   ],
+   "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1121 gs1130-3 choice (LAN.STORY.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+   "file": "MED2-NOV-ART-GS-PORTRAIT-NINO.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1111",
+    "LSN2-GS-1121"
+   ],
+   "slots": [
+    "2026-11-16/GS",
+    "2026-11-30/GS"
+   ],
+   "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1111 gs1116-1 choice (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-GS-1121 gs1130-2 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-GS-1121 gs1130-3 choice (LAN.STORY.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+   "file": "MED2-NOV-ART-GS-PORTRAIT-SARA.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1111",
+    "LSN2-GS-1121"
+   ],
+   "slots": [
+    "2026-11-16/GS",
+    "2026-11-30/GS"
+   ],
+   "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+   "brief": "Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.STORY.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1111 gs1116-1 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
+    "LSN2-GS-1121 gs1130-2 choice (LAN.STORY.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B02-GS",
+   "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+   "file": "MED2-NOV-ART-GS-WASH-CLOUDS.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1114",
+    "LSN2-GS-1118",
+    "LSN2-MS-1121"
+   ],
+   "slots": [
+    "2026-11-19/GS",
+    "2026-11-25/GS",
+    "2026-11-30/MS"
+   ],
+   "altFr": "De gros nuages gris arrivent ; Sara montre le ciel à sa grand-mère.",
+   "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 2: big grey clouds come over the courtyard, the wind blows the clothes on the line; Sara points at the sky and her grandmother looks up. No rain drops yet. Must NOT show: anyone taking clothes down, rain, the inside of the house.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-DEC-ART-STORY-WASH@1",
+    "MED2-P04-ART-B2-GS-RAIN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.DISC.GS.01",
+    "LAN.STORY.MS.01",
+    "LAN.SYN.GS.01"
+   ],
+   "uses": [
+    "LSN2-GS-1114 gs1119-2 choice (answer) (LAN.SYN.GS.01, listen_and_choose)",
+    "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-1118 gs1125-3 choice (LAN.DISC.GS.01, listen_and_choose)",
+    "LSN2-MS-1121 ms1130-3 choice (LAN.STORY.MS.01, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B02-GS",
+   "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+   "file": "MED2-NOV-ART-GS-WASH-FOLD.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1114",
+    "LSN2-GS-1118",
+    "LSN2-GS-1119",
+    "LSN2-MS-1111",
+    "LSN2-MS-1121"
+   ],
+   "slots": [
+    "2026-11-16/MS",
+    "2026-11-19/GS",
+    "2026-11-25/GS",
+    "2026-11-26/GS",
+    "2026-11-30/MS"
+   ],
+   "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+   "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-DEC-ART-STORY-WASH@1",
+    "MED2-P04-ART-B2-GS-RAIN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.DISC.GS.01",
+    "LAN.STORY.GS.01",
+    "LAN.STORY.MS.01",
+    "LAN.SYN.GS.01",
+    "LAN.VOC.GS.01",
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1110 gs1113-1 choice (answer) (LAN.VOC.GS.01, listen_and_choose)",
+    "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-GS-1114 gs1119-2 choice (LAN.SYN.GS.01, listen_and_choose)",
+    "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-1118 gs1125-2 intro (LAN.STORY.GS.01, listen_and_choose)",
+    "LSN2-GS-1118 gs1125-3 choice (LAN.DISC.GS.01, listen_and_choose)",
+    "LSN2-GS-1119 gs1126-1 choice (LAN.VOC.GS.02, listen_and_choose)",
+    "LSN2-MS-1121 ms1130-3 choice (answer) (LAN.STORY.MS.01, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B02-GS",
+   "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+   "file": "MED2-NOV-ART-GS-WASH-HANG.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1118",
+    "LSN2-GS-1119",
+    "LSN2-MS-1111",
+    "LSN2-MS-1121"
+   ],
+   "slots": [
+    "2026-11-16/MS",
+    "2026-11-25/GS",
+    "2026-11-26/GS",
+    "2026-11-30/MS"
+   ],
+   "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+   "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-DEC-ART-STORY-WASH@1",
+    "MED2-P04-ART-B2-GS-RAIN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.DISC.GS.01",
+    "LAN.STORY.MS.01",
+    "LAN.VOC.GS.01",
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1110 gs1113-1 choice (LAN.VOC.GS.01, listen_and_choose)",
+    "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-1119 gs1126-1 choice (LAN.VOC.GS.02, listen_and_choose)",
+    "LSN2-MS-1121 ms1130-3 choice (LAN.STORY.MS.01, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B02-GS",
+   "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+   "file": "MED2-NOV-ART-GS-WASH-RUN.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1114",
+    "LSN2-GS-1118",
+    "LSN2-GS-1119",
+    "LSN2-MS-1111"
+   ],
+   "slots": [
+    "2026-11-16/MS",
+    "2026-11-19/GS",
+    "2026-11-25/GS",
+    "2026-11-26/GS"
+   ],
+   "altFr": "Les premières gouttes tombent : Sara et sa grand-mère décrochent vite le linge.",
+   "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 3: the first rain drops fall from a grey sky; Sara and her grandmother quickly take the clothes off the line and put them in a basket. Hurry but no fear. Must NOT show: folding, the inside of the house, sun.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-DEC-ART-STORY-WASH@1",
+    "MED2-P04-ART-B2-GS-RAIN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.DISC.GS.01",
+    "LAN.STORY.MS.01",
+    "LAN.SYN.GS.01",
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
+    "LSN2-GS-1114 gs1119-2 choice (LAN.SYN.GS.01, listen_and_choose)",
+    "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
+    "LSN2-GS-1118 gs1125-3 choice (answer) (LAN.DISC.GS.01, listen_and_choose)",
+    "LSN2-GS-1119 gs1126-1 choice (answer) (LAN.VOC.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
+   "file": "MED2-NOV-ART-PS-BOY-SCHOOL.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-MS-1116",
+    "LSN2-PS-1114"
+   ],
+   "slots": [
+    "2026-11-19/PS",
+    "2026-11-23/MS"
+   ],
+   "altFr": "Le garçon part à l’école le matin, avec son sac.",
+   "brief": "Replaces a girl picture inside a sequence where every other card shows the same boy (MED2-P04-ART-B3-PS-CHILD-WAKE, WASH-DAWN, BREAKFAST-DAWN, B4-PS-CHILD-SLEEP: a Congolese boy of about 5, short black hair, blue T-shirt at home). HERE: the same boy, now in a white short-sleeved school shirt and dark blue shorts, a small brown satchel across his body, stepping out of the house door into bright morning sunlight, sun low in the sky, cheerful. Same warm painted children's-book style as those pictures. No text, no other person. Must NOT be a girl, must NOT be night or evening.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-PS-CHILD-WAKE@1",
+    "MED2-P04-ART-WASH-DAWN@1",
+    "MED2-P04-ART-B4-PS-CHILD-SLEEP@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "TEM.TIME.MS.01",
+    "TEM.TIME.PS.01"
+   ],
+   "uses": [
+    "LSN2-PS-1114 ps1119-1 item (TEM.TIME.PS.01, order_sequence)",
+    "LSN2-MS-1116 ms1123-2 item (TEM.TIME.MS.01, order_sequence)"
+   ]
+  }
+ ]
+}

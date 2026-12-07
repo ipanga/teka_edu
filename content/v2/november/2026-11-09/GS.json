@@ -1,0 +1,504 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1106",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un de plus, un de moins",
+      "parentSummaryFr": "Votre enfant trouve le nombre d’après (six cailloux et encore un), met dans un panier une banane de moins que les neuf bananes de Nino, puis une pomme de plus que les six pommes de Sara. À la maison, si vous voulez, jouez à « un de plus, un de moins » avec des cuillères. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1109-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Voici six cailloux. Quand on en ajoute un, on n’a pas besoin de tout recompter : on dit le nombre d’après.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-COLL-PEBBLE-6",
+            "version": 1
+          },
+          "promptFr": "Oka ajoute un caillou aux six cailloux. Touche l’image qui montre combien il y en a maintenant.",
+          "helpFr": "Tu as déjà six cailloux. Continue à partir de six pour le caillou d’Oka.",
+          "positiveFr": "Oui : six, et encore un, cela fait sept.",
+          "retryFr": "Pas encore. Pars de six et ajoute un seul caillou.",
+          "params": {
+            "choices": [
+              {
+                "key": "huit",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sept",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "neuf",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-9",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sept"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1109-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Quand on enlève un, on dit le nombre d’avant. Par exemple, avant cinq, il y a quatre.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-COLL-BANANA-9",
+            "version": 1
+          },
+          "promptFr": "Nino a neuf bananes. Mets dans le panier une banane de moins que Nino.",
+          "helpFr": "Le nombre juste avant neuf, c’est celui que tu dis avant neuf quand tu comptes.",
+          "positiveFr": "Oui : neuf moins une, cela fait huit bananes.",
+          "retryFr": "Pas encore. Compte les bananes du panier. Il en faut une de moins que neuf.",
+          "params": {
+            "token": {
+              "labelFr": "une banane",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BANANA",
+                "version": 2
+              }
+            },
+            "supply": 10,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 8
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1109-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Sara a ramassé six pommes. Oka veut en avoir une de plus qu’elle.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-COLL-APPLE-6",
+            "version": 1
+          },
+          "promptFr": "Mets dans le panier d’Oka une pomme de plus que Sara.",
+          "helpFr": "Sara en a six. Une de plus, c’est le nombre d’après six. Compte en posant chaque pomme.",
+          "positiveFr": "Oui : six et encore une, cela fait sept pommes pour Oka.",
+          "retryFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que six.",
+          "params": {
+            "token": {
+              "labelFr": "une pomme",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-APPLE",
+                "version": 2
+              }
+            },
+            "supply": 10,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier d’Oka",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 7
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1109-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1109-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Huit cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 8 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1109-1:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sept cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 7 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1109-1:choice:sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Neuf cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 9 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1109-1:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-BANANA-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Neuf bananes.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 9 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1109-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1109-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1109-2:target:panier",
+          "GS:gs1109-3:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-APPLE-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six pommes.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1109-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1109-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-1:intro_audio"
+        ],
+        "transcriptFr": "Voici six cailloux. Quand on en ajoute un, on n’a pas besoin de tout recompter : on dit le nombre d’après."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka ajoute un caillou aux six cailloux. Touche l’image qui montre combien il y en a maintenant."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-1:help_audio"
+        ],
+        "transcriptFr": "Tu as déjà six cailloux. Continue à partir de six pour le caillou d’Oka."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six, et encore un, cela fait sept."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de six et ajoute un seul caillou."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-2:intro_audio"
+        ],
+        "transcriptFr": "Quand on enlève un, on dit le nombre d’avant. Par exemple, avant cinq, il y a quatre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-2:prompt_audio"
+        ],
+        "transcriptFr": "Nino a neuf bananes. Mets dans le panier une banane de moins que Nino."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-2:help_audio"
+        ],
+        "transcriptFr": "Le nombre juste avant neuf, c’est celui que tu dis avant neuf quand tu comptes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : neuf moins une, cela fait huit bananes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les bananes du panier. Il en faut une de moins que neuf."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-3:intro_audio"
+        ],
+        "transcriptFr": "Sara a ramassé six pommes. Oka veut en avoir une de plus qu’elle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets dans le panier d’Oka une pomme de plus que Sara."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-3:help_audio"
+        ],
+        "transcriptFr": "Sara en a six. Une de plus, c’est le nombre d’après six. Compte en posant chaque pomme."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : six et encore une, cela fait sept pommes pour Oka."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1109-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1109-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que six."
+      }
+    ]
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1119",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui fait « cot-cot » dans l’histoire ?",
+      "parentSummaryFr": "Votre enfant écoute une petite histoire du matin dans la cour, où une voix imite les cris des animaux. Puis il touche l’animal qui fait « cot-cot », celui qui a soif et celui qui chante « cui-cui ». Ce sont des imitations par la voix. Le matin, si vous voulez, écoutez ensemble les bruits dehors. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.PS.01",
+        "LAN.STORY.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1126-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Écoute l’histoire. Le matin, la poule se promène : « cot-cot ». La chèvre a soif : « bêê ». Dans le manguier, l’oiseau chante : « cui-cui ».",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Qui fait « cot-cot » ?",
+          "helpFr": "Redis « cot-cot » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cot-cot » ?",
+          "positiveFr": "Oui : la poule fait « cot-cot ».",
+          "retryFr": "Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1126-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.PS.01",
+          "introFr": "Rappelle-toi l’histoire du matin dans la cour. Trois animaux. Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Dans l’histoire, qui a soif ?",
+          "helpFr": "Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?",
+          "positiveFr": "Oui : la chèvre a soif.",
+          "retryFr": "Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "chevre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1126-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.PS.01",
+          "introFr": "Une dernière question sur l’histoire. Pense à l’arbre de la cour.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Dans l’histoire, qui fait « cui-cui » ?",
+          "helpFr": "Redis « cui-cui » tout doucement. Dans l’histoire, quel animal fait ce bruit ?",
+          "positiveFr": "Oui : l’oiseau fait « cui-cui » dans le manguier.",
+          "retryFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "oiseau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1126-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-1:choice:chat",
+          "PS:ps1126-3:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-1:choice:chevre",
+          "PS:ps1126-2:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-1:choice:poule",
+          "PS:ps1126-2:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BIRD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-2:choice:oiseau",
+          "PS:ps1126-3:choice:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1126-3:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Le matin, la poule se promène : « cot-cot ». La chèvre a soif : « bêê ». Dans le manguier, l’oiseau chante : « cui-cui »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui fait « cot-cot » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-1:help_audio"
+        ],
+        "transcriptFr": "Redis « cot-cot » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cot-cot » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la poule fait « cot-cot »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire du matin dans la cour. Trois animaux. Écoute la question."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-2:prompt_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, qui a soif ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-2:help_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la chèvre a soif."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-3:intro_audio"
+        ],
+        "transcriptFr": "Une dernière question sur l’histoire. Pense à l’arbre de la cour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-3:prompt_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, qui fait « cui-cui » ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-3:help_audio"
+        ],
+        "transcriptFr": "Redis « cui-cui » tout doucement. Dans l’histoire, quel animal fait ce bruit ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’oiseau fait « cui-cui » dans le manguier."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1126-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1126-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit."
+      }
+    ]
+  }
+}

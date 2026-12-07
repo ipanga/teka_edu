@@ -121,6 +121,6 @@ describe("month CLI arguments", () => {
   it("parses a month and a mode", () => {
     expect(parseMonthArgs(["october", "batch", "2", "--json"])).toEqual({ month: "october", mode: { kind: "batch", batch: 2 }, json: true });
     expect(parseMonthArgs(["december", "full"]).mode).toEqual({ kind: "full" });
-    expect(() => parseMonthArgs(["november", "full"])).toThrow();
+    expect(() => parseMonthArgs(["january", "full"])).toThrow();
   });
 });

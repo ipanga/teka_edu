@@ -1,0 +1,574 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1108",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Raconte la matinée de la fille au seau",
+      "parentSummaryFr": "Votre enfant écoute une fille raconter sa matinée et choisit la bande d’images qui raconte la même chose dans le même ordre. Puis il range les images de la journée d’Oka (qui ne la raconte pas dans l’ordre) et celles de la journée d’un enfant. À la maison, si vous voulez, racontez-lui votre matinée en trois étapes et demandez-lui de la redire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.DISC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1111-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Écoute la fille : « Ce matin, j’ai pris un seau vide près de la porte. Je l’ai rempli au robinet. Puis j’ai versé l’eau dans la bassine. »",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+            "version": 1
+          },
+          "promptFr": "Touche la bande qui raconte la même chose, dans le même ordre.",
+          "helpFr": "Regarde la première image de chaque bande : par quoi commence son récit ? Puis regarde la suite.",
+          "positiveFr": "Oui : elle prend le seau, le remplit, puis verse l’eau.",
+          "retryFr": "Pas encore. Redis le récit dans ta tête : d’abord le seau vide, ensuite le robinet, enfin la bassine.",
+          "params": {
+            "choices": [
+              {
+                "key": "remplit-d-abord",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SEQ-FILL-TAKE-POUR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verse-avant",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SEQ-TAKE-POUR-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bon-ordre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SEQ-TAKE-FILL-POUR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bon-ordre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1111-2",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Écoute Oka : « J’ai balayé la cour. Mais avant, je me suis réveillé avec le soleil. Le soir, je suis rentré à la maison. » Attention : il ne raconte pas dans l’ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les images de la journée d’Oka dans le bon ordre.",
+          "helpFr": "Qu’a-t-il fait avant de balayer ? Cela vient en premier.",
+          "positiveFr": "Oui : il se réveille, il balaie, puis il rentre le soir.",
+          "retryFr": "Pas encore. Écoute encore Oka, et fais bien attention au mot « avant ».",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "le réveil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balai",
+                "labelFr": "le balai",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "soir",
+                "labelFr": "le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-HOME-DUSK",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "balai",
+              "soir",
+              "reveil"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1111-3",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Écoute Sara raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les images dans l’ordre du récit de Sara.",
+          "helpFr": "Écoute encore les mots : d’abord, ensuite, puis, enfin. Qu’a-t-elle fait en premier ?",
+          "positiveFr": "Oui : elle a couru, elle a regardé un livre, elle a mangé, puis elle a dormi.",
+          "retryFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore le récit de Sara, mot à mot.",
+          "params": {
+            "items": [
+              {
+                "key": "court",
+                "labelFr": "elle court",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "livre",
+                "labelFr": "le livre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange",
+                "labelFr": "elle mange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort",
+                "labelFr": "elle dort",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "dort",
+              "court",
+              "mange",
+              "livre"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1111-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SEQ-FILL-TAKE-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Trois images dans l’ordre : elle remplit le seau, puis la fille prend le seau, puis elle verse l’eau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Strip of 3 library scenes side by side, left to right: MED2-P04-ART-B3-GS-BUCKET-FILL, MED2-P04-ART-B3-GS-BUCKET-TAKE, MED2-P04-ART-B3-GS-BUCKET-POUR; same panel size, thin brown frames, no numbers or arrows.",
+        "usedBy": [
+          "GS:gs1111-1:choice:remplit-d-abord"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SEQ-TAKE-POUR-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Trois images dans l’ordre : la fille prend le seau, puis elle verse l’eau, puis elle remplit le seau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Strip of 3 library scenes side by side, left to right: MED2-P04-ART-B3-GS-BUCKET-TAKE, MED2-P04-ART-B3-GS-BUCKET-POUR, MED2-P04-ART-B3-GS-BUCKET-FILL; same panel size, thin brown frames, no numbers or arrows.",
+        "usedBy": [
+          "GS:gs1111-1:choice:verse-avant"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SEQ-TAKE-FILL-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Trois images dans l’ordre : la fille prend le seau, puis elle remplit le seau, puis elle verse l’eau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Strip of 3 library scenes side by side, left to right: MED2-P04-ART-B3-GS-BUCKET-TAKE, MED2-P04-ART-B3-GS-BUCKET-FILL, MED2-P04-ART-B3-GS-BUCKET-POUR; same panel size, thin brown frames, no numbers or arrows.",
+        "usedBy": [
+          "GS:gs1111-1:choice:bon-ordre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-2:intro_illustration",
+          "GS:gs1111-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-2:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka balaie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-2:item:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-HOME-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka rentre à la maison. Le soleil se couche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-2:item:soir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-3:item:court"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille regarde un livre sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-3:item:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-3:item:mange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1111-3:item:dort"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute la fille : « Ce matin, j’ai pris un seau vide près de la porte. Je l’ai rempli au robinet. Puis j’ai versé l’eau dans la bassine. »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande qui raconte la même chose, dans le même ordre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-1:help_audio"
+        ],
+        "transcriptFr": "Regarde la première image de chaque bande : par quoi commence son récit ? Puis regarde la suite."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : elle prend le seau, le remplit, puis verse l’eau."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis le récit dans ta tête : d’abord le seau vide, ensuite le robinet, enfin la bassine."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute Oka : « J’ai balayé la cour. Mais avant, je me suis réveillé avec le soleil. Le soir, je suis rentré à la maison. » Attention : il ne raconte pas dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-2:prompt_audio"
+        ],
+        "transcriptFr": "Range les images de la journée d’Oka dans le bon ordre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-2:help_audio"
+        ],
+        "transcriptFr": "Qu’a-t-il fait avant de balayer ? Cela vient en premier."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : il se réveille, il balaie, puis il rentre le soir."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore Oka, et fais bien attention au mot « avant »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute Sara raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les images dans l’ordre du récit de Sara."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-3:help_audio"
+        ],
+        "transcriptFr": "Écoute encore les mots : d’abord, ensuite, puis, enfin. Qu’a-t-elle fait en premier ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : elle a couru, elle a regardé un livre, elle a mangé, puis elle a dormi."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1111-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1111-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore le récit de Sara, mot à mot."
+      }
+    ]
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1116",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Six, c’est quatre et deux",
+      "parentSummaryFr": "Votre enfant compose le nombre six de plusieurs façons : quatre bananes et deux bananes, puis trois pommes et trois pommes. Il trouve aussi l’image où il y a six mangues en tout, de chaque côté d’un trait. À la maison, si vous voulez, partagez six cuillères en deux tas et comptez le tout. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.02",
+        "MAT.CARD.GS.03"
+      ],
+      "activities": [
+        {
+          "key": "gs1123-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Un nombre peut se couper en deux morceaux. Six, c’est par exemple quatre et deux.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BANANA",
+            "version": 2
+          },
+          "promptFr": "Mets quatre bananes dans le panier rouge et deux bananes dans le panier jaune.",
+          "helpFr": "Remplis un panier à la fois. Compte en posant chaque banane.",
+          "positiveFr": "Oui : quatre et deux. En tout, cela fait six bananes.",
+          "retryFr": "Pas encore. Compte chaque panier : quatre dans le rouge, deux dans le jaune.",
+          "params": {
+            "token": {
+              "labelFr": "une banane",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BANANA",
+                "version": 2
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "rouge",
+                "labelFr": "le panier rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                },
+                "count": 4
+              },
+              {
+                "key": "jaune",
+                "labelFr": "le panier jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                },
+                "count": 2
+              }
+            ],
+            "showNumbers": true
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1123-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Sur ces images, un trait coupe les mangues en deux morceaux. Pour savoir combien il y en a en tout, on compte les deux côtés.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-MANGO",
+            "version": 2
+          },
+          "promptFr": "Touche l’image où il y a six mangues en tout.",
+          "helpFr": "Compte un côté, puis continue de l’autre côté sans recommencer.",
+          "positiveFr": "Oui : quatre et deux, cela fait six mangues.",
+          "retryFr": "Pas encore. Compte les deux côtés ensemble. Il en faut six en tout.",
+          "params": {
+            "choices": [
+              {
+                "key": "cinq",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SPLIT-MANGO-3-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SPLIT-MANGO-4-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sept",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SPLIT-MANGO-4-3",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "six"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1123-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Six peut se couper d’une autre façon : en deux morceaux pareils.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-APPLE",
+            "version": 2
+          },
+          "promptFr": "Mets trois pommes dans le panier rouge et trois pommes dans le panier jaune.",
+          "helpFr": "Trois dans chaque panier. Compte encore le tout : tu en as déjà trois, quatre, cinq, six.",
+          "positiveFr": "Oui : trois et trois. Cela fait aussi six pommes.",
+          "retryFr": "Pas encore. Il faut trois pommes dans chaque panier, pas plus.",
+          "params": {
+            "token": {
+              "labelFr": "une pomme",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-APPLE",
+                "version": 2
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "rouge",
+                "labelFr": "le panier rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                },
+                "count": 3
+              },
+              {
+                "key": "jaune",
+                "labelFr": "le panier jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                },
+                "count": 3
+              }
+            ],
+            "showNumbers": true
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1123-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1123-1:intro_illustration",
+          "GS:gs1123-1:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1123-1:target:rouge",
+          "GS:gs1123-3:target:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1123-1:target:jaune",
+          "GS:gs1123-3:target:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1123-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SPLIT-MANGO-3-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Trois mangues à gauche et deux mangues à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 3 on the left, 2 on the right, same item size.",
+        "usedBy": [
+          "GS:gs1123-2:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SPLIT-MANGO-4-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Quatre mangues à gauche et deux mangues à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 4 on the left, 2 on the right, same item size.",
+        "usedBy": [
+          "GS:gs1123-2:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SPLIT-MANGO-4-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Quatre mangues à gauche et trois mangues à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-MANGO separated by a vertical dashed line: 4 on the left, 3 on the right, same item size.",
+        "usedBy": [
+          "GS:gs1123-2:choice:sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1123-3:intro_illustration",
+          "GS:gs1123-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-1:intro_audio"
+        ],
+        "transcriptFr": "Un nombre peut se couper en deux morceaux. Six, c’est par exemple quatre et deux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets quatre bananes dans le panier rouge et deux bananes dans le panier jaune."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-1:help_audio"
+        ],
+        "transcriptFr": "Remplis un panier à la fois. Compte en posant chaque banane."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre et deux. En tout, cela fait six bananes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte chaque panier : quatre dans le rouge, deux dans le jaune."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-2:intro_audio"
+        ],
+        "transcriptFr": "Sur ces images, un trait coupe les mangues en deux morceaux. Pour savoir combien il y en a en tout, on compte les deux côtés."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où il y a six mangues en tout."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-2:help_audio"
+        ],
+        "transcriptFr": "Compte un côté, puis continue de l’autre côté sans recommencer."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre et deux, cela fait six mangues."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les deux côtés ensemble. Il en faut six en tout."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-3:intro_audio"
+        ],
+        "transcriptFr": "Six peut se couper d’une autre façon : en deux morceaux pareils."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets trois pommes dans le panier rouge et trois pommes dans le panier jaune."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-3:help_audio"
+        ],
+        "transcriptFr": "Trois dans chaque panier. Compte encore le tout : tu en as déjà trois, quatre, cinq, six."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois et trois. Cela fait aussi six pommes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1123-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1123-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut trois pommes dans chaque panier, pas plus."
+      }
+    ]
+  }
+}

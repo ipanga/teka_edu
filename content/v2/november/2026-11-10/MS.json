@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1107",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Encore un : combien ?",
+      "parentSummaryFr": "Votre enfant découvre « un de plus » : à une petite collection, on ajoute un objet, et il trouve combien il y en a maintenant. Puis il pose lui-même une perle de plus. À la maison, si vous voulez, ajoutez une cuillère sur la table et demandez « Et maintenant, combien ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1110-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Regarde comment je fais. Voici deux bananes. J’en ajoute encore une. Je ne recompte pas tout : je pars de deux, et je dis le nombre d’après, trois.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+            "version": 1
+          },
+          "promptFr": "Il y a quatre pommes. Oka en ajoute une. Touche l’image avec toutes les pommes.",
+          "helpFr": "Pars de quatre, et dis le nombre d’après. Puis compte les pommes de chaque image.",
+          "positiveFr": "Oui : quatre pommes, et encore une, cela fait cinq pommes.",
+          "retryFr": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image.",
+          "params": {
+            "choices": [
+              {
+                "key": "quatre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-APPLE-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-APPLE-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-APPLE-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cinq"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1110-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Voici un poisson. Un pêcheur a des poissons dans son seau, et il en attrape encore un. Pour trouver combien il y en a, on dit le nombre d’après.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+            "version": 1
+          },
+          "promptFr": "Il y a deux poissons. Il en arrive un de plus. Touche le chiffre qui dit combien il y en a maintenant.",
+          "helpFr": "Pars de deux. Le nombre juste après deux, quel est-il ?",
+          "positiveFr": "Oui : deux, et encore un, cela fait trois. C’est le chiffre trois.",
+          "retryFr": "Pas encore. Dis « deux », puis le nombre qui vient juste après. Cherche son chiffre.",
+          "params": {
+            "choices": [
+              {
+                "key": "quatre",
+                "labelFr": "le chiffre quatre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "le chiffre trois",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "un",
+                "labelFr": "le chiffre un",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1110-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Oka fait un collier. Il veut trois perles, et encore une de plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-STRING",
+            "version": 1
+          },
+          "promptFr": "Mets sur le fil trois perles, et encore une.",
+          "helpFr": "Pose trois perles en comptant : une, deux, trois. Puis encore une.",
+          "positiveFr": "Oui : trois perles et encore une, cela fait quatre perles.",
+          "retryFr": "Pas encore. Compte les perles du fil. Il en faut trois, et une de plus.",
+          "params": {
+            "token": {
+              "labelFr": "une perle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+                "version": 1
+              }
+            },
+            "supply": 7,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le fil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
+                  "version": 1
+                },
+                "count": 4
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1110-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux bananes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1110-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-APPLE-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Quatre pommes.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1110-1:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-APPLE-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Six pommes.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1110-1:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-APPLE-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Cinq pommes.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-PILOT-ART-APPLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "MS:ms1110-1:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1110-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1110-2:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1110-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1110-2:choice:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-STRING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un fil à enfiler.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1110-3:intro_illustration",
+          "MS:ms1110-3:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une perle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1110-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici deux bananes. J’en ajoute encore une. Je ne recompte pas tout : je pars de deux, et je dis le nombre d’après, trois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-1:prompt_audio"
+        ],
+        "transcriptFr": "Il y a quatre pommes. Oka en ajoute une. Touche l’image avec toutes les pommes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-1:help_audio"
+        ],
+        "transcriptFr": "Pars de quatre, et dis le nombre d’après. Puis compte les pommes de chaque image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre pommes, et encore une, cela fait cinq pommes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-2:intro_audio"
+        ],
+        "transcriptFr": "Voici un poisson. Un pêcheur a des poissons dans son seau, et il en attrape encore un. Pour trouver combien il y en a, on dit le nombre d’après."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-2:prompt_audio"
+        ],
+        "transcriptFr": "Il y a deux poissons. Il en arrive un de plus. Touche le chiffre qui dit combien il y en a maintenant."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-2:help_audio"
+        ],
+        "transcriptFr": "Pars de deux. Le nombre juste après deux, quel est-il ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux, et encore un, cela fait trois. C’est le chiffre trois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dis « deux », puis le nombre qui vient juste après. Cherche son chiffre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-3:intro_audio"
+        ],
+        "transcriptFr": "Oka fait un collier. Il veut trois perles, et encore une de plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets sur le fil trois perles, et encore une."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-3:help_audio"
+        ],
+        "transcriptFr": "Pose trois perles en comptant : une, deux, trois. Puis encore une."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois perles et encore une, cela fait quatre perles."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1110-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1110-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les perles du fil. Il en faut trois, et une de plus."
+      }
+    ]
+  }
+}

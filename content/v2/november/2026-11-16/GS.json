@@ -1,0 +1,545 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1111",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Nino rattrape la chèvre",
+      "parentSummaryFr": "Votre enfant se rappelle l’histoire de la chèvre de Nino : il trouve qui barre le chemin à la chèvre, puis le moment qui arrive juste avant la fin, parmi les quatre images de l’histoire. Ensuite, avec vous, il parle des rôles de chacun et de demander avant d’aider ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.GS.02",
+        "EVAR.REL.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1116-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.02",
+          "introFr": "Rappelle-toi l’histoire. La chèvre est partie dans le potager. Les deux enfants courent pour l’attraper.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Qui barre le chemin à la chèvre ? Touche son portrait.",
+          "helpFr": "Deux enfants s’aident : l’un attrape la corde, l’autre se met devant la chèvre. Qui se met devant ?",
+          "positiveFr": "Oui : Sara barre le chemin. Elle aide son petit frère.",
+          "retryFr": "Pas encore. Nino attrape la corde. Qui se met devant la chèvre pour lui barrer le chemin ?",
+          "params": {
+            "choices": [
+              {
+                "key": "grandma",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nino",
+                "labelFr": "Nino",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sara",
+                "labelFr": "Sara",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sara"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1116-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.02",
+          "introFr": "Rappelle-toi l’histoire de la chèvre, du matin jusqu’à la fin.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Que se passe-t-il juste avant la fin de l’histoire ? Touche l’image.",
+          "helpFr": "À la fin, la chèvre boit près de la maison. Qu’est-ce qui arrive juste avant ?",
+          "positiveFr": "Oui : juste avant la fin, Nino et Sara courent pour attraper la chèvre.",
+          "retryFr": "Pas encore. Rappelle-toi l’ordre de l’histoire, puis cherche le moment juste avant la fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "matin",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fin",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "potager",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "course",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "course"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1116-3",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.GS.01",
+          "introFr": "Dans l’histoire, chacun a un rôle : Sara barre le chemin, Nino attrape la corde. Un grand va parler avec toi de comment on s’aide.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-TAKE-TURNS",
+            "version": 1
+          },
+          "promptFr": "Parle avec le grand de comment tu aides. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire : « Je peux t’aider ? »",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "demander",
+                "labelFr": "Demander avant d’aider.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tour",
+                "labelFr": "Chacun son rôle.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-TAKE-TURNS",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Reparlez de l’histoire : Sara barre le chemin, Nino attrape la corde ; chacun son rôle. Demandez à l’enfant comment il aide à la maison, et pourquoi on demande « Je peux t’aider ? » avant d’aider. Écoutez ses idées, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1116-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1116-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "usedBy": [
+          "GS:gs1116-1:choice:grandma"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+        "usedBy": [
+          "GS:gs1116-1:choice:nino"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "usedBy": [
+          "GS:gs1116-1:choice:sara"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1116-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le matin, Nino attache sa chèvre à un piquet, près de la maison.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 1, morning light: Nino ties the goat's rope to a short wooden stake near the house; the goat stands calmly; a little grass around the stake. Sara does not appear. The vegetable garden is visible but far, at the side. Must NOT show: the goat eating garden plants, anyone running.",
+        "usedBy": [
+          "GS:gs1116-2:choice:matin"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Nino ramène la chèvre près de la maison et lui donne de l’eau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 4: back near the house and the stake, Nino holds the rope and places a bowl of water in front of the goat, which drinks; Sara stands beside them and gently pats the goat. Calm ending. Must NOT show: the garden plants being eaten, anyone running.",
+        "usedBy": [
+          "GS:gs1116-2:choice:fin"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La corde s’est détachée : la chèvre mange les feuilles du potager.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 2: the goat is inside the small vegetable garden eating the green leaves of the plants; its rope trails loose on the ground, clearly untied from the stake (the empty stake visible in the background). No person in the scene. Must NOT show: Nino, Sara, anyone chasing.",
+        "usedBy": [
+          "GS:gs1116-2:choice:potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Nino et sa sœur Sara courent dans la cour pour attraper la chèvre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 3: Nino and Sara run across the courtyard after the goat, which trots away from the garden with its loose rope; Sara stretches her arms to block the goat's way, Nino reaches for the rope. Friendly, playful mood, nobody hurts the goat. Must NOT show: the goat eating, a water bowl.",
+        "usedBy": [
+          "GS:gs1116-2:choice:course"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-TAKE-TURNS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka attend pendant que son ami joue avec le ballon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1116-3:intro_illustration",
+          "GS:gs1116-3:item:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1116-3:item:demander"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-1:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire. La chèvre est partie dans le potager. Les deux enfants courent pour l’attraper."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui barre le chemin à la chèvre ? Touche son portrait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-1:help_audio"
+        ],
+        "transcriptFr": "Deux enfants s’aident : l’un attrape la corde, l’autre se met devant la chèvre. Qui se met devant ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara barre le chemin. Elle aide son petit frère."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Nino attrape la corde. Qui se met devant la chèvre pour lui barrer le chemin ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire de la chèvre, du matin jusqu’à la fin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-2:prompt_audio"
+        ],
+        "transcriptFr": "Que se passe-t-il juste avant la fin de l’histoire ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-2:help_audio"
+        ],
+        "transcriptFr": "À la fin, la chèvre boit près de la maison. Qu’est-ce qui arrive juste avant ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : juste avant la fin, Nino et Sara courent pour attraper la chèvre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Rappelle-toi l’ordre de l’histoire, puis cherche le moment juste avant la fin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-3:intro_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, chacun a un rôle : Sara barre le chemin, Nino attrape la corde. Un grand va parler avec toi de comment on s’aide."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-3:prompt_audio"
+        ],
+        "transcriptFr": "Parle avec le grand de comment tu aides. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire : « Je peux t’aider ? »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1116-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1116-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

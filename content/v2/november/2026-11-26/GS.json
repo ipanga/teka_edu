@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1119",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un mot, une phrase, un sens",
+      "parentSummaryFr": "Votre enfant comprend un mot grâce à la phrase où il est dit : « décrocher » le linge quand il pleut, un seau « lourd » parce qu’il est plein d’eau. Ensuite, avec vous, il parle d’une règle de la maison et d’un choix respectueux ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.02",
+        "C1.VIVRE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1126-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Parfois, on ne connaît pas un mot, mais la phrase aide à le comprendre. Grand-mère dit : « Vite, il pleut, il faut décrocher le linge, sinon il sera mouillé ! »",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Sara et sa grand-mère décrochent le linge.",
+          "helpFr": "Il pleut et le linge ne doit pas être mouillé. Que faut-il faire du linge sur la corde ?",
+          "positiveFr": "Oui : décrocher, c’est enlever le linge de la corde. Elles le font vite, sous les gouttes.",
+          "retryFr": "Pas encore. Décrocher, c’est enlever le linge de la corde. Regarde encore chaque image.",
+          "params": {
+            "choices": [
+              {
+                "key": "etendre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "plier",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "decrocher",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "decrocher"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1126-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Écoute grand-mère : « Fais attention, ce seau est lourd, il est plein d’eau. » Avec la phrase, tu peux comprendre le mot « lourd ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+            "version": 1
+          },
+          "promptFr": "Touche la fille qui porte un seau lourd.",
+          "helpFr": "Écoute encore la phrase de grand-mère. Pourquoi le seau est-il lourd ?",
+          "positiveFr": "Oui : le seau plein d’eau est lourd, difficile à porter.",
+          "retryFr": "Pas encore. Ce seau-là est vide : il est léger. Regarde comment la fille le porte.",
+          "params": {
+            "choices": [
+              {
+                "key": "plein",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "vide",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "plein"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1126-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "À la maison et à l’école, il y a des règles pour bien vivre ensemble. Un grand va en parler avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+            "version": 1
+          },
+          "promptFr": "Parle avec le grand d’une règle et d’un bon choix. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire pourquoi on attend son tour.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "tour",
+                "labelFr": "Attendre son tour.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-TAKE-TURNS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "demander",
+                "labelFr": "Demander avant.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partager",
+                "labelFr": "Partager.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Choisissez une règle de la maison (on demande avant de prendre, on attend son tour). Demandez à l’enfant pourquoi elle existe. Puis proposez une petite situation : un seul crayon pour deux enfants. Que peut-on faire ? Écoutez son idée, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1126-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1126-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+        "usedBy": [
+          "GS:gs1126-1:choice:etendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+        "usedBy": [
+          "GS:gs1126-1:choice:plier"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Les premières gouttes tombent : Sara et sa grand-mère décrochent vite le linge.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 3: the first rain drops fall from a grey sky; Sara and her grandmother quickly take the clothes off the line and put them in a basket. Hurry but no fear. Must NOT show: folding, the inside of the house, sun.",
+        "usedBy": [
+          "GS:gs1126-1:choice:decrocher"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1126-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille porte un seau plein d’eau, lourd, à deux mains.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Matched pair with MED2-NOV-ART-GS-BUCKET-LIGHT for the word « lourd » (heavy). Same girl as the October bucket pictures (MED2-P04-ART-B3-GS-BUCKET-CARRY: about 7, braids with beads, mint T-shirt, coral skirt, sandals), same blue bucket, same garden path, same framing and scale in both pictures; only the load and the posture differ. HERE: the bucket is filled to the brim, water clearly visible from above and a few drops splashing over the rim; she carries it with BOTH hands in front of her, knees bent, body leaning back, cheeks puffed with effort, small careful steps. The heaviness must be readable at 150 px. No text, no other person. Must NOT smile broadly or walk upright with one arm.",
+        "usedBy": [
+          "GS:gs1126-2:choice:plein"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille porte un seau vide, léger, d’une seule main.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Matched pair with MED2-NOV-ART-GS-BUCKET-HEAVY for the word « léger » (light). Same girl, same blue bucket, same garden path, same framing and scale as the HEAVY picture; only the load and the posture differ. HERE: the bucket is clearly EMPTY (inside visible, dry, no water); she swings it lightly at arm's length with ONE hand, walking upright and easily, relaxed smile. No text, no other person. Must NOT show any water in or around the bucket.",
+        "usedBy": [
+          "GS:gs1126-2:choice:vide"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka donne un crayon à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1126-3:intro_illustration",
+          "GS:gs1126-3:item:partager"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-TAKE-TURNS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka attend pendant que son ami joue avec le ballon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1126-3:item:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1126-3:item:demander"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-1:intro_audio"
+        ],
+        "transcriptFr": "Parfois, on ne connaît pas un mot, mais la phrase aide à le comprendre. Grand-mère dit : « Vite, il pleut, il faut décrocher le linge, sinon il sera mouillé ! »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Sara et sa grand-mère décrochent le linge."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-1:help_audio"
+        ],
+        "transcriptFr": "Il pleut et le linge ne doit pas être mouillé. Que faut-il faire du linge sur la corde ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : décrocher, c’est enlever le linge de la corde. Elles le font vite, sous les gouttes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Décrocher, c’est enlever le linge de la corde. Regarde encore chaque image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute grand-mère : « Fais attention, ce seau est lourd, il est plein d’eau. » Avec la phrase, tu peux comprendre le mot « lourd »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la fille qui porte un seau lourd."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-2:help_audio"
+        ],
+        "transcriptFr": "Écoute encore la phrase de grand-mère. Pourquoi le seau est-il lourd ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le seau plein d’eau est lourd, difficile à porter."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce seau-là est vide : il est léger. Regarde comment la fille le porte."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-3:intro_audio"
+        ],
+        "transcriptFr": "À la maison et à l’école, il y a des règles pour bien vivre ensemble. Un grand va en parler avec toi."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-3:prompt_audio"
+        ],
+        "transcriptFr": "Parle avec le grand d’une règle et d’un bon choix. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire pourquoi on attend son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1126-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1126-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1109",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ce que je ressens",
+      "parentSummaryFr": "Votre enfant associe une sensation à la partie du corps qui la donne : toucher une éponge mouillée, voir les nuages. Ensuite, avec vous, il parle de ce qu’il ressent et s’entraîne à demander avant de toucher quelqu’un : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.MS.01",
+        "EVAR.REL.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1112-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Voici une éponge de cuisine. On ne sait pas encore si elle est sèche ou mouillée. Il faut la prendre pour le savoir.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+            "version": 1
+          },
+          "promptFr": "Avec quoi touches-tu l’éponge pour savoir si elle est mouillée ? Touche l’image.",
+          "helpFr": "Quand tu prends l’éponge, elle est froide et pleine d’eau. Quelle partie de ton corps le sent ?",
+          "positiveFr": "Oui : on touche avec les mains, et on sent que c’est mouillé.",
+          "retryFr": "Pas encore. Pour prendre l’éponge, que tends-tu vers elle ?",
+          "params": {
+            "choices": [
+              {
+                "key": "nez",
+                "labelFr": "le nez",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "l’oreille",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mains"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1112-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Dehors, il y a de gros nuages dans le ciel. Ils ne font pas de bruit, et on ne peut pas les toucher.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+            "version": 1
+          },
+          "promptFr": "Avec quoi sais-tu que les nuages sont là ? Touche l’image.",
+          "helpFr": "Les nuages ne font pas de bruit : on ne les entend pas. Il faut lever la tête vers le ciel.",
+          "positiveFr": "Oui : on voit les nuages avec les yeux.",
+          "retryFr": "Pas encore. Lève la tête vers le ciel. Qu’est-ce qui te montre les nuages ?",
+          "params": {
+            "choices": [
+              {
+                "key": "pieds",
+                "labelFr": "les pieds",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "l’oreille",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "yeux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1112-3",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.MS.01",
+          "introFr": "Avec un grand, tu vas parler de ce que tu ressens : content, triste, un peu peur. Et tu vas apprendre à demander avant de toucher quelqu’un.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Dis comment se sent Oka. Puis joue : demande « Je peux ? » avant un câlin. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde le visage d’Oka. Pour un câlin, on demande d’abord, et l’autre a le droit de dire non.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "content",
+                "labelFr": "Oka est content.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triste",
+                "labelFr": "Oka est triste.",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-SAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "demander",
+                "labelFr": "On demande d’abord.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez Oka content puis triste : « Et toi, quand es-tu content ? ». Puis jouez : avant un câlin, l’enfant demande « Je peux ? ». Répondez parfois « Non merci » : on respecte. Dites : « Ton corps est à toi. » Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1112-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une éponge de cuisine jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1112-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1112-1:choice:nez"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1112-1:choice:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1112-1:choice:oreille",
+          "MS:ms1112-2:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel avec des nuages.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1112-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux pieds nus d’un enfant.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1112-2:choice:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1112-2:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "MS:ms1112-3:intro_illustration",
+          "MS:ms1112-3:item:content"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-SAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est triste.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the okapi mascot, sad face, head slightly lowered, ears down; gentle and not distressing.",
+        "usedBy": [
+          "MS:ms1112-3:item:triste"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant demande un crayon à un autre enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1112-3:item:demander"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une éponge de cuisine. On ne sait pas encore si elle est sèche ou mouillée. Il faut la prendre pour le savoir."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi touches-tu l’éponge pour savoir si elle est mouillée ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-1:help_audio"
+        ],
+        "transcriptFr": "Quand tu prends l’éponge, elle est froide et pleine d’eau. Quelle partie de ton corps le sent ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : on touche avec les mains, et on sent que c’est mouillé."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pour prendre l’éponge, que tends-tu vers elle ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-2:intro_audio"
+        ],
+        "transcriptFr": "Dehors, il y a de gros nuages dans le ciel. Ils ne font pas de bruit, et on ne peut pas les toucher."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi sais-tu que les nuages sont là ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-2:help_audio"
+        ],
+        "transcriptFr": "Les nuages ne font pas de bruit : on ne les entend pas. Il faut lever la tête vers le ciel."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on voit les nuages avec les yeux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Lève la tête vers le ciel. Qu’est-ce qui te montre les nuages ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-3:intro_audio"
+        ],
+        "transcriptFr": "Avec un grand, tu vas parler de ce que tu ressens : content, triste, un peu peur. Et tu vas apprendre à demander avant de toucher quelqu’un."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-3:prompt_audio"
+        ],
+        "transcriptFr": "Dis comment se sent Oka. Puis joue : demande « Je peux ? » avant un câlin. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-3:help_audio"
+        ],
+        "transcriptFr": "Regarde le visage d’Oka. Pour un câlin, on demande d’abord, et l’autre a le droit de dire non."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1112-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1112-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

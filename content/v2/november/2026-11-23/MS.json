@@ -1,0 +1,597 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1116",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Chacun son tour pour se laver",
+      "parentSummaryFr": "Votre enfant range dans l’ordre les moments d’un repas d’Oka, puis les moments d’une journée, du réveil au coucher. Ensuite, avec vous, il joue à attendre son tour pour se laver les mains : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.MS.01",
+        "C1.VIVRE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1123-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Pour un repas, il y a un avant et un après. Et quand la journée finit, on va dormir. On fait les choses dans l’ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Range dans l’ordre ce que fait Oka : du premier au dernier moment.",
+          "helpFr": "Regarde chaque image. Qu’est-ce qu’Oka fait en premier ? Et tout à la fin de la journée ?",
+          "positiveFr": "Oui : Oka se lave les mains, il mange, il range son bol, et le soir il dort.",
+          "retryFr": "Pas encore. Oka dort tout à la fin de la journée. Qu’est-ce qui vient avant ?",
+          "params": {
+            "items": [
+              {
+                "key": "laver",
+                "labelFr": "Oka se lave les mains",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "Oka mange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SNACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "Oka range son bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dormir",
+                "labelFr": "Oka dort",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "ranger",
+              "dormir",
+              "laver",
+              "manger"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1123-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Une journée a un matin, un après-midi et un soir. Le soleil se lève le matin. Le soir, on allume la lampe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range la journée de l’enfant : du réveil jusqu’à la nuit.",
+          "helpFr": "Regarde chaque image : le ciel, la lumière, ce que fait l’enfant. Qu’est-ce qui vient en premier ?",
+          "positiveFr": "Oui : l’enfant se réveille, part à l’école, dîne à la lampe, puis il dort.",
+          "retryFr": "Pas encore. La journée commence au réveil. Qu’est-ce qui vient ensuite ?",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "l’enfant se réveille",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ecole",
+                "labelFr": "l’enfant part à l’école",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "diner",
+                "labelFr": "l’enfant dîne",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dormir",
+                "labelFr": "l’enfant dort",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "diner",
+              "reveil",
+              "dormir",
+              "ecole"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1123-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Au robinet, Nino et Sara attendent chacun leur tour. Avec un grand, tu vas jouer à te laver les mains chacun son tour.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+            "version": 1
+          },
+          "promptFr": "Joue avec le grand : un se lave les mains, l’autre attend. Puis on change. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Pendant que l’autre se lave, tu attends à côté. Quand il a fini, il dit « À toi ! ».",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "arriver",
+                "labelFr": "On arrive.",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "attendre",
+                "labelFr": "J’attends mon tour.",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-toi",
+                "labelFr": "À toi !",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Au lavabo ou avec une cuvette, lavez-vous les mains chacun son tour. Celui qui a fini dit « À toi ! ». Demandez : « Pourquoi attend-on ? ». Montrez le geste, sans gaspiller l’eau. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1123-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka se lave les mains avant le repas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-1:item:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SNACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka mange à table. Le soleil est haut.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-1:item:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka range son bol vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-1:item:ranger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka dort. La lune brille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-1:item:dormir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant se réveille au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-2:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le garçon part à l’école le matin, avec son sac.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Replaces a girl picture inside a sequence where every other card shows the same boy (MED2-P04-ART-B3-PS-CHILD-WAKE, WASH-DAWN, BREAKFAST-DAWN, B4-PS-CHILD-SLEEP: a Congolese boy of about 5, short black hair, blue T-shirt at home). HERE: the same boy, now in a white short-sleeved school shirt and dark blue shorts, a small brown satchel across his body, stepping out of the house door into bright morning sunlight, sun low in the sky, cheerful. Same warm painted children's-book style as those pictures. No text, no other person. Must NOT be a girl, must NOT be night or evening.",
+        "usedBy": [
+          "MS:ms1123-2:item:ecole"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant dîne à la lumière d’une lampe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-2:item:diner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant dort la nuit.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1123-2:item:dormir"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino et Sara arrivent au robinet avec leurs seaux vides. Nino est devant.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 1 of 3: Nino and Sara walk up to the tap, Nino in front and Sara just behind him; both buckets are clearly EMPTY (show the empty inside); the tap is closed, no water running, no bucket under the tap.",
+        "usedBy": [
+          "MS:ms1123-3:intro_illustration",
+          "MS:ms1123-3:item:arriver"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino remplit son seau au robinet. Sara attend derrière lui avec son seau vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 2 of 3: Nino's red bucket stands under the running tap and is half full of water, Nino holds the tap; Sara stands a step behind him, waiting calmly, holding her clearly EMPTY green bucket. Sara does not touch the tap.",
+        "usedBy": [
+          "MS:ms1123-3:item:attendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sara remplit son seau au robinet. Nino s’en va avec son seau plein.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 3 of 3: Sara's green bucket now stands under the running tap, filling with water, Sara holds the tap; Nino has stepped aside and walks away carrying his red bucket FULL of water (water visible at the brim), smiling back at Sara. No empty bucket anywhere in the picture.",
+        "usedBy": [
+          "MS:ms1123-3:item:a-toi"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-1:intro_audio"
+        ],
+        "transcriptFr": "Pour un repas, il y a un avant et un après. Et quand la journée finit, on va dormir. On fait les choses dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-1:prompt_audio"
+        ],
+        "transcriptFr": "Range dans l’ordre ce que fait Oka : du premier au dernier moment."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-1:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque image. Qu’est-ce qu’Oka fait en premier ? Et tout à la fin de la journée ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka se lave les mains, il mange, il range son bol, et le soir il dort."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Oka dort tout à la fin de la journée. Qu’est-ce qui vient avant ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-2:intro_audio"
+        ],
+        "transcriptFr": "Une journée a un matin, un après-midi et un soir. Le soleil se lève le matin. Le soir, on allume la lampe."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-2:prompt_audio"
+        ],
+        "transcriptFr": "Range la journée de l’enfant : du réveil jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-2:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque image : le ciel, la lumière, ce que fait l’enfant. Qu’est-ce qui vient en premier ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’enfant se réveille, part à l’école, dîne à la lampe, puis il dort."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La journée commence au réveil. Qu’est-ce qui vient ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-3:intro_audio"
+        ],
+        "transcriptFr": "Au robinet, Nino et Sara attendent chacun leur tour. Avec un grand, tu vas jouer à te laver les mains chacun son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-3:prompt_audio"
+        ],
+        "transcriptFr": "Joue avec le grand : un se lave les mains, l’autre attend. Puis on change. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-3:help_audio"
+        ],
+        "transcriptFr": "Pendant que l’autre se lave, tu attends à côté. Quand il a fini, il dit « À toi ! »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1123-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1123-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

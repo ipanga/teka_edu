@@ -1,0 +1,584 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1119",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Six bouchons, pas un de plus",
+      "parentSummaryFr": "Votre enfant pose exactement six bouchons comme le modèle, puis partage six bouchons : quatre dans le bol, deux dans la tasse. Il trouve aussi le groupe qui a le plus de poissons, même quand les poissons sont serrés. À la maison, si vous voulez, demandez-lui de mettre six cuillères sur la table, pas une de plus. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1126-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Regarde comment je fais. Voici une tasse comme modèle. Sur la table, je pose autant de tasses : une seule. Je regarde le modèle, je pose, je vérifie.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Mets dans le bol autant de bouchons que le modèle.",
+          "helpFr": "Compte les bouchons du modèle. Pose-les un par un en comptant. Arrête-toi au même nombre.",
+          "positiveFr": "Oui : six bouchons dans le bol, comme le modèle. Pas un de plus.",
+          "retryFr": "Pas encore. Compte les bouchons du bol, puis ceux du modèle. Est-ce pareil ?",
+          "params": {
+            "token": {
+              "labelFr": "un bouchon",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                "version": 1
+              }
+            },
+            "supply": 9,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 6
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 6
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1126-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Maintenant, il y a deux places. Il faut bien écouter combien va dans chaque place.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+            "version": 1
+          },
+          "promptFr": "Mets quatre bouchons dans le bol, et deux bouchons dans la tasse.",
+          "helpFr": "Commence par le bol : un, deux, trois, quatre. Puis la tasse : un, deux.",
+          "positiveFr": "Oui : quatre bouchons dans le bol, deux dans la tasse.",
+          "retryFr": "Pas encore. Recompte le bol : il en faut quatre. Puis la tasse : il en faut deux.",
+          "params": {
+            "token": {
+              "labelFr": "un bouchon",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                "version": 1
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 4
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                },
+                "count": 2
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1126-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Attention : des poissons écartés prennent beaucoup de place, mais ils ne sont pas forcément plus nombreux. Il faut compter.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le plus de poissons ?",
+          "helpFr": "Compte les poissons de chaque groupe, en touchant chacun une fois.",
+          "positiveFr": "Oui : ici, il y a quatre poissons, même s’ils sont serrés. C’est le plus.",
+          "retryFr": "Pas encore. La place ne compte pas : seul le nombre compte. Recompte chaque groupe.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-2-COMPACT",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1126-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse comme modèle, et une table avec une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-1:token",
+          "MS:ms1126-2:intro_illustration",
+          "MS:ms1126-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-1:target:bol",
+          "MS:ms1126-2:target:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-2:target:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-2-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1126-3:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              20,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici une tasse comme modèle. Sur la table, je pose autant de tasses : une seule. Je regarde le modèle, je pose, je vérifie."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets dans le bol autant de bouchons que le modèle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-1:help_audio"
+        ],
+        "transcriptFr": "Compte les bouchons du modèle. Pose-les un par un en comptant. Arrête-toi au même nombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six bouchons dans le bol, comme le modèle. Pas un de plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les bouchons du bol, puis ceux du modèle. Est-ce pareil ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, il y a deux places. Il faut bien écouter combien va dans chaque place."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets quatre bouchons dans le bol, et deux bouchons dans la tasse."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-2:help_audio"
+        ],
+        "transcriptFr": "Commence par le bol : un, deux, trois, quatre. Puis la tasse : un, deux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre bouchons dans le bol, deux dans la tasse."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte le bol : il en faut quatre. Puis la tasse : il en faut deux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-3:intro_audio"
+        ],
+        "transcriptFr": "Attention : des poissons écartés prennent beaucoup de place, mais ils ne sont pas forcément plus nombreux. Il faut compter."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-3:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le plus de poissons ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-3:help_audio"
+        ],
+        "transcriptFr": "Compte les poissons de chaque groupe, en touchant chacun une fois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : ici, il y a quatre poissons, même s’ils sont serrés. C’est le plus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1126-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1126-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La place ne compte pas : seul le nombre compte. Recompte chaque groupe."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

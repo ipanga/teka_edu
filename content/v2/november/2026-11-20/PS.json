@@ -1,0 +1,756 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1115",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Rouge, jaune, bleu : on range",
+      "parentSummaryFr": "Votre enfant range des objets selon leur couleur (rouge, jaune ou bleu), puis selon leur famille (les fruits ou les jouets). Ensuite, avec vous, il joue à commencer, s’arrêter et demander de l’aide pendant le rangement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.02",
+        "C1.VIVRE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1120-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Un enfant range ses affaires. Chaque chose va avec la balle de sa couleur : rouge, jaune ou bleue.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque chose avec la balle de sa couleur.",
+          "helpFr": "Regarde la couleur de la chose, puis la couleur de la balle.",
+          "positiveFr": "Oui : la tomate et le tissu sont rouges, le citron et la banane sont jaunes, la tasse et le seau sont bleus.",
+          "retryFr": "Pas encore. Une chose n’est pas avec la balle de sa couleur. Regarde bien.",
+          "params": {
+            "groups": [
+              {
+                "key": "rouge",
+                "labelFr": "la balle rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jaune",
+                "labelFr": "la balle jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bleu",
+                "labelFr": "la balle bleue",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                },
+                "groupKey": "rouge"
+              },
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                },
+                "groupKey": "jaune"
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                },
+                "groupKey": "bleu"
+              },
+              {
+                "key": "tissu",
+                "labelFr": "le tissu",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+                  "version": 1
+                },
+                "groupKey": "rouge"
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+                  "version": 1
+                },
+                "groupKey": "jaune"
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "bleu"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1120-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Maintenant, on range autrement : pas par couleur, mais par famille. D’un côté ce qu’on mange, de l’autre ce qui sert à jouer.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Range chaque image : avec les fruits ou avec les jouets.",
+          "helpFr": "Est-ce qu’on peut le manger ? Alors c’est un fruit.",
+          "positiveFr": "Oui : l’orange, l’ananas et la mangue sont des fruits ; la balle et l’anneau sont des jouets.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Se mange-t-elle, ou sert-elle à jouer ?",
+          "params": {
+            "groups": [
+              {
+                "key": "fruits",
+                "labelFr": "les fruits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-APPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jouets",
+                "labelFr": "les jouets",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "orange",
+                "labelFr": "l’orange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                },
+                "groupKey": "fruits"
+              },
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                },
+                "groupKey": "jouets"
+              },
+              {
+                "key": "ananas",
+                "labelFr": "l’ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                },
+                "groupKey": "fruits"
+              },
+              {
+                "key": "anneau",
+                "labelFr": "l’anneau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-ANNEAU",
+                  "version": 1
+                },
+                "groupKey": "jouets"
+              },
+              {
+                "key": "mangue",
+                "labelFr": "la mangue",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+                  "version": 1
+                },
+                "groupKey": "fruits"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1120-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Ranger ensemble, c’est un jeu. On commence, on s’arrête, et on peut demander de l’aide.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+            "version": 1
+          },
+          "promptFr": "Range avec un grand : commence, arrête-toi au mot « stop », demande de l’aide. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Si c’est trop lourd, tu dis : « Aide-moi, s’il te plaît. »",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "range",
+                "labelFr": "On range.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "Stop !",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aide",
+                "labelFr": "Aide-moi.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Rangez ensemble quelques jouets. Dites « On commence ! », puis « Stop ! » : tout le monde s’arrête. Recommencez. Avec une boîte un peu lourde, l’enfant dit « Aide-moi, s’il te plaît » et vous aidez. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1120-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant range une balle dans un panier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:intro_illustration",
+          "PS:ps1120-3:item:range"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:group:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:group:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:group:bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:tomate"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tissu rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:tissu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-1:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:group:fruits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:group:jouets"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:item:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-ANNEAU",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un anneau en bois bleu-vert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:item:anneau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-2:item:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-3:intro_illustration",
+          "PS:ps1120-3:item:aide"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1120-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-1:intro_audio"
+        ],
+        "transcriptFr": "Un enfant range ses affaires. Chaque chose va avec la balle de sa couleur : rouge, jaune ou bleue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque chose avec la balle de sa couleur."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-1:help_audio"
+        ],
+        "transcriptFr": "Regarde la couleur de la chose, puis la couleur de la balle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la tomate et le tissu sont rouges, le citron et la banane sont jaunes, la tasse et le seau sont bleus."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une chose n’est pas avec la balle de sa couleur. Regarde bien."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, on range autrement : pas par couleur, mais par famille. D’un côté ce qu’on mange, de l’autre ce qui sert à jouer."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : avec les fruits ou avec les jouets."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-2:help_audio"
+        ],
+        "transcriptFr": "Est-ce qu’on peut le manger ? Alors c’est un fruit."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’orange, l’ananas et la mangue sont des fruits ; la balle et l’anneau sont des jouets."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Se mange-t-elle, ou sert-elle à jouer ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-3:intro_audio"
+        ],
+        "transcriptFr": "Ranger ensemble, c’est un jeu. On commence, on s’arrête, et on peut demander de l’aide."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-3:prompt_audio"
+        ],
+        "transcriptFr": "Range avec un grand : commence, arrête-toi au mot « stop », demande de l’aide. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-3:help_audio"
+        ],
+        "transcriptFr": "Si c’est trop lourd, tu dis : « Aide-moi, s’il te plaît. »"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1120-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1120-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

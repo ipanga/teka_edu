@@ -1,0 +1,542 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1118",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "J’écoute bien, je dis bien",
+      "parentSummaryFr": "Votre enfant écoute des mots qui commencent pareil (poule, poupée, poussin ; poisson, poivron) et touche l’image du mot entendu. Ensuite, avec vous, il entend des mots bien dits et les répète s’il en a envie. Ce moment se fait avec vous ; l’application n’écoute pas votre enfant. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.PS.01",
+        "LAN.ARTIC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1125-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Des mots peuvent commencer pareil et finir autrement. Écoute bien chaque mot jusqu’au bout.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la poupée.",
+          "helpFr": "Écoute bien : « poupée ». Redis-le avec moi, jusqu’au bout.",
+          "positiveFr": "Oui, c’est la poupée.",
+          "retryFr": "Pas encore. Écoute encore : « poupée ». Les trois mots commencent pareil : écoute bien la fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "poule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poupee",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poupee"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1125-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Écoute encore. Ces mots commencent pareil, mais la fin change.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+            "version": 1
+          },
+          "promptFr": "Touche le poivron.",
+          "helpFr": "Écoute bien : « poivron ». Pas « poisson ». Redis-le avec moi, jusqu’au bout.",
+          "positiveFr": "Oui, c’est le poivron.",
+          "retryFr": "Pas encore. Écoute encore : « poivron ». Redis-le tout doucement, jusqu’au bout.",
+          "params": {
+            "choices": [
+              {
+                "key": "poisson",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marmite",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poivron",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poivron"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1125-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.PS.01",
+          "introFr": "Un grand va dire des mots qui se ressemblent, bien clairement. Écoute, puis répète si tu veux.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute les mots du grand et répète-les. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien la fin de chaque mot.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balai",
+                "labelFr": "le balai",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "le poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites deux mots l’un après l’autre, lentement et clairement : « balle », « balai ». L’enfant écoute, puis répète s’il veut. Ne corrigez pas : redites simplement le mot bien. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1125-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-1:intro_illustration",
+          "PS:ps1125-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-1:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-1:choice:poupee"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-1:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-2:choice:poisson",
+          "PS:ps1125-3:item:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-2:choice:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poivron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-2:choice:poivron",
+          "PS:ps1125-3:item:poivron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-3:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1125-3:item:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-1:intro_audio"
+        ],
+        "transcriptFr": "Des mots peuvent commencer pareil et finir autrement. Écoute bien chaque mot jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la poupée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-1:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : « poupée ». Redis-le avec moi, jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la poupée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « poupée ». Les trois mots commencent pareil : écoute bien la fin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute encore. Ces mots commencent pareil, mais la fin change."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le poivron."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-2:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : « poivron ». Pas « poisson ». Redis-le avec moi, jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le poivron."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « poivron ». Redis-le tout doucement, jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-3:intro_audio"
+        ],
+        "transcriptFr": "Un grand va dire des mots qui se ressemblent, bien clairement. Écoute, puis répète si tu veux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute les mots du grand et répète-les. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-3:help_audio"
+        ],
+        "transcriptFr": "Écoute bien la fin de chaque mot."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1125-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1125-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

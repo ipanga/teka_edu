@@ -1,0 +1,698 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1110",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Plat ou en volume ?",
+      "parentSummaryFr": "Votre enfant sépare les formes plates (carré, rond, triangle) des objets en volume (cube, cylindre, cône), range des carrés et des triangles même tournés, puis reconnaît le cube. À la maison, si vous voulez, cherchez ensemble une boîte (en volume) et une feuille de papier (plate). C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1113-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Une forme plate est toute mince, comme dessinée sur une feuille. Un objet en volume est épais : on peut le prendre dans la main et en faire le tour. La feuille de papier, c’est pour les formes plates. La boîte, c’est pour les objets en volume.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : forme plate, ou objet en volume.",
+          "helpFr": "Demande-toi : est-ce que je pourrais le tenir dans ma main, et en faire le tour ?",
+          "positiveFr": "Oui : le cube, le cylindre et le cône sont en volume. Le carré, le rond et le triangle sont plats.",
+          "retryFr": "Pas encore. Une image n’est pas au bon endroit. Est-elle mince comme une feuille, ou épaisse ?",
+          "params": {
+            "groups": [
+              {
+                "key": "plat",
+                "labelFr": "plat, comme la feuille",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "volume",
+                "labelFr": "en volume, comme la boîte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "cube",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+                  "version": 1
+                },
+                "groupKey": "volume"
+              },
+              {
+                "key": "carre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                },
+                "groupKey": "plat"
+              },
+              {
+                "key": "cone",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CONE",
+                  "version": 1
+                },
+                "groupKey": "volume"
+              },
+              {
+                "key": "rond",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                },
+                "groupKey": "plat"
+              },
+              {
+                "key": "cylindre",
+                "labelFr": "cinquième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+                  "version": 1
+                },
+                "groupKey": "volume"
+              },
+              {
+                "key": "triangle",
+                "labelFr": "sixième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                },
+                "groupKey": "plat"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1113-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Une forme qui tourne garde son nom. Un carré posé sur une pointe reste un carré : il a toujours quatre côtés pareils.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec le carré ou avec le triangle.",
+          "helpFr": "Compte les côtés avec ton doigt. Trois côtés, c’est un triangle. Quatre côtés pareils, c’est un carré.",
+          "positiveFr": "Oui : tournés ou pas, les carrés ont quatre côtés et les triangles en ont trois.",
+          "retryFr": "Pas encore. Une forme n’est pas au bon endroit. Compte ses côtés.",
+          "params": {
+            "groups": [
+              {
+                "key": "carre",
+                "labelFr": "le carré",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "le triangle",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "a",
+                "labelFr": "première forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carre"
+              },
+              {
+                "key": "b",
+                "labelFr": "deuxième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+                  "version": 1
+                },
+                "groupKey": "triangle"
+              },
+              {
+                "key": "c",
+                "labelFr": "troisième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+                  "version": 1
+                },
+                "groupKey": "triangle"
+              },
+              {
+                "key": "d",
+                "labelFr": "quatrième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+                  "version": 1
+                },
+                "groupKey": "carre"
+              },
+              {
+                "key": "e",
+                "labelFr": "cinquième forme",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                },
+                "groupKey": "triangle"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1113-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Une feuille de papier est plate. Un dé à jouer, lui, est en volume, et toutes ses faces sont des carrés.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "version": 1
+          },
+          "promptFr": "Touche le cube.",
+          "helpFr": "Le cube est en volume, comme une petite boîte, et toutes ses faces sont carrées.",
+          "positiveFr": "Oui : c’est le cube. On peut le prendre dans la main.",
+          "retryFr": "Pas encore. Cherche un objet épais, avec des faces carrées, pas une forme plate.",
+          "params": {
+            "choices": [
+              {
+                "key": "cylindre",
+                "labelFr": "le cylindre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "le carré",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cube",
+                "labelFr": "le cube",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cube"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1113-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1113-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une feuille de papier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1113-1:group:plat",
+          "MS:ms1113-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une grande boîte carrée près d’un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1113-1:group:volume"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cube en bois.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cube in simple perspective so it reads as a solid.",
+        "usedBy": [
+          "MS:ms1113-1:item:cube",
+          "MS:ms1113-3:choice:cube"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1113-1:item:carre",
+          "MS:ms1113-3:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cône en bois.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cone standing on its base, simple perspective.",
+        "usedBy": [
+          "MS:ms1113-1:item:cone"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1113-1:item:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cylindre en bois.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cylinder standing upright, simple perspective.",
+        "usedBy": [
+          "MS:ms1113-1:item:cylindre",
+          "MS:ms1113-3:choice:cylindre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red triangle card.",
+        "usedBy": [
+          "MS:ms1113-1:item:triangle",
+          "MS:ms1113-2:item:e"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré rouge, posé sur une pointe.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red square (turned) card.",
+        "usedBy": [
+          "MS:ms1113-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square card.",
+        "usedBy": [
+          "MS:ms1113-2:group:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green triangle card.",
+        "usedBy": [
+          "MS:ms1113-2:group:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré violet, posé sur une pointe.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple square (turned) card.",
+        "usedBy": [
+          "MS:ms1113-2:item:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle jaune, la pointe en bas.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow triangle (turned) card.",
+        "usedBy": [
+          "MS:ms1113-2:item:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle violet, la pointe sur le côté.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple triangle (side) card.",
+        "usedBy": [
+          "MS:ms1113-2:item:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré jaune.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow square card.",
+        "usedBy": [
+          "MS:ms1113-2:item:d"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-1:intro_audio"
+        ],
+        "transcriptFr": "Une forme plate est toute mince, comme dessinée sur une feuille. Un objet en volume est épais : on peut le prendre dans la main et en faire le tour. La feuille de papier, c’est pour les formes plates. La boîte, c’est pour les objets en volume."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : forme plate, ou objet en volume."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-1:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : est-ce que je pourrais le tenir dans ma main, et en faire le tour ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le cube, le cylindre et le cône sont en volume. Le carré, le rond et le triangle sont plats."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas au bon endroit. Est-elle mince comme une feuille, ou épaisse ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-2:intro_audio"
+        ],
+        "transcriptFr": "Une forme qui tourne garde son nom. Un carré posé sur une pointe reste un carré : il a toujours quatre côtés pareils."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec le carré ou avec le triangle."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-2:help_audio"
+        ],
+        "transcriptFr": "Compte les côtés avec ton doigt. Trois côtés, c’est un triangle. Quatre côtés pareils, c’est un carré."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : tournés ou pas, les carrés ont quatre côtés et les triangles en ont trois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une forme n’est pas au bon endroit. Compte ses côtés."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-3:intro_audio"
+        ],
+        "transcriptFr": "Une feuille de papier est plate. Un dé à jouer, lui, est en volume, et toutes ses faces sont des carrés."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le cube."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-3:help_audio"
+        ],
+        "transcriptFr": "Le cube est en volume, comme une petite boîte, et toutes ses faces sont carrées."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le cube. On peut le prendre dans la main."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1113-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1113-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche un objet épais, avec des faces carrées, pas une forme plate."
+      }
+    ]
+  }
+}

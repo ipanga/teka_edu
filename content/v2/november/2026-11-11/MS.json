@@ -1,0 +1,704 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1108",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je compte les syllabes des fruits",
+      "parentSummaryFr": "Votre enfant dit le nom de fruits et d’objets en tapant les syllabes, puis les range selon le nombre de syllabes (une, deux ou trois). Ensuite, avec vous, il écoute et répète des mots qui se ressemblent (poisson, poussin) : l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.MS.01",
+        "LAN.ARTIC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1111-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Un mot se coupe en morceaux qu’on tape dans les mains. Écoute : « bol », un clap. « Ci, tron », deux claps. On dit le mot comme on le parle, sans traîner à la fin.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps.",
+          "helpFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
+          "positiveFr": "Oui : « pomme » et « mangue », un clap. « O, range », « to, mate », « poi, vron », deux claps.",
+          "retryFr": "Pas encore. Une image n’est pas au bon endroit. Redis son nom en tapant, lentement.",
+          "params": {
+            "groups": [
+              {
+                "key": "un",
+                "labelFr": "un clap",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deux claps",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                },
+                "groupKey": "un"
+              },
+              {
+                "key": "orange",
+                "labelFr": "l’orange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "mangue",
+                "labelFr": "la mangue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                },
+                "groupKey": "un"
+              },
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1111-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Certains mots sont plus longs. Écoute : « ba, nane », deux claps. Il y a aussi des mots à trois claps.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : deux claps ou trois claps.",
+          "helpFr": "Tape le nom de l’image, et compte tes claps sur tes doigts.",
+          "positiveFr": "Oui : « a, na, nas », « a, ro, soir » et « pa, ra, pluie », trois claps. « Cui, llère » et « pou, pée », deux claps.",
+          "retryFr": "Pas encore. Redis le nom en tapant fort chaque morceau, puis compte tes doigts.",
+          "params": {
+            "groups": [
+              {
+                "key": "deux",
+                "labelFr": "deux claps",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "trois claps",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "ananas",
+                "labelFr": "l’ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "l’arrosoir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "poupee",
+                "labelFr": "la poupée",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1111-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.MS.01",
+          "introFr": "Certains mots se ressemblent beaucoup. Avec un grand, tu vas les écouter et les redire bien clairement.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand dire deux mots, puis redis-les. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche du grand quand il parle. Dis chaque mot lentement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "poisson",
+                "labelFr": "poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « poisson » puis « poussin », lentement, face à l’enfant. Il répète. Demandez : « C’est pareil ? ». Faites de même avec « bouchon, bouton ». Montrez l’image du mot dit. Une imitation approximative suffit. Sans noter, sans corriger."
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1111-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1111-1:group:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1111-1:group:deux",
+          "MS:ms1111-2:group:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-1:item:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-1:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-1:item:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-1:item:tomate"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poivron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-1:item:poivron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1111-2:group:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-2:item:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-2:item:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-2:item:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-2:item:poupee"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-2:item:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-3:item:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1111-3:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-1:intro_audio"
+        ],
+        "transcriptFr": "Un mot se coupe en morceaux qu’on tape dans les mains. Écoute : « bol », un clap. « Ci, tron », deux claps. On dit le mot comme on le parle, sans traîner à la fin."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-1:prompt_audio"
+        ],
+        "transcriptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « pomme » et « mangue », un clap. « O, range », « to, mate », « poi, vron », deux claps."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas au bon endroit. Redis son nom en tapant, lentement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-2:intro_audio"
+        ],
+        "transcriptFr": "Certains mots sont plus longs. Écoute : « ba, nane », deux claps. Il y a aussi des mots à trois claps."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : deux claps ou trois claps."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-2:help_audio"
+        ],
+        "transcriptFr": "Tape le nom de l’image, et compte tes claps sur tes doigts."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « a, na, nas », « a, ro, soir » et « pa, ra, pluie », trois claps. « Cui, llère » et « pou, pée », deux claps."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis le nom en tapant fort chaque morceau, puis compte tes doigts."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-3:intro_audio"
+        ],
+        "transcriptFr": "Certains mots se ressemblent beaucoup. Avec un grand, tu vas les écouter et les redire bien clairement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand dire deux mots, puis redis-les. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche du grand quand il parle. Dis chaque mot lentement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1111-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1111-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

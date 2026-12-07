@@ -1,0 +1,678 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1102",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-03",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le nombre sous toutes ses formes",
+      "parentSummaryFr": "Votre enfant relie un nombre à ses différentes formes : le chiffre écrit, le mot entendu, une carte à points et une collection. Il range des cartes sous sept ou neuf, retrouve le chiffre du mot « dix » sans le confondre avec « six », puis range d’autres cartes sous sept ou dix. À la maison, si vous voulez, montrez un nombre avec vos doigts et demandez-lui de le dire. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.03"
+      ],
+      "activities": [
+        {
+          "key": "gs1103-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Un nombre peut se montrer de plusieurs façons. Voici le chiffre quatre. On peut aussi le dire, montrer quatre points, ou quatre objets.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMERAL-4",
+            "version": 1
+          },
+          "promptFr": "Range chaque carte sous le bon nombre : sept ou neuf.",
+          "helpFr": "Compte les points ou les objets de la carte, en touchant chacun une seule fois.",
+          "positiveFr": "Oui : chaque carte est sous son nombre, sept ou neuf.",
+          "retryFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la doucement.",
+          "params": {
+            "groups": [
+              {
+                "key": "sept",
+                "labelFr": "le nombre sept",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "neuf",
+                "labelFr": "le nombre neuf",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-9",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "points-9",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-9",
+                  "version": 1
+                },
+                "groupKey": "neuf"
+              },
+              {
+                "key": "coquillages-7",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-SHELL-7",
+                  "version": 1
+                },
+                "groupKey": "sept"
+              },
+              {
+                "key": "points-7",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-7",
+                  "version": 1
+                },
+                "groupKey": "sept"
+              },
+              {
+                "key": "coquillages-9",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-SHELL-9",
+                  "version": 1
+                },
+                "groupKey": "neuf"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1103-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Certains mots de nombres se ressemblent. Il faut bien écouter le mot entier avant de choisir le chiffre.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMERAL-1",
+            "version": 1
+          },
+          "promptFr": "Écoute bien : « dix ». Touche ce nombre.",
+          "helpFr": "Redis le mot tout doucement. Il y a des nombres qui sonnent presque pareil.",
+          "positiveFr": "Oui : « dix » s’écrit avec le chiffre un et le chiffre zéro.",
+          "retryFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Redis-le tout doucement, puis cherche.",
+          "params": {
+            "choices": [
+              {
+                "key": "six",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dix",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-10",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dix"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1103-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Sur les cartes à points, la rangée du haut a toujours cinq points. Pars de cinq, puis continue en bas : ça aide à compter vite.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-DOTS-8",
+            "version": 1
+          },
+          "promptFr": "Range chaque carte sous le bon nombre : sept ou dix.",
+          "helpFr": "Pour les points, pars de cinq en haut et continue en bas. Pour les objets, touche chacun une fois.",
+          "positiveFr": "Oui : chaque carte est sous son nombre, sept ou dix.",
+          "retryFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque point ou chaque objet.",
+          "params": {
+            "groups": [
+              {
+                "key": "sept",
+                "labelFr": "le nombre sept",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dix",
+                "labelFr": "le nombre dix",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-10",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "points-10",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-10",
+                  "version": 1
+                },
+                "groupKey": "dix"
+              },
+              {
+                "key": "cailloux-7",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+                  "version": 1
+                },
+                "groupKey": "sept"
+              },
+              {
+                "key": "graines-10",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-SEED-10",
+                  "version": 1
+                },
+                "groupKey": "dix"
+              },
+              {
+                "key": "points-7",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-7",
+                  "version": 1
+                },
+                "groupKey": "sept"
+              },
+              {
+                "key": "cailloux-10",
+                "labelFr": "cinquième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-10",
+                  "version": 1
+                },
+                "groupKey": "dix"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1103-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 7.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 7, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-1:group:sept",
+          "GS:gs1103-3:group:sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 9.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 9, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-1:group:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec neuf points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 9 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1103-1:item:points-9"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-SHELL-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sept coquillages.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 7 copies of the library sprite MED2-PILOT-ART-SHELL, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1103-1:item:coquillages-7"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec sept points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 7 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1103-1:item:points-7",
+          "GS:gs1103-3:item:points-7"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-SHELL-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Neuf coquillages.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 9 copies of the library sprite MED2-PILOT-ART-SHELL, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1103-1:item:coquillages-9"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 6, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-2:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le nombre 10.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 10, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-2:choice:dix",
+          "GS:gs1103-3:group:dix"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1103-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec huit points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 8 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1103-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec dix points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 10 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1103-3:item:points-10"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sept cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 7 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1103-3:item:cailloux-7"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-SEED-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dix graines.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1103-3:item:graines-10"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dix cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1103-3:item:cailloux-10"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-1:intro_audio"
+        ],
+        "transcriptFr": "Un nombre peut se montrer de plusieurs façons. Voici le chiffre quatre. On peut aussi le dire, montrer quatre points, ou quatre objets."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque carte sous le bon nombre : sept ou neuf."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-1:help_audio"
+        ],
+        "transcriptFr": "Compte les points ou les objets de la carte, en touchant chacun une seule fois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque carte est sous son nombre, sept ou neuf."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la doucement."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-2:intro_audio"
+        ],
+        "transcriptFr": "Certains mots de nombres se ressemblent. Il faut bien écouter le mot entier avant de choisir le chiffre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute bien : « dix ». Touche ce nombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-2:help_audio"
+        ],
+        "transcriptFr": "Redis le mot tout doucement. Il y a des nombres qui sonnent presque pareil."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « dix » s’écrit avec le chiffre un et le chiffre zéro."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Redis-le tout doucement, puis cherche."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-3:intro_audio"
+        ],
+        "transcriptFr": "Sur les cartes à points, la rangée du haut a toujours cinq points. Pars de cinq, puis continue en bas : ça aide à compter vite."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque carte sous le bon nombre : sept ou dix."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-3:help_audio"
+        ],
+        "transcriptFr": "Pour les points, pars de cinq en haut et continue en bas. Pour les objets, touche chacun une fois."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque carte est sous son nombre, sept ou dix."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1103-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1103-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la en touchant chaque point ou chaque objet."
+      }
+    ]
+  }
+}

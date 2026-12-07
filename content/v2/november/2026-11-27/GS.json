@@ -1,0 +1,645 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1120",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La lettre et le son",
+      "parentSummaryFr": "Votre enfant s’exerce à repérer la lettre du début de « Nino » et de « une » parmi des lettres qui se ressemblent, puis range des images selon le début de leur nom : comme « balle » ou comme « pomme ». On écoute des mots entiers, jamais un son tout seul. C’est un entraînement, pas une lecture. À la maison, si vous voulez, cherchez la première lettre de son prénom. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01",
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1127-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Un prénom s’écrit avec une capitale au début. Écoute : « Nino ». Quelle lettre est au début ?",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre du début de « Nino ».",
+          "helpFr": "Dis « Nino » tout doucement. Pense à d’autres mots qui commencent pareil, comme « nez » ou « nid ». Quelle lettre écrit ce début ?",
+          "positiveFr": "Oui : « Nino » commence par la lettre N.",
+          "retryFr": "Pas encore. Redis « Nino » tout doucement, puis le nom de chaque lettre.",
+          "params": {
+            "choices": [
+              {
+                "key": "n",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-N-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "i",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "u",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "n"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1127-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Le petit mot « une » s’écrit avec trois lettres minuscules. Écoute : « une ». Quelle lettre est au début ?",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la première lettre du mot « une ».",
+          "helpFr": "Dis « une » tout doucement. Le mot commence comme le nom d’une lettre : laquelle ?",
+          "positiveFr": "Oui : c’est le u, ouvert en haut.",
+          "retryFr": "Pas encore. Redis « une » : son début s’entend comme le nom d’une lettre. Cherche-la.",
+          "params": {
+            "choices": [
+              {
+                "key": "n",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "u",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "m",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "u"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1127-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Certains mots commencent presque pareil : « balle » et « pomme ». Les lèvres se ferment pour les deux, mais le début n’est pas le même.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : son nom commence comme « balle », ou comme « pomme ».",
+          "helpFr": "Dis le nom de l’image, puis « balle » et « pomme ». Lequel commence pareil ?",
+          "positiveFr": "Oui : « banane », « bouton », « bol » commencent comme « balle ». « Poule », « poupée », « pain » commencent comme « pomme ».",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom tout doucement.",
+          "params": {
+            "groups": [
+              {
+                "key": "b",
+                "labelFr": "comme « balle »",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "p",
+                "labelFr": "comme « pomme »",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                },
+                "groupKey": "b"
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                },
+                "groupKey": "p"
+              },
+              {
+                "key": "bouton",
+                "labelFr": "le bouton",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "version": 1
+                },
+                "groupKey": "b"
+              },
+              {
+                "key": "poupee",
+                "labelFr": "la poupée",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+                  "version": 1
+                },
+                "groupKey": "p"
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "b"
+              },
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                },
+                "groupKey": "p"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1127-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-1:intro_illustration",
+          "GS:gs1127-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-N-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre N en capitale d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic capital N, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1127-1:choice:n"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre I en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital I, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1127-1:choice:i"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre U en capitale d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic capital U, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1127-1:choice:u"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre n en minuscule d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic lower-case n, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1127-2:choice:n"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre u en minuscule d’imprimerie.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Typographic lower-case u, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1127-2:choice:u"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre m en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case m, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1127-2:choice:m"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:intro_illustration",
+          "GS:gs1127-3:group:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:group:p"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:item:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bouton de chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:item:bouton"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:item:poupee"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:item:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1127-3:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-1:intro_audio"
+        ],
+        "transcriptFr": "Un prénom s’écrit avec une capitale au début. Écoute : « Nino ». Quelle lettre est au début ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre du début de « Nino »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-1:help_audio"
+        ],
+        "transcriptFr": "Dis « Nino » tout doucement. Pense à d’autres mots qui commencent pareil, comme « nez » ou « nid ». Quelle lettre écrit ce début ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « Nino » commence par la lettre N."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis « Nino » tout doucement, puis le nom de chaque lettre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-2:intro_audio"
+        ],
+        "transcriptFr": "Le petit mot « une » s’écrit avec trois lettres minuscules. Écoute : « une ». Quelle lettre est au début ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la première lettre du mot « une »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-2:help_audio"
+        ],
+        "transcriptFr": "Dis « une » tout doucement. Le mot commence comme le nom d’une lettre : laquelle ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le u, ouvert en haut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis « une » : son début s’entend comme le nom d’une lettre. Cherche-la."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-3:intro_audio"
+        ],
+        "transcriptFr": "Certains mots commencent presque pareil : « balle » et « pomme ». Les lèvres se ferment pour les deux, mais le début n’est pas le même."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : son nom commence comme « balle », ou comme « pomme »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-3:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de l’image, puis « balle » et « pomme ». Lequel commence pareil ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « banane », « bouton », « bol » commencent comme « balle ». « Poule », « poupée », « pain » commencent comme « pomme »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1127-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1127-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Redis son nom tout doucement."
+      }
+    ]
+  }
+}

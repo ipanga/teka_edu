@@ -1,0 +1,592 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1121",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le grand jeu de novembre",
+      "parentSummaryFr": "Votre enfant revoit ce qu’il a découvert en novembre : il complète une file qui se répète, il range des images selon que la chose est sur ou dans un objet, puis il reconnaît une file bien faite. À la maison, si vous voulez, cachez un jouet dans une boîte et demandez où il est. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.PS.01",
+        "TEM.SPACE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1130-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Dernier jour de novembre ! Oka aligne des légumes et des fruits sur la natte. À la fin, il y a une place vide.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-ABABX-TOMATO-LEMON",
+            "version": 1
+          },
+          "promptFr": "Écoute : tomate, citron, tomate, citron. Qu’est-ce qui vient après ?",
+          "helpFr": "Dis la file avec moi, et continue : tomate, citron, tomate, citron.",
+          "positiveFr": "Oui : après le citron revient la tomate.",
+          "retryFr": "Pas encore. Tomate, citron, chacun à son tour. Après le citron ?",
+          "params": {
+            "choices": [
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "orange",
+                "labelFr": "l’orange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tomate"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1130-2",
+          "kind": "sort_by_group",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Ici, la tasse est sur la table : posée dessus. Là, la banane est dans le panier : à l’intérieur.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-POS-CUP-ON-TABLE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : avec « sur » ou avec « dans ».",
+          "helpFr": "Dessus, c’est « sur ». À l’intérieur, c’est « dans ».",
+          "positiveFr": "Oui : sur la chaise et sur la table, c’est « sur ». Dans le panier et dans le seau, c’est « dans ».",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Est-ce dessus, ou à l’intérieur ?",
+          "params": {
+            "groups": [
+              {
+                "key": "sur",
+                "labelFr": "sur",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-CUP-ON-TABLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dans",
+                "labelFr": "dans",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BASKET",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "balle-chaise",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BALL-ON-CHAIR",
+                  "version": 1
+                },
+                "groupKey": "sur"
+              },
+              {
+                "key": "balle-panier",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BALL-IN-BASKET",
+                  "version": 1
+                },
+                "groupKey": "dans"
+              },
+              {
+                "key": "banane-table",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-ON-TABLE",
+                  "version": 1
+                },
+                "groupKey": "sur"
+              },
+              {
+                "key": "banane-seau",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "dans"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1130-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Une bonne file revient toujours pareil. Regarde : feuille, fleur, feuille, fleur.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-PAT-ABABX-LEAF-FLOWER",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la tasse et le bol reviennent chacun à son tour.",
+          "helpFr": "Montre chaque image : tasse, bol, tasse, bol. Est-ce toujours comme ça ?",
+          "positiveFr": "Oui : tasse, bol, tasse, bol. Chacun revient à son tour.",
+          "retryFr": "Pas encore. Dans cette file, il y a deux bols ensemble. Cherche tasse, bol, tasse, bol.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux-bols",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABBABB-CUP-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tour",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-PAT-ABABAB-CUP-BOWL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tour"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1130-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABX-TOMATO-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : tomate, citron, tomate, citron, puis une place vide.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 5 places, left to right: ABABX (X = empty dashed place). Library sprites TOMATO, LEMON, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1130-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1130-1:choice:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1130-1:choice:tomate"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1130-1:choice:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-CUP-ON-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La tasse est sur la table.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite CUP placed on the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1130-2:intro_illustration",
+          "PS:ps1130-2:group:sur"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La banane est dans le panier.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed in the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1130-2:group:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BALL-ON-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est sur la chaise.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BALL placed on the library sprite CHAIR, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1130-2:item:balle-chaise"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BALL-IN-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La balle est dans le panier.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BALL placed in the library sprite BASKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1130-2:item:balle-panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BANANA-ON-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La banane est sur la table.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed on the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1130-2:item:banane-table"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-POS-BANANA-IN-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La banane est dans le seau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Library sprite BANANA placed in the library sprite BUCKET, on one ground line; same sizes in the whole POS series.",
+        "usedBy": [
+          "PS:ps1130-2:item:banane-seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABX-LEAF-FLOWER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : feuille, fleur, feuille, fleur, puis une place vide.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 5 places, left to right: ABABX (X = empty dashed place). Library sprites LEAF, FLOWER, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1130-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABBABB-CUP-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : tasse, bol, bol, tasse, bol, bol.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABBABB (X = empty dashed place). Library sprites CUP, BOWL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1130-3:choice:deux-bols"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-PAT-ABABAB-CUP-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file : tasse, bol, tasse, bol, tasse, bol.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Pattern strip of 6 places, left to right: ABABAB (X = empty dashed place). Library sprites CUP, BOWL, same size, evenly spaced on one line. No numbers.",
+        "usedBy": [
+          "PS:ps1130-3:choice:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-1:intro_audio"
+        ],
+        "transcriptFr": "Dernier jour de novembre ! Oka aligne des légumes et des fruits sur la natte. À la fin, il y a une place vide."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : tomate, citron, tomate, citron. Qu’est-ce qui vient après ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-1:help_audio"
+        ],
+        "transcriptFr": "Dis la file avec moi, et continue : tomate, citron, tomate, citron."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après le citron revient la tomate."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tomate, citron, chacun à son tour. Après le citron ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-2:intro_audio"
+        ],
+        "transcriptFr": "Ici, la tasse est sur la table : posée dessus. Là, la banane est dans le panier : à l’intérieur."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : avec « sur » ou avec « dans »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-2:help_audio"
+        ],
+        "transcriptFr": "Dessus, c’est « sur ». À l’intérieur, c’est « dans »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : sur la chaise et sur la table, c’est « sur ». Dans le panier et dans le seau, c’est « dans »."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Est-ce dessus, ou à l’intérieur ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-3:intro_audio"
+        ],
+        "transcriptFr": "Une bonne file revient toujours pareil. Regarde : feuille, fleur, feuille, fleur."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la tasse et le bol reviennent chacun à son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-3:help_audio"
+        ],
+        "transcriptFr": "Montre chaque image : tasse, bol, tasse, bol. Est-ce toujours comme ça ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : tasse, bol, tasse, bol. Chacun revient à son tour."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1130-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1130-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette file, il y a deux bols ensemble. Cherche tasse, bol, tasse, bol."
+      }
+    ]
+  }
+}

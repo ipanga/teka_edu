@@ -1,0 +1,600 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1110",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "L’ombre du fruit",
+      "parentSummaryFr": "Votre enfant reconnaît l’ombre d’un fruit : l’ananas, la mangue, puis il range des ombres grandes et petites avec la banane ou avec la pomme. Une ombre garde la forme, même petite. Dehors, si vous voulez, regardez ensemble l’ombre d’un objet au soleil. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1113-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici l’ananas. Il a des feuilles pointues en haut. Son ombre a la même forme, toute sombre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+            "version": 1
+          },
+          "promptFr": "Touche l’ombre de l’ananas.",
+          "helpFr": "Cherche les feuilles pointues en haut de l’ombre.",
+          "positiveFr": "Oui, c’est l’ombre de l’ananas.",
+          "retryFr": "Pas encore. L’ananas a des feuilles pointues en haut. Cherche-les.",
+          "params": {
+            "choices": [
+              {
+                "key": "banane",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BANANA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "feuille",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-LEAF",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ananas",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ananas"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1113-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici une mangue. Elle est allongée, sans tige. Son ombre a la même forme.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-MANGO",
+            "version": 2
+          },
+          "promptFr": "Touche l’ombre de la mangue.",
+          "helpFr": "La mangue est un peu allongée. Elle n’a pas de tige ni de feuille en haut.",
+          "positiveFr": "Oui, c’est l’ombre de la mangue.",
+          "retryFr": "Pas encore. La pomme a une tige, la balle est toute ronde. Cherche la forme allongée.",
+          "params": {
+            "choices": [
+              {
+                "key": "pomme",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-APPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-MANGO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mangue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1113-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Une ombre peut être grande ou petite : la forme reste la même. Regarde la forme, pas la taille.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque ombre : avec la banane ou avec la pomme.",
+          "helpFr": "Regarde la forme : une banane est courbée, une pomme est ronde avec une tige.",
+          "positiveFr": "Oui : les ombres courbées vont avec la banane, les rondes avec la pomme.",
+          "retryFr": "Pas encore. Une ombre n’est pas à sa place. Regarde sa forme, pas sa taille.",
+          "params": {
+            "groups": [
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "o1",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-APPLE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "pomme"
+              },
+              {
+                "key": "o2",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BANANA",
+                  "version": 1
+                },
+                "groupKey": "banane"
+              },
+              {
+                "key": "o3",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-APPLE",
+                  "version": 1
+                },
+                "groupKey": "pomme"
+              },
+              {
+                "key": "o4",
+                "labelFr": "quatrième ombre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SIL-BANANA-SMALL",
+                  "version": 1
+                },
+                "groupKey": "banane"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1113-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1113-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une banane.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1113-1:choice:banane",
+          "PS:ps1113-3:item:o2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une feuille.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1113-1:choice:feuille"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un ananas.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-PINEAPPLE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1113-1:choice:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1113-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une pomme.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-APPLE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1113-2:choice:pomme",
+          "PS:ps1113-3:item:o3"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une mangue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-MANGO: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1113-2:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une balle.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-BALL: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1113-2:choice:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une tasse.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1113-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1113-3:group:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1113-3:group:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-APPLE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une pomme.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-APPLE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1113-3:item:o1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SIL-BANANA-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une banane.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1113-3:item:o4"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-1:intro_audio"
+        ],
+        "transcriptFr": "Voici l’ananas. Il a des feuilles pointues en haut. Son ombre a la même forme, toute sombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre de l’ananas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-1:help_audio"
+        ],
+        "transcriptFr": "Cherche les feuilles pointues en haut de l’ombre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre de l’ananas."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. L’ananas a des feuilles pointues en haut. Cherche-les."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-2:intro_audio"
+        ],
+        "transcriptFr": "Voici une mangue. Elle est allongée, sans tige. Son ombre a la même forme."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre de la mangue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-2:help_audio"
+        ],
+        "transcriptFr": "La mangue est un peu allongée. Elle n’a pas de tige ni de feuille en haut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre de la mangue."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La pomme a une tige, la balle est toute ronde. Cherche la forme allongée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-3:intro_audio"
+        ],
+        "transcriptFr": "Une ombre peut être grande ou petite : la forme reste la même. Regarde la forme, pas la taille."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque ombre : avec la banane ou avec la pomme."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la forme : une banane est courbée, une pomme est ronde avec une tige."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : les ombres courbées vont avec la banane, les rondes avec la pomme."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1113-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1113-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une ombre n’est pas à sa place. Regarde sa forme, pas sa taille."
+      }
+    ]
+  }
+}

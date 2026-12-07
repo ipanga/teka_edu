@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalize October authoring candidates (adapted from docs/v2-december/tools/fill-media.py): wrapper, audio refs and the media request block. Local files only.
 
-    python3 -I docs/v2-october/tools/fill-media.py content/v2/october/2026-10-01/PS.json [...]
+    python3 -I docs/v2-october/tools/fill-media.py [--month november] content/v2/october/2026-10-01/PS.json [...]
 
 Each file must hold at least {"fixture": {"grade", "plannedDate", "lesson": {...}}} (any other wrapper field is
 rebuilt). The tool:
@@ -20,8 +20,11 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import month_cfg  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[3]
-DATES = ["2026-10-%02d" % d for d in (1, 2, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30)]
+M = month_cfg.MONTHS["october"]  # replaced by main() when --month is given
 ROLES = [("introAudio", "INTRO", "introFr", "intro_audio"), ("promptAudio", "PROMPT", "promptFr", "prompt_audio"),
          ("helpAudio", "HELP", "helpFr", "help_audio"), ("positiveAudio", "POS", "positiveFr", "positive_audio"),
          ("retryAudio", "RETRY", "retryFr", "retry_audio")]
@@ -35,17 +38,17 @@ def art_index():
     with open(ROOT / "docs/v2-december/media/illustration-library.tsv", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             alt[(row["mediaId"], int(row["version"]))] = (row["altFr"], "LIBRARY: reused, unchanged bytes.")
-    dec = json.loads((ROOT / "content/v2/december/illustration-requests.json").read_text(encoding="utf-8"))
-    for r in dec["requests"]:
-        if r["status"] != "rejected":
-            alt[(r["mediaId"], r["version"])] = (r["altFr"], "REUSED (DEC-ILLUS-01 candidate, %s): %s" % (r["production"], r["brief"]))
-    p = ROOT / "content/v2/october/illustration-requests.json"
+    for manifest, label in M["reused"]:
+        for r in json.loads((ROOT / manifest).read_text(encoding="utf-8"))["requests"]:
+            if r["status"] != "rejected":
+                alt[(r["mediaId"], r["version"])] = (r["altFr"], "REUSED (%s candidate, %s): %s" % (label, r["production"], r["brief"]))
+    p = ROOT / M["content"] / "illustration-requests.json"
     new = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"requests": []}
     for r in new["requests"]:
         if r["status"] != "rejected":
-            detail = "NEW (OCT-ILLUS-01, %s): %s" % (r["production"], r["brief"])
-            if len(detail) > 1000:  # pilot contract limit; the full brief stays in the OCT-ILLUS-01 manifest
-                detail = detail[:960].rsplit(" ", 1)[0] + " … (full brief: OCT-ILLUS-01 manifest)"
+            detail = "NEW (%s, %s): %s" % (M["batch"], r["production"], r["brief"])
+            if len(detail) > 1000:  # pilot contract limit; the full brief stays in the month's manifest
+                detail = detail[:960].rsplit(" ", 1)[0] + " … (full brief: %s manifest)" % M["batch"]
             alt[(r["mediaId"], r["version"])] = (r["altFr"], detail)
     return alt
 
@@ -102,7 +105,7 @@ def fill(path, alt, gx):
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
     fx = doc["fixture"]
     grade, date, lesson = fx["grade"], fx["plannedDate"], fx["lesson"]
-    if grade not in ("PS", "MS", "GS") or date not in DATES:
+    if grade not in ("PS", "MS", "GS") or date not in M["dates"]:
         raise SystemExit("%s: bad grade/date" % path)
     if Path(path).parent.name != date or Path(path).stem != grade:
         raise SystemExit("%s: path does not match grade/date" % path)
@@ -121,11 +124,11 @@ def fill(path, alt, gx):
 
     for n, a in enumerate(lesson["activities"], 1):
         for field, role, text, tag in ROLES:
-            a[field] = {"mediaId": "MED2-OCT-V-%s-%s-%d-%s" % (grade, mmdd, n, role), "version": 1}
+            a[field] = {"mediaId": "MED2-%s-V-%s-%s-%d-%s" % (M["code"], grade, mmdd, n, role), "version": 1}
         for tag, ref in illustration_uses(a):
             key = (ref["mediaId"], ref["version"])
             if key not in alt:
-                raise SystemExit("%s: illustration %s@%s is in neither the library, DEC-ILLUS-01 nor OCT-ILLUS-01 (add it with docs/v2-october/tools/add-art.py)" % (path, *key))
+                raise SystemExit("%s: illustration %s@%s is in neither the library, %s nor %s (add it with docs/v2-october/tools/add-art.py)" % (path, *key, ", ".join(b for _, b in M["reused"]), M["batch"]))
             use(ref, "illustration", "%s:%s" % (a["key"], tag), {"altFr": alt[key][0], "contentDetail": alt[key][1]})
         for field, role, text, tag in ROLES:
             use(a[field], "audio", "%s:%s" % (a["key"], tag), {"transcriptFr": a[text]})
@@ -165,18 +168,20 @@ def fill(path, alt, gx):
     out = {
         "schema": "teka-v2-month-candidate/1",
         "status": "authoring_only",
-        "lessonId": "LSN2-%s-10%02d" % (grade, DATES.index(date) + 1),
+        "lessonId": "LSN2-%s-%s%02d" % (grade, M["mm"], M["dates"].index(date) + 1),
         "version": 1,
         "fixture": {"fixture": "teka-v2-pilot-fixture/1", "provisional": True, "grade": grade, "plannedDate": date,
                     "mediaPinning": "unpinned", "lesson": lesson},
         "media": {"schema": "teka-v2-pilot-media-requests/1", "provisional": True,
-                  "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+                  "note": M["note"],
                   "illustrationStyle": STYLE, "requests": requests, **({"groupCanvas": canvas} if shells else {})},
     }
     Path(path).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main(argv):
+    global M
+    M, argv = month_cfg.pop_month(argv)
     if not argv:
         raise SystemExit(__doc__)
     alt = art_index()

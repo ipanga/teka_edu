@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1101",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je sens, je goûte, j’écoute",
+      "parentSummaryFr": "Votre enfant associe une petite situation à la partie du corps qui sert : sentir une fleur, entendre un oiseau, goûter une mangue. À la maison, si vous voulez, faites-lui sentir un fruit, les yeux fermés, puis demandez-lui avec quoi il l’a senti. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1102-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Notre corps nous aide à connaître le monde. Voici une fleur rose. Elle sent très bon. Oka approche la tête tout près des pétales.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-FLOWER",
+            "version": 2
+          },
+          "promptFr": "Avec quoi sens-tu l’odeur de la fleur ? Touche l’image.",
+          "helpFr": "Pense à ce que tu fais quand une odeur est bonne : tu respires fort. Par où l’air entre-t-il ?",
+          "positiveFr": "Oui : on sent avec le nez.",
+          "retryFr": "Pas encore. Respire fort, la bouche fermée. Qu’est-ce qui travaille ?",
+          "params": {
+            "choices": [
+              {
+                "key": "nez",
+                "labelFr": "le nez",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "nez"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1102-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Dans l’arbre, un petit oiseau chante. On ne le voit pas, il est caché par les feuilles. Mais on sait qu’il est là.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Avec quoi entends-tu l’oiseau chanter ? Touche l’image.",
+          "helpFr": "L’oiseau est caché : tu ne peux pas le voir. Pourtant, son chant arrive jusqu’à toi. Par où ?",
+          "positiveFr": "Oui : on entend avec les oreilles.",
+          "retryFr": "Pas encore. Pose tes mains sur cette partie, et le chant devient tout petit.",
+          "params": {
+            "choices": [
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouche",
+                "labelFr": "la bouche",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "l’oreille",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "oreille"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1102-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Voici une mangue bien mûre. Maman la coupe en morceaux. Oka prend un morceau : il veut savoir si elle est sucrée.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-MANGO",
+            "version": 2
+          },
+          "promptFr": "Avec quoi goûtes-tu la mangue ? Touche l’image.",
+          "helpFr": "Pour savoir si c’est sucré, il faut le mettre là où on mange.",
+          "positiveFr": "Oui : on goûte avec la bouche, et la langue dedans.",
+          "retryFr": "Pas encore. Où mets-tu le morceau de mangue pour le manger ?",
+          "params": {
+            "choices": [
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouche",
+                "labelFr": "la bouche",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nez",
+                "labelFr": "le nez",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bouche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1102-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1102-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1102-1:choice:nez",
+          "MS:ms1102-3:choice:nez"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1102-1:choice:yeux",
+          "MS:ms1102-2:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1102-1:choice:mains",
+          "MS:ms1102-3:choice:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1102-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1102-2:choice:bouche",
+          "MS:ms1102-3:choice:bouche"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "MS:ms1102-2:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1102-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-1:intro_audio"
+        ],
+        "transcriptFr": "Notre corps nous aide à connaître le monde. Voici une fleur rose. Elle sent très bon. Oka approche la tête tout près des pétales."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi sens-tu l’odeur de la fleur ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-1:help_audio"
+        ],
+        "transcriptFr": "Pense à ce que tu fais quand une odeur est bonne : tu respires fort. Par où l’air entre-t-il ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : on sent avec le nez."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Respire fort, la bouche fermée. Qu’est-ce qui travaille ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-2:intro_audio"
+        ],
+        "transcriptFr": "Dans l’arbre, un petit oiseau chante. On ne le voit pas, il est caché par les feuilles. Mais on sait qu’il est là."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi entends-tu l’oiseau chanter ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-2:help_audio"
+        ],
+        "transcriptFr": "L’oiseau est caché : tu ne peux pas le voir. Pourtant, son chant arrive jusqu’à toi. Par où ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on entend avec les oreilles."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pose tes mains sur cette partie, et le chant devient tout petit."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-3:intro_audio"
+        ],
+        "transcriptFr": "Voici une mangue bien mûre. Maman la coupe en morceaux. Oka prend un morceau : il veut savoir si elle est sucrée."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi goûtes-tu la mangue ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-3:help_audio"
+        ],
+        "transcriptFr": "Pour savoir si c’est sucré, il faut le mettre là où on mange."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : on goûte avec la bouche, et la langue dedans."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1102-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1102-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Où mets-tu le morceau de mangue pour le manger ?"
+      }
+    ]
+  }
+}

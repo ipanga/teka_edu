@@ -1,0 +1,588 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1120",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-11-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Avec quoi je mange ?",
+      "parentSummaryFr": "Votre enfant touche la partie du corps qui sert à une action : la bouche pour manger, les yeux pour regarder un oiseau. Il range aussi des images : ce qu’on sent avec le nez, ce qu’on entend avec les oreilles. À la maison, si vous voulez, demandez-lui en jouant : « Avec quoi tu écoutes ? ». C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1127-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Regarde : un enfant mange dans son bol. Miam ! Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+            "version": 1
+          },
+          "promptFr": "Avec quoi manges-tu ?",
+          "helpFr": "Fais semblant de croquer une mangue. Qu’est-ce qui s’ouvre ?",
+          "positiveFr": "Oui : on mange avec sa bouche.",
+          "retryFr": "Pas encore. Fais semblant de croquer. Qu’est-ce qui s’ouvre et mâche ?",
+          "params": {
+            "choices": [
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouche",
+                "labelFr": "la bouche",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pieds",
+                "labelFr": "les pieds",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bouche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1127-2",
+          "kind": "sort_by_group",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Voici une fleur. Elle sent très bon. Une partie du corps sent les odeurs, une autre entend les bruits.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-FLOWER",
+            "version": 2
+          },
+          "promptFr": "Range chaque image : avec le nez, ce qu’on sent ; avec les oreilles, ce qu’on entend.",
+          "helpFr": "Demande-toi : est-ce que ça sent bon, ou est-ce que ça fait du bruit ?",
+          "positiveFr": "Oui : on sent la fleur et la mangue avec le nez. On entend le tam-tam et la cloche avec les oreilles.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Est-ce que ça sent, ou est-ce que ça fait du bruit ?",
+          "params": {
+            "groups": [
+              {
+                "key": "nez",
+                "labelFr": "le nez",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreilles",
+                "labelFr": "les oreilles",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "fleur",
+                "labelFr": "la fleur",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-FLOWER",
+                  "version": 2
+                },
+                "groupKey": "nez"
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                },
+                "groupKey": "oreilles"
+              },
+              {
+                "key": "mangue",
+                "labelFr": "la mangue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                },
+                "groupKey": "nez"
+              },
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                },
+                "groupKey": "oreilles"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1127-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Voici un petit oiseau dans l’arbre. Il est loin, on ne peut pas le toucher.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BIRD",
+            "version": 2
+          },
+          "promptFr": "Avec quoi regardes-tu l’oiseau ?",
+          "helpFr": "Cache ton visage avec tes mains : vois-tu encore l’oiseau ? Qu’est-ce que tu as caché ?",
+          "positiveFr": "Oui : on regarde avec ses yeux.",
+          "retryFr": "Pas encore. Cache ton visage avec tes mains, puis enlève-les. Qu’est-ce qui te montre l’oiseau ?",
+          "params": {
+            "choices": [
+              {
+                "key": "mains",
+                "labelFr": "les mains",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "l’oreille",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "yeux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-PS-1127-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant mange dans son bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1127-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1127-1:choice:yeux",
+          "PS:ps1127-3:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1127-1:choice:bouche"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux pieds nus d’un enfant.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1127-1:choice:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1127-2:intro_illustration",
+          "PS:ps1127-2:item:fleur"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1127-2:group:nez"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1127-2:group:oreilles",
+          "PS:ps1127-3:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "PS:ps1127-2:item:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1127-2:item:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "PS:ps1127-2:item:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BIRD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1127-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1127-3:choice:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde : un enfant mange dans son bol. Miam ! Écoute la question."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi manges-tu ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-1:help_audio"
+        ],
+        "transcriptFr": "Fais semblant de croquer une mangue. Qu’est-ce qui s’ouvre ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : on mange avec sa bouche."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Fais semblant de croquer. Qu’est-ce qui s’ouvre et mâche ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-2:intro_audio"
+        ],
+        "transcriptFr": "Voici une fleur. Elle sent très bon. Une partie du corps sent les odeurs, une autre entend les bruits."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : avec le nez, ce qu’on sent ; avec les oreilles, ce qu’on entend."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-2:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : est-ce que ça sent bon, ou est-ce que ça fait du bruit ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on sent la fleur et la mangue avec le nez. On entend le tam-tam et la cloche avec les oreilles."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Est-ce que ça sent, ou est-ce que ça fait du bruit ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-3:intro_audio"
+        ],
+        "transcriptFr": "Voici un petit oiseau dans l’arbre. Il est loin, on ne peut pas le toucher."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi regardes-tu l’oiseau ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-3:help_audio"
+        ],
+        "transcriptFr": "Cache ton visage avec tes mains : vois-tu encore l’oiseau ? Qu’est-ce que tu as caché ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : on regarde avec ses yeux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-PS-1127-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1127-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cache ton visage avec tes mains, puis enlève-les. Qu’est-ce qui te montre l’oiseau ?"
+      }
+    ]
+  }
+}

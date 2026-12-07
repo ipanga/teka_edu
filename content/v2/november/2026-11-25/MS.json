@@ -1,0 +1,549 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1118",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui est arrivé le premier ?",
+      "parentSummaryFr": "Votre enfant retrouve qui est arrivé le premier dans une file d’animaux, puis range le début de l’histoire « La chèvre de Nino » et se rappelle où va la chèvre. À la maison, si vous voulez, faites la course jusqu’à la porte et dites qui est arrivé le premier, le deuxième. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.MS.01",
+        "MAT.ORD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1125-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Les animaux arrivent au fanion l’un après l’autre. Le premier arrivé est tout près du fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la chèvre est arrivée la deuxième.",
+          "helpFr": "Depuis le fanion : le premier arrivé, puis le deuxième. Est-ce la chèvre ?",
+          "positiveFr": "Oui : un, deux. La chèvre est arrivée la deuxième.",
+          "retryFr": "Pas encore. Compte depuis le fanion : un, deux. Arrête-toi à deux.",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-GOAT-CAT-DOG-HEN-BIRD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-DOG-GOAT-HEN-BIRD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre-2",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-GOAT-DOG-HEN-BIRD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chevre-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1125-2",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Rappelle-toi « La chèvre de Nino ». Le matin, Nino attache sa chèvre. Elle a faim, la corde se détache, elle va au potager. Nino et Sara courent pour l’attraper.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Range le début de l’histoire : trois images.",
+          "helpFr": "Qu’est-ce qui arrive en premier : la chèvre attachée, ou la chèvre qui s’échappe ?",
+          "positiveFr": "Oui : d’abord le piquet, puis le potager, puis Nino et Sara qui courent.",
+          "retryFr": "Pas encore. Au début, la chèvre est attachée au piquet.",
+          "params": {
+            "items": [
+              {
+                "key": "piquet",
+                "labelFr": "Nino attache la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "potager",
+                "labelFr": "la chèvre au potager",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "course",
+                "labelFr": "Nino et Sara courent",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "potager",
+              "course",
+              "piquet"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1125-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Dans l’histoire, la chèvre a faim. Près du piquet, il n’y a presque pas d’herbe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Dans l’histoire, où va la chèvre quand la corde se détache ?",
+          "helpFr": "Où la chèvre trouve-t-elle des feuilles à manger ? Là où on fait pousser les légumes.",
+          "positiveFr": "Oui : elle va dans le potager, le coin du jardin où poussent les plantes.",
+          "retryFr": "Pas encore. Elle va là où il y a des feuilles à manger.",
+          "params": {
+            "choices": [
+              {
+                "key": "potager",
+                "labelFr": "le potager",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mare",
+                "labelFr": "la mare",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chemin",
+                "labelFr": "le chemin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "potager"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1125-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1125-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-GOAT-CAT-DOG-HEN-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chat, un chien, une poule, un oiseau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (GOAT, CAT, DOG, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1125-1:choice:chevre-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-DOG-GOAT-HEN-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, une chèvre, une poule, un oiseau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (CAT, DOG, GOAT, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1125-1:choice:chevre-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-GOAT-DOG-HEN-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, un chien, une poule, un oiseau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (CAT, GOAT, DOG, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1125-1:choice:chevre-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1125-2:intro_illustration",
+          "MS:ms1125-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le matin, Nino attache sa chèvre à un piquet, près de la maison.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 1, morning light: Nino ties the goat's rope to a short wooden stake near the house; the goat stands calmly; a little grass around the stake. Sara does not appear. The vegetable garden is visible but far, at the side. Must NOT show: the goat eating garden plants, anyone running.",
+        "usedBy": [
+          "MS:ms1125-2:item:piquet"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La corde s’est détachée : la chèvre mange les feuilles du potager.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 2: the goat is inside the small vegetable garden eating the green leaves of the plants; its rope trails loose on the ground, clearly untied from the stake (the empty stake visible in the background). No person in the scene. Must NOT show: Nino, Sara, anyone chasing.",
+        "usedBy": [
+          "MS:ms1125-2:item:potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino et sa sœur Sara courent dans la cour pour attraper la chèvre.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 3: Nino and Sara run across the courtyard after the goat, which trots away from the garden with its loose rope; Sara stretches her arms to block the goat's way, Nino reaches for the rope. Friendly, playful mood, nobody hurts the goat. Must NOT show: the goat eating, a water bowl.",
+        "usedBy": [
+          "MS:ms1125-2:item:course"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1125-3:choice:potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1125-3:choice:mare"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1125-3:choice:chemin"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-1:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Les animaux arrivent au fanion l’un après l’autre. Le premier arrivé est tout près du fanion."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la chèvre est arrivée la deuxième."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-1:help_audio"
+        ],
+        "transcriptFr": "Depuis le fanion : le premier arrivé, puis le deuxième. Est-ce la chèvre ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux. La chèvre est arrivée la deuxième."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte depuis le fanion : un, deux. Arrête-toi à deux."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi « La chèvre de Nino ». Le matin, Nino attache sa chèvre. Elle a faim, la corde se détache, elle va au potager. Nino et Sara courent pour l’attraper."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-2:prompt_audio"
+        ],
+        "transcriptFr": "Range le début de l’histoire : trois images."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-2:help_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui arrive en premier : la chèvre attachée, ou la chèvre qui s’échappe ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord le piquet, puis le potager, puis Nino et Sara qui courent."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Au début, la chèvre est attachée au piquet."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-3:intro_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, la chèvre a faim. Près du piquet, il n’y a presque pas d’herbe."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-3:prompt_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, où va la chèvre quand la corde se détache ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-3:help_audio"
+        ],
+        "transcriptFr": "Où la chèvre trouve-t-elle des feuilles à manger ? Là où on fait pousser les légumes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : elle va dans le potager, le coin du jardin où poussent les plantes."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1125-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1125-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Elle va là où il y a des feuilles à manger."
+      }
+    ]
+  }
+}

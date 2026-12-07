@@ -1,0 +1,537 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1111",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-11-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui a fait quoi dans l’histoire ?",
+      "parentSummaryFr": "Votre enfant écoute l’histoire « Le linge et la pluie », range trois images dans l’ordre, retrouve ce que Sara montre à sa grand-mère, puis devine un objet à partir d’une petite description. À la maison, si vous voulez, étendez ou pliez le linge ensemble en racontant ce que vous faites. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.MS.01",
+        "LAN.VOC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1116-1",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Écoute l’histoire. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CLOTH",
+            "version": 1
+          },
+          "promptFr": "Range les trois images dans l’ordre de l’histoire.",
+          "helpFr": "Écoute encore l’histoire dans ta tête. Qu’est-ce qui arrive en premier ? Regarde chaque image.",
+          "positiveFr": "Oui : d’abord elles étendent le linge, puis elles le décrochent sous la pluie, enfin elles le plient.",
+          "retryFr": "Pas encore. L’histoire commence au soleil. Qu’est-ce qui arrive ensuite ?",
+          "params": {
+            "items": [
+              {
+                "key": "etendre",
+                "labelFr": "elles étendent le linge",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "decrocher",
+                "labelFr": "elles décrochent le linge",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "plier",
+                "labelFr": "elles plient le linge",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "plier",
+              "etendre",
+              "decrocher"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1116-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Rappelle-toi l’histoire. Au milieu, Sara lève la tête. Elle montre quelque chose à sa grand-mère.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CLOTH",
+            "version": 1
+          },
+          "promptFr": "Dans l’histoire, que montre Sara à sa grand-mère ?",
+          "helpFr": "Écoute : Sara lève la tête vers le ciel. Qu’est-ce qui arrive dans le ciel ?",
+          "positiveFr": "Oui : Sara montre les gros nuages dans le ciel. La pluie va tomber.",
+          "retryFr": "Pas encore. Sara regarde en l’air, vers le ciel. Qu’est-ce qui arrive ?",
+          "params": {
+            "choices": [
+              {
+                "key": "oiseau",
+                "labelFr": "un oiseau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuages",
+                "labelFr": "les nuages",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mare",
+                "labelFr": "une mare",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "nuages"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1116-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Dans l’histoire, il faut porter le linge sec jusqu’à la maison. Écoute la devinette.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CLOTH",
+            "version": 1
+          },
+          "promptFr": "Je sers à porter le linge. Je suis tressé. Qui suis-je ?",
+          "helpFr": "Il faut les deux choses : on peut porter des affaires dedans, et il est tressé.",
+          "positiveFr": "Oui : c’est le panier. Il est tressé, et on porte le linge dedans.",
+          "retryFr": "Pas encore. Le seau porte des choses, mais il n’est pas tressé. L’éventail est tressé, mais on ne porte rien dedans.",
+          "params": {
+            "choices": [
+              {
+                "key": "eventail",
+                "labelFr": "l’éventail",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-FAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "panier"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1116-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-CLOTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tissu.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-1:intro_illustration",
+          "MS:ms1116-2:intro_illustration",
+          "MS:ms1116-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+        "usedBy": [
+          "MS:ms1116-1:item:etendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Les premières gouttes tombent : Sara et sa grand-mère décrochent vite le linge.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 3: the first rain drops fall from a grey sky; Sara and her grandmother quickly take the clothes off the line and put them in a basket. Hurry but no fear. Must NOT show: folding, the inside of the house, sun.",
+        "usedBy": [
+          "MS:ms1116-1:item:decrocher"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+        "usedBy": [
+          "MS:ms1116-1:item:plier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-2:choice:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel avec des nuages.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-2:choice:nuages"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-2:choice:mare"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-FAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un objet plat tressé, avec un manche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-3:choice:eventail"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-3:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1116-3:choice:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Il fait soleil. Sara et sa grand-mère étendent le linge sur la corde. De gros nuages gris arrivent. Les premières gouttes tombent : elles décrochent vite le linge. Dans la maison, elles plient le linge sec. Dehors, il pleut."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les trois images dans l’ordre de l’histoire."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-1:help_audio"
+        ],
+        "transcriptFr": "Écoute encore l’histoire dans ta tête. Qu’est-ce qui arrive en premier ? Regarde chaque image."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord elles étendent le linge, puis elles le décrochent sous la pluie, enfin elles le plient."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. L’histoire commence au soleil. Qu’est-ce qui arrive ensuite ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire. Au milieu, Sara lève la tête. Elle montre quelque chose à sa grand-mère."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-2:prompt_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, que montre Sara à sa grand-mère ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-2:help_audio"
+        ],
+        "transcriptFr": "Écoute : Sara lève la tête vers le ciel. Qu’est-ce qui arrive dans le ciel ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara montre les gros nuages dans le ciel. La pluie va tomber."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sara regarde en l’air, vers le ciel. Qu’est-ce qui arrive ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-3:intro_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, il faut porter le linge sec jusqu’à la maison. Écoute la devinette."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-3:prompt_audio"
+        ],
+        "transcriptFr": "Je sers à porter le linge. Je suis tressé. Qui suis-je ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-3:help_audio"
+        ],
+        "transcriptFr": "Il faut les deux choses : on peut porter des affaires dedans, et il est tressé."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le panier. Il est tressé, et on porte le linge dedans."
+      },
+      {
+        "mediaId": "MED2-NOV-V-MS-1116-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1116-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le seau porte des choses, mais il n’est pas tressé. L’éventail est tressé, mais on ne porte rien dedans."
+      }
+    ]
+  }
+}

@@ -1,0 +1,645 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1121",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-11-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir novembre : nombres et histoires",
+      "parentSummaryFr": "Pour finir le mois, votre enfant range des cartes sous huit ou dix (points, objets, deux morceaux de chaque côté d’un trait), puis se rappelle les deux histoires de novembre : qui a attaché la chèvre, et qui étend le linge avec Sara. À la maison, si vous voulez, demandez-lui de vous raconter son histoire préférée. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.03",
+        "LAN.STORY.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1130-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Ce mois-ci, tu as vu les nombres sous beaucoup de formes. Sur certaines cartes, un trait coupe la collection en deux : on compte les deux côtés.",
+          "introIllustration": {
+            "mediaId": "MED2-NOV-ART-DOTS-10",
+            "version": 1
+          },
+          "promptFr": "Range chaque carte sous le bon nombre : huit ou dix.",
+          "helpFr": "Compte chaque carte. Quand il y a un trait, continue de l’autre côté sans recommencer.",
+          "positiveFr": "Oui : chaque carte est sous son nombre, huit ou dix.",
+          "retryFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la, les deux côtés ensemble.",
+          "params": {
+            "groups": [
+              {
+                "key": "huit",
+                "labelFr": "le nombre huit",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dix",
+                "labelFr": "le nombre dix",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-10",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "c1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-PEBBLE-10",
+                  "version": 1
+                },
+                "groupKey": "dix"
+              },
+              {
+                "key": "c2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-DOTS-8",
+                  "version": 1
+                },
+                "groupKey": "huit"
+              },
+              {
+                "key": "c3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SPLIT-SHELL-5-5",
+                  "version": 1
+                },
+                "groupKey": "dix"
+              },
+              {
+                "key": "c4",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-SEED-8",
+                  "version": 1
+                },
+                "groupKey": "huit"
+              },
+              {
+                "key": "c5",
+                "labelFr": "cinquième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-SPLIT-SHELL-6-2",
+                  "version": 1
+                },
+                "groupKey": "huit"
+              },
+              {
+                "key": "c6",
+                "labelFr": "sixième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-COLL-SEED-10",
+                  "version": 1
+                },
+                "groupKey": "dix"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1130-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.02",
+          "introFr": "Rappelle-toi l’histoire de la chèvre. Le matin, quelqu’un attache la chèvre à un piquet, près de la maison.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+            "version": 1
+          },
+          "promptFr": "Qui a attaché la chèvre, le matin ? Touche son portrait.",
+          "helpFr": "Pense au tout début de l’histoire, le matin, près de la maison. Qui était là ?",
+          "positiveFr": "Oui : c’est Nino. C’est sa chèvre.",
+          "retryFr": "Pas encore. Pense au tout début de l’histoire : qui attache la corde au piquet ?",
+          "params": {
+            "choices": [
+              {
+                "key": "sara",
+                "labelFr": "Sara",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nino",
+                "labelFr": "Nino",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "grandma",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "nino"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1130-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.02",
+          "introFr": "Rappelle-toi l’histoire du linge et de la pluie. Il fait soleil. Sara étend le linge sur la corde, avec quelqu’un de sa famille.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Qui étend le linge avec Sara ? Touche son portrait.",
+          "helpFr": "Pense au début de l’histoire du linge : qui tient la corde avec Sara ?",
+          "positiveFr": "Oui : Sara étend le linge avec sa grand-mère.",
+          "retryFr": "Pas encore. Pense au soleil, au début de l’histoire du linge. Qui étend le linge avec Sara ?",
+          "params": {
+            "choices": [
+              {
+                "key": "grandma",
+                "labelFr": "la grand-mère",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maman",
+                "labelFr": "la maman",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nino",
+                "labelFr": "Nino",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "grandma"
+          },
+          "introAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-GS-1130-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are NOV-ILLUS-01 candidates; reused DEC-ILLUS-01 and OCT-ILLUS-01 pictures are December and October candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec dix points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 10 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1130-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 8.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 8, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1130-1:group:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le nombre 10.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 10, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1130-1:group:dix"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-PEBBLE-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dix cailloux.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1130-1:item:c1"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-DOTS-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une carte avec huit points.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_geometric): Dot card: 8 identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card.",
+        "usedBy": [
+          "GS:gs1130-1:item:c2"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SPLIT-SHELL-5-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Cinq coquillages à gauche et cinq coquillages à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-SHELL separated by a vertical dashed line: 5 on the left, 5 on the right, same item size.",
+        "usedBy": [
+          "GS:gs1130-1:item:c3"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-SEED-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Huit graines.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 8 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1130-1:item:c4"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-SPLIT-SHELL-6-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six coquillages à gauche et deux coquillages à droite.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Two groups of the library sprite MED2-PILOT-ART-SHELL separated by a vertical dashed line: 6 on the left, 2 on the right, same item size.",
+        "usedBy": [
+          "GS:gs1130-1:item:c5"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-COLL-SEED-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Dix graines.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Exactly 10 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "GS:gs1130-1:item:c6"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1130-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "usedBy": [
+          "GS:gs1130-2:choice:sara"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-NINO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Nino, un petit garçon en tee-shirt bleu et short orange.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Nino: the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE and the goat story (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals). Must NOT hold a rope, a goat or a bucket.",
+        "usedBy": [
+          "GS:gs1130-2:choice:nino",
+          "GS:gs1130-3:choice:nino"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "usedBy": [
+          "GS:gs1130-2:choice:grandma",
+          "GS:gs1130-3:choice:grandma"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1130-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+        "usedBy": [
+          "GS:gs1130-3:choice:maman"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-1:intro_audio"
+        ],
+        "transcriptFr": "Ce mois-ci, tu as vu les nombres sous beaucoup de formes. Sur certaines cartes, un trait coupe la collection en deux : on compte les deux côtés."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque carte sous le bon nombre : huit ou dix."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-1:help_audio"
+        ],
+        "transcriptFr": "Compte chaque carte. Quand il y a un trait, continue de l’autre côté sans recommencer."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque carte est sous son nombre, huit ou dix."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une carte n’est pas à sa place. Recompte-la, les deux côtés ensemble."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire de la chèvre. Le matin, quelqu’un attache la chèvre à un piquet, près de la maison."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-2:prompt_audio"
+        ],
+        "transcriptFr": "Qui a attaché la chèvre, le matin ? Touche son portrait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-2:help_audio"
+        ],
+        "transcriptFr": "Pense au tout début de l’histoire, le matin, près de la maison. Qui était là ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est Nino. C’est sa chèvre."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au tout début de l’histoire : qui attache la corde au piquet ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire du linge et de la pluie. Il fait soleil. Sara étend le linge sur la corde, avec quelqu’un de sa famille."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-3:prompt_audio"
+        ],
+        "transcriptFr": "Qui étend le linge avec Sara ? Touche son portrait."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-3:help_audio"
+        ],
+        "transcriptFr": "Pense au début de l’histoire du linge : qui tient la corde avec Sara ?"
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara étend le linge avec sa grand-mère."
+      },
+      {
+        "mediaId": "MED2-NOV-V-GS-1130-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1130-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au soleil, au début de l’histoire du linge. Qui étend le linge avec Sara ?"
+      }
+    ]
+  }
+}
