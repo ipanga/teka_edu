@@ -235,8 +235,8 @@ def main():
         "illustrations": sum(1 for r in alist if r["kind"] == "illustration" and not r["unused"]),
         "september": sum(1 for r in alist if "09" in r["months"]), "december": sum(1 for r in alist if "12" in r["months"]),
         "both": sum(1 for r in alist if {"09", "12"} <= set(r["months"])),
-        "newDecember": sum(1 for r in alist if r["newIn"] == "12"), "newOctober": sum(1 for r in alist if r["newIn"] == "10"),
-        "october": sum(1 for r in alist if "10" in r["months"]), "lessonsOctober": sum(1 for L in lessons if L["month"] == "10"), "prio1": sum(1 for r in alist if r["prio"] == 1),
+        "newDecember": sum(1 for r in alist if r["newIn"] == "12"), "newOctober": sum(1 for r in alist if r["newIn"] == "10"), "newNovember": sum(1 for r in alist if r["newIn"] == "11"),
+        "october": sum(1 for r in alist if "10" in r["months"]), "lessonsOctober": sum(1 for L in lessons if L["month"] == "10"), "lessonsNovember": sum(1 for L in lessons if L["month"] == "11"), "prio1": sum(1 for r in alist if r["prio"] == 1),
         "soundSensitive": sum(1 for r in alist if set(r["cats"]) & {"phoneme", "onomatopoeia", "syllables", "letter"}),
         "lessonsDecember": sum(1 for L in lessons if L["month"] == "12"), "editionsSeptember": len(sept_editions),
     }
