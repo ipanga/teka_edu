@@ -341,7 +341,7 @@ export function scoredItemSignature(a: LooseActivity): string | null {
 }
 
 const SHAPE_COLOURS = new Set(["RED", "GREEN", "BLUE", "YELLOW", "ORANGE", "PURPLE", "BROWN"]);
-const LAYOUT_WORDS = new Set(["COMPACT", "SPREAD", "TURNED", "SIDE", "SMALL", "BIG", "NEW"]);
+const LAYOUT_WORDS = new Set(["COMPACT", "SPREAD", "TURNED", "SIDE", "SMALL", "BIG", "NEW", "ITEM"]);
 
 /**
  * A picture id without what does not change the question: the month or batch prefix, the layout or size words, and the
@@ -395,7 +395,7 @@ function choiceSetOf(a: Authored, where: string): ChoiceSet | null {
   if (a.kind !== "listen_and_choose") return null;
   const cs = (a.params.choices as LooseOption[] | undefined) ?? [];
   const answer = cs.find((c) => c.key === a.params.correctKey);
-  if (!answer || cs.length < 3) return null;
+  if (!answer || cs.length < 2) return null;
   const refs = new Set(cs.map((c) => looseRef(c.illustration.mediaId)));
   return { answer: looseRef(answer.illustration.mediaId), refs, words: promptWords(a.promptFr ?? ""), objective: a.objectiveId ?? "", where };
 }
@@ -410,6 +410,11 @@ export function choiceOverlap(a: Authored, earlier: readonly ChoiceSet[]): strin
   const mine = choiceSetOf(a, "");
   if (!mine) return null;
   for (const e of earlier) {
+    // two choices: the same two pictures again is the same item, whichever of the two is now the answer
+    if (mine.refs.size === 2 || e.refs.size === 2) {
+      if (mine.refs.size === e.refs.size && [...mine.refs].every((r) => e.refs.has(r))) return e.where;
+      continue;
+    }
     if (e.answer !== mine.answer) continue;
     const shared = [...mine.refs].filter((r) => e.refs.has(r)).length;
     if (shared < Math.max(mine.refs.size, e.refs.size) - 1) continue;
@@ -455,43 +460,104 @@ export function sortOverlap(a: LooseActivity, earlier: readonly SortSet[]): stri
 }
 
 /**
- * Answer positions of the listen-and-choose items of one grade-month, per number of choices: with at least 6 items of
- * a size, every position must hold between 0.5/n and 1.6/n of the answers (3 choices: 17 %–53 %; 2: 25 %–80 %).
+ * Answer positions of the choosing items (listen_and_choose, compare_quantities, match_equal_sets) of one
+ * grade-month, per number of options. With at least 6 items of a size every position must hold between 0.5/n and
+ * 1.6/n of the answers (2 options: 35 %–65 %); with 2–5 items, no position may hold more than ceil(count/n)+1.
  */
 export function answerPositionIssues(grade: string, positions: ReadonlyArray<{ n: number; at: number }>): string[] {
   const out: string[] = [];
-  for (const n of [2, 3, 4]) {
+  for (const n of [2, 3, 4, 5]) {
     const xs = positions.filter((p) => p.n === n);
-    if (xs.length < 6) continue;
+    if (xs.length < 2) continue;
     for (let at = 0; at < n; at++) {
-      const share = xs.filter((p) => p.at === at).length / xs.length;
-      if (share < 0.5 / n || share > 1.6 / n) out.push(`${grade}:answer_position_unbalanced:${n}_choices:position_${at + 1}:${Math.round(share * 100)}%`);
+      const hits = xs.filter((p) => p.at === at).length;
+      const share = hits / xs.length;
+      const [lo, hi] = n === 2 ? [0.35, 0.65] : [0.5 / n, 1.6 / n];
+      const bad = xs.length >= 6 ? share < lo || share > hi : hits > Math.ceil(xs.length / n) + 1;
+      if (bad) out.push(`${grade}:answer_position_unbalanced:${n}_choices:position_${at + 1}:${Math.round(share * 100)}%`);
     }
   }
   return out;
 }
 
-const ORDINALS = ["premi", "deuxi", "troisi", "quatri", "cinqui", "sixi", "septi"];
-function labelRank(label: string): string {
-  const l = label.toLowerCase();
-  const i = ORDINALS.findIndex((o) => l.includes(o));
-  return i >= 0 ? `0${i}` : `1${l}`;
+/** Index of the right option of a choosing item, with its option count; null for other kinds or an unclear answer. */
+export function answerPosition(a: LooseActivity): { n: number; at: number } | null {
+  const opts = (a.params.choices ?? a.params.groups) as Array<{ key: string; quantity?: number }> | undefined;
+  if (!opts || opts.length < 2) return null;
+  let at = -1;
+  if (a.kind === "listen_and_choose") at = opts.findIndex((c) => c.key === a.params.correctKey);
+  else if (a.kind === "compare_quantities") {
+    const qs = opts.map((g) => g.quantity ?? 0);
+    const best = a.params.target === "fewest" ? Math.min(...qs) : Math.max(...qs);
+    if (qs.filter((q) => q === best).length === 1) at = qs.indexOf(best);
+  } else if (a.kind === "match_equal_sets") {
+    const want = (a.params.model as { quantity?: number } | undefined)?.quantity;
+    const ok = opts.map((g, i) => (g.quantity === want ? i : -1)).filter((i) => i >= 0);
+    if (ok.length === 1) at = ok[0]!;
+  }
+  return at >= 0 ? { n: opts.length, at } : null;
 }
 
-/** A label that encodes a rank: an ordinal word, or a final single letter or number (« ruban C », « carte 2 »). */
-const RANK_LABEL = new RegExp(`(?:${ORDINALS.join("|")})|(?:^|\\s)(?:[A-Za-z]|\\d+)$`, "i");
+/** Two choosing items in a row inside one lesson with the answer at the same position (any option count). */
+export function positionRunIssues(activities: readonly LooseActivity[]): string[] {
+  const out: string[] = [];
+  let prev: { key: string; at: number } | null = null;
+  for (const a of activities) {
+    const p = answerPosition(a);
+    if (!p) continue;
+    if (prev && prev.at === p.at) out.push(`answer_position_repeated_in_a_row:${prev.key}:${(a as { key?: string }).key ?? "?"}`);
+    prev = { key: (a as { key?: string }).key ?? "?", at: p.at };
+  }
+  return out;
+}
+
+const ORDINALS = ["premi", "deuxi", "troisi", "quatri", "cinqui", "sixi", "septi", "huiti", "neuvi", "dixi"];
+/** Size or length scales a child can read as an order (smallest first). */
+const SCALES = [
+  ["court", "moyen", "long"],
+  ["petit", "moyen", "grand"],
+  ["léger", "moyen", "lourd"],
+  ["mince", "moyen", "gros"],
+];
 
 /**
- * An order_sequence whose rank-encoding labels (letters, numbers, ordinals), sorted, give the answer order (or its
- * reverse). Name labels (« l’œuf », « le poussin ») are not codes and are left alone.
+ * The rank a label prints, or null when it prints none: an ordinal word, a size word of one scale, or a final single
+ * letter or number (« ruban C », « bande B », « carte 10 »: the prefix is ignored, numbers compare as numbers).
+ */
+export function labelRank(label: string): number | null {
+  const l = label.toLowerCase().trim();
+  const o = ORDINALS.findIndex((w) => l.includes(w));
+  if (o >= 0) return o;
+  const words = l.split(/[\s’']+/);
+  for (const scale of SCALES) {
+    for (let i = scale.length - 1; i >= 0; i--) if (words.some((w) => w.replace(/e?s?$/, "") === scale[i]!.replace(/e?s?$/, ""))) return 100 + i;
+  }
+  const last = words[words.length - 1] ?? "";
+  if (/^\d+$/.test(last)) return 1000 + Number(last);
+  if (/^[a-z]$/.test(last)) return 1000 + last.charCodeAt(0);
+  return null;
+}
+
+function inversions(xs: readonly number[]): number {
+  let n = 0;
+  for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) if (xs[i]! > xs[j]!) n++;
+  return n;
+}
+
+/**
+ * An order_sequence whose printed ranks (letters, numbers, ordinals, size words) give the answer order or its reverse,
+ * or (4 items or more) come within one swap of it. Name labels (« l’œuf », « le poussin ») print no rank.
  */
 export function labelOrderIssue(a: LooseActivity): string | null {
   if (a.kind !== "order_sequence") return null;
   const items = (a.params.items as Array<{ key: string; labelFr?: string }> | undefined) ?? [];
-  if (items.length < 3 || items.some((i) => !i.labelFr || !RANK_LABEL.test(i.labelFr.trim()))) return null;
-  const answer = items.map((i) => i.key).join(",");
-  const byLabel = [...items].sort((x, y) => (labelRank(x.labelFr!) < labelRank(y.labelFr!) ? -1 : 1)).map((i) => i.key);
-  if (byLabel.join(",") === answer || [...byLabel].reverse().join(",") === answer) return "labels_sort_into_answer_order";
+  if (items.length < 3) return null;
+  const ranks = items.map((i) => (i.labelFr ? labelRank(i.labelFr) : null));
+  if (ranks.some((r) => r === null) || new Set(ranks).size < ranks.length) return null;
+  const inv = inversions(ranks as number[]);
+  const max = (items.length * (items.length - 1)) / 2;
+  const slack = items.length >= 4 ? 1 : 0;
+  if (inv <= slack || inv >= max - slack) return "labels_sort_into_answer_order";
   return null;
 }
 
@@ -688,6 +754,7 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
   const itemsHere = new Map<string, string>();
   const nearHere = new Map<string, string>();
   const positionsByGrade = new Map<string, Array<{ n: number; at: number }>>();
+  const setsHere = new Map<string, { choiceSets: ChoiceSet[]; sortSets: SortSet[] }>();
 
   const rowBySlot = new Map(rows.map((r) => [slotOf(r), r]));
   if (mode.kind !== "matrix") {
@@ -736,17 +803,29 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
           if (o) r.issues.push(`scored_item_one_choice_from_other_month:${a.key}:${o}`);
           const so = other.items.has(s) || (n && other.near.has(n)) ? null : sortOverlap(a, other.sortSets);
           if (so) r.issues.push(`scored_sort_two_items_from_other_month:${a.key}:${so}`);
+          // inside the month: the same grade on an earlier date (exact and near repeats are reported above)
+          const mineHere = (setsHere.get(row.grade) ?? setsHere.set(row.grade, { choiceSets: [], sortSets: [] }).get(row.grade)!);
+          if (!exactRepeat) {
+            const earlierHere = (xs: Array<{ where: string }>) => xs.filter((x) => !x.where.startsWith(`${slot}:`));
+            const oh = choiceOverlap(a, earlierHere(mineHere.choiceSets) as ChoiceSet[]);
+            if (oh) r.issues.push(`scored_item_one_choice_repeated_in_month:${a.key}:${oh}`);
+            const sh = sortOverlap(a, earlierHere(mineHere.sortSets) as SortSet[]);
+            if (sh) r.issues.push(`scored_sort_two_items_repeated_in_month:${a.key}:${sh}`);
+          }
+          const c = choiceSetOf(a, `${slot}:${a.key}`);
+          if (c) mineHere.choiceSets.push(c);
+          const t = sortSetOf(a, `${slot}:${a.key}`);
+          if (t) mineHere.sortSets.push(t);
         }
       }
       if (cfg.structuralCues && r.lesson) {
         for (const a of r.lesson.activities) {
           const l = labelOrderIssue(a);
           if (l) r.issues.push(`${l}:${a.key}`);
-          if (a.kind === "listen_and_choose") {
-            const cs = a.params.choices;
-            (positionsByGrade.get(row.grade) ?? positionsByGrade.set(row.grade, []).get(row.grade)!).push({ n: cs.length, at: cs.findIndex((c) => c.key === a.params.correctKey) });
-          }
+          const p = answerPosition(a);
+          if (p) (positionsByGrade.get(row.grade) ?? positionsByGrade.set(row.grade, []).get(row.grade)!).push(p);
         }
+        r.issues.push(...positionRunIssues(r.lesson.activities));
       }
       issues.push(...r.issues.map((i) => `${slot}:${i}`));
       status.set(slot, r.issues.length === 0 ? "authored_valid" : "invalid");

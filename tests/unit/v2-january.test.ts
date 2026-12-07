@@ -5,7 +5,7 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
-import { answerPositionIssues, labelOrderIssue, loadMonthInput, monthCandidate, monthDates, MONTHS, newArtManifestFor, parseMonthArgs, validateMonth, type MonthInput } from "../../scripts/v2/month";
+import { answerPosition, answerPositionIssues, choiceOverlap, labelOrderIssue, labelRank, positionRunIssues, loadMonthInput, monthCandidate, monthDates, MONTHS, newArtManifestFor, parseMonthArgs, validateMonth, type MonthInput } from "../../scripts/v2/month";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const JAN = MONTHS.january;
@@ -161,6 +161,63 @@ describe("January package", () => {
     expect(labelOrderIssue(seq(["la poule", "le poussin", "l’œuf"]))).toBeNull();
     // the committed month: every grade balanced, no ordered labels
     expect(validateMonth(JAN, real, FULL).issues.filter((i) => i.includes("answer_position") || i.includes("labels_sort"))).toEqual([]);
+  });
+
+  it("closes the round-3 gaps: in-month repeats, 2-choice pairs, -ITEM variants, rank labels, all choosing kinds, runs", () => {
+    type Opt = { key: string; labelFr: string; illustration: { mediaId: string; version: number }; groupKey?: string };
+    type Item = { key: string; kind: string; promptFr: string; objectiveId: string; params: { items?: Opt[]; choices?: Opt[]; correctKey?: string } };
+    type Doc = { fixture: { lesson: { activities: Item[] } } };
+    // a January sort repeated three weeks later in the same grade: ms0128-2 gets ms0107-1's items (and their media
+    // requests), with one item changed
+    type Req = { mediaId: string; usedBy?: string[] };
+    type Full = Doc & { media: { requests: Req[] } };
+    const files = new Map(real.files);
+    const early = JSON.parse(real.files.get("2027-01-07/MS.json")!) as Full;
+    const late = JSON.parse(real.files.get("2027-01-28/MS.json")!) as Full;
+    const src = early.fixture.lesson.activities.find((a) => a.key === "ms0107-1")!;
+    const dst = late.fixture.lesson.activities.find((a) => a.key === "ms0128-2")!;
+    const keep = dst.params.items!.find((i) => i.key === "oeuf")!;
+    dst.params.items = [{ ...keep, groupKey: "un" }, ...src.params.items!.slice(1)];
+    for (const r of late.media.requests) r.usedBy = (r.usedBy ?? []).filter((u) => !u.startsWith("MS:ms0128-2:item:") || u === "MS:ms0128-2:item:oeuf");
+    late.media.requests = late.media.requests.filter((r) => !r.usedBy || r.usedBy.length > 0);
+    for (const i of src.params.items!.slice(1)) {
+      const r = early.media.requests.find((x) => x.mediaId === i.illustration.mediaId)!;
+      late.media.requests.push({ ...r, usedBy: [`MS:ms0128-2:item:${i.key}`] });
+    }
+    files.set("2027-01-28/MS.json", JSON.stringify(late));
+    const got = issuesFor({ ...real, files }, "2027-01-28/MS:");
+    expect(got.filter((i) => i.includes("repeated_in_month"))).toEqual(["2027-01-28/MS:scored_sort_two_items_repeated_in_month:ms0128-2:2027-01-07/MS:ms0107-1"]);
+    // the same two pictures with the answer swapped; a FISH-ITEM card is the FISH card
+    const two = (a: string, b: string, k: string) => ({ kind: "listen_and_choose", promptFr: "x", params: { correctKey: k, choices: [a, b].map((m) => ({ key: m, labelFr: m, illustration: { mediaId: m, version: 1 } })) } });
+    const before = two("MED2-P04-ART-BALL", "MED2-P04-ART-BOWL", "MED2-P04-ART-BOWL");
+    const sets = [{ answer: "BOWL", refs: new Set(["BALL", "BOWL"]), words: new Set<string>(), objective: "", where: "nov" }];
+    expect(choiceOverlap(two("MED2-P04-ART-BOWL", "MED2-P04-ART-BALL", "MED2-P04-ART-BALL"), sets)).toBe("nov");
+    expect(choiceOverlap(two("MED2-P04-ART-BOWL", "MED2-P04-ART-CUP", "MED2-P04-ART-CUP"), sets)).toBeNull();
+    expect(before.params.choices.length).toBe(2);
+    const fish = { answer: "FISH", refs: new Set(["FISH", "DOG", "PINEAPPLE"]), words: new Set<string>(), objective: "LAN.PHON.MS.01", where: "dec" };
+    const three = { kind: "listen_and_choose", promptFr: "Touche l’animal dont le nom fait deux claps.", objectiveId: "LAN.PHON.MS.01", params: { correctKey: "f", choices: [
+      { key: "c", labelFr: "c", illustration: { mediaId: "MED2-PILOT-ART-CAT", version: 2 } },
+      { key: "d", labelFr: "d", illustration: { mediaId: "MED2-P04-ART-B3-PS-DOG", version: 1 } },
+      { key: "f", labelFr: "f", illustration: { mediaId: "MED2-P04-ART-B4-MS-FISH-ITEM", version: 1 } }] } };
+    expect(choiceOverlap(three, [fish])).toBe("dec");
+    // rank labels: size words, numbers compared as numbers, mixed prefixes, one swap (4+ items)
+    const seq = (labels: string[]) => ({ kind: "order_sequence", params: { items: labels.map((l, i) => ({ key: `k${i}`, labelFr: l })) } });
+    expect(labelOrderIssue(seq(["le ruban court", "le ruban moyen", "le ruban long"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["carte 8", "carte 9", "carte 10", "carte 11"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["ruban A", "bande B", "ruban C"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["ruban A", "ruban B", "ruban D", "ruban C"]))).toBe("labels_sort_into_answer_order");
+    expect(labelOrderIssue(seq(["ruban C", "ruban A", "ruban D", "ruban B"]))).toBeNull();
+    expect(labelRank("carte 10")! > labelRank("carte 9")!).toBe(true);
+    // every choosing kind has a position; small counts and runs are judged
+    const cmp = { kind: "compare_quantities", params: { target: "fewest", groups: [{ key: "a", quantity: 3 }, { key: "b", quantity: 2 }] } };
+    const match = { kind: "match_equal_sets", params: { model: { quantity: 4 }, groups: [{ key: "a", quantity: 4 }, { key: "b", quantity: 3 }, { key: "c", quantity: 5 }] } };
+    expect(answerPosition(cmp)).toEqual({ n: 2, at: 1 });
+    expect(answerPosition(match)).toEqual({ n: 3, at: 0 });
+    expect(answerPositionIssues("GS", [3, 3, 3, 3, 3].map((at) => ({ n: 4, at })))).toEqual(["GS:answer_position_unbalanced:4_choices:position_4:100%"]);
+    expect(answerPositionIssues("GS", [0, 2, 3].map((at) => ({ n: 4, at })))).toEqual([]);
+    expect(answerPositionIssues("PS", [0, 0, 0, 0, 0, 1, 1, 0].map((at) => ({ n: 2, at })))).toHaveLength(2);
+    expect(positionRunIssues([{ key: "x1", ...cmp }, { key: "x2", ...two("A", "B", "B") }] as never)).toEqual(["answer_position_repeated_in_a_row:x1:x2"]);
+    expect(positionRunIssues([{ key: "x1", ...match }, { key: "x2", ...cmp }] as never)).toEqual([]);
   });
 
   it("reuses earlier months' pictures and refuses a November id in the January manifest", () => {
