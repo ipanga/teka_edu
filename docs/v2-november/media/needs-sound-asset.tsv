@@ -7,7 +7,7 @@ slot	activityKey	role	category	kind	status	spec
 2026-11-05/MS	ms1105-2	prompt	Real sound	environmental	needs_sound_asset	Real bell ring and maracas shake, recorded, to play the AAB sequence bell, bell, maracas (x2) then bell, bell after the voice imitation (« ding, ding, tchic »)
 2026-11-05/MS	ms1105-3	intro	Real sound (body percussion model, guided only)	environmental	needs_sound_asset	Real hand claps: three loud then three soft, then fast then slow, as a model for the adult-guided ART.SND.MS.02 practice (TTS cannot carry loudness or tempo)
 2026-11-06/GS	gs1106-1	prompt	Real sound	environmental	needs_sound_asset	Real short drum, bell and maracas hits to play the pattern boum-ding-tchic after the voice imitation (wanted upgrade; scored item stays voice-only)
-2026-11-06/GS	gs1106-2	prompt	Real sound	environmental	needs_sound_asset	Real drum and maracas hits for the pattern boum-boum-tchic (wanted upgrade; scored item stays voice-only)
+2026-11-06/GS	gs1106-2	prompt	Real sound	environmental	needs_sound_asset	Real maracas, bell and drum hits for the ABCC unit tchic-ding-boum-boum (x2, then tchic-ding) (wanted upgrade; scored item stays voice-only)
 2026-11-06/GS	gs1106-3	intro	Real sound (body percussion model, guided only)	environmental	needs_sound_asset	Recorded body percussion example: two claps, one knee pat, loud then soft, fast then slow (guided practice only)
 2026-11-11/MS	ms1111-3	intro	Phoneme-sensitive words (human voice model)	phoneme	needs_sound_asset	Natural recorded minimal pairs « poisson » / « poussin » and « bouchon » / « bouton », slow and clear, as a listening model for the adult-guided LAN.ARTIC.MS.01 practice
 2026-11-12/PS	ps1112-1	intro	Real sound	environmental	needs_sound_asset	Real tam-tam (djembe) two beats, 2 s

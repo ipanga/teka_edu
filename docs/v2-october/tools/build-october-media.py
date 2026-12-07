@@ -22,9 +22,12 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import month_cfg  # noqa: E402
 ELIG = "isolated_evaluation_only"
 
 
@@ -39,12 +42,15 @@ def webp_size(p):
 
 
 def main():
+    M, argv = month_cfg.pop_month(sys.argv[1:])
     ap = argparse.ArgumentParser()
     ap.add_argument("--library", required=True, action="append")
+    # extra local-art dirs (local-art.json + <mediaId>.webp) holding earlier months' local candidates, e.g. December r3
+    ap.add_argument("--extra-local", action="append", default=[])
     ap.add_argument("--allow-missing", action="store_true")
     for k in ("local", "generated", "audio", "out"):
         ap.add_argument("--" + k, required=True)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=False, exist_ok=False)
 
@@ -58,16 +64,20 @@ def main():
                     raise SystemExit("library roots disagree on %s@%s" % key)
                 by_ref.setdefault(key, (x, Path(root)))
     new_art = {}
-    for name, d in (("local-art.json", a.local), ("generated-art.json", a.generated)):
+    for name, d in [("local-art.json", a.local), ("generated-art.json", a.generated)] + [("local-art.json", x) for x in a.extra_local]:
+        extra = d in a.extra_local
         data = json.loads((Path(d) / name).read_text(encoding="utf-8"))
         for r in data if isinstance(data, list) else data["records"]:
-            new_art[(r["mediaId"], r["version"])] = Path(d) / (r["mediaId"] + ".webp")
+            key = (r["mediaId"], r["version"])
+            if extra and (key in by_ref or key in new_art):
+                continue  # an extra dir only fills gaps; library roots and this month's art win
+            new_art[key] = Path(d) / (r["mediaId"] + ".webp")
     audio = {}
-    for r in json.loads((Path(a.audio) / "october-audio.json").read_text(encoding="utf-8")):
+    for r in json.loads((Path(a.audio) / ("%s-audio.json" % M["name"])).read_text(encoding="utf-8")):
         audio[(r["mediaId"], r["version"])] = r
 
     assets, files, missing = {}, {}, {}
-    for f in sorted((ROOT / "content/v2/october").glob("*/*.json")):
+    for f in sorted((ROOT / M["content"]).glob("*/*.json")):
         cand = json.loads(f.read_text(encoding="utf-8"))
         for r in cand["media"]["requests"]:
             key = (r["mediaId"], r["version"])

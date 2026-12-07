@@ -1,4 +1,51 @@
-# November 2026 V2 package — status (phase A + B1)
+# November 2026 V2 package — status (phases A, B1, B2 and C)
+
+**Levels reached:** drafted / technically validated / AI-reviewed twice (two fresh-context AI pedagogical review rounds,
+fixes self-applied) / **not human-reviewed** / **rights open**. Media are local candidates: no picture has had a human
+illustration review, no clip has been listened to, nothing is published, released or pushed.
+
+## Phase B2 (2026-12-07): AI review round 2 applied — 670017c
+
+`AI-REVIEW-2.md` (b890615: 1 BLOCKER, 7 MAJOR, 20 MINOR; round-1 blockers all resolved) is answered in
+`AI-REVIEW-2-DISPOSITION.md`: the blocker fixed; 7/7 majors handled (M7 needed new art, now generated); round-1
+partials M12/M13/M14 fixed; 15 minors fixed, 2 partly, m19 done in phase C, m15 and m20 open. A rescan of all 63
+lessons per defect class found 6 more instances, fixed. Three new AI requests (BUCKET-HEAVY, BUCKET-LIGHT,
+PS-BOY-SCHOOL); 2 local cards added and 2 dropped. **Self-applied: no third review has checked these fixes.**
+
+## Phase C (2026-12-07): November media, local candidates
+
+- **AI pictures (NOV-ILLUS-01):** 15 requested, 15 generated with the Codex CLI on the owner's ChatGPT subscription
+  (`codex login status`: ChatGPT; no API key, no credits), batches B01-GS 10, B02-GS 4, B03-PS 1, receipts all
+  exit=0 (`illus-batch-v3/receipts.txt`). Every picture was looked at against its brief and acceptance criteria
+  (`media/generated-art-review.tsv`): **15 accepted as candidates, 0 regenerated, 0 rejected, 0 pending**, so there
+  is no `PENDING-ILLUSTRATIONS.md` and no lesson is WAITING_FOR_ILLUSTRATIONS. Imported with sha256 verified against
+  the Codex originals (`generated-art-v1/`). The heavy/light bucket pair reads clearly at card size; the goat
+  series, the laundry series and the four portraits are consistent (same characters, courtyard and framing).
+- **Local pictures:** 115 cards (`local-art-v5/`, exit=0; deterministic re-render: only the intended cards changed).
+- **Audio:** Piper (same pinned voice `fr_FR-siwis-medium` hifi92-ft, hashes checked, PS 1.15 / MS-GS 1.10) in an
+  offline container (`--network none`), `audio-ws/receipt.txt` synth exit=0: 940 refs, 885 distinct clips, 876
+  synthesized, 9 distinct clips reused byte-for-byte from December/October records. **Nobody has listened to them.**
+  `media/audio-sound-sensitive.tsv` refreshed (105 texts); `needs-sound-asset.tsv` 27 rows (gs1106-2 spec updated).
+- **Media root** `teka_edu-evidence/v2-november-2026/media-root-v1/`: 1324 assets (384 illustrations, 940 audio),
+  1241 files, **missing 0**. `MED2-DEC-ART-NUMERAL-7` comes from the December r3 local candidate (R2-m19).
+- **Inventories** (`media/`): `illustration-reuse.tsv` (248: September library 132, October 63, December 33, pilot
+  17, 05-B 3), `illustration-new.tsv` (130: 115 rendered, 15 generated), `audio-inventory.tsv`,
+  `inventory-summary.json`, `generated-art-review.tsv`.
+- **Shared tools:** import, prep-audio, build-media and build-inventory take `--month november`; `synth-november.py`
+  added. October re-run in a scratch root with the old and the new tools: generated art, Piper workspace, media-root
+  manifest and file list, the five inventory files, the illustration request and all 152 local cards are
+  **byte-identical** to the committed October outputs (the October `local-art.json` additionally lists 3 cards
+  October later dropped).
+- **SHA256SUMS** over the November evidence folder: `teka_edu-evidence/v2-november-2026/SHA256SUMS`.
+- **Checks** (`checks-c/receipt.txt`, all exit=0): `month.ts november full` OK, 63 authored_valid; `test:unit` 65 files / 1557 tests passed; typecheck passed; lint passed.
+
+## Remaining (human / owner only)
+Educator review, French listening, illustration and rights review, supervised child/device tests (including the
+R2-m15 phone legibility), owner acceptance; the recorded real sounds in `needs-sound-asset.tsv`; the open minors in
+both disposition registers. No publication or release.
+
+---
+
 
 ## Phase B1 (2026-12-07): AI review round 1 applied
 

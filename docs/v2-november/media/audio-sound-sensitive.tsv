@@ -21,26 +21,26 @@ onomatopoeia	MED2-NOV-V-MS-1105-1-INTRO	Oka joue avec des sons. Un motif, c’es
 onomatopoeia	MED2-NOV-V-MS-1105-1-PROMPT	Écoute la voix : tchic, boum, tchic, boum, tchic. Quel instrument joue ensuite ?
 onomatopoeia	MED2-NOV-V-MS-1105-1-HELP	Les maracas font « tchic », le tam-tam fait « boum ». Redis le motif tout bas, et continue.
 onomatopoeia	MED2-NOV-V-MS-1105-1-POS	Oui : après « tchic » vient « boum ». C’est le tam-tam.
-onomatopoeia	MED2-NOV-V-MS-1105-1-RETRY	Pas encore. Écoute : tchic, boum, tchic, boum. Les deux sons reviennent chacun leur tour.
+onomatopoeia	MED2-NOV-V-MS-1105-1-RETRY	Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.
 onomatopoeia	MED2-NOV-V-MS-1105-2-PROMPT	Écoute : ding, ding, tchic, ding, ding, tchic, ding, ding. Quel instrument joue ensuite ?
-onomatopoeia	MED2-NOV-V-MS-1105-2-HELP	Le morceau qui revient, c’est : ding, ding, tchic. Après deux « ding », que vient-il ?
+onomatopoeia	MED2-NOV-V-MS-1105-2-HELP	Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?
 onomatopoeia	MED2-NOV-V-MS-1105-2-POS	Oui : après deux « ding » vient « tchic ». Ce sont les maracas.
-onomatopoeia	MED2-NOV-V-MS-1105-2-RETRY	Pas encore. Compte les « ding » : un, deux. Puis vient toujours le même son.
+onomatopoeia	MED2-NOV-V-MS-1105-2-RETRY	Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.
 onomatopoeia	MED2-NOV-V-GS-1106-1-INTRO	Chaque instrument a sa voix. La voix va les imiter : le tam-tam fait « boum », la cloche fait « ding », les maracas font « tchic ». Un motif, c’est un morceau qui revient.
 onomatopoeia	MED2-NOV-V-GS-1106-1-PROMPT	Écoute : boum, ding, tchic, boum, ding, tchic, boum. Quel instrument joue ensuite ?
 onomatopoeia	MED2-NOV-V-GS-1106-1-POS	Oui : le morceau est boum, ding, tchic. Après « boum » vient « ding » : la cloche.
-onomatopoeia	MED2-NOV-V-GS-1106-1-RETRY	Pas encore. Écoute le morceau qui revient : il a trois sons. Lequel suit « boum » ?
-onomatopoeia	MED2-NOV-V-GS-1106-2-PROMPT	Écoute : boum, boum, tchic, boum, boum, tchic, boum. Qu’est-ce qui vient ensuite ?
-onomatopoeia+syllables	MED2-NOV-V-GS-1106-2-HELP	Compte les « boum » de chaque morceau. Combien y en a-t-il avant « tchic » ?
-onomatopoeia	MED2-NOV-V-GS-1106-2-POS	Oui : le morceau est boum, boum, tchic. Il faut encore un « boum » : le tam-tam.
-onomatopoeia	MED2-NOV-V-GS-1106-2-RETRY	Pas encore. Chaque morceau a deux « boum » avant « tchic ». Ici, on n’en a entendu qu’un.
+onomatopoeia	MED2-NOV-V-GS-1106-1-RETRY	Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.
+onomatopoeia	MED2-NOV-V-GS-1106-2-PROMPT	Écoute : tchic, ding, boum, boum, tchic, ding, boum, boum, tchic, ding. Qu’est-ce qui vient ensuite ?
+onomatopoeia+syllables	MED2-NOV-V-GS-1106-2-HELP	Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?
+onomatopoeia	MED2-NOV-V-GS-1106-2-POS	Oui : le tam-tam, « boum ». Le morceau, c’est tchic, ding, boum, boum.
+onomatopoeia	MED2-NOV-V-GS-1106-2-RETRY	Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.
 letter_name	MED2-NOV-V-GS-1110-1-PROMPT	Touche la lettre N.
 letter_name	MED2-NOV-V-GS-1110-2-PROMPT	Touche la lettre u minuscule.
 letter_name	MED2-NOV-V-GS-1110-2-HELP	Le u minuscule est comme un petit pot, ouvert en haut.
 letter_name	MED2-NOV-V-GS-1110-2-POS	Oui, c’est le u minuscule : il est ouvert en haut.
 syllables	MED2-NOV-V-GS-1111-2-HELP	Qu’a-t-il fait avant de balayer ? Cela vient en premier.
 onomatopoeia+syllables	MED2-NOV-V-MS-1111-1-INTRO	Un mot se coupe en morceaux qu’on tape dans les mains. Écoute : « bol », un clap. « Ci, tron », deux claps. On dit le mot comme on le parle, sans traîner à la fin.
-onomatopoeia	MED2-NOV-V-MS-1111-1-PROMPT	Dis le nom de chaque fruit en tapant dans tes mains. Range-le : un clap ou deux claps.
+onomatopoeia	MED2-NOV-V-MS-1111-1-PROMPT	Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps.
 onomatopoeia	MED2-NOV-V-MS-1111-1-HELP	Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.
 onomatopoeia+syllables	MED2-NOV-V-MS-1111-1-POS	Oui : « pomme » et « mangue », un clap. « O, range », « to, mate », « poi, vron », deux claps.
 syllables	MED2-NOV-V-MS-1111-2-INTRO	Certains mots sont plus longs. Écoute : « ba, nane », deux claps. Il y a aussi des mots à trois claps.
@@ -57,13 +57,13 @@ onomatopoeia	MED2-NOV-V-PS-1112-2-POS	Oui : les maracas font « tchic, tchic ».
 onomatopoeia	MED2-NOV-V-PS-1112-2-RETRY	Pas encore. Écoute encore : « tchic ». Cet instrument-là fait un autre bruit.
 syllables	MED2-NOV-V-PS-1116-2-HELP	Le chat a sauté et il a trouvé la balle. Où a-t-il sauté ?
 onomatopoeia	MED2-NOV-V-MS-1118-1-PROMPT	Écoute : boum, ding, boum, ding, boum, ding. Touche la file qui va comme les sons.
-onomatopoeia	MED2-NOV-V-MS-1118-1-POS	Oui : boum, ding, chacun son tour. Feuille, fleur, chacun son tour.
+onomatopoeia	MED2-NOV-V-MS-1118-1-POS	Oui : boum, ding, chacun son tour. Feuille, fleur, chacune son tour.
 onomatopoeia	MED2-NOV-V-MS-1118-2-PROMPT	Écoute : boum, boum, ding, boum, boum, ding. Touche la file qui va comme les sons.
 onomatopoeia	MED2-NOV-V-MS-1118-2-POS	Oui : deux « boum », puis un « ding ». Deux balles rouges, puis une bleue.
 onomatopoeia	MED2-NOV-V-MS-1118-3-PROMPT	Écoute : tchic, ding, ding, tchic, ding, ding, tchic. Quel instrument joue ensuite ?
-onomatopoeia	MED2-NOV-V-MS-1118-3-HELP	Les maracas font « tchic », la cloche fait « ding ». Après chaque « tchic », combien de « ding » ?
+onomatopoeia	MED2-NOV-V-MS-1118-3-HELP	Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?
 onomatopoeia	MED2-NOV-V-MS-1118-3-POS	Oui : après « tchic » viennent deux « ding ». C’est la cloche.
-onomatopoeia	MED2-NOV-V-MS-1118-3-RETRY	Pas encore. Redis le motif tout bas : tchic, ding, ding. Qu’est-ce qui suit un « tchic » ?
+onomatopoeia	MED2-NOV-V-MS-1118-3-RETRY	Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.
 syllables	MED2-NOV-V-GS-1119-1-HELP	« Avant de verser » : verser vient après. Qu’a-t-elle fait d’abord ?
 onomatopoeia	MED2-NOV-V-GS-1120-1-INTRO	La voix imite trois instruments : le tam-tam fait « boum », la cloche fait « ding », les maracas font « tchic ». Un rythme qui revient peut se dessiner avec des objets : un son, un objet.
 onomatopoeia	MED2-NOV-V-GS-1120-1-PROMPT	Écoute la voix : boum, ding, tchic, boum, ding, tchic. Touche la bande qui se répète de la même façon.
@@ -84,13 +84,13 @@ onomatopoeia	MED2-NOV-V-PS-1126-1-PROMPT	Qui fait « cot-cot » ?
 onomatopoeia	MED2-NOV-V-PS-1126-1-HELP	Redis « cot-cot » tout doucement, avec la voix. Pense à chaque animal : lequel fait « cot-cot » ?
 onomatopoeia	MED2-NOV-V-PS-1126-1-POS	Oui : la poule fait « cot-cot ».
 onomatopoeia	MED2-NOV-V-PS-1126-1-RETRY	Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit.
-onomatopoeia	MED2-NOV-V-PS-1126-2-HELP	L’animal qui a soif a fait « bêê ».
-onomatopoeia	MED2-NOV-V-PS-1126-2-RETRY	Pas encore. Celui qui a soif fait « bêê ». Qui fait « bêê » ?
+onomatopoeia	MED2-NOV-V-PS-1126-2-HELP	Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?
+onomatopoeia	MED2-NOV-V-PS-1126-2-RETRY	Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?
 onomatopoeia	MED2-NOV-V-PS-1126-3-PROMPT	Dans l’histoire, qui fait « cui-cui » ?
-onomatopoeia	MED2-NOV-V-PS-1126-3-HELP	Rappelle-toi l’histoire : la poule fait « cot-cot », la chèvre fait « bêê ». Qui fait « cui-cui » ?
+onomatopoeia	MED2-NOV-V-PS-1126-3-HELP	Redis « cui-cui » tout doucement. Dans l’histoire, quel animal fait ce bruit ?
 onomatopoeia	MED2-NOV-V-PS-1126-3-POS	Oui : l’oiseau fait « cui-cui » dans le manguier.
 onomatopoeia	MED2-NOV-V-PS-1126-3-RETRY	Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit.
-letter_name	MED2-NOV-V-GS-1127-1-HELP	Dis le nom de chaque lettre, puis dis « Nino ». Quelle lettre entends-tu au début ?
+letter_name	MED2-NOV-V-GS-1127-1-HELP	Dis « Nino » tout doucement. Pense à d’autres mots qui commencent pareil, comme « nez » ou « nid ». Quelle lettre écrit ce début ?
 letter_name	MED2-NOV-V-GS-1127-1-POS	Oui : « Nino » commence par la lettre N.
 letter_name	MED2-NOV-V-GS-1127-1-RETRY	Pas encore. Redis « Nino » tout doucement, puis le nom de chaque lettre.
 letter_name	MED2-NOV-V-GS-1127-2-HELP	Dis « une » tout doucement. Le mot commence comme le nom d’une lettre : laquelle ?
@@ -99,8 +99,8 @@ onomatopoeia	MED2-NOV-V-MS-1127-1-INTRO	Ferme les yeux un instant. Même sans re
 onomatopoeia	MED2-NOV-V-MS-1127-1-HELP	Tu as fermé les yeux, et pourtant le « boum » arrive jusqu’à toi. Par quelle partie de ton corps ?
 onomatopoeia	MED2-NOV-V-MS-1127-1-RETRY	Pas encore. Pose tes mains sur les côtés de ta tête : le « boum » devient tout petit.
 onomatopoeia	MED2-NOV-V-MS-1127-2-PROMPT	Écoute : boum, tchic, tchic, boum, tchic, tchic, boum. Quel instrument joue ensuite ?
-onomatopoeia	MED2-NOV-V-MS-1127-2-HELP	Le tam-tam fait « boum », les maracas font « tchic ». Après chaque « boum », qu’entends-tu ?
+onomatopoeia	MED2-NOV-V-MS-1127-2-HELP	Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?
 onomatopoeia	MED2-NOV-V-MS-1127-2-POS	Oui : après « boum » viennent deux « tchic ». Ce sont les maracas.
-onomatopoeia	MED2-NOV-V-MS-1127-2-RETRY	Pas encore. Redis tout bas : boum, tchic, tchic. Qu’est-ce qui suit un « boum » ?
+onomatopoeia	MED2-NOV-V-MS-1127-2-RETRY	Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.
 onomatopoeia	MED2-NOV-V-MS-1127-3-PROMPT	Écoute : ding, tchic, tchic, ding, tchic, tchic. Touche la file qui va comme les sons.
 onomatopoeia	MED2-NOV-V-MS-1127-3-POS	Oui : un « ding », puis deux « tchic ». Une tasse, puis deux coquillages.
