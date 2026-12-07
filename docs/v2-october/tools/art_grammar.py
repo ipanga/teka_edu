@@ -12,11 +12,24 @@ and make-local-art.py (rendering). Ids are MED2-OCT-ART-<NAME>; NAME is one of:
   CONFIG-<NAME>[-NO-<PART>]                         shape configuration, a missing part dashed (square)
   MAP-MARK-<P> / MAP-ROUTE-<P>-<Q>                  overlays on the AI courtyard plan GS-COURTYARD-PLAN (wide)
 
+Added for November 2026 (ids MED2-NOV-ART-<NAME>; October ids never use them, so October output is unchanged):
+  PAT-<LETTERS>-<A>-<B>[-<C>]  a pattern strip: LETTERS (A/B/C, X = empty dashed place), 3–8 places, tokens A, B, C
+                               are sprite codes (wide)
+  DOTS-<n>                     a dot card with n dots (1–10), dice layout up to 6, two rows above (square)
+  SPLIT-<SPRITE>-<a>-<b>       a copies on the left and b on the right of a dashed line (square)
+  POS-<ITEM>-<ON|UNDER|NEXT|IN>-<SUPPORT>  a sprite placed on / under / next to / in a support sprite (square)
+  SEQ-<S1>-<S2>[-<S3>[-<S4>]]  2–4 library scenes side by side, left to right (wide)
+
 Everything else (AI pictures) is described by hand in a grade fragment. Nothing here approves anything.
 """
 import re
+import sys
+from pathlib import Path
 
-PREFIX = "MED2-OCT-ART-"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from month_cfg import ART_PREFIXES  # noqa: E402
+
+PREFIX = "MED2-OCT-ART-"  # October: the courtyard plan below is an October picture, reused by later months
 NUM_M = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"]
 NUM_F = ["", "une"] + NUM_M[2:]
 ORD = ["", "première", "deuxième", "troisième", "quatrième", "cinquième", "sixième", "septième"]
@@ -67,7 +80,19 @@ SPRITES = {
     "SCHOOL-BAG": ("MED2-P04-ART-B4-MS-SCHOOL-BAG", 1, "un sac", "sacs", False),
     "PINEAPPLE": ("MED2-P04-ART-B3-PS-PINEAPPLE", 1, "un ananas", "ananas", False),
     "DOLL": ("MED2-P04-ART-B2-PS-DOLL", 1, "une poupée", "poupées", True),
+    # November additions (sprites for patterns, positions and collections)
+    "TABLE": ("MED2-P04-ART-B3-MS-TABLE", 1, "une table", "tables", True),
+    "REDBALL": ("MED2-P04-ART-B4-PS-BALL-RED", 1, "une balle rouge", "balles rouges", True),
+    "BLUEBALL": ("MED2-P04-ART-B4-PS-BALL-BLUE", 1, "une balle bleue", "balles bleues", True),
+    "YELLOWBALL": ("MED2-P04-ART-B4-PS-BALL-YELLOW", 1, "une balle jaune", "balles jaunes", True),
+    "STARHAT": ("MED2-P04-ART-B4-PS-HAT-STAR", 1, "un chapeau à étoiles", "chapeaux à étoiles", False),
+    "ROUNDHAT": ("MED2-P04-ART-B4-PS-HAT-ROUND", 1, "un chapeau à ronds", "chapeaux à ronds", False),
+    "BUTTON": ("MED2-P04-ART-B4-GS-SHIRT-BUTTON", 1, "un bouton", "boutons", False),
+    "PEPPER": ("MED2-P04-ART-B2-PS-PEPPER", 1, "un poivron", "poivrons", False),
+    "BREAD": ("MED2-P05B-ART-GS-BREAD", 1, "un pain", "pains", False),
+    "DRUM": None, "BELL": None,  # placeholders never rendered: DEC instruments are not library pictures
 }
+SPRITES = {k: v for k, v in SPRITES.items() if v is not None}
 ROW_ANIMALS = {"CAT", "DOG", "GOAT", "HEN", "TURTLE", "CHICK", "BIRD", "FISH", "OKA"}
 SIL_OBJECTS = {"CUP", "BALL", "BUCKET", "CHAIR", "BANANA", "LEAF", "BOOK", "BOWL", "SPOON", "MANGO", "TURTLE",
                "CAT", "UMBRELLA", "WATERING-CAN", "BROOM", "HAMMER", "SHOVEL", "SHELL", "BASKET", "BIRD", "APPLE", "POT",
@@ -91,14 +116,56 @@ CONFIGS = {
 LANDMARKS = {"HOUSE": "la maison", "TREE": "le manguier", "TAP": "le robinet", "GATE": "le portail",
              "GARDEN": "le potager", "HENHOUSE": "le poulailler"}
 PLAN_ID = PREFIX + "GS-COURTYARD-PLAN"
+POS_SUPPORTS = {"ON": {"CHAIR", "TABLE", "BASKET", "BUCKET", "BOWL", "BOOK"}, "UNDER": {"CHAIR", "TABLE"},
+                "NEXT": {"CHAIR", "TABLE", "BASKET", "BUCKET", "BOWL"}, "IN": {"BASKET", "BUCKET", "BOWL"}}
+POS_WORDS = {"ON": "sur", "UNDER": "sous", "NEXT": "à côté de", "IN": "dans"}
+# Library scenes for SEQ strips: code -> (mediaId, version, short French description).
+SCENES = {
+    "WAKE": ("MED2-P04-ART-WAKE", 1, "Oka se réveille"),
+    "BREAKFAST": ("MED2-P04-ART-B3-PS-OKA-BREAKFAST", 1, "Oka prend le petit déjeuner"),
+    "SWEEP": ("MED2-P04-ART-B3-PS-OKA-SWEEP", 1, "Oka balaie"),
+    "SNACK": ("MED2-P04-ART-SNACK", 1, "Oka mange à table"),
+    "HOMEDUSK": ("MED2-P04-ART-HOME-DUSK", 1, "Oka rentre le soir"),
+    "SLEEP": ("MED2-P04-ART-SLEEP", 1, "Oka dort"),
+    "TAKE": ("MED2-P04-ART-B3-GS-BUCKET-TAKE", 1, "la fille prend le seau"),
+    "FILL": ("MED2-P04-ART-B3-GS-BUCKET-FILL", 1, "elle remplit le seau"),
+    "CARRY": ("MED2-P04-ART-B3-GS-BUCKET-CARRY", 1, "elle rapporte le seau"),
+    "POUR": ("MED2-P04-ART-B3-GS-BUCKET-POUR", 1, "elle verse l’eau"),
+    "WASH": ("MED2-P04-ART-B2-MS-MEAL-CHILD-WASH", 1, "l’enfant se lave les mains"),
+    "EAT": ("MED2-P04-ART-B2-MS-MEAL-CHILD-EAT", 1, "l’enfant mange"),
+    "CLEAR": ("MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", 1, "l’enfant range son bol"),
+    "SCHOOL": ("MED2-P04-ART-SCHOOL-MORNING", 1, "l’enfant part à l’école"),
+    "SUPPER": ("MED2-P04-ART-SUPPER-LAMP", 1, "l’enfant dîne le soir"),
+    "PYJAMA": ("MED2-P04-ART-PYJAMA-DUSK", 1, "l’enfant met son pyjama"),
+    "CHILDWAKE": ("MED2-P04-ART-B3-PS-CHILD-WAKE", 1, "l’enfant se réveille"),
+    "CHILDSLEEP": ("MED2-P04-ART-B4-PS-CHILD-SLEEP", 1, "l’enfant dort"),
+}
 STYLE = ("Le jardin d'Oka local card: plain warm cream background (#FCF6EF), thick brown outlines, flat colours, no text "
          "except the letter or numerals of the card itself.")
 
 
 def name_of(mid):
-    if not mid.startswith(PREFIX):
-        raise ValueError("not an October art id: %s" % mid)
-    return mid[len(PREFIX):]
+    for pre in ART_PREFIXES:
+        if mid.startswith(pre):
+            return mid[len(pre):]
+    raise ValueError("not an October art id: %s" % mid)
+
+
+def definite(code):
+    """« le chat », « la poule », « l’oiseau » from the sprite's indefinite article form."""
+    art, _, noun = SPRITES[code][2].partition(" ")
+    if not noun:
+        return SPRITES[code][2]
+    if noun[0] in "aeéèêiouh":
+        return "l’" + noun
+    return ("la " if art == "une" else "le ") + noun
+
+
+def _de(phrase):
+    """« à côté de » + definite article: du / de la / de l’."""
+    if phrase.startswith("le "):
+        return "du " + phrase[3:]
+    return "de " + phrase
 
 
 def ordinal(k):
@@ -154,6 +221,34 @@ def parse(mid):
     m = re.fullmatch(r"CONFIG-([A-Z]+)(?:-NO-([A-Z]+))?", n)
     if m and m.group(1) in CONFIGS and (m.group(2) is None or m.group(2) in CONFIGS[m.group(1)][1]):
         return {"kind": "config", "name": m.group(1), "missing": m.group(2)}
+    m = re.fullmatch(r"PAT-([ABCX]{3,8})-([A-Z]+)-([A-Z]+)(?:-([A-Z]+))?", n)
+    if m:
+        letters, toks = m.group(1), [t for t in m.group(2, 3, 4) if t]
+        used = sorted(set(letters) - {"X"})
+        if used != ["A", "B", "C"][:len(toks)] or not all(t in SPRITES and t != "OKA" for t in toks) or len(set(toks)) != len(toks):
+            raise ValueError("%s: pattern letters must use exactly the given distinct sprite tokens" % mid)
+        return {"kind": "pat", "letters": letters, "tokens": toks}
+    m = re.fullmatch(r"DOTS-([1-9]|10)", n)
+    if m:
+        return {"kind": "dots", "n": int(m.group(1))}
+    m = re.fullmatch(r"SPLIT-([A-Z-]+?)-([1-9])-([1-9])", n)
+    if m and m.group(1) in SPRITES and m.group(1) != "OKA":
+        a, b = int(m.group(2)), int(m.group(3))
+        if a + b > 10:
+            raise ValueError(mid)
+        return {"kind": "split", "sprite": m.group(1), "a": a, "b": b}
+    m = re.fullmatch(r"POS-([A-Z]+)-(ON|UNDER|NEXT|IN)-([A-Z]+)", n)
+    if m:
+        item, rel, sup = m.group(1, 2, 3)
+        if item not in SPRITES or sup not in SPRITES or sup not in POS_SUPPORTS[rel] or item == sup:
+            raise ValueError("%s: item/support/relation not allowed (%s)" % (mid, POS_SUPPORTS))
+        return {"kind": "pos", "item": item, "rel": rel, "support": sup}
+    m = re.fullmatch(r"SEQ-((?:[A-Z]+-){1,3}[A-Z]+)", n)
+    if m:
+        scenes = m.group(1).split("-")
+        if not all(x in SCENES for x in scenes) or len(set(scenes)) != len(scenes):
+            raise ValueError("%s: scenes must be distinct codes of %s" % (mid, sorted(SCENES)))
+        return {"kind": "seq", "scenes": scenes}
     m = re.fullmatch(r"MAP-MARK-([A-Z]+)", n)
     if m and m.group(1) in LANDMARKS:
         return {"kind": "mapmark", "at": m.group(1)}
@@ -212,6 +307,35 @@ def describe(mid):
         if p["missing"] is None:
             return (whole, "Configuration %s made of flat shapes (complete)." % p["name"].lower(), "square", "local_geometric")
         return (parts[p["missing"]], "Configuration %s with the %s missing: its place is a dashed outline." % (p["name"].lower(), p["missing"].lower()), "square", "local_geometric")
+    if k == "pat":
+        names = [("une place vide" if L == "X" else SPRITES[p["tokens"]["ABC".index(L)]][2].split(" ", 1)[1]) for L in p["letters"]]
+        tail = " puis une place vide" if p["letters"].endswith("X") and "X" not in p["letters"][:-1] else None
+        body = ", ".join(names[:-1]) + "," + (tail if tail else " " + names[-1]) if len(names) > 1 else names[0]
+        return ("Une file : %s." % body,
+                "Pattern strip of %d places, left to right: %s (X = empty dashed place). Library sprites %s, same size, evenly spaced on one line. No numbers." % (len(p["letters"]), p["letters"], ", ".join(p["tokens"])),
+                "wide", "local_composite")
+    if k == "dots":
+        w = NUM_M[p["n"]]
+        return ("Une carte avec %s point%s." % ("un" if p["n"] == 1 else w, "" if p["n"] == 1 else "s"),
+                "Dot card: %d identical dark dots, dice layout (1–6) or two rows of five (7–10), same dot size on every card." % p["n"], "square", "local_geometric")
+    if k == "split":
+        s_ = SPRITES[p["sprite"]]
+        def part(n):
+            return "%s %s" % ((NUM_F if s_[4] else NUM_M)[n] if n > 1 else s_[2].split(" ")[0], s_[3] if n > 1 else s_[2].split(" ", 1)[1])
+        return ("%s à gauche et %s à droite." % (part(p["a"])[0].upper() + part(p["a"])[1:], part(p["b"])),
+                "Two groups of the library sprite %s separated by a vertical dashed line: %d on the left, %d on the right, same item size." % (s_[0], p["a"], p["b"]),
+                "square", "local_composite")
+    if k == "pos":
+        it, sup = definite(p["item"]), definite(p["support"])
+        where = ("à côté " + _de(sup)) if p["rel"] == "NEXT" else "%s %s" % (POS_WORDS[p["rel"]], sup)
+        return ("%s est %s." % (it[0].upper() + it[1:], where),
+                "Library sprite %s placed %s the library sprite %s, on one ground line; same sizes in the whole POS series." % (p["item"], p["rel"].lower(), p["support"]),
+                "square", "local_composite")
+    if k == "seq":
+        d = [SCENES[x][2] for x in p["scenes"]]
+        return ("%s images dans l’ordre : %s." % (NUM_F[len(d)].capitalize(), ", puis ".join(d)),
+                "Strip of %d library scenes side by side, left to right: %s; same panel size, thin brown frames, no numbers or arrows." % (len(d), ", ".join(SCENES[x][0] for x in p["scenes"])),
+                "wide", "local_composite")
     if k == "mapmark":
         return ("Sur le plan de la cour, un rond rouge entoure %s." % LANDMARKS[p["at"]],
                 "Courtyard plan %s with a thick red ring around the %s landmark." % (PLAN_ID, p["at"].lower()), "wide", "local_composite")

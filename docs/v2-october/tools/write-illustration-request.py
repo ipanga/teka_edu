@@ -13,11 +13,15 @@ import argparse
 import csv
 import json
 import shutil
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import month_cfg  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[3]
-DATES = ["2026-10-%02d" % d for d in (1, 2, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30)]
-ROOTS = [Path("/private/tmp/teka-v2-phase05b.Wl0K8L/media"), ROOT / "content/v2/phase05b/generated", Path("/private/tmp/teka-v2-december.4UZ7zd/media-v2")]
+M = month_cfg.MONTHS["october"]
+ROOTS = month_cfg.MEDIA_ROOTS
 BASE_REFS = ["MED2-PILOT-GARDEN@2", "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1", "MED2-P04-ART-B3-GS-BUCKET-FILL@1", "MED2-P04-ART-B3-PS-OKA-SWEEP@1"]
 SERIES_REFS = {"FACE": ["MED2-DEC-ART-CHILD-LOOKS@1", "MED2-DEC-ART-CHILD-SMELLS@1"], "BODY": ["MED2-DEC-ART-CHILD-LOOKS@1", "MED2-P04-ART-WAVE@1"],
                "ABOVE": ["MED2-P04-ART-CUP@1", "MED2-P04-ART-B3-PS-BUCKET@1"], "GARDEN": ["MED2-P04-ART-B3-GS-BUCKET-FILL@1", "MED2-P04-ART-B3-GS-WATERING-CAN@1"]}
@@ -41,7 +45,7 @@ def series(mid):
 
 def lesson_id(slot):
     date, grade = slot.split("/")
-    return "LSN2-%s-10%02d" % (grade, DATES.index(date) + 1)
+    return "LSN2-%s-%s%02d" % (grade, M["mm"], M["dates"].index(date) + 1)
 
 
 def ref_path(ref):
@@ -52,23 +56,27 @@ def ref_path(ref):
                 sha = r["sha256"]
                 break
         else:
-            sha = next(x["sha256"] for x in json.loads((ROOTS[2] / "manifest.json").read_text())["assets"] if x["mediaId"] == mid and str(x["version"]) == v)
+            sha = next(x["sha256"] for r in ROOTS for x in month_cfg.manifest_assets(r)
+                       if x["mediaId"] == mid and str(x["version"]) == v)
     return next(r / (sha + ".webp") for r in ROOTS if (r / (sha + ".webp")).is_file())
 
 
 def main():
+    global M
+    M, argv = month_cfg.pop_month(sys.argv[1:])
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch-dir", required=True)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    docs = ROOT / M["docs"]
     bd = Path(a.batch_dir)
     (bd / "refs").mkdir(parents=True, exist_ok=True)
     needed = {}
     for g in ("SHARED", "PS", "MS", "GS"):
-        p = ROOT / ("docs/v2-october/media/art-requests-%s.json" % g)
+        p = docs / "media" / ("art-requests-%s.json" % g)
         if p.is_file():
             for e in json.loads(p.read_text(encoding="utf-8"))["requests"]:
                 needed.setdefault(e["mediaId"], set()).update(e.get("neededBy", []))
-    ai = [r for r in json.loads((ROOT / "content/v2/october/illustration-requests.json").read_text(encoding="utf-8"))["requests"]
+    ai = [r for r in json.loads((ROOT / M["content"] / "illustration-requests.json").read_text(encoding="utf-8"))["requests"]
           if r["production"] == "ai_generation" and r["status"] != "rejected"]
     groups = {}
     for r in sorted(ai, key=lambda r: r["mediaId"]):
@@ -84,8 +92,8 @@ def main():
             cur.append(r)
     if cur:
         batches.append((cur_key, cur))
-    doc, md = [], ["# October 2026 — consolidated illustration request (OCT-ILLUS-01)", "",
-                   "Written by `docs/v2-october/tools/write-illustration-request.py` from `content/v2/october/illustration-requests.json`.",
+    doc, md = [], ["# %s 2026 — consolidated illustration request (%s)" % (M["label"], M["batch"]), "",
+                   "Written by `docs/v2-october/tools/write-illustration-request.py` from `%s/illustration-requests.json`." % M["content"],
                    "Generation route: Codex CLI with the owner's ChatGPT subscription (built-in image generation), exactly as December",
                    "(`codex exec --skip-git-repo-check -C <batch dir> -s workspace-write -i <refs> -o last-<batch>.txt - < prompt-<batch>.txt`).",
                    "No OpenAI API, no metered billing, no purchased credits. Originals stay in `~/.codex/generated_images`; copies are imported",
@@ -125,8 +133,8 @@ def main():
             lines += ["", "When done, reply with one line per item: saved path · original generated image path."]
             (bd / ("prompt-%s.txt" % name)).write_text("\n".join(lines) + "\n", encoding="utf-8")
             (bd / ("refs-%s.txt" % name)).write_text("\n".join(ref_files) + "\n", encoding="utf-8")
-    (ROOT / "docs/v2-october/ILLUSTRATION-REQUEST.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    (ROOT / "docs/v2-october/illustration-request.json").write_text(json.dumps({"schema": "teka-v2-october-illustration-request/1", "batch": "OCT-ILLUS-01", "items": doc}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (docs / "ILLUSTRATION-REQUEST.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (docs / "illustration-request.json").write_text(json.dumps({"schema": "teka-v2-%s-illustration-request/1" % M["name"], "batch": M["batch"], "items": doc}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("AI requests %d in %d batches: %s" % (len(ai), len(batches), ", ".join("B%02d-%s(%d)" % (i, g, len(x)) for i, (g, x) in enumerate(batches, 1))))
 
 

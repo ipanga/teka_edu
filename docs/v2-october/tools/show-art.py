@@ -12,12 +12,15 @@ import csv
 import json
 from pathlib import Path
 
+import sys
+
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import month_cfg  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[3]
-ROOTS = [Path("/private/tmp/teka-v2-phase05b.Wl0K8L/media"), ROOT / "content/v2/phase05b/generated",
-         Path("/private/tmp/teka-v2-december.4UZ7zd/media-v2")]
-OCT = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026")
+ROOTS = month_cfg.MEDIA_ROOTS
 
 
 def index():
@@ -25,12 +28,14 @@ def index():
     with open(ROOT / "docs/v2-december/media/illustration-library.tsv", encoding="utf-8") as f:
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             by[(r["mediaId"], int(r["version"]))] = (r["sha256"] + ".webp", r["altFr"])
-    for x in json.loads((ROOTS[2] / "manifest.json").read_text(encoding="utf-8"))["assets"]:
-        if x["kind"] == "illustration":
-            by.setdefault((x["mediaId"], x["version"]), (x["sha256"] + ".webp", x["altFr"]))
-    for d in ("local-art", "generated-art"):
-        for p in sorted(OCT.glob(d + "*/*.webp")):
-            by[(p.stem, 1)] = (str(p), "(October %s candidate)" % d)
+    for r in ROOTS:
+        for x in month_cfg.manifest_assets(r):
+            if x.get("kind") == "illustration" and "sha256" in x:
+                by.setdefault((x["mediaId"], x["version"]), (x["sha256"] + ".webp", x.get("altFr", "")))
+    for m in month_cfg.MONTHS.values():
+        for d in ("local-art", "generated-art"):
+            for p in sorted(m["evidence"].glob(d + "*/*.webp")):
+                by[(p.stem, 1)] = (str(p), "(%s %s candidate)" % (m["label"], d))
     return by
 
 
