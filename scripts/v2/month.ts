@@ -58,6 +58,12 @@ export type MonthConfig = {
   reusedArt: readonly string[];
   /** Earlier months' lesson folders: a title or a scored item set used there is refused here. Empty = no check. */
   otherMonths: readonly string[];
+  /**
+   * Also refuse NEAR-duplicates of earlier months' scored items (nearItemSignature, choiceOverlap): the same question on
+   * pictures that differ only by month prefix, colour of a shape or ribbon, layout or size, or a listen-and-choose item
+   * with the same answer picture and all but one of the same choices. Off for the months validated before it existed.
+   */
+  nearDuplicates?: boolean;
   /** Eligible dates per batch (calendar weeks). */
   batchDates: readonly number[];
   eligibleDates: number;
@@ -120,6 +126,7 @@ export const MONTHS = {
       "content/v2/november/illustration-requests.json",
     ],
     otherMonths: ["content/v2/september", "content/v2/october", "content/v2/november", "content/v2/december"],
+    nearDuplicates: true,
     /** Calendar weeks of January 2027 (1 and 4 January are statutory holidays): 5–8, 11–15, 18–22, 25–29. */
     batchDates: [4, 5, 5, 5],
     eligibleDates: 19,
@@ -326,12 +333,91 @@ export function scoredItemSignature(a: LooseActivity): string | null {
   }
 }
 
+const SHAPE_COLOURS = new Set(["RED", "GREEN", "BLUE", "YELLOW", "ORANGE", "PURPLE", "BROWN"]);
+const LAYOUT_WORDS = new Set(["COMPACT", "SPREAD", "TURNED", "SIDE", "SMALL", "BIG", "NEW"]);
+
+/**
+ * A picture id without what does not change the question: the month or batch prefix, the layout or size words, and the
+ * colour of a flat shape or a ribbon (never the colour word of a fruit, e.g. ORANGE in COLL-ORANGE-3). Version dropped.
+ */
+export function looseRef(mediaId: string): string {
+  const n = mediaId.replace(/^MED2-[A-Z0-9]+-(?:ART-)?/, "").replace(/^B\d-(?:PS|MS|GS)-/, "");
+  const parts = n.split("-");
+  const coloured = parts[0] === "SHAPE" || parts[0]!.startsWith("RIBBON");
+  return parts.filter((w) => !LAYOUT_WORDS.has(w) && !(coloured && SHAPE_COLOURS.has(w))).join("-");
+}
+
+function loosened(a: LooseActivity): LooseActivity {
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object") {
+      const o = v as Record<string, unknown>;
+      if (typeof o.mediaId === "string" && typeof o.version === "number") return { mediaId: looseRef(o.mediaId), version: 0 };
+      return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, walk(x)]));
+    }
+    return v;
+  };
+  return { kind: a.kind, params: walk(a.params) as Record<string, unknown> };
+}
+
+/**
+ * scoredItemSignature on loosened pictures. Null when loosening makes two offered pictures of one item identical (e.g. a
+ * big and a small ball offered together): the item is then about that difference and only the exact rule applies.
+ */
+export function nearItemSignature(a: LooseActivity): string | null {
+  const offered = (a.kind === "listen_and_choose" ? a.params.choices : a.kind === "compare_quantities" || a.kind === "match_equal_sets" ? a.params.groups : null) as
+    | LooseOption[]
+    | null;
+  if (offered) {
+    const keys = offered.map((o) => `${looseRef(o.illustration.mediaId)}x${o.quantity ?? ""}`);
+    if (new Set(keys).size < keys.length) return null;
+  }
+  const s = scoredItemSignature(loosened(a));
+  return s === null ? null : `~${s}`;
+}
+
+/** Content words of a prompt (4+ letters, lower case), to tell the same question from another one on the same pictures. */
+export function promptWords(text: string): Set<string> {
+  return new Set((text.toLowerCase().match(/[a-zàâäçéèêëîïôöùûüÿœæ]{4,}/g) ?? []).filter((w) => w !== "touche"));
+}
+
+/** A listen-and-choose item as loosened answer + loosened choice set + prompt words, for the "one distractor swapped" rule. */
+type ChoiceSet = { answer: string; refs: Set<string>; words: Set<string>; where: string };
+function choiceSetOf(a: LooseActivity & { promptFr?: string }, where: string): ChoiceSet | null {
+  if (a.kind !== "listen_and_choose") return null;
+  const cs = (a.params.choices as LooseOption[] | undefined) ?? [];
+  const answer = cs.find((c) => c.key === a.params.correctKey);
+  if (!answer || cs.length < 3) return null;
+  const refs = new Set(cs.map((c) => looseRef(c.illustration.mediaId)));
+  return { answer: looseRef(answer.illustration.mediaId), refs, words: promptWords(a.promptFr ?? ""), where };
+}
+
+/**
+ * The same question again with one distractor swapped: same loosened answer, at most one loosened choice different
+ * (3–4 choices) and a prompt sharing at least 60 % of its content words (of the shorter prompt). Familiar pictures
+ * (animals, portraits, body parts) answer many different questions; the prompt test keeps those apart.
+ */
+export function choiceOverlap(a: LooseActivity & { promptFr?: string }, earlier: readonly ChoiceSet[]): string | null {
+  const mine = choiceSetOf(a, "");
+  if (!mine) return null;
+  for (const e of earlier) {
+    if (e.answer !== mine.answer) continue;
+    const shared = [...mine.refs].filter((r) => e.refs.has(r)).length;
+    if (shared < Math.max(mine.refs.size, e.refs.size) - 1) continue;
+    const common = [...mine.words].filter((w) => e.words.has(w)).length;
+    if (common >= 0.6 * Math.max(1, Math.min(mine.words.size, e.words.size))) return e.where;
+  }
+  return null;
+}
+
 /** Titles and scored item sets of earlier months, keyed for the "no duplicate lesson" rule. */
-export type OtherMonths = { titles: Map<string, string>; items: Map<string, string> };
+export type OtherMonths = { titles: Map<string, string>; items: Map<string, string>; near: Map<string, string>; choiceSets: ChoiceSet[] };
 
 export function otherMonthsFrom(files: ReadonlyMap<string, string>): OtherMonths {
   const titles = new Map<string, string>();
   const items = new Map<string, string>();
+  const near = new Map<string, string>();
+  const choiceSets: ChoiceSet[] = [];
   for (const [name, text] of files) {
     let doc: { fixture?: { lesson?: unknown }; lesson?: unknown };
     try {
@@ -345,9 +431,13 @@ export function otherMonthsFrom(files: ReadonlyMap<string, string>): OtherMonths
     for (const a of lesson.activities) {
       const s = scoredItemSignature(a);
       if (s && !items.has(s)) items.set(s, name);
+      const n = nearItemSignature(a);
+      if (n && !near.has(n)) near.set(n, name);
+      const c = choiceSetOf(a, name);
+      if (c) choiceSets.push(c);
     }
   }
-  return { titles, items };
+  return { titles, items, near, choiceSets };
 }
 
 export type LibraryEntry = { mediaId: string; version: number; altFr: string };
@@ -508,6 +598,7 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
   const newUsed = new Set<string>();
   const titlesHere = new Map<string, string>();
   const itemsHere = new Map<string, string>();
+  const nearHere = new Map<string, string>();
 
   const rowBySlot = new Map(rows.map((r) => [slotOf(r), r]));
   if (mode.kind !== "matrix") {
@@ -544,8 +635,16 @@ export function validateMonth(cfg: MonthConfig, input: MonthInput, mode: MonthMo
           const s = scoredItemSignature(a);
           if (!s) continue;
           if (other.items.has(s)) r.issues.push(`scored_item_set_used_in_other_month:${a.key}:${other.items.get(s)}`);
-          if (itemsHere.has(s)) r.issues.push(`scored_item_set_repeated:${a.key}:${itemsHere.get(s)}`);
+          const exactRepeat = itemsHere.has(s);
+          if (exactRepeat) r.issues.push(`scored_item_set_repeated:${a.key}:${itemsHere.get(s)}`);
           itemsHere.set(s, `${slot}:${a.key}`);
+          if (!cfg.nearDuplicates) continue;
+          const n = nearItemSignature(a);
+          if (n && !other.items.has(s) && other.near.has(n)) r.issues.push(`scored_item_near_duplicate_of_other_month:${a.key}:${other.near.get(n)}`);
+          if (n && !exactRepeat && nearHere.has(n)) r.issues.push(`scored_item_near_duplicate_repeated:${a.key}:${nearHere.get(n)}`);
+          if (n) nearHere.set(n, `${slot}:${a.key}`);
+          const o = other.items.has(s) || (n && other.near.has(n)) ? null : choiceOverlap(a, other.choiceSets);
+          if (o) r.issues.push(`scored_item_one_choice_from_other_month:${a.key}:${o}`);
         }
       }
       issues.push(...r.issues.map((i) => `${slot}:${i}`));

@@ -80,6 +80,34 @@ describe("January package", () => {
     for (const m of ["september", "october", "november", "december"]) expect(keys.some((k) => k.startsWith(`content/v2/${m}/`))).toBe(true);
   });
 
+  it("refuses an earlier-month item that differs only by colour/layout, or by one distractor with the same question", () => {
+    type Item = { key: string; promptFr: string; params: { choices?: { illustration: { mediaId: string } }[] } };
+    type Doc = { fixture: { lesson: { titleFr: string; activities: Item[] } } };
+    const name = "2027-01-11/GS.json";
+    const fake = (edit: (item: Item) => void) => {
+      const c = JSON.parse(real.files.get(name)!) as Doc;
+      c.fixture.lesson.titleFr = "Autre titre";
+      edit(c.fixture.lesson.activities.find((x) => x.key === "gs0111-2")!);
+      const other = new Map(real.otherMonths ?? []);
+      other.set("content/v2/december/2026-12-99/GS.json", JSON.stringify(c));
+      return issuesFor({ ...real, otherMonths: other }, "2027-01-11/GS:");
+    };
+    const where = "gs0111-2:content/v2/december/2026-12-99/GS.json";
+    const recoloured = fake((a) => {
+      for (const ch of a.params.choices ?? []) ch.illustration.mediaId = ch.illustration.mediaId.replace("-GREEN", "-BLUE").replace("MED2-OCT-", "MED2-DEC-");
+    });
+    expect(recoloured).toContain(`2027-01-11/GS:scored_item_near_duplicate_of_other_month:${where}`);
+    const swapped = fake((a) => {
+      a.params.choices![0]!.illustration.mediaId = "MED2-OCT-ART-SHAPE-SQUARE-GREEN";
+    });
+    expect(swapped).toContain(`2027-01-11/GS:scored_item_one_choice_from_other_month:${where}`);
+    const otherQuestion = fake((a) => {
+      a.params.choices![0]!.illustration.mediaId = "MED2-OCT-ART-SHAPE-SQUARE-GREEN";
+      a.promptFr = "Lequel roule sur la table ?";
+    });
+    expect(otherQuestion.some((i) => i.includes("scored_item_one_choice_from_other_month:gs0111-2"))).toBe(false);
+  });
+
   it("reuses earlier months' pictures and refuses a November id in the January manifest", () => {
     const m = newArtManifestFor(JAN).parse(JSON.parse(real.newArt!));
     const bad = { ...m, requests: [...m.requests, { ...m.requests[0]!, mediaId: "MED2-NOV-ART-DOTS-4" }] };
