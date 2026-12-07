@@ -37,10 +37,10 @@
       ]
     },
     {
-      "mediaId": "MED2-JAN-ART-COLL-SEED-3",
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-3",
       "version": 1,
-      "altFr": "Trois graines.",
-      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+      "altFr": "Trois grains de maïs.",
+      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
       "aspect": "square",
       "production": "local_composite",
       "status": "requested",
@@ -49,23 +49,10 @@
       ]
     },
     {
-      "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
       "version": 1,
-      "altFr": "Quatre graines.",
-      "brief": "Exactly 4 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
-      "aspect": "square",
-      "production": "local_composite",
-      "status": "requested",
-      "neededBy": [
-        "2027-01-18/GS",
-        "2027-01-29/GS"
-      ]
-    },
-    {
-      "mediaId": "MED2-JAN-ART-COLL-SEED-5",
-      "version": 1,
-      "altFr": "Cinq graines.",
-      "brief": "Exactly 5 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+      "altFr": "Quatre grains de maïs.",
+      "brief": "Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
       "aspect": "square",
       "production": "local_composite",
       "status": "requested",
@@ -75,10 +62,23 @@
       ]
     },
     {
-      "mediaId": "MED2-JAN-ART-COLL-SEED-6",
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
       "version": 1,
-      "altFr": "Six graines.",
-      "brief": "Exactly 6 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+      "altFr": "Cinq grains de maïs.",
+      "brief": "Exactly 5 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-18/GS",
+        "2027-01-29/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-COLL-GRAIN-6",
+      "version": 1,
+      "altFr": "Six grains de maïs.",
+      "brief": "Exactly 6 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
       "aspect": "square",
       "production": "local_composite",
       "status": "requested",
@@ -113,6 +113,30 @@
       ]
     },
     {
+      "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-FINS",
+      "version": 1,
+      "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles rouges en bas.",
+      "brief": "Configuration rocket made of flat shapes (complete), the fins drawn in the wrong colour.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-NOSE",
+      "version": 1,
+      "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle bleu en haut et de deux petits triangles bleus en bas.",
+      "brief": "Configuration rocket made of flat shapes (complete), the nose drawn in the wrong colour.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2027-01-15/GS"
+      ]
+    },
+    {
       "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
       "version": 1,
       "altFr": "Un escargot fait d’un rond orange posé sur un long rectangle vert.",
@@ -121,8 +145,7 @@
       "production": "local_geometric",
       "status": "requested",
       "neededBy": [
-        "2027-01-15/GS",
-        "2027-01-25/GS"
+        "2027-01-15/GS"
       ]
     },
     {

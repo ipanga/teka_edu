@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Raconte l’histoire des poussins",
-      "parentSummaryFr": "Votre enfant réécoute l’histoire « Les poussins de la poule », range les quatre images dans l’ordre du récit, puis retrouve qui a apporté à boire aux poussins. Ensuite, avec vous, il raconte l’histoire avec ses mots et redit une phrase bien clairement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant réécoute l’histoire « Les poussins de la poule », range les quatre images dans l’ordre du récit, puis retrouve qui a appelé la grand-mère. Ensuite, avec vous, il raconte l’histoire avec ses mots et redit deux petites phrases qui se ressemblent, bien clairement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.DISC.GS.01",
         "LAN.STORY.GS.02",
@@ -23,7 +23,7 @@
           "key": "gs0120-1",
           "kind": "order_sequence",
           "objectiveId": "LAN.DISC.GS.01",
-          "introFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et de l’eau. Puis un chat s’approche : la poule ouvre ses ailes, et la grand-mère fait partir le chat.",
+          "introFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara apporte des graines et de l’eau. Puis un chat s’approche : la poule ouvre ses ailes. Sara appelle sa grand-mère, qui fait partir le chat.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-HEN",
             "version": 2
@@ -99,15 +99,15 @@
           "key": "gs0120-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.02",
-          "introFr": "Dans l’histoire, plusieurs personnes et animaux s’occupent des poussins. Chacun fait quelque chose de différent.",
+          "introFr": "Rappelle-toi l’histoire que tu viens d’écouter. Chacun y fait quelque chose de différent.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Qui apporte à boire aux poussins ? Touche cette personne.",
-          "helpFr": "Rappelle-toi le moment où les poussins mangent des graines. Qui les leur apporte, avec de l’eau ?",
-          "positiveFr": "Oui : c’est Sara. Elle apporte des graines et un petit bol d’eau aux poussins.",
-          "retryFr": "Pas encore. Cette personne ne donne pas à boire aux poussins. Qui vient près du nid avec les graines ?",
+          "promptFr": "Qui appelle la grand-mère à l’aide ? Touche cette personne.",
+          "helpFr": "Repense à la fin : quand le chat arrive, qui appelle quelqu’un ?",
+          "positiveFr": "Oui : c’est Sara. Elle appelle sa grand-mère, qui fait partir le chat.",
+          "retryFr": "Pas encore. Cette personne n’appelle pas la grand-mère. Repense à la fin de l’histoire.",
           "params": {
             "choices": [
               {
@@ -206,7 +206,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Laissez l’enfant raconter avec ses mots. Puis dites une phrase bien clairement (« Les œufs craquent. ») ; il la redit après vous, sans se presser. Faites de même avec « La poule ouvre ses ailes. ». Ne corrigez pas durement. Sans noter."
+            "adultPromptFr": "Laissez l’enfant raconter avec ses mots. Puis dites bien clairement deux petites phrases qui se ressemblent : « La poule picore. » et « La boule roule. » ; il les redit après vous, sans se presser. Demandez laquelle parle de l’histoire. Ne corrigez pas durement. Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0120-3-INTRO",
@@ -288,7 +288,7 @@
           "GS"
         ],
         "altFr": "Sara donne des graines et un petit bol d’eau aux poussins.",
-        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of grains on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of small yellow maize grains (like MED2-P04-ART-B2-PS-GRAIN, not beans) on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
         "usedBy": [
           "GS:gs0120-1:item:repas"
         ]
@@ -382,7 +382,7 @@
         "usedBy": [
           "GS:gs0120-1:intro_audio"
         ],
-        "transcriptFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et de l’eau. Puis un chat s’approche : la poule ouvre ses ailes, et la grand-mère fait partir le chat."
+        "transcriptFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara apporte des graines et de l’eau. Puis un chat s’approche : la poule ouvre ses ailes. Sara appelle sa grand-mère, qui fait partir le chat."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0120-1-PROMPT",
@@ -442,7 +442,7 @@
         "usedBy": [
           "GS:gs0120-2:intro_audio"
         ],
-        "transcriptFr": "Dans l’histoire, plusieurs personnes et animaux s’occupent des poussins. Chacun fait quelque chose de différent."
+        "transcriptFr": "Rappelle-toi l’histoire que tu viens d’écouter. Chacun y fait quelque chose de différent."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0120-2-PROMPT",
@@ -454,7 +454,7 @@
         "usedBy": [
           "GS:gs0120-2:prompt_audio"
         ],
-        "transcriptFr": "Qui apporte à boire aux poussins ? Touche cette personne."
+        "transcriptFr": "Qui appelle la grand-mère à l’aide ? Touche cette personne."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0120-2-HELP",
@@ -466,7 +466,7 @@
         "usedBy": [
           "GS:gs0120-2:help_audio"
         ],
-        "transcriptFr": "Rappelle-toi le moment où les poussins mangent des graines. Qui les leur apporte, avec de l’eau ?"
+        "transcriptFr": "Repense à la fin : quand le chat arrive, qui appelle quelqu’un ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0120-2-POS",
@@ -478,7 +478,7 @@
         "usedBy": [
           "GS:gs0120-2:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est Sara. Elle apporte des graines et un petit bol d’eau aux poussins."
+        "transcriptFr": "Oui : c’est Sara. Elle appelle sa grand-mère, qui fait partir le chat."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0120-2-RETRY",
@@ -490,7 +490,7 @@
         "usedBy": [
           "GS:gs0120-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette personne ne donne pas à boire aux poussins. Qui vient près du nid avec les graines ?"
+        "transcriptFr": "Pas encore. Cette personne n’appelle pas la grand-mère. Repense à la fin de l’histoire."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0120-3-INTRO",

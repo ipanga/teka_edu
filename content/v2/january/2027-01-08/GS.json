@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Vacances : des mots qui chantent",
-      "parentSummaryFr": "Activité de vacances, à faire seulement si votre enfant en a envie : il écoute des mots qui riment (« bateau », « marteau ») et range des images selon la fin de leur nom. On écoute des mots entiers. Aucune leçon suivante n’en dépend. À la maison, si vous voulez, inventez ensemble des rimes avec son prénom. C’est facultatif.",
+      "parentSummaryFr": "Activité de vacances, à faire seulement si votre enfant en a envie : il écoute des mots qui riment (« boule », « poule » ; « fourchette », « chaussettes ») et range des images selon la fin de leur nom. On écoute des mots entiers. Aucune leçon suivante n’en dépend. À la maison, si vous voulez, inventez ensemble des rimes avec son prénom. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.GS.01"
       ],
@@ -21,15 +21,15 @@
           "key": "gs0108-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.GS.01",
-          "introFr": "Deux mots riment quand ils finissent pareil. Écoute : « gâteau », « chapeau ». Ils finissent tous les deux de la même façon.",
+          "introFr": "Deux mots riment quand ils finissent pareil. Écoute : « tortue », « laitue ». Ils finissent tous les deux de la même façon.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Quel mot rime avec « bateau » ?",
-          "helpFr": "Dis « bateau », puis le nom de chaque image. Écoute bien la fin des mots.",
-          "positiveFr": "Oui : « bateau » et « marteau » finissent pareil. Ils riment.",
-          "retryFr": "Pas encore. Redis « bateau » et le nom de cette image : la fin n’est pas la même.",
+          "promptFr": "Quel mot rime avec « boule » ?",
+          "helpFr": "Dis « boule », puis le nom de chaque image. Écoute bien la fin des mots.",
+          "positiveFr": "Oui : « boule » et « poule » finissent pareil. Ils riment.",
+          "retryFr": "Pas encore. Redis « boule » et le nom de cette image : la fin n’est pas la même.",
           "params": {
             "choices": [
               {
@@ -41,23 +41,23 @@
                 }
               },
               {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
                 "key": "balle",
                 "labelFr": "la balle",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
                 }
-              },
-              {
-                "key": "marteau",
-                "labelFr": "le marteau",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "marteau"
+            "correctKey": "poule"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0108-1-INTRO",
@@ -84,15 +84,15 @@
           "key": "gs0108-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.GS.01",
-          "introFr": "On écoute encore la fin des mots. Écoute : « savon », « mouton ». Ils riment.",
+          "introFr": "On écoute encore la fin des mots. Écoute : « galette », « trompette ». Ils riment.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Quel mot rime avec « bouton » ?",
-          "helpFr": "Dis « bouton » tout doucement, puis le nom de chaque image. Laquelle finit comme « bouton » ?",
-          "positiveFr": "Oui : « bouton » et « poisson » finissent pareil. Ils riment.",
-          "retryFr": "Pas encore. Écoute la fin : « bouton ». Ce nom-là finit autrement.",
+          "promptFr": "Quel mot rime avec « fourchette » ?",
+          "helpFr": "Dis « fourchette » tout doucement, puis le nom de chaque image. Laquelle finit comme « fourchette » ?",
+          "positiveFr": "Oui : « fourchette » et « chaussettes » finissent pareil. Ils riment.",
+          "retryFr": "Pas encore. Écoute la fin : « fourchette ». Ce nom-là finit autrement.",
           "params": {
             "choices": [
               {
@@ -104,23 +104,23 @@
                 }
               },
               {
-                "key": "poisson",
-                "labelFr": "le poisson",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-                  "version": 1
-                }
-              },
-              {
                 "key": "chien",
                 "labelFr": "le chien",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
+              },
+              {
+                "key": "chaussettes",
+                "labelFr": "les chaussettes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                }
               }
             ],
-            "correctKey": "poisson"
+            "correctKey": "chaussettes"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0108-2-INTRO",
@@ -147,14 +147,14 @@
           "key": "gs0108-3",
           "kind": "sort_by_group",
           "objectiveId": "LAN.PHON.GS.01",
-          "introFr": "Certains mots finissent comme « seau », d’autres comme « bouton ». Écoute : « seau », « bouton ».",
+          "introFr": "Certains mots finissent comme « seau », d’autres comme « scie ». Écoute : « seau », « scie ».",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range chaque image : son nom finit comme « seau », ou comme « bouton ».",
-          "helpFr": "Dis le nom de l’image, puis « seau » et « bouton ». Lequel finit pareil ?",
-          "positiveFr": "Oui : « râteau », « oiseau », « chapeau » finissent comme « seau ». « Citron » et « pantalon » finissent comme « bouton ».",
+          "promptFr": "Range chaque image : son nom finit comme « seau », ou comme « scie ».",
+          "helpFr": "Dis le nom de l’image, puis « seau » et « scie ». Lequel finit pareil ?",
+          "positiveFr": "Oui : « râteau », « oiseau », « chapeau » finissent comme « seau ». « Parapluie » et « pluie » finissent comme « scie ».",
           "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom en écoutant bien la fin.",
           "params": {
             "groups": [
@@ -167,10 +167,10 @@
                 }
               },
               {
-                "key": "on",
-                "labelFr": "comme « bouton »",
+                "key": "i",
+                "labelFr": "comme « scie »",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "mediaId": "MED2-P04-ART-B2-GS-SAW",
                   "version": 1
                 }
               }
@@ -186,13 +186,13 @@
                 "groupKey": "eau"
               },
               {
-                "key": "citron",
-                "labelFr": "le citron",
+                "key": "parapluie",
+                "labelFr": "le parapluie",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
                   "version": 1
                 },
-                "groupKey": "on"
+                "groupKey": "i"
               },
               {
                 "key": "oiseau",
@@ -204,13 +204,13 @@
                 "groupKey": "eau"
               },
               {
-                "key": "pantalon",
-                "labelFr": "le pantalon",
+                "key": "pluie",
+                "labelFr": "la pluie",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+                  "mediaId": "MED2-P04-ART-B2-GS-RAIN",
                   "version": 1
                 },
-                "groupKey": "on"
+                "groupKey": "i"
               },
               {
                 "key": "chapeau",
@@ -282,6 +282,20 @@
         ]
       },
       {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0108-1:choice:poule",
+          "GS:gs0108-2:choice:poule"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-BALL",
         "version": 1,
         "kind": "illustration",
@@ -292,45 +306,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs0108-1:choice:balle"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un marteau.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0108-1:choice:marteau"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-ART-HEN",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une poule.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0108-2:choice:poule"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un poisson.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0108-2:choice:poisson"
         ]
       },
       {
@@ -347,6 +322,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des chaussettes.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs0108-2:choice:chaussettes"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
         "version": 1,
         "kind": "illustration",
@@ -360,16 +348,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "mediaId": "MED2-P04-ART-B2-GS-SAW",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un bouton de chemise.",
+        "altFr": "Une scie.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0108-3:group:on"
+          "GS:gs0108-3:group:i"
         ]
       },
       {
@@ -386,16 +374,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un citron.",
+        "altFr": "Un parapluie ouvert.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0108-3:item:citron"
+          "GS:gs0108-3:item:parapluie"
         ]
       },
       {
@@ -412,16 +400,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un pantalon.",
+        "altFr": "La pluie tombe sur la cour.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0108-3:item:pantalon"
+          "GS:gs0108-3:item:pluie"
         ]
       },
       {
@@ -447,7 +435,7 @@
         "usedBy": [
           "GS:gs0108-1:intro_audio"
         ],
-        "transcriptFr": "Deux mots riment quand ils finissent pareil. Écoute : « gâteau », « chapeau ». Ils finissent tous les deux de la même façon."
+        "transcriptFr": "Deux mots riment quand ils finissent pareil. Écoute : « tortue », « laitue ». Ils finissent tous les deux de la même façon."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-1-PROMPT",
@@ -459,7 +447,7 @@
         "usedBy": [
           "GS:gs0108-1:prompt_audio"
         ],
-        "transcriptFr": "Quel mot rime avec « bateau » ?"
+        "transcriptFr": "Quel mot rime avec « boule » ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-1-HELP",
@@ -471,7 +459,7 @@
         "usedBy": [
           "GS:gs0108-1:help_audio"
         ],
-        "transcriptFr": "Dis « bateau », puis le nom de chaque image. Écoute bien la fin des mots."
+        "transcriptFr": "Dis « boule », puis le nom de chaque image. Écoute bien la fin des mots."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-1-POS",
@@ -483,7 +471,7 @@
         "usedBy": [
           "GS:gs0108-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « bateau » et « marteau » finissent pareil. Ils riment."
+        "transcriptFr": "Oui : « boule » et « poule » finissent pareil. Ils riment."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-1-RETRY",
@@ -495,7 +483,7 @@
         "usedBy": [
           "GS:gs0108-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Redis « bateau » et le nom de cette image : la fin n’est pas la même."
+        "transcriptFr": "Pas encore. Redis « boule » et le nom de cette image : la fin n’est pas la même."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-2-INTRO",
@@ -507,7 +495,7 @@
         "usedBy": [
           "GS:gs0108-2:intro_audio"
         ],
-        "transcriptFr": "On écoute encore la fin des mots. Écoute : « savon », « mouton ». Ils riment."
+        "transcriptFr": "On écoute encore la fin des mots. Écoute : « galette », « trompette ». Ils riment."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-2-PROMPT",
@@ -519,7 +507,7 @@
         "usedBy": [
           "GS:gs0108-2:prompt_audio"
         ],
-        "transcriptFr": "Quel mot rime avec « bouton » ?"
+        "transcriptFr": "Quel mot rime avec « fourchette » ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-2-HELP",
@@ -531,7 +519,7 @@
         "usedBy": [
           "GS:gs0108-2:help_audio"
         ],
-        "transcriptFr": "Dis « bouton » tout doucement, puis le nom de chaque image. Laquelle finit comme « bouton » ?"
+        "transcriptFr": "Dis « fourchette » tout doucement, puis le nom de chaque image. Laquelle finit comme « fourchette » ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-2-POS",
@@ -543,7 +531,7 @@
         "usedBy": [
           "GS:gs0108-2:positive_audio"
         ],
-        "transcriptFr": "Oui : « bouton » et « poisson » finissent pareil. Ils riment."
+        "transcriptFr": "Oui : « fourchette » et « chaussettes » finissent pareil. Ils riment."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-2-RETRY",
@@ -555,7 +543,7 @@
         "usedBy": [
           "GS:gs0108-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute la fin : « bouton ». Ce nom-là finit autrement."
+        "transcriptFr": "Pas encore. Écoute la fin : « fourchette ». Ce nom-là finit autrement."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-3-INTRO",
@@ -567,7 +555,7 @@
         "usedBy": [
           "GS:gs0108-3:intro_audio"
         ],
-        "transcriptFr": "Certains mots finissent comme « seau », d’autres comme « bouton ». Écoute : « seau », « bouton »."
+        "transcriptFr": "Certains mots finissent comme « seau », d’autres comme « scie ». Écoute : « seau », « scie »."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-3-PROMPT",
@@ -579,7 +567,7 @@
         "usedBy": [
           "GS:gs0108-3:prompt_audio"
         ],
-        "transcriptFr": "Range chaque image : son nom finit comme « seau », ou comme « bouton »."
+        "transcriptFr": "Range chaque image : son nom finit comme « seau », ou comme « scie »."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-3-HELP",
@@ -591,7 +579,7 @@
         "usedBy": [
           "GS:gs0108-3:help_audio"
         ],
-        "transcriptFr": "Dis le nom de l’image, puis « seau » et « bouton ». Lequel finit pareil ?"
+        "transcriptFr": "Dis le nom de l’image, puis « seau » et « scie ». Lequel finit pareil ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-3-POS",
@@ -603,7 +591,7 @@
         "usedBy": [
           "GS:gs0108-3:positive_audio"
         ],
-        "transcriptFr": "Oui : « râteau », « oiseau », « chapeau » finissent comme « seau ». « Citron » et « pantalon » finissent comme « bouton »."
+        "transcriptFr": "Oui : « râteau », « oiseau », « chapeau » finissent comme « seau ». « Parapluie » et « pluie » finissent comme « scie »."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0108-3-RETRY",

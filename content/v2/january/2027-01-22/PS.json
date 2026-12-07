@@ -28,7 +28,7 @@
             "version": 1
           },
           "promptFr": "Touche l’ombre de la tasse.",
-          "helpFr": "Pense à la tasse : elle a une anse sur le côté. Regarde la forme, pas la taille.",
+          "helpFr": "Regarde le côté de chaque ombre. Laquelle ressemble à une tasse ? La taille ne compte pas.",
           "positiveFr": "Oui : c’est l’ombre de la tasse, même petite.",
           "retryFr": "Pas encore. Cherche l’ombre avec une anse sur le côté.",
           "params": {
@@ -87,11 +87,11 @@
           "objectiveId": "MAT.SHAPE.PS.01",
           "introFr": "Encore une ombre à trouver. Regarde bien la forme de chaque ombre.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+            "mediaId": "MED2-OCT-ART-SIL-LEAF",
             "version": 1
           },
           "promptFr": "Touche l’ombre de la pomme.",
-          "helpFr": "La pomme est ronde, avec une petite queue en haut. La balle est ronde, sans queue.",
+          "helpFr": "Regarde le haut de chaque ombre. Laquelle ressemble à une pomme ?",
           "positiveFr": "Oui : c’est l’ombre de la pomme, avec sa petite queue.",
           "retryFr": "Pas encore. Cherche l’ombre ronde avec une petite queue en haut.",
           "params": {
@@ -269,14 +269,14 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+        "mediaId": "MED2-OCT-ART-SIL-LEAF",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une tasse.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "La silhouette d’une feuille.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
         "usedBy": [
           "PS:ps0122-2:intro_illustration"
         ]
@@ -394,7 +394,7 @@
         "usedBy": [
           "PS:ps0122-1:help_audio"
         ],
-        "transcriptFr": "Pense à la tasse : elle a une anse sur le côté. Regarde la forme, pas la taille."
+        "transcriptFr": "Regarde le côté de chaque ombre. Laquelle ressemble à une tasse ? La taille ne compte pas."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0122-1-POS",
@@ -454,7 +454,7 @@
         "usedBy": [
           "PS:ps0122-2:help_audio"
         ],
-        "transcriptFr": "La pomme est ronde, avec une petite queue en haut. La balle est ronde, sans queue."
+        "transcriptFr": "Regarde le haut de chaque ombre. Laquelle ressemble à une pomme ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0122-2-POS",

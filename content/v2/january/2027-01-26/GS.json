@@ -22,14 +22,14 @@
           "key": "gs0126-1",
           "kind": "sort_by_group",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « mangue » commence comme « maman », avec la lettre M. « Seau » commence comme « soleil », avec la lettre S.",
+          "introFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « maman » et « moto » commencent pareil, avec la lettre M ; « soleil » et « salade », avec la lettre S.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Range chaque image avec la lettre du début de son nom : M ou S.",
           "helpFr": "Dis le nom de l’image tout doucement. Commence-t-il comme « maman » ou comme « soleil » ?",
-          "positiveFr": "Oui : « marteau », « marmite » et « mangue » commencent par M. « Seau », « sac » et « scie » commencent par S.",
+          "positiveFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sac » et « scie » commencent par S.",
           "retryFr": "Pas encore. Une image n’est pas à sa place. Redis son nom, puis « maman » et « soleil ».",
           "params": {
             "groups": [
@@ -70,10 +70,10 @@
                 "groupKey": "s"
               },
               {
-                "key": "marmite",
-                "labelFr": "la marmite",
+                "key": "mains",
+                "labelFr": "les mains",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
                   "version": 1
                 },
                 "groupKey": "m"
@@ -144,18 +144,10 @@
           "params": {
             "choices": [
               {
-                "key": "poule",
-                "labelFr": "la poule",
+                "key": "mangue",
+                "labelFr": "la mangue",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
-                  "version": 2
-                }
-              },
-              {
-                "key": "tortue",
-                "labelFr": "la tortue",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "mediaId": "MED2-PILOT-ART-MANGO",
                   "version": 2
                 }
               },
@@ -165,6 +157,14 @@
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
                 }
               }
             ],
@@ -195,38 +195,38 @@
           "key": "gs0126-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "Le début de « tortue » s’écrit avec une lettre faite de deux traits droits. Ces trois lettres ont toutes des traits droits : regarde-les bien.",
+          "introFr": "Écoute : « tortue », « tomate », « table ». Ils commencent pareil. Quelle lettre écrit ce début ?",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-TURTLE",
             "version": 2
           },
           "promptFr": "Touche la lettre du début de « tortue ».",
-          "helpFr": "La lettre de « tortue » s’appelle « té ». Elle a un trait debout et un trait couché tout en haut.",
-          "positiveFr": "Oui : c’est le T, avec son trait couché tout en haut.",
-          "retryFr": "Pas encore. Cherche la lettre qui a un seul trait couché, posé tout en haut.",
+          "helpFr": "Redis « tortue » tout doucement. Pense à la lettre que tu as vue au début de « tomate » ou de « table ».",
+          "positiveFr": "Oui : c’est le T. « Tortue » commence par T.",
+          "retryFr": "Pas encore. Cette lettre écrit un autre son. Redis « tortue », puis pense à la lettre du début de « table ».",
           "params": {
             "choices": [
               {
-                "key": "f",
+                "key": "m",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
-                  "version": 1
-                }
-              },
-              {
-                "key": "e",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+                  "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
                   "version": 1
                 }
               },
               {
                 "key": "t",
-                "labelFr": "troisième image",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "s",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
                   "version": 1
                 }
               }
@@ -287,7 +287,8 @@
         "altFr": "La lettre M en capitale d’imprimerie.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital M, navy ink on cream, clear sans-serif school font.",
         "usedBy": [
-          "GS:gs0126-1:group:m"
+          "GS:gs0126-1:group:m",
+          "GS:gs0126-3:choice:m"
         ]
       },
       {
@@ -300,7 +301,8 @@
         "altFr": "La lettre S en capitale d’imprimerie.",
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital S, navy ink on cream, clear sans-serif school font.",
         "usedBy": [
-          "GS:gs0126-1:group:s"
+          "GS:gs0126-1:group:s",
+          "GS:gs0126-3:choice:s"
         ]
       },
       {
@@ -330,16 +332,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une marmite.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "GS:gs0126-1:item:marmite"
+          "GS:gs0126-1:item:mains"
         ]
       },
       {
@@ -365,7 +367,8 @@
         "altFr": "Une mangue jaune et orange.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0126-1:item:mangue"
+          "GS:gs0126-1:item:mangue",
+          "GS:gs0126-2:choice:mangue"
         ]
       },
       {
@@ -382,16 +385,16 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-HEN",
-        "version": 2,
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une poule.",
+        "altFr": "Un chien.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs0126-2:choice:poule"
+          "GS:gs0126-2:choice:chien"
         ]
       },
       {
@@ -406,45 +409,6 @@
         "usedBy": [
           "GS:gs0126-2:choice:tortue",
           "GS:gs0126-3:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B3-PS-DOG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un chien.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0126-2:choice:chien"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre F en capitale d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital F, Geist, heavy stroke, centred.",
-        "usedBy": [
-          "GS:gs0126-3:choice:f"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre E en capitale d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital E, Geist, heavy stroke, centred.",
-        "usedBy": [
-          "GS:gs0126-3:choice:e"
         ]
       },
       {
@@ -470,7 +434,7 @@
         "usedBy": [
           "GS:gs0126-1:intro_audio"
         ],
-        "transcriptFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « mangue » commence comme « maman », avec la lettre M. « Seau » commence comme « soleil », avec la lettre S."
+        "transcriptFr": "Le nom d’un objet commence par un son qu’une lettre écrit. Écoute : « maman » et « moto » commencent pareil, avec la lettre M ; « soleil » et « salade », avec la lettre S."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-1-PROMPT",
@@ -506,7 +470,7 @@
         "usedBy": [
           "GS:gs0126-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « marteau », « marmite » et « mangue » commencent par M. « Seau », « sac » et « scie » commencent par S."
+        "transcriptFr": "Oui : « marteau », « mains » et « mangue » commencent par M. « Seau », « sac » et « scie » commencent par S."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-1-RETRY",
@@ -590,7 +554,7 @@
         "usedBy": [
           "GS:gs0126-3:intro_audio"
         ],
-        "transcriptFr": "Le début de « tortue » s’écrit avec une lettre faite de deux traits droits. Ces trois lettres ont toutes des traits droits : regarde-les bien."
+        "transcriptFr": "Écoute : « tortue », « tomate », « table ». Ils commencent pareil. Quelle lettre écrit ce début ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-3-PROMPT",
@@ -614,7 +578,7 @@
         "usedBy": [
           "GS:gs0126-3:help_audio"
         ],
-        "transcriptFr": "La lettre de « tortue » s’appelle « té ». Elle a un trait debout et un trait couché tout en haut."
+        "transcriptFr": "Redis « tortue » tout doucement. Pense à la lettre que tu as vue au début de « tomate » ou de « table »."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-3-POS",
@@ -626,7 +590,7 @@
         "usedBy": [
           "GS:gs0126-3:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est le T, avec son trait couché tout en haut."
+        "transcriptFr": "Oui : c’est le T. « Tortue » commence par T."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0126-3-RETRY",
@@ -638,7 +602,7 @@
         "usedBy": [
           "GS:gs0126-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche la lettre qui a un seul trait couché, posé tout en haut."
+        "transcriptFr": "Pas encore. Cette lettre écrit un autre son. Redis « tortue », puis pense à la lettre du début de « table »."
       }
     ]
   }

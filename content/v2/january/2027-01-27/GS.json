@@ -22,9 +22,9 @@
           "key": "gs0127-1",
           "kind": "sort_by_group",
           "objectiveId": "MAT.CARD.GS.03",
-          "introFr": "Un même nombre peut se montrer de plusieurs façons : avec un chiffre, avec des points, avec des objets. Sept points, sept cailloux et le chiffre sept disent le même nombre.",
+          "introFr": "Un même nombre peut se montrer de plusieurs façons : avec un chiffre, avec des points, avec des objets. Quatre points, quatre bananes et le chiffre 4 disent le même nombre.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-NUMERAL-5",
+            "mediaId": "MED2-DEC-ART-NUMERAL-4",
             "version": 1
           },
           "promptFr": "Range chaque carte sous le bon chiffre : sept ou neuf.",
@@ -183,7 +183,7 @@
             "version": 1
           },
           "promptFr": "Écoute : huit. Touche le chiffre huit.",
-          "helpFr": "Le huit est fait de deux ronds, l’un sur l’autre, qui se touchent.",
+          "helpFr": "Regarde chaque chiffre, de haut en bas. Lequel est le huit ?",
           "positiveFr": "Oui : c’est le huit, avec ses deux ronds fermés.",
           "retryFr": "Pas encore. Ce chiffre n’a pas deux ronds fermés l’un sur l’autre. Regarde encore.",
           "params": {
@@ -246,14 +246,14 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Le chiffre 5.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 4, navy ink on cream.",
         "usedBy": [
           "GS:gs0127-1:intro_illustration"
         ]
@@ -450,7 +450,7 @@
         "usedBy": [
           "GS:gs0127-1:intro_audio"
         ],
-        "transcriptFr": "Un même nombre peut se montrer de plusieurs façons : avec un chiffre, avec des points, avec des objets. Sept points, sept cailloux et le chiffre sept disent le même nombre."
+        "transcriptFr": "Un même nombre peut se montrer de plusieurs façons : avec un chiffre, avec des points, avec des objets. Quatre points, quatre bananes et le chiffre 4 disent le même nombre."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0127-1-PROMPT",
@@ -594,7 +594,7 @@
         "usedBy": [
           "GS:gs0127-3:help_audio"
         ],
-        "transcriptFr": "Le huit est fait de deux ronds, l’un sur l’autre, qui se touchent."
+        "transcriptFr": "Regarde chaque chiffre, de haut en bas. Lequel est le huit ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0127-3-POS",

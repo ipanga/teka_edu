@@ -133,7 +133,7 @@
           "objectiveId": "MAT.SHAPE.GS.01",
           "introFr": "Un coin, c’est l’endroit où deux côtés se rencontrent. Ça fait une petite pointe. Certaines formes ont des coins, d’autres n’en ont pas.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
+            "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
             "version": 1
           },
           "promptFr": "Touche la forme qui n’a aucun coin.",
@@ -146,15 +146,15 @@
                 "key": "triangle",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
                   "version": 1
                 }
               },
               {
-                "key": "carre",
+                "key": "rectangle",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
                   "version": 1
                 }
               },
@@ -162,7 +162,7 @@
                 "key": "rond",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
                   "version": 1
                 }
               }
@@ -222,10 +222,10 @@
                 }
               },
               {
-                "key": "triangle",
+                "key": "rectangle-droit",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+                  "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
                   "version": 1
                 }
               }
@@ -380,53 +380,53 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un triangle vert, la pointe en haut.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium green triangle, point up, same colour and size as SHAPE-TRIANGLE-GREEN-TURNED, so ms1211-3 choices differ only by shape and orientation. Added after the second fresh-context review (2026-12-06).",
+        "altFr": "Un grand carré jaune.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Large flat yellow square, sides horizontal.",
         "usedBy": [
           "GS:gs0111-2:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un triangle violet, la pointe sur le côté.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple triangle (side) card.",
+        "altFr": "Un triangle vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green triangle card.",
         "usedBy": [
           "GS:gs0111-2:choice:triangle"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un carré violet.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple square card.",
+        "altFr": "Un rectangle vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green rectangle card.",
         "usedBy": [
-          "GS:gs0111-2:choice:carre"
+          "GS:gs0111-2:choice:rectangle"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un rond violet.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat purple circle card.",
+        "altFr": "Un rond vert.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green circle card.",
         "usedBy": [
           "GS:gs0111-2:choice:rond"
         ]
@@ -471,16 +471,16 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+        "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un triangle vert, la pointe en bas.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green equilateral triangle, point down (rotated).",
+        "altFr": "Un rectangle vert.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green rectangle, twice as wide as tall.",
         "usedBy": [
-          "GS:gs0111-3:choice:triangle"
+          "GS:gs0111-3:choice:rectangle-droit"
         ]
       },
       {

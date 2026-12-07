@@ -92,7 +92,7 @@
             "version": 1
           },
           "promptFr": "Le modèle : tasse, cuillère, bol, et ça recommence. Touche la file de fruits faite de la même façon.",
-          "helpFr": "Dans le modèle, les trois objets sont tous différents et ne se répètent jamais deux fois de suite.",
+          "helpFr": "Dis le modèle à voix haute, puis chaque file de fruits. Laquelle se répète de la même façon ?",
           "positiveFr": "Oui : banane, tomate, feuille, et ça recommence. Trois objets différents, comme tasse, cuillère, bol.",
           "retryFr": "Pas encore. Dans cette file, un objet revient deux fois de suite. Dans le modèle, jamais.",
           "params": {
@@ -169,18 +169,10 @@
                 }
               },
               {
-                "key": "marche",
-                "labelFr": "Je marche.",
+                "key": "ding",
+                "labelFr": "Je dis « ding ».",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
-                  "version": 1
-                }
-              },
-              {
-                "key": "stop",
-                "labelFr": "Je m’arrête.",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "mediaId": "MED2-DEC-ART-BELL",
                   "version": 1
                 }
               }
@@ -336,29 +328,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "mediaId": "MED2-DEC-ART-BELL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Oka marche.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Une cloche.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
         "usedBy": [
-          "GS:gs0121-3:item:marche"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Oka s’arrête, la patte levée.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs0121-3:item:stop"
+          "GS:gs0121-3:item:ding"
         ]
       },
       {
@@ -455,7 +434,7 @@
         "usedBy": [
           "GS:gs0121-2:help_audio"
         ],
-        "transcriptFr": "Dans le modèle, les trois objets sont tous différents et ne se répètent jamais deux fois de suite."
+        "transcriptFr": "Dis le modèle à voix haute, puis chaque file de fruits. Laquelle se répète de la même façon ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0121-2-POS",

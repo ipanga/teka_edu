@@ -330,7 +330,7 @@ def render_letter(font_path, ch):
     return im, []
 
 
-def render_config(name, missing):
+def render_config(name, missing, wrong=None):
     im = canvas()
     d = ImageDraw.Draw(im)
 
@@ -354,8 +354,9 @@ def render_config(name, missing):
         nose = [(256, 60), (311, 165), (201, 165)]
         fl, fr = [(201, 320), (201, 420), (141, 420)], [(311, 320), (311, 420), (371, 420)]
         d.rectangle([201, 165, 311, 420], fill=COL["YELLOW"], outline=LINE, width=6)
-        part("NOSE", lambda: poly(d, nose, COL["RED"]), lambda: dashed_path(d, nose))
-        part("FINS", lambda: (poly(d, fl, COL["BLUE"]), poly(d, fr, COL["BLUE"])), lambda: (dashed_path(d, fl), dashed_path(d, fr)))
+        nc, fc = COL["BLUE" if wrong == "NOSE" else "RED"], COL["RED" if wrong == "FINS" else "BLUE"]
+        part("NOSE", lambda: poly(d, nose, nc), lambda: dashed_path(d, nose))
+        part("FINS", lambda: (poly(d, fl, fc), poly(d, fr, fc)), lambda: (dashed_path(d, fl), dashed_path(d, fr)))
     elif name == "SNAIL":
         d.rectangle([76, 370, 436, 430], fill=COL["GREEN"], outline=LINE, width=6)
         part("SHELL", lambda: d.ellipse([196, 170, 396, 370], fill=COL["ORANGE"], outline=LINE, width=6), lambda: dashed_circle(d, 296, 270, 100))
@@ -436,8 +437,11 @@ ON_TOP = {"CHAIR": 0.50, "TABLE": 0.20, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 
 UNDER_CUT = {"CHAIR": 0.55, "TABLE": 0.25}
 
 
-def render_pos(lib, item, rel, sup):
-    """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series."""
+def render_pos(lib, item, rel, sup, clear_gap=False):
+    """November: one sprite on / under / next to / in a support sprite; same sizes across the whole series.
+
+    clear_gap (January ids only, so earlier months render unchanged): a NEXT item stands clear of a table's leg and
+    top, so it cannot read as « sous » (January AI review round 1, J1-32)."""
     im = canvas()
     d = ImageDraw.Draw(im)
     ground = 450
@@ -449,7 +453,7 @@ def render_pos(lib, item, rel, sup):
     itile = fit(it, 100, 100)  # one item scale for every relation (AI review round 1, m15)
     if rel == "NEXT":
         paste_bottom(im, stile, 190, ground)
-        paste_bottom(im, itile, 410, ground)
+        paste_bottom(im, itile, 440 if (clear_gap and sup == "TABLE") else 410, ground)
     elif rel == "UNDER":
         # the item stands between the legs; the support's lower part (below the seat or top) is drawn again in front,
         # so the item reads as under it, not in front of it
@@ -584,7 +588,7 @@ def main():
         elif k == "letter":
             im, inputs = render_letter(a.font, p["letter"] if p["case"] == "CAP" else p["letter"].lower())
         elif k == "config":
-            im, inputs = render_config(p["name"], p["missing"])
+            im, inputs = render_config(p["name"], p["missing"], p.get("wrong"))
         elif k == "pat":
             im, inputs = render_pat(lib, p["letters"], p["tokens"])
         elif k == "dots":
@@ -592,7 +596,7 @@ def main():
         elif k == "split":
             im, inputs = render_split(lib, p["sprite"], p["a"], p["b"])
         elif k == "pos":
-            im, inputs = render_pos(lib, p["item"], p["rel"], p["support"])
+            im, inputs = render_pos(lib, p["item"], p["rel"], p["support"], clear_gap=r["mediaId"].startswith("MED2-JAN-"))
         elif k == "seq":
             im, inputs = render_seq(lib, p["scenes"])
         elif k in ("ribbon", "ribbons"):

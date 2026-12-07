@@ -22,7 +22,7 @@
           "key": "ms0115-1",
           "kind": "order_sequence",
           "objectiveId": "LAN.STORY.MS.01",
-          "introFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille : elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et de l’eau.",
+          "introFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille : elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et un petit bol d’eau.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-HEN",
             "version": 2
@@ -89,15 +89,15 @@
           "key": "ms0115-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.MS.01",
-          "introFr": "Écoute la fin de l’histoire. Un chat s’approche du nid. La poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle quelqu’un à l’aide.",
+          "introFr": "Écoute la fin de l’histoire. Un chat s’approche du nid. La poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-CAT",
             "version": 2
           },
-          "promptFr": "Qui fait partir le chat doucement ?",
-          "helpFr": "Repense à la fin : Sara appelle quelqu’un de sa famille. Qui vient ?",
+          "promptFr": "Qui fait partir le chat ?",
+          "helpFr": "Repense à la fin : Sara n’est pas toute seule. Qui vient l’aider ?",
           "positiveFr": "Oui : la grand-mère de Sara fait partir le chat doucement.",
-          "retryFr": "Pas encore. Cette personne ne vient pas dans l’histoire. Sara appelle sa grand-mère.",
+          "retryFr": "Pas encore. Écoute encore la fin : Sara appelle quelqu’un de sa famille. Qui vient ?",
           "params": {
             "choices": [
               {
@@ -260,7 +260,7 @@
           "MS"
         ],
         "altFr": "Sara donne des graines et un petit bol d’eau aux poussins.",
-        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of grains on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 3: Sara crouches near the nest and gently scatters a handful of small yellow maize grains (like MED2-P04-ART-B2-PS-GRAIN, not beans) on the ground; a small bowl of water is on the ground next to her; the three chicks peck the grains and the hen watches nearby. Calm, happy mood. Must NOT show: the cat, the grandmother, eggs.",
         "usedBy": [
           "MS:ms0115-1:item:graines"
         ]
@@ -353,7 +353,7 @@
         "usedBy": [
           "MS:ms0115-1:intro_audio"
         ],
-        "transcriptFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille : elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et de l’eau."
+        "transcriptFr": "Écoute l’histoire. Sous le manguier, la poule couve ses œufs dans un nid de paille : elle reste assise dessus pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara apporte des graines et un petit bol d’eau."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0115-1-PROMPT",
@@ -413,7 +413,7 @@
         "usedBy": [
           "MS:ms0115-2:intro_audio"
         ],
-        "transcriptFr": "Écoute la fin de l’histoire. Un chat s’approche du nid. La poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle quelqu’un à l’aide."
+        "transcriptFr": "Écoute la fin de l’histoire. Un chat s’approche du nid. La poule ouvre ses ailes et les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0115-2-PROMPT",
@@ -425,7 +425,7 @@
         "usedBy": [
           "MS:ms0115-2:prompt_audio"
         ],
-        "transcriptFr": "Qui fait partir le chat doucement ?"
+        "transcriptFr": "Qui fait partir le chat ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0115-2-HELP",
@@ -437,7 +437,7 @@
         "usedBy": [
           "MS:ms0115-2:help_audio"
         ],
-        "transcriptFr": "Repense à la fin : Sara appelle quelqu’un de sa famille. Qui vient ?"
+        "transcriptFr": "Repense à la fin : Sara n’est pas toute seule. Qui vient l’aider ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0115-2-POS",
@@ -461,7 +461,7 @@
         "usedBy": [
           "MS:ms0115-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette personne ne vient pas dans l’histoire. Sara appelle sa grand-mère."
+        "transcriptFr": "Pas encore. Écoute encore la fin : Sara appelle quelqu’un de sa famille. Qui vient ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0115-3-INTRO",

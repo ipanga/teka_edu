@@ -84,9 +84,9 @@
           "key": "ms0113-2",
           "kind": "listen_and_choose",
           "objectiveId": "TEM.SPACE.MS.01",
-          "introFr": "« À côté de », c’est tout près, sur le sol, à droite ou à gauche.",
+          "introFr": "Maintenant, la balle joue avec la table. Écoute bien le petit mot.",
           "introIllustration": {
-            "mediaId": "MED2-NOV-ART-POS-CUP-NEXT-TABLE",
+            "mediaId": "MED2-P04-ART-B3-MS-TABLE",
             "version": 1
           },
           "promptFr": "Touche l’image où la balle est sur la table.",
@@ -298,14 +298,14 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-POS-CUP-NEXT-TABLE",
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "La tasse est à côté de la table.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Library sprite CUP placed next the library sprite TABLE, on one ground line; same sizes in the whole POS series.",
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms0113-2:intro_illustration"
         ]
@@ -497,7 +497,7 @@
         "usedBy": [
           "MS:ms0113-2:intro_audio"
         ],
-        "transcriptFr": "« À côté de », c’est tout près, sur le sol, à droite ou à gauche."
+        "transcriptFr": "Maintenant, la balle joue avec la table. Écoute bien le petit mot."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0113-2-PROMPT",

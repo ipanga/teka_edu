@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Pourquoi la poule ouvre-t-elle ses ailes ?",
-      "parentSummaryFr": "Votre enfant écoute l’histoire « Les poussins de la poule ». Il trouve ce qui fait peur aux poussins (ce n’est pas dit : il faut le déduire), puis qui Sara appelle. Ensuite, avec vous, il parle des adultes à qui l’on peut demander de l’aide. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "titleFr": "Le chat près du nid",
+      "parentSummaryFr": "Votre enfant écoute l’histoire « Les poussins de la poule ». Il trouve de qui les poussins ont peur (ce n’est pas dit : il faut le déduire), puis qui Sara appelle. Ensuite, avec vous, il parle des adultes à qui l’on peut demander de l’aide. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.STORY.GS.01",
         "LAN.STORY.GS.02",
@@ -23,12 +23,12 @@
           "key": "gs0114-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.01",
-          "introFr": "Écoute. Sous le manguier, la poule couve ses œufs dans un nid de paille, pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche. Alors la poule ouvre ses ailes, et les poussins se cachent dessous.",
+          "introFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement.",
           "introIllustration": {
             "mediaId": "MED2-JAN-ART-GS-HEN-NEST",
             "version": 1
           },
-          "promptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche-le.",
+          "promptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche cet animal.",
           "helpFr": "Rappelle-toi : qui arrive juste avant que les poussins se cachent ?",
           "positiveFr": "Oui : le chat s’approche, alors les poussins se cachent sous les ailes de leur maman poule.",
           "retryFr": "Pas encore. Cet animal n’est pas dans l’histoire. Qui s’approche du nid ?",
@@ -86,15 +86,15 @@
           "key": "gs0114-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.02",
-          "introFr": "À la fin de l’histoire, Sara voit le chat près des poussins. Elle ne le chasse pas toute seule : elle appelle quelqu’un de la maison, qui fait partir le chat doucement.",
+          "introFr": "Rappelle-toi la fin de l’histoire. Écoute la question.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Qui Sara appelle-t-elle ? Touche cette personne.",
-          "helpFr": "Pense à la fin de l’histoire : qui sort de la maison pour aider Sara ?",
+          "helpFr": "Pense à la fin de l’histoire : qui vient faire partir le chat ?",
           "positiveFr": "Oui : Sara appelle sa grand-mère. Sa grand-mère fait partir le chat doucement.",
-          "retryFr": "Pas encore. Ce n’est pas cette personne que Sara appelle. Qui sort de la maison à la fin ?",
+          "retryFr": "Pas encore. Ce n’est pas cette personne que Sara appelle. Repense à la fin : qui fait partir le chat ?",
           "params": {
             "choices": [
               {
@@ -371,7 +371,7 @@
         "usedBy": [
           "GS:gs0114-1:intro_audio"
         ],
-        "transcriptFr": "Écoute. Sous le manguier, la poule couve ses œufs dans un nid de paille, pour les garder au chaud. Un matin, les œufs craquent : trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche. Alors la poule ouvre ses ailes, et les poussins se cachent dessous."
+        "transcriptFr": "Écoute. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte des graines et de l’eau. Un chat s’approche : la poule ouvre ses ailes, les poussins se cachent dessous. Sara appelle sa grand-mère, qui fait partir le chat doucement."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-1-PROMPT",
@@ -383,7 +383,7 @@
         "usedBy": [
           "GS:gs0114-1:prompt_audio"
         ],
-        "transcriptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche-le."
+        "transcriptFr": "L’histoire ne le dit pas : de qui les poussins ont-ils peur ? Touche cet animal."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-1-HELP",
@@ -431,7 +431,7 @@
         "usedBy": [
           "GS:gs0114-2:intro_audio"
         ],
-        "transcriptFr": "À la fin de l’histoire, Sara voit le chat près des poussins. Elle ne le chasse pas toute seule : elle appelle quelqu’un de la maison, qui fait partir le chat doucement."
+        "transcriptFr": "Rappelle-toi la fin de l’histoire. Écoute la question."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-2-PROMPT",
@@ -455,7 +455,7 @@
         "usedBy": [
           "GS:gs0114-2:help_audio"
         ],
-        "transcriptFr": "Pense à la fin de l’histoire : qui sort de la maison pour aider Sara ?"
+        "transcriptFr": "Pense à la fin de l’histoire : qui vient faire partir le chat ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-2-POS",
@@ -479,7 +479,7 @@
         "usedBy": [
           "GS:gs0114-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ce n’est pas cette personne que Sara appelle. Qui sort de la maison à la fin ?"
+        "transcriptFr": "Pas encore. Ce n’est pas cette personne que Sara appelle. Repense à la fin : qui fait partir le chat ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0114-3-INTRO",

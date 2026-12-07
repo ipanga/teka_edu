@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "J’écoute le mot, je le redis",
-      "parentSummaryFr": "Votre enfant écoute un mot et le retrouve parmi des mots qui sonnent presque pareil (« pain », « main » ; « chat », « chaise », « chèvre »). Ensuite, avec vous, il redit ces mots bien clairement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute un mot et le retrouve parmi des mots qui sonnent un peu pareil (« balle », « bol » ; « chat », « chapeau », « chaussettes »). Ensuite, avec vous, il redit des mots bien clairement. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.PS.01",
         "LAN.ARTIC.PS.01"
@@ -22,35 +22,35 @@
           "key": "ps0115-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.PS.01",
-          "introFr": "Certains mots se ressemblent beaucoup. Il faut bien écouter le début du mot.",
+          "introFr": "Certains mots se ressemblent. Il faut bien écouter le mot en entier.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Écoute bien : « pain ». Touche le pain.",
-          "helpFr": "Écoute les deux mots : « pain », « main ». Ils ne commencent pas pareil.",
-          "positiveFr": "Oui : c’est le pain.",
-          "retryFr": "Pas encore. Cette image, c’est « main ». Écoute encore : « pain ».",
+          "promptFr": "Écoute bien : « balle ». Touche cette image.",
+          "helpFr": "Écoute les deux mots : « balle », « bol ». Ils ne sonnent pas pareil.",
+          "positiveFr": "Oui : c’est la balle.",
+          "retryFr": "Pas encore. Cette image, c’est « bol ». Écoute encore : « balle ».",
           "params": {
             "choices": [
               {
-                "key": "main",
-                "labelFr": "la main",
+                "key": "bol",
+                "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "mediaId": "MED2-P04-ART-BOWL",
                   "version": 1
                 }
               },
               {
-                "key": "pain",
-                "labelFr": "le pain",
+                "key": "balle",
+                "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "pain"
+            "correctKey": "balle"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0115-1-INTRO",
@@ -77,43 +77,43 @@
           "key": "ps0115-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.PS.01",
-          "introFr": "Encore des mots qui se ressemblent. Ils commencent tous pareil. Écoute jusqu’au bout du mot.",
+          "introFr": "Encore des mots qui commencent pareil. Certains sont courts, d’autres plus longs. Écoute jusqu’au bout du mot.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
             "version": 1
           },
-          "promptFr": "Écoute bien : « chèvre ». Touche la chèvre.",
-          "helpFr": "Redis tout bas : « chat », « chaise », « chèvre ». Lequel as-tu entendu ?",
-          "positiveFr": "Oui : c’est la chèvre.",
-          "retryFr": "Pas encore. Écoute encore la fin du mot : « chèvre ».",
+          "promptFr": "Écoute bien : « chapeau ». Touche cette image.",
+          "helpFr": "Redis tout bas : « chat », « chapeau », « chaussettes ». Lequel as-tu entendu ?",
+          "positiveFr": "Oui : c’est le chapeau.",
+          "retryFr": "Pas encore. Écoute encore le mot en entier : « chapeau ».",
           "params": {
             "choices": [
               {
                 "key": "chat",
-                "labelFr": "le chat",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-CAT",
                   "version": 2
                 }
               },
               {
-                "key": "chevre",
-                "labelFr": "la chèvre",
+                "key": "chaussettes",
+                "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
                   "version": 1
                 }
               },
               {
-                "key": "chaise",
-                "labelFr": "la chaise",
+                "key": "chapeau",
+                "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-CHAIR",
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "chevre"
+            "correctKey": "chapeau"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0115-2-INTRO",
@@ -222,31 +222,29 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "mediaId": "MED2-P04-ART-BOWL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Les deux mains d’un enfant, ouvertes.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-1:choice:main",
-          "PS:ps0115-3:item:main"
+          "PS:ps0115-1:choice:bol"
         ]
       },
       {
-        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "mediaId": "MED2-P04-ART-BALL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un pain.",
+        "altFr": "Une balle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-1:choice:pain",
-          "PS:ps0115-3:item:pain"
+          "PS:ps0115-1:choice:balle"
         ]
       },
       {
@@ -276,30 +274,29 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une chèvre.",
+        "altFr": "Des chaussettes.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-2:choice:chevre",
-          "PS:ps0115-3:item:chevre"
+          "PS:ps0115-2:choice:chaussettes"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-CHAIR",
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une chaise.",
+        "altFr": "Un chapeau avec une bande de triangles.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0115-2:choice:chaise"
+          "PS:ps0115-2:choice:chapeau"
         ]
       },
       {
@@ -316,6 +313,45 @@
         ]
       },
       {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0115-3:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps0115-3:item:main"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0115-3:item:chevre"
+        ]
+      },
+      {
         "mediaId": "MED2-JAN-V-PS-0115-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -325,7 +361,7 @@
         "usedBy": [
           "PS:ps0115-1:intro_audio"
         ],
-        "transcriptFr": "Certains mots se ressemblent beaucoup. Il faut bien écouter le début du mot."
+        "transcriptFr": "Certains mots se ressemblent. Il faut bien écouter le mot en entier."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-PROMPT",
@@ -337,7 +373,7 @@
         "usedBy": [
           "PS:ps0115-1:prompt_audio"
         ],
-        "transcriptFr": "Écoute bien : « pain ». Touche le pain."
+        "transcriptFr": "Écoute bien : « balle ». Touche cette image."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-HELP",
@@ -349,7 +385,7 @@
         "usedBy": [
           "PS:ps0115-1:help_audio"
         ],
-        "transcriptFr": "Écoute les deux mots : « pain », « main ». Ils ne commencent pas pareil."
+        "transcriptFr": "Écoute les deux mots : « balle », « bol ». Ils ne sonnent pas pareil."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-POS",
@@ -361,7 +397,7 @@
         "usedBy": [
           "PS:ps0115-1:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est le pain."
+        "transcriptFr": "Oui : c’est la balle."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-1-RETRY",
@@ -373,7 +409,7 @@
         "usedBy": [
           "PS:ps0115-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette image, c’est « main ». Écoute encore : « pain »."
+        "transcriptFr": "Pas encore. Cette image, c’est « bol ». Écoute encore : « balle »."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-2-INTRO",
@@ -385,7 +421,7 @@
         "usedBy": [
           "PS:ps0115-2:intro_audio"
         ],
-        "transcriptFr": "Encore des mots qui se ressemblent. Ils commencent tous pareil. Écoute jusqu’au bout du mot."
+        "transcriptFr": "Encore des mots qui commencent pareil. Certains sont courts, d’autres plus longs. Écoute jusqu’au bout du mot."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-2-PROMPT",
@@ -397,7 +433,7 @@
         "usedBy": [
           "PS:ps0115-2:prompt_audio"
         ],
-        "transcriptFr": "Écoute bien : « chèvre ». Touche la chèvre."
+        "transcriptFr": "Écoute bien : « chapeau ». Touche cette image."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-2-HELP",
@@ -409,7 +445,7 @@
         "usedBy": [
           "PS:ps0115-2:help_audio"
         ],
-        "transcriptFr": "Redis tout bas : « chat », « chaise », « chèvre ». Lequel as-tu entendu ?"
+        "transcriptFr": "Redis tout bas : « chat », « chapeau », « chaussettes ». Lequel as-tu entendu ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-2-POS",
@@ -421,7 +457,7 @@
         "usedBy": [
           "PS:ps0115-2:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est la chèvre."
+        "transcriptFr": "Oui : c’est le chapeau."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-2-RETRY",
@@ -433,7 +469,7 @@
         "usedBy": [
           "PS:ps0115-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore la fin du mot : « chèvre »."
+        "transcriptFr": "Pas encore. Écoute encore le mot en entier : « chapeau »."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0115-3-INTRO",

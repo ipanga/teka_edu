@@ -21,14 +21,14 @@
           "key": "ms0107-1",
           "kind": "sort_by_group",
           "objectiveId": "LAN.PHON.MS.01",
-          "introFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « chat », un clap. « Pous, sin », deux claps.",
+          "introFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « loup », un clap. « Pous, sin », deux claps.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
           "promptFr": "Dis le nom de chaque animal en tapant dans tes mains. Range-le : un clap ou deux claps.",
           "helpFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
-          "positiveFr": "Oui : « chien » et « poule », un clap ; « tor, tue » et « oi, seau », deux claps.",
+          "positiveFr": "Oui : « chien » et « chat », un clap ; « tor, tue » et « oi, seau », deux claps.",
           "retryFr": "Pas encore. Redis le nom de cet animal en tapant dans tes mains, et compte tes claps.",
           "params": {
             "groups": [
@@ -69,10 +69,10 @@
                 "groupKey": "deux"
               },
               {
-                "key": "poule",
-                "labelFr": "la poule",
+                "key": "chat",
+                "labelFr": "le chat",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "mediaId": "MED2-PILOT-ART-CAT",
                   "version": 2
                 },
                 "groupKey": "un"
@@ -141,11 +141,11 @@
                 }
               },
               {
-                "key": "poule",
-                "labelFr": "la poule",
+                "key": "chien",
+                "labelFr": "le chien",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
                 }
               }
             ],
@@ -296,6 +296,7 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms0107-1:item:chien",
+          "MS:ms0107-2:choice:chien",
           "MS:ms0107-3:choice:chien"
         ]
       },
@@ -313,17 +314,17 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-HEN",
+        "mediaId": "MED2-PILOT-ART-CAT",
         "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une poule.",
+        "altFr": "Un chat assis.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0107-1:item:poule",
-          "MS:ms0107-2:choice:poule"
+          "MS:ms0107-1:item:chat",
+          "MS:ms0107-2:choice:chat"
         ]
       },
       {
@@ -338,19 +339,6 @@
         "usedBy": [
           "MS:ms0107-1:item:oiseau",
           "MS:ms0107-3:choice:oiseau"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-ART-CAT",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un chat assis.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms0107-2:choice:chat"
         ]
       },
       {
@@ -389,7 +377,7 @@
         "usedBy": [
           "MS:ms0107-1:intro_audio"
         ],
-        "transcriptFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « chat », un clap. « Pous, sin », deux claps."
+        "transcriptFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « loup », un clap. « Pous, sin », deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-1-PROMPT",
@@ -425,7 +413,7 @@
         "usedBy": [
           "MS:ms0107-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « chien » et « poule », un clap ; « tor, tue » et « oi, seau », deux claps."
+        "transcriptFr": "Oui : « chien » et « chat », un clap ; « tor, tue » et « oi, seau », deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-1-RETRY",

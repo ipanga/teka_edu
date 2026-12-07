@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Qui mange des graines ?",
-      "parentSummaryFr": "Votre enfant découvre ce que mangent quelques animaux de la cour, puis donne trois graines au poussin et deux feuilles à la chèvre. Si vous voulez, à la maison, parlez de ce que mangent les animaux que vous voyez. C’est facultatif.",
+      "titleFr": "Le poussin grandit",
+      "parentSummaryFr": "Votre enfant trouve ce que devient le poussin quand il grandit, puis donne trois graines au poussin et deux feuilles à la chèvre. Si vous voulez, à la maison, parlez des petits des animaux que vous voyez. C’est facultatif.",
       "objectiveIds": [
         "VIV.LIFE.PS.01",
         "MAT.CARD.PS.02"
@@ -22,17 +22,33 @@
           "key": "ps0127-1",
           "kind": "listen_and_choose",
           "objectiveId": "VIV.LIFE.PS.01",
-          "introFr": "Les animaux ont besoin de manger et de boire. La poule et les poussins picorent des graines.",
+          "introFr": "Le poussin sort de l’œuf tout petit. Il mange des graines et il grandit, grandit.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
             "version": 1
           },
-          "promptFr": "Qui mange de l’herbe et des feuilles ?",
-          "helpFr": "Pense aux animaux de la cour. Lequel broute dans le potager ?",
-          "positiveFr": "Oui : la chèvre mange de l’herbe et des feuilles.",
-          "retryFr": "Pas encore. Cet animal-là ne broute pas l’herbe. Pense à celui qui broute.",
+          "promptFr": "Quand le poussin sera grand, qui sera-t-il ? Touche.",
+          "helpFr": "Le poussin est un bébé. Qui est sa maman ?",
+          "positiveFr": "Oui : le poussin grandit et devient une poule.",
+          "retryFr": "Pas encore. Cet animal n’a jamais été un poussin. Un poussin a un bec et des plumes, comme sa maman.",
           "params": {
             "choices": [
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
               {
                 "key": "chien",
                 "labelFr": "le chien",
@@ -40,25 +56,9 @@
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
-              },
-              {
-                "key": "chevre",
-                "labelFr": "la chèvre",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
-                  "version": 1
-                }
-              },
-              {
-                "key": "poussin",
-                "labelFr": "le poussin",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "chevre"
+            "correctKey": "poule"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0127-1-INTRO",
@@ -87,7 +87,7 @@
           "objectiveId": "MAT.CARD.PS.02",
           "introFr": "Le poussin a faim. Tu vas lui donner des graines, une à la fois.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Donne trois graines au poussin.",
@@ -203,17 +203,43 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un grain.",
+        "altFr": "Un poussin.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0127-1:intro_illustration",
-          "PS:ps0127-2:token"
+          "PS:ps0127-2:target:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-1:choice:poule"
         ]
       },
       {
@@ -230,35 +256,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une chèvre.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0127-1:choice:chevre",
-          "PS:ps0127-3:target:chevre"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un poussin.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0127-1:choice:poussin",
-          "PS:ps0127-2:intro_illustration",
-          "PS:ps0127-2:target:poussin"
-        ]
-      },
-      {
         "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
@@ -268,7 +265,21 @@
         "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
+          "PS:ps0127-2:intro_illustration",
           "PS:ps0127-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-2:token"
         ]
       },
       {
@@ -285,6 +296,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0127-3:target:chevre"
+        ]
+      },
+      {
         "mediaId": "MED2-JAN-V-PS-0127-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -294,7 +318,7 @@
         "usedBy": [
           "PS:ps0127-1:intro_audio"
         ],
-        "transcriptFr": "Les animaux ont besoin de manger et de boire. La poule et les poussins picorent des graines."
+        "transcriptFr": "Le poussin sort de l’œuf tout petit. Il mange des graines et il grandit, grandit."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-1-PROMPT",
@@ -306,7 +330,7 @@
         "usedBy": [
           "PS:ps0127-1:prompt_audio"
         ],
-        "transcriptFr": "Qui mange de l’herbe et des feuilles ?"
+        "transcriptFr": "Quand le poussin sera grand, qui sera-t-il ? Touche."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-1-HELP",
@@ -318,7 +342,7 @@
         "usedBy": [
           "PS:ps0127-1:help_audio"
         ],
-        "transcriptFr": "Pense aux animaux de la cour. Lequel broute dans le potager ?"
+        "transcriptFr": "Le poussin est un bébé. Qui est sa maman ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-1-POS",
@@ -330,7 +354,7 @@
         "usedBy": [
           "PS:ps0127-1:positive_audio"
         ],
-        "transcriptFr": "Oui : la chèvre mange de l’herbe et des feuilles."
+        "transcriptFr": "Oui : le poussin grandit et devient une poule."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-1-RETRY",
@@ -342,7 +366,7 @@
         "usedBy": [
           "PS:ps0127-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cet animal-là ne broute pas l’herbe. Pense à celui qui broute."
+        "transcriptFr": "Pas encore. Cet animal n’a jamais été un poussin. Un poussin a un bec et des plumes, comme sa maman."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0127-2-INTRO",

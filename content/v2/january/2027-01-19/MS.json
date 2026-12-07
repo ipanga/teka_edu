@@ -86,14 +86,14 @@
           "key": "ms0119-2",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.MS.01",
-          "introFr": "Écoute la voix qui imite des instruments : le tam-tam fait « boum », le sifflet fait « tuut ». Dans un motif, le morceau revient.",
+          "introFr": "Écoute la voix qui imite des instruments : le tam-tam fait « boum », le sifflet fait « tuiit ». Dans un motif, le morceau revient.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Écoute : boum, boum, tuut, boum, boum, tuut, boum, boum. Quel instrument joue ensuite ?",
-          "helpFr": "Redis le morceau avec moi : boum, boum, tuut. Que vient-il après deux « boum » ?",
-          "positiveFr": "Oui : après deux « boum » vient « tuut ». C’est le sifflet.",
+          "promptFr": "Écoute : boum, boum, tuiit, boum, boum, tuiit, boum, boum. Quel instrument joue ensuite ?",
+          "helpFr": "Redis le morceau avec moi : boum, boum, tuiit. Que vient-il après deux « boum » ?",
+          "positiveFr": "Oui : après deux « boum » vient « tuiit ». C’est le sifflet.",
           "retryFr": "Pas encore. Compte les « boum » : il y en a déjà deux. Que vient-il ensuite ?",
           "params": {
             "choices": [
@@ -422,7 +422,7 @@
         "usedBy": [
           "MS:ms0119-2:intro_audio"
         ],
-        "transcriptFr": "Écoute la voix qui imite des instruments : le tam-tam fait « boum », le sifflet fait « tuut ». Dans un motif, le morceau revient."
+        "transcriptFr": "Écoute la voix qui imite des instruments : le tam-tam fait « boum », le sifflet fait « tuiit ». Dans un motif, le morceau revient."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-PROMPT",
@@ -434,7 +434,7 @@
         "usedBy": [
           "MS:ms0119-2:prompt_audio"
         ],
-        "transcriptFr": "Écoute : boum, boum, tuut, boum, boum, tuut, boum, boum. Quel instrument joue ensuite ?"
+        "transcriptFr": "Écoute : boum, boum, tuiit, boum, boum, tuiit, boum, boum. Quel instrument joue ensuite ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-HELP",
@@ -446,7 +446,7 @@
         "usedBy": [
           "MS:ms0119-2:help_audio"
         ],
-        "transcriptFr": "Redis le morceau avec moi : boum, boum, tuut. Que vient-il après deux « boum » ?"
+        "transcriptFr": "Redis le morceau avec moi : boum, boum, tuiit. Que vient-il après deux « boum » ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-POS",
@@ -458,7 +458,7 @@
         "usedBy": [
           "MS:ms0119-2:positive_audio"
         ],
-        "transcriptFr": "Oui : après deux « boum » vient « tuut ». C’est le sifflet."
+        "transcriptFr": "Oui : après deux « boum » vient « tuiit ». C’est le sifflet."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0119-2-RETRY",

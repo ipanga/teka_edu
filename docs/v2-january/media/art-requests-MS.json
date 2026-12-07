@@ -93,7 +93,8 @@
       "production": "local_composite",
       "status": "requested",
       "neededBy": [
-        "2027-01-12/MS"
+        "2027-01-12/MS",
+        "2027-01-18/MS"
       ]
     },
     {
@@ -478,42 +479,6 @@
       "status": "requested",
       "neededBy": [
         "2027-01-20/MS"
-      ]
-    },
-    {
-      "mediaId": "MED2-JAN-ART-SHAPE-CIRCLE-ORANGE",
-      "version": 1,
-      "altFr": "Un rond orange.",
-      "brief": "Flat orange circle card.",
-      "aspect": "square",
-      "production": "local_geometric",
-      "status": "requested",
-      "neededBy": [
-        "2027-01-27/MS"
-      ]
-    },
-    {
-      "mediaId": "MED2-JAN-ART-SHAPE-SQUARE-ORANGE",
-      "version": 1,
-      "altFr": "Un carré orange.",
-      "brief": "Flat orange square card.",
-      "aspect": "square",
-      "production": "local_geometric",
-      "status": "requested",
-      "neededBy": [
-        "2027-01-27/MS"
-      ]
-    },
-    {
-      "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-ORANGE",
-      "version": 1,
-      "altFr": "Un triangle orange.",
-      "brief": "Flat orange triangle card.",
-      "aspect": "square",
-      "production": "local_geometric",
-      "status": "requested",
-      "neededBy": [
-        "2027-01-27/MS"
       ]
     },
     {

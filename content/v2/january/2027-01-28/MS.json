@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Poule, boule : les mots de l’histoire",
-      "parentSummaryFr": "Votre enfant se souvient de qui fait quoi dans l’histoire de la poule, puis tape les syllabes de mots de l’histoire (un ou deux claps). Avec vous, il redit bien clairement des mots presque pareils, comme « poule » et « boule » ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
+      "titleFr": "Poule, boule : l’histoire et ses mots",
+      "parentSummaryFr": "Votre enfant se souvient de qui fait quoi dans l’histoire de la poule, puis tape les syllabes de mots de l’histoire (un ou deux claps ; on tape les syllabes qu’on entend à l’oral). Avec vous, il redit bien clairement des mots presque pareils, comme « poule » et « boule » ; ce moment se fait avec vous et l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "LAN.STORY.MS.01",
         "LAN.PHON.MS.01",
@@ -23,43 +23,43 @@
           "key": "ms0128-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.MS.01",
-          "introFr": "Souviens-toi de l’histoire de la poule. Les œufs ont craqué, et les trois poussins ont faim et soif.",
+          "introFr": "Souviens-toi de l’histoire. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte à manger. Puis un chat s’approche, et la grand-mère le fait partir.",
           "introIllustration": {
-            "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
-            "version": 1
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
           },
-          "promptFr": "Dans l’histoire, qui apporte des graines et de l’eau aux poussins ?",
-          "helpFr": "Repense au moment où les poussins mangent : qui est accroupi près d’eux ?",
-          "positiveFr": "Oui : c’est Sara qui apporte des graines et un petit bol d’eau.",
-          "retryFr": "Pas encore. Cette personne ne donne pas à manger aux poussins dans l’histoire.",
+          "promptFr": "Dans l’histoire, qui couve les œufs pour les garder au chaud ?",
+          "helpFr": "Repense au tout début de l’histoire : qui est assis sur le nid ?",
+          "positiveFr": "Oui : la poule couve ses œufs pour les garder au chaud.",
+          "retryFr": "Pas encore. Cet animal ne couve pas les œufs. Repense au tout début de l’histoire.",
           "params": {
             "choices": [
               {
-                "key": "maman",
-                "labelFr": "la maman",
+                "key": "poussin",
+                "labelFr": "le poussin",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
                   "version": 1
                 }
               },
               {
-                "key": "grand-mere",
-                "labelFr": "la grand-mère",
+                "key": "poule",
+                "labelFr": "la poule",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
                 }
               },
               {
-                "key": "sara",
-                "labelFr": "Sara",
+                "key": "chat",
+                "labelFr": "le chat",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
                 }
               }
             ],
-            "correctKey": "sara"
+            "correctKey": "poule"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0128-1-INTRO",
@@ -93,7 +93,7 @@
           },
           "promptFr": "Dis le nom de chaque image en tapant. Range-la : un clap ou deux claps.",
           "helpFr": "Dis le mot tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
-          "positiveFr": "Oui : « chat » et « graine », un clap ; « pous, sin » et « Sa, ra », deux claps.",
+          "positiveFr": "Oui : « chat » et « bol », un clap ; « pous, sin » et « Sa, ra », deux claps.",
           "retryFr": "Pas encore. Redis ce mot en tapant dans tes mains, et compte tes claps.",
           "params": {
             "groups": [
@@ -134,10 +134,10 @@
                 "groupKey": "deux"
               },
               {
-                "key": "graine",
-                "labelFr": "la graine",
+                "key": "bol",
+                "labelFr": "le bol",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                  "mediaId": "MED2-P04-ART-BOWL",
                   "version": 1
                 },
                 "groupKey": "un"
@@ -239,56 +239,60 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-JAN-ART-GS-HEN-HATCH",
-        "version": 1,
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un matin, les œufs craquent : trois poussins sortent de leur coquille.",
-        "contentDetail": "NEW (JAN-ILLUS-01, ai_generation): Series « Les poussins de la poule » (4 wide scenes; same characters, courtyard, framing and scale). Hen: the brown hen of MED2-PILOT-ART-HEN; chicks: yellow like MED2-P04-ART-B2-PS-CHICK, exactly three whenever shown; Sara: MED2-NOV-ART-GS-PORTRAIT-SARA (yellow dress, braids); grandmother: MED2-NOV-ART-GS-PORTRAIT-GRANDMA; cat: the ginger tabby of MED2-PILOT-ART-CAT. November courtyard: ochre earth, house with a blue door behind, a big mango tree; a round straw nest at its foot, same place in every scene. No text. Scene 2: early morning light; the hen stands beside the nest; in the nest, three yellow chicks are coming out of cracked white eggshells (one still half inside its shell, two already out). Nobody else in the scene. Must NOT show: Sara, the cat, grains, a bowl.",
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms0128-1:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-MAMA",
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "La maman de Nino et de Sara, en pagne et foulard.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The mother of Nino and Sara: a young Congolese woman (about 30) in a plain pagne of a different colour from the grandmother's, with a headscarf; clearly younger than the grandmother. She is in none of the stories: she is a neutral family distractor. Must NOT hold clothes, a basket, a rope or a child.",
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0128-1:choice:maman"
+          "MS:ms0128-1:choice:poussin",
+          "MS:ms0128-2:item:poussin",
+          "MS:ms0128-3:item:poussin"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. The grandmother of the laundry story: an elderly Congolese woman in a colourful pagne and headscarf, same as in the WASH series. Must NOT hold clothes or a basket; no walking stick.",
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0128-1:choice:grand-mere"
+          "MS:ms0128-1:choice:poule",
+          "MS:ms0128-3:intro_illustration",
+          "MS:ms0128-3:item:poule"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0128-1:choice:sara",
-          "MS:ms0128-2:item:sara"
+          "MS:ms0128-1:choice:chat",
+          "MS:ms0128-2:item:chat"
         ]
       },
       {
@@ -331,57 +335,29 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-CAT",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un chat assis.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms0128-2:item:chat"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "mediaId": "MED2-P04-ART-BOWL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un poussin.",
+        "altFr": "Un bol.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0128-2:item:poussin",
-          "MS:ms0128-3:item:poussin"
+          "MS:ms0128-2:item:bol"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-SEED",
+        "mediaId": "MED2-NOV-ART-GS-PORTRAIT-SARA",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une graine.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Sara, une petite fille en robe jaune, avec des tresses.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, ai_generation): Series of four character portraits for the November stories (same framing, same scale, full body standing, facing the viewer with a gentle smile, plain cream background, no props, no other person, same visual weight across the four, so only the character differs). No text. Sara: the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE and the two November stories (about 6, Congolese, yellow dress, braids, sandals). Must NOT hold clothes, a basket or a rope.",
         "usedBy": [
-          "MS:ms0128-2:item:graine"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-ART-HEN",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une poule.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms0128-3:intro_illustration",
-          "MS:ms0128-3:item:poule"
+          "MS:ms0128-2:item:sara"
         ]
       },
       {
@@ -394,7 +370,7 @@
         "usedBy": [
           "MS:ms0128-1:intro_audio"
         ],
-        "transcriptFr": "Souviens-toi de l’histoire de la poule. Les œufs ont craqué, et les trois poussins ont faim et soif."
+        "transcriptFr": "Souviens-toi de l’histoire. Sous le manguier, la poule couve ses œufs. Un matin, trois poussins sortent. Sara leur apporte à manger. Puis un chat s’approche, et la grand-mère le fait partir."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0128-1-PROMPT",
@@ -406,7 +382,7 @@
         "usedBy": [
           "MS:ms0128-1:prompt_audio"
         ],
-        "transcriptFr": "Dans l’histoire, qui apporte des graines et de l’eau aux poussins ?"
+        "transcriptFr": "Dans l’histoire, qui couve les œufs pour les garder au chaud ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0128-1-HELP",
@@ -418,7 +394,7 @@
         "usedBy": [
           "MS:ms0128-1:help_audio"
         ],
-        "transcriptFr": "Repense au moment où les poussins mangent : qui est accroupi près d’eux ?"
+        "transcriptFr": "Repense au tout début de l’histoire : qui est assis sur le nid ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0128-1-POS",
@@ -430,7 +406,7 @@
         "usedBy": [
           "MS:ms0128-1:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est Sara qui apporte des graines et un petit bol d’eau."
+        "transcriptFr": "Oui : la poule couve ses œufs pour les garder au chaud."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0128-1-RETRY",
@@ -442,7 +418,7 @@
         "usedBy": [
           "MS:ms0128-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette personne ne donne pas à manger aux poussins dans l’histoire."
+        "transcriptFr": "Pas encore. Cet animal ne couve pas les œufs. Repense au tout début de l’histoire."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0128-2-INTRO",
@@ -490,7 +466,7 @@
         "usedBy": [
           "MS:ms0128-2:positive_audio"
         ],
-        "transcriptFr": "Oui : « chat » et « graine », un clap ; « pous, sin » et « Sa, ra », deux claps."
+        "transcriptFr": "Oui : « chat » et « bol », un clap ; « pous, sin » et « Sa, ra », deux claps."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0128-2-RETRY",

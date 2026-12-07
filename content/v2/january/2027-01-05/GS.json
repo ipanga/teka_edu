@@ -26,38 +26,38 @@
             "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
             "version": 1
           },
-          "promptFr": "Touche la lettre H en minuscule.",
-          "helpFr": "Le h minuscule a un grand trait droit, puis un petit pont. Regarde bien chaque lettre.",
-          "positiveFr": "Oui : c’est le h minuscule, avec son grand trait et son petit pont.",
-          "retryFr": "Pas encore. Cherche la lettre qui a un grand trait tout droit sur le côté.",
+          "promptFr": "Touche la lettre N en minuscule.",
+          "helpFr": "Regarde bien chaque petite lettre et compare-les : certaines se ressemblent beaucoup.",
+          "positiveFr": "Oui : c’est le n minuscule, avec son trait droit et un seul petit pont.",
+          "retryFr": "Pas encore. Cette lettre n’est pas le n. Le n a un trait droit et un seul petit pont.",
           "params": {
             "choices": [
               {
-                "key": "n",
+                "key": "m",
                 "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "u",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "n",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-NOV-ART-LETTER-N-LOW",
                   "version": 1
                 }
-              },
-              {
-                "key": "r",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
-                  "version": 1
-                }
-              },
-              {
-                "key": "h",
-                "labelFr": "troisième image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "h"
+            "correctKey": "n"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0105-1-INTRO",
@@ -86,41 +86,41 @@
           "objectiveId": "LAN.LET.GS.01",
           "introFr": "Certaines capitales se ressemblent : elles sont faites de traits droits. Il faut bien regarder où sont les traits.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+            "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
             "version": 1
           },
-          "promptFr": "Touche la lettre E capitale.",
-          "helpFr": "Le E a un grand trait debout et trois petits traits couchés : en haut, au milieu et en bas.",
-          "positiveFr": "Oui : c’est le E, avec ses trois traits couchés.",
-          "retryFr": "Pas encore. Compte les petits traits couchés de cette lettre : le E en a trois.",
+          "promptFr": "Touche la lettre L capitale.",
+          "helpFr": "Regarde bien chaque lettre et ses traits. Laquelle est le L ?",
+          "positiveFr": "Oui : c’est le L, avec son trait debout et son trait couché en bas.",
+          "retryFr": "Pas encore. Cette lettre n’est pas le L. Le L a un trait debout et un trait couché tout en bas.",
           "params": {
             "choices": [
               {
-                "key": "f",
+                "key": "t",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
-                  "version": 1
-                }
-              },
-              {
-                "key": "e",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
                   "version": 1
                 }
               },
               {
                 "key": "l",
-                "labelFr": "troisième image",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
                   "version": 1
                 }
+              },
+              {
+                "key": "i",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+                  "version": 1
+                }
               }
             ],
-            "correctKey": "e"
+            "correctKey": "l"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0105-2-INTRO",
@@ -147,38 +147,38 @@
           "key": "gs0105-3",
           "kind": "sort_by_group",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "Une capitale et sa minuscule portent le même nom. Par exemple, le grand O et le petit o.",
+          "introFr": "Une capitale et sa minuscule portent le même nom, même quand elles n’ont pas la même forme. Par exemple, le grand B et le petit b.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Range chaque minuscule avec sa capitale.",
           "helpFr": "Dis le nom de la capitale. Puis cherche la petite lettre qui porte le même nom.",
-          "positiveFr": "Oui : chaque minuscule est avec sa capitale : o avec O, s avec S, u avec U.",
-          "retryFr": "Pas encore. Une petite lettre n’est pas avec sa capitale. Compare leurs formes.",
+          "positiveFr": "Oui : chaque minuscule est avec sa capitale : a avec A, e avec E, r avec R.",
+          "retryFr": "Pas encore. Une petite lettre n’est pas avec sa capitale. Dis le nom de chaque lettre.",
           "params": {
             "groups": [
               {
-                "key": "o",
-                "labelFr": "la capitale O",
+                "key": "a",
+                "labelFr": "la capitale A",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+                  "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
                   "version": 1
                 }
               },
               {
-                "key": "s",
-                "labelFr": "la capitale S",
+                "key": "e",
+                "labelFr": "la capitale E",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
                   "version": 1
                 }
               },
               {
-                "key": "u",
-                "labelFr": "la capitale U",
+                "key": "r",
+                "labelFr": "la capitale R",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+                  "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
                   "version": 1
                 }
               }
@@ -188,28 +188,28 @@
                 "key": "m1",
                 "labelFr": "première carte",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+                  "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
                   "version": 1
                 },
-                "groupKey": "u"
+                "groupKey": "r"
               },
               {
                 "key": "m2",
                 "labelFr": "deuxième carte",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+                  "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
                   "version": 1
                 },
-                "groupKey": "o"
+                "groupKey": "a"
               },
               {
                 "key": "m3",
                 "labelFr": "troisième carte",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-LETTER-S-LOW",
+                  "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
                   "version": 1
                 },
-                "groupKey": "s"
+                "groupKey": "e"
               }
             ]
           },
@@ -253,7 +253,34 @@
         "altFr": "La lettre T en capitale d’imprimerie.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
         "usedBy": [
-          "GS:gs0105-1:intro_illustration"
+          "GS:gs0105-1:intro_illustration",
+          "GS:gs0105-2:choice:t"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre m en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case m, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs0105-1:choice:m"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre u en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_typographic): Typographic lower-case u, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs0105-1:choice:u"
         ]
       },
       {
@@ -270,68 +297,16 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
+        "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre r en minuscule d’imprimerie.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case r, navy ink on cream, clear school print font.",
-        "usedBy": [
-          "GS:gs0105-1:choice:r"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre h en minuscule d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic lower-case h, Geist, heavy stroke, centred.",
-        "usedBy": [
-          "GS:gs0105-1:choice:h"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre I en capitale d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital I, Geist, heavy stroke, centred.",
+        "altFr": "La lettre H en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital H, Geist, heavy stroke, centred.",
         "usedBy": [
           "GS:gs0105-2:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre F en capitale d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital F, Geist, heavy stroke, centred.",
-        "usedBy": [
-          "GS:gs0105-2:choice:f"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "La lettre E en capitale d’imprimerie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital E, Geist, heavy stroke, centred.",
-        "usedBy": [
-          "GS:gs0105-2:choice:e"
         ]
       },
       {
@@ -348,6 +323,19 @@
         ]
       },
       {
+        "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre I en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital I, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs0105-2:choice:i"
+        ]
+      },
+      {
         "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
@@ -361,79 +349,79 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+        "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre O en capitale d’imprimerie.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital O, navy ink on cream, clear sans-serif school font.",
+        "altFr": "La lettre A en capitale d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital A, navy ink on cream, clear sans-serif school font.",
         "usedBy": [
-          "GS:gs0105-3:group:o"
+          "GS:gs0105-3:group:a"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+        "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre S en capitale d’imprimerie.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital S, navy ink on cream, clear sans-serif school font.",
+        "altFr": "La lettre E en capitale d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic capital E, Geist, heavy stroke, centred.",
         "usedBy": [
-          "GS:gs0105-3:group:s"
+          "GS:gs0105-3:group:e"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-LETTER-U-CAP",
+        "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre U en capitale d’imprimerie.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_typographic): Typographic capital U, Geist, heavy stroke, centred.",
+        "altFr": "La lettre R en capitale d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: capital R, navy ink on cream, clear sans-serif school font.",
         "usedBy": [
-          "GS:gs0105-3:group:u"
+          "GS:gs0105-3:group:r"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-LETTER-U-LOW",
+        "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre u en minuscule d’imprimerie.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_typographic): Typographic lower-case u, Geist, heavy stroke, centred.",
+        "altFr": "La lettre r en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case r, navy ink on cream, clear school print font.",
         "usedBy": [
           "GS:gs0105-3:item:m1"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+        "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre o en minuscule d’imprimerie.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case o, navy ink on cream, clear school print font.",
+        "altFr": "La lettre a en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case a, navy ink on cream, clear school print font.",
         "usedBy": [
           "GS:gs0105-3:item:m2"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-LETTER-S-LOW",
+        "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "La lettre s en minuscule d’imprimerie.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: lower-case s, navy ink on cream, clear school print font.",
+        "altFr": "La lettre e en minuscule d’imprimerie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Typographic lower-case e, Geist, heavy stroke, centred.",
         "usedBy": [
           "GS:gs0105-3:item:m3"
         ]
@@ -460,7 +448,7 @@
         "usedBy": [
           "GS:gs0105-1:prompt_audio"
         ],
-        "transcriptFr": "Touche la lettre H en minuscule."
+        "transcriptFr": "Touche la lettre N en minuscule."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-1-HELP",
@@ -472,7 +460,7 @@
         "usedBy": [
           "GS:gs0105-1:help_audio"
         ],
-        "transcriptFr": "Le h minuscule a un grand trait droit, puis un petit pont. Regarde bien chaque lettre."
+        "transcriptFr": "Regarde bien chaque petite lettre et compare-les : certaines se ressemblent beaucoup."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-1-POS",
@@ -484,7 +472,7 @@
         "usedBy": [
           "GS:gs0105-1:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est le h minuscule, avec son grand trait et son petit pont."
+        "transcriptFr": "Oui : c’est le n minuscule, avec son trait droit et un seul petit pont."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-1-RETRY",
@@ -496,7 +484,7 @@
         "usedBy": [
           "GS:gs0105-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche la lettre qui a un grand trait tout droit sur le côté."
+        "transcriptFr": "Pas encore. Cette lettre n’est pas le n. Le n a un trait droit et un seul petit pont."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-2-INTRO",
@@ -520,7 +508,7 @@
         "usedBy": [
           "GS:gs0105-2:prompt_audio"
         ],
-        "transcriptFr": "Touche la lettre E capitale."
+        "transcriptFr": "Touche la lettre L capitale."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-2-HELP",
@@ -532,7 +520,7 @@
         "usedBy": [
           "GS:gs0105-2:help_audio"
         ],
-        "transcriptFr": "Le E a un grand trait debout et trois petits traits couchés : en haut, au milieu et en bas."
+        "transcriptFr": "Regarde bien chaque lettre et ses traits. Laquelle est le L ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-2-POS",
@@ -544,7 +532,7 @@
         "usedBy": [
           "GS:gs0105-2:positive_audio"
         ],
-        "transcriptFr": "Oui : c’est le E, avec ses trois traits couchés."
+        "transcriptFr": "Oui : c’est le L, avec son trait debout et son trait couché en bas."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-2-RETRY",
@@ -556,7 +544,7 @@
         "usedBy": [
           "GS:gs0105-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les petits traits couchés de cette lettre : le E en a trois."
+        "transcriptFr": "Pas encore. Cette lettre n’est pas le L. Le L a un trait debout et un trait couché tout en bas."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-3-INTRO",
@@ -568,7 +556,7 @@
         "usedBy": [
           "GS:gs0105-3:intro_audio"
         ],
-        "transcriptFr": "Une capitale et sa minuscule portent le même nom. Par exemple, le grand O et le petit o."
+        "transcriptFr": "Une capitale et sa minuscule portent le même nom, même quand elles n’ont pas la même forme. Par exemple, le grand B et le petit b."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-3-PROMPT",
@@ -604,7 +592,7 @@
         "usedBy": [
           "GS:gs0105-3:positive_audio"
         ],
-        "transcriptFr": "Oui : chaque minuscule est avec sa capitale : o avec O, s avec S, u avec U."
+        "transcriptFr": "Oui : chaque minuscule est avec sa capitale : a avec A, e avec E, r avec R."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0105-3-RETRY",
@@ -616,7 +604,7 @@
         "usedBy": [
           "GS:gs0105-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une petite lettre n’est pas avec sa capitale. Compare leurs formes."
+        "transcriptFr": "Pas encore. Une petite lettre n’est pas avec sa capitale. Dis le nom de chaque lettre."
       }
     ]
   }

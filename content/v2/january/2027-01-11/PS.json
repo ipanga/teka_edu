@@ -97,7 +97,7 @@
           "promptFr": "Touche le groupe qui a autant de bananes que le modèle.",
           "helpFr": "Montre une banane du modèle, puis une banane d’un groupe, et continue.",
           "positiveFr": "Oui : trois bananes, comme le modèle.",
-          "retryFr": "Pas encore. Une banane du modèle, une banane du groupe : en reste-t-il une seule ?",
+          "retryFr": "Pas encore. Recompte les bananes de ce groupe, une par une.",
           "params": {
             "model": {
               "key": "modele",
@@ -625,7 +625,7 @@
         "usedBy": [
           "PS:ps0111-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Une banane du modèle, une banane du groupe : en reste-t-il une seule ?"
+        "transcriptFr": "Pas encore. Recompte les bananes de ce groupe, une par une."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0111-3-INTRO",

@@ -153,38 +153,38 @@
             "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
             "version": 1
           },
-          "promptFr": "Touche la bande où il manque le nombre qui vient juste après sept.",
-          "helpFr": "Récite les nombres depuis un. Arrête-toi à sept : quel nombre vient juste après ?",
-          "positiveFr": "Oui : après sept vient huit. Sur cette bande, la case du huit est vide.",
+          "promptFr": "Touche la bande où il manque le nombre qui vient juste après huit.",
+          "helpFr": "Récite les nombres depuis un. Arrête-toi à huit : quel nombre vient juste après ?",
+          "positiveFr": "Oui : après huit vient neuf. Sur cette bande, la case du neuf est vide.",
           "retryFr": "Pas encore. Sur cette bande, regarde quel nombre est juste avant la case vide.",
           "params": {
             "choices": [
               {
-                "key": "quatre",
+                "key": "six",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
-                  "version": 1
-                }
-              },
-              {
-                "key": "huit",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
                   "version": 1
                 }
               },
               {
                 "key": "neuf",
-                "labelFr": "troisième image",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
                   "version": 1
                 }
+              },
+              {
+                "key": "huit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+                  "version": 1
+                }
               }
             ],
-            "correctKey": "huit"
+            "correctKey": "neuf"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0106-3-INTRO",
@@ -334,29 +334,16 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une bande de nombres de un à dix : la case du quatre est vide.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 4 is an empty dashed box.",
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 6 is an empty dashed box.",
         "usedBy": [
-          "GS:gs0106-3:choice:quatre"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une bande de nombres de un à dix : la case du huit est vide.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 8 is an empty dashed box.",
-        "usedBy": [
-          "GS:gs0106-3:choice:huit"
+          "GS:gs0106-3:choice:six"
         ]
       },
       {
@@ -370,6 +357,19 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 9 is an empty dashed box.",
         "usedBy": [
           "GS:gs0106-3:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du huit est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..10 in boxes (Geist font); box 8 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs0106-3:choice:huit"
         ]
       },
       {
@@ -514,7 +514,7 @@
         "usedBy": [
           "GS:gs0106-3:prompt_audio"
         ],
-        "transcriptFr": "Touche la bande où il manque le nombre qui vient juste après sept."
+        "transcriptFr": "Touche la bande où il manque le nombre qui vient juste après huit."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0106-3-HELP",
@@ -526,7 +526,7 @@
         "usedBy": [
           "GS:gs0106-3:help_audio"
         ],
-        "transcriptFr": "Récite les nombres depuis un. Arrête-toi à sept : quel nombre vient juste après ?"
+        "transcriptFr": "Récite les nombres depuis un. Arrête-toi à huit : quel nombre vient juste après ?"
       },
       {
         "mediaId": "MED2-JAN-V-GS-0106-3-POS",
@@ -538,7 +538,7 @@
         "usedBy": [
           "GS:gs0106-3:positive_audio"
         ],
-        "transcriptFr": "Oui : après sept vient huit. Sur cette bande, la case du huit est vide."
+        "transcriptFr": "Oui : après huit vient neuf. Sur cette bande, la case du neuf est vide."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0106-3-RETRY",

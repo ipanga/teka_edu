@@ -23,15 +23,15 @@
           "key": "ps0129-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.PS.02",
-          "introFr": "Regarde : il y avait deux bananes. Oka en prend une. Il reste une banane.",
+          "introFr": "Regarde cette mangue. Maman va en ajouter une autre.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+            "mediaId": "MED2-JAN-ART-COLL-MANGO-1",
             "version": 1
           },
-          "promptFr": "Il y a une mangue dans le bol. Maman en ajoute une. Touche l’image qui montre les mangues maintenant.",
-          "helpFr": "Tu as déjà une mangue. On en ajoute une : continue à compter après un.",
+          "promptFr": "Maman ajoute une mangue. Touche l’image qui montre les mangues maintenant.",
+          "helpFr": "Montre la mangue. Puis pense à celle que Maman ajoute. Compte-les toutes.",
           "positiveFr": "Oui : une mangue et encore une, cela fait deux mangues.",
-          "retryFr": "Pas encore. Pense à la mangue du bol, puis à celle qu’on ajoute. Compte-les.",
+          "retryFr": "Pas encore. Compte les mangues de cette image. Il y en avait une, et Maman en ajoute une.",
           "params": {
             "choices": [
               {
@@ -211,16 +211,17 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+        "mediaId": "MED2-JAN-ART-COLL-MANGO-1",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Une banane.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "altFr": "Une mangue.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "PS:ps0129-1:intro_illustration"
+          "PS:ps0129-1:intro_illustration",
+          "PS:ps0129-1:choice:une"
         ]
       },
       {
@@ -247,19 +248,6 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
         "usedBy": [
           "PS:ps0129-1:choice:trois"
-        ]
-      },
-      {
-        "mediaId": "MED2-JAN-ART-COLL-MANGO-1",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une mangue.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "PS:ps0129-1:choice:une"
         ]
       },
       {
@@ -363,7 +351,7 @@
         "usedBy": [
           "PS:ps0129-1:intro_audio"
         ],
-        "transcriptFr": "Regarde : il y avait deux bananes. Oka en prend une. Il reste une banane."
+        "transcriptFr": "Regarde cette mangue. Maman va en ajouter une autre."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0129-1-PROMPT",
@@ -375,7 +363,7 @@
         "usedBy": [
           "PS:ps0129-1:prompt_audio"
         ],
-        "transcriptFr": "Il y a une mangue dans le bol. Maman en ajoute une. Touche l’image qui montre les mangues maintenant."
+        "transcriptFr": "Maman ajoute une mangue. Touche l’image qui montre les mangues maintenant."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0129-1-HELP",
@@ -387,7 +375,7 @@
         "usedBy": [
           "PS:ps0129-1:help_audio"
         ],
-        "transcriptFr": "Tu as déjà une mangue. On en ajoute une : continue à compter après un."
+        "transcriptFr": "Montre la mangue. Puis pense à celle que Maman ajoute. Compte-les toutes."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0129-1-POS",
@@ -411,7 +399,7 @@
         "usedBy": [
           "PS:ps0129-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pense à la mangue du bol, puis à celle qu’on ajoute. Compte-les."
+        "transcriptFr": "Pas encore. Compte les mangues de cette image. Il y en avait une, et Maman en ajoute une."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0129-2-INTRO",

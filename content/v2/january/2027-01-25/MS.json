@@ -22,7 +22,7 @@
           "key": "ms0125-1",
           "kind": "match_equal_sets",
           "objectiveId": "MAT.CARD.MS.03",
-          "introFr": "Pour savoir si deux groupes ont autant d’objets, on compte chaque groupe. Serrés ou écartés, six coquillages restent six coquillages.",
+          "introFr": "Pour savoir si deux groupes ont autant d’objets, on compte chaque groupe. Serrés ou écartés, on compte de la même façon.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
@@ -169,7 +169,7 @@
             "version": 2
           },
           "promptFr": "Oka a six bananes. Il en a mis quatre dans le panier. Touche l’image des bananes restées sur la table.",
-          "helpFr": "Tu as déjà quatre bananes dans le panier. Compte sur tes doigts : cinq, six. Combien de doigts as-tu ajoutés ?",
+          "helpFr": "Pars de quatre et compte sur tes doigts jusqu’à six. Combien de doigts as-tu levés ?",
           "positiveFr": "Oui : quatre dans le panier et deux sur la table, cela fait six bananes.",
           "retryFr": "Pas encore. Avec cette image, quatre et ces bananes ne font pas six. Compte encore.",
           "params": {
@@ -526,7 +526,7 @@
         "usedBy": [
           "MS:ms0125-1:intro_audio"
         ],
-        "transcriptFr": "Pour savoir si deux groupes ont autant d’objets, on compte chaque groupe. Serrés ou écartés, six coquillages restent six coquillages."
+        "transcriptFr": "Pour savoir si deux groupes ont autant d’objets, on compte chaque groupe. Serrés ou écartés, on compte de la même façon."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0125-1-PROMPT",
@@ -670,7 +670,7 @@
         "usedBy": [
           "MS:ms0125-3:help_audio"
         ],
-        "transcriptFr": "Tu as déjà quatre bananes dans le panier. Compte sur tes doigts : cinq, six. Combien de doigts as-tu ajoutés ?"
+        "transcriptFr": "Pars de quatre et compte sur tes doigts jusqu’à six. Combien de doigts as-tu levés ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0125-3-POS",

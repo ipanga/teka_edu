@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Problèmes de poussins",
-      "parentSummaryFr": "Votre enfant résout de petits problèmes racontés : des poussins arrivent, Sara donne des graines. Il cherche combien il y en a maintenant, puis met une graine de moins qu’un nombre donné. À la maison, si vous voulez, racontez un petit problème avec des cuillères : « J’en ai cinq, j’en ajoute deux, combien ? ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant résout de petits problèmes racontés : des poussins arrivent, Sara donne des grains de maïs. Il cherche combien il y en a maintenant, puis met un grain de moins qu’un nombre donné. À la maison, si vous voulez, racontez un petit problème avec des cuillères : « J’en ai cinq, j’en ajoute deux, combien ? ». C’est facultatif.",
       "objectiveIds": [
         "MAT.PROB.GS.01",
         "MAT.CARD.GS.02"
@@ -85,22 +85,22 @@
           "key": "gs0118-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.GS.01",
-          "introFr": "Quand on donne des choses, on en a moins. Par exemple, Sara a trois graines ; elle en donne une : il lui en reste deux.",
+          "introFr": "Quand on donne des choses, on en a moins. Par exemple, Sara a trois grains de maïs ; elle en donne un : il lui en reste deux.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-GS-SEED",
+            "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
             "version": 1
           },
-          "promptFr": "Sara a neuf graines. Elle en donne quatre aux poussins. Touche ce qu’il lui reste.",
+          "promptFr": "Sara a neuf grains de maïs. Elle en donne quatre aux poussins. Touche ce qu’il lui reste.",
           "helpFr": "Montre neuf doigts. Baisse quatre doigts. Combien de doigts sont encore levés ?",
-          "positiveFr": "Oui : neuf, moins quatre, il reste cinq graines.",
-          "retryFr": "Pas encore. Compte les graines de cette image. Puis recommence avec tes doigts : neuf, et on en enlève quatre.",
+          "positiveFr": "Oui : neuf, moins quatre, il reste cinq grains.",
+          "retryFr": "Pas encore. Compte les grains de cette image. Puis recommence avec tes doigts : neuf, et on en enlève quatre.",
           "params": {
             "choices": [
               {
                 "key": "quatre",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
                   "version": 1
                 }
               },
@@ -108,7 +108,7 @@
                 "key": "cinq",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-SEED-5",
+                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
                   "version": 1
                 }
               },
@@ -116,7 +116,7 @@
                 "key": "six",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-COLL-SEED-6",
+                  "mediaId": "MED2-JAN-ART-COLL-GRAIN-6",
                   "version": 1
                 }
               }
@@ -153,15 +153,15 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "La poule a huit graines. Mets dans le bol une graine de moins qu’elle.",
+          "promptFr": "La poule a huit grains de maïs. Mets dans le bol un grain de moins qu’elle.",
           "helpFr": "Récite les nombres jusqu’à huit. Le nombre juste avant huit, c’est combien ?",
-          "positiveFr": "Oui : sept graines. C’est une de moins que huit.",
-          "retryFr": "Pas encore. Compte les graines du bol. Il en faut une de moins que huit.",
+          "positiveFr": "Oui : sept grains. C’est un de moins que huit.",
+          "retryFr": "Pas encore. Compte les grains du bol. Il en faut un de moins que huit.",
           "params": {
             "token": {
-              "labelFr": "une graine",
+              "labelFr": "un grain",
               "illustration": {
-                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
                 "version": 1
               }
             },
@@ -262,13 +262,13 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-SEED",
+        "mediaId": "MED2-P04-ART-B2-PS-GRAIN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une graine.",
+        "altFr": "Un grain.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs0118-2:intro_illustration",
@@ -276,40 +276,40 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-SEED-4",
+        "mediaId": "MED2-JAN-ART-COLL-GRAIN-4",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Quatre graines.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "altFr": "Quatre grains de maïs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 4 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
         "usedBy": [
           "GS:gs0118-2:choice:quatre"
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-SEED-5",
+        "mediaId": "MED2-JAN-ART-COLL-GRAIN-5",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Cinq graines.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "altFr": "Cinq grains de maïs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
         "usedBy": [
           "GS:gs0118-2:choice:cinq"
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-SEED-6",
+        "mediaId": "MED2-JAN-ART-COLL-GRAIN-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Six graines.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-B2-GS-SEED, same size, no overlap, in tidy rows.",
+        "altFr": "Six grains de maïs.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 6 copies of the library sprite MED2-P04-ART-B2-PS-GRAIN, same size, no overlap, in tidy rows.",
         "usedBy": [
           "GS:gs0118-2:choice:six"
         ]
@@ -410,7 +410,7 @@
         "usedBy": [
           "GS:gs0118-2:intro_audio"
         ],
-        "transcriptFr": "Quand on donne des choses, on en a moins. Par exemple, Sara a trois graines ; elle en donne une : il lui en reste deux."
+        "transcriptFr": "Quand on donne des choses, on en a moins. Par exemple, Sara a trois grains de maïs ; elle en donne un : il lui en reste deux."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0118-2-PROMPT",
@@ -422,7 +422,7 @@
         "usedBy": [
           "GS:gs0118-2:prompt_audio"
         ],
-        "transcriptFr": "Sara a neuf graines. Elle en donne quatre aux poussins. Touche ce qu’il lui reste."
+        "transcriptFr": "Sara a neuf grains de maïs. Elle en donne quatre aux poussins. Touche ce qu’il lui reste."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0118-2-HELP",
@@ -446,7 +446,7 @@
         "usedBy": [
           "GS:gs0118-2:positive_audio"
         ],
-        "transcriptFr": "Oui : neuf, moins quatre, il reste cinq graines."
+        "transcriptFr": "Oui : neuf, moins quatre, il reste cinq grains."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0118-2-RETRY",
@@ -458,7 +458,7 @@
         "usedBy": [
           "GS:gs0118-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les graines de cette image. Puis recommence avec tes doigts : neuf, et on en enlève quatre."
+        "transcriptFr": "Pas encore. Compte les grains de cette image. Puis recommence avec tes doigts : neuf, et on en enlève quatre."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0118-3-INTRO",
@@ -482,7 +482,7 @@
         "usedBy": [
           "GS:gs0118-3:prompt_audio"
         ],
-        "transcriptFr": "La poule a huit graines. Mets dans le bol une graine de moins qu’elle."
+        "transcriptFr": "La poule a huit grains de maïs. Mets dans le bol un grain de moins qu’elle."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0118-3-HELP",
@@ -506,7 +506,7 @@
         "usedBy": [
           "GS:gs0118-3:positive_audio"
         ],
-        "transcriptFr": "Oui : sept graines. C’est une de moins que huit."
+        "transcriptFr": "Oui : sept grains. C’est un de moins que huit."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0118-3-RETRY",
@@ -518,7 +518,7 @@
         "usedBy": [
           "GS:gs0118-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les graines du bol. Il en faut une de moins que huit."
+        "transcriptFr": "Pas encore. Compte les grains du bol. Il en faut un de moins que huit."
       }
     ]
   }

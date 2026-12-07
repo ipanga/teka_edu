@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "J’ai mal, je le dis",
-      "parentSummaryFr": "Votre enfant touche la partie du corps qui sert à sentir une fleur, puis celle qu’on protège quand un bruit est trop fort. Ensuite, avec vous, il apprend à dire « stop » ou à demander de l’aide quand il a mal ou quand quelque chose ne va pas. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant touche la partie du corps qui sert à sentir une fleur, puis celle qui sert à regarder. Ensuite, avec vous, il apprend à dire « stop » et à demander de l’aide quand quelque chose ne va pas. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "VIV.BODY.PS.01",
         "EVAR.REL.PS.01"
@@ -24,8 +24,8 @@
           "objectiveId": "VIV.BODY.PS.01",
           "introFr": "Ton corps t’aide à sentir le monde : à voir, à entendre, à sentir les odeurs.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
-            "version": 1
+            "mediaId": "MED2-PILOT-ART-FLOWER",
+            "version": 2
           },
           "promptFr": "Avec quoi sens-tu le parfum d’une fleur ? Touche.",
           "helpFr": "Respire fort, la bouche fermée. Qu’est-ce qui fait entrer l’air et les odeurs ?",
@@ -85,30 +85,22 @@
           "key": "ps0126-2",
           "kind": "listen_and_choose",
           "objectiveId": "VIV.BODY.PS.01",
-          "introFr": "Un bruit très fort peut faire mal. Alors, on se protège.",
+          "introFr": "Ton corps t’aide aussi à voir les couleurs et les choses qui bougent.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Le bruit est trop fort. Qu’est-ce que tu caches avec tes mains ? Touche.",
-          "helpFr": "Quelle partie de ton corps entend les bruits ?",
-          "positiveFr": "Oui : tu caches tes oreilles quand le bruit est trop fort.",
-          "retryFr": "Pas encore. Pense à ce qui entend les bruits.",
+          "promptFr": "Avec quoi regardes-tu les poussins qui courent ? Touche.",
+          "helpFr": "Pense à chaque partie du corps. Avec laquelle peux-tu voir les poussins courir ?",
+          "positiveFr": "Oui : tu regardes avec tes yeux.",
+          "retryFr": "Pas encore. Cette partie du corps ne voit pas. Essaie une autre.",
           "params": {
             "choices": [
               {
-                "key": "yeux",
-                "labelFr": "les yeux",
+                "key": "bouche",
+                "labelFr": "la bouche",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
-                  "version": 1
-                }
-              },
-              {
-                "key": "oreille",
-                "labelFr": "l’oreille",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
                   "version": 1
                 }
               },
@@ -119,9 +111,17 @@
                   "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
                   "version": 1
                 }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "les yeux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
               }
             ],
-            "correctKey": "oreille"
+            "correctKey": "yeux"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0126-2-INTRO",
@@ -176,7 +176,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Jouez une petite scène : « Aïe, mon doigt ! » Montrez comment dire « Stop ! » avec la main levée, puis « Aide-moi, s’il te plaît ». L’enfant essaie. Dites-lui qui il peut appeler à la maison. Sans noter."
+            "adultPromptFr": "Jouez une petite scène : « Quelqu’un tire ton bras trop fort. » Montrez comment dire « Stop ! » avec la main levée, puis aller dire à un adulte : « Aide-moi, s’il te plaît ». L’enfant essaie. Dites-lui qui il peut appeler à la maison. Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0126-3-INTRO",
@@ -209,14 +209,14 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un enfant regarde un oiseau avec ses yeux.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0126-1:intro_illustration"
         ]
@@ -231,8 +231,7 @@
         "altFr": "L’oreille d’un enfant, en gros plan.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
         "usedBy": [
-          "PS:ps0126-1:choice:oreille",
-          "PS:ps0126-2:choice:oreille"
+          "PS:ps0126-1:choice:oreille"
         ]
       },
       {
@@ -263,16 +262,29 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un enfant écoute, la main derrière l’oreille.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0126-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps0126-2:choice:bouche"
         ]
       },
       {
@@ -397,7 +409,7 @@
         "usedBy": [
           "PS:ps0126-2:intro_audio"
         ],
-        "transcriptFr": "Un bruit très fort peut faire mal. Alors, on se protège."
+        "transcriptFr": "Ton corps t’aide aussi à voir les couleurs et les choses qui bougent."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0126-2-PROMPT",
@@ -409,7 +421,7 @@
         "usedBy": [
           "PS:ps0126-2:prompt_audio"
         ],
-        "transcriptFr": "Le bruit est trop fort. Qu’est-ce que tu caches avec tes mains ? Touche."
+        "transcriptFr": "Avec quoi regardes-tu les poussins qui courent ? Touche."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0126-2-HELP",
@@ -421,7 +433,7 @@
         "usedBy": [
           "PS:ps0126-2:help_audio"
         ],
-        "transcriptFr": "Quelle partie de ton corps entend les bruits ?"
+        "transcriptFr": "Pense à chaque partie du corps. Avec laquelle peux-tu voir les poussins courir ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0126-2-POS",
@@ -433,7 +445,7 @@
         "usedBy": [
           "PS:ps0126-2:positive_audio"
         ],
-        "transcriptFr": "Oui : tu caches tes oreilles quand le bruit est trop fort."
+        "transcriptFr": "Oui : tu regardes avec tes yeux."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0126-2-RETRY",
@@ -445,7 +457,7 @@
         "usedBy": [
           "PS:ps0126-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pense à ce qui entend les bruits."
+        "transcriptFr": "Pas encore. Cette partie du corps ne voit pas. Essaie une autre."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0126-3-INTRO",

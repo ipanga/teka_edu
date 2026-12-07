@@ -21,15 +21,15 @@
           "key": "ps0119-1",
           "kind": "compare_quantities",
           "objectiveId": "MAT.CARD.PS.02",
-          "introFr": "Pour savoir où il y en a le plus, on prend un poisson d’ici avec un poisson de là. Le groupe où il en reste a le plus.",
+          "introFr": "Pour savoir où il y en a le plus, on prend une banane d’ici avec une banane de là. Le groupe où il en reste a le plus.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-            "version": 1
+            "mediaId": "MED2-PILOT-ART-BANANA",
+            "version": 2
           },
-          "promptFr": "Où y a-t-il le plus de poissons ?",
-          "helpFr": "Prends un poisson ici et un poisson là, avec tes doigts. De quel côté en reste-t-il ?",
-          "positiveFr": "Oui : ici, il y a plus de poissons : trois, c’est plus que deux.",
-          "retryFr": "Pas encore. Un poisson avec un poisson : de quel côté en reste-t-il un ?",
+          "promptFr": "Où y a-t-il le plus de bananes ?",
+          "helpFr": "Prends une banane ici et une banane là, avec tes doigts. De quel côté en reste-t-il ?",
+          "positiveFr": "Oui : ici, il y a plus de bananes : trois, c’est plus que deux.",
+          "retryFr": "Pas encore. Une banane avec une banane : de quel côté en reste-t-il une ?",
           "params": {
             "target": "most",
             "groups": [
@@ -37,7 +37,7 @@
                 "key": "groupe-1",
                 "labelFr": "le premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD",
                   "version": 1
                 },
                 "quantity": 2,
@@ -47,11 +47,11 @@
                 "key": "groupe-2",
                 "labelFr": "le deuxième groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT",
                   "version": 1
                 },
                 "quantity": 3,
-                "distribution": "spread"
+                "distribution": "compact"
               }
             ]
           },
@@ -88,7 +88,7 @@
           "promptFr": "Où y a-t-il le moins de bouchons ?",
           "helpFr": "Un bouchon ici, un bouchon là. Quel groupe est fini le premier ?",
           "positiveFr": "Oui : ici, il y a moins de bouchons : deux, c’est moins que trois.",
-          "retryFr": "Pas encore. Fais des paires : quel groupe n’a plus de bouchon en premier ?",
+          "retryFr": "Pas encore. Un bouchon ici, un bouchon là. Quel groupe est fini le premier ?",
           "params": {
             "target": "fewest",
             "groups": [
@@ -208,26 +208,26 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un poisson.",
+        "altFr": "Une banane jaune.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0119-1:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un poisson.",
+        "altFr": "Une banane jaune.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0119-1:group:groupe-1"
@@ -235,7 +235,7 @@
         "group": {
           "quantity": 2,
           "layout": "SPREAD",
-          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
           "cells": [
             [
               6,
@@ -249,33 +249,33 @@
         }
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un poisson.",
+        "altFr": "Une banane jaune.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps0119-1:group:groupe-2"
         ],
         "group": {
           "quantity": 3,
-          "layout": "SPREAD",
-          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
           "cells": [
             [
-              6,
-              6
+              16,
+              16
             ],
             [
-              27,
-              20
+              24,
+              16
             ],
             [
-              6,
-              34
+              20,
+              24
             ]
           ]
         }
@@ -406,14 +406,14 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
         "version": 1,
         "kind": "illustration",
         "role": "style-master",
         "grades": [
           "PS"
         ],
-        "altFr": "Un poisson.",
+        "altFr": "Une banane jaune.",
         "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
         "usedBy": []
       },
@@ -439,7 +439,7 @@
         "usedBy": [
           "PS:ps0119-1:intro_audio"
         ],
-        "transcriptFr": "Pour savoir où il y en a le plus, on prend un poisson d’ici avec un poisson de là. Le groupe où il en reste a le plus."
+        "transcriptFr": "Pour savoir où il y en a le plus, on prend une banane d’ici avec une banane de là. Le groupe où il en reste a le plus."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0119-1-PROMPT",
@@ -451,7 +451,7 @@
         "usedBy": [
           "PS:ps0119-1:prompt_audio"
         ],
-        "transcriptFr": "Où y a-t-il le plus de poissons ?"
+        "transcriptFr": "Où y a-t-il le plus de bananes ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0119-1-HELP",
@@ -463,7 +463,7 @@
         "usedBy": [
           "PS:ps0119-1:help_audio"
         ],
-        "transcriptFr": "Prends un poisson ici et un poisson là, avec tes doigts. De quel côté en reste-t-il ?"
+        "transcriptFr": "Prends une banane ici et une banane là, avec tes doigts. De quel côté en reste-t-il ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0119-1-POS",
@@ -475,7 +475,7 @@
         "usedBy": [
           "PS:ps0119-1:positive_audio"
         ],
-        "transcriptFr": "Oui : ici, il y a plus de poissons : trois, c’est plus que deux."
+        "transcriptFr": "Oui : ici, il y a plus de bananes : trois, c’est plus que deux."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0119-1-RETRY",
@@ -487,7 +487,7 @@
         "usedBy": [
           "PS:ps0119-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Un poisson avec un poisson : de quel côté en reste-t-il un ?"
+        "transcriptFr": "Pas encore. Une banane avec une banane : de quel côté en reste-t-il une ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0119-2-INTRO",
@@ -547,7 +547,7 @@
         "usedBy": [
           "PS:ps0119-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Fais des paires : quel groupe n’a plus de bouchon en premier ?"
+        "transcriptFr": "Pas encore. Un bouchon ici, un bouchon là. Quel groupe est fini le premier ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0119-3-INTRO",

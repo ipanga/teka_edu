@@ -24,6 +24,10 @@ Added for January 2027 (ids MED2-JAN-ART-<NAME>; earlier months never use them, 
   RIBBON-<COL>-<n>             one ribbon on a 10-case track, starting at the start line, covering n cases (1–10) (wide)
   RIBBONS-<C><n>[S<s>]-…       2–3 ribbons stacked on their own tracks, each starting s cases after the start line
                                (default 0), e.g. RIBBONS-RED6-BLUE4S2 (wide)
+  CONFIG-<NAME>-WRONG-<PART>   the complete configuration with one part in the wrong colour (only ROCKET-NOSE,
+                               ROCKET-FINS) (square)
+  sprite GRAIN                 maize grains (library MED2-P04-ART-B2-PS-GRAIN), usable in COLL-GRAIN-<n>
+  POS-…-NEXT-TABLE             in a January id the NEXT item sits clear of the table edge (earlier ids unchanged)
 
 Everything else (AI pictures) is described by hand in a grade fragment. Nothing here approves anything.
 """
@@ -95,6 +99,8 @@ SPRITES = {
     "BUTTON": ("MED2-P04-ART-B4-GS-SHIRT-BUTTON", 1, "un bouton", "boutons", False),
     "PEPPER": ("MED2-P04-ART-B2-PS-PEPPER", 1, "un poivron", "poivrons", False),
     "BREAD": ("MED2-P05B-ART-GS-BREAD", 1, "un pain", "pains", False),
+    # January 2027 addition: maize grains for the chicks (AI review round 1, J1-44: kidney beans are not chick food)
+    "GRAIN": ("MED2-P04-ART-B2-PS-GRAIN", 1, "un grain de maïs", "grains de maïs", False),
     "DRUM": None, "BELL": None,  # placeholders never rendered: DEC instruments are not library pictures
 }
 SPRITES = {k: v for k, v in SPRITES.items() if v is not None}
@@ -117,6 +123,12 @@ CONFIGS = {
                {"NOSE": "Une fusée sans pointe : il manque le triangle du haut.", "FINS": "Une fusée sans ailerons : il manque les deux petits triangles du bas."}),
     "SNAIL": ("Un escargot fait d’un rond orange posé sur un long rectangle vert.",
               {"SHELL": "Un long rectangle vert : il manque la coquille ronde de l’escargot."}),
+}
+# January 2027: complete configurations with one part of the wrong colour (AI review round 1, J1-47: complete but
+# wrong distractors, so the spoken recipe has to be checked). (name, part): alt text.
+CONFIG_WRONG = {
+    ("ROCKET", "NOSE"): "Une fusée faite d’un rectangle jaune, d’un triangle bleu en haut et de deux petits triangles bleus en bas.",
+    ("ROCKET", "FINS"): "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles rouges en bas.",
 }
 LANDMARKS = {"HOUSE": "la maison", "TREE": "le manguier", "TAP": "le robinet", "GATE": "le portail",
              "GARDEN": "le potager", "HENHOUSE": "le poulailler"}
@@ -226,6 +238,9 @@ def parse(mid):
     m = re.fullmatch(r"CONFIG-([A-Z]+)(?:-NO-([A-Z]+))?", n)
     if m and m.group(1) in CONFIGS and (m.group(2) is None or m.group(2) in CONFIGS[m.group(1)][1]):
         return {"kind": "config", "name": m.group(1), "missing": m.group(2)}
+    m = re.fullmatch(r"CONFIG-([A-Z]+)-WRONG-([A-Z]+)", n)
+    if m and (m.group(1), m.group(2)) in CONFIG_WRONG:
+        return {"kind": "config", "name": m.group(1), "missing": None, "wrong": m.group(2)}
     m = re.fullmatch(r"PAT-([ABCX]{3,8})-([A-Z]+)-([A-Z]+)(?:-([A-Z]+))?", n)
     if m:
         letters, toks = m.group(1), [t for t in m.group(2, 3, 4) if t]
@@ -321,6 +336,8 @@ def describe(mid):
         return ("La lettre %s en minuscule d’imprimerie." % L.lower(), "Typographic lower-case %s, Geist, heavy stroke, centred." % L.lower(), "square", "local_typographic")
     if k == "config":
         whole, parts = CONFIGS[p["name"]]
+        if p.get("wrong"):
+            return (CONFIG_WRONG[(p["name"], p["wrong"])], "Configuration %s made of flat shapes (complete), the %s drawn in the wrong colour." % (p["name"].lower(), p["wrong"].lower()), "square", "local_geometric")
         if p["missing"] is None:
             return (whole, "Configuration %s made of flat shapes (complete)." % p["name"].lower(), "square", "local_geometric")
         return (parts[p["missing"]], "Configuration %s with the %s missing: its place is a dashed outline." % (p["name"].lower(), p["missing"].lower()), "square", "local_geometric")

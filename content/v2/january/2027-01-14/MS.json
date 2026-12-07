@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Doux ou dur ?",
-      "parentSummaryFr": "Votre enfant range des objets : doux comme un pompon, ou durs comme un caillou. Puis il choisit l’outil qui sert pour une action, après un exemple montré. À la maison, si vous voulez, faites toucher une éponge et une cuillère, et demandez « doux ou dur ? ». C’est facultatif.",
+      "titleFr": "Mou ou dur ?",
+      "parentSummaryFr": "Votre enfant range des objets : mous comme un pompon, ou durs comme un caillou. Puis il choisit l’outil qui sert pour une action, après un exemple montré. À la maison, si vous voulez, faites serrer une éponge et une cuillère, et demandez « mou ou dur ? ». C’est facultatif.",
       "objectiveIds": [
         "VIV.MAT.MS.01"
       ],
@@ -21,20 +21,20 @@
           "key": "ms0114-1",
           "kind": "sort_by_group",
           "objectiveId": "VIV.MAT.MS.01",
-          "introFr": "Un objet doux s’écrase un peu quand on le serre, comme un pompon. Un objet dur ne s’écrase pas, comme un caillou.",
+          "introFr": "Un objet mou s’écrase un peu quand on le serre, comme un pompon. Un objet dur ne s’écrase pas, comme un caillou.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range chaque objet : doux comme le pompon, ou dur comme le caillou.",
+          "promptFr": "Range chaque objet : mou comme le pompon, ou dur comme le caillou.",
           "helpFr": "Imagine que tu serres l’objet dans ta main. Est-ce qu’il s’écrase un peu ?",
-          "positiveFr": "Oui : l’éponge, le tissu et les chaussettes sont doux ; le marteau et la cuillère sont durs.",
+          "positiveFr": "Oui : l’éponge, le tissu et les chaussettes sont mous ; le marteau et la cuillère sont durs.",
           "retryFr": "Pas encore. Imagine que tu serres cet objet : s’écrase-t-il, ou reste-t-il pareil ?",
           "params": {
             "groups": [
               {
-                "key": "doux",
-                "labelFr": "doux",
+                "key": "mou",
+                "labelFr": "mou",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-MS-POMPON",
                   "version": 1
@@ -57,7 +57,7 @@
                   "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
                   "version": 1
                 },
-                "groupKey": "doux"
+                "groupKey": "mou"
               },
               {
                 "key": "marteau",
@@ -75,7 +75,7 @@
                   "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
                   "version": 1
                 },
-                "groupKey": "doux"
+                "groupKey": "mou"
               },
               {
                 "key": "cuillere",
@@ -93,7 +93,7 @@
                   "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
                   "version": 1
                 },
-                "groupKey": "doux"
+                "groupKey": "mou"
               }
             ]
           },
@@ -276,7 +276,7 @@
         "altFr": "Un pompon en laine violet.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0114-1:group:doux"
+          "MS:ms0114-1:group:mou"
         ]
       },
       {
@@ -447,7 +447,7 @@
         "usedBy": [
           "MS:ms0114-1:intro_audio"
         ],
-        "transcriptFr": "Un objet doux s’écrase un peu quand on le serre, comme un pompon. Un objet dur ne s’écrase pas, comme un caillou."
+        "transcriptFr": "Un objet mou s’écrase un peu quand on le serre, comme un pompon. Un objet dur ne s’écrase pas, comme un caillou."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0114-1-PROMPT",
@@ -459,7 +459,7 @@
         "usedBy": [
           "MS:ms0114-1:prompt_audio"
         ],
-        "transcriptFr": "Range chaque objet : doux comme le pompon, ou dur comme le caillou."
+        "transcriptFr": "Range chaque objet : mou comme le pompon, ou dur comme le caillou."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0114-1-HELP",
@@ -483,7 +483,7 @@
         "usedBy": [
           "MS:ms0114-1:positive_audio"
         ],
-        "transcriptFr": "Oui : l’éponge, le tissu et les chaussettes sont doux ; le marteau et la cuillère sont durs."
+        "transcriptFr": "Oui : l’éponge, le tissu et les chaussettes sont mous ; le marteau et la cuillère sont durs."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0114-1-RETRY",

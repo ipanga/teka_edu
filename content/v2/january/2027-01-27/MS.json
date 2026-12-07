@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Formes, solides et pièces",
-      "parentSummaryFr": "Votre enfant range des triangles et des carrés, même tournés ou de tailles différentes ; il trouve la pièce qui manque à un escargot fait de formes, puis le rectangle parmi d’autres formes. À la maison, si vous voulez, cherchez des carrés et des ronds dans la maison. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant range des triangles et des rectangles, même tournés ou de tailles différentes ; il trouve la pièce qui manque à un bateau fait de formes, puis le rectangle parmi d’autres formes. À la maison, si vous voulez, cherchez des carrés et des ronds dans la maison. C’est facultatif.",
       "objectiveIds": [
         "MAT.SHAPE.MS.01",
         "MAT.SHAPE.MS.02"
@@ -22,14 +22,14 @@
           "key": "ms0127-1",
           "kind": "sort_by_group",
           "objectiveId": "MAT.SHAPE.MS.01",
-          "introFr": "Un triangle a trois côtés. Un carré a quatre côtés pareils. Même tourné, même petit, il garde son nom.",
+          "introFr": "Un triangle a trois côtés. Un rectangle a quatre côtés : deux longs et deux courts. Même tourné, même petit, il garde son nom.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+            "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW",
             "version": 1
           },
-          "promptFr": "Range chaque forme : avec le triangle ou avec le carré.",
+          "promptFr": "Range chaque forme : avec le triangle ou avec le rectangle.",
           "helpFr": "Compte les côtés de la forme avec ton doigt : trois ou quatre ?",
-          "positiveFr": "Oui : les formes à trois côtés vont avec le triangle, celles à quatre côtés pareils avec le carré.",
+          "positiveFr": "Oui : les formes à trois côtés vont avec le triangle ; celles à deux côtés longs et deux courts, avec le rectangle.",
           "retryFr": "Pas encore. Compte encore les côtés de cette forme, en suivant le bord.",
           "params": {
             "groups": [
@@ -42,10 +42,10 @@
                 }
               },
               {
-                "key": "carres",
-                "labelFr": "les carrés",
+                "key": "rectangles",
+                "labelFr": "les rectangles",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
                   "version": 1
                 }
               }
@@ -64,10 +64,10 @@
                 "key": "forme-2",
                 "labelFr": "deuxième forme",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
                   "version": 1
                 },
-                "groupKey": "carres"
+                "groupKey": "rectangles"
               },
               {
                 "key": "forme-3",
@@ -82,10 +82,10 @@
                 "key": "forme-4",
                 "labelFr": "quatrième forme",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
                   "version": 1
                 },
-                "groupKey": "carres"
+                "groupKey": "rectangles"
               }
             ]
           },
@@ -114,22 +114,22 @@
           "key": "ms0127-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.SHAPE.MS.02",
-          "introFr": "Voici un escargot fait de formes. Il lui manque une pièce : sa coquille. À sa place, il y a des pointillés.",
+          "introFr": "Voici un bateau fait de formes. Il lui manque une pièce : sa coque, le bas du bateau. À sa place, il y a des pointillés. Regarde bien leur forme.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+            "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
             "version": 1
           },
-          "promptFr": "Quelle pièce faut-il pour finir la coquille de l’escargot ?",
-          "helpFr": "Repense aux pointillés : la place de la coquille est toute ronde, sans coin.",
-          "positiveFr": "Oui : la coquille est un rond.",
-          "retryFr": "Pas encore. Cette pièce a des coins. La place de la coquille est toute ronde.",
+          "promptFr": "Quelle pièce faut-il pour finir le bateau ?",
+          "helpFr": "Repense à la place en pointillés : avait-elle des coins ? Combien ?",
+          "positiveFr": "Oui : la coque est un rectangle.",
+          "retryFr": "Pas encore. Cette pièce n’a pas la forme de la place vide. Repense aux pointillés.",
           "params": {
             "choices": [
               {
                 "key": "img-1",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-SHAPE-SQUARE-ORANGE",
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
                   "version": 1
                 }
               },
@@ -137,7 +137,7 @@
                 "key": "img-2",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-SHAPE-CIRCLE-ORANGE",
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
                   "version": 1
                 }
               },
@@ -145,12 +145,12 @@
                 "key": "img-3",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-ORANGE",
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "img-2"
+            "correctKey": "img-3"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0127-2-INTRO",
@@ -179,7 +179,7 @@
           "objectiveId": "MAT.SHAPE.MS.01",
           "introFr": "Un rectangle a quatre côtés, deux longs et deux courts, comme une porte.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+            "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
             "version": 1
           },
           "promptFr": "Touche le rectangle.",
@@ -246,14 +246,14 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un petit rectangle jaune.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow rectangle (small) card.",
+        "altFr": "Un triangle jaune.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow triangle card.",
         "usedBy": [
           "MS:ms0127-1:intro_illustration"
         ]
@@ -272,16 +272,17 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un carré vert.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat green square card.",
+        "altFr": "Un rectangle bleu.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat blue rectangle card.",
         "usedBy": [
-          "MS:ms0127-1:group:carres"
+          "MS:ms0127-1:group:rectangles",
+          "MS:ms0127-2:choice:img-3"
         ]
       },
       {
@@ -298,14 +299,14 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un petit carré jaune, posé sur une pointe.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow square (small) (turned) card.",
+        "altFr": "Un rectangle rouge, debout.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red rectangle (turned) card.",
         "usedBy": [
           "MS:ms0127-1:item:forme-2"
         ]
@@ -324,79 +325,66 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un carré rouge, posé sur une pointe.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat red square (turned) card.",
+        "altFr": "Un petit rectangle jaune.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat yellow rectangle (small) card.",
         "usedBy": [
           "MS:ms0127-1:item:forme-4"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+        "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration snail with the shell missing: its place is a dashed outline.",
+        "altFr": "Un triangle rouge : il manque la coque du bateau.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration boat with the hull missing: its place is a dashed outline.",
         "usedBy": [
           "MS:ms0127-2:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-SHAPE-SQUARE-ORANGE",
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un carré orange.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat orange square card.",
+        "altFr": "Un triangle bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium blue triangle, point up, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
         "usedBy": [
           "MS:ms0127-2:choice:img-1"
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-SHAPE-CIRCLE-ORANGE",
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un rond orange.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat orange circle card.",
+        "altFr": "Un rond bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium blue circle, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
         "usedBy": [
           "MS:ms0127-2:choice:img-2"
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-SHAPE-TRIANGLE-ORANGE",
+        "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un triangle orange.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Flat orange triangle card.",
-        "usedBy": [
-          "MS:ms0127-2:choice:img-3"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un rectangle bleu.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Flat blue rectangle card.",
+        "altFr": "Un rectangle vert.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green rectangle, twice as wide as tall.",
         "usedBy": [
           "MS:ms0127-3:intro_illustration"
         ]
@@ -450,7 +438,7 @@
         "usedBy": [
           "MS:ms0127-1:intro_audio"
         ],
-        "transcriptFr": "Un triangle a trois côtés. Un carré a quatre côtés pareils. Même tourné, même petit, il garde son nom."
+        "transcriptFr": "Un triangle a trois côtés. Un rectangle a quatre côtés : deux longs et deux courts. Même tourné, même petit, il garde son nom."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-1-PROMPT",
@@ -462,7 +450,7 @@
         "usedBy": [
           "MS:ms0127-1:prompt_audio"
         ],
-        "transcriptFr": "Range chaque forme : avec le triangle ou avec le carré."
+        "transcriptFr": "Range chaque forme : avec le triangle ou avec le rectangle."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-1-HELP",
@@ -486,7 +474,7 @@
         "usedBy": [
           "MS:ms0127-1:positive_audio"
         ],
-        "transcriptFr": "Oui : les formes à trois côtés vont avec le triangle, celles à quatre côtés pareils avec le carré."
+        "transcriptFr": "Oui : les formes à trois côtés vont avec le triangle ; celles à deux côtés longs et deux courts, avec le rectangle."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-1-RETRY",
@@ -510,7 +498,7 @@
         "usedBy": [
           "MS:ms0127-2:intro_audio"
         ],
-        "transcriptFr": "Voici un escargot fait de formes. Il lui manque une pièce : sa coquille. À sa place, il y a des pointillés."
+        "transcriptFr": "Voici un bateau fait de formes. Il lui manque une pièce : sa coque, le bas du bateau. À sa place, il y a des pointillés. Regarde bien leur forme."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-2-PROMPT",
@@ -522,7 +510,7 @@
         "usedBy": [
           "MS:ms0127-2:prompt_audio"
         ],
-        "transcriptFr": "Quelle pièce faut-il pour finir la coquille de l’escargot ?"
+        "transcriptFr": "Quelle pièce faut-il pour finir le bateau ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-2-HELP",
@@ -534,7 +522,7 @@
         "usedBy": [
           "MS:ms0127-2:help_audio"
         ],
-        "transcriptFr": "Repense aux pointillés : la place de la coquille est toute ronde, sans coin."
+        "transcriptFr": "Repense à la place en pointillés : avait-elle des coins ? Combien ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-2-POS",
@@ -546,7 +534,7 @@
         "usedBy": [
           "MS:ms0127-2:positive_audio"
         ],
-        "transcriptFr": "Oui : la coquille est un rond."
+        "transcriptFr": "Oui : la coque est un rectangle."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-2-RETRY",
@@ -558,7 +546,7 @@
         "usedBy": [
           "MS:ms0127-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cette pièce a des coins. La place de la coquille est toute ronde."
+        "transcriptFr": "Pas encore. Cette pièce n’a pas la forme de la place vide. Repense aux pointillés."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0127-3-INTRO",

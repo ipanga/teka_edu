@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Le chemin et le rang",
-      "parentSummaryFr": "Votre enfant choisit sur le plan le chemin qui part du robinet et va au manguier, place des animaux dans une file selon ce qu’il entend, puis trouve une place à partir d’un repère (« juste avant »). À la maison, si vous voulez, alignez quelques jouets et demandez « Qui est juste avant le chat ? ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant choisit sur le plan le chemin qui part du manguier et va au potager, place des animaux dans une file selon ce qu’il entend, puis trouve une place à partir d’un repère (« juste avant »). À la maison, si vous voulez, alignez quelques jouets et demandez « Qui est juste avant le chat ? ». C’est facultatif.",
       "objectiveIds": [
         "TEM.SPACE.GS.01",
         "MAT.ORD.GS.01"
@@ -27,38 +27,38 @@
             "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
             "version": 1
           },
-          "promptFr": "Tu es au robinet. Tu vas jusqu’au manguier. Touche ton chemin.",
-          "helpFr": "Trouve les chemins qui partent du robinet. Puis regarde où chacun arrive.",
-          "positiveFr": "Oui : ce chemin part du robinet et arrive au manguier.",
-          "retryFr": "Pas encore. Ce chemin part bien du robinet, mais où arrive-t-il ? Cherche le manguier.",
+          "promptFr": "Tu es au manguier. Tu vas jusqu’au potager. Touche ton chemin.",
+          "helpFr": "Trouve les chemins qui partent du manguier. Puis regarde où chacun arrive.",
+          "positiveFr": "Oui : ce chemin part du manguier et arrive au potager.",
+          "retryFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le potager.",
           "params": {
             "choices": [
               {
-                "key": "robinet-maison",
+                "key": "manguier-poulailler",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-HOUSE",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
                   "version": 1
                 }
               },
               {
-                "key": "robinet-manguier",
+                "key": "manguier-potager",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
                   "version": 1
                 }
               },
               {
-                "key": "robinet-poulailler",
+                "key": "maison-potager",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-NOV-ART-MAP-ROUTE-TAP-HENHOUSE",
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "robinet-manguier"
+            "correctKey": "manguier-potager"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-GS-0128-1-INTRO",
@@ -234,42 +234,42 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-HOUSE",
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet à la maison.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the house.",
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au poulailler.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
         "usedBy": [
-          "GS:gs0128-1:choice:robinet-maison"
+          "GS:gs0128-1:choice:manguier-poulailler"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au manguier.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the tree.",
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au potager.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the garden.",
         "usedBy": [
-          "GS:gs0128-1:choice:robinet-manguier"
+          "GS:gs0128-1:choice:manguier-potager"
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-MAP-ROUTE-TAP-HENHOUSE",
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au poulailler.",
-        "contentDetail": "REUSED (NOV-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the henhouse.",
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
         "usedBy": [
-          "GS:gs0128-1:choice:robinet-poulailler"
+          "GS:gs0128-1:choice:maison-potager"
         ]
       },
       {
@@ -398,7 +398,7 @@
         "usedBy": [
           "GS:gs0128-1:prompt_audio"
         ],
-        "transcriptFr": "Tu es au robinet. Tu vas jusqu’au manguier. Touche ton chemin."
+        "transcriptFr": "Tu es au manguier. Tu vas jusqu’au potager. Touche ton chemin."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-1-HELP",
@@ -410,7 +410,7 @@
         "usedBy": [
           "GS:gs0128-1:help_audio"
         ],
-        "transcriptFr": "Trouve les chemins qui partent du robinet. Puis regarde où chacun arrive."
+        "transcriptFr": "Trouve les chemins qui partent du manguier. Puis regarde où chacun arrive."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-1-POS",
@@ -422,7 +422,7 @@
         "usedBy": [
           "GS:gs0128-1:positive_audio"
         ],
-        "transcriptFr": "Oui : ce chemin part du robinet et arrive au manguier."
+        "transcriptFr": "Oui : ce chemin part du manguier et arrive au potager."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-1-RETRY",
@@ -434,7 +434,7 @@
         "usedBy": [
           "GS:gs0128-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ce chemin part bien du robinet, mais où arrive-t-il ? Cherche le manguier."
+        "transcriptFr": "Pas encore. Regarde où ce chemin commence et où il arrive. Cherche le manguier, puis le potager."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0128-2-INTRO",

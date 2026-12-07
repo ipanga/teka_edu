@@ -11,7 +11,7 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Le bateau, la fusée, le chariot",
+      "titleFr": "Le chariot, l’arbre et la fusée",
       "parentSummaryFr": "Votre enfant écoute de quelles formes est fait un dessin et retrouve ce dessin : un chariot, un arbre, une fusée. Il doit tenir compte de chaque forme, de sa couleur et de leur nombre. À la maison, si vous voulez, faites un petit dessin avec des bouchons et des bâtonnets et demandez-lui de le refaire. C’est facultatif.",
       "objectiveIds": [
         "MAT.SHAPE.GS.02"
@@ -23,7 +23,7 @@
           "objectiveId": "MAT.SHAPE.GS.02",
           "introFr": "Avec des formes, on peut construire des images. Regarde : un rond orange posé sur un long rectangle vert, et voilà un escargot. Il faut bien écouter quelles formes on prend.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+            "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
             "version": 1
           },
           "promptFr": "J’ai pris un rectangle bleu et deux ronds jaunes. Touche l’image que j’ai faite.",
@@ -152,17 +152,17 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche la fusée qui a toutes ses pièces, comme je l’ai dit.",
-          "helpFr": "Vérifie chaque pièce : le triangle du haut ? les deux petits triangles du bas ?",
+          "promptFr": "Touche la fusée faite exactement comme je l’ai dit.",
+          "helpFr": "Vérifie chaque pièce : sa forme et sa couleur, en haut, au milieu et en bas.",
           "positiveFr": "Oui : cette fusée a son triangle rouge en haut et ses deux petits triangles bleus en bas.",
-          "retryFr": "Pas encore. Sur cette fusée, il manque une pièce. Vérifie le haut et le bas.",
+          "retryFr": "Pas encore. Sur cette fusée, une pièce n’a pas la bonne couleur. Vérifie le haut et le bas.",
           "params": {
             "choices": [
               {
-                "key": "sans-ailerons",
+                "key": "pointe-bleue",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+                  "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-NOSE",
                   "version": 1
                 }
               },
@@ -175,10 +175,10 @@
                 }
               },
               {
-                "key": "sans-pointe",
+                "key": "ailerons-rouges",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+                  "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-FINS",
                   "version": 1
                 }
               }
@@ -216,16 +216,18 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+        "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration snail with the shell missing: its place is a dashed outline.",
+        "altFr": "Un escargot fait d’un rond orange posé sur un long rectangle vert.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration snail made of flat shapes (complete).",
         "usedBy": [
-          "GS:gs0115-1:intro_illustration"
+          "GS:gs0115-1:intro_illustration",
+          "GS:gs0115-1:choice:escargot",
+          "GS:gs0115-2:choice:escargot"
         ]
       },
       {
@@ -239,20 +241,6 @@
         "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration boat made of flat shapes (complete).",
         "usedBy": [
           "GS:gs0115-1:choice:bateau"
-        ]
-      },
-      {
-        "mediaId": "MED2-JAN-ART-CONFIG-SNAIL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un escargot fait d’un rond orange posé sur un long rectangle vert.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration snail made of flat shapes (complete).",
-        "usedBy": [
-          "GS:gs0115-1:choice:escargot",
-          "GS:gs0115-2:choice:escargot"
         ]
       },
       {
@@ -310,29 +298,29 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+        "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-NOSE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une fusée sans ailerons : il manque les deux petits triangles du bas.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration rocket with the fins missing: its place is a dashed outline.",
+        "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle bleu en haut et de deux petits triangles bleus en bas.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration rocket made of flat shapes (complete), the nose drawn in the wrong colour.",
         "usedBy": [
-          "GS:gs0115-3:choice:sans-ailerons"
+          "GS:gs0115-3:choice:pointe-bleue"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+        "mediaId": "MED2-JAN-ART-CONFIG-ROCKET-WRONG-FINS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une fusée sans pointe : il manque le triangle du haut.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_geometric): Configuration rocket with the nose missing: its place is a dashed outline.",
+        "altFr": "Une fusée faite d’un rectangle jaune, d’un triangle rouge en haut et de deux petits triangles rouges en bas.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_geometric): Configuration rocket made of flat shapes (complete), the fins drawn in the wrong colour.",
         "usedBy": [
-          "GS:gs0115-3:choice:sans-pointe"
+          "GS:gs0115-3:choice:ailerons-rouges"
         ]
       },
       {
@@ -477,7 +465,7 @@
         "usedBy": [
           "GS:gs0115-3:prompt_audio"
         ],
-        "transcriptFr": "Touche la fusée qui a toutes ses pièces, comme je l’ai dit."
+        "transcriptFr": "Touche la fusée faite exactement comme je l’ai dit."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0115-3-HELP",
@@ -489,7 +477,7 @@
         "usedBy": [
           "GS:gs0115-3:help_audio"
         ],
-        "transcriptFr": "Vérifie chaque pièce : le triangle du haut ? les deux petits triangles du bas ?"
+        "transcriptFr": "Vérifie chaque pièce : sa forme et sa couleur, en haut, au milieu et en bas."
       },
       {
         "mediaId": "MED2-JAN-V-GS-0115-3-POS",
@@ -513,7 +501,7 @@
         "usedBy": [
           "GS:gs0115-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Sur cette fusée, il manque une pièce. Vérifie le haut et le bas."
+        "transcriptFr": "Pas encore. Sur cette fusée, une pièce n’a pas la bonne couleur. Vérifie le haut et le bas."
       }
     ]
   }

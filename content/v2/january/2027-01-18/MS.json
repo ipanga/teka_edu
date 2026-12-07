@@ -22,13 +22,13 @@
           "key": "ms0118-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.MS.01",
-          "introFr": "Écoute un exemple : dans le panier, il y a deux mangues. Maman en met encore une. Deux, et encore une : cela fait trois mangues.",
+          "introFr": "Regarde ces trois mangues : elles sont dans le panier. Maman va en mettre encore deux.",
           "introIllustration": {
-            "mediaId": "MED2-PILOT-ART-BASKET",
-            "version": 2
+            "mediaId": "MED2-JAN-ART-COLL-MANGO-3",
+            "version": 1
           },
-          "promptFr": "Dans le panier, il y a trois mangues. Maman en met encore deux. Touche l’image du panier maintenant.",
-          "helpFr": "Tu as déjà trois mangues dans ta tête. Continue avec tes doigts : quatre, cinq.",
+          "promptFr": "Maman met encore deux mangues avec les trois. Touche l’image de toutes les mangues.",
+          "helpFr": "Garde trois dans ta tête. Lève un doigt pour chaque mangue que Maman ajoute, et continue à compter.",
           "positiveFr": "Oui : trois mangues, et encore deux, cela fait cinq mangues.",
           "retryFr": "Pas encore. Compte les mangues de cette image. Pars de trois et ajoute deux.",
           "params": {
@@ -85,12 +85,12 @@
           "key": "ms0118-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.MS.01",
-          "introFr": "On peut aussi enlever. Quand on enlève, il en reste moins qu’au début.",
+          "introFr": "Regarde ces cinq tomates sur la table. Sara va en prendre deux pour la soupe.",
           "introIllustration": {
-            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "mediaId": "MED2-JAN-ART-COLL-TOMATO-5",
             "version": 1
           },
-          "promptFr": "Sur la table, il y a cinq tomates. Sara en prend deux pour la soupe. Touche l’image des tomates qui restent.",
+          "promptFr": "Sara prend deux tomates. Touche l’image des tomates qui restent.",
           "helpFr": "Montre cinq doigts. Baisse deux doigts. Combien de doigts restent levés ?",
           "positiveFr": "Oui : cinq tomates, Sara en prend deux, il en reste trois.",
           "retryFr": "Pas encore. Compte les tomates de cette image. Est-ce cinq moins deux ?",
@@ -148,7 +148,7 @@
           "key": "ms0118-3",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.MS.02",
-          "introFr": "Un de plus, c’est le nombre qui vient juste après. Quatre, et encore un : cinq.",
+          "introFr": "Un de plus, c’est le nombre qui vient juste après. Deux, et encore un : trois.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
@@ -210,14 +210,14 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-PILOT-ART-BASKET",
-        "version": 2,
+        "mediaId": "MED2-JAN-ART-COLL-MANGO-3",
+        "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un panier tressé, vide.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Trois mangues.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-PILOT-ART-MANGO, same size, no overlap, in tidy rows.",
         "usedBy": [
           "MS:ms0118-1:intro_illustration"
         ]
@@ -262,14 +262,14 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-5",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Oka, le petit okapi, salue de la patte.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Cinq tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 5 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
         "usedBy": [
           "MS:ms0118-2:intro_illustration"
         ]
@@ -362,7 +362,7 @@
         "usedBy": [
           "MS:ms0118-1:intro_audio"
         ],
-        "transcriptFr": "Écoute un exemple : dans le panier, il y a deux mangues. Maman en met encore une. Deux, et encore une : cela fait trois mangues."
+        "transcriptFr": "Regarde ces trois mangues : elles sont dans le panier. Maman va en mettre encore deux."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-1-PROMPT",
@@ -374,7 +374,7 @@
         "usedBy": [
           "MS:ms0118-1:prompt_audio"
         ],
-        "transcriptFr": "Dans le panier, il y a trois mangues. Maman en met encore deux. Touche l’image du panier maintenant."
+        "transcriptFr": "Maman met encore deux mangues avec les trois. Touche l’image de toutes les mangues."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-1-HELP",
@@ -386,7 +386,7 @@
         "usedBy": [
           "MS:ms0118-1:help_audio"
         ],
-        "transcriptFr": "Tu as déjà trois mangues dans ta tête. Continue avec tes doigts : quatre, cinq."
+        "transcriptFr": "Garde trois dans ta tête. Lève un doigt pour chaque mangue que Maman ajoute, et continue à compter."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-1-POS",
@@ -422,7 +422,7 @@
         "usedBy": [
           "MS:ms0118-2:intro_audio"
         ],
-        "transcriptFr": "On peut aussi enlever. Quand on enlève, il en reste moins qu’au début."
+        "transcriptFr": "Regarde ces cinq tomates sur la table. Sara va en prendre deux pour la soupe."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-2-PROMPT",
@@ -434,7 +434,7 @@
         "usedBy": [
           "MS:ms0118-2:prompt_audio"
         ],
-        "transcriptFr": "Sur la table, il y a cinq tomates. Sara en prend deux pour la soupe. Touche l’image des tomates qui restent."
+        "transcriptFr": "Sara prend deux tomates. Touche l’image des tomates qui restent."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-2-HELP",
@@ -482,7 +482,7 @@
         "usedBy": [
           "MS:ms0118-3:intro_audio"
         ],
-        "transcriptFr": "Un de plus, c’est le nombre qui vient juste après. Quatre, et encore un : cinq."
+        "transcriptFr": "Un de plus, c’est le nombre qui vient juste après. Deux, et encore un : trois."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0118-3-PROMPT",

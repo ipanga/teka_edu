@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Piou-piou, cot-cot",
-      "parentSummaryFr": "Votre enfant écoute une voix qui imite un animal (« cot-cot », « ouaf ») et touche l’animal. Ce sont des imitations par la voix, pas de vrais cris d’animaux. Ensuite, avec vous, il imite deux animaux à la suite. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "titleFr": "Bêê, ouaf !",
+      "parentSummaryFr": "Votre enfant écoute une voix qui imite un animal (« bêê », « ouaf ») et touche l’animal. Ce sont des imitations par la voix, pas de vrais cris d’animaux. Ensuite, avec vous, il imite deux animaux à la suite. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "ART.SND.PS.01",
         "ART.SND.PS.02"
@@ -22,33 +22,17 @@
           "key": "ps0125-1",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.PS.01",
-          "introFr": "Dans l’histoire de la poule, les poussins font « piou-piou ». Écoute d’autres voix d’animaux.",
+          "introFr": "Dans la cour de la poule, il y a d’autres animaux. Écoute leurs voix.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-CHICK",
             "version": 1
           },
-          "promptFr": "Écoute la voix : « cot-cot, cot-cot ». Qui fait « cot-cot » ?",
-          "helpFr": "Redis « cot-cot » avec ta voix. Pense à chaque animal : lequel fait « cot-cot » ?",
-          "positiveFr": "Oui : la poule fait « cot-cot ».",
-          "retryFr": "Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit.",
+          "promptFr": "Écoute la voix : « bêê, bêê ». Qui fait « bêê » ?",
+          "helpFr": "Redis « bêê » avec ta voix. Pense à chaque animal : lequel fait « bêê » ?",
+          "positiveFr": "Oui : la chèvre fait « bêê ».",
+          "retryFr": "Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit.",
           "params": {
             "choices": [
-              {
-                "key": "oiseau",
-                "labelFr": "l’oiseau",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-BIRD",
-                  "version": 2
-                }
-              },
-              {
-                "key": "poule",
-                "labelFr": "la poule",
-                "illustration": {
-                  "mediaId": "MED2-PILOT-ART-HEN",
-                  "version": 2
-                }
-              },
               {
                 "key": "chien",
                 "labelFr": "le chien",
@@ -56,9 +40,25 @@
                   "mediaId": "MED2-P04-ART-B3-PS-DOG",
                   "version": 1
                 }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
               }
             ],
-            "correctKey": "poule"
+            "correctKey": "chevre"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0125-1-INTRO",
@@ -97,19 +97,11 @@
           "params": {
             "choices": [
               {
-                "key": "chien",
-                "labelFr": "le chien",
+                "key": "tortue",
+                "labelFr": "la tortue",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
-                  "version": 1
-                }
-              },
-              {
-                "key": "chevre",
-                "labelFr": "la chèvre",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
                 }
               },
               {
@@ -118,6 +110,14 @@
                 "illustration": {
                   "mediaId": "MED2-PILOT-ART-CAT",
                   "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "le chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
                 }
               }
             ],
@@ -222,33 +222,6 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-BIRD",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un petit oiseau.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0125-1:choice:oiseau"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-ART-HEN",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une poule.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps0125-1:choice:poule",
-          "PS:ps0125-3:item:poule"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B3-PS-DOG",
         "version": 1,
         "kind": "illustration",
@@ -264,16 +237,17 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-GARDEN",
+        "mediaId": "MED2-PILOT-ART-TURTLE",
         "version": 2,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "altFr": "Une tortue.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0125-2:intro_illustration"
+          "PS:ps0125-1:choice:tortue",
+          "PS:ps0125-2:choice:tortue"
         ]
       },
       {
@@ -286,7 +260,20 @@
         "altFr": "Une chèvre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps0125-2:choice:chevre"
+          "PS:ps0125-1:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-2:intro_illustration"
         ]
       },
       {
@@ -316,6 +303,19 @@
         ]
       },
       {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0125-3:item:poule"
+        ]
+      },
+      {
         "mediaId": "MED2-JAN-V-PS-0125-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -325,7 +325,7 @@
         "usedBy": [
           "PS:ps0125-1:intro_audio"
         ],
-        "transcriptFr": "Dans l’histoire de la poule, les poussins font « piou-piou ». Écoute d’autres voix d’animaux."
+        "transcriptFr": "Dans la cour de la poule, il y a d’autres animaux. Écoute leurs voix."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0125-1-PROMPT",
@@ -337,7 +337,7 @@
         "usedBy": [
           "PS:ps0125-1:prompt_audio"
         ],
-        "transcriptFr": "Écoute la voix : « cot-cot, cot-cot ». Qui fait « cot-cot » ?"
+        "transcriptFr": "Écoute la voix : « bêê, bêê ». Qui fait « bêê » ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0125-1-HELP",
@@ -349,7 +349,7 @@
         "usedBy": [
           "PS:ps0125-1:help_audio"
         ],
-        "transcriptFr": "Redis « cot-cot » avec ta voix. Pense à chaque animal : lequel fait « cot-cot » ?"
+        "transcriptFr": "Redis « bêê » avec ta voix. Pense à chaque animal : lequel fait « bêê » ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0125-1-POS",
@@ -361,7 +361,7 @@
         "usedBy": [
           "PS:ps0125-1:positive_audio"
         ],
-        "transcriptFr": "Oui : la poule fait « cot-cot »."
+        "transcriptFr": "Oui : la chèvre fait « bêê »."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0125-1-RETRY",
@@ -373,7 +373,7 @@
         "usedBy": [
           "PS:ps0125-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore : « cot-cot ». Cet animal-là fait un autre bruit."
+        "transcriptFr": "Pas encore. Écoute encore : « bêê ». Cet animal-là fait un autre bruit."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0125-2-INTRO",

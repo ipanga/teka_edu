@@ -22,15 +22,15 @@
           "key": "ps0113-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.PS.02",
-          "introFr": "Regarde : il y avait une banane. Maman en ajoute une autre. Maintenant, il y a deux bananes.",
+          "introFr": "Regarde ces deux tomates. Maman en ajoute une autre.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+            "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
             "version": 1
           },
-          "promptFr": "Il y a deux tomates. On en ajoute une. Touche l’image qui montre les tomates maintenant.",
-          "helpFr": "Tu as déjà deux tomates. On en ajoute une : continue à compter après deux.",
+          "promptFr": "Maman ajoute une tomate. Touche l’image qui montre les tomates maintenant.",
+          "helpFr": "Montre les deux tomates. Puis pense à celle que Maman ajoute. Compte-les toutes, une par une.",
           "positiveFr": "Oui : deux tomates et encore une, cela fait trois tomates.",
-          "retryFr": "Pas encore. Pense aux deux tomates, puis à celle qu’on ajoute. Compte-les toutes.",
+          "retryFr": "Pas encore. Compte les tomates de cette image, une par une. Il y en avait deux, et Maman en ajoute une.",
           "params": {
             "choices": [
               {
@@ -85,13 +85,13 @@
           "key": "ps0113-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PROB.PS.02",
-          "introFr": "On peut aussi enlever. Regarde : Oka prend une cuillère sur la table. Sur la table, il y en a une de moins.",
+          "introFr": "Regarde ces trois citrons. Oka va en prendre un.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
+            "mediaId": "MED2-JAN-ART-COLL-LEMON-3",
             "version": 1
           },
-          "promptFr": "Il y a trois citrons. Oka en prend un. Touche l’image qui montre les citrons qui restent.",
-          "helpFr": "Montre trois doigts. Plie un doigt pour le citron qu’Oka prend. Combien de doigts restent levés ?",
+          "promptFr": "Oka prend un citron. Touche l’image qui montre les citrons qui restent.",
+          "helpFr": "Montre les trois citrons. Cache-en un avec ta main. Compte ceux que tu vois encore.",
           "positiveFr": "Oui : trois citrons, Oka en prend un, il en reste deux.",
           "retryFr": "Pas encore. Trois citrons, et un s’en va. Montre-le avec tes doigts.",
           "params": {
@@ -209,16 +209,17 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+        "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Deux bananes.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "altFr": "Deux tomates.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
         "usedBy": [
-          "PS:ps0113-1:intro_illustration"
+          "PS:ps0113-1:intro_illustration",
+          "PS:ps0113-1:choice:deux"
         ]
       },
       {
@@ -248,30 +249,17 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-TOMATO-2",
+        "mediaId": "MED2-JAN-ART-COLL-LEMON-3",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Deux tomates.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-TOMATO, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "PS:ps0113-1:choice:deux"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Oka prend une cuillère sur la table.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Trois citrons.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
         "usedBy": [
           "PS:ps0113-2:intro_illustration",
-          "PS:ps0113-3:item:enleve"
+          "PS:ps0113-2:choice:trois"
         ]
       },
       {
@@ -301,19 +289,6 @@
         ]
       },
       {
-        "mediaId": "MED2-JAN-ART-COLL-LEMON-3",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Trois citrons.",
-        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-LEMON, same size, no overlap, in tidy rows.",
-        "usedBy": [
-          "PS:ps0113-2:choice:trois"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-SPOON",
         "version": 1,
         "kind": "illustration",
@@ -340,6 +315,19 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka prend une cuillère sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps0113-3:item:enleve"
+        ]
+      },
+      {
         "mediaId": "MED2-JAN-V-PS-0113-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -349,7 +337,7 @@
         "usedBy": [
           "PS:ps0113-1:intro_audio"
         ],
-        "transcriptFr": "Regarde : il y avait une banane. Maman en ajoute une autre. Maintenant, il y a deux bananes."
+        "transcriptFr": "Regarde ces deux tomates. Maman en ajoute une autre."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-1-PROMPT",
@@ -361,7 +349,7 @@
         "usedBy": [
           "PS:ps0113-1:prompt_audio"
         ],
-        "transcriptFr": "Il y a deux tomates. On en ajoute une. Touche l’image qui montre les tomates maintenant."
+        "transcriptFr": "Maman ajoute une tomate. Touche l’image qui montre les tomates maintenant."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-1-HELP",
@@ -373,7 +361,7 @@
         "usedBy": [
           "PS:ps0113-1:help_audio"
         ],
-        "transcriptFr": "Tu as déjà deux tomates. On en ajoute une : continue à compter après deux."
+        "transcriptFr": "Montre les deux tomates. Puis pense à celle que Maman ajoute. Compte-les toutes, une par une."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-1-POS",
@@ -397,7 +385,7 @@
         "usedBy": [
           "PS:ps0113-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pense aux deux tomates, puis à celle qu’on ajoute. Compte-les toutes."
+        "transcriptFr": "Pas encore. Compte les tomates de cette image, une par une. Il y en avait deux, et Maman en ajoute une."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-2-INTRO",
@@ -409,7 +397,7 @@
         "usedBy": [
           "PS:ps0113-2:intro_audio"
         ],
-        "transcriptFr": "On peut aussi enlever. Regarde : Oka prend une cuillère sur la table. Sur la table, il y en a une de moins."
+        "transcriptFr": "Regarde ces trois citrons. Oka va en prendre un."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-2-PROMPT",
@@ -421,7 +409,7 @@
         "usedBy": [
           "PS:ps0113-2:prompt_audio"
         ],
-        "transcriptFr": "Il y a trois citrons. Oka en prend un. Touche l’image qui montre les citrons qui restent."
+        "transcriptFr": "Oka prend un citron. Touche l’image qui montre les citrons qui restent."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-2-HELP",
@@ -433,7 +421,7 @@
         "usedBy": [
           "PS:ps0113-2:help_audio"
         ],
-        "transcriptFr": "Montre trois doigts. Plie un doigt pour le citron qu’Oka prend. Combien de doigts restent levés ?"
+        "transcriptFr": "Montre les trois citrons. Cache-en un avec ta main. Compte ceux que tu vois encore."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0113-2-POS",

@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Vacances : boum, ding, tchic",
-      "parentSummaryFr": "Activité facultative des vacances, rien ne dépend d’elle ensuite. Votre enfant écoute une voix qui imite des instruments (« ding », « tchic », « boum ») et trouve la suite du motif : ce sont des imitations par la voix, pas de vrais sons. Puis il tape fort, puis doucement, avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "titleFr": "Vacances : ding, tuiit, boum",
+      "parentSummaryFr": "Activité facultative des vacances, rien ne dépend d’elle ensuite. Votre enfant écoute une voix qui imite des instruments (« ding », « tuiit », « boum ») et trouve la suite du motif : ce sont des imitations par la voix, pas de vrais sons. Puis il tape fort, puis doucement, avec vous ; l’application ne l’observe pas. C’est facultatif.",
       "objectiveIds": [
         "ART.SND.MS.01",
         "ART.SND.MS.02"
@@ -22,15 +22,15 @@
           "key": "ms0108-1",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.MS.01",
-          "introFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », les maracas font « tchic ».",
+          "introFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », le sifflet fait « tuiit ».",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Écoute : ding, tchic, tchic, ding, tchic, tchic, ding. Quel instrument joue ensuite ?",
-          "helpFr": "Redis le motif avec moi en tapant doucement. Quel morceau revient ?",
-          "positiveFr": "Oui : après « ding » viennent deux « tchic ». Ce sont les maracas.",
-          "retryFr": "Pas encore. Écoute le morceau qui revient : ding, tchic, tchic. Que vient-il après « ding » ?",
+          "promptFr": "Écoute : ding, ding, tuiit, tuiit, ding, ding, tuiit. Quel instrument joue ensuite ?",
+          "helpFr": "Redis le motif avec moi en tapant doucement : deux « ding », deux « tuiit ». Combien de « tuiit » as-tu entendu à la fin ?",
+          "positiveFr": "Oui : les « tuiit » vont toujours par deux. Après un « tuiit », il en vient encore un : c’est le sifflet.",
+          "retryFr": "Pas encore. Redis le motif avec moi : ding, ding, tuiit, tuiit. Puis écoute bien la fin.",
           "params": {
             "choices": [
               {
@@ -42,23 +42,23 @@
                 }
               },
               {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
                 "key": "sifflet",
                 "labelFr": "le sifflet",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-WHISTLE",
                   "version": 1
                 }
-              },
-              {
-                "key": "maracas",
-                "labelFr": "les maracas",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-MARACAS",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "maracas"
+            "correctKey": "sifflet"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0108-1-INTRO",
@@ -168,10 +168,10 @@
                 }
               },
               {
-                "key": "stop",
-                "labelFr": "Stop.",
+                "key": "doux",
+                "labelFr": "Tape tout doucement : le chat dort.",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
                   "version": 1
                 }
               }
@@ -237,6 +237,19 @@
         ]
       },
       {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "MS:ms0108-1:choice:tam-tam"
+        ]
+      },
+      {
         "mediaId": "MED2-DEC-ART-WHISTLE",
         "version": 1,
         "kind": "illustration",
@@ -247,19 +260,6 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plastic whistle, alone.",
         "usedBy": [
           "MS:ms0108-1:choice:sifflet"
-        ]
-      },
-      {
-        "mediaId": "MED2-DEC-ART-MARACAS",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Des maracas.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A pair of maracas, alone.",
-        "usedBy": [
-          "MS:ms0108-1:choice:maracas"
         ]
       },
       {
@@ -315,16 +315,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Oka s’arrête, la patte levée.",
+        "altFr": "Un chat dort.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms0108-3:item:stop"
+          "MS:ms0108-3:item:doux"
         ]
       },
       {
@@ -337,7 +337,7 @@
         "usedBy": [
           "MS:ms0108-1:intro_audio"
         ],
-        "transcriptFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », les maracas font « tchic »."
+        "transcriptFr": "Un motif de sons revient toujours pareil. Écoute la voix qui imite deux instruments : la cloche fait « ding », le sifflet fait « tuiit »."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0108-1-PROMPT",
@@ -349,7 +349,7 @@
         "usedBy": [
           "MS:ms0108-1:prompt_audio"
         ],
-        "transcriptFr": "Écoute : ding, tchic, tchic, ding, tchic, tchic, ding. Quel instrument joue ensuite ?"
+        "transcriptFr": "Écoute : ding, ding, tuiit, tuiit, ding, ding, tuiit. Quel instrument joue ensuite ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0108-1-HELP",
@@ -361,7 +361,7 @@
         "usedBy": [
           "MS:ms0108-1:help_audio"
         ],
-        "transcriptFr": "Redis le motif avec moi en tapant doucement. Quel morceau revient ?"
+        "transcriptFr": "Redis le motif avec moi en tapant doucement : deux « ding », deux « tuiit ». Combien de « tuiit » as-tu entendu à la fin ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0108-1-POS",
@@ -373,7 +373,7 @@
         "usedBy": [
           "MS:ms0108-1:positive_audio"
         ],
-        "transcriptFr": "Oui : après « ding » viennent deux « tchic ». Ce sont les maracas."
+        "transcriptFr": "Oui : les « tuiit » vont toujours par deux. Après un « tuiit », il en vient encore un : c’est le sifflet."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0108-1-RETRY",
@@ -385,7 +385,7 @@
         "usedBy": [
           "MS:ms0108-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute le morceau qui revient : ding, tchic, tchic. Que vient-il après « ding » ?"
+        "transcriptFr": "Pas encore. Redis le motif avec moi : ding, ding, tuiit, tuiit. Puis écoute bien la fin."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0108-2-INTRO",

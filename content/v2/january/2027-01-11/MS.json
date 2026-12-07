@@ -160,7 +160,7 @@
             "items": [
               {
                 "key": "court",
-                "labelFr": "le ruban court",
+                "labelFr": "ruban A",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-3",
                   "version": 1
@@ -168,7 +168,7 @@
               },
               {
                 "key": "moyen",
-                "labelFr": "le ruban moyen",
+                "labelFr": "ruban B",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-5",
                   "version": 1
@@ -176,7 +176,7 @@
               },
               {
                 "key": "long",
-                "labelFr": "le ruban long",
+                "labelFr": "ruban C",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-RIBBON-PURPLE-8",
                   "version": 1

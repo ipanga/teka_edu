@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Vacances : à qui est cette ombre ?",
-      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant retrouve l’ombre d’un objet connu, puis range des ombres grandes et petites avec le bon objet : la taille change, la forme reste la même. Si vous voulez, jouez dehors avec l’ombre d’un seau ou d’une main. C’est facultatif.",
+      "parentSummaryFr": "Activité facultative de vacances : un petit jeu pour revoir ce qui a été appris. Votre enfant retrouve l’ombre d’un objet connu, puis range des ombres grandes et petites avec le bon objet : la taille change, la forme reste la même. Si vous voulez, jouez dehors avec l’ombre d’un arrosoir ou d’une main. C’est facultatif.",
       "objectiveIds": [
         "MAT.SHAPE.PS.01"
       ],
@@ -21,43 +21,43 @@
           "key": "ps0105-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.SHAPE.PS.01",
-          "introFr": "Chaque chose a son ombre. Regarde : voici l’ombre de l’arrosoir. Elle a la même forme que l’arrosoir.",
+          "introFr": "Chaque chose a son ombre. Regarde : voici l’ombre d’une feuille. Elle a la même forme que la feuille.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+            "mediaId": "MED2-OCT-ART-SIL-LEAF",
             "version": 1
           },
-          "promptFr": "Touche l’ombre du seau.",
-          "helpFr": "Pense au seau : il est haut, avec une anse en haut. Quelle ombre a cette forme ?",
-          "positiveFr": "Oui, c’est l’ombre du seau : on voit son anse.",
-          "retryFr": "Pas encore. Cherche l’ombre avec une anse, comme le seau.",
+          "promptFr": "Touche l’ombre de l’arrosoir.",
+          "helpFr": "Pense à un arrosoir. Regarde chaque ombre : laquelle a la forme d’un arrosoir ?",
+          "positiveFr": "Oui, c’est l’ombre de l’arrosoir : on voit son long bec.",
+          "retryFr": "Pas encore. Cette ombre n’a pas la forme d’un arrosoir. Cherche l’ombre avec un long bec, d’où sort l’eau.",
           "params": {
             "choices": [
               {
-                "key": "tasse",
+                "key": "bol",
                 "labelFr": "première ombre",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SIL-CUP",
+                  "mediaId": "MED2-JAN-ART-SIL-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
                   "version": 1
                 }
               },
               {
                 "key": "parapluie",
-                "labelFr": "deuxième ombre",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
-                  "version": 1
-                }
-              },
-              {
-                "key": "seau",
                 "labelFr": "troisième ombre",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-SIL-BUCKET",
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "seau"
+            "correctKey": "arrosoir"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-PS-0105-1-INTRO",
@@ -274,6 +274,32 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une feuille.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-JAN-ART-SIL-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un bol.",
+        "contentDetail": "NEW (JAN-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BOWL: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-1:choice:bol"
+        ]
+      },
+      {
         "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
         "version": 1,
         "kind": "illustration",
@@ -283,48 +309,21 @@
         "altFr": "La silhouette d’un arrosoir.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-GS-WATERING-CAN: its outline filled with one flat dark slate colour, no inner detail.",
         "usedBy": [
-          "PS:ps0105-1:intro_illustration"
+          "PS:ps0105-1:choice:arrosoir"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SIL-CUP",
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "La silhouette d’une tasse.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail.",
-        "usedBy": [
-          "PS:ps0105-1:choice:tasse",
-          "PS:ps0105-2:item:o3"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La silhouette d’un parapluie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+        "altFr": "La petite silhouette d’un parapluie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
         "usedBy": [
           "PS:ps0105-1:choice:parapluie",
-          "PS:ps0105-2:item:o4"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-SIL-BUCKET",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La silhouette d’un seau.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail.",
-        "usedBy": [
-          "PS:ps0105-1:choice:seau"
+          "PS:ps0105-2:item:o1"
         ]
       },
       {
@@ -367,19 +366,6 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "La petite silhouette d’un parapluie.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
-        "usedBy": [
-          "PS:ps0105-2:item:o1"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
         "version": 1,
         "kind": "illustration",
@@ -390,6 +376,32 @@
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
         "usedBy": [
           "PS:ps0105-2:item:o2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une tasse.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-2:item:o3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un parapluie.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps0105-2:item:o4"
         ]
       },
       {
@@ -493,7 +505,7 @@
         "usedBy": [
           "PS:ps0105-1:intro_audio"
         ],
-        "transcriptFr": "Chaque chose a son ombre. Regarde : voici l’ombre de l’arrosoir. Elle a la même forme que l’arrosoir."
+        "transcriptFr": "Chaque chose a son ombre. Regarde : voici l’ombre d’une feuille. Elle a la même forme que la feuille."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0105-1-PROMPT",
@@ -505,7 +517,7 @@
         "usedBy": [
           "PS:ps0105-1:prompt_audio"
         ],
-        "transcriptFr": "Touche l’ombre du seau."
+        "transcriptFr": "Touche l’ombre de l’arrosoir."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0105-1-HELP",
@@ -517,7 +529,7 @@
         "usedBy": [
           "PS:ps0105-1:help_audio"
         ],
-        "transcriptFr": "Pense au seau : il est haut, avec une anse en haut. Quelle ombre a cette forme ?"
+        "transcriptFr": "Pense à un arrosoir. Regarde chaque ombre : laquelle a la forme d’un arrosoir ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0105-1-POS",
@@ -529,7 +541,7 @@
         "usedBy": [
           "PS:ps0105-1:positive_audio"
         ],
-        "transcriptFr": "Oui, c’est l’ombre du seau : on voit son anse."
+        "transcriptFr": "Oui, c’est l’ombre de l’arrosoir : on voit son long bec."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0105-1-RETRY",
@@ -541,7 +553,7 @@
         "usedBy": [
           "PS:ps0105-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche l’ombre avec une anse, comme le seau."
+        "transcriptFr": "Pas encore. Cette ombre n’a pas la forme d’un arrosoir. Cherche l’ombre avec un long bec, d’où sort l’eau."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0105-2-INTRO",

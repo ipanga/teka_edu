@@ -53,7 +53,7 @@
             "items": [
               {
                 "key": "points-3",
-                "labelFr": "trois points",
+                "labelFr": "première carte",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-DOTS-3",
                   "version": 1
@@ -62,7 +62,7 @@
               },
               {
                 "key": "tomates-5",
-                "labelFr": "les tomates",
+                "labelFr": "deuxième carte",
                 "illustration": {
                   "mediaId": "MED2-JAN-ART-COLL-TOMATO-5",
                   "version": 1
@@ -71,7 +71,7 @@
               },
               {
                 "key": "poussins-3",
-                "labelFr": "les poussins",
+                "labelFr": "troisième carte",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
                   "version": 1
@@ -80,7 +80,7 @@
               },
               {
                 "key": "points-5",
-                "labelFr": "cinq points",
+                "labelFr": "quatrième carte",
                 "illustration": {
                   "mediaId": "MED2-NOV-ART-DOTS-5",
                   "version": 1
@@ -177,22 +177,22 @@
           "key": "ms0112-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.CARD.MS.02",
-          "introFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Trois, et encore un : quatre.",
+          "introFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Deux, et encore un : trois.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Cinq, et encore un. Touche le chiffre de ce nombre.",
-          "helpFr": "Compte jusqu’à cinq sur tes doigts, puis lève encore un doigt. Quel nombre dis-tu ?",
-          "positiveFr": "Oui : cinq, et encore un, cela fait six. C’est le 6.",
-          "retryFr": "Pas encore. Ce chiffre n’est pas juste après cinq. Compte : quatre, cinq, et après ?",
+          "promptFr": "Quatre, et encore un. Touche le chiffre de ce nombre.",
+          "helpFr": "Compte jusqu’à quatre sur tes doigts, puis lève encore un doigt. Quel nombre dis-tu ?",
+          "positiveFr": "Oui : quatre, et encore un, cela fait cinq. C’est le 5.",
+          "retryFr": "Pas encore. Ce chiffre n’est pas juste après quatre. Compte : trois, quatre, et après ?",
           "params": {
             "choices": [
               {
                 "key": "img-1",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
                   "version": 1
                 }
               },
@@ -208,12 +208,12 @@
                 "key": "img-3",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "img-2"
+            "correctKey": "img-3"
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0112-3-INTRO",
@@ -270,7 +270,7 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
         "usedBy": [
           "MS:ms0112-1:group:trois",
-          "MS:ms0112-3:choice:img-3"
+          "MS:ms0112-3:choice:img-1"
         ]
       },
       {
@@ -284,7 +284,7 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
         "usedBy": [
           "MS:ms0112-1:group:cinq",
-          "MS:ms0112-3:choice:img-1"
+          "MS:ms0112-3:choice:img-3"
         ]
       },
       {
@@ -522,7 +522,7 @@
         "usedBy": [
           "MS:ms0112-3:intro_audio"
         ],
-        "transcriptFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Trois, et encore un : quatre."
+        "transcriptFr": "Quand on ajoute encore un, on dit le nombre qui vient juste après. Deux, et encore un : trois."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0112-3-PROMPT",
@@ -534,7 +534,7 @@
         "usedBy": [
           "MS:ms0112-3:prompt_audio"
         ],
-        "transcriptFr": "Cinq, et encore un. Touche le chiffre de ce nombre."
+        "transcriptFr": "Quatre, et encore un. Touche le chiffre de ce nombre."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0112-3-HELP",
@@ -546,7 +546,7 @@
         "usedBy": [
           "MS:ms0112-3:help_audio"
         ],
-        "transcriptFr": "Compte jusqu’à cinq sur tes doigts, puis lève encore un doigt. Quel nombre dis-tu ?"
+        "transcriptFr": "Compte jusqu’à quatre sur tes doigts, puis lève encore un doigt. Quel nombre dis-tu ?"
       },
       {
         "mediaId": "MED2-JAN-V-MS-0112-3-POS",
@@ -558,7 +558,7 @@
         "usedBy": [
           "MS:ms0112-3:positive_audio"
         ],
-        "transcriptFr": "Oui : cinq, et encore un, cela fait six. C’est le 6."
+        "transcriptFr": "Oui : quatre, et encore un, cela fait cinq. C’est le 5."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0112-3-RETRY",
@@ -570,7 +570,7 @@
         "usedBy": [
           "MS:ms0112-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ce chiffre n’est pas juste après cinq. Compte : quatre, cinq, et après ?"
+        "transcriptFr": "Pas encore. Ce chiffre n’est pas juste après quatre. Compte : trois, quatre, et après ?"
       }
     ]
   }

@@ -28,9 +28,9 @@
             "version": 2
           },
           "promptFr": "Qui sort des œufs ?",
-          "helpFr": "Pense à l’histoire : un animal est assis sur les œufs, et des petits sortent des coquilles.",
+          "helpFr": "Écoute encore : un matin, les œufs craquent. Qui sort ?",
           "positiveFr": "Oui : les poussins sortent des œufs.",
-          "retryFr": "Pas encore. Écoute encore : les œufs craquent, et des petits sortent.",
+          "retryFr": "Pas encore. Cet animal ne sort pas des œufs. Écoute encore : un matin, les œufs craquent.",
           "params": {
             "choices": [
               {
@@ -85,12 +85,12 @@
           "key": "ps0112-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.PS.01",
-          "introFr": "Rappelle-toi l’histoire de la poule et de ses œufs. Écoute la question.",
+          "introFr": "Rappelle-toi l’histoire du nid sous le manguier. Écoute la question.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Qui reste assise sur les œufs pour les garder au chaud ?",
+          "promptFr": "Qui reste sur les œufs pour les garder au chaud ?",
           "helpFr": "Dans l’histoire, un animal ne bouge pas du nid, avant que les œufs craquent.",
           "positiveFr": "Oui : la poule reste sur ses œufs pour les garder au chaud.",
           "retryFr": "Pas encore. Avant que les œufs craquent, qui est assis sur le nid ?",
@@ -361,7 +361,7 @@
         "usedBy": [
           "PS:ps0112-1:help_audio"
         ],
-        "transcriptFr": "Pense à l’histoire : un animal est assis sur les œufs, et des petits sortent des coquilles."
+        "transcriptFr": "Écoute encore : un matin, les œufs craquent. Qui sort ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0112-1-POS",
@@ -385,7 +385,7 @@
         "usedBy": [
           "PS:ps0112-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore : les œufs craquent, et des petits sortent."
+        "transcriptFr": "Pas encore. Cet animal ne sort pas des œufs. Écoute encore : un matin, les œufs craquent."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0112-2-INTRO",
@@ -397,7 +397,7 @@
         "usedBy": [
           "PS:ps0112-2:intro_audio"
         ],
-        "transcriptFr": "Rappelle-toi l’histoire de la poule et de ses œufs. Écoute la question."
+        "transcriptFr": "Rappelle-toi l’histoire du nid sous le manguier. Écoute la question."
       },
       {
         "mediaId": "MED2-JAN-V-PS-0112-2-PROMPT",
@@ -409,7 +409,7 @@
         "usedBy": [
           "PS:ps0112-2:prompt_audio"
         ],
-        "transcriptFr": "Qui reste assise sur les œufs pour les garder au chaud ?"
+        "transcriptFr": "Qui reste sur les œufs pour les garder au chaud ?"
       },
       {
         "mediaId": "MED2-JAN-V-PS-0112-2-HELP",
