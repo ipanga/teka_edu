@@ -168,7 +168,7 @@
           },
           "promptFr": "Touche ce que Sara raconte juste après les nuages.",
           "helpFr": "Redis le récit de Sara : d’abord, ensuite, après, enfin. Que dit-elle juste après les nuages ?",
-          "positiveFr": "Oui : après les nuages, les gouttes tombent et elles décrochent le linge.",
+          "positiveFr": "Oui : après les nuages, les gouttes tombent et elles courent.",
           "retryFr": "Pas encore. Redis le récit de Sara dans l’ordre, puis cherche ce qui arrive juste après les nuages.",
           "params": {
             "choices": [
@@ -213,7 +213,7 @@
           },
           "positiveAudio": {
             "mediaId": "MED2-NOV-V-GS-1125-3-POS",
-            "version": 1
+            "version": 2
           },
           "retryAudio": {
             "mediaId": "MED2-NOV-V-GS-1125-3-RETRY",
@@ -496,7 +496,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-3-POS",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "GS"
@@ -504,7 +504,7 @@
         "usedBy": [
           "GS:gs1125-3:positive_audio"
         ],
-        "transcriptFr": "Oui : après les nuages, les gouttes tombent et elles décrochent le linge."
+        "transcriptFr": "Oui : après les nuages, les gouttes tombent et elles courent."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1125-3-RETRY",

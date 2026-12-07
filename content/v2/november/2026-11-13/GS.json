@@ -22,14 +22,14 @@
           "key": "gs1113-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.GS.01",
-          "introFr": "Sara et sa grand-mère s’occupent du linge. Chaque geste a son verbe précis. Écoute bien le verbe de la question.",
+          "introFr": "Sara et sa grand-mère s’occupent du linge. Chaque geste a son verbe précis. Regarde bien ce que font leurs mains.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Touche l’image où Sara et sa grand-mère étendent le linge.",
           "helpFr": "Étendre, c’est accrocher le linge mouillé sur la corde, pour qu’il sèche.",
-          "positiveFr": "Oui : elles étendent le linge sur la corde, au soleil.",
+          "positiveFr": "Oui : elles étendent le linge mouillé sur la corde.",
           "retryFr": "Pas encore. Écoute encore le verbe : étendre. Regarde ce que font Sara et sa grand-mère sur chaque image.",
           "params": {
             "choices": [
@@ -62,7 +62,7 @@
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-GS-1113-1-INTRO",
-            "version": 2
+            "version": 3
           },
           "promptAudio": {
             "mediaId": "MED2-NOV-V-GS-1113-1-PROMPT",
@@ -74,7 +74,7 @@
           },
           "positiveAudio": {
             "mediaId": "MED2-NOV-V-GS-1113-1-POS",
-            "version": 2
+            "version": 3
           },
           "retryAudio": {
             "mediaId": "MED2-NOV-V-GS-1113-1-RETRY",
@@ -353,7 +353,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-INTRO",
-        "version": 2,
+        "version": 3,
         "kind": "audio",
         "grades": [
           "GS"
@@ -361,7 +361,7 @@
         "usedBy": [
           "GS:gs1113-1:intro_audio"
         ],
-        "transcriptFr": "Sara et sa grand-mère s’occupent du linge. Chaque geste a son verbe précis. Écoute bien le verbe de la question."
+        "transcriptFr": "Sara et sa grand-mère s’occupent du linge. Chaque geste a son verbe précis. Regarde bien ce que font leurs mains."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-PROMPT",
@@ -389,7 +389,7 @@
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-POS",
-        "version": 2,
+        "version": 3,
         "kind": "audio",
         "grades": [
           "GS"
@@ -397,7 +397,7 @@
         "usedBy": [
           "GS:gs1113-1:positive_audio"
         ],
-        "transcriptFr": "Oui : elles étendent le linge sur la corde, au soleil."
+        "transcriptFr": "Oui : elles étendent le linge mouillé sur la corde."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1113-1-RETRY",

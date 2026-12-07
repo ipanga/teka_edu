@@ -12,6 +12,10 @@
 --prior-root  an EARLIER media root of the same month (repeatable; e.g. media-root-v1 … v3). Rule O-3: a mediaId@version
              already in a prior root must keep exactly the same bytes (sha256); new bytes need a new version
              (docs/<month>/media/media-versions.json, then fill-media.py). Any mismatch stops the tool and writes nothing.
+--carry-root  an earlier root of the same month whose entries are KEPT in the new manifest although no lesson requests
+             them any more (repeatable): old editions that still pin them stay playable when the server switches to the
+             new root. A carried mediaId@version must have the same bytes as any entry of the new manifest (rule O-3);
+             different ids may share bytes. Bytes are re-hashed.
 --allow-missing  list (never fake) requests that resolve nowhere yet — AI pictures waiting for generation — in
              NEW_DIR/missing.json instead of stopping; those lessons stay WAITING_FOR_ILLUSTRATIONS
 
@@ -69,9 +73,12 @@ def main():
     ap.add_argument("--extra-local", action="append", default=[])
     ap.add_argument("--allow-missing", action="store_true")
     ap.add_argument("--prior-root", action="append", default=[])
+    ap.add_argument("--carry-root", action="append", default=[])
     for k in ("local", "generated", "audio", "out"):
         ap.add_argument("--" + k, required=True)
     a = ap.parse_args(argv)
+    # Receipt of the exact invocation (review 06-C V-4): the log of a build starts with its arguments.
+    print("args: --month %s %s" % (M["name"], " ".join(argv)), flush=True)
     out = Path(a.out)
     out.mkdir(parents=False, exist_ok=False)
 
@@ -134,6 +141,24 @@ def main():
                 raise SystemExit("%s: two definitions of %s@%s" % (f, *key))
             assets[key] = entry
             files[entry["sha256"]] = (src, "wav" if entry["mime"] == "audio/wav" else "webp")
+    carried = 0
+    for root in a.carry_root:
+        doc = json.loads((Path(root) / "manifest.json").read_text(encoding="utf-8"))
+        for x in doc if isinstance(doc, list) else doc["assets"]:
+            key = (x["mediaId"], x["version"])
+            prev = assets.get(key)
+            if prev is not None:
+                if prev["sha256"] != x["sha256"]:
+                    out.rmdir()
+                    raise SystemExit("rule O-3: carried %s@%s from %s has other bytes than the new manifest" % (key[0], key[1], Path(root).name))
+                continue
+            src = Path(root) / ("%s.%s" % (x["sha256"], "wav" if x["mime"] == "audio/wav" else "webp"))
+            if digest(src) != x["sha256"] or src.stat().st_size != x["bytes"] or x["releaseEligibility"] != ELIG:
+                out.rmdir()
+                raise SystemExit("carried %s@%s: bytes or eligibility do not match" % key)
+            assets[key] = dict(x)
+            files.setdefault(x["sha256"], (src, "wav" if x["mime"] == "audio/wav" else "webp"))
+            carried += 1
     conflicts = o3_conflicts(assets, a.prior_root)
     if conflicts:
         out.rmdir()
@@ -151,7 +176,8 @@ def main():
     kinds = {}
     for e in manifest["assets"]:
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
-    print("manifest: %d assets %s, %d files, %d bytes manifest; missing %d" % (len(assets), kinds, len(files), (out / "manifest.json").stat().st_size, len(missing)))
+    print("manifest: %d assets %s, %d files, %d bytes manifest; missing %d; carried %d; prior roots checked %d (O-3 conflicts 0)"
+          % (len(assets), kinds, len(files), (out / "manifest.json").stat().st_size, len(missing), carried, len(a.prior_root)))
 
 
 if __name__ == "__main__":
