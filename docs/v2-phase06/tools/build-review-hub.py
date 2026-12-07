@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the unified French review page (« Relecture Teka V2 ») for September and December 2026.
+"""Build the unified French review page (« Relecture Teka V2 ») for September 2026 – January 2027.
 
     python3 -I -B docs/v2-phase06/tools/build-review-hub.py \
         --september SEPT_CONSOLIDATED_DIR --december-media DEC_MEDIA_ROOT --out NEW_DIR [--import EXPORT.json ...]
@@ -93,17 +93,45 @@ def link(src: Path, dst: Path):
         shutil.copyfile(src, dst)
 
 
-def add_month(name, code, mroot, rec, add, ext, lessons, month_assets):
+def vacation_dates():
+    """Eligible days inside a vacation (policy "recommend"): optional activities by owner decision of 2026-12-07."""
+    cal = json.loads((ROOT / "content/v2/foundations/calendar-drc-2026-2027.json").read_text(encoding="utf-8"))
+    return [(v["start"], v["end"]) for v in cal["vacations"]]
+
+
+VACATIONS = vacation_dates()
+
+
+def is_optional(date):
+    return bool(date) and any(a <= date <= b for a, b in VACATIONS)
+
+
+def use_priority(code, date):
+    """Queue of one lesson use. 1: pilot start (December from PILOT_START); 2: rest of December and the coming month
+    (January); 3: optional material (vacation days of any month) and past months used only as revision (October,
+    November). September pilot editions are set to 1 from the consolidated catalog."""
+    if is_optional(date):
+        return 3
+    if code == "12":
+        return 1 if date >= PILOT_START else 2
+    if code == "01":
+        return 2
+    return 3
+
+
+def add_month(name, code, mroot, rec, add, ext, lessons, month_assets, versions):
     data, _files = load_december_collect()(mroot, name)
     man = json.loads((mroot / "manifest.json").read_text(encoding="utf-8"))
     by_ref = {"%s@%s" % (x["mediaId"], x["version"]): x for x in man["assets"]}
+    for x in man["assets"]:
+        versions.setdefault(x["mediaId"], {})[int(x["version"])] = x["sha256"]
     new_refs = {"%s@%s" % (n["mediaId"], 1): n for n in data["newArt"]}
     ref_uses = {}
     for L in data["lessons"]:
         for act in L["activities"]:
             refs = [act["intro"]] + [p["ref"] for p in act["pictures"]] + list(act["audio"].values())
             for ref in refs:
-                ref_uses.setdefault(ref, set()).add((L["date"], L["grade"], L["id"], act["key"]))
+                ref_uses.setdefault(ref, set()).add((L["date"], L["grade"], L["id"], act["key"], act["kind"]))
     for ref, x in by_ref.items():
         r = rec(x["sha256"], x["kind"])
         add(r["ids"], ref)
@@ -112,20 +140,18 @@ def add_month(name, code, mroot, rec, add, ext, lessons, month_assets):
         r["unused"] = False
         if ref in new_refs:
             r["newIn"] = r["newIn"] or code
-        for (d, g, lid, key) in sorted(ref_uses.get(ref, ())):
+        for (d, g, lid, key, kind) in sorted(ref_uses.get(ref, ())):
             add(r["grades"], g)
+            add(r["mechanics"], kind)
             r["uses"].append([code, d, g, lid, key])
-            if code == "12" and d >= PILOT_START:
-                r["prio"] = 1
-        if code == "12" and r["prio"] > 2:
-            r["prio"] = 2
-        elif code != "12" and r["prio"] == 3 and "09" not in r["months"] and "12" not in r["months"]:
-            r["prio"] = 9
+            r["usePrio"] = min(r["usePrio"], use_priority(code, d))
+            if not is_optional(d):
+                r["requiredUse"] = True
         p = mroot / ("%s.%s" % (x["sha256"], ext[x["mime"]]))
         if r["src"] is None:
             r["src"] = "media/" + p.name
             r["_file"] = p
-    lessons.extend({"month": code, **L} for L in data["lessons"])
+    lessons.extend({"month": code, "optional": is_optional(L["date"]), **L} for L in data["lessons"])
     month_assets.update(data["assets"])
 
 
@@ -145,7 +171,8 @@ def main():
 
     def rec(sha, kind):
         r = assets.setdefault(sha, {"sha": sha, "kind": kind, "ids": [], "months": [], "grades": [], "texts": [], "uses": [],
-                                    "newIn": None, "cats": [], "prio": 3, "unused": False, "locked": False, "src": None})
+                                    "newIn": None, "cats": [], "prio": 3, "unused": False, "locked": False, "src": None,
+                                    "mechanics": [], "usePrio": 9, "requiredUse": False, "prevSha": None})
         return r
 
     def add(lst, v):
@@ -178,18 +205,27 @@ def main():
             r["src"] = "media/" + p.name
             r["_file"] = p
         if scopes & {"pilote", "partage", "nouveau"}:
-            r["prio"] = 1  # September corrected editions are the pilot's first content
+            r["usePrio"] = 1  # September corrected editions are the pilot's first content
+            r["requiredUse"] = True
 
     # Month packages (lessons in the repository, bytes in each month's media root). December first: the pilot month.
     ext = {"image/webp": "webp", "audio/wav": "wav", "audio/x-wav": "wav", "audio/mpeg": "mp3", "image/png": "png"}
     codes = {"october": "10", "november": "11", "december": "12", "january": "01"}
+    order = {"09": 0, "10": 1, "11": 2, "12": 3, "01": 4}
     months = [("december", dmedia)] + [(m.split("=", 1)[0], Path(m.split("=", 1)[1])) for m in a.month]
-    lessons, month_assets = [], {}
+    lessons, month_assets, versions = [], {}, {}
     for name, mroot in months:
-        add_month(name, codes[name], mroot, rec, add, ext, lessons, month_assets)
+        add_month(name, codes[name], mroot, rec, add, ext, lessons, month_assets, versions)
     for r in assets.values():
-        if r["prio"] == 9:
-            r["prio"] = 3  # used only by a past month (optional revision)
+        r["prio"] = r.pop("usePrio") if r["usePrio"] != 9 else 3
+        # Changed media (rule O-3: new bytes = new version): link the previous version so its earlier decision can be
+        # SHOWN next to the new file. A decision never carries over to different bytes.
+        for ref in r["ids"]:
+            mid, _, v = ref.rpartition("@")
+            if v.isdigit() and int(v) > 1:
+                prev = versions.get(mid, {}).get(int(v) - 1)
+                if prev and prev != r["sha"]:
+                    r["prevSha"] = prev
     for r in assets.values():
         if r["kind"] == "audio":
             cats = set()
@@ -239,8 +275,16 @@ def main():
         "october": sum(1 for r in alist if "10" in r["months"]), "lessonsOctober": sum(1 for L in lessons if L["month"] == "10"), "lessonsNovember": sum(1 for L in lessons if L["month"] == "11"), "prio1": sum(1 for r in alist if r["prio"] == 1),
         "soundSensitive": sum(1 for r in alist if set(r["cats"]) & {"phoneme", "onomatopoeia", "syllables", "letter"}),
         "lessonsDecember": sum(1 for L in lessons if L["month"] == "12"), "editionsSeptember": len(sept_editions),
+        "newJanuary": sum(1 for r in alist if r["newIn"] == "01"), "lessonsJanuary": sum(1 for L in lessons if L["month"] == "01"),
+        "changed": sum(1 for r in alist if r["prevSha"] and not r["unused"]),
+        "optionalOnly": sum(1 for r in alist if not r["unused"] and not r["requiredUse"]),
+        "lessonsOptional": sum(1 for L in lessons if L["optional"]),
+        "monthOrder": sorted({c for r in alist for c in r["months"]}, key=lambda c: order.get(c, 9)),
+        "perMonth": {c: {"assets": sum(1 for r in alist if c in r["months"] and not r["unused"]),
+                         "new": sum(1 for r in alist if r["newIn"] == c),
+                         "lessons": sum(1 for L in lessons if L["month"] == c)} for c in sorted({c for r in alist for c in r["months"]}, key=lambda c: order.get(c, 9))},
     }
-    hub = {"schema": "teka-v2-review-hub/1", "build": "+".join(["september"] + [m for m, _ in months]) + "-2026", "pilotStart": PILOT_START, "counts": counts,
+    hub = {"schema": "teka-v2-review-hub/1", "build": "+".join(["september"] + [m for m, _ in months]), "pilotStart": PILOT_START, "counts": counts,
            "assets": alist, "lessons": lessons, "decAssets": month_assets, "septEditions": sept_editions, "imports": imports}
     (out / "hub-data.js").write_text("window.TEKA_HUB=" + json.dumps(hub, ensure_ascii=False) + ";\n", encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("review-hub.html"), out / "index.html")
