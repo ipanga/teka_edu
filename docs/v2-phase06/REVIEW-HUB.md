@@ -74,14 +74,15 @@ python3 -I -B docs/v2-phase06/tools/build-review-hub.py --september $E/phase05c-
 
 For supervised child tests (a human gate: an adult sits with the child; nothing here closes that gate). The script
 `docs/v2-phase06/tools/child-preview.sh` starts an already built candidate app (Next standalone folder) in V2
-**fixture** mode against one **disposable** local database (`teka_test_*` / `teka_e2e_*` only) and one pilot media
-root, on `http://localhost:<port>`, and prints the child player URL per grade of a **fictional** family account.
+**fixture** mode against one **disposable** local database (`teka_test_*` / `teka_e2e_*` only) and either one pilot
+media root (one month) or one **multi-month media store** (all months together), on `http://localhost:<port>`, and
+prints the child player URL per grade of a **fictional** family account.
 Local only: no deployment, no publication, V2 stays disabled in production.
 
 ```sh
 docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /private/path/env.sh \
-  --db teka_test_<name> --media-root /path/to/media-root --port 4397 --family /private/path/family.json \
-  [--day 2026-10-09] [--check]
+  --db teka_test_<name> (--media-root /path/to/media-root | --media-store /path/to/media-store) \
+  --port 4410 --family /private/path/family.json [--day 2026-10-09] [--check]
 ```
 
 - `--env` (chmod 600, outside the repository) exports `DATABASE_URL` (its database name is replaced by `--db`),
@@ -91,14 +92,61 @@ docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /p
   `fictional_fixture`; otherwise it refuses.
 - `--family` (chmod 600, outside the repository): `{ email, password, children: [{ grade, id }] }` of a fictional
   family. Only the child ids are read; the adult signs in at `/connexion` with that account first.
-- `--media-root` must be the month's root (one root per server: December r3 or October v1); `--day` picks the fixture
-  day (a real calendar date), so the child sees that day's lesson.
+- `--media-root` is ONE month's root (one month's pictures and sounds per server). `--media-store` is a store built by
+  `docs/v2-phase06/tools/build-media-store.py` from several month roots (below): every month's pictures and sounds
+  are served together. Give exactly one of the two. `--day` picks the fixture day (a real calendar date), so the child
+  sees that day's lesson; the « Bibliothèque » lists every earlier learning day of the school year up to that day.
+- Multi-month store (TEKA-V2-P06C, 2026-12-07): the canonical per-manifest layout `<store>/<sha256 of
+  manifest.json>/{manifest.json, files}` plus `<store>/manifests.txt` (1 to 16 manifest digests; the first one also
+  provides the shared art: chooser, Oka, mouse tutorial, so September comes first). Months are never merged: each keeps
+  its own complete manifest within the app's caps (2048 entries, 1536 KiB). The script checks the store (real
+  directories, no symlink, each `manifest.json` hashing to its directory name) and passes
+  `TEKA_V2_PILOT_MEDIA_ROOT=<store>` + `TEKA_V2_PILOT_MEDIA_MANIFESTS=<digests>`; the app re-checks everything itself
+  (`src/server/v2/pilot/media.ts`, « Fixture store »: fixture capability only, ignored by the canonical store and in
+  production). Build (the month roots are only read; files are cloned and re-verified; `--out` must not exist):
+  ```sh
+  E=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence
+  python3 -I -B docs/v2-phase06/tools/build-media-store.py --out /private/path/media-store \
+    /private/tmp/teka-v2-phase05b.Wl0K8L/media \
+    $E/v2-october-2026/media-root-v1 $E/v2-november-2026/media-root-v3 $E/v2-december-2026-r3/media-root
+  ```
+  September's root (manifest `185af54c…`, 1278 entries) exists only in the temporary folder
+  `/private/tmp/teka-v2-phase05b.Wl0K8L/media` (also in `teka-v2-phase04.CpVzy9`, `teka-v2-phase05.TFixoa`): a reboot
+  can erase it. Copy it to the evidence folder before relying on it (owner decision; not done here).
+  **January 2027 (later):** once January's media root exists and its lessons are published into the preview database,
+  rebuild the store with January's root added at the end (same command, new `--out`); nothing else changes.
 - The server runs in the foreground; Ctrl-C stops it. `--check` starts it and requires `/` = 200, the unauthenticated
   child page = 303/307 to `/connexion`, and `/api/health/ready` = 200 (one database probe); any other answer exits 1.
   Then it stops the server. The server log stays in a private temporary folder outside the repository and is deleted
   at the end, except after a failure (its path is printed).
 
-### Owner: open the child preview (fictional account only)
+### Owner: all months together (multi-month preview, fictional account only)
+
+TEKA-V2-P06C (2026-12-07). Branch `claude/v2-multimonth-preview` (worktree
+`/Users/Apple/.codex/worktrees/teka-v2-multimonth/teka_edu`), built into `/private/tmp/teka-p06c-multimonth/standalone`.
+Database `teka_test_p06c_multimonth`: a disposable fictional clone of `teka_test_p06b_final` (September to December
+2026, 261 lessons visible; the owner's `teka_test_p06b_final` is not modified). Store
+`/private/tmp/teka-p06c-multimonth/media-store` (September, October, November v3, December r3).
+
+1. Start (one command; leave the terminal open). Pick any day from 2026-09-01 to 2026-12-31; the « Bibliothèque »
+   then shows every earlier lesson of those months, with its pictures and sounds.
+   ```sh
+   cd /Users/Apple/.codex/worktrees/teka-v2-multimonth/teka_edu
+   docs/v2-phase06/tools/child-preview.sh --standalone /private/tmp/teka-p06c-multimonth/standalone \
+     --env /private/tmp/teka-p06c-multimonth/preview-env.sh --db teka_test_p06c_multimonth \
+     --media-store /private/tmp/teka-p06c-multimonth/media-store \
+     --port 4410 --family /private/tmp/teka-p06c-multimonth/family-private.json --day 2026-12-31
+   ```
+2. Open `http://localhost:4410/connexion`, sign in with the fictional account of
+   `/private/tmp/teka-p06c-multimonth/family-private.json` (same account as below), open the printed child URL.
+3. Ctrl-C stops the server. `--check` first, as below, if you like.
+
+What you should see (checked 2026-12-07, `evidence/multimonth-preview/`): library cards of all four months with their
+covers, each card with its date (« 9 sept. »; the two PS « Les couleurs du marché » show « 8 sept. » and « 7 déc. »);
+on a vacation day (Nov 5-6, Dec 23-31, later Jan 5-8) the child home shows « Jour de vacances : activité
+facultative » and the parent zone says that nothing is mandatory, late or to be caught up.
+
+### Owner: open the child preview, one month (fictional account only)
 
 Phase 06-B candidate (2026-12-07). Local run folder `/private/tmp/teka-p06b-final/` (already built; nothing real).
 Database `teka_test_p06b_final`: a disposable fictional copy holding September, October, November and December 2026
@@ -120,7 +168,7 @@ older (no November, previous 0027 file): do not use them.
 
    Port 4397 must be free. One server shows one month's pictures and sounds (one media folder per server); the
    « Bibliothèque » also lists earlier months, but their pictures and sounds only show when their month's folder is the
-   one in use (see `evidence/final-06b/LOCAL-RUN.txt`).
+   one in use (see `evidence/final-06b/LOCAL-RUN.txt`). For all months together, use the multi-month preview above.
 2. Open `http://localhost:4397/connexion` in the browser.
 3. Sign in with the **fictional** family account written in `/private/tmp/teka-p06b-final/family-private.json`
    (fields `email`, an `@example.test` address, and `password`; open it with a text editor; never a real address).

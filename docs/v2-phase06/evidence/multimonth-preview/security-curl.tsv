@@ -1,0 +1,44 @@
+case	method	path	expected	status	body_sha256_ok	result
+own child, day media (Dec 31 PS cover)	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	200	200	yes	pass
+own child, library media (Sep 9 PS cover)	GET	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	200	200	yes	pass
+unauthenticated, day media	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	401|404|307|303	401	-	pass
+unauthenticated, library media	GET	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	401|404|307|303	401	-	pass
+other household PS child, day media	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=ab285a68-6f27-49fb-9154-7bfdf5fc1119	404	404	-	pass
+other household PS child, library media	GET	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=ab285a68-6f27-49fb-9154-7bfdf5fc1119	404	404	-	pass
+other household GS child, library media	GET	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=852c949b-9e99-4e3e-9602-31cb8e443110	404	404	-	pass
+unknown child id, day media	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=9b1c2d3e-4f50-4a6b-8c7d-8e9fa0b1c2d3	404	404	-	pass
+unknown child id, library media	GET	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=9b1c2d3e-4f50-4a6b-8c7d-8e9fa0b1c2d3	404	404	-	pass
+PS child asks an MS-only digest (day)	GET	/api/v2/pilot/media/1fecb3f9cce44efda0e47ca2964f73f00d6038295d77e7770fa73b39080a506b?child=<PS>	404	404	-	pass
+PS child asks an MS-only digest (library)	GET	/api/v2/pilot/library-media/1fecb3f9cce44efda0e47ca2964f73f00d6038295d77e7770fa73b39080a506b?child=<PS>	404	404	-	pass
+sibling MS child, own digest via day route (control)	GET	/api/v2/pilot/media/1fecb3f9cce44efda0e47ca2964f73f00d6038295d77e7770fa73b39080a506b?child=501db2dc-db66-4863-b8da-54ec780c46fe	200	200	yes	pass
+PS child, library digest via DAY route (Sep, not today)	GET	/api/v2/pilot/media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	404|200	404	-	pass
+unknown digest (day)	GET	/api/v2/pilot/media/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff?child=<PS>	404	404	-	pass
+unknown digest (library)	GET	/api/v2/pilot/library-media/0000000000000000000000000000000000000000000000000000000000000000?child=<PS>	404	404	-	pass
+manifest digest as media id (day) 185af54c3f19	GET	/api/v2/pilot/media/185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b?child=<PS>	404	404	-	pass
+manifest digest as media id (library) 185af54c3f19	GET	/api/v2/pilot/library-media/185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b?child=<PS>	404	404	-	pass
+manifest digest as media id (day) c263de2d1120	GET	/api/v2/pilot/media/c263de2d112060e271f62df4003a305244eaecc70905a79574a88364a4e072f1?child=<PS>	404	404	-	pass
+manifest digest as media id (library) c263de2d1120	GET	/api/v2/pilot/library-media/c263de2d112060e271f62df4003a305244eaecc70905a79574a88364a4e072f1?child=<PS>	404	404	-	pass
+manifest digest as media id (day) 620b7312c84f	GET	/api/v2/pilot/media/620b7312c84f01cb440a0a26b1b8eef18009734c84335e4888c3f67e77714573?child=<PS>	404	404	-	pass
+manifest digest as media id (library) 620b7312c84f	GET	/api/v2/pilot/library-media/620b7312c84f01cb440a0a26b1b8eef18009734c84335e4888c3f67e77714573?child=<PS>	404	404	-	pass
+manifest digest as media id (day) 5ffdea1b159f	GET	/api/v2/pilot/media/5ffdea1b159fe2d9eb94a5fb4e0a3b5805544eddcbc93b508c3d7bd6e0f44018?child=<PS>	404	404	-	pass
+manifest digest as media id (library) 5ffdea1b159f	GET	/api/v2/pilot/library-media/5ffdea1b159fe2d9eb94a5fb4e0a3b5805544eddcbc93b508c3d7bd6e0f44018?child=<PS>	404	404	-	pass
+upper-case digest	GET	/api/v2/pilot/media/0EA42829A18F83D34628289EF6DA7ECF5257775EB9309CFB4D78DD843B35DBFC?child=<PS>	404	404	-	pass
+digest with extension	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc.webp?child=<PS>	404	404	-	pass
+extra query parameter	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>&x=1	404	404	-	pass
+no child parameter	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc	404	404	-	pass
+traversal ..%2Fmanifest.json	GET	/api/v2/pilot/media/..%2F185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b%2Fmanifest.json?child=<PS>	400|404	404	-	pass
+traversal %2e%2e%2fmanifests.txt	GET	/api/v2/pilot/library-media/%2e%2e%2fmanifests.txt?child=<PS>	400|404	404	-	pass
+traversal raw ../../manifests.txt	GET	/api/v2/pilot/media/../../manifests.txt?child=<PS>	400|404|308	404	-	pass
+traversal digest/../manifest.json	GET	/api/v2/pilot/media/5ffdea1b159fe2d9eb94a5fb4e0a3b5805544eddcbc93b508c3d7bd6e0f44018/../manifest.json?child=<PS>	400|404|308	404	-	pass
+nested path digest/manifest.json	GET	/api/v2/pilot/media/5ffdea1b159fe2d9eb94a5fb4e0a3b5805544eddcbc93b508c3d7bd6e0f44018/manifest.json?child=<PS>	400|404	404	-	pass
+cross-site fetch (Sec-Fetch-Site)	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	403|404	403	-	pass
+PUT day media	PUT	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	403|404|405	405	-	pass
+PUT library media	PUT	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	403|404|405	405	-	pass
+POST day media	POST	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	403|404|405	405	-	pass
+POST library media	POST	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	403|404|405	405	-	pass
+DELETE day media	DELETE	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	403|404|405	405	-	pass
+DELETE library media	DELETE	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	403|404|405	405	-	pass
+PATCH day media	PATCH	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	403|404|405	405	-	pass
+PATCH library media	PATCH	/api/v2/pilot/library-media/7734e2c5c7b57da3dab40c30e7c0a438e29e0c9d818356429975687f9113a66e?child=<PS>	403|404|405	405	-	pass
+after writes: same bytes still served	GET	/api/v2/pilot/media/0ea42829a18f83d34628289ef6da7ecf5257775eb9309cfb4d78dd843b35dbfc?child=<PS>	200	200	yes	pass
+passed 42, failed 0

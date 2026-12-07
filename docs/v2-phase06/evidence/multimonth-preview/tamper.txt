@@ -1,0 +1,6 @@
+Tamper test (same-size replacement of the served file in all 4 store copies, then restored):
+  before replacement: HTTP 200
+  replaced: HTTP 500 (lines of the body naming the digest or the store: 0)
+  restored: HTTP 200, body digest matches: yes
+  store fingerprint before 4853e919a5a6858fc9c3baa9e21fbd6d177bed8f5a012672612cac1217af8c10
+                    after  4853e919a5a6858fc9c3baa9e21fbd6d177bed8f5a012672612cac1217af8c10  equal: yes

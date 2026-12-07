@@ -1,0 +1,175 @@
+{
+  "origin": "http://localhost:4410",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "day": "2026-12-31",
+      "plans": [
+        {
+          "title": "Au revoir décembre",
+          "date": "2026-12-31",
+          "duringVacation": true
+        }
+      ],
+      "libraryStatus": 200,
+      "libraryCards": 87,
+      "libraryByMonth": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        },
+        "2026-10": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        },
+        "2026-11": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21
+        },
+        "2026-12": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        }
+      },
+      "libraryMediaResponses": {
+        "200": 53
+      },
+      "sharedTitles": {
+        "Les couleurs du marché": [
+          "8 sept.",
+          "7 déc."
+        ]
+      },
+      "vacationCards": 8,
+      "libraryMediaFetched": {
+        "urls": 1458,
+        "ok200": 1458,
+        "digestOk": 1458,
+        "other": {}
+      },
+      "result": "passed"
+    },
+    "MS": {
+      "day": "2026-12-31",
+      "plans": [
+        {
+          "title": "Au revoir décembre",
+          "date": "2026-12-31",
+          "duringVacation": true
+        }
+      ],
+      "libraryStatus": 200,
+      "libraryCards": 87,
+      "libraryByMonth": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        },
+        "2026-10": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        },
+        "2026-11": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21
+        },
+        "2026-12": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        }
+      },
+      "libraryMediaResponses": {
+        "200": 62
+      },
+      "sharedTitles": {},
+      "vacationCards": 8,
+      "libraryMediaFetched": {
+        "urls": 1593,
+        "ok200": 1593,
+        "digestOk": 1593,
+        "other": {}
+      },
+      "result": "passed"
+    },
+    "GS": {
+      "day": "2026-12-31",
+      "plans": [
+        {
+          "title": "Au revoir décembre : compter jusqu’à dix",
+          "date": "2026-12-31",
+          "duringVacation": true
+        }
+      ],
+      "libraryStatus": 200,
+      "libraryCards": 87,
+      "libraryByMonth": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        },
+        "2026-10": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        },
+        "2026-11": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21
+        },
+        "2026-12": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22
+        }
+      },
+      "libraryMediaResponses": {
+        "200": 60
+      },
+      "sharedTitles": {},
+      "vacationCards": 8,
+      "libraryMediaFetched": {
+        "urls": 1600,
+        "ok200": 1600,
+        "digestOk": 1600,
+        "other": {}
+      },
+      "result": "passed"
+    }
+  },
+  "engine": "webkit",
+  "browserVersion": "27.2"
+}
