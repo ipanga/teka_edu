@@ -35,3 +35,18 @@ human-reviewed ✘ (owner 19/22 PS December accepts only) · rights-cleared ✘ 
 
 Other documents: `OPEN-GATES.md`, `NOVEMBER-PROPOSAL.md`, `DECEMBER-MEDIA-INVENTORY.md`, `AUDIO-SOUND-CATEGORIES.md`,
 `MIGRATION-0027.md`, `MIGRATION-0027-REVIEW.md`, `UI-D1-D5.md`, `REVIEW-HUB.md`.
+
+## Phase 06-B (2026-12-07): tooling QA and November 2026
+
+Owner order "Phase 06-B": November production + integration QA, local only.
+
+| Item | Result |
+| --- | --- |
+| Fresh-context tooling review (list fix, month tools, 0027, child preview, release tooling) | R-01…R-14 fixed (`e927432`, `7c040f5`); second fresh review R1…R7 fixed (`9ff361a`): `prodops migrate --expect-final-tag`, strict applied-digest check, editorial filters + exact lookups, hardened `child-preview.sh`; 0027 refuses impossible/inverted calendar dates (sha256 `234eded0…`); rollback re-rehearsed 3 ways |
+| Rights evidence (G4) | `RIGHTS-EVIDENCE.md`, `OWNER-RIGHTS-QUESTIONNAIRE.md` (G4 open) |
+| November 2026 | 63 lessons (21 dates × 3), two AI review rounds + verification (8+1 blockers fixed), 131 new pictures (116 local, 15 Codex/ChatGPT), 885 Piper clips; media root `teka_edu-evidence/v2-november-2026/media-root-v3` |
+| Regression on `teka_test_p06b_final` (0027 via normal migrator) | Oct/Nov/Dec published (272 editions, 261 visible = 3 × 87 days); Chromium all November days + Oct/Dec samples, WebKit, tablet, installed Firefox; keyboard, touch (emulated), audio replay/failure, resume, isolation, history, calendar/library, no answer shown — `evidence/final-06b/LOCAL-RUN.txt` |
+| Review hub | Sept/Oct/Nov/Dec, 4282 active files; November priority 3, sound-sensitive priority 1 |
+| Next month | `JANUARY-PROPOSAL.md` (19 dates, 57 assignments; not authorized) |
+
+Workflow for the next months: `MONTHLY-PLAYBOOK.md`. Gates: `OPEN-GATES.md`. G6 procedure: `G6-CAPTURE-PROCEDURE.md`.
