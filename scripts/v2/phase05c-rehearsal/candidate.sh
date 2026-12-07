@@ -199,8 +199,11 @@ for d in run smoke; do
   for b in a b; do [ -d "$WORK/$d/backups/$b" ] && for f in db.dump globals.sql media.tar; do [ -f "$WORK/$d/backups/$b/$f.age.sha256" ] && cp "$WORK/$d/backups/$b/$f.age.sha256" "$OUT/$d/backup-$b-$f.age.sha256"; done; done
 done
 # Secret scan: every generated password / token / private key of the work directory must be absent from the evidence.
-python3 -I - "$WORK" "$OUT" <<'PY' || { RC=20; chmod -R go-rwx "$OUT"; touch "$OUT/QUARANTINED-SECRET-FOUND"; die "a secret was found in the evidence copy: $OUT is quarantined (owner only) and must not be shared"; }
-import os, re, sys
+# Exit 3 = a secret was found; any other non-zero exit = the scan itself failed. Both quarantine the copy (fail closed), with
+# distinct markers and messages.
+scan_rc=0
+python3 -I - "$WORK" "$OUT" <<'PY' || scan_rc=$?
+import json, os, re, sys
 work, out = sys.argv[1:3]
 secrets = set()
 for root, _, files in os.walk(work):
@@ -227,8 +230,10 @@ for root, _, files in os.walk(out):
         if any(s in t for s in pw if len(s) >= 20): hits.append(os.path.relpath(os.path.join(root, f), out))
 json.dump({"secretsChecked": len(pw), "hits": hits, "scope": "every generated password, DSN password, token and private key of the work directory"}, open(os.path.join(out, "secret-scan.json"), "w"), indent=2)
 print({"secretsChecked": len(pw), "hits": hits})
-sys.exit(1 if hits else 0)
+sys.exit(3 if hits else 0)
 PY
+if [ "$scan_rc" = 3 ]; then RC=20; chmod -R go-rwx "$OUT"; touch "$OUT/QUARANTINED-SECRET-FOUND"; die "a secret was found in the evidence copy: $OUT is quarantined (owner only) and must not be shared"; fi
+if [ "$scan_rc" != 0 ]; then RC=21; chmod -R go-rwx "$OUT"; touch "$OUT/QUARANTINED-SCAN-FAILED"; die "the secret scan itself failed (exit $scan_rc): $OUT is quarantined (owner only) until it is scanned"; fi
 chmod -R a+rX,go-w "$OUT"
 python3 -I - "$OUT" <<'PY'
 import json, os, sys
