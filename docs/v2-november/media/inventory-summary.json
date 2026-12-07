@@ -21,23 +21,23 @@
   "match_equal_sets": 4
  },
  "illustrations": {
-  "reused": 248,
+  "reused": 246,
   "reusedBySource": {
    "december-DEC-ILLUS-01-candidate": 33,
-   "october-OCT-ILLUS-01-candidate": 63,
-   "september-library": 132,
+   "october-OCT-ILLUS-01-candidate": 62,
+   "september-library": 131,
    "phase05b": 3,
    "pilot": 17
   },
-  "new": 130,
+  "new": 131,
   "newByProduction": {
    "local_composite": 100,
    "local_geometric": 11,
    "ai_generation": 15,
-   "local_typographic": 4
+   "local_typographic": 5
   },
   "newByState": {
-   "rendered_candidate": 115,
+   "rendered_candidate": 116,
    "generated_candidate": 15
   }
  },

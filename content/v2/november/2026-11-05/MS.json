@@ -85,7 +85,7 @@
           "key": "ms1105-2",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.MS.01",
-          "introFr": "Ce motif est plus long : un son revient deux fois de suite, puis un autre son arrive. Écoute bien le morceau qui se répète.",
+          "introFr": "Ce motif est plus long. Écoute bien tout le motif, et trouve le morceau qui revient.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
             "version": 1
@@ -382,7 +382,7 @@
         "usedBy": [
           "MS:ms1105-2:intro_audio"
         ],
-        "transcriptFr": "Ce motif est plus long : un son revient deux fois de suite, puis un autre son arrive. Écoute bien le morceau qui se répète."
+        "transcriptFr": "Ce motif est plus long. Écoute bien tout le motif, et trouve le morceau qui revient."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1105-2-PROMPT",

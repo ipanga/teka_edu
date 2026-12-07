@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Deuxième, cinquième, quatrième : le rang dans la file",
-      "parentSummaryFr": "Votre enfant retrouve la place d’un animal dans une file qui part d’un fanion : le deuxième, le cinquième, le quatrième, dans des files de cinq puis six animaux. On compte toujours depuis le fanion. À la maison, si vous voulez, alignez six jouets et demandez « Qui est le cinquième ? ». C’est facultatif.",
+      "titleFr": "Deuxième, dernier, quatrième : le rang dans la file",
+      "parentSummaryFr": "Votre enfant retrouve la place d’un animal dans une file qui part d’un fanion : le deuxième, le dernier, le quatrième, dans des files de cinq puis six animaux. On compte toujours depuis le fanion. À la maison, si vous voulez, alignez six jouets et demandez « Qui est le dernier ? Qui est le quatrième ? ». C’est facultatif.",
       "objectiveIds": [
         "MAT.ORD.MS.01"
       ],
@@ -89,15 +89,23 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche la file où l’oiseau est le cinquième.",
-          "helpFr": "Pose ton doigt sur le premier, près du fanion, et compte jusqu’à cinq.",
-          "positiveFr": "Oui : un, deux, trois, quatre, cinq. Depuis le fanion, l’oiseau est le cinquième.",
-          "retryFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à cinq.",
+          "promptFr": "Touche la file où l’oiseau est le dernier.",
+          "helpFr": "Le dernier, c’est celui qui est tout au bout de la file, le plus loin du fanion.",
+          "positiveFr": "Oui : l’oiseau est tout au bout. Un, deux, trois, quatre, cinq, six : le dernier est le sixième.",
+          "retryFr": "Pas encore. Suis la file depuis le fanion jusqu’au bout. Qui est tout au bout ?",
           "params": {
             "choices": [
               {
-                "key": "oiseau-4",
+                "key": "oiseau-5",
                 "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau-4",
+                "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-BIRD-DOG-TURTLE",
                   "version": 1
@@ -105,22 +113,14 @@
               },
               {
                 "key": "oiseau-6",
-                "labelFr": "deuxième image",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-TURTLE-BIRD",
                   "version": 1
                 }
-              },
-              {
-                "key": "oiseau-5",
-                "labelFr": "troisième image",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
-                  "version": 1
-                }
               }
             ],
-            "correctKey": "oiseau-5"
+            "correctKey": "oiseau-6"
           },
           "introAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-2-INTRO",
@@ -270,6 +270,20 @@
         ]
       },
       {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, un oiseau, une tortue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1106-2:choice:oiseau-5",
+          "MS:ms1106-3:choice:chien-3"
+        ]
+      },
+      {
         "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-BIRD-DOG-TURTLE",
         "version": 1,
         "kind": "illustration",
@@ -294,20 +308,6 @@
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, TURTLE, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
           "MS:ms1106-2:choice:oiseau-6"
-        ]
-      },
-      {
-        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, un oiseau, une tortue.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms1106-2:choice:oiseau-5",
-          "MS:ms1106-3:choice:chien-3"
         ]
       },
       {
@@ -405,7 +405,7 @@
         "usedBy": [
           "MS:ms1106-2:prompt_audio"
         ],
-        "transcriptFr": "Touche la file où l’oiseau est le cinquième."
+        "transcriptFr": "Touche la file où l’oiseau est le dernier."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-HELP",
@@ -417,7 +417,7 @@
         "usedBy": [
           "MS:ms1106-2:help_audio"
         ],
-        "transcriptFr": "Pose ton doigt sur le premier, près du fanion, et compte jusqu’à cinq."
+        "transcriptFr": "Le dernier, c’est celui qui est tout au bout de la file, le plus loin du fanion."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-POS",
@@ -429,7 +429,7 @@
         "usedBy": [
           "MS:ms1106-2:positive_audio"
         ],
-        "transcriptFr": "Oui : un, deux, trois, quatre, cinq. Depuis le fanion, l’oiseau est le cinquième."
+        "transcriptFr": "Oui : l’oiseau est tout au bout. Un, deux, trois, quatre, cinq, six : le dernier est le sixième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-RETRY",
@@ -441,7 +441,7 @@
         "usedBy": [
           "MS:ms1106-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à cinq."
+        "transcriptFr": "Pas encore. Suis la file depuis le fanion jusqu’au bout. Qui est tout au bout ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-3-INTRO",

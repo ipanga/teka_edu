@@ -1,8 +1,24 @@
-# November 2026 V2 package — status (phases A, B1, B2 and C)
+# November 2026 V2 package — status (phases A, B1, B2, C and D)
 
 **Levels reached:** drafted / technically validated / AI-reviewed twice (two fresh-context AI pedagogical review rounds,
 fixes self-applied) / **not human-reviewed** / **rights open**. Media are local candidates: no picture has had a human
 illustration review, no clip has been listened to, nothing is published, released or pushed.
+
+## Phase D (2026-12-07): verification round 3 applied — current media root `media-root-v2`
+
+`AI-REVIEW-3-VERIFY.md` (09a3b8b, fresh-context AI verification: 0 BLOCKER, 1 MAJOR, 7 MINOR; all 15 AI pictures
+acceptable as candidates) is answered in `AI-REVIEW-3-DISPOSITION.md`: the major (ps1126-2 help leak) is fixed; 4 minors
+fixed (R3-2, R3-3 with an existing WASH-RUN card, R3-4 text, R3-5 with the new local card NUMSTRIP6-GAP-6), R3-6 partly
+(« le dernier »), R3-7 and R3-8 recorded for the human illustration review. No picture regenerated. Self-applied.
+
+- Audio: only the 13 changed clips re-synthesized (same pinned Piper setup, offline container; `audio-ws/receipt.txt`
+  synth-2 exit=0): 940 refs, 885 distinct. Phase C records kept as `audio-ws/november-audio-phaseC.json`.
+- Local art `local-art-v6/` (exit=0): 116 cards, only GAP-6 new.
+- **Media root `teka_edu-evidence/v2-november-2026/media-root-v2/`: 1323 assets (383 illustrations, 940 audio),
+  1240 files, missing 0.** `media-root-v1/` is kept unchanged (superseded).
+- Inventories regenerated (reused 246, new 131: 116 rendered, 15 generated); `SHA256SUMS` rewritten over the folder.
+- Checks (`checks-d/receipt.txt`, all exit=0): validator OK 63 authored_valid; unit 65 files / 1557 tests; typecheck;
+  lint.
 
 ## Phase B2 (2026-12-07): AI review round 2 applied — 670017c
 

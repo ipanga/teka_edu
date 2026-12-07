@@ -33,18 +33,18 @@
           "params": {
             "choices": [
               {
-                "key": "gap-4",
+                "key": "gap-6",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-4",
+                  "mediaId": "MED2-NOV-ART-NUMSTRIP6-GAP-6",
                   "version": 1
                 }
               },
               {
-                "key": "gap-3",
+                "key": "gap-2",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-2",
                   "version": 1
                 }
               },
@@ -229,29 +229,29 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-4",
+        "mediaId": "MED2-NOV-ART-NUMSTRIP6-GAP-6",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une bande de nombres de un à six : la case du quatre est vide.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..6 in boxes (Geist font); box 4 is an empty dashed box.",
+        "altFr": "Une bande de nombres de un à six : la case du six est vide.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_typographic): Number strip 1..6 in boxes (Geist font); box 6 is an empty dashed box.",
         "usedBy": [
-          "MS:ms1119-1:choice:gap-4"
+          "MS:ms1119-1:choice:gap-6"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-2",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une bande de nombres de un à six : la case du trois est vide.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..6 in boxes (Geist font); box 3 is an empty dashed box.",
+        "altFr": "Une bande de nombres de un à six : la case du deux est vide.",
+        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_typographic): Number strip 1..6 in boxes (Geist font); box 2 is an empty dashed box.",
         "usedBy": [
-          "MS:ms1119-1:choice:gap-3"
+          "MS:ms1119-1:choice:gap-2"
         ]
       },
       {

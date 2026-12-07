@@ -151,15 +151,15 @@
           "key": "gs1111-3",
           "kind": "order_sequence",
           "objectiveId": "LAN.DISC.GS.01",
-          "introFr": "Écoute Sara raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »",
+          "introFr": "Écoute une petite fille raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range les images dans l’ordre du récit de Sara.",
+          "promptFr": "Range les images dans l’ordre de son récit.",
           "helpFr": "Écoute encore les mots : d’abord, ensuite, puis, enfin. Qu’a-t-elle fait en premier ?",
           "positiveFr": "Oui : elle a couru, elle a regardé un livre, elle a mangé, puis elle a dormi.",
-          "retryFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore le récit de Sara, mot à mot.",
+          "retryFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore son récit, mot à mot.",
           "params": {
             "items": [
               {
@@ -519,7 +519,7 @@
         "usedBy": [
           "GS:gs1111-3:intro_audio"
         ],
-        "transcriptFr": "Écoute Sara raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »"
+        "transcriptFr": "Écoute une petite fille raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-PROMPT",
@@ -531,7 +531,7 @@
         "usedBy": [
           "GS:gs1111-3:prompt_audio"
         ],
-        "transcriptFr": "Range les images dans l’ordre du récit de Sara."
+        "transcriptFr": "Range les images dans l’ordre de son récit."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-HELP",
@@ -567,7 +567,7 @@
         "usedBy": [
           "GS:gs1111-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore le récit de Sara, mot à mot."
+        "transcriptFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore son récit, mot à mot."
       }
     ]
   }
