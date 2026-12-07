@@ -1,0 +1,14 @@
+[publish-batch] edition lookups: exact
+[publish-batch] PS 2026-12-01 a4025f49bbbc0fa2ec4442ee11d7110e3b16651e13228e5580cffb74e05b1126 already_published
+[publish-batch] MS 2026-12-01 4fcff690460f40de59e27a9e8fc1c584fd56de0c1a947324c143f1cae53714b1 already_published
+[publish-batch] GS 2026-12-01 ab21cafebc0847c8927777e161d2a09943e8a85f0abe8aa935fe4f50589c8aea already_published
+[publish-batch] PS 2026-12-02 d6ddd3a15943bf3e640e78e08dbfbaceddf2a2a7b4296162e8308a030ecabd7a already_published
+[publish-batch] MS 2026-12-02 a3455b9c7d64a9d3a5196edffe7b5ffe24e1b7e207d4b64f53f0ef0a3f4809b5 already_published
+[publish-batch] GS 2026-12-02 22d6df70cee8e6c7fb60b6920fef7f4a5f2559d192d352d1c1c0a50a428ceea4 already_published
+[publish-batch] PS 2026-12-03 90aed4fe06a29f7e0987475a546a46f2a2cadbcd6ec14bfe32ac89d76dfec10e already_published
+[publish-batch] MS 2026-12-03 00ac26407ec467086ecd79fc19b910baebfcb6ecf6ce94e53f3579e6111fff4f already_published
+[publish-batch] GS 2026-12-03 2e6cf8ed82eadfe3b9f190c60abe4aba281ba8280483026610621f1ae6f0255f already_published
+[publish-batch] PS 2026-12-04 fa49db0b5456f75250ee0decf8fb705361c5f03ed263d21209bd665759db8024 already_published
+[publish-batch] MS 2026-12-04 c505f5a1d61d41e6048433b63bf8533ed38e435572614e2c7cb165e4e874d1db already_published
+[publish-batch] GS 2026-12-04 102849eb644e7e4e772b9b356e1ea8da35125c81b0430c71ffae4b0490f9a82a already_published
+[publish-batch] batch 1: plan only, nothing written to the server

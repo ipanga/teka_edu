@@ -1,0 +1,4 @@
+child-preview: SMTP_HOST must be 127.0.0.1 or localhost
+exit=
+child-preview: --day must be a real YYYY-MM-DD date
+day refusal exit=2

@@ -1,0 +1,3 @@
+{"q":"(default; server fixture day unset -> 2026-09-03)","status":200,"heading":"Éditions · septembre 2026 (69)","current":["septembre 2026 (69)"],"monthLinks":3,"rows":69}
+{"q":"?mois=2026-12","status":200,"heading":"Éditions · décembre 2026 (66)","current":["décembre 2026 (66)"],"monthLinks":3,"rows":66}
+{"q":"?mois=2026-09","status":200,"heading":"Éditions · septembre 2026 (69)","current":["septembre 2026 (69)"],"monthLinks":3,"rows":69}

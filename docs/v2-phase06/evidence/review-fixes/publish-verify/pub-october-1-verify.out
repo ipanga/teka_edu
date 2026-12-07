@@ -1,0 +1,8 @@
+[publish-batch] edition lookups: exact
+[publish-batch] PS 2026-10-01 03343f9b889d1c12507a88d4f99946f74fe53f223e39bbe779070a0625079826 already_published
+[publish-batch] MS 2026-10-01 f10050e1d272d56d76088acc0014a6016c5e9446ba55481b9874b4c938636b71 already_published
+[publish-batch] GS 2026-10-01 d4af7cf3fece47763ab855921a6fec90cb3a364c0c49b3d128239fd35644a4ab already_published
+[publish-batch] PS 2026-10-02 d2d4345681b1ead9bf61dcc4126ca6845e4e05455cbb979c09ffef37a1b211df already_published
+[publish-batch] MS 2026-10-02 f0d883044754b1ae9a0490387ba8202b8da541b4c59dc5b7f6828c40113ad079 already_published
+[publish-batch] GS 2026-10-02 24b005c31a3442d4741f5844198306a4772f885f176f96bcc723b98b41d1fec7 already_published
+[publish-batch] batch 1: plan only, nothing written to the server

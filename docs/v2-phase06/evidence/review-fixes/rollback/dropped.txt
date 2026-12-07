@@ -1,0 +1,3 @@
+dropped teka_test_p06b_rb_clean
+dropped teka_test_p06b_rb_dec
+dropped teka_test_p06b_rb_hash

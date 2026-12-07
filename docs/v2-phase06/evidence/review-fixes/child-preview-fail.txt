@@ -1,0 +1,9 @@
+== wrongpath
+child-preview: check: the unauthenticated child page answered 404, expected 303/307 to sign-in; server log kept: <tmp>
+exit=1; listeners on 4397 afterwards: 0
+== wrongport
+child-preview: check: the unauthenticated child page answered 000, expected 303/307 to sign-in; server log kept: <tmp>
+exit=1; listeners on 4397 afterwards: 0
+== wrongready
+child-preview: check: /api/health/ready (database probe) answered 404, expected 200 ready; server log kept: <tmp>
+exit=1; listeners on 4397 afterwards: 0
