@@ -1,0 +1,108 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
+      "version": 1,
+      "altFr": "Nino ramène la chèvre près de la maison et lui donne de l’eau.",
+      "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 4: back near the house and the stake, Nino holds the rope and places a bowl of water in front of the goat, which drinks; Sara stands beside them and gently pats the goat. Calm ending. Must NOT show: the garden plants being eaten, anyone running.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-02/GS",
+        "2026-11-04/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-GOAT-CHASE",
+      "version": 1,
+      "altFr": "Nino et sa sœur Sara courent dans la cour pour attraper la chèvre.",
+      "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 3: Nino and Sara run across the courtyard after the goat, which trots away from the garden with its loose rope; Sara stretches her arms to block the goat's way, Nino reaches for the rope. Friendly, playful mood, nobody hurts the goat. Must NOT show: the goat eating, a water bowl.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-02/GS",
+        "2026-11-04/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-GOAT-GARDEN",
+      "version": 1,
+      "altFr": "La corde s’est détachée : la chèvre mange les feuilles du potager.",
+      "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 2: the goat is inside the small vegetable garden eating the green leaves of the plants; its rope trails loose on the ground, clearly untied from the stake (the empty stake visible in the background). No person in the scene. Must NOT show: Nino, Sara, anyone chasing.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-02/GS",
+        "2026-11-04/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-GOAT-TIE",
+      "version": 1,
+      "altFr": "Le matin, Nino attache sa chèvre à un piquet, près de la maison.",
+      "brief": "Series « La chèvre de Nino » (4 wide scenes, same characters, same courtyard, same framing and scale across the series). Nino is the same boy as in MED2-OCT-ART-MS-TAP-ARRIVE (about 5, Congolese, short hair, blue T-shirt, orange shorts, sandals); Sara is the girl of the same picture (yellow dress, braids), here his older sister; the goat is the cream-white goat with curved horns of the library picture MED2-P04-ART-B3-PS-GOAT. Courtyard: ochre earth, the family house with a blue door, a small vegetable garden with green leafy plants. No text. Scene 1, morning light: Nino ties the goat's rope to a short wooden stake near the house; the goat stands calmly; a little grass around the stake. Sara does not appear. The vegetable garden is visible but far, at the side. Must NOT show: the goat eating garden plants, anyone running.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-02/GS",
+        "2026-11-04/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-WASH-CLOUDS",
+      "version": 1,
+      "altFr": "De gros nuages gris arrivent ; Sara montre le ciel à sa grand-mère.",
+      "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 2: big grey clouds come over the courtyard, the wind blows the clothes on the line; Sara points at the sky and her grandmother looks up. No rain drops yet. Must NOT show: anyone taking clothes down, rain, the inside of the house.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/MS",
+        "2026-11-25/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-WASH-FOLD",
+      "version": 1,
+      "altFr": "Dans la maison, Sara et sa grand-mère plient le linge sec ; dehors, il pleut.",
+      "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 4: inside the house, Sara and her grandmother sit and fold the dry clothes into a neat pile; through the open door or window, rain falls on the courtyard. Calm. Must NOT show: the clothesline being used, sun.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/MS",
+        "2026-11-25/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-WASH-HANG",
+      "version": 1,
+      "altFr": "Sara et sa grand-mère étendent le linge au soleil.",
+      "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 1, bright sun, blue sky: Sara hands a wet shirt to her grandmother, who pins clothes on the line; a basin of wet clothes on the ground. Must NOT show: clouds, rain, folding.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/MS",
+        "2026-11-25/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-WASH-RUN",
+      "version": 1,
+      "altFr": "Les premières gouttes tombent : Sara et sa grand-mère décrochent vite le linge.",
+      "brief": "Series « Le linge et la pluie » (4 wide scenes, same two characters, same courtyard, same framing and scale). Sara is the same girl as in MED2-OCT-ART-MS-TAP-ARRIVE (Congolese, yellow dress, braids); her grandmother (grand-mère) is an elderly Congolese woman in a colourful pagne and headscarf. A clothesline between two poles in the courtyard of the house with the blue door. No text. Scene 3: the first rain drops fall from a grey sky; Sara and her grandmother quickly take the clothes off the line and put them in a basket. Hurry but no fear. Must NOT show: folding, the inside of the house, sun.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-16/MS",
+        "2026-11-25/GS"
+      ]
+    }
+  ]
+}
