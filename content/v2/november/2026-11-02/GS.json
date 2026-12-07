@@ -163,13 +163,13 @@
           "objectiveId": "LAN.STORY.GS.02",
           "introFr": "Dans l’histoire, il y a Nino, sa grande sœur Sara et la chèvre. Sara se met devant la chèvre pour lui barrer le chemin. Nino attrape la corde.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+            "mediaId": "MED2-P04-ART-B3-PS-GOAT",
             "version": 1
           },
           "promptFr": "Touche l’image où Sara aide son frère à attraper la chèvre.",
-          "helpFr": "Cherche le moment où les deux enfants courent après la chèvre.",
+          "helpFr": "Comment Sara aide-t-elle ? Où se met-elle ?",
           "positiveFr": "Oui : Sara barre le chemin, et Nino attrape la corde. Ils s’aident.",
-          "retryFr": "Pas encore. Sara est aussi là à la fin, mais la chèvre est déjà rattrapée. Cherche quand elle court.",
+          "retryFr": "Pas encore. Pense à ce que fait Sara pour aider : où se met-elle ?",
           "params": {
             "choices": [
               {
@@ -239,7 +239,8 @@
         "altFr": "Une chèvre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1102-1:intro_illustration"
+          "GS:gs1102-1:intro_illustration",
+          "GS:gs1102-3:intro_illustration"
         ]
       },
       {
@@ -347,19 +348,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1102-2:choice:feuille"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un fanion.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1102-3:intro_illustration"
         ]
       },
       {
@@ -516,7 +504,7 @@
         "usedBy": [
           "GS:gs1102-3:help_audio"
         ],
-        "transcriptFr": "Cherche le moment où les deux enfants courent après la chèvre."
+        "transcriptFr": "Comment Sara aide-t-elle ? Où se met-elle ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1102-3-POS",
@@ -540,7 +528,7 @@
         "usedBy": [
           "GS:gs1102-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Sara est aussi là à la fin, mais la chèvre est déjà rattrapée. Cherche quand elle court."
+        "transcriptFr": "Pas encore. Pense à ce que fait Sara pour aider : où se met-elle ?"
       }
     ]
   }

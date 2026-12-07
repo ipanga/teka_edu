@@ -28,7 +28,7 @@
           },
           "promptFr": "Écoute : boum, ding, boum, ding, boum, ding. Touche la file qui va comme les sons.",
           "helpFr": "Un son, une image. Le premier son va avec la première image de la file. Suis la file avec ton doigt en redisant les sons.",
-          "positiveFr": "Oui : boum, ding, chacun son tour. Feuille, fleur, chacun son tour.",
+          "positiveFr": "Oui : boum, ding, chacun son tour. Feuille, fleur, chacune son tour.",
           "retryFr": "Pas encore. Les deux sons arrivent chacun leur tour, un seul à la fois.",
           "params": {
             "choices": [
@@ -92,7 +92,7 @@
           "promptFr": "Écoute : boum, boum, ding, boum, boum, ding. Touche la file qui va comme les sons.",
           "helpFr": "Un son, une image. Le premier son va avec la première image de la file. Suis la file avec ton doigt en redisant les sons.",
           "positiveFr": "Oui : deux « boum », puis un « ding ». Deux balles rouges, puis une bleue.",
-          "retryFr": "Pas encore. Écoute le morceau qui revient : deux fois le même son, puis l’autre.",
+          "retryFr": "Pas encore. Écoute encore les sons jusqu’au bout, puis suis chaque file avec ton doigt.",
           "params": {
             "choices": [
               {
@@ -153,9 +153,9 @@
             "version": 1
           },
           "promptFr": "Écoute : tchic, ding, ding, tchic, ding, ding, tchic. Quel instrument joue ensuite ?",
-          "helpFr": "Les maracas font « tchic », la cloche fait « ding ». Après chaque « tchic », combien de « ding » ?",
+          "helpFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?",
           "positiveFr": "Oui : après « tchic » viennent deux « ding ». C’est la cloche.",
-          "retryFr": "Pas encore. Redis le motif tout bas : tchic, ding, ding. Qu’est-ce qui suit un « tchic » ?",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
           "params": {
             "choices": [
               {
@@ -402,7 +402,7 @@
         "usedBy": [
           "MS:ms1118-1:positive_audio"
         ],
-        "transcriptFr": "Oui : boum, ding, chacun son tour. Feuille, fleur, chacun son tour."
+        "transcriptFr": "Oui : boum, ding, chacun son tour. Feuille, fleur, chacune son tour."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1118-1-RETRY",
@@ -474,7 +474,7 @@
         "usedBy": [
           "MS:ms1118-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute le morceau qui revient : deux fois le même son, puis l’autre."
+        "transcriptFr": "Pas encore. Écoute encore les sons jusqu’au bout, puis suis chaque file avec ton doigt."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1118-3-INTRO",
@@ -510,7 +510,7 @@
         "usedBy": [
           "MS:ms1118-3:help_audio"
         ],
-        "transcriptFr": "Les maracas font « tchic », la cloche fait « ding ». Après chaque « tchic », combien de « ding » ?"
+        "transcriptFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1118-3-POS",
@@ -534,7 +534,7 @@
         "usedBy": [
           "MS:ms1118-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Redis le motif tout bas : tchic, ding, ding. Qu’est-ce qui suit un « tchic » ?"
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
       }
     ]
   }

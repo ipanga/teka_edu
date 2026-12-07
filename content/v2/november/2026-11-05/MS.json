@@ -30,7 +30,7 @@
           "promptFr": "Écoute la voix : tchic, boum, tchic, boum, tchic. Quel instrument joue ensuite ?",
           "helpFr": "Les maracas font « tchic », le tam-tam fait « boum ». Redis le motif tout bas, et continue.",
           "positiveFr": "Oui : après « tchic » vient « boum ». C’est le tam-tam.",
-          "retryFr": "Pas encore. Écoute : tchic, boum, tchic, boum. Les deux sons reviennent chacun leur tour.",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
           "params": {
             "choices": [
               {
@@ -91,9 +91,9 @@
             "version": 1
           },
           "promptFr": "Écoute : ding, ding, tchic, ding, ding, tchic, ding, ding. Quel instrument joue ensuite ?",
-          "helpFr": "Le morceau qui revient, c’est : ding, ding, tchic. Après deux « ding », que vient-il ?",
+          "helpFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?",
           "positiveFr": "Oui : après deux « ding » vient « tchic ». Ce sont les maracas.",
-          "retryFr": "Pas encore. Compte les « ding » : un, deux. Puis vient toujours le même son.",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
           "params": {
             "choices": [
               {
@@ -370,7 +370,7 @@
         "usedBy": [
           "MS:ms1105-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : tchic, boum, tchic, boum. Les deux sons reviennent chacun leur tour."
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1105-2-INTRO",
@@ -406,7 +406,7 @@
         "usedBy": [
           "MS:ms1105-2:help_audio"
         ],
-        "transcriptFr": "Le morceau qui revient, c’est : ding, ding, tchic. Après deux « ding », que vient-il ?"
+        "transcriptFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1105-2-POS",
@@ -430,7 +430,7 @@
         "usedBy": [
           "MS:ms1105-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les « ding » : un, deux. Puis vient toujours le même son."
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1105-3-INTRO",

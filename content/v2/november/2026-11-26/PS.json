@@ -91,9 +91,9 @@
             "version": 1
           },
           "promptFr": "Dans l’histoire, qui a soif ?",
-          "helpFr": "L’animal qui a soif a fait « bêê ».",
+          "helpFr": "Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?",
           "positiveFr": "Oui : la chèvre a soif.",
-          "retryFr": "Pas encore. Celui qui a soif fait « bêê ». Qui fait « bêê » ?",
+          "retryFr": "Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?",
           "params": {
             "choices": [
               {
@@ -154,7 +154,7 @@
             "version": 1
           },
           "promptFr": "Dans l’histoire, qui fait « cui-cui » ?",
-          "helpFr": "Rappelle-toi l’histoire : la poule fait « cot-cot », la chèvre fait « bêê ». Qui fait « cui-cui » ?",
+          "helpFr": "Redis « cui-cui » tout doucement. Dans l’histoire, quel animal fait ce bruit ?",
           "positiveFr": "Oui : l’oiseau fait « cui-cui » dans le manguier.",
           "retryFr": "Pas encore. Écoute encore : « cui-cui ». Cet animal-là fait un autre bruit.",
           "params": {
@@ -418,7 +418,7 @@
         "usedBy": [
           "PS:ps1126-2:help_audio"
         ],
-        "transcriptFr": "L’animal qui a soif a fait « bêê »."
+        "transcriptFr": "Rappelle-toi l’histoire : la poule se promène, l’oiseau chante. Et qui a soif ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-2-POS",
@@ -442,7 +442,7 @@
         "usedBy": [
           "PS:ps1126-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Celui qui a soif fait « bêê ». Qui fait « bêê » ?"
+        "transcriptFr": "Pas encore. Écoute encore l’histoire dans ta tête : qui a soif, le matin ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-3-INTRO",
@@ -478,7 +478,7 @@
         "usedBy": [
           "PS:ps1126-3:help_audio"
         ],
-        "transcriptFr": "Rappelle-toi l’histoire : la poule fait « cot-cot », la chèvre fait « bêê ». Qui fait « cui-cui » ?"
+        "transcriptFr": "Redis « cui-cui » tout doucement. Dans l’histoire, quel animal fait ce bruit ?"
       },
       {
         "mediaId": "MED2-NOV-V-PS-1126-3-POS",

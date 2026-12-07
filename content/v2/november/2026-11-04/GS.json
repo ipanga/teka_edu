@@ -196,7 +196,7 @@
           "objectiveId": "LAN.PHON.GS.01",
           "introFr": "Un nouveau mot modèle : « bébé ». Les lèvres se ferment, puis s’ouvrent doucement. Dis-le avec moi.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Quel mot commence comme « bébé » ?",
@@ -421,13 +421,13 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une feuille de papier.",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1104-3:intro_illustration"

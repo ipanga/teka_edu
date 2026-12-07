@@ -91,9 +91,9 @@
             "version": 1
           },
           "promptFr": "Écoute : boum, tchic, tchic, boum, tchic, tchic, boum. Quel instrument joue ensuite ?",
-          "helpFr": "Le tam-tam fait « boum », les maracas font « tchic ». Après chaque « boum », qu’entends-tu ?",
+          "helpFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?",
           "positiveFr": "Oui : après « boum » viennent deux « tchic ». Ce sont les maracas.",
-          "retryFr": "Pas encore. Redis tout bas : boum, tchic, tchic. Qu’est-ce qui suit un « boum » ?",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
           "params": {
             "choices": [
               {
@@ -164,7 +164,7 @@
           "promptFr": "Écoute : ding, tchic, tchic, ding, tchic, tchic. Touche la file qui va comme les sons.",
           "helpFr": "Un son, une image. Le premier son va avec la première image de la file. Suis la file avec ton doigt en redisant les sons.",
           "positiveFr": "Oui : un « ding », puis deux « tchic ». Une tasse, puis deux coquillages.",
-          "retryFr": "Pas encore. Écoute le morceau qui revient : un son, puis deux fois l’autre.",
+          "retryFr": "Pas encore. Écoute encore les sons jusqu’au bout, puis suis chaque file avec ton doigt.",
           "params": {
             "choices": [
               {
@@ -475,7 +475,7 @@
         "usedBy": [
           "MS:ms1127-2:help_audio"
         ],
-        "transcriptFr": "Le tam-tam fait « boum », les maracas font « tchic ». Après chaque « boum », qu’entends-tu ?"
+        "transcriptFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1127-2-POS",
@@ -499,7 +499,7 @@
         "usedBy": [
           "MS:ms1127-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Redis tout bas : boum, tchic, tchic. Qu’est-ce qui suit un « boum » ?"
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1127-3-INTRO",
@@ -559,7 +559,7 @@
         "usedBy": [
           "MS:ms1127-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute le morceau qui revient : un son, puis deux fois l’autre."
+        "transcriptFr": "Pas encore. Écoute encore les sons jusqu’au bout, puis suis chaque file avec ton doigt."
       }
     ]
   }

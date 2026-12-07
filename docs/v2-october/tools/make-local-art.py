@@ -429,7 +429,8 @@ def render_split(lib, code, a, b):
 
 
 # Support geometry (fractions of the support picture): where an item rests ON it.
-ON_TOP = {"CHAIR": 0.50, "TABLE": 0.12, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 0.15, "BOOK": 0.10}
+ON_SINK = {"BANANA": 0.16}
+ON_TOP = {"CHAIR": 0.50, "TABLE": 0.20, "BASKET": 0.10, "BUCKET": 0.08, "BOWL": 0.15, "BOOK": 0.10}
 
 
 UNDER_CUT = {"CHAIR": 0.55, "TABLE": 0.25}
@@ -466,7 +467,9 @@ def render_pos(lib, item, rel, sup):
     elif rel == "ON":
         paste_bottom(im, stile, S // 2, ground)
         top = ground - stile.height + stile.height * ON_TOP.get(sup, 0.1)
-        paste_bottom(im, itile, S // 2, top + 6)
+        # some sprites carry their own ground shadow below the object (the banana): sink them so the object itself
+        # touches the surface (AI review round 2, m17)
+        paste_bottom(im, itile, S // 2, top + 6 + itile.height * ON_SINK.get(item, 0))
     else:  # IN: the item sinks into the container; the container's lower part is drawn again in front of it
         paste_bottom(im, stile, S // 2, ground)
         top = ground - stile.height

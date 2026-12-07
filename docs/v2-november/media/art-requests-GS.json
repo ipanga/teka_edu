@@ -187,6 +187,30 @@
       ]
     },
     {
+      "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
+      "version": 1,
+      "altFr": "La fille porte un seau plein d’eau, lourd, à deux mains.",
+      "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-LIGHT for the word « lourd » (heavy). Same girl as the October bucket pictures (MED2-P04-ART-B3-GS-BUCKET-CARRY: about 7, braids with beads, mint T-shirt, coral skirt, sandals), same blue bucket, same garden path, same framing and scale in both pictures; only the load and the posture differ. HERE: the bucket is filled to the brim, water clearly visible from above and a few drops splashing over the rim; she carries it with BOTH hands in front of her, knees bent, body leaning back, cheeks puffed with effort, small careful steps. The heaviness must be readable at 150 px. No text, no other person. Must NOT smile broadly or walk upright with one arm.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-26/GS"
+      ]
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
+      "version": 1,
+      "altFr": "La fille porte un seau vide, léger, d’une seule main.",
+      "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-HEAVY for the word « léger » (light). Same girl, same blue bucket, same garden path, same framing and scale as the HEAVY picture; only the load and the posture differ. HERE: the bucket is clearly EMPTY (inside visible, dry, no water); she swings it lightly at arm's length with ONE hand, walking upright and easily, relaxed smile. No text, no other person. Must NOT show any water in or around the bucket.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-11-26/GS"
+      ]
+    },
+    {
       "mediaId": "MED2-NOV-ART-GS-PORTRAIT-GRANDMA",
       "version": 1,
       "altFr": "La grand-mère de Sara, en pagne coloré et foulard.",

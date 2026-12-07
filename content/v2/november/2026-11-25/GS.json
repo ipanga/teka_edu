@@ -169,7 +169,7 @@
           "promptFr": "Touche ce que Sara raconte juste après les nuages.",
           "helpFr": "Redis le récit de Sara : d’abord, ensuite, après, enfin. Que dit-elle juste après les nuages ?",
           "positiveFr": "Oui : après les nuages, les gouttes tombent et elles décrochent le linge.",
-          "retryFr": "Pas encore. Le linge plié vient tout à la fin. Cherche le moment juste après les nuages.",
+          "retryFr": "Pas encore. Redis le récit de Sara dans l’ordre, puis cherche ce qui arrive juste après les nuages.",
           "params": {
             "choices": [
               {
@@ -516,7 +516,7 @@
         "usedBy": [
           "GS:gs1125-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Le linge plié vient tout à la fin. Cherche le moment juste après les nuages."
+        "transcriptFr": "Pas encore. Redis le récit de Sara dans l’ordre, puis cherche ce qui arrive juste après les nuages."
       }
     ]
   }

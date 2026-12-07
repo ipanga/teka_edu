@@ -52,7 +52,7 @@
                 "key": "partir",
                 "labelFr": "partir à l’école",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
                   "version": 1
                 }
               }
@@ -260,14 +260,14 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+        "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un enfant part à l’école au lever du soleil.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "altFr": "Le garçon part à l’école le matin, avec son sac.",
+        "contentDetail": "NEW (NOV-ILLUS-01, ai_generation): Replaces a girl picture inside a sequence where every other card shows the same boy (MED2-P04-ART-B3-PS-CHILD-WAKE, WASH-DAWN, BREAKFAST-DAWN, B4-PS-CHILD-SLEEP: a Congolese boy of about 5, short black hair, blue T-shirt at home). HERE: the same boy, now in a white short-sleeved school shirt and dark blue shorts, a small brown satchel across his body, stepping out of the house door into bright morning sunlight, sun low in the sky, cheerful. Same warm painted children's-book style as those pictures. No text, no other person. Must NOT be a girl, must NOT be night or evening.",
         "usedBy": [
           "PS:ps1119-1:item:partir"
         ]

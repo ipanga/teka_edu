@@ -155,7 +155,7 @@
           "promptFr": "Aujourd’hui, c’est samedi. Touche la bande où Oka est sur hier.",
           "helpFr": "Hier, c’est le jour juste avant aujourd’hui. Dis les jours jusqu’à samedi : lequel vient juste avant ?",
           "positiveFr": "Oui : hier, c’était vendredi, la cinquième case.",
-          "retryFr": "Pas encore. Hier, c’est le jour d’avant, pas le jour d’après. Dis les jours jusqu’à samedi.",
+          "retryFr": "Pas encore. Hier, c’est le jour juste avant aujourd’hui. Dis les jours dans l’ordre jusqu’à samedi.",
           "params": {
             "choices": [
               {
@@ -477,7 +477,7 @@
         "usedBy": [
           "GS:gs1124-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Hier, c’est le jour d’avant, pas le jour d’après. Dis les jours jusqu’à samedi."
+        "transcriptFr": "Pas encore. Hier, c’est le jour juste avant aujourd’hui. Dis les jours dans l’ordre jusqu’à samedi."
       }
     ]
   }

@@ -28,7 +28,7 @@
           },
           "promptFr": "Touche le groupe qui a le plus de cailloux.",
           "helpFr": "Compte chaque groupe en touchant chaque caillou une fois. Garde le nombre en tête.",
-          "positiveFr": "Oui : ce groupe a neuf cailloux. C’est le plus grand nombre.",
+          "positiveFr": "Oui : ce groupe a huit cailloux. C’est le plus grand nombre.",
           "retryFr": "Pas encore. Un groupe étalé paraît grand, mais compte bien chaque caillou.",
           "params": {
             "target": "most",
@@ -37,30 +37,30 @@
                 "key": "g1",
                 "labelFr": "premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
                   "version": 1
                 },
-                "quantity": 6,
+                "quantity": 7,
                 "distribution": "compact"
               },
               {
                 "key": "g2",
                 "labelFr": "deuxième groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
                   "version": 1
                 },
-                "quantity": 8,
+                "quantity": 6,
                 "distribution": "spread"
               },
               {
                 "key": "g3",
                 "labelFr": "troisième groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-COMPACT",
                   "version": 1
                 },
-                "quantity": 9,
+                "quantity": 8,
                 "distribution": "compact"
               }
             ]
@@ -164,7 +164,7 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche le groupe de fourmis qui a autant d’éléments que le modèle.",
+          "promptFr": "Touche le groupe où il y a autant de fourmis que de cailloux dans le modèle.",
           "helpFr": "Compte le modèle d’abord. Puis compte chaque groupe de fourmis.",
           "positiveFr": "Oui : sept cailloux et sept fourmis. C’est autant.",
           "retryFr": "Pas encore. Compte encore le modèle, puis les fourmis de chaque groupe.",
@@ -256,7 +256,7 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
         "version": 1,
         "kind": "illustration",
         "grades": [
@@ -265,10 +265,11 @@
         "altFr": "Un caillou.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1117-1:group:g1"
+          "GS:gs1117-1:group:g1",
+          "GS:gs1117-3:model"
         ],
         "group": {
-          "quantity": 6,
+          "quantity": 7,
           "layout": "COMPACT",
           "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
           "cells": [
@@ -293,14 +294,18 @@
               20
             ],
             [
-              20,
+              16,
+              28
+            ],
+            [
+              24,
               28
             ]
           ]
         }
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
@@ -312,7 +317,7 @@
           "GS:gs1117-1:group:g2"
         ],
         "group": {
-          "quantity": 8,
+          "quantity": 6,
           "layout": "SPREAD",
           "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
           "cells": [
@@ -323,14 +328,6 @@
             [
               20,
               6
-            ],
-            [
-              34,
-              6
-            ],
-            [
-              13,
-              20
             ],
             [
               27,
@@ -352,7 +349,7 @@
         }
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-COMPACT",
         "version": 1,
         "kind": "illustration",
         "grades": [
@@ -364,7 +361,7 @@
           "GS:gs1117-1:group:g3"
         ],
         "group": {
-          "quantity": 9,
+          "quantity": 8,
           "layout": "COMPACT",
           "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
           "cells": [
@@ -381,10 +378,6 @@
               12
             ],
             [
-              8,
-              20
-            ],
-            [
               16,
               20
             ],
@@ -393,15 +386,15 @@
               20
             ],
             [
-              32,
-              20
-            ],
-            [
-              16,
+              12,
               28
             ],
             [
-              24,
+              20,
+              28
+            ],
+            [
+              28,
               28
             ]
           ]
@@ -576,54 +569,6 @@
         "usedBy": [
           "GS:gs1117-3:intro_illustration"
         ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un caillou.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1117-3:model"
-        ],
-        "group": {
-          "quantity": 7,
-          "layout": "COMPACT",
-          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
-          "cells": [
-            [
-              16,
-              12
-            ],
-            [
-              24,
-              12
-            ],
-            [
-              12,
-              20
-            ],
-            [
-              20,
-              20
-            ],
-            [
-              28,
-              20
-            ],
-            [
-              16,
-              28
-            ],
-            [
-              24,
-              28
-            ]
-          ]
-        }
       },
       {
         "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
@@ -851,7 +796,7 @@
         "usedBy": [
           "GS:gs1117-1:positive_audio"
         ],
-        "transcriptFr": "Oui : ce groupe a neuf cailloux. C’est le plus grand nombre."
+        "transcriptFr": "Oui : ce groupe a huit cailloux. C’est le plus grand nombre."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1117-1-RETRY",
@@ -947,7 +892,7 @@
         "usedBy": [
           "GS:gs1117-3:prompt_audio"
         ],
-        "transcriptFr": "Touche le groupe de fourmis qui a autant d’éléments que le modèle."
+        "transcriptFr": "Touche le groupe où il y a autant de fourmis que de cailloux dans le modèle."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1117-3-HELP",

@@ -27,7 +27,7 @@
             "mediaId": "MED2-P04-ART-BOWL",
             "version": 1
           },
-          "promptFr": "Dis le nom de chaque fruit en tapant dans tes mains. Range-le : un clap ou deux claps.",
+          "promptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps.",
           "helpFr": "Dis le nom tout doucement, une main sous le menton. Chaque fois que le menton descend, c’est un clap.",
           "positiveFr": "Oui : « pomme » et « mangue », un clap. « O, range », « to, mate », « poi, vron », deux claps.",
           "retryFr": "Pas encore. Une image n’est pas au bon endroit. Redis son nom en tapant, lentement.",
@@ -541,7 +541,7 @@
         "usedBy": [
           "MS:ms1111-1:prompt_audio"
         ],
-        "transcriptFr": "Dis le nom de chaque fruit en tapant dans tes mains. Range-le : un clap ou deux claps."
+        "transcriptFr": "Dis le nom de chaque image en tapant dans tes mains. Range-la : un clap ou deux claps."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1111-1-HELP",

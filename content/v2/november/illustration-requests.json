@@ -227,6 +227,24 @@
       "status": "requested"
     },
     {
+      "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
+      "version": 1,
+      "altFr": "La fille porte un seau plein d’eau, lourd, à deux mains.",
+      "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-LIGHT for the word « lourd » (heavy). Same girl as the October bucket pictures (MED2-P04-ART-B3-GS-BUCKET-CARRY: about 7, braids with beads, mint T-shirt, coral skirt, sandals), same blue bucket, same garden path, same framing and scale in both pictures; only the load and the posture differ. HERE: the bucket is filled to the brim, water clearly visible from above and a few drops splashing over the rim; she carries it with BOTH hands in front of her, knees bent, body leaning back, cheeks puffed with effort, small careful steps. The heaviness must be readable at 150 px. No text, no other person. Must NOT smile broadly or walk upright with one arm.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
+      "version": 1,
+      "altFr": "La fille porte un seau vide, léger, d’une seule main.",
+      "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-HEAVY for the word « léger » (light). Same girl, same blue bucket, same garden path, same framing and scale as the HEAVY picture; only the load and the posture differ. HERE: the bucket is clearly EMPTY (inside visible, dry, no water); she swings it lightly at arm's length with ONE hand, walking upright and easily, relaxed smile. No text, no other person. Must NOT show any water in or around the bucket.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
       "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
       "version": 1,
       "altFr": "Nino ramène la chèvre près de la maison et lui donne de l’eau.",
@@ -416,10 +434,10 @@
       "status": "requested"
     },
     {
-      "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-2",
+      "mediaId": "MED2-NOV-ART-NUMSTRIP6-OKA-6",
       "version": 1,
-      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du deux.",
-      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 2.",
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du six.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 6.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested"
@@ -803,6 +821,15 @@
       "status": "requested"
     },
     {
+      "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
+      "version": 1,
+      "altFr": "Le garçon part à l’école le matin, avec son sac.",
+      "brief": "Replaces a girl picture inside a sequence where every other card shows the same boy (MED2-P04-ART-B3-PS-CHILD-WAKE, WASH-DAWN, BREAKFAST-DAWN, B4-PS-CHILD-SLEEP: a Congolese boy of about 5, short black hair, blue T-shirt at home). HERE: the same boy, now in a white short-sleeved school shirt and dark blue shorts, a small brown satchel across his body, stepping out of the house door into bright morning sunlight, sun low in the sky, cheerful. Same warm painted children's-book style as those pictures. No text, no other person. Must NOT be a girl, must NOT be night or evening.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
       "mediaId": "MED2-NOV-ART-ROW-BIRD-DOG-HEN-TURTLE-GOAT",
       "version": 1,
       "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, un chien, une poule, une tortue, une chèvre.",
@@ -857,10 +884,10 @@
       "status": "requested"
     },
     {
-      "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-TURTLE",
+      "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-TURTLE-BIRD",
       "version": 1,
-      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une tortue.",
-      "brief": "Row of 4 library animal sprites (CAT, HEN, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, une tortue, un oiseau.",
+      "brief": "Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, TURTLE, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested"

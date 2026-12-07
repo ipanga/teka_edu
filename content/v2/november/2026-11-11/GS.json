@@ -92,7 +92,7 @@
           "promptFr": "Range les images de la journée d’Oka dans le bon ordre.",
           "helpFr": "Qu’a-t-il fait avant de balayer ? Cela vient en premier.",
           "positiveFr": "Oui : il se réveille, il balaie, puis il rentre le soir.",
-          "retryFr": "Pas encore. Le mot « avant » est important : le réveil vient avant le balai.",
+          "retryFr": "Pas encore. Écoute encore Oka, et fais bien attention au mot « avant ».",
           "params": {
             "items": [
               {
@@ -151,55 +151,55 @@
           "key": "gs1111-3",
           "kind": "order_sequence",
           "objectiveId": "LAN.DISC.GS.01",
-          "introFr": "Écoute ce qu’un enfant raconte : « Je me suis réveillé au lever du jour. Je me suis lavé le visage. Ensuite, je suis parti à l’école. Enfin, le soir, j’ai dîné à la lumière de la lampe. »",
+          "introFr": "Écoute Sara raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range les images dans l’ordre de son récit.",
-          "helpFr": "Le récit commence au lever du jour. Que fait l’enfant juste après s’être lavé ?",
-          "positiveFr": "Oui : le réveil, la toilette, l’école, puis le dîner.",
-          "retryFr": "Pas encore. Écoute encore le récit : après le réveil, il se lave le visage.",
+          "promptFr": "Range les images dans l’ordre du récit de Sara.",
+          "helpFr": "Écoute encore les mots : d’abord, ensuite, puis, enfin. Qu’a-t-elle fait en premier ?",
+          "positiveFr": "Oui : elle a couru, elle a regardé un livre, elle a mangé, puis elle a dormi.",
+          "retryFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore le récit de Sara, mot à mot.",
           "params": {
             "items": [
               {
-                "key": "reveil",
-                "labelFr": "le réveil",
+                "key": "court",
+                "labelFr": "elle court",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
                   "version": 1
                 }
               },
               {
-                "key": "toilette",
-                "labelFr": "la toilette",
+                "key": "livre",
+                "labelFr": "le livre",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
                   "version": 1
                 }
               },
               {
-                "key": "ecole",
-                "labelFr": "l’école",
+                "key": "mange",
+                "labelFr": "elle mange",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
                   "version": 1
                 }
               },
               {
-                "key": "diner",
-                "labelFr": "le dîner",
+                "key": "dort",
+                "labelFr": "elle dort",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
                   "version": 1
                 }
               }
             ],
             "startOrder": [
-              "ecole",
-              "diner",
-              "reveil",
-              "toilette"
+              "dort",
+              "court",
+              "mange",
+              "livre"
             ]
           },
           "introAudio": {
@@ -294,7 +294,8 @@
         "altFr": "Oka, le petit okapi, salue de la patte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1111-2:intro_illustration"
+          "GS:gs1111-2:intro_illustration",
+          "GS:gs1111-3:intro_illustration"
         ]
       },
       {
@@ -337,68 +338,55 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une feuille de papier.",
+        "altFr": "Une fille court sous un arbre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1111-3:intro_illustration"
+          "GS:gs1111-3:item:court"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un enfant se réveille au lever du jour.",
+        "altFr": "Une fille regarde un livre sous un arbre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1111-3:item:reveil"
+          "GS:gs1111-3:item:livre"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-WASH-DAWN",
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un enfant se lave le visage au lever du jour.",
+        "altFr": "Une fille mange sous un arbre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1111-3:item:toilette"
+          "GS:gs1111-3:item:mange"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un enfant part à l’école au lever du soleil.",
+        "altFr": "Une fille dort sous un arbre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1111-3:item:ecole"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un enfant dîne à la lumière d’une lampe.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1111-3:item:diner"
+          "GS:gs1111-3:item:dort"
         ]
       },
       {
@@ -519,7 +507,7 @@
         "usedBy": [
           "GS:gs1111-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Le mot « avant » est important : le réveil vient avant le balai."
+        "transcriptFr": "Pas encore. Écoute encore Oka, et fais bien attention au mot « avant »."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-INTRO",
@@ -531,7 +519,7 @@
         "usedBy": [
           "GS:gs1111-3:intro_audio"
         ],
-        "transcriptFr": "Écoute ce qu’un enfant raconte : « Je me suis réveillé au lever du jour. Je me suis lavé le visage. Ensuite, je suis parti à l’école. Enfin, le soir, j’ai dîné à la lumière de la lampe. »"
+        "transcriptFr": "Écoute Sara raconter son après-midi sous le manguier : « D’abord, j’ai couru autour de l’arbre. Ensuite, j’ai regardé un livre. Puis j’ai mangé ma bouillie. Enfin, j’ai dormi un peu à l’ombre. »"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-PROMPT",
@@ -543,7 +531,7 @@
         "usedBy": [
           "GS:gs1111-3:prompt_audio"
         ],
-        "transcriptFr": "Range les images dans l’ordre de son récit."
+        "transcriptFr": "Range les images dans l’ordre du récit de Sara."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-HELP",
@@ -555,7 +543,7 @@
         "usedBy": [
           "GS:gs1111-3:help_audio"
         ],
-        "transcriptFr": "Le récit commence au lever du jour. Que fait l’enfant juste après s’être lavé ?"
+        "transcriptFr": "Écoute encore les mots : d’abord, ensuite, puis, enfin. Qu’a-t-elle fait en premier ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-POS",
@@ -567,7 +555,7 @@
         "usedBy": [
           "GS:gs1111-3:positive_audio"
         ],
-        "transcriptFr": "Oui : le réveil, la toilette, l’école, puis le dîner."
+        "transcriptFr": "Oui : elle a couru, elle a regardé un livre, elle a mangé, puis elle a dormi."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1111-3-RETRY",
@@ -579,7 +567,7 @@
         "usedBy": [
           "GS:gs1111-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore le récit : après le réveil, il se lave le visage."
+        "transcriptFr": "Pas encore. Ici, l’ordre ne se devine pas : écoute encore le récit de Sara, mot à mot."
       }
     ]
   }

@@ -24,13 +24,13 @@
           "objectiveId": "ART.SND.GS.01",
           "introFr": "Chaque instrument a sa voix. La voix va les imiter : le tam-tam fait « boum », la cloche fait « ding », les maracas font « tchic ». Un motif, c’est un morceau qui revient.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-MARACAS",
+            "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
             "version": 1
           },
           "promptFr": "Écoute : boum, ding, tchic, boum, ding, tchic, boum. Quel instrument joue ensuite ?",
           "helpFr": "Redis le motif avec moi en tapant doucement. Quel morceau revient toujours ?",
           "positiveFr": "Oui : le morceau est boum, ding, tchic. Après « boum » vient « ding » : la cloche.",
-          "retryFr": "Pas encore. Écoute le morceau qui revient : il a trois sons. Lequel suit « boum » ?",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
           "params": {
             "choices": [
               {
@@ -85,46 +85,46 @@
           "key": "gs1106-2",
           "kind": "listen_and_choose",
           "objectiveId": "ART.SND.GS.01",
-          "introFr": "Ce motif-ci a deux sons pareils, puis un autre. Écoute-le bien jusqu’au bout avant de choisir.",
+          "introFr": "Ce motif-ci est plus long : son morceau a quatre sons, et deux sont pareils. Écoute-le bien jusqu’au bout avant de choisir.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-BELL",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Écoute : boum, boum, tchic, boum, boum, tchic, boum. Qu’est-ce qui vient ensuite ?",
-          "helpFr": "Compte les « boum » de chaque morceau. Combien y en a-t-il avant « tchic » ?",
-          "positiveFr": "Oui : le morceau est boum, boum, tchic. Il faut encore un « boum » : le tam-tam.",
-          "retryFr": "Pas encore. Chaque morceau a deux « boum » avant « tchic ». Ici, on n’en a entendu qu’un.",
+          "promptFr": "Écoute : tchic, ding, boum, boum, tchic, ding, boum, boum, tchic, ding. Qu’est-ce qui vient ensuite ?",
+          "helpFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?",
+          "positiveFr": "Oui : le tam-tam, « boum ». Le morceau, c’est tchic, ding, boum, boum.",
+          "retryFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas.",
           "params": {
             "choices": [
               {
-                "key": "maracas",
-                "labelFr": "première image",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-MARACAS",
-                  "version": 1
-                }
-              },
-              {
-                "key": "tam-tam",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-DEC-ART-DRUM",
-                  "version": 1
-                }
-              },
-              {
                 "key": "cloche",
-                "labelFr": "troisième image",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-BELL",
                   "version": 1
                 }
               },
               {
+                "key": "maracas",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
                 "key": "sifflet",
-                "labelFr": "quatrième image",
+                "labelFr": "troisième image",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
                   "version": 1
                 }
               }
@@ -225,17 +225,16 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-DEC-ART-MARACAS",
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Des maracas.",
-        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A pair of maracas, alone.",
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
         "usedBy": [
-          "GS:gs1106-1:intro_illustration",
-          "GS:gs1106-2:choice:maracas"
+          "GS:gs1106-1:intro_illustration"
         ]
       },
       {
@@ -277,8 +276,33 @@
         "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One small hand bell, alone.",
         "usedBy": [
           "GS:gs1106-1:choice:cloche",
-          "GS:gs1106-2:intro_illustration",
           "GS:gs1106-2:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1106-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MARACAS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des maracas.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A pair of maracas, alone.",
+        "usedBy": [
+          "GS:gs1106-2:choice:maracas"
         ]
       },
       {
@@ -379,7 +403,7 @@
         "usedBy": [
           "GS:gs1106-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute le morceau qui revient : il a trois sons. Lequel suit « boum » ?"
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1106-2-INTRO",
@@ -391,7 +415,7 @@
         "usedBy": [
           "GS:gs1106-2:intro_audio"
         ],
-        "transcriptFr": "Ce motif-ci a deux sons pareils, puis un autre. Écoute-le bien jusqu’au bout avant de choisir."
+        "transcriptFr": "Ce motif-ci est plus long : son morceau a quatre sons, et deux sont pareils. Écoute-le bien jusqu’au bout avant de choisir."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1106-2-PROMPT",
@@ -403,7 +427,7 @@
         "usedBy": [
           "GS:gs1106-2:prompt_audio"
         ],
-        "transcriptFr": "Écoute : boum, boum, tchic, boum, boum, tchic, boum. Qu’est-ce qui vient ensuite ?"
+        "transcriptFr": "Écoute : tchic, ding, boum, boum, tchic, ding, boum, boum, tchic, ding. Qu’est-ce qui vient ensuite ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1106-2-HELP",
@@ -415,7 +439,7 @@
         "usedBy": [
           "GS:gs1106-2:help_audio"
         ],
-        "transcriptFr": "Compte les « boum » de chaque morceau. Combien y en a-t-il avant « tchic » ?"
+        "transcriptFr": "Redis tout le motif avec moi, en tapant doucement. Quel morceau revient ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1106-2-POS",
@@ -427,7 +451,7 @@
         "usedBy": [
           "GS:gs1106-2:positive_audio"
         ],
-        "transcriptFr": "Oui : le morceau est boum, boum, tchic. Il faut encore un « boum » : le tam-tam."
+        "transcriptFr": "Oui : le tam-tam, « boum ». Le morceau, c’est tchic, ding, boum, boum."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1106-2-RETRY",
@@ -439,7 +463,7 @@
         "usedBy": [
           "GS:gs1106-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Chaque morceau a deux « boum » avant « tchic ». Ici, on n’en a entendu qu’un."
+        "transcriptFr": "Pas encore. Écoute encore le motif jusqu’au bout, puis redis-le tout bas."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1106-3-INTRO",

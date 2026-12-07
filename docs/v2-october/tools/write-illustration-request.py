@@ -28,6 +28,9 @@ SERIES_REFS = {"FACE": ["MED2-DEC-ART-CHILD-LOOKS@1", "MED2-DEC-ART-CHILD-SMELLS
                # November series (October series names never use these keys)
                "GOAT": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-P04-ART-B3-PS-GOAT@1", "MED2-OCT-ART-GS-GARDEN-WATER@1"],
                "WASH": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-DEC-ART-STORY-WASH@1", "MED2-P04-ART-B2-GS-RAIN@1"],
+               # November round 2: the heavy/light bucket pair and the boy leaving for school
+               "BUCKET": ["MED2-P04-ART-B3-GS-BUCKET-CARRY@1", "MED2-P04-ART-B3-GS-BUCKET-TAKE@1"],
+               "BOY": ["MED2-P04-ART-B3-PS-CHILD-WAKE@1", "MED2-P04-ART-WASH-DAWN@1", "MED2-P04-ART-B4-PS-CHILD-SLEEP@1"],
                "PORTRAIT": ["MED2-OCT-ART-MS-TAP-ARRIVE@1", "MED2-DEC-ART-STORY-WASH@1"]}
 SIZE = {"square": "square 1:1, 1254x1254", "wide": "landscape 3:2, 1536x1024"}
 STYLE = ("Style: match the attached reference pictures exactly (the approved Teka Edu \"Le jardin d'Oka\" library): professional "
@@ -135,7 +138,7 @@ def main():
             for x in SERIES_REFS.get(series(r["mediaId"]), []):
                 if x not in refs:
                     refs.append(x)
-        refs = refs[:7]
+        refs = refs[:9]  # 9 since November round 2 (a batch can mix two series that each need their own references)
         ref_files = []
         for ref in refs:
             dst = bd / "refs" / (ref + ".webp")

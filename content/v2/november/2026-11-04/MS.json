@@ -96,7 +96,7 @@
           "promptFr": "Que fait la chèvre quand la corde se détache ? Touche l’image.",
           "helpFr": "Elle a faim. Où va une chèvre qui a faim, dans l’histoire ?",
           "positiveFr": "Oui : elle va dans le potager et mange les feuilles.",
-          "retryFr": "Pas encore. La chèvre a faim : cherche l’image où elle mange.",
+          "retryFr": "Pas encore. La chèvre a faim. Où va-t-elle quand la corde se détache ?",
           "params": {
             "choices": [
               {
@@ -159,7 +159,7 @@
           "promptFr": "Touche l’image de la fin de l’histoire.",
           "helpFr": "La fin, c’est le dernier moment. Que fait Nino pour sa chèvre, tout à la fin ?",
           "positiveFr": "Oui : à la fin, Nino donne de l’eau à sa chèvre, et Sara la caresse.",
-          "retryFr": "Pas encore. À la fin, la chèvre n’est plus dans le potager : elle est revenue près de la maison.",
+          "retryFr": "Pas encore. Ce moment arrive plus tôt. Que fait Nino quand la chèvre est rattrapée ?",
           "params": {
             "choices": [
               {
@@ -409,7 +409,7 @@
         "usedBy": [
           "MS:ms1104-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. La chèvre a faim : cherche l’image où elle mange."
+        "transcriptFr": "Pas encore. La chèvre a faim. Où va-t-elle quand la corde se détache ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1104-3-INTRO",
@@ -469,7 +469,7 @@
         "usedBy": [
           "MS:ms1104-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. À la fin, la chèvre n’est plus dans le potager : elle est revenue près de la maison."
+        "transcriptFr": "Pas encore. Ce moment arrive plus tôt. Que fait Nino quand la chèvre est rattrapée ?"
       }
     ]
   }

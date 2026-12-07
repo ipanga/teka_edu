@@ -120,7 +120,7 @@
           },
           "promptFr": "Écoute bien : « dix ». Touche ce nombre.",
           "helpFr": "Redis le mot tout doucement. Il y a des nombres qui sonnent presque pareil.",
-          "positiveFr": "Oui : « dix » s’écrit avec un un et un zéro.",
+          "positiveFr": "Oui : « dix » s’écrit avec le chiffre un et le chiffre zéro.",
           "retryFr": "Pas encore. Écoute encore : « dix », ce n’est pas « six ». Redis-le tout doucement, puis cherche.",
           "params": {
             "choices": [
@@ -599,7 +599,7 @@
         "usedBy": [
           "GS:gs1103-2:positive_audio"
         ],
-        "transcriptFr": "Oui : « dix » s’écrit avec un un et un zéro."
+        "transcriptFr": "Oui : « dix » s’écrit avec le chiffre un et le chiffre zéro."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1103-2-RETRY",

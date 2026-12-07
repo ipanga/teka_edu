@@ -147,7 +147,7 @@
           },
           "promptFr": "Mets dans le panier d’Oka une pomme de plus que Sara.",
           "helpFr": "Sara en a six. Une de plus, c’est le nombre d’après six. Compte en posant chaque pomme.",
-          "positiveFr": "Oui : sept et encore une, cela fait huit pommes pour Oka.",
+          "positiveFr": "Oui : six et encore une, cela fait sept pommes pour Oka.",
           "retryFr": "Pas encore. Compte les pommes du panier. Il en faut une de plus que six.",
           "params": {
             "token": {
@@ -485,7 +485,7 @@
         "usedBy": [
           "GS:gs1109-3:positive_audio"
         ],
-        "transcriptFr": "Oui : sept et encore une, cela fait huit pommes pour Oka."
+        "transcriptFr": "Oui : six et encore une, cela fait sept pommes pour Oka."
       },
       {
         "mediaId": "MED2-NOV-V-GS-1109-3-RETRY",

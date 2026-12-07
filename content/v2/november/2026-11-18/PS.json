@@ -11,7 +11,7 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Pose la tasse sur la table",
+      "titleFr": "Pose la tasse sur la natte",
       "parentSummaryFr": "Votre enfant écoute une petite phrase d’action (« Oka pose la tasse sur la natte ») et touche l’image qui va avec. Puis il retrouve le chien qui est sur la chaise, et range des images : la banane dans un objet, ou à côté. À la maison, si vous voulez, demandez-lui de poser un objet dans une boîte, puis à côté. C’est facultatif.",
       "objectiveIds": [
         "TEM.SPACE.PS.01",

@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Six bouchons, pas un de plus",
-      "parentSummaryFr": "Votre enfant pose exactement six bouchons comme le modèle, puis partage huit bouchons entre un bol et une tasse, et trouve le groupe qui a le plus de poissons, même quand les poissons sont serrés. À la maison, si vous voulez, demandez-lui de mettre six cuillères sur la table, pas une de plus. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant pose exactement six bouchons comme le modèle, puis partage six bouchons : quatre dans le bol, deux dans la tasse. Il trouve aussi le groupe qui a le plus de poissons, même quand les poissons sont serrés. À la maison, si vous voulez, demandez-lui de mettre six cuillères sur la table, pas une de plus. C’est facultatif.",
       "objectiveIds": [
         "MAT.CARD.MS.01"
       ],

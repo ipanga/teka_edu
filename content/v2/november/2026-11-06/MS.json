@@ -11,8 +11,8 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Premier, deuxième, troisième : le rang dans la file",
-      "parentSummaryFr": "Votre enfant retrouve la place d’un animal dans une file qui part d’un fanion : le troisième, le deuxième, le quatrième. On compte toujours depuis le fanion. À la maison, si vous voulez, alignez quelques jouets et demandez « Qui est le troisième ? Qui est le quatrième ? ». C’est facultatif.",
+      "titleFr": "Deuxième, cinquième, quatrième : le rang dans la file",
+      "parentSummaryFr": "Votre enfant retrouve la place d’un animal dans une file qui part d’un fanion : le deuxième, le cinquième, le quatrième, dans des files de cinq puis six animaux. On compte toujours depuis le fanion. À la maison, si vous voulez, alignez six jouets et demandez « Qui est le cinquième ? ». C’est facultatif.",
       "objectiveIds": [
         "MAT.ORD.MS.01"
       ],
@@ -21,72 +21,9 @@
           "key": "ms1106-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.01",
-          "introFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Ensuite viennent le deuxième, puis le troisième.",
+          "introFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Les files ont ici cinq animaux.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
-            "version": 1
-          },
-          "promptFr": "Touche la file où la tortue est la troisième.",
-          "helpFr": "Pose ton doigt sur le fanion. Compte les animaux en les touchant : un, deux, trois.",
-          "positiveFr": "Oui : un, deux, trois. Depuis le fanion, la tortue est la troisième.",
-          "retryFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à trois.",
-          "params": {
-            "choices": [
-              {
-                "key": "tortue-2",
-                "labelFr": "première image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
-                  "version": 1
-                }
-              },
-              {
-                "key": "tortue-4",
-                "labelFr": "deuxième image",
-                "illustration": {
-                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-TURTLE",
-                  "version": 1
-                }
-              },
-              {
-                "key": "tortue-3",
-                "labelFr": "troisième image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
-                  "version": 1
-                }
-              }
-            ],
-            "correctKey": "tortue-3"
-          },
-          "introAudio": {
-            "mediaId": "MED2-NOV-V-MS-1106-1-INTRO",
-            "version": 1
-          },
-          "promptAudio": {
-            "mediaId": "MED2-NOV-V-MS-1106-1-PROMPT",
-            "version": 1
-          },
-          "helpAudio": {
-            "mediaId": "MED2-NOV-V-MS-1106-1-HELP",
-            "version": 1
-          },
-          "positiveAudio": {
-            "mediaId": "MED2-NOV-V-MS-1106-1-POS",
-            "version": 1
-          },
-          "retryAudio": {
-            "mediaId": "MED2-NOV-V-MS-1106-1-RETRY",
-            "version": 1
-          }
-        },
-        {
-          "key": "ms1106-2",
-          "kind": "listen_and_choose",
-          "objectiveId": "MAT.ORD.MS.01",
-          "introFr": "Les files ont maintenant cinq animaux. On regarde toujours depuis le fanion : le premier est le plus près.",
-          "introIllustration": {
-            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Touche la file où la poule est la deuxième.",
@@ -123,6 +60,69 @@
             "correctKey": "poule-2"
           },
           "introAudio": {
+            "mediaId": "MED2-NOV-V-MS-1106-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-NOV-V-MS-1106-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-NOV-V-MS-1106-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-NOV-V-MS-1106-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-NOV-V-MS-1106-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1106-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Maintenant, les files ont six animaux. Pour trouver un rang, on compte depuis le fanion, un animal à la fois.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la file où l’oiseau est le cinquième.",
+          "helpFr": "Pose ton doigt sur le premier, près du fanion, et compte jusqu’à cinq.",
+          "positiveFr": "Oui : un, deux, trois, quatre, cinq. Depuis le fanion, l’oiseau est le cinquième.",
+          "retryFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à cinq.",
+          "params": {
+            "choices": [
+              {
+                "key": "oiseau-4",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-BIRD-DOG-TURTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau-6",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-TURTLE-BIRD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau-5",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "oiseau-5"
+          },
+          "introAudio": {
             "mediaId": "MED2-NOV-V-MS-1106-2-INTRO",
             "version": 1
           },
@@ -147,9 +147,9 @@
           "key": "ms1106-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.01",
-          "introFr": "Dernière file : six animaux. Pour trouver un rang, on compte un animal à la fois, sans en sauter.",
+          "introFr": "Dernière file : six animaux encore. Pour trouver un rang, on compte un animal à la fois, sans en sauter.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
           "promptFr": "Touche la file où le chien est le quatrième.",
@@ -216,57 +216,18 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1106-1:intro_illustration",
           "MS:ms1106-2:intro_illustration",
           "MS:ms1106-3:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une tortue, une poule, un chien.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, TURTLE, HEN, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms1106-1:choice:tortue-2"
-        ]
-      },
-      {
-        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-TURTLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une tortue.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, HEN, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms1106-1:choice:tortue-4"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une tortue, un chien.",
-        "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 4 library animal sprites (CAT, HEN, TURTLE, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms1106-1:choice:tortue-3"
         ]
       },
       {
@@ -279,7 +240,7 @@
         "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une chèvre, un chat, une tortue.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (HEN, CHICK, GOAT, CAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-2:choice:poule-1"
+          "MS:ms1106-1:choice:poule-1"
         ]
       },
       {
@@ -292,7 +253,7 @@
         "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, une chèvre, un chat, une tortue, une poule.",
         "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 5 library animal sprites (CHICK, GOAT, CAT, TURTLE, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-2:choice:poule-5"
+          "MS:ms1106-1:choice:poule-5"
         ]
       },
       {
@@ -305,7 +266,48 @@
         "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un poussin, une chèvre, un chat.",
         "contentDetail": "REUSED (OCT-ILLUS-01 candidate, local_composite): Row of 5 library animal sprites (TURTLE, HEN, CHICK, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
         "usedBy": [
-          "MS:ms1106-2:choice:poule-2"
+          "MS:ms1106-1:choice:poule-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-BIRD-DOG-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une chèvre, un oiseau, un chien, une tortue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, GOAT, BIRD, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1106-2:choice:oiseau-4",
+          "MS:ms1106-3:choice:chien-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-TURTLE-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, une tortue, un oiseau.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, TURTLE, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1106-2:choice:oiseau-6"
+        ]
+      },
+      {
+        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, un oiseau, une tortue.",
+        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1106-2:choice:oiseau-5",
+          "MS:ms1106-3:choice:chien-3"
         ]
       },
       {
@@ -322,32 +324,6 @@
         ]
       },
       {
-        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-DOG-GOAT-BIRD-TURTLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, un chien, une chèvre, un oiseau, une tortue.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, DOG, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms1106-3:choice:chien-3"
-        ]
-      },
-      {
-        "mediaId": "MED2-NOV-ART-ROW-CAT-HEN-GOAT-BIRD-DOG-TURTLE",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une chèvre, un oiseau, un chien, une tortue.",
-        "contentDetail": "NEW (NOV-ILLUS-01, local_composite): Row of 6 library animal sprites (CAT, HEN, GOAT, BIRD, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
-        "usedBy": [
-          "MS:ms1106-3:choice:chien-5"
-        ]
-      },
-      {
         "mediaId": "MED2-NOV-V-MS-1106-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -357,7 +333,7 @@
         "usedBy": [
           "MS:ms1106-1:intro_audio"
         ],
-        "transcriptFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Ensuite viennent le deuxième, puis le troisième."
+        "transcriptFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Les files ont ici cinq animaux."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-PROMPT",
@@ -369,7 +345,7 @@
         "usedBy": [
           "MS:ms1106-1:prompt_audio"
         ],
-        "transcriptFr": "Touche la file où la tortue est la troisième."
+        "transcriptFr": "Touche la file où la poule est la deuxième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-HELP",
@@ -381,7 +357,7 @@
         "usedBy": [
           "MS:ms1106-1:help_audio"
         ],
-        "transcriptFr": "Pose ton doigt sur le fanion. Compte les animaux en les touchant : un, deux, trois."
+        "transcriptFr": "Pose ton doigt sur le fanion. Le premier animal, puis le deuxième : est-ce la poule ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-POS",
@@ -393,7 +369,7 @@
         "usedBy": [
           "MS:ms1106-1:positive_audio"
         ],
-        "transcriptFr": "Oui : un, deux, trois. Depuis le fanion, la tortue est la troisième."
+        "transcriptFr": "Oui : un, deux. La poule est la deuxième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-1-RETRY",
@@ -405,7 +381,7 @@
         "usedBy": [
           "MS:ms1106-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à trois."
+        "transcriptFr": "Pas encore. Compte depuis le fanion : un, deux. Arrête-toi à deux."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-INTRO",
@@ -417,7 +393,7 @@
         "usedBy": [
           "MS:ms1106-2:intro_audio"
         ],
-        "transcriptFr": "Les files ont maintenant cinq animaux. On regarde toujours depuis le fanion : le premier est le plus près."
+        "transcriptFr": "Maintenant, les files ont six animaux. Pour trouver un rang, on compte depuis le fanion, un animal à la fois."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-PROMPT",
@@ -429,7 +405,7 @@
         "usedBy": [
           "MS:ms1106-2:prompt_audio"
         ],
-        "transcriptFr": "Touche la file où la poule est la deuxième."
+        "transcriptFr": "Touche la file où l’oiseau est le cinquième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-HELP",
@@ -441,7 +417,7 @@
         "usedBy": [
           "MS:ms1106-2:help_audio"
         ],
-        "transcriptFr": "Pose ton doigt sur le fanion. Le premier animal, puis le deuxième : est-ce la poule ?"
+        "transcriptFr": "Pose ton doigt sur le premier, près du fanion, et compte jusqu’à cinq."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-POS",
@@ -453,7 +429,7 @@
         "usedBy": [
           "MS:ms1106-2:positive_audio"
         ],
-        "transcriptFr": "Oui : un, deux. La poule est la deuxième."
+        "transcriptFr": "Oui : un, deux, trois, quatre, cinq. Depuis le fanion, l’oiseau est le cinquième."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-2-RETRY",
@@ -465,7 +441,7 @@
         "usedBy": [
           "MS:ms1106-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte depuis le fanion : un, deux. Arrête-toi à deux."
+        "transcriptFr": "Pas encore. Compte depuis le fanion, un animal à la fois, et arrête-toi à cinq."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-3-INTRO",
@@ -477,7 +453,7 @@
         "usedBy": [
           "MS:ms1106-3:intro_audio"
         ],
-        "transcriptFr": "Dernière file : six animaux. Pour trouver un rang, on compte un animal à la fois, sans en sauter."
+        "transcriptFr": "Dernière file : six animaux encore. Pour trouver un rang, on compte un animal à la fois, sans en sauter."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1106-3-PROMPT",

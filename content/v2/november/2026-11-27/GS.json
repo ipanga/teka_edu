@@ -28,7 +28,7 @@
             "version": 1
           },
           "promptFr": "Touche la lettre du début de « Nino ».",
-          "helpFr": "Dis le nom de chaque lettre, puis dis « Nino ». Quelle lettre entends-tu au début ?",
+          "helpFr": "Dis « Nino » tout doucement. Pense à d’autres mots qui commencent pareil, comme « nez » ou « nid ». Quelle lettre écrit ce début ?",
           "positiveFr": "Oui : « Nino » commence par la lettre N.",
           "retryFr": "Pas encore. Redis « Nino » tout doucement, puis le nom de chaque lettre.",
           "params": {
@@ -494,7 +494,7 @@
         "usedBy": [
           "GS:gs1127-1:help_audio"
         ],
-        "transcriptFr": "Dis le nom de chaque lettre, puis dis « Nino ». Quelle lettre entends-tu au début ?"
+        "transcriptFr": "Dis « Nino » tout doucement. Pense à d’autres mots qui commencent pareil, comme « nez » ou « nid ». Quelle lettre écrit ce début ?"
       },
       {
         "mediaId": "MED2-NOV-V-GS-1127-1-POS",

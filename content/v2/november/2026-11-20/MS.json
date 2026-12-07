@@ -28,7 +28,7 @@
             "version": 1
           },
           "promptFr": "Quelle pièce finit le haut de la fusée ?",
-          "helpFr": "Le haut d’une fusée est pointu, pour aller vite dans le ciel. Quelle forme a une pointe ?",
+          "helpFr": "Le haut d’une fusée est pointu, pour aller vite dans le ciel. Quelle forme a une seule pointe, tout en haut ?",
           "positiveFr": "Oui : le triangle fait la pointe de la fusée.",
           "retryFr": "Pas encore. Cherche la forme qui a une pointe en haut.",
           "params": {
@@ -406,7 +406,7 @@
         "usedBy": [
           "MS:ms1120-1:help_audio"
         ],
-        "transcriptFr": "Le haut d’une fusée est pointu, pour aller vite dans le ciel. Quelle forme a une pointe ?"
+        "transcriptFr": "Le haut d’une fusée est pointu, pour aller vite dans le ciel. Quelle forme a une seule pointe, tout en haut ?"
       },
       {
         "mediaId": "MED2-NOV-V-MS-1120-1-POS",

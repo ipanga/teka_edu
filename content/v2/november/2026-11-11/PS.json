@@ -28,9 +28,9 @@
             "version": 1
           },
           "promptFr": "Touche le pain.",
-          "helpFr": "Le pain, on le coupe en tranches. Il est doré.",
+          "helpFr": "Écoute bien : « le pain ». Redis-le avec moi, puis montre-le.",
           "positiveFr": "Oui, c’est le pain.",
-          "retryFr": "Pas encore. Écoute : « le pain ». Cherche ce qui est doré, qu’on mange.",
+          "retryFr": "Pas encore. Écoute encore : « le pain ». Redis-le, puis cherche-le.",
           "params": {
             "choices": [
               {
@@ -414,7 +414,7 @@
         "usedBy": [
           "PS:ps1111-1:help_audio"
         ],
-        "transcriptFr": "Le pain, on le coupe en tranches. Il est doré."
+        "transcriptFr": "Écoute bien : « le pain ». Redis-le avec moi, puis montre-le."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-1-POS",
@@ -438,7 +438,7 @@
         "usedBy": [
           "PS:ps1111-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « le pain ». Cherche ce qui est doré, qu’on mange."
+        "transcriptFr": "Pas encore. Écoute encore : « le pain ». Redis-le, puis cherche-le."
       },
       {
         "mediaId": "MED2-NOV-V-PS-1111-2-INTRO",

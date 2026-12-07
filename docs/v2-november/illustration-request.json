@@ -4,6 +4,88 @@
  "items": [
   {
    "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-BUCKET-HEAVY",
+   "file": "MED2-NOV-ART-GS-BUCKET-HEAVY.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1119"
+   ],
+   "slots": [
+    "2026-11-26/GS"
+   ],
+   "altFr": "La fille porte un seau plein d’eau, lourd, à deux mains.",
+   "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-LIGHT for the word « lourd » (heavy). Same girl as the October bucket pictures (MED2-P04-ART-B3-GS-BUCKET-CARRY: about 7, braids with beads, mint T-shirt, coral skirt, sandals), same blue bucket, same garden path, same framing and scale in both pictures; only the load and the posture differ. HERE: the bucket is filled to the brim, water clearly visible from above and a few drops splashing over the rim; she carries it with BOTH hands in front of her, knees bent, body leaning back, cheeks puffed with effort, small careful steps. The heaviness must be readable at 150 px. No text, no other person. Must NOT smile broadly or walk upright with one arm.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1119 gs1126-2 choice (answer) (LAN.VOC.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-NOV-ART-GS-BUCKET-LIGHT",
+   "file": "MED2-NOV-ART-GS-BUCKET-LIGHT.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1119"
+   ],
+   "slots": [
+    "2026-11-26/GS"
+   ],
+   "altFr": "La fille porte un seau vide, léger, d’une seule main.",
+   "brief": "Matched pair with MED2-NOV-ART-GS-BUCKET-HEAVY for the word « léger » (light). Same girl, same blue bucket, same garden path, same framing and scale as the HEAVY picture; only the load and the posture differ. HERE: the bucket is clearly EMPTY (inside visible, dry, no water); she swings it lightly at arm's length with ONE hand, walking upright and easily, relaxed smile. No text, no other person. Must NOT show any water in or around the bucket.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
+    "MED2-OCT-ART-MS-TAP-ARRIVE@1",
+    "MED2-P04-ART-B3-PS-GOAT@1",
+    "MED2-OCT-ART-GS-GARDEN-WATER@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "LAN.VOC.GS.02"
+   ],
+   "uses": [
+    "LSN2-GS-1119 gs1126-2 choice (LAN.VOC.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B01-GS",
    "mediaId": "MED2-NOV-ART-GS-GOAT-BACK",
    "file": "MED2-NOV-ART-GS-GOAT-BACK.png",
    "aspect": "wide",
@@ -25,6 +107,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -48,7 +132,7 @@
     "LSN2-MS-1103 ms1104-1 item (LAN.STORY.MS.01, order_sequence)",
     "LSN2-MS-1103 ms1104-2 choice (LAN.STORY.MS.01, listen_and_choose)",
     "LSN2-MS-1103 ms1104-3 choice (answer) (LAN.STORY.MS.01, listen_and_choose)",
-    "LSN2-GS-1111 gs1116-2 choice (answer) (LAN.STORY.GS.02, listen_and_choose)"
+    "LSN2-GS-1111 gs1116-2 choice (LAN.STORY.GS.02, listen_and_choose)"
    ]
   },
   {
@@ -74,6 +158,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -96,6 +182,7 @@
     "LSN2-GS-1101 gs1102-3 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
     "LSN2-MS-1103 ms1104-1 item (LAN.STORY.MS.01, order_sequence)",
     "LSN2-MS-1103 ms1104-3 choice (LAN.STORY.MS.01, listen_and_choose)",
+    "LSN2-GS-1111 gs1116-2 choice (answer) (LAN.STORY.GS.02, listen_and_choose)",
     "LSN2-MS-1118 ms1125-2 item (LAN.STORY.MS.01, order_sequence)"
    ]
   },
@@ -124,6 +211,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -174,6 +263,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -221,6 +312,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -262,6 +355,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -303,6 +398,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -346,6 +443,8 @@
     "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
     "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
     "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-BUCKET-CARRY@1",
+    "MED2-P04-ART-B3-GS-BUCKET-TAKE@1",
     "MED2-OCT-ART-MS-TAP-ARRIVE@1",
     "MED2-P04-ART-B3-PS-GOAT@1",
     "MED2-OCT-ART-GS-GARDEN-WATER@1"
@@ -460,9 +559,11 @@
     "LAN.STORY.GS.01",
     "LAN.STORY.MS.01",
     "LAN.SYN.GS.01",
+    "LAN.VOC.GS.01",
     "LAN.VOC.GS.02"
    ],
    "uses": [
+    "LSN2-GS-1110 gs1113-1 choice (answer) (LAN.VOC.GS.01, listen_and_choose)",
     "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
     "LSN2-GS-1114 gs1119-2 choice (LAN.SYN.GS.01, listen_and_choose)",
     "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
@@ -513,9 +614,11 @@
    "objectives": [
     "LAN.DISC.GS.01",
     "LAN.STORY.MS.01",
+    "LAN.VOC.GS.01",
     "LAN.VOC.GS.02"
    ],
    "uses": [
+    "LSN2-GS-1110 gs1113-1 choice (LAN.VOC.GS.01, listen_and_choose)",
     "LSN2-MS-1111 ms1116-1 item (LAN.STORY.MS.01, order_sequence)",
     "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
     "LSN2-GS-1119 gs1126-1 choice (LAN.VOC.GS.02, listen_and_choose)",
@@ -572,6 +675,49 @@
     "LSN2-GS-1118 gs1125-1 item (LAN.DISC.GS.01, order_sequence)",
     "LSN2-GS-1118 gs1125-3 choice (answer) (LAN.DISC.GS.01, listen_and_choose)",
     "LSN2-GS-1119 gs1126-1 choice (answer) (LAN.VOC.GS.02, listen_and_choose)"
+   ]
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-NOV-ART-PS-BOY-SCHOOL",
+   "file": "MED2-NOV-ART-PS-BOY-SCHOOL.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-MS-1116",
+    "LSN2-PS-1114"
+   ],
+   "slots": [
+    "2026-11-19/PS",
+    "2026-11-23/MS"
+   ],
+   "altFr": "Le garçon part à l’école le matin, avec son sac.",
+   "brief": "Replaces a girl picture inside a sequence where every other card shows the same boy (MED2-P04-ART-B3-PS-CHILD-WAKE, WASH-DAWN, BREAKFAST-DAWN, B4-PS-CHILD-SLEEP: a Congolese boy of about 5, short black hair, blue T-shirt at home). HERE: the same boy, now in a white short-sleeved school shirt and dark blue shorts, a small brown satchel across his body, stepping out of the house door into bright morning sunlight, sun low in the sky, cheerful. Same warm painted children's-book style as those pictures. No text, no other person. Must NOT be a girl, must NOT be night or evening.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-PS-CHILD-WAKE@1",
+    "MED2-P04-ART-WASH-DAWN@1",
+    "MED2-P04-ART-B4-PS-CHILD-SLEEP@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "to generate",
+   "objectives": [
+    "TEM.TIME.MS.01",
+    "TEM.TIME.PS.01"
+   ],
+   "uses": [
+    "LSN2-PS-1114 ps1119-1 item (TEM.TIME.PS.01, order_sequence)",
+    "LSN2-MS-1116 ms1123-2 item (TEM.TIME.MS.01, order_sequence)"
    ]
   }
  ]

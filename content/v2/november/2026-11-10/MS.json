@@ -152,10 +152,10 @@
             "mediaId": "MED2-P04-ART-B4-GS-STRING",
             "version": 1
           },
-          "promptFr": "Mets dans le panier trois perles, et encore une.",
+          "promptFr": "Mets sur le fil trois perles, et encore une.",
           "helpFr": "Pose trois perles en comptant : une, deux, trois. Puis encore une.",
           "positiveFr": "Oui : trois perles et encore une, cela fait quatre perles.",
-          "retryFr": "Pas encore. Compte les perles du panier. Il en faut trois, et une de plus.",
+          "retryFr": "Pas encore. Compte les perles du fil. Il en faut trois, et une de plus.",
           "params": {
             "token": {
               "labelFr": "une perle",
@@ -168,10 +168,10 @@
             "targets": [
               {
                 "key": "panier",
-                "labelFr": "le panier",
+                "labelFr": "le fil",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-BASKET",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
+                  "version": 1
                 },
                 "count": 4
               }
@@ -322,7 +322,8 @@
         "altFr": "Un fil à enfiler.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1110-3:intro_illustration"
+          "MS:ms1110-3:intro_illustration",
+          "MS:ms1110-3:target:panier"
         ]
       },
       {
@@ -336,19 +337,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1110-3:token"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-ART-BASKET",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un panier tressé, vide.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1110-3:target:panier"
         ]
       },
       {
@@ -493,7 +481,7 @@
         "usedBy": [
           "MS:ms1110-3:prompt_audio"
         ],
-        "transcriptFr": "Mets dans le panier trois perles, et encore une."
+        "transcriptFr": "Mets sur le fil trois perles, et encore une."
       },
       {
         "mediaId": "MED2-NOV-V-MS-1110-3-HELP",
@@ -529,7 +517,7 @@
         "usedBy": [
           "MS:ms1110-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Compte les perles du panier. Il en faut trois, et une de plus."
+        "transcriptFr": "Pas encore. Compte les perles du fil. Il en faut trois, et une de plus."
       }
     ]
   }
