@@ -1,0 +1,94 @@
+{
+  "day": "2027-01-11",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-11",
+        "plans": 1,
+        "duringVacation": [
+          false
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 0,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": false,
+        "labelInNote": false,
+        "planLineFacultative": 0,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 92,
+        "vacationCards": 12,
+        "badWords": 0
+      },
+      "isVacation": false
+    },
+    "MS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-11",
+        "plans": 1,
+        "duringVacation": [
+          false
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 0,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": false,
+        "labelInNote": false,
+        "planLineFacultative": 0,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 92,
+        "vacationCards": 12,
+        "badWords": 0
+      },
+      "isVacation": false
+    },
+    "GS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-11",
+        "plans": 1,
+        "duringVacation": [
+          false
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 0,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": false,
+        "labelInNote": false,
+        "planLineFacultative": 0,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 92,
+        "vacationCards": 12,
+        "badWords": 0
+      },
+      "isVacation": false
+    }
+  },
+  "nonGetRequests": 0
+}

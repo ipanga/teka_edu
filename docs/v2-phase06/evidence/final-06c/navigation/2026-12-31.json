@@ -1,0 +1,224 @@
+{
+  "day": "2026-12-31",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "dayView": {
+        "day": "2026-12-31",
+        "plans": 1,
+        "titleMatches": true
+      },
+      "libraryStatus": 200,
+      "library": {
+        "2026-09": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21,
+          "sample": "Bonjour, les objets d’Oka"
+        },
+        "ambiguous:2026-09+2026-12": {
+          "listed": 2,
+          "coversLoaded": 2,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 2,
+          "sample": "Les couleurs du marché"
+        },
+        "2026-10": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Les objets du jardin d’Oka"
+        },
+        "2026-11": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21,
+          "sample": "La poule cherche son poussin"
+        },
+        "2026-12": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21,
+          "sample": "Les mots de la pluie"
+        }
+      },
+      "libraryMediaStatuses": {
+        "200": 53
+      },
+      "opened": {
+        "2026-09": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "ambiguous:2026-09+2026-12": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-10": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-11": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-12": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        }
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "dayView": {
+        "day": "2026-12-31",
+        "plans": 1,
+        "titleMatches": true
+      },
+      "libraryStatus": 200,
+      "library": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Qui fait quoi dans la cour ?"
+        },
+        "2026-10": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Devine l’objet d’Oka"
+        },
+        "2026-11": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21,
+          "sample": "La chèvre de Nino"
+        },
+        "2026-12": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Les mots de la saison des pluies"
+        }
+      },
+      "libraryMediaStatuses": {
+        "200": 62
+      },
+      "opened": {
+        "2026-09": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-10": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-11": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-12": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        }
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "dayView": {
+        "day": "2026-12-31",
+        "plans": 1,
+        "titleMatches": true
+      },
+      "libraryStatus": 200,
+      "library": {
+        "2026-09": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Les mots précis d’Oka"
+        },
+        "2026-10": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Les verbes du potager"
+        },
+        "2026-11": {
+          "listed": 21,
+          "coversLoaded": 21,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 21,
+          "sample": "Pourquoi la chèvre est-elle partie ?"
+        },
+        "2026-12": {
+          "listed": 22,
+          "coversLoaded": 22,
+          "coversBroken": 0,
+          "noCover": 0,
+          "playable": 22,
+          "sample": "Les mots précis de la pluie"
+        }
+      },
+      "libraryMediaStatuses": {
+        "200": 60
+      },
+      "opened": {
+        "2026-09": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-10": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-11": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        },
+        "2026-12": {
+          "titleShown": true,
+          "posts": 0,
+          "noSoundPanel": false
+        }
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

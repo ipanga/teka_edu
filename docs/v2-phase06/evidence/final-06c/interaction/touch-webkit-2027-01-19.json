@@ -1,0 +1,39 @@
+{
+  "mode": "touch",
+  "day": "2027-01-19",
+  "engine": "webkit",
+  "result": "passed",
+  "grades": {
+    "MS": {
+      "result": "passed",
+      "title": "Le motif qui manque",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "La ficelle pour comparer",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ]
+    }
+  },
+  "browserVersion": "27.2"
+}

@@ -1,0 +1,132 @@
+{
+  "mode": "answers",
+  "day": "2027-01-07",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Vacances : où se cache la balle ?",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 3,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 3,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Vacances : les syllabes des animaux",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "sort_by_group",
+          "markers": 0,
+          "bravo": false,
+          "cards": 13,
+          "sets": 4,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Vacances : promenade sur le plan",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "order_sequence",
+          "markers": 0,
+          "bravo": false,
+          "cards": 10,
+          "sets": 2,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

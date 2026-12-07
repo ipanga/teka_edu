@@ -1,0 +1,123 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-11",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 1,
+    "daysPassed": 1,
+    "assignments": 3,
+    "assignmentsPassed": 3,
+    "perGrade": {
+      "PS": "1/1",
+      "MS": "1/1",
+      "GS": "1/1"
+    },
+    "checks": 646,
+    "axeFindings": 0,
+    "retriesChecked": 9,
+    "groupsChecked": 0,
+    "picturesChecked": 40,
+    "mixedKindLessons": 1,
+    "mixedKindLessonsPassed": 1,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 7.73,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "listen_and_choose",
+      "sort_by_group"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-11-18",
+      "batch": "3",
+      "result": "passed",
+      "checks": 646,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-11-18",
+      "batch": "3",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Pose la tasse sur la natte",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "illustrations": 14,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 6.21,
+      "playerMediaRequests": 22,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-18",
+      "batch": "3",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Le motif des sons",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.73,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-18",
+      "batch": "3",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Oka saute de deux cases",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 8,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.2,
+      "playerMediaRequests": 13,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

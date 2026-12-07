@@ -1,0 +1,132 @@
+{
+  "mode": "answers",
+  "day": "2026-12-03",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Écoute bien la fin du mot",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Clap, clap : les syllabes",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Le son [s] au début du mot",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

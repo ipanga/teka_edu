@@ -1,0 +1,127 @@
+{
+  "day": "2026-10-01",
+  "batch": "1",
+  "result": "passed",
+  "checks": 646,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 7,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 6.11,
+        "sizes": {
+          "512x512": 4,
+          "437x399": 2,
+          "418x418": 3,
+          "1024x683": 1,
+          "341x512": 2
+        }
+      },
+      "title": "Les objets du jardin d’Oka",
+      "lessonId": "pilot.october.LSN2-PS-1001",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 6,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 6.93,
+        "sizes": {
+          "437x399": 1,
+          "288x288": 2,
+          "512x512": 4,
+          "430x406": 1,
+          "416x420": 1,
+          "341x512": 3
+        }
+      },
+      "title": "Devine l’objet d’Oka",
+      "lessonId": "pilot.october.LSN2-MS-1001",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 6,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 10.26,
+        "sizes": {
+          "512x512": 6,
+          "430x406": 1,
+          "416x420": 1
+        }
+      },
+      "title": "Les verbes du potager",
+      "lessonId": "pilot.october.LSN2-GS-1001",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 8
+}

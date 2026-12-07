@@ -1,0 +1,128 @@
+{
+  "day": "2027-01-27",
+  "batch": "4",
+  "result": "passed",
+  "checks": 665,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 6,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 6.74,
+        "sizes": {
+          "288x288": 3,
+          "480x480": 1,
+          "430x407": 2,
+          "512x512": 2
+        }
+      },
+      "title": "Le poussin grandit",
+      "lessonId": "pilot.january.LSN2-PS-0117",
+      "kinds": [
+        "listen_and_choose",
+        "build_collection",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 14,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.18,
+        "sizes": {
+          "512x512": 13,
+          "480x480": 1
+        }
+      },
+      "title": "Formes, solides et pièces",
+      "lessonId": "pilot.january.LSN2-MS-0117",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 22,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 10,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 9.95,
+        "sizes": {
+          "512x512": 9,
+          "480x480": 1,
+          "1024x440": 3
+        }
+      },
+      "title": "Le nombre sur la bande",
+      "lessonId": "pilot.january.LSN2-GS-0117",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 23,
+        "audio": 7,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 48,
+  "hoverChecks": 16
+}

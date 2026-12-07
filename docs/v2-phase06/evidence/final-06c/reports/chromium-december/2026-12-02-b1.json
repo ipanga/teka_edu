@@ -1,0 +1,126 @@
+{
+  "day": "2026-12-02",
+  "batch": "1",
+  "result": "passed",
+  "checks": 657,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 10.35,
+        "sizes": {
+          "288x288": 2,
+          "470x318": 1,
+          "512x512": 2,
+          "256x256": 2
+        }
+      },
+      "title": "Une feuille pour chaque tortue",
+      "lessonId": "pilot.december.LSN2-PS-1202",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 7,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 9.1,
+        "sizes": {
+          "256x256": 5,
+          "512x260": 1,
+          "512x350": 1,
+          "288x288": 2,
+          "438x400": 1
+        }
+      },
+      "title": "Autant de fruits",
+      "lessonId": "pilot.december.LSN2-MS-1202",
+      "kinds": [
+        "build_collection",
+        "match_equal_sets",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 11.01,
+        "sizes": {
+          "512x350": 2,
+          "512x512": 9,
+          "620x286": 1
+        }
+      },
+      "title": "Jusqu’à dix",
+      "lessonId": "pilot.december.LSN2-GS-1202",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 9,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "match_equal_sets"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 48,
+  "hoverChecks": 12
+}

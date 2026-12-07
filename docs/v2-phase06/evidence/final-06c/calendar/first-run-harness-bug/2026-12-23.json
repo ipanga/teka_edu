@@ -1,0 +1,91 @@
+{
+  "day": "2026-12-23",
+  "result": "failed",
+  "grades": {
+    "PS": {
+      "result": "failed",
+      "api": {
+        "day": "2026-12-23",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bonjour <prénom> ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi."
+      },
+      "parent": {
+        "note": false,
+        "labelInNote": false,
+        "planLineFacultative": 1,
+        "badWords": 1
+      },
+      "library": {
+        "cards": 82,
+        "vacationCards": 3,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "MS": {
+      "result": "failed",
+      "api": {
+        "day": "2026-12-23",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bonjour <prénom> ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi."
+      },
+      "parent": {
+        "note": false,
+        "labelInNote": false,
+        "planLineFacultative": 1,
+        "badWords": 1
+      },
+      "library": {
+        "cards": 82,
+        "vacationCards": 3,
+        "badWords": 1
+      },
+      "isVacation": true
+    },
+    "GS": {
+      "result": "failed",
+      "api": {
+        "day": "2026-12-23",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bonjour <prénom> ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi."
+      },
+      "parent": {
+        "note": false,
+        "labelInNote": false,
+        "planLineFacultative": 1,
+        "badWords": 1
+      },
+      "library": {
+        "cards": 82,
+        "vacationCards": 3,
+        "badWords": 1
+      },
+      "isVacation": true
+    }
+  },
+  "nonGetRequests": 0
+}

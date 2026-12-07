@@ -1,0 +1,5 @@
+october: 66/66 receipt rows match a single visible published DB edition with the same content_sha256
+november: 63/63 receipt rows match a single visible published DB edition with the same content_sha256
+december: 66/66 receipt rows match a single visible published DB edition with the same content_sha256
+january: 57/57 receipt rows match a single visible published DB edition with the same content_sha256
+mismatches: 0; DB editions without a receipt row: 0

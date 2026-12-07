@@ -1,0 +1,10 @@
+October 2026 local fixture browser probe (chromium 156.0.8078.4)
+days passed 1/1; assignments passed 3/3 (PS 1/1, MS 1/1, GS 1/1); checks 646; axe findings 0
+wrong answers -> retry checked 9; quantity groups drawn checked 0; pictures-on-screen checked 36
+app layout defect observations (lesson still played): {}
+mixed-kind lessons 1/1; sort_by_group with 3 groups 0/0; lessons with 768x512 pictures 0; max audio 10.26 s (0 lessons > 15 s)
+
+day        b gr result retry max s  kinds
+2026-10-01 1 PS passed 3     6.11   listen_and_choose,listen_and_choose,listen_and_choose
+2026-10-01 1 MS passed 3     6.93   listen_and_choose,listen_and_choose,listen_and_choose
+2026-10-01 1 GS passed 3     10.26  listen_and_choose,listen_and_choose,order_sequence

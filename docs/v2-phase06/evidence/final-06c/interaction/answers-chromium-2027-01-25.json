@@ -1,0 +1,132 @@
+{
+  "mode": "answers",
+  "day": "2027-01-25",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "Bêê, ouaf !",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "disclosures": [
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "guided_practice",
+          "markers": 0,
+          "bravo": false,
+          "cards": 3,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Six en chiffre, six en objets",
+      "kinds": [
+        "match_equal_sets",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "match_equal_sets",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "disclosures": [
+        {
+          "kind": "match_equal_sets",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Je compose une image avec des formes",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "sort_by_group",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "disclosures": [
+        {
+          "kind": "sort_by_group",
+          "markers": 0,
+          "bravo": false,
+          "cards": 17,
+          "sets": 4,
+          "uniform": true
+        },
+        {
+          "kind": "listen_and_choose",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        },
+        {
+          "kind": "guided_practice",
+          "markers": 0,
+          "bravo": false,
+          "cards": 4,
+          "sets": 1,
+          "uniform": true
+        }
+      ]
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

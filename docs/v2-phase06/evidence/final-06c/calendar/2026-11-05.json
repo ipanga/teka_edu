@@ -1,0 +1,94 @@
+{
+  "day": "2026-11-05",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "api": {
+        "day": "2026-11-05",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bonjour <prénom> ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 48,
+        "vacationCards": 1,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "MS": {
+      "result": "passed",
+      "api": {
+        "day": "2026-11-05",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bonjour <prénom> ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 48,
+        "vacationCards": 1,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "GS": {
+      "result": "passed",
+      "api": {
+        "day": "2026-11-05",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bonjour <prénom> ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 48,
+        "vacationCards": 1,
+        "badWords": 0
+      },
+      "isVacation": true
+    }
+  },
+  "nonGetRequests": 0
+}

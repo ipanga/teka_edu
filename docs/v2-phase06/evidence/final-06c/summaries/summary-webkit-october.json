@@ -1,0 +1,121 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-10",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 1,
+    "daysPassed": 1,
+    "assignments": 3,
+    "assignmentsPassed": 3,
+    "perGrade": {
+      "PS": "1/1",
+      "MS": "1/1",
+      "GS": "1/1"
+    },
+    "checks": 613,
+    "axeFindings": 0,
+    "retriesChecked": 6,
+    "groupsChecked": 0,
+    "picturesChecked": 33,
+    "mixedKindLessons": 0,
+    "mixedKindLessonsPassed": 0,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 10.17,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "guided_practice",
+      "listen_and_choose"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-10-09",
+      "batch": "2",
+      "result": "passed",
+      "checks": 613,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-10-09",
+      "batch": "2",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Oka pousse, Oka porte",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 8,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.7,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-10-09",
+      "batch": "2",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Où lit la fille ?",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.53,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-10-09",
+      "batch": "2",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Mais, alors, parce que",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 8,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.17,
+      "playerMediaRequests": 15,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

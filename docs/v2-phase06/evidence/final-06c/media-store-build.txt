@@ -1,0 +1,8 @@
+args: --out /private/tmp/teka-p06c-final/media-store /private/tmp/teka-v2-phase05b.Wl0K8L/media /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/media-root-v1 /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v5 /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-december-2026-r3/media-root /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-january-2027/media-root-v1
+185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b  entries=1278 files=1194 verified=1194  from /private/tmp/teka-v2-phase05b.Wl0K8L/media
+c263de2d112060e271f62df4003a305244eaecc70905a79574a88364a4e072f1  entries=1368 files=1296 verified=1296  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-october-2026/media-root-v1
+11ecd2922d8a78fce80a47ea029e717c21df1d02716cb1a8915cdd45089034b1  entries=1343 files=1250 verified=1250  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v5
+5ffdea1b159fe2d9eb94a5fb4e0a3b5805544eddcbc93b508c3d7bd6e0f44018  entries=1264 files=1157 verified=1157  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-december-2026-r3/media-root
+30f837329a29ff1554123e87b7b68a553289e472aee91508870f9e12e20ecbcc  entries=1211 files=1138 verified=1138  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-january-2027/media-root-v1
+store /private/tmp/teka-p06c-final/media-store: 5 manifests (manifests.txt, first = shared art)
+exit 0

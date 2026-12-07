@@ -1,0 +1,129 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-11",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 1,
+    "daysPassed": 1,
+    "assignments": 3,
+    "assignmentsPassed": 3,
+    "perGrade": {
+      "PS": "1/1",
+      "MS": "1/1",
+      "GS": "1/1"
+    },
+    "checks": 703,
+    "axeFindings": 0,
+    "retriesChecked": 9,
+    "groupsChecked": 8,
+    "picturesChecked": 48,
+    "mixedKindLessons": 3,
+    "mixedKindLessonsPassed": 3,
+    "sortWith3Groups": 1,
+    "sortWith3GroupsPassed": 1,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 10.88,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "build_collection",
+      "compare_quantities",
+      "listen_and_choose",
+      "match_equal_sets",
+      "sort_by_group"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-11-03",
+      "batch": "1",
+      "result": "passed",
+      "checks": 703,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "chromium",
+      "browserVersion": "156.0.8078.4"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-11-03",
+      "batch": "1",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Une graine pour chaque poule",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "illustrations": 6,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.77,
+      "playerMediaRequests": 10,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-03",
+      "batch": "1",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Cinq en points, cinq en chiffre",
+      "kinds": [
+        "sort_by_group",
+        "match_equal_sets",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 20,
+      "illustrations": 20,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.88,
+      "playerMediaRequests": 20,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-11-03",
+      "batch": "1",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Le nombre sous toutes ses formes",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "illustrations": 16,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.85,
+      "playerMediaRequests": 24,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

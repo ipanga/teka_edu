@@ -1,0 +1,69 @@
+{
+  "mode": "keyboard",
+  "day": "2027-01-15",
+  "engine": "chromium",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "J’écoute le mot, je le redis",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "keyboard": {
+        "tabPresses": 16,
+        "focusedActivations": 10,
+        "withVisibleFocusStyle": 10
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Les poussins de la poule",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "fresh": true,
+      "played": [
+        "order_sequence",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "keyboard": {
+        "tabPresses": 17,
+        "focusedActivations": 13,
+        "withVisibleFocusStyle": 13
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Le chariot, l’arbre et la fusée",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "fresh": true,
+      "played": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "keyboard": {
+        "tabPresses": 18,
+        "focusedActivations": 10,
+        "withVisibleFocusStyle": 10
+      }
+    }
+  },
+  "browserVersion": "156.0.8078.4"
+}

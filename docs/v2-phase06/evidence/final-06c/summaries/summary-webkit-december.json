@@ -1,0 +1,122 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "month": "2026-12",
+  "otherMonthReportsIgnored": 0,
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 1,
+    "daysPassed": 1,
+    "assignments": 3,
+    "assignmentsPassed": 3,
+    "perGrade": {
+      "PS": "1/1",
+      "MS": "1/1",
+      "GS": "1/1"
+    },
+    "checks": 655,
+    "axeFindings": 0,
+    "retriesChecked": 9,
+    "groupsChecked": 3,
+    "picturesChecked": 37,
+    "mixedKindLessons": 1,
+    "mixedKindLessonsPassed": 1,
+    "sortWith3Groups": 0,
+    "sortWith3GroupsPassed": 0,
+    "lessonsWithWidePictures": 0,
+    "maxAudioSeconds": 10.03,
+    "lessonsWithAudioOver15s": 0,
+    "kinds": [
+      "build_collection",
+      "listen_and_choose",
+      "match_equal_sets"
+    ],
+    "appDefectObservations": {}
+  },
+  "days": [
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "result": "passed",
+      "checks": 655,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Rouge, bleu, rouge, bleu",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.97,
+      "playerMediaRequests": 15,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Cinq, c’est trois et deux",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 13,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.33,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-17",
+      "batch": "3",
+      "grade": "GS",
+      "result": "passed",
+      "title": "La suite qui grandit",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.03,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    }
+  ]
+}

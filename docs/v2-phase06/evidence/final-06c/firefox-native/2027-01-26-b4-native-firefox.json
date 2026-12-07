@@ -1,0 +1,47 @@
+{
+  "engine": "native-firefox-bidi",
+  "day": "2027-01-26",
+  "batch": "4",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "title": "J’ai mal, je le dis",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "MS": {
+      "result": "passed",
+      "title": "Mes sens et mon corps à moi",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "resumedAfterReload": true
+    },
+    "GS": {
+      "result": "passed",
+      "title": "Une lettre, un son du début",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "resumedAfterReload": true
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "failures": [],
+  "month": "january",
+  "origin": "http://localhost:4430",
+  "browserVersion": "Mozilla Firefox 161.0.1"
+}

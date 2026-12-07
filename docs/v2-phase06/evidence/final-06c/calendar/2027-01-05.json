@@ -1,0 +1,94 @@
+{
+  "day": "2027-01-05",
+  "result": "passed",
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-05",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 88,
+        "vacationCards": 9,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "MS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-05",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 88,
+        "vacationCards": 9,
+        "badWords": 0
+      },
+      "isVacation": true
+    },
+    "GS": {
+      "result": "passed",
+      "api": {
+        "day": "2027-01-05",
+        "plans": 1,
+        "duringVacation": [
+          true
+        ]
+      },
+      "home": {
+        "badWordsMatched": [],
+        "badge": 1,
+        "playOffered": 1,
+        "badWords": 0,
+        "greeting": "Bravo <prénom> ! Tes jeux du jour sont finis."
+      },
+      "parent": {
+        "note": true,
+        "labelInNote": true,
+        "planLineFacultative": 1,
+        "badWords": 0
+      },
+      "library": {
+        "cards": 88,
+        "vacationCards": 9,
+        "badWords": 0
+      },
+      "isVacation": true
+    }
+  },
+  "nonGetRequests": 0
+}

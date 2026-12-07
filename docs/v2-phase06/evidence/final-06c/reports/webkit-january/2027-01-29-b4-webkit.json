@@ -1,0 +1,132 @@
+{
+  "day": "2027-01-29",
+  "batch": "4",
+  "result": "passed",
+  "checks": 644,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 5.94,
+        "sizes": {
+          "512x512": 6,
+          "438x400": 1,
+          "480x480": 1,
+          "288x288": 1,
+          "431x406": 1
+        }
+      },
+      "title": "Le grand jeu de janvier",
+      "lessonId": "pilot.january.LSN2-PS-0119",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 7,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 8.88,
+        "sizes": {
+          "1024x440": 4,
+          "512x512": 5,
+          "288x288": 1,
+          "438x400": 1,
+          "418x418": 1
+        }
+      },
+      "title": "Au revoir janvier : long, lourd, léger",
+      "lessonId": "pilot.january.LSN2-MS-0119",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 8,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.5,
+        "sizes": {
+          "512x512": 6,
+          "480x480": 1,
+          "430x407": 1,
+          "418x418": 1
+        }
+      },
+      "title": "Au revoir janvier : compter dans nos langues",
+      "lessonId": "pilot.january.LSN2-GS-0119",
+      "kinds": [
+        "listen_and_choose",
+        "build_collection",
+        "guided_practice"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 8,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 34,
+  "failures": [],
+  "engine": "webkit",
+  "sizes": [
+    390,
+    1440
+  ],
+  "browserVersion": "27.2",
+  "layoutChecks": 48,
+  "hoverChecks": 18
+}
