@@ -3,6 +3,8 @@
  * Derived from docs/v2-phase04/tools/publish-batch.mjs (September); only the candidate source changed.
  * Month (Phase 06, 2026-12-07): TEKA_V2_MONTH=october publishes an October 2026 batch instead (scripts/v2/month.ts
  * MONTHS.october, lesson key "pilot.october.<lessonId>"). Unset or "december": exactly the December behaviour.
+ * Phase 06-B (2026-12-07): TEKA_V2_MONTH=november (MONTHS.november, "pilot.november.<lessonId>") is accepted the same way;
+ * MONTHS already held it, only the messages named two months.
  * Usage and guarantees: docs/v2-phase04/tools/PUBLISH-BATCH.md (same behaviour; September baseline still checked). No database access; no source file is modified.
  */
 import { createHash } from "node:crypto";
@@ -19,7 +21,7 @@ import { pilotLesson } from "../../../src/shared/contracts/v2/pilot.ts";
 const ORIGIN = process.env.TEKA_V2_PUBLISH_ORIGIN ?? "http://localhost:4368";
 if (!/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN)) throw new Error("TEKA_V2_PUBLISH_ORIGIN must be http://localhost:<port>");
 const MONTH = process.env.TEKA_V2_MONTH ?? "december";
-if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_MONTH must be december or october");
+if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_MONTH must be december, october or november");
 const API = "/api/v2/pilot/editorial";
 const SCOPE = "fixture_private_evaluation";
 const ELIGIBILITY = "isolated_evaluation_only";
@@ -29,7 +31,7 @@ const LEGACY_LIST_LIMIT = 200; // servers before Phase 06 capped the edition lis
 const FILTER_PROBE_KEY = "pilot.filters.probe"; // a key no edition uses: only asks whether the server echoes `filters`
 const GRADES = ["PS", "MS", "GS"];
 const ROOT = realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
-const USAGE = "usage: [TEKA_V2_MONTH=december|october] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish]";
+const USAGE = "usage: [TEKA_V2_MONTH=december|october|november] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish]";
 
 /** Every message given to Refusal is built from fixed codes, grades and dates: safe to print. */
 class Refusal extends Error {}

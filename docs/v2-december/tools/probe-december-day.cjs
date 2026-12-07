@@ -24,7 +24,10 @@
  *
  * TEKA_V2_PROBE_MONTH=october (Phase 06, 2026-12-07) probes an October 2026 day instead: docs/v2-october/COVERAGE.tsv,
  * content/v2/october/<day>/<grade>.json, lesson key "pilot.october.<lessonId>", days 2026-10-DD. Unset or "december":
- * exactly the December behaviour.
+ * exactly the December behaviour. TEKA_V2_PROBE_MONTH=november (Phase 06-B) likewise: docs/v2-november/COVERAGE.tsv,
+ * content/v2/november/<day>/<grade>.json, "pilot.november.<lessonId>", days 2026-11-DD.
+ * TEKA_V2_PROBE_TABLET=1 (Phase 06-B) adds an 820x1180 tablet viewport to every layout pass (screenshots, overflow,
+ * pictures, card checks, retry layout); unset: exactly the two sizes above. The 390-only sort-label check is unchanged.
  * TEKA_V2_PROBE_ENGINE=chromium|webkit|firefox (default chromium). FIXTURE.json (private, outside the
  * repo, chmod 600): { email, password, cookie?, children: [{ grade, id }] }, fictional disposable accounts.
  * The stored cookie is used first; the form sign-in only runs when the API answers 401.
@@ -41,11 +44,11 @@ const ORIGIN = process.env.TEKA_V2_PROBE_ORIGIN ?? "http://localhost:4392";
 /** SESSION_COOKIE of src/server/config/cookies.ts. */
 const SESSION_COOKIE = "teka3e.session_token";
 const GRADES = ["PS", "MS", "GS"];
-const MONTHS = { december: "12", october: "10" };
+const MONTHS = { december: "12", october: "10", november: "11" };
 const MONTH = process.env.TEKA_V2_PROBE_MONTH ?? "december";
 const MONTH_OK = Object.hasOwn(MONTHS, MONTH);
 const DAY_RE = new RegExp(`^2026-${MONTH_OK ? MONTHS[MONTH] : "xx"}-(0[1-9]|[12]\\d|3[01])$`);
-const SIZES = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };
+const SIZES = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 }, ...(process.env.TEKA_V2_PROBE_TABLET === "1" ? { 820: { width: 820, height: 1180 } } : {}) };
 const RETRY_HEADING = "On essaie encore";
 const AUDIO_TROUBLE = ["Le son ne marche pas pour le moment. Le texte est affiché.", "Pas de son pour ce passage. Le texte est affiché."];
 
@@ -876,7 +879,8 @@ async function signIn(page, fx) {
 async function main() {
   check(ENGINE_OK, "TEKA_V2_PROBE_ENGINE must be chromium, webkit or firefox");
   check(/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN), "origin must be http://localhost:<port>");
-  check(MONTH_OK, "TEKA_V2_PROBE_MONTH must be december or october");
+  check(MONTH_OK, "TEKA_V2_PROBE_MONTH must be december, october or november");
+  report.sizes = Object.keys(SIZES).map(Number);
   check(DAY_RE.test(day ?? "") && /^[1-5]$/.test(batch ?? "") && Boolean(fixtureFile && outDir), "usage: DAY BATCH FIXTURE.json OUTDIR");
   report.step = "inputs";
   const fx = loadFixture();
