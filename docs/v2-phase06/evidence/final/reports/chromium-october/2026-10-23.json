@@ -1,0 +1,126 @@
+{
+  "day": "2026-10-23",
+  "batch": "4",
+  "result": "passed",
+  "checks": 648,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 15,
+        "wide": 0,
+        "square": 14,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 5.66,
+        "sizes": {
+          "512x512": 11,
+          "418x418": 2,
+          "480x480": 1,
+          "431x406": 1
+        }
+      },
+      "title": "Le rond de la balle",
+      "lessonId": "pilot.october.LSN2-PS-1017",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 15,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 5,
+        "wide": 0,
+        "square": 3,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.56,
+        "sizes": {
+          "512x260": 1,
+          "512x512": 2,
+          "418x418": 1,
+          "1024x683": 1
+        }
+      },
+      "title": "Six graines, pas plus",
+      "lessonId": "pilot.october.LSN2-MS-1017",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "build_collection"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 9.34,
+        "sizes": {
+          "418x418": 2,
+          "512x362": 1,
+          "288x288": 1,
+          "512x512": 5,
+          "470x318": 1
+        }
+      },
+      "title": "Je fabrique la bonne collection",
+      "lessonId": "pilot.october.LSN2-GS-1017",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 46,
+  "hoverChecks": 12
+}

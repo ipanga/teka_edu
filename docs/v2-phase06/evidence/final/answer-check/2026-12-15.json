@@ -1,0 +1,60 @@
+{
+ "origin": "http://localhost:4397",
+ "grades": {
+  "PS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 3,
+   "sets": [
+    {
+     "parent": "LI.discover-card",
+     "cards": 2,
+     "distinctSignatures": 1,
+     "signatures": [
+      "LI#Fc_jtG_guidedStep.discover-card#"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "MS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 3,
+   "sets": [
+    {
+     "parent": "LI.discover-card",
+     "cards": 2,
+     "distinctSignatures": 1,
+     "signatures": [
+      "LI#Fc_jtG_guidedStep.discover-card#"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "GS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 3,
+   "sets": [
+    {
+     "parent": "LI.discover-card",
+     "cards": 2,
+     "distinctSignatures": 1,
+     "signatures": [
+      "LI#Fc_jtG_guidedStep.discover-card#"
+     ]
+    }
+   ],
+   "ok": true
+  }
+ },
+ "ok": true
+}

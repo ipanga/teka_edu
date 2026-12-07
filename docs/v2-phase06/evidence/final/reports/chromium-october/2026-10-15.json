@@ -1,0 +1,121 @@
+{
+  "day": "2026-10-15",
+  "batch": "3",
+  "result": "passed",
+  "checks": 646,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 5,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 7.45,
+        "sizes": {
+          "416x420": 1,
+          "480x480": 1,
+          "418x418": 1,
+          "437x399": 1,
+          "512x512": 3,
+          "430x407": 2
+        }
+      },
+      "title": "Le mot qui sonne presque pareil",
+      "lessonId": "pilot.october.LSN2-PS-1011",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 11,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 8.47,
+        "sizes": {
+          "512x512": 11
+        }
+      },
+      "title": "La pièce qui manque",
+      "lessonId": "pilot.october.LSN2-MS-1011",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 12,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 10.01,
+        "sizes": {
+          "512x512": 10,
+          "480x480": 1,
+          "288x288": 1
+        }
+      },
+      "title": "E, F, H : des traits droits",
+      "lessonId": "pilot.october.LSN2-GS-1011",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 18,
+      "playerMedia": {
+        "requests": 21,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

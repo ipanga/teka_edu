@@ -1,0 +1,11 @@
+December r3 content digests equal to the r2 receipts: 57/66; differ: 9
+  differs (r3 revision): 2026-12-21 GS
+  differs (r3 revision): 2026-12-29 GS
+  differs (r3 revision): 2026-12-31 GS
+  differs (r3 revision): 2026-12-11 MS
+  differs (r3 revision): 2026-12-16 MS
+  differs (r3 revision): 2026-12-30 MS
+  differs (r3 revision): 2026-12-18 PS
+  differs (r3 revision): 2026-12-29 PS
+  differs (r3 revision): 2026-12-30 PS
+The 9 differing lessons are exactly the 9 lesson files changed by commit 2900ade (r3 second review fixes); the other 57 are byte-identical to r2 content.

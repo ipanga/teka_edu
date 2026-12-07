@@ -1,0 +1,76 @@
+{
+ "origin": "http://localhost:4397",
+ "grades": {
+  "PS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 4,
+   "sets": [
+    {
+     "parent": "BUTTON.option",
+     "cards": 3,
+     "distinctSignatures": 1,
+     "signatures": [
+      "BUTTON#option#type=button"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "MS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 13,
+   "sets": [
+    {
+     "parent": "LI.",
+     "cards": 8,
+     "distinctSignatures": 1,
+     "signatures": [
+      "LI##"
+     ]
+    },
+    {
+     "parent": "BUTTON.discover-card",
+     "cards": 4,
+     "distinctSignatures": 1,
+     "signatures": [
+      "BUTTON#Fc_jtG_sortItem.discover-card#type=button"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "GS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 10,
+   "sets": [
+    {
+     "parent": "LI.",
+     "cards": 6,
+     "distinctSignatures": 1,
+     "signatures": [
+      "LI##"
+     ]
+    },
+    {
+     "parent": "BUTTON.discover-card",
+     "cards": 3,
+     "distinctSignatures": 1,
+     "signatures": [
+      "BUTTON#Fc_jtG_sortItem.discover-card#type=button"
+     ]
+    }
+   ],
+   "ok": true
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,125 @@
+{
+  "day": "2026-12-31",
+  "batch": "5",
+  "result": "passed",
+  "checks": 684,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 4,
+        "square": 7,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.62,
+        "sizes": {
+          "512x512": 5,
+          "437x399": 1,
+          "288x288": 1,
+          "480x480": 1,
+          "768x512": 4
+        }
+      },
+      "title": "Au revoir décembre",
+      "lessonId": "pilot.december.LSN2-PS-1222",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 3,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 7.19,
+        "sizes": {
+          "480x480": 1,
+          "418x418": 2,
+          "288x288": 2,
+          "512x512": 4,
+          "768x512": 3
+        }
+      },
+      "title": "Au revoir décembre",
+      "lessonId": "pilot.december.LSN2-MS-1222",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 14,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 10.73,
+        "sizes": {
+          "620x286": 1,
+          "512x350": 1,
+          "512x512": 14
+        }
+      },
+      "title": "Au revoir décembre : compter jusqu’à dix",
+      "lessonId": "pilot.december.LSN2-GS-1222",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 16,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "compare_quantities",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

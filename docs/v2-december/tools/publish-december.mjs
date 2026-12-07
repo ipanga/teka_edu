@@ -1,13 +1,15 @@
 /**
  * LOCAL FIXTURE ONLY: plans (default) or publishes one DECEMBER 2026 batch through the existing pilot editorial API.
  * Derived from docs/v2-phase04/tools/publish-batch.mjs (September); only the candidate source changed.
+ * Month (Phase 06, 2026-12-07): TEKA_V2_MONTH=october publishes an October 2026 batch instead (scripts/v2/month.ts
+ * MONTHS.october, lesson key "pilot.october.<lessonId>"). Unset or "december": exactly the December behaviour.
  * Usage and guarantees: docs/v2-phase04/tools/PUBLISH-BATCH.md (same behaviour; September baseline still checked). No database access; no source file is modified.
  */
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadDecemberInput, monthCandidate, validateDecember } from "../../../scripts/v2/december.ts";
+import { loadMonthInput, monthCandidate, MONTHS, validateMonth } from "../../../scripts/v2/month.ts";
 import { SESSION_COOKIE } from "../../../src/server/config/cookies.ts";
 import { canonicalJson, pinPilotLesson } from "../../../src/server/v2/pilot/authoring.ts";
 import { buildPilotMediaIndex, PILOT_MEDIA_MANIFEST_MAX_BYTES, pilotMediaIssues, readPilotMediaFile } from "../../../src/server/v2/pilot/media.ts";
@@ -16,6 +18,8 @@ import { pilotLesson } from "../../../src/shared/contracts/v2/pilot.ts";
 // December local run (2026-12-06): the fixture app is on its own port; only http://localhost:<port> is accepted.
 const ORIGIN = process.env.TEKA_V2_PUBLISH_ORIGIN ?? "http://localhost:4368";
 if (!/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN)) throw new Error("TEKA_V2_PUBLISH_ORIGIN must be http://localhost:<port>");
+const MONTH = process.env.TEKA_V2_MONTH ?? "december";
+if (!Object.hasOwn(MONTHS, MONTH)) throw new Error("TEKA_V2_MONTH must be december or october");
 const API = "/api/v2/pilot/editorial";
 const SCOPE = "fixture_private_evaluation";
 const ELIGIBILITY = "isolated_evaluation_only";
@@ -24,7 +28,7 @@ const SLOT = 1;
 const LIST_LIMIT = 200; // listPilotEditions caps here; a full page cannot prove a route is free
 const GRADES = ["PS", "MS", "GS"];
 const ROOT = realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
-const USAGE = "usage: tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish]";
+const USAGE = "usage: [TEKA_V2_MONTH=december|october] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish]";
 
 /** Every message given to Refusal is built from fixed codes, grades and dates: safe to print. */
 class Refusal extends Error {}
@@ -91,10 +95,10 @@ function loadSession(file) {
 
 /* ------------------------------------------------------------------ offline: candidates and pins */
 
-/** The batch's candidate rows, from the same bytes the December validator accepted (FULL month must be valid). */
+/** The batch's candidate rows, from the same bytes the month validator accepted (FULL month must be valid). */
 function loadCandidates(batch) {
-  const input = loadDecemberInput(ROOT);
-  const report = validateDecember(input, { kind: "batch", batch });
+  const input = loadMonthInput(MONTHS[MONTH], ROOT);
+  const report = validateMonth(MONTHS[MONTH], input, { kind: "batch", batch });
   if (!report.ok) refuse(`candidates:invalid:\n  ${report.issues.slice(0, 40).join("\n  ")}`);
   const rows = report.slots.filter((s) => s.batch === String(batch));
   if (rows.length === 0) refuse("candidates:none_in_batch");
@@ -105,7 +109,7 @@ function loadCandidates(batch) {
     const c = monthCandidate.parse(JSON.parse(text));
     if (c.version !== 1) refuse(`${row.slot}:only_revision_1_supported`);
     if (c.fixture.grade !== grade || c.fixture.plannedDate !== date) refuse(`${row.slot}:row_mismatch`);
-    return { slot: row.slot, date, grade, lessonKey: `pilot.december.${c.lessonId}`, candidate: c, candidateSha256: sha256(text) };
+    return { slot: row.slot, date, grade, lessonKey: `pilot.${MONTH}.${c.lessonId}`, candidate: c, candidateSha256: sha256(text) };
   });
 }
 
@@ -310,7 +314,7 @@ async function publish(call, rows, batch) {
 /** Grade, date, digests and status only: no id, cookie, account, path or content. */
 function writeReceipt(file, args, rows, outcome) {
   const doc = {
-    tool: "teka-v2-publish-december/1",
+    tool: `teka-v2-publish-${MONTH}/1`,
     origin: ORIGIN,
     batch: args.batch,
     mode: args.publish ? "publish" : "plan",

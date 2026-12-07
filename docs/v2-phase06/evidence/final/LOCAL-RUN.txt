@@ -1,0 +1,148 @@
+Teka Edu V2 Phase 06 integration candidate: final LOCAL regression (2026-12-07)
+==============================================================================
+
+Scope: local implementation, isolated rehearsal and local verification only (owner authorization). Nothing deployed,
+nothing published outside a disposable local database, no paid service, no signing key. V2 stays disabled in
+production. All checks below were run by the authoring agent (Claude Code): SELF-VERIFICATION, NOT an independent
+review. No human gate (educator, French listening, rights, supervised child/device tests, owner acceptance) is closed.
+
+Candidate: worktree /Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu, branch claude/v2-phase06-candidate,
+HEAD 9ed130d (build made from a clean tree at 9ed130df2bf7fec3da49991de8bd08a1908d15c1). The only source changes of
+this run are tooling/docs (committed with this evidence): month parameter for the December publish/probe/summary tools,
+docs/v2-phase06/tools/child-preview.sh, REVIEW-HUB.md « Aperçu enfant ». No application source was changed.
+Scripts and verbose logs: /private/tmp/teka-p06-final/ (not committed; adapted copies of /private/tmp/teka-m27-run and
+/private/tmp/teka-ui-d1d5).
+
+Setup
+-----
+- Node 24.23.0. Build: build.sh = `env -i ... next build` (standalone, no runtime env, no .env in the worktree),
+  copied to /private/tmp/teka-p06-final/standalone with .next/static, public, content/v2/pilot. Exit 0.
+- App: standalone server.js on http://localhost:4397 only, NODE_ENV=production, TEKA_ENV=ci,
+  TEKA_V2_FOUNDATION=fixture, TEKA_EDITORIAL_FEATURE=fixture, layered local test env (phase05b) retargeted to the
+  disposable DB; one server per fixture day (TEKA_V2_PILOT_FIXTURE_DAY), stopped after each day (pid + cwd checked).
+- Media roots (read only), one per server start: December r3
+  .../teka_edu-evidence/v2-december-2026-r3/media-root ; October .../v2-october-2026/media-root-v1.
+- Local test cluster 127.0.0.1:45530 (PostgreSQL 17). Mailpit container teka-v2-phase04-mailpit-qa was started by this
+  run for the staff sign-up email and stopped at the end.
+- Browsers: Playwright 1.64.1, Chromium 156.0.8078.4 and WebKit 27.2 headless
+  (PLAYWRIGHT_BROWSERS_PATH=$(cat /private/tmp/teka-v2-phase03-active)/browsers).
+
+1. Database and migrations
+--------------------------
+- clone-db.sh teka_test_p06_final: pg_dump -Fc of teka_test_phase05b_candidate | pg_restore --single-transaction;
+  per-table row counts equal to the source. Class fictional_fixture, marker 0023_production_purpose.
+- migrate.sh = `tsx scripts/db/migrate.ts` (repository runner, teka_migrator, one transaction):
+    run 1: "applied 1 new migration(s); 28 recorded in total" exit 0 (migrate-final-1.txt)
+    run 2: "applied 0 new migration(s); 28 recorded in total" exit 0 (migrate-final-2.txt)
+  Journal: 28 rows, last created_at 1797100000000, hash 7aa41559...d34d = SHA-256 of
+  0027_v2_calendar_learning_days.sql (same as evidence/m27/sql-sha256.txt). No manual constraint change anywhere.
+  State diff before/after (state-*.txt): only journal 27 -> 28, CHECK lesson_edition_pilot_window gone, triggers
+  lesson_edition_learning_day and daily_assignment_learning_day added; editions/attempts/visible md5 unchanged
+  (69 editions, 440 attempts, 4227 attempt events).
+
+2. Publication through the editorial API (no override, no SQL write)
+--------------------------------------------------------------------
+- Fictional editorial owner seeded by seed-staff.sh (sign-up, Mailpit verification link, staff_role_grant row by the
+  migrator in the disposable clone, TOTP enrollment, MFA sign-in), as in the m27 rehearsal.
+- For each batch: run-publish.sh <month> <b> plan, then publish, then verify (= a second plan run, which must report
+  every row already_published with the same digest). Tool: docs/v2-december/tools/publish-december.mjs with
+  TEKA_V2_MONTH=december|october (lesson keys pilot.december.* / pilot.october.*).
+- December (server on the r3 media root): batches 1-5 = 12+15+15+12+12, plan/publish/verify all exit 0; 66/66
+  published and verified.
+- October (server on the October media root): batches 1-4 = 6+15+15+15, plan/publish/verify all exit 0.
+  Batch 5 (15 lessons): plan exit 0; publish: all 15 drafts created, published and re-read one by one (exactView)
+  with status published, THEN the tool's closing check refused: `server:edition_list_missing_or_truncated`
+  (exit 1, receipt outcome "failed"); verify run refused with the same code before any check.
+  Cause (confirmed, see OPEN-1): the editorial home lists at most 200 editions (listPilotEditions `limit 200`), and the
+  database now holds 69 September + 66 October + 66 December = 201 editions. The tool deliberately refuses to rely on a
+  truncated list.
+- Read-only cross-check of every publish receipt row against the database (verify-publish.sh, publish-db-check.txt):
+    december: 66/66 receipt rows match a single visible published edition with the same content_sha256
+    october:  66/66 receipt rows match a single visible published edition with the same content_sha256
+    mismatches 0; DB editions without a receipt row 0. DB: 2026-09 69 (66 visible), 2026-10 66/66, 2026-12 66/66.
+- December r3 vs r2 receipts (december-digests-vs-r2.txt): 57/66 content digests identical; the 9 that differ are
+  exactly the 9 lesson files changed by 2900ade (r3 second review).
+- editorial-list-check.txt: GET /api/v2/pilot/editorial as the owner -> 200 editions listed (09: 69, 10: 66, 12: 65);
+  last listed 2026-12-31 MS; the database has 201. The 2026-12-31 GS edition is not shown on the editorial home.
+
+3. Browser probe (strict layout checks), docs/v2-december/tools/probe-december-day.cjs
+-------------------------------------------------------------------------------------
+Per day: probe-day.sh <month> <day> <batch> <engine> -> serve the day, play PS, MS, GS (every scorable activity first
+answered wrong -> « Réessayer » -> right), both 1440x900 and 390x844 on every practice screen and after every retry,
+axe, media bytes, layout (overflow, reachable cards, labels/pictures inside cards, no broken words, no overlap, hover
+stability with and without reduced motion). TEKA_V2_PROBE_MONTH selects the month. Layout defects FAIL the grade.
+
+| Month    | Browser  | Days  | PS    | MS    | GS    | Checks | Layout checks | Hover checks | axe | Layout defects |
+|----------|----------|-------|-------|-------|-------|--------|---------------|--------------|-----|----------------|
+| December | Chromium | 22/22 | 22/22 | 22/22 | 22/22 | 13826  | 904           | 198          | 0   | 0              |
+| October  | Chromium | 22/22 | 22/22 | 22/22 | 22/22 | 14306  | 960           | 226          | 0   | 0              |
+| December | WebKit   | 9/9   | 9/9   | 9/9   | 9/9   | 5854   | 394           | 96           | 0   | 0              |
+| October  | WebKit   | 5/5   | 5/5   | 5/5   | 5/5   | 3228   | 218           | 56           | 0   | 0              |
+
+WebKit December = the D1-D5 days 12-02, 04, 08, 09, 10, 17, 28, 30, 31. WebKit October = 10-01 (batch 1),
+10-09 (guided_practice in all 3 grades), 10-14 (order_sequence + sort_by_group GS), 10-19 (sort_by_group in all 3),
+10-29 (order_sequence + guided_practice GS, guided MS). All 7 activity kinds were played in Chromium for both months.
+No failure of any kind (0 non-layout failures). No "error" line in any app log (logs/). Summaries:
+summary-<browser>-<month>.json/.txt; per-day reports reports/<set>/<day>.json; a few screenshots in screenshots/.
+A first smoke day (Chromium 2026-10-01) was run before the chain to validate the harness; it passed (646 checks) and
+is not counted above (that day was re-run in the chain).
+
+4. Rollback script rehearsal (docs/v2-phase06/rollback-0027.sql, SHA-256 in rollback/rollback-sql-sha256.txt)
+-----------------------------------------------------------------------------------------------------------------
+Run as documented, WITHOUT -1: `psql -X -w -v ON_ERROR_STOP=1 -f rollback-0027.sql` as teka_migrator.
+a) teka_test_p06_rb_clean (fresh clone of phase05b_candidate; 0 fixture editions outside September):
+   catalog dump at 0026 -> runner (applied 1, 28) -> catalog at 0027 -> down script: BEGIN, DO, 2x DROP TRIGGER,
+   3x DROP FUNCTION, ALTER TABLE, COMMENT, DELETE 1, COMMIT, exit 0 -> catalog after down is BYTE-IDENTICAL to the
+   0026 dump (constraints, function bodies/ACLs/owners/definer flags, triggers, policies, table comment, journal 27);
+   data state (state.sql incl. editions/attempts/visible md5) identical to before; runner again: applied 1, catalog
+   identical to the first 0027 catalog. The 0026 catalog also equals the m27 rehearsal's 0026 catalog except the
+   OID-named RI_ConstraintTrigger rows (clone-specific OIDs).
+b) teka_test_p06_rb_dec (clone of teka_test_p06_final after the 66 December publications, 66 non-September fixture
+   editions): down script BEGIN ... 3x DROP FUNCTION, then ERROR check constraint "lesson_edition_pilot_window" ...
+   violated by some row, exit 3 -> catalog dump and state dump before/after are byte-identical (journal still 28):
+   refused, nothing changed.
+Receipts: rollback/rb-*.txt, catalog-sha256.txt, catalog-diff-0026-0027.txt.
+
+5. Child preview (« Aperçu enfant ») and answer visibility
+-----------------------------------------------------------
+- docs/v2-phase06/tools/child-preview.sh written; --check run against teka_test_p06_final, October root, day
+  2026-10-09, port 4397: / 200, unauthenticated child page 303 (to sign-in), URLs for PS/MS/GS printed, server stopped,
+  port free afterwards (child-preview-check.txt, ids redacted).
+- Answer visibility quick check (answer-check/, ids redacted): the preview script (foreground mode, stopped by TERM
+  after each day) on 2026-12-02, 12-15, 12-10, 12-22 and 10-02; signed in as the fictional family; on the FIRST
+  practice screen of each grade (15 lessons; first activities cover all 7 kinds) before any answer: 0 elements with
+  is-correct / is-dim / is-wrong / [data-result], no « Bravo », and every set of >= 2 comparable cards (same element
+  and base class) has ONE attribute/class signature (ignoring picture, label, React ids), i.e. the correct card is not
+  distinguishable. 14/15 passed fully; 12-02 MS (build_collection) has no comparable card set (no choice to give
+  away), marker count 0. Earlier drafts of this check (wrong grouping) were discarded; only the final run is kept.
+  Note: the lesson JSON sent to the browser contains the answer keys (correctKey etc.); an adult with devtools could
+  read them. The child-facing DOM does not show them before the child responds.
+  These runs left the 15 runs at their first practice screen in teka_test_p06_final (test state only).
+
+6. Static checks (tree = HEAD 9ed130d + this run's tool/doc changes)
+--------------------------------------------------------------------
+npm run -s test:unit: 64 files, 1550/1550 passed, exit 0; typecheck exit 0; lint exit 0 (re-run after the final
+summarizer label edit, see commit).
+
+NOT covered
+-----------
+- Production: nothing applied, inspected or deployed. Canonical (non-fixture) path only via earlier integration tests;
+  the integration suite (npm run test:integration) was NOT re-run in this regression.
+- Firefox, real devices, touch, iOS/macOS Safari outside Playwright WebKit 27.2; keyboard-only and screen-reader play
+  beyond axe; WebKit covered only 14 of 44 days.
+- Audio quality (no listening), picture rights, pedagogy: human gates, open.
+- October batch-5 publication could not be re-verified by the tool itself (OPEN-1); it was verified by the per-edition
+  reads inside the publish run and by the read-only DB cross-check.
+- The probe's "December" defaults were exercised with TEKA_V2_PROBE_MONTH/TEKA_V2_MONTH set explicitly to december;
+  the unset-default path is the same code but was not run separately.
+- Self-verification only; no fresh-context review of this run or of the tool changes.
+
+Open items
+----------
+OPEN-1 (product, editorial): listPilotEditions caps the editorial home at 200 editions with no paging. With three
+  months (201 editions) the home silently omits the latest edition (2026-12-31 GS) and the publish tool refuses to
+  plan/verify. Needs a reviewed fix (paging or per-route lookup) before a fourth month is published in a fixture DB.
+OPEN-2: human gates as listed above; owner visual acceptance of the player at both widths.
+
+Databases left: teka_test_p06_final (fixture, 28 migrations, 201 editions; kept for the supervised child preview).
+teka_test_p06_rb_clean and teka_test_p06_rb_dec were dropped after the receipts were taken. No other database touched.

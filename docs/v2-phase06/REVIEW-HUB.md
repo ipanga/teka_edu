@@ -69,3 +69,31 @@ python3 -I -B docs/v2-phase06/tools/build-review-hub.py --september $E/phase05c-
   --december-media $E/v2-december-2026-r3/media-root --month october=$E/v2-october-2026/media-root-v1 \
   --out NEW_DIR --import $E/v2-december-2026/decisions/*.json
 ```
+
+## Aperçu enfant
+
+For supervised child tests (a human gate: an adult sits with the child; nothing here closes that gate). The script
+`docs/v2-phase06/tools/child-preview.sh` starts an already built candidate app (Next standalone folder) in V2
+**fixture** mode against one **disposable** local database (`teka_test_*` / `teka_e2e_*` only) and one pilot media
+root, on `http://localhost:<port>`, and prints the child player URL per grade of a **fictional** family account.
+Local only: no deployment, no publication, V2 stays disabled in production.
+
+```sh
+docs/v2-phase06/tools/child-preview.sh --standalone /path/to/standalone --env /private/path/env.sh \
+  --db teka_test_<name> --media-root /path/to/media-root --port 4397 --family /private/path/family.json \
+  [--day 2026-10-09] [--check]
+```
+
+- `--env` (chmod 600, outside the repository) exports `DATABASE_URL` (its database name is replaced by `--db`),
+  `BETTER_AUTH_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `TEKA_ENV` (`test` or `ci`). Nothing is printed.
+- `--family` (chmod 600, outside the repository): `{ email, password, children: [{ grade, id }] }` of a fictional
+  family. Only the child ids are read; the adult signs in at `/connexion` with that account first.
+- `--media-root` must be the month's root (one root per server: December r3 or October v1); `--day` picks the fixture
+  day, so the child sees that day's lesson.
+- The server runs in the foreground; Ctrl-C stops it. `--check` starts it, prints the URLs, checks that the pages
+  answer and stops it again.
+- The child player never shows the answer before the child responds: feedback classes (`is-correct`, `is-dim`,
+  `is-wrong`) come only from the child's own tap and the stored result. Checked on 2026-12-07 on the first practice
+  screen of 15 lessons covering all 7 activity kinds (`evidence/final/answer-check.json`). The lesson JSON delivered
+  to the browser still contains the answer keys (an adult with developer tools could read them); the child-facing
+  screen does not show them.

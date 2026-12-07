@@ -1,0 +1,16 @@
+[publish-batch] PS 2026-10-26 - not_checked
+[publish-batch] MS 2026-10-26 - not_checked
+[publish-batch] GS 2026-10-26 - not_checked
+[publish-batch] PS 2026-10-27 - not_checked
+[publish-batch] MS 2026-10-27 - not_checked
+[publish-batch] GS 2026-10-27 - not_checked
+[publish-batch] PS 2026-10-28 - not_checked
+[publish-batch] MS 2026-10-28 - not_checked
+[publish-batch] GS 2026-10-28 - not_checked
+[publish-batch] PS 2026-10-29 - not_checked
+[publish-batch] MS 2026-10-29 - not_checked
+[publish-batch] GS 2026-10-29 - not_checked
+[publish-batch] PS 2026-10-30 - not_checked
+[publish-batch] MS 2026-10-30 - not_checked
+[publish-batch] GS 2026-10-30 - not_checked
+[publish-batch] server:edition_list_missing_or_truncated

@@ -1,0 +1,123 @@
+{
+  "day": "2026-10-14",
+  "batch": "3",
+  "result": "passed",
+  "checks": 636,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 4.62,
+        "sizes": {
+          "512x512": 6,
+          "480x480": 1
+        }
+      },
+      "title": "Mes mains, mes pieds",
+      "lessonId": "pilot.october.LSN2-PS-1010",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 5,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 9.2,
+        "sizes": {
+          "470x318": 1,
+          "430x407": 3,
+          "512x350": 1,
+          "288x288": 3,
+          "512x512": 2
+        }
+      },
+      "title": "Où y en a-t-il le moins ?",
+      "lessonId": "pilot.october.LSN2-MS-1010",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "compare_quantities"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 8,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 7,
+        "audio": 2,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 9,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.74,
+        "sizes": {
+          "512x512": 8,
+          "480x480": 1,
+          "341x512": 1
+        }
+      },
+      "title": "Avant l’école, après l’école",
+      "lessonId": "pilot.october.LSN2-GS-1010",
+      "kinds": [
+        "order_sequence",
+        "sort_by_group",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 18,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "compare_quantities",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

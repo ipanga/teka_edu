@@ -1,0 +1,117 @@
+{
+  "day": "2026-10-06",
+  "batch": "2",
+  "result": "passed",
+  "checks": 635,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 9,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 7.8,
+        "sizes": {
+          "288x288": 3,
+          "512x512": 3,
+          "480x480": 1,
+          "418x418": 2,
+          "430x407": 1,
+          "1024x683": 1
+        }
+      },
+      "title": "Écoute : quel mot ?",
+      "lessonId": "pilot.october.LSN2-PS-1004",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 0,
+        "other": 10,
+        "audio": 15,
+        "maxAudioSeconds": 12.24,
+        "sizes": {
+          "1024x440": 10
+        }
+      },
+      "title": "Qui est le premier de la file ?",
+      "lessonId": "pilot.october.LSN2-MS-1004",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 9,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.02,
+        "sizes": {
+          "512x512": 8,
+          "480x480": 1
+        }
+      },
+      "title": "I et T, les lettres bâtons",
+      "lessonId": "pilot.october.LSN2-GS-1004",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 24,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 6
+}

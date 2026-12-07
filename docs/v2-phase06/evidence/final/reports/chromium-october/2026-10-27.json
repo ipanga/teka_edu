@@ -1,0 +1,118 @@
+{
+  "day": "2026-10-27",
+  "batch": "5",
+  "result": "passed",
+  "checks": 632,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 6,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.31,
+        "sizes": {
+          "512x512": 5,
+          "480x480": 1
+        }
+      },
+      "title": "J’ai froid, j’ai faim, je le dis",
+      "lessonId": "pilot.october.LSN2-PS-1019",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 7,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 7.93,
+        "sizes": {
+          "512x512": 7,
+          "512x384": 1,
+          "341x512": 3
+        }
+      },
+      "title": "Qui fait quoi, et où ?",
+      "lessonId": "pilot.october.LSN2-MS-1019",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 7,
+        "square": 5,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 10.09,
+        "sizes": {
+          "768x512": 7,
+          "512x512": 3,
+          "288x288": 2
+        }
+      },
+      "title": "Le chemin sur le plan",
+      "lessonId": "pilot.october.LSN2-GS-1019",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

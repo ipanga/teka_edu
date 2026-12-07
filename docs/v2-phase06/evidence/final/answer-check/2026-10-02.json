@@ -1,0 +1,68 @@
+{
+ "origin": "http://localhost:4397",
+ "grades": {
+  "PS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 5,
+   "sets": [
+    {
+     "parent": "LI.option-cell",
+     "cards": 2,
+     "distinctSignatures": 1,
+     "signatures": [
+      "LI#option-cell#"
+     ]
+    },
+    {
+     "parent": "BUTTON.option",
+     "cards": 2,
+     "distinctSignatures": 1,
+     "signatures": [
+      "BUTTON#option#type=button"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "MS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 4,
+   "sets": [
+    {
+     "parent": "BUTTON.option",
+     "cards": 3,
+     "distinctSignatures": 1,
+     "signatures": [
+      "BUTTON#option#type=button"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "GS": {
+   "resumedAtPractice": true,
+   "step": "stage",
+   "markers": 0,
+   "bravo": false,
+   "cards": 4,
+   "sets": [
+    {
+     "parent": "BUTTON.option",
+     "cards": 3,
+     "distinctSignatures": 1,
+     "signatures": [
+      "BUTTON#option#type=button"
+     ]
+    }
+   ],
+   "ok": true
+  }
+ },
+ "ok": true
+}

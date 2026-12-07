@@ -1,0 +1,8 @@
+Aperçu enfant (fixture, fictional family; database teka_test_p06_final; fixture day 2026-10-09; log <tmp>)
+1. Sign in as the fictional family: http://localhost:4397/connexion (account in the --family file)
+2. Child player per grade:
+   PS  http://localhost:4397/app/pilote/<child-id>
+   MS  http://localhost:4397/app/pilote/<child-id>
+   GS  http://localhost:4397/app/pilote/<child-id>
+check: / answered 200; unauthenticated child page answered 303 (a redirect to sign-in is expected); stopping
+exit=0

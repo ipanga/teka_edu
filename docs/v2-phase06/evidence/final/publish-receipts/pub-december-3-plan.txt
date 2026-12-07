@@ -1,0 +1,16 @@
+[publish-batch] PS 2026-12-14 - to_create
+[publish-batch] MS 2026-12-14 - to_create
+[publish-batch] GS 2026-12-14 - to_create
+[publish-batch] PS 2026-12-15 - to_create
+[publish-batch] MS 2026-12-15 - to_create
+[publish-batch] GS 2026-12-15 - to_create
+[publish-batch] PS 2026-12-16 - to_create
+[publish-batch] MS 2026-12-16 - to_create
+[publish-batch] GS 2026-12-16 - to_create
+[publish-batch] PS 2026-12-17 - to_create
+[publish-batch] MS 2026-12-17 - to_create
+[publish-batch] GS 2026-12-17 - to_create
+[publish-batch] PS 2026-12-18 - to_create
+[publish-batch] MS 2026-12-18 - to_create
+[publish-batch] GS 2026-12-18 - to_create
+[publish-batch] batch 3: plan only, nothing written to the server

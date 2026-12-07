@@ -1,0 +1,130 @@
+{
+  "day": "2026-10-05",
+  "batch": "2",
+  "result": "passed",
+  "checks": 658,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 6.6,
+        "sizes": {
+          "512x512": 5,
+          "421x415": 1,
+          "480x480": 1
+        }
+      },
+      "title": "Mon nez, mes yeux, ma bouche",
+      "lessonId": "pilot.october.LSN2-PS-1003",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 8,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 10.81,
+        "sizes": {
+          "512x512": 4,
+          "430x407": 1,
+          "430x406": 1,
+          "416x421": 1,
+          "288x288": 3,
+          "437x399": 1,
+          "418x418": 1
+        }
+      },
+      "title": "Je tape les syllabes",
+      "lessonId": "pilot.october.LSN2-MS-1003",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 9,
+        "other": 7,
+        "audio": 15,
+        "maxAudioSeconds": 7.02,
+        "sizes": {
+          "415x420": 1,
+          "416x420": 1,
+          "431x406": 2,
+          "512x512": 4,
+          "418x418": 3,
+          "288x288": 2,
+          "437x399": 1,
+          "430x407": 1,
+          "430x406": 1
+        }
+      },
+      "title": "Les mots qui riment",
+      "lessonId": "pilot.october.LSN2-GS-1003",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 17,
+      "playerMedia": {
+        "requests": 23,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

@@ -1,0 +1,34 @@
+December 2026 local fixture browser probe (webkit 27.2)
+days passed 9/9; assignments passed 27/27 (PS 9/9, MS 9/9, GS 9/9); checks 5854; axe findings 0
+wrong answers -> retry checked 75; quantity groups drawn checked 23; pictures-on-screen checked 364
+app layout defect observations (lesson still played): {}
+mixed-kind lessons 11/11; sort_by_group with 3 groups 6/6; lessons with 768x512 pictures 2; max audio 15.19 s (1 lessons > 15 s)
+
+day        b gr result retry max s  kinds
+2026-12-02 1 PS passed 3     10.35  build_collection,build_collection,compare_quantities
+2026-12-02 1 MS passed 3     9.1    build_collection,match_equal_sets,build_collection
+2026-12-02 1 GS passed 3     11.01  compare_quantities,compare_quantities,match_equal_sets
+2026-12-04 1 PS passed 2     8.39   listen_and_choose,listen_and_choose,guided_practice
+2026-12-04 1 MS passed 2     9.59   listen_and_choose,listen_and_choose,guided_practice
+2026-12-04 1 GS passed 3     11.35  listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-08 2 PS passed 3     7.66   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-08 2 MS passed 3     11.98  listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-08 2 GS passed 3     10.5   listen_and_choose,listen_and_choose,build_collection
+2026-12-09 2 PS passed 2     5.97   listen_and_choose,listen_and_choose,guided_practice
+2026-12-09 2 MS passed 3     7.79   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-09 2 GS passed 3     9.77   sort_by_group,sort_by_group,sort_by_group
+2026-12-10 2 PS passed 3     7.83   sort_by_group,sort_by_group,sort_by_group
+2026-12-10 2 MS passed 3     8.46   sort_by_group,sort_by_group,listen_and_choose
+2026-12-10 2 GS passed 3     13.33  listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-17 3 PS passed 3     8.97   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-17 3 MS passed 3     9.33   build_collection,build_collection,match_equal_sets
+2026-12-17 3 GS passed 3     10.03  listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-28 5 PS passed 3     7.37   order_sequence,order_sequence,sort_by_group
+2026-12-28 5 MS passed 0     8.7    guided_practice,guided_practice,guided_practice
+2026-12-28 5 GS passed 3     15.19  listen_and_choose,listen_and_choose,order_sequence
+2026-12-30 5 PS passed 3     7.14   listen_and_choose,sort_by_group,listen_and_choose
+2026-12-30 5 MS passed 3     7.83   sort_by_group,listen_and_choose,listen_and_choose
+2026-12-30 5 GS passed 3     10.34  listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-31 5 PS passed 3     9.62   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-31 5 MS passed 3     7.19   listen_and_choose,listen_and_choose,listen_and_choose
+2026-12-31 5 GS passed 3     10.73  compare_quantities,compare_quantities,sort_by_group

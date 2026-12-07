@@ -1,0 +1,124 @@
+{
+  "day": "2026-10-02",
+  "batch": "1",
+  "result": "passed",
+  "checks": 669,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 1,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 10.34,
+        "sizes": {
+          "430x407": 3,
+          "288x288": 1,
+          "470x318": 1,
+          "512x260": 1
+        }
+      },
+      "title": "Un poisson pour chaque chat",
+      "lessonId": "pilot.october.LSN2-PS-1002",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 8.84,
+        "sizes": {
+          "512x296": 1,
+          "430x407": 1,
+          "512x260": 1,
+          "288x288": 5,
+          "512x512": 4
+        }
+      },
+      "title": "Autant de bouchons",
+      "lessonId": "pilot.october.LSN2-MS-1002",
+      "kinds": [
+        "match_equal_sets",
+        "build_collection",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 10,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 11.58,
+        "sizes": {
+          "512x350": 1,
+          "288x288": 3,
+          "470x318": 1,
+          "512x512": 7,
+          "620x286": 1
+        }
+      },
+      "title": "Dix, de toutes les façons",
+      "lessonId": "pilot.october.LSN2-GS-1002",
+      "kinds": [
+        "match_equal_sets",
+        "match_equal_sets",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 9,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "match_equal_sets"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 30,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 48,
+  "hoverChecks": 12
+}

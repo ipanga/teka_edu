@@ -1,0 +1,3 @@
+catalog after refused down == before: IDENTICAL
+state after refused down == before: IDENTICAL
+J|28

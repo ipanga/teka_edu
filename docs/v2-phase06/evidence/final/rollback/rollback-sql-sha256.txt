@@ -1,0 +1,1 @@
+f24d6a54b52379813377c52c907830df4504e423f3b06d8aa0fbb0a880c6000f  /Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu/docs/v2-phase06/rollback-0027.sql

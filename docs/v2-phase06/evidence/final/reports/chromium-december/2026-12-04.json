@@ -1,0 +1,119 @@
+{
+  "day": "2026-12-04",
+  "batch": "1",
+  "result": "passed",
+  "checks": 635,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.39,
+        "sizes": {
+          "512x512": 5,
+          "430x406": 1,
+          "288x288": 2,
+          "480x480": 1,
+          "437x399": 1
+        }
+      },
+      "title": "Je dis les mots de la pluie",
+      "lessonId": "pilot.december.LSN2-PS-1204",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 9,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 9.59,
+        "sizes": {
+          "504x404": 4,
+          "512x512": 4,
+          "418x418": 4,
+          "480x480": 1
+        }
+      },
+      "title": "Grand, petit, et bien dit",
+      "lessonId": "pilot.december.LSN2-MS-1204",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 11.35,
+        "sizes": {
+          "512x512": 8
+        }
+      },
+      "title": "Les lettres A et O",
+      "lessonId": "pilot.december.LSN2-GS-1204",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 3,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 10
+}

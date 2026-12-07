@@ -1,0 +1,122 @@
+{
+  "day": "2026-10-26",
+  "batch": "5",
+  "result": "passed",
+  "checks": 634,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 6,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.72,
+        "sizes": {
+          "288x288": 1,
+          "480x480": 1,
+          "512x512": 3,
+          "418x418": 1
+        }
+      },
+      "title": "J’entends la différence",
+      "lessonId": "pilot.october.LSN2-PS-1018",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 10,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 0,
+        "other": 9,
+        "audio": 15,
+        "maxAudioSeconds": 10.41,
+        "sizes": {
+          "1024x440": 9
+        }
+      },
+      "title": "La bande des nombres d’Oka",
+      "lessonId": "pilot.october.LSN2-MS-1018",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 15,
+        "wide": 0,
+        "square": 15,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.63,
+        "sizes": {
+          "512x512": 13,
+          "480x480": 1,
+          "288x288": 1
+        }
+      },
+      "title": "La capitale et la minuscule",
+      "lessonId": "pilot.october.LSN2-GS-1018",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 24,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 10
+}

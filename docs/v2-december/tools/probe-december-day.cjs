@@ -22,6 +22,9 @@
  *
  *   node docs/v2-december/tools/probe-december-day.cjs YYYY-MM-DD BATCH FIXTURE.json OUTDIR   (cwd: repo root)
  *
+ * TEKA_V2_PROBE_MONTH=october (Phase 06, 2026-12-07) probes an October 2026 day instead: docs/v2-october/COVERAGE.tsv,
+ * content/v2/october/<day>/<grade>.json, lesson key "pilot.october.<lessonId>", days 2026-10-DD. Unset or "december":
+ * exactly the December behaviour.
  * TEKA_V2_PROBE_ENGINE=chromium|webkit|firefox (default chromium). FIXTURE.json (private, outside the
  * repo, chmod 600): { email, password, cookie?, children: [{ grade, id }] }, fictional disposable accounts.
  * The stored cookie is used first; the form sign-in only runs when the API answers 401.
@@ -38,6 +41,10 @@ const ORIGIN = process.env.TEKA_V2_PROBE_ORIGIN ?? "http://localhost:4392";
 /** SESSION_COOKIE of src/server/config/cookies.ts. */
 const SESSION_COOKIE = "teka3e.session_token";
 const GRADES = ["PS", "MS", "GS"];
+const MONTHS = { december: "12", october: "10" };
+const MONTH = process.env.TEKA_V2_PROBE_MONTH ?? "december";
+const MONTH_OK = Object.hasOwn(MONTHS, MONTH);
+const DAY_RE = new RegExp(`^2026-${MONTH_OK ? MONTHS[MONTH] : "xx"}-(0[1-9]|[12]\\d|3[01])$`);
 const SIZES = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };
 const RETRY_HEADING = "On essaie encore";
 const AUDIO_TROUBLE = ["Le son ne marche pas pour le moment. Le texte est affiché.", "Pas de son pour ce passage. Le texte est affiché."];
@@ -101,21 +108,21 @@ function sessionCookie(fx) {
   return value;
 }
 
-/** Expected lesson per grade: the December matrix row plus its candidate JSON. */
+/** Expected lesson per grade: the month matrix row plus its candidate JSON. */
 function loadExpected() {
-  const [header, ...lines] = fs.readFileSync("docs/v2-december/COVERAGE.tsv", "utf8").trim().split(/\r?\n/);
+  const [header, ...lines] = fs.readFileSync(`docs/v2-${MONTH}/COVERAGE.tsv`, "utf8").trim().split(/\r?\n/);
   const names = header.split("\t");
   const rows = lines.map((l) => Object.fromEntries(l.split("\t").map((v, i) => [names[i], v])));
   return Object.fromEntries(
     GRADES.map((grade) => {
       const own = rows.filter((r) => r.date === day && r.batch === batch && r.grade === grade);
       check(own.length === 1, `matrix needs exactly one ${grade} row for this day and batch`);
-      const candidate = readJson(`content/v2/december/${day}/${grade}.json`);
+      const candidate = readJson(`content/v2/${MONTH}/${day}/${grade}.json`);
       const lesson = candidate.fixture.lesson;
       check(lesson.titleFr === own[0].title, `${grade} matrix and candidate titles agree`);
       const kinds = [...new Set(lesson.activities.map((a) => a.kind))].sort();
       check(isDeepStrictEqual(kinds, [...new Set(own[0].mechanic.split("+"))].sort()), `${grade} matrix mechanic matches the candidate kinds`);
-      return [grade, { lessonId: `pilot.december.${candidate.lessonId}`, lesson }];
+      return [grade, { lessonId: `pilot.${MONTH}.${candidate.lessonId}`, lesson }];
     }),
   );
 }
@@ -869,7 +876,8 @@ async function signIn(page, fx) {
 async function main() {
   check(ENGINE_OK, "TEKA_V2_PROBE_ENGINE must be chromium, webkit or firefox");
   check(/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN), "origin must be http://localhost:<port>");
-  check(/^2026-12-(0[1-9]|[12]\d|3[01])$/.test(day ?? "") && /^[1-5]$/.test(batch ?? "") && Boolean(fixtureFile && outDir), "usage: DAY BATCH FIXTURE.json OUTDIR");
+  check(MONTH_OK, "TEKA_V2_PROBE_MONTH must be december or october");
+  check(DAY_RE.test(day ?? "") && /^[1-5]$/.test(batch ?? "") && Boolean(fixtureFile && outDir), "usage: DAY BATCH FIXTURE.json OUTDIR");
   report.step = "inputs";
   const fx = loadFixture();
   const expected = loadExpected();
@@ -932,7 +940,7 @@ main()
     process.stdout.write(text);
     process.exitCode = report.result === "passed" ? 0 : 1;
     try {
-      if (ENGINE_OK && /^2026-12-\d\d$/.test(day) && /^[1-5]$/.test(batch)) fs.writeFileSync(path.join(outDir, `${day}-b${batch}${SUFFIX}.json`), text);
+      if (ENGINE_OK && DAY_RE.test(day ?? "") && /^[1-5]$/.test(batch)) fs.writeFileSync(path.join(outDir, `${day}-b${batch}${SUFFIX}.json`), text);
     } catch {
       process.exitCode = 1;
     }

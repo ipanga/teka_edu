@@ -1,0 +1,5 @@
+after-down == 0026: IDENTICAL
+reapplied == 0027: IDENTICAL
+state after down == state 0026: IDENTICAL
+rb-clean-catalog-0026.txt /private/tmp/teka-m27-run/catalog-rollback-0026.txt differ: char 82917, line 874
+0026 catalog == m27 0026 catalog except OID-named RI triggers

@@ -1,0 +1,114 @@
+{
+  "day": "2026-12-15",
+  "batch": "3",
+  "result": "passed",
+  "checks": 517,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 3,
+        "wide": 0,
+        "square": 3,
+        "other": 0,
+        "audio": 10,
+        "maxAudioSeconds": 8.99,
+        "sizes": {
+          "512x512": 3
+        }
+      },
+      "title": "Tape et marche comme Oka",
+      "lessonId": "pilot.december.LSN2-PS-1211",
+      "kinds": [
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 7,
+      "playerMedia": {
+        "requests": 6,
+        "audio": 3,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.57,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 7,
+          "1024x683": 1
+        }
+      },
+      "title": "Mbote, jambo, bonjour",
+      "lessonId": "pilot.december.LSN2-MS-1211",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 9.45,
+        "sizes": {
+          "480x480": 1,
+          "512x512": 6,
+          "288x288": 1
+        }
+      },
+      "title": "Bonjour dans d’autres langues",
+      "lessonId": "pilot.december.LSN2-GS-1211",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 24,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 24,
+  "hoverChecks": 6
+}

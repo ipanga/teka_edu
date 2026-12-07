@@ -1,0 +1,120 @@
+{
+  "day": "2026-12-22",
+  "batch": "4",
+  "result": "passed",
+  "checks": 607,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 5,
+        "square": 2,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.65,
+        "sizes": {
+          "768x512": 5,
+          "256x256": 1,
+          "480x480": 1
+        }
+      },
+      "title": "Que fait Malia ?",
+      "lessonId": "pilot.december.LSN2-PS-1216",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 4,
+        "square": 2,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 14.6,
+        "sizes": {
+          "1024x683": 1,
+          "480x480": 1,
+          "768x512": 4,
+          "512x512": 1
+        }
+      },
+      "title": "La fête de Malia",
+      "lessonId": "pilot.december.LSN2-MS-1216",
+      "kinds": [
+        "order_sequence",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 5,
+        "square": 2,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 10.37,
+        "sizes": {
+          "512x512": 2,
+          "512x260": 1,
+          "768x512": 5
+        }
+      },
+      "title": "Raconte dans l’ordre",
+      "lessonId": "pilot.december.LSN2-GS-1216",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "order_sequence"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 44,
+  "hoverChecks": 10
+}

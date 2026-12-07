@@ -1,0 +1,2 @@
+[migrate] applied 1 new migration(s); 28 recorded in total
+exit=0

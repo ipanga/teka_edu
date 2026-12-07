@@ -1,0 +1,123 @@
+{
+  "day": "2026-10-22",
+  "batch": "4",
+  "result": "passed",
+  "checks": 612,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 5,
+        "wide": 0,
+        "square": 3,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 7.69,
+        "sizes": {
+          "437x399": 1,
+          "512x512": 2,
+          "430x406": 1,
+          "480x480": 1
+        }
+      },
+      "title": "Un caillou dans chaque seau",
+      "lessonId": "pilot.october.LSN2-PS-1016",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "build_collection"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 6.98,
+        "sizes": {
+          "512x512": 8,
+          "1024x683": 1
+        }
+      },
+      "title": "Chacun son tour au robinet",
+      "lessonId": "pilot.october.LSN2-MS-1016",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.02,
+        "sizes": {
+          "288x288": 1,
+          "512x512": 3,
+          "418x418": 3,
+          "430x406": 1,
+          "480x480": 1,
+          "437x399": 1
+        }
+      },
+      "title": "Je coupe le mot en morceaux",
+      "lessonId": "pilot.october.LSN2-GS-1016",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 10
+}

@@ -1,0 +1,115 @@
+{
+  "day": "2026-10-08",
+  "batch": "2",
+  "result": "passed",
+  "checks": 645,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 6.74,
+        "sizes": {
+          "512x512": 7,
+          "341x512": 1,
+          "480x480": 1
+        }
+      },
+      "title": "Le matin à la maison",
+      "lessonId": "pilot.october.LSN2-PS-1006",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "order_sequence"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 12,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.47,
+        "sizes": {
+          "512x512": 12,
+          "341x512": 1
+        }
+      },
+      "title": "Trois moments, dans l’ordre",
+      "lessonId": "pilot.october.LSN2-MS-1006",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "order_sequence"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 9,
+        "square": 0,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 10.4,
+        "sizes": {
+          "768x512": 9
+        }
+      },
+      "title": "Le plan de la cour",
+      "lessonId": "pilot.october.LSN2-GS-1006",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "order_sequence"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 24,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 6
+}

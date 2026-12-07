@@ -1,0 +1,127 @@
+{
+  "day": "2026-10-20",
+  "batch": "4",
+  "result": "passed",
+  "checks": 669,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 6,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 7.54,
+        "sizes": {
+          "480x480": 1,
+          "341x512": 2,
+          "512x512": 4,
+          "437x399": 1,
+          "418x418": 1
+        }
+      },
+      "title": "Je répète la petite phrase",
+      "lessonId": "pilot.october.LSN2-PS-1014",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 18,
+        "wide": 0,
+        "square": 13,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 8.86,
+        "sizes": {
+          "512x512": 8,
+          "288x288": 4,
+          "418x418": 1,
+          "437x399": 2,
+          "430x407": 1,
+          "416x420": 2
+        }
+      },
+      "title": "Une, deux ou trois syllabes",
+      "lessonId": "pilot.october.LSN2-MS-1014",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 21,
+      "playerMedia": {
+        "requests": 25,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 1,
+        "other": 12,
+        "audio": 15,
+        "maxAudioSeconds": 10.29,
+        "sizes": {
+          "480x480": 1,
+          "1024x440": 12
+        }
+      },
+      "title": "Trois cases à gauche",
+      "lessonId": "pilot.october.LSN2-GS-1014",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "order_sequence",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 40,
+  "hoverChecks": 12
+}
