@@ -1,0 +1,25 @@
+# Teka V2 Phase 06 integration candidate (local), 2026-12-07
+
+Branch `claude/v2-phase06-candidate` (worktree `/Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu`), merging
+`codex/v2-phase05c` (65cb83d) and `claude/v2-december-2026` (871c25a), both preserved unchanged. Local only; not pushed.
+
+| Component | Commits | State |
+| --- | --- | --- |
+| Test env fix (`v2-pilot-media` stubs its own env, no override, no production) | 989a4d3 | unit 1550/1550 with no env preparation |
+| December r3 (second AI review fixes) | 2900ade … f64ec4e | validator 66/66; AI-reviewed twice; not human-reviewed |
+| Migration 0027 (calendar-driven learning days) | merge e44cb26, 6ec03a1 | local rehearsals passed; fresh-context review: no blocker/major; rollback re-rehearsed (BEGIN/COMMIT) |
+| October 2026 (66 lessons) | merge 73ee7a2 | validator 66/66; AI-reviewed once (10 blockers fixed); not human-reviewed |
+| Review hub (Sept/Oct/Dec, per-SHA decisions) | d2c3bce, 9d559d9 | headless checks passed |
+| D1–D5 layout fixes + strict probe | merge 9ed130d | Chromium/WebKit pass; owner visual acceptance open |
+| Final regression + child preview | 28bb617 | see `evidence/final/LOCAL-RUN.txt` |
+| Editorial list cap fix | 90fb180 | all 10 Oct/Dec batches re-verified on 201 editions |
+
+Final regression (isolated `teka_test_p06_final`, 0027 applied by the normal migrator, no override): December
+Chromium 22/22 days 66/66, October Chromium 22/22 days 66/66, WebKit 9 December + 5 October days, all at 1440 and
+390 px, 0 axe findings, 0 layout defects.
+
+Status levels (both months): authored ✔ · technically validated ✔ · AI-reviewed ✔ (Dec ×2, Oct ×1) ·
+human-reviewed ✘ (owner 19/22 PS December accepts only) · rights-cleared ✘ · production-approved ✘.
+
+Other documents: `OPEN-GATES.md`, `NOVEMBER-PROPOSAL.md`, `DECEMBER-MEDIA-INVENTORY.md`, `AUDIO-SOUND-CATEGORIES.md`,
+`MIGRATION-0027.md`, `MIGRATION-0027-REVIEW.md`, `UI-D1-D5.md`, `REVIEW-HUB.md`.

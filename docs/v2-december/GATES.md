@@ -1,13 +1,14 @@
 # December 2026 phase — gate status (G4, G5, G6, G9)
 
-Updated 2026-12-06 by Claude Code. No gate below is closed by an agent. Production untouched; V2 disabled.
+Updated 2026-12-06 by Claude Code; counts refreshed 2026-12-07 (Phase 06). No gate below is closed by an agent. Production untouched; V2 disabled.
 
 ## G4 — Rights: OPEN
 
 Assessment written: `RIGHTS-ASSESSMENT.md` (provenance vs rights, six exact open questions, alternatives). No
-clearance claimed. December adds: 27 AI pictures (OpenAI image generation through the owner's ChatGPT subscription via
-Codex, 2026-12-06), 45 locally drawn cards (Pillow; 22 use the Geist font, licence text still to archive), and the
-same Piper voice as September.
+clearance claimed. December adds (r3, 2026-12-07): 28 AI pictures (OpenAI image generation through the owner's ChatGPT subscription
+via Codex, 2026-12-06), 57 locally drawn cards (Pillow; some use the Geist font, licence text still to archive), 82 of
+the 85 used, and the same Piper voice as September. October adds 18 AI and 152 local pictures (see
+`docs/v2-october/STATUS.md`). Consolidated gate list: `docs/v2-phase06/OPEN-GATES.md`.
 
 ## G5 — Human review: OPEN
 
