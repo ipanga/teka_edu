@@ -79,6 +79,13 @@ def main(argv):
         if k in ("--answers", "--transcript", "--result", "--idle") and i + 1 < len(opts):
             cfg[k[2:]] = float(opts[i + 1]) if k == "--idle" else opts[i + 1]
             i += 2
+        elif k == "--lab-network" and i + 1 < len(opts):
+            # Phase 06: the lab network name is parametric (teka-pNNc-...-db only); default stays teka-p05c-rb-db.
+            if not re.fullmatch(r"teka-p[0-9]{2}c(-[a-z0-9]+)*-db", opts[i + 1]):
+                fail(99, "lab_network_invalid")
+            global LAB_NETWORK
+            LAB_NETWORK = opts[i + 1]
+            i += 2
         else:
             fail(99, "usage")
     for need in ("answers", "transcript", "result"):

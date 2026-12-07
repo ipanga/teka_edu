@@ -32,11 +32,19 @@ umask 077
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 HERE="$REPO/scripts/v2/phase05c-rehearsal"
 EV="python3 -I $HERE/evidence.py"
-NET=teka-p05c-net
-PG=teka-p05c-pg
-VOL_DATA=teka-p05c-pgdata
-VOL_TLS=teka-p05c-tls
-LABEL="teka.p05c=1"
+# Phase 06 (rehearsal at 0027): resource names and labels are parametric so a second rehearsal can run under its own
+# prefix (e.g. teka-p06c-rh-run / teka-p06c-rh-sm) without touching another rig. Defaults are the Phase 05-C names.
+RIGP=${TEKA_RH_RUN_PREFIX:-teka-p05c}
+RBP=${TEKA_RH_SMOKE_PREFIX:-teka-p05c-rb}
+[[ "$RIGP" =~ ^teka-p[0-9]{2}c(-[a-z0-9]+)*$ && "$RBP" =~ ^teka-p[0-9]{2}c(-[a-z0-9]+)*$ && "$RIGP" != "$RBP" ]] || { echo "phase05c: bad TEKA_RH_RUN_PREFIX / TEKA_RH_SMOKE_PREFIX" >&2; exit 1; }
+NET=$RIGP-net
+PG=$RIGP-pg
+VOL_DATA=$RIGP-pgdata
+VOL_TLS=$RIGP-tls
+LABEL_KEY=${TEKA_RH_RUN_LABEL_KEY:-teka.p05c}
+RB_LABEL_KEY=${TEKA_RH_SMOKE_LABEL_KEY:-teka.p05c.rb}
+[[ "$LABEL_KEY" =~ ^teka\.p[0-9]{2}c(\.[a-z0-9]+)*$ && "$RB_LABEL_KEY" =~ ^teka\.p[0-9]{2}c(\.[a-z0-9]+)*$ && "$LABEL_KEY" != "$RB_LABEL_KEY" ]] || { echo "phase05c: bad label keys" >&2; exit 1; }
+LABEL="$LABEL_KEY=1"
 PG_IMAGE="postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27"
 PSQL_IMAGE="$PG_IMAGE"
 DB=teka_e2e_p05c_rehearsal
@@ -54,7 +62,7 @@ dk() {
   docker "$@"
 }
 tools() { # tools <command...>: one-shot container on the rig network; repo copy + node_modules of the tools image
-  dk run --rm --pull never --label "$LABEL" --name "teka-p05c-tools-$$-$RANDOM" --network "$NET" \
+  dk run --rm --pull never --label "$LABEL" --name "$RIGP-tools-$$-$RANDOM" --network "$NET" \
     --user "$(id -u):$(id -g)" --env-file "$RUN/tools.env" -e HOME=/tmp \
     -v "$RUN/src:/repo:ro" -v "$RUN:/run/p05c" -w /repo "$TOOLS_IMAGE" "$@"
 }
@@ -145,7 +153,7 @@ up_rig() {
   dk volume inspect "$VOL_TLS" >/dev/null 2>&1 || dk volume create --label "$LABEL" "$VOL_TLS"
   dk volume inspect "$VOL_DATA" >/dev/null 2>&1 || dk volume create --label "$LABEL" "$VOL_DATA"
   # Certificate, key and hba file go into the TLS volume owned by the postgres uid (999), key mode 0600.
-  tar -C "$RUN/certs" -cf - server.crt server.key pg_hba.conf | dk run --rm -i --pull never --label "$LABEL" --name "teka-p05c-tlsload-$$" --user 0:0 --network none --entrypoint sh -v "$VOL_TLS:/tls" "$PG_IMAGE" \
+  tar -C "$RUN/certs" -cf - server.crt server.key pg_hba.conf | dk run --rm -i --pull never --label "$LABEL" --name "$RIGP-tlsload-$$" --user 0:0 --network none --entrypoint sh -v "$VOL_TLS:/tls" "$PG_IMAGE" \
     -c 'tar -x -C /tls && chown 999:999 /tls/* && chmod 600 /tls/*'
   dk run -d --pull never --label "$LABEL" --name "$PG" --network "$NET" --network-alias db --memory 1g --cpus 1 \
     -e POSTGRES_USER="$ADMIN" -e POSTGRES_PASSWORD="$(cat "$RUN/certs/.admin-pw")" -e POSTGRES_DB=postgres -e POSTGRES_INITDB_ARGS="--auth-host=scram-sha-256 --encoding=UTF8" \
@@ -167,7 +175,7 @@ wait_pg() {
 }
 down_rig() {
   local c
-  for c in $(docker ps -aq --filter "label=$LABEL" --filter "name=^teka-p05c" 2>/dev/null); do docker rm -f "$c" >/dev/null 2>&1 || true; done
+  for c in $(docker ps -aq --filter "label=$LABEL" --filter "name=^$RIGP-" 2>/dev/null); do docker rm -f "$c" >/dev/null 2>&1 || true; done
   docker network inspect "$NET" >/dev/null 2>&1 && docker network rm "$NET" >/dev/null 2>&1 || true
   local v; for v in "$VOL_DATA" "$VOL_TLS"; do docker volume inspect "$v" >/dev/null 2>&1 && docker volume rm "$v" >/dev/null 2>&1 || true; done
 }
@@ -185,7 +193,7 @@ prepare_src() {
 # Negative and positive TLS probes with the stock psql client (independent of the Node driver used by the stages).
 tls_probes() {
   local pw; pw=$(cat "$RUN/certs/.admin-pw")
-  local base=(dk run --rm --pull never --label "$LABEL" --name "teka-p05c-probe-$$-$RANDOM" --network "$NET" -e PGPASSWORD="$pw" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PSQL_IMAGE" -X -q -t -A)
+  local base=(dk run --rm --pull never --label "$LABEL" --name "$RIGP-probe-$$-$RANDOM" --network "$NET" -e PGPASSWORD="$pw" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PSQL_IMAGE" -X -q -t -A)
   local dsn="user=$ADMIN dbname=postgres connect_timeout=5"
   "${base[@]}" "host=db $dsn sslmode=verify-full sslrootcert=/ca/ca.pem" -c "select ssl, version from pg_stat_ssl where pid = pg_backend_pid()" | grep -q '^t|TLSv1.3$' || { echo "verify-full with the ephemeral CA failed or was not TLS 1.3"; return 1; }
   if "${base[@]}" "host=db $dsn sslmode=verify-full sslrootcert=/ca/other-ca.pem" -c 'select 1' >/dev/null 2>&1; then echo "unrelated CA was accepted"; return 1; fi
@@ -366,7 +374,7 @@ disaster_remove_cluster() { # the whole cluster (data volume) and the media stor
 }
 
 tools_ro() { # same as `tools`, but the immutable media store and packages are mounted read-only (the verifier requires non-writable)
-  dk run --rm --pull never --label "$LABEL" --name "teka-p05c-tools-$$-$RANDOM" --network "$NET" \
+  dk run --rm --pull never --label "$LABEL" --name "$RIGP-tools-$$-$RANDOM" --network "$NET" \
     --user "$(id -u):$(id -g)" --env-file "$RUN/tools.env" -e HOME=/tmp \
     -v "$RUN/src:/repo:ro" -v "$RUN/keys:/run/p05c/keys" -v "$RUN/certs:/run/p05c/certs:ro" -v "$RUN/pkg:/run/p05c/pkg:ro" -v "$RUN/media-store:/run/p05c/media-store:ro" -w /repo "$TOOLS_IMAGE" \
     node_modules/.bin/tsx scripts/v2/phase05c-rehearsal/stages.ts "${@:2}"
@@ -394,14 +402,14 @@ install_store() {
 # (roles, privileges), the repository's own production migrator CLI (verify, migrate --fresh, curriculum, seal --execute: the real
 # canonical_production seal), root:1000 0440 secret files mounted read-only at /run/secrets, and the web container flags of
 # deploy/ovh/compose.production.yaml. What is not: see ROLLBACK-REHEARSAL.md.
-RB_NET_DB=teka-p05c-rb-db
-RB_NET_EDGE=teka-p05c-rb-edge
-RB_PG=teka-p05c-rb-pg
-RB_WEB=teka-p05c-rb-web
-RB_VOL_TLS=teka-p05c-rb-tls
-RB_VOL_WEBSEC=teka-p05c-rb-websecrets
-RB_VOL_MIGSEC=teka-p05c-rb-migsecrets
-RB_LABEL="teka.p05c.rb=1"
+RB_NET_DB=$RBP-db
+RB_NET_EDGE=$RBP-edge
+RB_PG=$RBP-pg
+RB_WEB=$RBP-web
+RB_VOL_TLS=$RBP-tls
+RB_VOL_WEBSEC=$RBP-websecrets
+RB_VOL_MIGSEC=$RBP-migsecrets
+RB_LABEL="$RB_LABEL_KEY=1"
 RB_DB=teka_production
 RB_IP=10.20.0.2
 V1_ID=""
@@ -420,12 +428,12 @@ rb_prepare_src() {
   [ -n "$wd" ] || die "tools image has no working directory"
   ln -s "$wd/node_modules" "$RUN/src/node_modules"
   chmod -R a+rX "$RUN/src"
-  dk run --rm --pull never --network none --label "$RB_LABEL" --name "teka-p05c-rb-srccheck-$$-$RANDOM" --entrypoint test -v "$RUN/src:/repo:ro" -w /repo "$TOOLS_IMAGE" -x node_modules/.bin/tsx
+  dk run --rm --pull never --network none --label "$RB_LABEL" --name "$RBP-srccheck-$$-$RANDOM" --entrypoint test -v "$RUN/src:/repo:ro" -w /repo "$TOOLS_IMAGE" -x node_modules/.bin/tsx
 }
 
 smoke_down() {
   local c
-  for c in $(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^teka-p05c-rb" 2>/dev/null); do docker rm -f "$c" >/dev/null 2>&1 || true; done
+  for c in $(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^$RBP-" 2>/dev/null); do docker rm -f "$c" >/dev/null 2>&1 || true; done
   local n; for n in "$RB_NET_EDGE" "$RB_NET_DB"; do docker network inspect "$n" >/dev/null 2>&1 && docker network rm "$n" >/dev/null 2>&1 || true; done
   local v; for v in "$RB_VOL_TLS" "$RB_VOL_WEBSEC" "$RB_VOL_MIGSEC"; do docker volume inspect "$v" >/dev/null 2>&1 && docker volume rm "$v" >/dev/null 2>&1 || true; done
 }
@@ -458,7 +466,7 @@ rb_secrets() {
 # A volume owned root:1000, files 0440 (what the release root's secrets directory is); mounted READ-ONLY below.
 rb_install_volume() { # rb_install_volume VOLUME DIR
   dk volume create --label "$RB_LABEL" "$1" >/dev/null
-  COPYFILE_DISABLE=1 tar -C "$2" -cf - . | dk run --rm -i --pull never --label "$RB_LABEL" --name "teka-p05c-rb-install-$$-$RANDOM" --user 0:0 --network none --entrypoint sh -v "$1:/out" "$PG_IMAGE" \
+  COPYFILE_DISABLE=1 tar -C "$2" -cf - . | dk run --rm -i --pull never --label "$RB_LABEL" --name "$RBP-install-$$-$RANDOM" --user 0:0 --network none --entrypoint sh -v "$1:/out" "$PG_IMAGE" \
     -c 'tar -x -o -C /out && chown 0:1000 /out /out/* && chmod 0750 /out && chmod 0440 /out/*'
 }
 
@@ -466,7 +474,7 @@ rb_up_db() {
   dk network create --internal --subnet 10.20.0.0/24 --label "$RB_LABEL" "$RB_NET_DB" >/dev/null
   dk network create --internal --label "$RB_LABEL" "$RB_NET_EDGE" >/dev/null
   dk volume create --label "$RB_LABEL" "$RB_VOL_TLS" >/dev/null
-  tar -C "$RUN/certs" -cf - server.crt server.key pg_hba.conf | dk run --rm -i --pull never --label "$RB_LABEL" --name "teka-p05c-rb-tlsload-$$" --user 0:0 --network none --entrypoint sh -v "$RB_VOL_TLS:/tls" "$PG_IMAGE" \
+  tar -C "$RUN/certs" -cf - server.crt server.key pg_hba.conf | dk run --rm -i --pull never --label "$RB_LABEL" --name "$RBP-tlsload-$$" --user 0:0 --network none --entrypoint sh -v "$RB_VOL_TLS:/tls" "$PG_IMAGE" \
     -c 'tar -x -o -C /tls && chown 999:999 /tls/* && chmod 600 /tls/*'
   dk run -d --pull never --label "$RB_LABEL" --name "$RB_PG" --network "$RB_NET_DB" --ip "$RB_IP" --memory 1g --cpus 1 \
     -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" -e POSTGRES_INITDB_ARGS="--auth-host=scram-sha-256 --encoding=UTF8" \
@@ -493,7 +501,7 @@ rb_sysid=""
 # It runs the freshly built real production-migrator image (its own entrypoint, /app/scripts/db/production/run.ts, its own env and
 # node_modules), addressed by its immutable local image ID; nothing from the tools image or the repo copy is mounted, and the
 # production guards are untouched (no test environment is passed in).
-OPERATOR_IMAGE=teka-p05c-operator:local
+OPERATOR_IMAGE=${TEKA_RH_OPERATOR_IMAGE:-teka-p05c-operator:local}   # Phase 06: the candidate-built migrator image may be named
 OPERATOR_ID=""
 operator_id() {
   [ -n "$OPERATOR_ID" ] && return 0
@@ -504,7 +512,7 @@ operator_id() {
 }
 prodops() {
   operator_id || return 1
-  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-ops-$$-$RANDOM" --network "$RB_NET_DB" --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true \
+  dk run --rm --pull never --label "$RB_LABEL" --name "$RBP-ops-$$-$RANDOM" --network "$RB_NET_DB" --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true \
     --read-only --tmpfs /tmp:size=256m,mode=1777 -e HOME=/tmp -e TEKA_ENV=production -e "TEKA_CONFIRM_DATABASE=$RB_DB" -e "TEKA_EXPECTED_SYSTEM_IDENTIFIER=$rb_sysid" \
     -v "$RB_VOL_MIGSEC:/run/secrets:ro" "$OPERATOR_ID" "$@"
 }
@@ -521,7 +529,7 @@ expect_final_tag() {
 prodops_migrate() { local t; t=$(expect_final_tag) || { echo "$t"; return 1; }; prodops migrate "$@" --expect-final-tag "$t"; }
 # The cluster-level facts a production readiness probe depends on, as teka_app over verify-full TLS to the pinned IP (stock psql).
 rb_app_facts() {
-  local base=(dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-probe-$$-$RANDOM" --network "$RB_NET_DB" -e "PGPASSWORD=$RB_APP_PW" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PG_IMAGE" -X -q -t -A)
+  local base=(dk run --rm --pull never --label "$RB_LABEL" --name "$RBP-probe-$$-$RANDOM" --network "$RB_NET_DB" -e "PGPASSWORD=$RB_APP_PW" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PG_IMAGE" -X -q -t -A)
   local dsn="host=$RB_IP port=5432 dbname=$RB_DB user=teka_app connect_timeout=5"
   "${base[@]}" "$dsn sslmode=verify-full sslrootcert=/ca/ca.pem" -c "select (select s.ssl from pg_stat_ssl s where s.pid = pg_backend_pid())::text || '|' || (select s.version from pg_stat_ssl s where s.pid = pg_backend_pid()) || '|' || (select (r.rolsuper or r.rolbypassrls)::text from pg_roles r where r.rolname = current_user) || '|' || public.teka_database_purpose_class() || '|' || public.teka_schema_release()" | grep -qx 'true|TLSv1.3|false|canonical_production|0023_production_purpose' || { echo "teka_app: TLS 1.3 / unprivileged / sealed class / schema marker not as expected"; return 1; }
   if "${base[@]}" "$dsn sslmode=verify-full sslrootcert=/ca/other-ca.pem" -c 'select 1' >/dev/null 2>&1; then echo "unrelated CA accepted"; return 1; fi
@@ -573,7 +581,7 @@ rb_ready_private() {
 }
 # The edge prober: a one-shot container on the edge network only, holding the edge proof (as Traefik would) and replaying the Cloudflare chain.
 rb_probe() { # rb_probe STAGE
-  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-edgeprobe-$$-$RANDOM" --network "$RB_NET_EDGE" --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true \
+  dk run --rm --pull never --label "$RB_LABEL" --name "$RBP-edgeprobe-$$-$RANDOM" --network "$RB_NET_EDGE" --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true \
     --tmpfs /tmp:size=16m,mode=1777 -e HOME=/tmp -e P05C_WEB=http://tootiye-prod-web:3000 -e P05C_EDGE_PROOF_FILE=/run/secrets/teka_edge_proof \
     --entrypoint node -v "$RUN/src:/repo:ro" -v "$RB_VOL_WEBSEC:/run/secrets:ro" -w /repo "$TOOLS_IMAGE" scripts/v2/phase05c-rehearsal/rollback-probe.mjs "$1"
 }
