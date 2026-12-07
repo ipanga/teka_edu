@@ -16,14 +16,17 @@
  * - anything else (another lesson on the route, the key elsewhere, editions but none visible, two visible) -> refused.
  *
  * Resume policy of the superseded edition (N-1): "closed" by default. "resume_allowed" only when the operator asks for
- * it explicitly AND declares the superseded editions' known content defects (`defects`, possibly empty) AND, for every
- * corrected row: the row is not declared defective, every media digest the superseded edition pins is in the served
- * manifest, and every mediaId@version it pins still maps to that same digest there. Otherwise the whole run is refused
- * before anything is written.
+ * it explicitly AND declares the superseded editions' known content defects (`defects`, possibly empty; every declared
+ * slot must be a corrected row of this batch, verification V-2) AND, for every corrected row: the row is not declared
+ * defective, and the superseded edition resolves with the SERVER's own rule (pilotMediaIssues empty: every pinned
+ * mediaId@version present, same digest, same kind, same transcript) in at least one of the manifests the server serves
+ * (verification V-1; several with the multi-manifest fixture store). Otherwise the whole run is refused before
+ * anything is written.
  * Rule O-3 (N-4): a candidate that pins a mediaId@version the superseded edition also pins, with another digest, is
  * refused whatever the policy (new bytes need a new media version).
  */
 import { canonicalJson } from "../../src/server/v2/pilot/authoring";
+import { pilotMediaIndexFor, pilotMediaIssues, type PilotMediaIndex } from "../../src/server/v2/pilot/media";
 import { pilotLesson } from "../../src/shared/contracts/v2/pilot";
 
 export type ResumePolicy = "closed" | "resume_allowed";
@@ -37,6 +40,7 @@ export class CorrectionRefusal extends Error {}
 const refuse = (message: string): never => {
   throw new CorrectionRefusal(message);
 };
+const slotCode = (v: string): string => (/^\d{4}-\d{2}-\d{2}\/(PS|MS|GS)$/.test(v) ? v : "unprintable");
 const code = (v: unknown): string => (typeof v === "string" && /^[A-Za-z0-9_:.@+()-]{1,160}$/.test(v) ? v : "unprintable");
 
 export type Calendar = { profileId: string; versionNo: number };
@@ -66,8 +70,8 @@ export type EditionView = {
 };
 export type Call = (method: "GET" | "POST", route: string, expected: number, body?: unknown) => Promise<unknown>;
 export type Lookup = { onDay: (grade: string, date: string) => Promise<EditionSummary[]>; keyed: (key: string) => Promise<EditionSummary[]> };
-/** The served media manifest, as far as this module needs it (buildPilotMediaIndex's maps fit). */
-export type MediaIndex = { byRef: ReadonlyMap<string, { sha256: string }>; bySha: ReadonlyMap<string, unknown> };
+/** The manifests the server serves (the --manifest root first, then any other root of the fixture store). */
+export type ServedIndexes = readonly PilotMediaIndex[];
 
 export type RowStatus = "to_create" | "to_correct" | "already_current" | "draft_exists" | "draft_created" | "published" | "corrected";
 export type CorrectionRow = {
@@ -130,26 +134,25 @@ export function o3Conflicts(oldContent: unknown, newContent: unknown): string[] 
   return [...bad].sort();
 }
 
-/** Can a run already open on this (superseded) content still be played from the served manifest? */
-export function resumeMediaCheck(oldContent: unknown, index: MediaIndex): { missingDigests: string[]; reboundRefs: string[] } {
-  const missing = new Set<string>();
-  const rebound = new Set<string>();
-  for (const r of pinnedRefs(oldContent)) {
-    if (!index.bySha.has(r.sha256)) missing.add(`${r.mediaId}@${r.version}`);
-    const entry = index.byRef.get(`${r.mediaId}@${r.version}`);
-    if (entry && entry.sha256 !== r.sha256) rebound.add(`${r.mediaId}@${r.version}`);
-  }
-  return { missingDigests: [...missing].sort(), reboundRefs: [...rebound].sort() };
+/**
+ * Can a run already open on this (superseded) content still be played? The server resolves a lesson all-or-nothing
+ * from ONE manifest (resolvePilotMedia -> pilotMediaIndexFor): [] when some served manifest resolves it, else that
+ * first manifest's issues (codes name activity, role and ref only).
+ */
+export function resumeMediaIssues(oldContent: unknown, served: ServedIndexes): string[] {
+  const lesson = pilotLesson.safeParse(oldContent);
+  if (!lesson.success) return ["old_content_invalid"];
+  if (served.length === 0) return ["no_served_manifest"];
+  return pilotMediaIndexFor(lesson.data, served) ? [] : pilotMediaIssues(lesson.data, served[0]!);
 }
 
 /** The resume policy for one corrected row, or a refusal message. */
-export function decideResumePolicy(slot: string, oldContent: unknown, req: ResumeRequest, index: MediaIndex): { ok: true; policy: ResumePolicy } | { ok: false; reason: string } {
+export function decideResumePolicy(slot: string, oldContent: unknown, req: ResumeRequest, served: ServedIndexes): { ok: true; policy: ResumePolicy } | { ok: false; reason: string } {
   if (req.policy === "closed") return { ok: true, policy: "closed" };
   if (req.defects === null) return { ok: false, reason: `${slot}:resume_refused:declare_known_defects_of_the_superseded_editions` };
   if (req.defects.has(slot)) return { ok: false, reason: `${slot}:resume_refused:content_defect_flagged` };
-  const m = resumeMediaCheck(oldContent, index);
-  if (m.missingDigests.length > 0) return { ok: false, reason: `${slot}:resume_refused:old_media_not_served:${m.missingDigests.length}:${m.missingDigests.slice(0, 5).map(code).join(",")}` };
-  if (m.reboundRefs.length > 0) return { ok: false, reason: `${slot}:resume_refused:old_media_version_rebound:${m.reboundRefs.length}:${m.reboundRefs.slice(0, 5).map(code).join(",")}` };
+  const issues = resumeMediaIssues(oldContent, served);
+  if (issues.length > 0) return { ok: false, reason: `${slot}:resume_refused:old_edition_not_playable_from_served_manifests:${issues.length}:${issues.slice(0, 5).map(code).join(",")}` };
   return { ok: true, policy: "resume_allowed" };
 }
 
@@ -210,8 +213,10 @@ export async function planCorrect(
   lookup: Lookup,
   defaultsFor: (grade: string) => Promise<Defaults>,
   resume: ResumeRequest,
-  index: MediaIndex,
+  served: ServedIndexes,
 ): Promise<void> {
+  // V-2: a declared defect must name a row of this batch (a typo must not leave the defective row undeclared).
+  for (const s of resume.defects ?? []) if (!rows.some((r) => r.slot === s)) refuse(`usage:old_defects_slot_not_in_batch:${slotCode(s)}`);
   const defaults = new Map<string, Defaults>();
   for (const grade of new Set(rows.map((r) => r.grade))) defaults.set(grade, await defaultsFor(grade));
   for (const row of rows) {
@@ -250,7 +255,7 @@ export async function planCorrect(
     }
     const o3 = o3Conflicts(vview.content, row.content);
     if (o3.length > 0) refuse(`${row.slot}:o3:media_version_rebound:${o3.length}:${o3.slice(0, 5).map(code).join(",")}`);
-    const decision = decideResumePolicy(row.slot, vview.content, resume, index);
+    const decision = decideResumePolicy(row.slot, vview.content, resume, served);
     if (!decision.ok) refuse(decision.reason);
     else row.resumePolicy = decision.policy;
     const newest = vview.versions[0];
@@ -268,6 +273,11 @@ export async function planCorrect(
     const v = (await call("POST", "/validate", 200, draftBody(row))) as Validation;
     if (v.ok !== true || v.nextVersionNo !== row.expectedVersionNo) refuse(`${row.slot}:server_validation:${issuesOf(v)}`);
     row.status = "to_correct";
+  }
+  // V-2: and a corrected one (a declared defect on a row that is created or already current declares nothing).
+  for (const s of resume.defects ?? []) {
+    const st = rows.find((r) => r.slot === s)?.status;
+    if (st !== "to_correct" && st !== "draft_exists") refuse(`usage:old_defects_slot_not_a_corrected_row:${slotCode(s)}`);
   }
 }
 
@@ -287,11 +297,15 @@ export async function publishCorrect(call: Call, rows: CorrectionRow[], text: Pu
     row.versionNo = created.versionNo;
     row.status = "draft_created";
   }
-  for (const row of rows.filter((r) => r.status === "draft_created" || r.status === "draft_exists")) {
+  const pending = rows.filter((r) => r.status === "draft_created" || r.status === "draft_exists");
+  // Every draft is re-read and checked BEFORE the first publication (V-6): a refusal here leaves no row corrected.
+  for (const row of pending) {
     const view = (await call("GET", `/editions/${row.id}`, 200)) as EditionView;
     if (!sameRoute(row, view) || !sameContent(row, view) || view.edition.contentSha256 !== row.contentSha256) refuse(`${row.slot}:conflict:draft_differs`);
     if (view.edition.status !== "draft" || view.routeVisibleEditionId !== (row.supersedes ?? null)) refuse(`${row.slot}:conflict:route_pointer_moved`);
     if (view.check?.ok !== true) refuse(`${row.slot}:draft_checks_fail:${(view.check?.issues ?? []).slice(0, 10).map((i) => code(i.code)).join(",")}`);
+  }
+  for (const row of pending) {
     const first = row.supersedes === null || row.supersedes === undefined;
     await call("POST", `/editions/${row.id}/publication`, 201, {
       decision: "publish",

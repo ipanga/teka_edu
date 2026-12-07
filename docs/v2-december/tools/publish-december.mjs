@@ -12,9 +12,11 @@
  * visible edition (supersession compare-and-set). A row whose route and key have no edition at all is a first
  * publication ("to_create"), so one batch may mix both. Resume policy of the superseded edition:
  *   --resume-policy closed            (default) runs open on the old version are closed; history is kept;
- *   --resume-policy resume_allowed --old-defects none|<date>/<G>,...
- *                                     only if no corrected row is declared defective, every digest the old edition
- *                                     pins is in --manifest and still bound to the same mediaId@version; else refused.
+ *   --resume-policy resume_allowed --old-defects none|<date>/<G>,... [--served-manifest <abs/manifest.json> ...]
+ *                                     only if every declared slot is a corrected row of the batch, none of them is
+ *                                     flagged, and each old edition resolves with the server's own rule
+ *                                     (pilotMediaIssues empty) in --manifest or one --served-manifest (the other roots
+ *                                     of a multi-manifest fixture store); else the run is refused before any write.
  * A candidate re-binding a mediaId@version of the old edition to new bytes is refused (rule O-3).
  * Without --correct the tool behaves exactly as before (first versions only); --resume-policy needs --correct.
  * Usage and guarantees: docs/v2-phase04/tools/PUBLISH-BATCH.md (same behaviour; September baseline still checked). No database access; no source file is modified.
@@ -44,7 +46,7 @@ const LEGACY_LIST_LIMIT = 200; // servers before Phase 06 capped the edition lis
 const FILTER_PROBE_KEY = "pilot.filters.probe"; // a key no edition uses: only asks whether the server echoes `filters`
 const GRADES = ["PS", "MS", "GS"];
 const ROOT = realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
-const USAGE = "usage: [TEKA_V2_MONTH=december|october|november] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish] [--correct [--resume-policy closed|resume_allowed [--old-defects none|<date>/<G>,...]]]";
+const USAGE = "usage: [TEKA_V2_MONTH=december|october|november] tsx docs/v2-december/tools/publish-december.mjs --batch <1-5> --session <abs.json> --manifest <abs/manifest.json> --receipt <abs/new.json> [--publish] [--correct [--resume-policy closed|resume_allowed [--old-defects none|<date>/<G>,...] [--served-manifest <abs/manifest.json> ...]]]";
 // The API requires review.contentReviewed === true (editorial.ts pilotPublicationBody). For this tool it records only
 // that the automated checks ran; the owner words below say that no human reviewed the content (review 06-C N-8).
 const TOOL_OWNER_WORDS = "Contrôles automatiques seulement : aucune relecture humaine du contenu, médias non approuvés par un humain. Pas pour la production.";
@@ -60,17 +62,19 @@ const code = (v) => (typeof v === "string" && /^[A-Za-z0-9_:.@+()-]{1,160}$/.tes
 /* ------------------------------------------------------------------ arguments and private files */
 
 function parseArgs(argv) {
-  const out = { publish: false, correct: false };
+  const out = { publish: false, correct: false, served: [] };
   const valued = new Set(["--batch", "--session", "--manifest", "--receipt", "--resume-policy", "--old-defects"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--publish" && !out.publish) out.publish = true;
     else if (a === "--correct" && !out.correct) out.correct = true;
+    else if (a === "--served-manifest" && argv[i + 1] !== undefined && out.served.length < 15) out.served.push(argv[++i]);
     else if (valued.has(a) && out[a.slice(2)] === undefined && argv[i + 1] !== undefined) out[a.slice(2)] = argv[++i];
     else refuse(USAGE);
   }
   if (!/^[1-5]$/.test(out.batch ?? "") || !out.session || !out.manifest || !out.receipt) refuse(USAGE);
   if (!out.correct && (out["resume-policy"] !== undefined || out["old-defects"] !== undefined)) refuse(USAGE);
+  if (out.served.length > 0 && out["resume-policy"] !== "resume_allowed") refuse(USAGE);
   const resume = parseResumeRequest(out["resume-policy"], out["old-defects"]);
   return { ...out, batch: Number(out.batch), resume };
 }
@@ -135,17 +139,21 @@ function loadCandidates(batch) {
   });
 }
 
+/** A manifest.json outside the repository, validated into the server's index structure. */
+async function loadIndex(manifestFile, label) {
+  if (path.basename(manifestFile) !== "manifest.json") refuse(`${label}:must_be_named_manifest.json`);
+  const { real } = externalFile(manifestFile, label, PILOT_MEDIA_MANIFEST_MAX_BYTES);
+  const raw = readJson(real, label);
+  try {
+    return await buildPilotMediaIndex(raw, path.dirname(real));
+  } catch {
+    return refuse(`${label}:invalid`);
+  }
+}
+
 /** Pins a COPY of every lesson to the cloned manifest's exact (mediaId, version) entries, bytes verified. */
 async function pinAll(rows, manifestFile) {
-  if (path.basename(manifestFile) !== "manifest.json") refuse("manifest:must_be_named_manifest.json");
-  const { real } = externalFile(manifestFile, "manifest", PILOT_MEDIA_MANIFEST_MAX_BYTES);
-  const raw = readJson(real, "manifest");
-  let index;
-  try {
-    index = await buildPilotMediaIndex(raw, path.dirname(real));
-  } catch {
-    refuse("manifest:invalid");
-  }
+  const index = await loadIndex(manifestFile, "manifest");
   const verified = new Set();
   for (const row of rows) {
     const pins = {};
@@ -367,7 +375,7 @@ function writeReceipt(file, args, rows, outcome) {
     origin: ORIGIN,
     batch: args.batch,
     mode: `${args.correct ? "correct-" : ""}${args.publish ? "publish" : "plan"}`,
-    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort() } } : {}),
+    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort(), servedManifests: 1 + args.served.length } } : {}),
     scope: SCOPE,
     humanMediaApproval: "none",
     outcome,
@@ -404,13 +412,15 @@ async function main() {
   const session = loadSession(args.session);
   const rows = loadCandidates(args.batch);
   const index = await pinAll(rows, args.manifest);
+  const served = [index];
+  for (const m of args.served) served.push(await loadIndex(m, "served_manifest"));
   const call = client(session);
   let outcome = "failed";
   try {
     const lookup = await editionLookup(call);
     console.info(`[publish-batch] edition lookups: ${lookup.mode}`);
     const before = await baselineState(lookup);
-    if (args.correct) await planCorrect(call, rows, lookup, (grade) => (GRADES.includes(grade) ? gradeDefaults(call, lookup, grade) : refuse("candidates:unknown_grade")), args.resume, index);
+    if (args.correct) await planCorrect(call, rows, lookup, (grade) => (GRADES.includes(grade) ? gradeDefaults(call, lookup, grade) : refuse("candidates:unknown_grade")), args.resume, served);
     else await plan(call, rows, lookup);
     if (args.publish) {
       if (args.correct) await publishCorrect(call, rows, { ownerWords: (r) => `Fixture privée et fictive, ${r.supersedes ? "correction" : "première publication"} du lot ${args.batch}. ${TOOL_OWNER_WORDS}` });
