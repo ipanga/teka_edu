@@ -30,3 +30,13 @@ review, supervised child and device tests, and owner acceptance.
   - 1 is partly fixed: R3-6.
   - 2 are recorded for human review: R3-7 and R3-8.
 - **Pictures:** none regenerated.
+
+## Phase E (2026-12-07): clip duration fix after the final regression
+- **Problem:** `MED2-NOV-V-GS-1125-1-INTRO` lasted 17.49 s, which is over the player probe's 17 s ceiling.
+- **Fix:** the gs1125-1 intro is shortened. It keeps the four story steps in order (sun and hanging out the laundry, clouds, drops and taking it down, folding inside while it rains). It drops only the framing sentence « Écoute toute l’histoire du linge » and « gros », « premières » and « sur la corde ». The prompt still asks the child to order the story.
+- **Re-synthesis:** the clip was re-synthesized with the same pinned Piper setup in the offline container. The new clip lasts **12.71 s** (sha256 `02d93e29…`). The receipts are synth-3 and synth-4, both exit=0. A first, intermediate shortening gave 14.8 s; its WAV stays in `audio-ws/out` but is not in any media root. The phase D records are kept as `audio-ws/november-audio-phaseD.json`.
+- **Clips over 15 s:** a scan of all 940 November clips found two, both under the ceiling and so left unchanged:
+  - `MED2-NOV-V-GS-1102-1-INTRO`: 16.56 s;
+  - `MED2-NOV-V-MS-1116-1-INTRO`: 15.36 s.
+  No clip is over 17 s.
+- **Media root:** the new root is `media-root-v3`, with 1323 assets (383 illustrations, 940 audio) and missing 0. `media-root-v2` is kept.
