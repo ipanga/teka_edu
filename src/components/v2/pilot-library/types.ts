@@ -6,8 +6,10 @@ export type LibraryStatus = "new" | "in-progress" | "completed";
 
 export interface LibraryEntry {
   lessonVersionId: string;
-  /** Assignment date (YYYY-MM-DD). */
+  /** Assignment date (YYYY-MM-DD). Shown on the card, so lessons sharing a title stay distinguishable. */
   date?: string;
+  /** The date is a learning day inside a preschool vacation: an optional activity (never late, nothing to catch up). */
+  duringVacation?: boolean;
   titleFr: string;
   domain: LibraryDomainCode;
   /** The DAILY record's state, read only: revision never changes it. */

@@ -12,7 +12,7 @@
  * Holiday keys, observed-for dates and the vacation key are always reported, whatever the outcome
  * (provenance is never overwritten by an exception).
  */
-import { addCivilDays, civilDateFromDayNumber, civilDayNumber, isoWeekdayOf, yearMonthOf, type IsoWeekday } from "@/shared/contracts/v2/common";
+import { addCivilDays, civilDateFromDayNumber, civilDayNumber, isIsoCivilDate, isoWeekdayOf, yearMonthOf, type IsoWeekday } from "@/shared/contracts/v2/common";
 import { civilDateInTimeZone, type CalendarConfig, type CalendarOverrides, type CalendarRef, type VacationPolicy } from "@/shared/contracts/v2/calendar";
 
 /** Fixed order in which reasons are reported (matches the reference table). */
@@ -116,6 +116,16 @@ export function learningDayRefusal(config: CalendarConfig, date: string): Exclus
 
 export function eligibleDates(cal: ExpandedCalendar, month?: string): string[] {
   return cal.days.filter((d) => d.eligible && (month === undefined || yearMonthOf(d.date) === month)).map((d) => d.date);
+}
+
+/**
+ * True when `date` is an eligible learning day INSIDE a preschool vacation (policy "recommend"). Such a day only offers
+ * an optional activity: the family pages say so and nothing makes it mandatory, late or a catch-up.
+ */
+export function isVacationLearningDay(cal: ExpandedCalendar, date: string): boolean {
+  if (!isIsoCivilDate(date)) return false; // never throws
+  const day = calendarDayOn(cal, date);
+  return day !== null && day.date === date && day.duringVacation;
 }
 
 export function calendarDayOn(cal: ExpandedCalendar, date: string): CalendarDay | null {

@@ -49,7 +49,7 @@ import { problemBody, PRIVATE_HEADERS } from "../../http/problem";
 import { normalizeUuid } from "../../services/ids";
 import { authorizeRead, iso, pgError, recordFactsNow, refuse, requireLiveContext } from "../../services/learning";
 import { v2CatalogReadable } from "../application/lookup";
-import { calendarDayOn, expandCalendar } from "../planning/calendar";
+import { calendarDayOn, expandCalendar, isVacationLearningDay } from "../planning/calendar";
 import { canUseV2Foundations, canUseV2Release } from "../feature";
 import { pilotClock, type PilotClock } from "../release/clock";
 import { loadPilotMediaIndex, PilotMediaError, releaseManifestsByEdition, resolvePilotMedia, type PilotMediaIndex } from "./media";
@@ -470,7 +470,7 @@ async function mediaFor(tx: ContextTx, editionId: string, lesson: PilotLesson, c
 
 /* ------------------------------------------------------------------ plans */
 
-type Plan = { edition: EditionRow; lesson: PilotPlayerLesson; slot: number; date: string; latest: AttemptRow | null };
+type Plan = { edition: EditionRow; lesson: PilotPlayerLesson; slot: number; date: string; duringVacation: boolean; latest: AttemptRow | null };
 
 /**
  * The child's plans for the fixture day on its route: per slot, an IN-PROGRESS run of this enrollment on
@@ -493,6 +493,7 @@ async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string):
     if (a.state === "in_progress" && a.assignment_date === day && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
   }
   const editions = await editionsById(tx, [...new Set(bySlot.values())]);
+  const vacation = isVacationLearningDay(expandCalendar(route.config), day);
   const plans: Plan[] = [];
   for (const [slot, editionId] of [...bySlot.entries()].sort((x, y) => x[0] - y[0])) {
     const e = editions.get(editionId);
@@ -501,7 +502,7 @@ async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string):
     if (e.calendar_profile_version_id !== route.calendarVersionId || e.grade_code !== route.gradeCode || e.assignment_date !== day) continue;
     const lesson = playerLessonOf(e);
     if (!lesson) continue;
-    plans.push({ edition: e, lesson, slot, date: day, latest: attempts.find((a) => a.edition_id === editionId) ?? null });
+    plans.push({ edition: e, lesson, slot, date: day, duringVacation: vacation, latest: attempts.find((a) => a.edition_id === editionId) ?? null });
   }
   return plans;
 }
@@ -516,6 +517,7 @@ function planWire(p: Plan, gradeCode: PilotGrade): PilotPlanWire {
     titleFr: p.lesson.content.titleFr,
     summaryFr: p.lesson.content.parentSummaryFr,
     activityCount: p.lesson.content.activities.length,
+    duringVacation: p.duringVacation,
     // key: the latest run's key, i.e. the replayFromKey of a « Recommencer » from the plans.
     run: run && p.latest ? { key: p.latest.id, stage: run.stage, activityIndex: run.activityIndex } : null,
   };
