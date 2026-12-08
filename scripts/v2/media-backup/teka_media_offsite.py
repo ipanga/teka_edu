@@ -38,9 +38,13 @@ aws calls only on files that are new or whose listed size disagrees with the led
 unchanged local SHA-256 and the same listed size costs no call. A new file costs HEAD (never overwrite) + PUT + HEAD
 (verify) [+ get-object-retention with --retain-days]. So a run with nothing new makes exactly 1 aws call, and the
 snapshot pushed last is reached in O(new files) calls. Local files are still re-hashed every run (local_changed).
-The ledger entry of an S3 upload is written only after HEAD (size, digest) AND, with --retain-days, the retention
-read-back succeeded; it records the VersionId and ETag HEAD reported. A ledger-known file missing at the destination is
-uploaded again and reported in `warnings` (remote_missing_reuploaded).
+The ledger entry of an S3 upload is written only after HEAD (size, digest, ETag = MD5 of the local bytes) AND, with
+--retain-days, the retention read-back reached what was asked; it records the VersionId/ETag of that same HEAD, the
+local MD5 and the requested retainUntil. A `pending` record (requested retainUntil) is written before each upload: an
+object found present but unrecorded later is ADOPTED only if its ETag equals the local MD5 and its retention reaches the
+pending request (without one: retain-days from now). A ledger-known file missing at the destination is uploaded again
+and reported as a problem (remote_missing_reuploaded, exit 1). Design assumption: single-part put-object, no
+SSE-KMS/SSE-C, so ETag = MD5 of the body; any other ETag is refused (etag_not_md5).
 DEST is either `--dest-dir DIR` (a mounted stand-in, tests) or `--s3-bucket B --s3-prefix P --s3-endpoint URL
 [--aws-profile NAME]` (aws CLI s3api, the call pattern of deploy/ovh/backup/teka-db-snapshot-job.sh; credentials come
 from the environment, e.g. a systemd credential named in AWS_SHARED_CREDENTIALS_FILE, never from an argument).
@@ -76,6 +80,7 @@ from typing import Dict, List, Optional, Tuple
 COPY_SET_DIRS = ("objects", "orphans", "index", "snapshots")  # in copy order; config.json first, snapshots last
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,200}", re.ASCII)
 HEX64 = re.compile(r"[0-9a-f]{64}", re.ASCII)
+MD5HEX = re.compile(r"[0-9a-f]{32}", re.ASCII)
 PREFIX = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,200}", re.ASCII)
 BUCKET = re.compile(r"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]", re.ASCII)
 LOCK_WAIT_S = 60
@@ -228,7 +233,7 @@ class Ledger:
     """Append-only JSON lines {name, sha256, bytes, at}; a torn last line (crash) is ignored."""
 
     def __init__(self, path: Optional[str], lock: bool = True, wait_s: float = 0):
-        self.path, self.entries = path, {}  # type: Optional[str], Dict[str, dict]
+        self.path, self.entries, self.pending = path, {}, {}  # type: Optional[str], Dict[str, dict], Dict[str, dict]
         self.fd = -1
         if not path:
             return
@@ -258,19 +263,42 @@ class Ledger:
             except ValueError:
                 continue
             if isinstance(e, dict) and isinstance(e.get("name"), str) and HEX64.fullmatch(str(e.get("sha256", ""))):
-                self.entries[e["name"]] = e
+                if e.get("pending"):
+                    self.pending[e["name"]] = e  # an upload was started: what was asked (retainUntil), not yet verified
+                else:
+                    self.entries[e["name"]] = e
+                    self.pending.pop(e["name"], None)
 
-    def add(self, name: str, sha: str, size: int, ident: Optional[Dict[str, str]] = None):
-        """ident (s3): the VersionId and ETag HEAD reported for the verified upload; check compares them later."""
+    def _write(self, e: dict):
+        os.write(self.fd, (json.dumps(e, sort_keys=True) + "\n").encode())
+        os.fsync(self.fd)
+
+    def add(self, name: str, sha: str, size: int, ident: Optional[dict] = None, md5: Optional[str] = None,
+            retain_until: Optional[str] = None):
+        """A verified file. ident (s3): the VersionId and ETag of the SAME HEAD that verified it; md5: the MD5 of the
+        LOCAL bytes (= the single-part ETag); retain_until: the retention this host asked for at upload."""
         if self.fd < 0:
             return
         e = {"name": name, "sha256": sha, "bytes": size, "at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
         for k in ("versionId", "etag"):
             if ident and ident.get(k):
                 e[k] = ident[k]
-        os.write(self.fd, (json.dumps(e, sort_keys=True) + "\n").encode())
-        os.fsync(self.fd)
+        if md5:
+            e["md5"] = md5
+        if retain_until:
+            e["retainUntil"] = retain_until
+        self._write(e)
         self.entries[name] = e
+        self.pending.pop(name, None)
+
+    def add_pending(self, name: str, sha: str, size: int, md5: str, retain_until: str):
+        """Written BEFORE an upload: a later run that finds the object unrecorded requires this retention (review 3)."""
+        if self.fd < 0:
+            return
+        e = {"name": name, "sha256": sha, "bytes": size, "md5": md5, "retainUntil": retain_until, "pending": True,
+             "at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        self._write(e)
+        self.pending[name] = e
 
     def close(self):
         if self.fd >= 0:
@@ -312,7 +340,7 @@ class DirDest:
             return (-1, None)
         return (st.st_size, hash_regular(p)[0])
 
-    def put(self, src: str, name: str, sha: str, size: int, md5: str):
+    def put(self, src: str, name: str, sha: str, size: int, md5: str, until: Optional[str] = None):
         os.makedirs(self.incoming, mode=0o700, exist_ok=True)
         sub = os.path.dirname(name)
         if sub:
@@ -467,17 +495,23 @@ class S3Dest:
         m = self.head_meta(name) or {}
         return {"versionId": m.get("versionId", ""), "etag": m.get("etag", "")}
 
-    def put(self, src: str, name: str, sha: str, size: int, md5: str):
+    def put(self, src: str, name: str, sha: str, size: int, md5: str, until: Optional[str] = None):
         args = ["s3api", "put-object", "--bucket", self.bucket, "--key", self.key(name), "--body", src,
                 "--content-md5", md5, "--metadata", f"sha256={sha}"]
         if self.retain_days > 0:
-            until = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=self.retain_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            until = until or (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=self.retain_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
             args += ["--object-lock-mode", "COMPLIANCE", "--object-lock-retain-until-date", until]
         r = self._aws(*args)
         if r.returncode != 0:
             raise IOFail("s3_put_failed", name)
         m = self.head_meta(name)
         if not m or (m["size"], m["sha256"]) != (size, sha):
+            raise IOFail("verify_after_put_failed", name)
+        # A single-part put-object without SSE-KMS/SSE-C (this design: the bucket's SSE-S3 default, no multipart) has
+        # ETag = MD5 of the body. Anything else is refused: the ETag is the only server-computed check of the bytes.
+        if not MD5HEX.fullmatch(m["etag"]):
+            raise Refused("etag_not_md5", name)
+        if m["etag"] != base64.b64decode(md5).hex():
             raise IOFail("verify_after_put_failed", name)
         # The identity of the version just verified: a later version under the same key (a put by anyone holding the
         # write credential, even with the same size and a matching x-amz-meta-sha256) changes VersionId and/or ETag.
@@ -557,14 +591,33 @@ def order_key(name: str) -> Tuple[int, str]:
 
 
 # ------------------------------------------------------------------------------------------------ commands
+def md5_hex(md5_b64: str) -> str:
+    return base64.b64decode(md5_b64).hex()
+
+
+def remote_state(dest, name: str) -> Optional[dict]:
+    """ONE HEAD: {size, sha256, versionId, etag} (a directory: size + re-hashed digest, no version/ETag)."""
+    if isinstance(dest, S3Dest):
+        return dest.head_meta(name)
+    got = dest.head(name)
+    return None if got is None else {"size": got[0], "sha256": got[1], "versionId": "", "etag": ""}
+
+
+def same_object(m: dict, size: int, sha: str, md5h: str, s3: bool) -> bool:
+    """Size, x-amz-meta-sha256 AND (s3) the ETag = MD5 of the bytes: the metadata alone is forgeable (review 3 M-2)."""
+    return m["size"] == size and m["sha256"] == sha and (not s3 or m["etag"] == md5h)
+
+
 def cmd_push(a) -> dict:
     repo = os.path.abspath(a.repo)
     lock = RepoReadLock(repo)
     ledger = Ledger(a.ledger)
     dest = make_dest(a)
-    pushed, present, problems, warnings, nbytes = [], 0, [], [], 0
+    s3 = isinstance(dest, S3Dest)
+    pushed, present, problems, late, nbytes = [], 0, [], [], 0
     retain_days = getattr(a, "retain_days", 0) or 0
-    check_lock = retain_days > 0 and isinstance(dest, S3Dest)
+    check_lock = retain_days > 0 and s3
+    one_day = _dt.timedelta(days=1)
     try:
         swept = dest.sweep()
         names, ignored = scan_repo(repo)
@@ -572,57 +625,70 @@ def cmd_push(a) -> dict:
         listed = dest.list_sizes()  # ONE listing call: sizes of everything already at the destination
         for name in names:
             sha, size, md5 = hash_regular(os.path.join(repo, name))
+            md5h = md5_hex(md5)
             led = ledger.entries.get(name)
             if led and led["sha256"] != sha:
                 problems.append({"code": "local_changed", "name": name})
                 continue
             if led and listed.get(name) == size == int(led.get("bytes", -1)):
-                # Pushed and verified (HEAD size + digest) by an earlier run, unchanged locally, still listed with the
-                # same size: no aws call. Its digest is re-verified by `check` (rotating sample, or --full).
+                # Pushed and verified by an earlier run, unchanged locally, still listed with the same size: no aws
+                # call. Its digest, ETag, VersionId and retention are re-verified by `check` (sample, or --full).
                 present += 1
                 continue
-            # New, missing from the listing, or listed with another size: HEAD it (never overwrite blindly).
-            got = dest.head(name)
-            if got is not None:
-                if got == (size, sha):
-                    if not led:
-                        # Present but never recorded (an earlier run stopped, or its lock read-back failed): the ledger
-                        # entry is written only once the retention is verified, so a missing lock fails every run.
-                        if check_lock:
-                            code = lock_problem(dest.retention(name), _dt.datetime.now(_dt.timezone.utc))
-                            if code:
-                                problems.append({"code": "object_lock_missing" if code == "object_lock_expired" else code, "name": name})
-                                continue
-                        ledger.add(name, sha, size, dest.ident(name))
-                    present += 1
+            # New, missing from the listing, or listed with another size: ONE HEAD (never overwrite blindly).
+            m = remote_state(dest, name)
+            if m is not None:
+                if s3 and not MD5HEX.fullmatch(m["etag"]):
+                    raise Refused("etag_not_md5", name)  # SSE-KMS/SSE-C or multipart: outside this design
+                if not same_object(m, size, sha, md5h, s3):
+                    problems.append({"code": "remote_conflict", "name": name, "remoteBytes": m["size"]})
                     continue
-                problems.append({"code": "remote_conflict", "name": name, "remoteBytes": got[0]})
+                if not led:
+                    # ADOPTION: present but never recorded (an earlier run stopped before its ledger entry, or its lock
+                    # read-back failed). Same bytes (ETag = local MD5), and the retention this host asked for when it
+                    # uploaded (pending record) or, without one, the full policy from now (review 3 M-1).
+                    if check_lock:
+                        pend = ledger.pending.get(name)
+                        req = parse_ts(pend.get("retainUntil")) if pend and pend.get("sha256") == sha else None
+                        floor = (req - one_day) if req else _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=retain_days - 1)
+                        code = lock_problem(dest.retention(name), floor)
+                        if code:
+                            problems.append({"code": "object_lock_short" if code == "object_lock_expired" else code, "name": name})
+                            continue
+                        ledger.add(name, sha, size, m, md5h, pend.get("retainUntil") if req else None)
+                    else:
+                        ledger.add(name, sha, size, m, md5h)
+                present += 1
                 continue
-            if led:
-                # A file this host already pushed is gone from the destination (deleted, or hidden by a delete marker):
-                # under object lock that should not happen. It is copied again, and reported.
-                warnings.append({"code": "remote_missing_reuploaded", "name": name})
             if name.startswith("snapshots/") and problems:
                 # Never publish a snapshot while a file it may reference is missing or wrong at the destination.
                 problems.append({"code": "snapshot_held_back", "name": name})
                 continue
-            ident = dest.put(os.path.join(repo, name), name, sha, size, md5)
+            until = None
+            if check_lock:
+                until = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=retain_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                ledger.add_pending(name, sha, size, md5h, until)  # what this host asked for, before the upload
+            ident = dest.put(os.path.join(repo, name), name, sha, size, md5, until)
             pushed.append(name)
             nbytes += size
+            if led:
+                # A file this host already pushed was gone from the destination (deleted, or hidden by a delete
+                # marker): under object lock that must not happen. Copied again, and a FAILURE (review 3 m-1). It is
+                # reported after the loop so it does not hold back a snapshot whose files are now all present.
+                late.append({"code": "remote_missing_reuploaded", "name": name})
             if check_lock:
-                # Every newly pushed object must carry the COMPLIANCE retention that was asked for (review MINOR-4).
-                # No ledger entry until it does (review m-1): the next run finds it unrecorded and checks again.
-                floor = _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=retain_days - 1)
-                code = lock_problem(dest.retention(name), floor)
+                # The retention read back must reach what was asked (1 day slack for provider rounding). No ledger
+                # entry until it does: the next run finds the object unrecorded and checks it again.
+                code = lock_problem(dest.retention(name), parse_ts(until) - one_day)
                 if code:
-                    problems.append({"code": "object_lock_missing" if code == "object_lock_expired" else code, "name": name})
+                    problems.append({"code": "object_lock_short" if code == "object_lock_expired" else code, "name": name})
                     continue
-            ledger.add(name, sha, size, ident)
+            ledger.add(name, sha, size, ident, md5h if s3 else None, until)
+        problems += late
         snaps = [n for n in names if n.startswith("snapshots/")]
         last = snaps[-1] if snaps else None
         out = {"cmd": "push", "ok": not problems, "dest": dest.describe(), "pushed": len(pushed), "present": present,
-               "bytesPushed": nbytes, "ignored": ignored, "sweptPartials": swept, "problems": problems[:200], "problemCount": len(problems),
-               "warnings": warnings[:200], "warningCount": len(warnings)}
+               "bytesPushed": nbytes, "ignored": ignored, "sweptPartials": swept, "problems": problems[:200], "problemCount": len(problems)}
         if last:
             # The notifier's heartbeat body (same fields as the backup's): the newest snapshot now off-site.
             out["snapshot"] = last.split("/", 1)[1]
@@ -635,8 +701,8 @@ def cmd_push(a) -> dict:
 
 
 def rotating_sample(names: List[str], n: int, rotation: int) -> List[str]:
-    """n names out of the sorted list, a window that moves by n each rotation step (default: each UTC day), so every
-    file is HEADed at least once every ceil(len/n) days."""
+    """n names out of the sorted list, a window that moves by n each rotation step, so every file is in a window at
+    least once every ceil(len/n) consecutive steps."""
     if n <= 0 or not names:
         return []
     if n >= len(names):
@@ -645,9 +711,22 @@ def rotating_sample(names: List[str], n: int, rotation: int) -> List[str]:
     return (names + names)[off:off + n]
 
 
+def required_until(e: dict, min_retain_days: int) -> Optional[_dt.datetime]:
+    """The retention a pushed object must still show: what was asked at upload (ledger retainUntil), else at least
+    min_retain_days from the push time (ledger `at`). None when neither is known."""
+    req = parse_ts(e.get("retainUntil"))
+    if req:
+        return req - _dt.timedelta(days=1)
+    at = parse_ts(e.get("at"))
+    if at and min_retain_days > 0:
+        return at + _dt.timedelta(days=min_retain_days - 1)
+    return None
+
+
 def cmd_check(a) -> dict:
     dest = make_dest(a)
-    if a.expect_object_lock and not isinstance(dest, S3Dest):
+    s3 = isinstance(dest, S3Dest)
+    if a.expect_object_lock and not s3:
         raise Refused("usage", "--expect-object-lock needs an s3 destination")
     problems, notices = [], []
     listed = dest.list_sizes()  # ONE listing call
@@ -660,21 +739,23 @@ def cmd_check(a) -> dict:
             continue
         valid.append(name)
     expected = {}  # type: Dict[str, List[Tuple[int, str]]]
-    idents = {}  # type: Dict[str, dict]
+    entries = {}  # type: Dict[str, dict]
     if a.ledger:
-        # The source host's own record of what it pushed: each entry must be listed with its recorded size; its
-        # recorded digest is compared when the file is in the HEAD sample.
+        # The source host's own record of what it pushed: each entry must be listed with its recorded size, and every
+        # listed object must be in it (review 3 m-3); digest, MD5/ETag, VersionId and retention on the HEAD sample.
         led = Ledger(a.ledger, lock=False, wait_s=a.lock_wait)
-        for name, e in sorted(led.entries.items()):
+        entries = dict(led.entries)
+        led.close()
+        for name, e in sorted(entries.items()):
             if name not in listed:
                 problems.append({"code": "remote_missing", "name": name})
             elif listed[name] != int(e["bytes"]):
                 problems.append({"code": "remote_conflict", "name": name})
             else:
                 expected.setdefault(name, []).append((int(e["bytes"]), e["sha256"]))
-                if e.get("versionId") or e.get("etag"):
-                    idents[name] = e
-        led.close()
+        for name in valid:
+            if name not in entries:
+                problems.append({"code": "remote_not_in_ledger", "name": name})
     if a.repo:
         names, _ = scan_repo(os.path.abspath(a.repo))
         for name in names:
@@ -685,44 +766,54 @@ def cmd_check(a) -> dict:
                 problems.append({"code": "remote_conflict", "name": name})
             else:
                 expected.setdefault(name, []).append((size, sha))
-    rotation = a.rotation if a.rotation is not None else int(time.time() // 86400)
+    day = int(time.time() // 86400)
+    rotation = a.rotation if a.rotation is not None else day
     sample = list(valid) if a.full else rotating_sample(valid, a.sample, rotation)
     now = _dt.datetime.now(_dt.timezone.utc)
     for name in sample:
-        meta = dest.head_meta(name) if isinstance(dest, S3Dest) else None
-        got = (meta["size"], meta["sha256"]) if meta else (None if isinstance(dest, S3Dest) else dest.head(name))
-        if got is None:
+        m = remote_state(dest, name)
+        if m is None:
             problems.append({"code": "remote_missing", "name": name})
             continue
-        if isinstance(dest, S3Dest) and (not got[1] or not HEX64.fullmatch(got[1])):
+        got = (m["size"], m["sha256"])
+        if s3 and (not got[1] or not HEX64.fullmatch(got[1])):
             problems.append({"code": "remote_no_digest", "name": name})
         for exp in expected.get(name, []):
             if got != exp:
                 problems.append({"code": "remote_conflict", "name": name})
                 break
-        e = idents.get(name)
-        if meta and e:
-            # Review M-1: a new version of a pushed key (bytes replaced, size and x-amz-meta-sha256 kept) is tampering.
-            if e.get("versionId") and meta["versionId"] != e["versionId"]:
+        e = entries.get(name) or {}
+        if s3 and e:
+            # A new version of a pushed key (bytes replaced, size and x-amz-meta-sha256 kept) is tampering. The MD5
+            # recorded from the LOCAL bytes is the reference; ETag/VersionId recorded at push are compared too.
+            if e.get("versionId") and m["versionId"] != e["versionId"]:
                 problems.append({"code": "remote_new_version", "name": name})
-            elif e.get("etag") and meta["etag"] != e["etag"]:
+            elif (e.get("md5") and m["etag"] != e["md5"]) or (e.get("etag") and m["etag"] != e["etag"]):
                 problems.append({"code": "remote_etag_changed", "name": name})
         if a.expect_object_lock:
-            code = lock_problem(dest.retention(name), now)
-            if code == "object_lock_expired":
-                # The per-object retention (e.g. 400 days) has run out: expected for old objects under the documented
+            ret = dest.retention(name)
+            code = lock_problem(ret, now)
+            req = required_until(e, a.min_retain_days) if e else None
+            until = parse_ts(ret[1]) if ret else None
+            if code in ("object_lock_missing", "object_lock_unparseable"):
+                problems.append({"code": code, "name": name})
+            elif req and until and until < req:
+                # Shorter than this host asked for / than the policy requires (review 3 M-1): a failure, expired or not.
+                problems.append({"code": "object_lock_short", "name": name})
+            elif code == "object_lock_expired":
+                # The retention reached the policy and has now run out: expected for old objects under the documented
                 # policy (media kept, never pruned); reported, not a failure.
                 notices.append({"code": code, "name": name})
-            elif code:
-                problems.append({"code": code, "name": name})
     rehashed = 0
     if a.rehash > 0 and valid:
         # Download and re-hash a small rotating window of CURRENT versions against the ledger/local SHA-256: the only
-        # check that reads the bytes themselves (a stand-in or provider that changed bytes without a new version/ETag).
+        # check that reads the bytes themselves. Window index = WEEK number by default (review 3 n-1: a weekly run
+        # with a day index advanced 7 windows a week and could cycle over a subset).
         import tempfile
+        rr = a.rehash_rotation if a.rehash_rotation is not None else day // 7
         tmpd = tempfile.mkdtemp(prefix="teka-offsite-rehash-")
         try:
-            for name in rotating_sample(valid, a.rehash, rotation):
+            for name in rotating_sample(valid, a.rehash, rr):
                 exp = expected.get(name)
                 if not exp:
                     continue
@@ -746,28 +837,41 @@ def cmd_pull(a) -> dict:
     if not HEX64.fullmatch(a.expect_snapshot_sha256 or ""):
         raise Refused("usage", "--expect-snapshot-sha256 must be the 64-hex out-of-band snapshotSha256")
     dest = make_dest(a)
+    s3 = isinstance(dest, S3Dest)
     to = os.path.abspath(a.to)
     if os.path.lexists(to) and (not os.path.isdir(to) or os.listdir(to)):
         raise Refused("target_not_empty")
-    remote = [n for n in dest.list() if n == "config.json" or (n.split("/", 1)[0] in COPY_SET_DIRS and NAME.fullmatch(n.split("/", 1)[-1]))]
-    if "config.json" not in remote:
-        raise Refused("remote_not_a_repository")
-    os.makedirs(to, mode=0o700, exist_ok=True)
-    for sub in COPY_SET_DIRS:
-        os.makedirs(os.path.join(to, sub), mode=0o700, exist_ok=True)
     ledger = {}  # type: Dict[str, dict]
     if a.ledger:
         led = Ledger(a.ledger, lock=False)
         ledger = dict(led.entries)
         led.close()
+
+    def copy_set(n: str) -> bool:
+        return n == "config.json" or (n.split("/", 1)[0] in COPY_SET_DIRS and NAME.fullmatch(n.split("/", 1)[-1]) is not None)
+
+    # The listing, PLUS every ledger name (review 3 m-2: a delete marker hides a key from the listing while its pushed,
+    # locked version still exists and can be fetched by VersionId).
+    remote = sorted({n for n in dest.list() if copy_set(n)} | {n for n in ledger if copy_set(n)}, key=order_key)
+    if "config.json" not in remote:
+        raise Refused("remote_not_a_repository")
+    os.makedirs(to, mode=0o700, exist_ok=True)
+    for sub in COPY_SET_DIRS:
+        os.makedirs(os.path.join(to, sub), mode=0o700, exist_ok=True)
     problems, n, pinned, byversion = [], 0, None, 0
-    for name in sorted(remote, key=order_key):
+    for name in remote:
         out = os.path.join(to, name)
         e = ledger.get(name) or {}
-        version = e.get("versionId") if isinstance(dest, S3Dest) else None
+        version = (e.get("versionId") or None) if s3 else None
         # With the source's ledger: fetch the exact version that was pushed and verified (the locked original), even
-        # if a newer version was put under the same key since (review M-1).
-        dest.get(name, out, version)
+        # if a newer version was put under the same key since.
+        try:
+            dest.get(name, out, version)
+        except (IOFail, OSError):
+            if os.path.lexists(out):
+                os.unlink(out)
+            problems.append({"code": "remote_missing", "name": name})
+            continue
         byversion += 1 if version else 0
         n += 1
         got = hash_regular(out)[0]
@@ -775,9 +879,9 @@ def cmd_pull(a) -> dict:
             os.rename(out, out + ".corrupt")
             problems.append({"code": "remote_digest_mismatch", "name": name})
             continue
-        if isinstance(dest, S3Dest):
+        if s3:
             # Every S3 object this tool wrote carries x-amz-meta-sha256: one without a valid digest is refused, like
-            # `check` flags remote_no_digest (review MINOR-3). A directory has no metadata: verify --deep decides.
+            # `check` flags remote_no_digest. A directory has no metadata: verify --deep decides.
             rec = dest.recorded_sha(name, version)
             if rec is None or not HEX64.fullmatch(rec):
                 os.rename(out, out + ".corrupt")
@@ -826,6 +930,8 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--expect-object-lock", action="store_true", help="s3: sampled objects must have COMPLIANCE retention")
     c.add_argument("--lock-wait", type=float, default=0, help="seconds to wait for a running push's ledger lock")
     c.add_argument("--rehash", type=int, default=0, help="download + re-hash N files (rotating window)")
+    c.add_argument("--rehash-rotation", type=int, default=None, help="rehash window index (default: weeks since the epoch)")
+    c.add_argument("--min-retain-days", type=int, default=0, help="--expect-object-lock: entries without a recorded retainUntil must be locked this long from their push time")
     dest_args(c)
     g = sub.add_parser("pull")
     g.add_argument("--to", required=True)
@@ -847,8 +953,8 @@ def main(argv: List[str]) -> int:
     try:
         if getattr(a, "retain_days", 0) and not 0 <= a.retain_days <= 3650:
             raise Refused("usage", "--retain-days 0..3650")
-        if a.cmd == "check" and not (0 <= a.sample <= 100000 and 0 <= a.lock_wait <= 86400 and 0 <= a.rehash <= 10000):
-            raise Refused("usage", "--sample 0..100000, --lock-wait 0..86400, --rehash 0..10000")
+        if a.cmd == "check" and not (0 <= a.sample <= 100000 and 0 <= a.lock_wait <= 86400 and 0 <= a.rehash <= 10000 and 0 <= a.min_retain_days <= 3650):
+            raise Refused("usage", "--sample 0..100000, --lock-wait 0..86400, --rehash 0..10000, --min-retain-days 0..3650")
         r = {"push": cmd_push, "check": cmd_check, "pull": cmd_pull}[a.cmd](a)
         print(json.dumps(r, sort_keys=True))
         return 0 if r["ok"] else 1
