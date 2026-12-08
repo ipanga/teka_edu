@@ -259,9 +259,9 @@ class S3StandIn(OffsiteBase):
         o = sorted(n for n in os.listdir(base) if "__" not in n)[0]
         with open(os.path.join(base, o), "r+b") as fh:
             fh.write(b"Z")
-        # HEAD-level check cannot see bytes changed behind unchanged metadata (documented limit); the pull re-hash does.
+        # Review M-1: the bytes changed behind unchanged size + metadata; the ETag (recorded in the ledger) no longer matches.
         code, out = run_mo("check", "--ledger", self.ledger, *self.S3)
-        self.assertEqual(code, 0, out)
+        self.assertEqual((code, [p["code"] for p in out["problems"]]), (1, ["remote_etag_changed"]), out)
         code, out = run_mo("pull", "--to", os.path.join(self.t, "pulled"), "--expect-snapshot-sha256", self.snap_sha, *self.S3)
         self.assertEqual(code, 1)
         self.assertEqual(out["problems"][0]["code"], "remote_digest_mismatch")
@@ -529,6 +529,95 @@ class PullPinned(OffsiteBase):
         self._meta(lambda m: m["Metadata"].__setitem__("sha256", "not-hex"))
         code, out = run_mo("pull", "--to", os.path.join(self.t, "p"), "--expect-snapshot-sha256", self.snap_sha, *self.S3)
         self.assertEqual((code, out["problems"][0]["code"]), (1, "remote_no_digest"))
+
+
+class Versions(OffsiteBase):
+    """Review M-1 / m-1: a replaced version is detected by check; pull with the ledger restores the pushed version;
+    a missing lock is never recorded as done."""
+
+    def push_s3(self, *extra):
+        return run_mo("push", "--repo", self.repo, "--ledger", self.ledger, "--retain-days", "400", *extra, *self.S3)
+
+    def ledger_entries(self):
+        with open(self.ledger) as fh:
+            return [json.loads(x) for x in fh if x.strip()]
+
+    def first_object(self):
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        return sorted(n for n in os.listdir(base) if "__" not in n)[0]
+
+    def test_ledger_records_version_and_etag(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        es = self.ledger_entries()
+        self.assertTrue(es)
+        for e in es:
+            self.assertEqual(e["versionId"], "v1")
+            self.assertRegex(e["etag"], "^[0-9a-f]{32}$")
+
+    def test_replaced_version_same_size_same_metadata_detected_and_pull_gets_pushed_version(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        name = self.first_object()
+        led = {e["name"]: e for e in self.ledger_entries()}["objects/" + name]
+        forged = os.path.join(self.t, "forged")
+        with open(forged, "wb") as fh:
+            fh.write(b"F" * led["bytes"])  # same size
+        # Anyone holding the write credential: a new version under the same key, with the ORIGINAL digest as metadata.
+        r = subprocess.run(["aws", "--endpoint-url", "x", "s3api", "put-object", "--bucket", "teka-test-bucket", "--key",
+                            "media/teka-v2/objects/" + name, "--body", forged, "--metadata", "sha256=" + led["sha256"]],
+                           capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # The listing cannot see it (same size); a push neither (nothing new); check's HEAD does.
+        self.assertEqual(run_mo("check", "--ledger", self.ledger, "--sample", "0", *self.S3)[0], 0)
+        self.assertEqual(self.push_s3()[0], 0)
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", *self.S3)
+        self.assertEqual((code, [p["code"] for p in out["problems"]]), (1, ["remote_new_version"]), out)
+        # Without the ledger the restore sees the wrong bytes; with it, it fetches the pushed (locked) version.
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "p1"), "--expect-snapshot-sha256", self.snap_sha, *self.S3)
+        self.assertEqual((code, out["problems"][0]["code"]), (1, "remote_digest_mismatch"))
+        pulled = os.path.join(self.t, "p2")
+        code, out = run_mo("pull", "--to", pulled, "--expect-snapshot-sha256", self.snap_sha, "--ledger", self.ledger, *self.S3)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["byVersion"], out["files"])
+        code, out = run_mb("verify", "--repo", pulled, "--snapshot", out["snapshot"], "--deep", "--identity", self.key,
+                           "--expect-snapshot-sha256", self.snap_sha)
+        self.assertEqual(code, 0, out)
+
+    def test_rehash_reads_the_bytes(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        with open(os.path.join(base, self.first_object()), "r+b") as fh:
+            fh.write(b"Z")
+        os.unlink(os.path.join(self.s3root, "calls.log"))
+        code, out = run_mo("check", "--ledger", self.ledger, "--sample", "0", "--rehash", "100", *self.S3)
+        self.assertEqual(code, 1, out)
+        self.assertEqual([p["code"] for p in out["problems"]], ["remote_bytes_mismatch"])
+        with open(os.path.join(self.s3root, "calls.log")) as fh:
+            gets = sum(1 for x in fh if "get-object" in x)
+        self.assertEqual(gets, out["rehashed"])
+        self.assertEqual(out["rehashed"], out["remoteFiles"])
+
+    def test_missing_lock_is_never_recorded_and_keeps_failing(self):
+        os.environ["FAKE_S3_DROP_LOCK"] = "1"
+        code, out = self.push_s3()
+        self.assertEqual(code, 1, out)
+        self.assertFalse(os.path.exists(self.ledger) and self.ledger_entries(), "no ledger entry for an unlocked object")
+        del os.environ["FAKE_S3_DROP_LOCK"]
+        # Day 2: the objects are present (unlocked) but unrecorded: still a failure, the snapshot still held back.
+        code, out = self.push_s3()
+        self.assertEqual(code, 1, out)
+        self.assertEqual({p["code"] for p in out["problems"]}, {"object_lock_missing", "snapshot_held_back"}, out)
+        self.assertEqual(out["pushed"], 0)
+        self.assertEqual(self.ledger_entries(), [])
+
+    def test_known_object_gone_is_reuploaded_with_a_warning(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        name = self.first_object()
+        os.unlink(os.path.join(base, name))
+        os.unlink(os.path.join(base, name + ".__meta.json"))
+        code, out = self.push_s3()
+        self.assertEqual((code, out["pushed"]), (0, 1), out)
+        self.assertEqual(out["warnings"], [{"code": "remote_missing_reuploaded", "name": "objects/" + name}])
 
 
 if __name__ == "__main__":
