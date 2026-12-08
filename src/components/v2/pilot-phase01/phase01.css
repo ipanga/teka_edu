@@ -441,6 +441,15 @@
   .teka-phase01 .option:hover:not(:disabled):not(:active):not(.is-out),
   .teka-phase01 .discover-card:hover { transform: none; }
 }
+/* TEKA-V2-P07B.1 (QA): D2 for the round buttons. « J’ai fini », « Continuer »… lift 2 px on hover; a pointer left on
+   the bottom edge (where the previous screen's button was clicked) un-hovered it, it dropped back, re-hovered… a
+   continuous 2 px shake (318-edition playback 2026-12-08: 5 guided_practice screens never settled). Same remedy as
+   D2: an invisible strip under the hovered button, and no hover lift under reduced motion. No .btn is positioned. */
+.teka-phase01 .btn:hover:not(:disabled) { position: relative; }
+.teka-phase01 .btn:hover:not(:disabled)::after { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .teka-phase01 .btn:hover:not(:disabled):not(:active) { transform: none; }
+}
 
 /* TEKA-V2-P07B: library month picker (not in the Phase 01 prototype; same button language). */
 .teka-phase01 .month-pick { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 16px 18px; }

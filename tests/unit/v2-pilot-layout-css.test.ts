@@ -82,6 +82,38 @@ describe("Phase 06 D2: the hover lift keeps the pointer that rests on a card's b
   });
 });
 
+describe("Phase 07-B.1: D2 for the round player buttons (« J’ai fini » shook 2 px under a resting pointer)", () => {
+  const top = rules(phase01);
+  const HOVER = ".teka-phase01 .btn:hover:not(:disabled)";
+  it(".btn: a positioned hovered button with a hit strip at least as tall as lift + bottom border", () => {
+    const lift = -px(declared(top, /^\.teka-phase01 \.btn:hover:not\(:disabled\)$/, "transform")[0]?.replace(/^translateY\(|\)$/g, ""));
+    const border = Math.max(...declared(top, /^\.teka-phase01 \.btn$/, "border").map(px));
+    expect(lift).toBeGreaterThan(0);
+    expect(border).toBeGreaterThan(0);
+    expect(declared(top, /^\.teka-phase01 \.btn:hover:not\(:disabled\)$/, "position")).toContain("relative");
+    const strip = top.filter((r) => r.selector.split(",").some((s) => s.trim() === `${HOVER}::after`));
+    expect(strip).toHaveLength(1);
+    const body = strip[0]!.body;
+    expect(body).toMatch(/content:\s*""/);
+    expect(body).toMatch(/position:\s*absolute/);
+    expect(body).toMatch(/top:\s*100%/);
+    expect(px(/height:\s*([^;]+)/.exec(body)?.[1])).toBeGreaterThanOrEqual(lift + border);
+    expect(body).not.toMatch(/background|border|box-shadow/);
+  });
+  it("no other button rule sets a position or uses ::after (the strip and `relative` cannot collide)", () => {
+    const own = top.filter((r) => r.selector.split(",").some((s) => /\.btn[\w-]*(:[^\s]*)?$/.test(s.trim())) && !r.selector.startsWith(HOVER));
+    expect(own.length).toBeGreaterThan(5);
+    for (const r of own) {
+      expect(r.selector, r.selector).not.toMatch(/\.btn[\w-]*[^\s]*::after/);
+      expect(r.body, r.selector).not.toMatch(/(^|;|\s)position\s*:/);
+    }
+  });
+  it("no hover lift of a button under prefers-reduced-motion", () => {
+    const reduce = rules(phase01, { media: /prefers-reduced-motion:\s*reduce/ });
+    expect(declared(reduce, /^\.teka-phase01 \.btn:hover:not\(:disabled\):not\(:active\)$/, "transform")).toContain("none");
+  });
+});
+
 describe("Phase 06 D3 / D5: picture cards grow to their longest word instead of clipping or splitting it", () => {
   const top = rules(pilot);
   const phone = rules(pilot, { media: /max-width:\s*560px/ });
