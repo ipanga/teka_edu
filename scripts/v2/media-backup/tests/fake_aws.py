@@ -6,6 +6,8 @@ refuses a PUT on a key whose COMPLIANCE retention is still running (object lock)
 Every call is one JSON line in $FAKE_S3_ROOT/calls.log (tests count aws invocations from it).
 Optional fault injection for tests: $FAKE_S3_FAIL_PUT_AFTER=N fails the (N+1)-th put; $FAKE_S3_SLOW_PUT=seconds;
 $FAKE_S3_DROP_LOCK=1 stores objects WITHOUT their requested retention (a provider/bucket that ignores lock headers).
+$FAKE_S3_MULTIPART_ETAG=1 reports a non-MD5 ETag ("<hex>-2").
+$FAKE_S3_SHORT_LOCK=1 stores COMPLIANCE until now + 2 days whatever was requested (a provider that caps retention).
 Versioned bucket model: every put creates a new VersionId (v1, v2, ... per key; the bytes and metadata of each version
 are kept as <key>.__ver.<id>[.__meta.json]); the current version is <key> + <key>.__meta.json. HEAD reports VersionId
 and an ETag computed from the CURRENT bytes (MD5, as S3 for a single-part upload without SSE-KMS/SSE-C), so even a byte
@@ -57,6 +59,8 @@ def main(argv):
             m = json.load(open(meta))
             with open(obj, "rb") as fh:
                 etag = '"' + hashlib.md5(fh.read()).hexdigest() + '"'
+            if os.environ.get("FAKE_S3_MULTIPART_ETAG"):
+                etag = etag[:-1] + '-2"'  # what a multipart upload (or SSE-KMS) would report
             print(json.dumps({"ContentLength": os.path.getsize(obj), "ETag": etag, "VersionId": m.get("version"), "Metadata": m.get("Metadata", {}), "ObjectLockMode": m.get("mode"), "ObjectLockRetainUntilDate": m.get("until")}))
             return 0
         if op == "put-object":
@@ -85,6 +89,8 @@ def main(argv):
             mode, until = opt(args, "--object-lock-mode"), opt(args, "--object-lock-retain-until-date")
             if os.environ.get("FAKE_S3_DROP_LOCK"):
                 mode = until = None
+            if os.environ.get("FAKE_S3_SHORT_LOCK") and mode:
+                until = (dt.datetime.utcnow() + dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
             rec = {"Metadata": md, "mode": mode, "until": until, "version": version}
             shutil.copy(tmp, obj + ".__ver." + version)
             json.dump(rec, open(obj + ".__ver." + version + ".__meta.json", "w"))

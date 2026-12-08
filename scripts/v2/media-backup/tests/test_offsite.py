@@ -194,9 +194,10 @@ class Tamper(OffsiteBase):
         code, out = run_mb("verify", "--repo", pulled, "--snapshot", "latest")
         self.assertEqual(code, 1)
         self.assertIn("object_missing", json.dumps(out))
-        # Repair: the next push copies the missing file again from the (append-only) source.
+        # Repair: the next push copies the missing file again from the (append-only) source, and reports it as a
+        # problem (a pushed file must never disappear; review 3 m-1).
         code, out = self.push_dir()
-        self.assertEqual((code, out["pushed"]), (0, 1))
+        self.assertEqual((code, out["pushed"], [p["code"] for p in out["problems"]]), (1, 1, ["remote_missing_reuploaded"]))
         self.assertEqual(run_mo("check", "--dest-dir", self.dest, "--ledger", self.ledger)[0], 0)
 
     def test_forged_snapshot_at_destination(self):
@@ -461,7 +462,7 @@ class Scale(OffsiteBase):
         self.assertEqual(codes, {"object_lock_missing", "snapshot_held_back"}, out)
         self.assertNotIn("snapshots/", json.dumps([c for c in self.calls() if "put-object" in c]))
         code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
-        self.assertEqual((code, {p["code"] for p in out["problems"]}), (1, {"object_lock_missing"}), out)
+        self.assertEqual((code, {p["code"] for p in out["problems"]}), (1, {"object_lock_missing", "remote_not_in_ledger"}), out)
 
     def test_expired_retention_is_a_notice_not_a_failure(self):
         self.assertEqual(self.push_s3()[0], 0)
@@ -472,8 +473,12 @@ class Scale(OffsiteBase):
         m["until"] = "2020-01-01T00:00:00.000Z"
         with open(o + ".__meta.json", "w") as fh:
             json.dump(m, fh)
-        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        # Without a ledger (nothing says what was asked): an expired COMPLIANCE retention is a notice.
+        code, out = run_mo("check", "--full", "--expect-object-lock", *self.S3)
         self.assertEqual((code, out["noticeCount"], out["notices"][0]["code"]), (0, 1, "object_lock_expired"), out)
+        # With the ledger: it is shorter than the retention asked at upload (review 3 M-1): a failure.
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual((code, [p["code"] for p in out["problems"]]), (1, ["object_lock_short"]), out)
         m["mode"] = "GOVERNANCE"
         with open(o + ".__meta.json", "w") as fh:
             json.dump(m, fh)
@@ -538,9 +543,9 @@ class Versions(OffsiteBase):
     def push_s3(self, *extra):
         return run_mo("push", "--repo", self.repo, "--ledger", self.ledger, "--retain-days", "400", *extra, *self.S3)
 
-    def ledger_entries(self):
+    def ledger_entries(self, pending=False):
         with open(self.ledger) as fh:
-            return [json.loads(x) for x in fh if x.strip()]
+            return [e for e in (json.loads(x) for x in fh if x.strip()) if bool(e.get("pending")) == pending]
 
     def first_object(self):
         base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
@@ -609,15 +614,126 @@ class Versions(OffsiteBase):
         self.assertEqual(out["pushed"], 0)
         self.assertEqual(self.ledger_entries(), [])
 
-    def test_known_object_gone_is_reuploaded_with_a_warning(self):
+    def test_known_object_gone_is_reuploaded_and_fails(self):
         self.assertEqual(self.push_s3()[0], 0)
         base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
         name = self.first_object()
         os.unlink(os.path.join(base, name))
         os.unlink(os.path.join(base, name + ".__meta.json"))
         code, out = self.push_s3()
-        self.assertEqual((code, out["pushed"]), (0, 1), out)
-        self.assertEqual(out["warnings"], [{"code": "remote_missing_reuploaded", "name": "objects/" + name}])
+        self.assertEqual((code, out["pushed"]), (1, 1), out)
+        self.assertEqual(out["problems"], [{"code": "remote_missing_reuploaded", "name": "objects/" + name}])
+        self.assertEqual(self.push_s3()[0], 0)  # repaired: the next run is clean
+
+    # ------------------------------------------------------------------------------------------ third review
+    def test_short_lock_is_never_adopted(self):
+        """Review 3 M-1 repro: the provider stores COMPLIANCE for 2 days while 400 were asked."""
+        os.environ["FAKE_S3_SHORT_LOCK"] = "1"
+        for run in range(3):
+            code, out = self.push_s3()
+            self.assertEqual(code, 1, (run, out))
+            self.assertEqual({p["code"] for p in out["problems"]}, {"object_lock_short", "snapshot_held_back"}, (run, out))
+        with open(os.path.join(self.s3root, "calls.log")) as fh:
+            puts = [json.loads(x) for x in fh if "put-object" in x]
+        self.assertFalse([c for c in puts if any("snapshots/" in x for x in c)], "no snapshot ever published")
+        self.assertEqual(self.ledger_entries(), [])
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual(code, 1, out)
+
+    def test_short_lock_on_a_recorded_object_fails_check(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        meta = os.path.join(base, self.first_object() + ".__meta.json")
+        with open(meta) as fh:
+            m = json.load(fh)
+        m["until"] = "2027-01-01T00:00:00Z"  # COMPLIANCE, still running, but far shorter than asked
+        with open(meta, "w") as fh:
+            json.dump(m, fh)
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual((code, [p["code"] for p in out["problems"]]), (1, ["object_lock_short"]), out)
+        # A pre-fix entry (no retainUntil) is held to --min-retain-days from its push time.
+        es = self.ledger_entries()
+        with open(self.ledger, "w") as fh:
+            for e in es:
+                e.pop("retainUntil", None)
+                fh.write(json.dumps(e) + "\n")
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual(code, 0, out)
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", "--min-retain-days", "400", *self.S3)
+        self.assertEqual((code, [p["code"] for p in out["problems"]]), (1, ["object_lock_short"]), out)
+
+    def test_unrecorded_forged_version_is_never_adopted(self):
+        """Review 3 M-2 repro: run 1 fails before the ledger entry; a same-size version with the original digest
+        metadata and a valid lock is put; run 2 must not record it nor publish the snapshot."""
+        os.environ["FAKE_S3_DROP_LOCK"] = "1"
+        self.assertEqual(self.push_s3()[0], 1)
+        del os.environ["FAKE_S3_DROP_LOCK"]
+        name = self.first_object()
+        local = os.path.join(self.repo, "objects", name)
+        import hashlib
+        with open(local, "rb") as fh:
+            sha = hashlib.sha256(fh.read()).hexdigest()
+        forged = os.path.join(self.t, "forged")
+        with open(forged, "wb") as fh:
+            fh.write(b"F" * os.path.getsize(local))
+        r = subprocess.run(["aws", "--endpoint-url", "x", "s3api", "put-object", "--bucket", "teka-test-bucket", "--key",
+                            "media/teka-v2/objects/" + name, "--body", forged, "--metadata", "sha256=" + sha,
+                            "--object-lock-mode", "COMPLIANCE", "--object-lock-retain-until-date", "2030-01-01T00:00:00Z"],
+                           capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2")
+        for dp, _, fs in os.walk(base):  # the operator "fixes" every other lock
+            for f in fs:
+                if f.endswith(".__meta.json"):
+                    q = os.path.join(dp, f)
+                    with open(q) as fh:
+                        m = json.load(fh)
+                    if not m.get("mode"):
+                        m["mode"], m["until"] = "COMPLIANCE", "2030-01-01T00:00:00Z"
+                        with open(q, "w") as fh:
+                            json.dump(m, fh)
+        code, out = self.push_s3()
+        self.assertEqual(code, 1, out)
+        self.assertIn({"code": "remote_conflict", "name": "objects/" + name, "remoteBytes": os.path.getsize(local)}, out["problems"])
+        self.assertIn("snapshot_held_back", {p["code"] for p in out["problems"]})
+        self.assertNotIn("objects/" + name, {e["name"] for e in self.ledger_entries()})
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual(code, 1, out)
+
+    def test_etag_not_md5_refused(self):
+        os.environ["FAKE_S3_MULTIPART_ETAG"] = "1"
+        code, out = self.push_s3()
+        self.assertEqual((code, out["code"]), (3, "etag_not_md5"), out)
+
+    def test_ledger_records_local_md5(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        for e in self.ledger_entries():
+            self.assertEqual(e["md5"], e["etag"])
+            self.assertIn("retainUntil", e)
+
+    def test_check_reports_objects_not_in_ledger(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        extra = os.path.join(self.t, "extra")
+        with open(extra, "wb") as fh:
+            fh.write(b"x")
+        subprocess.run(["aws", "--endpoint-url", "x", "s3api", "put-object", "--bucket", "teka-test-bucket", "--key",
+                        "media/teka-v2/objects/" + "e" * 64 + ".tar.age", "--body", extra], check=True, capture_output=True)
+        code, out = run_mo("check", "--ledger", self.ledger, "--sample", "0", *self.S3)
+        self.assertEqual((code, out["problems"]), (1, [{"code": "remote_not_in_ledger", "name": "objects/" + "e" * 64 + ".tar.age"}]))
+
+    def test_pull_by_ledger_reaches_a_key_hidden_from_the_listing(self):
+        """Review 3 m-2: a delete marker hides the key; its pushed version is still fetched by VersionId."""
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        name = self.first_object()
+        os.unlink(os.path.join(base, name))  # the current version is gone; .__ver.v1 stays
+        pulled = os.path.join(self.t, "p")
+        code, out = run_mo("pull", "--to", pulled, "--expect-snapshot-sha256", self.snap_sha, "--ledger", self.ledger, *self.S3)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(os.path.isfile(os.path.join(pulled, "objects", name)))
+        os.unlink(os.path.join(base, name + ".__ver.v1"))  # and now no version exists at all
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "p2"), "--expect-snapshot-sha256", self.snap_sha, "--ledger", self.ledger, *self.S3)
+        self.assertEqual((code, out["problems"]), (1, [{"code": "remote_missing", "name": "objects/" + name}]))
 
 
 if __name__ == "__main__":

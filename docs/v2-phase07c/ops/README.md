@@ -159,11 +159,33 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
     HEAD reported for the verified upload, and `check` compares them on every HEADed object (`remote_new_version`,
     `remote_etag_changed`: failure + alert). `check --rehash N` downloads N objects (rotating window) and re-hashes the
     bytes (`remote_bytes_mismatch`); the weekly unit uses `--full --rehash 16`. A ledger entry is written only once the
-    upload's HEAD **and** its retention read-back succeeded, and an object found present but unrecorded has its
-    retention checked before it is recorded, so a missing lock fails every run and keeps holding snapshots back. A
-    ledger-known object missing at the destination is uploaded again and reported in `warnings`
-    (`remote_missing_reuploaded`). The ETag is compared as recorded, never assumed to be the MD5 (with SSE-KMS/SSE-C it
-    is not).
+    upload's HEAD **and** its retention read-back succeeded.
+  - **Third review (M-1, M-2, m-1..m-3, n-1, n-2; 2026-12-08).**
+    - *Design assumption, now enforced:* single-part `put-object`, no SSE-KMS/SSE-C (the bucket's SSE-S3 default), so
+      the ETag is the MD5 of the body. Verify-after-put requires ETag = MD5 of the local bytes; an ETag that is not 32
+      hex (multipart, SSE-KMS) is refused (`etag_not_md5`, exit 3). The ledger stores that local MD5, and `check`
+      compares it with the ETag of every HEADed object (`remote_etag_changed`).
+    - *Retention requested = retention required.* Before each upload a `pending` ledger record stores the requested
+      `retainUntil`. The read-back must reach it (1 day slack), else `object_lock_short`, and no ledger entry is written.
+    - *Adoption* (an object present but unrecorded, e.g. after a crash or a failed lock read-back) uses ONE HEAD for
+      both comparison and identity, and requires size + `x-amz-meta-sha256` **and ETag = local MD5**, plus a retention
+      reaching the pending request (without one: `--retain-days` from now). A forged same-size version is
+      `remote_conflict`; a provider that caps retention never gets adopted, so snapshots stay held back.
+    - `check --expect-object-lock`: a retention shorter than the entry's `retainUntil` (or, for an entry without one,
+      `--min-retain-days` from its push time) is `object_lock_short`, a failure even when already expired. Only an
+      object whose retention reached what was required and has since run out is the `object_lock_expired` notice.
+    - `check --ledger` also reports objects listed at the destination but absent from the ledger
+      (`remote_not_in_ledger`).
+    - A ledger-known object missing at the destination is uploaded again and reported as a **problem**
+      (`remote_missing_reuploaded`, exit 1, alert). It does not hold back that run's snapshot, because the file is
+      present again.
+    - `pull --ledger` iterates the ledger names as well as the listing and fetches each by its recorded VersionId, so a
+      key hidden by a delete marker is still restored. A failed fetch is `remote_missing`.
+    - `--rehash` windows advance by one per **week** by default (`--rehash-rotation`); a day index advanced 7 windows
+      per weekly run and could cycle over a subset.
+    - *Pre-fix ledgers (n-2):* entries written before these fixes lack `versionId`, `etag`, `md5` and `retainUntil`, so
+      those comparisons are skipped for them (`--min-retain-days` still applies). Nothing was ever pushed to
+      production, so no such ledger exists outside the labs.
   - **Ledger.** An append-only JSON-lines ledger reports `local_changed` (tampering with the append-only source) and
     `remote_conflict`. While a problem exists, new snapshots are held back.
   - **Commands.**
@@ -181,12 +203,12 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
       (`expected_snapshot_not_found` otherwise); the result names that snapshot. Then the owner procedure § 3.1.1.
   - **Safety.** Credentials only from a file (systemd credential); environment keys are refused. HTTPS endpoint only.
     One JSON line per run. Exit codes 0 / 1 / 2 / 3 / 4.
-- `scripts/v2/media-backup/tests/test_offsite.py`: 33 tests (12 added by the first 2026-12-08 review fix, which count
+- `scripts/v2/media-backup/tests/test_offsite.py`: 40 tests (7 more for the third review: short lock never adopted, short lock on a recorded object, forged unrecorded version never adopted, `etag_not_md5`, local MD5 in the ledger, `remote_not_in_ledger`, pull of a key hidden from the listing); before that 33 tests (12 added by the first 2026-12-08 review fix, which count
   aws invocations from the stand-in's `calls.log`; 5 by the fresh-review fix: version/ETag recorded, replaced version
   detected and restored by version, `--rehash`, missing lock never recorded, re-upload warning). The stand-in now
   models a versioned bucket (VersionId per put, `--version-id` on HEAD/GET, ETag computed from the current bytes). `tests/fake_aws.py` is an S3 **stand-in**, not OVHcloud; it now also
   answers `get-object-retention` and can drop lock headers (`FAKE_S3_DROP_LOCK`). Full media-backup suite on the
-  macOS host (Python 3.9.6): **101 tests OK** (`python3 -I -W error -m unittest discover -s
+  macOS host (Python 3.9.6): **108 tests OK** (after the third review; 101 before) (`python3 -I -W error -m unittest discover -s
   scripts/v2/media-backup/tests`).
 - `docs/v2-phase07c/ops/systemd/`. **This supersedes `docs/v2-phase07b/ops/systemd/`**, whose `ExecStart='exec … >
   new && mv …'` never ran the `mv`: the `exec` replaces the shell. So `last-run.json` was never written and the
