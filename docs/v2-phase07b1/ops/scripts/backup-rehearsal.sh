@@ -107,7 +107,7 @@ mv "$W/r2/index/$D1.json" "$W/idx.bak"; mkfifo "$W/r2/index/$D1.json"
 step m2-fifo-index-verify-no-hang 1 perl -e 'alarm 20; exec @ARGV' $MB verify --repo "$W/r2"
 step m2-fifo-index-backup-no-hang 0 perl -e 'alarm 20; exec @ARGV' $MB backup --media-root "$W/s1" --repo "$W/r2" --encrypt-to "$W/recipients.txt" --identity "$ID" --stamp 20261208T100200Z
 ln -s /dev/zero "$W/r2/snapshots/29991231T000000Z.json"
-step m2-devzero-snapshot-backup-refused 3 perl -e 'alarm 20; exec @ARGV' $MB backup --media-root "$W/s1" --repo "$W/r2" --encrypt-to "$W/recipients.txt" --stamp 29991231T000001Z
+step m2-devzero-snapshot-backup-refused 3 perl -e 'alarm 20; exec @ARGV' $MB backup --media-root "$W/s1" --repo "$W/r2" --encrypt-to "$W/recipients.txt" --stamp 20261201T000000Z
 step m2-devzero-snapshot-code 0 code_is m2-devzero-snapshot-backup-refused snapshot_corrupt
 rm "$W/r2/snapshots/29991231T000000Z.json"
 # MINOR-2 stamps, MINOR-3 symlinked tmp, MINOR-4 locks, MINOR-6 db-out, MINOR-8 case

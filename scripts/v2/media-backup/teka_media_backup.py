@@ -93,6 +93,7 @@ CONFIG_MAX = 64 * 1024
 INDEX_MAX = 16 * 1024 * 1024
 SNAPSHOT_MAX = 64 * 1024 * 1024
 SUBDIRS = ("objects", "index", "snapshots", "tmp", "orphans")
+STAMP_FUTURE_MAX = 300  # seconds a --stamp may be ahead of this host's clock
 READER_WAIT = 2.0  # seconds a reader waits for another reader's brief exclusive tmp/ sweep
 
 
@@ -398,6 +399,7 @@ class Repo:
     def __init__(self, path: str):
         self.path = os.path.realpath(path)
         self.config_path = os.path.join(self.path, "config.json")
+        self.warnings: List[str] = []
 
     def sub(self, *parts: str) -> str:
         return os.path.join(self.path, *parts)
@@ -454,17 +456,22 @@ class Repo:
             raise Refused("repo_invalid")
         return cfg
 
-    def check_layout(self) -> None:
+    def check_layout(self, writer: bool) -> None:
         """Review 3, MINOR-3: the repository and its directories are real directories (never symlinks) owned by the
-        running user; anything else is refused before any read or write inside them."""
+        running user; anything else is refused before any read or write inside them. tmp/ and orphans/ may be absent
+        (review 4, B-1: tmp/ is excluded from the off-site copy); a writer (backup) creates them 0700."""
         uid = os.geteuid()
         for d in ("",) + SUBDIRS:
             p = self.sub(d) if d else self.path
             try:
                 st = os.lstat(p)
             except FileNotFoundError:
-                if d == "orphans":
-                    continue  # created by the next backup
+                if d in ("tmp", "orphans"):
+                    if writer:
+                        os.mkdir(p, 0o700)
+                        os.chmod(p, 0o700)
+                        fsync_path(self.path)
+                    continue
                 raise Refused("repo_layout_invalid", d or ".")
             if not stat.S_ISDIR(st.st_mode) or st.st_uid != uid:
                 raise Refused("repo_layout_invalid", d or ".")
@@ -473,6 +480,8 @@ class Repo:
         """Temp files of an interrupted run (never referenced): removed without following any link (the directory
         itself was lstat-checked; rmtree refuses a symlinked root and does not follow links inside it)."""
         t = self.sub("tmp")
+        if not os.path.lexists(t):
+            return
         for n in os.listdir(t):
             p = os.path.join(t, n)
             if stat.S_ISDIR(os.lstat(p).st_mode):
@@ -483,29 +492,43 @@ class Repo:
     def session(self, exclusive: bool) -> int:
         """Review 3, MINOR-4: backup holds the lock exclusively; verify, restore, compare and check-repo share it. Every
         command sweeps tmp/ when it can hold the lock exclusively (nobody else running); a reader then downgrades to
-        shared. Returns the lock fd (closed by the caller)."""
-        self.check_layout()
-        fd = os.open(self.sub(".lock"), os.O_CREAT | os.O_RDWR | O_NOFOLLOW | O_NONBLOCK, 0o600)
+        shared. Returns the lock fd, or -1 for a reader of a repository it cannot write (review 4, B-3: an existing
+        .lock is then opened read-only and locked shared; with no .lock the reader runs unlocked, never sweeps, and
+        says so in `warnings`). The caller closes a returned fd >= 0."""
+        self.check_layout(writer=exclusive)
+        lock = self.sub(".lock")
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_RDWR | O_NOFOLLOW | O_NONBLOCK, 0o600)
+            can_write = True
+        except (PermissionError, OSError) as e:
+            if exclusive or not isinstance(e, PermissionError) and e.errno != errno.EROFS:
+                raise
+            can_write = False
+            try:
+                fd = os.open(lock, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+            except FileNotFoundError:
+                self.warnings.append("read_only_repository_unlocked")
+                return -1
         try:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise Refused("repo_layout_invalid", ".lock")
+            if not can_write:
+                self.warnings.append("read_only_repository_not_swept")
+                self.lock_shared(fd)
+                return fd
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError:
                 if exclusive:
                     raise Refused("repo_locked")
-                # Another reader may hold it exclusively for an instant (its tmp/ sweep): wait that out, but a
-                # running backup (exclusive for minutes) is refused after READER_WAIT seconds.
-                deadline = time.monotonic() + READER_WAIT
-                while True:
-                    try:
-                        fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
-                        return fd
-                    except OSError:
-                        if time.monotonic() >= deadline:
-                            raise Refused("repo_locked")
-                        time.sleep(0.05)
-            self.sweep_tmp()
+                self.lock_shared(fd)
+                return fd
+            try:
+                self.sweep_tmp()
+            except PermissionError:
+                if exclusive:
+                    raise
+                self.warnings.append("tmp_not_swept")
             if not exclusive:
                 try:
                     fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
@@ -515,6 +538,20 @@ class Repo:
         except BaseException:
             os.close(fd)
             raise
+
+    @staticmethod
+    def lock_shared(fd: int) -> None:
+        """Another reader may hold the lock exclusively for an instant (its tmp/ sweep): wait that out, but a running
+        backup (exclusive for minutes) is refused after READER_WAIT seconds."""
+        deadline = time.monotonic() + READER_WAIT
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                return
+            except OSError:
+                if time.monotonic() >= deadline:
+                    raise Refused("repo_locked")
+                time.sleep(0.05)
 
     def snapshots(self) -> List[str]:
         return sorted(n for n in os.listdir(self.sub("snapshots")) if SNAPSHOT_NAME.fullmatch(n))
@@ -854,6 +891,13 @@ def cmd_backup(a) -> Dict:
     stamp = a.stamp if a.stamp is not None else now_stamp()
     if not STAMP.fullmatch(stamp):
         raise Usage("--stamp must be YYYYMMDDTHHMMSSZ (ASCII digits)")
+    try:
+        when = _dt.datetime.strptime(stamp, "%Y%m%dT%H%M%SZ").replace(tzinfo=_dt.timezone.utc)
+    except ValueError:
+        raise Usage("--stamp is not a valid UTC date and time")
+    if when > _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(seconds=STAMP_FUTURE_MAX):
+        # Review 4, B-2: a future snapshot would make every later run stamp_not_newer (MEDIA-BACKUP.md § 3.1 recovery).
+        raise Refused("stamp_in_future", stamp)
     required: List[str] = []
     if a.required_digests:
         with open(a.required_digests, encoding="utf-8") as fh:
@@ -877,7 +921,7 @@ def cmd_backup(a) -> Dict:
                 raise Refused("manifest_root_deleted", ",".join(g[:12] for g in gone[:8]))
         names = repo.snapshots()
         if names and f"{stamp}.json" <= names[-1]:
-            raise Refused("stamp_not_newer", f"latest is {names[-1]}")  # review 3, MINOR-2: "latest" stays the newest run
+            raise Refused("stamp_not_newer", f"latest is {names[-1]} (a snapshot in the future? see MEDIA-BACKUP.md 3.1)")  # review 3, MINOR-2: "latest" stays the newest run
         if os.path.lexists(repo.sub("snapshots", f"{stamp}.json")):
             raise Refused("snapshot_exists", stamp)
         indexes: Dict[str, Dict] = {}
@@ -993,7 +1037,8 @@ def cmd_backup(a) -> Dict:
             "orphanedIndexes": orphaned_indexes,
         }
     finally:
-        os.close(lockfd)
+        if lockfd >= 0:
+            os.close(lockfd)
 
 
 # ---------------------------------------------------------------- verify
@@ -1111,8 +1156,9 @@ def cmd_verify(a) -> Dict:
                     elif hr.hexdigest() != o.get("sha256"):
                         problems.append({"code": "member_altered", "what": o["what"]})
     finally:
-        os.close(lockfd)
-    return {"cmd": "verify", "ok": not problems, "snapshots": names, "objectsChecked": checked, "deep": bool(a.deep), "problems": problems[:200], "problemCount": len(problems)}
+        if lockfd >= 0:
+            os.close(lockfd)
+    return {"cmd": "verify", "ok": not problems, "snapshots": names, "objectsChecked": checked, "deep": bool(a.deep), "warnings": repo.warnings, "problems": problems[:200], "problemCount": len(problems)}
 
 
 # ---------------------------------------------------------------- restore
@@ -1194,7 +1240,8 @@ def cmd_restore(a) -> Dict:
     try:
         return restore_locked(repo, a)
     finally:
-        os.close(lockfd)
+        if lockfd >= 0:
+            os.close(lockfd)
 
 
 def restore_locked(repo: Repo, a) -> Dict:
@@ -1304,6 +1351,7 @@ def restore_locked(repo: Repo, a) -> Dict:
         "files": restored_files,
         "db": bool(db_out),
         "readOnly": not a.writable,
+        "warnings": repo.warnings,
         "problems": problems[:200],
         "problemCount": len(problems),
     }
@@ -1320,7 +1368,8 @@ def cmd_compare(a) -> Dict:
     try:
         return compare_locked(repo, a)
     finally:
-        os.close(lockfd)
+        if lockfd >= 0:
+            os.close(lockfd)
 
 
 def compare_locked(repo: Repo, a) -> Dict:
@@ -1362,7 +1411,7 @@ def compare_locked(repo: Repo, a) -> Dict:
             problems.append({"code": "file_altered", "what": f"root:{n[:40]}"})
         else:
             files_checked += 1
-    return {"cmd": "compare", "ok": not problems, "snapshot": snap["_name"], "filesChecked": files_checked, "problems": problems[:200], "problemCount": len(problems)}
+    return {"cmd": "compare", "ok": not problems, "snapshot": snap["_name"], "filesChecked": files_checked, "warnings": repo.warnings, "problems": problems[:200], "problemCount": len(problems)}
 
 
 def cmd_check_repo(a) -> Dict:
@@ -1374,9 +1423,12 @@ def cmd_check_repo(a) -> Dict:
         cfg = repo.config()
         if a.require_encrypted and cfg["encryption"] != "age":
             raise Refused("repo_not_encrypted")
-        return {"cmd": "check-repo", "ok": True, "encryption": cfg["encryption"], "recipients": len(cfg["recipients"]), "snapshots": len(repo.snapshots())}
+        for n in repo.snapshots():  # review 4, B-6: as verify --snapshot all (regular, capped, parseable, valid)
+            repo.snapshot(n)
+        return {"cmd": "check-repo", "ok": True, "warnings": repo.warnings, "encryption": cfg["encryption"], "recipients": len(cfg["recipients"]), "snapshots": len(repo.snapshots())}
     finally:
-        os.close(lockfd)
+        if lockfd >= 0:
+            os.close(lockfd)
 
 
 # ---------------------------------------------------------------- CLI
