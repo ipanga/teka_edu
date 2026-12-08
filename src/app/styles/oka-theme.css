@@ -1,0 +1,160 @@
+/* Teka Edu · « Le jardin d'Oka » applied to the ADULT screens (public, sign-in, family, account, staff) — TEKA-V2-P07B.
+   Active only on <html data-theme="oka">, which the root layout sets when V2 is enabled in this deployment
+   (canUseV2). While V2 is off (production today) none of these rules apply: the V1 « Atelier clair » stays as it is.
+
+   Same identity as the child screens (cream paper, navy ink, green actions, yellow accents, brown outlines and the
+   sticker shadow, rounded type), calmer: thinner outlines, a smaller lift, regular text sizes. The V1 component
+   classes are kept; only their tokens and a few outlines change. Child screens (.teka-phase01) are not touched. */
+
+html[data-theme="oka"] {
+  --canvas: var(--oka-cream);
+  --surface: var(--oka-paper);
+  --surface-warm: #FFFCF4;
+  --text: var(--oka-ink);
+  --muted: var(--oka-ink-soft);
+  --primary: var(--oka-leaf);
+  --primary-hover: var(--oka-leaf-deep);
+  --on-primary: #FFFFFF;
+  --sage-tint: var(--oka-leaf-soft);
+  --sage-soft: #F1FAF1;
+  --ochre-tint: var(--oka-sun-soft);
+  --ochre-soft: #FFF3D6;
+  --ochre-text: #6E4A12;
+  --clay: var(--oka-terra);
+  --clay-text: var(--oka-terra);
+  --control-border: #8C7562;
+  --hairline: #EADFC9;
+  --hairline-strong: #D9C6A6;
+  --focus: var(--oka-focus);
+  --level-ps: var(--oka-leaf);
+  --level-gs: var(--oka-terra);
+  --font-serif: var(--oka-font);
+  --font-sans: var(--oka-font);
+  --r-md: 14px;
+  --r-lg: var(--oka-radius-adult);
+  --shadow-1: var(--oka-lift-adult);
+  --shadow-2: 0 6px 0 rgba(74, 52, 38, 0.12);
+  color-scheme: light;
+}
+
+html[data-theme="oka"] :where(h1, h2) { font-weight: 800; letter-spacing: -0.005em; color: var(--oka-ink); }
+html[data-theme="oka"] .brand-name { font-weight: 800; }
+html[data-theme="oka"] .brand-name em { color: var(--oka-leaf); }
+
+/* Cards and panels: white paper, soft brown outline, the sticker shadow. */
+html[data-theme="oka"] .card,
+html[data-theme="oka"] .denied { border: 2px solid var(--oka-line-soft); box-shadow: var(--oka-lift-adult); }
+html[data-theme="oka"] .empty { border: 2px dashed var(--hairline-strong); background: #FFFCF4; }
+html[data-theme="oka"] .notice { border-radius: 16px; border-width: 2px; }
+html[data-theme="oka"] .notice-ochre { background: #FFF3D6; border-color: #F2D894; }
+
+/* Buttons: pill shape, brown outline, small lift; green primary, white secondary. */
+html[data-theme="oka"] .btn { border-radius: 999px; font-weight: 750; }
+html[data-theme="oka"] .btn-primary,
+html[data-theme="oka"] .btn-secondary,
+html[data-theme="oka"] .btn-danger { border: 2px solid var(--oka-line); box-shadow: var(--oka-lift-adult); }
+html[data-theme="oka"] .btn-primary:active:not([disabled]),
+html[data-theme="oka"] .btn-secondary:active:not([disabled]) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(74, 52, 38, 0.14); }
+html[data-theme="oka"] .btn-secondary { color: var(--oka-ink); }
+html[data-theme="oka"] .btn-secondary:hover { background: #FFF3D6; border-color: var(--oka-line); }
+html[data-theme="oka"] .btn-quiet { color: var(--oka-leaf-deep); }
+html[data-theme="oka"] .btn-quiet:hover { background: #FFF3D6; }
+
+/* Forms */
+html[data-theme="oka"] .input,
+html[data-theme="oka"] .select { border-radius: 14px; border: 2px solid #B8A48E; background: #FFFFFF; }
+html[data-theme="oka"] .choice > span { border-radius: 999px; border-width: 2px; }
+html[data-theme="oka"] .choice input:checked + span { border-color: var(--oka-leaf); background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
+
+/* Family shell: cream sidebar, yellow « you are here », same tab bar. */
+html[data-theme="oka"] .sidebar { background: #FFF1D2; border-right: 2px solid var(--oka-line-soft); }
+html[data-theme="oka"] .nav a { border-radius: 999px; font-weight: 650; color: var(--oka-ink); }
+html[data-theme="oka"] .nav a .icon { color: var(--oka-ink-soft); }
+html[data-theme="oka"] .nav a:hover { background: var(--oka-sun-soft); }
+html[data-theme="oka"] .nav a[aria-current="page"] { background: var(--oka-sun); color: var(--oka-ink); box-shadow: inset 0 0 0 2px var(--oka-line); }
+html[data-theme="oka"] .nav a[aria-current="page"] .icon { color: var(--oka-ink); }
+html[data-theme="oka"] .nav a[aria-current="page"]::before { display: none; }
+html[data-theme="oka"] .topbar { background: var(--oka-cream); border-bottom: 2px solid var(--oka-line-soft); }
+html[data-theme="oka"] .tabbar { background: #FFF1D2; border-top: 2px solid var(--oka-line-soft); }
+html[data-theme="oka"] .tabbar a[aria-current="page"] { color: var(--oka-ink); }
+html[data-theme="oka"] .tabbar a[aria-current="page"] .tab-ic { background: var(--oka-sun); box-shadow: inset 0 0 0 2px var(--oka-line); }
+html[data-theme="oka"] .tag { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
+html[data-theme="oka"] .tag-ochre { background: var(--oka-sun-soft); color: #6E4A12; }
+
+/* Third level marker (V2 Moyenne section) */
+.lvl-ms { border-radius: 3px; background: var(--oka-sky-deep, #1F5F96); }
+
+/* ------------------------------------------------------------ V2 family pages (TEKA-V2-P07B) */
+.v2-kids { list-style: none; padding: 0; margin: 0; }
+.v2-kid { display: grid; gap: 14px; align-content: start; }
+.v2-kid__portrait { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--oka-line); background: #fff; object-fit: cover; flex: none; }
+.v2-kid__initial { display: grid; place-items: center; font-weight: 800; font-size: 1.6rem; background: var(--oka-sun-soft); color: var(--oka-ink); }
+.v2-kid .kid-head { display: flex; gap: 14px; align-items: center; }
+.v2-kid .kid-id { font-weight: 700; color: var(--oka-ink-soft); }
+.v2-kid__links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.v2-kid > .btn-lg { justify-self: start; }
+
+.v2-siblings { display: flex; flex-wrap: wrap; gap: 10px; }
+.v2-sibling { display: grid; min-height: 56px; min-width: 150px; padding: 8px 18px; border-radius: 18px; border: 2px solid var(--oka-line-soft); background: #fff; color: var(--oka-ink); text-decoration: none; box-shadow: var(--oka-lift-adult); }
+.v2-sibling:hover { background: #FFF3D6; }
+.v2-sibling[aria-current="page"] { background: var(--oka-sun); border-color: var(--oka-line); }
+.v2-sibling__name { font-weight: 800; font-size: 1.1rem; }
+.v2-sibling__grade { font-size: 0.9rem; color: var(--oka-ink-soft); }
+.v2-sibling[aria-current="page"] .v2-sibling__grade { color: var(--oka-ink); }
+
+.v2-cal { display: grid; gap: 16px; }
+.v2-cal__head { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; }
+.v2-cal__head .btn { min-width: 48px; padding: 0; }
+.v2-cal__next .icon { transform: scaleX(-1); }
+.v2-cal__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.v2-cal__wd { text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--oka-ink-soft); padding: 4px 0; }
+.v2-cal__day { position: relative; min-height: 64px; border-radius: 14px; border: 2px solid transparent; background: #fff; display: grid; }
+.v2-cal__day > .v2-cal__link, .v2-cal__day { color: var(--oka-ink); text-decoration: none; }
+.v2-cal__link { display: grid; align-content: space-between; padding: 6px 8px; border-radius: 12px; min-height: 60px; }
+.v2-cal__day:not(:has(.v2-cal__link)) { padding: 6px 8px; align-content: space-between; }
+.v2-cal__link:hover { background: #FFF3D6; }
+.v2-cal__n { font-weight: 750; }
+.v2-cal__mark { font-size: 1.2rem; line-height: 1; justify-self: end; font-weight: 800; }
+.v2-cal__day.is-lesson, .v2-cal__day.is-vacation_lesson { border-color: var(--oka-line-soft); }
+.v2-cal__day.is-vacation_lesson, .v2-cal__swatch.is-vacation_lesson { background: #EAF5FD; }
+.v2-cal__day.is-weekend, .v2-cal__day.is-holiday, .v2-cal__day.is-vacation, .v2-cal__day.is-no_school { background: transparent; color: var(--oka-ink-soft); }
+.v2-cal__day.is-before { opacity: 0.6; }
+.v2-cal__day.is-today { border-color: var(--oka-line); box-shadow: 0 0 0 3px var(--oka-sun); }
+.v2-cal__day.is-done .v2-cal__mark, .v2-cal__mark.is-done { color: var(--oka-leaf); }
+.v2-cal__day.is-going .v2-cal__mark, .v2-cal__mark.is-going { color: var(--oka-sky-deep); }
+.v2-cal__day.is-todo .v2-cal__mark, .v2-cal__mark.is-todo { color: var(--oka-terra); }
+.v2-cal__pad { min-height: 0; }
+.v2-cal__legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.95rem; color: var(--oka-ink-soft); }
+.v2-cal__legend li { display: inline-flex; gap: 6px; align-items: center; }
+.v2-cal__swatch { display: inline-block; width: 18px; height: 18px; border-radius: 6px; border: 2px solid var(--oka-line-soft); }
+.v2-cal__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.v2-cal__list li, .v2-cal__list a { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.v2-cal__list li { padding: 10px 12px; border-radius: 14px; background: #FFFCF4; border: 1px solid var(--hairline); }
+.v2-cal__list a { color: var(--oka-ink); text-decoration: none; width: 100%; }
+.v2-cal__list a:hover .v2-cal__title { text-decoration: underline; }
+.v2-cal__date { color: var(--oka-ink-soft); min-width: 15em; }
+.v2-cal__title { font-weight: 750; flex: 1 1 12em; }
+.v2-status { display: inline-flex; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: #F3EEE3; color: var(--oka-ink); }
+.v2-status.is-completed { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
+.v2-status.is-in-progress { background: #E2F0FB; color: var(--oka-sky-deep); }
+.v2-status.is-new { background: #FFF3D6; color: #6E4A12; }
+@media (max-width: 560px) {
+  .v2-cal__grid { gap: 3px; }
+  .v2-cal__day, .v2-cal__link { min-height: 48px; }
+  .v2-cal__link, .v2-cal__day:not(:has(.v2-cal__link)) { padding: 4px; }
+  .v2-cal__wd { font-size: 0.72rem; }
+  .v2-cal__date { min-width: 0; width: 100%; }
+}
+
+.v2-tiles { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.v2-tile { display: grid; gap: 6px; align-content: start; }
+.v2-tile strong { font-size: 2.2rem; line-height: 1; color: var(--oka-ink); }
+.v2-tile span { color: var(--oka-ink-soft); }
+.v2-domains { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.v2-domains li { display: grid; grid-template-columns: minmax(9em, 16em) 1fr auto; gap: 12px; align-items: center; }
+.v2-domains__bar { height: 14px; border-radius: 999px; background: #F3EEE3; border: 1px solid var(--hairline-strong); overflow: hidden; }
+.v2-domains__bar > span { display: block; height: 100%; background: var(--oka-leaf); }
+.v2-domains__n { font-weight: 700; min-width: 5.5em; text-align: right; }
+@media (max-width: 560px) { .v2-domains li { grid-template-columns: 1fr auto; } .v2-domains__bar { grid-column: 1 / -1; } }
+.v2-month { border-top: 1px solid var(--hairline); padding: 10px 0; }
+.v2-month summary { cursor: pointer; font-weight: 750; min-height: 44px; display: flex; align-items: center; text-transform: capitalize; }

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/oka-tokens.css";
+/* TEKA-V2-P07B: the Oka identity for adult screens, only under html[data-theme="oka"] (V2 enabled). Its selectors are
+   more specific than the V1 component rules below, so the import position does not weaken them. */
+@import "./styles/oka-theme.css";
 
 /* Tailwind theme mapped onto the Direction A tokens (utilities such as bg-canvas,
    text-primary). Fonts keep the token stacks: no web font is loaded. */

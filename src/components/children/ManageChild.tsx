@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useRef, useState, type FormEvent } from "react";
 import { sendJson, type ApiResult } from "@/components/forms/api";
@@ -39,7 +40,10 @@ function errorMessage(r: Extract<ApiResult<unknown>, { ok: false }>): string {
  * was built from; a 409 version_conflict says the profile changed meanwhile and nothing
  * was overwritten. After a success the server-rendered page is refreshed.
  */
-export function ManageChild({ child }: { child: ManagedChild }) {
+/** TEKA-V2-P07B: a V2 family manages the V2 class (in the garden's parent zone), never the V1 level. */
+export type V2ClassInfo = { label: string | null; changeHref: string };
+
+export function ManageChild({ child, v2Class = null }: { child: ManagedChild; v2Class?: V2ClassInfo | null }) {
   const router = useRouter();
   const [outcome, setOutcome] = useState<Outcome>(null);
   const [tick, setTick] = useState(0);
@@ -102,10 +106,25 @@ export function ManageChild({ child }: { child: ManagedChild }) {
     <div className="stack-lg manage-col">
       {status}
       <EditForm child={child} onDone={done} />
-      <EnrollmentSection child={child} onDone={done} />
+      {v2Class ? <V2ClassSection info={v2Class} /> : <EnrollmentSection child={child} onDone={done} />}
       <ArchiveSection child={child} onDone={done} />
       <DeletionDeferred />
     </div>
+  );
+}
+
+function V2ClassSection({ info }: { info: V2ClassInfo }) {
+  return (
+    <section className="card stack" aria-labelledby="cls-h">
+      <h2 id="cls-h">Classe</h2>
+      <p>{info.label ? `Classe actuelle : ${info.label}, année 2026-2027.` : "La classe n’est pas encore choisie."}</p>
+      <p className="muted">Les jeux déjà faits restent enregistrés ; après un changement, le suivi affiché est celui de la nouvelle classe.</p>
+      <div className="row">
+        <Link className="btn btn-secondary" href={info.changeHref}>
+          {info.label ? "Changer de classe" : "Choisir la classe"}
+        </Link>
+      </div>
+    </section>
   );
 }
 

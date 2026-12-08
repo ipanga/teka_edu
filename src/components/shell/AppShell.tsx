@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/ui/Brand";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { familyMode } from "@/server/pages/family-mode";
 import { familyHref } from "@/shared/links";
 import { HouseholdSwitcher } from "./HouseholdSwitcher";
 import { LocalStrip } from "./LocalStrip";
@@ -12,7 +13,7 @@ export function householdLabel(h: { displayName: string | null; myRole: "owner" 
   return h.displayName ?? (h.myRole === "owner" ? "Mon foyer" : "Foyer sans nom");
 }
 
-export type AppSection = "aujourdhui" | "calendrier" | "enfants" | "foyer" | "compte";
+export type AppSection = "aujourdhui" | "calendrier" | "enfants" | "foyer" | "compte" | "jouer" | "progression";
 
 /** Phase 3C.4: « Aujourd’hui » and « Calendrier » join the three 3B sections (five tabs, verified at 360 px). */
 const NAV: { id: AppSection; label: string; tab: string; icon: IconName; href: string }[] = [
@@ -21,6 +22,21 @@ const NAV: { id: AppSection; label: string; tab: string; icon: IconName; href: s
   { id: "enfants", label: "Mes enfants", tab: "Enfants", icon: "users", href: "/app" },
   { id: "foyer", label: "Mon foyer", tab: "Foyer", icon: "home", href: "/app/foyer" },
   { id: "compte", label: "Mon compte", tab: "Compte", icon: "user", href: "/app/compte" },
+];
+
+/**
+ * TEKA-V2-P07B: navigation of a V2 family (family-mode "v2"). « Qui joue ? » (the illustrated child chooser) is the
+ * home; the calendar and the progress pages read the V2 records; « Mon foyer » stays in the sidebar and in « Mes
+ * enfants » (five tabs on phones, as verified at 360 px). The V1 « Aujourd'hui » is not offered: it would show the
+ * V1 publications, which a V2 family does not use.
+ */
+const NAV_V2: { id: AppSection; label: string; tab: string; icon: IconName; href: string; tabbar: boolean }[] = [
+  { id: "jouer", label: "Qui joue ?", tab: "Jouer", icon: "play", href: "/app/pilote", tabbar: true },
+  { id: "calendrier", label: "Calendrier", tab: "Calendrier", icon: "calendar", href: "/app/pilote/calendrier", tabbar: true },
+  { id: "progression", label: "Progression", tab: "Progrès", icon: "chart", href: "/app/pilote/progression", tabbar: true },
+  { id: "enfants", label: "Mes enfants", tab: "Enfants", icon: "users", href: "/app/enfants", tabbar: true },
+  { id: "foyer", label: "Mon foyer", tab: "Foyer", icon: "home", href: "/app/foyer", tabbar: false },
+  { id: "compte", label: "Mon compte", tab: "Compte", icon: "user", href: "/app/compte", tabbar: true },
 ];
 
 type ShellHousehold = { id: string; displayName: string | null; myRole: "owner" | "caregiver" };
@@ -46,18 +62,21 @@ export function AppShell({
   children: ReactNode;
 }) {
   const hid = household?.id ?? null;
+  const v2 = familyMode() === "v2";
+  const nav = v2 ? NAV_V2 : NAV.map((n) => ({ ...n, tabbar: true }));
+  const home = familyHref(v2 ? "/app/pilote" : "/app", hid);
   return (
     <>
       <LocalStrip />
-      <div className="app">
+      <div className="app" data-family={v2 ? "v2" : undefined}>
         <div className="sidebar">
           <div>
-            <Brand href={familyHref("/app", hid)} />
+            <Brand href={home} />
           </div>
           <nav aria-label="Navigation principale">
             <p className="nav-label">Espace famille</p>
             <ul className="nav">
-              {NAV.map((n) => (
+              {nav.map((n) => (
                 <li key={n.id}>
                   <Link href={familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
                     <Icon name={n.icon} />
@@ -74,7 +93,7 @@ export function AppShell({
         </div>
         <div className="main-col">
           <header className="topbar">
-            <Brand href={familyHref("/app", hid)} />
+            <Brand href={home} />
             {household && households && households.length > 1 ? (
               <HouseholdSwitcher households={households.map((h) => ({ id: h.id, label: householdLabel(h) }))} current={household.id} />
             ) : household ? (
@@ -90,7 +109,7 @@ export function AppShell({
           </main>
         </div>
         <nav className="tabbar" aria-label="Navigation principale (mobile)">
-          {NAV.map((n) => (
+          {nav.filter((n) => n.tabbar).map((n) => (
             <Link key={n.id} href={familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
               <span className="tab-ic">
                 <Icon name={n.icon} />

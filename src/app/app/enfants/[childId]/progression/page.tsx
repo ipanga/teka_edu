@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { ChildAvatar } from "@/components/children/ChildAvatar";
 import { ChildSwitch } from "@/components/learning/ChildSwitch";
@@ -96,6 +96,8 @@ export default async function ProgressPage({ params, searchParams }: { params: P
     childId,
   );
   const pick = ctx.data;
+  // TEKA-V2-P07B: a V2 family's progress is read from its V2 activity records.
+  if (ctx.mode === "v2" && pick.kind === "ok" && pick.child.archivedAt === null) redirect(familyHref(`/app/pilote/progression?enfant=${pick.child.id}`, ctx.household.id));
   if (pick.kind !== "ok" || !pick.data.stats) notFound();
   const { child, siblings } = pick;
   const s: ChildStats = pick.data.stats;

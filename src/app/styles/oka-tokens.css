@@ -1,0 +1,27 @@
+/* Teka Edu · « Le jardin d'Oka » — the approved Phase 01 design tokens, ONE source of truth (TEKA-V2-P07B).
+   Values are those of prototypes/v2-phase01/app/css/app.css (restored in src/components/v2/pilot-phase01/phase01.css,
+   which now reads them from here). Definitions only: nothing changes until a stylesheet uses them.
+   Contrast (from the Phase 01 file): ink on cream 12.4:1, ink-soft on cream 6.9:1, white on leaf 5.1:1,
+   sky-deep on sky 5.5:1, terra on cream 5.6:1. */
+:root {
+  --oka-cream: #FFF7E8;        /* page background */
+  --oka-paper: #FFFFFF;        /* cards */
+  --oka-ink: #22304A;          /* text (dark navy) */
+  --oka-ink-soft: #4A5670;     /* secondary text */
+  --oka-line: #4A3426;         /* brown outline shared with the artwork */
+  --oka-line-soft: rgba(74, 52, 38, 0.28); /* calm adult outline */
+  --oka-leaf: #2E7D4F;         /* primary action (green) */
+  --oka-leaf-deep: #22603C;
+  --oka-leaf-soft: #E3F6E5;
+  --oka-sun: #FFC93C;          /* yellow accent */
+  --oka-sun-soft: #FFE9B8;
+  --oka-sky: #D6ECFA;
+  --oka-sky-deep: #1F5F96;
+  --oka-terra: #A8441C;
+  --oka-focus: #1A5FB4;
+  --oka-radius: 28px;          /* child screens */
+  --oka-radius-adult: 18px;    /* adult screens: same family, calmer */
+  --oka-lift: 0 7px 0 rgba(74, 52, 38, 0.22);       /* the characteristic sticker shadow (child) */
+  --oka-lift-adult: 0 4px 0 rgba(74, 52, 38, 0.14); /* calmer adult version */
+  --oka-font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+}

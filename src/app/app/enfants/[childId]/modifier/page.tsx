@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChildAvatar } from "@/components/children/ChildAvatar";
 import { ManageChild } from "@/components/children/ManageChild";
+import { GRADE_LABEL_FR } from "@/components/v2/pilot-family/copy";
+import { canUseV2 } from "@/server/v2/feature";
 import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
@@ -30,15 +32,20 @@ export default async function ManageChildPage({
   const ctx = await loadFamilyContext(
     async (a, tx) => {
       const r = await getChild(tx, a, childId);
-      return r.kind === "ok" ? r.child : null;
+      if (r.kind !== "ok") return null;
+      // TEKA-V2-P07B: the V2 class of the child (none unless its household is admitted; no V2 module while V2 is off).
+      const grades = canUseV2() ? await (await import("@/server/v2/pilot/family")).pilotGradesOf(tx, r.child.householdId) : null;
+      return { child: r.child, grade: grades?.get(r.child.id) ?? null };
     },
-    (c) => c?.householdId ?? null,
+    (c) => c?.child.householdId ?? null,
     { searchParams: await searchParams },
   );
-  const child = ctx.data;
+  const child = ctx.data?.child;
   if (!child) notFound();
   const e = child.activeEnrollment;
-  const back = familyHref(`/app/enfants/${child.id}`, child.householdId);
+  const v2 = ctx.mode === "v2";
+  const grade = ctx.data?.grade ?? null;
+  const back = familyHref(v2 ? "/app/enfants" : `/app/enfants/${child.id}`, child.householdId);
   return (
     <AppShell current="enfants" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
       {ctx.aligned ? (
@@ -51,14 +58,15 @@ export default async function ManageChildPage({
       <div className="page-head">
         <Link className="back-link" href={back}>
           <Icon name="back" />
-          Profil de {child.preferredName}
+          {v2 ? "Mes enfants" : `Profil de ${child.preferredName}`}
         </Link>
         <div className="kid-head">
-          <ChildAvatar name={child.preferredName} level={e?.level ?? null} archived={child.archivedAt !== null} size="lg" />
+          <ChildAvatar name={child.preferredName} level={v2 ? null : (e?.level ?? null)} archived={child.archivedAt !== null} size="lg" />
           <div>
             <h1>Gérer le profil de {child.preferredName}</h1>
             <p className="kid-id">
-              {e ? `${LEVEL_LABEL[e.level]} · année ${e.academicYear}` : "Sans inscription en cours"} · profil privé de votre foyer
+              {v2 ? (grade ? `${GRADE_LABEL_FR[grade]} · année 2026-2027` : "Classe à choisir") : e ? `${LEVEL_LABEL[e.level]} · année ${e.academicYear}` : "Sans inscription en cours"} · profil
+              privé de votre foyer
             </p>
           </div>
         </div>
@@ -74,6 +82,7 @@ export default async function ManageChildPage({
             active: e ? { level: e.level, startDate: e.startDate, line: enrollmentLine(e), openedLabel: formatDateFr(e.openedAt) } : null,
             previous: child.previousEnrollments.map((p) => ({ id: p.id, line: enrollmentLine(p), closedLabel: p.closedAt ? formatDateFr(p.closedAt) : "" })),
           }}
+          v2Class={v2 ? { label: grade ? GRADE_LABEL_FR[grade] : null, changeHref: familyHref(`/app/pilote/${child.id}?parents=1`, child.householdId) } : null}
         />
       ) : (
         <div className="denied" role="alert">

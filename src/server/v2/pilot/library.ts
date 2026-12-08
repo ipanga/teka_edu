@@ -22,7 +22,7 @@ import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, type Pi
 import type { Identity } from "../../actor/actor";
 import type { ContextTx } from "../../db/context";
 import { canUseV2Release } from "../feature";
-import { eligibleDates, expandCalendar, isVacationLearningDay } from "../planning/calendar";
+import { eligibleDates, expandCalendar, isVacationLearningDay, type ExpandedCalendar } from "../planning/calendar";
 import { pilotChildView } from "./family";
 import { loadPilotFixtureIndexes, loadPilotMediaIndex, PILOT_MEDIA_ROUTE, PilotMediaError, pilotMediaGrantFrom, pilotMediaIndexFor, releaseManifestsByEdition, resolvePilotMedia, withReleaseApprovals, type PilotMediaEditionRow, type PilotMediaGrant, type PilotMediaIndex } from "./media";
 
@@ -46,7 +46,7 @@ type EditionRow = PilotMediaEditionRow & { id: string; lesson_key: string; versi
 
 type Eligible = { row: EditionRow; lesson: PilotPlayerLesson; domain: LibraryDomainCode };
 
-type Scope = { childId: string; householdId: string; enrollmentId: string; editions: Eligible[]; vacation: (date: string) => boolean };
+type Scope = { childId: string; householdId: string; enrollmentId: string; editions: Eligible[]; vacation: (date: string) => boolean; expanded: ExpandedCalendar; startDate: string | null };
 
 /**
  * The eligible editions of an enabled child view; null (nothing at all) whenever the route does not check out.
@@ -85,7 +85,7 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: st
   const days = canonical
     ? eligibleDates(expanded).filter((day) => day <= selected)
     : eligibleDates(expanded).filter((day) => day <= selected && (route.start_date === null || day >= route.start_date));
-  const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [], vacation: (date) => isVacationLearningDay(expanded, date) };
+  const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [], vacation: (date) => isVacationLearningDay(expanded, date), expanded, startDate: route.start_date };
 
   const columns = sql`e.id::text as id, e.lesson_key, e.version_no, e.grade_code, e.assignment_date::text as assignment_date, e.content, e.activity_count,
            (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok`;
@@ -219,4 +219,137 @@ export async function pilotLibraryMediaGrant(tx: ContextTx, actor: Identity, chi
   if (!scope) return null;
   const rows = scope.editions.map((e) => e.row);
   return withReleaseApprovals(tx, pilotMediaGrantFrom(rows, sha256), rows);
+}
+
+/* ------------------------------------------------------------------ TEKA-V2-P07B calendar and progress */
+
+export type PilotCalendarDayKind = "lesson" | "vacation_lesson" | "weekend" | "holiday" | "vacation" | "no_school";
+export type PilotCalendarDay = {
+  date: string;
+  kind: PilotCalendarDayKind;
+  /** Before today (the request's school day), today, or after: a future lesson is announced without its content. */
+  when: "past" | "today" | "future";
+  /** Before the child's start date: never late, nothing to catch up. */
+  beforeStart: boolean;
+  lessons: { lessonVersionId: string; titleFr: string; domain: LibraryDomainCode; status: "new" | "in-progress" | "completed" }[];
+};
+export type PilotCalendarView = { enabled: boolean; gradeCode: "PS" | "MS" | "GS" | null; today: string; days: PilotCalendarDay[] };
+
+type RunRow = { edition_id: string; runs: number; completed: boolean; started: boolean; best_done: number; activity_count: number; last_at: string | null; first_done_at: string | null };
+
+async function runsOf(tx: ContextTx, scope: Scope): Promise<Map<string, RunRow>> {
+  if (scope.editions.length === 0) return new Map();
+  const h = await tx.execute<RunRow>(sql`
+    select a.edition_id::text as edition_id, count(*)::int as runs, bool_or(a.state = 'completed') as completed,
+           bool_or(a.enrollment_id = ${scope.enrollmentId}::uuid) as started,
+           coalesce(max((a.summary->>'activitiesCompleted')::int), max(case when a.state = 'in_progress' then a.cursor end), 0)::int as best_done,
+           max(e.activity_count)::int as activity_count,
+           max(a.updated_at)::text as last_at,
+           min(a.finished_at) filter (where a.state = 'completed')::text as first_done_at
+      from teka_v2_pilot.lesson_attempt a
+      join teka_v2_pilot.lesson_edition e on e.id = a.edition_id
+     where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
+       and a.edition_id in (${sql.join(
+         scope.editions.map((e) => sql`${e.row.id}::uuid`),
+         sql`, `,
+       )})
+     group by a.edition_id`);
+  return new Map(h.rows.map((row) => [row.edition_id, row]));
+}
+
+function statusOf(run: RunRow | undefined): "new" | "in-progress" | "completed" {
+  return run?.completed ? "completed" : run?.started ? "in-progress" : "new";
+}
+
+/**
+ * The child's school-year calendar (pure read; the library's authorisation and edition rules). Past and today's
+ * lessons carry their title and the child's status; a future school day is announced without its lesson (no content is
+ * exposed before its date). The day is the request's server-decided school day (pilotClock), as everywhere else.
+ */
+export async function pilotCalendarView(tx: ContextTx, actor: Identity, childId: string): Promise<PilotCalendarView> {
+  const view = await pilotChildView(tx, actor, childId, null);
+  const today = view.date.day;
+  const scope = view.enabled ? await eligibleEditions(tx, view) : null;
+  if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, days: [] };
+  const runs = await runsOf(tx, scope);
+  const byDate = new Map<string, PilotCalendarDay["lessons"]>();
+  for (const { row, lesson, domain } of scope.editions) {
+    const list = byDate.get(row.assignment_date) ?? [];
+    list.push({ lessonVersionId: row.id, titleFr: lesson.content.titleFr, domain, status: statusOf(runs.get(row.id)) });
+    byDate.set(row.assignment_date, list);
+  }
+  const days: PilotCalendarDay[] = scope.expanded.days.map((d) => {
+    const reasons = d.exclusionReasons;
+    const kind: PilotCalendarDayKind = d.eligible
+      ? d.duringVacation
+        ? "vacation_lesson"
+        : "lesson"
+      : reasons.includes("weekend")
+        ? "weekend"
+        : reasons.includes("statutory_holiday") || reasons.includes("observed_holiday")
+          ? "holiday"
+          : reasons.includes("vacation")
+            ? "vacation"
+            : "no_school";
+    return {
+      date: d.date,
+      kind,
+      when: d.date < today ? "past" : d.date === today ? "today" : "future",
+      beforeStart: scope.startDate !== null && d.date < scope.startDate,
+      lessons: d.date <= today ? (byDate.get(d.date) ?? []) : [],
+    };
+  });
+  return { enabled: true, gradeCode: view.placement.gradeCode, today, days };
+}
+
+export type PilotProgressLesson = {
+  lessonVersionId: string;
+  date: string;
+  titleFr: string;
+  domain: LibraryDomainCode;
+  status: "new" | "in-progress" | "completed";
+  /** Times the lesson was opened (each « Recommencer » is a new opening). */
+  runs: number;
+  activitiesDone: number;
+  activityCount: number;
+  lastAt: string | null;
+};
+export type PilotProgressView = {
+  enabled: boolean;
+  gradeCode: "PS" | "MS" | "GS" | null;
+  today: string;
+  /** School days offered so far (since the start date), vacation days apart (optional). */
+  offered: { school: number; vacation: number };
+  lessons: PilotProgressLesson[];
+};
+
+/**
+ * What the child DID, from the V2 activity records only: lessons offered, opened, completed, activities completed,
+ * reopenings, per domain. It never claims mastery: completing an activity is not an independently demonstrated skill.
+ */
+export async function pilotProgressView(tx: ContextTx, actor: Identity, childId: string): Promise<PilotProgressView> {
+  const view = await pilotChildView(tx, actor, childId, null);
+  const today = view.date.day;
+  const scope = view.enabled ? await eligibleEditions(tx, view) : null;
+  if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, offered: { school: 0, vacation: 0 }, lessons: [] };
+  const runs = await runsOf(tx, scope);
+  const offered = { school: 0, vacation: 0 };
+  const lessons: PilotProgressLesson[] = [];
+  for (const { row, lesson, domain } of scope.editions) {
+    if (scope.vacation(row.assignment_date)) offered.vacation++;
+    else offered.school++;
+    const r = runs.get(row.id);
+    lessons.push({
+      lessonVersionId: row.id,
+      date: row.assignment_date,
+      titleFr: lesson.content.titleFr,
+      domain,
+      status: statusOf(r),
+      runs: r?.runs ?? 0,
+      activitiesDone: Math.min(r?.best_done ?? 0, row.activity_count),
+      activityCount: row.activity_count,
+      lastAt: r?.last_at ?? null,
+    });
+  }
+  return { enabled: true, gradeCode: view.placement.gradeCode, today, offered, lessons };
 }

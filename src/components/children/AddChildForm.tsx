@@ -22,6 +22,7 @@ import {
   type Level,
 } from "@/shared/contracts/children";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
+import type { PilotEnrollmentOfferWire } from "@/shared/contracts/v2/pilot-transport";
 import { familyHref } from "@/shared/links";
 
 const YEAR = CURRENT_ACADEMIC_YEAR;
@@ -44,14 +45,26 @@ export function startDateIssue(value: string): string | null {
  * after a network error replays the same creation instead of creating a second profile.
  * The key lives in memory only; « Ajouter un autre enfant » starts a new form (new key).
  */
-export function AddChildForm({ householdId, existingNames }: { householdId: string; existingNames: string[] }) {
+/** TEKA-V2-P07B: the three classes of a V2 family. */
+type Grade = "PS" | "MS" | "GS";
+const GRADE_LABEL: Record<Grade, string> = { PS: "Petite Section", MS: "Moyenne Section", GS: "Grande Section" };
+/**
+ * The V1 profile still needs its legacy V1 level (V1 knows PS and GS only). For a V2 family it is a technical
+ * placeholder that is never shown: the V2 class is the child's class everywhere (docs/v2-phase07b/README.md, TD-1).
+ */
+const LEGACY_V1_LEVEL: Record<Grade, Level> = { PS: "PS", MS: "PS", GS: "GS" };
+
+export function AddChildForm({ householdId, existingNames, v2Offer = null }: { householdId: string; existingNames: string[]; v2Offer?: PilotEnrollmentOfferWire | null }) {
+  const v2 = v2Offer !== null;
+  const grades: readonly Grade[] = v2 ? (["PS", "MS", "GS"] as const).filter((g) => v2Offer.gradeCodes.includes(g)) : (["PS", "GS"] as const);
   const [name, setName] = useState("");
-  const [level, setLevel] = useState<Level | null>(null);
+  const [level, setLevel] = useState<Grade | null>(null);
+  const [classIssue, setClassIssue] = useState(false);
   const [start, setStart] = useState("");
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [created, setCreated] = useState<{ id: string; name: string; level: Level } | null>(null);
+  const [created, setCreated] = useState<{ id: string; name: string; level: Grade } | null>(null);
   const [key, setKey] = useState(() => crypto.randomUUID());
   // Names known when the page was rendered, plus the profiles created from this form since.
   const [known, setKnown] = useState(existingNames);
@@ -66,6 +79,7 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
     setStart("");
     setErrors([]);
     setCreated(null);
+    setClassIssue(false);
     setKey(crypto.randomUUID());
   }
 
@@ -75,7 +89,7 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
     const errs: FormError[] = [];
     const issue = childNameIssue(normalized);
     if (issue) errs.push({ field: "add-name", message: NAME_MESSAGES[issue] });
-    if (!level) errs.push({ field: "add-level-ps", message: "Choisissez Petite Section ou Grande Section." });
+    if (!level) errs.push({ field: "add-level-ps", message: v2 ? "Choisissez la classe : Petite, Moyenne ou Grande Section." : "Choisissez Petite Section ou Grande Section." });
     const s = startDateIssue(start);
     if (s) errs.push({ field: "add-start", message: s });
     setErrors(errs);
@@ -83,10 +97,21 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
     setBusy(true);
     const r = await postJson(
       `/api/v1/households/${householdId}/children`,
-      { preferredName: normalized, level, academicYear: YEAR.id, startDate: start || null },
+      { preferredName: normalized, level: LEGACY_V1_LEVEL[level], academicYear: YEAR.id, startDate: start || null },
       { "Idempotency-Key": key },
       childCreatedResponse,
     );
+    if (r.ok && v2Offer) {
+      // The V2 class of the new child (same owner, same household). Refused or lost: the profile exists, and its
+      // dashboard asks for the class (« Classe de l'enfant »), so nothing is half-hidden.
+      const e = await postJson(`/api/v2/foundation/children/${r.data.child.id}/enrollment`, {
+        gradeCode: level,
+        academicYear: v2Offer.academicYear,
+        calendar: v2Offer.calendar,
+        startDate: start || null,
+      });
+      setClassIssue(!e.ok);
+    }
     setBusy(false);
     if (r.ok) {
       setCreated({ id: r.data.child.id, name: normalized, level });
@@ -111,18 +136,27 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
           Profil de {created.name} créé
         </h2>
         <p className="muted">
-          {created.name} est inscrit·e en {LEVEL_LABEL[created.level]} pour l’année scolaire {YEAR.id}. Son profil a son propre identifiant :
-          il reste distinct de tout autre profil, même au même prénom ou dans la même classe.
+          {v2 && classIssue
+            ? `Le profil de ${created.name} est créé, mais sa classe n’a pas pu être enregistrée. Ouvrez son écran de jeu pour la choisir.`
+            : `${created.name} est inscrit·e en ${v2 ? GRADE_LABEL[created.level] : LEVEL_LABEL[created.level as Level]} pour l’année scolaire ${YEAR.id}.`}{" "}
+          Son profil a son propre identifiant : il reste distinct de tout autre profil, même au même prénom ou dans la même classe.
         </p>
         <div className="row">
-          <Link className="btn btn-primary" href={familyHref(`/app/enfants/${created.id}`, householdId)}>
-            Voir le profil
-          </Link>
+          {v2 ? (
+            <Link className="btn btn-primary" href={familyHref(`/app/pilote/${created.id}`, householdId)}>
+              <Icon name="play" />
+              {classIssue ? "Choisir la classe" : `Jouer avec ${created.name}`}
+            </Link>
+          ) : (
+            <Link className="btn btn-primary" href={familyHref(`/app/enfants/${created.id}`, householdId)}>
+              Voir le profil
+            </Link>
+          )}
           <button type="button" className="btn btn-secondary" onClick={reset}>
             <Icon name="plus" />
             Ajouter un autre enfant
           </button>
-          <Link className="btn btn-quiet" href={familyHref("/app", householdId)}>
+          <Link className="btn btn-quiet" href={familyHref(v2 ? "/app/enfants" : "/app", householdId)}>
             Retour à Mes enfants
           </Link>
         </div>
@@ -150,9 +184,9 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
         </Notice>
       ) : null}
       <fieldset className="field" aria-describedby={fieldError(errors, "add-level-ps") ? "add-level-err" : undefined}>
-        <legend className="legend">Niveau</legend>
+        <legend className="legend">{v2 ? "Classe à l’école" : "Niveau"}</legend>
         <div className="choices">
-          {(["PS", "GS"] as const).map((lv) => (
+          {grades.map((lv) => (
             <label className="choice" key={lv}>
               <input
                 type="radio"
@@ -165,8 +199,8 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
                 aria-invalid={fieldError(errors, "add-level-ps") ? true : undefined}
               />
               <span>
-                <span className={`lvl-mark ${lv === "GS" ? "lvl-gs" : "lvl-ps"}`} aria-hidden="true" />
-                {LEVEL_LABEL[lv]}
+                <span className={`lvl-mark ${lv === "GS" ? "lvl-gs" : lv === "MS" ? "lvl-ms" : "lvl-ps"}`} aria-hidden="true" />
+                {v2 ? GRADE_LABEL[lv] : LEVEL_LABEL[lv as Level]}
               </span>
             </label>
           ))}
@@ -209,7 +243,7 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
         <Button type="submit" size="lg" loading={busy} loadingLabel="Création du profil…">
           Créer le profil
         </Button>
-        <Link className="btn btn-quiet" href={familyHref("/app", householdId)}>
+        <Link className="btn btn-quiet" href={familyHref(v2 ? "/app/enfants" : "/app", householdId)}>
           Annuler
         </Link>
       </div>

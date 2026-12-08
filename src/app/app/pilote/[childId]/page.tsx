@@ -8,7 +8,7 @@ import { lessonParam } from "@/shared/contracts/v2/pilot-transport";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pilote V2" };
+export const metadata: Metadata = { title: "Le jardin d’Oka" };
 
 /**
  * TEKA-V2-P03 family pilot of ONE child (fixture only; docs/v2-phase03/PAGES.md).
@@ -50,13 +50,21 @@ export default async function PilotChildPage({
   const position = ctx.data?.position ?? -1;
   const portrait = position >= 0 && art.portraits.length > 0 ? (art.portraits[position % art.portraits.length] ?? null) : null;
   return (
-    <AppShell current="enfants" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
+    <AppShell current="jouer" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
       <h1 className="sr-only">{child.preferredName}</h1>
       <PilotFamilyChild
         childId={child.id}
         childName={child.preferredName}
         initialLesson={lessonParam(sp.lecon)}
-        hrefs={{ pilot: familyHref("/app/pilote", hid), profile: familyHref(`/app/enfants/${child.id}`, hid), library: familyHref(`/app/pilote/${child.id}/bibliotheque`, hid), mouse: familyHref(`/app/pilote/${child.id}/souris`, hid) }}
+        initialParent={sp.parents === "1"}
+        hrefs={{
+          pilot: familyHref("/app/pilote", hid),
+          profile: familyHref(`/app/enfants/${child.id}/modifier`, hid),
+          library: familyHref(`/app/pilote/${child.id}/bibliotheque`, hid),
+          mouse: familyHref(`/app/pilote/${child.id}/souris`, hid),
+          calendar: familyHref(`/app/pilote/calendrier?enfant=${child.id}`, hid),
+          progress: familyHref(`/app/pilote/progression?enfant=${child.id}`, hid),
+        }}
         avatarSrc={portrait?.src ?? null}
         mascotSrc={mascotSrc ?? undefined}
         householdNote={ctx.aligned ? `Foyer affiché : ${householdLabel(ctx.household)}, celui de ce profil.` : null}

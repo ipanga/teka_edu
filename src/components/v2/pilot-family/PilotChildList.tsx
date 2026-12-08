@@ -10,11 +10,11 @@
 import Link from "next/link";
 import "@/components/v2/pilot-phase01/phase01.css";
 import type { ChildAccess } from "@/shared/contracts/children";
-import { FAMILY_COPY as C } from "./copy";
+import { FAMILY_COPY as C, GRADE_LABEL_FR } from "./copy";
 import { OriginalIcon } from "./original";
 import f from "./pilot-family.module.css";
 
-export type PilotChildEntry = { id: string; preferredName: string; access: ChildAccess; href: string };
+export type PilotChildEntry = { id: string; preferredName: string; access: ChildAccess; href: string; grade?: "PS" | "MS" | "GS" | null };
 
 const ACCESS_LABEL: Record<ChildAccess, string> = { owner: C.accessOwner, record: C.accessRecord, read: C.accessRead };
 
@@ -44,7 +44,7 @@ export async function PilotChildList({ entries }: { entries: PilotChildEntry[] }
                 </span>
               )}
               <span className="child-card__name">{c.preferredName}</span>
-              <span className="child-card__grade">{ACCESS_LABEL[c.access]}</span>
+              <span className="child-card__grade">{c.grade ? GRADE_LABEL_FR[c.grade] : c.grade === null ? C.gradeToChoose : ACCESS_LABEL[c.access]}</span>
               <span className="child-card__go">
                 <OriginalIcon name="play" />
                 {C.entryOpenVisible}

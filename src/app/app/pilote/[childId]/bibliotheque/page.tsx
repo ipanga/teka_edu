@@ -43,7 +43,7 @@ export default async function PilotLibraryPage({
   const hid = child.householdId;
   const mascotSrc = await loadMascotSrc();
   return (
-    <AppShell current="enfants" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
+    <AppShell current="jouer" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
       <PilotLibrary
         view={library}
         homeHref={familyHref(`/app/pilote/${child.id}`, hid)}

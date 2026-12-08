@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChildSwitch } from "@/components/learning/ChildSwitch";
 import { AppShell } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
@@ -67,6 +67,8 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   const pick = ctx.data;
   if (pick.kind === "denied") notFound();
   const hid = ctx.household.id;
+  // TEKA-V2-P07B: a V2 family reads its V2 calendar (same school day as the garden).
+  if (ctx.mode === "v2") redirect(familyHref(pick.kind === "ok" ? `/app/pilote/calendrier?enfant=${pick.child.id}` : "/app/pilote/calendrier", hid));
   if (pick.kind === "none") {
     return (
       <AppShell current="calendrier" email={ctx.actor.email} household={ctx.household} households={ctx.households}>

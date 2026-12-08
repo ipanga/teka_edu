@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChildAvatar } from "@/components/children/ChildAvatar";
 import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
@@ -40,6 +40,8 @@ export default async function ChildProfilePage({
   );
   if (!ctx.data) notFound();
   const { child, siblings } = ctx.data;
+  // TEKA-V2-P07B: a V2 family's child page is the child's dashboard (V2 class, games, calendar, library, progress).
+  if (ctx.mode === "v2" && child.archivedAt === null) redirect(familyHref(`/app/pilote/${child.id}`, child.householdId));
   const e = child.activeEnrollment;
   const owner = child.access === "owner";
   const hid = child.householdId;

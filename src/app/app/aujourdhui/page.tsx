@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChildAvatar } from "@/components/children/ChildAvatar";
 import { ChildSwitch } from "@/components/learning/ChildSwitch";
 import { FixtureBanner } from "@/components/learning/FixtureBanner";
@@ -36,6 +36,8 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const pick = ctx.data;
   if (pick.kind === "denied") notFound();
   const hid = ctx.household.id;
+  // TEKA-V2-P07B: a V2 family plays in the garden (its own calendar and day); the V1 day would show V1 publications.
+  if (ctx.mode === "v2") redirect(familyHref(pick.kind === "ok" ? `/app/pilote/${pick.child.id}` : "/app/pilote", hid));
   if (pick.kind === "none") {
     return (
       <AppShell current="aujourdhui" email={ctx.actor.email} household={ctx.household} households={ctx.households}>

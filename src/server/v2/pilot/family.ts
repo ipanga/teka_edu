@@ -171,6 +171,29 @@ export async function pilotEntry(tx: ContextTx, householdId: string): Promise<Pi
   return clock && (await pilotGate(tx)).read ? clock : null;
 }
 
+/**
+ * TEKA-V2-P07B: the V2 class (open sidecar enrollment) of each readable child of an ADMITTED household, for the family
+ * pages (chooser, « Mes enfants »). Empty when the household is not admitted or the read gate is closed. RLS filters the
+ * rows the adult may read; the V1 level is never used as a class here (V1 knows no Moyenne section).
+ */
+export async function pilotGradesOf(tx: ContextTx, householdId: string): Promise<Map<string, PilotGrade>> {
+  const out = new Map<string, PilotGrade>();
+  if (!(await pilotEntry(tx, householdId))) return out;
+  const r = await tx.execute<{ child_id: string; grade_code: string }>(sql`
+    select e.child_id::text as child_id, e.grade_code
+      from teka_v2.child_grade_enrollment e
+     where e.household_id = ${householdId}::uuid and e.closed_at is null`);
+  for (const row of r.rows) if (isPilotGrade(row.grade_code)) out.set(row.child_id, row.grade_code);
+  return out;
+}
+
+/** TEKA-V2-P07B: the class offer of the add-child form (same rule as the child view's offer); null when closed. */
+export async function pilotEnrollmentOffer(tx: ContextTx, householdId: string): Promise<PilotEnrollmentOfferWire | null> {
+  if (!(await pilotEntry(tx, householdId))) return null;
+  const g = await pilotGate(tx);
+  return g.write && g.enrollmentWrite ? fixtureOffer(tx) : null;
+}
+
 /* ------------------------------------------------------------------ placement */
 
 type Scope = { householdId: string; childId: string };

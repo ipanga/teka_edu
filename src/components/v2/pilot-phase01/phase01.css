@@ -25,27 +25,28 @@
 .teka-phase01 .btn[disabled], .teka-phase01 .btn[aria-disabled="true"] { opacity: 1; }
 .teka-phase01 .brand { padding: 0; min-height: 0; color: inherit; text-decoration: none; }
 
-/* ------------------------------------------------------------ original (scoped) */
+/* ------------------------------------------------------------ original (scoped)
+   TEKA-V2-P07B: the colour, shape and font values now come from src/app/styles/oka-tokens.css (same values). */
 .teka-phase01 {
   /* original ui-check.svg, percent-encoded (see PROVENANCE.md) */
   --ui-check-url: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"%3E%3Ctitle%3ECorrect-answer badge glyph%3C/title%3E%3Cpath d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="%23fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E');
-  --cream: #FFF7E8;
-  --paper: #FFFFFF;
-  --ink: #22304A;          /* body text: 12.4:1 on cream */
-  --ink-soft: #4A5670;     /* secondary text: 6.9:1 on cream */
-  --line: #4A3426;         /* outline colour shared with the artwork */
-  --leaf: #2E7D4F;         /* primary action, white text 5.1:1 */
-  --leaf-deep: #22603C;
-  --leaf-soft: #E3F6E5;
-  --sun: #FFC93C;
-  --sun-soft: #FFE9B8;
-  --sky: #D6ECFA;
-  --sky-deep: #1F5F96;     /* text on sky 5.5:1 */
-  --terra: #A8441C;        /* accent text 5.6:1 on cream */
-  --focus: #1A5FB4;
-  --radius: 28px;
-  --lift: 0 7px 0 rgba(74, 52, 38, .22);
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --cream: var(--oka-cream);
+  --paper: var(--oka-paper);
+  --ink: var(--oka-ink);          /* body text: 12.4:1 on cream */
+  --ink-soft: var(--oka-ink-soft);     /* secondary text: 6.9:1 on cream */
+  --line: var(--oka-line);         /* outline colour shared with the artwork */
+  --leaf: var(--oka-leaf);         /* primary action, white text 5.1:1 */
+  --leaf-deep: var(--oka-leaf-deep);
+  --leaf-soft: var(--oka-leaf-soft);
+  --sun: var(--oka-sun);
+  --sun-soft: var(--oka-sun-soft);
+  --sky: var(--oka-sky);
+  --sky-deep: var(--oka-sky-deep);     /* text on sky 5.5:1 */
+  --terra: var(--oka-terra);        /* accent text 5.6:1 on cream */
+  --focus: var(--oka-focus);
+  --radius: var(--oka-radius);
+  --lift: var(--oka-lift);
+  --font: var(--oka-font);
   color-scheme: light;
 }
 

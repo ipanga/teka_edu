@@ -60,7 +60,7 @@ export default async function PilotMouseTutorialPage({
   const hid = child.householdId;
   const [mascotSrc, narration] = await Promise.all([loadMascotSrc(), loadNarration(child.id)]);
   return (
-    <AppShell current="enfants" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
+    <AppShell current="jouer" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
       <MouseTutorial hrefs={{ home: familyHref(`/app/pilote/${child.id}`, hid), chooser: familyHref("/app/pilote", hid) }} mascotSrc={mascotSrc} narration={narration} />
     </AppShell>
   );

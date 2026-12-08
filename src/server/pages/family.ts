@@ -7,6 +7,7 @@ import { listMyHouseholds } from "../services/households";
 import type { HouseholdView } from "@/shared/contracts/households";
 import { DISPLAY_PARAM } from "@/shared/links";
 import { withPageContext } from "./actor";
+import { decideFamilyMode, type FamilyMode } from "./family-mode";
 import { DISPLAY_HINT_HEADER, pickBaseHousehold, pickDisplayedHousehold, type BasePick } from "./display";
 
 export type FamilyContext<T> = {
@@ -17,6 +18,8 @@ export type FamilyContext<T> = {
   /** True when a resource page displays its own household instead of the remembered one. */
   aligned: boolean;
   data: T;
+  /** TEKA-V2-P07B: the family experience of the displayed household (./family-mode). */
+  mode: FamilyMode;
 };
 
 /**
@@ -69,7 +72,7 @@ export async function loadFamilyContext<T = null>(
     // render: both ignore a hint that names no current household (never displayed).
     if (base.kind === "missing" && (resourceHouseholdId || mode === "lenient")) base = pickBaseHousehold(households, null, cookie);
     if (base.kind === "none") return null;
-    if (base.kind === "missing") return { households, d: null as T, pick: { kind: "missing" } as const };
+    if (base.kind === "missing") return { households, d: null as T, pick: { kind: "missing" } as const, mode: "v1" as const };
     const remembered = base.household;
     const d = load ? await load(a, tx, { households, displayed: remembered }) : (null as T);
     const resourceId = resourceHouseholdId ? resourceHouseholdId(d) : null;
@@ -78,11 +81,12 @@ export async function loadFamilyContext<T = null>(
       households = await listMyHouseholds(tx, a);
       pick = pickDisplayedHousehold(households, remembered, resourceId);
     }
-    return { households, d, pick };
+    const familyMode = pick.kind === "missing" ? ("v1" as const) : await decideFamilyMode(tx, pick.household.id);
+    return { households, d, pick, mode: familyMode };
   });
   if (!data) redirect("/bienvenue");
   if (data.pick.kind === "missing") notFound();
-  return { actor, households: data.households, household: data.pick.household, aligned: data.pick.aligned, data: data.d };
+  return { actor, households: data.households, household: data.pick.household, aligned: data.pick.aligned, data: data.d, mode: data.mode };
 }
 
 /**
@@ -101,6 +105,7 @@ export async function loadAccountShell(searchParams: Record<string, string | str
       households = await listMyHouseholds(tx, a);
       base = pickBaseHousehold(households, rawHint, cookie);
     }
+    await decideFamilyMode(tx, base.kind === "ok" ? base.household.id : null);
     return { households, base };
   });
   if (data.base.kind === "missing") notFound();

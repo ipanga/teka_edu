@@ -49,8 +49,10 @@ export interface PilotFamilyChildProps {
   childName: string;
   /** Validated "?lecon=" of the request (reload / resume), or null. */
   initialLesson: string | null;
+  /** TEKA-V2-P07B: open on « Pour les parents » (link « Changer de classe » of the profile page). */
+  initialParent?: boolean;
   /** Server-built links (they carry the displayed household). */
-  hrefs: { pilot: string; profile: string; library: string; mouse: string };
+  hrefs: { pilot: string; profile: string; library: string; mouse: string; calendar: string; progress: string };
   /** Server-read decorative artwork (data: URLs), each with a fallback. */
   avatarSrc?: string | null;
   mascotSrc?: string;
@@ -75,14 +77,14 @@ function setLessonInUrl(lesson: string | null): void {
   window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}`);
 }
 
-export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, avatarSrc = null, mascotSrc, householdNote = null }: PilotFamilyChildProps) {
+export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, avatarSrc = null, mascotSrc, householdNote = null, initialParent = false }: PilotFamilyChildProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [open, setOpen] = useState<Open | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ tone: "sage" | "ochre" | "danger"; text: string } | null>(null);
   const [stopped, setStopped] = useState<PilotRefusal | null>(null);
   /** True once the adult asked for the parent zone (or used its placement form). */
-  const [parentAsked, setParentAsked] = useState(false);
+  const [parentAsked, setParentAsked] = useState(initialParent);
   const [previews, setPreviews] = useState<Record<string, Preview>>({});
   /** The child home's own audio channel (the player has its own). A clip's id is its lesson version id. */
   const [homeAudio] = useState(() => createPilotAudioController());
@@ -431,7 +433,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
                     onClick={() => void choosePlan(next, done && next.run ? next.run.key : null)}
                   >
                     <OriginalIcon name="play" className="icon play-btn__icon" />
-                    <span className="play-btn__label">{C.play}</span>
+                    <span className="play-btn__label">{label}</span>
                   </button>
                   <p className="hero__next">
                     {nextCover ? <img src={nextCover.src} alt="" /> : null}
@@ -488,7 +490,6 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
               <OriginalIcon name="people" className="icon tile__icon" />
               <span>{C.parentZone}</span>
             </button>
-            <span className="proto-tag">{C.pilotTag}</span>
           </nav>
         </div>
       </div>
@@ -501,7 +502,6 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
       <div className="screen screen--parent">
         <header className="parent-bar">
           <Brand mascotSrc={mascot} />
-          <span className="proto-tag">{C.pilotTag}</span>
         </header>
         <div className={`parent-body ${f.stack}`}>
           <h2 tabIndex={-1} data-autofocus={open ? undefined : ""}>
@@ -518,8 +518,20 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
               <OriginalIcon name="people" />
               {C.switchChild}
             </Link>
+            <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.calendar}>
+              <Icon name="calendar" />
+              {C.calendarLink}
+            </Link>
+            <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.progress}>
+              <Icon name="chart" />
+              {C.progressLink}
+            </Link>
+            <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.library}>
+              <OriginalIcon name="books" />
+              {C.libraryLink}
+            </Link>
             <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.profile}>
-              <Icon name="user" />
+              <Icon name="edit" />
               {C.childProfile}
             </Link>
           </div>
@@ -528,14 +540,9 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
               <p>{householdNote}</p>
             </Notice>
           ) : null}
-          {v.date.source === "fixture" ? (
-            <Notice tone="ochre" icon="calendar" role="note">
-              <p>
-                <strong>{C.fixtureDay(dayFr)}</strong> {C.fixtureDayNote}
-              </p>
-              <p>{C.entryFixture}</p>
-            </Notice>
-          ) : null}
+          <p className="muted" data-school-day={v.date.day}>
+            <Icon name="calendar" /> {C.schoolDay(dayFr)}
+          </p>
           {notices}
 
           {!v.enabled ? (

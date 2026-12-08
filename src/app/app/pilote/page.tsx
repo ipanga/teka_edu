@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AppShell, householdLabel } from "@/components/shell/AppShell";
+import { AppShell } from "@/components/shell/AppShell";
 import { PilotChildList } from "@/components/v2/pilot-family/PilotChildList";
 import { FAMILY_COPY as C } from "@/components/v2/pilot-family/copy";
 import { loadMascotSrc } from "@/components/v2/pilot-family/mascot-art";
@@ -13,7 +13,7 @@ import { canUseV2 } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pilote V2" };
+export const metadata: Metadata = { title: "Qui joue aujourd’hui ?" };
 
 /**
  * TEKA-V2-P03 family pilot entry (fixture only; docs/v2-phase03/PAGES.md), in the Phase 01
@@ -25,8 +25,17 @@ export const metadata: Metadata = { title: "Pilote V2" };
  */
 export default async function PilotEntryPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   if (!canUseV2()) notFound();
-  const [{ loadFamilyContext }, { listChildren }] = await Promise.all([import("@/server/pages/family"), import("@/server/services/children")]);
-  const { actor, household, households, data } = await loadFamilyContext((a, tx, d) => listChildren(tx, a, d.displayed.id), undefined, { searchParams: await searchParams });
+  const [{ loadFamilyContext }, { listChildren }, { pilotGradesOf }] = await Promise.all([
+    import("@/server/pages/family"),
+    import("@/server/services/children"),
+    import("@/server/v2/pilot/family"),
+  ]);
+  const { actor, household, households, data: loaded } = await loadFamilyContext(
+    async (a, tx, d) => ({ list: await listChildren(tx, a, d.displayed.id), grades: await pilotGradesOf(tx, d.displayed.id) }),
+    undefined,
+    { searchParams: await searchParams },
+  );
+  const data = loaded?.list;
   const hid = household.id;
   const owner = household.myRole === "owner";
   const entries = (data?.children ?? [])
@@ -35,16 +44,16 @@ export default async function PilotEntryPage({ searchParams }: { searchParams: P
       id: c.id,
       preferredName: c.preferredName,
       access: c.access,
+      grade: loaded?.grades.get(c.id) ?? null,
       href: familyHref(`/app/pilote/${c.id}`, hid),
     }));
   const mascotSrc = await loadMascotSrc();
   return (
-    <AppShell current="enfants" email={actor.email} household={household} households={households}>
+    <AppShell current="jouer" email={actor.email} household={household} households={households}>
       <div className="teka-phase01" data-pilot-parent="" data-pilot-chooser="">
         <div className="screen screen--parent">
           <header className="parent-bar">
             <Brand mascotSrc={mascotSrc} />
-            <span className="proto-tag">{C.pilotTag}</span>
           </header>
           <div className="parent-body">
             <h1 tabIndex={-1}>{C.entryTitle}</h1>
@@ -58,12 +67,9 @@ export default async function PilotEntryPage({ searchParams }: { searchParams: P
                 ))}
               </ul>
             </details>
-            <p className="muted" role="note">
-              {householdLabel(household)} · {C.entryFixture}
-            </p>
-            <Link className={`btn btn--soft ${f.linkButton}`} href={familyHref("/app", hid)}>
-              <OriginalIcon name="back" />
-              {C.backToChildren}
+            <Link className={`btn btn--soft ${f.linkButton}`} href={familyHref("/app/enfants", hid)}>
+              <OriginalIcon name="people" />
+              {C.manageChildren}
             </Link>
           </div>
         </div>

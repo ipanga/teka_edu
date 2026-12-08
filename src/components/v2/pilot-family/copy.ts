@@ -53,8 +53,8 @@ export function pilotInstantFr(iso: string): string {
 export const FAMILY_COPY = {
   // Entry page (/app/pilote).
   entryTitle: "Qui joue aujourd’hui ?",
-  chooserLead: "Choisissez l’enfant : ses jeux de la journée de démonstration l’attendent dans le jardin d’Oka.",
-  pilotTag: "Pilote V2 · données de démonstration",
+  chooserLead: "Choisissez l’enfant : ses jeux du jour l’attendent dans le jardin d’Oka.",
+  pilotTag: "Le jardin d’Oka",
   helpHeading: "Conseils pour accompagner",
   helpTips: [
     "Restez à côté de l’enfant. Il peut s’arrêter quand il veut avec « Arrêter pour aujourd’hui » : la séance est gardée.",
@@ -88,12 +88,13 @@ export const FAMILY_COPY = {
   parentZone: "Pour les parents",
   parentZoneHeading: (name: string) => `Pour les parents : ${name}`,
   backToHome: "Revenir à l’écran de jeu",
-  entryLede: "Choisissez l’enfant qui va jouer : ses leçons pilotes de la journée de démonstration l’attendent dans le jardin.",
-  entryFixture: "Données de démonstration : rien de ce qui est fait ici ne modifie les séances, le calendrier ou la progression habituels.",
+  entryLede: "Choisissez l’enfant qui va jouer : ses jeux du jour l’attendent dans le jardin.",
+  entryFixture: "",
   entryEmptyOwner: "Aucun profil d’enfant actif dans ce foyer. Ajoutez d’abord un enfant depuis « Mes enfants ».",
   entryEmptyCaregiver: "Aucun profil actif ne vous a été confié dans ce foyer.",
   entryChildrenHeading: "Qui va jouer ?",
-  entryOpenVisible: "Commencer",
+  entryOpenVisible: "Jouer",
+  gradeToChoose: "Classe à choisir",
   accessOwner: "Vous gérez ce profil",
   accessRecord: "Confié en lecture et enregistrement",
   accessRead: "Confié en lecture seule",
@@ -102,28 +103,33 @@ export const FAMILY_COPY = {
   accessAllRecord: "Ces profils vous sont confiés en lecture et enregistrement.",
   accessAllRead: "Ces profils vous sont confiés en lecture seule.",
   backToChildren: "Mes enfants",
+  manageChildren: "Gérer mes enfants",
   releaseLinkLabel: "Ouvrir les nouvelles leçons",
   releaseLinkNote: "Votre foyer est invité à essayer les nouvelles leçons.",
-  childLinkLabel: "Pilote V2 (démonstration)",
-  childLinkNote: "Environnement de test : un essai des leçons pilotes « Le jardin d’Oka » est disponible.",
+  childLinkLabel: "Ouvrir le jardin d’Oka",
+  childLinkNote: "Les jeux « Le jardin d’Oka » sont disponibles pour votre foyer.",
 
   // Child page (/app/pilote/[childId]).
-  childBack: "Pilote V2",
-  childProfile: "Profil de l’enfant",
-  fixtureDay: (day: string) => `Journée pilote fixe : ${day}.`,
+  childBack: "Qui joue ?",
+  childProfile: "Modifier le profil",
+  fixtureDay: (day: string) => `Jour affiché : ${day}.`,
+  schoolDay: (day: string) => `Aujourd’hui : ${day}`,
+  calendarLink: "Calendrier",
+  progressLink: "Progression",
+  libraryLink: "Bibliothèque",
   plansEmptyRevise: "Tu peux revoir des activités dans la Bibliothèque.",
   fixtureDayNote:
-    "Le pilote utilise toujours ce même jour de démonstration, quelle que soit la date réelle. Les leçons proposées sont choisies par le serveur selon le calendrier enregistré et le niveau pilote de l’enfant.",
-  loading: "Chargement du pilote…",
+    "Les jeux proposés sont choisis par le serveur selon le calendrier scolaire et la classe de l’enfant.",
+  loading: "Chargement…",
   reload: "Recharger",
-  disabled: "Le pilote n’est pas activé dans cette base de démonstration. Rien n’est proposé pour le moment.",
+  disabled: "Les jeux ne sont pas disponibles pour le moment. Rien n’est proposé aujourd’hui.",
 
   // Placement.
   placementHeading: "Classe de l’enfant",
   placement: (source: PilotPlacementSource, grade: string | null): string => {
     switch (source) {
       case "v2_enrollment":
-        return grade ? `${grade}, choisi pour le pilote.` : "Niveau choisi pour le pilote.";
+        return grade ? `${grade}.` : "Classe choisie.";
       case "v1_level_mapping":
         return grade
           ? `${grade} : à confirmer. Les jeux apparaissent dès que la classe est confirmée.`
@@ -131,7 +137,7 @@ export const FAMILY_COPY = {
       case "none":
         return "Classe pas encore choisie.";
       case "unavailable":
-        return "Le calendrier de ce profil n’est pas utilisable pour le pilote pour le moment.";
+        return "Le calendrier de ce profil n’est pas disponible pour le moment.";
     }
   },
   placementCalendar: (profileId: string, versionNo: number, year: string) => `Calendrier ${profileId}, version ${versionNo}, année ${year}.`,
@@ -139,21 +145,21 @@ export const FAMILY_COPY = {
   placementReadOnly: "Seul le propriétaire du foyer peut choisir la classe de l’enfant.",
   enrollLegend: "Classe de l’enfant",
   enrollSubmit: "Confirmer la classe",
-  enrollChange: "Changer le niveau pilote",
-  enrollSaving: "Enregistrement du niveau…",
-  enrollDone: "Niveau pilote enregistré.",
-  enrollUnchanged: "Ce niveau était déjà enregistré.",
-  enrollRefusedCalendar: "Le calendrier proposé n’est pas celui du pilote. Rien n’a été envoyé.",
-  enrollUnavailable: "L’inscription pilote n’est pas ouverte dans cette base de démonstration.",
+  enrollChange: "Changer de classe",
+  enrollSaving: "Enregistrement de la classe…",
+  enrollDone: "Classe enregistrée.",
+  enrollUnchanged: "Cette classe était déjà enregistrée.",
+  enrollRefusedCalendar: "Le calendrier proposé n’est plus le bon. Rechargez la page : rien n’a été envoyé.",
+  enrollUnavailable: "Le choix de la classe n’est pas possible pour le moment.",
 
   // Access.
   readOnlyNotice:
-    "Ce profil vous a été confié en lecture seule : vous voyez les leçons pilotes et leur historique, sans pouvoir lancer de séance.",
-  recordNotice: "Ce profil vous a été confié : vous pouvez lancer les séances pilotes. Seul le propriétaire du foyer choisit le niveau pilote.",
+    "Ce profil vous a été confié en lecture seule : vous voyez les jeux et leur historique, sans pouvoir lancer de jeu.",
+  recordNotice: "Ce profil vous a été confié : vous pouvez lancer les jeux. Seul le propriétaire du foyer choisit la classe.",
 
   // Plans.
-  plansHeading: (day: string) => `Leçons pilotes du ${day}`,
-  plansEmpty: "Aucune leçon pilote n’est prévue ce jour-là pour ce niveau.",
+  plansHeading: (day: string) => `Jeux du ${day}`,
+  plansEmpty: "Pas de jeu prévu ce jour-là. Tu peux revoir des jeux dans la Bibliothèque.",
   plansNeedPlacement: "Les jeux de l’enfant apparaîtront ici dès que sa classe sera confirmée.",
   planMeta: (grade: string, day: string, count: number, vacation = false) =>
     `${grade} · ${day} · ${count} activité${count > 1 ? "s" : ""}${vacation ? " · facultative (vacances)" : ""}`,
@@ -188,8 +194,8 @@ export const FAMILY_COPY = {
   refusal: {
     signed_out: "Votre session a pris fin. Rechargez la page pour vous reconnecter.",
     forbidden: "Cette action est réservée au propriétaire du foyer.",
-    not_found: "Ce profil ou ce pilote n’est pas accessible.",
-    archived: "Ce profil est archivé : le pilote n’est plus disponible pour lui.",
+    not_found: "Ce profil n’est pas accessible.",
+    archived: "Ce profil est archivé : les jeux ne sont plus disponibles pour lui.",
     conflict: "Les informations ont changé entre-temps. Rechargez la page pour voir l’état à jour.",
     invalid: "Cette demande n’a pas pu être traitée.",
     busy: "Trop de demandes à la fois. Patientez un instant, puis réessayez.",

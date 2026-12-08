@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { canUseV2 } from "@/server/v2/feature";
 
 export const metadata: Metadata = {
   title: { default: "Teka Edu", template: "%s · Teka Edu" },
@@ -22,7 +23,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // server-side session checks require dynamic rendering; nothing private is cached.
   await connection();
   return (
-    <html lang="fr">
+    // TEKA-V2-P07B: the Oka identity (src/app/styles/oka-theme.css) only where V2 is enabled; V1 production unchanged.
+    <html lang="fr" data-theme={canUseV2() ? "oka" : undefined}>
       <body>
         <a className="skip-link" href="#main">
           Aller au contenu
