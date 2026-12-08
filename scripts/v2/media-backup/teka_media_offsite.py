@@ -268,6 +268,10 @@ class Ledger:
                 else:
                     self.entries[e["name"]] = e
                     self.pending.pop(e["name"], None)
+        # A line torn by a crash (no final newline) would swallow the next append (07-C fourth review m-1): end it first.
+        if lock and data and not data.endswith(b"\n"):
+            os.write(self.fd, b"\n")
+            os.fsync(self.fd)
 
     def _write(self, e: dict):
         os.write(self.fd, (json.dumps(e, sort_keys=True) + "\n").encode())

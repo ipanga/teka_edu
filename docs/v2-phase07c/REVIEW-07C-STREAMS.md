@@ -48,3 +48,13 @@ One read-only reviewer session (AI; ran the off-site unit tests only). No BLOCKE
 | m-4 | Every 22xxx mapped to 400 on all security routes | **Fixed**: only 22007/22008/22009, only on the audit route |
 | m-5 | Builder: an ordinary build without `--ledger` re-emits baselines at @1 with edition-1 content | Fixed in `claude/v2-p07c-builder-fix` (`ledger_required`) |
 | NOTE | Media-history step 4 lost the "v5-only store gives no audio" check (the closed run is no longer offered, 0028 TD-3) | Accepted; history-path media coverage remains in steps 4–5 |
+
+## Third and fourth fresh reviews (off-site tool, builder)
+Third (on 20be153): no BLOCKER; 2 MAJOR in the off-site adoption path, reproduced on the stand-in (a short provider
+lock accepted on the next run; a replaced version adopted into the ledger) — **fixed** in e1bc175 (pending ledger
+lines with the requested retain-until; adoption requires ETag = local MD5 and the requested lock; one HEAD;
+re-upload of a missing object is a failure; pull by recorded VersionId over every ledger name; `remote_not_in_ledger`;
+weekly rehash rotation); builder m-4 (wrong-month / baseline-less ledger) **fixed** in ae0234f.
+Fourth (on 363c6e4): **no BLOCKER**, builder confirmed; off-site m-1 (a torn ledger line swallowed the next entry)
+**fixed** with a fail-before test; the remaining MINOR/NOTE items are TD-30 and TD-31 in `DEBT-REGISTER.md`. The
+off-site tool is a proposal: it is installed nowhere and has never met real OVH S3.

@@ -738,3 +738,30 @@ class Versions(OffsiteBase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TornLedger(unittest.TestCase):
+    """07-C fourth review m-1: a line torn by a crash must not swallow the next appended entry."""
+
+    def test_entry_after_torn_line_survives(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("teka_media_offsite_torn", OFFSITE)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        d = tempfile.mkdtemp()
+        try:
+            p = os.path.join(d, "ledger.jsonl")
+            led = mod.Ledger(p)
+            led.add("objects/a", "a" * 64, 1)
+            led.close()
+            with open(p, "ab") as f:
+                f.write(b'{"name": "objects/b", "sha2')  # crash mid-write
+            led = mod.Ledger(p)
+            self.assertNotIn("objects/b", led.entries)
+            led.add("objects/c", "c" * 64, 3)
+            led.close()
+            again = mod.Ledger(p, lock=False)
+            self.assertEqual(sorted(again.entries), ["objects/a", "objects/c"])
+            again.close()
+        finally:
+            shutil.rmtree(d)
