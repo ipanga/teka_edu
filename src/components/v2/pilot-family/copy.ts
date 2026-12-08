@@ -212,4 +212,7 @@ export const FAMILY_COPY = {
     unavailable: "Le serveur ne répond pas pour le moment. Vérifiez la connexion, puis réessayez.",
   } satisfies Record<PilotRefusalKind, string>,
   playerStopped: "La séance a été interrompue.",
+  /** TEKA-V2-P07B: the run belonged to a version of the game that was corrected since (resume policy « closed »). */
+  lessonUpdated: "Oka a préparé une nouvelle version de ce jeu. Reviens au jardin pour la commencer.",
+  lessonUpdatedBack: "Retour au jardin",
 } as const;

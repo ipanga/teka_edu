@@ -77,6 +77,11 @@ function setLessonInUrl(lesson: string | null): void {
   window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}`);
 }
 
+/** 409 lesson_not_available on a run whose edition was closed by a correction (or already ended that way). */
+function isLessonUpdated(r: PilotRefusal): boolean {
+  return r.code === "lesson_not_available" && r.fields.some((f) => f === "edition_closed" || f === "run_ended");
+}
+
 export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, avatarSrc = null, mascotSrc, householdNote = null, initialParent = false }: PilotFamilyChildProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [open, setOpen] = useState<Open | null>(null);
@@ -288,7 +293,21 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
           <h2 className="sr-only" tabIndex={-1} data-autofocus="">
             {C.childModeRegion} : {s.lesson.content.titleFr}
           </h2>
-          {stopped ? (
+          {stopped && isLessonUpdated(stopped) ? (
+            // TEKA-V2-P07B: a run on a corrected (superseded, « closed ») version was ended as-is by the server; the
+            // garden now offers the corrected version. Plain words for the child, no « reload the page ».
+            <div className="teka-phase01">
+              <div className="screen screen--error">
+                <Notice tone="ochre" icon="info" role="status">
+                  <p>{C.lessonUpdated}</p>
+                </Notice>
+                <button type="button" className="btn btn--primary" onClick={() => void backToPlans()}>
+                  <OriginalIcon name="back" />
+                  {C.lessonUpdatedBack}
+                </button>
+              </div>
+            </div>
+          ) : stopped ? (
             <div className="teka-phase01">
               <div className="screen screen--error">
                 <Notice tone="danger" icon="alert" role="alert">
