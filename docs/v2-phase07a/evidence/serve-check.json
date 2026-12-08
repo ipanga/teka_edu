@@ -1,0 +1,117 @@
+{
+  "contentRevision": "62aeb72",
+  "supersededEditions": [
+    "2026-11-05/MS",
+    "2026-11-06/MS",
+    "2026-11-11/GS",
+    "2026-11-13/GS",
+    "2026-11-19/MS",
+    "2026-11-25/GS",
+    "2026-11-26/PS",
+    "2026-11-27/MS"
+  ],
+  "v5_alone": {
+    "player": {
+      "2026-11-05/MS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 2
+      },
+      "2026-11-06/MS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 8
+      },
+      "2026-11-11/GS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 6
+      },
+      "2026-11-13/GS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 7
+      },
+      "2026-11-19/MS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 2
+      },
+      "2026-11-25/GS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 2
+      },
+      "2026-11-26/PS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 2
+      },
+      "2026-11-27/MS": {
+        "media": 0,
+        "error": "unresolved",
+        "issues": 2
+      }
+    },
+    "mediaRoute": {
+      "requests": 197,
+      "distinctDigests": 180,
+      "status200": 180,
+      "bodyHashMatchesDigest": 180,
+      "status404": 17,
+      "other": 0
+    }
+  },
+  "store_v5_v1": {
+    "player": {
+      "2026-11-05/MS": {
+        "media": 22,
+        "refs": 22,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-06/MS": {
+        "media": 23,
+        "refs": 23,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-11/GS": {
+        "media": 27,
+        "refs": 27,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-13/GS": {
+        "media": 26,
+        "refs": 26,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-19/MS": {
+        "media": 27,
+        "refs": 27,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-25/GS": {
+        "media": 23,
+        "refs": 23,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-26/PS": {
+        "media": 23,
+        "refs": 23,
+        "srcIsPinnedDigest": true
+      },
+      "2026-11-27/MS": {
+        "media": 27,
+        "refs": 27,
+        "srcIsPinnedDigest": true
+      }
+    },
+    "mediaRoute": {
+      "requests": 197,
+      "distinctDigests": 180,
+      "status200": 197,
+      "bodyHashMatchesDigest": 197,
+      "status404": 0,
+      "other": 0
+    }
+  }
+}

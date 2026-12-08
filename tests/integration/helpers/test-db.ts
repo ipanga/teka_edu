@@ -57,7 +57,7 @@ export function requireEnv(name: string): string {
 export async function createTestDb(label: string, opts: { migrate?: boolean; curriculum?: boolean } = {}): Promise<TestDb> {
   const adminUrl = requireEnv("DATABASE_ADMIN_URL");
   const passwords = readRolePasswords();
-  const name = `teka_test_${label.replace(/[^a-z0-9]/g, "").slice(0, 16)}_${randomBytes(4).toString("hex")}`;
+  const name = `teka_test_${label.replace(/[^a-z0-9_]/g, "").slice(0, 16)}_${randomBytes(4).toString("hex")}`;
   assertDisposableDatabaseName(name);
   await ensureRoles(adminUrl, passwords);
   await ensureDatabase(adminUrl, name);

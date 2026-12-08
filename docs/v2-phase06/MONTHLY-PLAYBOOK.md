@@ -68,6 +68,10 @@ root, with the same bytes.
 - A visible edition whose media no longer resolve shows nothing until it is corrected; a superseded edition with
   `resume_allowed` loses its open runs. Check before switching: the correction tool's `resume_allowed` check, or
   `pilotMediaIssues` over the database's editions.
+- Phase 07-A (`docs/v2-phase07a/MEDIA-HISTORY.md`): the check is `scripts/v2/media-history-check.ts` (every edition ever
+  published, bytes verified; exit 0 required before switching). A database already holding editions pinned to an older
+  root is served the append-only store `build-media-store.py <newest root> <every older root still pinned>`. Build every
+  new root with **all** earlier roots of the month as `--prior-root` (v5 named only v3/v4, hence 14 conflicts with v1).
 
 January additions (2026-12-07): the month validator rejects near-duplicates of earlier months and of earlier January
 dates, unbalanced answer positions and same-position runs, and labels whose order encodes the answer; vacation weekdays
