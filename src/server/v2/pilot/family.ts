@@ -496,10 +496,32 @@ async function mediaFor(tx: ContextTx, editionId: string, lesson: PilotLesson, c
 type Plan = { edition: EditionRow; lesson: PilotPlayerLesson; slot: number; date: string; duringVacation: boolean; latest: AttemptRow | null };
 
 /**
+ * TEKA-V2-P07B1 (TD-3): the subset of `ids` whose in-progress runs may continue, by migration 0028's
+ * teka_v2_pilot.edition_resumable (one boolean per edition, the 0025 attempt guard's rule; edition_event stays
+ * staff-only). Asked through the catalog first: on a database without 0028 (or without EXECUTE) every edition is
+ * assumed resumable, which is exactly the 07-B behaviour (the guard decides on the next write and the run is ended
+ * as-is with a child-friendly message). A NULL answer (family gate closed) is treated the same way.
+ */
+async function resumableEditions(tx: ContextTx, ids: readonly string[]): Promise<Set<string>> {
+  if (ids.length === 0) return new Set();
+  const c = await tx.execute<{ ok: boolean }>(sql`
+    select coalesce(to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null
+                    and has_function_privilege(to_regprocedure('teka_v2_pilot.edition_resumable(uuid)'), 'EXECUTE'), false) as ok`);
+  if (c.rows[0]?.ok !== true) return new Set(ids);
+  const r = await tx.execute<{ id: string; resumable: boolean | null }>(sql`
+    select x.id::text as id, teka_v2_pilot.edition_resumable(x.id) as resumable
+      from unnest(array[${sql.join(
+        ids.map((id) => sql`${id}::uuid`),
+        sql`, `,
+      )}]) as x(id)`);
+  return new Set(r.rows.filter((row) => row.resumable !== false).map((row) => row.id));
+}
+
+/**
  * The child's plans for the fixture day on its route: per slot, an IN-PROGRESS run of this enrollment on
- * a no-longer-visible edition (a withdrawn / superseded one: continuation is decided by the attempt guard
- * on the next write) or else the route's visible edition. Invalid descriptors, digest mismatches and slots
- * beyond PILOT_MAX_PLANS are not offered.
+ * a no-longer-visible edition that may still be resumed (withdrawn / superseded with resume policy
+ * « resume_allowed », 0028 edition_resumable) or else the route's visible edition. Invalid descriptors, digest
+ * mismatches and slots beyond PILOT_MAX_PLANS are not offered.
  */
 async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string): Promise<Plan[]> {
   const visible = await tx.execute<{ edition_id: string; slot: number }>(sql`
@@ -511,9 +533,13 @@ async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string):
   const attempts = await attemptsOf(tx, scope, { enrollmentId: route.enrollmentId });
   const bySlot = new Map<number, string>();
   for (const v of visible.rows) bySlot.set(v.slot, v.edition_id);
-  for (const a of attempts) {
-    // Continuation of a run on a route edition that is no longer the visible one.
-    if (a.state === "in_progress" && a.assignment_date === day && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
+  // Continuation of a run on a route edition that is no longer the visible one, ONLY when that edition may still be
+  // resumed (TEKA-V2-P07B1, TD-3): a closed one (withdrawn / superseded with resume policy « closed ») is not offered
+  // as « Reprendre »; the slot keeps its visible edition, whose start ends the old run as-is (endOtherRuns).
+  const stale = attempts.filter((a) => a.state === "in_progress" && a.assignment_date === day && bySlot.get(a.slot) !== a.edition_id);
+  const resumable = await resumableEditions(tx, [...new Set(stale.map((a) => a.edition_id))]);
+  for (const a of stale) {
+    if (resumable.has(a.edition_id) && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
   }
   const editions = await editionsById(tx, [...new Set(bySlot.values())]);
   const vacation = isVacationLearningDay(expandCalendar(route.config), day);
