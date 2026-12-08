@@ -20,7 +20,10 @@
 --   2. Policy lesson_edition_family_history ON teka_v2_pilot.lesson_edition (SELECT, teka_app)  (TD-6)
 --      The fixture twin of the 0026 canonical policy lesson_edition_release_history: on a fictional_fixture database,
 --      with the family read gate open, an edition one of the adult's readable children has an attempt on stays
---      readable after a class change (history). The attempt subquery runs under lesson_attempt's own FORCE RLS
+--      readable after a class change (history). family_open(false) is true only on a fictional_fixture or canonical
+--      database with the family gate open; NOT canonical_db() keeps it to fixture databases. (The policy calls these
+--      functions, never public.teka_database_purpose_class() directly: a direct reference would make that helper
+--      undroppable, which the purpose tests rely on.) The attempt subquery runs under lesson_attempt's own FORCE RLS
 --      (teka_rls_can_read_child: owner or granted caregiver of an active household). Canonical databases keep exactly
 --      the 0026 policies (this one is false there).
 --
@@ -73,7 +76,7 @@ COMMENT ON FUNCTION teka_v2_pilot.edition_resumable(uuid) IS 'Whether an in-prog
 
 -- 2. History after a class change on fixture databases (TD-6) ---------------------------------------
 CREATE POLICY lesson_edition_family_history ON teka_v2_pilot.lesson_edition FOR SELECT TO teka_app
-  USING ((SELECT public.teka_database_purpose_class()) IS NOT DISTINCT FROM 'fictional_fixture' AND (SELECT teka_v2_pilot.family_open(false))
+  USING ((SELECT teka_v2_pilot.family_open(false)) AND NOT (SELECT teka_v2_release.canonical_db())
     AND EXISTS (SELECT 1 FROM teka_v2_pilot.lesson_attempt a WHERE a.edition_id = lesson_edition.id));
 --> statement-breakpoint
 

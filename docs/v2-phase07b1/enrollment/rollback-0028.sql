@@ -23,7 +23,7 @@ BEGIN
     RAISE EXCEPTION 'this database is not exactly at migration 0028';
   END IF;
   IF (SELECT hash FROM drizzle.__drizzle_migrations WHERE created_at = 1797200000000)
-     IS DISTINCT FROM 'b19bb3094c5e8a317e9e3b4325ccc139a871fc376752f077a45358eab82f0432' THEN
+     IS DISTINCT FROM '3d778a768ba19e01b9bbee36a555dc1165b8ed26b22bb922d16b80c820bd44e9' THEN
     RAISE EXCEPTION 'refused: the recorded 0028 is not the reviewed 0028 file (journal hash differs)';
   END IF;
 END
