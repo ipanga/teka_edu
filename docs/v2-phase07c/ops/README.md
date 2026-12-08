@@ -269,6 +269,11 @@ The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one 
 - a local stub HTTP endpoint for heartbeats;
 - a `ReadWritePaths` drop-in for the stand-in.
 
+Rerun after the third-review fix (commit `e1bc175`): `…/phase07c/ops/systemd-lab-r7-review3-e1bc175/`: `exit` =
+`lab exit=0`, **80/80 PASS** (same steps as r6, with `--min-retain-days 400` in the check arguments). The short-lock,
+forged-adoption, `etag_not_md5`, `remote_not_in_ledger` and hidden-key pull cases are covered by unit tests only, not
+by lab steps.
+
 Rerun after the fresh-review fix (commit `b035472`): `…/phase07c/ops/systemd-lab-r6-review2-b035472/`: `exit` =
 `lab exit=0`, **80/80 PASS**. New steps: the plain byte flip fails the daily unit (`remote_etag_changed`, alert); a
 new version with the original size and metadata fails the weekly full-check unit (`remote_new_version`); a pull with
