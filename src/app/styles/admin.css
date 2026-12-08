@@ -56,3 +56,6 @@
 .sa-grant h3 { margin: 0; overflow-wrap: anywhere; }
 .sa-revoke > summary { cursor: pointer; font-weight: 700; color: var(--oka-terra); }
 .sa-revoke[open] > summary { margin-bottom: 12px; }
+/* Wide tables (audit journal): keep columns readable on phones; the .table-wrap scrolls horizontally instead. */
+.sa .sa-wide { min-width: 760px; }
+.sa .sa-wide td { overflow-wrap: break-word; }

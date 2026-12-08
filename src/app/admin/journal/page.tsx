@@ -91,7 +91,7 @@ export default async function AdminAudit({ searchParams }: { searchParams: Promi
           <section className="card stack" aria-labelledby="audit-h">
             <h2 id="audit-h">Événements ({events.length} sur cette page, du plus récent au plus ancien)</h2>
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table sa-wide">
                 <thead>
                   <tr>
                     <th scope="col">Date</th>
