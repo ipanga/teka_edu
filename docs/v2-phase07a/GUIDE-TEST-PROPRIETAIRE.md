@@ -49,8 +49,8 @@ Si vous voyez « Trop de tentatives » à la connexion : panneau de test → « 
 
 **C. Équipe** (éditeur, admin) : regarder seulement ; l'administration est encore vide (c'est connu).
 
-**D. Voix** : http://127.0.0.1:4396/ — 25 phrases, 3 voix (A, B, C) dans un ordre caché. Écoutez, rejouez, choisissez
-la préférée ou rejetez, puis « Exporter ». Envoyez-moi le fichier exporté. Aucune voix ne sera changée sans votre choix.
+**D. Voix** : http://127.0.0.1:4396/ — 25 phrases, 3 voix (A, B, C) dans un ordre caché. Écoutez, rejouez, cochez « Je préfère » ou « Pas clair », puis
+« Exporter (JSON) ». Envoyez-moi le fichier exporté. Aucune voix ne sera changée sans votre choix.
 
 **Essayez si possible** sur ordinateur, tablette et téléphone (même Wi-Fi : demandez-moi d'ouvrir l'accès réseau
 local si vous voulez tester sur un autre appareil ; par défaut, seul ce Mac y a accès).
