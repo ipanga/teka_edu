@@ -20,10 +20,47 @@ import { pinPilotLesson, type UnpinnedPilotLesson } from "../../src/server/v2/pi
 import { buildPilotMediaIndex, pilotMediaIndexFor, pilotMediaIssues, readPilotMediaFile, type PilotMediaIndex } from "../../src/server/v2/pilot/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "../../src/shared/contracts/v2/pilot";
 import { monthCandidate } from "./month";
+import { SEPTEMBER_CANDIDATE_SCHEMA, septemberCandidate } from "./september";
 
 /* ------------------------------------------------------------------ candidates */
 
-export type PinnedCandidate = { slot: string; date: string; grade: string; lessonId: string; content: PilotLesson };
+/** `lessonKey` set only when the key does not follow `<prefix>.<lessonId>` (the three September baseline pilots). */
+export type PinnedCandidate = { slot: string; date: string; grade: string; lessonId: string; content: PilotLesson; lessonKey?: string };
+
+/** A media request as both candidate schemas carry it (month and September). */
+export type MediaRequest = { mediaId: string; version: number; kind: string; transcriptFr?: string; altFr?: string };
+
+/** A month candidate (teka-v2-month-candidate/1) or a September candidate (teka-v2-september-candidate/1): same shape. */
+export function parseCandidate(text: string) {
+  const raw = JSON.parse(text) as { schema?: unknown };
+  return raw?.schema === SEPTEMBER_CANDIDATE_SCHEMA ? septemberCandidate.parse(raw) : monthCandidate.parse(raw);
+}
+
+/**
+ * Pins one unpinned lesson to `index` exactly as the publish tools do: every requested mediaId@version must be in the
+ * manifest with the same kind and French text and verified bytes; the pinned lesson must resolve (pilotMediaIssues).
+ * `verified` caches byte checks across calls. Throws with slot and media id only.
+ */
+export async function pinLesson(slot: string, lesson: unknown, requests: readonly MediaRequest[], index: PilotMediaIndex, verified: Set<string>): Promise<PilotLesson> {
+  const pins: Record<string, string> = {};
+  for (const r of requests) {
+    const key = `${r.mediaId}@${r.version}`;
+    const e = index.byRef.get(key);
+    if (!e || e.kind !== r.kind) throw new Error(`${slot}:media_not_in_manifest:${key}`);
+    const sameText = e.kind === "audio" && r.kind === "audio" ? e.transcriptFr === r.transcriptFr : e.kind === "illustration" && r.kind === "illustration" && e.altFr === r.altFr;
+    if (!sameText) throw new Error(`${slot}:media_text_mismatch:${key}`);
+    if (!verified.has(e.sha256)) {
+      if (!(await readPilotMediaFile(index, e.sha256)).ok) throw new Error(`${slot}:media_bytes_unverified:${key}`);
+      verified.add(e.sha256);
+    }
+    pins[key] = e.sha256;
+  }
+  // pinPilotLesson re-validates the pinned result with pilotLesson.parse (the publish tool passes the same value).
+  const content = pinPilotLesson(lesson as UnpinnedPilotLesson, pins);
+  const issues = pilotMediaIssues(content, index);
+  if (issues.length > 0) throw new Error(`${slot}:media:${issues.slice(0, 5).join(",")}`);
+  return content;
+}
 
 const SLOT_FILE = /^content\/v2\/([a-z]+)\/(20[0-9]{2}-[0-9]{2}-[0-9]{2})\/(PS|MS|GS)\.json$/;
 const REV = /^[0-9a-f]{7,40}$|^HEAD$/;
@@ -55,25 +92,9 @@ export async function pinCandidates(files: readonly { slot: string; date: string
   const verified = new Set<string>();
   const out: PinnedCandidate[] = [];
   for (const f of files) {
-    const c = monthCandidate.parse(JSON.parse(f.text));
+    const c = parseCandidate(f.text);
     if (c.fixture.grade !== f.grade || c.fixture.plannedDate !== f.date) throw new Error(`${f.slot}:row_mismatch`);
-    const pins: Record<string, string> = {};
-    for (const r of c.media.requests) {
-      const key = `${r.mediaId}@${r.version}`;
-      const e = index.byRef.get(key);
-      if (!e || e.kind !== r.kind) throw new Error(`${f.slot}:media_not_in_manifest:${key}`);
-      const sameText = e.kind === "audio" && r.kind === "audio" ? e.transcriptFr === r.transcriptFr : e.kind === "illustration" && r.kind === "illustration" && e.altFr === r.altFr;
-      if (!sameText) throw new Error(`${f.slot}:media_text_mismatch:${key}`);
-      if (!verified.has(e.sha256)) {
-        if (!(await readPilotMediaFile(index, e.sha256)).ok) throw new Error(`${f.slot}:media_bytes_unverified:${key}`);
-        verified.add(e.sha256);
-      }
-      pins[key] = e.sha256;
-    }
-    // pinPilotLesson re-validates the pinned result with pilotLesson.parse (the publish tool passes the same value).
-    const content = pinPilotLesson(c.fixture.lesson as UnpinnedPilotLesson, pins);
-    const issues = pilotMediaIssues(content, index);
-    if (issues.length > 0) throw new Error(`${f.slot}:media:${issues.slice(0, 5).join(",")}`);
+    const content = await pinLesson(f.slot, c.fixture.lesson, c.media.requests, index, verified);
     out.push({ slot: f.slot, date: f.date, grade: f.grade, lessonId: c.lessonId, content });
   }
   return out;

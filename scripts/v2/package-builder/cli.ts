@@ -1,7 +1,7 @@
 /**
  * TEKA-V2-P07B B2 CLI: production lesson-package builder (OFFLINE). docs/v2-phase07b/ops/PACKAGE-BUILDER.md.
  *
- *   tsx scripts/v2/package-builder/cli.ts build   --month <october|november|december|january> --rev <commit>
+ *   tsx scripts/v2/package-builder/cli.ts build   --month <september|october|november|december|january> --rev <commit>
  *                                                 --media-root <abs month root> --out <abs new dir>
  *                                                 [--ledger <abs pins.json>]
  *                                                 (--prior-store <abs store>… | --prior-manifest <abs manifest.json>… | --first-release)
@@ -30,7 +30,9 @@ import { chmodSync, constants as FSC, copyFileSync, lstatSync, mkdirSync, mkdtem
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
-import { BuildRefused, buildMonth, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthConfig, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { placeholderLesson, SYNTHETIC_KEY_PREFIX, SYNTHETIC_MONTH, writeFictionalRoot } from "./synthetic";
+import { assemblePackage, calendarFacts, firstReleaseConflicts, loadSourceMedia, writePackage, type ReleaseInputs } from "./lib";
+import { BuildRefused, buildMonth, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
@@ -49,7 +51,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -64,7 +66,7 @@ function git(args: string[]): string {
   return execFileSync("git", gitArgs(REPO_ROOT, args), { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).trim();
 }
 
-/** content/v2 + the month's coverage + the illustration library of <commit>, extracted into a private temp dir. */
+/** content/v2 + the month's docs inputs (coverage, illustration library; September: its coverage) of <commit>, extracted into a private temp dir. */
 function exportRevision(rev: string, monthName: string): { root: string; commit: string; tree: string | null; cleanup: () => void } {
   if (!/^[0-9a-f]{7,40}$/.test(rev)) throw new BuildRefused("usage", "--rev must be a commit id");
   let commit: string;
@@ -73,12 +75,12 @@ function exportRevision(rev: string, monthName: string): { root: string; commit:
   } catch {
     throw new BuildRefused("rev_unknown");
   }
-  const cfg = monthConfig(monthName);
+  const cfg = monthSpec(monthName);
   gitExportGuard(REPO_ROOT);
   const root = mkdtempSync(path.join(tmpdir(), "teka-p07b-export-"));
   const cleanup = () => rmSync(root, { recursive: true, force: true });
   try {
-    const tar = execFileSync("git", gitArgs(REPO_ROOT, ["archive", "--format=tar", commit, "--", "content/v2", cfg.coverage, cfg.library]), { maxBuffer: 256 * 1024 * 1024 });
+    const tar = execFileSync("git", gitArgs(REPO_ROOT, ["archive", "--format=tar", commit, "--", ...cfg.exportPaths]), { maxBuffer: 256 * 1024 * 1024 });
     execFileSync("tar", ["-x", "-f", "-", "-C", root], { input: tar });
   } catch {
     cleanup();
@@ -124,6 +126,50 @@ async function build(argv: readonly string[]) {
   } finally {
     exp.cleanup();
   }
+}
+
+/**
+ * TEST FIXTURE ONLY: a fictional « future » (2027-02) package through the builder's own assemble/write path, to prove
+ * forward compatibility of the release path. Placeholder texts and bytes only (synthetic.ts); never real content.
+ */
+async function syntheticFuture(argv: readonly string[]) {
+  const a = parseArgs(argv, ["--media-root-out", "--out", "--ledger", "--prior-store", "--first-release", "--allow-dirty-builder", "--days"]);
+  const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
+  const ledger = readLedger(a["--ledger"]?.[0]);
+  const prior = (a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s));
+  const firstRelease = Boolean(a["--first-release"]);
+  if (prior.length === 0 && !firstRelease) throw new BuildRefused("prior_required");
+  if (prior.length > 0 && firstRelease) throw new BuildRefused("first_release_conflict");
+  const days = Number(a["--days"]?.[0] ?? "4");
+  if (!Number.isInteger(days) || days < 1 || days > 20) throw new BuildRefused("usage", "--days 1..20");
+  const calendar = calendarFacts(REPO_ROOT);
+  const dates: string[] = [];
+  for (let d = 1; d <= 28 && dates.length < days; d++) {
+    const date = `${SYNTHETIC_MONTH}-${String(d).padStart(2, "0")}`;
+    if (calendar.eligible(date)) dates.push(date);
+  }
+  const lessons = dates.map((_, i) => placeholderLesson(i + 1));
+  const root = one(a, "--media-root-out");
+  writeFictionalRoot(root, lessons);
+  const source = await loadSourceMedia(root);
+  const candidates = dates.map((date, i) => ({ slot: `${date}/PS`, date, grade: "PS", lessonId: `LSN2-PS-${8901 + i}`, content: lessons[i]! }));
+  if (firstRelease && firstReleaseConflicts(candidates.map((c) => `${SYNTHETIC_KEY_PREFIX}.${c.lessonId}`), ledger.pins).length > 0) throw new BuildRefused("first_release_conflict", "ledger");
+  const assembled = await assemblePackage({ month: SYNTHETIC_MONTH, keyPrefix: SYNTHETIC_KEY_PREFIX, candidates, source, calendar, ledger: ledger.pins, prior });
+  const inputs: ReleaseInputs = {
+    month: SYNTHETIC_MONTH,
+    monthName: "synthetic-future",
+    contentCommit: "synthetic-test-fixture",
+    contentTree: null,
+    mediaRootManifestSha256: sha256(source.manifestBytes),
+    foundationsSha256: calendar.foundationsSha256,
+    ledgerSha256: ledger.sha,
+    priorManifests: [...new Set(prior.map((p) => p.sha256))].sort(),
+    firstRelease,
+    builder,
+    monthValidator: { ok: true, rows: candidates.length, authoredValid: candidates.length },
+  };
+  const written = await writePackage(one(a, "--out"), assembled, inputs, ledger.pins);
+  return { cmd: "synthetic-future", ok: true, fixture: "fictional placeholder content only", dates, ...written, editions: assembled.editions.length, unchanged: assembled.unchanged.length };
 }
 
 async function verify(argv: readonly string[]) {
@@ -190,8 +236,8 @@ async function ledgerCmd(argv: readonly string[]) {
 
 async function main(argv: readonly string[]): Promise<number> {
   const [cmd, ...rest] = argv;
-  const run = { build, verify, install, ledger: ledgerCmd }[cmd ?? ""];
-  if (!run) throw new BuildRefused("usage", "build | verify | install | ledger");
+  const run = { build, verify, install, ledger: ledgerCmd, "synthetic-future": syntheticFuture }[cmd ?? ""];
+  if (!run) throw new BuildRefused("usage", "build | verify | install | ledger | synthetic-future");
   console.info(JSON.stringify(await run(rest)));
   return 0;
 }

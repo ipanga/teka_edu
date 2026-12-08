@@ -8,7 +8,9 @@
  * path, no random value).
  *
  * Validation, all refusing (nothing is written to the requested output unless everything passes):
- *   - the month validator (scripts/v2/month.ts, mode full) on the exported tree of the commit;
+ *   - the month validator (scripts/v2/month.ts, mode full) on the exported tree of the commit; for September its own
+ *     validator (scripts/v2/september.ts, mode full), which also byte-pins the three 2026-09-03 baseline pilots of
+ *     content/v2/pilot; those three keep their historical keys pilot.<grade>.<slug> (Phase 07-B.1);
  *   - every candidate pinned to the media root exactly as the publish tool pins it (mediaId@version, kind, French text,
  *     bytes re-hashed), then the server's own pilotMediaIssues;
  *   - grade / calendar mapping: date inside the month and the calendar range, an ELIGIBLE school day of the foundations
@@ -23,8 +25,8 @@
  * It never connects to a database, never signs, approves or publishes anything, and never edits its inputs.
  */
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { constants as FSC, copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { createHash, randomBytes } from "node:crypto";
+import { chmodSync, closeSync, constants as FSC, copyFileSync, fsyncSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { canonicalJson, packageDigest, readFoundationsPackage } from "../../../src/server/v2/application/importer";
 import {
@@ -45,7 +47,8 @@ import { calendarDayOn, expandCalendar } from "../../../src/server/v2/planning/c
 import { mediaRefKey } from "../../../src/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "../../../src/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_GRADES } from "../../../src/shared/contracts/v2/pilot-transport";
-import { pinCandidates, type PinnedCandidate } from "../media-history";
+import { pinCandidates, pinLesson, type MediaRequest, type PinnedCandidate } from "../media-history";
+import { COVERAGE_PATH as SEPTEMBER_COVERAGE, loadSeptemberInput, readSeptemberFiles, SEPTEMBER_BASELINE, SEPTEMBER_DIR, validateSeptember } from "../september";
 import { loadMonthInput, MONTHS, readMonthFiles, validateMonth, type MonthConfig, type MonthName } from "../month";
 import { appendedPins, digestOf, loadPackage, PACKAGE_SCHEMA, ReleaseRefused, type Pin } from "../release-lib";
 
@@ -78,10 +81,92 @@ export const sha256 = (b: Buffer | string) => createHash("sha256").update(b).dig
 export type LedgerEntry = Pin;
 export type PriorManifest = { sha256: string; assets: ReadonlyMap<string, string> };
 
-/** A month a canonical package can be built for (month.ts configuration; September has its own validator and is not supported). */
+/** A month.ts month (October onwards). September is built by its own adapter (monthSpec / septemberCandidates). */
 export function monthConfig(name: string): MonthConfig {
   if (!Object.hasOwn(MONTHS, name)) refuse("month_unsupported", name.slice(0, 20));
   return MONTHS[name as MonthName];
+}
+
+/** What `build` needs to know about a month: its folder and the paths exported from the content commit. */
+export type MonthSpec = { name: string; month: string; dir: string; exportPaths: string[] };
+export const SEPTEMBER_MONTH = "2026-09";
+export const SEPTEMBER_BASELINE_DATE = "2026-09-03";
+
+export function monthSpec(name: string): MonthSpec {
+  if (name === "september") return { name, month: SEPTEMBER_MONTH, dir: SEPTEMBER_DIR, exportPaths: ["content/v2", SEPTEMBER_COVERAGE] };
+  const cfg = monthConfig(name);
+  return { name: cfg.name, month: cfg.month, dir: cfg.dir, exportPaths: ["content/v2", cfg.coverage, cfg.library] };
+}
+
+/** Historical key of a September baseline pilot: content/v2/pilot/ps-les-mots-du-jardin.json -> pilot.ps.les-mots-du-jardin. */
+export function baselineKey(source: string, grade: string): string {
+  const g = grade.toLowerCase();
+  const m = new RegExp(`^content/v2/pilot/${g}-([a-z0-9-]{3,80})\\.json$`).exec(source);
+  if (!m) return refuse("baseline_invalid", grade);
+  return `pilot.${g}.${m[1]}`;
+}
+
+function refsOf(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) v.forEach((x) => refsOf(x, out));
+  else if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if (typeof o.mediaId === "string" && typeof o.version === "number") out.add(`${o.mediaId}@${o.version}`);
+    else Object.values(o).forEach((x) => refsOf(x, out));
+  }
+  return out;
+}
+
+/**
+ * September (Phase 07-B.1): the full September validator on the exported tree, the 63 authored candidates pinned like
+ * every month, and the three byte-pinned 2026-09-03 baseline pilots (content/v2/pilot, media requests of
+ * the reviewed media manifest, see below) pinned the same way, keyed pilot.<grade>.<slug> as the fixture published them.
+ */
+export async function septemberCandidates(root: string, index: SourceMedia["index"]): Promise<{ candidates: PinnedCandidate[]; rows: number; authoredValid: number }> {
+  const report = validateSeptember(loadSeptemberInput(root), { kind: "full" });
+  if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
+  const files = [...readSeptemberFiles(root).entries()]
+    .flatMap(([name, text]) => {
+      const m = /^(\d{4}-\d{2}-\d{2})\/(PS|MS|GS)\.json$/.exec(name);
+      return m && typeof text === "string" ? [{ slot: `${m[1]}/${m[2]}`, date: m[1]!, grade: m[2]!, text }] : [];
+    })
+    .sort((a, b) => (a.slot < b.slot ? -1 : 1));
+  const verified = new Set<string>();
+  let candidates: PinnedCandidate[];
+  try {
+    candidates = await pinCandidates(files, index);
+    for (const grade of PILOT_GRADES) {
+      const pin = SEPTEMBER_BASELINE[grade];
+      const slot = `${SEPTEMBER_BASELINE_DATE}/${grade}`;
+      const raw = JSON.parse(readFileSync(path.join(root, pin.source), "utf8")) as { grade?: unknown; plannedDate?: unknown; lesson?: unknown };
+      if (raw.grade !== grade || raw.plannedDate !== SEPTEMBER_BASELINE_DATE) refuse("baseline_invalid", slot);
+      // The baselines predate per-lesson media requests: content/v2/pilot/media-requests.json holds Phase 03 texts that
+      // the reviewed September manifest later re-described (e.g. MED2-PILOT-GARDEN@1). The manifest is authoritative
+      // for these byte-pinned lessons: each ref must exist there with its kind; bytes are verified by pinLesson.
+      const req: MediaRequest[] = [...refsOf(raw.lesson)].sort().map((k) => {
+        const e = index.byRef.get(k);
+        if (!e) return refuse("pinning_failed", `${slot}:media_not_in_manifest:${k}`);
+        return e.kind === "audio" ? { mediaId: e.mediaId, version: e.version, kind: e.kind, transcriptFr: e.transcriptFr } : { mediaId: e.mediaId, version: e.version, kind: e.kind, altFr: e.altFr };
+      });
+      const content = await pinLesson(slot, raw.lesson, req, index, verified);
+      candidates.push({ slot, date: SEPTEMBER_BASELINE_DATE, grade, lessonId: pin.lessonId, lessonKey: baselineKey(pin.source, grade), content });
+    }
+  } catch (e) {
+    if (e instanceof BuildRefused) throw e;
+    return refuse("pinning_failed", e instanceof Error ? e.message.slice(0, 200) : "unknown");
+  }
+  return { candidates: candidates.sort((a, b) => (a.slot < b.slot ? -1 : 1)), rows: report.rows, authoredValid: report.counts.authored_valid + report.counts.baseline_pilot };
+}
+
+/** Lesson key of a candidate in a month's package (fixture convention <prefix>.<lessonId>, or the candidate's own key). */
+export const candidateKey = (c: Pick<PinnedCandidate, "lessonId" | "lessonKey">, keyPrefix: string) => c.lessonKey ?? `${keyPrefix}.${c.lessonId}`;
+
+/**
+ * A declared first release must not meet a ledger that already pins one of its keys (second review, known limit b):
+ * either the month was released before or the ledger belongs to another history. Returns the conflicting keys.
+ */
+export function firstReleaseConflicts(keys: readonly string[], ledger: readonly LedgerEntry[]): string[] {
+  const pinned = new Set(ledger.map((p) => p.lessonKey));
+  return [...new Set(keys.filter((k) => pinned.has(k)))].sort();
 }
 
 /** Ledger file: `{schema, pins:[{lessonKey, versionNo, contentPin}]}`; strict. */
@@ -260,7 +345,8 @@ export async function assemblePackage(input: AssembleInput): Promise<Assembled> 
     const route = `${c.grade}/${c.date}/${SLOT}`;
     if (routes.has(route)) issues.push(`${at}:duplicate_route`);
     routes.add(route);
-    const lessonKey = `${input.keyPrefix}.${c.lessonId}`;
+    const lessonKey = candidateKey(c, input.keyPrefix);
+    if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{1,95}$/.test(lessonKey)) issues.push(`${at}:lesson_key_invalid`);
     if (keys.has(lessonKey)) issues.push(`${at}:duplicate_lesson_key`);
     keys.add(lessonKey);
     // Normal form: what is stored is exactly what is pinned (loadPackage re-checks).
@@ -459,7 +545,39 @@ export function releaseManifestOf(a: Pick<Assembled, "editions" | "unchanged">, 
   };
 }
 
-/** Writes into `<out>.partial-<pid>`, self-verifies, then renames to `out` (which must not exist). */
+function fsyncPath(p: string): void {
+  const fd = openSync(p, "r");
+  try {
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/** A new file with exactly `mode` (whatever the umask), flushed to disk. */
+function writeDurable(file: string, bytes: Buffer): void {
+  writeFileSync(file, bytes, { flag: "wx", mode: 0o644 });
+  chmodSync(file, 0o644);
+  fsyncPath(file);
+}
+
+function absent(p: string): boolean {
+  try {
+    lstatSync(p);
+    return false;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return true;
+    return refuse("output_unusable");
+  }
+}
+
+/**
+ * Writes into `<out>.partial-<pid>-<random>` (a stale partial of an earlier run with the same pid cannot collide), every
+ * file 0644 and the directory 0755 whatever the umask (modes are part of "byte-identical" now), fsyncs every file and
+ * the directory, self-verifies, re-checks that `out` is still absent, renames, and fsyncs the parent (review item 12).
+ * Residual: the re-check and the rename are two calls; an EMPTY directory created at `out` in between would be replaced
+ * (Node has no rename-no-replace). Documented in docs/v2-phase07b1/ops/README.md.
+ */
 export async function writePackage(out: string, a: Assembled, inputs: ReleaseInputs, ledger: readonly LedgerEntry[]): Promise<{ releaseManifestSha256: string; packageSha256: string; mediaManifestSha256: string }> {
   const target = path.resolve(out);
   try {
@@ -469,21 +587,27 @@ export async function writePackage(out: string, a: Assembled, inputs: ReleaseInp
     if (e instanceof BuildRefused) throw e;
     if ((e as NodeJS.ErrnoException).code !== "ENOENT") refuse("output_unusable");
   }
-  const partial = `${target}.partial-${process.pid}`;
+  const partial = `${target}.partial-${process.pid}-${randomBytes(4).toString("hex")}`;
   mkdirSync(partial, { mode: 0o755 });
+  chmodSync(partial, 0o755);
   try {
-    writeFileSync(path.join(partial, "package.json"), a.packageBytes, { flag: "wx", mode: 0o644 });
-    writeFileSync(path.join(partial, "manifest.json"), a.manifestBytes, { flag: "wx", mode: 0o644 });
+    writeDurable(path.join(partial, "package.json"), a.packageBytes);
+    writeDurable(path.join(partial, "manifest.json"), a.manifestBytes);
     for (const m of a.media) {
       const dst = path.join(partial, m.name);
       copyFileSync(m.from, dst, FSC.COPYFILE_EXCL | FSC.COPYFILE_FICLONE);
+      chmodSync(dst, 0o644);
       if (sha256(readFileSync(dst)) !== m.sha256) refuse("media_copy_mismatch", m.name.slice(0, 12));
+      fsyncPath(dst);
     }
     const rm = releaseManifestOf(a, partial, inputs, ledger);
     const rmBytes = Buffer.from(JSON.stringify(rm, null, 2) + "\n");
-    writeFileSync(path.join(partial, RELEASE_MANIFEST_FILE), rmBytes, { flag: "wx", mode: 0o644 });
+    writeDurable(path.join(partial, RELEASE_MANIFEST_FILE), rmBytes);
     const v = await verifyPackage(partial, ledger);
+    fsyncPath(partial);
+    if (!absent(target)) refuse("output_exists");
     renameSync(partial, target);
+    fsyncPath(path.dirname(target));
     return { releaseManifestSha256: sha256(rmBytes), packageSha256: v.packageSha256, mediaManifestSha256: v.mediaManifestSha256 };
   } catch (e) {
     rmSync(partial, { recursive: true, force: true });
@@ -554,28 +678,46 @@ export async function buildMonth(o: BuildMonthOptions) {
   // Minor 10: never build "against nothing" by omission. Earlier manifests feed the O-3 re-bind check.
   if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
   if (o.prior.length > 0 && o.firstRelease) refuse("first_release_conflict", "--first-release with earlier manifests");
-  const cfg = monthConfig(o.monthName);
-  const report = validateMonth(cfg, loadMonthInput(cfg, o.exportRoot), { kind: "full" });
-  if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
-  const calendar = calendarFacts(o.exportRoot);
-  const source = await loadSourceMedia(o.mediaRoot);
-  const files = [...readMonthFiles(cfg, o.exportRoot).entries()]
-    .flatMap(([name, text]) => {
-      const m = /^(\d{4}-\d{2}-\d{2})\/(PS|MS|GS)\.json$/.exec(name);
-      return m && typeof text === "string" ? [{ slot: `${m[1]}/${m[2]}`, date: m[1]!, grade: m[2]!, text }] : [];
-    })
-    .sort((a, b) => (a.slot < b.slot ? -1 : 1));
+  const spec = monthSpec(o.monthName);
+  let validator: { ok: boolean; rows: number; authoredValid: number };
   let candidates: PinnedCandidate[];
-  try {
-    candidates = await pinCandidates(files, source.index);
-  } catch (e) {
-    return refuse("pinning_failed", e instanceof Error ? e.message.slice(0, 200) : "unknown");
+  let calendar: CalendarFacts;
+  let source: SourceMedia;
+  if (spec.name === "september") {
+    calendar = calendarFacts(o.exportRoot);
+    source = await loadSourceMedia(o.mediaRoot);
+    const sep = await septemberCandidates(o.exportRoot, source.index);
+    candidates = sep.candidates;
+    validator = { ok: true, rows: sep.rows, authoredValid: sep.authoredValid };
+  } else {
+    const cfg = monthConfig(o.monthName);
+    const report = validateMonth(cfg, loadMonthInput(cfg, o.exportRoot), { kind: "full" });
+    if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
+    calendar = calendarFacts(o.exportRoot);
+    source = await loadSourceMedia(o.mediaRoot);
+    const files = [...readMonthFiles(cfg, o.exportRoot).entries()]
+      .flatMap(([name, text]) => {
+        const m = /^(\d{4}-\d{2}-\d{2})\/(PS|MS|GS)\.json$/.exec(name);
+        return m && typeof text === "string" ? [{ slot: `${m[1]}/${m[2]}`, date: m[1]!, grade: m[2]!, text }] : [];
+      })
+      .sort((a, b) => (a.slot < b.slot ? -1 : 1));
+    try {
+      candidates = await pinCandidates(files, source.index);
+    } catch (e) {
+      return refuse("pinning_failed", e instanceof Error ? e.message.slice(0, 200) : "unknown");
+    }
+    validator = { ok: report.ok, rows: report.rows, authoredValid: report.counts.authored_valid };
   }
-  if (candidates.length !== report.rows) refuse("month_incomplete", `${candidates.length} of ${report.rows}`);
-  const assembled = await assemblePackage({ month: cfg.month, keyPrefix: `pilot.${cfg.name}`, candidates, source, calendar, ledger: o.ledger, prior: o.prior });
+  if (candidates.length !== validator.rows) refuse("month_incomplete", `${candidates.length} of ${validator.rows}`);
+  const keyPrefix = `pilot.${spec.name}`;
+  if (o.firstRelease) {
+    const hit = firstReleaseConflicts(candidates.map((c) => candidateKey(c, keyPrefix)), o.ledger);
+    if (hit.length > 0) refuse("first_release_conflict", `ledger already pins ${hit[0]} (+${hit.length - 1})`);
+  }
+  const assembled = await assemblePackage({ month: spec.month, keyPrefix, candidates, source, calendar, ledger: o.ledger, prior: o.prior });
   const inputs: ReleaseInputs = {
-    month: cfg.month,
-    monthName: cfg.name,
+    month: spec.month,
+    monthName: spec.name,
     contentCommit: o.contentCommit,
     contentTree: o.contentTree,
     mediaRootManifestSha256: sha256(source.manifestBytes),
@@ -584,7 +726,7 @@ export async function buildMonth(o: BuildMonthOptions) {
     priorManifests: [...new Set(o.prior.map((p) => p.sha256))].sort(),
     firstRelease: o.firstRelease,
     builder: o.builder,
-    monthValidator: { ok: report.ok, rows: report.rows, authoredValid: report.counts.authored_valid },
+    monthValidator: validator,
   };
   const written = await writePackage(o.out, assembled, inputs, o.ledger);
   return { ...written, editions: assembled.editions.length, corrections: assembled.editions.filter((e) => e.supersedes).length, unchanged: assembled.unchanged.length, assets: assembled.media.length };
