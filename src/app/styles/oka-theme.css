@@ -179,7 +179,7 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sideba
 .data-table tbody th { font-weight: 700; text-transform: capitalize; }
 .data-table .tag { margin-left: 6px; white-space: nowrap; }
 /* 07-B.1: labelled fields of the pilot draft editor (were bare inputs running into their labels). */
-.ed-form-row { align-items: flex-start; }
+.ed-form-row { align-items: flex-end; }
 .ed-form-row > .field { flex: 1 1 12em; min-width: 0; }
 .ed-form-row > .field-narrow { flex: 0 1 8em; }
 .ed-filter { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
