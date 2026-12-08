@@ -21,6 +21,19 @@ ChatGPT/Codex task); no paid service without explicit authorization.
 | Delivery | Check audible start/end, clipping, consistent listening level, speaker clarity, no background cue, actual browser decoding and clean resume/replay. Listen with typical laptop speakers and headphones. Listening target alternatives that reveal answers count as practice. |
 | Review and provenance | Record asset ID, script, voice and checkpoint, model/config digest, runtime/synthesis version, pronunciation override and emit digest, format and duration. Record role, reviewer/date, decision, issue and original note with exact asset hashes. Use separate registered pedagogical and listening decisions. New bytes require new approval. |
 
+## Owner pronunciation decisions (2026-12-08, binding)
+
+- **Phonological awareness: say the phoneme, not the letter name.** CH in « chat » = /ʃ/. « cé, ache » only when the
+  activity teaches letter names. S as a phoneme or snake imitation = sustained /s/, never « ès-ès-ès ». « Chut ! » = /ʃyt/.
+- **Affirmative quantity comparison** (« Quel groupe contient le plus de coquillages ? ») = /plys/, final S audible.
+- **No blanket rule for « plus ».** Keep correct context-dependent pronunciation and legitimate variation (negation
+  « ne… plus », « il n'y en a plus » = [ply]; comparatives and additions by context). Apply the same contextual
+  approach to numbers (« cinq » keeps /k/), liaisons, elisions, punctuation pauses, minimal pairs and other sensitive
+  sounds. Every rule carries a regression test in `tools/audio-prep`.
+- Sustained phonemes and real sounds that the synthesis voice cannot hold are produced from authorized adult
+  recordings or clearly licensed free sources; a free licence or a downloadable model is **not** a rights clearance.
+- Voice B is the provisional candidate only, not an approved production voice.
+
 ## Phase 01 owner requests
 
 These five requests are transcribed from the owner brief. Exact notes, dates, roles, A/B orders and hashes require the original JSON export.
