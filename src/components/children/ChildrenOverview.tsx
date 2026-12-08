@@ -76,6 +76,12 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
                 <Icon name="users" />
                 Adultes et invitations
               </Link>
+            ) : v2 ? (
+              // TEKA-V2-P07B review MINOR-4: « Mon foyer » is not in the V2 phone tab bar; every adult reaches it here.
+              <Link className="btn btn-secondary" href={familyHref("/app/foyer", hid)}>
+                <Icon name="home" />
+                Mon foyer
+              </Link>
             ) : null}
             {archivedCount > 0 ? (
               <Link className="btn btn-secondary" href={familyHref("/app/enfants/archives", hid)}>

@@ -68,7 +68,12 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   if (pick.kind === "denied") notFound();
   const hid = ctx.household.id;
   // TEKA-V2-P07B: a V2 family reads its V2 calendar (same school day as the garden).
-  if (ctx.mode === "v2") redirect(familyHref(pick.kind === "ok" ? `/app/pilote/calendrier?enfant=${pick.child.id}` : "/app/pilote/calendrier", hid));
+  if (ctx.mode === "v2") {
+    // TEKA-V2-P07B review NOTE-9: keep a valid ?mois (YYYY-MM) across the V1 → V2 redirect.
+    const m = typeof wantedMonth === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(wantedMonth) ? wantedMonth : null;
+    const q = [pick.kind === "ok" ? `enfant=${pick.child.id}` : null, m ? `mois=${m}` : null].filter(Boolean).join("&");
+    redirect(familyHref(`/app/pilote/calendrier${q ? `?${q}` : ""}`, hid));
+  }
   if (pick.kind === "none") {
     return (
       <AppShell current="calendrier" email={ctx.actor.email} household={ctx.household} households={ctx.households}>

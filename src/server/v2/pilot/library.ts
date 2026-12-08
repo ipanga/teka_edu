@@ -249,6 +249,9 @@ async function runsOf(tx: ContextTx, scope: Scope): Promise<Map<string, RunRow>>
       from teka_v2_pilot.lesson_attempt a
       join teka_v2_pilot.lesson_edition e on e.id = a.edition_id
      where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
+       -- TEKA-V2-P07B review MINOR-3: every aggregate on the CURRENT enrollment, like « started » (RLS already hides
+       -- the attempts of closed enrollments; this keeps runs / best_done / completed consistent with it).
+       and a.enrollment_id = ${scope.enrollmentId}::uuid
        and a.edition_id in (${sql.join(
          scope.editions.map((e) => sql`${e.row.id}::uuid`),
          sql`, `,
@@ -333,11 +336,15 @@ export async function pilotProgressView(tx: ContextTx, actor: Identity, childId:
   const scope = view.enabled ? await eligibleEditions(tx, view) : null;
   if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, offered: { school: 0, vacation: 0 }, lessons: [] };
   const runs = await runsOf(tx, scope);
-  const offered = { school: 0, vacation: 0 };
+  // TEKA-V2-P07B review MINOR-3: « jours proposés » counts DISTINCT days of the child's current class from its start
+  // date (not editions: a day may hold several slots); optional catch-up days before the start date and the canonical
+  // history of an earlier class are neither offered nor listed here (the calendar and library still show them).
+  const own = scope.editions.filter(({ row }) => row.grade_code === view.placement.gradeCode && (scope.startDate === null || row.assignment_date >= scope.startDate));
+  const schoolDays = new Set<string>();
+  const vacationDays = new Set<string>();
   const lessons: PilotProgressLesson[] = [];
-  for (const { row, lesson, domain } of scope.editions) {
-    if (scope.vacation(row.assignment_date)) offered.vacation++;
-    else offered.school++;
+  for (const { row, lesson, domain } of own) {
+    (scope.vacation(row.assignment_date) ? vacationDays : schoolDays).add(row.assignment_date);
     const r = runs.get(row.id);
     lessons.push({
       lessonVersionId: row.id,
@@ -351,5 +358,5 @@ export async function pilotProgressView(tx: ContextTx, actor: Identity, childId:
       lastAt: r?.last_at ?? null,
     });
   }
-  return { enabled: true, gradeCode: view.placement.gradeCode, today, offered, lessons };
+  return { enabled: true, gradeCode: view.placement.gradeCode, today, offered: { school: schoolDays.size, vacation: vacationDays.size }, lessons };
 }

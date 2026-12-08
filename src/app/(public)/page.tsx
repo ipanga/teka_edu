@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { canUseV2 } from "@/server/v2/feature";
+import { canUseV2Foundations } from "@/server/v2/feature";
 
 function Point({ icon, title, text }: { icon: IconName; title: string; text: string }) {
   return (
@@ -16,7 +16,9 @@ function Point({ icon, title, text }: { icon: IconName; title: string; text: str
 
 export default function LandingPage() {
   // TEKA-V2-P07B: where V2 is enabled, the offer is the V2 one (three classes, short daily games with Oka).
-  const v2 = canUseV2();
+  // TEKA-V2-P07B review MAJOR-1: the V2 wording only in the local fixture build, never in a release deployment
+  // (the public page has no household: invited pilot families are few, everyone else keeps the V1 wording).
+  const v2 = canUseV2Foundations();
   return (
     <>
       <section className="pub-hero">

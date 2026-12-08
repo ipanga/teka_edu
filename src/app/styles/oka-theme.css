@@ -1,12 +1,14 @@
 /* Teka Edu · « Le jardin d'Oka » applied to the ADULT screens (public, sign-in, family, account, staff) — TEKA-V2-P07B.
-   Active only on <html data-theme="oka">, which the root layout sets when V2 is enabled in this deployment
-   (canUseV2). While V2 is off (production today) none of these rules apply: the V1 « Atelier clair » stays as it is.
+   Scope (review 07-B MAJOR-1): every page of the LOCAL fixture build (<html data-theme="oka">, set by the root layout
+   only when canUseV2Foundations(): TEKA_ENV test/ci + fixture + local database), and in any other deployment only the
+   pages that render a V2 family shell (.app[data-family="v2"], set per household by AppShell) or a V2 child screen
+   (.teka-phase01). V1 households, public visitors and staff of a release deployment keep the V1 « Atelier clair ».
 
    Same identity as the child screens (cream paper, navy ink, green actions, yellow accents, brown outlines and the
    sticker shadow, rounded type), calmer: thinner outlines, a smaller lift, regular text sizes. The V1 component
    classes are kept; only their tokens and a few outlines change. Child screens (.teka-phase01) are not touched. */
 
-html[data-theme="oka"] {
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) {
   --canvas: var(--oka-cream);
   --surface: var(--oka-paper);
   --surface-warm: #FFFCF4;
@@ -37,51 +39,51 @@ html[data-theme="oka"] {
   color-scheme: light;
 }
 
-html[data-theme="oka"] :where(h1, h2) { font-weight: 800; letter-spacing: -0.005em; color: var(--oka-ink); }
-html[data-theme="oka"] .brand-name { font-weight: 800; }
-html[data-theme="oka"] .brand-mark circle { fill: var(--oka-leaf); }
-html[data-theme="oka"] .sidebar { min-height: 100dvh; }
-html[data-theme="oka"] .brand-name em { color: var(--oka-leaf); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) :where(h1, h2) { font-weight: 800; letter-spacing: -0.005em; color: var(--oka-ink); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .brand-name { font-weight: 800; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .brand-mark circle { fill: var(--oka-leaf); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sidebar { min-height: 100dvh; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .brand-name em { color: var(--oka-leaf); }
 
 /* Cards and panels: white paper, soft brown outline, the sticker shadow. */
-html[data-theme="oka"] .card,
-html[data-theme="oka"] .denied { border: 2px solid var(--oka-line-soft); box-shadow: var(--oka-lift-adult); }
-html[data-theme="oka"] .empty { border: 2px dashed var(--hairline-strong); background: #FFFCF4; }
-html[data-theme="oka"] .notice { border-radius: 16px; border-width: 2px; }
-html[data-theme="oka"] .notice-ochre { background: #FFF3D6; border-color: #F2D894; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .card,
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .denied { border: 2px solid var(--oka-line-soft); box-shadow: var(--oka-lift-adult); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .empty { border: 2px dashed var(--hairline-strong); background: #FFFCF4; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .notice { border-radius: 16px; border-width: 2px; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .notice-ochre { background: #FFF3D6; border-color: #F2D894; }
 
 /* Buttons: pill shape, brown outline, small lift; green primary, white secondary. */
-html[data-theme="oka"] .btn { border-radius: 999px; font-weight: 750; }
-html[data-theme="oka"] .btn-primary,
-html[data-theme="oka"] .btn-secondary,
-html[data-theme="oka"] .btn-danger { border: 2px solid var(--oka-line); box-shadow: var(--oka-lift-adult); }
-html[data-theme="oka"] .btn-primary:active:not([disabled]),
-html[data-theme="oka"] .btn-secondary:active:not([disabled]) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(74, 52, 38, 0.14); }
-html[data-theme="oka"] .btn-secondary { color: var(--oka-ink); }
-html[data-theme="oka"] .btn-secondary:hover { background: #FFF3D6; border-color: var(--oka-line); }
-html[data-theme="oka"] .btn-quiet { color: var(--oka-leaf-deep); }
-html[data-theme="oka"] .btn-quiet:hover { background: #FFF3D6; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn { border-radius: 999px; font-weight: 750; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-primary,
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-secondary,
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-danger { border: 2px solid var(--oka-line); box-shadow: var(--oka-lift-adult); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-primary:active:not([disabled]),
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-secondary:active:not([disabled]) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(74, 52, 38, 0.14); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-secondary { color: var(--oka-ink); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-secondary:hover { background: #FFF3D6; border-color: var(--oka-line); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-quiet { color: var(--oka-leaf-deep); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-quiet:hover { background: #FFF3D6; }
 
 /* Forms */
-html[data-theme="oka"] .input,
-html[data-theme="oka"] .select { border-radius: 14px; border: 2px solid #B8A48E; background: #FFFFFF; }
-html[data-theme="oka"] .choice > span { border-radius: 999px; border-width: 2px; }
-html[data-theme="oka"] .choice input:checked + span { border-color: var(--oka-leaf); background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .input,
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .select { border-radius: 14px; border: 2px solid #B8A48E; background: #FFFFFF; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice > span { border-radius: 999px; border-width: 2px; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice input:checked + span { border-color: var(--oka-leaf); background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
 
 /* Family shell: cream sidebar, yellow « you are here », same tab bar. */
-html[data-theme="oka"] .sidebar { background: #FFF1D2; border-right: 2px solid var(--oka-line-soft); }
-html[data-theme="oka"] .nav a { border-radius: 999px; font-weight: 650; color: var(--oka-ink); }
-html[data-theme="oka"] .nav a .icon { color: var(--oka-ink-soft); }
-html[data-theme="oka"] .nav a:hover { background: var(--oka-sun-soft); }
-html[data-theme="oka"] .nav a[aria-current="page"] { background: var(--oka-sun); color: var(--oka-ink); box-shadow: inset 0 0 0 2px var(--oka-line); }
-html[data-theme="oka"] .nav a[aria-current="page"] .icon { color: var(--oka-ink); }
-html[data-theme="oka"] .nav a[aria-current="page"]::before { display: none; }
-html[data-theme="oka"] .topbar { background: var(--oka-cream); border-bottom: 2px solid var(--oka-line-soft); }
-html[data-theme="oka"] .tabbar { background: #FFF1D2; border-top: 2px solid var(--oka-line-soft); }
-html[data-theme="oka"] .tabbar a[aria-current="page"] { color: var(--oka-ink); }
-html[data-theme="oka"] .tabbar a[aria-current="page"] .tab-ic { background: var(--oka-sun); box-shadow: inset 0 0 0 2px var(--oka-line); }
-html[data-theme="oka"] .tag { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
-html[data-theme="oka"] .tag-ochre { background: var(--oka-sun-soft); color: #6E4A12; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sidebar { background: #FFF1D2; border-right: 2px solid var(--oka-line-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .nav a { border-radius: 999px; font-weight: 650; color: var(--oka-ink); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .nav a .icon { color: var(--oka-ink-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .nav a:hover { background: var(--oka-sun-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .nav a[aria-current="page"] { background: var(--oka-sun); color: var(--oka-ink); box-shadow: inset 0 0 0 2px var(--oka-line); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .nav a[aria-current="page"] .icon { color: var(--oka-ink); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .nav a[aria-current="page"]::before { display: none; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .topbar { background: var(--oka-cream); border-bottom: 2px solid var(--oka-line-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tabbar { background: #FFF1D2; border-top: 2px solid var(--oka-line-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tabbar a[aria-current="page"] { color: var(--oka-ink); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tabbar a[aria-current="page"] .tab-ic { background: var(--oka-sun); box-shadow: inset 0 0 0 2px var(--oka-line); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag-ochre { background: var(--oka-sun-soft); color: #6E4A12; }
 
 /* Third level marker (V2 Moyenne section) */
 .lvl-ms { border-radius: 3px; background: var(--oka-sky-deep, #1F5F96); }

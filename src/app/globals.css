@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/oka-tokens.css";
-/* TEKA-V2-P07B: the Oka identity for adult screens, only under html[data-theme="oka"] (V2 enabled). Its selectors are
+/* TEKA-V2-P07B: the Oka identity for adult screens (scope: see the head of oka-theme.css). Its selectors are
    more specific than the V1 component rules below, so the import position does not weaken them. */
 @import "./styles/oka-theme.css";
 

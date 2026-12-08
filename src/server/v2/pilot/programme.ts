@@ -18,8 +18,8 @@ export type MediaSummary = { manifests: number; illustrations: number; audio: nu
 export type ProgrammeView = { calendar: { profileId: string; versionNo: number } | null; months: ProgrammeMonth[]; media: MediaSummary };
 
 export async function pilotProgrammeView(tx: ContextTx): Promise<ProgrammeView> {
-  const c = await tx.execute<{ version_no: number; settings: unknown }>(sql`
-    select v.version_no, v.settings
+  const c = await tx.execute<{ id: string; version_no: number; settings: unknown }>(sql`
+    select v.id::text as id, v.version_no, v.settings
       from teka_v2.calendar_profile_version v
       join teka_v2.curriculum_release r on r.id = v.release_id and r.status = 'published'
      where v.profile_id = ${PILOT_FIXTURE_CALENDAR_PROFILE_ID} and v.academic_year_id = ${PILOT_FIXTURE_ACADEMIC_YEAR}
@@ -32,7 +32,9 @@ export async function pilotProgrammeView(tx: ContextTx): Promise<ProgrammeView> 
     select to_char(e.assignment_date, 'YYYY-MM') as month, e.grade_code, count(*)::int as editions,
            count(distinct v.assignment_date)::int as visible_days
       from teka_v2_pilot.lesson_edition e
-      left join teka_v2_pilot.visible_edition v on v.edition_id = e.id
+      left join teka_v2_pilot.visible_edition v on v.edition_id = e.id and v.calendar_profile_version_id = e.calendar_profile_version_id
+     -- TEKA-V2-P07B review MINOR-5: both sides on the SAME calendar version as the eligible days.
+     where e.calendar_profile_version_id = ${cal?.id ?? null}::uuid
      group by 1, 2 order by 1, 2`);
   const months = new Map<string, ProgrammeMonth>();
   const monthOf = (m: string): ProgrammeMonth => {
