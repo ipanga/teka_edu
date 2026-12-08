@@ -26,8 +26,14 @@ const files = [...sources(path.join(ROOT, "src")), ...sources(path.join(ROOT, "s
 const where = (re: RegExp) => files.filter((f) => re.test(f.text)).map((f) => f.rel).sort();
 
 describe("session -> proof lock order (B3-SESSION-CASCADE-LOCK)", () => {
-  it("step-up proofs are locked or updated only by account/step-up.ts, after the session row of the same proofs", () => {
-    expect(where(/update auth_step_up|from auth_step_up p[^`]*for update/i)).toEqual(["src/server/account/step-up.ts"]);
+  it("step-up proofs are locked or updated only by account/step-up.ts (and, Phase 07-C, locked by the pilot editorial before its SQL-consumed step-up), after the session row of the same proofs", () => {
+    expect(where(/update auth_step_up|from auth_step_up p[^`]*for update/i)).toEqual(["src/server/account/step-up.ts", "src/server/v2/pilot/editorial.ts"]);
+    const pilot = files.find((f) => f.rel === "src/server/v2/pilot/editorial.ts")!.text;
+    const prelock = pilot.slice(pilot.indexOf("async function lockStepUpProofs"));
+    const pSession = prelock.search(/from auth_session s where s\.id = [^`]*for update of s/);
+    const pProof = prelock.search(/from auth_step_up p[^`]*for update of p/);
+    expect([pSession > -1, pSession < pProof]).toEqual([true, true]);
+    expect(/update auth_step_up/i.test(pilot)).toBe(false);
     const text = files.find((f) => f.rel === "src/server/account/step-up.ts")!.text;
     const consume = text.slice(text.indexOf("export async function consumeStepUp"));
     const sessionLock = consume.search(/from auth_session s where s\.id = \$\{input\.sessionId\} and s\.user_id = \$\{input\.userId\} for update of s/);

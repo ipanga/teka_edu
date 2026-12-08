@@ -17,6 +17,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { sql } from "drizzle-orm";
 import pg from "pg";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as hhChildrenRoute from "@/app/api/v1/households/[householdId]/children/route";
@@ -1054,7 +1055,7 @@ describe("TEKA-V2-P07B1 enrollment: canonical class (TD-1), history after a clas
     expect(after.lib.entries.find((e) => e.lessonVersionId === plan.lessonVersionId)).toMatchObject({ status: "completed", doneEarlier: false });
   });
 
-  it("edition_resumable (0028): EXECUTE for teka_app only, SECURITY DEFINER, one boolean per edition (the guard's rule), NULL while the family gate is closed; edition_event stays staff-only", async () => {
+  it("edition_resumable (0028, hardened by 0029): EXECUTE for teka_app only, SECURITY DEFINER, one boolean per edition (the guard's rule) in a valid request context only, NULL without one and while the family gate is closed; edition_event stays staff-only", async () => {
     const acl = await fixtureExec(
       t,
       `select p.prosecdef as sd, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app, has_function_privilege('public', p.oid, 'EXECUTE') as pub,
@@ -1068,11 +1069,21 @@ describe("TEKA-V2-P07B1 enrollment: canonical class (TD-1), history after a clas
     await app.connect();
     try {
       const ask = async (id: string) => (await app.query<{ r: boolean | null }>("select teka_v2_pilot.edition_resumable($1::uuid) as r", [id])).rows[0]!.r;
-      expect([await ask(visible2.id), await ask(edClosed), await ask(edResume), await ask(randomUUID())]).toEqual([true, false, true, false]);
+      // 07-C (migration 0029, 0028 review NOTE-1): without a valid request context the function answers NULL, whatever the id.
+      expect([await ask(visible2.id), await ask(edClosed), await ask(edResume), await ask(randomUUID())]).toEqual([null, null, null, null]);
+      // In a validated request context (a family adult): one boolean per edition, the guard's rule.
+      const askIn = (ids: string[]) =>
+        readIn(ownerA, async (_actor, tx) => {
+          const out: (boolean | null)[] = [];
+          for (const id of ids) out.push((await tx.execute<{ r: boolean | null }>(sql`select teka_v2_pilot.edition_resumable(${id}::uuid) as r`)).rows[0]!.r);
+          return out;
+        });
+      expect(await askIn([visible2.id, edClosed, edResume, randomUUID()])).toEqual([true, false, true, false]);
       // No family read of edition_event is added (staff-only policy: nothing without a staff actor).
       expect((await app.query<{ n: number }>("select count(*)::int as n from teka_v2_pilot.edition_event")).rows[0]!.n).toBe(0);
       await setToggles({ familyRead: false, familyProgress: false });
       expect(await ask(visible2.id)).toBeNull();
+      expect(await askIn([visible2.id])).toEqual([null]);
     } finally {
       await app.end();
     }

@@ -117,6 +117,8 @@ export const PROBLEM_CODES = [
   "rehearsal_label_required",
   "reserved_marker",
   "attribution_required",
+  "last_superadmin",
+  "staff_grant_already_revoked",
 ] as const;
 
 export type ProblemCode = (typeof PROBLEM_CODES)[number];

@@ -66,11 +66,11 @@ let childA: string;
 let childB: string;
 let careMembership: string;
 
-const q = async <T extends pg.QueryResultRow = Record<string, unknown>>(c: pg.Client | pg.Pool, statement: string, params: unknown[] = []) => (await c.query<T>(statement, params)).rows;
+const q = async <T extends pg.QueryResultRow = Record<string, unknown>>(c: pg.Client | pg.Pool | pg.PoolClient, statement: string, params: unknown[] = []) => (await c.query<T>(statement, params)).rows;
 const fx = <T extends pg.QueryResultRow = Record<string, unknown>>(statement: string, params: unknown[] = []) => q<T>(t.fixtureHandle().pool, statement, params);
 
 /** The whole public catalog (role-independent catalog reads, run on the given connection). */
-async function publicCatalog(c: pg.Client | pg.Pool): Promise<Record<string, string>> {
+async function publicCatalog(c: pg.Client | pg.Pool | pg.PoolClient): Promise<Record<string, string>> {
   const one = async (s: string) => JSON.stringify(await q(c, s));
   return {
     relations: await one(
@@ -94,7 +94,35 @@ async function publicCatalog(c: pg.Client | pg.Pool): Promise<Record<string, str
   };
 }
 
-/** Every V1 row (md5 per public table, superuser fixture), the journal length and the public catalog. */
+/**
+ * Phase 07-C: migration 0029 is the first V2 migration that changes public (four Superadmin security functions and the
+ * migrator's EXECUTE on teka_ctx_user()). That exact delta is removed IN A ROLLED-BACK TRANSACTION before comparing with
+ * the 0023 catalog (what docs/v2-phase07c/security/rollback-0029.sql does; tests/integration/security-0029-rollback.test.ts
+ * proves the delta is exactly this). Everything else in public must still be byte-identical.
+ */
+const DROP_0029_DELTA = [
+  "drop function public.teka_admin_audit_page(bigint, integer, text, text, timestamptz, timestamptz, text), public.teka_admin_revoke_staff_grant(uuid, text, text), public.teka_admin_staff_grants(boolean), public.teka_admin_actor()",
+  "set local role teka_authz",
+  "revoke execute on function public.teka_ctx_user() from teka_migrator",
+  "reset role",
+];
+async function without0029Delta(c: pg.Client | pg.PoolClient): Promise<void> {
+  if ((await q<{ x: string | null }>(c, "select to_regprocedure('public.teka_admin_actor()')::text as x"))[0]!.x === null) return;
+  for (const s of DROP_0029_DELTA) await c.query(s);
+}
+async function publicCatalogBefore0029(pool: pg.Pool): Promise<Record<string, string>> {
+  const c = await pool.connect();
+  try {
+    await c.query("begin");
+    await without0029Delta(c);
+    return await publicCatalog(c);
+  } finally {
+    await c.query("rollback").catch(() => undefined);
+    c.release();
+  }
+}
+
+/** Every V1 row (md5 per public table, superuser fixture), the journal length and the public catalog (0029 delta removed). */
 async function legacyState(): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
   for (const { n } of await fx<{ n: string }>("select tablename as n from pg_tables where schemaname = 'public' order by 1")) {
@@ -103,7 +131,7 @@ async function legacyState(): Promise<Record<string, string>> {
   }
   out["journal"] = String((await fx<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n);
   out["teka_v2"] = String((await fx<{ x: string | null }>("select to_regnamespace('teka_v2')::text as x"))[0]!.x);
-  Object.assign(out, await publicCatalog(t.fixtureHandle().pool));
+  Object.assign(out, await publicCatalogBefore0029(t.fixtureHandle().pool));
   return out;
 }
 
@@ -287,6 +315,7 @@ describe("legacy compatibility: 0023 baseline -> 0024 (additive), rollback evide
     await mig.query("begin");
     try {
       await mig.query("drop schema teka_v2 cascade");
+      await without0029Delta(mig);
       expect(await publicCatalog(mig)).toEqual(catalogBefore);
     } finally {
       await mig.query("rollback");

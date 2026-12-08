@@ -70,6 +70,8 @@ export function refusalFr(r: { status: number; code: string | null }): string {
       return "Session du personnel expirée : reconnectez-vous.";
     case "payload_too_large":
       return "Contenu trop volumineux.";
+    case "step_up_required":
+      return "Confirmation d’identité absente ou expirée : confirmez de nouveau (mot de passe et nouveau code), puis renvoyez.";
     default:
       return r.status === 0 ? "Réseau indisponible : rien n’a été envoyé ou le résultat est inconnu." : `Refusé (${r.status}${r.code ? ` · ${r.code}` : ""}).`;
   }

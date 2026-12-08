@@ -31,6 +31,7 @@
     "operator:provision-staff": "tsx scripts/operator/provision-staff.ts",
     "operator:authorize-mfa-replacement": "tsx scripts/operator/authorize-mfa-replacement.ts",
     "operator:provision-editorial": "tsx scripts/operator/provision-editorial.ts",
+    "operator:revoke-staff": "tsx scripts/operator/revoke-staff.ts",
     "operator:seal-purpose": "tsx scripts/operator/seal-purpose.ts",
     "operator:prepare-rehearsal-db": "tsx scripts/operator/prepare-rehearsal-db.ts",
     "audit:prod": "npm audit --omit=dev",
