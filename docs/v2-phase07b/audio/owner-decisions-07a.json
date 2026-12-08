@@ -1,0 +1,1177 @@
+{
+ "schema": "teka-v2-owner-listening-07a-reconciled/1",
+ "source": {
+  "exportSha256": "d2cb1a4a7c79ba548ac3c5b65217856050d2dbfee5096441db5fb42186f44a85",
+  "exportBytes": 28308,
+  "keySha256": "5c5c94302a9209c86d1e38a47aca498ef1615446c27ac566651d7313f6de5641",
+  "exportSchema": "teka-v2-voice-comparison-decisions/1",
+  "pageBuild": "8bac0b091c03646f",
+  "exportedAt": "2026-12-08T09:26:38.543Z",
+  "listener": "Valery",
+  "role": "owner",
+  "device": "casque",
+  "notice": "Décisions d'écoute humaines, versions anonymes ; à rapprocher de reveal-key.json hors de la page."
+ },
+ "variants": {
+  "A": {
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "modelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+   "configSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+   "source": "exact lesson bytes from the sound registry"
+  },
+  "B": {
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "modelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+   "configSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37"
+  },
+  "C": {
+   "voice": "piper.fr_FR-upmc-medium (speaker jessica, id 0)",
+   "modelSha256": "5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315",
+   "configSha256": "ee6df9a4ee72b042c0f8dc666bf3045c8a0c126c71b7bc5e45d2c61bcbdf8954",
+   "rights": "evaluation only; CC BY-SA 4.0 dataset; licence NOT confirmed adequate for production"
+  }
+ },
+ "totals": {
+  "preferred": {
+   "A": 6,
+   "B": 12,
+   "C": 7
+  },
+  "unclear": {
+   "A": 0,
+   "B": 0,
+   "C": 17
+  },
+  "samplesWithComment": {
+   "A": 8,
+   "B": 10,
+   "C": 4
+  },
+  "preferredByGrade": {
+   "GS": {
+    "A": 4,
+    "B": 4,
+    "C": 3
+   },
+   "MS": {
+    "A": 1,
+    "B": 4
+   },
+   "PS": {
+    "A": 1,
+    "B": 4,
+    "C": 4
+   }
+  },
+  "items": 25
+ },
+ "problems": [],
+ "interpretation": [
+  "A preference is a relative choice among three anonymous versions of one sentence. It is NOT acceptance of pronunciation, articulation, pedagogy or rights for any sample.",
+  "Variant B (same siwis voice, slower pace, longer pauses) is the provisional reference candidate only. No voice is approved; gate G5b (owner + qualified French listener) stays open.",
+  "Variant C (upmc « jessica ») is evaluation-only: CC BY-SA 4.0 dataset, licence not confirmed for production.",
+  "Every comment is a defect report to investigate; see docs/v2-phase07b/audio/FINDINGS.md."
+ ],
+ "items": [
+  {
+   "utteranceId": "U01",
+   "lessonId": "LSN2-PS-9002",
+   "mediaRef": "MED2-P04-VOICE-PS-0901-A1-PROMPT@1",
+   "grade": "PS",
+   "textFr": "Touche la tasse.",
+   "preferredSampleId": "a3d8478e2bea",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:46:25.944Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "95d1e5fe7d5a",
+     "sha256": "671e6766246233f2329d98128060793bf938a081908b36bf268e3b4b3f226abf",
+     "variant": "A",
+     "lessonSha256": "1a35449061a4ca3740cfc1a71688856402983e157d7f7151386cc6a6ab1f3d2c",
+     "plays": 4,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "a3d8478e2bea",
+     "sha256": "c1d4782fe2eededb5c4ebf3af3c805ea59b8d99d059d333f743529b8226f6315",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 6,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "3053baca2493",
+     "sha256": "6169edf6f9e5fd833ab434fe0503e934c110dc006efc5d709994caa76a9c627a",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 4,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U02",
+   "lessonId": "LSN2-PS-1003",
+   "mediaRef": "MED2-OCT-V-PS-1005-1-PROMPT@1",
+   "grade": "PS",
+   "textFr": "Touche le nez.",
+   "preferredSampleId": "388db4b9a07c",
+   "preferredVariant": "A",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:47:01.388Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "d48c58e7dffd",
+     "sha256": "1e06712f45ad9036f7a9d95ba4ae9cdc46f611a6f89498809dcb48db6cfbcf35",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 3,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "388db4b9a07c",
+     "sha256": "a24a45cdd1fc6888672408fe9950ace50ef1793329ae45f9a3cfd369205d3b3a",
+     "variant": "A",
+     "lessonSha256": "e05a5decaab40ef8af244e7998c10fc8983594182a61f3bd99554c7c71103f46",
+     "plays": 4,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "286e57818628",
+     "sha256": "2bbdb2815c6b0d18a8f401e9f0bcc1cd593351d26218aca26dabe54d4ac572f2",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": true,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U03",
+   "lessonId": "LSN2-PS-9003",
+   "mediaRef": "MED2-P04-VOICE-PS-0902-A1-INTRO@1",
+   "grade": "PS",
+   "textFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle.",
+   "preferredSampleId": "665399fcc76f",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:48:27.673Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "82fc53d66778",
+     "sha256": "d2684b13c471d64aa27aeadeb5ffee6b9685452bbf9cda0ec90cd65c2b4c81d0",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "665399fcc76f",
+     "sha256": "c0f281727df23fb1f6733d949c60f7c5b40e8704e31a0cecc150c2c2b8fb721d",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 3,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "cad583d63366",
+     "sha256": "ecf30a083351a5b1a430e564308b9a904785cb52a221366eb3ef63091673987a",
+     "variant": "A",
+     "lessonSha256": "69f7e4f908d5bc217c49975269960b815d7cfc3b4797833cafc81c54dc31a5ae",
+     "plays": 3,
+     "unclear": false,
+     "comment": "Un peu rapide"
+    }
+   ]
+  },
+  {
+   "utteranceId": "U04",
+   "lessonId": "LSN2-PS-1216",
+   "mediaRef": "MED2-DEC-V-PS-1222-2-INTRO@1",
+   "grade": "PS",
+   "textFr": "Les mangues sont propres. Malia a une idée pour sa famille. Écoute bien.",
+   "preferredSampleId": "61174ebc6e4d",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:52:51.097Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "3f08af63db61",
+     "sha256": "3ae5d1ce8efb1aa69bb3a976253f113fcb293cf4a37c6de272e187685a3af075",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 6,
+     "unclear": false,
+     "comment": "Le mot \"mangue\" n'est pas bien prononcé (le son de \"gue\" a la fin), on entend comme \"manque\" au lieu de \"mangue\"."
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "ed6812bf75fe",
+     "sha256": "a23a8aeffac4a174ff6a7d0d3f655974ac7163e2a5dfb9a0b132857ec30f526d",
+     "variant": "A",
+     "lessonSha256": "175a3abbd5118743b2869cd4826c387da2eada036d79cc6e868506274ed218dd",
+     "plays": 4,
+     "unclear": false,
+     "comment": "Le mot \"mangue\" n'est pas bien prononcé (le son de \"gue\" a la fin), on entend comme \"manque\" au lieu de \"mangue\"."
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "61174ebc6e4d",
+     "sha256": "f1a3d031d3858608c4387e81941b4eafc90607d196ac06c14919df1ead8a046e",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 8,
+     "unclear": true,
+     "comment": "Son pas claire"
+    }
+   ]
+  },
+  {
+   "utteranceId": "U05",
+   "lessonId": "LSN2-PS-1018",
+   "mediaRef": "MED2-OCT-V-PS-1026-3-RETRY@1",
+   "grade": "PS",
+   "textFr": "Vous pouvez recommencer ensemble, tranquillement.",
+   "preferredSampleId": "6c1e26c1fb09",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:53:39.827Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "a557e83eb8d4",
+     "sha256": "ab6461796a9e92031db47ca2760be6bd508f98d26f669ac0733bd1dd2125d167",
+     "variant": "A",
+     "lessonSha256": "76a9ccbf96251c8f73ff04612d599414172180fa3901c6acf85e089fae051656",
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "5ef98742a6da",
+     "sha256": "7aba537bfcb61458e32f75e705b54550610af3ee645382d4513fbda9c9713a97",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "6c1e26c1fb09",
+     "sha256": "fd7aa5c2bf09a079df2b60edee4afdb20dedfa97d0190fd155b72daa6d3c0563",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 6,
+     "unclear": true,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U06",
+   "lessonId": "LSN2-PS-9028",
+   "mediaRef": "MED2-P04-VOICE-PS-0930-A2-RETRY@1",
+   "grade": "PS",
+   "textFr": "Essaie encore. Montre chaque fleur, une seule fois.",
+   "preferredSampleId": "2e757af06706",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:54:17.895Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "2e757af06706",
+     "sha256": "509d8b52e2c7285294637eb0423c27f5c50e53997b467e53e5a3ac73c52955f2",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "1aa39cc73341",
+     "sha256": "773a843cf8ff2bdfc8010206ec6e1890e6f4ffca08923917f544bc021ad784b9",
+     "variant": "A",
+     "lessonSha256": "bd7b84be8e1d4dfb127b4fe297bc640462d130f1d22fe8983873cc8e2701c85e",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "ced55620ddeb",
+     "sha256": "7ca46b2bf05dec1d382a00e00235be75e73095d179ca831477bbb172ac879acb",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 3,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U07",
+   "lessonId": "LSN2-PS-9017",
+   "mediaRef": "MED2-P04-VOICE-PS-0915-A2-PROMPT@1",
+   "grade": "PS",
+   "textFr": "Où y a-t-il le plus de bananes ?",
+   "preferredSampleId": "b9cf53f41d3b",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T08:59:41.045Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "d811cc1f411e",
+     "sha256": "3e92b008522d8c8101de61c5bf62fa1e0f86974fa420112f7d382a588ca99a1c",
+     "variant": "A",
+     "lessonSha256": "0a7577e8c4905831ea4a3f2150a86b8fc4ea4a4e8f5b6921e356e7887332c52f",
+     "plays": 9,
+     "unclear": false,
+     "comment": "Le mot \"plus\" dans ce cas devrait se prononcer \"pluss\" au lieu de \"plu\". Ils faut faire des recherche sur internet concernant la prononciation du mot \"plus\", dans quel cas on prononce \"s\" et celui il est muet. Apres le mot \"Ou\", il devrait y avoir une toute petite pause avant d'enchainer avec le reste."
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "d80ac5b8a023",
+     "sha256": "f67d74cf9d578f12a02b930e2e33ac47edbc8cd89a19922af7340182fb0de543",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 7,
+     "unclear": false,
+     "comment": "Le mot \"plus\" dans ce cas devrait se prononcer \"pluss\" au lieu de \"plu\". Ils faut faire des recherche sur internet concernant la prononciation du mot \"plus\", dans quel cas on prononce \"s\" et celui il est muet. Apres le mot \"Ou\", il devrait y avoir une toute petite pause avant d'enchainer avec le reste."
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "b9cf53f41d3b",
+     "sha256": "50487ebd31e55abced27f1604478eff6766f8ca273a55c97ab93f4d34bb7c4ae",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 9,
+     "unclear": false,
+     "comment": "Rythme peu naturel. Le mot \"plus\" dans ce cas devrait se prononcer \"pluss\" au lieu de \"plu\". Ils faut faire des recherche sur internet concernant la prononciation du mot \"plus\", dans quel cas on prononce \"s\" et celui il est muet. Apres le mot \"Ou\", il devrait y avoir une toute petite pause avant d'enchainer avec le reste."
+    }
+   ]
+  },
+  {
+   "utteranceId": "U08",
+   "lessonId": "LSN2-PS-1101",
+   "mediaRef": "MED2-NOV-V-PS-1102-1-PROMPT@1",
+   "grade": "PS",
+   "textFr": "Écoute : « cui-cui, cui-cui ». Qui fait « cui-cui » ?",
+   "preferredSampleId": "3f3ae261278a",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:00:16.489Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "3f3ae261278a",
+     "sha256": "205271b732aa4fad5275101ff6a487b330005ccea425b0661d91b36ff6dcdc15",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "86ae1ccdc836",
+     "sha256": "2a88b0f51022282e54d308590f7df3a84513911c27e35d931a76a6fca061bf43",
+     "variant": "A",
+     "lessonSha256": "60c7632017d34ffacf52ee7bdf9df346b196f385188f033bef2bc9733d0612de",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "52d28ba3dc9d",
+     "sha256": "75a4841d2f26c829a22a4cb91c8499a7b138f8f8ba03e1198158cc3842bf931e",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U09",
+   "lessonId": "LSN2-PS-0109",
+   "mediaRef": "MED2-JAN-V-PS-0115-1-HELP@1",
+   "grade": "PS",
+   "textFr": "Écoute les deux mots : « pain », « main ». Ils ne sonnent pas pareil.",
+   "preferredSampleId": "d14001f11c45",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:01:29.895Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "d14001f11c45",
+     "sha256": "a36428f2c40576987db1874914ae7dfb02c557bbc212680c75168f293c2c5ca9",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "Entre les mots « pain » et « main » il devrait y avoir une petit une petite pause"
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "ebcd1960fb15",
+     "sha256": "95d2b67a20e79d6318130bfcce9d07357c378c266bd18e5b63fe8e7d01d7ab8b",
+     "variant": "A",
+     "lessonSha256": "093b617d430237bf98583b4137c3e32a3b665b0c907f58c76d99f01cac0fc15d",
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "dac83d3a445d",
+     "sha256": "2024be91d4eb196ef7838dab0a6c9974088f7380d224a664dca883c5f813fc33",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": true,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U10",
+   "lessonId": "LSN2-MS-9003",
+   "mediaRef": "MED2-P04-V-MS-0902-3-POS@1",
+   "grade": "MS",
+   "textFr": "Bravo, tu as trouvé le groupe de deux mangues.",
+   "preferredSampleId": "8803b8a231fd",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:01:54.459Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "8803b8a231fd",
+     "sha256": "807ff4045218149969e5b8f9033a6d10f9b458b354cde78dfacda3fc94fb2183",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "62afe4173095",
+     "sha256": "d4a0990ad04e971731eb4a1286ef3322cb71889abc0a28f12c29c59ac65a7ced",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "972f2872ae64",
+     "sha256": "3c6d200c16c9c98eaaa31ae79326cfab5f47aeb56854c22802971108d7e96419",
+     "variant": "A",
+     "lessonSha256": "0744ae0763ead1a8a4410ddae4e370077b87098b33bc2708909306c6e3c13675",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U11",
+   "lessonId": "LSN2-MS-0106",
+   "mediaRef": "MED2-JAN-V-MS-0112-1-PROMPT@1",
+   "grade": "MS",
+   "textFr": "Compte chaque carte. Range-la sous le bon chiffre : trois ou cinq.",
+   "preferredSampleId": "8e8ce2eded1f",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:06:33.343Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "45cc424f0160",
+     "sha256": "5b659c8b4c0e6ef7b7675d50da14af4e1ad77358813c9588c61881d5037d13f6",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "cd1a3eddbeac",
+     "sha256": "45778e2130e3803645112e8173a359dfacf6414fb18f3e3051e2e33f821c06ab",
+     "variant": "A",
+     "lessonSha256": "5f8afd4b7dd51ee495e09beaa4b50c65c59645b769b05179140abc5e599b3aa6",
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "8e8ce2eded1f",
+     "sha256": "e669da73a86c908b20d1ce9920be953deda2904c710337244a52f5861757ced5",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 5,
+     "unclear": false,
+     "comment": "Rythme peu naturel"
+    }
+   ]
+  },
+  {
+   "utteranceId": "U12",
+   "lessonId": "LSN2-MS-0115",
+   "mediaRef": "MED2-JAN-V-MS-0125-2-INTRO@1",
+   "grade": "MS",
+   "textFr": "Le chiffre 5 se dit « cinq ». Pour trouver cinq objets, on compte en touchant chaque objet une seule fois.",
+   "preferredSampleId": "c78216686315",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:09:00.427Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "c78216686315",
+     "sha256": "77d68a044b005efc30a05f0dbec733ccc41ecaf390641843233e73d54a76c0ae",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 4,
+     "unclear": false,
+     "comment": "Rythme peu naturel, probleme de liaison, le son \"k\" du mot \"cinq\" est parfois muet ou soit tres peu audible alors qu'il devrait se prononcer normalement."
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "abff00e4777f",
+     "sha256": "57148754b7aa0146270d44a11cab3bd55c9e33eeeda98304779edb94d9abf5bd",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "331084befb68",
+     "sha256": "9c10c650d59eeddf092122ee1b6789597a50a9858543a8de49e907683cacdb9d",
+     "variant": "A",
+     "lessonSha256": "59c220afedd0b6817dd4437524d34a5f4365650d83c194beceff324efc8be18e",
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U13",
+   "lessonId": "LSN2-MS-1203",
+   "mediaRef": "MED2-DEC-V-MS-1203-1-INTRO@1",
+   "grade": "MS",
+   "textFr": "Oka coupe les mots en morceaux en tapant dans ses mains. Écoute : pa, ra, pluie. Trois tapes : le mot parapluie a trois syllabes.",
+   "preferredSampleId": "1d3b6982988e",
+   "preferredVariant": "A",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:10:22.167Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "e5a549aced52",
+     "sha256": "b44e2d82a2178d307170c393e61ceebf13925b34ddbc4f130228569845ba9ffd",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "1d3b6982988e",
+     "sha256": "2af37d4f9c28826435f05eb55fd7d6315c78f7d336ad9a6edb2abf158313d2b0",
+     "variant": "A",
+     "lessonSha256": "566b4bf0ad916b5cc90270edfa850c01fea41262d4b9be5aabb6b8f624b9c2ce",
+     "plays": 1,
+     "unclear": false,
+     "comment": "Apres \"Ecoute\", il devrait y avoir une pause au lieu d'enchainer. Liaison a ameliorer"
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "bb8871b4111c",
+     "sha256": "1d53c5d0fcb3dd23c489bac8ff2315b4a5469b1907d4b848a4014706c127e04c",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U14",
+   "lessonId": "LSN2-MS-0103",
+   "mediaRef": "MED2-JAN-V-MS-0107-1-INTRO@1",
+   "grade": "MS",
+   "textFr": "On peut taper les morceaux d’un mot dans les mains. Écoute : « loup », un clap. « Pous, sin », deux claps.",
+   "preferredSampleId": "2e6cfb3f326a",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:11:15.721Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "2e6cfb3f326a",
+     "sha256": "2b33b11dbca84e8f12b592d9f66a445e2029fd2f279eebd810bdc9b0cf72cdc9",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "liaison et rythme a ameliorer"
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "ad3aec5ad578",
+     "sha256": "e0786303064a728276ba1ee6eb37ee95420492595ef20b267b11b7c34fa81d60",
+     "variant": "A",
+     "lessonSha256": "d2d7dae14a199340c329e80d15b726bd76b9196c998e550368c67d4af9c2baf4",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "c91d201ac35a",
+     "sha256": "9fad52222ce44420c9617c9907afcfd47526a482b2f27543c00b79234b2108c1",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U15",
+   "lessonId": "LSN2-GS-9016",
+   "mediaRef": "MED2-P04-VOICE-GS-0914-A1-PROMPT@1",
+   "grade": "GS",
+   "textFr": "Touche le groupe où il y a le plus de cailloux.",
+   "preferredSampleId": "f3de376bdf5c",
+   "preferredVariant": "A",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:12:57.191Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "f3de376bdf5c",
+     "sha256": "26dc8a447ec129eff388323bc50a1fcf1451795c3ca43910340ffcbe5dde2338",
+     "variant": "A",
+     "lessonSha256": "95058aa6edab70ab64e1bdc7fa4ae65b273e0b42d7c50ee5e04dc491122e6a10",
+     "plays": 2,
+     "unclear": false,
+     "comment": "Le mot \"plus\" n'est pas bien prononcer dans ce context, car il est prononce \"plu\". Alors que le \"s\" a la fin ne doit pas etre muet et ca devrait se prononcer \"pluss\""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "d13e963f10c0",
+     "sha256": "a00a139675b5c5e9d5b4a41433aba720adb1e77b02766f4138a46e4495551aec",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "63170df42f74",
+     "sha256": "bee6c64ae3216f878d8ea2be455dbb911e83867c6fd28a4dc99701e9d9ce78fb",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U16",
+   "lessonId": "LSN2-GS-9013",
+   "mediaRef": "MED2-P04-VOICE-GS-0909-A3-PROMPT@1",
+   "grade": "GS",
+   "textFr": "Mets cinq graines dans le premier bol et quatre dans le deuxième.",
+   "preferredSampleId": "2d010d0d5190",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:13:58.192Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "15f9e038102f",
+     "sha256": "4d2ba1868da4bcefe25733d95db03bcf324bc781624ef44dbf35d57db00678b2",
+     "variant": "A",
+     "lessonSha256": "e04f740f5023cf643482f6e6d480184b4e1f71ece01157a32968032dce6f8b45",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "35ddd0d63d8e",
+     "sha256": "54f846734d29e932a3c46190e51c32b7340560847bc256401acd69d0cae50923",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "2d010d0d5190",
+     "sha256": "801c66821d7ec9471a7cff08ded5876b57ecbdd59c4b783293331dcc7e77e77b",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "La son \"k\" a la fin de \"cinq\" n'est pas prononce alors qu'on devrait le prononcer."
+    }
+   ]
+  },
+  {
+   "utteranceId": "U17",
+   "lessonId": "LSN2-GS-9028",
+   "mediaRef": "MED2-P04-VOICE-GS-0930-A1-POS@1",
+   "grade": "GS",
+   "textFr": "Oui : dix fanions. C’est plus que six et que huit.",
+   "preferredSampleId": "0b340316727e",
+   "preferredVariant": "A",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:14:36.196Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "5e0b7e3f0b21",
+     "sha256": "8acb65c7f5eb76e04ade508efad124cadacbb5df2d7fd89ebc018adae17e9cca",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "290a8db9ea9c",
+     "sha256": "8e4d440a9daf2b793891a4bfb8042840512c83b065cee290e205d545504d58de",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "0b340316727e",
+     "sha256": "2f1e96c37218d60e0527fd8925ff838c22f44258940e0cd67b1bdda34be4fafa",
+     "variant": "A",
+     "lessonSha256": "04220c2ada81818063ec20716ee9c13aa74548033f79849753840deb6bcb10ff",
+     "plays": 2,
+     "unclear": false,
+     "comment": "\"plus\" devrait se prononcer \"pluss\""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U18",
+   "lessonId": "LSN2-GS-1004",
+   "mediaRef": "MED2-OCT-V-GS-1006-2-PROMPT@1",
+   "grade": "GS",
+   "textFr": "Touche la lettre T en capitale.",
+   "preferredSampleId": "f5557c30c464",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:15:15.954Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "c937cb773a75",
+     "sha256": "7d5a745f6eda6b56eb1e30fec0af7208fb940549482ab5ccd7861ecab44a3cdc",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": "probleme de liaison et rythme"
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "8e7e14b59e2e",
+     "sha256": "409b7bf7892759d4280ff893392498a2f5f22c4243e1874e9fd45a571295cea1",
+     "variant": "A",
+     "lessonSha256": "e39f1ca6b3342c537559ec61d82aff0e1516f70ded7e1d289a4bdace0f7599cd",
+     "plays": 1,
+     "unclear": false,
+     "comment": "probleme de liaison et rythme"
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "f5557c30c464",
+     "sha256": "440c8258c916af8534119bd2345d537e0e73b6a3fd6bda3f26f153157508f3de",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U19",
+   "lessonId": "LSN2-GS-1004",
+   "mediaRef": "MED2-OCT-V-GS-1006-1-HELP@1",
+   "grade": "GS",
+   "textFr": "Le I en capitale est la lettre la plus simple : un seul trait, tout droit, debout.",
+   "preferredSampleId": "ecd2c3c52947",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:16:20.477Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "a0201d7bf340",
+     "sha256": "40c478197bd8e39c348d7dabc708e1d6a57cec5fe38bee8f76696219017c875f",
+     "variant": "A",
+     "lessonSha256": "76868ac37dd17c7f05030ddc52415e247ac2ad997e10dc24ea6004375ceeef91",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "ecd2c3c52947",
+     "sha256": "c2dee7f041b27ade952454bf006da44f74ec20c2606debef84879c5c1988ffe9",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "A la fin \"debout\" n'est bien prononce totalement"
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "2e88c61a8fc7",
+     "sha256": "76ac11d7ee08d8e8d8e62f63e0ef0898be85a624073c3c8ac25251df088453d0",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U20",
+   "lessonId": "LSN2-GS-1016",
+   "mediaRef": "MED2-OCT-V-GS-1022-1-PROMPT@1",
+   "grade": "GS",
+   "textFr": "Écoute les morceaux : « pa », « nier ». Recolle-les. Quel mot entends-tu ?",
+   "preferredSampleId": "3039c9a13c96",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:17:23.131Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "066503410258",
+     "sha256": "9d23413d94f1d444a73b44cf1143db866c7b0c561151059620cd6fad40f85c45",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "aab44e558511",
+     "sha256": "cd4abab35b11b7b464e9d654b6e24d740441c19f6da1f215255d992124e3a94c",
+     "variant": "A",
+     "lessonSha256": "0f9c708e0a31ae9f58d0c7964e052c604851e2a50defb6c2a1c8d8428eb83ec6",
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "3039c9a13c96",
+     "sha256": "ba56170e95aba87e018257d01f9ba301d8e0843467d3b4d97bfeb30cb03fd32e",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "rythme peu naturel et liaison des mots trop rapide"
+    }
+   ]
+  },
+  {
+   "utteranceId": "U21",
+   "lessonId": "LSN2-GS-9025",
+   "mediaRef": "MED2-P04-VOICE-GS-0925-A1-PROMPT@1",
+   "grade": "GS",
+   "textFr": "Avec un adulte, regarde les enfants. Quel jeu choisirais-tu, et pourquoi ?",
+   "preferredSampleId": "ea56ebbf1d15",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:17:46.387Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "50e4f1b3b029",
+     "sha256": "8b9215f0dd22861f593cfce899c67ee25f589e49a846977ed201c2ab813508bb",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "ea56ebbf1d15",
+     "sha256": "7e11e9c07d8a34e7bd05122dbb2224a2bcea48834e0cc50fc41651082fdc9a26",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "6f2bcee82be8",
+     "sha256": "729952a6f07e6a754e3bebc17c393afb0d08fd1d01247cd9ae6576d8407dc85a",
+     "variant": "A",
+     "lessonSha256": "ce81e7d65fc25185ea0733b99672c793dd97082942f6eea11a4413722b83ab68",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U22",
+   "lessonId": "LSN2-GS-1205",
+   "mediaRef": "MED2-DEC-V-GS-1207-3-INTRO@1",
+   "grade": "GS",
+   "textFr": "Le petit mot « parce que » dit pourquoi. Écoute : « Le garçon se tient le ventre parce qu’il a faim. »",
+   "preferredSampleId": "f37dcb437b4e",
+   "preferredVariant": "B",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:19:20.534Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "23f623dba78a",
+     "sha256": "7044490a74d27222577d2b5e9a442cddcb9f2800811a841b252b91ea360856fe",
+     "variant": "A",
+     "lessonSha256": "b5ae1f63cee61e9965fa763424ce23de61f55ac115891fbdeb5554761533877d",
+     "plays": 2,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "f37dcb437b4e",
+     "sha256": "37f4c2537f49b0a2b362715aa35c4d08e479ec7b1e534fffda33775f8bcca57f",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "liaison et rythme moins bon. Il faut respecter les petite pause, surtout apre \":\" ou soit les avant les mots entre guillemets."
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "03c4f268b9c2",
+     "sha256": "222848be2a16bc17bc587edf8f393ad2736fc7be3f9c44a584962af1e4f16ae3",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U23",
+   "lessonId": "LSN2-GS-1201",
+   "mediaRef": "MED2-DEC-V-GS-1201-1-INTRO@1",
+   "grade": "GS",
+   "textFr": "C’est la saison des pluies. Regarde : l’enfant tient son parapluie ouvert. « Tenir », « ouvrir » : chaque verbe dit un geste précis. Aujourd’hui, une fille va chercher de l’eau pour le jardin.",
+   "preferredSampleId": "68abb9094e46",
+   "preferredVariant": "A",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:20:19.787Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "a4ed0c10608b",
+     "sha256": "116760a53ab7780de4b3c0f94456e253484080d7d1b867832467d4262115f111",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "07b83c56f847",
+     "sha256": "c49b355cacf132982fea8e3d4b8a02ad2564653c3db44af6aa1dd1cc533153cd",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "68abb9094e46",
+     "sha256": "bf1b51bb8c59efb83863e868ed4af3939129b2dd595f1eeb240555a3b7f9f506",
+     "variant": "A",
+     "lessonSha256": "7fa625bc153e25e4946111145d7fcb63e4dae8ec6107dba44e9d6ee153f088b8",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  },
+  {
+   "utteranceId": "U24",
+   "lessonId": "LSN2-GS-1203",
+   "mediaRef": "MED2-DEC-V-GS-1203-1-PROMPT@1",
+   "grade": "GS",
+   "textFr": "Quel nom commence par le son « sss », comme « sac » ?",
+   "preferredSampleId": "03e505c5ef4f",
+   "preferredVariant": "C",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:22:18.967Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "31334a8f6aba",
+     "sha256": "648c12a3d0b1e061188ed31fc672002accbdeb34dfba6d362e72f53d26765a05",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "4b7778e627b7",
+     "sha256": "29044b067ff37216f2307d0e6d5d24d3e6e7d82f1a93b53d79e1c213f54a86de",
+     "variant": "A",
+     "lessonSha256": "0133b4626dd2169e01e00b6a774ed9134bc044940e7bf3ebf125b1d8d59ee2ba",
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "03e505c5ef4f",
+     "sha256": "c90f70c352a8714f6ba6739678918714cfa2f008f780abd341437556cf278f84",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 2,
+     "unclear": false,
+     "comment": "« sss » est prononcé dans toutes les 3 propositions comme \"ès-ès-ès\" au lieu de \"sss\" en continue"
+    }
+   ]
+  },
+  {
+   "utteranceId": "U25",
+   "lessonId": "LSN2-GS-1203",
+   "mediaRef": "MED2-DEC-V-GS-1203-3-INTRO@1",
+   "grade": "GS",
+   "textFr": "Attention, certains sons se ressemblent. « sss » siffle comme un serpent. « ch » fait « chut », comme quand on demande le silence. Écoute bien la différence.",
+   "preferredSampleId": "4ff30da1ad0f",
+   "preferredVariant": "A",
+   "noPreference": false,
+   "note": "",
+   "updatedAt": "2026-12-08T09:26:27.369Z",
+   "samples": [
+    {
+     "label": "Version 1",
+     "sampleId": "38f54dea48d6",
+     "sha256": "0d0393cc2f32ffce6df39bf1d8603e1d62634cf3f55217a717ceb53dd4fb33a5",
+     "variant": "C",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": true,
+     "comment": ""
+    },
+    {
+     "label": "Version 2",
+     "sampleId": "4ff30da1ad0f",
+     "sha256": "ed6e20c444e0330ddc01801bf7447d4b4bfb17b303cf4d394c9350a5fee19397",
+     "variant": "A",
+     "lessonSha256": "0e10af4dd370cac1f6437cd86437f5b3f4fd9c4a26949071ca1d028f51de376b",
+     "plays": 4,
+     "unclear": false,
+     "comment": "mot, liaison et rythme moins bon dans toutes les 3 propositions des phrases. Le « sss » est prononcé dans toutes les 3 propositions comme \"ès-ès-ès\" au lieu de \"sss\" en continue. \"ch\" est prononcé \"sèsh\" au lieu de \"cé-ash\". \"chut\" est prononce \"shu\" au lieu de \"shut\" avec le \"t\" a la fin prononce"
+    },
+    {
+     "label": "Version 3",
+     "sampleId": "88ebec15fe1f",
+     "sha256": "0943f5c424ae678c63beb6052415c2f702b38d5ffc9395672a7fbab24b2a84a9",
+     "variant": "B",
+     "lessonSha256": null,
+     "plays": 1,
+     "unclear": false,
+     "comment": ""
+    }
+   ]
+  }
+ ]
+}

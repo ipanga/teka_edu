@@ -1,0 +1,354 @@
+"""Context-aware French pronunciation rules (not global substitutions).
+
+Every rule looks at one word token and its neighbours and may return a Decision for that word:
+  phonemes      replace the word's phonemes (espeak-ng inventory, the one the voice was trained on)
+  drop_liaison  keep espeak's in-context phonemes but remove a liaison consonant espeak added at the word end
+  hold_stop     lengthen a final voiced stop (ɡ b d) before a voiceless consonant (it was devoiced: « manque »)
+Rules run in order; the first rule that decides a word wins (precedence is the list order in RULES).
+
+Sources are cited per rule. « OQLF » = Office québécois de la langue française, Banque de dépannage linguistique
+(pages read 2026-12-08). « Owner » = owner listening decision of 2026-12-08 (07-A export) or the Phase 01 owner
+requests. Where the owner's request goes beyond OQLF (« le plus de » with [s]), the rule says so: a qualified French
+listener still has to confirm (gate G5b).
+"""
+from dataclasses import dataclass, field
+import json
+from pathlib import Path
+
+from .numbers import is_number_word
+from .text import NUMBER, PUNCT, QCLOSE, QOPEN, WORD, normalize_word, onset_class
+
+OQLF_PLUS = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+OQLF_CINQ = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23135/la-prononciation/prononciation-des-nombres/prononciation-de-cinq"
+OQLF_SIXDIX = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciation/prononciation-des-nombres/prononciation-de-six-et-dix"
+OQLF_EXCLUDED = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+OQLF_OPTIONAL = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+
+LEXICON = json.loads((Path(__file__).resolve().parent.parent / "config" / "lexicon.json").read_text(encoding="utf-8"))
+
+# Words after which a following number is not a determiner (the number is a pronoun / number name: « six et quatre »).
+NON_NOUN_FOLLOWERS = {"et", "ou", "que", "qu'", "à", "au", "aux", "de", "d'", "du", "des", "dans", "sur", "sous", "pour",
+                      "avec", "en", "est", "sont", "c'", "ce", "cela", "ça", "mais", "puis", "plus", "moins", "fois",
+                      "jusqu'à", "jusqu'", "par", "sans", "chez", "comme", "il", "elle", "on", "je", "tu", "nous", "vous",
+                      "ils", "elles", "y", "se", "s'", "ne", "n'", "pas", "dit", "fait", "font", "va", "vont", "reste",
+                      "restent", "manque", "manquent", "vient", "viennent", "the"}
+# Words that legitimately carry a liaison to a vowel-initial next word (kept); everything else ending in s/x/z
+# loses an espeak liaison (optional liaison after plural nouns and verbs, omitted for clarity: OQLF optional list).
+LIAISON_TRIGGERS = {"les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "aux", "quels", "quelles",
+                    "deux", "trois", "six", "dix", "plusieurs", "quelques", "certains", "certaines", "aucuns",
+                    "nous", "vous", "ils", "elles", "on", "en", "dans", "sans", "chez", "sous", "très", "plus", "moins",
+                    "trop", "tout", "tous", "rien", "bien", "est", "sont", "ont", "c'est", "quand", "dont", "un", "une",
+                    "aucun", "mon", "ton", "son", "petits", "petites", "grands", "grandes", "bons", "bonnes", "beaux",
+                    "gros", "mauvais", "vieux", "jolis", "jolies", "premiers", "deuxièmes", "vingt", "cent", "cents",
+                    "pas", "jamais", "toujours", "après", "avant", "depuis", "pendant", "lorsqu'", "puisqu'", "jusqu'",
+                    "comment"}
+VOICELESS = set("ptkfsʃ")
+VOICED_STOPS = set("ɡ")
+
+
+@dataclass
+class Decision:
+    rule: str
+    kind: str                 # phonemes | drop_liaison | hold_stop
+    phonemes: str = None
+    note: str = ""
+    sources: list = field(default_factory=list)
+
+
+@dataclass
+class Rule:
+    id: str
+    title: str
+    sources: list
+    fn: object
+
+    def __call__(self, ctx, i):
+        d = self.fn(ctx, i)
+        if d is not None:
+            d.rule = self.id
+            d.sources = self.sources
+        return d
+
+
+class Context:
+    """Token-level context for rules. i, j are indices into ctx.tokens."""
+
+    def __init__(self, tokens, spoken, std=None):
+        self.tokens = tokens
+        self.spoken = spoken  # token index -> spoken word (digits already written as words)
+        self.std = std        # word -> standalone espeak phonemes (provided by the planner)
+
+    def w(self, i):
+        return normalize_word(self.spoken.get(i, self.tokens[i].text)) if i is not None else None
+
+    def next_index(self, i):
+        for j in range(i + 1, len(self.tokens)):
+            if self.tokens[j].kind in (WORD, NUMBER):
+                return j
+        return None
+
+    def prev_index(self, i):
+        for j in range(i - 1, -1, -1):
+            if self.tokens[j].kind in (WORD, NUMBER):
+                return j
+        return None
+
+    def gap_has_break(self, a, b):
+        """True if punctuation or a quote mark separates tokens a < b (written prosodic break)."""
+        if a is None or b is None:
+            return True
+        return any(self.tokens[k].kind in (PUNCT, QOPEN, QCLOSE) for k in range(a + 1, b))
+
+    def next_onset(self, i):
+        j = self.next_index(i)
+        if j is None or self.gap_has_break(i, j) or self.tokens[i].quoted != self.tokens[j].quoted:
+            return "pause"
+        return onset_class(self.spoken.get(j, self.tokens[j].text))
+
+    def next_word(self, i):
+        j = self.next_index(i)
+        return None if j is None or self.gap_has_break(i, j) else self.w(j)
+
+    def prev_word(self, i):
+        j = self.prev_index(i)
+        return None if j is None or self.gap_has_break(j, i) else self.w(j)
+
+    def clause_before(self, i):
+        """Words of the same clause before i (back to the previous punctuation)."""
+        out = []
+        k = i - 1
+        while k >= 0 and self.tokens[k].kind != PUNCT:
+            if self.tokens[k].kind in (WORD, NUMBER):
+                out.append(self.w(k))
+            k -= 1
+        return out
+
+
+# ---------------- plus ----------------
+def _is_num(w):
+    return w is not None and (is_number_word(w) or w.isdigit())
+
+
+def plus_negation(ctx, i):
+    if ctx.w(i) != "plus":
+        return None
+    before = ctx.clause_before(i)
+    if "ne" in before or "n'" in before:
+        on = ctx.next_onset(i)
+        return Decision("", "phonemes", "plyz" if on == "vowel" else "ply",
+                        "négation ne… plus : [ply], [plyz] devant voyelle")
+    return None
+
+
+def plus_fixed_ply(ctx, i):
+    if ctx.w(i) != "plus":
+        return None
+    p, n = ctx.prev_word(i), ctx.next_word(i)
+    if p in ("en", "non", "au", "sans", "ni") or (p == "de" and n != "en"):
+        return Decision("", "phonemes", "ply", "expression figée (en plus, non plus, de plus, au plus…) : [ply]")
+    return None
+
+
+def plus_addition(ctx, i):
+    if ctx.w(i) != "plus":
+        return None
+    if _is_num(ctx.prev_word(i)) and _is_num(ctx.next_word(i)):
+        return Decision("", "phonemes", "plˈys", "signe de l'addition : [plys]")
+    return None
+
+
+def plus_le_plus_de(ctx, i):
+    if ctx.w(i) != "plus":
+        return None
+    if ctx.prev_word(i) in ("le", "la", "les") and ctx.next_word(i) in ("de", "d'"):
+        return Decision("", "phonemes", "plˈys",
+                        "« le plus de » (superlatif de quantité) : [plys] demandé par l'owner (07-A U07, U15 ; Phase 01 "
+                        "gs01.q1/q4). L'OQLF ne traite pas ce cas ; à confirmer par une écoute francophone qualifiée")
+    return None
+
+
+def plus_de_quantity(ctx, i):
+    if ctx.w(i) != "plus" or ctx.next_word(i) not in ("de", "d'"):
+        return None
+    return Decision("", "phonemes", "plˈys",
+                    "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys] PROPOSÉ pour ne pas "
+                    "confondre avec la négation parlée « (il n')y a plus de » [ply]. L'OQLF classe « plus de » en [ply] : "
+                    "choix à trancher par l'owner et une écoute francophone qualifiée (règle désactivable)")
+
+
+def plus_que(ctx, i):
+    if ctx.w(i) != "plus":
+        return None
+    if ctx.next_word(i) in ("que", "qu'"):
+        return Decision("", "phonemes", "plˈys",
+                        "« plus que » (comparaison de quantité) : [plys] demandé par l'owner (07-A U17) ; l'OQLF note "
+                        "« parfois » [plys]")
+    return None
+
+
+def plus_ou_moins(ctx, i):
+    if ctx.w(i) == "plus" and ctx.next_word(i) == "ou":
+        j = ctx.next_index(ctx.next_index(i))
+        if j is not None and ctx.w(j) == "moins":
+            return Decision("", "phonemes", "plyz", "« plus ou moins » : [plyz]")
+    return None
+
+
+def plus_before_pause(ctx, i):
+    if ctx.w(i) == "plus" and ctx.next_onset(i) == "pause":
+        return Decision("", "phonemes", "plˈys", "« plus » (davantage) suivi d'une pause ou accentué : [plys]")
+    return None
+
+
+def plus_before_vowel(ctx, i):
+    if ctx.w(i) == "plus" and ctx.next_onset(i) == "vowel":
+        return Decision("", "phonemes", "plyz", "« plus » devant voyelle ou h muet : liaison [plyz]")
+    return None
+
+
+def plus_before_consonant(ctx, i):
+    if ctx.w(i) == "plus":
+        return Decision("", "phonemes", "ply", "« plus » devant consonne ou h aspiré : [ply]")
+    return None
+
+
+# ---------------- numbers ----------------
+NUMBER_FORMS = {
+    # word: (isolated / pronoun / noun, determiner + vowel, determiner + consonant)
+    "six": ("sˈis", "sˈiz", "sˈi"),
+    "dix": ("dˈis", "dˈiz", "dˈi"),
+    "huit": ("yˈit", "yˈit", "yˈi"),
+    "cinq": ("sˈɛ̃k", "sˈɛ̃k", "sˈɛ̃kː"),
+}
+
+
+def number_role(ctx, i):
+    """'isolated' (pronoun, number name, counting, quoted, before a pause) or 'det_vowel' / 'det_consonant'."""
+    if ctx.tokens[i].quoted:
+        return "isolated"
+    on = ctx.next_onset(i)
+    if on == "pause":
+        return "isolated"
+    n = ctx.next_word(i)
+    if n in NON_NOUN_FOLLOWERS or _is_num(n):
+        return "isolated"
+    return "det_vowel" if on == "vowel" else "det_consonant"
+
+
+def numbers_cinq_six_dix_huit(ctx, i):
+    w = ctx.w(i)
+    if w not in NUMBER_FORMS:
+        return None
+    role = number_role(ctx, i)
+    iso, dv, dc = NUMBER_FORMS[w]
+    ph = {"isolated": iso, "det_vowel": dv, "det_consonant": dc}[role]
+    notes = {
+        "six": {"isolated": "pronom, nom ou fin de groupe : [sis] (OQLF)", "det_vowel": "déterminant devant voyelle : [siz]",
+                "det_consonant": "déterminant devant consonne : [si]"},
+        "dix": {"isolated": "pronom, nom ou fin de groupe : [dis] (OQLF)", "det_vowel": "déterminant devant voyelle : [diz]",
+                "det_consonant": "déterminant devant consonne : [di]"},
+        "huit": {"isolated": "isolé ou pronom : [ɥit]", "det_vowel": "devant voyelle : [ɥit] (enchaînement)",
+                 "det_consonant": "déterminant devant consonne : [ɥi]"},
+        "cinq": {"isolated": "isolé ou pronom : [sɛ̃k] (OQLF : toujours)", "det_vowel": "devant voyelle : [sɛ̃k] (OQLF)",
+                 "det_consonant": "devant consonne : [sɛ̃k] gardé et tenu (ː) : l'OQLF admet [sɛ̃] et [sɛ̃k], l'owner "
+                                  "demande un [k] audible (07-A U12, U16)"},
+    }[w][role]
+    return Decision("", "phonemes", ph, notes + " — rôle détecté : " + role)
+
+
+# ---------------- liaisons ----------------
+def liaison_tu_verb(ctx, i):
+    """Excluded liaison after a 2nd person singular verb ending in s (« tu sais | utiliser »). Phase 01 ui.tuto.3."""
+    w = ctx.w(i)
+    if w and w[-1] == "s" and ctx.prev_word(i) == "tu" and ctx.next_onset(i) == "vowel":
+        return Decision("", "drop_liaison", None, "liaison interdite après un verbe à la 2e personne du singulier")
+    return None
+
+
+def liaison_optional_omitted(ctx, i):
+    """Optional liaisons after plural nouns / verbs in -s/-x/-z are omitted (clear speech for young learners)."""
+    w = ctx.w(i)
+    if not w or w[-1] not in "sxz" or w in LIAISON_TRIGGERS or _is_num(w):
+        return None
+    if ctx.next_onset(i) != "vowel":
+        return None
+    return Decision("", "drop_liaison", None,
+                    "liaison facultative (nom pluriel, verbe) non réalisée : choix de clarté du projet")
+
+
+# ---------------- word fixes ----------------
+CLITICS = {"la": "lˈa", "les": "lˈe", "le": "lˈə", "moi": "mwˈa", "toi": "twˈa", "lui": "lyˈi", "leur": "lˈœʁ",
+           "nous": "nˈu", "vous": "vˈu"}
+
+
+def imperative_clitic(ctx, i):
+    """Imperative + object pronoun (« Recolle-les », « Range-la ») : the pronoun keeps a full stressed vowel.
+
+    espeak-ng marks it as an unstressed clitic glued to the verb (ʁəkˈɔllˈe-, ʁˈɑ̃ʒla-).
+    """
+    w = ctx.w(i)
+    if not w or w.count("-") != 1 or ctx.std is None:
+        return None
+    verb, pron = w.split("-")
+    if pron not in CLITICS or len(verb) < 3:
+        return None
+    prev = ctx.prev_index(i)
+    if prev is not None and not ctx.gap_has_break(prev, i):
+        return None  # not sentence/clause initial: probably not an imperative
+    return Decision("", "phonemes", ctx.std(verb) + " " + CLITICS[pron],
+                    "impératif + pronom complément : pronom détaché et accentué (owner 07-A U11/U20 : « rythme peu "
+                    "naturel »)")
+
+def lexicon_word(ctx, i):
+    e = LEXICON["entries"].get(ctx.w(i))
+    if e:
+        return Decision("", "phonemes", e["phonemes"], e["source"])
+    return None
+
+
+def voiced_stop_hold(ctx, i):
+    """Final voiced stop before a voiceless consonant (« mangues sont ») is lengthened: the model devoices it."""
+    if ctx.next_onset(i) not in ("consonant",):
+        return None
+    w = ctx.w(i)
+    if not w or len(w) < 4 or not w.endswith(("gue", "gues")):  # only /ɡ/ was measured; b, d are untested
+        return None
+    return Decision("", "hold_stop", None,
+                    "consonne sonore finale tenue (ː) devant une consonne sourde : la synthèse la dévoisait "
+                    "(« mangues » entendu « manques », owner 07-A U04 ; mesure : experiments.json)")
+
+
+RULES = [
+    Rule("LEX-WORD", "Correction lexicale d'un mot mal phonétisé par espeak-ng", ["config/lexicon.json"], lexicon_word),
+    Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
+         imperative_clitic),
+    Rule("PLUS-NEG", "plus dans ne… plus", [OQLF_PLUS], plus_negation),
+    Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS], plus_addition),
+    Rule("PLUS-FIXED", "expressions figées en [ply]", [OQLF_PLUS], plus_fixed_ply),
+    Rule("PLUS-LE-DE", "le plus de (quantité)", ["owner 07-A U07/U15; Phase 01 gs01.q1/q4", OQLF_PLUS], plus_le_plus_de),
+    Rule("PLUS-DE-QUANTITY", "plus de (quantité, sans négation) : candidat [plys]",
+         ["Teka 07-B proposal (disambiguation)", OQLF_PLUS], plus_de_quantity),
+    Rule("PLUS-QUE", "plus que (comparaison)", ["owner 07-A U17", OQLF_PLUS], plus_que),
+    Rule("PLUS-OU-MOINS", "plus ou moins", [OQLF_PLUS], plus_ou_moins),
+    Rule("PLUS-PAUSE", "plus devant une pause", [OQLF_PLUS], plus_before_pause),
+    Rule("PLUS-V", "plus devant voyelle", [OQLF_PLUS], plus_before_vowel),
+    Rule("PLUS-C", "plus devant consonne", [OQLF_PLUS], plus_before_consonant),
+    Rule("NUM-CINQ-SIX-DIX-HUIT", "cinq, six, dix, huit selon le contexte", [OQLF_CINQ, OQLF_SIXDIX, "owner 07-A U12/U16"],
+         numbers_cinq_six_dix_huit),
+    Rule("LIAISON-TU-VERB", "liaison interdite après tu + verbe en -s", [OQLF_EXCLUDED, "Phase 01 ui.tuto.3"], liaison_tu_verb),
+    Rule("LIAISON-OPTIONAL-OMIT", "liaison facultative omise", [OQLF_OPTIONAL, "owner 07-A U13: « Liaison à améliorer »"],
+         liaison_optional_omitted),
+    Rule("STOP-HOLD", "consonne sonore finale tenue", ["owner 07-A U04", "evidence: capabilities/experiments.json"],
+         voiced_stop_hold),
+]
+RULES_BY_ID = {r.id: r for r in RULES}
+
+
+def decide(ctx, i, disabled=()):
+    for r in RULES:
+        if r.id in disabled:
+            continue
+        d = r(ctx, i)
+        if d is not None:
+            return d
+    return None

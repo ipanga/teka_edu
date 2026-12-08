@@ -1,0 +1,36 @@
+{
+ "schema": "teka-v2-voice-profiles/1",
+ "profiles": {
+  "siwis-07b-poc": {
+   "status": "proof of concept; provisional reference candidate only (owner 07-A: B preferred 12/25); NOT approved",
+   "provider": "piper",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "model": "/siwis/voice.onnx",
+   "config": "/siwis/voice.onnx.json",
+   "modelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+   "configSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+   "speaker": null,
+   "lengthScale": {
+    "PS": 1.28,
+    "MS": 1.15,
+    "GS": 1.1
+   },
+   "noiseScale": 0.4,
+   "noiseWScale": 0.28,
+   "seedBase": 7202612,
+   "trim": {
+    "thresholdDb": -55,
+    "leadMarginMs": 30,
+    "tailMarginMs": 90,
+    "fadeInMs": 8,
+    "fadeOutMs": 25
+   },
+   "loudness": {
+    "targetLufs": -20.0,
+    "truePeakCeilingDbtp": -1.5
+   },
+   "rights": "siwis checkpoint: open questions in docs/v2-phase06/RIGHTS-EVIDENCE.md §2 (checkpoint grant, derivative status, performer/voice-likeness). Not cleared for production by this work.",
+   "paceNote": "PS keeps the 07-A B pace (owner: A « un peu rapide » on PS U03; B preferred on PS). MS/GS are faster than B (1.20/1.14) because the owner marked B « rythme peu naturel » on U11, U12, U14 (MS) and U20, U22 (GS); GS 1.10 equals the current lesson pace. Candidate values, to be confirmed by listening."
+  }
+ }
+}
