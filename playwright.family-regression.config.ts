@@ -53,7 +53,7 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   forbidOnly: true,
-  timeout: 240_000,
+  timeout: 480_000, // room for a sign-in that waits out the 60 s rate-limit window
   expect: { timeout: 15_000 },
   reporter: [["list"], ["json", { outputFile: `${OUT}/report.json` }]],
   outputDir: `${OUT}/artifacts`,

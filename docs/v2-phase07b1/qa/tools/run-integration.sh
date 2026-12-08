@@ -1,6 +1,7 @@
 #!/bin/bash
 # TEKA-V2-P07B.1 QA: integration suite (or some files) on disposable teka_ci* databases created/dropped by the test
-# helpers (127.0.0.1:45530), with a JSON report listing every test with its state (skipped tests by name).
+# helpers (127.0.0.1:45530); verbose redacted output lists every test with its state (skipped tests by name, ↓).
+# (A JSON reporter is NOT used: the runner's secret scan rewrites registered values inside it, breaking the JSON.)
 # usage: run-integration.sh <out-dir> [vitest file args...]   extra guard env is inherited (e.g. TEKA_P07A_STORE)
 set -uo pipefail; umask 077
 out=$1; shift
@@ -12,16 +13,8 @@ export TEKA_ENV=test SMTP_HOST=127.0.0.1 SMTP_PORT=1029 MAILPIT_API=http://127.0
 unset TEKA_V2_PILOT_FIXTURE_DAY TEKA_V2_PILOT_MEDIA_ROOT TEKA_V2_PILOT_MEDIA_MANIFESTS
 dbs() { /opt/homebrew/bin/psql "$DATABASE_ADMIN_URL" -At -c "select datname from pg_database where datname like 'teka%' order by 1"; }
 cd "$REPO"; { git rev-parse HEAD; git status --short; env | grep -E '^TEKA_(P07A|PRODUCTION)' | sed 's/=.*/=<set>/'; } > "$out/head.txt"; dbs > "$out/dbs-before.txt"
-rel=test-results/qa-integration-$$.json
-npm run -s test:integration -- --reporter=dot --reporter=json --outputFile.json="$rel" "$@" > "$out/integration.log" 2>&1; rc=$?
-mv "$rel" "$out/report.json" 2>/dev/null
+npm run -s test:integration -- --reporter=${QA_REPORTER:-verbose} "$@" > "$out/integration.log" 2>&1; rc=$?
 dbs > "$out/dbs-after.txt"
-python3 - "$out/report.json" > "$out/tests.tsv" 2>/dev/null <<'PY'
-import json,sys
-r=json.load(open(sys.argv[1]))
-print("status\tfile\ttest")
-for f in r["testResults"]:
-    for t in f["assertionResults"]:
-        print(f"{t['status']}\t{f['name'].split('/tests/integration/')[-1]}\t{t['fullName']}")
-PY
+# Verbose output (redacted by the runner) names every test; skipped ones are marked with ↓.
+grep -E '^\s+(↓|✓|×)' "$out/integration.log" | sed -E 's/^\s+//' > "$out/tests.txt"
 echo "integration exit=$rc at=$(date -u +%FT%TZ) $(grep -E 'Tests ' "$out/integration.log" | tail -1 | tr -s ' ')" > "$out/exit"

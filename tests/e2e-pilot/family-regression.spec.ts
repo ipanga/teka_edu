@@ -19,6 +19,7 @@ import { COPY } from "../../src/components/v2/pilot/copy";
 import { FAMILY_COPY as C, GRADE_LABEL_FR, pilotDayFr } from "../../src/components/v2/pilot-family/copy";
 import { eligibleDates, expandCalendar, isVacationLearningDay } from "../../src/server/v2/planning/calendar";
 import { calendarConfig } from "../../src/shared/contracts/v2/calendar";
+import { PILOT_FIXTURE_CALENDAR_PROFILE_ID } from "../../src/shared/contracts/v2/pilot-transport";
 import { apiGet, apiSend, correctedRunPath, playTodayFromGarden, playToEnd, type ServedLesson } from "./support/play";
 
 /* ------------------------------------------------------------------ inputs */
@@ -69,12 +70,24 @@ async function ownerState(browser: Browser): Promise<Awaited<ReturnType<BrowserC
   return shared.owner;
 }
 
+/** The app allows 5 sign-ins per minute and client address (auth.ts « /sign-in/email »: window 60, max 5). The suite
+ * signs in more often than that, so a refused attempt waits out the window and tries again (the limit is respected,
+ * never reset or raised from the test). */
 async function signIn(page: Page, email: string): Promise<void> {
-  await page.goto("/connexion");
-  await page.getByLabel(/adresse e-mail/i).fill(email);
-  await page.locator('input[type="password"]').first().fill(PASSWORD);
-  await page.getByRole("button", { name: /se connecter/i }).last().click();
-  await page.waitForURL((u) => u.pathname.startsWith("/app") || u.pathname.startsWith("/bienvenue") || u.pathname.startsWith("/invitation"));
+  for (let attempt = 0; ; attempt += 1) {
+    await page.goto("/connexion");
+    await page.getByLabel(/adresse e-mail/i).fill(email);
+    await page.locator('input[type="password"]').first().fill(PASSWORD);
+    await page.getByRole("button", { name: /se connecter/i }).last().click();
+    try {
+      await page.waitForURL((u) => u.pathname.startsWith("/app") || u.pathname.startsWith("/bienvenue") || u.pathname.startsWith("/invitation"), { timeout: 15_000 });
+      return;
+    } catch (e) {
+      if (attempt >= 2) throw e;
+      test.info().annotations.push({ type: "sign-in rate limit", description: `attempt ${attempt + 1} not accepted; waiting out the 60 s window` });
+      await page.waitForTimeout(62_000);
+    }
+  }
 }
 
 /** Newest message to `email` whose text holds a link of `origin` matching `re` (Mailpit search, read-only). */
@@ -321,7 +334,7 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
       await expect(tile, `${k.grade} offered days`).toHaveText(new RegExp(`^\\d+\\s*jeux? terminés? sur ${SCHOOL_DAYS} jours? d’école proposés?${vac}$`));
       await page.goto(`/app/pilote/calendrier?enfant=${k.id}&mois=${LAST.slice(0, 7)}`);
       const month = OFFERED.filter((d) => d.startsWith(LAST.slice(0, 7)));
-      const shown = page.locator("ol.v2-cal__grid li.v2-cal__day.is-lesson").filter({ hasNot: page.locator("xpath=self::*[contains(@title, ': jeu prévu')]") });
+      const shown = page.locator("ol.v2-cal__grid li.v2-cal__day.is-lesson, ol.v2-cal__grid li.v2-cal__day.is-vacation_lesson").filter({ hasNot: page.locator("xpath=self::*[contains(@title, ': jeu prévu')]") });
       await expect(shown, `${k.grade} calendar days with a status in ${LAST.slice(0, 7)}`).toHaveCount(month.length);
     }
     // Month navigation: previous then next comes back to the same month.
@@ -436,9 +449,9 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
     await refused("class change", "POST", `/api/v2/foundation/children/${amani.id}/enrollment`, {
       gradeCode: "MS",
       academicYear: "2026-2027",
-      calendar: va.placement.calendar,
+      calendar: { profileId: PILOT_FIXTURE_CALENDAR_PROFILE_ID, versionNo: 1 },
       startDate: null,
-      replaceEnrollmentId: va.placement.enrollmentId,
+      replaceEnrollmentId: va.placement.enrollmentId ?? "00000000-0000-4000-8000-000000000000", // hidden from a caregiver: any id, the refusal comes first
     });
     await refused("invitation", "POST", `/api/v1/households/${hid}/invitations`, { email: `x-${Date.now()}@exemple.test`, grants: [{ childId: amani.id, permission: "read" }] });
     type Member = { membershipId: string; role: string; isMe: boolean };
