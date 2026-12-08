@@ -172,3 +172,5 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag-oc
 .data-table thead th { font-weight: 750; color: var(--muted); }
 .data-table tbody th { font-weight: 700; text-transform: capitalize; }
 .data-table .tag { margin-left: 6px; }
+.ed-filter { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 10px; }

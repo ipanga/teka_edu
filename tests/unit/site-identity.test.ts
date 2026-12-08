@@ -40,3 +40,14 @@ describe("siteIdentity", () => {
     for (const f of ["deploy/ovh/compose.v2-release.yaml", "deploy/ovh/web/teka-release.sh"]) expect(read(f)).not.toContain("TEKA_V2_SITE_IDENTITY");
   });
 });
+
+describe("parsePilotJournalFilters (07-B.1 journal page)", async () => {
+  const { parsePilotJournalFilters } = await import("@/server/v2/pilot/journal");
+  it("keeps only exact known values and ignores everything else", () => {
+    expect(parsePilotJournalFilters({})).toEqual({ kind: null, grade: null, month: null });
+    expect(parsePilotJournalFilters({ type: "withdrawn", classe: "MS", mois: "2026-10" })).toEqual({ kind: "withdrawn", grade: "MS", month: "2026-10" });
+    expect(parsePilotJournalFilters({ type: "draft", classe: "ms", mois: "2026-13" })).toEqual({ kind: null, grade: null, month: null });
+    expect(parsePilotJournalFilters({ type: ["published", "withdrawn"], classe: "P S", mois: "2026-1" })).toEqual({ kind: null, grade: null, month: null });
+    expect(parsePilotJournalFilters({ type: "published'; drop table x;--" })).toEqual({ kind: null, grade: null, month: null });
+  });
+});

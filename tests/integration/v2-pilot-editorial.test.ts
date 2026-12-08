@@ -18,7 +18,11 @@ import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi, type TestContext } from "vitest";
 import * as pilotRoute from "@/app/api/v2/pilot/editorial/[[...path]]/route";
 import { editorialPageAccess } from "@/server/pages/editorial";
+import { NextRequest } from "next/server";
+import { proxy } from "@/proxy";
 import { pilotPageState, publicationReason } from "@/server/v2/pilot/editorial";
+import { parsePilotJournalFilters, pilotJournalView, pilotReferenceView } from "@/server/v2/pilot/journal";
+import { ORIGIN } from "./helpers/auth-harness";
 import { closeTrackedClients, code, fx, isolatedWorld, json } from "./helpers/editorial";
 import { req } from "./helpers/learning";
 import { passwordStep } from "./helpers/mfa";
@@ -417,6 +421,62 @@ describe("pilot editorial workflow (one fictional world)", () => {
       ]) {
         expect([bad, ...(await code(await pe.get(w.owner, bad)))]).toEqual([bad, 400, "validation_failed"]);
       }
+    });
+
+    it("07-B.1 journal and reference views: editorial staff only; parent and Superadmin closed, nothing loaded", async (ctx) => {
+      needsPilot(ctx);
+      const w = box.w;
+      const headers = (who: { cookie: string } | null) => new Headers(who ? { cookie: who.cookie } : {});
+      const journal = vi.fn(async ({ tx, actor, scope }: Parameters<Parameters<typeof editorialPageAccess>[1]>[0]) => {
+        const gate = await pilotPageState(tx, scope);
+        return gate.state === "ok" ? { j: await pilotJournalView(tx, actor, parsePilotJournalFilters({})), ref: await pilotReferenceView(tx) } : null;
+      });
+      // A parent: closed (the page then renders the refused staff state; the proxy answers 403), the loader never runs.
+      expect(await editorialPageAccess(headers(w.parentA), journal)).toEqual({ kind: "closed" });
+      // Superadmin holds no editorial role (its session may have been replaced above: closed or sign-in, never ok).
+      expect((await editorialPageAccess(headers(w.superadmin), journal)).kind).not.toBe("ok");
+      expect(await editorialPageAccess(headers(null), journal)).toEqual({ kind: "redirect", to: "/connexion?etat=connexion-requise" });
+      expect(journal).not.toHaveBeenCalled();
+      const status = async (p: string, who: { cookie: string } | null) => (await proxy(new NextRequest(`${ORIGIN}${p}`, { headers: headers(who) }))).status;
+      for (const p of ["/pedagogie/pilote/journal", "/pedagogie/pilote/tableau"]) {
+        expect([p, await status(p, w.parentA)]).toEqual([p, 403]);
+        expect([p, [403, 303].includes(await status(p, w.superadmin))]).toEqual([p, true]);
+        expect([p, await status(p, null)]).toEqual([p, 303]);
+        expect([p, await status(p, w.ped)]).toEqual([p, 200]);
+      }
+      // The editorial staff (either role) read the journal of the lifecycle above.
+      const ped = await editorialPageAccess(headers(w.ped), journal);
+      const owner = await editorialPageAccess(headers(w.owner), journal);
+      if (ped.kind !== "ok" || owner.kind !== "ok" || !ped.data || !owner.data) throw new Error("editorial staff refused");
+      const { j } = owner.data;
+      expect(j.counts.published).toBeGreaterThanOrEqual(2);
+      expect(j.counts.superseded).toBeGreaterThanOrEqual(1);
+      expect(j.counts.withdrawn).toBeGreaterThanOrEqual(1);
+      expect(j.entries.length).toBe(j.counts.published + j.counts.superseded + j.counts.withdrawn);
+      const times = j.entries.map((e) => e.recordedAt);
+      expect(times).toEqual([...times].sort().reverse());
+      expect(j.entries.some((e) => e.kind === "published" && e.correction)).toBe(true);
+      expect(j.entries.find((e) => e.kind === "withdrawn")).toMatchObject({ actorRole: "pedagogical_admin", byMe: false, resumePolicy: "closed" });
+      // « by me » is relative to the reader; no staff user id is ever returned.
+      expect(j.entries.filter((e) => e.kind === "published").every((e) => e.byMe && e.actorRole === "editorial_owner")).toBe(true);
+      expect(ped.data.j.entries.filter((e) => e.kind === "published").every((e) => !e.byMe)).toBe(true);
+      for (const id of [w.owner.userId, w.ped.userId, w.both.userId]) expect(JSON.stringify(owner.data)).not.toContain(id);
+      // Filters
+      const onlyWithdrawn = await editorialPageAccess(headers(w.owner), ({ tx, actor }) => pilotJournalView(tx, actor, parsePilotJournalFilters({ type: "withdrawn" })));
+      expect(onlyWithdrawn.kind === "ok" ? onlyWithdrawn.data.entries.map((e) => e.kind) : onlyWithdrawn.kind).toEqual(Array(j.counts.withdrawn).fill("withdrawn"));
+      const gs = await editorialPageAccess(headers(w.owner), ({ tx, actor }) => pilotJournalView(tx, actor, parsePilotJournalFilters({ classe: "GS" })));
+      expect(gs.kind === "ok" ? gs.data.entries.every((e) => e.edition.gradeCode === "GS") : gs.kind).toBe(true);
+      const cut = await editorialPageAccess(headers(w.owner), ({ tx, actor }) => pilotJournalView(tx, actor, parsePilotJournalFilters({}), 1));
+      expect(cut.kind === "ok" ? [cut.data.entries.length, cut.data.truncated] : cut.kind).toEqual([1, true]);
+      // Reference data: the three preschool grades, the 2026-2027 year and the published fixture calendar.
+      const { ref } = owner.data;
+      expect(ref.grades.filter((g) => ["PS", "MS", "GS"].includes(g.code)).map((g) => [g.code, g.active])).toEqual([
+        ["PS", true],
+        ["MS", true],
+        ["GS", true],
+      ]);
+      expect(ref.academicYears.map((y) => y.id)).toContain("2026-2027");
+      expect(ref.calendars).toContainEqual({ profileId: PROFILE, academicYearId: "2026-2027", versionNo: 1, releaseStatus: "published" });
     });
 
     it("unknown edition and unknown path: 404 for the editorial staff", async (ctx) => {
