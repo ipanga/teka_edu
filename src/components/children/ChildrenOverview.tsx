@@ -63,7 +63,7 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
         </p>
       </div>
       <div className="stack-lg">
-        {owner || archivedCount > 0 ? (
+        {owner || archivedCount > 0 || v2 ? (
           <div className="row">
             {owner ? (
               <Link className="btn btn-primary" href={familyHref("/app/enfants/ajouter", hid)}>
@@ -77,7 +77,8 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
                 Adultes et invitations
               </Link>
             ) : v2 ? (
-              // TEKA-V2-P07B review MINOR-4: « Mon foyer » is not in the V2 phone tab bar; every adult reaches it here.
+              // TEKA-V2-P07B review MINOR-4: « Mon foyer » is not in the V2 phone tab bar; every adult reaches it here
+              // (the row itself renders for every V2 household, 2nd review MINOR-C).
               <Link className="btn btn-secondary" href={familyHref("/app/foyer", hid)}>
                 <Icon name="home" />
                 Mon foyer

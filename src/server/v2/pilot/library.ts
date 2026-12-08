@@ -237,7 +237,7 @@ export type PilotCalendarView = { enabled: boolean; gradeCode: "PS" | "MS" | "GS
 
 type RunRow = { edition_id: string; runs: number; completed: boolean; started: boolean; best_done: number; activity_count: number; last_at: string | null; first_done_at: string | null };
 
-async function runsOf(tx: ContextTx, scope: Scope): Promise<Map<string, RunRow>> {
+async function runsOf(tx: ContextTx, scope: Scope, currentEnrollmentOnly = false): Promise<Map<string, RunRow>> {
   if (scope.editions.length === 0) return new Map();
   const h = await tx.execute<RunRow>(sql`
     select a.edition_id::text as edition_id, count(*)::int as runs, bool_or(a.state = 'completed') as completed,
@@ -249,9 +249,10 @@ async function runsOf(tx: ContextTx, scope: Scope): Promise<Map<string, RunRow>>
       from teka_v2_pilot.lesson_attempt a
       join teka_v2_pilot.lesson_edition e on e.id = a.edition_id
      where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
-       -- TEKA-V2-P07B review MINOR-3: every aggregate on the CURRENT enrollment, like « started » (RLS already hides
-       -- the attempts of closed enrollments; this keeps runs / best_done / completed consistent with it).
-       and a.enrollment_id = ${scope.enrollmentId}::uuid
+       -- TEKA-V2-P07B review MINOR-3 (corrected after the 2nd review): the PROGRESS page counts the current enrollment
+       -- only; the calendar keeps attempts of earlier enrollments (a lesson completed in an earlier class stays
+       -- « terminé », like the library). RLS does not filter by enrollment.
+       and ${currentEnrollmentOnly ? sql`a.enrollment_id = ${scope.enrollmentId}::uuid` : sql`true`}
        and a.edition_id in (${sql.join(
          scope.editions.map((e) => sql`${e.row.id}::uuid`),
          sql`, `,
@@ -335,7 +336,7 @@ export async function pilotProgressView(tx: ContextTx, actor: Identity, childId:
   const today = view.date.day;
   const scope = view.enabled ? await eligibleEditions(tx, view) : null;
   if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, offered: { school: 0, vacation: 0 }, lessons: [] };
-  const runs = await runsOf(tx, scope);
+  const runs = await runsOf(tx, scope, true);
   // TEKA-V2-P07B review MINOR-3: « jours proposés » counts DISTINCT days of the child's current class from its start
   // date (not editions: a day may hold several slots); optional catch-up days before the start date and the canonical
   // history of an earlier class are neither offered nor listed here (the calendar and library still show them).
