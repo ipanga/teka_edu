@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/ui/Brand";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { adminConsoleModeOrClosed } from "@/server/admin/config";
+import { editorialPageMode } from "@/server/editorial/config";
 import { familyMode } from "@/server/pages/family-mode";
 import { familyHref } from "@/shared/links";
 import { HouseholdSwitcher } from "./HouseholdSwitcher";
@@ -40,6 +42,23 @@ const NAV_V2: { id: AppSection; label: string; tab: string; icon: IconName; href
 ];
 
 type ShellHousehold = { id: string; displayName: string | null; myRole: "owner" | "caregiver" };
+type StaffRole = "superadmin" | "pedagogical_admin" | "editorial_owner";
+
+/**
+ * TEKA-V2-P07C (owner order 2026-12-08): a STAFF-ONLY account (staff roles, no household membership) gets no family
+ * menu: « Mon compte » plus the staff areas its roles open in this build (the console / editorial area only when their
+ * mode is on). Links only: every area re-decides access on the server.
+ */
+function staffNav(roles: readonly StaffRole[]): { id: AppSection | "admin" | "pedagogie"; label: string; tab: string; icon: IconName; href: string; tabbar: boolean }[] {
+  const out: { id: AppSection | "admin" | "pedagogie"; label: string; tab: string; icon: IconName; href: string; tabbar: boolean }[] = [
+    { id: "compte", label: "Mon compte", tab: "Compte", icon: "user", href: "/app/compte", tabbar: true },
+  ];
+  if (roles.includes("superadmin") && adminConsoleModeOrClosed() !== "disabled") out.push({ id: "admin", label: "Superadministration", tab: "Admin", icon: "shield", href: "/admin", tabbar: true });
+  if ((roles.includes("pedagogical_admin") || roles.includes("editorial_owner")) && editorialPageMode() !== "disabled") {
+    out.push({ id: "pedagogie", label: "Administration pédagogique", tab: "Pédagogie", icon: "book", href: "/pedagogie", tabbar: true });
+  }
+  return out;
+}
 
 /**
  * Authenticated family shell: slim sidebar (>= 900 px), bottom tab bar below. The top bar
@@ -53,18 +72,21 @@ export function AppShell({
   email,
   household,
   households,
+  staffOnly,
   children,
 }: {
   current: AppSection | null;
   email: string;
   household?: ShellHousehold;
   households?: ShellHousehold[];
+  /** The roles of a staff-only account (no household): the family menu is replaced by the staff menu. */
+  staffOnly?: readonly StaffRole[];
   children: ReactNode;
 }) {
   const hid = household?.id ?? null;
   const v2 = familyMode() === "v2";
-  const nav = v2 ? NAV_V2 : NAV.map((n) => ({ ...n, tabbar: true }));
-  const home = familyHref(v2 ? "/app/pilote" : "/app", hid);
+  const nav = staffOnly ? staffNav(staffOnly) : v2 ? NAV_V2 : NAV.map((n) => ({ ...n, tabbar: true }));
+  const home = staffOnly ? "/app/compte" : familyHref(v2 ? "/app/pilote" : "/app", hid);
   return (
     <>
       <LocalStrip />
@@ -74,11 +96,11 @@ export function AppShell({
             <Brand href={home} />
           </div>
           <nav aria-label="Navigation principale">
-            <p className="nav-label">Espace famille</p>
+            <p className="nav-label">{staffOnly ? "Espace équipe" : "Espace famille"}</p>
             <ul className="nav">
               {nav.map((n) => (
                 <li key={n.id}>
-                  <Link href={familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
+                  <Link href={staffOnly ? n.href : familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
                     <Icon name={n.icon} />
                     <span>{n.label}</span>
                   </Link>
@@ -110,7 +132,7 @@ export function AppShell({
         </div>
         <nav className="tabbar" aria-label="Navigation principale (mobile)">
           {nav.filter((n) => n.tabbar).map((n) => (
-            <Link key={n.id} href={familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
+            <Link key={n.id} href={staffOnly ? n.href : familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
               <span className="tab-ic">
                 <Icon name={n.icon} />
               </span>

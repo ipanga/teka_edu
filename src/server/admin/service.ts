@@ -102,7 +102,7 @@ export async function adminOverview(tx: ContextTx): Promise<AdminOverview> {
     visibleEditions: n(o.visibleEditions),
     canonicalLessonVersions: n(o.canonicalLessonVersions),
     mediaReviewEvents: n(o.mediaReviewEvents),
-    databaseClass: String(o.databaseClass ?? ""),
+    databaseClass: typeof o.databaseClass === "string" ? o.databaseClass : "",
   };
 }
 
@@ -169,13 +169,16 @@ export async function adminLessonInventory(tx: ContextTx): Promise<LessonInvento
 
 export const HISTORY_PAGE = 50;
 
+/** `at` is PostgreSQL's own text of the timestamp (microseconds kept): a keyset cursor never skips or repeats a row. */
 export type HistoryCursor = { at: string; id: string };
+export const HISTORY_AT_RE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d{1,6})?[+-]\d{2}(:\d{2})?$/;
 
 export async function adminEditionHistory(tx: ContextTx, before: HistoryCursor | null, limit = HISTORY_PAGE): Promise<{ rows: EditionHistoryRow[]; next: HistoryCursor | null }> {
   const r = await tx.execute<Record<string, unknown>>(
-    sql`select * from teka_superadmin.edition_history(${before?.at ?? null}::timestamptz, ${before?.id ?? null}::uuid, ${limit + 1})`,
+    sql`select h.*, h.recorded_at::text as at_text from teka_superadmin.edition_history(${before?.at ?? null}::timestamptz, ${before?.id ?? null}::uuid, ${limit + 1}) h`,
   );
   const rows = r.rows.map((x) => ({
+    atText: String(x.at_text),
     eventId: String(x.event_id),
     recordedAt: iso(x.recorded_at),
     kind: x.kind as EditionHistoryRow["kind"],
@@ -192,7 +195,7 @@ export async function adminEditionHistory(tx: ContextTx, before: HistoryCursor |
   const more = rows.length > limit;
   const page = more ? rows.slice(0, limit) : rows;
   const last = page[page.length - 1];
-  return { rows: page, next: more && last ? { at: last.recordedAt, id: last.eventId } : null };
+  return { rows: page.map(({ atText: _a, ...row }) => row), next: more && last ? { at: last.atText, id: last.eventId } : null };
 }
 
 export async function adminMediaReviews(tx: ContextTx): Promise<MediaReviewRow[]> {

@@ -38,7 +38,7 @@ export function parseAdminConsoleMode(env: Readonly<Record<string, string | unde
   if (env.TEKA_ENV !== "test" && env.TEKA_ENV !== "ci") {
     throw new AdminConsoleConfigError(`Invalid environment configuration: ${ADMIN_CONSOLE_ENV}=fixture requires TEKA_ENV test or ci`);
   }
-  let name = "";
+  let name: string;
   try {
     name = describeDatabaseUrl(env.DATABASE_URL ?? "").database;
   } catch {

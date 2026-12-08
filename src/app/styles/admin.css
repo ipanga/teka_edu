@@ -1,0 +1,53 @@
+/* TEKA-V2-P07C Superadmin console (.sa). Uses ONLY the approved Phase 01 Oka tokens (oka-tokens.css): cream paper,
+   navy ink, green actions, yellow / sky accents, brown outlines, the calm adult lift. No new colour. Applied whatever
+   TEKA_V2_SITE_IDENTITY says (the console is a local tool; the component classes inside follow the site identity). */
+.sa-strip { border-bottom-color: var(--oka-line-soft); }
+.sa { min-height: 100vh; display: flex; flex-direction: column; background: var(--oka-cream); color: var(--oka-ink); font-family: var(--oka-font); }
+.sa-head { background: var(--oka-sky); border-bottom: 2px solid var(--oka-line); padding: 10px clamp(16px, 3.2vw, 40px); }
+.sa-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.sa-head .brand { padding: 0; }
+.sa-area { font-size: 1.125rem; font-weight: 800; color: var(--oka-sky-deep); }
+.sa-spacer { flex: 1; }
+.sa-role { background: var(--oka-paper); color: var(--oka-ink); border: 2px solid var(--oka-line-soft); white-space: normal; }
+.sa-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+.sa-nav { background: var(--oka-paper); border-bottom: 2px solid var(--oka-line-soft); padding: 8px clamp(12px, 3vw, 24px); display: grid; gap: 8px; }
+.sa-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+.sa-nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--oka-ink); font-weight: 700; text-decoration: none; border: 2px solid transparent; }
+.sa-nav a:hover { background: var(--oka-leaf-soft); }
+.sa-nav a[aria-current="page"] { background: var(--oka-sun-soft); border-color: var(--oka-line); box-shadow: var(--oka-lift-adult); }
+.sa-nav a:focus-visible { outline: 3px solid var(--oka-focus); outline-offset: 2px; }
+.sa-nav-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--oka-line-soft); padding-top: 8px; }
+.sa-main { width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(18px, 3vw, 36px) clamp(14px, 3vw, 36px) 72px; min-width: 0; }
+.sa-title { overflow-wrap: anywhere; font-weight: 800; color: var(--oka-ink); }
+.sa .card { background: var(--oka-paper); border: 2px solid var(--oka-line-soft); border-radius: var(--oka-radius-adult); box-shadow: var(--oka-lift-adult); }
+.sa .stat-grid { margin: 0; }
+.sa-stat { background: var(--oka-paper); border: 2px solid var(--oka-line-soft); border-radius: 16px; }
+.sa-stat .num { color: var(--oka-leaf-deep); font-weight: 800; }
+.sa .data-table th, .sa .data-table td { border-top-color: var(--oka-line-soft); }
+.sa .data-table thead th { color: var(--oka-ink-soft); }
+.sa .data-table td { overflow-wrap: anywhere; }
+.sa .tag { white-space: normal; }
+.sa-ok { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
+.sa-warn { background: var(--oka-sun-soft); color: var(--oka-ink); }
+.sa-bad { background: var(--oka-paper); color: var(--oka-terra); border: 1px solid var(--oka-terra); }
+.sa-info { background: var(--oka-sky); color: var(--oka-sky-deep); }
+.sa-pending h2 { display: flex; align-items: center; gap: 8px; }
+.sa-filters { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); align-items: end; }
+.sa-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sa-blockers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.sa-preview img { max-width: min(100%, 320px); height: auto; border: 2px solid var(--oka-line-soft); border-radius: 12px; background: var(--oka-paper); }
+.sa-preview audio { width: min(100%, 360px); }
+.sa-form { max-width: 640px; }
+.sa-kv { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.sa-kv dt { font-weight: 700; color: var(--oka-ink-soft); }
+.sa-kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 1100px) {
+  .sa-body { grid-template-columns: 260px minmax(0, 1fr); }
+  .sa-nav { border-bottom: 0; border-right: 2px solid var(--oka-line-soft); align-content: start; padding: 18px 14px; }
+  .sa-nav ul { flex-direction: column; }
+  .sa-nav a { width: 100%; }
+  .sa-nav-foot { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 560px) {
+  .sa-kv { grid-template-columns: minmax(0, 1fr); }
+}

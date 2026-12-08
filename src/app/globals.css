@@ -4,6 +4,8 @@
 /* TEKA-V2-P07B: the Oka identity for adult screens (scope: see the head of oka-theme.css). Its selectors are
    more specific than the V1 component rules below, so the import position does not weaken them. */
 @import "./styles/oka-theme.css";
+/* TEKA-V2-P07C: the local Superadmin console (.sa), Oka tokens only. */
+@import "./styles/admin.css";
 
 /* Tailwind theme mapped onto the Direction A tokens (utilities such as bg-canvas,
    text-primary). Fonts keep the token stacks: no web font is loaded. */

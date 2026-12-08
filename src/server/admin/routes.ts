@@ -81,7 +81,7 @@ async function getRoute(req: Request, actor: Actor, ctx: ActorCtx<undefined>): P
   if (path === "/editions") {
     const at = q.get("avant");
     const id = q.get("id");
-    const cursor = at && id && UUID_RE.test(id) && !Number.isNaN(Date.parse(at)) ? { at: new Date(at).toISOString(), id } : null;
+    const cursor = at && id && UUID_RE.test(id) && svc.HISTORY_AT_RE.test(at) ? { at, id } : null;
     return json(200, await svc.adminEditionHistory(tx, cursor));
   }
   if (path === "/media") {

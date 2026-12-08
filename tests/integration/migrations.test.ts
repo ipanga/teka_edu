@@ -167,10 +167,12 @@ describe("the reviewed journal", () => {
       [27, "0027_v2_calendar_learning_days", journal.entries[27]?.when],
       // V2 Phase 07-B.1: the forward 0028 (resumable flag, fixture history policy; prepared, not applied to production).
       [28, "0028_v2_resume_and_history", journal.entries[28]?.when],
+      // V2 Phase 07-C: the forward 0030 (local Superadmin console; 0029 is reserved for the security stream).
+      [29, "0030_v2_superadmin_console", journal.entries[29]?.when],
     ]);
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     // Every general upgrade / atomicity block below uses ALL, so it now applies the reviewed 0024 and 0025 too.
-    expect(ALL).toBe(29);
+    expect(ALL).toBe(30);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

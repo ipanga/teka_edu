@@ -87,7 +87,7 @@ export function MediaReviewForm({ mediaId, version, sha256 }: { mediaId: string;
 
   const busy = state.kind === "busy";
   return (
-    <form className="stack sa-form" onSubmit={submit} noValidate>
+    <form className="stack sa-form" onSubmit={(e) => void submit(e)} noValidate>
       <ErrorSummary id="sa-review-errors" errors={errors} attempt={attempt} />
       <div className="field">
         <label className="label" htmlFor="sa-review-decision">

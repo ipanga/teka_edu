@@ -240,7 +240,7 @@ describe("forward migration 0022 (AUTHORED, NOT APPLIED: static review aids only
     // OVH S3 appends exactly the reviewed forward 0023 after it (pinned in tests/unit/production-purpose.test.ts); V2
     // Phase 02 then exactly ONE additive 0024 (separate V2 schema; pinned exactly in the same file), V2 Phase 03 then
     // exactly ONE additive 0025_v2_pilot (separate schema teka_v2_pilot); nothing after it.
-    expect(j.entries).toHaveLength(29);
+    expect(j.entries).toHaveLength(30);
     expect(j.entries[26]!.tag).toBe("0026_v2_release");
     expect(j.entries[27]!.tag).toBe("0027_v2_calendar_learning_days");
     expect(j.entries[28]!.tag).toBe("0028_v2_resume_and_history");
