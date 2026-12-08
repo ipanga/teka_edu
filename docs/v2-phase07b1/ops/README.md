@@ -207,7 +207,7 @@ reviewer was a separate agent; this fix is self-review only.
 Files changed:
 
 - `scripts/v2/media-backup/teka_media_backup.py`;
-- the new `scripts/v2/media-backup/tests/test_review3.py` (19 tests);
+- the new `scripts/v2/media-backup/tests/test_review3.py` (20 tests);
 - the new `scripts/v2/media-backup/tests/kill_sweep.py`;
 - `docs/v2-phase07b/ops/MEDIA-BACKUP.md` § 3.1;
 - `docs/v2-phase07b/ops/systemd/`: the service, plus new `-alert` and `-heartbeat` services and `notify.sh`.
@@ -219,7 +219,7 @@ Files changed:
 | MINOR-1 | `RecursionError` caught; full config validation; snapshot entries checked against exact key sets; tool fields after `**d`; catch-all JSON `unexpected_error` exit 4 (documented). | `Minor1Malformed` (4) |
 | MINOR-2 | ASCII `fullmatch` patterns everywhere; `--stamp` must be newer than the latest snapshot. | `Minor2Regex` |
 | MINOR-3 | Repository subdirectories lstat-checked (real dirs, owned by the running user); sweep without following links. | `Minor3Layout` |
-| MINOR-4 | Shared lock for verify, restore, compare and check-repo; exclusive for backup; readers sweep only when exclusive is possible. | `Minor4Locks` |
+| MINOR-4 | Shared lock for verify, restore, compare and check-repo; exclusive for backup; readers sweep only when exclusive is possible. | `Minor4Locks`, `Minor4ReaderSweepWindow` (added after the first backup rehearsal failed on two concurrent `verify --deep`: one reader sweeping briefly held the lock exclusively; readers now wait up to 2 s; fail-before `fail-before/review3-reader-window-on-b46ab4d.log`) |
 | MINOR-5 | Atomic first-run init (sibling staging directory + rename; stale staging removed by the next first run). | `Minor5Init` |
 | MINOR-6 | `--db-out` inside the target or the repository refused; missing db dir refused before any write; `make_read_only` only removes write bits. | `Minor6DbOut` (2) |
 | MINOR-7 | systemd hardening (dedicated user, `PrivateNetwork`, `ProtectHome`, `PrivateDevices`, `CapabilityBoundingSet=`, `RestrictAddressFamilies`, `ProtectKernel*`, `LockPersonality`, `MemoryDenyWriteExecute`, `SystemCallFilter=@system-service`, and more). | covered by the unit-file test |

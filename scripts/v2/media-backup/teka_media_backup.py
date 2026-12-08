@@ -68,6 +68,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from typing import Dict, List, Optional, Tuple
 
 FORMAT = "teka-v2-media-backup/1"
@@ -92,6 +93,7 @@ CONFIG_MAX = 64 * 1024
 INDEX_MAX = 16 * 1024 * 1024
 SNAPSHOT_MAX = 64 * 1024 * 1024
 SUBDIRS = ("objects", "index", "snapshots", "tmp", "orphans")
+READER_WAIT = 2.0  # seconds a reader waits for another reader's brief exclusive tmp/ sweep
 
 
 class Refused(Exception):
@@ -492,11 +494,17 @@ class Repo:
             except OSError:
                 if exclusive:
                     raise Refused("repo_locked")
-                try:
-                    fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
-                except OSError:
-                    raise Refused("repo_locked")
-                return fd
+                # Another reader may hold it exclusively for an instant (its tmp/ sweep): wait that out, but a
+                # running backup (exclusive for minutes) is refused after READER_WAIT seconds.
+                deadline = time.monotonic() + READER_WAIT
+                while True:
+                    try:
+                        fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                        return fd
+                    except OSError:
+                        if time.monotonic() >= deadline:
+                            raise Refused("repo_locked")
+                        time.sleep(0.05)
             self.sweep_tmp()
             if not exclusive:
                 try:

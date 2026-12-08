@@ -321,6 +321,23 @@ class Minor4Locks(Base):
             os.close(fd)
 
 
+class Minor4ReaderSweepWindow(Base):
+    def test_a_reader_waits_out_another_readers_brief_exclusive_sweep(self):
+        """Rehearsal finding 2026-12-08: two concurrent verifies, one sweeping (exclusive for an instant), must both pass."""
+        self.assertEqual(self.backup()[0], 0)
+        fd = os.open(os.path.join(self.repo, ".lock"), os.O_RDWR)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        import threading
+
+        t = threading.Timer(0.3, lambda: os.close(fd))  # the other reader's sweep ends after 0.3 s
+        t.start()
+        try:
+            code, out = run("verify", "--repo", self.repo)
+        finally:
+            t.join()
+        self.assertEqual(code, 0, out)
+
+
 class Minor5Init(Base):
     def test_a_kill_during_first_run_init_does_not_wedge_the_repository(self):
         real = mb.write_atomic

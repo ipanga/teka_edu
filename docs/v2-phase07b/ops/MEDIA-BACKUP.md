@@ -98,7 +98,7 @@ by every backup **out of band** (Better Stack heartbeat message body or the prod
 repository writer cannot edit) and pass it as `--expect-snapshot-sha256` to `restore` (and `verify`/`compare`) before
 trusting a snapshot; the run refuses with `snapshot_sha256_mismatch` otherwise.
 
-Unit tests (62: 43 + 19 third-review regressions in `tests/test_review3.py`; synthetic fictional stores, age tests
+Unit tests (63: 43 + 20 third-review regressions in `tests/test_review3.py`; synthetic fictional stores, age tests
 with a disposable key), warnings as errors:
 `python3 -I -W error -m unittest discover -s scripts/v2/media-backup/tests -v`. Kill-point sweep (forked child killed at
 every mutating call, then rerun + verify --deep + restore + compare):
@@ -142,7 +142,7 @@ Findings and fixes: `docs/v2-phase07b1/ops/README.md` § 8.
 - **Locking (MINOR-4).**
   - `backup` holds `.lock` exclusively.
   - `verify`, `restore`, `compare` and `check-repo` share it, so several readers can run at once but never during a
-    backup.
+    backup. A reader waits up to 2 s for another reader's brief exclusive sweep.
   - Either way the refusal is `repo_locked`, exit 3.
 - **First-run init is atomic (MINOR-5).** The skeleton and `config.json` are built in a sibling `.<repo>.init-*`
   directory, then renamed onto the repository path. A kill leaves only that staging directory, which the next first
