@@ -1,4 +1,7 @@
-# Sound-asset registry (V2, September to December 2026), 2026-12-07
+# Sound-asset registry (V2, September 2026 to January 2027), 2026-12-07
+
+Counts and wording reconciled on 2026-12-08 with the committed build (`sound-registry/`, full registry in
+`teka_edu-evidence/sound-registry-v2/`); see `docs/v2-phase07a/SOUND-RECONCILIATION.md`.
 
 One registry for every French audio file of the V2 months, built from the existing media packages. Each distinct file
 (SHA-256) appears once with every use. The registry approves nothing: release, rights and educational approval stay
@@ -16,19 +19,18 @@ exports, for the exact bytes they were given for. Automatic checks are not liste
 | `docs/v2-phase06/sound-registry/sources.json` | inputs: September catalog, month media roots, synthesis records, decision exports | yes |
 | `docs/v2-phase06/sound-registry/sound-registry.tsv` | one row per file: ref, hash, bytes, duration, category, tags, source, voice, uses, flags, requests, review states, text (1.2 MB) | yes |
 | `docs/v2-phase06/sound-registry/sound-ids.lock.tsv` | append-only binding SHA-256 → `soundId@version` | yes |
-| `docs/v2-phase06/sound-registry/sound-registry.summary.json` | counts, inputs with digests, the 20 recording requests, and every sensitive/flagged/reviewed entry in full | yes |
+| `docs/v2-phase06/sound-registry/sound-registry.summary.json` | counts, inputs with digests, the 27 recording requests, and every sensitive/flagged/reviewed entry in full | yes |
 | `docs/v2-phase06/sound-registry/sound-registry.schema.json` | JSON Schema generated from the zod contract | yes |
-| `teka_edu-evidence/sound-registry-v1/sound-registry.json` + `SHA256SUMS` | the full registry (8.1 MB, all 3,720 entries with usages and provenance); its digest is recorded in the summary | no (evidence) |
+| `teka_edu-evidence/sound-registry-v2/sound-registry.json` + `SHA256SUMS` | the full registry (9.8 MB, all 4,499 entries with usages and provenance); its digest (`e306ef1f…`) is recorded in the summary. The summary's `fullRegistry.location` still reads `sound-registry-v1/` (hard-coded in `scripts/v2/sound-registry.ts`); `sound-registry-v1/` holds the superseded September–December build (3,720 entries) | no (evidence) |
 | `docs/v2-phase06/DEMANDE-ENREGISTREMENTS.md` | consolidated French recording request for the owner, with the no-cost source investigation | yes |
 
 ## Build and check
 
 ```sh
 E=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence
-npx tsx scripts/v2/sound-registry.ts --full-out $E/sound-registry-v1          # rebuild (re-hashes and measures every file, ~3 s)
-npx tsx scripts/v2/sound-registry.ts --full-out $E/sound-registry-v1 --check  # exit 1 if any committed output differs
-# January 2027, once its media root and content/v2/january exist in the checkout:
-npx tsx scripts/v2/sound-registry.ts --month january=$E/v2-january-2027/media-root-v1 --full-out $E/sound-registry-v1
+npx tsx scripts/v2/sound-registry.ts --full-out $E/sound-registry-v2          # rebuild (re-hashes and measures every file, ~3 s)
+npx tsx scripts/v2/sound-registry.ts --full-out $E/sound-registry-v2 --check  # exit 1 if any committed output differs
+# January 2027 is listed in sources.json (root evidence:v2-january-2027/media-root-v1; content/v2/january is in the checkout)
 ```
 
 `--month NAME=ROOT` reads `ROOT/manifest.json` (`teka-v2-pilot-media/1`), the lessons `content/v2/NAME/<date>/<grade>.json`,
@@ -38,7 +40,8 @@ npx tsx scripts/v2/sound-registry.ts --month january=$E/v2-january-2027/media-ro
 (`teka-v2-sound-recordings/1`, for human recordings or licensed files once they exist), `--sources`, `--out`.
 The build is deterministic (no timestamps; sorted output) and idempotent; the tests check both.
 Unknown lesson references, needs rows that match no target or no usage, and a media reference naming two files are
-reported as warnings (0 on 2026-12-07).
+reported as warnings (7 in the committed build: January needs rows that match no recording target, listed as
+`REQ-UNMATCHED-…` requests).
 
 ## Design
 
@@ -50,7 +53,7 @@ go back to review; an id is never reused. Several versions of one sound may be l
 and MS/GS pace 1.10 renderings of the same sentence, or a September and a December rendering).
 
 **Deduplication.** Identical bytes are one entry with all their media references (`MED2-…@n`), months and usages.
-3,924 media references and 3,870 lesson usages collapse into 3,720 files; 25 files serve more than one month.
+4,788 media references and 4,715 lesson usages collapse into 4,499 files; 43 files serve more than one month.
 
 **Fields per entry** (contract `soundAsset`): ref, soundId, version, sha256, bytes, measured duration and format (WAV
 header or MP3 frame walk; the manifest duration is compared, a gap over 20 ms is flagged: none), category + tags,
@@ -59,14 +62,16 @@ pinned synthesis settings, provenance (record file, tool, note), licensing point
 full history), media references, months, usages (`month, date, grade, lessonId, activityKey, role, objectiveId,
 mediaRef, lessonDecision`), flags, recording requests, and `fulfils` for a recording.
 
-**Source kinds.** `piper-tts` (3,663): voice `piper.fr_FR-siwis-medium.hifi92-ft.cf910fb`, model and config digests
+**Source kinds.** `piper-tts` (4,440): voice `piper.fr_FR-siwis-medium.hifi92-ft.cf910fb`, model and config digests
 asserted by the month tools, engine and length scale from the per-clip record, noise 0.44 / 0.32 from the tool
 (`settingsFromTool`). Records come from the September batch manifests (main checkout, `docs/v2-phase04/batch-0N`), the
-Phase 05-B generated manifest, `october-audio.json`, the November phase C/D/E records and `december-audio.json`. For the
+Phase 05-B generated manifest, `october-audio.json`, the November `november-audio.json`, phase D and phase E records, `december-audio.json` and `january-audio.json`. For the
 9 December clips regenerated in run r3 the per-clip records were not archived; the registry says so and takes the voice
 and the grade pace rule from `synth-december.py` (run log `v2-december-2026-r3/audio-synthesis/synth.log`).
-`unconfirmed` (57): September files absent from every checked synthesis receipt (the 46 legacy MP3 and 11 WAV: tutorial,
-Oka, Phase 01 interface clips), matching `docs/v2-phase05/rights-and-capacity.md`. `recorded`, `licensed`: 0.
+`unconfirmed` (59): 57 September files absent from every checked synthesis receipt (the 46 legacy MP3 and 11 WAV: tutorial,
+Oka, Phase 01 interface clips), matching `docs/v2-phase05/rights-and-capacity.md`, and 2 November clips
+(`MED2-NOV-V-GS-1113-1-INTRO@2`, `-POS@2`) whose record exists in `v2-november-2026/audio-ws/november-audio-phaseF.json`,
+a file not listed in `sources.json`. `recorded`, `licensed`: 0.
 `recording-needed` is a request, not a file (see below). Licence pointer for all current files:
 `docs/v2-phase05/rights-and-capacity.md`, status pending.
 
@@ -105,27 +110,29 @@ instruction that applies; tags keep all of them. Rules (automatic, to be confirm
 | animal_environmental, musical_object | real recordings only (none yet; all requested) |
 
 The `soundSensitive` flag reproduces `build-review-hub.py` `audio_categories()` exactly (port tested), so it equals the
-hub's priority-1 sound queue: **187 files** (77 syllables, 73 onomatopoeia, 18 letters, 10 phonemes, 5 onomatopoeia +
-phoneme, 3 onomatopoeia + syllables, 1 letter + phoneme; by month 5 / 47 / 59 / 78 for Sep / Oct / Nov / Dec).
+hub's priority-1 sound queue: **230 files** (97 syllables, 90 onomatopoeia, 21 letters, 10 phonemes, 5 onomatopoeia +
+phoneme, 6 onomatopoeia + syllables, 1 letter + phoneme; by month 5 / 47 / 59 / 78 / 45 for Sep / Oct / Nov / Dec / Jan,
+a shared file counting in each month).
 
-## Counts (build of 2026-12-07)
+## Counts (committed build, September 2026 to January 2027)
 
-3,720 files (3,666 used by a lesson or the tutorial, 54 not used), 3,663 Piper, 57 unconfirmed, 0 recorded/licensed;
-217 listening-required, 50 flagged stand-ins, 20 recording requests (13 blocking an item).
+4,499 files (4,436 used by a lesson or the tutorial, 63 not used), 4,440 Piper, 59 unconfirmed, 0 recorded/licensed;
+270 listening-required, 67 flagged (16 `tts_phoneme_standin`, 6 `tts_real_sound_standin`, 45 `needs_sound_asset`),
+27 recording requests (18 blocking an item, 8 owner decision, 1 upgrade); 1 file with a decision.
 
-| Category | Total | Sep | Oct | Nov | Dec |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| instruction | 2,156 | 617 | 540 | 509 | 502 |
-| feedback | 1,316 | 382 | 349 | 298 | 300 |
-| vocabulary | 31 | 8 | 2 | 6 | 17 |
-| letter_name | 18 | 0 | 7 | 3 | 8 |
-| phoneme | 16 | 0 | 0 | 0 | 16 |
-| syllable | 80 | 4 | 40 | 9 | 28 |
-| minimal_pair | 30 | 0 | 14 | 13 | 3 |
-| onomatopoeia | 73 | 1 | 0 | 47 | 26 |
-| animal_environmental | 0 | 0 | 0 | 0 | 0 |
-| musical_object | 0 | 0 | 0 | 0 | 0 |
-| **files per month** | **3,720** | 1,012 | 952 | 885 | 900 |
+| Category | Total | Sep | Oct | Nov | Dec | Jan |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| instruction | 2,613 | 617 | 540 | 514 | 502 | 465 |
+| feedback | 1,585 | 382 | 349 | 302 | 300 | 272 |
+| vocabulary | 31 | 8 | 2 | 6 | 17 | 0 |
+| letter_name | 20 | 0 | 7 | 3 | 8 | 2 |
+| phoneme | 16 | 0 | 0 | 0 | 16 | 0 |
+| syllable | 103 | 4 | 40 | 9 | 28 | 23 |
+| minimal_pair | 41 | 0 | 14 | 13 | 3 | 11 |
+| onomatopoeia | 90 | 1 | 0 | 47 | 26 | 19 |
+| animal_environmental | 0 | 0 | 0 | 0 | 0 | 0 |
+| musical_object | 0 | 0 | 0 | 0 | 0 | 0 |
+| **files per month** | **4,499** | 1,012 | 952 | 894 | 900 | 792 |
 
 Month columns count files used in (or packaged with) that month; a shared file counts in each month.
 
@@ -133,7 +140,10 @@ Recording requests (detail and French spec in `DEMANDE-ENREGISTREMENTS.md`): pho
 blocking); minimal pairs/model words balle-bébé-bateau, balle/pomme, je bois/je pose, un pain/un bain,
 poisson/poussin, bouchon/bouton (6, blocking); instruments tam-tam, clochette, sifflet (blocking for GS 12-14-1
 grave/aigu), maracas, quality pairs, body percussion (owner decision or upgrade); animals bird, goat, dog (owner
-decision) and the courtyard ambience (upgrade).
+decision) and the courtyard ambience (upgrade). January adds 7 requests that match no existing target
+(`REQ-UNMATCHED-…`): 5 human model-word recordings (gs0108-3, ps0115-1, ps0115-2, gs0126-2, ms0128-3), classified
+`phoneme` and therefore blocking, and the real chick and cat sounds (ps0108-1, ps0108-2, owner decision); the other
+January needs extend existing requests (instruments, body percussion, goat, dog; gs0126-1 is linked to REQ-PHON-S).
 
 ## How it plugs in
 
@@ -152,11 +162,12 @@ decision) and the courtyard ambience (upgrade).
 
 - Categories, minimal pairs and stand-ins are detected from text; a listener must confirm them. Rhymes are tagged
   minimal_pair by the oral-shape rule.
-- The 57 unconfirmed files need their exact origin before any release (already an open item in rights-and-capacity.md).
+- The 59 unconfirmed files need their exact origin before any release (the 2 November ones are resolvable by adding
+  `november-audio-phaseF.json` to `sources.json`) (already an open item in rights-and-capacity.md).
 - The September usages come from the Phase 05-C consolidated catalog (22 corrected editions, the 66 batch lessons and
   the tutorial), not from a September media root.
-- January: this branch has no `content/v2/january`; run the January build in a checkout that has it, or usages are
-  reported missing (warning, tested).
+- January: built from `content/v2/january` and `v2-january-2027/media-root-v1` (listed in `sources.json`); a checkout
+  without `content/v2/january` reports its usages missing (warning, tested).
 - Evidence used (read-only): `phase05c-2026-12-06/owner-review`, `v2-october-2026/media-root-v1`,
-  `v2-november-2026/media-root-v3`, `v2-december-2026-r3/media-root`, the synthesis records and decision exports listed
+  `v2-november-2026/media-root-v5`, `v2-december-2026-r3/media-root`, `v2-january-2027/media-root-v1`, the synthesis records and decision exports listed
   in `sources.json`; their digests are in the summary's `inputs`.

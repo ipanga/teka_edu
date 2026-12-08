@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : comparaison à l’aveugle de la voix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Comparaison à l’aveugle de la voix d’Oka</h1>
+  <p class="lead">Pour chaque phrase, écoutez les trois versions (dans l’ordre que vous voulez, autant de fois que
+    nécessaire), puis choisissez celle que vous préférez pour des enfants de 3 à 6 ans. Cochez « Pas clair » pour
+    toute version où un mot, un son ou une liaison n’est pas bien compris. Les versions sont anonymes et mélangées
+    différemment à chaque phrase.</p>
+  <p class="lead">Écoutez une fois au casque et une fois sur les haut-parleurs d’un ordinateur portable. Le volume est
+    égalisé entre les versions : ne le modifiez pas pendant une phrase.</p>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+    <label>Rôle <select id="role">
+      <option value="">— choisir —</option>
+      <option value="owner">Owner</option>
+      <option value="francophone">Francophone qualifié·e</option>
+      <option value="enseignant">Enseignant·e</option>
+      <option value="autre">Autre</option>
+    </select></label>
+    <label>Écoute avec <select id="device">
+      <option value="">— choisir —</option>
+      <option value="casque">Casque</option>
+      <option value="portable">Haut-parleurs d’ordinateur portable</option>
+      <option value="telephone">Téléphone</option>
+      <option value="autre">Autre</option>
+    </select></label>
+  </div>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter (JSON)</button>
+    <button type="button" id="export-csv" class="btn">Exporter (CSV)</button>
+    <button type="button" id="reset" class="btn btn--quiet">Effacer mes réponses</button>
+  </div>
+  <p class="note">Les réponses restent dans ce navigateur (stockage local) jusqu’à l’export. Aucune donnée n’est
+    envoyée. Ce choix d’écoute est une décision humaine ; aucun contrôle automatique ne le remplace.</p>
+</header>
+<main id="items"></main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span>.</p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

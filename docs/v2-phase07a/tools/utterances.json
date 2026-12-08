@@ -1,0 +1,31 @@
+{
+ "schema": "teka-v2-voice-comparison-utterances/1",
+ "note": "Exact transcripts are resolved from content/v2 at build time by mediaId@version; 'why' says what the item tests.",
+ "utterances": [
+  {"id": "U01", "mediaId": "MED2-P04-VOICE-PS-0901-A1-PROMPT", "why": "PS short instruction, vocabulary"},
+  {"id": "U02", "mediaId": "MED2-OCT-V-PS-1005-1-PROMPT", "why": "PS short instruction, nasal vowel « nez »"},
+  {"id": "U03", "mediaId": "MED2-P04-VOICE-PS-0902-A1-INTRO", "why": "PS longer modelled instruction, four sentences"},
+  {"id": "U04", "mediaId": "MED2-DEC-V-PS-1222-2-INTRO", "why": "PS narration, proper name, « a une idée »"},
+  {"id": "U05", "mediaId": "MED2-OCT-V-PS-1026-3-RETRY", "why": "PS encouragement to the adult, adverb pause"},
+  {"id": "U06", "mediaId": "MED2-P04-VOICE-PS-0930-A2-RETRY", "why": "encouragement « Essaie encore » (owner flagged an intrusive [t] in Phase 01)"},
+  {"id": "U07", "mediaId": "MED2-P04-VOICE-PS-0915-A2-PROMPT", "why": "inversion with euphonic t « y a-t-il », « le plus de »"},
+  {"id": "U08", "mediaId": "MED2-NOV-V-PS-1102-1-PROMPT", "why": "sound-sensitive onomatopoeia « cui-cui »"},
+  {"id": "U09", "mediaId": "MED2-JAN-V-PS-0115-1-HELP", "why": "minimal pair « pain » / « main » (sound-sensitive)"},
+  {"id": "U10", "mediaId": "MED2-P04-V-MS-0902-3-POS", "why": "MS encouragement « Bravo », « tu as trouvé »"},
+  {"id": "U11", "mediaId": "MED2-JAN-V-MS-0112-1-PROMPT", "why": "MS numbers « trois ou cinq », imperative with pronoun « Range-la »"},
+  {"id": "U12", "mediaId": "MED2-JAN-V-MS-0125-2-INTRO", "why": "digit « 5 » in the transcript, « cinq objets » liaison/final consonant"},
+  {"id": "U13", "mediaId": "MED2-DEC-V-MS-1203-1-INTRO", "why": "MS syllable segmentation « pa, ra, pluie » (sound-sensitive)"},
+  {"id": "U14", "mediaId": "MED2-JAN-V-MS-0107-1-INTRO", "why": "MS syllables « Pous, sin », « loup » (sound-sensitive)"},
+  {"id": "U15", "mediaId": "MED2-P04-VOICE-GS-0914-A1-PROMPT", "why": "GS « le plus de » (Phoneme of plus, owner request in Phase 01)"},
+  {"id": "U16", "mediaId": "MED2-P04-VOICE-GS-0909-A3-PROMPT", "why": "GS numbers before consonants « cinq graines », ordinals"},
+  {"id": "U17", "mediaId": "MED2-P04-VOICE-GS-0930-A1-POS", "why": "GS « dix », « six », « huit »: contextual final consonants"},
+  {"id": "U18", "mediaId": "MED2-OCT-V-GS-1006-2-PROMPT", "why": "GS letter name « T »"},
+  {"id": "U19", "mediaId": "MED2-OCT-V-GS-1006-1-HELP", "why": "GS letter name « Le I » (elision question), long sentence with colon"},
+  {"id": "U20", "mediaId": "MED2-OCT-V-GS-1022-1-PROMPT", "why": "GS syllable blending « pa », « nier », « entends-tu »"},
+  {"id": "U21", "mediaId": "MED2-P04-VOICE-GS-0925-A1-PROMPT", "why": "liaisons « un adulte », « les enfants », « choisirais-tu »"},
+  {"id": "U22", "mediaId": "MED2-DEC-V-GS-1207-3-INTRO", "why": "elision « parce qu’il a faim », quoted sentence"},
+  {"id": "U23", "mediaId": "MED2-DEC-V-GS-1201-1-INTRO", "why": "GS long narration (4 sentences), quoted verbs, « Aujourd’hui »"},
+  {"id": "U24", "mediaId": "MED2-DEC-V-GS-1203-1-PROMPT", "why": "phoneme stand-in « sss » (blocked item: REQ-PHON-S; for voice comparison only)"},
+  {"id": "U25", "mediaId": "MED2-DEC-V-GS-1203-3-INTRO", "why": "phoneme contrast « sss » / « ch » / « chut » (blocked items: REQ-PHON-S, REQ-PHON-CH)"}
+ ]
+}

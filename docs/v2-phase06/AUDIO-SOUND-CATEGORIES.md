@@ -17,7 +17,8 @@ substitute its spoken name. Automated checks are not listening approval.
 
 ## Where they occur (automatic detection from the texts, to confirm by a listener)
 
-`audio-sound-sensitive.tsv` lists the 83 sensitive clips (category, months, id, uses, hash, text): 29 syllables,
+`audio-sound-sensitive.tsv` lists the 83 December 2026 sensitive clips (all months, September to January: 230 in
+`sound-registry/`) (category, months, id, uses, hash, text): 29 syllables,
 27 onomatopoeia, 10 phonemes, 5 onomatopoeia+phoneme, 8 letter names, 3 onomatopoeia+syllables, 1 letter+phoneme.
 In the review page they are priority 1 and filterable by category.
 
