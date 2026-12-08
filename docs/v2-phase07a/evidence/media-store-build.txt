@@ -1,0 +1,4 @@
+11ecd2922d8a78fce80a47ea029e717c21df1d02716cb1a8915cdd45089034b1  entries=1343 files=1250 verified=1250  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v5
+15de595c0af45d7f41680882d9400fc199f6f426e59db6a89713f545b97d8e54  entries=1324 files=1241 verified=1241  from /Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-november-2026/media-root-v1
+store /private/tmp/claude-501/s/563923655497/scratchpad/p07a/media-store: 2 manifests (manifests.txt, first = shared art)
+exit=0

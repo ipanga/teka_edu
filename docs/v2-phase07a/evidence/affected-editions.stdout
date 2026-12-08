@@ -1,0 +1,426 @@
+{
+  "contentRevision": "62aeb72",
+  "lessons": 63,
+  "manifestSha256": {
+    "v1": "15de595c0af45d7f41680882d9400fc199f6f426e59db6a89713f545b97d8e54",
+    "v2": "c20d82def47d4756488c8f853351847b324e18438a00463658a48f78435d0c08",
+    "v3": "620b7312c84f01cb440a0a26b1b8eef18009734c84335e4888c3f67e77714573",
+    "v4": "b1a3e27d23221e9f1b840c31195ea451ab0b2702c5d96702edf6d731f16530d9",
+    "v5": "11ecd2922d8a78fce80a47ea029e717c21df1d02716cb1a8915cdd45089034b1"
+  },
+  "pairwise": {
+    "v1->v2": {
+      "changedBytes": 13,
+      "dropped": 3
+    },
+    "v1->v3": {
+      "changedBytes": 14,
+      "dropped": 3
+    },
+    "v1->v4": {
+      "changedBytes": 0,
+      "dropped": 19
+    },
+    "v1->v5": {
+      "changedBytes": 14,
+      "dropped": 3
+    },
+    "v2->v3": {
+      "changedBytes": 1,
+      "dropped": 0
+    },
+    "v2->v4": {
+      "changedBytes": 0,
+      "dropped": 16
+    },
+    "v2->v5": {
+      "changedBytes": 1,
+      "dropped": 0
+    },
+    "v3->v4": {
+      "changedBytes": 0,
+      "dropped": 16
+    },
+    "v3->v5": {
+      "changedBytes": 0,
+      "dropped": 0
+    },
+    "v4->v5": {
+      "changedBytes": 0,
+      "dropped": 0
+    }
+  },
+  "v1PinnedEditionsServedBy": {
+    "v1": {
+      "resolved": 63,
+      "unresolved": 0,
+      "unresolvedEditions": []
+    },
+    "v2": {
+      "resolved": 56,
+      "unresolved": 7,
+      "unresolvedEditions": [
+        {
+          "slot": "2026-11-05/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1104",
+          "issues": [
+            "digest_mismatch:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1",
+            "transcript_mismatch:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-06/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1105",
+          "issues": [
+            "digest_mismatch:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "transcript_mismatch:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "digest_mismatch:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "transcript_mismatch:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "digest_mismatch:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "transcript_mismatch:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "digest_mismatch:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1",
+            "transcript_mismatch:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-11/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1108",
+          "issues": [
+            "digest_mismatch:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "transcript_mismatch:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "digest_mismatch:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "transcript_mismatch:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "digest_mismatch:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1",
+            "transcript_mismatch:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-13/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1110",
+          "issues": [
+            "digest_mismatch:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "transcript_mismatch:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "digest_mismatch:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "transcript_mismatch:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "digest_mismatch:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "transcript_mismatch:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "missing:gs1113-1:choice:porter:MED2-P04-ART-CARRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-19/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1114",
+          "issues": [
+            "missing:ms1119-1:choice:gap-4:MED2-OCT-ART-NUMSTRIP6-GAP-4@1",
+            "missing:ms1119-1:choice:gap-3:MED2-OCT-ART-NUMSTRIP6-GAP-3@1"
+          ]
+        },
+        {
+          "slot": "2026-11-26/PS",
+          "lessonKey": "pilot.november.LSN2-PS-1119",
+          "issues": [
+            "digest_mismatch:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1",
+            "transcript_mismatch:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1"
+          ]
+        },
+        {
+          "slot": "2026-11-27/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1120",
+          "issues": [
+            "digest_mismatch:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1",
+            "transcript_mismatch:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1"
+          ]
+        }
+      ]
+    },
+    "v3": {
+      "resolved": 55,
+      "unresolved": 8,
+      "unresolvedEditions": [
+        {
+          "slot": "2026-11-05/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1104",
+          "issues": [
+            "digest_mismatch:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1",
+            "transcript_mismatch:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-06/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1105",
+          "issues": [
+            "digest_mismatch:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "transcript_mismatch:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "digest_mismatch:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "transcript_mismatch:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "digest_mismatch:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "transcript_mismatch:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "digest_mismatch:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1",
+            "transcript_mismatch:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-11/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1108",
+          "issues": [
+            "digest_mismatch:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "transcript_mismatch:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "digest_mismatch:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "transcript_mismatch:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "digest_mismatch:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1",
+            "transcript_mismatch:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-13/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1110",
+          "issues": [
+            "digest_mismatch:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "transcript_mismatch:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "digest_mismatch:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "transcript_mismatch:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "digest_mismatch:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "transcript_mismatch:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "missing:gs1113-1:choice:porter:MED2-P04-ART-CARRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-19/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1114",
+          "issues": [
+            "missing:ms1119-1:choice:gap-4:MED2-OCT-ART-NUMSTRIP6-GAP-4@1",
+            "missing:ms1119-1:choice:gap-3:MED2-OCT-ART-NUMSTRIP6-GAP-3@1"
+          ]
+        },
+        {
+          "slot": "2026-11-25/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1118",
+          "issues": [
+            "digest_mismatch:gs1125-1:intro_audio:MED2-NOV-V-GS-1125-1-INTRO@1",
+            "transcript_mismatch:gs1125-1:intro_audio:MED2-NOV-V-GS-1125-1-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-26/PS",
+          "lessonKey": "pilot.november.LSN2-PS-1119",
+          "issues": [
+            "digest_mismatch:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1",
+            "transcript_mismatch:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1"
+          ]
+        },
+        {
+          "slot": "2026-11-27/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1120",
+          "issues": [
+            "digest_mismatch:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1",
+            "transcript_mismatch:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1"
+          ]
+        }
+      ]
+    },
+    "v4": {
+      "resolved": 55,
+      "unresolved": 8,
+      "unresolvedEditions": [
+        {
+          "slot": "2026-11-05/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1104",
+          "issues": [
+            "missing:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-06/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1105",
+          "issues": [
+            "missing:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "missing:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "missing:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "missing:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-11/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1108",
+          "issues": [
+            "missing:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "missing:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "missing:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-13/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1110",
+          "issues": [
+            "missing:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "missing:gs1113-1:prompt_audio:MED2-NOV-V-GS-1113-1-PROMPT@1",
+            "missing:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "missing:gs1113-1:positive_audio:MED2-NOV-V-GS-1113-1-POS@1",
+            "missing:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "missing:gs1113-1:choice:porter:MED2-P04-ART-CARRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-19/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1114",
+          "issues": [
+            "missing:ms1119-1:choice:gap-4:MED2-OCT-ART-NUMSTRIP6-GAP-4@1",
+            "missing:ms1119-1:choice:gap-3:MED2-OCT-ART-NUMSTRIP6-GAP-3@1"
+          ]
+        },
+        {
+          "slot": "2026-11-25/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1118",
+          "issues": [
+            "missing:gs1125-1:intro_audio:MED2-NOV-V-GS-1125-1-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-26/PS",
+          "lessonKey": "pilot.november.LSN2-PS-1119",
+          "issues": [
+            "missing:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1"
+          ]
+        },
+        {
+          "slot": "2026-11-27/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1120",
+          "issues": [
+            "missing:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1"
+          ]
+        }
+      ]
+    },
+    "v5": {
+      "resolved": 55,
+      "unresolved": 8,
+      "unresolvedEditions": [
+        {
+          "slot": "2026-11-05/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1104",
+          "issues": [
+            "digest_mismatch:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1",
+            "transcript_mismatch:ms1105-2:intro_audio:MED2-NOV-V-MS-1105-2-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-06/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1105",
+          "issues": [
+            "digest_mismatch:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "transcript_mismatch:ms1106-2:prompt_audio:MED2-NOV-V-MS-1106-2-PROMPT@1",
+            "digest_mismatch:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "transcript_mismatch:ms1106-2:help_audio:MED2-NOV-V-MS-1106-2-HELP@1",
+            "digest_mismatch:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "transcript_mismatch:ms1106-2:positive_audio:MED2-NOV-V-MS-1106-2-POS@1",
+            "digest_mismatch:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1",
+            "transcript_mismatch:ms1106-2:retry_audio:MED2-NOV-V-MS-1106-2-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-11/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1108",
+          "issues": [
+            "digest_mismatch:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "transcript_mismatch:gs1111-3:intro_audio:MED2-NOV-V-GS-1111-3-INTRO@1",
+            "digest_mismatch:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "transcript_mismatch:gs1111-3:prompt_audio:MED2-NOV-V-GS-1111-3-PROMPT@1",
+            "digest_mismatch:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1",
+            "transcript_mismatch:gs1111-3:retry_audio:MED2-NOV-V-GS-1111-3-RETRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-13/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1110",
+          "issues": [
+            "digest_mismatch:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "transcript_mismatch:gs1113-1:intro_audio:MED2-NOV-V-GS-1113-1-INTRO@1",
+            "digest_mismatch:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "transcript_mismatch:gs1113-1:help_audio:MED2-NOV-V-GS-1113-1-HELP@1",
+            "digest_mismatch:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "transcript_mismatch:gs1113-1:retry_audio:MED2-NOV-V-GS-1113-1-RETRY@1",
+            "missing:gs1113-1:choice:porter:MED2-P04-ART-CARRY@1"
+          ]
+        },
+        {
+          "slot": "2026-11-19/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1114",
+          "issues": [
+            "missing:ms1119-1:choice:gap-4:MED2-OCT-ART-NUMSTRIP6-GAP-4@1",
+            "missing:ms1119-1:choice:gap-3:MED2-OCT-ART-NUMSTRIP6-GAP-3@1"
+          ]
+        },
+        {
+          "slot": "2026-11-25/GS",
+          "lessonKey": "pilot.november.LSN2-GS-1118",
+          "issues": [
+            "digest_mismatch:gs1125-1:intro_audio:MED2-NOV-V-GS-1125-1-INTRO@1",
+            "transcript_mismatch:gs1125-1:intro_audio:MED2-NOV-V-GS-1125-1-INTRO@1"
+          ]
+        },
+        {
+          "slot": "2026-11-26/PS",
+          "lessonKey": "pilot.november.LSN2-PS-1119",
+          "issues": [
+            "digest_mismatch:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1",
+            "transcript_mismatch:ps1126-2:help_audio:MED2-NOV-V-PS-1126-2-HELP@1"
+          ]
+        },
+        {
+          "slot": "2026-11-27/MS",
+          "lessonKey": "pilot.november.LSN2-MS-1120",
+          "issues": [
+            "digest_mismatch:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1",
+            "transcript_mismatch:ms1127-2:intro_audio:MED2-NOV-V-MS-1127-2-INTRO@1"
+          ]
+        }
+      ]
+    }
+  },
+  "afterCorrection": {
+    "corrected": 8,
+    "unchanged": 55,
+    "servedBy_v5_alone": {
+      "editions": 71,
+      "resolved": 63,
+      "unresolved": 8,
+      "unresolvedEditions": [
+        "2026-11-05/MS v1 superseded",
+        "2026-11-06/MS v1 superseded",
+        "2026-11-11/GS v1 superseded",
+        "2026-11-13/GS v1 superseded",
+        "2026-11-19/MS v1 superseded",
+        "2026-11-25/GS v1 superseded",
+        "2026-11-26/PS v1 superseded",
+        "2026-11-27/MS v1 superseded"
+      ],
+      "byStateAndManifest": {
+        "visible v1 -> 0": 55,
+        "superseded v1 -> null": 8,
+        "visible v2 -> 0": 8
+      },
+      "filesVerified": 1241
+    },
+    "servedByStore_v5_then_v1": {
+      "editions": 71,
+      "resolved": 71,
+      "unresolved": 0,
+      "unresolvedEditions": [],
+      "byStateAndManifest": {
+        "visible v1 -> 0": 55,
+        "superseded v1 -> 1": 8,
+        "visible v2 -> 0": 8
+      },
+      "filesVerified": 1421
+    }
+  },
+  "v1PinnedEditionsServedByStore_v5_then_v1": {
+    "resolved": 63,
+    "unresolved": 0,
+    "byManifest": {
+      "0": 55,
+      "1": 8
+    },
+    "bytesChecked": 1286
+  }
+}
