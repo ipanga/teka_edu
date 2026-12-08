@@ -1,0 +1,19 @@
+# PROPOSAL, NOT INSTALLED. Started by OnFailure= of teka-v2-media-backup.service (failure, timeout or kill).
+# Sends the failure to the alert endpoint the owner configures (Better Stack heartbeat "fail" URL); no secret in the unit.
+[Unit]
+Description=Teka V2 media backup failure alert
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+ExecStart=/usr/local/lib/teka-edu-ops/media-backup/notify.sh failure
+LoadCredential=url:/etc/teka-edu-ops/media-backup-alert.url
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallFilter=@system-service
+TimeoutStartSec=2min

@@ -198,3 +198,42 @@ Unit tests: `tests/unit/v2-p07b1-release-inventory.test.ts` (13) and `tests/unit
   of the stored content.
 - **`inventory --fixture-root`** resolves manifests with the server's fixture rule (`checkEditionMedia`). An edition
   whose media resolve in no manifest gets `manifestSha256: null` and fails the consistency check.
+
+## 8. Third review of the backup tool: fixes
+
+Findings: `/Users/Apple/.codex/worktrees/teka-v2-phase06/teka_edu/docs/v2-phase07b1/ops/REVIEW-3-BACKUP.md`. The
+reviewer was a separate agent; this fix is self-review only.
+
+Files changed:
+
+- `scripts/v2/media-backup/teka_media_backup.py`;
+- the new `scripts/v2/media-backup/tests/test_review3.py` (19 tests);
+- the new `scripts/v2/media-backup/tests/kill_sweep.py`;
+- `docs/v2-phase07b/ops/MEDIA-BACKUP.md` § 3.1;
+- `docs/v2-phase07b/ops/systemd/`: the service, plus new `-alert` and `-heartbeat` services and `notify.sh`.
+
+| # | Fix | Regression test (`test_review3.py`) |
+|---|---|---|
+| M-1 | `--db-dump` streamed through age stdin while hashed, source re-hashed after. `verify --deep` hashes decrypted streams and writes nothing. `restore --db-out` decrypts to a pipe into the 0600 `.partial` (unlinked on any error or signal). age runs with `start_new_session` and is killed by the cleanup. SIGTERM/SIGINT raise `Interrupted`. umask 077. Every command sweeps `tmp/` under the lock. Off-site copy excludes `tmp/` and `.lock` (documented). | `M1PlaintextNeverOnRepoDisk` (2 tests: real SIGTERM on a 96 MiB synthetic dump during backup, restore and verify --deep; no plaintext in the repo, no age child left), `M1UmaskAndSweep` (2) |
+| M-2 | Metadata opened `O_NOFOLLOW\|O_NONBLOCK`, `fstat` `S_ISREG`, size caps; `sha256_file` regular files only. Unit: `TimeoutStartSec=6h`, `OnFailure=` alert unit, heartbeat via `OnSuccess=` only. | `M2MetadataCannotHang` (FIFO index, `/dev/zero` snapshot, oversized config, unit file) |
+| MINOR-1 | `RecursionError` caught; full config validation; snapshot entries checked against exact key sets; tool fields after `**d`; catch-all JSON `unexpected_error` exit 4 (documented). | `Minor1Malformed` (4) |
+| MINOR-2 | ASCII `fullmatch` patterns everywhere; `--stamp` must be newer than the latest snapshot. | `Minor2Regex` |
+| MINOR-3 | Repository subdirectories lstat-checked (real dirs, owned by the running user); sweep without following links. | `Minor3Layout` |
+| MINOR-4 | Shared lock for verify, restore, compare and check-repo; exclusive for backup; readers sweep only when exclusive is possible. | `Minor4Locks` |
+| MINOR-5 | Atomic first-run init (sibling staging directory + rename; stale staging removed by the next first run). | `Minor5Init` |
+| MINOR-6 | `--db-out` inside the target or the repository refused; missing db dir refused before any write; `make_read_only` only removes write bits. | `Minor6DbOut` (2) |
+| MINOR-7 | systemd hardening (dedicated user, `PrivateNetwork`, `ProtectHome`, `PrivateDevices`, `CapabilityBoundingSet=`, `RestrictAddressFamilies`, `ProtectKernel*`, `LockPersonality`, `MemoryDenyWriteExecute`, `SystemCallFilter=@system-service`, and more). | covered by the unit-file test |
+| MINOR-8 | Case-insensitive duplicates refused in the source and in snapshots; `.partial` unlinked on any error (`write_verified`). | `Minor8Case` (2) |
+
+Fail-before: all 19 tests failed or errored on the 07dcf15 tool. Logs:
+
+- `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b1/ops/fail-before/review3-on-07dcf15.log`;
+- `.../review3-m1-backup-on-07dcf15.log`, for the SIGTERM backup test after its trigger was tightened;
+- `.../review3-final-on-07dcf15.log`, the final test file against the old tool.
+
+Not done or not verified:
+
+- Nothing on Linux. The units were never loaded by systemd, and `systemd-analyze security` was not run.
+- A foreign-owner repository is not tested: that needs a second user.
+- The off-site copy job is still not written.
+- N-1..N-4 stay documented known limits, except N-3: deleted plaintext is no longer written at all.

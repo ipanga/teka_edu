@@ -1,0 +1,20 @@
+# PROPOSAL, NOT INSTALLED. Started by OnSuccess= of teka-v2-media-backup.service only (backup AND verify exit 0).
+# Pings the heartbeat with the printed snapshotSha256 (out-of-band record, MEDIA-BACKUP.md § 3).
+[Unit]
+Description=Teka V2 media backup success heartbeat
+
+[Service]
+Type=oneshot
+User=teka-media-backup
+ExecStart=/usr/local/lib/teka-edu-ops/media-backup/notify.sh heartbeat /var/lib/teka-v2-media-backup/last-run.json
+LoadCredential=url:/etc/teka-edu-ops/media-backup-heartbeat.url
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/teka-v2-media-backup
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallFilter=@system-service
+TimeoutStartSec=2min
