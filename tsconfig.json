@@ -37,7 +37,8 @@
     "playwright.config.ts",
     "playwright.editorial.config.ts",
     "playwright.rehearsal.config.ts",
-    "playwright.pilot.config.ts"
+    "playwright.pilot.config.ts",
+    "playwright.family-regression.config.ts"
   ],
   "exclude": ["node_modules", "prototypes", "tools", "docs", ".local-archives"]
 }
