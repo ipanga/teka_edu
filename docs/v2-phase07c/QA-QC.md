@@ -20,8 +20,9 @@ independent; the fresh reviews are AI reviews (`REVIEW-07B1-FIXES.md`, `REVIEW-0
 | Native Firefox (3 dates) | **3/3** | `final/firefox-native-20be153/` |
 | Statements per page (TD-14, day 2026-10-14) | V2 on: /app/pilote 22 (07-B.1: 26), child 23 (23), calendrier 36 (41), progression 38 (41), bibliothèque 33 (35), /app/enfants 24 (30), /app/compte 18 (18), /app 24 (30); after the fresh-read fix, no page grew | `final/perf-20be153/perf.log` |
 
-## Executed on the final revision for the non-app changes
-- Typecheck, ESLint, unit **1759/1759**; media-backup Python suite **109/109** (incl. the torn-ledger fail-before test).
+## Executed on the final revision for the non-app changes (af6d78d, `final/af6d78d/exit.tsv`)
+- Typecheck, ESLint, unit **1759/1759**; media-backup Python suite **109/109** (incl. the torn-ledger fail-before test);
+  media-history store **7/7** with the evidence file (`final/af6d78d/media-history/`).
 - Package builder rehearsal **14/14 steps as expected** (`content/builder-baseline-v2-m4/`); systemd lab **80/80**
   (`ops/systemd-lab-r7-review3-e1bc175/`); production-shaped 0028 rehearsal with the exact V1 image **105/0, 30/0,
   67/0** (`ops/rehearsal-0028-fed6462-r1/`; 0029/0030 head not yet rehearsed: TD-24).
