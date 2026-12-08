@@ -25,7 +25,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveIdentity } from "@/server/actor/actor";
 import { getAuth } from "@/server/auth/instance";
-import { decideEditorialPage, decideStaffArea, type StaffArea } from "@/server/authz/policy";
+import { adminConsoleModeOrClosed } from "@/server/admin/config";
+import { decideAdminArea, decideEditorialPage, type StaffArea } from "@/server/authz/policy";
 import { getEnv } from "@/server/config/env";
 import { PRODUCTION_EDGE, PRODUCTION_HSTS } from "@/server/config/production";
 import { aliasQuery, loopbackAliasTarget } from "@/server/config/loopback-alias";
@@ -136,7 +137,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     if (staffArea) {
       // Phase 3D.3: /pedagogie opens only in the explicit editorial fixture mode, for an MFA
       // editorial staff identity; the page repeats the full check (SQL roles, disposable database).
-      const d = staffArea === "pedagogie" ? decideEditorialPage(r.resolution, editorialPageMode()) : decideStaffArea(r.resolution, staffArea);
+      // TEKA-V2-P07C: /admin opens only in the explicit local Superadmin console mode (decideAdminArea), for an MFA
+      // Superadmin identity; the page repeats the full check in SQL. Disabled (every release build): unchanged refusal.
+      const d = staffArea === "pedagogie" ? decideEditorialPage(r.resolution, editorialPageMode()) : decideAdminArea(r.resolution, adminConsoleModeOrClosed());
       if (!d.allow) status = d.status;
     }
   }

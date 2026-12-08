@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseAdminConsoleMode } from "../admin/config";
 import { parseEditorialMode } from "../editorial/config";
 import { assertLocalMailSelection } from "../mail/config";
 import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./local-guards";
@@ -52,6 +53,8 @@ function productionEnv(): AppEnv {
   const p = loadProductionConfig(process.env, secretReaderForTests);
   // Migration 0023: the production editorial mode is validated with the rest (disabled by default; refused otherwise).
   parseEditorialMode(process.env);
+  // TEKA-V2-P07C: the Superadmin console is never available in production (any value but absent / "off" refuses).
+  parseAdminConsoleMode(process.env);
   const appUrl = new URL(p.appOrigin);
   return {
     tekaEnv: "production",
@@ -90,6 +93,8 @@ export function getEnv(): AppEnv {
   assertLocalMailSelection(process.env);
   // Phase 3D.2: the editorial feature gate is validated with the rest (disabled by default).
   parseEditorialMode(process.env);
+  // TEKA-V2-P07C: the local Superadmin console gate (disabled by default; fixture mode on disposable databases only).
+  parseAdminConsoleMode(process.env);
   cached = {
     tekaEnv: e.TEKA_ENV,
     appOrigin: appUrl.origin,

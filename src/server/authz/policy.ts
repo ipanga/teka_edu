@@ -136,6 +136,21 @@ export function decideEditorialPage(resolution: ActorResolution | IdentityResolu
   return roles.some((r) => r === "pedagogical_admin" || r === "editorial_owner") ? ALLOW : decideStaffArea(resolution, "pedagogie");
 }
 
+/**
+ * TEKA-V2-P07C: the /admin PAGE and /api/v1/admin decision (src/proxy.ts, the admin pages and the admin API). Mode
+ * "disabled" (default; every release build): exactly decideStaffArea("admin"), so /admin stays closed. Mode "fixture"
+ * (src/server/admin/config.ts: TEKA_ENV test / ci, strictly disposable database): an identity whose MFA staff session
+ * (password_totp, staff_absolute, checked by evaluateSession) holds an unrevoked SUPERADMIN grant passes this FAST
+ * check; the page / API then re-validates in its own request transaction, in SQL (teka_superadmin.session_ok / actor:
+ * context, superadmin grant, MFA, 8 h / 30 min, database class 'fictional_fixture'). Editorial roles never open /admin
+ * (separation of capabilities); parents, caregivers and household owners keep decideStaffArea's refusal.
+ */
+export function decideAdminArea(resolution: ActorResolution | IdentityResolution, mode: "disabled" | "fixture"): Decision {
+  if (mode === "disabled" || resolution.kind === "denied") return decideStaffArea(resolution, "admin");
+  const roles = resolution.kind === "identity" ? resolution.identity.staffRoles : resolution.actor.staffRoles;
+  return roles.some((r) => roleCoversArea(r, "admin")) ? ALLOW : decideStaffArea(resolution, "admin");
+}
+
 /** Household read: only through an active membership of an active household. */
 export function decideHouseholdRead(actor: Actor, householdId: string): Decision {
   return actor.memberships.some((m) => m.householdId === householdId) ? ALLOW : { allow: false, status: 404, code: "not_found" };
