@@ -5,8 +5,8 @@ published or approved. Self-review only.
 
 | Item | Document | Tool | State |
 | --- | --- | --- | --- |
-| B1 media root backup + restore (and rule MH-2) | [MEDIA-BACKUP.md](MEDIA-BACKUP.md) | `scripts/v2/media-backup/teka_media_backup.py` | tool + 30 tests (review fixes 2026-12-08); local encrypted backup/restore rehearsal; production not done |
-| B2 canonical package builder | [PACKAGE-BUILDER.md](PACKAGE-BUILDER.md) | `scripts/v2/package-builder/{lib,cli,rehearse-load}.ts` | tool + 16 tests (review fixes 2026-12-08); Oct–Jan reproducible; loaded into a disposable DB; nothing published |
+| B1 media root backup + restore (and rule MH-2) | [MEDIA-BACKUP.md](MEDIA-BACKUP.md) | `scripts/v2/media-backup/teka_media_backup.py` | tool + 43 tests (two review rounds 2026-12-08); local encrypted backup/restore rehearsal; production not done |
+| B2 canonical package builder | [PACKAGE-BUILDER.md](PACKAGE-BUILDER.md) | `scripts/v2/package-builder/{lib,cli,rehearse-load}.ts` | tool + 17 tests (two review rounds 2026-12-08); Oct–Jan reproducible; loaded into a disposable DB; nothing published |
 | Rehearsal results | [REHEARSAL.md](REHEARSAL.md) | `scripts/rehearsal.sh`, `scripts/checks.sh` | first run 67/67 PASS; rerun after review fixes: see REHEARSAL.md |
 | Recurring schedule (proposal, not installed) | [MEDIA-BACKUP.md § 4.1](MEDIA-BACKUP.md) | `systemd/teka-v2-media-backup.{service,timer}` | proposal |
 

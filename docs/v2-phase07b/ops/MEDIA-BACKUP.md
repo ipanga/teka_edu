@@ -96,7 +96,7 @@ by every backup **out of band** (Better Stack heartbeat message body or the prod
 repository writer cannot edit) and pass it as `--expect-snapshot-sha256` to `restore` (and `verify`/`compare`) before
 trusting a snapshot; the run refuses with `snapshot_sha256_mismatch` otherwise.
 
-Unit tests (30, synthetic fictional stores, age tests with a disposable key), warnings as errors:
+Unit tests (43, synthetic fictional stores, age tests with a disposable key), warnings as errors:
 `python3 -I -W error -m unittest discover -s scripts/v2/media-backup/tests -v`.
 
 ## 4. Procedures

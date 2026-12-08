@@ -1,5 +1,16 @@
 # Phase 07-B ops: local rehearsal of B1 and B2 (2026-12-08)
 
+## Rerun after the second review fixes (2026-12-08, commit `b39f7a5`, tree clean)
+
+Receipt `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b-ops/rehearsal-20261208T112044Z/exit`:
+`rehearsal exit=0 failed-steps at=2026-12-08T11:23:35Z steps=84` (84/84 PASS; `dbs-before.txt` = `dbs-after.txt`).
+Checks `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b-ops/checks-b39f7a5/exit`: typecheck 0,
+lint 0, unit 0 (73 files, 1664 tests), python 0 (43 tests, warnings as errors). New steps: an empty later snapshot in
+a repository copy → `verify --snapshot all` reports `snapshot_corrupt` (exit 1), `backup` refuses `snapshot_corrupt`
+(exit 3), the file is kept. Release-manifest hashes changed again only through `inputs.builder.commit` (october
+`274dfde0…`, november `bb590c9d…`, december `3764f1f5…`, january `7a5da097…`); A/B builds identical. Crash
+recovery, object-reuse checks, schema validation and `.corrupt-<name>` placement are covered by unit tests only.
+
 ## Rerun after the fresh-context review fixes (2026-12-08, commit `f7a11a5`, tree clean)
 
 Receipt `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b-ops/rehearsal-20261208T110657Z/exit`:
