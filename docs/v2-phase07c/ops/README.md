@@ -153,6 +153,17 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
     + `get-object-retention`. So a run with nothing new makes **one** aws call, and the snapshot, still pushed last,
     is reached in O(new files) calls. The source files are still re-hashed locally on every run (`local_changed`).
     Trade-off: a same-size alteration at the destination is no longer seen by `push`; `check` finds it (below).
+  - **Version identity (fix of fresh-review M-1 / m-1, 2026-12-08).** The bucket is versioned, so a holder of the write
+    credential can put a **new version** under a pushed key with the same size and the original `x-amz-meta-sha256`:
+    listing, size and digest metadata all still match. The ledger therefore records the `VersionId` and `ETag` that
+    HEAD reported for the verified upload, and `check` compares them on every HEADed object (`remote_new_version`,
+    `remote_etag_changed`: failure + alert). `check --rehash N` downloads N objects (rotating window) and re-hashes the
+    bytes (`remote_bytes_mismatch`); the weekly unit uses `--full --rehash 16`. A ledger entry is written only once the
+    upload's HEAD **and** its retention read-back succeeded, and an object found present but unrecorded has its
+    retention checked before it is recorded, so a missing lock fails every run and keeps holding snapshots back. A
+    ledger-known object missing at the destination is uploaded again and reported in `warnings`
+    (`remote_missing_reuploaded`). The ETag is compared as recorded, never assumed to be the MD5 (with SSE-KMS/SSE-C it
+    is not).
   - **Ledger.** An append-only JSON-lines ledger reports `local_changed` (tampering with the append-only source) and
     `remote_conflict`. While a problem exists, new snapshots are held back.
   - **Commands.**
@@ -162,16 +173,20 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
       it also reads each sampled object's retention: missing or not COMPLIANCE → `object_lock_missing` (failure);
       COMPLIANCE whose date has passed → `object_lock_expired` **notice** (expected under the 400-day policy for old
       objects, not a failure). `--full` HEADs every object: the weekly `teka-v2-media-offsite-check.timer`.
-    - `pull --expect-snapshot-sha256 H` (now **required**) downloads into a new directory and re-hashes each file
+    - `pull --expect-snapshot-sha256 H [--ledger FILE]` (the pin is now **required**; with the source's push ledger
+      each file is fetched at its recorded `VersionId` and must hash to the recorded SHA-256, so a restore gets the
+      pushed, locked version even if a newer version was put since) downloads into a new directory and re-hashes each file
       against its recorded digest. An S3 object with no or an invalid `x-amz-meta-sha256` is refused
       (`remote_no_digest`, file kept aside as `.corrupt`), and one pulled snapshot must hash to H
       (`expected_snapshot_not_found` otherwise); the result names that snapshot. Then the owner procedure § 3.1.1.
   - **Safety.** Credentials only from a file (systemd credential); environment keys are refused. HTTPS endpoint only.
     One JSON line per run. Exit codes 0 / 1 / 2 / 3 / 4.
-- `scripts/v2/media-backup/tests/test_offsite.py`: 28 tests (12 added by the 2026-12-08 review fix; they count aws
-  invocations from the stand-in's `calls.log`). `tests/fake_aws.py` is an S3 **stand-in**, not OVHcloud; it now also
+- `scripts/v2/media-backup/tests/test_offsite.py`: 33 tests (12 added by the first 2026-12-08 review fix, which count
+  aws invocations from the stand-in's `calls.log`; 5 by the fresh-review fix: version/ETag recorded, replaced version
+  detected and restored by version, `--rehash`, missing lock never recorded, re-upload warning). The stand-in now
+  models a versioned bucket (VersionId per put, `--version-id` on HEAD/GET, ETag computed from the current bytes). `tests/fake_aws.py` is an S3 **stand-in**, not OVHcloud; it now also
   answers `get-object-retention` and can drop lock headers (`FAKE_S3_DROP_LOCK`). Full media-backup suite on the
-  macOS host (Python 3.9.6): **96 tests OK** (`python3 -I -W error -m unittest discover -s
+  macOS host (Python 3.9.6): **101 tests OK** (`python3 -I -W error -m unittest discover -s
   scripts/v2/media-backup/tests`).
 - `docs/v2-phase07c/ops/systemd/`. **This supersedes `docs/v2-phase07b/ops/systemd/`**, whose `ExecStart='exec … >
   new && mv …'` never ran the `mv`: the `exec` replaces the shell. So `last-run.json` was never written and the
@@ -210,8 +225,11 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
 
 `H` is the `snapshotSha256` recorded **out of band** (heartbeat body / release record), never read from the bucket.
 
-1. `python3 -I teka_media_offsite.py pull --s3-bucket … --s3-prefix … --s3-endpoint … --aws-profile ovh-media
-   --to NEWDIR --expect-snapshot-sha256 H` → exit 0; note `snapshot` (the name whose bytes hash to H). Any problem
+1. Copy the push ledger `/var/lib/teka-v2-media-offsite/ledger.jsonl` from the WEB VPS (no secret: names, sizes,
+   digests, version ids). Then `python3 -I teka_media_offsite.py pull --s3-bucket … --s3-prefix … --s3-endpoint …
+   --aws-profile ovh-media --to NEWDIR --expect-snapshot-sha256 H --ledger LEDGER` → exit 0 (without the ledger, if
+   the WEB VPS is lost, the pull takes the current versions; any replaced one then fails its digest or the pinned
+   verify); note `snapshot` (the name whose bytes hash to H). Any problem
    (`remote_digest_mismatch`, `remote_no_digest`, `expected_snapshot_not_found`) stops the restore.
 2. `python3 -I teka_media_backup.py verify --repo NEWDIR --snapshot NAME --deep --identity KEY
    --expect-snapshot-sha256 H` → exit 0.
@@ -228,6 +246,11 @@ The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one 
 - the fake aws stand-in;
 - a local stub HTTP endpoint for heartbeats;
 - a `ReadWritePaths` drop-in for the stand-in.
+
+Rerun after the fresh-review fix (commit `b035472`): `…/phase07c/ops/systemd-lab-r6-review2-b035472/`: `exit` =
+`lab exit=0`, **80/80 PASS**. New steps: the plain byte flip fails the daily unit (`remote_etag_changed`, alert); a
+new version with the original size and metadata fails the weekly full-check unit (`remote_new_version`); a pull with
+the copied ledger fetches the pushed versions and passes the pinned deep verify.
 
 Rerun after the 2026-12-08 review fix (commit `67ea277`, branch `claude/v2-p07c-ops-fix`):
 `…/phase07c/ops/systemd-lab-r5-opsfix-67ea277/`: `exit` = `lab exit=0`, **73/73 PASS**. New steps: the env file
@@ -254,7 +277,7 @@ Previous run `…/phase07c/ops/systemd-lab-r4/`: `exit` = `lab exit=0`, **62/62 
 | Failure → alert | recipients drift (`recipients_mismatch`) → unit failed, `/fail` alert, no heartbeat |
 | Interrupted write | backup SIGKILLed mid-run (tmp in use, unit activating) → Result `signal`, alert, off-site NOT started; rerun OK; deep verify of all 3 snapshots OK |
 | Interrupted copy | rsync killed (default, and `--partial --inplace`) and rclone killed: each partial copy **fails** the pinned verify; a rerun completes and passes. **rclone copies in parallel and had published a snapshot whose object was still incomplete** (`object_altered`); rsync, by alphabetical luck, had not reached `snapshots/`. Our tool orders snapshots last |
-| Tampered / incomplete destination | a byte flipped → pull `remote_digest_mismatch`; the off-site unit's ledger check fails → alert. Bytes and metadata both forged → caught by the pinned `verify --expect-snapshot-sha256`. Newest snapshot removed → pinned verify of `latest` refused |
+| Tampered / incomplete destination | r1–r4 (correction 2026-12-08): a byte flipped → pull `remote_digest_mismatch`; the unit's check failed only **after** the metadata was also forged. The earlier claim that the plain byte flip failed the unit's ledger check was wrong: that check compared size + metadata only. Since r6 the plain byte flip fails the daily unit by itself (`remote_etag_changed`, alert), and a new version with the original metadata fails the weekly full check (`remote_new_version`); a pull with the ledger fetches the pushed versions and passes the pinned deep verify. Bytes and metadata both forged → caught by the pinned `verify --expect-snapshot-sha256`. Newest snapshot removed → pull `expected_snapshot_not_found`, pinned verify refused |
 | Off-site restore (owner procedure) | pull → deep verify pinned → restore pinned → `diff -r` with the live root and `compare`: all exit 0 |
 | Least privilege | repo parent 0700, owned by the backup user; another user cannot list it; the backup user cannot write the media root; the off-site sandbox cannot write the repository or read the media root |
 

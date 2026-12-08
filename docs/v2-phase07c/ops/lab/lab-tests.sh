@@ -242,6 +242,13 @@ B=/srv/fake-s3/buckets/ovh-vps-db-backups-2026/media/teka-v2
 OBJ=$(ls "$B/objects" | grep -v '__' | head -1)
 printf 'Z' | dd of="$B/objects/$OBJ" bs=1 seek=100 conv=notrunc status=none
 step tampered_offsite_pull_detects nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled2 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}"
+# Review M-1: the PLAIN byte flip (size and x-amz-meta-sha256 unchanged) must fail the daily unit's check by itself.
+: >/var/log/stub.log
+step byteflip_offsite_unit_check_fails nz systemctl start teka-v2-media-offsite.service
+wait_inactive teka-v2-media-offsite.service >/dev/null; sleep 2
+step byteflip_offsite_alert 0 stub_has "/alert/teka-v2-media-offsite/fail"
+step byteflip_reported_as_etag_change 0 bash -c "journalctl --no-pager -o cat -u teka-v2-media-offsite.service | grep -q remote_etag_changed"
+systemctl reset-failed
 python3 -I - "$B/objects/$OBJ" <<'PY'
 import hashlib, json, sys
 p = sys.argv[1]; m = json.load(open(p + ".__meta.json"))
@@ -255,6 +262,20 @@ systemctl reset-failed; : >/var/log/stub.log
 step tampered_weekly_full_check_fails nz bash -c "systemctl start teka-v2-media-offsite-check.service; systemctl show -p Result --value teka-v2-media-offsite-check.service | grep -qx success"
 wait_inactive teka-v2-media-offsite-check.service >/dev/null; sleep 2
 step tampered_weekly_full_check_alert 0 stub_has "/alert/teka-v2-media-offsite/fail"
+# Review M-1: a NEW VERSION under a pushed key (what a holder of the write credential can do on a versioned, locked
+# bucket): same size, the ORIGINAL x-amz-meta-sha256, other bytes. The weekly full check reports remote_new_version; a
+# pull given the source's ledger fetches the pushed versions and passes the pinned deep verify.
+OBJ2=$(ls "$B/objects" | grep -v '__' | sed -n 2p)
+SHA2=$(python3 -I -c 'import json,sys; print([e for e in map(json.loads, open(sys.argv[1])) if e["name"] == "objects/" + sys.argv[2]][-1]["sha256"])' /var/lib/teka-v2-media-offsite/ledger.jsonl "$OBJ2")
+head -c "$(stat -c %s "$B/objects/$OBJ2")" /dev/zero >/root/replacement
+aws --endpoint-url http://stand-in s3api put-object --bucket ovh-vps-db-backups-2026 --key "media/teka-v2/objects/$OBJ2" --body /root/replacement --metadata "sha256=$SHA2" >>"$O/steps.log" 2>&1
+systemctl reset-failed; : >/var/log/stub.log
+step replaced_version_full_check_fails nz bash -c "systemctl start teka-v2-media-offsite-check.service; systemctl show -p Result --value teka-v2-media-offsite-check.service | grep -qx success"
+step replaced_version_reported 0 bash -c "journalctl --no-pager -o cat -u teka-v2-media-offsite-check.service | grep -q remote_new_version"
+cp /var/lib/teka-v2-media-offsite/ledger.jsonl /root/offsite-ledger.jsonl
+step offsite_pull_by_ledger_versions 0 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled-v --expect-snapshot-sha256 "$SNAP" --ledger /root/offsite-ledger.jsonl "${S3A[@]}"
+step offsite_pull_by_ledger_versions_verify_pinned 0 bash -c "n=\$(ls /root/pulled-v/snapshots | tail -1); python3 -I '$T/teka_media_backup.py' verify --repo /root/pulled-v --snapshot \"\$n\" --deep --identity /root/owner/identity.txt --expect-snapshot-sha256 '$SNAP'"
+systemctl reset-failed
 rm -rf /root/pulled3
 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled3 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}" >>"$O/steps.log" 2>&1
 step forged_metadata_caught_by_pinned_verify nz python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled3 --snapshot all --expect-snapshot-sha256 "$SNAP"

@@ -6,6 +6,10 @@ refuses a PUT on a key whose COMPLIANCE retention is still running (object lock)
 Every call is one JSON line in $FAKE_S3_ROOT/calls.log (tests count aws invocations from it).
 Optional fault injection for tests: $FAKE_S3_FAIL_PUT_AFTER=N fails the (N+1)-th put; $FAKE_S3_SLOW_PUT=seconds;
 $FAKE_S3_DROP_LOCK=1 stores objects WITHOUT their requested retention (a provider/bucket that ignores lock headers).
+Versioned bucket model: every put creates a new VersionId (v1, v2, ... per key; the bytes and metadata of each version
+are kept as <key>.__ver.<id>[.__meta.json]); the current version is <key> + <key>.__meta.json. HEAD reports VersionId
+and an ETag computed from the CURRENT bytes (MD5, as S3 for a single-part upload without SSE-KMS/SSE-C), so even a byte
+flipped in place on the stand-in's disk changes the ETag. head-object / get-object accept --version-id.
 """
 import base64
 import datetime as dt
@@ -41,11 +45,19 @@ def main(argv):
         bucket, key = opt(args, "--bucket"), opt(args, "--key")
         obj = os.path.join(ROOT, "buckets", bucket, key)
         meta = obj + ".__meta.json"
+        vid = opt(args, "--version-id")
+        if vid and op in ("head-object", "get-object"):
+            obj = os.path.join(ROOT, "buckets", bucket, key) + ".__ver." + vid
+            meta = obj + ".__meta.json"
+            if not os.path.isfile(obj):
+                die("An error occurred (404) when calling the HeadObject operation: NoSuchVersion")
         if op == "head-object":
             if not os.path.isfile(obj):
                 die("An error occurred (404) when calling the HeadObject operation: Not Found")
             m = json.load(open(meta))
-            print(json.dumps({"ContentLength": os.path.getsize(obj), "Metadata": m.get("Metadata", {}), "ObjectLockMode": m.get("mode"), "ObjectLockRetainUntilDate": m.get("until")}))
+            with open(obj, "rb") as fh:
+                etag = '"' + hashlib.md5(fh.read()).hexdigest() + '"'
+            print(json.dumps({"ContentLength": os.path.getsize(obj), "ETag": etag, "VersionId": m.get("version"), "Metadata": m.get("Metadata", {}), "ObjectLockMode": m.get("mode"), "ObjectLockRetainUntilDate": m.get("until")}))
             return 0
         if op == "put-object":
             n = int(open(os.path.join(ROOT, "puts")).read()) if os.path.exists(os.path.join(ROOT, "puts")) else 0
@@ -58,11 +70,8 @@ def main(argv):
             md5 = opt(args, "--content-md5")
             if md5 and base64.b64encode(hashlib.md5(body).digest()).decode() != md5:
                 die("An error occurred (BadDigest) when calling the PutObject operation", 254)
-            if os.path.isfile(obj):
-                m = json.load(open(meta))
-                if m.get("mode") == "COMPLIANCE" and m.get("until", "") > dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"):
-                    # Versioned + locked: a new version would be created in S3; the stand-in keeps the old one aside.
-                    shutil.copy(obj, obj + f".__v{int(time.time() * 1e6)}")
+            prev = json.load(open(meta)).get("version", "v0") if os.path.isfile(obj) else "v0"
+            version = "v" + str(int(prev[1:]) + 1)  # versioned bucket: older versions stay (.__ver.<id>)
             os.makedirs(os.path.dirname(obj), exist_ok=True)
             tmp = obj + ".__partial"
             with open(tmp, "wb") as fh:  # atomic like S3: the key appears complete or not at all
@@ -76,10 +85,13 @@ def main(argv):
             mode, until = opt(args, "--object-lock-mode"), opt(args, "--object-lock-retain-until-date")
             if os.environ.get("FAKE_S3_DROP_LOCK"):
                 mode = until = None
-            json.dump({"Metadata": md, "mode": mode, "until": until}, open(meta, "w"))
+            rec = {"Metadata": md, "mode": mode, "until": until, "version": version}
+            shutil.copy(tmp, obj + ".__ver." + version)
+            json.dump(rec, open(obj + ".__ver." + version + ".__meta.json", "w"))
+            json.dump(rec, open(meta, "w"))
             os.replace(tmp, obj)
             open(os.path.join(ROOT, "puts"), "w").write(str(n + 1))
-            print(json.dumps({"ETag": '"' + hashlib.md5(body).hexdigest() + '"'}))
+            print(json.dumps({"ETag": '"' + hashlib.md5(body).hexdigest() + '"', "VersionId": version}))
             return 0
         if op == "get-object-retention":
             if not os.path.isfile(obj):
