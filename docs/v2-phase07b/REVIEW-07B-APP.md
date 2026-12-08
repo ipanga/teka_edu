@@ -23,3 +23,15 @@ route; `edition_closed`/`run_ended` message matches the server; one clock (`pilo
 | NOTE-8 | `decideFamilyMode` adds queries per family page in release deployments | Open, measure before production | Debt TD-14 |
 | NOTE-9 | `feature.ts` header stale; calendar redirect dropped `?mois`; dead branch; archived child « Changer de classe » | `?mois` **fixed**; archived children return early (no class section, checked); header/dead branch left (cosmetic) | Code |
 | NOTE-10 | e2e does not cover calendar/progress pages, redirects, isolation, AddChild V2, corrected-run message | Partly covered by walkthrough scripts and the isolation probe (not in the e2e suite) | Debt TD-15 |
+
+## Second fresh-context review of the fixes (2026-12-08)
+Confirmed: theme selector cannot reach V1 pages (`data-family="v2"` only from AppShell's per-household mode;
+`.teka-phase01` only in V2 components); `?mois` redirect anchored, no open redirect; programme SQL handles a null
+calendar; no authorization change. Found and fixed in 5d2c91c:
+- MAJOR-B: the MINOR-3 fix filtered `runsOf` by the current enrollment for the **calendar** too, on the false
+  premise that RLS hides earlier enrollments (it does not); lessons completed in an earlier class would show « new »
+  in the calendar while the library said « terminé ». Now only the progress page filters by enrollment.
+- MINOR-C: « Mon foyer » sat in a row rendered only for owners or archived profiles; the row now renders for every
+  V2 household.
+Verified after: unit 1663/1663, e2e Chromium/WebKit 16/16 and Firefox 3/3 on build 8, walkthroughs (progress:
+« 7 jeux terminés sur 32 jours d’école proposés » for Bisi on 14 Oct = 22 Sept + 10 Oct school days).

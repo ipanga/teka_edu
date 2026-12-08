@@ -25,4 +25,21 @@ before the fix). After: Python 30 OK, builder 16/16, unit 1663, typecheck and li
 (`phase07b-ops/checks-f7a11a5/exit`); rehearsal 81/81 steps, exit 0
 (`phase07b-ops/rehearsal-20261208T110657Z/exit`), including the new refusals. Minors 9, 12 and the notes are
 documented as known limits in `docs/v2-phase07b/ops/README.md`. Not exercised by the rehearsal: dirty-builder refusal
-and M1 recovery (unit tests only). The fixes were re-checked by a second fresh-context review: see below.
+and M1 recovery (unit tests only). The fixes were re-checked by a second fresh-context review (below).
+
+## Second fresh-context review (2026-12-08, read-only, own probes on synthetic stores)
+Confirmed correct: M2 path-traversal guards (forged names, symlink tar members, DB object name), M1 adoption cannot
+take in a wrong object, M3 mode/recipient logic and the systemd `ExecStartPre`, M4 provenance. Found:
+
+| # | Finding | Fix (ops commit b39f7a5, merged 4ecce1f) |
+|---|---|---|
+| MAJOR-A | `write_exclusive` created the final name before writing: a kill left an empty index/snapshot/config and every later run failed (reproduced) | `write_atomic` (tmp + fsync + link + dir fsync); empty/invalid index orphaned and rebuilt; corrupt snapshot/config refused (`snapshot_corrupt`, `repo_config_corrupt`), never deleted |
+| MINOR-D | Existing root-file / DB objects reused unchecked (zero-length object adopted) | `reusable_object` check before reuse; plaintext objects fsynced |
+| MINOR-E | Forged index/snapshot without `sha256` crashed with a traceback and left `.partial-*` | full schema validation (`snapshot_invalid`, `index_invalid`); partial dir removed |
+| MINOR-F | Failed root-file / DB-dump restores left at final names; `--identity` checked late | `.corrupt-<name>` placement; identity checked before creating the target; fsync |
+| notes | `.partial-*` + no `--required-digests` in the unit; `--first-release` unchecked against `--ledger`; dirty check ignores gitignored files; git attribute sources | known limits in `ops/README.md`; `core.attributesFile=/dev/null` + refusal of `info/attributes` (tested) |
+
+Fail-before: `EV/phase07b-ops/review2-fixes-before/` (11 Python + 1 builder test failing before). After: Python
+43 OK, builder 17/17, unit 1664, typecheck/lint clean (`EV/phase07b-ops/checks-b39f7a5/exit`); rehearsal 84/84
+(`EV/phase07b-ops/rehearsal-20261208T112044Z/exit`). **The round-2 fixes have not had a third independent review:
+one is required before any production installation of the backup tool.**
