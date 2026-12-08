@@ -88,7 +88,8 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag-oc
 /* 07-B.1 (§6): public header/footer and the sidebar column on the cream page (were the V1 off-white / hairline). */
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .pub-head { background: var(--oka-cream); border-bottom: 2px solid var(--oka-line-soft); }
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .pub-foot { border-top: 2px solid var(--oka-line-soft); }
-html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .app { background: linear-gradient(90deg, #FFF1D2 calc(var(--sidebar-w) - 2px), var(--oka-line-soft) calc(var(--sidebar-w) - 2px), var(--oka-line-soft) var(--sidebar-w), transparent var(--sidebar-w)); }
+/* Sidebar column tint: desktop only (below 900px the sidebar is hidden and globals.css drops the column background). */
+@media (min-width: 900px) { html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .app { background: linear-gradient(90deg, #FFF1D2 calc(var(--sidebar-w) - 2px), var(--oka-line-soft) calc(var(--sidebar-w) - 2px), var(--oka-line-soft) var(--sidebar-w), transparent var(--sidebar-w)); } }
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sidebar { border-right: 0; }
 
 /* Third level marker (V2 Moyenne section) */
