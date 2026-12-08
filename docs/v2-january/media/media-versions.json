@@ -1,0 +1,8 @@
+{
+ "schema": "teka-v2-media-versions/1",
+ "note": "Rule O-3 (MONTHLY-PLAYBOOK.md): a clip whose bytes differ from an earlier January media root under the same mediaId@version gets the next version. Read by docs/v2-october/tools/fill-media.py; enforced by build-october-media.py --prior-root. Phase 07-B (2026-12-08, review 07-A Q-6/Q-7): ms0120-3 INTRO re-worded (no « Regarde : », example result not a choice) and ms0107-2 INTRO re-worded (« Certains noms sont courts… ») -> @2.",
+ "audio": {
+  "MED2-JAN-V-MS-0107-2-INTRO": 2,
+  "MED2-JAN-V-MS-0120-3-INTRO": 2
+ }
+}

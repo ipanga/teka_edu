@@ -11,7 +11,7 @@
     "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
-      "titleFr": "Vacances : les syllabes des animaux",
+      "titleFr": "Vacances : les syllabes des mots",
       "parentSummaryFr": "C’est une activité facultative des vacances : elle revoit en jouant ce qui a été fait avant, et rien ne dépend d’elle ensuite. Votre enfant dit le nom d’objets et d’animaux en tapant les morceaux du mot (les syllabes) et range les images : un clap ou deux claps. À la maison, si vous voulez, tapez ensemble le prénom de chaque personne de la famille. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.MS.01"
@@ -113,7 +113,7 @@
           "key": "ms0107-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.MS.01",
-          "introFr": "Certains noms d’animaux sont courts, d’autres plus longs. Tape chaque nom dans tes mains.",
+          "introFr": "Certains noms sont courts, d’autres plus longs. Tape chaque nom dans tes mains.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
@@ -153,7 +153,7 @@
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0107-2-INTRO",
-            "version": 1
+            "version": 2
           },
           "promptAudio": {
             "mediaId": "MED2-JAN-V-MS-0107-2-PROMPT",
@@ -453,7 +453,7 @@
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-2-INTRO",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"
@@ -461,7 +461,7 @@
         "usedBy": [
           "MS:ms0107-2:intro_audio"
         ],
-        "transcriptFr": "Certains noms d’animaux sont courts, d’autres plus longs. Tape chaque nom dans tes mains."
+        "transcriptFr": "Certains noms sont courts, d’autres plus longs. Tape chaque nom dans tes mains."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0107-2-PROMPT",
