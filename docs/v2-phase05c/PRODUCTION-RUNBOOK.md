@@ -94,6 +94,11 @@ each holds a regular `manifest.json` whose sha256 equals the directory name; no 
 group/world-writable; the optional common digest exists. Mounted read-only (`rw=false` re-checked from `docker inspect`
 after start; any other value rolls back).
 
+**MH-2 (added 2026-12-08, Phase 07-B):** the media root is append-only. Never delete, move, edit or overwrite a manifest
+root `<root>/<sha256>/` or a file in it, also not after a correction or a new month; every release runs the byte check of
+`docs/v2-phase07b/ops/MEDIA-BACKUP.md` § 5 (backup `compare`, MH-2-checked backup, `media-history-check.ts`) and stops on
+any failure.
+
 ## 2. Enable and disable
 
 ```sh

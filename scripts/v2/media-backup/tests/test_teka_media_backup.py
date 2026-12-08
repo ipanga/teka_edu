@@ -1,0 +1,291 @@
+"""Unit tests of teka_media_backup.py on synthetic, fictional stores in temporary directories.
+
+Run: python3 -I -m unittest discover -s scripts/v2/media-backup/tests -v
+The age tests run only when the `age` and `age-keygen` binaries exist (a disposable key is generated per test).
+"""
+import hashlib
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import teka_media_backup as mb  # noqa: E402
+
+HAVE_AGE = shutil.which("age") is not None and shutil.which("age-keygen") is not None
+
+
+def jload(path):
+    with open(path, "rb") as fh:
+        return json.loads(fh.read())
+
+
+def readb(path):
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def add_manifest_dir(root: str, tag: str, media: int = 3) -> str:
+    """One content-addressed manifest directory with `media` fictional files. Returns its digest."""
+    files = {}
+    for i in range(media):
+        body = f"FICTIF {tag} media {i}".encode() * (i + 1)
+        files[f"{sha(body)}.{'webp' if i % 2 else 'wav'}"] = body
+    manifest = json.dumps({"schema": "fictif", "tag": tag, "files": sorted(files)}, sort_keys=True).encode()
+    digest = sha(manifest)
+    d = os.path.join(root, digest)
+    os.mkdir(d)
+    with open(os.path.join(d, "manifest.json"), "wb") as fh:
+        fh.write(manifest)
+    for n, b in files.items():
+        with open(os.path.join(d, n), "wb") as fh:
+            fh.write(b)
+    return digest
+
+
+def run(*argv):
+    import io
+    from contextlib import redirect_stdout
+
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = mb.main(list(argv))
+    return code, json.loads(buf.getvalue())
+
+
+def tree_hashes(root: str):
+    out = {}
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            p = os.path.join(dp, f)
+            out[os.path.relpath(p, root)] = sha(readb(p))
+    return out
+
+
+def make_writable(root: str):
+    for dp, dns, fs in os.walk(root):
+        os.chmod(dp, 0o755)
+        for f in fs:
+            os.chmod(os.path.join(dp, f), 0o644)
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="teka-mb-test-")
+        self.src = os.path.join(self.tmp, "store")
+        os.mkdir(self.src)
+        self.d1 = add_manifest_dir(self.src, "septembre")
+        self.d2 = add_manifest_dir(self.src, "octobre", media=4)
+        with open(os.path.join(self.src, "manifests.txt"), "w") as fh:
+            fh.write(f"{self.d2}\n{self.d1}\n")
+        self.repo = os.path.join(self.tmp, "repo")
+        self.dump = os.path.join(self.tmp, "db.dump")
+        with open(self.dump, "wb") as fh:
+            fh.write(b"FICTIF pg_dump bytes" * 100)
+
+    def tearDown(self):
+        make_writable(self.tmp)
+        shutil.rmtree(self.tmp)
+
+    def backup(self, *extra, stamp="20261208T100000Z"):
+        return run("backup", "--media-root", self.src, "--repo", self.repo, "--stamp", stamp, *extra)
+
+
+class PlainTests(Base):
+    def test_backup_verify_restore_is_byte_identical_with_db(self):
+        code, out = self.backup("--db-dump", self.dump)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["manifestDirs"], 2)
+        self.assertEqual(out["newManifestDirs"], 2)
+        self.assertEqual(run("verify", "--repo", self.repo, "--deep")[0], 0)
+        target = os.path.join(self.tmp, "restored")
+        dbout = os.path.join(self.tmp, "restored.dump")
+        code, out = run("restore", "--repo", self.repo, "--target", target, "--db-out", dbout)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(tree_hashes(self.src), tree_hashes(target))
+        self.assertEqual(readb(self.dump), readb(dbout))
+        # read-only after restore
+        self.assertFalse(os.stat(target).st_mode & stat.S_IWUSR)
+        self.assertEqual(run("compare", "--repo", self.repo, "--tree", target)[0], 0)
+
+    def test_second_backup_is_incremental_and_tar_is_deterministic(self):
+        self.assertEqual(self.backup()[0], 0)
+        idx1 = jload(os.path.join(self.repo, "index", self.d1 + ".json"))
+        d3 = add_manifest_dir(self.src, "novembre")
+        code, out = self.backup(stamp="20261209T100000Z")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["newManifestDirs"], 1)
+        self.assertEqual(out["manifestDirs"], 3)
+        # same directory -> same tar bytes, built twice
+        t1 = os.path.join(self.tmp, "a.tar")
+        t2 = os.path.join(self.tmp, "b.tar")
+        self.assertEqual(mb.deterministic_tar(os.path.join(self.src, self.d1), idx1["files"], t1), idx1["tarSha256"])
+        self.assertEqual(mb.deterministic_tar(os.path.join(self.src, self.d1), idx1["files"], t2), idx1["tarSha256"])
+        self.assertIn(d3, [d["digest"] for d in jload(os.path.join(self.repo, "snapshots", "20261209T100000Z.json"))["manifestDirs"]])
+
+    def test_old_manifest_root_deleted_is_refused_mh2(self):
+        self.assertEqual(self.backup()[0], 0)
+        shutil.rmtree(os.path.join(self.src, self.d1))
+        code, out = self.backup(stamp="20261209T100000Z")
+        self.assertEqual(code, 3)
+        self.assertEqual(out["code"], "manifest_root_deleted")
+        self.assertEqual(len(os.listdir(os.path.join(self.repo, "snapshots"))), 1)
+
+    def test_manifest_root_rewritten_is_refused_mh2(self):
+        self.assertEqual(self.backup()[0], 0)
+        extra = b"FICTIF new file"
+        with open(os.path.join(self.src, self.d1, f"{sha(extra)}.wav"), "wb") as fh:
+            fh.write(extra)
+        code, out = self.backup(stamp="20261209T100000Z")
+        self.assertEqual((code, out["code"]), (3, "manifest_root_changed"))
+
+    def test_corrupt_source_media_is_refused_before_any_write(self):
+        name = next(n for n in os.listdir(os.path.join(self.src, self.d2)) if n != "manifest.json")
+        with open(os.path.join(self.src, self.d2, name), "r+b") as fh:
+            fh.write(b"X")
+        code, out = self.backup()
+        self.assertEqual((code, out["code"]), (3, "media_file_corrupt"))
+        self.assertEqual(os.listdir(os.path.join(self.repo, "objects")), [])
+
+    def test_manifest_not_matching_directory_is_refused(self):
+        with open(os.path.join(self.src, self.d1, "manifest.json"), "ab") as fh:
+            fh.write(b" ")
+        self.assertEqual(self.backup()[1]["code"], "manifest_digest_mismatch")
+
+    def test_symlink_in_store_is_refused(self):
+        os.symlink(os.path.join(self.src, self.d1), os.path.join(self.src, "a" * 64))
+        self.assertEqual(self.backup()[1]["code"], "unexpected_entry")
+
+    def test_required_digest_from_database_must_be_present(self):
+        req = os.path.join(self.tmp, "required.txt")
+        with open(req, "w") as fh:
+            fh.write(f"{self.d1}\n{'f' * 64}\n")
+        code, out = self.backup("--required-digests", req)
+        self.assertEqual((code, out["code"]), (3, "required_manifest_missing"))
+        with open(req, "w") as fh:
+            fh.write(f"{self.d1}\n{self.d2}\n")
+        code, out = self.backup("--required-digests", req)
+        self.assertEqual((code, out["requiredDigests"]), (0, 2))
+
+    def test_verify_detects_altered_and_missing_objects(self):
+        self.assertEqual(self.backup("--db-dump", self.dump)[0], 0)
+        objs = os.path.join(self.repo, "objects")
+        o1 = os.path.join(objs, self.d1 + ".tar")
+        os.chmod(o1, 0o644)
+        with open(o1, "r+b") as fh:
+            fh.seek(600)
+            fh.write(b"Z")
+        os.unlink(os.path.join(objs, self.d2 + ".tar"))
+        code, out = run("verify", "--repo", self.repo)
+        self.assertEqual(code, 1)
+        self.assertEqual(sorted(p["code"] for p in out["problems"]), ["object_altered", "object_missing"])
+
+    def test_deep_verify_detects_member_altered_behind_a_consistent_object_hash(self):
+        # An attacker who rewrites object AND snapshot hash is still caught by the index (member hashes).
+        self.assertEqual(self.backup()[0], 0)
+        idx_path = os.path.join(self.repo, "index", self.d1 + ".json")
+        idx = jload(idx_path)
+        bad = os.path.join(self.tmp, "bad")
+        shutil.copytree(os.path.join(self.src, self.d1), bad)
+        victim = next(f["name"] for f in idx["files"] if f["name"] != "manifest.json")
+        with open(os.path.join(bad, victim), "r+b") as fh:
+            fh.write(b"Q")
+        obj = os.path.join(self.repo, "objects", self.d1 + ".tar")
+        os.chmod(obj, 0o644)
+        os.unlink(obj)
+        new_tar = os.path.join(self.tmp, "x.tar")
+        mb.deterministic_tar(bad, idx["files"], new_tar)
+        shutil.copyfile(new_tar, obj)
+        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap = jload(snap_path)
+        for d in snap["manifestDirs"]:
+            if d["digest"] == self.d1:
+                d["objectSha256"] = mb.sha256_file(obj)
+        os.chmod(snap_path, 0o644)
+        with open(snap_path, "w") as fh:
+            json.dump(snap, fh)
+        self.assertEqual(run("verify", "--repo", self.repo)[0], 0)  # shallow trusts the snapshot
+        code, out = run("verify", "--repo", self.repo, "--deep")
+        self.assertEqual(code, 1)
+        self.assertIn("member_altered", [p["code"] for p in out["problems"]])
+
+    def test_compare_detects_altered_missing_and_extra_files_on_a_restored_tree(self):
+        self.assertEqual(self.backup()[0], 0)
+        target = os.path.join(self.tmp, "restored")
+        self.assertEqual(run("restore", "--repo", self.repo, "--target", target, "--writable")[0], 0)
+        files = sorted(n for n in os.listdir(os.path.join(target, self.d2)) if n != "manifest.json")
+        with open(os.path.join(target, self.d2, files[0]), "r+b") as fh:
+            fh.write(b"!")
+        os.unlink(os.path.join(target, self.d2, files[1]))
+        with open(os.path.join(target, self.d1, "stray.txt"), "w") as fh:
+            fh.write("x")
+        code, out = run("compare", "--repo", self.repo, "--tree", target)
+        self.assertEqual(code, 1)
+        self.assertEqual(sorted(p["code"] for p in out["problems"]), ["extra_file", "file_altered", "file_missing"])
+
+    def test_restore_refuses_a_non_empty_target(self):
+        self.assertEqual(self.backup()[0], 0)
+        target = os.path.join(self.tmp, "busy")
+        os.mkdir(target)
+        open(os.path.join(target, "x"), "w").close()
+        self.assertEqual(run("restore", "--repo", self.repo, "--target", target)[1]["code"], "target_not_empty")
+
+    def test_restore_reports_a_missing_object(self):
+        self.assertEqual(self.backup()[0], 0)
+        os.unlink(os.path.join(self.repo, "objects", self.d1 + ".tar"))
+        code, out = run("restore", "--repo", self.repo, "--target", os.path.join(self.tmp, "r"))
+        self.assertEqual(code, 1)
+        self.assertEqual([p["code"] for p in out["problems"]], ["object_missing"])
+
+    def test_repo_inside_source_is_refused(self):
+        code, out = run("backup", "--media-root", self.src, "--repo", os.path.join(self.src, "bk"))
+        self.assertEqual(out["code"], "repo_overlaps_source")
+
+
+@unittest.skipUnless(HAVE_AGE, "age not installed")
+class AgeTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.identity = os.path.join(self.tmp, "identity.txt")
+        subprocess.run(["age-keygen", "-o", self.identity], check=True, capture_output=True)
+        pub = subprocess.run(["age-keygen", "-y", self.identity], check=True, capture_output=True, text=True).stdout.strip()
+        self.recipients = os.path.join(self.tmp, "recipients.txt")
+        with open(self.recipients, "w") as fh:
+            fh.write(pub + "\n")
+
+    def test_encrypted_backup_needs_the_identity_and_restores_identically(self):
+        code, out = self.backup("--encrypt-to", self.recipients, "--db-dump", self.dump)
+        self.assertEqual((code, out["encryption"]), (0, "age"), out)
+        # objects are not plaintext tars
+        obj = readb(os.path.join(self.repo, "objects", self.d1 + ".tar.age"))
+        self.assertTrue(obj.startswith(b"age-encryption.org/v1"))
+        self.assertEqual(run("verify", "--repo", self.repo)[0], 0)  # shallow works without the identity
+        self.assertEqual(run("verify", "--repo", self.repo, "--deep")[0], 2)  # deep needs it
+        self.assertEqual(run("verify", "--repo", self.repo, "--deep", "--identity", self.identity)[0], 0)
+        target = os.path.join(self.tmp, "restored")
+        dbout = os.path.join(self.tmp, "restored.dump")
+        code, out = run("restore", "--repo", self.repo, "--target", target, "--identity", self.identity, "--db-out", dbout)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(tree_hashes(self.src), tree_hashes(target))
+        self.assertEqual(readb(self.dump), readb(dbout))
+
+    def test_wrong_identity_fails_closed(self):
+        self.assertEqual(self.backup("--encrypt-to", self.recipients)[0], 0)
+        other = os.path.join(self.tmp, "other.txt")
+        subprocess.run(["age-keygen", "-o", other], check=True, capture_output=True)
+        code, out = run("verify", "--repo", self.repo, "--deep", "--identity", other)
+        self.assertEqual(code, 1)
+        self.assertTrue(all(p["code"] == "decrypt_failed" for p in out["problems"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

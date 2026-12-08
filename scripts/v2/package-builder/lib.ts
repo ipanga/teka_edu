@@ -1,0 +1,523 @@
+/**
+ * TEKA-V2-P07B B2: production lesson-package builder (OFFLINE; docs/v2-phase07b/ops/PACKAGE-BUILDER.md).
+ *
+ * Turns one reviewed month (content at a Git commit + the month's verified media root) into the canonical production
+ * package that release-lib's loadPackage / publishPackage accept (`teka-v2-canonical-package/1`, contentOrigin
+ * "canonical", release media manifest `teka-v2-release-media/1`), plus a release manifest that names every input and
+ * every output byte. Same inputs -> byte-identical output (canonical JSON, sorted editions and assets, no clock, no
+ * path, no random value).
+ *
+ * Validation, all refusing (nothing is written to the requested output unless everything passes):
+ *   - the month validator (scripts/v2/month.ts, mode full) on the exported tree of the commit;
+ *   - every candidate pinned to the media root exactly as the publish tool pins it (mediaId@version, kind, French text,
+ *     bytes re-hashed), then the server's own pilotMediaIssues;
+ *   - grade / calendar mapping: date inside the month and the calendar range, an ELIGIBLE school day of the foundations
+ *     calendar of the same commit, one route (grade, date, slot 1) per edition, grade in the pilot grade list;
+ *   - append-only pins: a lessonKey@version already in the ledger keeps its content pin; a changed lesson becomes
+ *     version N+1 superseding N (resume policy closed); an unchanged one is left out;
+ *   - append-only media: an id@version present in any earlier manifest (prior store or manifest files) must keep its
+ *     exact SHA-256 (rule O-3 / MH-2);
+ *   - self-verification of the written directory with release-lib loadPackage (schema, fiction markers, pins, normal
+ *     form, media resolution, bytes) and of every file hash listed in the release manifest.
+ *
+ * It never connects to a database, never signs, approves or publishes anything, and never edits its inputs.
+ */
+import { createHash } from "node:crypto";
+import { constants as FSC, copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { canonicalJson, packageDigest, readFoundationsPackage } from "../../../src/server/v2/application/importer";
+import {
+  buildPilotMediaIndex,
+  PILOT_AUDIO_MIME,
+  PILOT_ILLUSTRATION_MIME,
+  PILOT_MEDIA_ELIGIBILITY,
+  PILOT_MEDIA_MANIFEST_MAX_BYTES,
+  PILOT_MEDIA_MAX_ASSETS,
+  PILOT_MEDIA_RELEASE_ELIGIBILITY,
+  PILOT_MEDIA_RELEASE_SCHEMA,
+  PILOT_MEDIA_SCHEMA,
+  pilotMediaIssues,
+  readPilotMediaFile,
+  type PilotMediaIndex,
+} from "../../../src/server/v2/pilot/media";
+import { calendarDayOn, expandCalendar } from "../../../src/server/v2/planning/calendar";
+import { mediaRefKey } from "../../../src/shared/contracts/v2/media";
+import { pilotLesson, pilotMediaUses, type PilotLesson } from "../../../src/shared/contracts/v2/pilot";
+import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_GRADES } from "../../../src/shared/contracts/v2/pilot-transport";
+import { pinCandidates, type PinnedCandidate } from "../media-history";
+import { loadMonthInput, MONTHS, readMonthFiles, validateMonth, type MonthConfig, type MonthName } from "../month";
+import { appendedPins, digestOf, loadPackage, PACKAGE_SCHEMA, ReleaseRefused, type Pin } from "../release-lib";
+
+export const BUILDER = "teka-v2-package-builder/1";
+export const RELEASE_MANIFEST_SCHEMA = "teka-v2-production-release-manifest/1";
+export const RELEASE_MANIFEST_FILE = "release-manifest.json";
+export const LEDGER_SCHEMA = "teka-v2-pin-ledger/1";
+const PACKAGE_MAX_BYTES = 4 * 1024 * 1024; // release-lib PACKAGE_MAX_BYTES
+const MAX_EDITIONS = 200; // release-lib canonicalPackage editions max
+const SLOT = 1;
+const MIME_EXT: Readonly<Record<string, string>> = { ...PILOT_ILLUSTRATION_MIME, ...PILOT_AUDIO_MIME };
+
+export class BuildRefused extends Error {
+  constructor(
+    readonly code: string,
+    /** Codes, slots, lesson keys and media ids only: never a path or file content. */
+    readonly detail: string = "",
+  ) {
+    super(detail ? `${code}: ${detail}` : code);
+    this.name = "BuildRefused";
+  }
+}
+const refuse = (code: string, detail?: string): never => {
+  throw new BuildRefused(code, detail);
+};
+export const sha256 = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
+
+/* ------------------------------------------------------------------ inputs */
+
+export type LedgerEntry = Pin;
+export type PriorManifest = { sha256: string; assets: ReadonlyMap<string, string> };
+
+/** A month a canonical package can be built for (month.ts configuration; September has its own validator and is not supported). */
+export function monthConfig(name: string): MonthConfig {
+  if (!Object.hasOwn(MONTHS, name)) refuse("month_unsupported", name.slice(0, 20));
+  return MONTHS[name as MonthName];
+}
+
+/** Ledger file: `{schema, pins:[{lessonKey, versionNo, contentPin}]}`; strict. */
+export function parseLedger(text: string): LedgerEntry[] {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return refuse("ledger_invalid", "json");
+  }
+  const doc = raw as { schema?: unknown; pins?: unknown };
+  if (!doc || doc.schema !== LEDGER_SCHEMA || !Array.isArray(doc.pins) || Object.keys(doc).length !== 2) refuse("ledger_invalid", "shape");
+  const pins = (doc.pins as unknown[]).map((p) => {
+    const e = p as Record<string, unknown>;
+    if (!e || Object.keys(e).length !== 3 || typeof e.lessonKey !== "string" || !Number.isInteger(e.versionNo) || typeof e.contentPin !== "string" || !/^[0-9a-f]{64}$/.test(e.contentPin))
+      refuse("ledger_invalid", "entry");
+    return { lessonKey: e.lessonKey as string, versionNo: e.versionNo as number, contentPin: e.contentPin as string };
+  });
+  // A ledger itself is append-only: no key@version twice with different pins.
+  const seen = new Map<string, string>();
+  for (const p of pins) {
+    const k = `${p.lessonKey}@${p.versionNo}`;
+    if (seen.has(k) && seen.get(k) !== p.contentPin) refuse("ledger_invalid", `pin conflict ${k}`);
+    seen.set(k, p.contentPin);
+  }
+  return pins;
+}
+
+export const ledgerText = (pins: readonly LedgerEntry[]) =>
+  canonicalJson({
+    schema: LEDGER_SCHEMA,
+    pins: [...pins].sort((a, b) => (a.lessonKey === b.lessonKey ? a.versionNo - b.versionNo : a.lessonKey < b.lessonKey ? -1 : 1)),
+  }) + "\n";
+
+/** Media ids of one manifest file (fixture or release schema), keyed mediaId@version -> sha256. */
+export function priorManifestFrom(bytes: Buffer): PriorManifest {
+  let raw: { schema?: unknown; assets?: unknown };
+  try {
+    raw = JSON.parse(bytes.toString("utf8")) as typeof raw;
+  } catch {
+    return refuse("prior_manifest_invalid", "json");
+  }
+  if ((raw?.schema !== PILOT_MEDIA_SCHEMA && raw?.schema !== PILOT_MEDIA_RELEASE_SCHEMA) || !Array.isArray(raw.assets)) refuse("prior_manifest_invalid", "schema");
+  const assets = new Map<string, string>();
+  for (const a of raw.assets as { mediaId?: unknown; version?: unknown; sha256?: unknown }[]) {
+    if (typeof a?.mediaId !== "string" || typeof a.version !== "number" || typeof a.sha256 !== "string") refuse("prior_manifest_invalid", "asset");
+    assets.set(`${a.mediaId as string}@${a.version as number}`, a.sha256 as string);
+  }
+  return { sha256: sha256(bytes), assets };
+}
+
+/** Every `<sha>/manifest.json` of a release (or fixture) store; the directory name must be the manifest's digest. */
+export function priorManifestsOfStore(store: string): PriorManifest[] {
+  const out: PriorManifest[] = [];
+  for (const name of readdirSync(store).sort()) {
+    if (!/^[0-9a-f]{64}$/.test(name)) continue;
+    const dir = path.join(store, name);
+    if (!lstatSync(dir).isDirectory()) refuse("prior_store_invalid", name.slice(0, 12));
+    const m = priorManifestFrom(readFileSync(path.join(dir, "manifest.json")));
+    if (m.sha256 !== name) refuse("prior_store_invalid", `${name.slice(0, 12)}: manifest digest differs from its directory`);
+    out.push(m);
+  }
+  return out;
+}
+
+/** Rule O-3 / MH-2: an id@version already published or stored keeps its exact bytes. Returns the conflicts. */
+export function mediaRebinds(assets: readonly { mediaId: string; version: number; sha256: string }[], prior: readonly PriorManifest[]): string[] {
+  const out: string[] = [];
+  for (const a of assets) {
+    const k = `${a.mediaId}@${a.version}`;
+    for (const p of prior) {
+      const old = p.assets.get(k);
+      if (old !== undefined && old !== a.sha256) out.push(`${k}:${p.sha256.slice(0, 12)}`);
+    }
+  }
+  return [...new Set(out)].sort();
+}
+
+/* ------------------------------------------------------------------ assembly (pure except reading verified media) */
+
+export type SourceMedia = {
+  /** The month root's manifest.json bytes (fixture schema, isolated_evaluation_only). */
+  manifestBytes: Buffer;
+  dir: string;
+  index: PilotMediaIndex;
+};
+
+export async function loadSourceMedia(dir: string): Promise<SourceMedia> {
+  const real = realpathSync(dir);
+  const manifestBytes = readFileSync(path.join(real, "manifest.json"));
+  let raw: { schema?: unknown };
+  try {
+    raw = JSON.parse(manifestBytes.toString("utf8")) as typeof raw;
+  } catch {
+    return refuse("media_root_invalid", "json");
+  }
+  if (raw?.schema !== PILOT_MEDIA_SCHEMA) refuse("media_root_invalid", "a month root has the evaluation schema; a release manifest is not an input");
+  let index: PilotMediaIndex;
+  try {
+    index = await buildPilotMediaIndex(raw, real);
+  } catch {
+    return refuse("media_root_invalid", "manifest");
+  }
+  return { manifestBytes, dir: real, index };
+}
+
+export type CalendarFacts = {
+  profileId: string;
+  versionNo: number;
+  academicYear: string;
+  range: { start: string; end: string };
+  sourceReleaseId: string;
+  foundationsSha256: string;
+  eligible: (date: string) => boolean;
+};
+
+/** Calendar and source release from the foundations of the SAME exported tree (never the builder's working tree). */
+export function calendarFacts(root: string): CalendarFacts {
+  const f = readFoundationsPackage(root);
+  const config = f.calendar?.config;
+  if (!config) return refuse("calendar_missing");
+  if (config.id !== PILOT_FIXTURE_CALENDAR_PROFILE_ID || config.academicYear !== PILOT_FIXTURE_ACADEMIC_YEAR) refuse("calendar_unsupported", `${config.id} ${config.academicYear}`);
+  const days = expandCalendar(config);
+  return {
+    profileId: config.id,
+    versionNo: config.version,
+    academicYear: config.academicYear,
+    range: { start: config.range.start, end: config.range.end },
+    sourceReleaseId: f.release.releaseId,
+    foundationsSha256: packageDigest(f),
+    eligible: (date) => calendarDayOn(days, date)?.eligible === true,
+  };
+}
+
+export type AssembleInput = {
+  /** "YYYY-MM": every edition's date must be inside it. */
+  month: string;
+  /** Lesson key = `${keyPrefix}.${lessonId}` (the fixture publish tool's convention, e.g. pilot.january). */
+  keyPrefix: string;
+  candidates: readonly PinnedCandidate[];
+  source: SourceMedia;
+  calendar: CalendarFacts;
+  ledger: readonly LedgerEntry[];
+  prior: readonly PriorManifest[];
+};
+
+export type Assembled = {
+  packageBytes: Buffer;
+  manifestBytes: Buffer;
+  /** name -> source file (absolute) for each media file to copy, sorted by name. */
+  media: { name: string; from: string; sha256: string; bytes: number }[];
+  editions: { lessonKey: string; versionNo: number; grade: string; date: string; slot: number; contentPin: string; supersedes: { lessonKey: string; versionNo: number } | null }[];
+  unchanged: string[];
+};
+
+export async function assemblePackage(input: AssembleInput): Promise<Assembled> {
+  const { calendar, source } = input;
+  if (!/^\d{4}-\d{2}$/.test(input.month)) refuse("usage", "month");
+  if (!/^[a-z][a-z0-9.]{1,40}$/.test(input.keyPrefix)) refuse("usage", "keyPrefix");
+  const latest = new Map<string, LedgerEntry>();
+  for (const p of input.ledger) {
+    const cur = latest.get(p.lessonKey);
+    if (!cur || cur.versionNo < p.versionNo) latest.set(p.lessonKey, p);
+  }
+  const routes = new Set<string>();
+  const keys = new Set<string>();
+  const editions: (Assembled["editions"][number] & { content: PilotLesson; resumePolicy: "closed" | null })[] = [];
+  const unchanged: string[] = [];
+  const issues: string[] = [];
+  for (const c of [...input.candidates].sort((a, b) => (a.date === b.date ? (a.grade < b.grade ? -1 : 1) : a.date < b.date ? -1 : 1))) {
+    const at = `${c.date}/${c.grade}`;
+    if (!(PILOT_GRADES as readonly string[]).includes(c.grade)) issues.push(`${at}:grade_unknown`);
+    if (!c.date.startsWith(`${input.month}-`)) issues.push(`${at}:date_outside_month`);
+    if (c.date < calendar.range.start || c.date > calendar.range.end) issues.push(`${at}:date_outside_calendar`);
+    else if (!calendar.eligible(c.date)) issues.push(`${at}:not_an_eligible_school_day`);
+    const route = `${c.grade}/${c.date}/${SLOT}`;
+    if (routes.has(route)) issues.push(`${at}:duplicate_route`);
+    routes.add(route);
+    const lessonKey = `${input.keyPrefix}.${c.lessonId}`;
+    if (keys.has(lessonKey)) issues.push(`${at}:duplicate_lesson_key`);
+    keys.add(lessonKey);
+    // Normal form: what is stored is exactly what is pinned (loadPackage re-checks).
+    const content = pilotLesson.parse(c.content);
+    const contentPin = digestOf(content);
+    if (digestOf(pilotLesson.parse(JSON.parse(JSON.stringify(content)))) !== contentPin) issues.push(`${at}:not_in_normal_form`);
+    const mi = pilotMediaIssues(content, source.index);
+    if (mi.length > 0) issues.push(`${at}:media:${mi.slice(0, 3).join(",")}`);
+    const old = latest.get(lessonKey);
+    if (old && old.contentPin === contentPin) {
+      unchanged.push(`${lessonKey}@${old.versionNo}`);
+      continue;
+    }
+    editions.push({
+      lessonKey,
+      versionNo: old ? old.versionNo + 1 : 1,
+      grade: c.grade,
+      date: c.date,
+      slot: SLOT,
+      contentPin,
+      supersedes: old ? { lessonKey, versionNo: old.versionNo } : null,
+      resumePolicy: old ? "closed" : null,
+      content,
+    });
+  }
+  if (issues.length > 0) refuse("validation_failed", issues.slice(0, 12).join(" "));
+  if (editions.length === 0) refuse("nothing_to_publish", `${unchanged.length} unchanged`);
+  if (editions.length > MAX_EDITIONS) refuse("too_many_editions", String(editions.length));
+
+  // Release media manifest: exactly the assets the package uses, same entries and bytes, release eligibility.
+  const rawSource = JSON.parse(source.manifestBytes.toString("utf8")) as { assets: Record<string, unknown>[] };
+  const byKey = new Map<string, Record<string, unknown>>(rawSource.assets.map((a) => [`${a.mediaId as string}@${a.version as number}`, a] as const));
+  const used = new Map<string, Record<string, unknown>>();
+  for (const e of editions) {
+    for (const u of pilotMediaUses(e.content)) {
+      const k = mediaRefKey(u.ref);
+      const a = byKey.get(k);
+      if (!a || a.sha256 !== u.ref.sha256) return refuse("media_unresolved", `${e.lessonKey}:${k}`);
+      if (a.releaseEligibility !== PILOT_MEDIA_ELIGIBILITY) refuse("media_root_invalid", `${k}: eligibility`);
+      used.set(k, { ...a, releaseEligibility: PILOT_MEDIA_RELEASE_ELIGIBILITY });
+    }
+  }
+  const assets = [...used.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([, a]) => a);
+  if (assets.length > PILOT_MEDIA_MAX_ASSETS) refuse("manifest_too_large", `${assets.length} assets`);
+  const rebinds = mediaRebinds(assets as { mediaId: string; version: number; sha256: string }[], input.prior);
+  if (rebinds.length > 0) refuse("media_rebind", rebinds.slice(0, 12).join(" "));
+  const manifestBytes = Buffer.from(canonicalJson({ schema: PILOT_MEDIA_RELEASE_SCHEMA, assets }));
+  if (manifestBytes.length > PILOT_MEDIA_MANIFEST_MAX_BYTES) refuse("manifest_too_large", `${manifestBytes.length} bytes`);
+
+  const media = new Map<string, { name: string; from: string; sha256: string; bytes: number }>();
+  for (const a of assets) {
+    const digest = a.sha256 as string;
+    const ext = MIME_EXT[a.mime as string];
+    if (!ext) return refuse("media_root_invalid", `${a.mediaId as string}: mime`);
+    const name = `${digest}.${ext}`;
+    if (media.has(name)) continue;
+    const file = await readPilotMediaFile(source.index, digest);
+    if (!file.ok) return refuse("media_bytes_unverified", `${a.mediaId as string}@${a.version as number}`);
+    media.set(name, { name, from: path.join(source.dir, name), sha256: digest, bytes: file.body.length });
+  }
+
+  const pkg = {
+    schema: PACKAGE_SCHEMA,
+    contentOrigin: "canonical",
+    sourceReleaseId: calendar.sourceReleaseId,
+    calendar: { profileId: calendar.profileId, versionNo: calendar.versionNo },
+    editions: editions.map((e) => ({
+      lessonKey: e.lessonKey,
+      versionNo: e.versionNo,
+      grade: e.grade,
+      date: e.date,
+      slot: e.slot,
+      supersedes: e.supersedes,
+      resumePolicy: e.resumePolicy,
+      contentPin: e.contentPin,
+      content: e.content,
+    })),
+  };
+  const packageBytes = Buffer.from(canonicalJson(pkg));
+  if (packageBytes.length > PACKAGE_MAX_BYTES) refuse("package_too_large", `${packageBytes.length} bytes`);
+  return {
+    packageBytes,
+    manifestBytes,
+    media: [...media.values()].sort((a, b) => (a.name < b.name ? -1 : 1)),
+    editions: editions.map(({ content: _c, resumePolicy: _r, ...rest }) => rest),
+    unchanged,
+  };
+}
+
+/* ------------------------------------------------------------------ output */
+
+export type ReleaseInputs = {
+  month: string;
+  monthName: string;
+  contentCommit: string;
+  contentTree: string | null;
+  mediaRootManifestSha256: string;
+  foundationsSha256: string;
+  ledgerSha256: string | null;
+  priorManifests: string[];
+  monthValidator: { ok: boolean; rows: number; authoredValid: number };
+};
+
+function fileList(dir: string): { name: string; bytes: number; sha256: string }[] {
+  return readdirSync(dir)
+    .filter((n) => n !== RELEASE_MANIFEST_FILE)
+    .sort()
+    .map((name) => {
+      const full = path.join(dir, name);
+      const st = lstatSync(full);
+      if (!st.isFile()) refuse("output_invalid", name);
+      return { name, bytes: st.size, sha256: sha256(readFileSync(full)) };
+    });
+}
+
+export function releaseManifestOf(a: Pick<Assembled, "editions" | "unchanged">, dir: string, inputs: ReleaseInputs, ledger: readonly LedgerEntry[]) {
+  const files = fileList(dir);
+  const pkg = files.find((f) => f.name === "package.json");
+  const man = files.find((f) => f.name === "manifest.json");
+  if (!pkg || !man) return refuse("output_invalid", "package.json / manifest.json");
+  return {
+    schema: RELEASE_MANIFEST_SCHEMA,
+    builder: BUILDER,
+    status: "built_unapproved",
+    note: "Built and self-verified offline. Not reviewed, approved, signed or published by this tool: production needs the owner's signed approval (release-lib productionApproval) and the owner-authorised operator run.",
+    inputs,
+    package: {
+      packageSha256: pkg.sha256,
+      mediaManifestSha256: man.sha256,
+      editions: a.editions.length,
+      corrections: a.editions.filter((e) => e.supersedes !== null).length,
+      unchangedLeftOut: a.unchanged,
+      lessons: a.editions,
+      pinsAppended: appendedPins(ledger, a.editions).length,
+    },
+    files,
+  };
+}
+
+/** Writes into `<out>.partial-<pid>`, self-verifies, then renames to `out` (which must not exist). */
+export async function writePackage(out: string, a: Assembled, inputs: ReleaseInputs, ledger: readonly LedgerEntry[]): Promise<{ releaseManifestSha256: string; packageSha256: string; mediaManifestSha256: string }> {
+  const target = path.resolve(out);
+  try {
+    lstatSync(target);
+    refuse("output_exists");
+  } catch (e) {
+    if (e instanceof BuildRefused) throw e;
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") refuse("output_unusable");
+  }
+  const partial = `${target}.partial-${process.pid}`;
+  mkdirSync(partial, { mode: 0o755 });
+  try {
+    writeFileSync(path.join(partial, "package.json"), a.packageBytes, { flag: "wx", mode: 0o644 });
+    writeFileSync(path.join(partial, "manifest.json"), a.manifestBytes, { flag: "wx", mode: 0o644 });
+    for (const m of a.media) {
+      const dst = path.join(partial, m.name);
+      copyFileSync(m.from, dst, FSC.COPYFILE_EXCL | FSC.COPYFILE_FICLONE);
+      if (sha256(readFileSync(dst)) !== m.sha256) refuse("media_copy_mismatch", m.name.slice(0, 12));
+    }
+    const rm = releaseManifestOf(a, partial, inputs, ledger);
+    const rmBytes = Buffer.from(JSON.stringify(rm, null, 2) + "\n");
+    writeFileSync(path.join(partial, RELEASE_MANIFEST_FILE), rmBytes, { flag: "wx", mode: 0o644 });
+    const v = await verifyPackage(partial, ledger);
+    renameSync(partial, target);
+    return { releaseManifestSha256: sha256(rmBytes), packageSha256: v.packageSha256, mediaManifestSha256: v.mediaManifestSha256 };
+  } catch (e) {
+    rmSync(partial, { recursive: true, force: true });
+    throw e;
+  }
+}
+
+/**
+ * Offline verification of a built directory: release-lib loadPackage (the publisher's own loader) + every file listed in
+ * the release manifest with its exact size and SHA-256, and no unlisted file. Throws BuildRefused.
+ */
+export async function verifyPackage(dir: string, ledger: readonly LedgerEntry[] = []) {
+  let loaded;
+  try {
+    loaded = await loadPackage(dir);
+  } catch (e) {
+    if (e instanceof ReleaseRefused) return refuse(`package_refused:${e.code}`, e.detail);
+    throw e;
+  }
+  let appended: Pin[];
+  try {
+    appended = appendedPins(ledger, loaded.editions);
+  } catch (e) {
+    if (e instanceof ReleaseRefused) return refuse(`package_refused:${e.code}`, e.detail);
+    throw e;
+  }
+  let rm: { schema?: unknown; files?: { name: string; bytes: number; sha256: string }[]; package?: { packageSha256?: string; mediaManifestSha256?: string } };
+  try {
+    rm = JSON.parse(readFileSync(path.join(dir, RELEASE_MANIFEST_FILE), "utf8")) as typeof rm;
+  } catch {
+    return refuse("release_manifest_invalid");
+  }
+  if (rm.schema !== RELEASE_MANIFEST_SCHEMA || !Array.isArray(rm.files)) refuse("release_manifest_invalid", "schema");
+  const actual = fileList(dir);
+  if (canonicalJson(actual) !== canonicalJson(rm.files)) {
+    const want = new Map(rm.files!.map((f) => [f.name, f.sha256]));
+    const got = new Map(actual.map((f) => [f.name, f.sha256]));
+    const diff = [
+      ...[...want.keys()].filter((n) => !got.has(n)).map((n) => `missing:${n.slice(0, 16)}`),
+      ...[...got.keys()].filter((n) => !want.has(n)).map((n) => `unlisted:${n.slice(0, 16)}`),
+      ...[...got.keys()].filter((n) => want.has(n) && want.get(n) !== got.get(n)).map((n) => `altered:${n.slice(0, 16)}`),
+    ];
+    refuse("release_manifest_mismatch", diff.slice(0, 8).join(" "));
+  }
+  if (rm.package?.packageSha256 !== loaded.packageSha256 || rm.package?.mediaManifestSha256 !== loaded.mediaManifestSha256) refuse("release_manifest_mismatch", "package digests");
+  return { packageSha256: loaded.packageSha256, mediaManifestSha256: loaded.mediaManifestSha256, editions: loaded.editions.length, appended: appended.length };
+}
+
+/* ------------------------------------------------------------------ month driver */
+
+export type BuildMonthOptions = {
+  monthName: string;
+  /** Root of the exported tree of `contentCommit` (content/v2 + the month's docs inputs). */
+  exportRoot: string;
+  contentCommit: string;
+  contentTree: string | null;
+  mediaRoot: string;
+  ledger: readonly LedgerEntry[];
+  ledgerSha256: string | null;
+  prior: readonly PriorManifest[];
+  out: string;
+};
+
+export async function buildMonth(o: BuildMonthOptions) {
+  const cfg = monthConfig(o.monthName);
+  const report = validateMonth(cfg, loadMonthInput(cfg, o.exportRoot), { kind: "full" });
+  if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
+  const calendar = calendarFacts(o.exportRoot);
+  const source = await loadSourceMedia(o.mediaRoot);
+  const files = [...readMonthFiles(cfg, o.exportRoot).entries()]
+    .flatMap(([name, text]) => {
+      const m = /^(\d{4}-\d{2}-\d{2})\/(PS|MS|GS)\.json$/.exec(name);
+      return m && typeof text === "string" ? [{ slot: `${m[1]}/${m[2]}`, date: m[1]!, grade: m[2]!, text }] : [];
+    })
+    .sort((a, b) => (a.slot < b.slot ? -1 : 1));
+  let candidates: PinnedCandidate[];
+  try {
+    candidates = await pinCandidates(files, source.index);
+  } catch (e) {
+    return refuse("pinning_failed", e instanceof Error ? e.message.slice(0, 200) : "unknown");
+  }
+  if (candidates.length !== report.rows) refuse("month_incomplete", `${candidates.length} of ${report.rows}`);
+  const assembled = await assemblePackage({ month: cfg.month, keyPrefix: `pilot.${cfg.name}`, candidates, source, calendar, ledger: o.ledger, prior: o.prior });
+  const inputs: ReleaseInputs = {
+    month: cfg.month,
+    monthName: cfg.name,
+    contentCommit: o.contentCommit,
+    contentTree: o.contentTree,
+    mediaRootManifestSha256: sha256(source.manifestBytes),
+    foundationsSha256: calendar.foundationsSha256,
+    ledgerSha256: o.ledgerSha256,
+    priorManifests: [...new Set(o.prior.map((p) => p.sha256))].sort(),
+    monthValidator: { ok: report.ok, rows: report.rows, authoredValid: report.counts.authored_valid },
+  };
+  const written = await writePackage(o.out, assembled, inputs, o.ledger);
+  return { ...written, editions: assembled.editions.length, corrections: assembled.editions.filter((e) => e.supersedes).length, unchanged: assembled.unchanged.length, assets: assembled.media.length };
+}

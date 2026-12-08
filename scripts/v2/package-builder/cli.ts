@@ -1,0 +1,199 @@
+/**
+ * TEKA-V2-P07B B2 CLI: production lesson-package builder (OFFLINE). docs/v2-phase07b/ops/PACKAGE-BUILDER.md.
+ *
+ *   tsx scripts/v2/package-builder/cli.ts build   --month <october|november|december|january> --rev <commit>
+ *                                                 --media-root <abs month root> --out <abs new dir>
+ *                                                 [--ledger <abs pins.json>] [--prior-store <abs store>]… [--prior-manifest <abs manifest.json>]…
+ *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
+ *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
+ *   tsx scripts/v2/package-builder/cli.ts ledger  --package <abs dir> [--ledger <abs pins.json>] --out <abs new pins.json>
+ *
+ * build:   exports content/v2 and the month's docs inputs of <commit> (git archive) to a private temporary directory,
+ *          validates, pins, assembles and self-verifies (lib.ts); writes only <out> (must not exist). Never reads the
+ *          working tree's content, so uncommitted edits cannot leak into a package.
+ * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
+ * install: copies manifest.json + media files into <store>/<mediaManifestSha256>/ (exclusive create, then read-only
+ *          0444/0555), re-verified. An existing identical entry is accepted unchanged; a different one is refused.
+ *          This is the append-only store layout the app serves (TEKA_V2_RELEASE_MEDIA_ROOT). Local stores only.
+ * ledger:  previous ledger + the pins the package appends (lessonKey, versionNo, contentPin), written exclusively;
+ *          only after the package was really published (operator receipt) should it become the next build's ledger.
+ *
+ * Output: one JSON line; refusals print a code (and keys/ids only). Exit 0 ok, 1 refused, 2 usage/unexpected.
+ */
+import { execFileSync } from "node:child_process";
+import { chmodSync, constants as FSC, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { appendedPins, loadPackage } from "../release-lib";
+import { BuildRefused, buildMonth, ledgerText, monthConfig, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { REPO_ROOT } from "../month";
+
+type Args = Record<string, string[]>;
+const MULTI = new Set(["--prior-store", "--prior-manifest"]);
+
+function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
+  const o: Args = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    const k = argv[i]!;
+    const v = argv[i + 1];
+    if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
+    if (!path.isAbsolute(v) && !["--month", "--rev"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    (o[k] ??= []).push(v);
+  }
+  return o;
+}
+const one = (a: Args, k: string): string => {
+  const v = a[k]?.[0];
+  if (v === undefined) throw new BuildRefused("usage", `${k} required`);
+  return v;
+};
+
+function git(args: string[]): string {
+  return execFileSync("git", ["-C", REPO_ROOT, ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).trim();
+}
+
+/** content/v2 + the month's coverage + the illustration library of <commit>, extracted into a private temp dir. */
+function exportRevision(rev: string, monthName: string): { root: string; commit: string; tree: string | null; cleanup: () => void } {
+  if (!/^[0-9a-f]{7,40}$/.test(rev)) throw new BuildRefused("usage", "--rev must be a commit id");
+  let commit: string;
+  try {
+    commit = git(["rev-parse", "--verify", `${rev}^{commit}`]);
+  } catch {
+    throw new BuildRefused("rev_unknown");
+  }
+  const cfg = monthConfig(monthName);
+  const root = mkdtempSync(path.join(tmpdir(), "teka-p07b-export-"));
+  const cleanup = () => rmSync(root, { recursive: true, force: true });
+  try {
+    const tar = execFileSync("git", ["-C", REPO_ROOT, "archive", "--format=tar", commit, "--", "content/v2", cfg.coverage, cfg.library], { maxBuffer: 256 * 1024 * 1024 });
+    execFileSync("tar", ["-x", "-f", "-", "-C", root], { input: tar });
+  } catch {
+    cleanup();
+    throw new BuildRefused("export_failed", "content/v2, coverage or library missing at this commit");
+  }
+  let tree: string | null;
+  try {
+    tree = git(["rev-parse", `${commit}:${cfg.dir}`]);
+  } catch {
+    tree = null;
+  }
+  return { root, commit, tree, cleanup };
+}
+
+function readLedger(file: string | undefined) {
+  if (!file) return { pins: [], sha: null as string | null };
+  const bytes = readFileSync(file);
+  return { pins: parseLedger(bytes.toString("utf8")), sha: sha256(bytes) };
+}
+
+async function build(argv: readonly string[]) {
+  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest"]);
+  const monthName = one(a, "--month");
+  const ledger = readLedger(a["--ledger"]?.[0]);
+  const prior: PriorManifest[] = [...(a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s)), ...(a["--prior-manifest"] ?? []).map((f) => priorManifestFrom(readFileSync(f)))];
+  const exp = exportRevision(one(a, "--rev"), monthName);
+  try {
+    const r = await buildMonth({
+      monthName,
+      exportRoot: exp.root,
+      contentCommit: exp.commit,
+      contentTree: exp.tree,
+      mediaRoot: one(a, "--media-root"),
+      ledger: ledger.pins,
+      ledgerSha256: ledger.sha,
+      prior,
+      out: one(a, "--out"),
+    });
+    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, priorManifests: prior.length, ...r };
+  } finally {
+    exp.cleanup();
+  }
+}
+
+async function verify(argv: readonly string[]) {
+  const a = parseArgs(argv, ["--package", "--ledger"]);
+  const ledger = readLedger(a["--ledger"]?.[0]);
+  const dir = one(a, "--package");
+  const v = await verifyPackage(dir, ledger.pins);
+  return { cmd: "verify", ok: true, ...v, releaseManifestSha256: sha256(readFileSync(path.join(dir, "release-manifest.json"))) };
+}
+
+/** Append-only install of one package's media into a release store directory. */
+async function install(argv: readonly string[]) {
+  const a = parseArgs(argv, ["--package", "--store"]);
+  const dir = one(a, "--package");
+  const v = await verifyPackage(dir);
+  const store = realpathSync(one(a, "--store"));
+  const names = ["manifest.json", ...readdirSync(dir).filter((n) => /^[0-9a-f]{64}\.(png|webp|mp3|ogg|wav)$/.test(n)).sort()];
+  const entry = path.join(store, v.mediaManifestSha256);
+  const same = () => {
+    const have = readdirSync(entry).sort();
+    if (have.join("\n") !== [...names].sort().join("\n")) return false;
+    return names.every((n) => sha256(readFileSync(path.join(entry, n))) === sha256(readFileSync(path.join(dir, n))));
+  };
+  try {
+    if (!lstatSync(entry).isDirectory()) throw new BuildRefused("store_entry_conflict");
+    if (!same()) throw new BuildRefused("store_entry_conflict", "an entry with this digest exists with other bytes: never overwrite (MH-2)");
+    return { cmd: "install", ok: true, status: "unchanged", mediaManifestSha256: v.mediaManifestSha256, files: names.length };
+  } catch (e) {
+    if (e instanceof BuildRefused) throw e;
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw new BuildRefused("store_unusable");
+  }
+  const partial = path.join(store, `.partial-${v.mediaManifestSha256}-${process.pid}`);
+  mkdirSync(partial, { mode: 0o755 });
+  try {
+    for (const n of names) {
+      copyFileSync(path.join(dir, n), path.join(partial, n), FSC.COPYFILE_EXCL | FSC.COPYFILE_FICLONE);
+      chmodSync(path.join(partial, n), 0o444);
+    }
+    if (sha256(readFileSync(path.join(partial, "manifest.json"))) !== v.mediaManifestSha256) throw new BuildRefused("store_copy_mismatch");
+    for (const n of names.slice(1)) if (sha256(readFileSync(path.join(partial, n))) !== n.slice(0, 64)) throw new BuildRefused("store_copy_mismatch", n.slice(0, 12));
+    chmodSync(partial, 0o555);
+    renameSync(partial, entry);
+  } catch (e) {
+    try {
+      chmodSync(partial, 0o755);
+    } catch {
+      /* already gone */
+    }
+    rmSync(partial, { recursive: true, force: true });
+    throw e;
+  }
+  return { cmd: "install", ok: true, status: "installed", mediaManifestSha256: v.mediaManifestSha256, files: names.length };
+}
+
+async function ledgerCmd(argv: readonly string[]) {
+  const a = parseArgs(argv, ["--package", "--ledger", "--out"]);
+  const ledger = readLedger(a["--ledger"]?.[0]);
+  const pkg = await loadPackage(one(a, "--package"));
+  const added = appendedPins(ledger.pins, pkg.editions);
+  const text = ledgerText([...ledger.pins, ...added]);
+  writeFileSync(one(a, "--out"), text, { flag: "wx", mode: 0o644 });
+  return { cmd: "ledger", ok: true, before: ledger.pins.length, appended: added.length, after: ledger.pins.length + added.length, ledgerSha256: sha256(text) };
+}
+
+async function main(argv: readonly string[]): Promise<number> {
+  const [cmd, ...rest] = argv;
+  const run = { build, verify, install, ledger: ledgerCmd }[cmd ?? ""];
+  if (!run) throw new BuildRefused("usage", "build | verify | install | ledger");
+  console.info(JSON.stringify(await run(rest)));
+  return 0;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  main(process.argv.slice(2))
+    .then((c) => process.exit(c))
+    .catch((e: unknown) => {
+      if (e instanceof BuildRefused) {
+        console.error(JSON.stringify({ ok: false, code: e.code, detail: e.detail }));
+        process.exit(1);
+      }
+      if (e && typeof e === "object" && "code" in e && (e as { name?: string }).name === "ReleaseRefused") {
+        const r = e as { code: string; detail?: string };
+        console.error(JSON.stringify({ ok: false, code: `package_refused:${r.code}`, detail: r.detail ?? "" }));
+        process.exit(1);
+      }
+      console.error(JSON.stringify({ ok: false, code: "unexpected_error" }));
+      process.exit(2);
+    });
+}
