@@ -85,6 +85,12 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tabbar
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag-ochre { background: var(--oka-sun-soft); color: #6E4A12; }
 
+/* 07-B.1 (§6): public header/footer and the sidebar column on the cream page (were the V1 off-white / hairline). */
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .pub-head { background: var(--oka-cream); border-bottom: 2px solid var(--oka-line-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .pub-foot { border-top: 2px solid var(--oka-line-soft); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .app { background: linear-gradient(90deg, #FFF1D2 calc(var(--sidebar-w) - 2px), var(--oka-line-soft) calc(var(--sidebar-w) - 2px), var(--oka-line-soft) var(--sidebar-w), transparent var(--sidebar-w)); }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sidebar { border-right: 0; }
+
 /* Third level marker (V2 Moyenne section) */
 .lvl-ms { border-radius: 3px; background: var(--oka-sky-deep, #1F5F96); }
 
@@ -171,6 +177,13 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag-oc
 .data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
 .data-table thead th { font-weight: 750; color: var(--muted); }
 .data-table tbody th { font-weight: 700; text-transform: capitalize; }
-.data-table .tag { margin-left: 6px; }
+.data-table .tag { margin-left: 6px; white-space: nowrap; }
+/* 07-B.1: labelled fields of the pilot draft editor (were bare inputs running into their labels). */
+.ed-form-row { align-items: flex-start; }
+.ed-form-row > .field { flex: 1 1 12em; min-width: 0; }
+.ed-form-row > .field-narrow { flex: 0 1 8em; }
 .ed-filter { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .ed-links { display: flex; flex-wrap: wrap; gap: 10px; }
+label.field { font-weight: 650; }
+label.field > :is(input, select, textarea) { font-weight: 400; }
+textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85rem; }
