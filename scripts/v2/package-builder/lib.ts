@@ -711,6 +711,11 @@ export function baselineEditionLedgerIssues(ledger: readonly LedgerEntry[]): str
   return issues;
 }
 
+/** Review m-4: the 2026-09-03 baseline keys absent from the ledger (a September correction build needs all three). */
+export function baselineLedgerMissing(ledger: readonly LedgerEntry[]): string[] {
+  return PILOT_GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g)).filter((k) => !ledger.some((p) => p.lessonKey === k));
+}
+
 function latestVersion(ledger: readonly LedgerEntry[], key: string): number {
   return ledger.reduce((n, p) => (p.lessonKey === key && p.versionNo > n ? p.versionNo : n), 0);
 }
@@ -776,6 +781,17 @@ export async function buildMonth(o: BuildMonthOptions) {
   // Review m-5 (2026-12-08): a build that is not a first release corrects published lessons, so it needs the ledger
   // of their pins. Without it every key (the September baselines included) would be re-emitted at version 1.
   if (!o.firstRelease && (o.ledgerSha256 === null || o.ledger.length === 0)) refuse("ledger_required", "--ledger <pins.json> of the published editions, or --first-release for a month never released");
+  // Review m-4 (2026-12-08): a non-empty ledger is not enough, it must be the ledger of THIS month's publication.
+  // Otherwise (e.g. October's ledger for a September build) every key of the month, the baselines included, would be
+  // re-emitted at version 1 (and the baselines with edition-1 content).
+  if (!o.firstRelease) {
+    const keyPrefix = `pilot.${spec.name}.`;
+    if (!o.ledger.some((p) => p.lessonKey.startsWith(keyPrefix))) refuse("ledger_month_missing", `no ${keyPrefix}* key in the ledger`);
+    if (spec.name === "september") {
+      const missing = baselineLedgerMissing(o.ledger);
+      if (missing.length > 0) refuse("baseline_ledger_missing", missing.join(" "));
+    }
+  }
   // Flag: edition 2 as the correction of edition 1. Default: the edition the ledger already holds (MAJOR-1).
   const baselineEdition: BaselineEdition = baselineFlag ? 2 : spec.name === "september" ? baselineEditionFromLedger(o.ledger) : 1;
   let validator: { ok: boolean; rows: number; authoredValid: number };

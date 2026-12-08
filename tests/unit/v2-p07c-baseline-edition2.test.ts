@@ -6,6 +6,8 @@
  * - the builder's guards for --baseline-edition 2 (ledger must hold edition 1; package must be exactly the 3 editions);
  * - with the real September media root present (local machine), the builder's own pinning reproduces the published
  *   bytes;
+ * - review m-5 / m-4 (2026-12-08): a correction build needs a ledger holding this month's keys (September: the 3
+ *   baseline keys too);
  * - review MAJOR-1 (2026-12-08): an ordinary September build (no flag) derives the baseline edition from the ledger, so
  *   once edition 2 is recorded it never emits a version 3 with edition-1 content; the flag refusals through buildMonth.
  *   Offline; fictional fixture content only.
@@ -156,6 +158,9 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("with t
 
 const KEYS = GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g));
 const LEDGER_V1: LedgerEntry[] = GRADES.map((g, i) => ({ lessonKey: KEYS[i]!, versionNo: 1, contentPin: SEPTEMBER_BASELINE_EDITION_2[g].v1ContentPin }));
+/** Fictional pins of an authored September key and of an October key (m-4: the ledger must be this month's). */
+const SEP_PIN: LedgerEntry = { lessonKey: "pilot.september.LSN2-PS-0904", versionNo: 1, contentPin: "8".repeat(64) };
+const OCT_PIN: LedgerEntry = { lessonKey: "pilot.october.LSN2-PS-1001", versionNo: 1, contentPin: "9".repeat(64) };
 const LEDGER_V2: LedgerEntry[] = GRADES.map((g, i) => ({ lessonKey: KEYS[i]!, versionNo: 2, contentPin: SEPTEMBER_BASELINE_EDITION_2[g].contentPin }));
 async function refusal(p: Promise<unknown>): Promise<BuildRefused> {
   try {
@@ -225,9 +230,24 @@ describe("MAJOR-1: refusals through buildMonth (before any media is read)", () =
     expect(existsSync(base.out)).toBe(false);
   });
   it("default build: an unknown latest baseline pin or mixed baseline editions are refused", async () => {
-    const regressed = [...LEDGER_V1, ...LEDGER_V2, ...LEDGER_V1.map((p) => ({ ...p, versionNo: 3 }))];
+    const regressed = [SEP_PIN, ...LEDGER_V1, ...LEDGER_V2, ...LEDGER_V1.map((p) => ({ ...p, versionNo: 3 }))];
     expect((await refusal(buildMonth({ ...base, ledger: regressed }))).code).toBe("baseline_edition_unknown");
-    expect((await refusal(buildMonth({ ...base, ledger: [...LEDGER_V1, LEDGER_V2[1]!] }))).code).toBe("baseline_edition_mixed");
+    expect((await refusal(buildMonth({ ...base, ledger: [SEP_PIN, ...LEDGER_V1, LEDGER_V2[1]!] }))).code).toBe("baseline_edition_mixed");
+    expect(existsSync(base.out)).toBe(false);
+  });
+  it("m-4: the ledger must hold this month's keys, and for September all three baseline keys", async () => {
+    // Another month's ledger (non-empty) is not September's: refused before any key could be re-emitted at version 1.
+    const oct = await refusal(buildMonth({ ...base, ledger: [OCT_PIN] }));
+    expect([oct.code, oct.detail]).toEqual(["ledger_month_missing", "no pilot.september.* key in the ledger"]);
+    // The baselines alone (historical keys pilot.<grade>.*) are not the September ledger either.
+    expect((await refusal(buildMonth({ ...base, ledger: [...LEDGER_V1, OCT_PIN] }))).code).toBe("ledger_month_missing");
+    // And the September ledger is not October's.
+    expect((await refusal(buildMonth({ ...base, monthName: "october", ledger: [SEP_PIN, ...LEDGER_V1] }))).code).toBe("ledger_month_missing");
+    // September keys without the baselines: every missing baseline key is named.
+    const none = await refusal(buildMonth({ ...base, ledger: [SEP_PIN, OCT_PIN] }));
+    expect([none.code, none.detail]).toEqual(["baseline_ledger_missing", KEYS.join(" ")]);
+    const two = await refusal(buildMonth({ ...base, ledger: [SEP_PIN, LEDGER_V1[0]!] }));
+    expect([two.code, two.detail]).toEqual(["baseline_ledger_missing", `${KEYS[1]} ${KEYS[2]}`]);
     expect(existsSync(base.out)).toBe(false);
   });
 });
@@ -291,6 +311,11 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     // m-5: the same ordinary build without the ledger is refused instead of re-emitting every key at version 1.
     expect((await refusal(buildMonth({ ...opts("noledger", { prior: prior2 }), ledger: [], ledgerSha256: null }))).code).toBe("ledger_required");
     expect(existsSync(path.join(work, "noledger"))).toBe(false);
+
+    // m-4: the same build with a non-empty ledger of another month, or of September without its baselines, is refused.
+    expect((await refusal(buildMonth(opts("octledger", { ledger: [OCT_PIN], prior: prior2 })))).code).toBe("ledger_month_missing");
+    expect((await refusal(buildMonth(opts("nobaselines", { ledger: ledger2.filter((p) => !KEYS.includes(p.lessonKey)), prior: prior2 })))).code).toBe("baseline_ledger_missing");
+    expect(existsSync(path.join(work, "octledger")) || existsSync(path.join(work, "nobaselines"))).toBe(false);
 
     // 5. Without edition 2 in the ledger, an ordinary build still pins edition 1 (unchanged at version 1).
     const again1 = await refusal(buildMonth(opts("again1", { ledger: ledger1, prior: [priorOf(sep)] })));
