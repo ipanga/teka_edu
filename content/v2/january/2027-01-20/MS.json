@@ -148,7 +148,7 @@
           "key": "ms0120-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.02",
-          "introFr": "Sur la bande des nombres, Oka avance ou recule case par case. Regarde : il est sur la case trois. S’il recule d’une case, il arrive sur la case deux.",
+          "introFr": "Sur la bande des nombres, Oka avance ou recule case par case. S’il est sur la case six et qu’il recule d’une case, il arrive sur la case cinq.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
@@ -188,7 +188,7 @@
           },
           "introAudio": {
             "mediaId": "MED2-JAN-V-MS-0120-3-INTRO",
-            "version": 1
+            "version": 2
           },
           "promptAudio": {
             "mediaId": "MED2-JAN-V-MS-0120-3-PROMPT",
@@ -482,7 +482,7 @@
       },
       {
         "mediaId": "MED2-JAN-V-MS-0120-3-INTRO",
-        "version": 1,
+        "version": 2,
         "kind": "audio",
         "grades": [
           "MS"
@@ -490,7 +490,7 @@
         "usedBy": [
           "MS:ms0120-3:intro_audio"
         ],
-        "transcriptFr": "Sur la bande des nombres, Oka avance ou recule case par case. Regarde : il est sur la case trois. S’il recule d’une case, il arrive sur la case deux."
+        "transcriptFr": "Sur la bande des nombres, Oka avance ou recule case par case. S’il est sur la case six et qu’il recule d’une case, il arrive sur la case cinq."
       },
       {
         "mediaId": "MED2-JAN-V-MS-0120-3-PROMPT",
