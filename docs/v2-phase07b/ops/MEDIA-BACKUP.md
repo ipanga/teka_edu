@@ -60,8 +60,10 @@ Repository layout (append-only, content-addressed; safe to sync off-site without
 | `check-repo --repo P [--require-encrypted]` | the repository exists (and is age-encrypted): `ExecStartPre` of the scheduled unit | 0, 3 |
 
 Exit codes: 0 ok; 1 integrity problem found (listed in the JSON); 2 usage (including a missing `--identity` for an
-encrypted repository, checked before anything is created); 3 refused (`code` in the JSON); 4 I/O failure (`io_failed`,
-`encrypt_failed`).
+encrypted repository, checked before anything is created, and a `--stamp` that is not ASCII `YYYYMMDDTHHMMSSZ`);
+3 refused (`code` in the JSON); 4 I/O failure (`io_failed`, `encrypt_failed`, `not_a_regular_file`), interruption by
+SIGTERM/SIGINT (`interrupted`, after every cleanup ran) or any unexpected error (`unexpected_error` with the exception
+type only, never a traceback). Every outcome is one JSON line on stdout.
 
 Crash safety (second review, MAJOR-A). `config.json`, every index and every snapshot are written to `tmp/`, fsynced,
 then hard-linked to their final name and the directory fsynced: a kill or power loss never leaves an empty or partial
@@ -96,8 +98,73 @@ by every backup **out of band** (Better Stack heartbeat message body or the prod
 repository writer cannot edit) and pass it as `--expect-snapshot-sha256` to `restore` (and `verify`/`compare`) before
 trusting a snapshot; the run refuses with `snapshot_sha256_mismatch` otherwise.
 
-Unit tests (43, synthetic fictional stores, age tests with a disposable key), warnings as errors:
-`python3 -I -W error -m unittest discover -s scripts/v2/media-backup/tests -v`.
+Unit tests (63: 43 + 20 third-review regressions in `tests/test_review3.py`; synthetic fictional stores, age tests
+with a disposable key), warnings as errors:
+`python3 -I -W error -m unittest discover -s scripts/v2/media-backup/tests -v`. Kill-point sweep (forked child killed at
+every mutating call, then rerun + verify --deep + restore + compare):
+`python3 -I scripts/v2/media-backup/tests/kill_sweep.py <new work dir> <result json>`.
+
+### 3.1 Third review (2026-12-08) behaviour
+
+Findings and fixes: `docs/v2-phase07b1/ops/README.md` § 8.
+
+- **The plaintext DB dump never touches the repository disk (M-1).**
+  - `backup --db-dump` streams the dump through `age`'s stdin while hashing it. Only ciphertext lands in `tmp/`. The
+    source is hashed again afterwards, and a dump still being written is refused (`source_changed_during_backup`).
+  - `verify --deep` decrypts every object to a pipe and hashes the stream; it writes nothing.
+  - `restore --db-out` decrypts to a pipe into a 0600 `.partial-<name>` next to `--db-out`. That file is removed on
+    any error or signal.
+  - `age` always runs in its own session and is killed when the run ends for any reason. SIGTERM and SIGINT raise
+    inside the tool, so the cleanups run.
+  - umask 077 for the whole run.
+- **Every command sweeps `tmp/` under the lock.** The sweep runs when the command can hold the lock exclusively.
+- **Off-site copy:** `tmp/` and `.lock` are local working files. **Exclude them from the off-site copy** (copy only
+  `config.json`, `objects/`, `index/`, `snapshots/`, `orphans/`).
+- **Metadata cannot hang or exhaust the tool (M-2).**
+  - `config.json`, every index and every snapshot are opened `O_NOFOLLOW|O_NONBLOCK`, `fstat`-checked (regular file),
+    and read with a size cap (64 KiB / 16 MiB / 64 MiB).
+  - A FIFO, a symlink, a device or an oversized file is reported as corrupt or invalid (`repo_config_corrupt`,
+    `snapshot_corrupt`, `index_invalid`; a backup moves such an index to `orphans/`).
+  - Hashing refuses anything that is not a regular file.
+- **Malformed metadata (MINOR-1).**
+  - Too deeply nested JSON is reported as corrupt, not as a crash.
+  - `config.json` must have exactly `format`, `encryption` and `recipients`. A plaintext repository has no recipients;
+    an age repository has valid, distinct ones.
+  - Snapshot entries are validated against their exact key sets, and their fields can never override the tool's own.
+- **Names (MINOR-2).**
+  - Every pattern is ASCII-only `fullmatch`: no Unicode digits, no trailing newline.
+  - A `--stamp` that is not newer than the latest snapshot is refused (`stamp_not_newer`), so "latest" is always the
+    newest run. A clock going backwards fails the run loudly.
+- **Repository layout (MINOR-3).**
+  - The repository, `objects/`, `index/`, `snapshots/`, `tmp/` and `orphans/` must be real directories owned by the
+    running user (`repo_layout_invalid`). A symlinked `tmp/` can no longer redirect the sweep.
+  - Production runs as the dedicated user that owns the repository.
+- **Locking (MINOR-4).**
+  - `backup` holds `.lock` exclusively.
+  - `verify`, `restore`, `compare` and `check-repo` share it, so several readers can run at once but never during a
+    backup. A reader waits up to 2 s for another reader's brief exclusive sweep.
+  - Either way the refusal is `repo_locked`, exit 3.
+- **First-run init is atomic (MINOR-5).** The skeleton and `config.json` are built in a sibling `.<repo>.init-*`
+  directory, then renamed onto the repository path. A kill leaves only that staging directory, which the next first
+  run removes.
+- **Restore output (MINOR-6).** The following are refused before anything is written:
+  - `--db-out` inside the target (`db_out_in_target`) or inside the repository (`db_out_in_repo`);
+  - a missing `--db-out` directory (`db_out_dir_missing`).
+
+  Making the tree read-only only removes write bits (a 0600 file stays owner-only). Restored media are written
+  0644/0755 explicitly, then 0444/0555.
+- **Case collisions (MINOR-8).** Names equal ignoring case are refused in the source (`case_collision`) and in a
+  snapshot (`snapshot_invalid`). Every `.partial-*` is unlinked on any error.
+- **systemd (M-2, MINOR-7).** The proposal in `systemd/`:
+  - runs as the dedicated `teka-media-backup` user, without network;
+  - hardening: `CapabilityBoundingSet=` empty, `SystemCallFilter=@system-service`, `ProtectHome`, `PrivateDevices`,
+    `ProtectKernel*`, `LockPersonality`, `MemoryDenyWriteExecute`, `RestrictAddressFamilies=AF_UNIX`;
+  - `TimeoutStartSec=6h`;
+  - `OnFailure=teka-v2-media-backup-alert.service`;
+  - `OnSuccess=teka-v2-media-backup-heartbeat.service`. The heartbeat runs only after backup and verify succeeded, and
+    carries the `snapshotSha256`. Both notifiers take their URL from a systemd credential (`notify.sh`).
+
+  Not verified on a Linux host: run `systemd-analyze verify` and `systemd-analyze security` before installing.
 
 ## 4. Procedures
 
@@ -109,14 +176,14 @@ after it.
 
 1. 02:00 UTC: the shared `ovh-db-backup` dumps `teka_production` (after the owner applies
    `deploy/ovh/backup/teka_backup_include.py`, itself still "PREPARED, NOT AUTHORISED").
-2. 02:30 UTC, WEB VPS, root, `systemd` timer (proposal in `systemd/`):
+2. 02:30 UTC, WEB VPS, dedicated user `teka-media-backup` (review 3), `systemd` timer (proposal in `systemd/`):
    `ExecStartPre= check-repo --repo /srv/tootiye/backup/teka-v2-media --require-encrypted` (the timer never creates a
    repository), then
    `python3 -I teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-v2-media --label daily --encrypt-to /etc/teka-edu-ops/media-backup-recipients.txt`
    (repository initialised once by the owner with `--encrypt-to` = the same age recipient as the DB backups; the
    identity never lives on the VPS). Exit ≠ 0 fails the unit; the Better Stack heartbeat hook marks success only on
    exit 0 and carries the printed `snapshotSha256` (out-of-band record, § 3).
-3. After step 2: off-site copy of new repository files to the existing OVH bucket under a separate prefix
+3. After step 2: off-site copy of new repository files (never `tmp/` or `.lock`) to the existing OVH bucket under a separate prefix
    (e.g. `media/teka-v2/`), **copy only, never sync-with-delete**; object lock / retention as decided for the DB prefix.
 4. **After every publication or correction** (not only daily): run step 2 with
    `--required-digests <file>` holding the exact `manifestDigests` list of the signed production approval
@@ -175,7 +242,7 @@ After the new manifest directory is installed (and, for a publication, after the
 2. Install the tool (SHA-256 per commit) and the `systemd` service/timer; enable after review.
 3. Apply the DB backup inclusion (`teka_backup_include.py apply`, its own authorization) so the 02:00 dump contains
    `teka_production`.
-4. Off-site copy job (copy, no delete) and its heartbeat.
+4. Off-site copy job (copy, no delete; exclude `tmp/` and `.lock`) and its heartbeat.
 5. First production backup, then a restore drill on the owner's Mac (§ 4.3, disposable DB), recorded as gate G evidence.
 6. Add the § 5 byte check to the production release record template.
 

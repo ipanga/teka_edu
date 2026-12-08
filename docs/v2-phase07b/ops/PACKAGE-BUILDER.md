@@ -13,7 +13,7 @@ only `teka-v2-pilot-package/1` with `isolated_evaluation_only` media, while prod
 
 ```sh
 # build (output directory must not exist)
-npx tsx scripts/v2/package-builder/cli.ts build --month <october|november|december|january> --rev <reviewed commit> \
+npx tsx scripts/v2/package-builder/cli.ts build --month <september|october|november|december|january> --rev <reviewed commit> \
     --media-root <abs month media root> --out <abs new dir> \
     [--ledger <abs pins.json>] \
     (--prior-store <abs release store>... | --prior-manifest <abs manifest.json>... | --first-release) \
@@ -26,8 +26,8 @@ npx tsx scripts/v2/package-builder/cli.ts ledger  --package <dir> [--ledger <old
 Exit codes (every command): 0 ok; 1 refused (`code` on stderr, e.g. `month_invalid`, `prior_required`,
 `builder_dirty`, `package_refused:<release-lib code>`); 2 usage error or unexpected error.
 
-September is not supported (it has its own validator, `scripts/v2/september.ts`, and three baseline pilot lessons);
-it is a past month for the pilot. Adding it is an adapter, not a redesign.
+September is supported since Phase 07-B.1 (`--month september`: its own validator, plus the three 2026-09-03 baseline
+pilots under their historical keys); see `docs/v2-phase07b1/ops/README.md`.
 
 ## 2. What `build` does (refuses on any failure; nothing is left at `--out`)
 

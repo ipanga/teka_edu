@@ -11,6 +11,7 @@ tool keeps an append-only, content-addressed backup repository:
   <repo>/objects/file-<sha>.bin[.age]   top-level regular files of the root (e.g. a fixture store's manifests.txt)
   <repo>/objects/db-<sha>.dump.age      the matching database dump (pg_dump -Fc made by the caller); encrypted repos only
   <repo>/orphans/                       objects of an interrupted run that could not be verified (moved, never deleted)
+  <repo>/tmp/, <repo>/.lock             local working files (temp ciphertext, lock): excluded from any off-site copy
   <repo>/index/<digest>.json            integrity manifest of one directory: every file name, size and SHA-256
   <repo>/snapshots/<UTC>.json           one run: the full list of directories, files, objects, DB dump, required digests
 
@@ -38,40 +39,61 @@ compare checks a live or restored tree against a snapshot, byte for byte (the re
 Snapshots are not signed: age gives confidentiality, not authenticity. Record each snapshot's SHA-256 out of band
 (heartbeat / release record) and pass it as --expect-snapshot-sha256 before trusting a snapshot for a restore.
 
-Output: one JSON document on stdout. Exit: 0 ok | 1 integrity problem found | 2 usage | 3 refused | 4 I/O failure.
-Never prints file contents, credentials or identities.
+Third review (2026-12-08, docs/v2-phase07b1/ops/README.md section 8): the plaintext DB dump never touches the
+repository disk (streamed through age at backup, hashed as a stream at verify --deep, piped into a 0600 .partial at
+restore); age runs in its own session and is killed on any exit; SIGTERM/SIGINT run every cleanup; umask 077;
+repository metadata is read O_NOFOLLOW|O_NONBLOCK, regular files only, size-capped; backup locks exclusively, the
+other commands share the lock, and every command sweeps tmp/ when nobody else runs; first-run init is atomic. tmp/ and
+.lock are local working files: never copy them off-site.
+
+Output: one JSON document on stdout. Exit: 0 ok | 1 integrity problem found | 2 usage | 3 refused | 4 I/O failure,
+interrupted (SIGTERM/SIGINT) or unexpected error (`unexpected_error`, exception type only). Never prints file
+contents, credentials or identities.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as _dt
+import errno
 import fcntl
 import hashlib
 import json
 import os
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from typing import Dict, List, Optional, Tuple
 
 FORMAT = "teka-v2-media-backup/1"
 SNAPSHOT_SCHEMA = "teka-v2-media-backup-snapshot/1"
 INDEX_SCHEMA = "teka-v2-media-backup-index/1"
-DIGEST = re.compile(r"^[0-9a-f]{64}$")
-MEDIA_FILE = re.compile(r"^([0-9a-f]{64})\.(png|webp|mp3|ogg|wav)$")
-PLAIN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
-OBJECT_NAME = re.compile(r"^(?:[0-9a-f]{64}\.tar|file-[0-9a-f]{64}\.bin|db-[0-9a-f]{64}\.dump)(?:\.age)?$")
-SNAPSHOT_NAME = re.compile(r"^\d{8}T\d{6}Z\.json$")
-RECIPIENT = re.compile(r"^age1[0-9a-z]{20,}$")
+# Review 3 (MINOR-2): ASCII only, [0-9] not \d, always fullmatch (no "$" before a trailing newline).
+DIGEST = re.compile(r"[0-9a-f]{64}", re.ASCII)
+MEDIA_FILE = re.compile(r"([0-9a-f]{64})\.(png|webp|mp3|ogg|wav)", re.ASCII)
+PLAIN_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", re.ASCII)
+OBJECT_NAME = re.compile(r"(?:[0-9a-f]{64}\.tar|file-[0-9a-f]{64}\.bin|db-[0-9a-f]{64}\.dump)(?:\.age)?", re.ASCII)
+SNAPSHOT_NAME = re.compile(r"[0-9]{8}T[0-9]{6}Z\.json", re.ASCII)
+STAMP = re.compile(r"[0-9]{8}T[0-9]{6}Z", re.ASCII)
+RECIPIENT = re.compile(r"age1[0-9a-z]{20,}", re.ASCII)
 MIME_EXT = {"image/png": "png", "image/webp": "webp", "audio/mpeg": "mp3", "audio/ogg": "ogg", "audio/wav": "wav"}
 ROOT_FILE_MAX = 4 * 1024 * 1024
 MANIFEST_MAX = 8 * 1024 * 1024
 CHUNK = 1 << 20
 O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+O_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
+# Review 3 (M-2): size caps of repository metadata (a FIFO, a device or a huge file is never read).
+CONFIG_MAX = 64 * 1024
+INDEX_MAX = 16 * 1024 * 1024
+SNAPSHOT_MAX = 64 * 1024 * 1024
+SUBDIRS = ("objects", "index", "snapshots", "tmp", "orphans")
+READER_WAIT = 2.0  # seconds a reader waits for another reader's brief exclusive tmp/ sweep
 
 
 class Refused(Exception):
@@ -92,9 +114,21 @@ class Usage(Exception):
     pass
 
 
+class Interrupted(BaseException):
+    """SIGTERM / SIGINT: raised in the main thread so every cleanup (age child, .partial files, tmp/) runs."""
+
+
+def _on_signal(signum, frame):
+    raise Interrupted(signal.Signals(signum).name)
+
+
 def sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
+    """SHA-256 of a REGULAR file, opened without following a link and without blocking (review 3, M-2)."""
+    fd = os.open(path, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+    with os.fdopen(fd, "rb") as fh:
+        if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode):
+            raise IoFailure("not_a_regular_file", os.path.basename(path)[:40])
+        h = hashlib.sha256()
         for chunk in iter(lambda: fh.read(CHUNK), b""):
             h.update(chunk)
     return h.hexdigest()
@@ -140,16 +174,57 @@ def is_count(v) -> bool:
 
 
 def is_digest(v) -> bool:
-    return isinstance(v, str) and DIGEST.match(v) is not None
+    return isinstance(v, str) and DIGEST.fullmatch(v) is not None
 
 
-def read_json(path: str):
-    """Parsed JSON, or None for an empty, truncated or otherwise unparseable file (never a crash)."""
+def read_meta(path: str, cap: int) -> Optional[bytes]:
+    """Repository metadata bytes, or None when the entry is not a regular file (symlink, FIFO, device...) or is larger
+    than `cap` (review 3, M-2: opened O_NOFOLLOW|O_NONBLOCK, fstat, S_ISREG, bounded read; never hangs). A missing
+    file raises FileNotFoundError."""
     try:
-        with open(path, "rb") as fh:
-            return json.loads(fh.read().decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
+        fd = os.open(path, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+    except FileNotFoundError:
+        raise
+    except OSError:
         return None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_size > cap:
+            return None
+        chunks, n = [], 0
+        while True:
+            b = os.read(fd, CHUNK)
+            if not b:
+                break
+            n += len(b)
+            if n > cap:
+                return None
+            chunks.append(b)
+        return b"".join(chunks)
+    finally:
+        os.close(fd)
+
+
+def parse_json(data: Optional[bytes]):
+    """Parsed JSON, or None for missing, empty, truncated, too deeply nested or otherwise unparseable bytes."""
+    if data is None:
+        return None
+    try:
+        return json.loads(data.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError, RecursionError):
+        return None
+
+
+def read_json(path: str, cap: int = INDEX_MAX):
+    return parse_json(read_meta(path, cap))
+
+
+def case_collisions(names: List[str]) -> List[str]:
+    """Names equal ignoring ASCII case (review 3, MINOR-8: one file on a case-insensitive file system)."""
+    groups: Dict[str, List[str]] = {}
+    for n in names:
+        groups.setdefault(n.lower(), []).append(n)
+    return sorted(g[0] for g in groups.values() if len(g) > 1)
 
 
 def dumps(obj) -> bytes:
@@ -166,7 +241,7 @@ def plain_file(path: str) -> os.stat_result:
 def read_recipients(path: str) -> List[str]:
     with open(path, encoding="utf-8") as fh:
         lines = [l.strip() for l in fh if l.strip() and not l.startswith("#")]
-    if not lines or not all(RECIPIENT.match(l) for l in lines):
+    if not lines or not all(RECIPIENT.fullmatch(l) for l in lines):
         raise Refused("recipients_invalid")
     return sorted(set(lines))
 
@@ -181,7 +256,7 @@ def manifest_assets(path: str, digest: str) -> List[str]:
     try:
         with open(path, "rb") as fh:
             doc = json.loads(fh.read().decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
+    except (ValueError, UnicodeDecodeError, RecursionError):
         raise Refused("manifest_invalid", digest[:12])
     assets = doc.get("assets", []) if isinstance(doc, dict) else None
     if not isinstance(assets, list):
@@ -190,7 +265,7 @@ def manifest_assets(path: str, digest: str) -> List[str]:
     for a in assets:
         sha = a.get("sha256") if isinstance(a, dict) else None
         ext = MIME_EXT.get(a.get("mime")) if isinstance(a, dict) else None
-        if not isinstance(sha, str) or not DIGEST.match(sha) or ext is None:
+        if not isinstance(sha, str) or not DIGEST.fullmatch(sha) or ext is None:
             raise Refused("manifest_invalid", f"{digest[:12]}: asset")
         out.append(f"{sha}.{ext}")
     return sorted(set(out))
@@ -202,7 +277,7 @@ def scan_dir(path: str, digest: str) -> List[Dict]:
     for name in sorted(os.listdir(path)):
         full = os.path.join(path, name)
         st = os.lstat(full)
-        if not stat.S_ISREG(st.st_mode) or not PLAIN_NAME.match(name):
+        if not stat.S_ISREG(st.st_mode) or not PLAIN_NAME.fullmatch(name):
             raise Refused("unexpected_entry", f"{digest[:12]}/{name[:40]}")
         files.append({"name": name, "bytes": st.st_size, "sha256": sha256_file(full)})
     by_name = {f["name"]: f for f in files}
@@ -212,9 +287,11 @@ def scan_dir(path: str, digest: str) -> List[Dict]:
     if man["sha256"] != digest:
         raise Refused("manifest_digest_mismatch", digest[:12])
     for f in files:
-        m = MEDIA_FILE.match(f["name"])
+        m = MEDIA_FILE.fullmatch(f["name"])
         if m and m.group(1) != f["sha256"]:
             raise Refused("media_file_corrupt", f"{digest[:12]}/{f['name'][:16]}")
+    if case_collisions(list(by_name)):
+        raise Refused("case_collision", digest[:12])
     missing = [n for n in manifest_assets(os.path.join(path, "manifest.json"), digest) if n not in by_name]
     if missing:
         raise Refused("manifest_asset_missing", f"{digest[:12]}/{missing[0][:16]} (+{len(missing) - 1})")
@@ -233,16 +310,24 @@ def scan_source(root: str) -> Dict:
         st = os.lstat(full)
         if name.startswith(".partial-"):
             ignored.append(name[:80])  # an install in progress (package-builder install): not part of the store yet
-        elif stat.S_ISDIR(st.st_mode) and DIGEST.match(name):
+        elif stat.S_ISDIR(st.st_mode) and DIGEST.fullmatch(name):
             dirs[name] = scan_dir(full, name)
-        elif stat.S_ISREG(st.st_mode) and PLAIN_NAME.match(name) and not DIGEST.match(name) and st.st_size <= ROOT_FILE_MAX:
+        elif stat.S_ISREG(st.st_mode) and PLAIN_NAME.fullmatch(name) and not DIGEST.fullmatch(name) and st.st_size <= ROOT_FILE_MAX:
             root_files.append({"name": name, "bytes": st.st_size, "sha256": sha256_file(full)})
         else:
             raise Refused("unexpected_entry", name[:40])
+    clash = case_collisions(list(dirs) + [f["name"] for f in root_files])
+    if clash:
+        raise Refused("case_collision", clash[0][:40])
     return {"root": root, "dirs": dirs, "rootFiles": root_files, "ignored": ignored}
 
 
 # ---------------------------------------------------------------- repository
+
+
+SNAPSHOT_KEYS = {"schema", "createdAt", "label", "encryption", "manifestDirs", "rootFiles", "db", "requiredDigests", "totals"}
+DIR_KEYS = {"digest", "files", "bytes", "object", "objectSha256", "objectBytes", "indexSha256"}
+FILE_KEYS = {"name", "bytes", "sha256", "object", "objectSha256", "objectBytes"}
 
 
 def validate_snapshot(snap: Dict, name: str) -> None:
@@ -253,33 +338,39 @@ def validate_snapshot(snap: Dict, name: str) -> None:
 
     if not isinstance(snap, dict) or snap.get("schema") != SNAPSHOT_SCHEMA:
         bad("schema")
+    if not set(snap) <= SNAPSHOT_KEYS:
+        bad("keys")
     dirs = snap.get("manifestDirs")
     roots = snap.get("rootFiles")
     if not isinstance(dirs, list) or not isinstance(roots, list):
         bad("lists")
     for d in dirs:
-        if not isinstance(d, dict) or not isinstance(d.get("digest"), str) or not DIGEST.match(d["digest"]):
+        if not isinstance(d, dict) or set(d) != DIR_KEYS or not is_count(d.get("files")) or not is_count(d.get("bytes")):
+            bad("dir entry")
+        if not isinstance(d.get("digest"), str) or not DIGEST.fullmatch(d["digest"]):
             bad("digest")
-        if not isinstance(d.get("object"), str) or not OBJECT_NAME.match(d["object"]) or not d["object"].startswith(d["digest"] + "."):
+        if not isinstance(d.get("object"), str) or not OBJECT_NAME.fullmatch(d["object"]) or not d["object"].startswith(d["digest"] + "."):
             bad("object")
         if not is_digest(d.get("indexSha256")):
             bad("indexSha256")
         if not is_digest(d.get("objectSha256")) or not is_count(d.get("objectBytes")):
             bad("object hash")
     for f in roots:
-        if not isinstance(f, dict) or not isinstance(f.get("name"), str) or not PLAIN_NAME.match(f["name"]) or DIGEST.match(f["name"]):
+        if not isinstance(f, dict) or set(f) != FILE_KEYS:
+            bad("root file entry")
+        if not isinstance(f.get("name"), str) or not PLAIN_NAME.fullmatch(f["name"]) or DIGEST.fullmatch(f["name"]):
             bad("root file name")
-        if not isinstance(f.get("object"), str) or not OBJECT_NAME.match(f["object"]) or not f["object"].startswith("file-"):
+        if not isinstance(f.get("object"), str) or not OBJECT_NAME.fullmatch(f["object"]) or not f["object"].startswith("file-"):
             bad("root file object")
         if not is_digest(f.get("sha256")) or not is_count(f.get("bytes")) or not is_digest(f.get("objectSha256")) or not is_count(f.get("objectBytes")):
             bad("root file hash")
     db = snap.get("db")
-    if db is not None and (not isinstance(db, dict) or not isinstance(db.get("object"), str) or not OBJECT_NAME.match(db["object"]) or not db["object"].startswith("db-")):
+    if db is not None and (not isinstance(db, dict) or set(db) != FILE_KEYS - {"name"} or not isinstance(db.get("object"), str) or not OBJECT_NAME.fullmatch(db["object"]) or not db["object"].startswith("db-")):
         bad("db")
     if db is not None and (not is_digest(db.get("sha256")) or not is_count(db.get("bytes")) or not is_digest(db.get("objectSha256")) or not is_count(db.get("objectBytes"))):
         bad("db hash")
     names = [d["digest"] for d in dirs] + [f["name"] for f in roots]
-    if len(set(names)) != len(names):
+    if len(set(names)) != len(names) or case_collisions(names):
         bad("duplicate names")
 
 
@@ -292,13 +383,13 @@ def index_valid(idx, digest: str) -> bool:
         return False
     names = set()
     for f in files:
-        if not isinstance(f, dict) or not isinstance(f.get("name"), str) or not PLAIN_NAME.match(f["name"]) or f["name"] in names:
+        if not isinstance(f, dict) or not isinstance(f.get("name"), str) or not PLAIN_NAME.fullmatch(f["name"]) or f["name"] in names:
             return False
         if not is_count(f.get("bytes")) or not is_digest(f.get("sha256")):
             return False
         names.add(f["name"])
     obj = idx.get("object")
-    if "manifest.json" not in names or not isinstance(obj, str) or not OBJECT_NAME.match(obj) or not obj.startswith(digest + "."):
+    if "manifest.json" not in names or not isinstance(obj, str) or not OBJECT_NAME.fullmatch(obj) or not obj.startswith(digest + "."):
         return False
     return is_digest(idx.get("tarSha256")) and is_digest(idx.get("objectSha256")) and is_count(idx.get("objectBytes"))
 
@@ -312,29 +403,121 @@ class Repo:
         return os.path.join(self.path, *parts)
 
     def exists(self) -> bool:
-        return os.path.isfile(self.config_path)
+        return os.path.lexists(self.config_path)
 
     def init(self, cfg: Dict) -> None:
-        os.makedirs(self.path, mode=0o700, exist_ok=True)
-        if os.listdir(self.path):
-            raise Refused("repo_not_empty")
-        for d in ("objects", "index", "snapshots", "tmp", "orphans"):
-            os.makedirs(self.sub(d), mode=0o700)
-        write_atomic(self.sub("tmp"), self.config_path, dumps(cfg))
-        fsync_path(self.path)
+        """Atomic first-run init (review 3, MINOR-5): the skeleton and config.json are built in a sibling staging
+        directory `.<name>.init-*`, fsynced, then renamed onto the repository path (absent or an empty directory). A
+        kill leaves at most a staging directory, removed by the next first run; never a half-initialised repository."""
+        parent, base = os.path.split(self.path)
+        os.makedirs(parent, mode=0o700, exist_ok=True)
+        if os.path.lexists(self.path):
+            st = os.lstat(self.path)
+            if not stat.S_ISDIR(st.st_mode) or os.listdir(self.path):
+                raise Refused("repo_not_empty")
+        for n in os.listdir(parent):
+            p = os.path.join(parent, n)
+            if n.startswith(f".{base}.init-"):
+                st = os.lstat(p)
+                if stat.S_ISDIR(st.st_mode) and st.st_uid == os.geteuid():
+                    shutil.rmtree(p)
+        stage = tempfile.mkdtemp(prefix=f".{base}.init-", dir=parent)
+        try:
+            for d in SUBDIRS:
+                os.mkdir(os.path.join(stage, d), 0o700)
+            write_atomic(os.path.join(stage, "tmp"), os.path.join(stage, "config.json"), dumps(cfg))
+            for d in SUBDIRS:
+                fsync_path(os.path.join(stage, d))
+            fsync_path(stage)
+            try:
+                os.rename(stage, self.path)
+            except OSError as e:
+                if e.errno in (errno.ENOTEMPTY, errno.EEXIST, errno.ENOTDIR):
+                    raise Refused("repo_not_empty")
+                raise
+        except BaseException:
+            shutil.rmtree(stage, ignore_errors=True)
+            raise
+        fsync_path(parent)
 
     def config(self) -> Dict:
-        cfg = read_json(self.config_path)
+        """Full validation (review 3, MINOR-1): exactly format, encryption, recipients; plaintext has none."""
+        cfg = parse_json(read_meta(self.config_path, CONFIG_MAX))
         if not isinstance(cfg, dict):
-            raise Refused("repo_config_corrupt", "config.json is empty or unparseable (left in place)")
-        if cfg.get("format") != FORMAT or cfg.get("encryption") not in ("none", "age"):
+            raise Refused("repo_config_corrupt", "config.json is not a small regular JSON file (left in place)")
+        if set(cfg) != {"format", "encryption", "recipients"} or cfg["format"] != FORMAT or cfg["encryption"] not in ("none", "age"):
             raise Refused("repo_invalid")
-        if cfg["encryption"] == "age" and (not cfg.get("recipients") or not all(RECIPIENT.match(r) for r in cfg["recipients"])):
+        r = cfg["recipients"]
+        if not isinstance(r, list) or not all(isinstance(x, str) and RECIPIENT.fullmatch(x) for x in r) or len(set(r)) != len(r):
+            raise Refused("repo_invalid")
+        if (cfg["encryption"] == "age") != bool(r):
             raise Refused("repo_invalid")
         return cfg
 
+    def check_layout(self) -> None:
+        """Review 3, MINOR-3: the repository and its directories are real directories (never symlinks) owned by the
+        running user; anything else is refused before any read or write inside them."""
+        uid = os.geteuid()
+        for d in ("",) + SUBDIRS:
+            p = self.sub(d) if d else self.path
+            try:
+                st = os.lstat(p)
+            except FileNotFoundError:
+                if d == "orphans":
+                    continue  # created by the next backup
+                raise Refused("repo_layout_invalid", d or ".")
+            if not stat.S_ISDIR(st.st_mode) or st.st_uid != uid:
+                raise Refused("repo_layout_invalid", d or ".")
+
+    def sweep_tmp(self) -> None:
+        """Temp files of an interrupted run (never referenced): removed without following any link (the directory
+        itself was lstat-checked; rmtree refuses a symlinked root and does not follow links inside it)."""
+        t = self.sub("tmp")
+        for n in os.listdir(t):
+            p = os.path.join(t, n)
+            if stat.S_ISDIR(os.lstat(p).st_mode):
+                shutil.rmtree(p)
+            else:
+                os.unlink(p)
+
+    def session(self, exclusive: bool) -> int:
+        """Review 3, MINOR-4: backup holds the lock exclusively; verify, restore, compare and check-repo share it. Every
+        command sweeps tmp/ when it can hold the lock exclusively (nobody else running); a reader then downgrades to
+        shared. Returns the lock fd (closed by the caller)."""
+        self.check_layout()
+        fd = os.open(self.sub(".lock"), os.O_CREAT | os.O_RDWR | O_NOFOLLOW | O_NONBLOCK, 0o600)
+        try:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise Refused("repo_layout_invalid", ".lock")
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                if exclusive:
+                    raise Refused("repo_locked")
+                # Another reader may hold it exclusively for an instant (its tmp/ sweep): wait that out, but a
+                # running backup (exclusive for minutes) is refused after READER_WAIT seconds.
+                deadline = time.monotonic() + READER_WAIT
+                while True:
+                    try:
+                        fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                        return fd
+                    except OSError:
+                        if time.monotonic() >= deadline:
+                            raise Refused("repo_locked")
+                        time.sleep(0.05)
+            self.sweep_tmp()
+            if not exclusive:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except OSError:
+                    raise Refused("repo_locked")
+            return fd
+        except BaseException:
+            os.close(fd)
+            raise
+
     def snapshots(self) -> List[str]:
-        return sorted(n for n in os.listdir(self.sub("snapshots")) if SNAPSHOT_NAME.match(n))
+        return sorted(n for n in os.listdir(self.sub("snapshots")) if SNAPSHOT_NAME.fullmatch(n))
 
     def snapshot(self, name: str, expect_sha256: Optional[str] = None) -> Dict:
         names = self.snapshots()
@@ -346,10 +529,12 @@ class Repo:
             name += ".json"
         if name not in names:
             raise Refused("snapshot_unknown", name[:40])
-        path = self.sub("snapshots", name)
-        if expect_sha256 is not None and sha256_file(path) != expect_sha256:
+        data = read_meta(self.sub("snapshots", name), SNAPSHOT_MAX)
+        if data is None:
+            raise Refused("snapshot_corrupt", f"{name} is not a regular file within the size cap (left in place)")
+        if expect_sha256 is not None and hashlib.sha256(data).hexdigest() != expect_sha256:
             raise Refused("snapshot_sha256_mismatch", name)
-        snap = read_json(path)
+        snap = parse_json(data)
         if snap is None:
             raise Refused("snapshot_corrupt", f"{name} is empty or unparseable (left in place)")
         validate_snapshot(snap, name)
@@ -359,38 +544,84 @@ class Repo:
     def index(self, d: Dict) -> Dict:
         """The index of a snapshot directory entry, checked against the snapshot's indexSha256 and validated."""
         p = self.sub("index", d["digest"] + ".json")
-        if not os.path.isfile(p) or os.path.islink(p):
+        if not os.path.lexists(p):
             raise Refused("index_missing", d["digest"][:12])
-        if sha256_file(p) != d["indexSha256"]:
+        data = read_meta(p, INDEX_MAX)
+        if data is None:
+            raise Refused("index_invalid", d["digest"][:12])
+        if hashlib.sha256(data).hexdigest() != d["indexSha256"]:
             raise Refused("index_altered", d["digest"][:12])
-        idx = read_json(p)
+        idx = parse_json(data)
         if not index_valid(idx, d["digest"]) or idx["object"] != d["object"]:
             raise Refused("index_invalid", d["digest"][:12])
         return idx
 
-    def lock(self):
-        fd = os.open(self.sub(".lock"), os.O_CREAT | os.O_RDWR | O_NOFOLLOW, 0o600)
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            os.close(fd)
-            raise Refused("repo_locked")
-        return fd
-
 
 class HashingReader:
-    """Wraps a source file while it is copied into the tar: the bytes written are the bytes hashed."""
+    """Wraps a stream: the bytes read are the bytes hashed (tar copy at backup, decrypted streams at verify/restore)."""
 
     def __init__(self, fh):
         self.fh = fh
         self.h = hashlib.sha256()
         self.n = 0
+        self.ok = True
 
     def read(self, size=-1):
         b = self.fh.read(size)
         self.h.update(b)
         self.n += len(b)
         return b
+
+    def drain(self) -> None:
+        for _ in iter(lambda: self.read(CHUNK), b""):
+            pass
+
+    def hexdigest(self) -> str:
+        return self.h.hexdigest()
+
+
+@contextlib.contextmanager
+def spawn(args: List[str], **kw):
+    """`age` in its own session; whatever ends the block (error, SIGTERM via Interrupted, normal exit) the child is
+    killed if still running and reaped (review 3, M-1: a killed run never leaves age writing)."""
+    p = subprocess.Popen(args, start_new_session=True, stderr=subprocess.DEVNULL, **kw)
+    try:
+        yield p
+    finally:
+        if p.poll() is None:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        for f in (p.stdin, p.stdout):
+            if f is not None:
+                try:
+                    f.close()
+                except OSError:
+                    pass
+        p.wait()
+
+
+@contextlib.contextmanager
+def plain_reader(repo: "Repo", cfg: Dict, obj_name: str, identity: Optional[str]):
+    """The plaintext of an object as a STREAM (review 3, M-1: nothing is written anywhere). Yields a HashingReader;
+    after the block, `.ok` says whether decryption succeeded and `.hexdigest()` is the hash of the whole plaintext."""
+    src = repo.sub("objects", obj_name)
+    if cfg["encryption"] == "none":
+        fd = os.open(src, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        with os.fdopen(fd, "rb") as fh:
+            hr = HashingReader(fh)
+            yield hr
+            hr.drain()
+        return
+    if not identity:
+        raise Usage("--identity is required for an encrypted repository")
+    with spawn(["age", "--decrypt", "-i", identity, src], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE) as p:
+        hr = HashingReader(p.stdout)
+        hr.ok = False
+        yield hr
+        hr.drain()
+        hr.ok = p.wait() == 0
 
 
 def deterministic_tar(src_dir: str, files: List[Dict], out: str) -> str:
@@ -423,23 +654,55 @@ def age_encrypt(recipients: List[str], src: str, dst: str) -> None:
     args = ["age", "--encrypt"]
     for r in recipients:
         args += ["-r", r]
-    args += ["-o", dst, src]
-    r = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    if r.returncode != 0:
-        raise IoFailure("encrypt_failed")
+    with spawn(args + ["-o", dst, src], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL) as p:
+        if p.wait() != 0:
+            raise IoFailure("encrypt_failed")
     fsync_path(dst)
 
 
-def age_decrypt(identity: str, src: str, dst: str) -> bool:
-    r = subprocess.run(["age", "--decrypt", "-i", identity, "-o", dst, src], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    return r.returncode == 0
+def age_encrypt_stream(recipients: List[str], fd: int, dst: str) -> Tuple[str, int]:
+    """Review 3, M-1: plaintext read from `fd` is hashed while it is piped into age's stdin; only ciphertext is
+    written (to `dst`). Returns (SHA-256, bytes) of the plaintext."""
+    args = ["age", "--encrypt"]
+    for r in recipients:
+        args += ["-r", r]
+    h = hashlib.sha256()
+    n = 0
+    with spawn(args + ["-o", dst], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL) as p:
+        try:
+            while True:
+                b = os.read(fd, CHUNK)
+                if not b:
+                    break
+                h.update(b)
+                n += len(b)
+                p.stdin.write(b)
+            p.stdin.close()
+        except BrokenPipeError:
+            raise IoFailure("encrypt_failed")
+        if p.wait() != 0:
+            raise IoFailure("encrypt_failed")
+    fsync_path(dst)
+    return h.hexdigest(), n
+
+
+def link_object(repo: "Repo", src: str, final_name: str) -> Dict:
+    """A finished temp file becomes objects/<final_name>: read-only, hard-linked (never over an existing entry)."""
+    final = repo.sub("objects", final_name)
+    if os.path.lexists(final):
+        raise Refused("object_exists", final_name[:24])
+    os.chmod(src, 0o444)
+    os.link(src, final)
+    os.unlink(src)
+    st = os.stat(final)
+    return {"object": final_name, "objectBytes": st.st_size, "objectSha256": sha256_file(final)}
 
 
 def store_object(repo: Repo, cfg: Dict, plain: str, name: str) -> Dict:
-    """Moves a finished plaintext temp file into objects/ (encrypting it first when configured). Write-once."""
+    """Moves a finished (non-sensitive: media tar, root file) temp file into objects/, encrypting it first when
+    configured. Write-once."""
     final_name = name + (".age" if cfg["encryption"] == "age" else "")
-    final = repo.sub("objects", final_name)
-    if os.path.lexists(final):
+    if os.path.lexists(repo.sub("objects", final_name)):
         raise Refused("object_exists", final_name[:24])
     if cfg["encryption"] == "age":
         enc = plain + ".age"
@@ -449,50 +712,43 @@ def store_object(repo: Repo, cfg: Dict, plain: str, name: str) -> Dict:
     else:
         src = plain
         fsync_path(src)
-    os.chmod(src, 0o444)
-    os.link(src, final)  # fails if it appeared meanwhile: never overwrite
-    os.unlink(src)
-    st = os.stat(final)
-    return {"object": final_name, "objectBytes": st.st_size, "objectSha256": sha256_file(final)}
+    return link_object(repo, src, final_name)
 
 
-def tar_matches(plain: str, files: List[Dict]) -> Optional[str]:
-    """The tar SHA-256 when the tar holds exactly `files` (names, sizes, SHA-256), else None."""
+def tar_stream_matches(hr: HashingReader, files: List[Dict]) -> bool:
+    """True when the tar read from `hr` holds exactly `files` (names, sizes, SHA-256)."""
     want = {f["name"]: f for f in files}
     seen = set()
     try:
-        with tarfile.open(plain, mode="r:") as tar:
+        with tarfile.open(fileobj=hr, mode="r|") as tar:
             for m in tar:
                 f = want.get(m.name)
                 if f is None or not m.isreg() or m.name in seen or m.size != f["bytes"]:
-                    return None
+                    return False
                 h = hashlib.sha256()
                 fh = tar.extractfile(m)
                 for chunk in iter(lambda: fh.read(CHUNK), b""):
                     h.update(chunk)
                 if h.hexdigest() != f["sha256"]:
-                    return None
+                    return False
                 seen.add(m.name)
     except (tarfile.TarError, OSError):
-        return None
-    return sha256_file(plain) if seen == set(want) else None
+        return False
+    return seen == set(want)
 
 
-def adopt_or_quarantine(repo: Repo, cfg: Dict, digest: str, files: List[Dict], identity: Optional[str], tmp: str) -> Optional[Dict]:
+def adopt_or_quarantine(repo: Repo, cfg: Dict, digest: str, files: List[Dict], identity: Optional[str]) -> Optional[Dict]:
     """M1 recovery: an object without its index (a run interrupted between the two). Adopt it when it can be proven
-    to hold exactly the scanned files (plaintext, or encrypted with --identity); otherwise move it to orphans/
-    (never delete) so the directory is backed up again. Returns the index fields when adopted."""
+    to hold exactly the scanned files (plaintext, or encrypted with --identity; streamed, nothing written); otherwise
+    move it to orphans/ (never delete) so the directory is backed up again. Returns the index fields when adopted."""
     name = digest + ".tar" + (".age" if cfg["encryption"] == "age" else "")
     obj = repo.sub("objects", name)
-    plain = None
-    if cfg["encryption"] == "none":
-        plain = obj
-    elif identity:
-        cand = os.path.join(tmp, digest + ".adopt")
-        plain = cand if age_decrypt(identity, obj, cand) else None
-    tar_sha = tar_matches(plain, files) if plain else None
-    if plain and plain != obj and os.path.exists(plain):
-        os.unlink(plain)
+    tar_sha = None
+    if cfg["encryption"] == "none" or identity:
+        with plain_reader(repo, cfg, name, identity) as hr:
+            match = tar_stream_matches(hr, files)
+        if hr.ok and match:
+            tar_sha = hr.hexdigest()
     if tar_sha:
         st = os.stat(obj)
         return {"tarSha256": tar_sha, "object": name, "objectBytes": st.st_size, "objectSha256": sha256_file(obj)}
@@ -509,27 +765,56 @@ def quarantine(repo: Repo, name: str) -> None:
     os.rename(repo.sub("objects", name), repo.sub("orphans", f"{name}.{now_stamp()}.{os.getpid()}"))
 
 
-def reusable_object(repo: Repo, cfg: Dict, name: str, plain_sha: str, identity: Optional[str], tmp: str) -> Optional[Dict]:
+def reusable_object(repo: Repo, cfg: Dict, name: str, plain_sha: str, identity: Optional[str]) -> Optional[Dict]:
     """An existing single-file object (root file, DB dump) is reused only after a check (review MINOR-D): plaintext =
-    its SHA-256; encrypted = the plaintext SHA-256 when --identity is given, else the age header and a sane size.
-    Anything else is moved to orphans/ (never deleted) and None is returned, so the caller stores it again."""
+    its SHA-256; encrypted = the plaintext SHA-256 (streamed, nothing written) when --identity is given, else the age
+    header and a sane size. Anything else is moved to orphans/ (never deleted) and None is returned."""
     p = repo.sub("objects", name)
-    ok = os.path.isfile(p) and not os.path.islink(p)
+    try:
+        ok = stat.S_ISREG(os.lstat(p).st_mode)
+    except FileNotFoundError:
+        ok = False
     if ok and cfg["encryption"] == "none":
         ok = sha256_file(p) == plain_sha
     elif ok:
-        with open(p, "rb") as fh:
+        fd = os.open(p, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        with os.fdopen(fd, "rb") as fh:
             head = fh.read(len(AGE_HEADER))
         ok = head == AGE_HEADER and os.path.getsize(p) > 64
         if ok and identity:
-            cand = os.path.join(tmp, name + ".check")
-            ok = age_decrypt(identity, p, cand) and sha256_file(cand) == plain_sha
-            if os.path.exists(cand):
-                os.unlink(cand)
+            with plain_reader(repo, cfg, name, identity) as hr:
+                pass
+            ok = hr.ok and hr.hexdigest() == plain_sha
     if not ok:
         quarantine(repo, name)
         return None
     return {"object": name, "objectBytes": os.path.getsize(p), "objectSha256": sha256_file(p)}
+
+
+def backup_db(repo: Repo, cfg: Dict, path: str, identity: Optional[str], tmp: str) -> Tuple[Dict, int]:
+    """Review 3, M-1: the plaintext dump is streamed through age's stdin while hashed; it never touches the repository
+    disk (only ciphertext lands in tmp/). The source is hashed again afterwards: a dump still being written is refused.
+    Returns (snapshot db entry, quarantined objects)."""
+    fd = os.open(path, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise Refused("unexpected_entry", "db dump")
+        enc = os.path.join(tmp, "db.dump.age")
+        plain_sha, plain_bytes = age_encrypt_stream(cfg["recipients"], fd, enc)
+    finally:
+        os.close(fd)
+    if sha256_file(path) != plain_sha or os.path.getsize(path) != plain_bytes:
+        raise Refused("source_changed_during_backup", "db dump")
+    name = f"db-{plain_sha}.dump.age"
+    quarantined = 0
+    if os.path.lexists(repo.sub("objects", name)):
+        obj = reusable_object(repo, cfg, name, plain_sha, identity)
+        if obj is not None:
+            os.unlink(enc)
+            return {"sha256": plain_sha, "bytes": plain_bytes, **obj}, 0
+        quarantined = 1
+    fsync_path(enc)
+    return {"sha256": plain_sha, "bytes": plain_bytes, **link_object(repo, enc, name)}, quarantined
 
 
 # ---------------------------------------------------------------- backup
@@ -566,14 +851,14 @@ def cmd_backup(a) -> Dict:
         if cfg["encryption"] != "age":
             raise Refused("db_dump_needs_encryption")
         plain_file(a.db_dump)
-    stamp = a.stamp or now_stamp()
-    if not re.match(r"^\d{8}T\d{6}Z$", stamp):
-        raise Usage("--stamp must be YYYYMMDDTHHMMSSZ")
+    stamp = a.stamp if a.stamp is not None else now_stamp()
+    if not STAMP.fullmatch(stamp):
+        raise Usage("--stamp must be YYYYMMDDTHHMMSSZ (ASCII digits)")
     required: List[str] = []
     if a.required_digests:
         with open(a.required_digests, encoding="utf-8") as fh:
             required = sorted(set(l.strip() for l in fh if l.strip()))
-        if not all(DIGEST.match(d) for d in required):
+        if not all(DIGEST.fullmatch(d) for d in required):
             raise Refused("required_digests_invalid")
     source = scan_source(a.media_root)
     missing = [d for d in required if d not in source["dirs"]]
@@ -581,22 +866,18 @@ def cmd_backup(a) -> Dict:
         raise Refused("required_manifest_missing", ",".join(d[:12] for d in missing[:8]))
     if create:
         repo.init(cfg)  # only after every precondition on the source and the arguments
-    os.makedirs(repo.sub("orphans"), mode=0o700, exist_ok=True)
-    lockfd = repo.lock()
+    lockfd = repo.session(exclusive=True)  # layout check + tmp/ sweep under the exclusive lock
     try:
-        # temp files of an interrupted earlier run (never referenced by anything): swept under the lock
-        for n in os.listdir(repo.sub("tmp")):
-            p = repo.sub("tmp", n)
-            if os.path.isdir(p) and not os.path.islink(p):
-                shutil.rmtree(p, ignore_errors=True)
-            else:
-                os.unlink(p)
+        os.makedirs(repo.sub("orphans"), mode=0o700, exist_ok=True)
         # MH-2: everything an earlier snapshot recorded must still be there, unchanged.
         previous = repo.snapshot("latest") if repo.snapshots() else None
         if previous:
             gone = sorted(set(d["digest"] for d in previous["manifestDirs"]) - set(source["dirs"]))
             if gone:
                 raise Refused("manifest_root_deleted", ",".join(g[:12] for g in gone[:8]))
+        names = repo.snapshots()
+        if names and f"{stamp}.json" <= names[-1]:
+            raise Refused("stamp_not_newer", f"latest is {names[-1]}")  # review 3, MINOR-2: "latest" stays the newest run
         if os.path.lexists(repo.sub("snapshots", f"{stamp}.json")):
             raise Refused("snapshot_exists", stamp)
         indexes: Dict[str, Dict] = {}
@@ -628,7 +909,7 @@ def cmd_backup(a) -> Dict:
                 obj_name = digest + ".tar" + (".age" if cfg["encryption"] == "age" else "")
                 fields = None
                 if os.path.lexists(repo.sub("objects", obj_name)):
-                    fields = adopt_or_quarantine(repo, cfg, digest, files, a.identity, tmp)
+                    fields = adopt_or_quarantine(repo, cfg, digest, files, a.identity)
                     if fields:
                         adopted += 1
                     else:
@@ -647,7 +928,7 @@ def cmd_backup(a) -> Dict:
                 existing = name + (".age" if cfg["encryption"] == "age" else "")
                 obj = None
                 if os.path.lexists(repo.sub("objects", existing)):
-                    obj = reusable_object(repo, cfg, existing, f["sha256"], a.identity, tmp)
+                    obj = reusable_object(repo, cfg, existing, f["sha256"], a.identity)
                     quarantined += obj is None
                 if obj is None:
                     t = os.path.join(tmp, name)
@@ -657,21 +938,10 @@ def cmd_backup(a) -> Dict:
                     obj = store_object(repo, cfg, t, name)
                 root_files.append({**f, **obj})
             if a.db_dump:
-                t = os.path.join(tmp, "db.dump")
-                shutil.copyfile(a.db_dump, t)
-                plain_sha = sha256_file(t)
-                plain_bytes = os.path.getsize(t)
-                name = f"db-{plain_sha}.dump"
-                existing = name + ".age"
-                obj = None
-                if os.path.lexists(repo.sub("objects", existing)):
-                    obj = reusable_object(repo, cfg, existing, plain_sha, a.identity, tmp)
-                    quarantined += obj is None
-                if obj is None:
-                    obj = store_object(repo, cfg, t, name)
-                db_plain = {"sha256": plain_sha, "bytes": plain_bytes, **obj}
+                db_plain, q = backup_db(repo, cfg, a.db_dump, a.identity, tmp)
+                quarantined += q
         finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+            shutil.rmtree(tmp, ignore_errors=True)  # ciphertext and non-sensitive temp files only (M-1)
         for d in ("objects", "index", "orphans"):
             fsync_path(repo.sub(d))
         dirs_out = []
@@ -730,19 +1000,24 @@ def cmd_backup(a) -> Dict:
 
 
 def objects_of(snap: Dict) -> List[Dict]:
-    out = [{"what": f"dir:{d['digest'][:12]}", **d} for d in snap["manifestDirs"]]
-    out += [{"what": f"root:{f['name'][:40]}", **f} for f in snap["rootFiles"]]
+    # Review 3, MINOR-1: the tool's own fields come last, a snapshot entry can never override them.
+    out = [{**d, "what": f"dir:{d['digest'][:12]}"} for d in snap["manifestDirs"]]
+    out += [{**f, "what": f"root:{f['name'][:40]}"} for f in snap["rootFiles"]]
     if snap.get("db"):
-        out.append({"what": "db", **snap["db"]})
+        out.append({**snap["db"], "what": "db"})
     return out
 
 
 def check_object(repo: Repo, o: Dict, problems: List[Dict]) -> bool:
     p = repo.sub("objects", o["object"])
-    if not os.path.isfile(p) or os.path.islink(p):
+    try:
+        st = os.lstat(p)
+    except FileNotFoundError:
+        st = None
+    if st is None or not stat.S_ISREG(st.st_mode):
         problems.append({"code": "object_missing", "what": o["what"]})
         return False
-    if os.path.getsize(p) != o.get("objectBytes") or sha256_file(p) != o.get("objectSha256"):
+    if st.st_size != o.get("objectBytes") or sha256_file(p) != o.get("objectSha256"):
         problems.append({"code": "object_altered", "what": o["what"]})
         return False
     return True
@@ -753,20 +1028,10 @@ def need_identity(cfg: Dict, identity: Optional[str]) -> None:
         raise Usage("--identity FILE is required for an encrypted repository")
 
 
-def plaintext_of(repo: Repo, cfg: Dict, obj_name: str, identity: Optional[str], tmp: str) -> Optional[str]:
-    src = repo.sub("objects", obj_name)
-    if cfg["encryption"] == "none":
-        return src
-    if not identity:
-        raise Usage("--identity is required for an encrypted repository")
-    out = os.path.join(tmp, os.path.basename(obj_name) + ".plain")
-    return out if age_decrypt(identity, src, out) else None
-
-
 def safe_members(tar: tarfile.TarFile, expected: Dict[str, Dict], what: str, problems: List[Dict]):
     seen = set()
     for m in tar:
-        if not m.isreg() or m.name not in expected or m.name in seen or "/" in m.name or not PLAIN_NAME.match(m.name):
+        if not m.isreg() or m.name not in expected or m.name in seen or "/" in m.name or not PLAIN_NAME.fullmatch(m.name):
             problems.append({"code": "member_unexpected", "what": f"{what}/{m.name[:40]}"})
             continue
         seen.add(m.name)
@@ -783,43 +1048,48 @@ def index_or_problem(repo: Repo, d: Dict, problems: List[Dict]) -> Optional[Dict
         return None
 
 
-def deep_check_dir(repo: Repo, cfg: Dict, d: Dict, idx: Dict, identity: Optional[str], tmp: str, problems: List[Dict]) -> None:
-    plain = plaintext_of(repo, cfg, d["object"], identity, tmp)
+def deep_check_dir(repo: Repo, cfg: Dict, d: Dict, idx: Dict, identity: Optional[str], problems: List[Dict]) -> None:
+    """Decrypts the tar as a stream and hashes it and every member; writes nothing (review 3, M-1)."""
     what = f"dir:{d['digest'][:12]}"
-    if plain is None:
+    local: List[Dict] = []
+    expected = {f["name"]: f for f in idx["files"]}
+    unreadable = False
+    with plain_reader(repo, cfg, d["object"], identity) as hr:
+        try:
+            with tarfile.open(fileobj=hr, mode="r|") as tar:
+                for m in safe_members(tar, expected, what, local):
+                    h = hashlib.sha256()
+                    fh = tar.extractfile(m)
+                    for chunk in iter(lambda: fh.read(CHUNK), b""):
+                        h.update(chunk)
+                    if h.hexdigest() != expected[m.name]["sha256"] or m.size != expected[m.name]["bytes"]:
+                        local.append({"code": "member_altered", "what": f"{what}/{m.name[:40]}"})
+        except tarfile.TarError:
+            unreadable = True
+    if not hr.ok:
         problems.append({"code": "decrypt_failed", "what": what})
         return
-    try:
-        if sha256_file(plain) != idx.get("tarSha256"):
-            problems.append({"code": "tar_altered", "what": what})
-        expected = {f["name"]: f for f in idx["files"]}
-        with tarfile.open(plain, mode="r:") as tar:
-            for m in safe_members(tar, expected, what, problems):
-                h = hashlib.sha256()
-                fh = tar.extractfile(m)
-                for chunk in iter(lambda: fh.read(CHUNK), b""):
-                    h.update(chunk)
-                if h.hexdigest() != expected[m.name]["sha256"] or m.size != expected[m.name]["bytes"]:
-                    problems.append({"code": "member_altered", "what": f"{what}/{m.name[:40]}"})
-    finally:
-        if plain != repo.sub("objects", d["object"]):
-            os.unlink(plain)
+    if unreadable:
+        local.append({"code": "tar_unreadable", "what": what})
+    if hr.hexdigest() != idx.get("tarSha256"):
+        local.append({"code": "tar_altered", "what": what})
+    problems.extend(local)
 
 
 def cmd_verify(a) -> Dict:
     repo = Repo(a.repo)
     if not repo.exists():
         raise Refused("repo_missing")
-    cfg = repo.config()
-    if a.expect_snapshot_sha256 and a.snapshot == "all":
-        raise Usage("--expect-snapshot-sha256 needs one snapshot")
-    if a.deep:
-        need_identity(cfg, a.identity)
-    names = repo.snapshots() if a.snapshot == "all" else [repo.snapshot(a.snapshot, a.expect_snapshot_sha256)["_name"]]
-    problems: List[Dict] = []
-    checked = 0
-    tmp = tempfile.mkdtemp(prefix="verify-", dir=repo.sub("tmp"))
+    lockfd = repo.session(exclusive=False)
     try:
+        cfg = repo.config()
+        if a.expect_snapshot_sha256 and a.snapshot == "all":
+            raise Usage("--expect-snapshot-sha256 needs one snapshot")
+        if a.deep:
+            need_identity(cfg, a.identity)
+        names = repo.snapshots() if a.snapshot == "all" else [repo.snapshot(a.snapshot, a.expect_snapshot_sha256)["_name"]]
+        problems: List[Dict] = []
+        checked = 0
         for n in names:
             try:
                 snap = repo.snapshot(n)
@@ -832,18 +1102,16 @@ def cmd_verify(a) -> Dict:
                 checked += 1
                 if ok and a.deep and o["what"].startswith("dir:"):
                     if idxs.get(o["digest"]) is not None:
-                        deep_check_dir(repo, cfg, o, idxs[o["digest"]], a.identity, tmp, problems)
+                        deep_check_dir(repo, cfg, o, idxs[o["digest"]], a.identity, problems)
                 elif ok and a.deep:
-                    plain = plaintext_of(repo, cfg, o["object"], a.identity, tmp)
-                    if plain is None:
+                    with plain_reader(repo, cfg, o["object"], a.identity) as hr:
+                        pass  # hashed while streamed, written nowhere (M-1)
+                    if not hr.ok:
                         problems.append({"code": "decrypt_failed", "what": o["what"]})
-                    else:
-                        if sha256_file(plain) != o.get("sha256"):
-                            problems.append({"code": "member_altered", "what": o["what"]})
-                        if plain != repo.sub("objects", o["object"]):
-                            os.unlink(plain)
+                    elif hr.hexdigest() != o.get("sha256"):
+                        problems.append({"code": "member_altered", "what": o["what"]})
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        os.close(lockfd)
     return {"cmd": "verify", "ok": not problems, "snapshots": names, "objectsChecked": checked, "deep": bool(a.deep), "problems": problems[:200], "problemCount": len(problems)}
 
 
@@ -851,40 +1119,85 @@ def cmd_verify(a) -> Dict:
 
 
 def make_read_only(root: str) -> None:
+    """Removes write permission only (review 3, MINOR-6: never loosens, a 0600 file stays owner-only)."""
     for dirpath, dirnames, filenames in os.walk(root, topdown=False):
         for f in filenames:
-            os.chmod(os.path.join(dirpath, f), 0o444)
-        os.chmod(dirpath, 0o555)
+            p = os.path.join(dirpath, f)
+            st = os.lstat(p)
+            if stat.S_ISREG(st.st_mode):
+                os.chmod(p, stat.S_IMODE(st.st_mode) & ~0o222)
+        os.chmod(dirpath, stat.S_IMODE(os.lstat(dirpath).st_mode) & ~0o222)
 
 
-def copy_new(src: str, dst: str, mode: int) -> str:
-    """Copies into a NEW file (O_EXCL|O_NOFOLLOW, given mode) and returns the SHA-256 of what was written."""
-    h = hashlib.sha256()
-    with open(src, "rb") as r, open_new(dst, mode) as w:
-        for chunk in iter(lambda: r.read(CHUNK), b""):
-            h.update(chunk)
-            w.write(chunk)
-        w.flush()
-        os.fsync(w.fileno())
-    return h.hexdigest()
+def write_verified(directory: str, name: str, mode: int, want_sha: str, fill) -> Optional[str]:
+    """Writes <dir>/.partial-<name> (O_EXCL|O_NOFOLLOW, exactly `mode`) with `fill(write) -> HashingReader`, fsyncs,
+    then links it to <name> when its SHA-256 is right, else to .corrupt-<name> (MINOR-F). The .partial is unlinked on
+    ANY error or interruption (review 3, MINOR-8). Returns None, "member_altered" or "decrypt_failed"."""
+    partial = os.path.join(directory, ".partial-" + name)
+    try:
+        with open_new(partial, mode) as w:
+            os.fchmod(w.fileno(), mode)
+            hr = fill(w.write)
+            w.flush()
+            os.fsync(w.fileno())
+        if not hr.ok:
+            os.unlink(partial)
+            return "decrypt_failed"
+        ok = hr.hexdigest() == want_sha
+        os.link(partial, os.path.join(directory, name if ok else ".corrupt-" + name))  # never over an existing entry
+        os.unlink(partial)
+        fsync_path(directory)
+        return None if ok else "member_altered"
+    except BaseException:
+        try:
+            os.unlink(partial)
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def place_verified(src: str, directory: str, name: str, mode: int, want_sha: str) -> bool:
-    """Copies to <dir>/.partial-<name>, fsyncs, then links it to <name> when its SHA-256 is right, else to
-    .corrupt-<name> (review MINOR-F: a file failing verification never sits under its final name)."""
-    partial = os.path.join(directory, ".partial-" + name)
-    ok = copy_new(src, partial, mode) == want_sha
-    final = os.path.join(directory, name if ok else ".corrupt-" + name)
-    os.link(partial, final)  # never over an existing entry
-    os.unlink(partial)
-    fsync_path(directory)
-    return ok
+    """A local file copied with write_verified (True when its SHA-256 is right)."""
+
+    def fill(write):
+        fd = os.open(src, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        with os.fdopen(fd, "rb") as fh:
+            hr = HashingReader(fh)
+            for chunk in iter(lambda: hr.read(CHUNK), b""):
+                write(chunk)
+        return hr
+
+    return write_verified(directory, name, mode, want_sha, fill) is None
+
+
+def restore_single(repo: Repo, cfg: Dict, obj: str, identity: Optional[str], directory: str, name: str, mode: int, want_sha: str) -> Optional[str]:
+    """An object's plaintext streamed (age -d to a pipe) straight into its .partial file (review 3, M-1)."""
+
+    def fill(write):
+        with plain_reader(repo, cfg, obj, identity) as hr:
+            for chunk in iter(lambda: hr.read(CHUNK), b""):
+                write(chunk)
+        return hr
+
+    return write_verified(directory, name, mode, want_sha, fill)
+
+
+def inside(path: str, root: str) -> bool:
+    return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
 
 
 def cmd_restore(a) -> Dict:
     repo = Repo(a.repo)
     if not repo.exists():
         raise Refused("repo_missing")
+    lockfd = repo.session(exclusive=False)
+    try:
+        return restore_locked(repo, a)
+    finally:
+        os.close(lockfd)
+
+
+def restore_locked(repo: Repo, a) -> Dict:
     cfg = repo.config()
     snap = repo.snapshot(a.snapshot, a.expect_snapshot_sha256)
     need_identity(cfg, a.identity)  # before anything is created
@@ -894,85 +1207,91 @@ def cmd_restore(a) -> Dict:
             raise Refused("target_not_empty")
     db_out = os.path.abspath(a.db_out) if a.db_out else None
     db_dir = os.path.dirname(db_out) if db_out else ""
-    if db_out and any(os.path.lexists(os.path.join(db_dir, p + os.path.basename(db_out))) for p in ("", ".partial-", ".corrupt-")):
-        raise Refused("db_out_exists")
-    if db_out and not snap.get("db"):
-        raise Refused("snapshot_has_no_db")
+    if db_out:
+        # Review 3, MINOR-6: checked before anything is written.
+        if inside(os.path.realpath(db_dir), os.path.realpath(target)) or inside(db_dir, target):
+            raise Refused("db_out_in_target")
+        if not os.path.isdir(db_dir):
+            raise Refused("db_out_dir_missing")
+        if inside(os.path.realpath(db_dir), repo.path):
+            raise Refused("db_out_in_repo")
+        if any(os.path.lexists(os.path.join(db_dir, p + os.path.basename(db_out))) for p in ("", ".partial-", ".corrupt-")):
+            raise Refused("db_out_exists")
+        if not snap.get("db"):
+            raise Refused("snapshot_has_no_db")
     if not os.path.lexists(target):
         os.makedirs(target, mode=0o755)
+        os.chmod(target, 0o755)
     target = os.path.realpath(target)
     problems: List[Dict] = []
-    tmp = tempfile.mkdtemp(prefix="restore-", dir=repo.sub("tmp"))
     restored_files = 0
     corrupt_dirs = 0
-    try:
-        for d in snap["manifestDirs"]:
-            what = f"dir:{d['digest'][:12]}"
-            idx = index_or_problem(repo, d, problems)
-            if idx is None or not check_object(repo, {"what": what, **d}, problems):
-                continue
-            plain = plaintext_of(repo, cfg, d["object"], a.identity, tmp)
-            if plain is None:
-                problems.append({"code": "decrypt_failed", "what": what})
-                continue
-            before = len(problems)
-            partial = os.path.join(target, f".partial-{d['digest']}")
-            os.mkdir(partial, 0o755)
-            expected = {f["name"]: f for f in idx["files"]}
-            try:
-                with tarfile.open(plain, mode="r:") as tar:
-                    for m in safe_members(tar, expected, what, problems):
-                        fh = tar.extractfile(m)
-                        h = hashlib.sha256()
-                        with open_new(os.path.join(partial, m.name), 0o644) as w:
-                            for chunk in iter(lambda: fh.read(CHUNK), b""):
-                                h.update(chunk)
-                                w.write(chunk)
-                            w.flush()
-                            os.fsync(w.fileno())
-                        if h.hexdigest() != expected[m.name]["sha256"]:
-                            problems.append({"code": "member_altered", "what": f"{what}/{m.name[:40]}"})
-                        restored_files += 1
-                fsync_path(partial)
-            except BaseException:
-                shutil.rmtree(partial, ignore_errors=True)  # never leave a .partial-* behind in the target
-                raise
-            if plain != repo.sub("objects", d["object"]):
-                os.unlink(plain)
-            man = os.path.join(partial, "manifest.json")
-            if not os.path.isfile(man) or sha256_file(man) != d["digest"]:
-                problems.append({"code": "manifest_digest_mismatch", "what": what})
-            if len(problems) > before:
-                os.rename(partial, os.path.join(target, f".corrupt-{d['digest']}"))  # never under its digest name
-                corrupt_dirs += 1
-            else:
-                os.rename(partial, os.path.join(target, d["digest"]))
-        for f in snap["rootFiles"]:
-            what = f"root:{f['name'][:40]}"
-            if not check_object(repo, {"what": what, **f}, problems):
-                continue
-            plain = plaintext_of(repo, cfg, f["object"], a.identity, tmp)
-            if plain is None:
-                problems.append({"code": "decrypt_failed", "what": what})
-                continue
-            if not place_verified(plain, target, f["name"], 0o644, f["sha256"]):
-                problems.append({"code": "member_altered", "what": what})
+    for d in snap["manifestDirs"]:
+        what = f"dir:{d['digest'][:12]}"
+        idx = index_or_problem(repo, d, problems)
+        if idx is None or not check_object(repo, {**d, "what": what}, problems):
+            continue
+        partial = os.path.join(target, f".partial-{d['digest']}")
+        os.mkdir(partial, 0o755)
+        os.chmod(partial, 0o755)
+        expected = {f["name"]: f for f in idx["files"]}
+        local: List[Dict] = []
+        unreadable = False
+        files = 0
+        try:
+            with plain_reader(repo, cfg, d["object"], a.identity) as hr:
+                try:
+                    with tarfile.open(fileobj=hr, mode="r|") as tar:
+                        for m in safe_members(tar, expected, what, local):
+                            fh = tar.extractfile(m)
+                            h = hashlib.sha256()
+                            with open_new(os.path.join(partial, m.name), 0o644) as w:
+                                os.fchmod(w.fileno(), 0o644)
+                                for chunk in iter(lambda: fh.read(CHUNK), b""):
+                                    h.update(chunk)
+                                    w.write(chunk)
+                                w.flush()
+                                os.fsync(w.fileno())
+                            if h.hexdigest() != expected[m.name]["sha256"]:
+                                local.append({"code": "member_altered", "what": f"{what}/{m.name[:40]}"})
+                            files += 1
+                except tarfile.TarError:
+                    unreadable = True
+            fsync_path(partial)
+        except BaseException:
+            shutil.rmtree(partial, ignore_errors=True)  # never leave a .partial-* behind in the target
+            raise
+        if not hr.ok:
+            shutil.rmtree(partial, ignore_errors=True)
+            problems.append({"code": "decrypt_failed", "what": what})
+            continue
+        if unreadable:
+            local.append({"code": "tar_unreadable", "what": what})
+        man = os.path.join(partial, "manifest.json")
+        if not os.path.isfile(man) or sha256_file(man) != d["digest"]:
+            local.append({"code": "manifest_digest_mismatch", "what": what})
+        restored_files += files
+        problems.extend(local)
+        if local:
+            os.rename(partial, os.path.join(target, f".corrupt-{d['digest']}"))  # never under its digest name
+            corrupt_dirs += 1
+        else:
+            os.rename(partial, os.path.join(target, d["digest"]))
+    for f in snap["rootFiles"]:
+        what = f"root:{f['name'][:40]}"
+        if not check_object(repo, {**f, "what": what}, problems):
+            continue
+        err = restore_single(repo, cfg, f["object"], a.identity, target, f["name"], 0o644, f["sha256"])
+        if err:
+            problems.append({"code": err, "what": what})
+        if err != "decrypt_failed":
             restored_files += 1
-            if plain != repo.sub("objects", f["object"]):
-                os.unlink(plain)
-        if db_out:
-            db = snap["db"]
-            if check_object(repo, {"what": "db", **db}, problems):
-                plain = plaintext_of(repo, cfg, db["object"], a.identity, tmp)
-                if plain is None:
-                    problems.append({"code": "decrypt_failed", "what": "db"})
-                else:
-                    if not place_verified(plain, db_dir, os.path.basename(db_out), 0o600, db["sha256"]):
-                        problems.append({"code": "member_altered", "what": "db"})
-                    if plain != repo.sub("objects", db["object"]):
-                        os.unlink(plain)
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+    if db_out:
+        db = snap["db"]
+        if check_object(repo, {**db, "what": "db"}, problems):
+            err = restore_single(repo, cfg, db["object"], a.identity, db_dir, os.path.basename(db_out), 0o600, db["sha256"])
+            if err:
+                problems.append({"code": err, "what": "db"})
     fsync_path(target)
     if not a.writable:
         make_read_only(target)
@@ -997,6 +1316,14 @@ def cmd_compare(a) -> Dict:
     repo = Repo(a.repo)
     if not repo.exists():
         raise Refused("repo_missing")
+    lockfd = repo.session(exclusive=False)
+    try:
+        return compare_locked(repo, a)
+    finally:
+        os.close(lockfd)
+
+
+def compare_locked(repo: Repo, a) -> Dict:
     snap = repo.snapshot(a.snapshot, a.expect_snapshot_sha256)
     tree = os.path.realpath(a.tree)
     problems: List[Dict] = []
@@ -1042,17 +1369,21 @@ def cmd_check_repo(a) -> Dict:
     repo = Repo(a.repo)
     if not repo.exists():
         raise Refused("repo_not_initialised", "initialise once with --encrypt-to (owner step)")
-    cfg = repo.config()
-    if a.require_encrypted and cfg["encryption"] != "age":
-        raise Refused("repo_not_encrypted")
-    return {"cmd": "check-repo", "ok": True, "encryption": cfg["encryption"], "recipients": len(cfg["recipients"]), "snapshots": len(repo.snapshots())}
+    lockfd = repo.session(exclusive=False)
+    try:
+        cfg = repo.config()
+        if a.require_encrypted and cfg["encryption"] != "age":
+            raise Refused("repo_not_encrypted")
+        return {"cmd": "check-repo", "ok": True, "encryption": cfg["encryption"], "recipients": len(cfg["recipients"]), "snapshots": len(repo.snapshots())}
+    finally:
+        os.close(lockfd)
 
 
 # ---------------------------------------------------------------- CLI
 
 
 def hex64(v: str) -> str:
-    if not DIGEST.match(v):
+    if not DIGEST.fullmatch(v):
         raise argparse.ArgumentTypeError("64 lowercase hex expected")
     return v
 
@@ -1096,6 +1427,24 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(argv: List[str]) -> int:
+    """umask 077 for the whole run (review 3, M-1) and SIGTERM/SIGINT raised as Interrupted so cleanups run; both are
+    restored afterwards (the module is also imported by the tests)."""
+    old_umask = os.umask(0o077)
+    handlers = {}
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        try:
+            handlers[sig] = signal.signal(sig, _on_signal)
+        except ValueError:  # not the main thread
+            pass
+    try:
+        return _main(argv)
+    finally:
+        for sig, h in handlers.items():
+            signal.signal(sig, h)
+        os.umask(old_umask)
+
+
+def _main(argv: List[str]) -> int:
     try:
         a = parser().parse_args(argv)
     except SystemExit:
@@ -1112,11 +1461,17 @@ def main(argv: List[str]) -> int:
     except IoFailure as e:
         print(json.dumps({"cmd": a.cmd, "ok": False, "code": e.code, "detail": e.detail}))
         return 4
+    except Interrupted as e:
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": "interrupted", "detail": str(e)}))
+        return 4
     except FileExistsError:
         print(json.dumps({"cmd": a.cmd, "ok": False, "code": "path_exists"}))
         return 3
     except (OSError, ValueError, tarfile.TarError) as e:
         print(json.dumps({"cmd": a.cmd, "ok": False, "code": "io_failed", "detail": type(e).__name__}))
+        return 4
+    except Exception as e:  # review 3, MINOR-1: never a raw traceback; documented exit 4
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": "unexpected_error", "detail": type(e).__name__}))
         return 4
     print(json.dumps(out, sort_keys=True))
     return 0 if out.get("ok") else 1
