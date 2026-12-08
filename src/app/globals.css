@@ -869,3 +869,7 @@ a.ed-pair-cell:hover { border-color: var(--primary); }
   /* The optional English help is one short disclosure: its title is not left alone at a page foot. */
   .ed-lesson details.disclosure { break-inside: avoid; }
 }
+
+/* TEKA-V2-P07B: account page sign-out where the sidebar (and its sign-out) is hidden */
+.narrow-signout { display: none; }
+@media (max-width: 899px) { .narrow-signout { display: flex; justify-content: flex-end; margin-bottom: 16px; } }

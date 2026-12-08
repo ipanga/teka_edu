@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AccountSettings } from "@/components/account/AccountSettings";
 import { AppShell } from "@/components/shell/AppShell";
+import { SignOutButton } from "@/components/shell/SignOutButton";
 import { loadAccountShell } from "@/server/pages/family";
 
 export const metadata: Metadata = { title: "Mon compte" };
@@ -14,6 +15,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const { actor, household, households } = await loadAccountShell(await searchParams);
   return (
     <AppShell current="compte" email={actor.email} household={household ?? undefined} households={households}>
+      {/* TEKA-V2-P07B: on phone and tablet (no sidebar) sign-out was only reachable as « Fermer cette session » far
+          down the page; the same real sign-out button is shown first there (hidden where the sidebar shows it). */}
+      <div className="narrow-signout">
+        <SignOutButton variant="secondary" />
+      </div>
       <AccountSettings />
     </AppShell>
   );
