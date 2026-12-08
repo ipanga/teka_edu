@@ -8,12 +8,37 @@
  */
 import type { Actor } from "../actor/actor";
 import type { ContextTx } from "../db/context";
+import { childClassesOf, classLabel, v1LevelSuperseded, type ChildClasses, type V2Grade } from "../services/child-class";
 import { getChild, listChildren } from "../services/children";
 import { LearningRefusal } from "../services/learning";
 import type { ChildDetail, ChildSummary } from "@/shared/contracts/children";
 import { loadFamilyContext, type FamilyContext } from "./family";
 
-export type LearningPick<T> = { kind: "ok"; child: ChildDetail; siblings: ChildSummary[]; data: T } | { kind: "denied" } | { kind: "none" };
+export type LearningPick<T> = { kind: "ok"; child: ChildDetail; siblings: ChildSummary[]; classes: ChildClasses; data: T } | { kind: "denied" } | { kind: "none" };
+
+/**
+ * TEKA-V2-P07B1 (TD-1): the canonical class of the picked child for the V1 learning pages (a V2 class wins over the V1
+ * level, whether or not V2 is on), the sibling labels of the child switch, and whether the V1 level is superseded (the
+ * V1 pages then show the neutral « classe gérée par la nouvelle version » state; the V1 service serves nothing).
+ */
+export function learningClass(pick: { child: ChildDetail; siblings: ChildSummary[]; classes: ChildClasses }): {
+  label: string;
+  line: string;
+  v2: V2Grade | null;
+  managedByV2: boolean;
+  siblingLabels: Record<string, string>;
+} {
+  const { child, classes } = pick;
+  const e = child.activeEnrollment;
+  const v2 = classes.byChild.get(child.id) ?? null;
+  const label = classLabel(classes, { id: child.id, archived: child.archivedAt !== null, v1Level: e?.level ?? null });
+  const year = v2?.academicYearId ?? e?.academicYear ?? null;
+  const line = v2 || e ? `${label} · année ${year}` : child.archivedAt && classes.v2Household ? label : "Sans inscription en cours";
+  const siblingLabels = Object.fromEntries(
+    pick.siblings.map((s) => [s.id, classLabel(classes, { id: s.id, archived: s.archivedAt !== null, v1Level: s.activeEnrollment?.level ?? null })]),
+  );
+  return { label, line, v2: v2?.grade ?? null, managedByV2: v1LevelSuperseded(v2, e?.level ?? null), siblingLabels };
+}
 
 const one = (v: string | string[] | undefined): string | null => (typeof v === "string" ? v : null);
 
@@ -51,7 +76,7 @@ export async function loadLearningChild<T>(
       if (!child) return { kind: "none" };
       const own = child;
       const siblings = ((await listChildren(tx, a, own.householdId))?.children ?? []).filter((c) => c.archivedAt === null || c.id === own.id);
-      return { kind: "ok", child: own, siblings, data: await extra(a, tx, own) };
+      return { kind: "ok", child: own, siblings, classes: await childClassesOf(tx, own.householdId), data: await extra(a, tx, own) };
     },
     (d) => (d.kind === "ok" ? d.child.householdId : null),
     { searchParams },

@@ -6,7 +6,8 @@
 import type { Actor } from "../actor/actor";
 import type { ContextTx } from "../db/context";
 import { listChildren } from "../services/children";
-import { pilotGradesOf } from "../v2/pilot/family";
+import { LearningRefusal } from "../services/learning";
+import { PilotRefusal, pilotGradesOf } from "../v2/pilot/family";
 import { loadFamilyContext, type FamilyContext } from "./family";
 
 export type V2Sibling = { id: string; name: string; grade: "PS" | "MS" | "GS" | null };
@@ -25,9 +26,25 @@ export async function loadV2ChildPage<T>(
         .filter((c) => c.archivedAt === null)
         .map((c) => ({ id: c.id, name: c.preferredName, grade: grades.get(c.id) ?? null }));
       const selected = siblings.find((c) => c.id === wanted) ?? siblings[0] ?? null;
-      return { siblings, selected, data: selected ? await load(a, tx, selected.id) : null };
+      return { siblings, selected, data: selected ? await refusalAsNull(() => load(a, tx, selected.id)) : null };
     },
     undefined,
     { searchParams },
   );
+}
+
+/**
+ * TEKA-V2-P07B1 (TD-13, review NOTE-6): a decided refusal of the child view (e.g. the child archived or a grant revoked
+ * between the list read and the view read) renders the page's « not available » state instead of a 500. Only the
+ * application's own refusals are caught; they are thrown before any failing SQL statement, so the request transaction
+ * is still usable. Anything else is rethrown.
+ */
+export async function refusalAsNull<T>(read: () => Promise<T>): Promise<T | null> {
+  try {
+    return await read();
+  } catch (e) {
+    // 401 (the request's own session revoked meanwhile) is not a page state: rethrown like any server fault.
+    if ((e instanceof LearningRefusal || e instanceof PilotRefusal) && e.status !== 401) return null;
+    throw e;
+  }
 }

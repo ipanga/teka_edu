@@ -7,8 +7,9 @@ import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
 import { enrollmentLine, startLabel } from "@/server/pages/children";
 import { formatDateFr, loadFamilyContext } from "@/server/pages/family";
+import { childClassesOf, classLabel, managedByV2Message, v1LevelSuperseded } from "@/server/services/child-class";
 import { getChild, listChildren } from "@/server/services/children";
-import { ENGLISH_STEP_LABEL, LEVEL_LABEL } from "@/shared/contracts/children";
+import { ENGLISH_STEP_LABEL } from "@/shared/contracts/children";
 import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Profil d’enfant" };
@@ -33,16 +34,22 @@ export default async function ChildProfilePage({
       const r = await getChild(tx, a, childId);
       if (r.kind !== "ok") return null;
       const siblings = await listChildren(tx, a, r.child.householdId);
-      return { child: r.child, siblings: (siblings?.children ?? []).filter((c) => c.archivedAt === null || c.id === r.child.id) };
+      // TEKA-V2-P07B1 (TD-1): canonical classes (open V2 class first), read whether or not V2 is on.
+      const classes = await childClassesOf(tx, r.child.householdId);
+      return { child: r.child, classes, siblings: (siblings?.children ?? []).filter((c) => c.archivedAt === null || c.id === r.child.id) };
     },
     (d) => d?.child.householdId ?? null,
     { searchParams: await searchParams },
   );
   if (!ctx.data) notFound();
-  const { child, siblings } = ctx.data;
+  const { child, siblings, classes } = ctx.data;
   // TEKA-V2-P07B: a V2 family's child page is the child's dashboard (V2 class, games, calendar, library, progress).
   if (ctx.mode === "v2" && child.archivedAt === null) redirect(familyHref(`/app/pilote/${child.id}`, child.householdId));
   const e = child.activeEnrollment;
+  const labelOf = (c: { id: string; archivedAt: string | null; activeEnrollment: { level: string } | null }) =>
+    classLabel(classes, { id: c.id, archived: c.archivedAt !== null, v1Level: c.activeEnrollment?.level ?? null });
+  const v2 = classes.byChild.get(child.id) ?? null;
+  const managed = v2 !== null && v1LevelSuperseded(v2, e?.level ?? null);
   const owner = child.access === "owner";
   const hid = child.householdId;
   return (
@@ -64,7 +71,7 @@ export default async function ChildProfilePage({
           <div>
             <h1>{child.preferredName}</h1>
             <p className="kid-id">
-              {e ? `${LEVEL_LABEL[e.level]} · année ${e.academicYear}` : "Sans inscription en cours"} · profil privé de votre foyer
+              {v2 ? `${labelOf(child)} · année ${v2.academicYearId}` : e ? `${labelOf(child)} · année ${e.academicYear}` : child.archivedAt && classes.v2Household ? labelOf(child) : "Sans inscription en cours"} · profil privé de votre foyer
             </p>
           </div>
         </div>
@@ -76,7 +83,7 @@ export default async function ChildProfilePage({
                   <Link href={familyHref(`/app/enfants/${s.id}`, hid)} aria-current={s.id === child.id ? "page" : undefined}>
                     <ChildAvatar name={s.preferredName} level={s.activeEnrollment?.level ?? null} size="xs" />
                     {s.preferredName}
-                    <span className="sr-only">, {s.activeEnrollment ? LEVEL_LABEL[s.activeEnrollment.level] : "sans inscription"}</span>
+                    <span className="sr-only">, {labelOf(s)}</span>
                   </Link>
                 </li>
               ))}
@@ -97,12 +104,17 @@ export default async function ChildProfilePage({
             ) : null}
           </div>
         ) : null}
+        {managed && v2 ? (
+          <Notice tone="sage" icon="info" role="note">
+            <p>{managedByV2Message(child.preferredName, v2.grade)}</p>
+          </Notice>
+        ) : null}
         <section className="card stack" aria-labelledby="enr-h">
           <h2 id="enr-h">Inscription</h2>
           {e ? (
             <dl className="kv-table">
-              <dt>Niveau</dt>
-              <dd>{LEVEL_LABEL[e.level]}</dd>
+              <dt>Classe</dt>
+              <dd>{labelOf(child)}</dd>
               <dt>Année scolaire</dt>
               <dd>{e.academicYear}</dd>
               <dt>Début avec Teka</dt>
@@ -126,7 +138,8 @@ export default async function ChildProfilePage({
             <ul className="history">
               {child.previousEnrollments.map((p) => (
                 <li key={p.id}>
-                  <span>{enrollmentLine(p)}</span>
+                  {/* TEKA-V2-P07B1 (TD-1): in a household that uses V2, a V1 level may be a placeholder: never shown as a class. */}
+                  <span>{classes.v2Household ? `Inscription de l’ancienne version · ${p.academicYear}` : enrollmentLine(p)}</span>
                   <span className="small muted">
                     {formatDateFr(p.openedAt)} – {p.closedAt ? formatDateFr(p.closedAt) : ""}
                   </span>

@@ -15,6 +15,7 @@ import { Notice } from "@/components/ui/Notice";
 import { FAMILY_COPY } from "@/components/v2/pilot-family/copy";
 import { hasSameLevelSiblings, toCard } from "@/server/pages/children";
 import { loadFamilyContext } from "@/server/pages/family";
+import { childClassesOf, NO_CLASSES } from "@/server/services/child-class";
 import { listChildren } from "@/server/services/children";
 import { familyHref } from "@/shared/links";
 
@@ -32,9 +33,12 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
     // TEKA-V2-P07B: the V2 classes of the children (empty unless the household is admitted).
     async (a, tx, d) => {
       const list = await listChildren(tx, a, d.displayed.id);
-      if (!(await import("@/server/v2/feature")).canUseV2()) return { list, v2: null, grades: new Map<string, "PS" | "MS" | "GS">() };
+      // TEKA-V2-P07B1 (TD-1): the canonical classes, read whether or not V2 is on (a V1 fallback never shows a V2
+      // Moyenne Section child as Petite Section).
+      const classes = await childClassesOf(tx, d.displayed.id);
+      if (!(await import("@/server/v2/feature")).canUseV2()) return { list, classes, v2: null, grades: new Map<string, "PS" | "MS" | "GS">() };
       const { pilotEntry, pilotGradesOf } = await import("@/server/v2/pilot/family");
-      return { list, v2: await pilotEntry(tx, d.displayed.id), grades: await pilotGradesOf(tx, d.displayed.id) };
+      return { list, classes, v2: await pilotEntry(tx, d.displayed.id), grades: await pilotGradesOf(tx, d.displayed.id) };
     },
     undefined,
     { searchParams },
@@ -99,7 +103,7 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
             cards={active.map((c) => ({ id: c.id, name: c.preferredName, grade: loaded?.grades.get(c.id) ?? null }))}
           />
         ) : active.length > 0 ? (
-          <ChildCards cards={active.map(toCard)} canManage={owner} householdId={hid} />
+          <ChildCards cards={active.map((c) => toCard(c, loaded?.classes ?? NO_CLASSES))} canManage={owner} householdId={hid} />
         ) : (
           <section className="empty" aria-labelledby="empty-title">
             <span className="empty-icon">
@@ -126,7 +130,7 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
             </p>
           </Notice>
         ) : null}
-        {mode === "v2" ? null : hasSameLevelSiblings(active) ? (
+        {mode === "v2" ? null : hasSameLevelSiblings(active, loaded?.classes) ? (
           <Notice tone="sage" icon="users" role="note">
             <p>
               <strong>Deux enfants dans la même classe ?</strong> Chacun a son propre profil, son historique, ses séances et ses

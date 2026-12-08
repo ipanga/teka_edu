@@ -6,13 +6,19 @@ import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { toCard } from "@/server/pages/children";
 import { loadFamilyContext } from "@/server/pages/family";
+import { childClassesOf } from "@/server/services/child-class";
 import { listChildren } from "@/server/services/children";
 import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Profils archivés" };
 
 export default async function ArchivedChildrenPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { actor, household, households, data } = await loadFamilyContext((a, tx, d) => listChildren(tx, a, d.displayed.id), undefined, { searchParams: await searchParams });
+  const { actor, household, households, data } = await loadFamilyContext(
+    async (a, tx, d) => {
+      const list = await listChildren(tx, a, d.displayed.id);
+      return list ? { ...list, classes: await childClassesOf(tx, d.displayed.id) } : null;
+    },
+    undefined, { searchParams: await searchParams });
   const owner = household.myRole === "owner";
   const archived = (data?.children ?? []).filter((c) => c.archivedAt !== null);
   return (
@@ -35,7 +41,7 @@ export default async function ArchivedChildrenPage({ searchParams }: { searchPar
       {archived.length > 0 ? (
         <div className="kid-grid">
           {archived.map((c) => {
-            const card = toCard(c);
+            const card = toCard(c, data!.classes);
             return (
               <article key={c.id} className="card kid-card" aria-labelledby={`a-${c.id}`}>
                 <div className="kid-head">

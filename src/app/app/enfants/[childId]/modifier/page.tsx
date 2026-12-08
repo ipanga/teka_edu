@@ -10,8 +10,8 @@ import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
 import { enrollmentLine } from "@/server/pages/children";
 import { formatDateFr, loadFamilyContext } from "@/server/pages/family";
+import { childClassesOf, classLabel, NO_CLASSES } from "@/server/services/child-class";
 import { getChild } from "@/server/services/children";
-import { LEVEL_LABEL } from "@/shared/contracts/children";
 import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Gérer le profil" };
@@ -35,7 +35,9 @@ export default async function ManageChildPage({
       if (r.kind !== "ok") return null;
       // TEKA-V2-P07B: the V2 class of the child (none unless its household is admitted; no V2 module while V2 is off).
       const grades = canUseV2() ? await (await import("@/server/v2/pilot/family")).pilotGradesOf(tx, r.child.householdId) : null;
-      return { child: r.child, grade: grades?.get(r.child.id) ?? null };
+      // TEKA-V2-P07B1 (TD-1): the canonical class, read whether or not V2 is on (V1 fallback / rollback).
+      const classes = await childClassesOf(tx, r.child.householdId);
+      return { child: r.child, grade: grades?.get(r.child.id) ?? null, classes };
     },
     (c) => c?.child.householdId ?? null,
     { searchParams: await searchParams },
@@ -45,6 +47,9 @@ export default async function ManageChildPage({
   const e = child.activeEnrollment;
   const v2 = ctx.mode === "v2";
   const grade = ctx.data?.grade ?? null;
+  const classes = ctx.data?.classes ?? NO_CLASSES;
+  const canonical = classes.byChild.get(child.id) ?? null;
+  const label = classLabel(classes, { id: child.id, archived: child.archivedAt !== null, v1Level: e?.level ?? null });
   const back = familyHref(v2 ? "/app/enfants" : `/app/enfants/${child.id}`, child.householdId);
   return (
     <AppShell current="enfants" email={ctx.actor.email} household={ctx.household} households={ctx.households}>
@@ -65,7 +70,7 @@ export default async function ManageChildPage({
           <div>
             <h1>Gérer le profil de {child.preferredName}</h1>
             <p className="kid-id">
-              {v2 ? (grade ? `${GRADE_LABEL_FR[grade]} · année 2026-2027` : "Classe à choisir") : e ? `${LEVEL_LABEL[e.level]} · année ${e.academicYear}` : "Sans inscription en cours"} · profil
+              {v2 ? (grade ? `${GRADE_LABEL_FR[grade]} · année 2026-2027` : "Classe à choisir") : canonical ? `${label} · année ${canonical.academicYearId}` : e ? `${label} · année ${e.academicYear}` : "Sans inscription en cours"} · profil
               privé de votre foyer
             </p>
           </div>
@@ -80,9 +85,16 @@ export default async function ManageChildPage({
             englishSupportStep: child.englishSupportStep,
             archivedLabel: child.archivedAt ? formatDateFr(child.archivedAt) : null,
             active: e ? { level: e.level, startDate: e.startDate, line: enrollmentLine(e), openedLabel: formatDateFr(e.openedAt) } : null,
-            previous: child.previousEnrollments.map((p) => ({ id: p.id, line: enrollmentLine(p), closedLabel: p.closedAt ? formatDateFr(p.closedAt) : "" })),
+            previous: child.previousEnrollments.map((p) => ({ id: p.id, line: classes.v2Household ? `Inscription de l’ancienne version · ${p.academicYear}` : enrollmentLine(p), closedLabel: p.closedAt ? formatDateFr(p.closedAt) : "" })),
           }}
-          v2Class={v2 ? { label: grade ? GRADE_LABEL_FR[grade] : null, changeHref: familyHref(`/app/pilote/${child.id}?parents=1`, child.householdId) } : null}
+          v2Class={
+            v2
+              ? { label: grade ? GRADE_LABEL_FR[grade] : null, changeHref: familyHref(`/app/pilote/${child.id}?parents=1`, child.householdId) }
+              : canonical
+                ? // V1 screens for a child whose class lives in V2: the class is shown, never changed through the V1 level.
+                  { label, changeHref: null }
+                : null
+          }
         />
       ) : (
         <div className="denied" role="alert">

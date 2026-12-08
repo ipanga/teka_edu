@@ -8,6 +8,7 @@ import { SiblingSwitch } from "@/components/v2/family/SiblingSwitch";
 import { GRADE_LABEL_FR, pilotDayFr } from "@/components/v2/pilot-family/copy";
 import { LIBRARY_DOMAINS } from "@/components/v2/pilot-library/domains";
 import { canUseV2 } from "@/server/v2/feature";
+import type { PilotHistoryEnrollment } from "@/server/v2/pilot/library";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
@@ -139,7 +140,9 @@ export default async function V2ProgressPage({ searchParams }: { searchParams: P
                         <li key={l.lessonVersionId}>
                           <span className="v2-cal__date">{pilotDayFr(l.date)}</span>
                           <span className="v2-cal__title">{l.titleFr}</span>
-                          <span className={`v2-status is-${l.status}`}>{STATUS_FR[l.status]}</span>
+                          <span className={`v2-status is-${l.doneEarlier ? "completed" : l.status}`}>
+                            {l.doneEarlier ? "déjà terminé dans une classe précédente" : STATUS_FR[l.status]}
+                          </span>
                           {l.status !== "new" ? (
                             <span className="v2-status">
                               {l.activitiesDone} / {l.activityCount} activités{l.runs > 1 ? ` · joué ${l.runs} fois` : ""}
@@ -153,7 +156,54 @@ export default async function V2ProgressPage({ searchParams }: { searchParams: P
             </section>
           </>
         )}
+        {selected && data && data.history.length > 0 ? <EnrollmentHistory name={selected.name} history={data.history} /> : null}
       </div>
     </AppShell>
+  );
+}
+
+const DAY_FR = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Kinshasa" });
+
+/**
+ * TEKA-V2-P07B1 (TD-6): the read-only history of the child's EARLIER enrollments (class and school year), kept apart from
+ * the current class above. Nothing here can be played or changed; every record of an earlier class is kept.
+ */
+function EnrollmentHistory({ name, history }: { name: string; history: PilotHistoryEnrollment[] }) {
+  return (
+    <section className="card stack" aria-labelledby="p-earlier">
+      <h2 id="p-earlier">Classes précédentes</h2>
+      <p className="muted">
+        Ce que {name} a fait avant le dernier changement de classe ou d’année. Ces jeux restent enregistrés ; ils ne comptent pas dans le suivi de
+        la classe actuelle.
+      </p>
+      {history.map((h) => {
+        const done = h.lessons.filter((l) => l.status === "completed").length;
+        return (
+          <details key={h.enrollmentId} className="v2-month">
+            <summary>
+              {h.gradeCode ? GRADE_LABEL_FR[h.gradeCode] : "Classe"} · année {h.academicYearId} · jusqu’au {DAY_FR.format(new Date(h.closedAt))} ·{" "}
+              {plural(done, "jeu terminé", "jeux terminés")}
+            </summary>
+            {h.lessons.length === 0 ? (
+              <p className="muted">Aucun jeu commencé dans cette classe.</p>
+            ) : (
+              <ul className="v2-cal__list" role="list">
+                {h.lessons.map((l) => (
+                  <li key={`${h.enrollmentId}:${l.date}:${l.titleFr ?? ""}`}>
+                    <span className="v2-cal__date">{pilotDayFr(l.date)}</span>
+                    <span className="v2-cal__title">{l.titleFr ?? "Jeu de ce jour"}</span>
+                    <span className={`v2-status is-${l.status === "completed" ? "completed" : "in-progress"}`}>{l.status === "completed" ? "terminé" : "commencé, non terminé"}</span>
+                    <span className="v2-status">
+                      {l.activityCount === null ? plural(l.activitiesDone, "activité", "activités") : `${l.activitiesDone} / ${l.activityCount} activités`}
+                      {l.runs > 1 ? ` · joué ${l.runs} fois` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+        );
+      })}
+    </section>
   );
 }

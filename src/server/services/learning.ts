@@ -68,6 +68,7 @@ import { SESSION_PAGE_MAX } from "@/shared/contracts/learning";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
 import type { ProblemCode } from "@/shared/contracts/problem";
 import { isRehearsalTitle } from "@/shared/contracts/provenance";
+import { childV2Class, v1LevelSuperseded, type V2Grade } from "./child-class";
 
 export const OP_START = "learning.session.start";
 export const OP_EVENT = "learning.session.event";
@@ -134,6 +135,8 @@ export type Facts = ChildFacts & {
   membershipId: string | null;
   grantId: string | null;
   enrollment: Enrollment | null;
+  /** TEKA-V2-P07B1 (TD-1): the child's open V2 class (canonical when present), null when none is readable. */
+  v2Class: V2Grade | null;
 };
 
 /** The child, the adult's own active membership of its ACTIVE household and unrevoked grant, and the open enrollment. */
@@ -147,7 +150,7 @@ async function loadFacts(tx: ContextTx, actor: Identity, childId: string): Promi
      where c.id = ${childId}::uuid
      limit 1`);
   const row = r.rows[0];
-  if (!row) return { child: null, membership: null, grant: null, childId, householdId: null, archived: false, membershipId: null, grantId: null, enrollment: null };
+  if (!row) return { child: null, membership: null, grant: null, childId, householdId: null, archived: false, membershipId: null, grantId: null, enrollment: null, v2Class: null };
   const facts: Facts = {
     child: { householdId: row.household_id, archived: row.archived },
     membership: row.membership_id && row.role ? { role: row.role } : null,
@@ -158,6 +161,7 @@ async function loadFacts(tx: ContextTx, actor: Identity, childId: string): Promi
     membershipId: row.membership_id,
     grantId: row.role === "caregiver" ? row.grant_id : null,
     enrollment: null,
+    v2Class: null,
   };
   if (facts.membership) {
     const e = await tx.execute<{ id: string; level: "PS" | "GS"; academic_year_id: string; year_start: string; year_end: string; lower_bound: string }>(sql`
@@ -167,6 +171,12 @@ async function loadFacts(tx: ContextTx, actor: Identity, childId: string): Promi
        where child_id = ${childId}::uuid and household_id = ${row.household_id}::uuid and closed_at is null`);
     const x = e.rows[0];
     if (x) facts.enrollment = { id: x.id, level: x.level, academicYearId: x.academic_year_id, yearStart: x.year_start, yearEnd: x.year_end, lowerBound: x.lower_bound };
+    // TEKA-V2-P07B1 (TD-1): a child whose open V2 class differs from its V1 level (a V2 Moyenne Section child holds a V1
+    // placeholder « PS »; a class changed in V2 leaves the V1 row as it was) has no usable V1 enrollment: V1 never serves
+    // the lessons of the wrong class, whether or not V2 is on (fallback / rollback). The screens say why (child-class.ts).
+    const v2 = await childV2Class(tx, row.household_id, childId);
+    facts.v2Class = v2?.grade ?? null;
+    if (facts.enrollment && v1LevelSuperseded(v2, facts.enrollment.level)) facts.enrollment = null;
   }
   return facts;
 }
