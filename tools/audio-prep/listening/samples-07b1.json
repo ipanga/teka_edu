@@ -1,0 +1,46 @@
+{
+ "schema": "teka-v2-listening-package-spec-07b1/1",
+ "profile": "siwis-07b-poc",
+ "base": "listening/samples-07b.json",
+ "issues": {
+  "A-U03": {"reported": "07-A U03 (A) : « Un peu rapide »", "cause": "débit PS trop rapide", "fix": "débit PS 1.28 et pause de phrase 420 ms"},
+  "A-U04": {"reported": "07-A U04 (A+B) : « mangue » entendu « manque »", "cause": "[ɡ] final dévoisé devant [s]", "fix": "[ɡ] tenu (ɡː) devant une consonne sourde"},
+  "A-U07": {"reported": "07-A U07 : « pluss » ; petite pause après « Où »", "cause": "« le plus de » lu [ply] ; « Où y » enchaîné", "fix": "[plys] (décision owner) + micro-pause après « Où »"},
+  "A-U09": {"reported": "07-A U09 (B) : pause entre « pain » et « main »", "cause": "virgule trop courte entre mots cités", "fix": "pause autour des mots cités courts"},
+  "A-U11": {"reported": "07-A U11 (B) : « Rythme peu naturel »", "cause": "chaque virgule découpée ; MS trop lent", "fix": "découpe seulement aux fins de phrase, « : », citations ; MS 1.15"},
+  "A-U12": {"reported": "07-A U12 (B) : [k] de « cinq » ; 07-B : « le premier 5 est prononcé « sen » au lieu de « senk » »", "cause": "« Le chiffre 5 se dit » : le nom du nombre suivi d'une consonne n'était pas traité ; [k] de 23-35 ms devant « se » (mesuré)", "fix": "[k] tenu (sˈɛ̃kː, 104-128 ms mesurés) pour « cinq » suivi d'une consonne sans pause, quel que soit son rôle"},
+  "A-U13": {"reported": "07-A U13 (A) : pause après « Écoute » ; liaison", "cause": "pas de pause après « : » ; liaisons facultatives faites", "fix": "pause de deux-points ; liaisons facultatives omises"},
+  "A-U14": {"reported": "07-A U14 (B) : liaison et rythme", "cause": "découpage excessif", "fix": "découpage réduit, pauses autour des syllabes citées"},
+  "A-U15": {"reported": "07-A U15 : « pluss »", "cause": "« le plus de » lu [ply]", "fix": "[plys] (décision owner : comparaison de quantité affirmative)"},
+  "A-U16": {"reported": "07-A U16 (B) : [k] de « cinq graines »", "cause": "[k] court devant consonne", "fix": "[k] tenu (ː)"},
+  "A-U17": {"reported": "07-A U17 (A) : « plus » → « pluss »", "cause": "« plus que » [ply] ; « six » pronom [siz]", "fix": "[plys] ; « six » pronom [sis]"},
+  "A-U18": {"reported": "07-A U18 : liaison et rythme", "cause": "nom de lettre enchaîné à « en »", "fix": "micro-pause après un nom de lettre"},
+  "A-U19": {"reported": "07-A U19 (C) : fin de « debout » coupée", "cause": "coupe à -48 dB, traîne 43 ms", "fix": "coupe à -55 dB, traîne 90 ms, fondu 25 ms"},
+  "A-U20": {"reported": "07-A U20 (B) : rythme, liaisons trop rapides", "cause": "découpage ; pronom collé (« Recolle-les »)", "fix": "pronom détaché ; découpage réduit"},
+  "A-U22": {"reported": "07-A U22 (B) : pauses après « : » et avant les guillemets", "cause": "pas de pause", "fix": "pauses de deux-points et de citation ; « parce que » groupé"},
+  "A-U24": {"reported": "07-A U24 : « sss » lu « ès-ès-ès »", "cause": "espeak lit les noms de lettres ; Piper ne tient pas [s]", "fix": "emplacement d'enregistrement ; 07-B.1 : aperçu supplémentaire avec un [s:] synthétique (DSP, pas une voix)"},
+  "A-U25": {"reported": "07-A U25 : « sss », « ch », « chut »", "cause": "noms de lettres ; « chut » sans [t]", "fix": "« chut » [ʃyt] ; [s:] et [ʃ:] = enregistrement ; aperçu supplémentaire avec sons synthétiques DSP"},
+  "B-NEG": {"reported": "07-B : « Le « s » n'est pas muet dans le son »", "cause": "Le plan demandait bien [ply] ; la voix siwis ajoute un bruit de [s] de 230-250 ms après « ply » en fin de groupe (mesuré ; appris à l'entraînement). Défaut acoustique du modèle, pas une erreur de règle", "fix": "« plus » à s muet en fin de groupe écrit plyː (voyelle tenue) : 0 ms de [s] parasite mesuré"},
+  "B-NEG-REAL": {"reported": "07-B : « Le « s » n'est pas muet » + « « phrase » est prononcé « frav » au lieu de « fraz » »", "cause": "même [s] parasite (130-160 ms avant la virgule) ; [z] de « phrase avant » réduit à 23 ms sans friction (mesuré)", "fix": "plyː ; [z] final tenu (zː) devant voyelle : 58-81 ms avec friction"},
+  "F-ELLIPSIS": {"reported": "07-B (analyse)", "cause": "« … » collait les mots", "fix": "pause de suspension"},
+  "G-LETTERS": {"reported": "07-A U25 : « cé-ash » (question)", "cause": "noms de lettres", "fix": "décision owner 2026-12-08 : noms de lettres seulement quand on enseigne les lettres ; le son [ʃ] partout ailleurs"},
+  "G-S-DIAG": {"reported": "07-B : « Ça se prononce « sss » »", "cause": "Piper ne tient pas [s] (≈ 0,16 s)", "fix": "07-B.1 : [s:] tenu synthétisé localement (bruit filtré, 1,3 s), étiqueté synthétique ; l'enregistrement d'une voix adulte reste demandé"},
+  "I-PS-INTRO": {"reported": "07-B : « rythme peu naturel »", "cause": "« En haut » : la synthèse étirait l'hiatus voyelle nasale + h aspiré (≈ 0,7 s pour deux syllabes, trou de 139-151 ms, mesuré)", "fix": "mots liés sans espace (toujours sans liaison) ; variante B : en plus, pauses de deux-points raccourcies à 240 ms"},
+  "I-PS-POS": {"reported": "question 07-B : « plus de » [plys] ou [ply] ?", "cause": "", "fix": "[plys] proposé (règle PLUS-DE-QUANTITY)"},
+  "I-PS-POS-OQLF": {"reported": "question 07-B", "cause": "", "fix": "[ply] (forme OQLF)"}
+ },
+ "dspSamples": ["A-U24", "A-U25"],
+ "dspReplace": {"G-S-DIAG": "s"},
+ "alternates": [{"id": "I-PS-INTRO", "suffix": "alt", "label": "Variante B : liaison de « en haut » + pauses de deux-points plus courtes (240 ms)", "pauseOverrides": {"colon": 240}}],
+ "newItems": [
+  {"id": "G-CH-DSP", "section": "G", "title": "[ʃ:] tenu, synthétique (DSP local)", "dsp": "ʃ", "text": "[ʃ:] (son synthétique, pas un texte de leçon)", "grade": "GS", "expect": "Un « chhh » continu, sans voyelle. Son synthétique : il ne remplace pas l'enregistrement d'une voix adulte."},
+  {"id": "G-M-DSP", "section": "G", "title": "[m:] tenu, synthétique (DSP local)", "dsp": "m", "text": "[m:] (son synthétique, pas un texte de leçon)", "grade": "GS", "expect": "Un « mmm » bouche fermée. Le plus difficile à imiter : probablement peu naturel."}
+ ],
+ "previews": [
+  {"id": "P-PS-1202-3", "file": "december/2026-12-02/PS.json", "activity": "ps1202-3"},
+  {"id": "P-MS-1202-1", "file": "december/2026-12-02/MS.json", "activity": "ms1202-1"},
+  {"id": "P-GS-1202-1", "file": "december/2026-12-02/GS.json", "activity": "gs1202-1"},
+  {"id": "P-GS-1203-3", "file": "december/2026-12-03/GS.json", "activity": "gs1203-3"}
+ ],
+ "formatSet": ["I-PS-INTRO", "I-MS-POS", "I-GS-INTRO", "E-PAIN", "G-S-DIAG", "H-CARD-CHIEN"]
+}

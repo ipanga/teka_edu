@@ -15,4 +15,4 @@ Layers (each one reviewable on its own):
 Automated checks never replace human listening.
 """
 
-PIPELINE_VERSION = "teka-audio-prep/0.7.0-b1"
+PIPELINE_VERSION = "teka-audio-prep/0.7.1-b1.1"

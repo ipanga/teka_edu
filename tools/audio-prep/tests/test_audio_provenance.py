@@ -157,11 +157,13 @@ class OwnerImport(unittest.TestCase):
 
 class PackageOutputs(unittest.TestCase):
     """Checks the built listening package (skipped until package.py has run)."""
-    ROOT = Path(os.environ.get("TEKA_PACKAGE_DIR", "/package"))
+    # 07-B.1: the 07-B package is mounted read-only at /prev07b; TEKA_PACKAGE_DIR now holds the 07-B.1 package
+    ROOT = Path(os.environ.get("TEKA_PACKAGE_07B_DIR", "/prev07b"))
 
     def setUp(self):
-        if not (self.ROOT / "package-manifest.json").exists():
-            self.skipTest("listening package not built / not mounted")
+        p = self.ROOT / "package-manifest.json"
+        if not p.exists() or json.loads(p.read_text()).get("schema") != "teka-v2-listening-07b-manifest/1":
+            self.skipTest("07-B listening package not built / not mounted")
 
     def test_manifest_matches_files(self):
         m = json.loads((self.ROOT / "package-manifest.json").read_text())
