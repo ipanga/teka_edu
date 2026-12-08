@@ -1,0 +1,85 @@
+# B2: production lesson-package builder
+
+Written 2026-12-08 by Claude Code, branch `claude/v2-phase07b-ops`. **Offline and local only. It builds and verifies;
+it never approves, signs or publishes anything, and nothing was published to any real service.** Self-review: no
+independent reviewer has checked it yet.
+
+Closes the tooling half of architecture blocker B2 (`docs/v2-phase07a/ARCHITECTURE-REVIEW.md` §4): monthly content was
+only `teka-v2-pilot-package/1` with `isolated_evaluation_only` media, while production publication
+(`scripts/v2/release-lib.ts` `loadPackage` / `publishPackage`, `scripts/operator/v2-release.ts`) needs
+`teka-v2-canonical-package/1`, `contentOrigin: "canonical"` and a `teka-v2-release-media/1` manifest.
+
+## 1. Command
+
+```sh
+# build (output directory must not exist)
+npx tsx scripts/v2/package-builder/cli.ts build --month <october|november|december|january> --rev <reviewed commit> \
+    --media-root <abs month media root> --out <abs new dir> \
+    [--ledger <abs pins.json>] [--prior-store <abs release store>]... [--prior-manifest <abs manifest.json>]...
+npx tsx scripts/v2/package-builder/cli.ts verify  --package <dir> [--ledger <pins.json>]
+npx tsx scripts/v2/package-builder/cli.ts install --package <dir> --store <abs release store>   # append-only, read-only entry
+npx tsx scripts/v2/package-builder/cli.ts ledger  --package <dir> [--ledger <old>] --out <new pins.json>
+```
+
+September is not supported (it has its own validator, `scripts/v2/september.ts`, and three baseline pilot lessons);
+it is a past month for the pilot. Adding it is an adapter, not a redesign.
+
+## 2. What `build` does (refuses on any failure; nothing is left at `--out`)
+
+1. **Inputs from Git, not the working tree.** `git archive <commit>` of `content/v2`, the month's coverage TSV and the
+   illustration library into a private temporary directory. Uncommitted edits can never reach a package; the commit id
+   and the month folder's tree id are recorded.
+2. **Month validator** (`scripts/v2/month.ts`, mode `full`) on that tree: calendar slots, objectives, kinds, rubric,
+   cross-month duplicates. Must be OK with every row authored.
+3. **Pinning** exactly as the fixture publish tool does (`media-history.ts pinCandidates`): every requested
+   mediaId@version must be in the month root with the same kind and French text, and its bytes must hash to the pin;
+   then the server's own `pilotMediaIssues`.
+4. **Grade / calendar mapping** against the foundations of the same commit: date inside the month and the calendar
+   range, an ELIGIBLE school day (`expandCalendar` / `calendarDayOn`, the publisher's own rule), one route
+   (grade, date, slot 1) per edition, grade in the pilot list, calendar `drc-preschool-2026-2027` v1, source release =
+   the foundations release.
+5. **Append-only pins (ledger).** Lesson key `pilot.<month>.<lessonId>`. Not in the ledger → version 1. Same content pin
+   → left out (already published). Changed → version N+1 with `supersedes` N and `resumePolicy: "closed"`.
+6. **Append-only media (O-3 / MH-2).** The release manifest contains exactly the assets the package uses, with the same
+   entries and bytes and `releaseEligibility: "invited_household_pilot"`. Any id@version also present in an earlier
+   manifest (`--prior-store` = every `<sha>/manifest.json` of the store, `--prior-manifest`) must keep its SHA-256.
+7. **Deterministic write.** `package.json` and `manifest.json` are canonical JSON (sorted keys), editions sorted by
+   date then grade, assets by id; media files are copied (APFS clone where possible) and re-hashed;
+   `release-manifest.json` lists every input digest and every output file (name, bytes, SHA-256). No clock, path or
+   random value is written. Same inputs → byte-identical directory.
+8. **Self-verification** with release-lib `loadPackage` (the publisher's own loader: schema, fiction markers, pins,
+   normal form, media resolution, bytes) and the release manifest's file list; only then the directory is renamed
+   into place.
+
+`release-manifest.json` (`teka-v2-production-release-manifest/1`) is the release identity: its SHA-256 changes when
+any input or output byte changes. `status` is always `built_unapproved`.
+
+## 3. From a built package to production (owner-authorized, none done)
+
+1. Human gates first: educator review, French listening, rights and owner acceptance of the month are **not** checked
+   by the builder (a clean build means "technically consistent").
+2. `verify` the package on the operator machine; `install` into a copy of the release store, then transfer the new
+   `<mediaManifestSha256>/` directory to `TEKA_V2_RELEASE_MEDIA_ROOT` (read-only, MH-2; `MEDIA-BACKUP.md` § 5 byte check).
+3. Owner signs a production approval (`teka-v2-release-approval-production/1`) naming `packageSha256` and the exact
+   manifest set; the signed operator publishes through `teka-dbops.sh` (`docs/v2-phase05c/PRODUCTION-RUNBOOK.md` §3).
+4. After the operator receipt: `ledger --package … --ledger <previous> --out <next>` becomes the next build's ledger;
+   run a media backup with `--required-digests` (`MEDIA-BACKUP.md` § 4.1 step 4).
+
+## 4. Load rehearsal (disposable local database)
+
+`scripts/v2/package-builder/rehearse-load.ts load` creates `teka_test_p07b_<label>`, migrates, imports the curriculum,
+seals it `canonical_rehearsal`, imports the foundations and publishes the calendar (signed, synthetic local approval),
+then for each package: `loadPackage` → freshly signed local approval (ephemeral Ed25519 key, approver text says
+"synthetic; not an owner approval") → `verifyApproval` → `withRehearsal(publishPackage)` against the read-only store.
+All release-lib guards apply unchanged. `drop --db teka_test_p07b_*` removes it.
+
+## 5. Known limits
+
+- 16-manifest cap (`PILOT_MEDIA_MAX_MANIFEST_CANDIDATES`): one manifest per monthly package plus one per correction
+  package reaches it within the school year (MH-2 register item; owner decision before the 17th).
+- Media stay WAV as authored (architecture review M2: the format decision must be taken before the first production
+  publication, because editions pin bytes).
+- Each package carries its own copy of shared media (a new directory per manifest, m5); deduplication is a store-level
+  change.
+- The ledger is a file the operator keeps; the database (`teka_v2_pilot.lesson_edition`) remains the authority and
+  `publishPackage` refuses any pin rewrite on its own.
