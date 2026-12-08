@@ -204,6 +204,13 @@
       "when": 1797200000000,
       "tag": "0028_v2_resume_and_history",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797300000000,
+      "tag": "0029_v2_security_admin",
+      "breakpoints": true
     }
   ]
 }

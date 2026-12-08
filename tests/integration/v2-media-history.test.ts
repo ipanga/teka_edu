@@ -42,7 +42,7 @@ import { PILOT_FIXTURE_CALENDAR_PROFILE_ID, pilotChildViewWire, pilotOpenResultW
 import { runMediaHistoryCheck } from "../../scripts/v2/media-history-check";
 import { indexOfManifest, monthCandidateFiles, pinCandidates, type PinnedCandidate } from "../../scripts/v2/media-history";
 import { CorrectionRefusal, planCorrect, publishCorrect, type Call, type CorrectionRow, type Defaults, type EditionSummary, type Lookup, type ResumeRequest } from "../../scripts/v2/publish-correction";
-import { closeTrackedClients, fx, isolatedWorld } from "./helpers/editorial";
+import { closeTrackedClients, fx, isolatedWorld, stepUp } from "./helpers/editorial";
 import { resetRateLimits } from "./helpers/flows";
 import { child, P, req, type Adult } from "./helpers/learning";
 
@@ -155,6 +155,8 @@ describe.skipIf(!ready)("historical media preservation across a correction (Nove
 
   const call: Call = async (method, route, expected, body) => {
     const p = `/api/v2/pilot/editorial${route}`;
+    // 07-C: each publication / withdrawal consumes one fresh step-up proof of the owner's session (migration 0029).
+    if (method === "POST" && /\/(publication|withdrawal)$/.test(route)) await stepUp(box.w, box.w.owner);
     const cookie = box.w.owner.cookie;
     const r = method === "GET" ? await pilotEditorialRoute.GET(req("GET", p, { cookie })) : await pilotEditorialRoute.POST(req("POST", p, { cookie, body }));
     const data = (await r.clone().json()) as Record<string, unknown>;

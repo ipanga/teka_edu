@@ -33,7 +33,7 @@ import {
   type ServedIndexes,
   type ResumeRequest,
 } from "../../scripts/v2/publish-correction";
-import { closeTrackedClients, fx, isolatedWorld, json } from "./helpers/editorial";
+import { closeTrackedClients, fx, isolatedWorld, json, stepUp } from "./helpers/editorial";
 import { req } from "./helpers/learning";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -125,6 +125,8 @@ describe("publish tool correction mode through the real editorial route", () => 
   /** The tool's `call`, through the route handler as the editorial owner (same codes as the tool's HTTP client). */
   const call: Call = async (method, route, expected, body) => {
     const p = `/api/v2/pilot/editorial${route}`;
+    // 07-C: each publication / withdrawal consumes one fresh step-up proof of the owner's session (migration 0029).
+    if (method === "POST" && /\/(publication|withdrawal)$/.test(route)) await stepUp(box.w, box.w.owner);
     const r = method === "GET" ? await pilotRoute.GET(req("GET", p, { cookie: box.w.owner.cookie })) : await pilotRoute.POST(req("POST", p, { cookie: box.w.owner.cookie, body }));
     const data = await json<Record<string, unknown>>(r);
     if (r.status !== expected) throw new CorrectionRefusal(`http:${method}:${r.status}:${String(data.code)}`);

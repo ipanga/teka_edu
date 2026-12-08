@@ -24,7 +24,7 @@ import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { V2_PILOT_TABLES } from "@/server/db/schema/v2-pilot";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
-import { fictional, inTx, rawAdult, rawSession, rowCount, rows, type Ids } from "./helpers/rls";
+import { fictional, inTx, rawAdult, rawSession, rowCount, rows as plainRows, type Ids } from "./helpers/rls";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
 type Journal = { version: string; dialect: string; entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] };
@@ -67,10 +67,30 @@ const q = async <T extends pg.QueryResultRow = Record<string, unknown>>(c: pg.Cl
 const fx = <T extends pg.QueryResultRow = Record<string, unknown>>(statement: string, params: unknown[] = []) => q<T>(t.fixtureHandle().pool, statement, params);
 const sorted = (xs: string[]) => [...xs].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
 
+/**
+ * 07-C (migration 0029): a runtime publication / withdrawal consumes a fresh password_totp step-up proof of the context
+ * session inside SQL. The SQL-level cases below are about the 0025 policies and guards, so each such statement first
+ * records a proof for its actor IN THE SAME transaction (a runtime INSERT, exactly what POST /api/v1/account/step-up
+ * writes). The step-up rule itself is covered by its own case.
+ */
+const STEP_UP_PROOF =
+  "insert into auth_step_up (session_id, user_id, method, security_epoch) select $1::uuid, $2::uuid, 'password_totp', st.security_epoch from auth_security_state st where st.user_id = $2::uuid";
+const needsProof = (statement: string) => statement === PUBLISH || statement === WITHDRAW;
+async function rows<T extends pg.QueryResultRow>(c: pg.Client, ids: Ids | null, statement: string, params: unknown[] = []): Promise<T[]> {
+  if (!ids || !needsProof(statement)) return plainRows<T>(c, ids, statement, params);
+  return inTx(c, ids, async () => {
+    await c.query(STEP_UP_PROOF, [ids.sessionId, ids.userId]);
+    return (await c.query<T>(statement, params)).rows;
+  });
+}
+
 /** SQLSTATE and constraint name of a statement that must fail (its own transaction, rolled back). */
-async function refusal(c: pg.Client, ids: Ids | null, statement: string, params: unknown[] = []): Promise<{ code: string; constraint: string | null }> {
+async function refusal(c: pg.Client, ids: Ids | null, statement: string, params: unknown[] = [], proof = true): Promise<{ code: string; constraint: string | null }> {
   try {
-    await inTx(c, ids, () => c.query(statement, params));
+    await inTx(c, ids, async () => {
+      if (ids && proof && needsProof(statement)) await c.query(STEP_UP_PROOF, [ids.sessionId, ids.userId]);
+      return c.query(statement, params);
+    });
   } catch (e) {
     const x = e as { code?: string; constraint?: string };
     return { code: x.code ?? "error", constraint: x.constraint ?? null };
@@ -265,6 +285,12 @@ describe("migration: 0024 -> 0025 (additive, isolated), rollback evidence", () =
       // 0027 adds the calendar rule to teka_v2 (one function and the daily_assignment trigger of another): dropped too.
       await mig.query("drop function teka_v2.assignment_learning_day() cascade");
       await mig.query("drop function teka_v2.calendar_day_refusal(jsonb, date)");
+      // 0029 (07-C security) adds four public Superadmin functions and the migrator's EXECUTE on teka_ctx_user():
+      // independent of the pilot, removed exactly as docs/v2-phase07c/security/rollback-0029.sql does.
+      await mig.query("drop function public.teka_admin_audit_page(bigint, integer, text, text, timestamptz, timestamptz, text), public.teka_admin_revoke_staff_grant(uuid, text, text), public.teka_admin_staff_grants(boolean), public.teka_admin_actor()");
+      await mig.query("set local role teka_authz");
+      await mig.query("revoke execute on function public.teka_ctx_user() from teka_migrator");
+      await mig.query("reset role");
       expect(await baseCatalog(mig)).toEqual(before);
     } finally {
       await mig.query("rollback");
@@ -444,6 +470,32 @@ describe("FORCE row security, immutability and the pilot lifecycle (restricted r
     expect(await rows(app, own, "select edition_id::text as e, assignment_date::text as d from teka_v2_pilot.visible_edition")).toEqual([{ e: e1.id, d: "2026-09-07" }]);
     const e4 = (await rows<{ id: string; sha: string }>(app, ped, EDITION, ["PILOT.PS.0910", 1, calendarVersion, "2026-09-10", null, objectiveVersion, lessonContent("E4"), ped.userId]))[0]!;
     expect(await refusal(app, own, PUBLISH, [e4.id, e4.sha, null, null, own.userId, "editorial_owner"])).toEqual(refused("teka_v2_pilot_foundation_overlap"));
+  });
+
+  it("07-C step-up (0029): a runtime publication consumes exactly one fresh password_totp proof of the context session; none, a password-only, an expired, another session's or an already used proof is refused", async () => {
+    const e5 = (await rows<{ id: string; sha: string }>(app, ped, EDITION, ["PILOT.PS.0911", 1, calendarVersion, "2026-09-11", null, objectiveVersion, lessonContent("E5"), ped.userId]))[0]!;
+    const args = [e5.id, e5.sha, null, null, own.userId, "editorial_owner"];
+    const STEP = refused("teka_v2_pilot_step_up_required");
+    const unused = async () => (await fx<{ n: number }>("select count(*)::int as n from auth_step_up where user_id = $1 and consumed_at is null", [own.userId]))[0]!.n;
+    const addProof = (sessionId: string, method = "password_totp") =>
+      inTx(app, null, () => app.query("insert into auth_step_up (session_id, user_id, method, security_epoch) select $1::uuid, $2::uuid, $3, st.security_epoch from auth_security_state st where st.user_id = $2::uuid", [sessionId, own.userId, method]));
+    expect(await refusal(app, own, PUBLISH, args, false)).toEqual(STEP);
+    await addProof(own.sessionId, "password");
+    expect(await refusal(app, own, PUBLISH, args, false)).toEqual(STEP);
+    await addProof(own.sessionId);
+    await fx("begin; set local session_replication_role = replica; update auth_step_up set verified_at = statement_timestamp() - interval '601 seconds' where user_id = '" + own.userId + "' and consumed_at is null and method = 'password_totp'; commit");
+    expect(await refusal(app, own, PUBLISH, args, false)).toEqual(STEP);
+    const other = await rawSession(app, own.userId, "1 hour", { assurance: "password_totp", lifetime: "staff_absolute" });
+    await addProof(other);
+    expect(await refusal(app, own, PUBLISH, args, false)).toEqual(STEP);
+    const before = await unused();
+    await addProof(own.sessionId);
+    expect(await unused()).toBe(before + 1);
+    expect(await rows(app, own, "insert into teka_v2_pilot.edition_event (edition_id, kind, content_sha256, supersedes_edition_id, resume_policy, reason, actor_user_id, actor_role) values ($1, 'published', $2, $3::uuid, $4, null, $5, $6) returning seq", args)).toEqual([{ seq: 1 }]);
+    expect(await unused()).toBe(before);
+    // Used: the next sensitive write of this session needs a new proof (withdrawal).
+    expect(await refusal(app, own, WITHDRAW, [e5.id, e5.sha, "closed", own.userId, "editorial_owner"], false)).toEqual(STEP);
+    expect(await rows(app, own, WITHDRAW, [e5.id, e5.sha, "closed", own.userId, "editorial_owner"])).toHaveLength(1);
   });
 
   it("immutability: no runtime UPDATE / DELETE; the migrator (owner) is refused by the guards too; the pointer moves through events only", async () => {

@@ -23,7 +23,7 @@ import { proxy } from "@/proxy";
 import { pilotPageState, publicationReason } from "@/server/v2/pilot/editorial";
 import { parsePilotJournalFilters, pilotJournalView, pilotReferenceView } from "@/server/v2/pilot/journal";
 import { ORIGIN } from "./helpers/auth-harness";
-import { closeTrackedClients, code, fx, isolatedWorld, json } from "./helpers/editorial";
+import { closeTrackedClients, code, fx, isolatedWorld, json, stepUp } from "./helpers/editorial";
 import { req } from "./helpers/learning";
 import { passwordStep } from "./helpers/mfa";
 
@@ -309,8 +309,22 @@ describe("pilot editorial workflow (one fictional world)", () => {
       expect(await code(await pe.post(w.owner, path, pub({ ownerWords: "" })))).toEqual([422, "validation_failed"]);
       expect(await code(await pe.post(w.owner, path, pub({ resumePolicy: "closed" })))).toEqual([422, "validation_failed"]);
       expect(await eventCount()).toBe(0);
+      // 07-C: a publication is a sensitive action; without a fresh password_totp proof of THIS session, SQL refuses it.
+      expect(await code(await pe.post(w.owner, path, pub()))).toEqual([403, "step_up_required"]);
+      expect(await eventCount()).toBe(0);
+      await stepUp(w, w.owner);
       const ok = await pe.post(w.owner, path, pub());
       expect(ok.status).toBe(201);
+      const audit = await fx<{ action: string; outcome: string; target_id: string; metadata: Record<string, unknown> }>(
+        w.t,
+        "select action, outcome, target_id, metadata from audit_event where actor_user_id = $1 and action like 'pilot.edition.%' order by id",
+        [w.owner.userId],
+      );
+      expect(audit.map((a) => [a.action, a.outcome, a.target_id, a.metadata.role, a.metadata.contentSha256, a.metadata.supersededEditionId])).toEqual([
+        ["pilot.edition.published", "success", v1.id, "editorial_owner", v1.sha, null],
+      ]);
+      expect(typeof audit[0]!.metadata.stepUpId).toBe("string");
+      expect((await fx<{ c: string | null }>(w.t, "select consumed_at::text as c from auth_step_up where id = $1", [audit[0]!.metadata.stepUpId]))[0]!.c).not.toBeNull();
       expect(await json(ok)).toMatchObject({ status: "published", scope: "fixture_private_evaluation", mediaEligibility: "isolated_evaluation_only", supersededEditionId: null });
       const ev = await fx<{ kind: string; actor_role: string; reason: string; sha: string }>(
         w.t,
@@ -348,7 +362,12 @@ describe("pilot editorial workflow (one fictional world)", () => {
       });
       expect(await code(await pe.post(w.owner, `/editions/${b.editionId}/publication`, pub(null, null)))).toEqual([409, "version_conflict"]);
       expect(await code(await pe.post(w.owner, `/editions/${b.editionId}/publication`, pub(v1.id, null)))).toEqual([422, "validation_failed"]);
+      expect(await code(await pe.post(w.owner, `/editions/${b.editionId}/publication`, pub(v1.id, "resume_allowed")))).toEqual([403, "step_up_required"]);
+      await stepUp(w, w.owner);
       expect((await pe.post(w.owner, `/editions/${b.editionId}/publication`, pub(v1.id, "resume_allowed"))).status).toBe(201);
+      expect((await fx<{ action: string }>(w.t, "select action from audit_event where target_id = $1 and action like 'pilot.edition.%'", [b.editionId])).map((r) => r.action)).toEqual([
+        "pilot.edition.correction_published",
+      ]);
       expect(await fx(w.t, "select edition_id::text as id from teka_v2_pilot.visible_edition")).toEqual([{ id: b.editionId }]);
       expect(await fx(w.t, "select kind, resume_policy from teka_v2_pilot.edition_event where edition_id = $1 order by seq", [v1.id])).toEqual([
         { kind: "published", resume_policy: null },
@@ -366,8 +385,14 @@ describe("pilot editorial workflow (one fictional world)", () => {
       ]);
       expect(await code(await pe.post(w.ped, `/editions/${v2.id}/withdrawal`, { reviewedSha256: v2.sha, resumePolicy: "closed", reason: "" }))).toEqual([422, "validation_failed"]);
       expect(await code(await pe.post(w.ped, `/editions/${v2.id}/withdrawal`, { reviewedSha256: v2.sha, reason: "[FICTIF] Retrait de test." }))).toEqual([422, "validation_failed"]);
-      const r = await pe.post(w.ped, `/editions/${v2.id}/withdrawal`, { reviewedSha256: v2.sha, resumePolicy: "closed", reason: "[FICTIF] Retrait de test." });
+      const wd = { reviewedSha256: v2.sha, resumePolicy: "closed", reason: "[FICTIF] Retrait de test." };
+      expect(await code(await pe.post(w.ped, `/editions/${v2.id}/withdrawal`, wd))).toEqual([403, "step_up_required"]);
+      await stepUp(w, w.ped);
+      const r = await pe.post(w.ped, `/editions/${v2.id}/withdrawal`, wd);
       expect(r.status).toBe(200);
+      expect(await fx(w.t, "select action, outcome, reason from audit_event where target_id = $1 and action = 'pilot.edition.withdrawn'", [v2.id])).toEqual([
+        { action: "pilot.edition.withdrawn", outcome: "success", reason: "[FICTIF] Retrait de test." },
+      ]);
       expect(await json(r)).toMatchObject({ status: "withdrawn", resumePolicy: "closed", actorRole: "pedagogical_admin" });
       expect(await fx(w.t, "select count(*)::int as n from teka_v2_pilot.visible_edition")).toEqual([{ n: 0 }]);
       expect(await code(await pe.post(w.owner, `/editions/${v2.id}/withdrawal`, { reviewedSha256: v2.sha, resumePolicy: "closed", reason: "[FICTIF] Encore." }))).toEqual([409, "lesson_not_published"]);
