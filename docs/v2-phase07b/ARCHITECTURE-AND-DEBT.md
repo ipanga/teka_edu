@@ -75,6 +75,8 @@ regenerated.
 
 ## 2. Technical debt register
 
+> Status updated in Phase 07-B.1: see [`../v2-phase07b1/DEBT-REGISTER.md`](../v2-phase07b1/DEBT-REGISTER.md).
+
 | Id | Debt | Impact | Proposed resolution | Priority |
 |---|---|---|---|---|
 | TD-1 | V1 `child_enrollment.level` allows only PS/GS; a V2 MS child stores a V1 placeholder `PS` (never shown; V2 sidecar is authoritative) | Confusing for anyone reading V1 data; V1 screens would show PS if V2 were turned off for that family | Migration that adds MS to the V1 check, or retire the V1 level for V2 families; decide with the legacy migration plan | Medium |
