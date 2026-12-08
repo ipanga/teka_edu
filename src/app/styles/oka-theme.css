@@ -164,6 +164,8 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .tag-oc
 @media (max-width: 560px) { .v2-domains li { grid-template-columns: 1fr auto; } .v2-domains__bar { grid-column: 1 / -1; } }
 .v2-month { border-top: 1px solid var(--hairline); padding: 10px 0; }
 .v2-month summary { cursor: pointer; font-weight: 750; min-height: 44px; display: flex; align-items: center; text-transform: capitalize; }
+/* TEKA-V2-P07B1: the earlier-class history summaries are sentences, not month names. */
+.v2-month.v2-history summary { text-transform: none; }
 
 /* Staff tables (TEKA-V2-P07B programme overview) */
 .table-wrap { overflow-x: auto; }

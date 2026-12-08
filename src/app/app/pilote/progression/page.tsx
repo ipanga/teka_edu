@@ -179,7 +179,7 @@ function EnrollmentHistory({ name, history }: { name: string; history: PilotHist
       {history.map((h) => {
         const done = h.lessons.filter((l) => l.status === "completed").length;
         return (
-          <details key={h.enrollmentId} className="v2-month">
+          <details key={h.enrollmentId} className="v2-month v2-history">
             <summary>
               {h.gradeCode ? GRADE_LABEL_FR[h.gradeCode] : "Classe"} · année {h.academicYearId} · jusqu’au {DAY_FR.format(new Date(h.closedAt))} ·{" "}
               {plural(done, "jeu terminé", "jeux terminés")}
