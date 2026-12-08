@@ -144,28 +144,51 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
     - Directory destination: write to `.incoming/` + fsync + `link()`; a partial copy can never appear under a final
       name, and leftovers are swept on the next run.
     - S3 destination: `aws s3api put-object` with Content-MD5 and `x-amz-meta-sha256`, optional per-object COMPLIANCE
-      retention, then HEAD must report the same size and digest.
+      retention, then HEAD must report the same size and digest. With `--retain-days N`, `get-object-retention` must
+      then report COMPLIANCE until at least N − 1 days from now, else `object_lock_missing` (and later snapshots are
+      held back).
+  - **Scale (fix of review MAJOR-2, 2026-12-08).** Each run lists the destination once (`aws s3 ls --recursive`,
+    paginated by the CLI; `s3api list-objects-v2` stays avoided, OVH handoff § 12). A file already in the ledger whose
+    local SHA-256 and listed size are unchanged costs no aws call. A new file costs HEAD (never overwrite) + PUT + HEAD
+    + `get-object-retention`. So a run with nothing new makes **one** aws call, and the snapshot, still pushed last,
+    is reached in O(new files) calls. The source files are still re-hashed locally on every run (`local_changed`).
+    Trade-off: a same-size alteration at the destination is no longer seen by `push`; `check` finds it (below).
   - **Ledger.** An append-only JSON-lines ledger reports `local_changed` (tampering with the append-only source) and
     `remote_conflict`. While a problem exists, new snapshots are held back.
   - **Commands.**
-    - `check --ledger` re-checks every pushed file at the destination.
-    - `pull` downloads into a new directory and re-hashes each file against its recorded digest. Then
-      `teka_media_backup.py verify --deep --expect-snapshot-sha256` and `restore` (owner side, the Mac).
+    - `check --ledger` uses the same single listing: every pushed file must be listed with its recorded size. Then it
+      HEADs a **rotating sample** (`--sample N`, default 64; the window moves by N each UTC day, so every object is
+      HEADed at least every ⌈files / N⌉ days): digest present and equal to the ledger. With `--expect-object-lock`
+      it also reads each sampled object's retention: missing or not COMPLIANCE → `object_lock_missing` (failure);
+      COMPLIANCE whose date has passed → `object_lock_expired` **notice** (expected under the 400-day policy for old
+      objects, not a failure). `--full` HEADs every object: the weekly `teka-v2-media-offsite-check.timer`.
+    - `pull --expect-snapshot-sha256 H` (now **required**) downloads into a new directory and re-hashes each file
+      against its recorded digest. An S3 object with no or an invalid `x-amz-meta-sha256` is refused
+      (`remote_no_digest`, file kept aside as `.corrupt`), and one pulled snapshot must hash to H
+      (`expected_snapshot_not_found` otherwise); the result names that snapshot. Then the owner procedure § 3.1.1.
   - **Safety.** Credentials only from a file (systemd credential); environment keys are refused. HTTPS endpoint only.
     One JSON line per run. Exit codes 0 / 1 / 2 / 3 / 4.
-- `scripts/v2/media-backup/tests/test_offsite.py`: 16 tests. `tests/fake_aws.py` is an S3 **stand-in**, not OVHcloud.
-  Full media-backup suite on the macOS host: **84 tests OK** (`-W error`).
+- `scripts/v2/media-backup/tests/test_offsite.py`: 28 tests (12 added by the 2026-12-08 review fix; they count aws
+  invocations from the stand-in's `calls.log`). `tests/fake_aws.py` is an S3 **stand-in**, not OVHcloud; it now also
+  answers `get-object-retention` and can drop lock headers (`FAKE_S3_DROP_LOCK`). Full media-backup suite on the
+  macOS host (Python 3.9.6): **96 tests OK** (`python3 -I -W error -m unittest discover -s
+  scripts/v2/media-backup/tests`).
 - `docs/v2-phase07c/ops/systemd/`. **This supersedes `docs/v2-phase07b/ops/systemd/`**, whose `ExecStart='exec … >
   new && mv …'` never ran the `mv`: the `exec` replaces the shell. So `last-run.json` was never written and the
   heartbeat could never succeed. The lab found it.
   - `teka-v2-media-backup.service` / `.timer`: the dedicated user `teka-media-backup`, no network, `IPAddressDeny=any`,
     `PrivateUsers`, `~@privileged @resources`. `OnSuccess=` starts the heartbeat **and** the off-site copy.
   - `teka-v2-media-offsite.service`: reads the repository read-only, no access to the media root, credentials via
-    `LoadCredential`, network for HTTPS only. Its `ExecStartPost` re-checks the destination against the ledger.
+    `LoadCredential`, network for HTTPS only. Its `ExecStartPost` checks the destination against the ledger (one
+    listing + a 64-object rotating sample with retention reads).
+  - `teka-v2-media-offsite-check.service` / `.timer` (weekly, Sunday 12:00 UTC): the same check with `--full`, no
+    access to the repository or the media root, waits up to 6 h for a running push's ledger lock; failure → the
+    off-site job's alert.
   - `teka-v2-media-heartbeat@.service` / `teka-v2-media-alert@.service` (templates per job). `notify.sh` takes the URL
     from a credential and passes it to curl on stdin, never in argv. The heartbeat body is `{snapshot, snapshotSha256}`,
     the out-of-band record.
-  - `media-offsite.env.example`: non-secret destination arguments.
+  - `media-offsite.env.example`: non-secret destination arguments. Both argument lines pass `--aws-profile
+    ovh-media`, so the credentials file must contain exactly the section `[ovh-media]` (as the lab writes it).
 - **Repository ownership.**
   - The repository is `/srv/tootiye/backup/teka-media-backup/teka-v2-media`. Its parent is owned by
     `teka-media-backup` with mode 0700, because the tool's atomic first-run init needs a writable parent.
@@ -183,6 +206,20 @@ timing; amd64 images under emulation; a V1 image serving a DB with V2 learner ro
   the DB backups or a dedicated one (owner choice). The identity never sits on the VPS. Metadata (snapshots, indexes)
   is plaintext JSON of digests, sizes and names: no personal data.
 
+### 3.1.1 Owner off-site restore procedure (the Mac; every step pinned)
+
+`H` is the `snapshotSha256` recorded **out of band** (heartbeat body / release record), never read from the bucket.
+
+1. `python3 -I teka_media_offsite.py pull --s3-bucket … --s3-prefix … --s3-endpoint … --aws-profile ovh-media
+   --to NEWDIR --expect-snapshot-sha256 H` → exit 0; note `snapshot` (the name whose bytes hash to H). Any problem
+   (`remote_digest_mismatch`, `remote_no_digest`, `expected_snapshot_not_found`) stops the restore.
+2. `python3 -I teka_media_backup.py verify --repo NEWDIR --snapshot NAME --deep --identity KEY
+   --expect-snapshot-sha256 H` → exit 0.
+3. `python3 -I teka_media_backup.py restore --repo NEWDIR --snapshot NAME --target NEWTREE --identity KEY
+   --expect-snapshot-sha256 H`, then `compare … --snapshot NAME --tree NEWTREE --expect-snapshot-sha256 H`.
+
+Never run `verify`, `restore` or `compare` on a pulled copy without `--expect-snapshot-sha256 H`.
+
 ### 3.2 Lab: Ubuntu 26.04, systemd 259 as PID 1, Python 3.14.4, age 1.2.1, rsync 3.5.2, rclone 1.60.1 (arm64)
 
 The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one disposable `--privileged
@@ -192,7 +229,16 @@ The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one 
 - a local stub HTTP endpoint for heartbeats;
 - a `ReadWritePaths` drop-in for the stand-in.
 
-Final run `…/phase07c/ops/systemd-lab-r4/`: `exit` = `lab exit=0`, **62/62 PASS** (`steps.tsv`). Runs r1–r3 are kept:
+Rerun after the 2026-12-08 review fix (commit `67ea277`, branch `claude/v2-p07c-ops-fix`):
+`…/phase07c/ops/systemd-lab-r5-opsfix-67ea277/`: `exit` = `lab exit=0`, **73/73 PASS**. New steps: the env file
+passes `--aws-profile ovh-media` on both lines and the credentials section is `[ovh-media]`; the profile reaches the
+aws calls; `get-object-retention` is read back; a push with nothing new makes **1** aws call; the weekly full-check
+unit succeeds, then fails and alerts on forged metadata; an unpinned `pull` is refused (exit 2); a pull whose pinned
+snapshot was removed fails (`expected_snapshot_not_found`). `offsite-check` exposure 1.2 OK. Limit: the lab copy has
+only 11–14 files, below the 64-object sample, so the daily unit's sample covered every file there; the rotation
+itself is proven only by the unit tests (`test_rotation_covers_every_file_and_full_check_finds_forged_digest`).
+
+Previous run `…/phase07c/ops/systemd-lab-r4/`: `exit` = `lab exit=0`, **62/62 PASS** (`steps.tsv`), before the fix. Runs r1–r3 are kept:
 
 - r1: 12 failures. Two were real: the `exec … && mv` heartbeat bug, and no D-Bus for `systemd-run`. The rest were test
   flaws.
@@ -212,13 +258,15 @@ Final run `…/phase07c/ops/systemd-lab-r4/`: `exit` = `lab exit=0`, **62/62 PAS
 | Off-site restore (owner procedure) | pull → deep verify pinned → restore pinned → `diff -r` with the live root and `compare`: all exit 0 |
 | Least privilege | repo parent 0700, owned by the backup user; another user cannot list it; the backup user cannot write the media root; the off-site sandbox cannot write the repository or read the media root |
 
-**Finding (documented, not a code change):** `teka_media_backup.py verify --snapshot all` on a copy with **no**
-snapshot exits 0 (nothing to check). Lab step `unpinned_verify_of_empty_copy_passes_finding`. The restore procedure
-must therefore always pin `--snapshot <name>` / `--expect-snapshot-sha256`. An unpinned "verify OK" on a pulled copy
-proves nothing.
+**Finding (documented):** `teka_media_backup.py verify --snapshot all` on a copy with **no** snapshot exits 0 (nothing
+to check). Lab step `unpinned_verify_of_empty_copy_passes_finding`. The restore procedure therefore always pins the
+snapshot, and since the 2026-12-08 fix `pull` itself refuses to run without `--expect-snapshot-sha256`. An unpinned
+"verify OK" on a pulled copy proves nothing.
 
 Not verified: amd64 (production architecture) under systemd. Real OVH S3 (`aws` CLI v2 under MDWE untested; Content-MD5,
-per-object COMPLIANCE retention and HEAD metadata on OVH not observed). The real Better Stack endpoint. Docker Desktop's
+per-object COMPLIANCE retention, `get-object-retention` output and error strings, `aws s3 ls` pagination at scale, and
+HEAD metadata on OVH not observed). Timing at production size (thousands of objects) not measured: the call-count bound
+is proven with the stand-in only. The real Better Stack endpoint. Docker Desktop's
 LinuxKit kernel, not Ubuntu's.
 
 ## 4. Reuse of existing OVHcloud backup infrastructure (documentation only)
@@ -244,10 +292,12 @@ What the owner would have to confirm, from the OVH Control Panel (no agent logs 
 1. Option A is acceptable, including the small per-GB Object Storage charge for ≈ 2.5 GiB/year. Read the actual
    rate and the current billed storage of the bucket; the handoff notes non-current versions may already make it much
    larger than the visible 22 GB.
-2. Create a **new S3 user** for Teka media, with an explicit policy: PutObject, GetObject, HeadObject and ListBucket on
+2. Create a **new S3 user** for Teka media, with an explicit policy: PutObject, GetObject, HeadObject, ListBucket,
+   PutObjectRetention and GetObjectRetention (the tool sets COMPLIANCE at upload and reads it back) on
    `ovh-vps-db-backups-2026/media/teka-v2/*` only; an explicit **Deny** of DeleteObject, DeleteObjectVersion and
    BypassGovernanceRetention (the public IAM guide says implicit deny does not bind the bucket owner, so an explicit
-   Deny is needed). Install its key as `/etc/teka-edu-ops/media-offsite-aws-credentials` (root 0600) on the WEB VPS.
+   Deny is needed). Install its key as `/etc/teka-edu-ops/media-offsite-aws-credentials` (root 0600) on the WEB VPS, under the section
+   `[ovh-media]` (the profile both units pass with `--aws-profile ovh-media`).
    Whether OVH honours prefix-scoped policies for this bucket's region is in the public guide; confirm it with a test
    PUT outside the prefix, which must be refused.
 3. Install an `aws` CLI on the WEB VPS by the same method as on the DB VPS, or approve option D instead.
