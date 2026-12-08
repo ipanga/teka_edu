@@ -139,10 +139,30 @@ type Gate = { read: boolean; write: boolean; enrollmentWrite: boolean };
 const CLOSED: Gate = { read: false, write: false, enrollmentWrite: false };
 
 /**
+ * TEKA-V2-P07B.1 (TD-14): the gate and the entry decision are read ONCE per transaction. A family page asks for them
+ * several times in the same request transaction (decideFamilyMode, pilotGradesOf, pilotEntry of the page loader…), and
+ * nothing in a request transaction changes the toggles, the catalog privileges, the database class or the household
+ * admission it read. Keyed weakly by the transaction object: a new request (new transaction) reads them again.
+ */
+const gateMemo = new WeakMap<ContextTx, Promise<Gate>>();
+const entryMemo = new WeakMap<ContextTx, Map<string, Promise<PilotClock | null>>>();
+
+async function pilotGate(tx: ContextTx): Promise<Gate> {
+  let memo = gateMemo.get(tx);
+  if (!memo) {
+    memo = readPilotGate(tx);
+    gateMemo.set(tx, memo);
+    // A failed read is not remembered (the transaction is aborted anyway; nothing reuses it).
+    memo.catch(() => gateMemo.delete(tx));
+  }
+  return memo;
+}
+
+/**
  * 0025 present and usable by this role (asked through the catalog so an absent schema is "closed",
  * never a 3F000 abort), the Phase 02 catalog readable with published_read on, then family_open().
  */
-async function pilotGate(tx: ContextTx): Promise<Gate> {
+async function readPilotGate(tx: ContextTx): Promise<Gate> {
   const s = await tx.execute<{ ok: boolean }>(sql`
     select coalesce((
       select case when has_schema_privilege(n.oid, 'USAGE')
@@ -167,8 +187,21 @@ async function pilotGate(tx: ContextTx): Promise<Gate> {
 
 /** Whether a V2 entry link may be offered: the household is admitted (pilotClock) AND the database read gate is open. */
 export async function pilotEntry(tx: ContextTx, householdId: string): Promise<PilotClock | null> {
-  const clock = await pilotClock(tx, householdId);
-  return clock && (await pilotGate(tx)).read ? clock : null;
+  let byHousehold = entryMemo.get(tx);
+  if (!byHousehold) {
+    byHousehold = new Map();
+    entryMemo.set(tx, byHousehold);
+  }
+  let memo = byHousehold.get(householdId);
+  if (!memo) {
+    memo = (async () => {
+      const clock = await pilotClock(tx, householdId);
+      return clock && (await pilotGate(tx)).read ? clock : null;
+    })();
+    byHousehold.set(householdId, memo);
+    memo.catch(() => byHousehold.delete(householdId));
+  }
+  return memo;
 }
 
 /**
