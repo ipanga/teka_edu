@@ -166,6 +166,38 @@ Self-applied by the author (Claude Code); **not an independent review**. Row-by-
 - **Checks** (`checks-d/`, all exit 0): `month.ts` january / december / november / october full OK; typecheck; lint;
   unit 67 files, 1577 tests.
 
+## Phase 07-B corrections Q-5..Q-7 (2026-12-08; Claude Code, not an independent review) — media root `media-root-v2`
+
+Answers review 07-A `docs/v2-phase07a/REVIEW-07A-QA-06C-FIXES.md` Q-5, Q-6, Q-7 (branch `claude/v2-phase07b-content`).
+
+- **Q-5 (docs only):** the ms0119-2 real-sound spec now reads « ding, tchic, tchic, ding, tchic, tchic, ding, tchic »
+  (stops before the last tchic), matching the prompt, in `media/needs-sound-asset.tsv`, `media/sound-needs-MS.tsv` and
+  `docs/v2-phase06/DEMANDE-ENREGISTREMENTS.md`. The generated `docs/v2-phase06/sound-registry/*` and the 06-C evidence
+  files still hold the old text (not regenerated here).
+- **Q-6:** ms0120-3 intro « Sur la bande des nombres, Oka avance ou recule case par case. S’il est sur la case six et
+  qu’il recule d’une case, il arrive sur la case cinq. » No « Regarde : »; 6 and 5 are not choices (4, 1, 3; answer 3).
+- **Q-7:** 2027-01-07/MS title « Vacances : les syllabes des mots » (lesson and `COVERAGE.tsv`); ms0107-2 intro
+  « Certains noms sont courts, d’autres plus longs. Tape chaque nom dans tes mains. » The parent summary already said
+  « objets et animaux ».
+- **Rule O-3:** new `media/media-versions.json` puts `MED2-JAN-V-MS-0107-2-INTRO` and `MED2-JAN-V-MS-0120-3-INTRO` at
+  `@2`; `fill-media.py --month january` re-run on all 57 lessons (only the two files changed).
+- **Audio:** `teka_edu-evidence/v2-january-2027/audio-ws-07b/` (prep-audio from the C2 records, same pinned Piper
+  voice, MS length scale 1.10, offline container): receipt synth exit=0, 845 records, **2 synthesized**, 843 reused
+  byte-identical. 0107-2-INTRO@2 `da6381cc…46b1f6` 4.42 s; 0120-3-INTRO@2 `9e349e68…46d5` 9.93 s. Candidate (not
+  listened, rights open).
+- **Media root `media-root-v2/`: 1213 assets (366 illustrations, 847 audio), 1140 files, missing 0, carried 2, prior
+  roots checked 8 (O-3 conflicts 0).** Same libraries as v1, `--prior-root` the 7 v1 roots plus January v1, and
+  `--carry-root media-root-v1` (the two `@1` clips stay resolvable for editions already pinned to them). Command line in
+  `media-root-v2.log`; a first attempt failed before writing (`python3 -I` hid Pillow:
+  `media-root-v2.attempt1-noPIL.log`). Checksums `SHA256SUMS-07b`.
+- **Inventory:** `build-inventory.py --month january` (`inventory-07b.log`): only the two `audio-inventory.tsv` rows
+  change; counts unchanged.
+- **Checks** (`checks-07b-r2/`, all exit 0): `month.ts` january / december / november / october full; tsc; eslint src;
+  unit 73 files, 1659 tests. (`checks-07b/`: typecheck 2 and unit 127 because `tools/test-runner` was not installed in
+  this worktree; installed with `npm ci --prefix tools/test-runner`, then rerun.)
+- **Not done:** publish (the integrator runs `publish-december.mjs --correct` for January batches 1 and 3 with
+  `media-root-v2/manifest.json`); listening; any human gate.
+
 ## Not done / next (each needs its own step)
 
 A fresh-context verification of phases D and C2, integration on a disposable DB (another session, after merge),
