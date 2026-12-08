@@ -74,6 +74,30 @@ baselines with edition-1 content. Existing rehearsal steps were checked: every n
 `builder-baseline-v2.sh` already passes `--ledger`. Their refusal steps without one are refused earlier, as before:
 `prior_required`, `usage`, or `baseline_edition_ledger` for the flag.
 
+**The ledger must be this month's** (review m-4, 2026-12-08). A non-empty ledger is not enough. With October's ledger,
+a September build used to derive edition 1 and emit every September key, baselines included, at version 1. Every build
+that is not `--first-release` now needs at least one ledger key `pilot.<month>.*`; otherwise `ledger_month_missing`.
+A September correction build also needs all three baseline keys (`pilot.ps.les-mots-du-jardin`,
+`pilot.ms.le-panier-d-oka`, `pilot.gs.les-coquillages-d-oka`); otherwise `baseline_ledger_missing`, naming the missing
+keys. These checks run after the `--baseline-edition 2` checks, which keep their own codes.
+
+What the publisher would have done with such a mis-built package. This was checked by reading the code, not by running
+it:
+
+- `scripts/v2/release-lib.ts:741-750`: `publishPackage` looks up each edition's `lesson_key` and `version_no` in
+  `teka_v2_pilot.lesson_edition`.
+- `scripts/v2/release-lib.ts:751-756`: if that version exists with identical content, route, calendar and source, and
+  was published with a known manifest, it is reported `unchanged` and nothing is inserted. If it exists with any
+  difference, the publisher refuses with `pin_rewrite` (line 754).
+- `scripts/v2/release-lib.ts:766`: a new version is refused (`route_refused`) unless the edition visible on its route
+  is exactly the one it supersedes.
+- `src/server/db/migrations/0025_v2_pilot.sql:139`: the database has `UNIQUE (lesson_key, version_no)`.
+- `src/server/db/migrations/0025_v2_pilot.sql:334-337`: a trigger only accepts `max(version_no) + 1` per lesson key.
+
+So a duplicate `lessonKey@1` is never inserted. With identical edition-1 bytes it is a no-op (`unchanged`), and the
+visible @2 stays. With different bytes it is refused. The builder checks are still needed: the operator would otherwise
+receive a package that looks like a full re-release.
+
 **Known behaviour: fail-closed lockout** (reviewer note, not changed). Suppose a build without the flag derives edition 2
 and its re-pin of the edition-2 sources differs from the recorded edition-2 pin, for example because a referenced media
 entry changed in the media root. The builder then emits the baselines at version 3 with that new pin. The edition-1
