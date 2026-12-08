@@ -22,14 +22,20 @@ const ELIGIBILITY_FR: Record<string, string> = {
 };
 
 /**
- * Human gates before any production use. Their state is the one recorded in docs/v2-phase06/OPEN-GATES.md; this page
+ * Human gates before any production use. Ids and state copied from docs/v2-phase06/OPEN-GATES.md (all OPEN on 2026-12-08); this page
  * never closes a gate (only the owner, an educator, a qualified listener or a rights holder can).
  */
 const GATES: { id: string; label: string }[] = [
-  { id: "G4", label: "Validation pédagogique par une enseignante ou un enseignant" },
-  { id: "G5a–G5g", label: "Droits : illustrations, voix (modèle et enregistrements), sons, provenance" },
-  { id: "G6", label: "Écoute française qualifiée de l’audio" },
-  { id: "G9", label: "Essais encadrés avec des enfants et des appareils réels" },
+  { id: "G4", label: "Droits : images, voix, sons, crédits (questionnaire du propriétaire)" },
+  { id: "G5a", label: "Revue pédagogique par une enseignante ou un enseignant" },
+  { id: "G5b", label: "Écoute française qualifiée de l’audio" },
+  { id: "G5c", label: "Sons réels et phonèmes enregistrés (source à choisir)" },
+  { id: "G5d", label: "Revue des illustrations" },
+  { id: "G5e", label: "Essais encadrés avec des enfants (5 au plus)" },
+  { id: "G5f", label: "Appareils réels et accessibilité (Safari, lecteur d’écran)" },
+  { id: "G5g", label: "Acceptation visuelle du propriétaire" },
+  { id: "G6", label: "Surveillance de 14 jours" },
+  { id: "G9", label: "Autorisation du pilote contrôlé (5 foyers au plus)" },
   { id: "G10", label: "Essais personnels du propriétaire (Phase 07-A/07-B)" },
   { id: "G11", label: "Choix de la voix (B retenue provisoirement, non approuvée)" },
 ];
