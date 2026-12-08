@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : écoute de la préparation audio 07-B</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Voix d’Oka : écoute des corrections de prononciation (07-B)</h1>
+  <p class="lead">Chaque fiche montre le texte exact. Écoutez chaque enregistrement jusqu’au bout, puis choisissez
+    « Correct » ou « À corriger » et écrivez ce qui ne va pas (mot, son, liaison, pause, rythme). Dans la section A,
+    l’original est le fichier exact entendu lors de la comparaison du 8 décembre ; le corrigé est une nouvelle synthèse
+    avec la même voix.</p>
+  <p class="lead">« Plan phonétique » montre ce qui a été demandé à la synthèse (phonèmes, pauses, règles appliquées).
+    Les fiches « À enregistrer » ne contiennent aucun son : la synthèse ne doit pas les imiter.</p>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+    <label>Rôle <select id="role">
+      <option value="">— choisir —</option>
+      <option value="owner">Owner</option>
+      <option value="francophone">Francophone qualifié·e</option>
+      <option value="enseignant">Enseignant·e</option>
+      <option value="autre">Autre</option>
+    </select></label>
+    <label>Écoute avec <select id="device">
+      <option value="">— choisir —</option>
+      <option value="casque">Casque</option>
+      <option value="portable">Haut-parleurs d’ordinateur portable</option>
+      <option value="telephone">Téléphone</option>
+      <option value="autre">Autre</option>
+    </select></label>
+  </div>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter (JSON)</button>
+    <button type="button" id="reset" class="btn btn--quiet">Effacer mes réponses</button>
+  </div>
+  <p class="note">Les réponses restent dans ce navigateur (stockage local) jusqu’à l’export. Aucune donnée n’est
+    envoyée. Une réponse vaut pour un fichier précis (son empreinte SHA-256) et ne s’applique jamais à un autre fichier.
+    Aucun contrôle automatique ne remplace cette écoute ; « Correct » ici n’est ni une validation pédagogique ni une
+    autorisation de publication.</p>
+</header>
+<main id="items"></main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span>.</p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

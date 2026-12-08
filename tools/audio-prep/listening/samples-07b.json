@@ -1,0 +1,442 @@
+{
+ "schema": "teka-v2-listening-package-spec/1",
+ "profile": "siwis-07b-poc",
+ "sections": [
+  {
+   "id": "A",
+   "title": "Problèmes signalés par l'owner (07-A) : original et corrigé côte à côte",
+   "intro": "L'original est le fichier exact entendu le 8 décembre 2026 (même octets, même SHA-256). Le corrigé est une nouvelle synthèse 07-B, même voix siwis. Une préférence 07-A n'est pas une approbation."
+  },
+  {
+   "id": "B",
+   "title": "« plus » selon le contexte",
+   "intro": "[plys] (s prononcé), [ply] (s muet), [plyz] (liaison). Phrases réelles des leçons ou phrases construites (indiqué)."
+  },
+  {
+   "id": "C",
+   "title": "Nombres et suites de comptage",
+   "intro": "cinq, six, dix, huit isolés, devant consonne, devant voyelle ; suites de comptage avec une pause par nombre."
+  },
+  {
+   "id": "D",
+   "title": "Liaisons obligatoires et interdites",
+   "intro": "Les liaisons obligatoires doivent rester ; les liaisons interdites ou facultatives non voulues ne doivent pas s'entendre."
+  },
+  {
+   "id": "E",
+   "title": "Paires minimales",
+   "intro": "Mots qui ne diffèrent que par un son. Les items notés de paires minimales gardent l'exigence d'un enregistrement humain."
+  },
+  {
+   "id": "F",
+   "title": "Ponctuation, points de suspension et consignes entre guillemets",
+   "intro": "« … » faisait coller les mots dans la synthèse des leçons (ex. « rouge… et » lu sans pause)."
+  },
+  {
+   "id": "G",
+   "title": "Sons continus (phonèmes) et noms de lettres",
+   "intro": "La synthèse ne sait pas tenir [s:], [ʃ:], [m:] : ces sons demandent un enregistrement autorisé."
+  },
+  {
+   "id": "H",
+   "title": "Sons d'animaux et sons réels",
+   "intro": "Aucun son réel n'est synthétisé ni simulé."
+  },
+  {
+   "id": "I",
+   "title": "Consignes complètes représentatives (PS, MS, GS)",
+   "intro": "Textes exacts des leçons, tous les écrans d'une activité quand c'est possible."
+  }
+ ],
+ "items": [
+  {
+   "id": "A-U03",
+   "section": "A",
+   "title": "Rythme PS : « un peu rapide »",
+   "from07a": "U03",
+   "original": "A",
+   "expect": "Rythme PS posé, pauses de phrase nettes."
+  },
+  {
+   "id": "A-U04",
+   "section": "A",
+   "title": "« mangues » entendu « manques »",
+   "from07a": "U04",
+   "original": "B",
+   "expect": "[mɑ̃ɡ] avec un [ɡ] sonore audible ; jamais « manque »."
+  },
+  {
+   "id": "A-U07",
+   "section": "A",
+   "title": "« le plus de » et petite pause après « Où »",
+   "from07a": "U07",
+   "original": "B",
+   "expect": "« le plus de » en [plys] ; très courte pause après « Où »."
+  },
+  {
+   "id": "A-U09",
+   "section": "A",
+   "title": "Pause entre « pain » et « main »",
+   "from07a": "U09",
+   "original": "B",
+   "expect": "Une pause nette entre les deux mots entre guillemets."
+  },
+  {
+   "id": "A-U11",
+   "section": "A",
+   "title": "Rythme peu naturel",
+   "from07a": "U11",
+   "original": "B",
+   "expect": "Rythme naturel ; pause après « : » seulement."
+  },
+  {
+   "id": "A-U12",
+   "section": "A",
+   "title": "[k] de « cinq » et liaison",
+   "from07a": "U12",
+   "original": "B",
+   "expect": "[sɛ̃k] avec [k] audible, isolé et devant « objets »."
+  },
+  {
+   "id": "A-U13",
+   "section": "A",
+   "title": "Pause après « Écoute » ; liaisons",
+   "from07a": "U13",
+   "original": "A",
+   "expect": "Pause après « Écoute : » ; « mots en » et « morceaux en » sans [z] ; « pa, ra, pluie » détachés."
+  },
+  {
+   "id": "A-U14",
+   "section": "A",
+   "title": "Liaison et rythme",
+   "from07a": "U14",
+   "original": "B",
+   "expect": "Pauses après « : » et autour des syllabes entre guillemets ; pas de virgule à chaque proposition."
+  },
+  {
+   "id": "A-U15",
+   "section": "A",
+   "title": "« le plus de cailloux »",
+   "from07a": "U15",
+   "original": "A",
+   "expect": "[plys]."
+  },
+  {
+   "id": "A-U16",
+   "section": "A",
+   "title": "[k] final de « cinq graines »",
+   "from07a": "U16",
+   "original": "B",
+   "expect": "[sɛ̃k] avec un [k] audible avant « graines »."
+  },
+  {
+   "id": "A-U17",
+   "section": "A",
+   "title": "« plus que six et que huit »",
+   "from07a": "U17",
+   "original": "A",
+   "expect": "« plus » en [plys] ; « six et » en [sis e] sans [z]."
+  },
+  {
+   "id": "A-U18",
+   "section": "A",
+   "title": "Lettre T : liaison et rythme",
+   "from07a": "U18",
+   "original": "B",
+   "expect": "« la lettre T », petite pause, « en capitale »."
+  },
+  {
+   "id": "A-U19",
+   "section": "A",
+   "title": "Fin de « debout » (remarque sur la voix C)",
+   "from07a": "U19",
+   "original": "C",
+   "expect": "« debout » complet jusqu'au [u] final ; « Le I », petite pause, « en capitale »."
+  },
+  {
+   "id": "A-U20",
+   "section": "A",
+   "title": "Rythme et liaisons trop rapides",
+   "from07a": "U20",
+   "original": "B",
+   "expect": "Pause après « : » et entre « pa » et « nier »."
+  },
+  {
+   "id": "A-U22",
+   "section": "A",
+   "title": "Pauses après « : » et avant les mots entre guillemets",
+   "from07a": "U22",
+   "original": "B",
+   "expect": "Pause avant et après « parce que » ; pause après « Écoute : »."
+  },
+  {
+   "id": "A-U24",
+   "section": "A",
+   "title": "« sss » lu « ès-ès-ès »",
+   "from07a": "U24",
+   "original": "B",
+   "preview": true,
+   "expect": "Le son [s:] sera un enregistrement humain autorisé : dans le corrigé, un silence marque sa place (aperçu, non publiable)."
+  },
+  {
+   "id": "A-U25",
+   "section": "A",
+   "title": "« sss », « ch », « chut »",
+   "from07a": "U25",
+   "original": "A",
+   "preview": true,
+   "expect": "« chut » avec le [t] final ; [s:] et [ʃ:] en attente d'enregistrement (silence à leur place)."
+  },
+  {
+   "id": "B-ADD",
+   "section": "B",
+   "title": "Addition : [plys]",
+   "constructed": true,
+   "grade": "GS",
+   "text": "Deux plus trois, ça fait cinq.",
+   "expect": "« plus » = [plys]."
+  },
+  {
+   "id": "B-NEG",
+   "section": "B",
+   "title": "Négation : [ply]",
+   "constructed": true,
+   "grade": "PS",
+   "text": "Il n’y en a plus.",
+   "expect": "« plus » = [ply], s muet."
+  },
+  {
+   "id": "B-COMP",
+   "section": "B",
+   "title": "Comparatif devant consonne [ply] et devant voyelle [plyz]",
+   "constructed": true,
+   "grade": "GS",
+   "text": "Ce bol est plus grand. Ce jeu est plus amusant.",
+   "expect": "« plus grand » [ply] ; « plus amusant » [plyz]."
+  },
+  {
+   "id": "B-NEG-REAL",
+   "section": "B",
+   "title": "Négation dans une leçon : [ply]",
+   "mediaRef": "MED2-DEC-V-GS-1201-2-INTRO@1",
+   "expect": "« Il ne pleut plus » [ply]."
+  },
+  {
+   "id": "B-SUP-ADJ",
+   "section": "B",
+   "title": "« le plus petit » : [ply]",
+   "mediaRef": "MED2-DEC-V-GS-1202-2-HELP@1",
+   "expect": "« le plus petit » [ply] devant consonne."
+  },
+  {
+   "id": "C-COUNT",
+   "section": "C",
+   "title": "Suite de comptage 1 à 6",
+   "mediaRef": "MED2-DEC-V-MS-1208-1-INTRO@1",
+   "expect": "Une pause régulière après chaque nombre ; « six » final en [sis]."
+  },
+  {
+   "id": "C-DET-C",
+   "section": "C",
+   "title": "six, huit, dix devant consonne",
+   "mediaRef": "MED2-DEC-V-GS-1231-3-POS@1",
+   "expect": "« six mangues » [si], « huit graines » [ɥi], « dix perles » [di]."
+  },
+  {
+   "id": "C-PRON",
+   "section": "C",
+   "title": "six et dix isolés (pronom, fin de groupe)",
+   "mediaRef": "MED2-JAN-V-GS-0129-1-POS@1",
+   "expect": "« six et quatre » [sis e] ; « fait dix. » [dis]."
+  },
+  {
+   "id": "C-DET-V",
+   "section": "C",
+   "title": "Devant voyelle : liaison ou enchaînement",
+   "constructed": true,
+   "grade": "GS",
+   "text": "Six oiseaux, dix ânes, huit ours et cinq arbres.",
+   "expect": "[siz], [diz], [ɥit], [sɛ̃k]."
+  },
+  {
+   "id": "C-QUOTED",
+   "section": "C",
+   "title": "Nombre cité seul",
+   "mediaRef": "MED2-NOV-V-GS-1103-2-PROMPT@1",
+   "expect": "« dix » isolé = [dis], précédé d'une pause."
+  },
+  {
+   "id": "D-MAND",
+   "section": "D",
+   "title": "Liaisons obligatoires",
+   "from07a": "U21",
+   "corrected_only": true,
+   "expect": "« un adulte » [n], « les enfants » [z]."
+  },
+  {
+   "id": "D-MAND2",
+   "section": "D",
+   "title": "Liaisons obligatoires après les nombres",
+   "constructed": true,
+   "grade": "MS",
+   "text": "Les deux amis ont trois ours.",
+   "expect": "« deux amis » [z], « trois ours » [z] ; « amis ont » sans [z] (facultative, omise)."
+  },
+  {
+   "id": "D-FORBID",
+   "section": "D",
+   "title": "Liaisons interdites",
+   "constructed": true,
+   "grade": "GS",
+   "text": "Tu sais utiliser la souris. Un enfant et un adulte regardent les haricots.",
+   "expect": "« sais utiliser » sans [z] ; « et un » sans [t] ; « les haricots » sans [z]."
+  },
+  {
+   "id": "E-MANGUE",
+   "section": "E",
+   "title": "« mangue » / « manque »",
+   "constructed": true,
+   "grade": "PS",
+   "text": "Écoute : « mangue », « manque ».",
+   "expect": "[mɑ̃ɡ] puis [mɑ̃k], nettement différents."
+  },
+  {
+   "id": "E-PAIN",
+   "section": "E",
+   "title": "« pain » / « main » / « bain »",
+   "constructed": true,
+   "grade": "PS",
+   "text": "Écoute : « pain », « main », « bain ».",
+   "expect": "[p], [m], [b] distincts ; pause entre les mots."
+  },
+  {
+   "id": "E-POULE",
+   "section": "E",
+   "title": "« poule » / « boule »",
+   "constructed": true,
+   "grade": "MS",
+   "text": "Écoute : « poule », « boule ».",
+   "expect": "[p] sourd, [b] sonore."
+  },
+  {
+   "id": "E-CARD-PAIN-BAIN",
+   "section": "E",
+   "title": "Paire notée « pain » / « bain »",
+   "card": "pair.pain-bain"
+  },
+  {
+   "id": "F-ELLIPSIS",
+   "section": "F",
+   "title": "Points de suspension : « rouge… et après ? »",
+   "mediaRef": "MED2-DEC-V-PS-1217-1-PROMPT@1",
+   "lessonOriginal": true,
+   "expect": "Pause après chaque couleur ; « rouge… » puis « et après ? » sans coller les mots."
+  },
+  {
+   "id": "G-LETTERS",
+   "section": "G",
+   "title": "Noms de lettres C et H (à distinguer du son « ch »)",
+   "constructed": true,
+   "grade": "GS",
+   "text": "La lettre C. La lettre H.",
+   "expect": "« cé » puis « hache », séparés. Question à l'owner : dans « « ch » fait « chut » », faut-il dire le son [ʃ:] ou les noms de lettres ?"
+  },
+  {
+   "id": "G-S-DIAG",
+   "section": "G",
+   "title": "Diagnostic : la synthèse tente un [s] tenu",
+   "raw": "sːː",
+   "grade": "GS",
+   "text": "[s:] (diagnostic, pas un texte de leçon)",
+   "diagnostic": true,
+   "expect": "Démonstration de l'échec : le [s] est trop court (environ 0,16 s). Ne pas utiliser."
+  },
+  {
+   "id": "G-CARD-S",
+   "section": "G",
+   "title": "[s:] tenu (le serpent)",
+   "card": "phoneme.s.sustained"
+  },
+  {
+   "id": "G-CARD-CH",
+   "section": "G",
+   "title": "[ʃ:] tenu",
+   "card": "phoneme.ch.sustained"
+  },
+  {
+   "id": "G-CARD-M",
+   "section": "G",
+   "title": "[m:] tenu",
+   "card": "phoneme.m.sustained"
+  },
+  {
+   "id": "H-CARD-SERPENT",
+   "section": "H",
+   "title": "Serpent qui siffle",
+   "card": "animal.serpent"
+  },
+  {
+   "id": "H-CARD-CHEVRE",
+   "section": "H",
+   "title": "Chèvre",
+   "card": "animal.chevre"
+  },
+  {
+   "id": "H-CARD-CHIEN",
+   "section": "H",
+   "title": "Chien",
+   "card": "animal.chien"
+  },
+  {
+   "id": "H-CARD-OISEAU",
+   "section": "H",
+   "title": "Petit oiseau",
+   "card": "animal.oiseau"
+  },
+  {
+   "id": "I-PS-INTRO",
+   "section": "I",
+   "title": "PS 1202, activité 3 : introduction",
+   "mediaRef": "MED2-DEC-V-PS-1202-3-INTRO@1",
+   "expect": "Consigne PS posée ; « il y en a plus » (= davantage) en [plys]."
+  },
+  {
+   "id": "I-PS-POS",
+   "section": "I",
+   "title": "PS 1202, activité 3 : bravo — « plus de » [plys] proposé",
+   "mediaRef": "MED2-DEC-V-PS-1202-3-POS@1",
+   "expect": "« il y a plus de bananes » avec [plys] (proposition 07-B, pour ne pas entendre « il n'y a plus »)."
+  },
+  {
+   "id": "I-PS-POS-OQLF",
+   "section": "I",
+   "title": "PS 1202, activité 3 : bravo — « plus de » [ply] (forme OQLF)",
+   "mediaRef": "MED2-DEC-V-PS-1202-3-POS@1",
+   "disabledRules": [
+    "PLUS-DE-QUANTITY"
+   ],
+   "expect": "Même phrase, « plus de » en [ply] : comparer avec la précédente et choisir."
+  },
+  {
+   "id": "I-MS-PROMPT",
+   "section": "I",
+   "title": "MS 1202, activité 1 : consigne",
+   "mediaRef": "MED2-DEC-V-MS-1202-1-PROMPT@1",
+   "expect": "« mangues » avec [ɡ] sonore."
+  },
+  {
+   "id": "I-MS-POS",
+   "section": "I",
+   "title": "MS 1202, activité 1 : bravo",
+   "mediaRef": "MED2-DEC-V-MS-1202-1-POS@1",
+   "expect": "« cinq mangues » [sɛ̃k] + [ɡ] sonore."
+  },
+  {
+   "id": "I-GS-INTRO",
+   "section": "I",
+   "title": "GS 1202, activité 1 : introduction",
+   "mediaRef": "MED2-DEC-V-GS-1202-1-INTRO@1",
+   "expect": "Énumération « deux écartés, quatre serrés » ; « plus que deux » [plys]."
+  }
+ ]
+}

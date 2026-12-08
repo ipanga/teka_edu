@@ -1,0 +1,15 @@
+{
+ "schema": "teka-v2-real-sound-references/1",
+ "note": "Sounds that speech synthesis must not fake. status needs_recording until an authorized recording (adult French speaker with a written release, or a licensed sound file with archived licence page, uploader, date and sha256) is registered and passes human listening. Ids link to the Phase 06 recording requests (docs/v2-phase06/DEMANDE-ENREGISTREMENTS.md).",
+ "authorization": "Owner authorization per source (gate G5c); written release for a human voice: use in Teka, unlimited duration, editing allowed, no model training. No paid source without explicit owner authorization.",
+ "sounds": {
+  "phoneme.s.sustained": {"label": "[s:] tenu (le serpent)", "request": "REQ-PHON-S", "spec": "[s:] continu 1 à 1,5 s, sans voyelle avant ni après (jamais « ès-ès-ès »)", "textForms": ["sss", "ss", "ssss"], "status": "needs_recording", "why": "probe: espeak-ng reads « sss » as letter names ɛsɛsɛs; Piper cannot hold [s] alone beyond ~0.16 s (experiments.json, continuous)"},
+  "phoneme.ch.sustained": {"label": "[ʃ:] tenu (« chhh »)", "request": "REQ-PHON-CH", "spec": "[ʃ:] continu 1 à 1,5 s, sans « ut » ni voyelle", "textForms": ["ch", "chh", "chhh"], "status": "needs_recording", "why": "probe: espeak-ng reads « ch » as letter names sˌeˈaʃ (C, H); Piper holds [ʃ] at most ~0.17 s"},
+  "phoneme.m.sustained": {"label": "[m:] tenu", "request": "REQ-PHON-M", "spec": "[m:] continu 1 à 1,5 s, bouche fermée", "textForms": ["mmm", "mm"], "status": "needs_recording", "why": "Piper renders a short voiced [m] (~0.1 s) only"},
+  "animal.serpent": {"label": "serpent qui siffle", "request": "REQ-PHON-S", "spec": "voix humaine [s:] continu ou sifflement réel ; jamais des noms de lettres", "textForms": [], "status": "needs_recording", "why": "same as phoneme.s.sustained"},
+  "animal.chevre": {"label": "chèvre : un bêlement", "request": "REQ-ANIM-CHEVRE", "spec": "bêlement réel, 1,5 à 2,5 s", "textForms": [], "status": "needs_recording", "why": "a real animal sound; synthesis of the word « bêê » is a voice imitation, not the sound"},
+  "animal.chien": {"label": "chien : deux aboiements, ton non agressif", "request": "REQ-ANIM-CHIEN", "spec": "aboiements réels, 1,5 à 2,5 s", "textForms": [], "status": "needs_recording", "why": "real animal sound"},
+  "animal.oiseau": {"label": "petit oiseau : pépiements courts", "request": "REQ-ANIM-OISEAU", "spec": "pépiements réels, 2 à 3 s", "textForms": [], "status": "needs_recording", "why": "real animal sound; « cui-cui » spoken by the narrator stays a voice imitation"},
+  "pair.pain-bain": {"label": "paire minimale « pain » / « bain » (voix humaine)", "request": "REQ-PAIR-PAIN-BAIN", "spec": "mots entiers, voix adulte, 400 ms entre les mots", "textForms": [], "status": "needs_recording", "why": "scored minimal-pair items need an adult recording when the model does not deliver the contrast reliably (audio standard, Phonemes row)"}
+ }
+}

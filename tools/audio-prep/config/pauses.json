@@ -1,0 +1,58 @@
+{
+ "schema": "teka-v2-audio-pause-policy/1",
+ "note": "Pedagogical pauses in milliseconds of exact silence inserted between separately synthesized chunks. Ordinary commas inside a clause are NOT split (the model's own short comma pause is kept): splitting every comma made the 07-A B variant sound segmented (owner: « rythme peu naturel »). A boundary is never split where a liaison links the two words. Measured silence at a split = planned pause + chunk trim margins (about 100-150 ms), so a 40-60 ms micro pause is heard as a short break of about 0.2 s.",
+ "grades": {
+  "PS": {
+   "sentence": 420,
+   "colon": 380,
+   "semicolon": 300,
+   "quote": 300,
+   "enumeration": 320,
+   "counting": 380,
+   "ellipsis": 380,
+   "micro": 60,
+   "lead": 120,
+   "tail": 260
+  },
+  "MS": {
+   "sentence": 360,
+   "colon": 330,
+   "semicolon": 260,
+   "quote": 260,
+   "enumeration": 280,
+   "counting": 330,
+   "ellipsis": 340,
+   "micro": 50,
+   "lead": 120,
+   "tail": 260
+  },
+  "GS": {
+   "sentence": 320,
+   "colon": 300,
+   "semicolon": 220,
+   "quote": 220,
+   "enumeration": 240,
+   "counting": 280,
+   "ellipsis": 300,
+   "micro": 40,
+   "lead": 120,
+   "tail": 260
+  }
+ },
+ "quotedShortMaxWords": 3,
+ "enumerationMaxItemWords": 2,
+ "microPauses": [
+  {
+   "id": "OWNER-07A-U07-OU",
+   "after": "où",
+   "position": "sentence_initial",
+   "source": "owner comment 07-A U07 (A, B and C): « Après le mot \"Où\", il devrait y avoir une toute petite pause avant d'enchaîner »"
+  },
+  {
+   "id": "LETTER-NAME",
+   "after": "<letter-name>",
+   "position": "any",
+   "source": "owner comments 07-A U18 « problème de liaison et rythme » (« lettre T en capitale ») and U19 (« Le I en capitale » is phonemized ˈiʲ ɑ̃: the glide links the letter name to « en »): a letter name is followed by a micro pause"
+  }
+ ]
+}

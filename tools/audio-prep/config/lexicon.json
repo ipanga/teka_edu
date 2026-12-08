@@ -1,0 +1,8 @@
+{
+ "schema": "teka-v2-pronunciation-lexicon/1",
+ "note": "Whole-word phoneme overrides in the espeak-ng phoneme inventory the voice was trained on. Each entry states why. Applied everywhere the word appears (they are word fixes, not context rules).",
+ "entries": {
+  "chut": {"phonemes": "ʃˈyt", "source": "probe: espeak-ng 1.52 (bundled and CLI) gives ʃˈy without the final [t]; owner 07-A U25: « \"chut\" est prononcé \"shu\" au lieu de \"shut\" »"}
+ },
+ "multiwordGroups": [["parce", "que"], ["parce", "qu’"], ["parce", "qu'"], ["tout", "le", "temps"]]
+}
