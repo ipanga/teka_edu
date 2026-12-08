@@ -4,7 +4,7 @@
  * nothing here uses a web session, disables a trigger or can target a production database.
  */
 import { createHash, createPublicKey, verify } from "node:crypto";
-import { accessSync, closeSync, constants as FS, fstatSync, lstatSync, openSync, readFileSync, realpathSync } from "node:fs";
+import { accessSync, closeSync, constants as FS, fstatSync, lstatSync, openSync, readSync, realpathSync } from "node:fs";
 import path from "node:path";
 import pg from "pg";
 import { z } from "zod";
@@ -71,7 +71,18 @@ export function readBundleFile(dir: string, name: string, max: number): Buffer {
     fd = openSync(full, FS.O_RDONLY | FS.O_NOFOLLOW);
     const st = fstatSync(fd);
     if (st.dev !== before.dev || st.ino !== before.ino || st.size > max) refuse("unsafe_path", name);
-    return readFileSync(fd);
+    // Review 07-B.1 A-4: never read to EOF; at most max + 1 bytes, and exactly the fstat size (a file that grows or
+    // shrinks while being read is refused).
+    const buf = Buffer.alloc(Math.min(st.size, max) + 1);
+    let off = 0;
+    for (;;) {
+      const n = readSync(fd, buf, off, buf.length - off, off);
+      if (n === 0) break;
+      off += n;
+      if (off === buf.length) break;
+    }
+    if (off !== st.size || off > max) refuse("unsafe_path", name);
+    return buf.subarray(0, off);
   } catch (e) {
     if (e instanceof ReleaseRefused) throw e;
     return refuse("file_unreadable", name);
@@ -82,11 +93,52 @@ export function readBundleFile(dir: string, name: string, max: number): Buffer {
 
 const readPath = (file: string, max: number) => readBundleFile(path.dirname(path.resolve(file)), path.basename(file), max);
 
-function json(bytes: Buffer, what: string): unknown {
+function json(bytes: Buffer, what: string, uniqueKeys = false): unknown {
+  let text: string;
+  let value: unknown;
   try {
-    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) as unknown;
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    value = JSON.parse(text) as unknown;
   } catch {
     return refuse("invalid_json", what);
+  }
+  if (uniqueKeys) rejectDuplicateKeys(text, what);
+  return value;
+}
+
+/**
+ * Review 07-B.1 A-5: refuse (invalid_json) a JSON text in which one object holds the same member name twice (after
+ * unescaping; JSON.parse silently keeps the last). Call ONLY on text JSON.parse accepted: this scanner relies on that
+ * and does not re-validate the grammar. Used for signed approval files.
+ */
+export function rejectDuplicateKeys(text: string, what = "json"): void {
+  const stack: (Set<string> | null)[] = []; // a Set per open object, null per open array
+  let expectKey = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === "{") {
+      stack.push(new Set());
+      expectKey = true;
+    } else if (c === "[") {
+      stack.push(null);
+      expectKey = false;
+    } else if (c === "}" || c === "]") {
+      stack.pop();
+      expectKey = false;
+    } else if (c === ",") {
+      expectKey = stack.at(-1) instanceof Set;
+    } else if (c === '"') {
+      let j = i + 1;
+      while (text[j] !== '"') j += text[j] === "\\" ? 2 : 1;
+      if (expectKey) {
+        const key = JSON.parse(text.slice(i, j + 1)) as string;
+        const keys = stack.at(-1)!;
+        if (keys.has(key)) refuse("invalid_json", `${what}: duplicate key`);
+        keys.add(key);
+        expectKey = false;
+      }
+      i = j;
+    }
   }
 }
 
@@ -321,7 +373,7 @@ export function verifyApproval(files: ApprovalFiles, expect: ApprovalExpect, pin
   }
   if (!pinnedKeySha256 || keySha256 !== pinnedKeySha256) refuse("approver_key_unpinned");
   if (!ok) refuse("signature_invalid");
-  const a = parsed(approval, json(bytes, "approval"), "approval_invalid");
+  const a = parsed(approval, json(bytes, "approval", true), "approval_invalid");
   for (const k of ["action", "subjectSha256", "mediaManifestSha256", "operator", "databaseName"] as const) {
     if (a[k] !== expect[k]) refuse("approval_mismatch", k);
   }
@@ -480,7 +532,7 @@ export function verifyProductionApproval(files: ApprovalFiles, expect: Productio
   }
   if (!pinnedKeySha256 || keySha256 !== pinnedKeySha256) refuse("approver_key_unpinned");
   if (!ok) refuse("signature_invalid");
-  const a = parsed(productionApproval, json(bytes, "approval"), "approval_invalid");
+  const a = parsed(productionApproval, json(bytes, "approval", true), "approval_invalid");
   for (const k of ["action", "subjectSha256", "operator", "clusterSystemIdentifier"] as const) if (a[k] !== expect[k]) refuse("approval_mismatch", k);
   // The full list depends on the database; here it must be well formed and name the new package's manifest. The exact
   // equality with what the database records is checked inside the transaction (assertApprovedManifestSet).

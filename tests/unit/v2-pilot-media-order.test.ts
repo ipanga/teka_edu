@@ -19,6 +19,7 @@ import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import type { PilotMediaAssets } from "@/components/v2/pilot/types";
 import * as media from "@/server/v2/pilot/media";
+import { loadServedStore } from "../../scripts/v2/media-history-check";
 import { pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
 
 const DISPOSABLE = "postgres://teka_app:x@127.0.0.1:5433/teka_test_v2abc1";
@@ -171,6 +172,12 @@ const ALL = Object.keys(P) as Name[];
 const ROOT = storeOf(ALL.map((n) => P[n]));
 const grant = (ref: { mediaId: string; sha256: string }, kind: "audio" | "illustration"): media.PilotMediaGrant => ({ sha256: ref.sha256, refs: [{ key: `${ref.mediaId}@1`, kind }] });
 const req = () => new Request("http://localhost/api/v2/pilot/media/x");
+/**
+ * The permutation tests do hundreds of real store loads (file identity checks, reads, hashing): ~1.3 s alone, but they
+ * exceeded vitest's 5 s default when the full unit suite ran on a machine at load average ~10 (07-B.1 integration
+ * branch). Explicit budget; every permutation is still checked (the determinism guarantee is unchanged).
+ */
+const HEAVY_TEST_MS = 120_000;
 
 /** Everything order-sensitive code could change, for one listing of the store. */
 async function observe(names: readonly Name[]) {
@@ -233,7 +240,7 @@ describe("TD-2: resolution does not depend on the order of the manifests", () =>
     const five: Name[] = ["OCT", "NOV1", "NOV5", "JAN1", "JAN2"];
     const baseline = await observe(five);
     for (const order of permutations(five)) expect(await observe(order), order.join(",")).toEqual(baseline);
-  });
+  }, HEAVY_TEST_MS);
 
   it("40 shuffled orders of all seven packages give identical results (the corrected January listed anywhere)", async () => {
     const baseline = await observe(ALL);
@@ -241,7 +248,7 @@ describe("TD-2: resolution does not depend on the order of the manifests", () =>
     // Explicitly: January v2 last and first, January v1 before v2, November v1 before / after v5.
     orders.push(["JAN1", "SEP", "OCT", "NOV1", "NOV5", "DEC", "JAN2"], ["JAN2", "JAN1", "DEC", "NOV5", "NOV1", "OCT", "SEP"]);
     for (const order of orders) expect(await observe(order), order.join(",")).toEqual(baseline);
-  });
+  }, HEAVY_TEST_MS);
 
   it("the editorial draft check reports the same closest-manifest issues for a lesson no manifest resolves", async () => {
     // A corrected draft mixing a January v2 picture into a December lesson: resolves nowhere (never merged).
@@ -298,7 +305,7 @@ describe("TD-4: more than 16 manifests, bounded by PILOT_MEDIA_STORE_MAX_MANIFES
       const again = await media.loadPilotFixtureStore(e);
       expect(again?.ok && again.store).toBe(all.store);
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it("still fails closed as a whole when one of many listed manifests is missing", async () => {
     const e = { ...envOf(ROOT, ALL), TEKA_V2_PILOT_MEDIA_MANIFESTS: [...ALL.map((n) => P[n].digest), sha("absent")].join(",") };
@@ -310,5 +317,79 @@ describe("TD-4: more than 16 manifests, bounded by PILOT_MEDIA_STORE_MAX_MANIFES
   it("the store ceiling and the per-request candidate bound are separate constants", () => {
     expect(media.PILOT_MEDIA_STORE_MAX_MANIFESTS).toBe(512);
     expect(media.PILOT_MEDIA_MAX_MANIFEST_CANDIDATES).toBe(16);
+  });
+});
+
+describe("review 07-B.1 A-1: resolving manifests must agree on every entry the lesson uses", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  /** Same ids, same digests, same transcripts as `base`, but one entry's displayed text / dimensions changed. */
+  function variant(base: ReturnType<typeof lessonMedia>, name: string, change: (a: Asset) => Asset | null) {
+    const p = pkg(name, [{ ...base, assets: base.assets.map((a) => change(a) ?? a) }]);
+    return p;
+  }
+  const honest = pkg("A1-HONEST", [sep]);
+  const altered = variant(sep, "A1-ALT", (a) => (a.mediaId === "MED2-SEP-CHAT" ? { ...a, altFr: "Texte trompeur 15." } : null));
+  const resized = variant(sep, "A1-DIM", (a) => (a.mediaId === "MED2-SEP-DEMO" ? { ...a, widthPx: 640 } : null));
+  const reordered = pkg("A1-KEYS", [{ ...sep, assets: sep.assets.map((a) => Object.fromEntries(Object.entries(a).reverse()) as Asset) }]);
+  const root = storeOf([honest, altered, resized, reordered]);
+  const envFor = (ps: Pkg[]) => ({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_ROOT: root, TEKA_V2_PILOT_MEDIA_MANIFESTS: ps.map((p) => p.digest).join(",") });
+
+  it("a lower-digest manifest with another alt text or size for a used ref never wins: the lesson is refused in every order", async () => {
+    for (const conflicting of [altered, resized]) {
+      for (const order of [[honest, conflicting], [conflicting, honest]]) {
+        const e = envFor(order);
+        const all = await media.loadPilotFixtureStore(e);
+        if (!all?.ok) throw new Error("store");
+        expect(media.pilotMediaIndexFor(sep.lesson, all.store.indexes), conflicting.name).toBeNull();
+        const issues = media.pilotMediaClosestIssues(sep.lesson, all.store.indexes);
+        expect(issues.some((i) => i.startsWith("entry_conflict:")), JSON.stringify(issues)).toBe(true);
+        expect(await media.checkPilotLessonMedia(sep.lesson, e)).toMatchObject({ ok: true });
+        expect(((await media.checkPilotLessonMedia(sep.lesson, e)) as { issues: string[] }).issues.length).toBeGreaterThan(0);
+        for (const [k, v] of Object.entries(e)) vi.stubEnv(k, v);
+        await expect(media.resolvePilotMedia(sep.lesson, CHILD)).rejects.toMatchObject({ code: "unresolved" });
+      }
+    }
+  });
+
+  it("manifests that agree (key order aside) still resolve the lesson, deterministically", async () => {
+    for (const order of [[honest, reordered], [reordered, honest]]) {
+      const all = await media.loadPilotFixtureStore(envFor(order));
+      if (!all?.ok) throw new Error("store");
+      const idx = media.pilotMediaIndexFor(sep.lesson, all.store.indexes);
+      expect(idx?.manifestSha256).toBe([honest.digest, reordered.digest].sort()[0]);
+    }
+  });
+});
+
+describe("review 07-B.1 A-2: refs left out of the shared index are reported", () => {
+  it("the store load exposes the disputed refs (sorted) and warns once, without paths", async () => {
+    const okaOther: Pkg = (() => {
+      const p = pkg("A2-OKA", [oct]);
+      const assets = p.assets.map((a) => (a.mediaId === "MED2-PILOT-ART-OKA" ? { ...a, altFr: "Oka dit au revoir." } : a));
+      const manifest = JSON.stringify({ schema: "teka-v2-pilot-media/1", assets });
+      return { ...p, assets, manifest, digest: sha(manifest) };
+    })();
+    const root = storeOf([P.SEP, okaOther]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      const e = { ...FIXTURE, TEKA_V2_PILOT_MEDIA_ROOT: root, TEKA_V2_PILOT_MEDIA_MANIFESTS: `${P.SEP.digest},${okaOther.digest}` };
+      const all = await media.loadPilotFixtureStore(e);
+      if (!all?.ok) throw new Error("store");
+      expect(all.store.disputed).toEqual(["MED2-PILOT-ART-OKA@1"]);
+      expect(all.store.shared.byRef.has("MED2-PILOT-ART-OKA@1")).toBe(false);
+      await media.loadPilotFixtureStore(e); // same store object: no second warning
+      const lines = warn.mock.calls.map((c) => String(c[0])).filter((l) => l.includes("disputed"));
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain("MED2-PILOT-ART-OKA@1");
+      expect(lines[0]).not.toContain(root);
+      // media-history-check reports them (review A-2).
+      const served = await loadServedStore({ fixtureRoot: root, manifests: [okaOther.digest, P.SEP.digest] }, DISPOSABLE);
+      expect(served.disputedSharedRefs).toEqual(["MED2-PILOT-ART-OKA@1"]);
+      // The seven-package store disputes exactly the re-bound November refs.
+      const clean = await media.loadPilotFixtureStore(envOf(ROOT, ALL));
+      expect(clean?.ok && clean.store.disputed).toEqual(["MED2-NOV-BRAVO@1", "MED2-NOV-CHAT@1", "MED2-NOV-CHIEN@1", "MED2-NOV-DEMO@1", "MED2-NOV-ENCORE@1", "MED2-NOV-HELP@1", "MED2-NOV-INTRO@1", "MED2-NOV-PROMPT@1"]);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

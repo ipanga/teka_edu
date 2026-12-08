@@ -112,9 +112,13 @@ export type EditionMediaResult = {
   date: string;
   state: string;
   attempts: number;
-  /** Index (in the served list) of the manifest the server would use, or null. */
+  /**
+   * Position of the chosen manifest in the ServedStore as passed in, or null. NOT a listing position of
+   * TEKA_V2_PILOT_MEDIA_MANIFESTS: a store loaded by the app is in ascending manifest SHA-256 (order-free); a list built
+   * by a caller keeps that caller's order. Use manifestSha256 to identify the manifest (review 07-B.1 A-3).
+   */
   manifest: number | null;
-  /** The chosen manifest's SHA-256 (fixture store / canonical), independent of the listing position. */
+  /** The chosen manifest's SHA-256: the order-free identifier (fixture store / canonical). */
   manifestSha256?: string | null;
   mediaUses: number;
   digestsVerified: number;
