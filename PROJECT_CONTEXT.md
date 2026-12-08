@@ -2,6 +2,8 @@
 
 ## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07, Phase 06-C)
 
+**Latest (2026-12-08, Phase 07-A):** owner-testing preview ready at http://localhost:4500 (local, fictional data); February production suspended; voice choice, parent-journey decisions (one parent entry, V2 progress in reports, MS in the child form) and architecture B1/B2 await the owner. See `docs/v2-phase07a/README.md`.
+
 Read this first; everything below it is dated history unless a later note says otherwise. Sources are cited; where
 documents disagreed, the reconciliation is stated and nothing new is decided here.
 

@@ -1,4 +1,4 @@
-# Open human and operational gates (consolidated), 2026-12-07 (updated after Phase 06-C / January 2027)
+# Open human and operational gates (consolidated), 2026-12-07 (updated after Phase 06-C / January 2027; G10–G11 added 2026-12-08, Phase 07-A)
 
 No agent closes any of these. Production unchanged; V2 disabled; nothing pushed, deployed, migrated or published.
 
@@ -15,6 +15,8 @@ No agent closes any of these. Production unchanged; V2 disabled; nothing pushed,
 | G6 Monitoring 14 days | One read-only capture on/after **2026-12-12T15:40Z**; not possible on 2026-12-07 (window incomplete); nothing extrapolated | Claude (capture), owner (Better Stack export) | NOT RUN (date not reached) | `G6-CAPTURE-PROCEDURE.md` |
 | G9 Pilot authorization | Signed stages (≤5 households) incl. migration 0027 on production as its own signed stage | Owner | OPEN; recommendation HOLD until G4/G5/G6 | `docs/v2-december/PHASE-06-AUTHORIZATION-PACKAGE.md` |
 | 05-C release rehearsal at 0027 | Local production-shaped rehearsal on the exact candidate tree | Claude (local rig), owner (authorization) | LOCAL REHEARSAL PASSED on the final tree d0d327e (72/30/67 steps, 0 failed, exact V1 image verified, 0 secret hits); production execution not authorized | `evidence/rehearsal-0027/REHEARSAL.md` |
+| G10 Owner testing (07-A) | Personal test of the local preview (parent + child journeys, 3 sizes), feedback in `REGISTRE-RETOURS.csv` | Owner | OPEN (preview ready 2026-12-08) | `docs/v2-phase07a/GUIDE-TEST-PROPRIETAIRE.md` |
+| G11 Voice selection | Blind A/B/C choice on 25 utterances; C (upmc « jessica », CC BY-SA 4.0) not confirmed for production; no mass regeneration before the choice | Owner (+ G5b listener) | OPEN | `docs/v2-phase07a/VOICE-COMPARISON.md`, http://127.0.0.1:4396/ |
 | Owner content decisions | Recorded 2026-12-07 (vacation days optional; duplicate title kept). Open: J1-22, J3-12 (educator), sound policy (G5c) | Owner / educator | PARTLY DECIDED | `docs/DECISIONS.md` |
 | Independent technical review | 06-C: nine fresh-context reviews (Nov D/E, rehearsal, media store, phase F verification, final fixes, January ×3 pedagogical) — every blocker and major fixed; the last fix set (F-1…F-4) and the January phase D corrections are self-applied and not re-reviewed | Claude (fresh sessions) | DONE with residual minors | `evidence/review-06c/` |
 
