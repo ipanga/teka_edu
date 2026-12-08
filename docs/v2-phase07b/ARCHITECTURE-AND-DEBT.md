@@ -26,7 +26,10 @@ Reviews: fresh-context AI reviews of the application changes and of the B1/B2 to
 
 - `src/app/styles/oka-tokens.css` is the single source of the Oka tokens; `phase01.css` now references them (same
   values). `src/app/styles/oka-theme.css` remaps the shared components (cards, buttons, sidebar, tab bar, forms)
-  under `html[data-theme="oka"]`, set only when `canUseV2()`. No new palette; the V1 look is unchanged when V2 is off.
+  only on pages that render a V2 family shell (`.app[data-family="v2"]`, per household) or a V2 child screen, and on
+  every page of the local fixture build (`html[data-theme="oka"]`, set only when `canUseV2Foundations()`). V1
+  households, public visitors and staff of a release deployment keep the V1 look (review MAJOR-1; verified with a
+  V2-off instance). No new palette.
 
 ### 1.3 Staff (§10)
 
@@ -85,6 +88,9 @@ regenerated.
 | TD-9 | Playwright's bundled Firefox does not launch on this macOS; Firefox coverage is the stock-Firefox BiDi probe (no axe, screenshots, audio) | Thinner Firefox evidence | Run the full suite on a Linux runner or a newer bundled Firefox | Low |
 | TD-10 | A database restored under another name reads its purpose seal as `closed` (fails safe) | Restore drills under another name need re-sealing | Document; exercise the production path (same name, seal-aware tool) in the drill | Low |
 | TD-11 | The pilot e2e suites are pinned to the Phase 03 day 2026-09-03; the Phase 04 spec needs an expected-past file for later days | Narrow day coverage in e2e (other days are covered by the month probes) | Parameterize the day and derive expectations from published evidence | Low |
+| TD-13 | Calendar/Progression pages do not catch a `pilotChildView` refusal (review NOTE-6) | A 500 page in an unlikely race (child archived mid-request) | Catch and show the « not available » state | Low |
+| TD-14 | `decideFamilyMode` runs the pilot clock and gate queries on every family page in a release deployment (NOTE-8) | Extra queries per page for every household | Measure in the capacity probe; cache per request already in place | Medium before production |
+| TD-15 | e2e suite does not cover the new calendar/progression pages, V1→V2 redirects, `?enfant`/`?foyer` isolation, AddChild V2, corrected-run message (NOTE-10) | Covered only by the 07-B walkthrough and isolation scripts | Add specs to `tests/e2e-pilot` | Medium |
 | TD-12 | Packages carry only media used by their lessons (January: 1,138 of 1,211) | Unused re-bound media never reach production (intended); inventories must not assume otherwise | Document in the release checklist | Note |
 
 Not debt but recorded: the test-day selector and the « MODE TEST » banner live in the local preview gateway
