@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { canUseV2Foundations } from "@/server/v2/feature";
+import { siteIdentity } from "@/server/config/site-identity";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -23,8 +23,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // server-side session checks require dynamic rendering; nothing private is cached.
   await connection();
   return (
-    // TEKA-V2-P07B: the Oka identity (src/app/styles/oka-theme.css) only where V2 is enabled; V1 production unchanged.
-    <html lang="fr" data-theme={canUseV2Foundations() ? "oka" : undefined}>
+    // TEKA-V2-P07B1: whole-site Oka identity only with the explicit setting TEKA_V2_SITE_IDENTITY=oka (default off).
+    // Without it, oka-theme.css still applies per household (V2 family shell) and on child screens; V1 unchanged.
+    <html lang="fr" data-theme={siteIdentity() === "oka" ? "oka" : undefined}>
       <body>
         <a className="skip-link" href="#main">
           Aller au contenu

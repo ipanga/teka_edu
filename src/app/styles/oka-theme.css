@@ -1,8 +1,8 @@
 /* Teka Edu · « Le jardin d'Oka » applied to the ADULT screens (public, sign-in, family, account, staff) — TEKA-V2-P07B.
-   Scope (review 07-B MAJOR-1): every page of the LOCAL fixture build (<html data-theme="oka">, set by the root layout
-   only when canUseV2Foundations(): TEKA_ENV test/ci + fixture + local database), and in any other deployment only the
+   Scope (review 07-B MAJOR-1, 07-B.1 §6): every page only when the deployment sets TEKA_V2_SITE_IDENTITY=oka
+   (<html data-theme="oka">, src/server/config/site-identity.ts; default off, in every build); otherwise only the
    pages that render a V2 family shell (.app[data-family="v2"], set per household by AppShell) or a V2 child screen
-   (.teka-phase01). V1 households, public visitors and staff of a release deployment keep the V1 « Atelier clair ».
+   (.teka-phase01). With the setting off, V1 households, public visitors and staff keep the V1 « Atelier clair ».
 
    Same identity as the child screens (cream paper, navy ink, green actions, yellow accents, brown outlines and the
    sticker shadow, rounded type), calmer: thinner outlines, a smaller lift, regular text sizes. The V1 component
