@@ -109,7 +109,11 @@ export default async function V2ProgressPage({ searchParams }: { searchParams: P
                   <li key={d.code}>
                     <span className="v2-domains__label">{d.labelFr}</span>
                     <span className="v2-domains__bar" aria-hidden="true">
-                      <span style={{ width: `${Math.round((100 * d.done) / Math.max(1, d.offered))}%` }} />
+                      {/* An SVG attribute, not a style attribute: the CSP style-src allows no inline styles (a style width was dropped
+                          and every bar showed full). */}
+                      <svg viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false">
+                        <rect x="0" y="0" height="10" width={Math.min(100, Math.round((100 * d.done) / Math.max(1, d.offered)))} />
+                      </svg>
                     </span>
                     <span className="v2-domains__n">
                       {d.done} sur {d.offered}

@@ -17,3 +17,11 @@ describe("oka-theme.css sidebar column on phones", () => {
     for (const [l] of hits) expect(l).toMatch(/^@media \(min-width: 900px\) \{/);
   });
 });
+
+describe("no inline style attributes in React pages (CSP style-src has no 'unsafe-inline')", () => {
+  it("the progression domain bars carry their width as an SVG attribute, not a style", () => {
+    const page = readFileSync(path.resolve(import.meta.dirname, "../../src/app/app/pilote/progression/page.tsx"), "utf8");
+    expect(page).not.toMatch(/style=\{\{/);
+    expect(page).toMatch(/<rect [^>]*width=\{/);
+  });
+});

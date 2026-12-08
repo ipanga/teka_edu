@@ -166,7 +166,8 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sideba
 .v2-domains { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
 .v2-domains li { display: grid; grid-template-columns: minmax(9em, 16em) 1fr auto; gap: 12px; align-items: center; }
 .v2-domains__bar { height: 14px; border-radius: 999px; background: #F3EEE3; border: 1px solid var(--hairline-strong); overflow: hidden; }
-.v2-domains__bar > span { display: block; height: 100%; background: var(--oka-leaf); }
+.v2-domains__bar > svg { display: block; width: 100%; height: 100%; }
+.v2-domains__bar > svg rect { fill: var(--oka-leaf); }
 .v2-domains__n { font-weight: 700; min-width: 5.5em; text-align: right; }
 @media (max-width: 560px) { .v2-domains li { grid-template-columns: 1fr auto; } .v2-domains__bar { grid-column: 1 / -1; } }
 .v2-month { border-top: 1px solid var(--hairline); padding: 10px 0; }
