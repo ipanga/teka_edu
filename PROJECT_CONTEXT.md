@@ -2,7 +2,9 @@
 
 ## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07, Phase 06-C)
 
-**Latest (2026-12-08, Phase 07-A):** owner-testing preview ready at http://localhost:4500 (local, fictional data); February production suspended; voice choice, parent-journey decisions (one parent entry, V2 progress in reports, MS in the child form) and architecture B1/B2 await the owner. See `docs/v2-phase07a/README.md`.
+**Latest (2026-12-08, Phase 07-B.1):** owner review support and consolidation on `claude/v2-phase07b1-consolidation` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: canonical class, no « Reprendre » on closed editions (migration 0028 prepared, local fixture DBs only), class history, order-independent media store (ceiling 512), audio PoC corrected from the owner's export, explicit site identity `TEKA_V2_SITE_IDENTITY`, all 318 lessons played. Durable local preview (restart: Desktop « Démarrer Teka (test).command »). See `docs/v2-phase07b1/README.md` (17 owner decisions) and `QA-QC.md`.
+
+**Earlier (2026-12-08, Phase 07-A):** owner-testing preview ready at http://localhost:4500 (local, fictional data); February production suspended; voice choice, parent-journey decisions (one parent entry, V2 progress in reports, MS in the child form) and architecture B1/B2 await the owner. See `docs/v2-phase07a/README.md`.
 
 Read this first; everything below it is dated history unless a later note says otherwise. Sources are cited; where
 documents disagreed, the reconciliation is stated and nothing new is decided here.
