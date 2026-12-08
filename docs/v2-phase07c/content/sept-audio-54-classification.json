@@ -1,0 +1,1514 @@
+{
+ "schema": "teka-v2-p07c-sept-audio-classification/1",
+ "summary": {
+  "unadopted_correction_candidate": 46,
+  "unused_listening_evaluation": 8
+ },
+ "files": [
+  {
+   "sha256": "03c3f05844457973c9c21eb6bdcd3153ccf8a6fd18a876ea2c184e661a43724b",
+   "registryRef": "SND-66005FB5F6@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0925-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-25 GS gs-b4-0925-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Propose une façon juste de choisir, écoute celle de l’adulte, puis essayez-en une. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "11cf544cc8ca"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "056a18b5819e4fb01d3b66e76b1e3038d3fe508e9884224fbaf58e15e9f5f149",
+   "registryRef": "SND-6A956FE248@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0914-2-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-14 MS ms0914-2 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "3e27bd7d654c"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "0889c2dc8ebef1e49f3c3d76281bfaf17b413199df4bb3d65ed7dd2adfc3f385",
+   "registryRef": "SND-6FFBD7A564@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0908-A1-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-08 GS gs-b2-0908-1 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "41129ab16bd6"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "17523635f64b0af887105977532c62af16c6840789c5b3f937b8963ab48a241a",
+   "registryRef": "SND-DDA95E917E@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0922-A3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-22 GS gs-b4-0922-3 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre chaque image et répète : « L’enfant qui court va vite. L’enfant qui est assis se repose. » Puis touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "65c789346158"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "17569938c83f9b90770c628dfff55d9279f0407d9068e77aae82b3b2afb238a8",
+   "registryRef": "SND-E211F52A8F@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0910-1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-10 MS ms0910-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Touche l’objet qui est grand et rond.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "0872e9f5f477"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "23adf1687afe30bdb0f2639aa13d3dc4b0a87a8eeb5e0e27b5623ef3c79366d5",
+   "registryRef": "SND-F31FCD04AF@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0929-2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-29 MS ms0929-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Dis « ce soir » et raconte à l’adulte ce que fait l’enfant, image par image. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "273c07e02d86"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "27af305181760ec2ad37bba295ef26eb30a0f4972cadaa8ac49e109f5ead3d5e",
+   "registryRef": "SND-C0F7320260@1",
+   "mediaRef": "ui.home.amani@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Bonjour Amani ! Je suis Oka. Touche le gros bouton vert pour jouer avec moi.",
+   "ownerReviewScope": [
+    "partage",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "2bbb25554605007122fa3f0eddc60ceb97173955db9729896ac953dcc5c7b5fd",
+   "registryRef": "SND-F619E0729D@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0908-A1-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-08 PS d0908-tomate-banane INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "87f85d00cadd"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "2dae75884826678acfd3750f9dae73a21af4fb2130eae0dbf53477e6ee3df085",
+   "registryRef": "SND-273EF4ECBF@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0925-A3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-25 GS gs-b4-0925-3 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Jouez à attendre et à passer un objet. Puis dis : « Chacun son tour, parce que… » Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "6eb08f119578"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "2faf17706363ca348fbb489b2f3ed287c5fb6a5e839b3efd48ab810300043bf0",
+   "registryRef": "SND-F021D5E751@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0911-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-11 PS d0911-marcher PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Lève-toi si tu peux et marche avec le grand. Quand il dit « stop », arrête-toi. Après le jeu, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "506516c628b9"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "30e93e9c1f0eda62662bfae771f9d0018ac4b4c898d1465f99880e33fdabb42a",
+   "registryRef": "SND-C993546716@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0925-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-25 GS gs-b4-0925-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Regarde les enfants. Dis à l’adulte quel jeu tu choisirais et pourquoi, puis écoute son choix. Après, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "ce81e7d65fc2"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "3201a16f7a790f4b2b98a92e764d592586d77718537e0415dc7a151e4ecd0d67",
+   "registryRef": "SND-7A1E813E55@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A1-HELP@2",
+   "uses": "1",
+   "firstUse": "2026-09-16 GS gs-b3-0916-1 HELP",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "53cf856898c6"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "332d4abab94336965f64c3196c511ba2c8a228943a5b18ed7b44fb5658ce7084",
+   "registryRef": "SND-0A059F4037@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0924-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-24 PS d0924-livre PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Le grand tient le livre. Demande-lui son aide avec un mot ou un geste. Après la scène, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "36b42b7d7213"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "33d58940d0cd1f169a5ab034076cca0e1c6fd8364d71e9b29d2c57fd1e566d45",
+   "registryRef": "SND-9A58C1DD38@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0924-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-24 PS d0924-tasse PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "La tasse est trop haute. Ne grimpe pas : demande au grand de t’aider, puis dis merci. Après, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "307304c11e27"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "34242815b0d2e8232a4780d486972ab81365702c8f434977c081048a1885b52f",
+   "registryRef": "SND-0D173CCA0D@1",
+   "mediaRef": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09 MS tri-2 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "353351d21b81"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "35886166a09400ff9f61670df2173ce11d1ba4e3cb87a71660e4f8978088d613",
+   "registryRef": "SND-13291496CE@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0914-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-14 PS d0914-dort PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Regarde une image. Écoute le grand, puis redis sa phrase. Fais l’autre image ensuite, puis touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "227ba06600b8"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "3c509d03c5cb883ba4d7e07f85753fe22d9712c3fc2c593cfe9f4cd3fb3ffc3d",
+   "registryRef": "SND-669AAED6F1@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0918-2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-18 MS ms0918-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Regarde un livre avec l’adulte. Puis rangez ensemble, chacun son tour. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "665ba2c8ccca"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "3ccaafe6b61d55344497b7f024fa6fe0f45475cf2b7df3464e1f53c6dd9384b0",
+   "registryRef": "SND-3E26CC9134@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0918-3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-18 MS ms0918-3 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Après un repas pour de faux, range un objet et dis « à toi ». L’adulte fait pareil. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "eac00e1186e7"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "415f835552653f24ae08d4a4efad349c00a12ca4614b04f28dfd7fe4084d4727",
+   "registryRef": "SND-46C1B11C58@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0917-1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-17 MS ms0917-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Regarde Oka. Dis à l’adulte où il est, avec le mot « dans ». Il redit ta phrase. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "8155c25b9d94"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "44de6379168cfc75d39c614ff54a6abdca7b12aa28923b7a561d6359a2455bcc",
+   "registryRef": "SND-F1294BBDBA@1",
+   "mediaRef": "gs01.hint.moins@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Ce groupe en a moins. Touche-le.",
+   "ownerReviewScope": [
+    "non-resolu"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "55117a22169743b2b719fed6abcdf5aefda6b81a469cd0b90ecebe68a13850d9",
+   "registryRef": "SND-24C7A82D32@1",
+   "mediaRef": "ui.home.noe@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Bonjour Noé ! C'est Oka. Touche le gros bouton vert pour commencer à jouer.",
+   "ownerReviewScope": [
+    "partage",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "5a8f2dc5cb8edb2060350204789ef336ca5be674ef576c94b89ded9c6b76cf10",
+   "registryRef": "SND-B410A6FE79@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0914-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-14 PS d0914-enfant PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre une image. Le grand dit ce que fait l’enfant, puis c’est à toi. Après les deux, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "cef1af28809c"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "62679e77c6b5000ac4df5556da2705937a379c40caf04d343ec311d9bbf8ce64",
+   "registryRef": "SND-7582B5DB94@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0910-A3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-10 GS gs-b2-0910-3 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "a9861d8c6b0b"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "66ba567b388c14801019b4c06e9213436d88b53c1d25e623aec8664e902ec657",
+   "registryRef": "SND-5068479BFE@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-16 GS gs-b3-0916-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "L’enfant range son bol après le repas. Touche la bonne suite.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "ab6af08dc9b1"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "6ada472be329e15e79b2720df9182651740014d8f48beabb40093f0cc4a95777",
+   "registryRef": "SND-B66003E744@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0924-A3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-24 PS d0924-sandales PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Essaie de mettre tes sandales, puis demande de l’aide au grand. Après la scène, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "371cfd9f047e"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "6dc446669c82333abf909f7869052002d36e4abdcfc87e5adf31599bde9e59fe",
+   "registryRef": "SND-94161CFEB8@1",
+   "mediaRef": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09 PS ecoute-pomme INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "4e7e3f366ab7"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "73b41464c3707faa813ef7666ff724d5999b3db0119f432cb69762dcfb19a65f",
+   "registryRef": "SND-3A82167DBF@1",
+   "mediaRef": "gs01.hint.plus@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Ce groupe en a plus. Touche-le.",
+   "ownerReviewScope": [
+    "non-resolu"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "780925277cb4bcd162221f74a1ce62554aca27e0819dd9ff0d9490c3cafa58b1",
+   "registryRef": "SND-2BE75FEB6D@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-16 GS gs-b3-0916-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "1ac0ae80bdd7"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "7e9f7e18d34935e1c3d7704bc0790cb37b05b339bdff5e775c9ce764d97e3196",
+   "registryRef": "SND-12524AEDE7@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0929-1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-29 MS ms0929-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre une image à l’adulte. Dis « ce matin » et raconte. Fais l’autre image, puis touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "9cd8f08b5113"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "8238ff66eac78cd67dee6701906cfb1f502419e6799f2e15c4deef533467ee73",
+   "registryRef": "SND-3312B66ED7@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0917-2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-17 MS ms0917-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre la première image et raconte. Dis « puis », montre la deuxième et continue. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "d1c67a5ce293"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "880f67a5d8c84f4a21b6f2893551fc54f67f78adf8c49a4abab748283a0200e4",
+   "registryRef": "SND-00D9AF2195@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0917-3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-17 MS ms0917-3 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "L’adulte demande pourquoi Oka rentre. Réponds avec « parce que », à ta façon. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "145d2d593913"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "8b5828ddaa4f14a0018650b081f84585dfb113b39c53f8e9ed8624d2e74dc282",
+   "registryRef": "SND-511B2302FA@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0911-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-11 GS gs-b2-0911-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Regarde Oka. Répète après l’adulte : « Oka dort parce qu’il fait nuit. » Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "4e86c7563064"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "91de1a87660393ec59ea2a8858cd17ccf838b6a8bdb230b3c0947aa8f470a02d",
+   "registryRef": "SND-C1C3583DFA@1",
+   "mediaRef": "MED2-P04-V-MS-0907-1-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-07 MS ms0907-1 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "d0730f208074"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "9f76dc673cfbe275eadd83d923c0a0e8222ede31e9cccd451baca9fd74192161",
+   "registryRef": "SND-F9B4512919@1",
+   "mediaRef": "gs01.model.b@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Il reste un coquillage tout seul en bas. Donc, le groupe du bas a plus de coquillages, même s'ils sont serrés.",
+   "ownerReviewScope": [
+    "non-resolu"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "a37f2fec38bace803a17498602fae77f61cc03a8a60709e461316fd01c5fb447",
+   "registryRef": "SND-D85968F3FF@1",
+   "mediaRef": "review.siwis-hifi92.gs-prompt@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Quel groupe contient le plus de coquillages ?",
+   "ownerReviewScope": [
+    "non-resolu"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "a659866d7d786ea0da481d5b216c338c2a29b52494ab64d963160fd9d23236bf",
+   "registryRef": "SND-DC509D9091@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0911-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-11 PS d0911-taper PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "listening_required",
+   "textFr": "Tape dans tes mains avec le grand. Quand il dit « stop », tes mains se reposent. Après le jeu, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "e0b854f9c850"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "a94b5f511e5ddb8c9d247f219b40753377ce07f97015168e037460eb44073a1f",
+   "registryRef": "SND-F159EF3C9A@1",
+   "mediaRef": "ui.home.empty@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Il n'y a plus de jeu du jour. Tu peux choisir un jeu dans la bibliothèque.",
+   "ownerReviewScope": [
+    "partage",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "af5d4d4c2387ae0688f29e8fa79943c0804834b542adfd07ebdf595fa292094a",
+   "registryRef": "SND-F0863CB20A@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0909-1-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-09 MS ms0909-1 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "7f761c6cd17f"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "b84a6349f84b3e22380eff7cfe2525ad346bc71bb93550f3af63567ca7ed4e4f",
+   "registryRef": "SND-5F87683F22@1",
+   "mediaRef": "MED2-P04-V-MS-0904-1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-04 MS ms0904-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "L’adulte prend le ballon : attends. Quand il dit « à toi », joue, puis rends-le. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "15c8e4bd720a"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "b99dbbab346ba4dc59fbc262981dfa86efd15c4e54e9226f3e5290fa076160cd",
+   "registryRef": "SND-B378FC8F8B@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0908-A2-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-08 PS d0908-poivron-citron INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "995bcbe48e34"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "bae991c4901531693a4dad32c6fd7c0d28852a3852a330c061d1fb53262cd8b7",
+   "registryRef": "SND-D4EC60A18A@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0922-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-22 GS gs-b4-0922-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre le garçon au panier. Répète : « Le garçon qui porte le panier sourit. » Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "592a97a5c40e"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "bbc41fb4eda6485e188708ad5907c477182267250bb81175b361f64a381d3a9a",
+   "registryRef": "SND-F03A67AB18@1",
+   "mediaRef": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09 MS tri-1 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "10dcbf684acb"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "bc4644bf067f98b4e1a108be9260bd002b001103bc889026a76b68bfd149ae9b",
+   "registryRef": "SND-EF67C866B1@1",
+   "mediaRef": "ps02.discover@1",
+   "uses": "0",
+   "firstUse": "",
+   "sourceKind": "unconfirmed",
+   "flags": "",
+   "textFr": "Touche chaque animal pour entendre son nom.",
+   "ownerReviewScope": [
+    "non-resolu"
+   ],
+   "ownerReviewSources": [
+    "v2-phase03/audio-followup/manifest.json"
+   ],
+   "in05bGeneratedManifest": false,
+   "storeSameMediaId": [],
+   "currentSourceRefs": [],
+   "ownerDbEditions": [],
+   "category": "unused_listening_evaluation"
+  },
+  {
+   "sha256": "c1d2a6131409489e889ad2e8d78f001669f35e099460adf3ef033d78d29a64f2",
+   "registryRef": "SND-731F5DB007@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0911-A3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-11 PS d0911-melange PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "listening_required",
+   "textFr": "Avec le grand, marche, puis tape dans tes mains, puis stop. Un geste à la fois. Après, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "784fb047d290"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "c2743195dd24a31b75e18bf4eba1bad383898ec96b1fcac7562bd704996f8475",
+   "registryRef": "SND-9E14D922D7@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0910-A3-RETRY@2",
+   "uses": "1",
+   "firstUse": "2026-09-10 GS gs-b2-0910-3 RETRY",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "f576ce155ec7"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "c278fb4fa973876b2f73d8235ba4fa2e8d86654f9f044d758aa297201d09fc5c",
+   "registryRef": "SND-393FECE069@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0911-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-11 GS gs-b2-0911-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Écoute l’adulte, puis répète : « J’ouvre mon parapluie parce qu’il pleut. » Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "6ac40f4b41d9"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "c3d04c8aed16d279d69e8fee27decf092c0a772e93c686878a2c3cdf25d8f4ca",
+   "registryRef": "SND-4DBC21B3BC@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0922-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-22 GS gs-b4-0922-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre l’enfant qui attend. Répète : « L’enfant qui attend regarde le ballon. » Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "90a9f149599a"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "c5387d9512571bd1db9344cd87f5323ad7428dbd0dbf7297c12c0d49db7655cd",
+   "registryRef": "SND-042E277A1C@1",
+   "mediaRef": "MED2-P04-V-MS-0904-2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-04 MS ms0904-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "L’adulte tient le crayon. Demande-le, attends qu’il te le donne, puis échangez. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "fa584f7c5c01"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "c6ae785650bb59da0410cc2fc7dc1c04b4942e39d3777b3b11a5aa851f6b0702",
+   "registryRef": "SND-68FDC629E2@1",
+   "mediaRef": "MED2-P04-VOICE-PS-0914-A3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-14 PS d0914-ecoute PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Écoute le grand et redis la phrase de chaque image, une à la fois. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "16c993277428"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "d2500e96394b0c3335fa12a6fb53455a154c8a7f04a9cdfde9544a6954b454da",
+   "registryRef": "SND-4432A376D5@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0914-1-INTRO@2",
+   "uses": "1",
+   "firstUse": "2026-09-14 MS ms0914-1 INTRO",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "879a8211e0eb"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "de26478d03d425cade52a82098ce5c24cb2b98b3609f0728ad882e543729995a",
+   "registryRef": "SND-862C7B4ECF@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0907-A1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-07 GS gs-b1-0907-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Demande le crayon, prête-le, puis échangez les rôles. Dis une règle de classe qui aide. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "3b4699c2ac6c"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "e204b02031633fba8643cd9f7bea188e2f1b3236cec107cb943db5400de219c5",
+   "registryRef": "SND-6AABE56F07@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0929-3-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-29 MS ms0929-3 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Montre la première image : dis « d’abord ». Montre la deuxième : dis « après ». Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "9bf0dbb77f9a"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "ea5990f186eb583ff149d9b9b1e71d905a31440e499c3e7e9e6a3b732a6872ca",
+   "registryRef": "SND-0E0F9D312F@1",
+   "mediaRef": "MED2-P04-VOICE-GS-0907-A2-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-07 GS gs-b1-0907-2 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Attends, joue, puis passe le ballon. Échangez et dis comment la règle aide. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "aa276d2da91d"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  },
+  {
+   "sha256": "f1dc1c13a0a5b4dd97fe656efd73de3f28ce9ba5092a481a94c6270d12e419fd",
+   "registryRef": "SND-C0D245F868@1",
+   "mediaRef": "MED2-P04-VOICE-MS-0918-1-PROMPT@2",
+   "uses": "1",
+   "firstUse": "2026-09-18 MS ms0918-1 PROMPT",
+   "sourceKind": "piper-tts",
+   "flags": "",
+   "textFr": "Joue au ballon avec l’adulte. Quand il dit « le jeu est fini », range le ballon. Ensuite, touche « J’ai fini ».",
+   "ownerReviewScope": [
+    "nouveau",
+    "pilote"
+   ],
+   "ownerReviewSources": [
+    "content/v2/phase05b/generated/manifest.json"
+   ],
+   "in05bGeneratedManifest": true,
+   "storeSameMediaId": [
+    [
+     1,
+     "1fa8471996d6"
+    ]
+   ],
+   "currentSourceRefs": [
+    1
+   ],
+   "ownerDbEditions": [],
+   "category": "unadopted_correction_candidate"
+  }
+ ]
+}
