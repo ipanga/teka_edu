@@ -41,7 +41,8 @@ function errorMessage(r: Extract<ApiResult<unknown>, { ok: false }>): string {
  * was overwritten. After a success the server-rendered page is refreshed.
  */
 /** TEKA-V2-P07B: a V2 family manages the V2 class (in the garden's parent zone), never the V1 level. */
-export type V2ClassInfo = { label: string | null; changeHref: string };
+/** changeHref null: the class is managed by V2 but V2 is not available here (V1 fallback): shown, not changeable. */
+export type V2ClassInfo = { label: string | null; changeHref: string | null };
 
 export function ManageChild({ child, v2Class = null }: { child: ManagedChild; v2Class?: V2ClassInfo | null }) {
   const router = useRouter();
@@ -118,12 +119,16 @@ function V2ClassSection({ info }: { info: V2ClassInfo }) {
     <section className="card stack" aria-labelledby="cls-h">
       <h2 id="cls-h">Classe</h2>
       <p>{info.label ? `Classe actuelle : ${info.label}, année 2026-2027.` : "La classe n’est pas encore choisie."}</p>
-      <p className="muted">Les jeux déjà faits restent enregistrés ; après un changement, le suivi affiché est celui de la nouvelle classe.</p>
-      <div className="row">
-        <Link className="btn btn-secondary" href={info.changeHref}>
-          {info.label ? "Changer de classe" : "Choisir la classe"}
-        </Link>
-      </div>
+      <p className="muted">Les jeux déjà faits restent enregistrés : après un changement, la Progression montre la nouvelle classe et, à part, l’historique des classes précédentes.</p>
+      {info.changeHref ? (
+        <div className="row">
+          <Link className="btn btn-secondary" href={info.changeHref}>
+            {info.label ? "Changer de classe" : "Choisir la classe"}
+          </Link>
+        </div>
+      ) : (
+        <p className="muted">La classe est gérée par la nouvelle version de Teka ; elle ne se change pas ici.</p>
+      )}
     </section>
   );
 }

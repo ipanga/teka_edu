@@ -25,6 +25,14 @@ import * as enrollmentRoute from "@/app/api/v2/foundation/children/[childId]/enr
 import * as pilotRoute from "@/app/api/v2/pilot/children/[childId]/route";
 import type { Actor } from "@/server/actor/actor";
 import { resetEnvCacheForTests } from "@/server/config/env";
+import type { ContextTx } from "@/server/db/context";
+import { json } from "@/server/http/problem";
+import { withActor } from "@/server/http/route";
+import { learningAbort } from "@/server/learning/http";
+import { refusalAsNull } from "@/server/pages/v2-family";
+import { childClassesOf, classLabel } from "@/server/services/child-class";
+import { today } from "@/server/services/learning";
+import { pilotCalendarView, pilotEnrollmentHistory, pilotProgressView } from "@/server/v2/pilot/library";
 import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_ROOT_ENV } from "@/server/v2/pilot/media";
 import { mediaRefKey } from "@/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "@/shared/contracts/v2/pilot";
@@ -802,29 +810,45 @@ describe("open, transitions, idempotency and concurrency", () => {
 /* ------------------------------------------------------------------ withdrawn / superseded editions */
 
 describe("superseded editions (resume policy decided by SQL)", () => {
-  it("closed: the in-progress run stays offered, its next write ends it as-is (409 lesson_not_available, kept); the successor is then offered; history stays readable", async () => {
+  it("closed (TEKA-V2-P07B1 TD-3, 0028): the in-progress run is NOT offered « Reprendre »; the successor is offered and starts directly, ending the old run as-is; history stays readable", async () => {
     const cid = await pilotChild("Malo");
+    const stale = await pilotChild("Lia");
     const s0 = await openSnap(ownerA, cid, edClosed);
-    const s1 = (await step(ownerA, cid, s0, { type: "start", activityKey: PLAY[0]![0] })).snapshot;
+    await step(ownerA, cid, s0, { type: "start", activityKey: PLAY[0]![0] });
+    const t0 = await openSnap(ownerA, stale, edClosed);
+    const t1 = (await step(ownerA, stale, t0, { type: "start", activityKey: PLAY[0]![0] })).snapshot;
     const successor = await publishEdition(KEY_CLOSED, 2, 2, fixtureLesson("Les mots du jardin bis"), { id: edClosed, policy: "closed" });
 
+    // Without 0028's function (EXECUTE revoked here, as on a database that does not hold 0028): the 07-B fallback, the
+    // old run is still offered and the guard decides on its next write.
+    await asMigrator((c) => c.query("revoke execute on function teka_v2_pilot.edition_resumable(uuid) from teka_app"));
+    try {
+      const fallback = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
+      expect(fallback.plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: edClosed, run: { stage: "practice", activityIndex: 0 } });
+    } finally {
+      await asMigrator((c) => c.query("grant execute on function teka_v2_pilot.edition_resumable(uuid) to teka_app"));
+    }
+
+    // With 0028: the successor, with no run (« Commencer », never « Reprendre »).
     const v1 = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
-    expect(v1.plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: edClosed, run: { stage: "practice", activityIndex: 0 } });
-    // Another child, without a run, is offered the successor only.
-    const fresh = await pilotChild("Lia");
-    expect(pilotChildViewWire.parse(await body(await api.view(ownerA, fresh))).plans.find((p) => p.slot === 2)?.lessonVersionId).toBe(successor);
-
-    await expectProblem(await api.post(ownerA, cid, transition(s1, choose(PLAY[0]![0], PLAY[0]![1]))), 409, "lesson_not_available", { field: "key", code: "edition_closed" });
-    const [row] = await attempts(cid);
-    expect(row).toMatchObject({ edition_id: edClosed, state: "ended", cursor: 0, revision: 3 });
-    expect(row!.summary).toMatchObject({ outcome: "ended", activitiesCompleted: 0 });
-
-    const v2 = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
-    expect(v2.plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: successor, run: null, titleFr: "Les mots du jardin bis" });
+    expect(v1.plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: successor, run: null, titleFr: "Les mots du jardin bis" });
+    await expectProblem(await open(ownerA, cid, edClosed), 404, "not_found", { field: "lessonVersionId", code: "lesson_not_offered" });
+    const started = await open(ownerA, cid, successor);
+    expect(started.status).toBe(201);
+    expect(pilotOpenResultWire.parse(await body(started)).session.snapshot).toMatchObject({ lessonVersion: 2, activityIndex: 0 });
+    const rows = await attempts(cid);
+    expect(rows.map((r) => [r.edition_id, r.state, r.cursor])).toEqual([
+      [edClosed, "ended", 0],
+      [successor, "in_progress", 0],
+    ]);
+    expect(rows[0]!.summary).toMatchObject({ outcome: "ended", activitiesCompleted: 0 });
     const hist = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${edClosed}`)));
     expect(hist.session).toMatchObject({ lessonVersionId: edClosed, history: [expect.objectContaining({ stage: "practice", completedAt: null })] });
-    expect((await openSnap(ownerA, cid, successor)).lessonVersion).toBe(2);
-    await expectProblem(await open(ownerA, cid, edClosed), 404, "not_found", { field: "lessonVersionId", code: "lesson_not_offered" });
+
+    // A stale client (snapshot of the closed run, e.g. another tab) is still answered by the guard: ended as-is, 409.
+    await expectProblem(await api.post(ownerA, stale, transition(t1, choose(PLAY[0]![0], PLAY[0]![1]))), 409, "lesson_not_available", { field: "key", code: "edition_closed" });
+    expect((await attempts(stale))[0]).toMatchObject({ edition_id: edClosed, state: "ended", cursor: 0, revision: 3 });
+    expect(pilotChildViewWire.parse(await body(await api.view(ownerA, stale))).plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: successor, run: null });
   });
 
   it("resume_allowed: the run on the superseded edition continues to completion", async () => {
@@ -865,5 +889,97 @@ describe("superseded editions (resume policy decided by SQL)", () => {
     // The new version starts its own first run.
     expect((await openSnap(ownerA, cid, next)).lessonVersion).toBe(2);
     expect((await attempts(cid)).map((r) => r.edition_id)).toEqual([edMain, edMain, next]);
+  });
+});
+
+/* ------------------------------------------------------------------ TEKA-V2-P07B1: canonical class, history, resumable flag */
+
+const inContext = <T>(a: Adult, read: (actor: Actor, tx: ContextTx) => Promise<T>) =>
+  withActor(req("GET", "/app/pilote/progression", { cookie: a.cookie }), async (actor, ctx) => json(200, { v: await read(actor, ctx.tx) }), { abort: learningAbort });
+async function readIn<T>(a: Adult, read: (actor: Actor, tx: ContextTx) => Promise<T>): Promise<T> {
+  const r = await inContext(a, read);
+  expect(r.status).toBe(200);
+  return (await body<{ v: T }>(r)).v;
+}
+
+describe("TEKA-V2-P07B1 enrollment: canonical class (TD-1), history after a class change (TD-6), refusal state (TD-13)", () => {
+  it("a V2 Moyenne Section child (V1 placeholder PS) is MS on every class read; V1 serves it nothing; a consistent PS child is unchanged", async () => {
+    const ms = await v1Child(ownerA, hidA, "Bisi");
+    const r = await api.enroll(ownerA, ms, { gradeCode: "MS", academicYear: YEAR, calendar: { profileId: PILOT_FIXTURE_CALENDAR_PROFILE_ID, versionNo: 1 }, startDate: null });
+    expect(r.status).toBe(201);
+    const ps = await pilotChild("Amani");
+    const got = await readIn(ownerA, async (actor, tx) => {
+      const classes = await childClassesOf(tx, hidA);
+      return {
+        ms: classLabel(classes, { id: ms, archived: false, v1Level: "PS" }),
+        ps: classLabel(classes, { id: ps, archived: false, v1Level: "PS" }),
+        v2Household: classes.v2Household,
+        msToday: await today(tx, actor, ms),
+        psToday: await today(tx, actor, ps),
+      };
+    });
+    expect([got.ms, got.ps, got.v2Household]).toEqual(["Moyenne Section", "Petite Section", true]);
+    // V1 never treats the PS placeholder as the MS child's class (fallback / rollback): no V1 enrollment, no lesson.
+    expect(got.msToday).toMatchObject({ enrollmentId: null, reason: "no_open_enrollment", plannedLesson: null, startable: false });
+    expect(got.psToday.enrollmentId).not.toBeNull();
+    // The V1 row itself is untouched (still the legacy placeholder): the canonical class lives in the V2 sidecar.
+    expect((await fixtureExec(t, "select level from child_enrollment where child_id = $1 and closed_at is null", [ms])).rows).toEqual([{ level: "PS" }]);
+  });
+
+  it("a class change keeps every record: current class apart, earlier class in a read-only history with its titles; another household gets the not-available state", async () => {
+    const cid = await pilotChild("Kito");
+    const v0 = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
+    const plan = v0.plans[0]!;
+    const done = await playAll(ownerA, cid, await openSnap(ownerA, cid, plan.lessonVersionId));
+    expect(done.stage).toBe("complete");
+    const before = await attempts(cid);
+    const moved = await api.enroll(ownerA, cid, {
+      gradeCode: "MS",
+      academicYear: YEAR,
+      calendar: { profileId: PILOT_FIXTURE_CALENDAR_PROFILE_ID, versionNo: 1 },
+      startDate: null,
+      replaceEnrollmentId: v0.placement.enrollmentId,
+    });
+    expect(moved.status).toBe(201);
+    expect(await attempts(cid)).toEqual(before);
+
+    const progress = await readIn(ownerA, (actor, tx) => pilotProgressView(tx, actor, cid));
+    expect(progress.gradeCode).toBe("MS");
+    expect(progress.lessons.filter((l) => l.status !== "new")).toEqual([]);
+    expect(progress.history).toHaveLength(1);
+    expect(progress.history[0]).toMatchObject({ gradeCode: "PS", academicYearId: YEAR });
+    // The edition of the earlier class is still readable (0028 lesson_edition_family_history): its title is shown.
+    expect(progress.history[0]!.lessons).toEqual([
+      expect.objectContaining({ date: plan.date, titleFr: plan.titleFr, status: "completed", runs: 1, activitiesDone: plan.activityCount, activityCount: plan.activityCount }),
+    ]);
+
+    // TD-13: a refusal of the child view (here: another household's child) is the page's not-available state.
+    expect(await readIn(ownerB, (actor, tx) => refusalAsNull(() => pilotProgressView(tx, actor, cid)))).toBeNull();
+    expect(await readIn(ownerB, (actor, tx) => refusalAsNull(() => pilotCalendarView(tx, actor, cid)))).toBeNull();
+    expect(await readIn(ownerB, (_actor, tx) => pilotEnrollmentHistory(tx, hidA, cid))).toEqual([]);
+  });
+
+  it("edition_resumable (0028): EXECUTE for teka_app only, SECURITY DEFINER, one boolean per edition (the guard's rule), NULL while the family gate is closed; edition_event stays staff-only", async () => {
+    const acl = await fixtureExec(
+      t,
+      `select p.prosecdef as sd, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app, has_function_privilege('public', p.oid, 'EXECUTE') as pub,
+              has_function_privilege('teka_editor', p.oid, 'EXECUTE') as editor, has_function_privilege('teka_authz', p.oid, 'EXECUTE') as authz,
+              pg_get_userbyid(p.proowner) as owner
+         from pg_proc p where p.oid = 'teka_v2_pilot.edition_resumable(uuid)'::regprocedure`,
+    );
+    expect(acl.rows).toEqual([{ sd: true, app: true, pub: false, editor: false, authz: false, owner: "teka_migrator" }]);
+    const visible2 = (await fixtureExec(t, "select edition_id::text as id from teka_v2_pilot.visible_edition where slot = 2")).rows[0] as { id: string };
+    const app = new pg.Client({ connectionString: t.appUrl });
+    await app.connect();
+    try {
+      const ask = async (id: string) => (await app.query<{ r: boolean | null }>("select teka_v2_pilot.edition_resumable($1::uuid) as r", [id])).rows[0]!.r;
+      expect([await ask(visible2.id), await ask(edClosed), await ask(edResume), await ask(randomUUID())]).toEqual([true, false, true, false]);
+      // No family read of edition_event is added (staff-only policy: nothing without a staff actor).
+      expect((await app.query<{ n: number }>("select count(*)::int as n from teka_v2_pilot.edition_event")).rows[0]!.n).toBe(0);
+      await setToggles({ familyRead: false, familyProgress: false });
+      expect(await ask(visible2.id)).toBeNull();
+    } finally {
+      await app.end();
+    }
   });
 });

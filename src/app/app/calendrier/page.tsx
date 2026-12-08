@@ -6,9 +6,9 @@ import { AppShell } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
 import { isLearningMonth } from "@/server/learning/http";
-import { loadLearningChild, orNull } from "@/server/pages/learning";
+import { learningClass, loadLearningChild, orNull } from "@/server/pages/learning";
 import { calendarMonth, today } from "@/server/services/learning";
-import { LEVEL_LABEL } from "@/shared/contracts/children";
+import { managedByV2Message } from "@/server/services/child-class";
 import type { CalendarDayView } from "@/shared/contracts/learning";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
 import { addMonths, dayFr, monthFr, weekdayFr } from "@/shared/format-fr";
@@ -94,6 +94,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
     );
   }
   const { child, siblings } = pick;
+  const cls = learningClass(pick);
   const { t, month, cal } = pick.data;
   const enr = child.activeEnrollment;
   const href = (m: string, day?: string) => familyHref(`/app/calendrier?enfant=${child.id}&mois=${m}${day ? `&jour=${day}` : ""}`, hid);
@@ -106,14 +107,19 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       <div className="page-head">
         <p className="eyebrow">
           <Icon name="calendar" />
-          {child.preferredName} · {enr ? LEVEL_LABEL[enr.level] : "sans inscription ouverte"} · année 2026-2027
+          {child.preferredName} · {cls.v2 || enr ? cls.label : "sans inscription ouverte"} · année 2026-2027
         </p>
         <h1>Calendrier</h1>
-        <ChildSwitch siblings={siblings} current={child.id} href={(id) => `/app/calendrier?enfant=${id}&mois=${month}`} householdId={hid} />
+        <ChildSwitch siblings={siblings} current={child.id} href={(id) => `/app/calendrier?enfant=${id}&mois=${month}`} householdId={hid} labels={cls.siblingLabels} />
       </div>
       {invalid ? (
         <Notice tone="ochre" icon="alert" role="alert">
           <p>Ce mois ou ce jour n’est pas dans l’année scolaire 2026-2027 : le mois de {monthFr(month)} est affiché.</p>
+        </Notice>
+      ) : null}
+      {cls.managedByV2 && cls.v2 ? (
+        <Notice tone="sage" icon="info" role="note">
+          <p>{managedByV2Message(child.preferredName, cls.v2)}</p>
         </Notice>
       ) : null}
       <div className="cal-layout">

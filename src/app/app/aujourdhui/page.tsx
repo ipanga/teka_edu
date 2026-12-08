@@ -9,9 +9,9 @@ import { StartSessionButton } from "@/components/learning/StartSessionButton";
 import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
-import { loadLearningChild, orNull } from "@/server/pages/learning";
+import { learningClass, loadLearningChild, orNull } from "@/server/pages/learning";
 import { publishedLesson, today } from "@/server/services/learning";
-import { LEVEL_LABEL } from "@/shared/contracts/children";
+import { managedByV2Message } from "@/server/services/child-class";
 import { lessonContent } from "@/shared/contracts/lesson";
 import { dayFr, weekdayFr } from "@/shared/format-fr";
 import { SESSION_STATUS_LABEL, START_REASON } from "@/shared/i18n/learning-fr";
@@ -62,6 +62,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
     );
   }
   const { child, siblings } = pick;
+  const cls = learningClass(pick);
   const { t, lesson } = pick.data;
   const parsed = lesson ? lessonContent.safeParse(lesson.content) : null;
   const content = parsed?.success ? parsed.data : null;
@@ -79,10 +80,10 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           <ChildAvatar name={child.preferredName} level={enr?.level ?? null} archived={child.archivedAt !== null} size="lg" />
           <div>
             <h1>{child.preferredName}</h1>
-            <p className="kid-id">{enr ? `${LEVEL_LABEL[enr.level]} · année ${enr.academicYear}` : "Sans inscription en cours"}</p>
+            <p className="kid-id">{cls.line}</p>
           </div>
         </div>
-        <ChildSwitch siblings={siblings} current={child.id} href={childHref} householdId={hid} />
+        <ChildSwitch siblings={siblings} current={child.id} href={childHref} householdId={hid} labels={cls.siblingLabels} />
       </div>
       {!t ? (
         <div className="error-state" role="alert">
@@ -101,7 +102,12 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
               <h2 id="today-h">Leçon du jour</h2>
               <span className="small muted">Jour réel : {dayFr(t.date)}</span>
             </div>
-            {t.calendar !== "eligible" ? (
+            {cls.managedByV2 && cls.v2 ? (
+              // TEKA-V2-P07B1 (TD-1): the V1 level is not this child's class; V1 serves nothing for it.
+              <div className="stack">
+                <p>{managedByV2Message(child.preferredName, cls.v2)}</p>
+              </div>
+            ) : t.calendar !== "eligible" ? (
               <div className="stack">
                 <p>
                   <strong>Pas de leçon prévue aujourd’hui</strong> : {t.calendar === "excluded_weekend" ? "c’est le week-end." : t.calendar === "excluded_legal_holiday" ? "c’est un jour férié en RDC." : "ce jour n’est pas dans le calendrier."}
@@ -112,7 +118,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
               <div className="stack">
                 <span className="pill pill-muted">Leçon en préparation</span>
                 <p>
-                  La leçon prévue le <strong>{dayFr(t.date)}</strong> ({enr ? LEVEL_LABEL[enr.level] : "niveau"}) n’est pas encore publiée : elle est en préparation. Rien n’est en retard.
+                  La leçon prévue le <strong>{dayFr(t.date)}</strong> ({enr ? cls.label : "niveau"}) n’est pas encore publiée : elle est en préparation. Rien n’est en retard.
                 </p>
                 <button type="button" className="btn btn-primary btn-lg" disabled aria-describedby="start-why">
                   Commencer la séance

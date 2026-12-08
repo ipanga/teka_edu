@@ -6,10 +6,10 @@ import type { InvitationRowData, KidOption, MemberRowData } from "@/components/h
 import { AppShell } from "@/components/shell/AppShell";
 import { Notice } from "@/components/ui/Notice";
 import { formatDateFr, loadFamilyContext } from "@/server/pages/family";
+import { childClassesOf, classLabel } from "@/server/services/child-class";
 import { listChildren } from "@/server/services/children";
 import { listInvitations } from "@/server/services/invitations";
 import { listMembers } from "@/server/services/members";
-import { LEVEL_LABEL } from "@/shared/contracts/children";
 import type { InvitationView, MembersList } from "@/shared/contracts/invitations";
 
 export const metadata: Metadata = { title: "Mon foyer" };
@@ -43,10 +43,12 @@ export default async function HouseholdPage({ searchParams }: { searchParams: Pr
       if (d.displayed.myRole !== "owner") return { members: list, kids: [] as KidOption[], invitations: [] as InvitationView[] };
       const children = (await listChildren(tx, a, hid))?.children ?? [];
       const invitations = await listInvitations(tx, a, hid);
+      // TEKA-V2-P07B1 (TD-1): the canonical class (open V2 class first), never the V1 placeholder of a V2 child.
+      const classes = await childClassesOf(tx, hid);
       const kids: KidOption[] = children.map((c) => ({
         id: c.id,
         name: c.preferredName,
-        levelLabel: c.activeEnrollment ? LEVEL_LABEL[c.activeEnrollment.level] : "Sans inscription",
+        levelLabel: classLabel(classes, { id: c.id, archived: c.archivedAt !== null, v1Level: c.activeEnrollment?.level ?? null }),
         archived: c.archivedAt !== null,
       }));
       return { members: list, kids, invitations: invitations.ok ? invitations.items : [] };

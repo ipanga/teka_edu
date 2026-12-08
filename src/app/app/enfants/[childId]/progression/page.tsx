@@ -12,10 +12,10 @@ import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
 import { isLearningMonth } from "@/server/learning/http";
 import { enrollmentLine } from "@/server/pages/children";
-import { loadLearningChild, orNull } from "@/server/pages/learning";
+import { learningClass, loadLearningChild, orNull } from "@/server/pages/learning";
 import { today } from "@/server/services/learning";
 import { childCompetencies, childStats } from "@/server/services/statistics";
-import { LEVEL_LABEL } from "@/shared/contracts/children";
+import { managedByV2Message } from "@/server/services/child-class";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
 import { DOMAIN_LABEL_FR, isStatDomain, STAT_DOMAINS, type ChildStats, type DimensionLatest, type Exposure, type StatDomain } from "@/shared/contracts/statistics";
 import { addMonths, dayFr, monthFr, plural, shortDayFr } from "@/shared/format-fr";
@@ -100,6 +100,7 @@ export default async function ProgressPage({ params, searchParams }: { params: P
   if (ctx.mode === "v2" && pick.kind === "ok" && pick.child.archivedAt === null) redirect(familyHref(`/app/pilote/progression?enfant=${pick.child.id}`, ctx.household.id));
   if (pick.kind !== "ok" || !pick.data.stats) notFound();
   const { child, siblings } = pick;
+  const cls = learningClass(pick);
   const s: ChildStats = pick.data.stats;
   const t = pick.data.t;
   const comps = pick.data.comps;
@@ -124,14 +125,24 @@ export default async function ProgressPage({ params, searchParams }: { params: P
           <div>
             <h1>Progression de {child.preferredName}</h1>
             <p className="kid-id">
-              {enr ? `${LEVEL_LABEL[enr.level]} · année ${enr.academicYear}` : "Sans inscription en cours"}
-              {child.previousEnrollments.length > 0 ? ` · inscriptions précédentes : ${child.previousEnrollments.map(enrollmentLine).join(", ")}` : ""}
+              {cls.line}
+              {/* TEKA-V2-P07B1 (TD-1): a V1 level of a V2 household may be a placeholder: never listed as a class. */}
+              {child.previousEnrollments.length > 0
+                ? pick.classes.v2Household
+                  ? " · inscriptions précédentes conservées"
+                  : ` · inscriptions précédentes : ${child.previousEnrollments.map(enrollmentLine).join(", ")}`
+                : ""}
             </p>
           </div>
         </div>
-        <ChildSwitch siblings={siblings} current={child.id} href={(id) => `/app/enfants/${id}/progression`} householdId={hid} />
+        <ChildSwitch siblings={siblings} current={child.id} href={(id) => `/app/enfants/${id}/progression`} householdId={hid} labels={cls.siblingLabels} />
       </div>
       <div className="stack-lg">
+        {cls.managedByV2 && cls.v2 ? (
+            <Notice tone="sage" icon="info" role="note">
+              <p>{managedByV2Message(child.preferredName, cls.v2)}</p>
+            </Notice>
+          ) : null}
         <form className="card stack" method="get" aria-labelledby="filters-h">
           <h2 id="filters-h">Période et domaine</h2>
           <input type="hidden" name="foyer" value={hid} />

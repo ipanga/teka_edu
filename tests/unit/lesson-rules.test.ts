@@ -510,9 +510,10 @@ describe("SQL mirror: forward migration 0020 (AUTHORED, NOT applied by this suit
     // tests/unit/production-purpose.test.ts), V2 Phase 02 exactly one additive 0024 (separate V2 schema; pinned in
     // tests/unit/production-purpose.test.ts), V2 Phase 03 exactly one additive 0025_v2_pilot (separate schema
     // teka_v2_pilot). The 22-entry prefix below stays exact.
-    expect(j).toHaveLength(28);
+    expect(j).toHaveLength(29);
     expect(j[26]).toMatchObject({ idx: 26, tag: "0026_v2_release" });
     expect(j[27]).toMatchObject({ idx: 27, tag: "0027_v2_calendar_learning_days" });
+    expect(j[28]).toMatchObject({ idx: 28, tag: "0028_v2_resume_and_history" });
     expect(j[22]!.tag).toBe("0022_editorial_canonical_readiness");
     expect(j[23]!.tag).toBe("0023_production_purpose");
     expect(j[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);

@@ -311,13 +311,42 @@ export type PilotProgressLesson = {
   date: string;
   titleFr: string;
   domain: LibraryDomainCode;
+  /** In the CURRENT enrollment (class), as the progress page counts it. */
   status: "new" | "in-progress" | "completed";
+  /**
+   * TEKA-V2-P07B1 (TD-6): this very lesson was already completed in an EARLIER enrollment of the child (the calendar and
+   * the library show it « terminé »). It is not counted in the current class's figures; the page says where it was done.
+   */
+  doneEarlier: boolean;
   /** Times the lesson was opened (each « Recommencer » is a new opening). */
   runs: number;
   activitiesDone: number;
   activityCount: number;
   lastAt: string | null;
 };
+
+/** TEKA-V2-P07B1 (TD-6): one lesson of an earlier (closed) enrollment, read-only history. */
+export type PilotHistoryLesson = {
+  date: string;
+  /** null when the edition is no longer readable (it is then listed by date only). */
+  titleFr: string | null;
+  status: "started" | "completed";
+  runs: number;
+  activitiesDone: number;
+  activityCount: number | null;
+  lastAt: string | null;
+};
+/** TEKA-V2-P07B1 (TD-6): an earlier V2 enrollment (class and school year) of the child with what was done in it. */
+export type PilotHistoryEnrollment = {
+  enrollmentId: string;
+  gradeCode: "PS" | "MS" | "GS" | null;
+  academicYearId: string;
+  startDate: string | null;
+  openedAt: string;
+  closedAt: string;
+  lessons: PilotHistoryLesson[];
+};
+
 export type PilotProgressView = {
   enabled: boolean;
   gradeCode: "PS" | "MS" | "GS" | null;
@@ -325,18 +354,111 @@ export type PilotProgressView = {
   /** School days offered so far (since the start date), vacation days apart (optional). */
   offered: { school: number; vacation: number };
   lessons: PilotProgressLesson[];
+  /** Earlier enrollments, newest first (read-only). Every learning record is kept; none is ever deleted by a class change. */
+  history: PilotHistoryEnrollment[];
 };
+
+const HISTORY_ENROLLMENTS_MAX = 20;
+const HISTORY_LESSONS_MAX = 400;
+
+function gradeOf(v: string): "PS" | "MS" | "GS" | null {
+  return v === "PS" || v === "MS" || v === "GS" ? v : null;
+}
+
+function asIso(v: string | Date | null): string | null {
+  if (v === null) return null;
+  return v instanceof Date ? v.toISOString() : new Date(v).toISOString();
+}
+
+/**
+ * TEKA-V2-P07B1 (TD-6): the child's CLOSED V2 enrollments and the runs recorded in each (pure read). The sidecar's own RLS
+ * (readable, non-archived child) and lesson_attempt's FORCE RLS (teka_rls_can_read_child) decide what is returned; the
+ * explicit child / household predicates are a second filter. Titles come from the edition when this adult may still read
+ * it (canonical: 0026 lesson_edition_release_history; fixture: 0028 lesson_edition_family_history) and its digest and
+ * descriptor re-validate; otherwise the lesson is listed by date only. Nothing is written.
+ */
+export async function pilotEnrollmentHistory(tx: ContextTx, householdId: string, childId: string): Promise<PilotHistoryEnrollment[]> {
+  const enr = await tx.execute<{ id: string; grade_code: string; academic_year_id: string; start_date: string | null; opened_at: string | Date; closed_at: string | Date }>(sql`
+    select e.id::text as id, e.grade_code, e.academic_year_id, e.start_date::text as start_date, e.opened_at, e.closed_at
+      from teka_v2.child_grade_enrollment e
+     where e.household_id = ${householdId}::uuid and e.child_id = ${childId}::uuid and e.closed_at is not null
+     order by e.closed_at desc, e.opened_at desc
+     limit ${HISTORY_ENROLLMENTS_MAX}`);
+  if (enr.rows.length === 0) return [];
+  const runs = await tx.execute<{
+    enrollment_id: string;
+    edition_id: string;
+    assignment_date: string;
+    runs: number;
+    completed: boolean;
+    best_done: number;
+    summary_count: number | null;
+    last_at: string | Date | null;
+    content: unknown;
+    activity_count: number | null;
+    digest_ok: boolean | null;
+    lesson_key: string | null;
+  }>(sql`
+    select a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.assignment_date::text as assignment_date,
+           count(*)::int as runs, bool_or(a.state = 'completed') as completed,
+           coalesce(max((a.summary->>'activitiesCompleted')::int), max(a.cursor), 0)::int as best_done,
+           max((a.summary->>'activityCount')::int) as summary_count,
+           max(a.updated_at) as last_at,
+           (array_agg(e.content))[1] as content, max(e.activity_count)::int as activity_count,
+           bool_and(public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok, max(e.lesson_key) as lesson_key
+      from teka_v2_pilot.lesson_attempt a
+      left join teka_v2_pilot.lesson_edition e on e.id = a.edition_id
+     where a.household_id = ${householdId}::uuid and a.child_id = ${childId}::uuid
+       and a.enrollment_id in (${sql.join(
+         enr.rows.map((r) => sql`${r.id}::uuid`),
+         sql`, `,
+       )})
+     group by a.enrollment_id, a.edition_id, a.assignment_date
+     order by a.assignment_date desc
+     limit ${HISTORY_LESSONS_MAX}`);
+  const byEnrollment = new Map<string, PilotHistoryLesson[]>();
+  for (const r of runs.rows) {
+    const parsed = r.content !== null && r.digest_ok === true ? pilotLesson.safeParse(r.content) : null;
+    const valid = parsed?.success === true && parsed.data.activities.length === r.activity_count ? parsed.data : null;
+    const count = valid ? valid.activities.length : (r.summary_count ?? null);
+    const list = byEnrollment.get(r.enrollment_id) ?? [];
+    list.push({
+      date: r.assignment_date,
+      titleFr: valid ? valid.titleFr : null,
+      status: r.completed ? "completed" : "started",
+      runs: r.runs,
+      activitiesDone: count === null ? r.best_done : Math.min(r.best_done, count),
+      activityCount: count,
+      lastAt: asIso(r.last_at),
+    });
+    byEnrollment.set(r.enrollment_id, list);
+  }
+  return enr.rows.map((e) => ({
+    enrollmentId: e.id,
+    gradeCode: gradeOf(e.grade_code),
+    academicYearId: e.academic_year_id,
+    startDate: e.start_date,
+    openedAt: asIso(e.opened_at)!,
+    closedAt: asIso(e.closed_at)!,
+    lessons: byEnrollment.get(e.id) ?? [],
+  }));
+}
 
 /**
  * What the child DID, from the V2 activity records only: lessons offered, opened, completed, activities completed,
  * reopenings, per domain. It never claims mastery: completing an activity is not an independently demonstrated skill.
+ * TEKA-V2-P07B1 (TD-6): the current class (current enrollment) is kept apart from the read-only history of earlier
+ * enrollments (`history`), so a class change, a repeated class or a new school year never hides or mixes records.
  */
 export async function pilotProgressView(tx: ContextTx, actor: Identity, childId: string): Promise<PilotProgressView> {
   const view = await pilotChildView(tx, actor, childId, null);
   const today = view.date.day;
   const scope = view.enabled ? await eligibleEditions(tx, view) : null;
-  if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, offered: { school: 0, vacation: 0 }, lessons: [] };
+  const householdId = view.enabled ? await householdOf(tx, view.childId) : null;
+  const history = householdId ? await pilotEnrollmentHistory(tx, householdId, view.childId) : [];
+  if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, offered: { school: 0, vacation: 0 }, lessons: [], history };
   const runs = await runsOf(tx, scope, true);
+  const ever = await runsOf(tx, scope);
   // TEKA-V2-P07B review MINOR-3: « jours proposés » counts DISTINCT days of the child's current class from its start
   // date (not editions: a day may hold several slots); optional catch-up days before the start date and the canonical
   // history of an earlier class are neither offered nor listed here (the calendar and library still show them).
@@ -347,17 +469,25 @@ export async function pilotProgressView(tx: ContextTx, actor: Identity, childId:
   for (const { row, lesson, domain } of own) {
     (scope.vacation(row.assignment_date) ? vacationDays : schoolDays).add(row.assignment_date);
     const r = runs.get(row.id);
+    const status = statusOf(r);
     lessons.push({
       lessonVersionId: row.id,
       date: row.assignment_date,
       titleFr: lesson.content.titleFr,
       domain,
-      status: statusOf(r),
+      status,
+      doneEarlier: status !== "completed" && ever.get(row.id)?.completed === true,
       runs: r?.runs ?? 0,
       activitiesDone: Math.min(r?.best_done ?? 0, row.activity_count),
       activityCount: row.activity_count,
       lastAt: r?.last_at ?? null,
     });
   }
-  return { enabled: true, gradeCode: view.placement.gradeCode, today, offered: { school: schoolDays.size, vacation: vacationDays.size }, lessons };
+  return { enabled: true, gradeCode: view.placement.gradeCode, today, offered: { school: schoolDays.size, vacation: vacationDays.size }, lessons, history };
+}
+
+/** The household of a readable child (child_profile RLS), for the history read. */
+async function householdOf(tx: ContextTx, childId: string): Promise<string | null> {
+  const r = await tx.execute<{ household_id: string }>(sql`select c.household_id::text as household_id from public.child_profile c where c.id = ${childId}::uuid`);
+  return r.rows[0]?.household_id ?? null;
 }
