@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { FAMILY_COPY, libraryCardNameFr, libraryDateFr, pilotShortDayFr } from "@/components/v2/pilot-family/copy";
+import { FAMILY_COPY, libraryCardDateNameFr, libraryCardNameFr, libraryDateFr, pilotShortDayFr } from "@/components/v2/pilot-family/copy";
 import { expandCalendar, isVacationLearningDay } from "@/server/v2/planning/calendar";
 import { calendarConfig } from "@/shared/contracts/v2/calendar";
 import { pilotPlanWire } from "@/shared/contracts/v2/pilot-transport";
@@ -99,8 +99,12 @@ describe("library: lessons sharing a title are told apart by their date", () => 
 
   it("the card shows the date line and the server sends date + duringVacation (no content change)", () => {
     const card = read("src/components/v2/pilot-library/PilotLibrary.tsx");
-    expect(card).toMatch(/<span className="muted" data-lesson-date=\{e\.date\}>\s*\{libraryDateFr\(e\)\}/);
-    expect(card).toContain("aria-label={libraryCardNameFr(e, STATUS_FR[e.status])}");
+    expect(card).toMatch(/<span className="muted" data-lesson-date=\{e\.date\} aria-hidden="true">\s*\{libraryDateFr\(e\)\}/);
+    // TEKA-V2-P07B: no aria-label on the card (axe label-content-name-mismatch); the full date is screen-reader text.
+    expect(card).toContain('<span className="sr-only">{libraryCardDateNameFr(e)}</span>');
+    expect(card).not.toContain("aria-label={libraryCardNameFr");
+    expect(libraryCardDateNameFr({ date: "2026-12-07" })).toBe(", lundi 7 décembre 2026, ");
+    expect(libraryCardDateNameFr({ date: "2026-12-23", duringVacation: true })).toBe(", mercredi 23 décembre 2026, jour de vacances\u202f: activité facultative, ");
     const server = read("src/server/v2/pilot/library.ts");
     expect(server).toContain("date: row.assignment_date,");
     expect(server).toContain("duringVacation: scope.vacation(row.assignment_date),");

@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPilotAudioController } from "@/components/v2/pilot/audio";
 import { CoverFrame } from "@/components/v2/pilot/PilotIntro";
 import { PilotPlayer } from "@/components/v2/pilot/PilotPlayer";
-import { libraryCardNameFr, libraryDateFr } from "@/components/v2/pilot-family/copy";
+import { libraryCardDateNameFr, libraryDateFr } from "@/components/v2/pilot-family/copy";
 import { OriginalIcon } from "@/components/v2/pilot-family/original";
 import "@/components/v2/pilot-phase01/phase01.css";
 import "@/components/v2/pilot-family/pilot-immersive.css";
@@ -167,7 +167,7 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMon
             <ul className="act-list" role="list">
               {shelf.entries.map((e) => (
                 <li key={e.lessonVersionId} className="act-item">
-                  <button type="button" className="act-card" data-activity={e.lessonVersionId} aria-label={libraryCardNameFr(e, STATUS_FR[e.status])} disabled={!e.play} onClick={() => start(e)}>
+                  <button type="button" className="act-card" data-activity={e.lessonVersionId} disabled={!e.play} onClick={() => start(e)}>
                     <span className="act-card__art">
                       {e.cover ? (
                         <CoverFrame>
@@ -176,10 +176,15 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMon
                       ) : null}
                     </span>
                     <span className="act-card__title">{e.titleFr}</span>{" "}
+                    {/* TEKA-V2-P07B (axe label-content-name-mismatch): the name comes from the card's own text; the short
+                        visible date is replaced, for screen readers only, by the full date (libraryCardDateNameFr). */}
                     {e.date ? (
-                      <span className="muted" data-lesson-date={e.date}>
-                        {libraryDateFr(e)}
-                      </span>
+                      <>
+                        <span className="muted" data-lesson-date={e.date} aria-hidden="true">
+                          {libraryDateFr(e)}
+                        </span>
+                        <span className="sr-only">{libraryCardDateNameFr(e)}</span>
+                      </>
                     ) : null}{" "}
                     <span className={`badge badge--${e.status}`}>
                       {e.status === "completed" ? <OriginalIcon name="check" /> : null}

@@ -39,6 +39,15 @@ export function libraryCardNameFr(e: { titleFr: string; date?: string; duringVac
   return parts.join(", ");
 }
 
+/**
+ * Screen-reader-only date part of a library card (TEKA-V2-P07B): with the visible title and status badge, the card's
+ * accessible name reads exactly like libraryCardNameFr, e.g. « Les couleurs du marché, lundi 7 décembre 2026, Nouveau ».
+ */
+export function libraryCardDateNameFr(e: { date?: string; duringVacation?: boolean }): string {
+  if (!e.date) return "";
+  return `, ${pilotDayFr(e.date)}${e.duringVacation ? ", jour de vacances\u202f: activité facultative" : ""}, `;
+}
+
 /** "2026-09-03" -> "jeudi 3 septembre 2026" (a civil day, no time zone shift). */
 export function pilotDayFr(day: string): string {
   return DAY_FR.format(new Date(`${day}T00:00:00Z`));

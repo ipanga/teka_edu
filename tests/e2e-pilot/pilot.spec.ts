@@ -856,7 +856,8 @@ async function expectHomeRun(k: Kit, status: string, label: string): Promise<voi
   await expectChildHome(k);
   await expect(dayTile(k.page, k.lesson.titleFr).locator("strong")).toHaveText(status);
   await expect(playButton(k.page)).toHaveAccessibleName(C.playName(label, k.lesson.titleFr));
-  await expect(playButton(k.page).getByText("Jouer", { exact: true })).toBeVisible();
+  // TEKA-V2-P07B: the big button shows its action (Jouer / Reprendre / Rejouer), the same word as its name.
+  await expect(playButton(k.page).getByText(label, { exact: true })).toBeVisible();
 }
 
 /** « Pour les parents »: from the child home to the placement and the day's plans. */
@@ -1031,7 +1032,7 @@ async function verifyCompletionAndReplay(k: Kit, via: "plan" | "completion", fin
     const profile = r.getByRole("link", { name: C.parentExit, exact: true });
     await expect(profile).toBeVisible();
     const profilePath = await profile.evaluate((el) => new URL((el as HTMLAnchorElement).href).pathname.toLowerCase());
-    expect(profilePath === `/app/enfants/${k.child.id}`, "the completion screen links to the child's profile").toBe(true);
+    expect(profilePath === `/app/enfants/${k.child.id}/modifier`, "the completion screen links to the child's profile").toBe(true);
     await axeScan(page, `${k.child.grade} completion`, k.sum);
     const session = (await childView(page, k.child.id, k.lessonVersionId)).session;
     expect(session !== null && session.snapshot?.stage === "complete", "the run is stored as complete").toBe(true);
@@ -1085,7 +1086,7 @@ async function verifyCompletionAndReplay(k: Kit, via: "plan" | "completion", fin
     await expect(planButton(plan, C.resume)).toBeVisible();
     if (finalExit === "parent") {
       await d.activate(parentZone(page).getByRole("link", { name: C.childProfile, exact: true }));
-      const want = `/app/enfants/${k.child.id}`;
+      const want = `/app/enfants/${k.child.id}/modifier`; // TEKA-V2-P07B: the V2 profile is the edit page
       await page.waitForURL((u) => u.pathname.toLowerCase() === want);
     }
     const p = (await childView(page, k.child.id)).plans.find((pl) => pl.lessonVersionId === k.lessonVersionId);
