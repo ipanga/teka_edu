@@ -1,6 +1,7 @@
 # PROPOSAL, NOT INSTALLED (docs/v2-phase07b/ops/MEDIA-BACKUP.md § 4.1). WEB VPS, root. Owner authorization required.
 # Daily append-only backup of EVERY manifest root of the V2 media store (MH-2 checks refuse a deleted or rewritten root).
 # The repository is initialised once by the owner with --encrypt-to <age recipients file>; no identity on the host.
+# --encrypt-to on every run makes the tool refuse (recipients_mismatch) if the recipients file drifts from config.json.
 [Unit]
 Description=Teka V2 media root backup (append-only, encrypted)
 After=network-online.target
@@ -12,7 +13,10 @@ User=root
 UMask=0077
 Nice=10
 IOSchedulingClass=idle
-ExecStart=/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-v2-media --label daily
+# Fails the unit (no backup attempted) unless the repository exists and is age-encrypted: an uninitialised repository is
+# never created implicitly by the timer (review M3, 2026-12-08).
+ExecStartPre=/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py check-repo --repo /srv/tootiye/backup/teka-v2-media --require-encrypted
+ExecStart=/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-v2-media --label daily --encrypt-to /etc/teka-edu-ops/media-backup-recipients.txt
 ExecStartPost=/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py verify --repo /srv/tootiye/backup/teka-v2-media --snapshot latest
 ProtectSystem=strict
 ReadWritePaths=/srv/tootiye/backup/teka-v2-media

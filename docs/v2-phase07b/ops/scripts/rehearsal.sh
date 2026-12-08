@@ -61,15 +61,15 @@ ROOT_dec=$EVID/v2-december-2026-r3/media-root
 ROOT_jan=$EVID/v2-january-2027/media-root-v1
 for m in october november december january; do
   case $m in october) R=$ROOT_oct;; november) R=$ROOT_nov;; december) R=$ROOT_dec;; january) R=$ROOT_jan;; esac
-  step "b2-build-$m-A" 0 $B build --month $m --rev $CONTENT_REV --media-root "$R" --out "$W/pkg-$m-A"
-  step "b2-build-$m-B" 0 $B build --month $m --rev $CONTENT_REV --media-root "$R" --out "$W/pkg-$m-B"
+  step "b2-build-$m-A" 0 $B build --month $m --rev $CONTENT_REV --media-root "$R" --out "$W/pkg-$m-A" --first-release
+  step "b2-build-$m-B" 0 $B build --month $m --rev $CONTENT_REV --media-root "$R" --out "$W/pkg-$m-B" --first-release
   step "b2-diff-$m" 0 diff -r "$W/pkg-$m-A" "$W/pkg-$m-B"
   step "b2-verify-$m" 0 $B verify --package "$W/pkg-$m-A"
   for x in A B; do printf '%s\t%s\t%s\n' "$m-$x" "$(shasum -a 256 "$W/pkg-$m-$x/release-manifest.json" | cut -d' ' -f1)" "$(python3 -I -c 'import json,sys;p=json.load(open(sys.argv[1]))["package"];print(p["packageSha256"],p["mediaManifestSha256"],p["editions"])' "$W/pkg-$m-$x/release-manifest.json")" >> "$RUN/reports/b2-hashes.tsv"; done
 done
 # historical November (content of $HIST_REV on media-root-v1) then the correction on v5 with ledger + prior store
 mkdir -p "$W/release-store"
-step b2-build-nov-hist 0 $B build --month november --rev $HIST_REV --media-root "$EVID/v2-november-2026/media-root-v1" --out "$W/pkg-nov-hist"
+step b2-build-nov-hist 0 $B build --month november --rev $HIST_REV --media-root "$EVID/v2-november-2026/media-root-v1" --out "$W/pkg-nov-hist" --first-release
 step b2-install-nov-hist 0 $B install --package "$W/pkg-nov-hist" --store "$W/release-store"
 step b2-ledger-nov-hist 0 $B ledger --package "$W/pkg-nov-hist" --out "$W/ledger-1.json"
 step b2-build-nov-correction 0 $B build --month november --rev $CONTENT_REV --media-root "$ROOT_nov" --out "$W/pkg-nov-cor" --ledger "$W/ledger-1.json" --prior-store "$W/release-store"
@@ -78,8 +78,13 @@ step b2-diff-nov-correction 0 diff -r "$W/pkg-nov-cor" "$W/pkg-nov-cor-B"
 for p in october december january nov-cor; do d="$W/pkg-$p"; [ -d "$d" ] || d="$W/pkg-$p-A"; step "b2-install-$p" 0 $B install --package "$d" --store "$W/release-store"; done
 step b2-install-again-unchanged 0 $B install --package "$W/pkg-january-A" --store "$W/release-store"
 # refusals on real data
-step b2-refuse-wrong-media-root 1 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_dec" --out "$W/pkg-refused-1"
-step b2-refuse-output-exists 1 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan" --out "$W/pkg-january-A"
+step b2-refuse-wrong-media-root 1 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_dec" --out "$W/pkg-refused-1" --first-release
+step b2-refuse-output-exists 1 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan" --out "$W/pkg-january-A" --first-release
+# review 2026-12-08: minor 10 (no prior manifests and no --first-release), minor 11 (usage exits 2), M4 (builder recorded)
+step b2-refuse-no-prior 1 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan" --out "$W/pkg-refused-2"
+step b2-refuse-first-release-with-prior 1 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan" --out "$W/pkg-refused-3" --first-release --prior-store "$W/release-store"
+step b2-usage-exit-2 2 $B build --month january --bogus x
+step b2-builder-recorded 0 python3 -I -c 'import json,sys;i=json.load(open(sys.argv[1]))["inputs"];b=i["builder"];assert b["commit"]==sys.argv[2] and b["dirty"] is False and i["firstRelease"] is True,b;print(b)' "$W/pkg-october-A/release-manifest.json" "$(git rev-parse HEAD)"
 cp -cR "$W/pkg-january-A" "$W/pkg-tampered"
 victim=$(ls "$W/pkg-tampered" | grep -E '\.wav$' | head -1); chmod u+w "$W/pkg-tampered/$victim"; flip_byte "$W/pkg-tampered/$victim"
 step b2-refuse-tampered-package 1 $B verify --package "$W/pkg-tampered"
@@ -99,10 +104,18 @@ step b1f-clone-source 0 cp -cR "$PREVIEW_STORE" "$W/src-preview"
 step b1f-dump-db 0 pg_dump -w -Fc -d "$BASE/$SRC_DB" -f "$W/src-preview.dump"
 $PSQL -d "$BASE/$SRC_DB" -c "$counts_sql" > "$RUN/reports/b1f-source-counts.txt"
 cp "$W/src-preview/manifests.txt" "$W/required-preview.txt"
+# review 2026-12-08 M3: no implicit plaintext repository, no DB dump in a plaintext repository, no unitialised timer run
+step b1-refuse-no-encryption-mode 3 $MB backup --media-root "$W/src-preview" --repo "$W/repo-nomode"
+step b1-refuse-db-dump-plaintext 3 $MB backup --media-root "$W/src-preview" --repo "$W/repo-plain" --plaintext --db-dump "$W/src-preview.dump"
+step b1-check-repo-uninitialised 3 $MB check-repo --repo "$W/repo-preview" --require-encrypted
+step b1-no-repo-created 0 test ! -e "$W/repo-nomode" -a ! -e "$W/repo-plain"
 step b1f-backup 0 $MB backup --media-root "$W/src-preview" --repo "$W/repo-preview" --encrypt-to "$W/recipients.txt" --db-dump "$W/src-preview.dump" --required-digests "$W/required-preview.txt" --label "p07b rehearsal preview store"
 step b1f-verify 0 $MB verify --repo "$W/repo-preview"
+step b1-check-repo-encrypted 0 $MB check-repo --repo "$W/repo-preview" --require-encrypted
+SNAPSHA=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["snapshotSha256"])' "$RUN/logs/b1f-backup.out")
 step b1f-verify-deep 0 $MB verify --repo "$W/repo-preview" --deep --identity "$RUN/private/identity.txt"
-step b1f-restore 0 $MB restore --repo "$W/repo-preview" --target "$W/restore-preview" --identity "$RUN/private/identity.txt" --db-out "$W/restored-preview.dump"
+step b1f-restore 0 $MB restore --repo "$W/repo-preview" --target "$W/restore-preview" --identity "$RUN/private/identity.txt" --db-out "$W/restored-preview.dump" --expect-snapshot-sha256 "$SNAPSHA"
+step b1f-restored-dump-mode-0600 0 test "$(stat -f %Lp "$W/restored-preview.dump")" = 600
 step b1f-diff-independent 0 diff -r "$W/src-preview" "$W/restore-preview"
 step b1f-compare 0 $MB compare --repo "$W/repo-preview" --tree "$W/restore-preview"
 step b1f-dump-identical 0 cmp "$W/src-preview.dump" "$W/restored-preview.dump"
@@ -129,9 +142,17 @@ o1=$(ls "$W/repo-corrupt/objects" | grep -E '^[0-9a-f]{64}\.tar\.age$' | sed -n 
 flip_byte "$W/repo-corrupt/objects/$o1"; rm "$W/repo-corrupt/objects/$o2"
 step b1f-verify-detects-repo-corruption 1 $MB verify --repo "$W/repo-corrupt"
 step b1f-restore-from-corrupt-repo-fails 1 $MB restore --repo "$W/repo-corrupt" --target "$W/restore-from-corrupt" --identity "$RUN/private/identity.txt"
+# review 2026-12-08 M2: a forged snapshot (root file name ../escape) and a wrong out-of-band snapshot hash are refused
+cp -cR "$W/repo-preview" "$W/repo-forged"; chmod -R u+w "$W/repo-forged"
+python3 -I -c 'import json,sys,glob;p=sorted(glob.glob(sys.argv[1]+"/snapshots/*.json"))[-1];s=json.load(open(p));s["rootFiles"][0]["name"]="../escape-p07b";open(p,"w").write(json.dumps(s))' "$W/repo-forged"
+step b1-refuse-forged-snapshot 3 $MB restore --repo "$W/repo-forged" --target "$W/restore-forged/inner" --identity "$RUN/private/identity.txt"
+step b1-forged-wrote-nothing 0 test ! -e "$W/restore-forged/escape-p07b" -a ! -e "$W/escape-p07b"
+step b1-refuse-wrong-snapshot-sha 3 $MB restore --repo "$W/repo-preview" --target "$W/restore-wrong-sha" --identity "$RUN/private/identity.txt" --expect-snapshot-sha256 0000000000000000000000000000000000000000000000000000000000000000
+age-keygen -o "$RUN/private/identity-2.txt" 2>/dev/null; age-keygen -y "$RUN/private/identity-2.txt" > "$W/recipients-2.txt"
+step b1-refuse-recipients-mismatch 3 $MB backup --media-root "$W/src-preview" --repo "$W/repo-preview" --encrypt-to "$W/recipients-2.txt"
 step b1f-restore-refuses-nonempty-target 3 $MB restore --repo "$W/repo-preview" --target "$W/restore-preview" --identity "$RUN/private/identity.txt"
 # recurring run: unchanged source -> incremental (no new directory)
-step b1f-backup-incremental 0 $MB backup --media-root "$W/src-preview" --repo "$W/repo-preview" --required-digests "$W/required-preview.txt" --label "p07b rehearsal second run"
+step b1f-backup-incremental 0 $MB backup --media-root "$W/src-preview" --repo "$W/repo-preview" --encrypt-to "$W/recipients.txt" --required-digests "$W/required-preview.txt" --label "p07b rehearsal second run"
 # MH-2 refusals: an old manifest root deleted / a root rewritten
 cp -cR "$W/src-preview" "$W/src-deleted"; chmod -R u+w "$W/src-deleted"; rm -rf "$W/src-deleted/185af54c3f19ec39541db764161c8a7f74d6ba6012fc4313f1a988c94d6f2d7b"
 step b1f-refuse-deleted-root 3 $MB backup --media-root "$W/src-deleted" --repo "$W/repo-preview"

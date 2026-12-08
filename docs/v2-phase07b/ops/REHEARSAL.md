@@ -1,5 +1,31 @@
 # Phase 07-B ops: local rehearsal of B1 and B2 (2026-12-08)
 
+## Rerun after the fresh-context review fixes (2026-12-08, commit `f7a11a5`, tree clean)
+
+Receipt `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b-ops/rehearsal-20261208T110657Z/exit`:
+`rehearsal exit=0 failed-steps at=2026-12-08T11:09:25Z steps=81` (81/81 PASS; `steps.tsv` in the same folder;
+`dbs-before.txt` = `dbs-after.txt`). Checks receipt
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b-ops/checks-f7a11a5/exit`: typecheck 0, lint 0, unit 0
+(73 files, 1663 tests), python 0 (30 tests, warnings as errors).
+
+- B2: every month built twice, identical. `package.json` and `manifest.json` hashes are unchanged from the first run
+  below; the `release-manifest.json` hashes changed (they now record `inputs.builder` and `inputs.firstRelease`):
+  october `651df6ef…`, november `a3866263…`, december `3bfe3528…`, january `a4a6cc46…` (`reports/b2-hashes.tsv`).
+  `inputs.builder` = `{commit: f7a11a5…, dirty: false}` checked. New refusals: `prior_required`,
+  `first_release_conflict` (exit 1), usage exit 2. Load: 260 editions; republish of January = 57 unchanged, 0 published
+  (now asserted by rehearse-load). media-history 260/260.
+- B1-F: the owner-preview store now holds **6** roots (7182 files, 1,185,402,962 bytes; one more than the first run):
+  backup, deep verify, restore with `--expect-snapshot-sha256`, `diff -r` identical, dump `cmp`-identical and mode
+  0600, row counts identical, media-history 321/321 (6019 files). New refusals: `encryption_mode_required`,
+  `db_dump_needs_encryption`, `repo_not_initialised` (and no repository created), forged snapshot
+  `snapshot_invalid` with nothing written outside the target, `snapshot_sha256_mismatch`, `recipients_mismatch`;
+  MH-2 refusals and corruption detection as before.
+- B1-C: canonical store backup/restore, media-history 260/260; the historical root removed → unresolved, as before.
+
+The dirty-builder refusal and the interrupted-run (M1) recovery are covered by unit tests, not by this rehearsal.
+
+## First run (before the review fixes)
+
 **Local only, fictional/local test data, disposable databases.** Nothing deployed, pushed, published or approved;
 no production, VPS, bucket or real key. Self-review: no independent reviewer has checked it.
 

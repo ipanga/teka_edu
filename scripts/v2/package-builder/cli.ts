@@ -3,14 +3,19 @@
  *
  *   tsx scripts/v2/package-builder/cli.ts build   --month <october|november|december|january> --rev <commit>
  *                                                 --media-root <abs month root> --out <abs new dir>
- *                                                 [--ledger <abs pins.json>] [--prior-store <abs store>]… [--prior-manifest <abs manifest.json>]…
+ *                                                 [--ledger <abs pins.json>]
+ *                                                 (--prior-store <abs store>… | --prior-manifest <abs manifest.json>… | --first-release)
+ *                                                 [--allow-dirty-builder]
  *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
  *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
  *   tsx scripts/v2/package-builder/cli.ts ledger  --package <abs dir> [--ledger <abs pins.json>] --out <abs new pins.json>
  *
  * build:   exports content/v2 and the month's docs inputs of <commit> (git archive) to a private temporary directory,
  *          validates, pins, assembles and self-verifies (lib.ts); writes only <out> (must not exist). Never reads the
- *          working tree's content, so uncommitted edits cannot leak into a package.
+ *          working tree's content, so uncommitted edits cannot leak into a package. The builder CODE runs from this
+ *          checkout: its HEAD is recorded (inputs.builder.commit) and a checkout with local changes is refused unless
+ *          --allow-dirty-builder (then recorded as inputs.builder.dirty=true; never for a production package).
+ *          Earlier release manifests (--prior-store/--prior-manifest) are required, or an explicit --first-release.
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
  * install: copies manifest.json + media files into <store>/<mediaManifestSha256>/ (exclusive create, then read-only
  *          0444/0555), re-verified. An existing identical entry is accepted unchanged; a different one is refused.
@@ -18,23 +23,30 @@
  * ledger:  previous ledger + the pins the package appends (lessonKey, versionNo, contentPin), written exclusively;
  *          only after the package was really published (operator receipt) should it become the next build's ledger.
  *
- * Output: one JSON line; refusals print a code (and keys/ids only). Exit 0 ok, 1 refused, 2 usage/unexpected.
+ * Output: one JSON line; refusals print a code (and keys/ids only). Exit 0 ok, 1 refused, 2 usage or unexpected error.
  */
 import { execFileSync } from "node:child_process";
 import { chmodSync, constants as FSC, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
-import { BuildRefused, buildMonth, ledgerText, monthConfig, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { BuildRefused, buildMonth, builderProvenance, exitCodeFor, gitArgs, ledgerText, monthConfig, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
 const MULTI = new Set(["--prior-store", "--prior-manifest"]);
+const FLAGS = new Set(["--first-release", "--allow-dirty-builder"]);
 
 function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
   const o: Args = {};
   for (let i = 0; i < argv.length; i += 2) {
     const k = argv[i]!;
+    if (FLAGS.has(k)) {
+      if (!allowed.includes(k) || o[k]) throw new BuildRefused("usage", k);
+      o[k] = ["true"];
+      i -= 1;
+      continue;
+    }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
     if (!path.isAbsolute(v) && !["--month", "--rev"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
@@ -49,7 +61,7 @@ const one = (a: Args, k: string): string => {
 };
 
 function git(args: string[]): string {
-  return execFileSync("git", ["-C", REPO_ROOT, ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).trim();
+  return execFileSync("git", gitArgs(REPO_ROOT, args), { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).trim();
 }
 
 /** content/v2 + the month's coverage + the illustration library of <commit>, extracted into a private temp dir. */
@@ -65,7 +77,7 @@ function exportRevision(rev: string, monthName: string): { root: string; commit:
   const root = mkdtempSync(path.join(tmpdir(), "teka-p07b-export-"));
   const cleanup = () => rmSync(root, { recursive: true, force: true });
   try {
-    const tar = execFileSync("git", ["-C", REPO_ROOT, "archive", "--format=tar", commit, "--", "content/v2", cfg.coverage, cfg.library], { maxBuffer: 256 * 1024 * 1024 });
+    const tar = execFileSync("git", gitArgs(REPO_ROOT, ["archive", "--format=tar", commit, "--", "content/v2", cfg.coverage, cfg.library]), { maxBuffer: 256 * 1024 * 1024 });
     execFileSync("tar", ["-x", "-f", "-", "-C", root], { input: tar });
   } catch {
     cleanup();
@@ -87,8 +99,9 @@ function readLedger(file: string | undefined) {
 }
 
 async function build(argv: readonly string[]) {
-  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest"]);
+  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder"]);
   const monthName = one(a, "--month");
+  const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
   const ledger = readLedger(a["--ledger"]?.[0]);
   const prior: PriorManifest[] = [...(a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s)), ...(a["--prior-manifest"] ?? []).map((f) => priorManifestFrom(readFileSync(f)))];
   const exp = exportRevision(one(a, "--rev"), monthName);
@@ -102,9 +115,11 @@ async function build(argv: readonly string[]) {
       ledger: ledger.pins,
       ledgerSha256: ledger.sha,
       prior,
+      firstRelease: Boolean(a["--first-release"]),
+      builder,
       out: one(a, "--out"),
     });
-    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, priorManifests: prior.length, ...r };
+    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), ...r };
   } finally {
     exp.cleanup();
   }
@@ -186,14 +201,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     .catch((e: unknown) => {
       if (e instanceof BuildRefused) {
         console.error(JSON.stringify({ ok: false, code: e.code, detail: e.detail }));
-        process.exit(1);
-      }
-      if (e && typeof e === "object" && "code" in e && (e as { name?: string }).name === "ReleaseRefused") {
+      } else if (e && typeof e === "object" && "code" in e && (e as { name?: string }).name === "ReleaseRefused") {
         const r = e as { code: string; detail?: string };
         console.error(JSON.stringify({ ok: false, code: `package_refused:${r.code}`, detail: r.detail ?? "" }));
-        process.exit(1);
+      } else {
+        console.error(JSON.stringify({ ok: false, code: "unexpected_error" }));
       }
-      console.error(JSON.stringify({ ok: false, code: "unexpected_error" }));
-      process.exit(2);
+      process.exit(exitCodeFor(e));
     });
 }

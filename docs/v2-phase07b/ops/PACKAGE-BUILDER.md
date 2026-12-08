@@ -15,11 +15,16 @@ only `teka-v2-pilot-package/1` with `isolated_evaluation_only` media, while prod
 # build (output directory must not exist)
 npx tsx scripts/v2/package-builder/cli.ts build --month <october|november|december|january> --rev <reviewed commit> \
     --media-root <abs month media root> --out <abs new dir> \
-    [--ledger <abs pins.json>] [--prior-store <abs release store>]... [--prior-manifest <abs manifest.json>]...
+    [--ledger <abs pins.json>] \
+    (--prior-store <abs release store>... | --prior-manifest <abs manifest.json>... | --first-release) \
+    [--allow-dirty-builder]
 npx tsx scripts/v2/package-builder/cli.ts verify  --package <dir> [--ledger <pins.json>]
 npx tsx scripts/v2/package-builder/cli.ts install --package <dir> --store <abs release store>   # append-only, read-only entry
 npx tsx scripts/v2/package-builder/cli.ts ledger  --package <dir> [--ledger <old>] --out <new pins.json>
 ```
+
+Exit codes (every command): 0 ok; 1 refused (`code` on stderr, e.g. `month_invalid`, `prior_required`,
+`builder_dirty`, `package_refused:<release-lib code>`); 2 usage error or unexpected error.
 
 September is not supported (it has its own validator, `scripts/v2/september.ts`, and three baseline pilot lessons);
 it is a past month for the pilot. Adding it is an adapter, not a redesign.
@@ -28,7 +33,15 @@ it is a past month for the pilot. Adding it is an adapter, not a redesign.
 
 1. **Inputs from Git, not the working tree.** `git archive <commit>` of `content/v2`, the month's coverage TSV and the
    illustration library into a private temporary directory. Uncommitted edits can never reach a package; the commit id
-   and the month folder's tree id are recorded.
+   and the month folder's tree id are recorded. Every `git` call runs with `-c core.autocrlf=false`, so a user or
+   system line-ending setting cannot change exported bytes.
+0. **Builder provenance (before 1).** The content comes from `--rev`, but the builder code runs from the checkout: its
+   `HEAD` is recorded as `inputs.builder.commit`, and a checkout with any local change (tracked or untracked) is
+   refused (`builder_dirty`) unless `--allow-dirty-builder` is given, which is then recorded as
+   `inputs.builder.dirty: true`. A production package must have `dirty: false`.
+0b. **Earlier manifests are mandatory.** `--prior-store`/`--prior-manifest` (step 6) or an explicit `--first-release`
+   for a month that was never released (recorded as `inputs.firstRelease`); neither → `prior_required`, both →
+   `first_release_conflict`.
 2. **Month validator** (`scripts/v2/month.ts`, mode `full`) on that tree: calendar slots, objectives, kinds, rubric,
    cross-month duplicates. Must be OK with every row authored.
 3. **Pinning** exactly as the fixture publish tool does (`media-history.ts pinCandidates`): every requested
@@ -71,7 +84,9 @@ any input or output byte changes. `status` is always `built_unapproved`.
 seals it `canonical_rehearsal`, imports the foundations and publishes the calendar (signed, synthetic local approval),
 then for each package: `loadPackage` → freshly signed local approval (ephemeral Ed25519 key, approver text says
 "synthetic; not an owner approval") → `verifyApproval` → `withRehearsal(publishPackage)` against the read-only store.
-All release-lib guards apply unchanged. `drop --db teka_test_p07b_*` removes it.
+All release-lib guards apply unchanged. `--republish <dir>` publishes a package a second time and refuses
+(`republish_not_unchanged`, exit 1) unless every edition comes back `unchanged`. `drop --db teka_test_p07b_*` removes it.
+Exit 0 ok, 1 refused, 2 usage or unexpected.
 
 ## 5. Known limits
 
