@@ -52,6 +52,46 @@ export const SEPTEMBER_BASELINE: Readonly<Record<(typeof GRADES)[number], Baseli
   GS: { lessonId: "LSN2-GS-9001", version: 1, source: "content/v2/pilot/gs-les-coquillages-d-oka.json", sourceSha256: "fa53f768e5f94a6830c5814e9a63588b2a5b07d48c14aa89fe1d1cdc29a5d37c" },
 };
 
+/**
+ * Edition 2 of the three 2026-09-03 baselines (Phase 07-C, owner decision 13). Same text, audio and answers as edition 1;
+ * every illustration ref moved to its version 2 (the Phase 03 restored art). These source files were written in 07-C by
+ * applying the original transform (the recovered scratch script publish-art.mjs of 2026-12-04, `upgrade()`) to the
+ * edition-1 sources; no edition-2 source file existed before. Pinned against the September media root they reproduce,
+ * byte for byte, the published edition 2 of the owner preview: `contentPin` (digestOf, the builder's pin) and
+ * `dbContentSha256` (public.teka_jsonb_sha256 of lesson_edition.content). Provenance: docs/v2-phase07c/content/README.md §1.
+ * `v1ContentPin` is the edition-1 pin the ledger must hold before edition 2 can be built.
+ */
+export type BaselineEditionPin = BaselinePin & { sourceSha256: string; contentPin: string; dbContentSha256: string; v1ContentPin: string };
+export const SEPTEMBER_BASELINE_EDITION_2: Readonly<Record<(typeof GRADES)[number], BaselineEditionPin>> = {
+  PS: {
+    lessonId: "LSN2-PS-9001",
+    version: 2,
+    source: "content/v2/pilot/ps-les-mots-du-jardin-edition-2.json",
+    sourceSha256: "4959612019871315ec070457911c6487d5acbc4834ae3a02f9221bb0a2960984",
+    contentPin: "477d83c41616921b0e71513d2cc69bbd211540cd8b5439438388526e18bcc2e9",
+    dbContentSha256: "9268c35ed03487dcbedbce7a7e94b071cb2f43fb007561450af10cf29d2e328e",
+    v1ContentPin: "6e6cfac0751effae3aab6800810a2e3b7622b0aeeda4228fc5e80d4de4049dc1",
+  },
+  MS: {
+    lessonId: "LSN2-MS-9001",
+    version: 2,
+    source: "content/v2/pilot/ms-le-panier-d-oka-edition-2.json",
+    sourceSha256: "304077b465c4a681a1cb0f3ca752d4918e261f2aa0980311bb200ed515ff3b88",
+    contentPin: "62364e471ab832bccbb6872148ac520cb283bf41df14fdbef497c6ce7d7d4e0e",
+    dbContentSha256: "89b86f36fc639df45800d465ef4d879840899c6aeeea42678490f08867752614",
+    v1ContentPin: "9b9db6181801114d84fda680d9e2406d2293b71e63a5822eaa567eed3152f137",
+  },
+  GS: {
+    lessonId: "LSN2-GS-9001",
+    version: 2,
+    source: "content/v2/pilot/gs-les-coquillages-d-oka-edition-2.json",
+    sourceSha256: "635d948062474be341f697078bd22d8b362be095fbaa9a62f144045103abe564",
+    contentPin: "b6e687b264c8f6d26c2d7d9f2023a3b6b9e36f40867b12695f5d6023a966cbb4",
+    dbContentSha256: "a2103e644bc6ac2bfdf4dea4d9f379cd1de87dfbc93e2337455ed5fbf7db970a",
+    v1ContentPin: "51e3c36fa8101145b1bfbffe548abbd24afd0719dba19d442b97785a25b8152c",
+  },
+};
+
 /** Authoring-only candidate. Strict: no approval, release, review or publication field can ride along. */
 export const septemberCandidate = z.strictObject({
   schema: z.literal(SEPTEMBER_CANDIDATE_SCHEMA),

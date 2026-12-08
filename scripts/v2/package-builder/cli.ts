@@ -5,7 +5,7 @@
  *                                                 --media-root <abs month root> --out <abs new dir>
  *                                                 [--ledger <abs pins.json>]
  *                                                 (--prior-store <abs store>… | --prior-manifest <abs manifest.json>… | --first-release)
- *                                                 [--allow-dirty-builder]
+ *                                                 [--allow-dirty-builder] [--baseline-edition 2]
  *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
  *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
  *   tsx scripts/v2/package-builder/cli.ts ledger  --package <abs dir> [--ledger <abs pins.json>] --out <abs new pins.json>
@@ -16,6 +16,8 @@
  *          checkout: its HEAD is recorded (inputs.builder.commit) and a checkout with local changes is refused unless
  *          --allow-dirty-builder (then recorded as inputs.builder.dirty=true; never for a production package).
  *          Earlier release manifests (--prior-store/--prior-manifest) are required, or an explicit --first-release.
+ *          --baseline-edition 2 (September only, Phase 07-C): the 2026-09-03 baseline edition 2 as a correction package
+ *          (exactly 3 editions superseding edition 1, resume allowed); needs a ledger holding edition 1, never --first-release.
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
  * install: copies manifest.json + media files into <store>/<mediaManifestSha256>/ (exclusive create, then read-only
  *          0444/0555), re-verified. An existing identical entry is accepted unchanged; a different one is refused.
@@ -51,7 +53,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev", "--days"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -102,8 +104,10 @@ function readLedger(file: string | undefined) {
 }
 
 async function build(argv: readonly string[]) {
-  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder"]);
+  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition"]);
   const monthName = one(a, "--month");
+  const be = a["--baseline-edition"]?.[0];
+  if (be !== undefined && be !== "2") throw new BuildRefused("usage", "--baseline-edition 2");
   const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
   const ledger = readLedger(a["--ledger"]?.[0]);
   const prior: PriorManifest[] = [...(a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s)), ...(a["--prior-manifest"] ?? []).map((f) => priorManifestFrom(readFileSync(f)))];
@@ -121,6 +125,7 @@ async function build(argv: readonly string[]) {
       firstRelease: Boolean(a["--first-release"]),
       builder,
       out: one(a, "--out"),
+      ...(be === "2" ? { baselineEdition: 2 as const } : {}),
     });
     return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), ...r };
   } finally {

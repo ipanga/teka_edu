@@ -1,0 +1,206 @@
+{
+  "fixture": "teka-v2-pilot-fixture/1",
+  "provisional": true,
+  "grade": "PS",
+  "plannedDate": "2026-09-03",
+  "mediaPinning": "unpinned",
+  "lesson": {
+    "schema": "teka-v2-pilot/1",
+    "titleFr": "Les mots du jardin",
+    "parentSummaryFr": "Objectif travaillé : reconnaître à l’oral des mots d’objets familiers. Votre enfant écoute un mot et touche l’image qui va avec : pomme, mangue, feuille, fleur, panier. Si vous le souhaitez, au jardin ou au marché, demandez « Où est la fleur ? » et laissez-le montrer du doigt. C’est facultatif.",
+    "objectiveIds": [
+      "LAN.VOC.PS.01"
+    ],
+    "activities": [
+      {
+        "key": "ecoute-pomme",
+        "kind": "listen_and_choose",
+        "objectiveId": "LAN.VOC.PS.01",
+        "introFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. On essaie ensemble : écoute bien, la pomme. Cherche la pomme, ronde et rouge, puis touche-la.",
+        "introAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO",
+          "version": 1
+        },
+        "introIllustration": {
+          "mediaId": "MED2-PILOT-GARDEN",
+          "version": 2
+        },
+        "promptFr": "Touche la pomme.",
+        "promptAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-PROMPT",
+          "version": 1
+        },
+        "helpFr": "Écoute encore : la pomme. Regarde chaque image, une par une, puis touche la pomme.",
+        "helpAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-HELP",
+          "version": 1
+        },
+        "positiveFr": "Bravo, tu as trouvé la pomme ! C’est un fruit rond qui pousse sur un arbre.",
+        "positiveAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-POS",
+          "version": 1
+        },
+        "retryFr": "Ce n’est pas la pomme. Écoute encore le mot et regarde bien toutes les images.",
+        "retryAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-RETRY",
+          "version": 1
+        },
+        "params": {
+          "choices": [
+            {
+              "key": "pomme",
+              "labelFr": "la pomme",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-APPLE",
+                "version": 2
+              }
+            },
+            {
+              "key": "feuille",
+              "labelFr": "la feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            {
+              "key": "panier",
+              "labelFr": "le panier",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BASKET",
+                "version": 2
+              }
+            }
+          ],
+          "correctKey": "pomme"
+        }
+      },
+      {
+        "key": "ecoute-fleur",
+        "kind": "listen_and_choose",
+        "objectiveId": "LAN.VOC.PS.01",
+        "introFr": "À toi maintenant ! Je te montre d’abord comment faire : si j’entends « la feuille », je regarde toutes les images et je cherche la feuille. Écoute bien le nouveau mot.",
+        "introAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-INTRO",
+          "version": 1
+        },
+        "introIllustration": {
+          "mediaId": "MED2-PILOT-ART-LEAF",
+          "version": 2
+        },
+        "promptFr": "Touche la fleur.",
+        "promptAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-PROMPT",
+          "version": 1
+        },
+        "helpFr": "Écoute encore : la fleur. Regarde chaque image, une par une, avant de toucher.",
+        "helpAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-HELP",
+          "version": 1
+        },
+        "positiveFr": "Oui, c’est la fleur ! Elle a de jolis pétales de couleur.",
+        "positiveAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-POS",
+          "version": 1
+        },
+        "retryFr": "Ce n’est pas encore la fleur. Écoute le mot une autre fois et cherche bien.",
+        "retryAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-RETRY",
+          "version": 1
+        },
+        "params": {
+          "choices": [
+            {
+              "key": "mangue",
+              "labelFr": "la mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              }
+            },
+            {
+              "key": "fleur",
+              "labelFr": "la fleur",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-FLOWER",
+                "version": 2
+              }
+            },
+            {
+              "key": "panier",
+              "labelFr": "le panier",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BASKET",
+                "version": 2
+              }
+            }
+          ],
+          "correctKey": "fleur"
+        }
+      },
+      {
+        "key": "ecoute-mangue",
+        "kind": "listen_and_choose",
+        "objectiveId": "LAN.VOC.PS.01",
+        "introFr": "Encore un mot du jardin. Rappelle-toi : si j’entends « le panier », je cherche le panier parmi les images. Écoute bien, regarde tout, puis touche.",
+        "introAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-INTRO",
+          "version": 1
+        },
+        "introIllustration": {
+          "mediaId": "MED2-PILOT-ART-BASKET",
+          "version": 2
+        },
+        "promptFr": "Touche la mangue.",
+        "promptAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-PROMPT",
+          "version": 1
+        },
+        "helpFr": "Écoute encore : la mangue. Regarde chaque image, une par une, avant de choisir.",
+        "helpAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-HELP",
+          "version": 1
+        },
+        "positiveFr": "Bravo, c’est la mangue ! C’est un fruit sucré, jaune et orange.",
+        "positiveAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-POS",
+          "version": 1
+        },
+        "retryFr": "Ce n’est pas la mangue. Écoute encore le mot, puis regarde chaque image.",
+        "retryAudio": {
+          "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-RETRY",
+          "version": 1
+        },
+        "params": {
+          "choices": [
+            {
+              "key": "feuille",
+              "labelFr": "la feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            {
+              "key": "pomme",
+              "labelFr": "la pomme",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-APPLE",
+                "version": 2
+              }
+            },
+            {
+              "key": "mangue",
+              "labelFr": "la mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              }
+            }
+          ],
+          "correctKey": "mangue"
+        }
+      }
+    ]
+  }
+}
