@@ -21,6 +21,19 @@ ChatGPT/Codex task); no paid service without explicit authorization.
 | Delivery | Check audible start/end, clipping, consistent listening level, speaker clarity, no background cue, actual browser decoding and clean resume/replay. Listen with typical laptop speakers and headphones. Listening target alternatives that reveal answers count as practice. |
 | Review and provenance | Record asset ID, script, voice and checkpoint, model/config digest, runtime/synthesis version, pronunciation override and emit digest, format and duration. Record role, reviewer/date, decision, issue and original note with exact asset hashes. Use separate registered pedagogical and listening decisions. New bytes require new approval. |
 
+## Owner audio decisions, Phase 07-C (2026-12-08, binding)
+
+- Personal voice recordings are optional. A consenting French-speaking adult may record from the prepared list under a
+  written consent; no consent is assumed.
+- Synthetic sustained /s/, /ʃ/, /m/ are labelled **local evaluation placeholders**; never production-eligible until
+  suitability and rights are approved.
+- Animal-sound recognition uses genuine recordings (prefer CC0 / public domain); provenance, exact licence,
+  attribution, original file and checksum kept. Letter names, phonemes and real sounds stay distinct.
+- Listening decisions apply to exact bytes (sha256): a new rendering is never covered by an earlier acceptance.
+- Delivery: lossless masters kept; per-category renditions (narration vs phonemes, minimal pairs, animal sounds) to be
+  decided from blind listening and real-device tests. No full-library conversion or regeneration before owner
+  acceptance and rights clearance.
+
 ## Owner pronunciation decisions (2026-12-08, binding)
 
 - **Phonological awareness: say the phoneme, not the letter name.** CH in « chat » = /ʃ/. « cé, ache » only when the
