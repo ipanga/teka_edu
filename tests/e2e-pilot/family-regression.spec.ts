@@ -55,7 +55,19 @@ async function context(browser: Browser, origin: string, state?: Awaited<ReturnT
   await ctx.route("**/*", (r) => (new URL(r.request().url()).hostname.match(/^(localhost|127\.0\.0\.1)$/) ? r.continue() : r.abort()));
   const page = await ctx.newPage();
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(`pageerror ${e.name}`));
+  // WebKit raises a page error for every Next.js RSC prefetch that a navigation cancels (« Fetch API cannot load
+  // <same-origin url>?_rsc=… due to access control checks. », split by WebKit between name and message). It is a
+  // cancelled background fetch, not an application error (diagnosed 2026-12-08, 07-B.1): exactly that pattern on this
+  // origin is set aside and counted; every other page error still fails the test.
+  const host = new URL(origin).host.replace(/[.]/g, "\\.");
+  const prefetchUrl = new RegExp(`^/{0,2}${host}/[^ ]*[?&]_rsc=[^ ]* due to access control checks\\.$`);
+  page.on("pageerror", (e) => {
+    if (/^Fetch API cannot load https?$/.test(e.name) && prefetchUrl.test(e.message)) {
+      test.info().annotations.push({ type: "webkit cancelled prefetch", description: e.message.slice(0, 160) });
+      return;
+    }
+    errors.push(`pageerror ${e.name}: ${e.message.slice(0, 200)}`);
+  });
   return { ctx, page, errors };
 }
 
@@ -117,7 +129,13 @@ async function mailLink(email: string, re: RegExp, after: number): Promise<strin
 
 async function register(page: Page, email: string, suite = ""): Promise<void> {
   const t0 = Date.now();
-  await page.goto(`/inscription${suite}`);
+  try {
+    await page.goto(`/inscription${suite}`);
+  } catch (e) {
+    // The previous step's own client navigation to the same page may still be in flight (WebKit): wait for it instead.
+    if (!/interrupted by another navigation/.test(String(e))) throw e;
+    await page.waitForURL((u) => u.pathname === "/inscription");
+  }
   await page.getByLabel(/adresse e-mail/i).fill(email);
   await page.locator('input[type="password"]').first().fill(PASSWORD);
   for (const cb of await page.locator('input[type="checkbox"]').all()) await cb.check();
