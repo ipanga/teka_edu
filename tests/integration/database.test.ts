@@ -83,10 +83,10 @@ describe("migrations", () => {
     // additive: the separate V2 schema; the legacy readiness marker stays 0023), 0025 (V2 Phase 03 additive: the
     // separate pilot schema teka_v2_pilot; the legacy readiness marker still stays 0023).
     // 0026 (V2 Phase 05-B release track), 0027 (V2 Phase 06 calendar learning days) and 0028 (V2 Phase 07-B.1 resumable
-    // flag and fixture history policy) follow; the marker stays 0023.
-    expect(applied.rows[0]!.n).toBe(30);
+    // flag and fixture history policy) 0029 (V2 Phase 07-C security functions) and 0030 (local Superadmin console) follow; the marker stays 0023.
+    expect(applied.rows[0]!.n).toBe(31);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 30 });
+    expect(again).toEqual({ applied: 0, total: 31 });
     // ALL includes the reviewed latest: the last recorded migration is the journal's 0025 entry (drizzle stores `when`),
     // directly after the accepted Phase 02 0024.
     const journal = JSON.parse(readFileSync(path.join(MIGRATIONS_FOLDER, "meta/_journal.json"), "utf8")) as { entries: { tag: string; when: number }[] };

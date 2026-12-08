@@ -28,8 +28,8 @@ describe("migration 0023: the exact reviewed file, its journal entry and snapsho
 
   it("the journal appends exactly 0023 after 0022 (historical S3 pin; frozen since the 2026-11-21 release); its snapshot is 0022's schema with a new id chained to it", () => {
     const all = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    // V2 Phase 05-B appends 0026, V2 Phase 06 0027, V2 Phase 07-B.1 0028; the historical prefix ends at 0025.
-    expect(all).toHaveLength(30);
+    // V2 Phase 05-B appends 0026, V2 Phase 06 0027, V2 Phase 07-B.1 0028, V2 Phase 07-C 0029 and 0030; the historical prefix ends at 0025.
+    expect(all).toHaveLength(31);
     const j = all.slice(0, 26);
     expect(j[25]!.tag).toBe("0025_v2_pilot");
     // V2 Phase 02 appends exactly ONE additive entry (0024, pinned in the block below), V2 Phase 03 exactly ONE more
@@ -81,13 +81,16 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     const j = journal();
     expect(Object.keys(j).sort()).toEqual(["dialect", "entries", "version"]);
     expect([j.version, j.dialect]).toEqual(["7", "postgresql"]);
-    expect(j.entries).toHaveLength(30);
+    expect(j.entries).toHaveLength(31);
     expect(j.entries[26]!.tag).toBe("0026_v2_release");
     expect(j.entries[26]!.when).toBeGreaterThan(j.entries[25]!.when);
     expect(j.entries[27]!.tag).toBe("0027_v2_calendar_learning_days");
     expect(j.entries[27]!.when).toBeGreaterThan(j.entries[26]!.when);
     expect(j.entries[28]!.tag).toBe("0028_v2_resume_and_history");
     expect(j.entries[28]!.when).toBeGreaterThan(j.entries[27]!.when);
+    expect(j.entries[29]!.tag).toBe("0029_v2_security_admin");
+    expect(j.entries[30]!.tag).toBe("0030_v2_superadmin_console");
+    expect(j.entries[29]!.when).toBeGreaterThan(j.entries[28]!.when);
     j.entries.forEach((e, i) => expect([i, Object.keys(e).sort(), e.idx, e.version, e.breakpoints]).toEqual([i, ["breakpoints", "idx", "tag", "version", "when"], i, "7", true]));
     const e = tail()!;
     expect([e.tag, V2_TAG.test(e.tag)]).toEqual([e.tag, true]);
@@ -102,24 +105,26 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     expect(j.entries.filter((x) => x.tag.startsWith("0025_"))).toHaveLength(1);
   });
 
-  it("the migration folder holds exactly the 30 journal SQL files and the 30 snapshots 0000-0028 + 0030 (0024 chained to 0023, 0025 to 0024, 0026 to 0025, 0027 to 0026, 0028 to 0027, 0030 to 0028, all ids unique)", () => {
+  it("the migration folder holds exactly the 31 journal SQL files and the 31 snapshots 0000-0030 (0024 chained to 0023, 0025 to 0024, 0026 to 0025, 0027 to 0026, 0028 to 0027, 0029 to 0028, 0030 to 0029, all ids unique)", () => {
     const tags = journal().entries.map((e) => e.tag);
     const files = readdirSync(path.join(ROOT, M)).filter((f) => f.endsWith(".sql")).sort();
     expect(files).toEqual(tags.map((t) => `${t}.sql`).sort());
     const snaps = readdirSync(path.join(ROOT, M, "meta")).filter((f) => f.endsWith("_snapshot.json")).sort();
     // 0026_snapshot.json is required like every other entry's; this fails until it is added.
-    expect(snaps).toHaveLength(30);
+    expect(snaps).toHaveLength(31);
     expect(snaps).toEqual(tags.map((t) => `${t.slice(0, 4)}_snapshot.json`).sort());
     type Snap = { id: string; prevId: string; version: string; dialect: string; tables: Record<string, unknown> };
     const all = snaps.map((f) => JSON.parse(read(`${M}meta/${f}`)) as Snap);
     const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
     for (const s of all) expect([s.id, UUID.test(s.id), UUID.test(s.prevId), s.version, s.dialect]).toEqual([s.id, true, true, "7", "postgresql"]);
-    expect(new Set(all.map((s) => s.id)).size).toBe(30);
-    const [s23, s24, s25, s26, s27, s28, s30] = all.slice(23) as [Snap, Snap, Snap, Snap, Snap, Snap, Snap];
-    // TEKA-V2-P07C 0030 (Superadmin console) adds a schema-local table, functions and policies outside the Drizzle schema:
-    // same tables as 0028, new id chained to it (the security stream's 0029, when merged, is inserted before it).
-    expect(s30.prevId).toBe(s28.id);
-    expect(s30.tables).toEqual(s28.tables);
+    expect(new Set(all.map((s) => s.id)).size).toBe(31);
+    const [s23, s24, s25, s26, s27, s28, s29, s30] = all.slice(23) as [Snap, Snap, Snap, Snap, Snap, Snap, Snap, Snap];
+    // 0030 (local Superadmin console) adds a schema-local table and functions outside the Drizzle schema: same tables, chained.
+    expect(s30.prevId).toBe(s29.id);
+    expect(s30.tables).toEqual(s29.tables);
+    // 0029 (security functions, a trigger, one function grant) records no table change: same schema as 0028, chained.
+    expect(s29.prevId).toBe(s28.id);
+    expect(s29.tables).toEqual(s28.tables);
     // 0028 (resumable flag + fixture history policy) adds a function and a policy only, which snapshots do not record:
     // the same schema as 0027 with a new id chained to it.
     expect(s28.prevId).toBe(s27.id);
@@ -449,7 +454,8 @@ describe("the production operator command line (run-lib.ts)", () => {
   it("the repository journal ends at the tag the runbooks pin (a new migration must update them deliberately)", () => {
     const journal = JSON.parse(read("src/server/db/migrations/meta/_journal.json")) as { entries: { tag: string }[] };
     const last = journal.entries.at(-1)!.tag;
-    // V2 Phase 07-B.1 appends 0028 (prepared only; the production runbooks still pin 0027 until an owner-authorized release adopts it).
+    // V2 Phase 07-B.1 appends 0028 and V2 Phase 07-C 0029 (prepared only; the production runbooks still pin 0027 until an
+    // owner-authorized release adopts them).
     // TEKA-V2-P07C appends 0030 (local Superadmin console; prepared only, production runbooks unchanged).
     expect(last).toBe("0030_v2_superadmin_console");
     expect(read("scripts/db/production/run.ts")).toContain("planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag, cmd.acceptChangedApplied)");

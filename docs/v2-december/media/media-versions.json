@@ -1,0 +1,7 @@
+{
+ "schema": "teka-v2-media-versions/1",
+ "note": "Rule O-3: a clip whose bytes differ from an earlier December media root under the same mediaId@version gets the next version. Phase 07-C (2026-12-08, owner decision 15): ps1202-3 INTRO re-worded (bridge from the turtles/leaves of activities 1-2 to the bananas compared in activity 3) -> @2. Correction CANDIDATE, educator/owner review required; the new clip is synthesized and NOT listened to.",
+ "audio": {
+  "MED2-DEC-V-PS-1202-3-INTRO": 2
+ }
+}

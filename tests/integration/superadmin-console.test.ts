@@ -246,6 +246,27 @@ describe("Superadmin console (migration 0030, local fixture mode)", () => {
     }
   });
 
+  it("modules 7 and 9 read through the security stream's 0029 functions inside the page transaction (superadmin only)", async () => {
+    const w = box.w;
+    const { listStaffGrants, auditPage } = await import("@/server/admin/security");
+    const filters = { before: null, limit: 100, actionPrefix: "superadmin.", outcome: null, since: null, until: null };
+    const page = await adminPageAccess(new Headers({ cookie: w.superadmin.cookie }), async ({ tx }) => ({
+      grants: await listStaffGrants(tx, true),
+      audit: await auditPage(tx, filters, randomUUID()),
+    }));
+    expect(page.kind).toBe("ok");
+    if (page.kind !== "ok") return;
+    expect(page.data.grants.status).toBe("ok");
+    expect(page.data.grants.grants!.some((g) => g.role === "superadmin" && g.self)).toBe(true);
+    expect(page.data.audit.status).toBe("ok");
+    expect(page.data.audit.events!.length).toBeLessThanOrEqual(100);
+    expect(page.data.audit.events!.every((e) => e.action.startsWith("superadmin."))).toBe(true);
+    // The loader never runs for editorial staff (closed before SQL).
+    const load = vi.fn(() => Promise.resolve(1));
+    expect(await adminPageAccess(new Headers({ cookie: w.owner.cookie }), load)).toEqual({ kind: "closed" });
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("unknown ids never leak: a random household cursor is just an empty page", async () => {
     const r = await json<{ rows: unknown[] }>(await api.get(box.w.superadmin, `/households?apres=${"f".repeat(8)}-ffff-ffff-ffff-${"f".repeat(12)}`));
     expect(r.rows).toEqual([]);

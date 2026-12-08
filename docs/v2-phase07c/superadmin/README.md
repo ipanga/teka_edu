@@ -17,9 +17,9 @@ SVG sized by attributes). Read-only except ONE write: recording a media review /
 | 4 | Curriculum and calendar | `/admin/programme` | done (classes, calendar versions, school days per month; read only) |
 | 5 | Lesson inventory and edition history | `/admin/lecons` | done (per month × class; event history, keyset pages of 50, actor by ROLE only) |
 | 6 | Media inventory, provenance, rights, review + management | `/admin/medias`, `/admin/medias/revue` | done (filters, 50/page, preview, decision form with step-up + audit) |
-| 7 | Staff roles and revocation | `/admin/roles` | **page built against a marked interface; waits for the SECURITY stream merge** (shows role counts only) |
+| 7 | Staff roles and revocation | `/admin/roles` | done after the security merge (8b35cd1): grant list (role, holder e-mail, dates, account / MFA state; `?revoques=1` adds revoked) read by 0029 `teka_admin_staff_grants` in the page transaction; « Révoquer » form = reason + password + new TOTP (step-up) → `POST /api/v1/admin/security/staff-grants/{id}/revocation` with the actor header |
 | 8 | Editorial publication readiness | `/admin/publication` | done (visible days vs school days per month × class; open gates) |
-| 9 | Restricted audit records | `/admin/journal` | **waits for the SECURITY stream merge** (reads nothing; audit rows of console decisions are already written) |
+| 9 | Restricted audit records | `/admin/journal` | done after the security merge: 0029 `teka_admin_audit_page`, keyset pages of 50 (API max 100), newest first, filters action prefix + outcome; adults by 8-char reference, metadata by keys only; each read audited by SQL |
 | 10 | Backup and restoration status | `/admin/sauvegardes` | done (rehearsal receipts: exit line, steps, verify JSON, commit; never `private/`, keys, dumps or paths) |
 
 Staff-only accounts (staff role, no household): « Mon compte » now shows an « Espace équipe » menu (Mon compte +
@@ -99,22 +99,26 @@ read-only overviews (owner decision listed below if a per-household drill-down i
   `PLACEHOLDER` id segments) are flagged and never eligible; unreviewed assets carry « jamais relu ».
 - Refused attempts are not audited (the refusal rolls back the transaction); noted as a residual.
 
-## Interfaces waiting for the SECURITY stream (modules 7 and 9)
+## Modules 7 and 9 (security stream, merged from `8b35cd1`)
 
-`/admin/roles` and `/admin/journal` render a clearly marked « En attente de l'intégration du volet sécurité » panel
-(`PendingSecurity` in `src/components/admin/AdminShell.tsx`) describing what they will call: a superadmin-only read of
-grants (role, granted / revoked dates, holder designation) and a revocation (reason, MFA, recent authentication, audit,
-no self-revocation of the last superadmin); a paginated restricted audit read with explicit columns and no secrets.
-Their API paths answer 404 until then. To finish: wire the security branch's server operations into these two pages
-(no new SQL is needed on this side).
+- Server side, SQL and API contract: `docs/v2-phase07c/security/README.md` (migration 0029). This branch adds only the
+  pages (`src/app/admin/roles/page.tsx`, `src/app/admin/journal/page.tsx`) and the client form
+  `src/components/admin/StaffRevokeForm.tsx`. No new SQL.
+- Both pages run behind the console gate (proxy + `withAdminPage` + `teka_superadmin.session_ok()`), and the 0029
+  functions re-check superadmin + MFA themselves. The security API has its OWN gate (`canUseV2Foundations()` +
+  database class `fictional_fixture`), independent of `TEKA_SUPERADMIN_CONSOLE`; when it is not configured the pages say
+  so and read nothing.
+- A self-revocation (allowed only if another qualified superadmin remains) ends all of this Superadmin's sessions; the
+  form then goes to the sign-in page.
 
 ## Migration 0030
 
-- Number reserved for this stream; the security stream owns 0029. Journal entry `idx 29`, `when 1797400000000`
-  (deliberately after any 0029 `when`); when 0029 is merged, the coordinator renumbers this entry to `idx 30` and
-  updates the count pins (30 → 31) in `tests/unit/{editorial,production-purpose,phase3e-canonical,lesson-rules,
-  mail-outbox}.test.ts` and `tests/integration/{migrations,database}.test.ts`, and chains `0030_snapshot.json`'s
-  `prevId` to 0029's snapshot id.
+- After the security merge: journal `idx 30`, `when 1797400000000`, after 0029 (`idx 29`, `when 1797300000000`); count pins
+  31 in `tests/unit/{editorial,production-purpose,phase3e-canonical,lesson-rules,mail-outbox}.test.ts` and
+  `tests/integration/{migrations,database}.test.ts`; `0030_snapshot.json` chained to 0029's snapshot.
+- `tests/integration/security-0029-rollback.test.ts` now builds its database exactly at 0029 (journal prefix), since
+  `rollback-0029.sql` refuses unless 0029 is the last migration. Emergency order on a full database: run
+  `rollback-0030.sql` first, then `rollback-0029.sql`.
 - Snapshot `meta/0030_snapshot.json` = 0028's tables with a new id (the new table is outside the Drizzle schema, like
   0028's objects).
 - Self-check inside the migration: 9 migrator definers + 4 teka_authz helpers / 21 functions, owners, search_path,

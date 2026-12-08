@@ -134,7 +134,7 @@ async function register(page: Page, email: string, suite = ""): Promise<void> {
   } catch (e) {
     // The previous step's own client navigation to the same page may still be in flight (WebKit): wait for it instead.
     if (!/interrupted by another navigation/.test(String(e))) throw e;
-    await page.waitForURL((u) => u.pathname === "/inscription");
+    await page.waitForURL((u) => u.pathname === "/inscription" && u.search === new URL(`/inscription${suite}`, "http://x").search);
   }
   await page.getByLabel(/adresse e-mail/i).fill(email);
   await page.locator('input[type="password"]').first().fill(PASSWORD);
@@ -515,7 +515,7 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
     if (process.env.TEKA_QA_EXPECT_CLASS_HISTORY === "1") {
       // Documented intent (TD-6): the earlier class's completed game stays visible, apart from the current class.
       await page.goto(`/app/pilote/progression?enfant=${nf.childId}`);
-      await expect(page.locator("main")).toContainText(msTitle);
+      await expect(page.locator('section[aria-labelledby="p-earlier"]'), "the earlier class's game is listed under « Classes précédentes »").toContainText(msTitle);
       await expect(page.locator("main")).toContainText(GRADE_LABEL_FR.MS);
     } else {
       test.info().annotations.push({ type: "pending", description: "history-visible assertion waits for the enrollment stream (TEKA_QA_EXPECT_CLASS_HISTORY=1)" });
@@ -534,7 +534,7 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
       // also say « déjà fait » is an owner decision (07-B.1 README).
       expect(stage, "a new class enrollment starts the day's game fresh").toBe("none");
       await page.goto(`/app/pilote/progression?enfant=${nf.childId}`);
-      await expect(page.locator("main")).toContainText(msTitle);
+      await expect(page.locator('section[aria-labelledby="p-earlier"]'), "the earlier class's game is listed under « Classes précédentes »").toContainText(msTitle);
     }
     else test.info().annotations.push({ type: "observed", description: `after MS -> GS -> MS the day's earlier MS run shows as: ${stage}` });
     await ctx.close();

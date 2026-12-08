@@ -173,6 +173,7 @@
 .teka-phase01 .act-item .link-btn { align-self: flex-start; }
 .teka-phase01 .badge { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; font-size: 15px; font-weight: 800; background: var(--sun-soft); color: var(--ink); }
 .teka-phase01 .badge--completed { background: var(--leaf-soft); color: var(--leaf-deep); }
+.teka-phase01 .badge--earlier { background: transparent; border: 1px dashed currentColor; }
 .teka-phase01 .badge--in-progress { background: var(--sky); color: var(--sky-deep); }
 .teka-phase01 .home-nav { max-width: 1200px; width: 100%; margin: 18px auto 32px; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 20px; }
 .teka-phase01 .tile { display: inline-flex; align-items: center; gap: 14px; min-height: 84px; padding: 12px 28px 12px 16px; border-radius: 26px; border: 4px solid var(--line); background: var(--paper); box-shadow: var(--lift); font-size: 22px; font-weight: 800; }
@@ -445,8 +446,12 @@
    the bottom edge (where the previous screen's button was clicked) un-hovered it, it dropped back, re-hovered… a
    continuous 2 px shake (318-edition playback 2026-12-08: 5 guided_practice screens never settled). Same remedy as
    D2: an invisible strip under the hovered button, and no hover lift under reduced motion. No .btn is positioned. */
-.teka-phase01 .btn:hover:not(:disabled) { position: relative; }
-.teka-phase01 .btn:hover:not(:disabled)::after { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 8px; }
+/* Only where hover is real (07-C review m3): on touch screens :hover sticks after a tap and the strip could take a tap
+   meant for the element just below. */
+@media (hover: hover) and (pointer: fine) {
+  .teka-phase01 .btn:hover:not(:disabled) { position: relative; }
+  .teka-phase01 .btn:hover:not(:disabled)::after { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .teka-phase01 .btn:hover:not(:disabled):not(:active) { transform: none; }
 }

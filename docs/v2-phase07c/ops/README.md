@@ -1,0 +1,312 @@
+# Phase 07-C ops: release candidate with 0028, production-shaped rehearsal, off-site media backup, resources
+
+Written 2026-12-08 by Claude Code (ops work stream), branch `claude/v2-p07c-ops` from `fed6462`. **Local only.** Nothing
+was deployed, pushed, migrated in production or published. No VPS, Grafana, Better Stack, bucket or real key was
+touched; nobody logged in anywhere. Every key used was a synthetic local rehearsal key. **Self-review only:** no
+fresh-context reviewer has checked this work. CLAUDE.md requires one for release and migration changes, so the
+coordinator must schedule it.
+
+Evidence (append-only): `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07c/ops/`.
+
+## 1. Release-candidate pins (migration 0028; placeholders for 0029 and 0030)
+
+These pins come from `artifacts.json` of the rehearsal run in § 2 (candidate `fed6462`, the exact tree):
+
+| Artifact | SHA-256 / ID |
+|---|---|
+| `git archive fed6462` (build context) | `c8862105f0b2a11732f0ab7f7f34d07bec282d01441cc202c0968fb5a7b4f669` |
+| `meta/_journal.json` (29 entries; the last is `0028_v2_resume_and_history`, `when` 1797200000000) | `c61a1ad7a47a4248ad9d8142c0a7a01d3ba913bf5f4ec85d8b44211a43d27184` |
+| `0024_v2_foundations.sql` | `ed142241b7a12394480858e7ad027fcef33b7d608d4045b2b6d253a83708e00e` |
+| `0025_v2_pilot.sql` | `76d5bdb2a2afc65c758778f637071670d4e365deb6137f30ccc406e01058eeb0` |
+| `0026_v2_release.sql` | `cfd6a59128d79508d48f7f3c8c60bacdb9824c7fd79bbd38c55e16d05526d147` |
+| `0027_v2_calendar_learning_days.sql` | `234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab` |
+| `0028_v2_resume_and_history.sql` (equal to the literal in `rollback-0028.sql`) | `3d778a768ba19e01b9bbee36a555dc1165b8ed26b22bb922d16b80c820bd44e9` |
+| `meta/0028_snapshot.json` | `811e304d1322ba5f227467818d8bd3655c44069c9107255bdf6b78763e62d36a` |
+| `docs/v2-phase07b1/enrollment/rollback-0028.sql` (emergency down script) | `da3628d4e8fe72d673d7cc76df41224e9ef696b7710ae329693b4421b5143d36` |
+| `docs/v2-phase06/rollback-0027.sql` | `d12c3f64fb44f649d2b9aefd2d66689f5ba046f3ed74abb8d91a879c29e0f103` |
+| `deploy/ovh/db/provision-teka-production.sql` | `c4472871bc3a63a35c4fac8c4b95f304ffda187e374cf87c8cb2ac816d0368d5` |
+| `deploy/ovh/compose.production.yaml` (equals the installed V1 Compose SHA `51150d3d…` recorded in `ref/attested-v1.json`) | `51150d3dadbab3c364b1a59da559eddee999faf583d6310043a6891b35731ebd` |
+| `scripts/db/production/run.ts` / `run-lib.ts` | `5863a60c…cd93` / `40b4ccc4…007d` |
+| `scripts/v2/media-backup/teka_media_backup.py` (at fed6462) | `dd8972a84f027d9669a6dd1c9cb6bab706e672739dc2b02250f62222a78df3f0` |
+| Candidate web image `teka-p06c-rh-web:fed6462b144c` (linux/amd64, revision label = commit) | `sha256:6ee0de76317b56b8b07e228b8a4dc25edff4a82692c0ea15fa0d2deea6337ab3` |
+| Candidate production migrator / operator image `teka-p06c-rh-operator:fed6462b144c` (linux/amd64) | `sha256:b7b478b30eaa3a2fb3bc632127e298276a68e657edf9a7674b2c001b716e667c` |
+| Exact V1 rollback image (release `17d3b785…`, linux/amd64) | `sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d` (OCI archive `d297b05f…e2143`, re-hashed) |
+
+The local image IDs are **not** production artifacts. A production release is built by the existing release workflow
+(GitHub candidate artifact, signed offline record, `teka-release.sh`). This rehearsal only shows that the exact tree
+builds and behaves. The production expected final tag becomes
+`--expect-final-tag 0028_v2_resume_and_history`, or the head of the final tree if 0029/0030 are adopted.
+
+**Placeholders.**
+
+- `0029_<security hardening>` belongs to the security stream; `0030_<superadmin>` belongs to the superadmin stream.
+- Neither exists on `fed6462`, so no pin is recorded for them.
+- When the coordinator merges them:
+  1. rerun § 2 on the merged commit with `TEKA_RB_EXPECT_FINAL_TAG=<last tag>`;
+  2. set `TEKA_RH_MIGRATE_STEPS` to the earlier tags;
+  3. extend the down-script dispatch in `operator.sh` (`b2_down_<tag>_copy`) and in `head_down` (run.sh), with
+     catalog expectations for each new migration's objects. Today only 0027 and 0028 have a reviewed down-script check;
+     any other head records `NOT_EXECUTED`.
+- The production runbooks still name `0026`/`0027` as the final tag (`apply-rollback.md` § 2, `PRODUCTION-RUNBOOK.md`).
+  They must be updated deliberately when the final tag is fixed. This stream did not edit them.
+
+### 1.1 Signed-operator procedure for the 0028 (or later) release (nothing here is authorized)
+
+Each **[OWNER]** step needs the owner's explicit written authorization for that step (`DEVELOPMENT_WORKFLOW.md`
+§ 0.5). Stop at the first mismatch. Production is today at V1, migration tag `0023_production_purpose`, release
+`17d3b785` (rehearsal V1 proof), so the release applies 0024 → 0028 in one migrator run.
+
+| # | Gate / step | Who | Evidence required before going on |
+|---|---|---|---|
+| G0 | Human gates G4, G5a–g, G6, G9, G10, G11 decided for what is released; G9 (pilot authorization) signed | Owner | `docs/v2-phase06/OPEN-GATES.md` rows closed by the owner |
+| G1 | Fresh-context review of 0028 (done: `REVIEW-0028.md`, no blocker), of 0029/0030 when they exist, and of this kit diff | Claude (fresh session) | review files |
+| G2 | § 2 rehearsal rerun on the **final** commit: run/smoke/operator 0 failed, V1 `EXACT_VERIFIED`, secret scan 0 hits | Claude (local) | `exit-receipt.json`, `SHA256SUMS` |
+| G3 | Candidate built by the release workflow from the same commit; artifact digest recorded | Owner + CI | candidate run, artifact digest |
+| 1 | **[OWNER]** Pre-migration encrypted DB snapshot (`systemctl start teka-db-snapshot.service`), object key recorded; never between 01:45 and 02:15 UTC | Owner | `TEKA_SNAPSHOT_OK … key=…` line |
+| 2 | **[OWNER]** Media byte check before the change (MEDIA-BACKUP.md § 5 items 1–3) | Owner | compare exit 0 |
+| 3 | **[OWNER]** Deploy the candidate web image with V2 switched off (`teka-release.sh`); readiness 200 | Owner | release record |
+| 4 | **[OWNER]** `… run --rm migrator verify`, then `migrate --backup-sha256=<ciphertext sha of step 1> --expect-final-tag <final tag>`; expect `applied 5` (0024–0028), plus 0029/0030 if adopted | Owner | migrator output |
+| 5 | Migrator `verify` (v2-final facts strict); 0028 contract (§ 2 `head_0028_contract`, read-only SQL) | Owner | output |
+| 6 | **[OWNER, signed]** Calendar, publication (`scripts/operator/v2-release.ts --production`, Ed25519 approval with the pinned owner key, approval file ≤ 64 KiB, ≤ 512 digests), invitations (≤ 5 households), `switches read-only`, then `on` | Owner | signed approvals, receipts |
+| 7 | **[OWNER]** Post-publication media backup with `--required-digests`; off-site copy; record `snapshotSha256` out of band | Owner | heartbeat body / release record |
+| R | Rollback: `switches off` (emergency, no envelope); application rollback to the exact V1 image `sha256:f3000c6b…`. The DB stays forward (0028 is additive), and DB tooling keeps the newer migrator. `rollback-0028.sql` only on an explicit owner decision, as `teka_migrator` | Owner | § 2 B2 rows |
+
+No signing key was used. The rehearsal signs with throw-away Ed25519 keys inside disposable rigs only.
+
+## 2. Production-shaped rehearsal with the exact V1 image (PASSED, local)
+
+Kit changes, commit `864a3d5` (`scripts/v2/phase05c-rehearsal/`):
+
+- `run.sh`:
+  - `TEKA_RH_MIGRATE_STEPS`: a stepwise forward migration, with a fingerprint, a V1-subset check and a learner check
+    after each step;
+  - `head_0028_contract`: owner `teka_migrator`, SECURITY DEFINER, pinned `search_path`, EXECUTE for `teka_app` only and
+    not PUBLIC, the history policy present; as `teka_app`, `edition_event` gives 0 rows and an unknown id answers NULL
+    while the gate is closed;
+  - a media-tool backup and restore stage with `teka_media_backup.py`: an encrypted repository, the DB dump bound to the
+    same snapshot, required digests = the 2 approved manifests, deep verify, a wrong pinned SHA refused, an off-site
+    shaped copy (no `tmp/`, no `.lock`) restored after total loss and compared with the tar restore;
+  - `TEKA_RH_DOWN_SCRIPT`: the head's down script; refused for a superuser; run as `teka_migrator`; catalog check; all
+    rows kept; a second run refused; forward re-apply (`applied 1`); journal equal to the migrated journal; rows kept;
+    0028 contract again; strict least privilege.
+- `operator.sh`: the B2 down-script check dispatches on the head tag (new `b2_down_0028_copy`).
+- `candidate.sh`: records the 0028 down script, the media tool, the steps and the down script.
+
+Command (nohup, receipt):
+
+```sh
+TEKA_RB_EXPECT_FINAL_TAG=0028_v2_resume_and_history TEKA_RH_MIGRATE_STEPS="0026_v2_release 0027_v2_calendar_learning_days" \
+TEKA_RH_DOWN_SCRIPT=docs/v2-phase07b1/enrollment/rollback-0028.sql \
+  nohup bash scripts/v2/phase05c-rehearsal/candidate.sh fed6462 --out <new dir> > <new dir>.driver.log 2>&1 &
+```
+
+Run `…/phase07c/ops/rehearsal-0028-fed6462-r1/`. Receipt `exit-receipt.json`: exit 0. Duration 16:15–16:24Z. Secret
+scan: 47 secrets checked, 0 hits. `SHA256SUMS` (205 files) has SHA-256 `5aac1911…56a6`.
+
+| Rig | Verdict | Steps PASS / FAIL | Not executed (structural, as in 06-C) |
+|---|---|---|---|
+| `run`: V1 at 0023 with real learner rows → backup A → **0023→0026→0027→0028** stepwise → signed release ops, learner V2, emergency off → backup B + media tool → total loss → restore → point A → **0028 down + re-apply** | PASS_WITH_BLOCKERS | 105 / 0 | `v1_rollback_exact_image` (covered by smoke) |
+| `smoke`: exact V1 image `sha256:f3000c6b…` on a production-provisioned, sealed DB migrated by the candidate production migrator to 0028 | PASS_WITH_BLOCKERS | 30 / 0 | `v2_progress_replay` (V1 has no V2 routes) |
+| `operator`: signed operator sequence (pty, pinned key, 10 negative guards), then B2: rollback tooling, backup, restore, wrong/later tag refused, tampered digests refused, **0028 down script on the restored copy**, forward redeploy | PASS_WITH_BLOCKERS | 67 / 0 | `b2_exact_v1_migrator_refusal` (V1 migrator image not archived) |
+
+Facts shown:
+
+- **Data integrity.** At every step (0026, 0027, 0028) the V1 relations stay a strict subset with identical rows and
+  digests. The learner V1 relations are identical from before deployment to point A. After restore they equal backup B.
+- **Down + re-apply.** The 0028 down + re-apply keeps every row (fingerprints equal), leaves journal 28 / head 0027
+  after down, and gives a journal equal to the migrated one after re-apply.
+- **Media.** The media-tool restore is byte-identical to the tar restore, passes the app's `verify-store`, and the
+  restored DB dump SHA equals the dump taken at backup.
+- **Least privilege.** `facts_v2`, `facts_restored` and `facts_reapplied` are strict with no tolerated issue. The 0028
+  function is not PUBLIC-executable. `teka_app` sees 0 `edition_event` rows. Note: `teka_app` does hold a table-level
+  SELECT privilege on `edition_event`; RLS hides the rows. That is the 07-B design, unchanged.
+- **Fail-closed.** All of these are refused:
+  - the down script as superuser, and a second run of it;
+  - wrong and later `--expect-final-tag`;
+  - a changed applied digest, and a changed head digest;
+  - a wrong `--expect-snapshot-sha256`;
+  - the 10 operator negative guards.
+- **Timing.** RTO 12,331 ms and RPO window 2,093 ms. These are fixture timings, not production figures.
+
+Not covered: real Compose and `teka-release.sh` locking, Traefik, Cloudflare, WireGuard, mail, production volume and
+timing; amd64 images under emulation; a V1 image serving a DB with V2 learner rows (the smoke DB has none, as in 06-C).
+
+## 3. Off-site media backup (owner decision 14): built and tested in a Linux/systemd lab
+
+### 3.1 What was written
+
+- `scripts/v2/media-backup/teka_media_offsite.py` (standard library), commands `push | check | pull`:
+  - **Copy set.** Copies only `config.json`, `objects/`, `orphans/`, `index/`, then `snapshots/` last, so a snapshot
+    never arrives before its objects. `tmp/`, `.lock` and anything else are never copied. A plaintext repository is
+    refused (`repo_not_encrypted`).
+  - **Locking.** It takes the repository `.lock` shared, read-only, so it never copies during a backup.
+  - **No overwrite or delete.**
+    - Directory destination: write to `.incoming/` + fsync + `link()`; a partial copy can never appear under a final
+      name, and leftovers are swept on the next run.
+    - S3 destination: `aws s3api put-object` with Content-MD5 and `x-amz-meta-sha256`, optional per-object COMPLIANCE
+      retention, then HEAD must report the same size and digest.
+  - **Ledger.** An append-only JSON-lines ledger reports `local_changed` (tampering with the append-only source) and
+    `remote_conflict`. While a problem exists, new snapshots are held back.
+  - **Commands.**
+    - `check --ledger` re-checks every pushed file at the destination.
+    - `pull` downloads into a new directory and re-hashes each file against its recorded digest. Then
+      `teka_media_backup.py verify --deep --expect-snapshot-sha256` and `restore` (owner side, the Mac).
+  - **Safety.** Credentials only from a file (systemd credential); environment keys are refused. HTTPS endpoint only.
+    One JSON line per run. Exit codes 0 / 1 / 2 / 3 / 4.
+- `scripts/v2/media-backup/tests/test_offsite.py`: 16 tests. `tests/fake_aws.py` is an S3 **stand-in**, not OVHcloud.
+  Full media-backup suite on the macOS host: **84 tests OK** (`-W error`).
+- `docs/v2-phase07c/ops/systemd/`. **This supersedes `docs/v2-phase07b/ops/systemd/`**, whose `ExecStart='exec … >
+  new && mv …'` never ran the `mv`: the `exec` replaces the shell. So `last-run.json` was never written and the
+  heartbeat could never succeed. The lab found it.
+  - `teka-v2-media-backup.service` / `.timer`: the dedicated user `teka-media-backup`, no network, `IPAddressDeny=any`,
+    `PrivateUsers`, `~@privileged @resources`. `OnSuccess=` starts the heartbeat **and** the off-site copy.
+  - `teka-v2-media-offsite.service`: reads the repository read-only, no access to the media root, credentials via
+    `LoadCredential`, network for HTTPS only. Its `ExecStartPost` re-checks the destination against the ledger.
+  - `teka-v2-media-heartbeat@.service` / `teka-v2-media-alert@.service` (templates per job). `notify.sh` takes the URL
+    from a credential and passes it to curl on stdin, never in argv. The heartbeat body is `{snapshot, snapshotSha256}`,
+    the out-of-band record.
+  - `media-offsite.env.example`: non-secret destination arguments.
+- **Repository ownership.**
+  - The repository is `/srv/tootiye/backup/teka-media-backup/teka-v2-media`. Its parent is owned by
+    `teka-media-backup` with mode 0700, because the tool's atomic first-run init needs a writable parent.
+  - The media root stays `root:1000` 0750/0440. It is readable by the backup user only through a POSIX ACL
+    (`setfacl -m u:teka-media-backup:rx` plus the default ACL), not through group 1000.
+- **Retention (proposal).**
+  - Off-site objects get COMPLIANCE retention of 400 days at upload.
+  - No lifecycle expiry on `media/teka-v2/`: media objects stay as long as any DB dump or the live DB can reference
+    them, i.e. never during the pilot year (≈ 2–2.5 GiB/year).
+  - Non-current versions expire after 1 day (none are expected: the tool never overwrites).
+  - Partitioning by academic year (owner decision 12): one prefix per year, e.g. `media/teka-v2/2026-2027/`. This needs
+    no tool change (prefix argument). A closed year's prefix keeps its retention and is never pruned while history can
+    reach it.
+- **Encryption.** Media and DB-dump objects are age-encrypted before they leave the host, with the same recipient as
+  the DB backups or a dedicated one (owner choice). The identity never sits on the VPS. Metadata (snapshots, indexes)
+  is plaintext JSON of digests, sizes and names: no personal data.
+
+### 3.2 Lab: Ubuntu 26.04, systemd 259 as PID 1, Python 3.14.4, age 1.2.1, rsync 3.5.2, rclone 1.60.1 (arm64)
+
+The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one disposable `--privileged
+--network none` container, removed at the end. Lab deviations are listed in `deviations.txt`:
+
+- the fake aws stand-in;
+- a local stub HTTP endpoint for heartbeats;
+- a `ReadWritePaths` drop-in for the stand-in.
+
+Final run `…/phase07c/ops/systemd-lab-r4/`: `exit` = `lab exit=0`, **62/62 PASS** (`steps.tsv`). Runs r1–r3 are kept:
+
+- r1: 12 failures. Two were real: the `exec … && mv` heartbeat bug, and no D-Bus for `systemd-run`. The rest were test
+  flaws.
+- r2: 6 failures. A run in the same second as the init is refused (`stamp_not_newer`); this is an operational note.
+- r3: 61/61 passed, but one step's `tee /dev/stderr` truncated `steps.log`.
+
+| Area | Result |
+|---|---|
+| `systemd-analyze verify` (all units) | exit 0 |
+| `systemd-analyze security` exposure | backup **0.2 SAFE**; off-site **1.2 OK**; heartbeat@ 1.5 OK; alert@ 1.5 OK (`security-*.txt`, offline JSON) |
+| MemoryDenyWriteExecute + `SystemCallFilter=@system-service ~@privileged @resources` | python3 + age **work**: deep verify with age decrypt, and age encrypt, inside the backup unit's sandbox. The negative controls prove both are enforced: a W+X `mmap` gets EACCES; `sched_setaffinity` gets EPERM under the filter (allowed without it). The backup unit itself ran age under them |
+| Timer path | the unit never creates a repository (fails, and the alert fires); owner init as `teka-media-backup`; the unit succeeds → heartbeat with `snapshotSha256` → off-site copy → off-site heartbeat with the **same** SHA; COMPLIANCE retention on every put; no URL in the journal |
+| Failure → alert | recipients drift (`recipients_mismatch`) → unit failed, `/fail` alert, no heartbeat |
+| Interrupted write | backup SIGKILLed mid-run (tmp in use, unit activating) → Result `signal`, alert, off-site NOT started; rerun OK; deep verify of all 3 snapshots OK |
+| Interrupted copy | rsync killed (default, and `--partial --inplace`) and rclone killed: each partial copy **fails** the pinned verify; a rerun completes and passes. **rclone copies in parallel and had published a snapshot whose object was still incomplete** (`object_altered`); rsync, by alphabetical luck, had not reached `snapshots/`. Our tool orders snapshots last |
+| Tampered / incomplete destination | a byte flipped → pull `remote_digest_mismatch`; the off-site unit's ledger check fails → alert. Bytes and metadata both forged → caught by the pinned `verify --expect-snapshot-sha256`. Newest snapshot removed → pinned verify of `latest` refused |
+| Off-site restore (owner procedure) | pull → deep verify pinned → restore pinned → `diff -r` with the live root and `compare`: all exit 0 |
+| Least privilege | repo parent 0700, owned by the backup user; another user cannot list it; the backup user cannot write the media root; the off-site sandbox cannot write the repository or read the media root |
+
+**Finding (documented, not a code change):** `teka_media_backup.py verify --snapshot all` on a copy with **no**
+snapshot exits 0 (nothing to check). Lab step `unpinned_verify_of_empty_copy_passes_finding`. The restore procedure
+must therefore always pin `--snapshot <name>` / `--expect-snapshot-sha256`. An unpinned "verify OK" on a pulled copy
+proves nothing.
+
+Not verified: amd64 (production architecture) under systemd. Real OVH S3 (`aws` CLI v2 under MDWE untested; Content-MD5,
+per-object COMPLIANCE retention and HEAD metadata on OVH not observed). The real Better Stack endpoint. Docker Desktop's
+LinuxKit kernel, not Ubuntu's.
+
+## 4. Reuse of existing OVHcloud backup infrastructure (documentation only)
+
+The sources are:
+
+- the repo docs `deploy/ovh/backup/{README,RECOVERY_RUNBOOK}.md` (§ 12.2);
+- the OVH handoff `migration_ovhcloud/docs/handoffs/OVHCLOUD_BACKUP_AND_DISASTER_RECOVERY_HANDOFF_FOR_TEKA_EDU.md`
+  (live read 2026-11-20);
+- public OVHcloud pages read on 2026-12-08: www.ovhcloud.com/en/vps/, /en/vps/options/, docs.ovhcloud.com guides
+  "using-automated-backups-on-a-vps" (updated 2026-12-04) and "s3-identity-and-access-management" (updated 2026-11-05),
+  and /en/public-cloud/object-storage/.
+
+| Option | What exists | Fits the media backup? | Extra recurring cost |
+|---|---|---|---|
+| **A. Existing Object Storage bucket** `ovh-vps-db-backups-2026` (eu-west-par; versioning on; Object Lock GOVERNANCE 30 d default; SSE; no lifecycle; already used by the WordPress jobs and the Teka DB snapshot job) | yes, documented live | **Yes: recommended.** New prefix `media/teka-v2/`, copy only, COMPLIANCE per object | Storage of ≈ 2–2.5 GiB/year plus the 400-day retention. Object Storage is pay-per-use, so this is an **increment on an existing pay-per-use service, not zero**. The public page advertises no egress fees; the per-GB rate was **not read** (price page truncated) |
+| B. VPS "automated backup" | The public guide says one daily automated backup is included free; the VPS page speaks of a rolling 7 days. The pages conflict (24 h vs 7 d). Replicated 3× **within the same datacentre**. Whole-VPS restore, or mount as a disk. Premium (7 days) "from $1.40/month" | **Not a substitute.** Same datacentre, short retention, no MH-2 byte checks, no out-of-band digest; restoring it overwrites the whole WEB VPS (FootRDC and the others too). Useful only as an extra layer | Included tier free if the owner's WEB VPS plan has it (unknown) |
+| C. VPS snapshot | Paid option "from $0.40/month", manual | No (manual, same infrastructure) | yes |
+| D. DB VPS pulls over the existing forced-command SSH and uploads with the existing profile | `ovh-media-export` forced command exists for the WordPress uploads | Possible fallback without a new S3 user, but it widens the forced-command list (owner approval) and gives the DB VPS root a read path into the Teka repository | none |
+
+What the owner would have to confirm, from the OVH Control Panel (no agent logs in):
+
+1. Option A is acceptable, including the small per-GB Object Storage charge for ≈ 2.5 GiB/year. Read the actual
+   rate and the current billed storage of the bucket; the handoff notes non-current versions may already make it much
+   larger than the visible 22 GB.
+2. Create a **new S3 user** for Teka media, with an explicit policy: PutObject, GetObject, HeadObject and ListBucket on
+   `ovh-vps-db-backups-2026/media/teka-v2/*` only; an explicit **Deny** of DeleteObject, DeleteObjectVersion and
+   BypassGovernanceRetention (the public IAM guide says implicit deny does not bind the bucket owner, so an explicit
+   Deny is needed). Install its key as `/etc/teka-edu-ops/media-offsite-aws-credentials` (root 0600) on the WEB VPS.
+   Whether OVH honours prefix-scoped policies for this bucket's region is in the public guide; confirm it with a test
+   PUT outside the prefix, which must be refused.
+3. Install an `aws` CLI on the WEB VPS by the same method as on the DB VPS, or approve option D instead.
+4. Retention: COMPLIANCE 400 days (irreversible once set) or GOVERNANCE. Add the lifecycle rule for non-current
+   versions **merged** into the existing configuration (a put replaces the whole configuration).
+5. The age recipient: the same as the DB backups, or a dedicated one. A second offline copy of the identity (handoff
+   risk R, still open).
+6. Two Better Stack heartbeats (`teka-v2-media-backup` daily, `teka-v2-media-offsite` daily), with URLs in
+   `/etc/teka-edu-ops/<job>-heartbeat.url` and `-alert.url`.
+7. Whether the WEB VPS plan includes the free daily automated backup (option B), as an extra layer only.
+
+## 5. Resources under 0.75 vCPU / 512 MiB with 512 manifests
+
+Script: `docs/v2-phase07c/ops/scripts/bench-limits.ts`. It uses the app's own `media.ts` and `release-lib.ts`, and the
+07-B.1 generator shape: 1,300 entries per manifest, 60 % carried. It ran in the candidate tools image
+(`teka-p06c-rh-tools:fed6462b144c`, Node v24.22.3, linux/arm64) with these limits:
+
+- `--cpus 0.75 --memory 512m --memory-swap 512m --pids-limit 256`;
+- read-only root, user 1000, no network;
+- the store mounted read-only.
+
+V8 sized its heap limit to **259 MiB** from the cgroup. Raw results: `…/phase07c/ops/resources/*.json`, `exit`.
+
+| Path | Outcome | Memory (anon = process; file = reclaimable page cache of the store) |
+|---|---|---|
+| **Production: canonical per-edition** loads over all 512 digests × 3 rounds (every load a different manifest: the worst case for the LRU of 64) | exit 0, every load ok; median 8.4 ms, p95 95 ms at 0.75 CPU | baseline anon 80.8 MiB → **165 MiB** stable over 3 rounds (heap 70–74 MiB); cgroup current 362 MiB / peak 368 MiB, of which 188 MiB file cache |
+| Release tool `verifyManifestStore` of 512 (operator container) | exit 0, 9.5 s | anon 108 MiB; cgroup 305 MiB incl. 188 MiB cache |
+| Preview-style fixture store, 120 manifests | exit 0, cold 3.6 s | anon 234 MiB, heap 147 MiB |
+| **Preview-style fixture store, 256 and 512 manifests** | **exit 134: V8 "JavaScript heap out of memory"** (not a cgroup OOM) | heap limit 259 MiB reached |
+
+Reading:
+
+1. **Production path at the 512 ceiling: no memory problem by itself.**
+   - The LRU caps the parsed manifests at 64, giving about +85 MiB anon worst case. That is more than the 07-B.1
+     estimate of "≤ 45 MiB": a 1,300-entry parsed index costs about 1.3 MiB here.
+   - Memory is flat from round 1 to round 3, so it does not grow with N.
+   - The cgroup figure includes reclaimable page cache. That cache is reclaimed under pressure and is not an OOM risk.
+   - Added to the measured application peak of 218 MiB at 10 children (CAPACITY-DECISION § 1), the worst case is
+     ≈ 303 MiB anon. That is under the 435 MiB (85 %) gate, but it is an **estimate, not a joint measurement**.
+   - Heap: with Next's own heap plus up to about 55 MiB of parsed manifests against the 259 MiB V8 limit, the joint
+     peak was not measured.
+2. **The fixture (preview) store does not fit 512 MiB beyond roughly 120–250 manifests.** V8 aborts the process. This
+   path is disabled in production (`TEKA_ENV=production`), so it only affects local previews. It is a real limit of
+   "512 accepted" for the preview, so the preview should stay far below it.
+3. **Partitioning by academic year (owner decision 12).**
+   - Keep the per-request rule (one approved manifest per edition).
+   - Each academic year gets its own release-media root, `…/media/v2-release/<yyyy-yyyy>/<digest>/`, and its own
+     approval digest list, so the 512 ceiling and `verifyManifestStore` apply per year.
+   - The backup repository and the off-site prefix follow the same partition (`media/teka-v2/<yyyy-yyyy>/`).
+   - A closed year's root stays read-only and backed up forever (MH-2); history routes resolve through the edition's
+     own approval row, so no cross-year index is needed.
+   - The preview's fixture store should list only the current year.
+   - Not implemented. This is a documented design for the owner's later decision.
+
+## 6. Owner actions genuinely required (none taken)
+
+1. Authorize, or not, each production step of § 1.1 (migration 0024–0028 and later, signed publication, activation).
+2. The § 4 confirmations: the bucket and its cost, the new prefix-scoped S3 user with explicit Deny, the aws CLI on
+   WEB, retention mode, the age recipient, the heartbeats.
+3. Installing the § 3 units and tools on the WEB VPS (user, ACL, repository init with `--encrypt-to`), then a first
+   production off-site restore drill on the Mac, pinned by the out-of-band `snapshotSha256`.
+4. The academic-year partitioning decision (§ 5.3) before a second school year starts.

@@ -1,0 +1,79 @@
+{
+ "schema": "teka-v2-listening-package-spec-07c/1",
+ "profile": "siwis-07b-poc",
+ "base": "evidence:phase07b1/audio (build 5cff2886253c34ff)",
+ "regenerate": {
+  "I-PS-POS-OQLF": {
+   "uid": "I-PS-POS-OQLF-07c",
+   "sampleId": "I-PS-POS-OQLF-07c",
+   "title": "PS 1202, activité 3 : bravo — « plus de » [plys] (régénéré à votre demande)",
+   "expect": "« il y a plus de bananes » avec [plys], s final audible. Seulement cette phrase (quantité affirmative) : la négation « il n'y a plus de » reste [ply].",
+   "issue": {
+    "reported": "07-B.1 (8 décembre), sur le candidat [ply] : « à regénérer » — « Le son exact de « plus de » c'est [plys] »",
+    "cause": "Le candidat 07-B désactivait la règle PLUS-DE-QUANTITY (forme OQLF [ply]) pour comparaison",
+    "fix": "Règle PLUS-DE-QUANTITY active : [plys] dans ce contexte exact ; « plus » n'est pas généralisé (négation [ply], fin de groupe [plyː] inchangées). Nouveau fichier : nouvelle écoute. Note : le candidat I-PS-POS-07b (même phrase, [plys]) a été jugé « correct » le 8 décembre."
+   }
+  }
+ },
+ "sectionH": {
+  "title": "Sons d'animaux réels (candidats sous licence libre)",
+  "intro": "Enregistrements d'animaux réels uniquement, jamais une imitation ni un son synthétique. Pour chaque fichier : licence, auteur, page source, attribution. L'original est conservé intact (empreinte SHA-256) ; vous écoutez une version normalisée (niveau, découpe). L'agent n'a écouté aucun fichier : votre écoute décide (réel ? clair ? sans voix ni musique ? adapté aux 3-6 ans ?). Une licence libre n'est pas une autorisation de droits (porte G4)."
+ },
+ "animalCards": [
+  {"id": "H-CARD-CHIEN", "sound": "chien", "soundId": "animal.chien", "title": "Chien", "label": "chien : deux aboiements, ton non agressif", "request": "REQ-ANIM-CHIEN", "spec": "aboiements réels, 1,5 à 2,5 s", "why": "son réel (reconnaissance)", "usedBy": "PS 11-02 (ps1102-3), PS 01-25 (ps0125-2)", "expect": "Deux aboiements amicaux, un vrai chien."},
+  {"id": "H-CARD-CHAT", "sound": "chat", "soundId": "animal.chat", "title": "Chat", "label": "chat : un ou deux miaulements calmes", "request": "REQ-UNMATCHED-B103AC28", "spec": "miaulements réels, 1 à 3 s", "why": "son réel (reconnaissance)", "usedBy": "PS 01-08 (ps0108-2) ; PS 12-11 et 12-14 utilisent l'imitation", "expect": "Un vrai chat, calme."},
+  {"id": "H-CARD-CHEVRE", "sound": "chevre", "soundId": "animal.chevre", "title": "Chèvre", "label": "chèvre : un bêlement", "request": "REQ-ANIM-CHEVRE", "spec": "bêlement réel, 1,5 à 2,5 s", "why": "son réel (reconnaissance)", "usedBy": "PS 11-02 (ps1102-2), PS 01-25 (ps0125-1)", "expect": "Un seul bêlement clair, si possible."},
+  {"id": "H-CARD-OISEAU", "sound": "oiseau", "soundId": "animal.oiseau", "title": "Petit oiseau", "label": "petit oiseau : pépiements courts", "request": "REQ-ANIM-OISEAU", "spec": "pépiements réels, 2 à 3 s", "why": "son réel (reconnaissance)", "usedBy": "PS 11-02 (ps1102-1)", "expect": "Quelques « cui-cui » d'un petit oiseau."},
+  {"id": "H-CARD-POULE", "sound": "poule", "soundId": "animal.poule", "title": "Poule", "label": "poule : caquètement (« cot-cot »)", "request": "facultatif (DEMANDE-ENREGISTREMENTS § 4)", "spec": "caquètement réel, 1,5 à 3 s", "why": "son réel (reconnaissance ; aujourd'hui imitation par la voix)", "usedBy": "PS 12-14 (ps1214-2), PS 11-26 (ps1126-1), PS 11-04", "expect": "Une vraie poule qui caquette."},
+  {"id": "H-CARD-POUSSIN", "sound": "poussin", "soundId": "animal.poussin", "title": "Poussin", "label": "poussin : piaillements (« piou-piou »)", "request": "REQ-UNMATCHED-98C03F41", "spec": "piaillements réels, environ 2 s", "why": "son réel (reconnaissance)", "usedBy": "PS 01-08 (ps0108-1)", "expect": "De vrais petits « piou-piou » de poussin."},
+  {"id": "H-CARD-SERPENT", "sound": "serpent", "soundId": "animal.serpent", "title": "Serpent qui siffle", "label": "serpent : sifflement réel", "request": "REQ-PHON-S", "spec": "sifflement réel 1 à 2 s ; le modèle pédagogique reste le [s:] d'une voix adulte", "why": "son réel ; jamais un bruit blanc ni un grelot", "usedBy": "GS 12-03 (gs1203-1..3), GS 12-15 : le « sss » de la leçon est un phonème, pas un animal", "expect": "Un vrai serpent. Aucun fichier libre vérifié trouvé sur Wikimedia Commons : voir la liste de téléchargement manuel."},
+  {"id": "H-CARD-COQ", "sound": "coq", "soundId": "animal.coq", "title": "Coq (facultatif)", "label": "coq : un chant (« cocorico »)", "request": "facultatif", "spec": "chant réel, 2 à 3 s", "why": "illustration sonore possible des activités du matin (pas un item noté)", "usedBy": "PS 10-08, GS 10-14, GS 12-28 (ordre des moments, image seulement)", "expect": "Un vrai coq."}
+ ],
+ "excludeReal": {
+  "serpent-1": "generated white noise (Commons « White_noise.ogg »), not a snake: never offered as a real sound"
+ },
+ "segments": {},
+ "activities": [
+  {"id": "A-PS-1202-3", "file": "december/2026-12-02/PS.json", "activity": "ps1202-3", "why": "« plus de » [plys] (votre demande) et l'introduction acceptée (variante B)"},
+  {"id": "A-PS-1102-2", "file": "november/2026-11-02/PS.json", "activity": "ps1102-2", "why": "reconnaissance d'un animal : imitation par la voix puis vrai bêlement (proposition)", "realSoundAfter": {"prompt": "animal.chevre"}},
+  {"id": "A-MS-1202-1", "file": "december/2026-12-02/MS.json", "activity": "ms1202-1", "why": "consignes MS complètes (autant que le modèle)"},
+  {"id": "A-MS-0107-2", "file": "january/2027-01-07/MS.json", "activity": "ms0107-2", "why": "introduction reformulée @2 (07-B, Q-7) dans son activité"},
+  {"id": "A-GS-1202-1", "file": "december/2026-12-02/GS.json", "activity": "gs1202-1", "why": "« le plus de » [plys] et « plus que » en GS"},
+  {"id": "A-GS-1203-3", "file": "december/2026-12-03/GS.json", "activity": "gs1203-3", "why": "phonème [s:] : placeholder d'évaluation locale dans la narration (pas une voix)"}
+ ],
+ "deliveryPolicy": {
+  "status": "PROVISIONAL: pending the owner's blind listening (round 2) and real-device tests (iPhone/iPad Safari, Android Chrome)",
+  "masters": "lossless WAV (narration 22.05 kHz/16-bit as rendered; real sounds 48 kHz/24-bit), kept permanently, append-only",
+  "renditions": {
+   "opus-32k-webm": {"ext": ".webm", "mime": "audio/webm; codecs=\"opus\"", "args": ["-c:a", "libopus", "-b:a", "32k", "-vbr", "on", "-application", "audio"]},
+   "opus-32k-ogg": {"ext": ".ogg", "mime": "audio/ogg; codecs=\"opus\"", "args": ["-c:a", "libopus", "-b:a", "32k", "-vbr", "on", "-application", "audio"]},
+   "opus-48k-webm": {"ext": ".webm", "mime": "audio/webm; codecs=\"opus\"", "args": ["-c:a", "libopus", "-b:a", "48k", "-vbr", "on", "-application", "audio"]},
+   "opus-48k-ogg": {"ext": ".ogg", "mime": "audio/ogg; codecs=\"opus\"", "args": ["-c:a", "libopus", "-b:a", "48k", "-vbr", "on", "-application", "audio"]},
+   "opus-64k-webm": {"ext": ".webm", "mime": "audio/webm; codecs=\"opus\"", "args": ["-c:a", "libopus", "-b:a", "64k", "-vbr", "on", "-application", "audio"]},
+   "opus-64k-ogg": {"ext": ".ogg", "mime": "audio/ogg; codecs=\"opus\"", "args": ["-c:a", "libopus", "-b:a", "64k", "-vbr", "on", "-application", "audio"]},
+   "mp3-64k": {"ext": ".mp3", "mime": "audio/mpeg", "args": ["-c:a", "libmp3lame", "-b:a", "64k"]},
+   "mp3-96k": {"ext": ".mp3", "mime": "audio/mpeg", "args": ["-c:a", "libmp3lame", "-b:a", "96k"]},
+   "mp3-128k": {"ext": ".mp3", "mime": "audio/mpeg", "args": ["-c:a", "libmp3lame", "-b:a", "128k"]},
+   "aac-64k-m4a": {"ext": ".m4a", "mime": "audio/mp4; codecs=\"mp4a.40.2\"", "args": ["-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"]},
+   "aac-96k-m4a": {"ext": ".m4a", "mime": "audio/mp4; codecs=\"mp4a.40.2\"", "args": ["-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart"]},
+   "aac-128k-m4a": {"ext": ".m4a", "mime": "audio/mp4; codecs=\"mp4a.40.2\"", "args": ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]}
+  },
+  "categories": {
+   "narration": {"primary": "opus-32k-webm", "fallback": "mp3-64k", "order": ["opus-32k-webm", "opus-32k-ogg", "mp3-64k"], "candidates": ["opus-32k-webm", "opus-32k-ogg", "mp3-64k", "aac-64k-m4a"], "why": "instructions and feedback: Opus 32k was preferred or equal to WAV in the 07-B.1 blind test (3 narration items, one listener, laptop speakers)"},
+   "sensitive_speech": {"primary": "opus-48k-webm", "fallback": "mp3-96k", "order": ["opus-48k-webm", "opus-48k-ogg", "mp3-96k"], "candidates": ["opus-48k-webm", "opus-48k-ogg", "mp3-96k", "aac-96k-m4a"], "why": "phonemes, minimal pairs, syllables: keep the [s]/[ʃ] band (MP3 64k low-passes it; LSD 31 dB on [s:] in 07-B.1); margin above narration"},
+   "real_sound": {"primary": "opus-64k-webm", "fallback": "mp3-128k", "order": ["opus-64k-webm", "opus-64k-ogg", "mp3-128k"], "candidates": ["opus-64k-webm", "opus-64k-ogg", "mp3-128k", "aac-128k-m4a"], "why": "animal and object sounds: broadband, 48 kHz masters, short files (size cost small)"}
+  }
+ },
+ "blindRound2": [
+  {"id": "G-S-DIAG", "sampleId": "G-S-DIAG-07b1", "category": "sensitive_speech", "title": "[s:] tenu (placeholder d'évaluation locale)"},
+  {"id": "E-PAIN", "sampleId": "E-PAIN-07b", "category": "sensitive_speech", "title": "« pain » / « main » / « bain »"},
+  {"id": "ANIMAL", "sampleId": "REAL:animal.chevre", "category": "real_sound", "title": "Son d'animal réel (chèvre)"}
+ ],
+ "deliverySample": [
+  {"id": "N-PS-INTRO", "sampleId": "I-PS-INTRO-07b1-alt", "category": "narration"},
+  {"id": "N-MS-POS", "sampleId": "I-MS-POS-07b", "category": "narration"},
+  {"id": "S-PHON-S", "sampleId": "G-S-DIAG-07b1", "category": "sensitive_speech"},
+  {"id": "S-PAIR-PAIN", "sampleId": "E-PAIN-07b", "category": "sensitive_speech"},
+  {"id": "R-CHIEN", "sampleId": "REAL:animal.chien", "category": "real_sound"}
+ ]
+}

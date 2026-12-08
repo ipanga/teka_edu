@@ -1,0 +1,57 @@
+# PROPOSAL, NOT INSTALLED (docs/v2-phase07c/ops/README.md § 3; supersedes docs/v2-phase07b/ops/systemd/). WEB VPS.
+# Owner authorization required to install. Daily append-only backup of EVERY manifest root of the V2 media store.
+# The repository is initialised ONCE by the owner (sudo -u teka-media-backup ... backup --encrypt-to <recipients>);
+# the timer never creates one (ExecStartPre check-repo). No identity on the host. On success: heartbeat AND the
+# off-site copy are started; on failure/timeout/kill: the alert.
+[Unit]
+Description=Teka V2 media root backup (append-only, encrypted)
+ConditionPathIsDirectory=/srv/tootiye/production/media/v2-release
+OnFailure=teka-v2-media-alert@teka-v2-media-backup.service
+OnSuccess=teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-offsite.service
+
+[Service]
+Type=oneshot
+User=teka-media-backup
+Group=teka-media-backup
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=6h
+StateDirectory=teka-v2-media-backup
+StateDirectoryMode=0700
+ExecStartPre=/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py check-repo --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --require-encrypted
+ExecStart=/bin/sh -c '/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --label daily --encrypt-to /etc/teka-edu-ops/media-backup-recipients.txt > "$STATE_DIRECTORY/last-run.json.new" && mv "$STATE_DIRECTORY/last-run.json.new" "$STATE_DIRECTORY/last-run.json"'
+ExecStartPost=/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py verify --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --snapshot latest
+ProtectSystem=strict
+ReadWritePaths=/srv/tootiye/backup/teka-media-backup
+ReadOnlyPaths=/srv/tootiye/production/media/v2-release
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+PrivateIPC=yes
+PrivateUsers=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+DevicePolicy=closed
+IPAddressDeny=any
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM

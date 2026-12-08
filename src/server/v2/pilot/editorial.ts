@@ -27,6 +27,7 @@ import { editorialPageMode } from "../../editorial/config";
 import { actorBindingRefusal } from "../../editorial/routes";
 import { editorialRoles, purposeClass } from "../../editorial/service";
 import { json, problem } from "../../http/problem";
+import { recordAudit } from "../../services/audit";
 import { withActor } from "../../http/route";
 import { canUseV2Foundations } from "../feature";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
@@ -131,6 +132,8 @@ const SQL_REFUSALS: Record<string, [number, ProblemCode, string?]> = {
   teka_v2_pilot_foundation_overlap: [409, "editorial_state_conflict"],
   edition_event_once_key: [409, "editorial_state_conflict"],
   edition_event_seq_key: [409, "editorial_state_conflict"],
+  // 0029 trigger edition_event_step_up: no fresh password_totp proof of this session to consume (nothing was kept).
+  teka_v2_pilot_step_up_required: [403, "step_up_required"],
 };
 
 type PgError = { code?: string; constraint?: string };
@@ -153,9 +156,12 @@ export function pilotEditorialAbort(e: unknown, requestId: string): Response | n
   if (pg.code === "42501") return problem(403, "forbidden", { requestId });
   if ((pg.code === "23514" || pg.code === "23505") && pg.constraint && SQL_REFUSALS[pg.constraint]) {
     const [status, code, field] = SQL_REFUSALS[pg.constraint]!;
+    if (code === "step_up_required") return problem(status, code, { requestId });
     return problem(status, code, { requestId, ...(field ? { errors: [{ field: "edition", code: field }] } : {}) });
   }
   if (pg.code === "23503") return problem(422, "validation_failed", { requestId, errors: [{ field: "edition", code: "reference_unknown" }] });
+  // 07-C review M5: a Superadmin revocation of this adult racing this request (deadlock / serialization): nothing was kept.
+  if (pg.code === "40P01" || pg.code === "40001") return problem(409, "version_conflict", { requestId });
   return null;
 }
 
@@ -731,6 +737,24 @@ async function editionForEvent(tx: ContextTx, id: string): Promise<{ sha: string
   return { sha: x.sha, lastKind: x.last_kind, visible: x.visible, route: { gradeCode: x.grade_code, calendarVersionId: x.cpv, assignmentDate: x.d, slot: x.slot }, base: x.base, source: x.source, content: x.content };
 }
 
+/**
+ * Phase 07-C (owner order D, mirror of V1): a publication, a correction publication (supersession) or a withdrawal
+ * needs a FRESH recent-authentication proof (POST /api/v1/account/step-up, password + a new TOTP code, 10 minutes,
+ * one action). Migration 0029's trigger edition_event_step_up consumes it inside SQL with the event insert; a missing
+ * proof aborts the request (403 step_up_required, nothing kept). This locks the session row and its proofs FIRST
+ * (lock order session -> proof, src/server/account/step-up.ts) before any route lock of the event insert.
+ */
+async function lockStepUpProofs(c: PilotCtx): Promise<void> {
+  await c.tx.execute(sql`select s.id from auth_session s where s.id = ${c.actor.sessionId}::uuid and s.user_id = ${c.actor.userId}::uuid for update of s`);
+  await c.tx.execute(sql`select p.id from auth_step_up p where p.session_id = ${c.actor.sessionId}::uuid and p.user_id = ${c.actor.userId}::uuid and p.consumed_at is null for update of p`);
+}
+
+/** The proof the trigger consumed for this request's event (transaction-local; for the audit row only). */
+async function consumedStepUpId(c: PilotCtx): Promise<string | null> {
+  const r = await c.tx.execute<{ id: string | null }>(sql`select nullif(current_setting('teka.pilot_step_up_id', true), '') as id`);
+  return r.rows[0]?.id ?? null;
+}
+
 /** The guarded publication reason: the reviewed digest, the private scope and the owner's own words. */
 export function publicationReason(sha: string, ownerWords: string): string {
   return `Revue explicite sha256:${sha} · portée ${PILOT_PUBLICATION_SCOPE} · ${ownerWords}`;
@@ -765,12 +789,24 @@ export async function publishPilotEdition(c: PilotCtx, editionId: string, b: Pil
        and v.assignment_date = ${ed.route.assignmentDate}::date and v.slot = ${ed.route.slot}`);
   const current = pointer.rows[0]?.edition_id ?? null;
   if (current !== b.expectedVisibleEditionId) throw new PilotEditorialRefusal(409, "version_conflict", [{ field: "expectedVisibleEditionId", code: "route_pointer_moved" }]);
+  await lockStepUpProofs(c);
   const ev = await c.tx.execute<{ id: string; seq: number; recorded_at: string }>(sql`
     insert into teka_v2_pilot.edition_event (edition_id, kind, content_sha256, supersedes_edition_id, resume_policy, reason, actor_user_id, actor_role)
     values (${editionId}::uuid, 'published', ${b.reviewedSha256}, ${b.expectedVisibleEditionId}::uuid, ${b.resumePolicy}, ${publicationReason(b.reviewedSha256, b.ownerWords)},
             ${c.actor.userId}::uuid, 'editorial_owner')
     returning id::text as id, seq, recorded_at::text as recorded_at`);
   const row = ev.rows[0]!;
+  const correction = b.expectedVisibleEditionId !== null;
+  await recordAudit(c.tx, {
+    actorType: "adult",
+    actorUserId: c.actor.userId,
+    action: correction ? "pilot.edition.correction_published" : "pilot.edition.published",
+    outcome: "success",
+    targetType: "v2_pilot_edition",
+    targetId: editionId,
+    requestId: c.requestId,
+    metadata: { eventId: row.id, role: "editorial_owner", contentSha256: b.reviewedSha256, supersededEditionId: b.expectedVisibleEditionId, resumePolicy: b.resumePolicy, stepUpId: await consumedStepUpId(c) },
+  });
   return json(201, {
     edition: "v2_pilot_edition",
     editionId,
@@ -791,11 +827,23 @@ export async function withdrawPilotEdition(c: PilotCtx, editionId: string, b: Pi
   if (ed.sha !== b.reviewedSha256) throw new PilotEditorialRefusal(409, "version_conflict", [{ field: "reviewedSha256", code: "stale_review" }]);
   if (!ed.visible || ed.lastKind !== "published") throw new PilotEditorialRefusal(409, "lesson_not_published");
   const role: PilotStaffRole = c.roles.includes("editorial_owner") ? "editorial_owner" : "pedagogical_admin";
+  await lockStepUpProofs(c);
   const ev = await c.tx.execute<{ id: string; recorded_at: string }>(sql`
     insert into teka_v2_pilot.edition_event (edition_id, kind, content_sha256, supersedes_edition_id, resume_policy, reason, actor_user_id, actor_role)
     values (${editionId}::uuid, 'withdrawn', ${b.reviewedSha256}, null, ${b.resumePolicy}, ${b.reason}, ${c.actor.userId}::uuid, ${role})
     returning id::text as id, recorded_at::text as recorded_at`);
   const row = ev.rows[0]!;
+  await recordAudit(c.tx, {
+    actorType: "adult",
+    actorUserId: c.actor.userId,
+    action: "pilot.edition.withdrawn",
+    outcome: "success",
+    targetType: "v2_pilot_edition",
+    targetId: editionId,
+    reason: b.reason.slice(0, 300),
+    requestId: c.requestId,
+    metadata: { eventId: row.id, role, contentSha256: b.reviewedSha256, resumePolicy: b.resumePolicy, stepUpId: await consumedStepUpId(c) },
+  });
   return json(200, { edition: "v2_pilot_edition", editionId, status: "withdrawn", eventId: row.id, resumePolicy: b.resumePolicy, actorRole: role, recordedAt: row.recorded_at });
 }
 

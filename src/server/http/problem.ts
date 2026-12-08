@@ -115,6 +115,8 @@ const TITLES: Record<ProblemCode, string> = {
   rehearsal_label_required: "Mention ESSAI SYNTHÉTIQUE obligatoire",
   reserved_marker: "Mention réservée interdite dans un contenu réel",
   attribution_required: "Attribution du travail requise",
+  last_superadmin: "Dernier super-administrateur",
+  staff_grant_already_revoked: "Rôle déjà retiré",
 };
 
 export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {

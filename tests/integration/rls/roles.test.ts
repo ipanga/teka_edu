@@ -428,8 +428,22 @@ describe("SECURITY DEFINER inventory and policies", () => {
               has_function_privilege('teka_app', p.oid, 'EXECUTE') as app_exec, pg_get_function_identity_arguments(p.oid) as args
          from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prosecdef order by 1`,
     );
-    // Phase 3D.2: the only other definer owner is teka_editor (its exact inventory: next test).
-    expect(new Set(all.rows.map((x) => x.owner))).toEqual(new Set(["teka_authz", "teka_editor"]));
+    // Phase 3D.2: the only other definer owner is teka_editor (its exact inventory: next test). Phase 07-C (0029): the
+    // migrator owns exactly the three Superadmin security definers (pinned here: search_path, no PUBLIC execute, EXECUTE
+    // for teka_app; behaviour in security-admin.test.ts). Their actor helper teka_admin_actor() is invoker-rights and
+    // owner-only (asserted by the 0029 self-check and security-admin.test.ts).
+    expect(new Set(all.rows.map((x) => x.owner))).toEqual(new Set(["teka_authz", "teka_editor", "teka_migrator"]));
+    const migratorDefiners = all.rows.filter((x) => x.owner === "teka_migrator");
+    expect(migratorDefiners.map((x) => [x.sig, x.config, x.public_exec, x.app_exec])).toEqual([
+      [
+        "teka_admin_audit_page(p_before bigint, p_limit integer, p_action_prefix text, p_outcome text, p_since timestamp with time zone, p_until timestamp with time zone, p_request_id text)",
+        ["search_path=pg_catalog, pg_temp"],
+        false,
+        true,
+      ],
+      ["teka_admin_revoke_staff_grant(p_grant uuid, p_reason text, p_request_id text)", ["search_path=pg_catalog, pg_temp"], false, true],
+      ["teka_admin_staff_grants(p_include_revoked boolean)", ["search_path=pg_catalog, pg_temp"], false, true],
+    ]);
     const r = { rows: all.rows.filter((x) => x.owner === "teka_authz") };
     expect(r.rows.map((x) => x.sig).sort()).toEqual(
       [

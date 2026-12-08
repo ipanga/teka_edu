@@ -90,8 +90,11 @@ describe("Phase 07-B.1: D2 for the round player buttons (« J’ai fini » shook
     const border = Math.max(...declared(top, /^\.teka-phase01 \.btn$/, "border").map(px));
     expect(lift).toBeGreaterThan(0);
     expect(border).toBeGreaterThan(0);
-    expect(declared(top, /^\.teka-phase01 \.btn:hover:not\(:disabled\)$/, "position")).toContain("relative");
-    const strip = top.filter((r) => r.selector.split(",").some((s) => s.trim() === `${HOVER}::after`));
+    // The strip lives only where hover is real (07-C review m3: a sticky :hover after a tap must not catch the next tap).
+    const fine = rules(phase01, { media: /hover:\s*hover\)\s*and\s*\(pointer:\s*fine/ });
+    expect(declared(fine, /^\.teka-phase01 \.btn:hover:not\(:disabled\)$/, "position")).toContain("relative");
+    expect(declared(top, /^\.teka-phase01 \.btn:hover:not\(:disabled\)$/, "position")).not.toContain("relative");
+    const strip = fine.filter((r) => r.selector.split(",").some((s) => s.trim() === `${HOVER}::after`));
     expect(strip).toHaveLength(1);
     const body = strip[0]!.body;
     expect(body).toMatch(/content:\s*""/);

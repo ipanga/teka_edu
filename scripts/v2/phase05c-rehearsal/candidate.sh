@@ -135,9 +135,10 @@ h = lambda p: hashlib.sha256(open(os.path.join(tree, p), "rb").read()).hexdigest
 mig = "src/server/db/migrations"
 j = json.load(open(os.path.join(tree, mig, "meta/_journal.json")))
 r = {"commit": sha, "gitArchiveSha256": ctx, "expectFinalTag": tag, "kitCheckoutHead": os.environ.get("KIT_HEAD"),
+     "migrateSteps": os.environ.get("TEKA_RH_MIGRATE_STEPS"), "downScript": os.environ.get("TEKA_RH_DOWN_SCRIPT"),
      "journal": {"path": mig + "/meta/_journal.json", "sha256": h(mig + "/meta/_journal.json"), "entries": len(j["entries"]), "lastTag": j["entries"][-1]["tag"]},
      "migrations": [{"tag": e["tag"], "when": e["when"], "sha256": h(f"{mig}/{e['tag']}.sql")} for e in j["entries"]],
-     "files": {p: h(p) for p in ("docs/v2-phase06/rollback-0027.sql", "deploy/ovh/db/provision-teka-production.sql",
+     "files": {p: h(p) for p in ("docs/v2-phase06/rollback-0027.sql", "docs/v2-phase07b1/enrollment/rollback-0028.sql", "scripts/v2/media-backup/teka_media_backup.py", "deploy/ovh/db/provision-teka-production.sql",
                "deploy/ovh/backup/tests/fixtures/recovery_source_data.sql", "Dockerfile", "package-lock.json",
                "tools/production-migrator/package-lock.json", "deploy/ovh/compose.production.yaml", "deploy/ovh/compose.migrator-v2.yaml",
                "scripts/db/production/run.ts", "scripts/db/production/run-lib.ts") if os.path.exists(os.path.join(tree, p))}}

@@ -68,7 +68,11 @@ const statusOf = (r: EditionRow): Status => (r.withdrawn ? "withdrawn" : r.super
 /** Fixture publication tool from the key pattern (inference only, labelled as such). */
 export function fixtureToolOf(lessonKey: string, versionNo: number): string {
   if (/^pilot\.(ps|ms|gs)\.[a-z0-9-]+$/.test(lessonKey))
-    return versionNo === 1 ? "Phase 03 pilot seed (content/v2/pilot baseline)" : "fixture editorial API, later version (source file not located in Git)";
+    return versionNo === 1
+      ? "Phase 03 pilot seed (content/v2/pilot baseline)"
+      : versionNo === 2
+        ? "fixture editorial API via the Phase 03 restore scratch publish-art.mjs (2026-12-04; recovered in 07-C, source content/v2/pilot/*-edition-2.json)"
+        : "fixture editorial API, later version (source file not located in Git)";
   if (lessonKey.startsWith("pilot.september.")) return "docs/v2-phase04/tools/publish-batch.mjs";
   if (/^pilot\.(october|november|december|january)\./.test(lessonKey)) return versionNo === 1 ? "docs/v2-december/tools/publish-december.mjs" : "docs/v2-december/tools/publish-december.mjs --correct";
   if (lessonKey.startsWith("synthetic.future.")) return "package-builder synthetic-future (test fixture)";

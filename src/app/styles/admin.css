@@ -31,7 +31,6 @@
 .sa-warn { background: var(--oka-sun-soft); color: var(--oka-ink); }
 .sa-bad { background: var(--oka-paper); color: var(--oka-terra); border: 1px solid var(--oka-terra); }
 .sa-info { background: var(--oka-sky); color: var(--oka-sky-deep); }
-.sa-pending h2 { display: flex; align-items: center; gap: 8px; }
 .sa-filters { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); align-items: end; }
 .sa-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sa-blockers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -51,3 +50,9 @@
 @media (max-width: 560px) {
   .sa-kv { grid-template-columns: minmax(0, 1fr); }
 }
+/* Module 7: staff grants and their revocation form (07-C security merge). */
+.sa-grants { list-style: none; margin: 0; padding: 0; }
+.sa-grant { border-top: 2px solid var(--oka-line-soft); padding-top: 14px; }
+.sa-grant h3 { margin: 0; overflow-wrap: anywhere; }
+.sa-revoke > summary { cursor: pointer; font-weight: 700; color: var(--oka-terra); }
+.sa-revoke[open] > summary { margin-bottom: 12px; }

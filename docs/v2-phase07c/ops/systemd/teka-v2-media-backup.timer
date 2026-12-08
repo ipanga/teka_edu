@@ -1,0 +1,11 @@
+# PROPOSAL, NOT INSTALLED. After the shared 02:00 UTC DB backup (DB first, media second; MEDIA-BACKUP.md § 4.1).
+[Unit]
+Description=Daily Teka V2 media root backup
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

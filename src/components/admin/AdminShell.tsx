@@ -98,17 +98,3 @@ export function Stat({ value, label, sub }: { value: number | string; label: str
 }
 
 /** A module waiting for the SECURITY stream (07-C): the page names the interface it will use, shows no data. */
-export function PendingSecurity({ what, contract }: { what: string; contract: ReactNode }) {
-  return (
-    <section className="card stack sa-pending" aria-labelledby="pending-h">
-      <h2 id="pending-h">
-        <Icon name="clock" /> En attente de l’intégration du volet sécurité
-      </h2>
-      <p>{what}</p>
-      <div className="notice notice-ochre">
-        <Icon name="info" />
-        <div className="notice-body">{contract}</div>
-      </div>
-    </section>
-  );
-}
