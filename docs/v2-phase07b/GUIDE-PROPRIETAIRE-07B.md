@@ -22,6 +22,7 @@ Mot de passe de **tous** les comptes : `JardinOka-2027-test`
 |---|---|
 | `parent.exemple@exemple.test` | Famille Exemple : **Amani (Petite section), Bisi (Moyenne section), Kito (Grande section)**. Chacun a 22 journées terminées (septembre à janvier). Le 20 janvier, la partie de Bisi est **commencée et interrompue**. |
 | `parent.nouveau@exemple.test` | Parent sans enfant : première utilisation. |
+| `aidant.exemple@exemple.test` | **Aidant** (invité par la famille Exemple) : voit et fait jouer **Amani et Bisi** seulement (Kito non confié) ; ne peut ni ajouter, ni modifier, ni changer de classe, ni inviter. Ajouté en 07-B.1. |
 | `editeur.demo@exemple.test` | Équipe pédagogique (code à 6 chiffres du panneau de test après le mot de passe). |
 | `admin.demo@exemple.test` | Administration (même chose). |
 
