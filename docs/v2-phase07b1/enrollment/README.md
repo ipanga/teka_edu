@@ -48,8 +48,10 @@ The function cannot check the caller's attempts (`lesson_attempt` is FORCE RLS w
 `teka_migrator` may not execute `teka_ctx_user()`); edition ids are random and only learnt for editions the family may read.
 
 ### TD-6 (0028 policy for fixture DBs + app)
-- 0028 policy `lesson_edition_family_history`: the fixture twin of the canonical 0026 history policy (fictional_fixture DB,
-  family gate open, an attempt of a readable child exists). Canonical/production behaviour is unchanged.
+- 0028 policy `lesson_edition_family_history`: the fixture twin of the canonical 0026 history policy (`family_open(false)` and
+  NOT `teka_v2_release.canonical_db()`, i.e. a fictional_fixture DB with the family gate open; an attempt of a readable
+  child exists). It deliberately never references `public.teka_database_purpose_class()` directly: the first full
+  integration run showed such a dependency makes that helper undroppable and broke the purpose-closure test. Canonical/production behaviour is unchanged.
 - `pilotEnrollmentHistory` + `pilotProgressView.history`: closed V2 enrollments (class, year, closing date) with their runs
   (title when the edition is readable and re-validates, else date only). Page: « Classes précédentes », read-only, apart
   from the current class. Current-class lessons completed in an earlier enrollment are marked « déjà terminé dans une
@@ -72,6 +74,9 @@ Rehearsal on `teka_test_p07b1_enrollment` (pg_dump of `teka_test_p07a_owner`, re
 2. `migrate` as teka_migrator: 1 applied, 29 recorded (`rehearsal-0028/migrate-up.log`, `after-up.txt`).
 3. App after 0028: v2 offered « Jouer/Commencer », run null; starting it → v1 attempt `ended` cursor 0, v2 `in_progress` (`resume-01/02`, `bisi-0120-attempts-after-start.txt`).
 4. Rollback on a disposable second clone: superuser refused; teka_migrator rc 0; second run refused; data counts unchanged (670 attempts, 34 sidecar rows); **schema identical to pre-0028** (`diff` empty); re-apply forward OK; clone dropped (`rollback-rehearsal.log`).
+5. After the policy correction (commit 2779c5c, new digest 3d778a76…): steps 2–4 repeated on a FRESH clone in
+   `rehearsal-0028-final/` (migrate-up exit 0, journal hash matches, v2 offered with run null and no « Reprendre », start
+   → v1 `ended`/v2 `in_progress`, rollback rehearsal exit 0, schema IDENTICAL, re-apply OK).
 
 ## 4. Tests (see the final report for exit codes)
 - Unit: `tests/unit/v2-enrollment-class.test.ts` (class rule, down-script digest) + pin updates.
