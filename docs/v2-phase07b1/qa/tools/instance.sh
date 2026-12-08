@@ -3,6 +3,7 @@
 # usage:
 #   instance.sh clone <db>                          create <db> (teka_test_p07b1_qa*) from teka_test_p07a_owner if absent
 #   instance.sh start <port> <db> <build> <day> [v2|v1]   serve <build>/server.js (v1: V2 + editorial features OFF)
+#                                                          QA_DB_PORT=<n>: connect through a local counting proxy
 #   instance.sh stop <port>   |   instance.sh drop <db>   |   instance.sh reset-limits <db>
 set -euo pipefail; umask 077
 Q=/Users/Apple/Documents/AppDev/Flutter/teka_edu-qa-p07b1
@@ -35,12 +36,15 @@ import json,sys,shlex
 src,out,day,mode,port,db=sys.argv[1:7]
 e={k:v for k,v in json.load(open(src)).items() if not k.startswith("__")}
 e["DATABASE_URL"]=e["DATABASE_URL"].rsplit("/",1)[0]+"/"+db
+import os,re
+if os.environ.get("QA_DB_PORT","").isdigit():  # TD-14 counting proxy (pg-count-proxy.mjs), loopback only
+    e["DATABASE_URL"]=re.sub(r"@127\.0\.0\.1:\d+/", "@127.0.0.1:"+os.environ["QA_DB_PORT"]+"/", e["DATABASE_URL"])
 if mode=="v1":
     for k in ("TEKA_V2_FOUNDATION","TEKA_EDITORIAL_FEATURE","TEKA_V2_PILOT_MEDIA_ROOT","TEKA_V2_PILOT_MEDIA_MANIFESTS"): e.pop(k,None)
 e.update(NODE_ENV="production",PORT=port,HOSTNAME="localhost",APP_ORIGIN=f"http://localhost:{port}",BETTER_AUTH_URL=f"http://localhost:{port}",TEKA_V2_PILOT_FIXTURE_DAY=day)
 open(out,"w").write("".join(f"export {k}={shlex.quote(str(v))}\n" for k,v in e.items()))
 PY
-  ( set -a; source "$envfile"; rm -f "$envfile"; [ -z "${TEKA_QA_DATABASE_URL_OVERRIDE:-}" ] || export DATABASE_URL="$TEKA_QA_DATABASE_URL_OVERRIDE"; cd "$build"; PATH=/usr/bin:/bin nohup "$NODE" server.js >>"$Q/logs/app-$port.log" 2>&1 & echo $! > "$Q/app-$port.pid" )
+  ( set -a; source "$envfile"; rm -f "$envfile"; cd "$build"; PATH=/usr/bin:/bin nohup "$NODE" server.js >>"$Q/logs/app-$port.log" 2>&1 & echo $! > "$Q/app-$port.pid" )
   for i in $(seq 1 120); do [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:$port/api/health/ready)" = 200 ] && { echo "app ready on $port db=$db day=$day mode=$mode"; exit 0; }; sleep 0.5; done
   echo "app not ready on $port" >&2; exit 1;;
 stop)

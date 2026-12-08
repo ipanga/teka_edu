@@ -19,6 +19,7 @@ function named(text: string): RegExp {
 
 /** GET of a same-origin JSON API from the page (cookies of the context); status + body. */
 export async function apiGet<T = any>(page: Page, url: string): Promise<{ status: number; body: T | null }> {
+  if (page.url() === "about:blank") await page.goto("/app/pilote"); // relative fetches need the app's origin
   return page.evaluate(async (u) => {
     const res = await fetch(u, { cache: "no-store", credentials: "same-origin", headers: { Accept: "application/json" } });
     return { status: res.status, body: res.ok ? await res.json() : null };
@@ -27,6 +28,7 @@ export async function apiGet<T = any>(page: Page, url: string): Promise<{ status
 
 /** A same-origin write from the page (origin header set by the browser), returning only the status and problem code. */
 export async function apiSend(page: Page, method: string, url: string, body: unknown): Promise<{ status: number; code: string | null }> {
+  if (page.url() === "about:blank") await page.goto("/app/pilote");
   return page.evaluate(
     async ({ method, url, body }) => {
       const res = await fetch(url, {

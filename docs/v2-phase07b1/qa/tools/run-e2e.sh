@@ -37,7 +37,7 @@ fx=$(mktemp "$Q/private/e2e-fx.XXXXXX"); trap 'rm -f "$fx"' EXIT
     'other', (select json_build_object('householdId', household_id, 'childId', id, 'name', preferred_name) from other))" > "$fx" || finish 3 "fixture failed"
 cd "$REPO"
 TEKA_QA_REGRESSION=fixture TEKA_QA_DAY=$day TEKA_QA_FIXTURE=$fx TEKA_QA_BROWSER=$browser \
-  node node_modules/@playwright/test/cli.js test -c playwright.family-regression.config.ts > "$out/e2e.log" 2>&1; rc=$?
+  node node_modules/@playwright/test/cli.js test -c playwright.family-regression.config.ts ${TEKA_QA_GREP:+-g "$TEKA_QA_GREP"} > "$out/e2e.log" 2>&1; rc=$?
 cp test-results/v2-family-regression/report.json "$out/report.json" 2>/dev/null
 python3 - "$out/report.json" > "$out/summary.txt" 2>&1 <<'PY'
 import json,sys
