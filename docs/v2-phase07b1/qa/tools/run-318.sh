@@ -16,13 +16,13 @@ export PATH=/Users/Apple/.nvm/versions/node/v24.23.0/bin:$PATH
 export PLAYWRIGHT_BROWSERS_PATH=/Users/Apple/Documents/AppDev/Flutter/teka_edu-local-pg/playwright-browsers
 mkdir -p "$out/days"; rm -f "$out/exit"
 log() { echo "$(date -u +%FT%TZ) $*" >> "$out/run.log"; }
-finish() { "$Q/instance.sh" stop $PORT >/dev/null 2>&1; echo "exit=$1 at=$(date -u +%FT%TZ) $2" > "$out/exit"; exit "$1"; }
+finish() { "$TOOLS/instance.sh" stop $PORT >/dev/null 2>&1; echo "exit=$1 at=$(date -u +%FT%TZ) $2" > "$out/exit"; exit "$1"; }
 source /Users/Apple/Documents/AppDev/Flutter/teka_edu-owner-preview/private/cluster.env
 DBURL="${DATABASE_ADMIN_URL%/*}/$DB"
 log "build=$build engine=$engine repo=$REPO head=$(git -C "$REPO" rev-parse HEAD)"
-"$Q/instance.sh" stop $PORT >/dev/null 2>&1
-if [ "${QA_KEEP_DB:-0}" != 1 ]; then "$Q/instance.sh" drop $DB >> "$out/run.log" 2>&1; fi
-"$Q/instance.sh" clone $DB >> "$out/run.log" 2>&1 || finish 3 "clone failed"
+"$TOOLS/instance.sh" stop $PORT >/dev/null 2>&1
+if [ "${QA_KEEP_DB:-0}" != 1 ]; then "$TOOLS/instance.sh" drop $DB >> "$out/run.log" 2>&1; fi
+"$TOOLS/instance.sh" clone $DB >> "$out/run.log" 2>&1 || finish 3 "clone failed"
 /opt/homebrew/bin/psql -X -w -q -t -A -v ON_ERROR_STOP=1 -d "$DBURL" -c "
   select coalesce(json_agg(x order by x.date, x.grade), '[]') from (
     select v.assignment_date::text as date, v.grade_code as grade, e.id::text as edition_id, e.lesson_key, e.version_no, e.activity_count
@@ -34,11 +34,11 @@ log "days=${#days[@]} editions=$(python3 -c "import json,sys;print(len(json.load
 sfx=""; [ "$engine" = chromium ] || sfx="-$engine"
 first=1; pass=0; fail=0
 for d in "${days[@]}"; do
-  "$Q/instance.sh" stop $PORT >/dev/null 2>&1
-  if ! "$Q/instance.sh" start $PORT $DB "$build" "$d" >> "$out/run.log" 2>&1; then log "$d start failed"; fail=$((fail+1)); continue; fi
+  "$TOOLS/instance.sh" stop $PORT >/dev/null 2>&1
+  if ! "$TOOLS/instance.sh" start $PORT $DB "$build" "$d" >> "$out/run.log" 2>&1; then log "$d start failed"; fail=$((fail+1)); continue; fi
   if [ $first = 1 ]; then
-    "$Q/instance.sh" reset-limits $DB >/dev/null
-    node "$Q/private/signin.mjs" $ORIGIN parent.exemple@exemple.test >> "$out/run.log" 2>&1 || finish 4 "sign-in failed"
+    "$TOOLS/instance.sh" reset-limits $DB >/dev/null
+    node "$TOOLS/signin.mjs" $ORIGIN parent.exemple@exemple.test "$Q/private/cookie-$PORT.txt" >> "$out/run.log" 2>&1 || finish 4 "sign-in failed"
     /opt/homebrew/bin/psql -X -w -q -t -A -v ON_ERROR_STOP=1 -d "$DBURL" -c "
       select json_build_object('children', json_agg(json_build_object('grade', e.grade_code, 'id', c.id)))
         from public.child_profile c join teka_v2.child_grade_enrollment e on e.child_id = c.id and e.closed_at is null
@@ -52,6 +52,6 @@ import json,sys; d=json.load(sys.stdin); d['cookie']=open(sys.argv[1]).read().st
   if [ $? = 0 ]; then pass=$((pass+1)); else fail=$((fail+1)); fi
   log "$d done pass=$pass fail=$fail"
 done
-"$Q/instance.sh" stop $PORT >/dev/null 2>&1
+"$TOOLS/instance.sh" stop $PORT >/dev/null 2>&1
 python3 "$TOOLS/ledger.py" "$out" "$engine" >> "$out/run.log" 2>&1; lrc=$?
 [ $fail = 0 ] && [ $lrc = 0 ] && finish 0 "days_passed=$pass days_failed=$fail" || finish 1 "days_passed=$pass days_failed=$fail ledger_rc=$lrc"
