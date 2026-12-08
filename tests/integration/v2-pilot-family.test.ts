@@ -32,7 +32,7 @@ import { learningAbort } from "@/server/learning/http";
 import { refusalAsNull } from "@/server/pages/v2-family";
 import { childClassesOf, classLabel } from "@/server/services/child-class";
 import { today } from "@/server/services/learning";
-import { pilotCalendarView, pilotEnrollmentHistory, pilotProgressView } from "@/server/v2/pilot/library";
+import { pilotCalendarView, pilotEnrollmentHistory, pilotLibraryView, pilotProgressView } from "@/server/v2/pilot/library";
 import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_ROOT_ENV } from "@/server/v2/pilot/media";
 import { mediaRefKey } from "@/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "@/shared/contracts/v2/pilot";
@@ -980,6 +980,49 @@ describe("TEKA-V2-P07B1 enrollment: canonical class (TD-1), history after a clas
     expect(await readIn(ownerB, (actor, tx) => refusalAsNull(() => pilotProgressView(tx, actor, cid)))).toBeNull();
     expect(await readIn(ownerB, (actor, tx) => refusalAsNull(() => pilotCalendarView(tx, actor, cid)))).toBeNull();
     expect(await readIn(ownerB, (_actor, tx) => pilotEnrollmentHistory(tx, hidA, cid))).toEqual([]);
+  });
+
+  it("TEKA-V2-P07C decision 6: back in the same class after a change, the class starts fresh; calendar, library, daily view and progress agree (earlier completion is a neutral, uncounted marker)", async () => {
+    const cid = await pilotChild("Nzuzi");
+    const v0 = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
+    const plan = v0.plans[0]!;
+    expect((await playAll(ownerA, cid, await openSnap(ownerA, cid, plan.lessonVersionId))).stage).toBe("complete");
+    const change = async (gradeCode: "PS" | "MS", replaceEnrollmentId: string) =>
+      api.enroll(ownerA, cid, { gradeCode, academicYear: YEAR, calendar: { profileId: PILOT_FIXTURE_CALENDAR_PROFILE_ID, versionNo: 1 }, startDate: null, replaceEnrollmentId });
+    expect((await change("MS", v0.placement.enrollmentId!)).status).toBe(201);
+    const vMs = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
+    expect((await change("PS", vMs.placement.enrollmentId!)).status).toBe(201);
+
+    // Daily view: the same edition is offered again, with no run of the earlier class (no « Recommencer », no snapshot).
+    const v1 = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${plan.lessonVersionId}`)));
+    expect(v1.placement.enrollmentId).not.toBe(v0.placement.enrollmentId);
+    const again = v1.plans.find((p) => p.lessonVersionId === plan.lessonVersionId)!;
+    expect(again.run).toBeNull();
+    expect(v1.session).toMatchObject({ lessonVersionId: plan.lessonVersionId, snapshot: null, history: [] });
+
+    const got = await readIn(ownerA, async (actor, tx) => ({
+      cal: await pilotCalendarView(tx, actor, cid),
+      lib: await pilotLibraryView(tx, actor, cid),
+      prog: await pilotProgressView(tx, actor, cid),
+    }));
+    const calLesson = got.cal.days.flatMap((d) => d.lessons).find((l) => l.lessonVersionId === plan.lessonVersionId)!;
+    const libEntry = got.lib.entries.find((e) => e.lessonVersionId === plan.lessonVersionId)!;
+    const progLesson = got.prog.lessons.find((l) => l.lessonVersionId === plan.lessonVersionId)!;
+    // One rule everywhere: status = the current class's (new); the earlier completion is the separate marker.
+    expect([calLesson.status, calLesson.doneEarlier]).toEqual(["new", true]);
+    expect([libEntry.status, libEntry.doneEarlier]).toEqual(["new", true]);
+    expect([progLesson.status, progLesson.doneEarlier, progLesson.runs, progLesson.activitiesDone]).toEqual(["new", true, 0, 0]);
+    // Nothing of the earlier class counts toward the current one; it is all under « Classes précédentes ».
+    expect(got.prog.lessons.filter((l) => l.status !== "new")).toEqual([]);
+    expect(got.cal.days.flatMap((d) => d.lessons).filter((l) => l.status !== "new")).toEqual([]);
+    expect(got.prog.history.map((h) => h.gradeCode)).toEqual(["MS", "PS"]);
+    expect(got.prog.history[1]!.lessons).toEqual([expect.objectContaining({ editionId: plan.lessonVersionId, status: "completed" })]);
+
+    // Playing it now records it in the CURRENT class: then it is « completed » there and the marker goes away.
+    expect((await playAll(ownerA, cid, await openSnap(ownerA, cid, plan.lessonVersionId))).stage).toBe("complete");
+    const after = await readIn(ownerA, async (actor, tx) => ({ cal: await pilotCalendarView(tx, actor, cid), lib: await pilotLibraryView(tx, actor, cid) }));
+    expect(after.cal.days.flatMap((d) => d.lessons).find((l) => l.lessonVersionId === plan.lessonVersionId)).toMatchObject({ status: "completed", doneEarlier: false });
+    expect(after.lib.entries.find((e) => e.lessonVersionId === plan.lessonVersionId)).toMatchObject({ status: "completed", doneEarlier: false });
   });
 
   it("edition_resumable (0028): EXECUTE for teka_app only, SECURITY DEFINER, one boolean per edition (the guard's rule), NULL while the family gate is closed; edition_event stays staff-only", async () => {

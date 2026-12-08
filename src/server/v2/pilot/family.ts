@@ -613,8 +613,10 @@ function planWire(p: Plan, gradeCode: PilotGrade): PilotPlanWire {
  * run of this child (newest first). `focus` is the successor answered to a resent replay intent, which may no
  * longer be the latest run once a later replay exists.
  */
-async function sessionOf(tx: ContextTx, scope: Scope, edition: EditionRow, lesson: PilotPlayerLesson, focus: AttemptRow | null = null): Promise<PilotSessionWire> {
-  const runs = await attemptsOf(tx, scope, { editionId: edition.id });
+async function sessionOf(tx: ContextTx, scope: Scope, edition: EditionRow, lesson: PilotPlayerLesson, focus: AttemptRow | null = null, enrollmentId?: string): Promise<PilotSessionWire> {
+  // TEKA-V2-P07C (owner decision 6): a lesson offered to the CURRENT class shows only that enrollment's runs; a run of an
+  // earlier class never becomes its snapshot (it stays under « Classes précédentes »).
+  const runs = await attemptsOf(tx, scope, { editionId: edition.id, ...(enrollmentId ? { enrollmentId } : {}) });
   if (focus !== null && focus.edition_id !== edition.id) throw new Error("a focused pilot run belongs to another edition");
   const shown = focus ?? runs[0] ?? null;
   return {
@@ -674,7 +676,7 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   let session: PilotSessionWire | null = null;
   if (lessonVersionId !== null) {
     const plan = plans.find((p) => p.edition.id === lessonVersionId);
-    if (plan) session = await sessionOf(tx, scope, plan.edition, plan.lesson);
+    if (plan) session = await sessionOf(tx, scope, plan.edition, plan.lesson, null, route?.enrollmentId);
     else {
       const editionId = normalizeUuid(lessonVersionId);
       // History: an edition this child has a run on (RLS decides whether it is still readable).
@@ -867,7 +869,7 @@ export async function openPilotRun(tx: ContextTx, actor: Identity, childId: stri
   if (ws.route.enrollmentId !== first.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_changed" }]);
   const plan = (await plansFor(tx, ws, ws.route, ws.day)).find((p) => p.edition.id === action.lessonVersionId) ?? notOffered();
 
-  const answer = async (status: 200 | 201): Promise<PilotOk<PilotOpenBody>> => ({ kind: "ok", status, body: { session: await sessionOf(tx, ws, plan.edition, plan.lesson) } });
+  const answer = async (status: 200 | 201): Promise<PilotOk<PilotOpenBody>> => ({ kind: "ok", status, body: { session: await sessionOf(tx, ws, plan.edition, plan.lesson, null, ws.route.enrollmentId) } });
   const latest = (await attemptsOf(tx, ws, { editionId: plan.edition.id, enrollmentId: ws.route.enrollmentId }))[0] ?? null;
   if (latest) return answer(200);
 
@@ -949,7 +951,7 @@ async function replayPilotRun(
     if (ins.value.rows.length !== 1 || !id) throw new Error("the pilot attempt insert did not write exactly one row");
     const created = (await attemptById(tx, ws, id)) ?? null;
     if (!created) throw new Error("a just-inserted pilot attempt is not readable");
-    return { kind: "ok", status: 201, body: { session: await sessionOf(tx, ws, plan.edition, plan.lesson, created) } };
+    return { kind: "ok", status: 201, body: { session: await sessionOf(tx, ws, plan.edition, plan.lesson, created, ws.route.enrollmentId) } };
   }
   if (ins.code === "23505" && ins.constraint === "lesson_attempt_idempotency_key") {
     // Backstop (the route lock already serialises): the successor committed meanwhile; it is the answer.

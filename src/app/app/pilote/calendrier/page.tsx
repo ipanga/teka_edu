@@ -5,6 +5,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { SiblingSwitch } from "@/components/v2/family/SiblingSwitch";
 import { GRADE_LABEL_FR, pilotDayFr } from "@/components/v2/pilot-family/copy";
+import { DONE_EARLIER_FR } from "@/components/v2/pilot-library/earlier";
 import { canUseV2 } from "@/server/v2/feature";
 import type { PilotCalendarDay } from "@/server/v2/pilot/library";
 import { familyHref } from "@/shared/links";
@@ -31,7 +32,7 @@ function dayText(d: PilotCalendarDay): string {
       const optional = d.kind === "vacation_lesson" ? " (vacances : facultatif)" : "";
       if (d.when === "future") return `jeu prévu${optional}`;
       if (d.lessons.length === 0) return `pas de jeu disponible${optional}`;
-      return d.lessons.map((l) => `${l.titleFr} : ${statusFr(l.status, d.when)}`).join(" ; ") + optional;
+      return d.lessons.map((l) => `${l.titleFr} : ${statusFr(l.status, d.when)}${l.doneEarlier ? ` (${DONE_EARLIER_FR})` : ""}`).join(" ; ") + optional;
     }
     case "weekend":
       return "week-end";
@@ -197,6 +198,11 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                         <span className="v2-cal__date">{pilotDayFr(d.date)}</span>
                         <span className="v2-cal__title">{l.titleFr}</span>
                         <span className={`v2-status is-${l.status === "new" && d.when === "past" ? "unplayed" : l.status}`}>{statusFr(l.status, d.when)}</span>
+                        {l.doneEarlier ? (
+                          <span className="v2-status is-earlier" data-done-earlier="">
+                            {DONE_EARLIER_FR}
+                          </span>
+                        ) : null}
                         {d.kind === "vacation_lesson" ? <span className="v2-status">facultatif</span> : null}
                       </Link>
                     </li>

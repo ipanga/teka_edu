@@ -157,9 +157,13 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
   if (!scope || scope.editions.length === 0) return { enabled: view.enabled, gradeCode, canPlay, entries: [] };
 
   // One query for this child's history of all listed editions.
-  const h = await tx.execute<{ edition_id: string; completed: boolean; started: boolean }>(sql`
-    select a.edition_id::text as edition_id, bool_or(a.state = 'completed') as completed,
-           bool_or(a.enrollment_id = ${scope.enrollmentId}::uuid) as started
+  // TEKA-V2-P07C (owner decision 6): the status is the CURRENT enrollment's (class); a completion recorded in an
+  // earlier enrollment is the separate, uncounted marker doneEarlier (same rule as the calendar and the progress page).
+  const h = await tx.execute<{ edition_id: string; completed: boolean; started: boolean; done_earlier: boolean }>(sql`
+    select a.edition_id::text as edition_id,
+           bool_or(a.state = 'completed' and a.enrollment_id = ${scope.enrollmentId}::uuid) as completed,
+           bool_or(a.enrollment_id = ${scope.enrollmentId}::uuid) as started,
+           bool_or(a.state = 'completed' and a.enrollment_id <> ${scope.enrollmentId}::uuid) as done_earlier
       from teka_v2_pilot.lesson_attempt a
      where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
        and a.edition_id in (${sql.join(
@@ -202,6 +206,7 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
       titleFr: lesson.content.titleFr,
       domain,
       status: run?.completed ? "completed" : run?.started ? "in-progress" : "new",
+      doneEarlier: run?.completed !== true && run?.done_earlier === true,
       cover: cover ? { src: cover.src, widthPx: cover.widthPx, heightPx: cover.heightPx } : null,
       intro: media.audio[mediaRefKey(first.introAudio)] ?? null,
       play: canPlay ? { lesson, media } : null,
@@ -231,7 +236,11 @@ export type PilotCalendarDay = {
   when: "past" | "today" | "future";
   /** Before the child's start date: never late, nothing to catch up. */
   beforeStart: boolean;
-  lessons: { lessonVersionId: string; titleFr: string; domain: LibraryDomainCode; status: "new" | "in-progress" | "completed" }[];
+  /**
+   * `status` is the CURRENT enrollment's (class). TEKA-V2-P07C (owner decision 6): `doneEarlier` marks a lesson completed
+   * in an earlier enrollment only; it is shown neutrally (« fait dans une classe précédente ») and never counts as done.
+   */
+  lessons: { lessonVersionId: string; titleFr: string; domain: LibraryDomainCode; status: "new" | "in-progress" | "completed"; doneEarlier: boolean }[];
 };
 export type PilotCalendarView = { enabled: boolean; gradeCode: "PS" | "MS" | "GS" | null; today: string; days: PilotCalendarDay[] };
 
@@ -249,9 +258,9 @@ async function runsOf(tx: ContextTx, scope: Scope, currentEnrollmentOnly = false
       from teka_v2_pilot.lesson_attempt a
       join teka_v2_pilot.lesson_edition e on e.id = a.edition_id
      where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
-       -- TEKA-V2-P07B review MINOR-3 (corrected after the 2nd review): the PROGRESS page counts the current enrollment
-       -- only; the calendar keeps attempts of earlier enrollments (a lesson completed in an earlier class stays
-       -- « terminé », like the library). RLS does not filter by enrollment.
+       -- TEKA-V2-P07C (owner decision 6): statuses (calendar, library, progress) come from the current enrollment only;
+       -- the unfiltered read only feeds the separate « fait dans une classe précédente » marker. RLS does not filter by
+       -- enrollment.
        and ${currentEnrollmentOnly ? sql`a.enrollment_id = ${scope.enrollmentId}::uuid` : sql`true`}
        and a.edition_id in (${sql.join(
          scope.editions.map((e) => sql`${e.row.id}::uuid`),
@@ -275,11 +284,13 @@ export async function pilotCalendarView(tx: ContextTx, actor: Identity, childId:
   const today = view.date.day;
   const scope = view.enabled ? await eligibleEditions(tx, view) : null;
   if (!scope) return { enabled: view.enabled, gradeCode: view.placement.gradeCode, today, days: [] };
-  const runs = await runsOf(tx, scope);
+  const runs = await runsOf(tx, scope, true);
+  const ever = await runsOf(tx, scope);
   const byDate = new Map<string, PilotCalendarDay["lessons"]>();
   for (const { row, lesson, domain } of scope.editions) {
     const list = byDate.get(row.assignment_date) ?? [];
-    list.push({ lessonVersionId: row.id, titleFr: lesson.content.titleFr, domain, status: statusOf(runs.get(row.id)) });
+    const status = statusOf(runs.get(row.id));
+    list.push({ lessonVersionId: row.id, titleFr: lesson.content.titleFr, domain, status, doneEarlier: status !== "completed" && ever.get(row.id)?.completed === true });
     byDate.set(row.assignment_date, list);
   }
   const days: PilotCalendarDay[] = scope.expanded.days.map((d) => {
@@ -314,8 +325,9 @@ export type PilotProgressLesson = {
   /** In the CURRENT enrollment (class), as the progress page counts it. */
   status: "new" | "in-progress" | "completed";
   /**
-   * TEKA-V2-P07B1 (TD-6): this very lesson was already completed in an EARLIER enrollment of the child (the calendar and
-   * the library show it « terminé »). It is not counted in the current class's figures; the page says where it was done.
+   * TEKA-V2-P07B1 (TD-6) / 07-C (decision 6): this very lesson was completed in an EARLIER enrollment of the child and not
+   * in the current one. Never counted in the current class's figures; calendar, library and progress all show the same
+   * neutral marker « fait dans une classe précédente ».
    */
   doneEarlier: boolean;
   /** Times the lesson was opened (each « Recommencer » is a new opening). */

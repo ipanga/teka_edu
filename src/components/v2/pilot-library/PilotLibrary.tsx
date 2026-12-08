@@ -15,6 +15,7 @@ import { OriginalIcon } from "@/components/v2/pilot-family/original";
 import "@/components/v2/pilot-phase01/phase01.css";
 import "@/components/v2/pilot-family/pilot-immersive.css";
 import { LIBRARY_DOMAINS } from "./domains";
+import { DONE_EARLIER_FR } from "./earlier";
 import { createRevisionRun } from "./revision";
 import type { LibraryEntry, LibraryStatus, LibraryView } from "./types";
 
@@ -190,6 +191,14 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMon
                       {e.status === "completed" ? <OriginalIcon name="check" /> : null}
                       {STATUS_FR[e.status]}
                     </span>
+                    {e.doneEarlier ? (
+                      <>
+                        {" "}
+                        <span className="badge badge--earlier" data-done-earlier="">
+                          {DONE_EARLIER_FR}
+                        </span>
+                      </>
+                    ) : null}
                   </button>
                   {e.intro ? (
                     <button type="button" className="ctl ctl--small act-card__listen" aria-label={`Écouter la présentation : ${e.titleFr}`} disabled={muted} onClick={() => listen(e)}>
