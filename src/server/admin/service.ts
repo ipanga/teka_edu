@@ -171,6 +171,17 @@ export const HISTORY_PAGE = 50;
 export type HistoryCursor = { at: string; id: string };
 export const HISTORY_AT_RE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d{1,6})?[+-]\d{2}(:\d{2})?$/;
 
+/** A cursor instant PostgreSQL will accept: shape, real calendar date (no 02-30), offset within ±15:59 (07-C review MINOR-3). */
+export function validHistoryAt(at: string): boolean {
+  if (!HISTORY_AT_RE.test(at)) return false;
+  const [, y, mo, d] = /^(\d{4})-(\d{2})-(\d{2})/.exec(at)!;
+  const day = new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d)));
+  if (day.getUTCFullYear() !== Number(y) || day.getUTCMonth() !== Number(mo) - 1 || day.getUTCDate() !== Number(d)) return false;
+  const off = /([+-])(\d{2})(?::(\d{2}))?$/.exec(at)!;
+  const [hh, mm] = /(\d{2}):(\d{2}):(\d{2})/.exec(at.slice(11))!.slice(1).map(Number) as [number, number];
+  return Number(off[2]) <= 15 && Number(off[3] ?? "0") <= 59 && hh <= 23 && mm <= 59;
+}
+
 export async function adminEditionHistory(tx: ContextTx, before: HistoryCursor | null, limit = HISTORY_PAGE): Promise<{ rows: EditionHistoryRow[]; next: HistoryCursor | null }> {
   const r = await tx.execute<Record<string, unknown>>(
     sql`select h.*, h.recorded_at::text as at_text from teka_superadmin.edition_history(${before?.at ?? null}::timestamptz, ${before?.id ?? null}::uuid, ${limit + 1}) h`,

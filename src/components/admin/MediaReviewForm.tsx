@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { confirmIdentity, StepUpFields, stepUpFieldErrors } from "@/components/account/StepUp";
 import { outcomeUnknown, postJson } from "@/components/forms/api";
+import { EDITORIAL_ACTOR_HEADER } from "@/shared/contracts/editorial-ui";
 import { ErrorSummary, type FormError } from "@/components/ui/ErrorSummary";
 import { Icon } from "@/components/ui/Icon";
 import { messageFor } from "@/shared/i18n/fr";
@@ -24,7 +25,7 @@ type State = { kind: "idle" } | { kind: "busy" } | { kind: "done" } | { kind: "e
  * on unmount. No choice here can mark rights as cleared or an asset as production-eligible (owner gate G4).
  * An unknown outcome is never re-sent automatically: the page is reloaded to show what was recorded.
  */
-export function MediaReviewForm({ mediaId, version, sha256 }: { mediaId: string; version: number; sha256: string }) {
+export function MediaReviewForm({ mediaId, version, sha256, actorId }: { mediaId: string; version: number; sha256: string; actorId: string }) {
   const router = useRouter();
   const [decision, setDecision] = useState<(typeof DECISIONS)[number]>("in_review");
   const [rights, setRights] = useState<(typeof RIGHTS)[number]>("unknown");
@@ -68,7 +69,7 @@ export function MediaReviewForm({ mediaId, version, sha256 }: { mediaId: string;
         if (proof.signedOut) router.push("/connexion?etat=connexion-requise");
         return;
       }
-      const r = await postJson("/api/v1/admin/media/reviews", body, {}, answer);
+      const r = await postJson("/api/v1/admin/media/reviews", body, { [EDITORIAL_ACTOR_HEADER]: actorId }, answer);
       if (r.ok) {
         setState({ kind: "done" });
         setNote("");

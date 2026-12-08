@@ -14,6 +14,7 @@ import { createTestDb, type TestDb } from "./helpers/test-db";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const DOWN_0029 = readFileSync(path.join(ROOT, "docs/v2-phase07c/security/rollback-0029.sql"), "utf8");
+const DOWN_0030 = readFileSync(path.join(ROOT, "docs/v2-phase07c/superadmin/rollback-0030.sql"), "utf8");
 const DOWN_0028 = readFileSync(path.join(ROOT, "docs/v2-phase07b1/enrollment/rollback-0028.sql"), "utf8");
 type Journal = { entries: { tag: string }[] };
 const journal = JSON.parse(readFileSync(path.join(MIGRATIONS_FOLDER, "meta/_journal.json"), "utf8")) as Journal;
@@ -95,5 +96,38 @@ describe("rollback-0029.sql (emergency down script) on disposable databases", ()
     // Clean re-apply of 0029 by the reviewed runner: the full catalog again.
     expect((await runMigrations(t.migratorUrl, prefixFolder("0029_v2_security_admin"))).applied).toBe(1);
     expect(await catalog(t)).toEqual(full);
+  });
+
+  it("rollback-0030.sql (07-C fresh review MINOR-2): refusals, exact 0029 catalog after it, then rollback-0029 runs, and 0030 re-applies", async () => {
+    const extra = async (t: TestDb) =>
+      withClient(t.fixtureUrl, async (c) => ({
+        schemas: JSON.stringify((await c.query("select nspname from pg_namespace where nspname like 'teka%' order by 1")).rows),
+        v2policies: JSON.stringify((await c.query("select tablename, policyname, roles::text as roles, qual from pg_policies where schemaname = 'teka_v2' order by 1, 2")).rows),
+      }));
+    const at29 = await createTestDb("down30a", { migrate: false });
+    dbs.push(at29);
+    await runMigrations(at29.migratorUrl, prefixFolder("0029_v2_security_admin"));
+    const want = { ...(await catalog(at29)), ...(await extra(at29)) };
+
+    const t = await createTestDb("down30", { migrate: false });
+    dbs.push(t);
+    await runMigrations(t.migratorUrl, prefixFolder("0030_v2_superadmin_console"));
+    const full = { ...(await catalog(t)), ...(await extra(t)) };
+    expect(full.schemas).not.toBe(want.schemas);
+    // The 0029 down script refuses while 0030 is recorded.
+    await expect(run(t, DOWN_0029)).rejects.toThrow(/not exactly at migration 0029/);
+    // A recorded 0030 whose hash is not the reviewed file's: refused, nothing changed.
+    const hash = await withClient(t.fixtureUrl, async (c) => (await c.query<{ h: string }>("select hash as h from drizzle.__drizzle_migrations where created_at = 1797400000000")).rows[0]!.h);
+    await withClient(t.fixtureUrl, (c) => c.query("update drizzle.__drizzle_migrations set hash = 'x' where created_at = 1797400000000"));
+    await expect(run(t, DOWN_0030)).rejects.toThrow(/journal hash differs/);
+    await withClient(t.fixtureUrl, (c) => c.query("update drizzle.__drizzle_migrations set hash = $1 where created_at = 1797400000000", [hash]));
+    expect({ ...(await catalog(t)), ...(await extra(t)) }).toEqual(full);
+    // The rollback, then exactly the 0029 catalog; a second run refuses; then the 0029 down script is accepted.
+    await run(t, DOWN_0030);
+    expect({ ...(await catalog(t)), ...(await extra(t)) }).toEqual(want);
+    await expect(run(t, DOWN_0030)).rejects.toThrow(/not exactly at migration 0030/);
+    // Clean re-apply of 0030.
+    expect((await runMigrations(t.migratorUrl, prefixFolder("0030_v2_superadmin_console"))).applied).toBe(1);
+    expect({ ...(await catalog(t)), ...(await extra(t)) }).toEqual(full);
   });
 });

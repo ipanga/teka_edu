@@ -1,0 +1,38 @@
+# Fresh-context reviews of the Phase 07-C streams (AI reviews, 2026-12-08)
+
+Three read-only Claude reviewer sessions, fresh context, on the merged branch at 13e17d5. They ran nothing. AI
+reviews are not human approval and not independent of the model that wrote the code.
+
+## 0029 security (staff revocation, restricted audit, pilot step-up, edition_resumable hardening)
+No BLOCKER, no MAJOR. Merge fidelity checked (security sources byte-identical to the stream branch).
+| # | Finding | Disposition |
+|---|---|---|
+| M1 | Audit filter offset > ±15:59 parsed by JS, refused by PostgreSQL (22009) → 500 | **Fixed**: offset limited in the filter regex; any 22xxx cast error → 400; unit test |
+| M2 | Denied audit/staff-grant reads each write an audit row, unbounded | **Fixed**: per-adult read rate limit (120 / 10 min) on both GET routes |
+| N1 | Step-up trigger bypass is role-based (`current_user <> 'teka_app'`) | Recorded invariant: no future definer reachable by teka_app may insert published/withdrawn events |
+| N2 | Step-up proofs are not bound to an action (as V1) | Owner decision (guide) |
+| N3 | After rollback-0029, pilot publication needs no step-up | Stated in the rollback header |
+| N4 | Self-revocation ends the current session | Intended; UI handles it |
+
+## 0030 Superadmin console
+No BLOCKER, no MAJOR.
+| # | Finding | Disposition |
+|---|---|---|
+| 1 | Transaction-setting guard settable by the migrator role itself | **Documented** (README: the boundary is EXECUTE for teka_migrator only; not a new escalation) |
+| 2 | rollback-0030.sql had no guards and no rehearsal | **Fixed**: migrator-only, exactly-at-0030, journal hash, no outside dependants; integration rehearsal (refusals, exact 0029 catalog, 0029 down accepted after it, clean re-apply) |
+| 3 | Impossible history cursor date (02-30) → 500 | **Fixed**: `validHistoryAt` (calendar, hour, offset); unit test |
+| 4 | API `/backups` skipped the SQL session check | **Fixed**: `adminSessionOk` first, as the page |
+| 5 | `/api/v1/admin/security/*` gated by the V2 foundation flag, not the console flag | Recorded: both flags are fixture-only and refused in production; split documented |
+| 6 | Refused console writes are not audited (rollback) | Owner decision (guide) |
+| 7 | Review POST not bound to the actor | **Fixed**: actor header sent by the form and checked (same rule as revocation) |
+
+## Content (decision 6, baseline edition 2) and ops (off-site, systemd, rehearsal)
+No BLOCKER; 2 MAJOR.
+| # | Finding | Disposition |
+|---|---|---|
+| MAJOR-1 | A September build without `--baseline-edition 2` could emit @3 with edition-1 content after edition 2 is recorded | Fixed in branch `claude/v2-p07c-builder-fix` (see its report) |
+| MAJOR-2 | Off-site job: 3 aws processes per file per day → reaches the 6 h unit timeout as the repository grows; snapshot pushed last | Fixed in branch `claude/v2-p07c-ops-fix` (see its report) |
+| MINOR-1 | Replay resend answered history including earlier-class runs | **Fixed** (`sessionOf(..., ws.route.enrollmentId)`) |
+| MINOR-2..4 | Credentials profile mismatch; `pull` accepts objects without digest; COMPLIANCE lock never checked | Fixed in `claude/v2-p07c-ops-fix` |
+| MINOR-5 | The 0028 rehearsal evidence does not cover the 0030 head | Debt: rerun the production-shaped rehearsal on the final head with the 0030→0029→0028 down chain before any release decision |
+| NOTE | Daily view shows no `doneEarlier` marker (only a fresh run) | Owner decision 6 as written; confirm in the guide |

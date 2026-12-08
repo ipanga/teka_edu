@@ -78,7 +78,7 @@ export default async function AdminMediaReview({ searchParams }: { searchParams:
         </section>
         <section className="card stack" aria-labelledby="form-h">
           <h2 id="form-h">Consigner une décision</h2>
-          <MediaReviewForm mediaId={a.mediaId} version={a.version} sha256={a.sha256} />
+          <MediaReviewForm mediaId={a.mediaId} version={a.version} sha256={a.sha256} actorId={page.actor.userId} />
         </section>
       </div>
     </AdminShell>

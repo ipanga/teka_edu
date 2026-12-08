@@ -31,6 +31,8 @@ export const ADMIN_AUDIT_MAX_PAGE = 100;
 export const ADMIN_AUDIT_DEFAULT_PAGE = 50;
 /** Revocation attempts per Superadmin per 10 minutes (counted before the request transaction). */
 export const ADMIN_REVOKE_LIMIT = { windowSeconds: 10 * 60, max: 10 };
+/** Reads (granted or denied: each writes an audit row) per adult; bounds denial-row flooding (07-C fresh review M2). */
+export const ADMIN_READ_LIMIT = { windowSeconds: 10 * 60, max: 120 };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -75,7 +77,8 @@ export type AuditEventView = {
 
 export type AuditFilters = { before: string | null; limit: number; actionPrefix: string | null; outcome: "success" | "denied" | "failure" | null; since: string | null; until: string | null };
 
-const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|[+-]\d{2}:\d{2})$/;
+// Offsets within PostgreSQL's ±15:59 (07-C fresh review M1: +20:00 parsed in JS, 22009 at the cast → 500).
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|[+-](0\d|1[0-5]):[0-5]\d)$/;
 
 /** The audit page query (?before=&limit=&action=&outcome=&since=&until=); unknown parameters are refused. */
 export function parseAuditFilters(q: URLSearchParams): { ok: true; filters: AuditFilters } | { ok: false; errors: FieldError[] } {
@@ -157,7 +160,7 @@ export function adminSecurityAbort(e: unknown, requestId: string): Response | nu
   // The 0008 qualification trigger (backstop of the SQL pre-check).
   if (pg.code === "23514" && pg.constraint === "last_superadmin") return problem(409, "last_superadmin", { requestId });
   // A filter instant PostgreSQL refuses at the cast (out of range / bad format): the caller's input, never a 500.
-  if (pg.code === "22008" || pg.code === "22007") return problem(400, "validation_failed", { requestId, errors: [{ field: "since", code: "invalid" }] });
+  if (/^22/.test(pg.code ?? "")) return problem(400, "validation_failed", { requestId, errors: [{ field: "since/until", code: "invalid" }] });
   return null;
 }
 
@@ -215,7 +218,7 @@ export function staffGrantsHandler(req: Request): Promise<Response> {
   return guarded(req, async (tx, requestId) => {
     const r = await listStaffGrants(tx, inc === "1");
     return adminRefusal(r.status, requestId) ?? json(200, { staffGrants: r.grants ?? [], includeRevoked: inc === "1" });
-  });
+  }, { limit: { key: (u) => `teka:admin-read:${u}`, ...ADMIN_READ_LIMIT } });
 }
 
 /** POST /api/v1/admin/security/staff-grants/{grantId}/revocation { reason } (step-up first) */
@@ -241,5 +244,5 @@ export function auditHandler(req: Request): Promise<Response> {
   return guarded(req, async (tx, requestId) => {
     const r = await auditPage(tx, parsed.filters, requestId);
     return adminRefusal(r.status, requestId) ?? json(200, { events: r.events ?? [], nextBefore: r.nextBefore ?? null, filters: parsed.filters });
-  });
+  }, { limit: { key: (u) => `teka:admin-read:${u}`, ...ADMIN_READ_LIMIT } });
 }

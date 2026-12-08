@@ -31,6 +31,7 @@ import { withActor, type ActorCtx } from "../http/route";
 import { staffApiHandler } from "../http/staff-api";
 import { pilotMediaResponse } from "../v2/pilot/media";
 import { backupStatus } from "./backups";
+import { actorBindingRefusal } from "../editorial/routes";
 import { adminConsoleModeOrClosed } from "./config";
 import { adminAbort } from "./errors";
 import { adminMediaFile, adminMediaInventory, filterMedia, parseMediaFilters } from "./media";
@@ -81,7 +82,7 @@ async function getRoute(req: Request, actor: Actor, ctx: ActorCtx<undefined>): P
   if (path === "/editions") {
     const at = q.get("avant");
     const id = q.get("id");
-    const cursor = at && id && UUID_RE.test(id) && svc.HISTORY_AT_RE.test(at) ? { at, id } : null;
+    const cursor = at && id && UUID_RE.test(id) && svc.validHistoryAt(at) ? { at, id } : null;
     return json(200, await svc.adminEditionHistory(tx, cursor));
   }
   if (path === "/media") {
@@ -94,7 +95,11 @@ async function getRoute(req: Request, actor: Actor, ctx: ActorCtx<undefined>): P
     const cal = publishedCalendar(calendarViews(await svc.adminCalendarVersions(tx)));
     return json(200, { calendar: cal ? { profileId: cal.profileId, versionNo: cal.versionNo } : null, months: readiness(cal, await svc.adminLessonInventory(tx)), gates: OPEN_GATES.map((g) => ({ ...g, state: "open" })) });
   }
-  if (path === "/backups") return json(200, await backupStatus());
+  if (path === "/backups") {
+    // Same SQL session check as the page (fixture class, SQL clock): 07-C fresh review MINOR-4.
+    if (!(await svc.adminSessionOk(tx))) return problem(403, "forbidden", { requestId: ctx.requestId });
+    return json(200, await backupStatus());
+  }
   const media = /^\/media\/([0-9a-f]{64})$/.exec(path);
   if (media) {
     // Authorised by the SQL probe in this transaction (the file is read afterwards, outside any SQL).
@@ -105,8 +110,11 @@ async function getRoute(req: Request, actor: Actor, ctx: ActorCtx<undefined>): P
   return problem(404, "not_found", { requestId: ctx.requestId });
 }
 
-async function postReview(_req: Request, actor: Actor, ctx: ActorCtx<MediaReviewBody>): Promise<Response> {
+async function postReview(req: Request, actor: Actor, ctx: ActorCtx<MediaReviewBody>): Promise<Response> {
   if (!isSuperadmin(actor)) return problem(403, "forbidden", { requestId: ctx.requestId });
+  // Bound to the Superadmin who opened the page (07-C review MINOR-7; same rule as the revocation form).
+  const mismatch = actorBindingRefusal(req, actor, ctx.requestId);
+  if (mismatch) return mismatch;
   const b = ctx.body;
   // The decision must name an exact entry of THIS server's media store (mediaId, version AND digest).
   const inv = await adminMediaInventory([]);

@@ -943,7 +943,7 @@ async function replayPilotRun(
     const e = (await editionsById(tx, [s.edition_id])).get(s.edition_id);
     const lesson = e ? playerLessonOf(e) : null;
     if (!e || !lesson) return notOffered();
-    return { kind: "ok", status: 200, body: { session: await sessionOf(tx, ws, e, lesson, s) }, replayed: true };
+    return { kind: "ok", status: 200, body: { session: await sessionOf(tx, ws, e, lesson, s, ws.route.enrollmentId) }, replayed: true };
   };
 
   const existing = await attemptByStartKey(tx, ws, ws.route.enrollmentId, startKey);

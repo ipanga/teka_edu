@@ -147,3 +147,15 @@ describe("publication readiness", () => {
     ]);
   });
 });
+
+describe("07-C fresh review: history cursor instants PostgreSQL would refuse never reach the cast (was a 500)", () => {
+  it("accepts real instants, refuses impossible dates and offsets beyond ±15:59", async () => {
+    const { validHistoryAt } = await import("@/server/admin/service");
+    expect(validHistoryAt("2026-12-08 10:00:00.123456+00")).toBe(true);
+    expect(validHistoryAt("2026-12-08 10:00:00-05:30")).toBe(true);
+    expect(validHistoryAt("2026-02-30 10:00:00+00")).toBe(false);
+    expect(validHistoryAt("2026-12-08 24:00:00+00")).toBe(false);
+    expect(validHistoryAt("2026-12-08 10:00:00+20")).toBe(false);
+    expect(validHistoryAt("2026-12-08 10:00:00+01:60")).toBe(false);
+  });
+});

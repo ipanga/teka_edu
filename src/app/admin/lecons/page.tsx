@@ -4,7 +4,7 @@ import { AdminShell, SaTitle } from "@/components/admin/AdminShell";
 import { fmtDate, fmtDateTime, fmtMonth, GRADE_FR } from "@/components/admin/format";
 import { ROLE_FR } from "@/components/admin/labels";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
-import { adminEditionHistory, adminLessonInventory, HISTORY_AT_RE } from "@/server/admin/service";
+import { adminEditionHistory, adminLessonInventory, validHistoryAt } from "@/server/admin/service";
 import { withAdminPage } from "@/server/pages/admin";
 
 export const metadata: Metadata = { title: "Superadministration · leçons et éditions" };
@@ -16,7 +16,7 @@ const KIND_FR = { published: "Publiée", withdrawn: "Retirée", superseded: "Rem
 /** Module 5: lesson inventory and edition history (actors by role only). */
 export default async function AdminLessons({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const at = typeof sp.avant === "string" && HISTORY_AT_RE.test(sp.avant) ? sp.avant : null;
+  const at = typeof sp.avant === "string" && validHistoryAt(sp.avant) ? sp.avant : null;
   const id = typeof sp.id === "string" && UUID.test(sp.id) ? sp.id : null;
   const cursor = at && id ? { at, id } : null;
   const page = await withAdminPage(async ({ tx }) => ({ inv: await adminLessonInventory(tx), hist: await adminEditionHistory(tx, cursor) }));

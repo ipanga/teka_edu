@@ -62,7 +62,10 @@ Superadministration / Administration pédagogique when that area's mode is on), 
      read ONLY through 4 SECURITY DEFINER helpers `teka_superadmin.authz_*` owned by **teka_authz** (the existing
      reviewed cross-household reader; its 0004/0006/0012 policies and column grants are used as they are). EXECUTE for
      `teka_migrator` only (the definers' owner; granted by the new owner via one `SET LOCAL ROLE teka_authz`
-     statement); each refuses (`superadmin_closed`) unless a console definer runs in the current transaction. teka_authz
+     statement); each refuses (`superadmin_closed`) unless the transaction setting of a console definer is present.
+     **The real boundary is EXECUTE for `teka_migrator` only** (07-C fresh review): any role can set that custom setting,
+     so a migrator session that sets it to its own transaction id reads the aggregates. Not a new escalation (the
+     migrator already holds SET ROLE teka_authz and owns the tables), but the setting is an accident guard, not a wall. teka_authz
      gets no USAGE/CREATE on the schema (granted for the ownership change only, revoked at once, as 0004/0006/0012).
      **The public catalog is not changed at all** — a pinned invariant of every migration after 0023
      (`tests/integration/v2-foundation-sql.test.ts`, `tests/integration/rls/roles.test.ts`). A first design with
