@@ -39,8 +39,26 @@ function isGrade(v: unknown): v is V2Grade {
   return v === "PS" || v === "MS" || v === "GS";
 }
 
+/*
+ * Per request transaction memo (TD-14, 07-B.1): the catalog answer and each household's classes are read once per
+ * transaction, not once per component (a V1 child page asked 4 times + 3 times). Safe because every caller only READS
+ * classes (pages and the V1 learning facts); no code path writes an enrollment and then reads it back in the same
+ * transaction. A future writer must not reuse a transaction that already read classes.
+ */
+const readableMemo = new WeakMap<ContextTx, Promise<boolean>>();
+const classesMemo = new WeakMap<ContextTx, Map<string, Promise<ChildClasses>>>();
+
 /** The sidecar is present and readable by this role (asked through the catalog: never a 3F000 / 42P01 / 42501 abort). */
-async function sidecarReadable(tx: ContextTx): Promise<boolean> {
+function sidecarReadable(tx: ContextTx): Promise<boolean> {
+  let m = readableMemo.get(tx);
+  if (!m) {
+    m = readSidecarReadable(tx);
+    readableMemo.set(tx, m);
+  }
+  return m;
+}
+
+async function readSidecarReadable(tx: ContextTx): Promise<boolean> {
   const r = await tx.execute<{ ok: boolean }>(sql`
     select coalesce((
       select case when has_schema_privilege(n.oid, 'USAGE')
@@ -51,8 +69,22 @@ async function sidecarReadable(tx: ContextTx): Promise<boolean> {
   return r.rows[0]?.ok === true;
 }
 
-/** The canonical classes of a household's readable children (one query after the catalog check). */
-export async function childClassesOf(tx: ContextTx, householdId: string): Promise<ChildClasses> {
+/** The canonical classes of a household's readable children (one query after the catalog check; once per transaction). */
+export function childClassesOf(tx: ContextTx, householdId: string): Promise<ChildClasses> {
+  let byHousehold = classesMemo.get(tx);
+  if (!byHousehold) {
+    byHousehold = new Map();
+    classesMemo.set(tx, byHousehold);
+  }
+  let m = byHousehold.get(householdId);
+  if (!m) {
+    m = readChildClasses(tx, householdId);
+    byHousehold.set(householdId, m);
+  }
+  return m;
+}
+
+async function readChildClasses(tx: ContextTx, householdId: string): Promise<ChildClasses> {
   if (!(await sidecarReadable(tx))) return EMPTY;
   const r = await tx.execute<{ child_id: string; grade_code: string; academic_year_id: string; open: boolean }>(sql`
     select e.child_id::text as child_id, e.grade_code, e.academic_year_id, (e.closed_at is null) as open
@@ -63,16 +95,9 @@ export async function childClassesOf(tx: ContextTx, householdId: string): Promis
   return { byChild, v2Household: r.rows.length > 0 };
 }
 
-/** The open V2 class of one child (null: none readable, or no sidecar). */
+/** The open V2 class of one child (null: none readable, or no sidecar). Served from the household's memoized classes. */
 export async function childV2Class(tx: ContextTx, householdId: string, childId: string): Promise<{ grade: V2Grade; academicYearId: string } | null> {
-  if (!(await sidecarReadable(tx))) return null;
-  const r = await tx.execute<{ grade_code: string; academic_year_id: string }>(sql`
-    select e.grade_code, e.academic_year_id
-      from teka_v2.child_grade_enrollment e
-     where e.household_id = ${householdId}::uuid and e.child_id = ${childId}::uuid and e.closed_at is null
-     limit 1`);
-  const row = r.rows[0];
-  return row && isGrade(row.grade_code) ? { grade: row.grade_code, academicYearId: row.academic_year_id } : null;
+  return (await childClassesOf(tx, householdId)).byChild.get(childId) ?? null;
 }
 
 export const ARCHIVED_CLASS_HIDDEN = "Classe non affichée (profil archivé)";
