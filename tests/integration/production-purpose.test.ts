@@ -155,8 +155,9 @@ describe.skipIf(!LAB)("migration 0023 in the dedicated disposable lab cluster: c
       expect(r.ok && r.r).toBe(EXPECTED_SCHEMA_RELEASE);
       // 25 since V2 Phase 02 (the additive 0024, separate V2 schema), 26 since V2 Phase 03 (the additive 0025_v2_pilot,
       // separate schema teka_v2_pilot); the legacy marker above is still 0023, so the readiness case below proves a
-      // database at 0025 is READY for the 0023-level production code.
-      expect((await admin<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n).toBe(28);
+      // database at 0025 is READY for the 0023-level production code. 31 since 07-C (0028 history, 0029 security, 0030 local
+      // Superadmin console); this lab-only test is skipped by default and was not re-pinned by the streams.
+      expect((await admin<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n).toBe(31);
       expect(EXPECTED_SCHEMA_RELEASE).toBe("0023_production_purpose");
     });
 

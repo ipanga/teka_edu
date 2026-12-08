@@ -156,7 +156,13 @@ describe.skipIf(!ready)("historical media preservation across a correction (Nove
   const call: Call = async (method, route, expected, body) => {
     const p = `/api/v2/pilot/editorial${route}`;
     // 07-C: each publication / withdrawal consumes one fresh step-up proof of the owner's session (migration 0029).
-    if (method === "POST" && /\/(publication|withdrawal)$/.test(route)) await stepUp(box.w, box.w.owner);
+    // 63 publications in a row exceed the per-adult step-up rate limit (by design: batch publishing is an owner decision,
+    // 07-C). On this disposable fixture database only, the counter is cleared before each proof; the limit itself and
+    // the one-proof-per-publication rule are unchanged.
+    if (method === "POST" && /\/(publication|withdrawal)$/.test(route)) {
+      await fx(box.w.t, "delete from public.auth_rate_limit");
+      await stepUp(box.w, box.w.owner);
+    }
     const cookie = box.w.owner.cookie;
     const r = method === "GET" ? await pilotEditorialRoute.GET(req("GET", p, { cookie })) : await pilotEditorialRoute.POST(req("POST", p, { cookie, body }));
     const data = (await r.clone().json()) as Record<string, unknown>;
@@ -329,11 +335,12 @@ describe.skipIf(!ready)("historical media preservation across a correction (Nove
     const oldOnly = pilotMediaUses(st.lesson.get("2026-11-11/GS")!).find((u) => mediaRefKey(u.ref) === "MED2-NOV-V-GS-1111-3-INTRO@1")!.ref.sha256;
     const r = await mediaGet(st.child.GS!, oldOnly);
     expect(r.status).toBe(404);
-    // The in-progress v1 run of 25 Nov is still offered on its day (continuation), without media.
+    // The in-progress v1 run of 25 Nov was superseded with resume « closed »: since 0028 (07-B.1 TD-3,
+    // docs/v2-phase07b1/enrollment/README.md) it is no longer offered; its day offers the visible v5 successor instead.
     onDay("2026-11-25");
-    const day = await viewOf(st.child.GS!, st.oldId.get("2026-11-25/GS")!);
-    expect(day.plans.map((p) => p.lessonVersionId)).toContain(st.oldId.get("2026-11-25/GS"));
-    expect(Object.keys(day.session!.media.audio)).toHaveLength(0);
+    const day = await viewOf(st.child.GS!, null);
+    expect(day.plans.map((p) => p.lessonVersionId)).not.toContain(st.oldId.get("2026-11-25/GS"));
+    expect(day.plans.map((p) => p.lessonVersionId)).toContain(st.newId.get("2026-11-25/GS"));
     st.evidence.v5Alone = {
       editions: report.editions,
       resolved: report.resolved,
