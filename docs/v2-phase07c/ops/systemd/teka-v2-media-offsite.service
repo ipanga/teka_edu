@@ -23,7 +23,7 @@ StateDirectoryMode=0700
 EnvironmentFile=/etc/teka-edu-ops/media-offsite.env
 LoadCredential=aws-credentials:/etc/teka-edu-ops/media-offsite-aws-credentials
 Environment=AWS_SHARED_CREDENTIALS_FILE=%d/aws-credentials AWS_CONFIG_FILE=/dev/null HOME=/nonexistent
-ExecStart=/bin/sh -c 'exec /usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py push --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --ledger "$STATE_DIRECTORY/ledger.jsonl" $TEKA_OFFSITE_DEST_ARGS > "$STATE_DIRECTORY/last-run.json.new" && mv "$STATE_DIRECTORY/last-run.json.new" "$STATE_DIRECTORY/last-run.json"'
+ExecStart=/bin/sh -c '/usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py push --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --ledger "$STATE_DIRECTORY/ledger.jsonl" $TEKA_OFFSITE_DEST_ARGS > "$STATE_DIRECTORY/last-run.json.new" && mv "$STATE_DIRECTORY/last-run.json.new" "$STATE_DIRECTORY/last-run.json"'
 ExecStartPost=/bin/sh -c 'exec /usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py check --ledger "$STATE_DIRECTORY/ledger.jsonl" $TEKA_OFFSITE_CHECK_ARGS'
 ProtectSystem=strict
 ReadOnlyPaths=/srv/tootiye/backup/teka-media-backup
