@@ -4,7 +4,8 @@ Tout ce qui suit est **local** : rien n'est déployé, publié, migré en produc
 Les portes humaines G4 (droits), G5a–g, G6 (pas avant le 12 décembre 2026, 15 h 40 UTC), G9, G10 et G11 restent ouvertes.
 
 ## Où tester
-- Aperçu famille et Superadmin : http://localhost:4500 (panneau de test : http://localhost:4500/__test), jour 2026-10-14.
+- Aperçu famille et Superadmin : http://localhost:4500 (panneau de test : http://localhost:4500/__test). Le jour simulé
+  est celui que vous avez choisi dans le panneau (actuellement le 3 septembre 2026) ; vos données sont conservées.
   - Parent fictif : `parent.exemple@exemple.test` (Amani PS, Bisi MS, Kito GS) — mot de passe `JardinOka-2027-test`.
   - Superadmin fictif : `admin.demo@exemple.test` (même mot de passe + code TOTP du panneau de test) → menu « Superadministration ».
   - Éditeur fictif : `editeur.demo@exemple.test` (n'a pas accès à la Superadministration : c'est voulu).
