@@ -66,6 +66,23 @@ As a second guard, a build without the flag refuses (`baseline_edition_regressio
 version ≥ 2 while carrying the edition-1 pin. `inputs.baselineEdition` in the release manifest is still written only by
 the flag build; the edition a default build used is determined by the ledger it records (`ledgerSha256`).
 
+**A ledger is required** (review m-5, 2026-12-08). The ledger tells the builder which edition is published, so every
+build that is not `--first-release` now needs a non-empty `--ledger`; otherwise it is refused (`ledger_required`). Before
+this, a build with `--prior-store` and no `--ledger` saw an empty ledger and re-emitted every key at version 1, the
+baselines with edition-1 content. Existing rehearsal steps were checked: every non-first-release build in
+`docs/v2-phase07b/ops/scripts/rehearsal.sh`, `docs/v2-phase07b1/ops/scripts/release-replay.sh` and
+`builder-baseline-v2.sh` already passes `--ledger`. Their refusal steps without one are refused earlier, as before:
+`prior_required`, `usage`, or `baseline_edition_ledger` for the flag.
+
+**Known behaviour: fail-closed lockout** (reviewer note, not changed). Suppose a build without the flag derives edition 2
+and its re-pin of the edition-2 sources differs from the recorded edition-2 pin, for example because a referenced media
+entry changed in the media root. The builder then emits the baselines at version 3 with that new pin. The edition-1
+regression guard does not fire, because the pin is not the edition-1 pin. Once that version 3 is recorded in the ledger,
+its pin is neither edition 1 nor the recorded edition 2. Every later September build is then refused
+(`baseline_edition_unknown`) until the new pin is recorded in `scripts/v2/september.ts` by a reviewed code change. The
+builder fails closed: it never publishes the wrong edition silently. An operator who sees baseline editions in an
+ordinary September build should stop and review before publishing.
+
 Tests: `tests/unit/v2-p07c-baseline-edition2.test.ts`. One of them rebuilds editions 1 and 2 byte for byte from the
 real September media root. Another goes through `buildMonth` end to end on that root (local machine only, skipped
 elsewhere): first release, then the edition-2 correction, then an ordinary build (refused `nothing_to_publish`, all

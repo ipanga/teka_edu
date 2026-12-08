@@ -25,6 +25,7 @@ import {
   buildMonth,
   type BuildMonthOptions,
   type LedgerEntry,
+  ledgerText,
   loadSourceMedia,
   priorManifestFrom,
   RELEASE_MANIFEST_FILE,
@@ -199,7 +200,7 @@ describe("MAJOR-1: refusals through buildMonth (before any media is read)", () =
     contentTree: null,
     mediaRoot: path.join(work, "no-media-root"),
     ledger: LEDGER_V1,
-    ledgerSha256: null,
+    ledgerSha256: "7".repeat(64),
     prior,
     firstRelease: false,
     builder: { commit: "0".repeat(40), dirty: false },
@@ -212,6 +213,15 @@ describe("MAJOR-1: refusals through buildMonth (before any media is read)", () =
     const bad = await refusal(buildMonth({ ...base, ledger: [{ ...LEDGER_V1[0]!, contentPin: "0".repeat(64) }, LEDGER_V1[1]!, LEDGER_V1[2]!], baselineEdition: 2 }));
     expect([bad.code, bad.detail]).toEqual(["baseline_edition_ledger", `${KEYS[0]}@1:pin_differs`]);
     expect((await refusal(buildMonth({ ...base, ledger: [...LEDGER_V1, ...LEDGER_V2], baselineEdition: 2 }))).code).toBe("baseline_edition_ledger");
+    expect(existsSync(base.out)).toBe(false);
+  });
+  it("m-5: a build that is not a first release needs a ledger (default and flag)", async () => {
+    for (const o of [{ ledger: [], ledgerSha256: null }, { ledger: LEDGER_V1, ledgerSha256: null }, { ledger: [], ledgerSha256: "7".repeat(64) }]) {
+      expect((await refusal(buildMonth({ ...base, ...o }))).code).toBe("ledger_required");
+      expect((await refusal(buildMonth({ ...base, ...o, monthName: "october" }))).code).toBe("ledger_required");
+    }
+    // The flag keeps its own, more specific refusal for a missing edition 1.
+    expect((await refusal(buildMonth({ ...base, ledger: [], ledgerSha256: null, baselineEdition: 2 }))).code).toBe("baseline_edition_ledger");
     expect(existsSync(base.out)).toBe(false);
   });
   it("default build: an unknown latest baseline pin or mixed baseline editions are refused", async () => {
@@ -232,12 +242,12 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     contentTree: null,
     mediaRoot: SEPTEMBER_ROOT,
     ledger: [],
-    ledgerSha256: null,
     prior: [],
     firstRelease: false,
     builder: { commit: "0".repeat(40), dirty: false },
     out: path.join(work, name),
     ...o,
+    ledgerSha256: (o.ledger ?? []).length > 0 ? createHash("sha256").update(ledgerText(o.ledger!)).digest("hex") : null,
   });
   const priorOf = (dir: string) => priorManifestFrom(readFileSync(path.join(dir, "manifest.json")));
   const editionsOf = async (dir: string) => (await loadPackage(dir)).editions;
@@ -277,6 +287,10 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     expect(fixEditions.map((e) => [e.lessonKey, e.versionNo])).toEqual([[other.lessonKey, 2]]);
     const rm3 = JSON.parse(readFileSync(path.join(fix, RELEASE_MANIFEST_FILE), "utf8")) as { inputs: { baselineEdition?: number } };
     expect(rm3.inputs.baselineEdition).toBeUndefined();
+
+    // m-5: the same ordinary build without the ledger is refused instead of re-emitting every key at version 1.
+    expect((await refusal(buildMonth({ ...opts("noledger", { prior: prior2 }), ledger: [], ledgerSha256: null }))).code).toBe("ledger_required");
+    expect(existsSync(path.join(work, "noledger"))).toBe(false);
 
     // 5. Without edition 2 in the ledger, an ordinary build still pins edition 1 (unchanged at version 1).
     const again1 = await refusal(buildMonth(opts("again1", { ledger: ledger1, prior: [priorOf(sep)] })));

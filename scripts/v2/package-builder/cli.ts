@@ -16,6 +16,7 @@
  *          checkout: its HEAD is recorded (inputs.builder.commit) and a checkout with local changes is refused unless
  *          --allow-dirty-builder (then recorded as inputs.builder.dirty=true; never for a production package).
  *          Earlier release manifests (--prior-store/--prior-manifest) are required, or an explicit --first-release.
+ *          Without --first-release a non-empty --ledger is required too (ledger_required, review m-5).
  *          --baseline-edition 2 (September only, Phase 07-C): the 2026-09-03 baseline edition 2 as a correction package
  *          (exactly 3 editions superseding edition 1, resume allowed); needs a ledger holding edition 1, never --first-release.
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
