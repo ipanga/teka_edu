@@ -18,7 +18,7 @@
    "fallbackRunLog": "evidence:v2-december-2026-r3/audio-synthesis/synth.log"
   },
   "january": {
-   "root": "evidence:v2-january-2027/media-root-v1"
+   "root": "evidence:v2-january-2027/media-root-v2"
   }
  },
  "provenance": [
@@ -65,6 +65,10 @@
   {
    "path": "evidence:v2-december-2026/sources/december-audio.json",
    "tool": "repo:docs/v2-december/tools/synth-december.py"
+  },
+  {
+   "path": "evidence:phase07c/audio/registry-inputs/january-07b-at2-audio.json",
+   "tool": "evidence:v2-january-2027/audio-ws-07b/synth-january.py"
   }
  ],
  "decisions": [

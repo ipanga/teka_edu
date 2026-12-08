@@ -2,8 +2,8 @@
  "schema": "teka-v2-sound-registry-summary/1",
  "fullRegistry": {
   "file": "sound-registry.json",
-  "sha256": "e306ef1f7d1a917d06bbdcddd342d1fb1de32d7a8f61243166c0812c9c4f2bc6",
-  "bytes": 9831714,
+  "sha256": "4020618be85b7a879fa1407a4db8534f4d431cdabbbea280be43b4e0dd18e1f6",
+  "bytes": 9836059,
   "location": "evidence:sound-registry-v1/"
  },
  "months": [
@@ -17,19 +17,19 @@
  "rightsApproval": "none",
  "educationalApproval": "none",
  "counts": {
-  "files": 4499,
+  "files": 4501,
   "inUse": 4436,
-  "notInUse": 63,
-  "mediaRefs": 4788,
+  "notInUse": 65,
+  "mediaRefs": 4790,
   "usages": 4715,
   "sharedAcrossMonths": 43,
-  "soundSensitive": 230,
-  "piperTts": 4440,
+  "soundSensitive": 231,
+  "piperTts": 4442,
   "unconfirmed": 59,
   "recorded": 0,
   "licensed": 0,
   "flaggedStandIns": 67,
-  "listeningRequired": 270,
+  "listeningRequired": 271,
   "withDecision": 1,
   "listeningOk": 1,
   "educatorOk": 1,
@@ -37,12 +37,12 @@
   "recordingRequestsBlocking": 18
  },
  "byCategory": {
-  "instruction": 2613,
+  "instruction": 2614,
   "feedback": 1585,
   "vocabulary": 31,
   "letter_name": 20,
   "phoneme": 16,
-  "syllable": 103,
+  "syllable": 104,
   "minimal_pair": 41,
   "onomatopoeia": 90,
   "animal_environmental": 0,
@@ -53,7 +53,7 @@
   "2026-10": 952,
   "2026-11": 894,
   "2026-12": 900,
-  "2027-01": 792
+  "2027-01": 794
  },
  "byCategoryAndMonth": {
   "2026-09": {
@@ -105,12 +105,12 @@
    "musical_object": 0
   },
   "2027-01": {
-   "instruction": 465,
+   "instruction": 466,
    "feedback": 272,
    "vocabulary": 0,
    "letter_name": 2,
    "phoneme": 0,
-   "syllable": 23,
+   "syllable": 24,
    "minimal_pair": 11,
    "onomatopoeia": 19,
    "animal_environmental": 0,
@@ -121,6 +121,10 @@
   {
    "label": "evidence:phase05c-2026-12-06/owner-review/catalog.js",
    "sha256": "5534588bd27ac6773da1cf1380b52c33f33a746f105072e52e516b363b83d539"
+  },
+  {
+   "label": "evidence:phase07c/audio/registry-inputs/january-07b-at2-audio.json",
+   "sha256": "f335a3f789184bb20b75e39707d11f6daef2d70d0b86ac6afe7af984742d24c0"
   },
   {
    "label": "evidence:v2-december-2026-r3/media-root/manifest.json",
@@ -143,8 +147,8 @@
    "sha256": "05b172d0d4b52cb11bc978f9ebe98a1ccb8377ad3b0f251a109f1a1fd5108ed2"
   },
   {
-   "label": "evidence:v2-january-2027/media-root-v1/manifest.json",
-   "sha256": "30f837329a29ff1554123e87b7b68a553289e472aee91508870f9e12e20ecbcc"
+   "label": "evidence:v2-january-2027/media-root-v2/manifest.json",
+   "sha256": "02d1ef6cc3ef9ada7b6cc03d5763cd8984b0dd39c272e631d0ecba4ae1750a24"
   },
   {
    "label": "evidence:v2-november-2026/audio-ws/november-audio-phaseD.json",
@@ -200,7 +204,7 @@
   },
   {
    "label": "repo:content/v2/january (57 lesson files)",
-   "sha256": "59ef75082ea51b4ca9a3f14f0837e4663fb669f90aa0db783bc612550fe7b1ae"
+   "sha256": "08734cab4beed8cae0c72fc2a1857a91115df77ba8bbb9e34022c6dd6b9713b6"
   },
   {
    "label": "repo:content/v2/november (63 lesson files)",
@@ -216,7 +220,7 @@
   },
   {
    "label": "repo:docs/v2-january/media/needs-sound-asset.tsv",
-   "sha256": "fc182be30ca5f2c047563918b3eaa44beb4449007772258b15d041c34712f03a"
+   "sha256": "e48bd40da9c0c3897a36d64d5b64227971e34354c41086743cf276d097538561"
   },
   {
    "label": "repo:docs/v2-november/media/needs-sound-asset.tsv",
@@ -228,7 +232,7 @@
   },
   {
    "label": "repo:docs/v2-phase06/sound-registry/sources.json",
-   "sha256": "b1243bb54312fee2f471c69fabcf49e89c91e1674b6a1be8388e943692f56c5e"
+   "sha256": "95bd8c7d24b0d37656e48bafd07bf059a12ed68cc424aee47ab2ff9a901adf01"
   }
  ],
  "warnings": [
@@ -542,7 +546,7 @@
      "slot": "2027-01-19/MS",
      "activityKey": "ms0119-2",
      "role": "prompt",
-     "spec": "Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation"
+     "spec": "Real bell and maracas played as « ding, tchic, tchic, ding, tchic, tchic, ding, tchic » (stops before the last tchic), matching the prompt (about 7 s), after the voice imitation"
     },
     {
      "source": "repo:docs/v2-january/media/needs-sound-asset.tsv",
@@ -808,7 +812,7 @@
      "slot": "2027-01-19/MS",
      "activityKey": "ms0119-2",
      "role": "prompt",
-     "spec": "Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation"
+     "spec": "Real bell and maracas played as « ding, tchic, tchic, ding, tchic, tchic, ding, tchic » (stops before the last tchic), matching the prompt (about 7 s), after the voice imitation"
     },
     {
      "source": "repo:docs/v2-november/media/needs-sound-asset.tsv",
@@ -11444,20 +11448,8 @@
    "months": [
     "2027-01"
    ],
-   "usages": [
-    {
-     "month": "2027-01",
-     "date": "2027-01-07",
-     "grade": "MS",
-     "lessonId": "LSN2-MS-0103",
-     "activityKey": "ms0107-2",
-     "role": "INTRO",
-     "objectiveId": "LAN.PHON.MS.01",
-     "mediaRef": "MED2-JAN-V-MS-0107-2-INTRO@1",
-     "lessonDecision": null
-    }
-   ],
-   "inUse": true,
+   "usages": [],
+   "inUse": false,
    "flags": [
     {
      "code": "listening_required",
@@ -23889,6 +23881,92 @@
     {
      "code": "listening_required",
      "detail": "sensitive speech (onomatopoeia): a qualified French listener must hear it in context"
+    }
+   ],
+   "recordingRequests": [],
+   "fulfils": null
+  },
+  {
+   "ref": "SND-D7B1DE8EDD@1",
+   "soundId": "SND-D7B1DE8EDD",
+   "version": 1,
+   "sha256": "da6381cc951e8e46808b49d817eee8a6fe4f43e2343cfcb0e0274427db46b1f6",
+   "bytes": 194908,
+   "durationMs": 4419,
+   "format": {
+    "container": "wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16
+   },
+   "category": "syllable",
+   "tags": [
+    "syllable",
+    "instruction"
+   ],
+   "autoDetected": [
+    "syllables"
+   ],
+   "soundSensitive": true,
+   "textFr": "Certains noms sont courts, d’autres plus longs. Tape chaque nom dans tes mains.",
+   "descriptionFr": null,
+   "sourceKind": "piper-tts",
+   "synthesis": {
+    "engine": "piper",
+    "engineVersion": "1.5.0",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "voiceModelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "voiceConfigSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+    "lengthScale": 1.1,
+    "noiseScale": 0.44,
+    "noiseWScale": 0.32,
+    "settingsFromTool": true
+   },
+   "provenance": {
+    "record": "evidence:phase07c/audio/registry-inputs/january-07b-at2-audio.json",
+    "tool": "evidence:v2-january-2027/audio-ws-07b/synth-january.py",
+    "note": "not found in the checked synthesis receipts: exact source unconfirmed"
+   },
+   "licensing": {
+    "status": "pending",
+    "label": "Voix synthétique Piper (SIWIS + Hi-Fi TTS 92) : droits de publication en attente",
+    "evidence": "repo:docs/v2-phase05/rights-and-capacity.md"
+   },
+   "review": {
+    "decision": null,
+    "gates": {
+     "listening": null,
+     "educator": null,
+     "childPS": null,
+     "childMS": null,
+     "childGS": null
+    },
+    "history": []
+   },
+   "mediaRefs": [
+    "MED2-JAN-V-MS-0107-2-INTRO@2"
+   ],
+   "months": [
+    "2027-01"
+   ],
+   "usages": [
+    {
+     "month": "2027-01",
+     "date": "2027-01-07",
+     "grade": "MS",
+     "lessonId": "LSN2-MS-0103",
+     "activityKey": "ms0107-2",
+     "role": "INTRO",
+     "objectiveId": "LAN.PHON.MS.01",
+     "mediaRef": "MED2-JAN-V-MS-0107-2-INTRO@2",
+     "lessonDecision": null
+    }
+   ],
+   "inUse": true,
+   "flags": [
+    {
+     "code": "listening_required",
+     "detail": "sensitive speech (syllable): a qualified French listener must hear it in context"
     }
    ],
    "recordingRequests": [],
