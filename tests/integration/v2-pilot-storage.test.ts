@@ -329,7 +329,7 @@ describe("registry: src/server/db/schema/v2-pilot.ts is the SQL of 0025", () => 
 });
 
 describe("ACL and row-security catalog", () => {
-  it("definers are the five trigger functions only (four of 0025, one of 0027) (no EXECUTE for anyone); the runtime executes the three predicates only; nothing for PUBLIC / editor / authz", async () => {
+  it("definers are the five trigger functions (four of 0025, one of 0027, no EXECUTE for anyone) and the 0028 boolean edition_resumable (EXECUTE for the runtime); the runtime executes the three predicates and that flag only; nothing for PUBLIC / editor / authz", async () => {
     expect(
       await q(
         mig,
@@ -342,6 +342,8 @@ describe("ACL and row-security catalog", () => {
       { n: "edition_guard", sd: true, trg: true, app: false },
       // 0027: the calendar learning-day rule (reads the calendar version the staff caller may not see).
       { n: "edition_learning_day", sd: true, trg: true, app: false },
+      // 0028 (TEKA-V2-P07B1, TD-3): one boolean per edition, the attempt guard's resume rule; edition_event stays staff-only.
+      { n: "edition_resumable", sd: true, trg: false, app: true },
       { n: "family_open", sd: false, trg: false, app: true },
       { n: "staff_actor", sd: false, trg: false, app: true },
       { n: "staff_roles", sd: false, trg: false, app: true },
