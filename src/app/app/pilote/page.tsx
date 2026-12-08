@@ -74,7 +74,19 @@ export default async function PilotEntryPage({ searchParams }: { searchParams: P
           <div className="parent-body">
             <h1 tabIndex={-1}>{C.entryTitle}</h1>
             <p className="lead">{C.chooserLead}</p>
-            {entries.length > 0 ? <PilotChildList entries={entries} /> : <p className="empty-note">{owner ? C.entryEmptyOwner : C.entryEmptyCaregiver}</p>}
+            {entries.length > 0 ? (
+              <PilotChildList entries={entries} />
+            ) : (
+              <div className={f.stack}>
+                <p className="empty-note">{owner ? C.entryEmptyOwner : C.entryEmptyCaregiver}</p>
+                {owner ? (
+                  <Link className={`btn btn--primary ${f.linkButton}`} href={familyHref("/app/enfants/ajouter", hid)}>
+                    <Icon name="plus" />
+                    {C.addChild}
+                  </Link>
+                ) : null}
+              </div>
+            )}
             <details className="parent-help">
               <summary>{C.helpHeading}</summary>
               <ul>
