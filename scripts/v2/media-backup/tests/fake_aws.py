@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""TEST STAND-IN for the aws CLI subset teka_media_offsite.py uses (s3api head-object / put-object / get-object,
-s3 ls --recursive). NOT an S3 implementation and NOT a test of OVHcloud: it stores objects under $FAKE_S3_ROOT,
+"""TEST STAND-IN for the aws CLI subset teka_media_offsite.py uses (s3api head-object / put-object / get-object /
+get-object-retention, s3 ls --recursive). NOT an S3 implementation and NOT a test of OVHcloud: it stores objects under $FAKE_S3_ROOT,
 checks Content-MD5 like S3 (BadDigest), keeps every overwritten object as an older version (versioned bucket),
 refuses a PUT on a key whose COMPLIANCE retention is still running (object lock), and logs every call.
-Optional fault injection for tests: $FAKE_S3_FAIL_PUT_AFTER=N fails the (N+1)-th put; $FAKE_S3_SLOW_PUT=seconds.
+Every call is one JSON line in $FAKE_S3_ROOT/calls.log (tests count aws invocations from it).
+Optional fault injection for tests: $FAKE_S3_FAIL_PUT_AFTER=N fails the (N+1)-th put; $FAKE_S3_SLOW_PUT=seconds;
+$FAKE_S3_DROP_LOCK=1 stores objects WITHOUT their requested retention (a provider/bucket that ignores lock headers).
 """
 import base64
 import datetime as dt
@@ -71,10 +73,21 @@ def main(argv):
                 for kv in mstr.split(","):
                     k, v = kv.split("=", 1)
                     md[k] = v
-            json.dump({"Metadata": md, "mode": opt(args, "--object-lock-mode"), "until": opt(args, "--object-lock-retain-until-date")}, open(meta, "w"))
+            mode, until = opt(args, "--object-lock-mode"), opt(args, "--object-lock-retain-until-date")
+            if os.environ.get("FAKE_S3_DROP_LOCK"):
+                mode = until = None
+            json.dump({"Metadata": md, "mode": mode, "until": until}, open(meta, "w"))
             os.replace(tmp, obj)
             open(os.path.join(ROOT, "puts"), "w").write(str(n + 1))
             print(json.dumps({"ETag": '"' + hashlib.md5(body).hexdigest() + '"'}))
+            return 0
+        if op == "get-object-retention":
+            if not os.path.isfile(obj):
+                die("An error occurred (NoSuchKey) when calling the GetObjectRetention operation")
+            m = json.load(open(meta))
+            if not m.get("mode"):
+                die("An error occurred (NoSuchObjectLockConfiguration) when calling the GetObjectRetention operation: The specified object does not have a ObjectLock configuration")
+            print(json.dumps({"Retention": {"Mode": m["mode"], "RetainUntilDate": m["until"]}}))
             return 0
         if op == "get-object":
             out = args[-1]

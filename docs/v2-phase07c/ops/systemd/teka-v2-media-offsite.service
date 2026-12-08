@@ -1,7 +1,10 @@
 # PROPOSAL, NOT INSTALLED (docs/v2-phase07c/ops/README.md § 3). WEB VPS. Started by OnSuccess= of the backup only.
 # Copies the off-site copy set (config.json, objects/, orphans/, index/, snapshots/ last; never tmp/ or .lock) of the
 # age-encrypted repository to the existing OVH bucket under its own prefix: copy only, never overwrite, never delete;
-# each object with a COMPLIANCE retention; then re-checks every file it ever pushed (ledger) at the destination.
+# each object with a COMPLIANCE retention (read back with get-object-retention after each upload); then checks the
+# destination against the ledger: ONE listing (every pushed file listed with its recorded size) plus a rotating sample
+# of HEADs (digest) and retention reads (TEKA_OFFSITE_CHECK_ARGS). The weekly teka-v2-media-offsite-check.timer runs the
+# same check with --full. A run with nothing new makes one aws call for push (review MAJOR-2).
 # Reads the repository READ-ONLY (shared lock: never during a backup). Network only for HTTPS to the endpoint.
 # Owner prerequisites: /etc/teka-edu-ops/media-offsite.env (non-secret destination arguments) and the prefix-scoped S3
 # credentials file /etc/teka-edu-ops/media-offsite-aws-credentials (root 0600; passed as a systemd credential).

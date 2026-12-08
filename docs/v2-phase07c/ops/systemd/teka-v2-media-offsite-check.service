@@ -1,0 +1,54 @@
+# PROPOSAL, NOT INSTALLED (docs/v2-phase07c/ops/README.md § 3). WEB VPS. Weekly FULL check of the off-site copy:
+# every destination object is HEADed (size + x-amz-meta-sha256 against the push ledger) and its COMPLIANCE retention is
+# read (get-object-retention). The daily off-site unit only checks a rotating sample, so this bounds how long a forged
+# digest or a missing retention can go unseen to one week. Read-only: it never writes to the bucket; it needs no access
+# to the repository or the media root. Waits up to 6 h for a running push to release the ledger lock.
+# Failure -> the off-site job's alert (same Better Stack monitor as the daily copy).
+[Unit]
+Description=Teka V2 media off-site copy, weekly full check
+OnFailure=teka-v2-media-alert@teka-v2-media-offsite.service
+
+[Service]
+Type=oneshot
+User=teka-media-backup
+Group=teka-media-backup
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=12h
+StateDirectory=teka-v2-media-offsite
+StateDirectoryMode=0700
+EnvironmentFile=/etc/teka-edu-ops/media-offsite.env
+LoadCredential=aws-credentials:/etc/teka-edu-ops/media-offsite-aws-credentials
+Environment=AWS_SHARED_CREDENTIALS_FILE=%d/aws-credentials AWS_CONFIG_FILE=/dev/null HOME=/nonexistent
+ExecStart=/bin/sh -c 'exec /usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py check --ledger "$STATE_DIRECTORY/ledger.jsonl" --full --lock-wait 21600 $TEKA_OFFSITE_CHECK_ARGS'
+ProtectSystem=strict
+InaccessiblePaths=-/srv/tootiye/backup/teka-media-backup
+InaccessiblePaths=-/srv/tootiye/production
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+DevicePolicy=closed
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM

@@ -77,27 +77,23 @@ printf '#!/bin/sh\nexec /usr/bin/python3 -I /lab/tests/fake_aws.py "$@"\n' >/usr
 chmod -R a+rX /lab/tests
 install -d -o "$U" -g "$U" -m 0700 /srv/fake-s3
 printf '[ovh-media]\naws_access_key_id = FICTIONAL\naws_secret_access_key = FICTIONAL\n' >/etc/teka-edu-ops/media-offsite-aws-credentials; chmod 0600 /etc/teka-edu-ops/media-offsite-aws-credentials
-cat >/etc/teka-edu-ops/media-offsite.env <<'EOF'
-TEKA_OFFSITE_DEST_ARGS=--s3-bucket ovh-vps-db-backups-2026 --s3-prefix media/teka-v2 --s3-endpoint http://stand-in --retain-days 400
-TEKA_OFFSITE_CHECK_ARGS=--s3-bucket ovh-vps-db-backups-2026 --s3-prefix media/teka-v2 --s3-endpoint http://stand-in
-AWS_REGION=eu-west-par
-EOF
-install -d /etc/systemd/system/teka-v2-media-offsite.service.d
-cat >/etc/systemd/system/teka-v2-media-offsite.service.d/lab.conf <<'EOF'
-[Service]
-ReadWritePaths=/srv/fake-s3
-Environment=FAKE_S3_ROOT=/srv/fake-s3 TEKA_OFFSITE_TEST_ENDPOINT_OK=1
-EOF
+# The proposed env file with ONE lab change, the endpoint (the stand-in): profile, lock and sample args are the proposal's.
+sed -e 's#https://s3.eu-west-par.io.cloud.ovh.net#http://stand-in#g' /lab/units/media-offsite.env.example | grep -v '^#' >/etc/teka-edu-ops/media-offsite.env
+for u in teka-v2-media-offsite teka-v2-media-offsite-check; do
+  install -d /etc/systemd/system/$u.service.d
+  printf '[Service]\nReadWritePaths=/srv/fake-s3\nEnvironment=FAKE_S3_ROOT=/srv/fake-s3 TEKA_OFFSITE_TEST_ENDPOINT_OK=1\n' >/etc/systemd/system/$u.service.d/lab.conf
+done
 systemctl daemon-reload; systemctl start lab-stub.service; sleep 1
 
 # ------------------------------------------------------------------ static checks
-U_ALL="teka-v2-media-backup.service teka-v2-media-backup.timer teka-v2-media-offsite.service teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service"
+U_ALL="teka-v2-media-backup.service teka-v2-media-backup.timer teka-v2-media-offsite.service teka-v2-media-offsite-check.service teka-v2-media-offsite-check.timer teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service"
 step systemd_analyze_verify 0 bash -c "cd /etc/systemd/system && systemd-analyze verify $U_ALL"
-for u in teka-v2-media-backup.service teka-v2-media-offsite.service teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service; do
+step env_file_names_profile_and_lock_check 0 bash -c "[ \"\$(grep -c -- '--aws-profile ovh-media' /etc/teka-edu-ops/media-offsite.env)\" = 2 ] && grep -q -- '--expect-object-lock' /etc/teka-edu-ops/media-offsite.env && grep -qx '\[ovh-media\]' /etc/teka-edu-ops/media-offsite-aws-credentials"
+for u in teka-v2-media-backup.service teka-v2-media-offsite.service teka-v2-media-offsite-check.service teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service; do
   systemd-analyze security --no-pager "$u" >"$O/security-$u.txt" 2>&1
   step "security_exposure_$u" 0 bash -c "tail -1 '$O/security-$u.txt' | tee -a '$O/security-summary.txt'"
 done
-step systemd_analyze_security_offline_json 0 bash -c "systemd-analyze security --offline=true --json=short /etc/systemd/system/teka-v2-media-backup.service /etc/systemd/system/teka-v2-media-offsite.service > '$O/security-offline.json'"
+step systemd_analyze_security_offline_json 0 bash -c "systemd-analyze security --offline=true --json=short /etc/systemd/system/teka-v2-media-backup.service /etc/systemd/system/teka-v2-media-offsite.service /etc/systemd/system/teka-v2-media-offsite-check.service > '$O/security-offline.json'"
 
 # ------------------------------------------------------------------ least privilege of the layout
 step repo_parent_owner_mode 0 bash -c "stat -c '%U %a' $RPARENT | grep -qx '$U 700'"
@@ -120,6 +116,13 @@ step offsite_chained_success 0 result_is teka-v2-media-offsite.service success
 step heartbeat_offsite 0 bash -c "grep '^/hb/teka-v2-media-offsite ' /var/log/stub.log | tail -1 | grep -q snapshotSha256"
 step offsite_copy_set_only 0 bash -c "cd /srv/fake-s3/buckets/ovh-vps-db-backups-2026/media/teka-v2 && ls && test -f config.json && ! ls | grep -qE '^(tmp|\.lock)$'"
 step offsite_compliance_retention_set 0 grep -q COMPLIANCE /srv/fake-s3/calls.log
+step offsite_retention_read_back 0 grep -q get-object-retention /srv/fake-s3/calls.log
+step offsite_profile_passed 0 grep -qF '"--profile", "ovh-media"' /srv/fake-s3/calls.log
+# Review MAJOR-2: a push with nothing new makes exactly ONE aws call (the listing), whatever the repository size.
+n0=$(wc -l </srv/fake-s3/calls.log)
+step offsite_push_nothing_new 0 sudo -u "$U" env FAKE_S3_ROOT=/srv/fake-s3 TEKA_OFFSITE_TEST_ENDPOINT_OK=1 python3 -I "$T/teka_media_offsite.py" push --repo "$REPO" --ledger /var/lib/teka-v2-media-offsite/ledger.jsonl --s3-bucket ovh-vps-db-backups-2026 --s3-prefix media/teka-v2 --s3-endpoint http://stand-in --aws-profile ovh-media --retain-days 400
+step offsite_push_nothing_new_one_aws_call 0 bash -c "n=\$(( \$(wc -l </srv/fake-s3/calls.log) - $n0 )); echo aws_calls=\$n; [ \$n = 1 ]"
+step offsite_weekly_full_check_unit 0 bash -c "systemctl start teka-v2-media-offsite-check.service; systemctl show -p Result --value teka-v2-media-offsite-check.service | grep -qx success"
 step heartbeat_snapshot_equals_backup 0 bash -c "a=\$(python3 -c 'import json;print(json.load(open(\"/var/lib/teka-v2-media-backup/last-run.json\"))[\"snapshotSha256\"])'); grep '^/hb/teka-v2-media-offsite ' /var/log/stub.log | tail -1 | grep -q \"\$a\""
 step urls_never_in_journal 0 bash -c "! journalctl --no-pager -o cat | grep -q '127.0.0.1:8765'"
 
@@ -229,7 +232,8 @@ step rclone_after_rerun_verify_ok 0 verify_copy "$D"
 SNAP=$(python3 -c 'import json;print(json.load(open("/var/lib/teka-v2-media-backup/last-run.json"))["snapshotSha256"])')
 S3A=(--s3-bucket ovh-vps-db-backups-2026 --s3-prefix media/teka-v2 --s3-endpoint http://stand-in)
 export FAKE_S3_ROOT=/srv/fake-s3 TEKA_OFFSITE_TEST_ENDPOINT_OK=1
-step offsite_pull 0 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled "${S3A[@]}"
+step offsite_pull_unpinned_refused nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled-unpinned "${S3A[@]}"
+step offsite_pull 0 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled --expect-snapshot-sha256 "$SNAP" "${S3A[@]}"
 step offsite_pull_deep_verify_pinned 0 python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled --snapshot latest --deep --identity /root/owner/identity.txt --expect-snapshot-sha256 "$SNAP"
 step offsite_restore_pinned 0 python3 -I "$T/teka_media_backup.py" restore --repo /root/pulled --snapshot latest --target /root/restored --identity /root/owner/identity.txt --expect-snapshot-sha256 "$SNAP"
 step offsite_restore_equals_live 0 diff -r "$MEDIA" /root/restored
@@ -237,7 +241,7 @@ step offsite_restore_compare 0 python3 -I "$T/teka_media_backup.py" compare --re
 B=/srv/fake-s3/buckets/ovh-vps-db-backups-2026/media/teka-v2
 OBJ=$(ls "$B/objects" | grep -v '__' | head -1)
 printf 'Z' | dd of="$B/objects/$OBJ" bs=1 seek=100 conv=notrunc status=none
-step tampered_offsite_pull_detects nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled2 "${S3A[@]}"
+step tampered_offsite_pull_detects nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled2 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}"
 python3 -I - "$B/objects/$OBJ" <<'PY'
 import hashlib, json, sys
 p = sys.argv[1]; m = json.load(open(p + ".__meta.json"))
@@ -247,11 +251,16 @@ PY
 step tampered_offsite_unit_check_fails nz systemctl start teka-v2-media-offsite.service
 wait_inactive teka-v2-media-offsite.service >/dev/null; sleep 2
 step tampered_offsite_alert 0 stub_has "/alert/teka-v2-media-offsite/fail"
+systemctl reset-failed; : >/var/log/stub.log
+step tampered_weekly_full_check_fails nz bash -c "systemctl start teka-v2-media-offsite-check.service; systemctl show -p Result --value teka-v2-media-offsite-check.service | grep -qx success"
+wait_inactive teka-v2-media-offsite-check.service >/dev/null; sleep 2
+step tampered_weekly_full_check_alert 0 stub_has "/alert/teka-v2-media-offsite/fail"
 rm -rf /root/pulled3
-python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled3 "${S3A[@]}" >>"$O/steps.log" 2>&1
+python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled3 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}" >>"$O/steps.log" 2>&1
 step forged_metadata_caught_by_pinned_verify nz python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled3 --snapshot all --expect-snapshot-sha256 "$SNAP"
 mv "$B/snapshots/$(ls "$B/snapshots" | grep -v __ | tail -1)" /root/removed-snapshot
-rm -rf /root/pulled4; python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled4 "${S3A[@]}" >>"$O/steps.log" 2>&1
+rm -rf /root/pulled4
+step incomplete_offsite_pull_pin_not_found nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled4 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}"
 step incomplete_offsite_latest_not_pinned_snapshot nz python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled4 --snapshot latest --expect-snapshot-sha256 "$SNAP"
 
 journalctl --no-pager -o short-iso -u 'teka-v2-media*' >"$O/journal.txt" 2>&1

@@ -1,0 +1,12 @@
+# PROPOSAL, NOT INSTALLED. Weekly full check of the off-site copy (the daily unit checks a rotating sample only).
+# Sunday midday UTC: far from the 02:30 UTC backup + off-site copy; it still waits for the ledger lock if a push runs.
+[Unit]
+Description=Weekly full check of the Teka V2 media off-site copy
+
+[Timer]
+OnCalendar=Sun *-*-* 12:00:00 UTC
+Persistent=true
+RandomizedDelaySec=900
+
+[Install]
+WantedBy=timers.target
