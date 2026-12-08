@@ -2,7 +2,9 @@
 
 ## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07, Phase 06-C)
 
-**Latest (2026-12-08, Phase 07-B.1):** owner review support and consolidation on `claude/v2-phase07b1-consolidation` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: canonical class, no « Reprendre » on closed editions (migration 0028 prepared, local fixture DBs only), class history, order-independent media store (ceiling 512), audio PoC corrected from the owner's export, explicit site identity `TEKA_V2_SITE_IDENTITY`, all 318 lessons played. Durable local preview (restart: Desktop « Démarrer Teka (test).command »). See `docs/v2-phase07b1/README.md` (17 owner decisions) and `QA-QC.md`.
+**Latest (2026-12-08, Phase 07-C):** final consolidation on `claude/v2-phase07c-final` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: local Superadmin console (0030) and security hardening (0029) on fixture databases only, new class starts fresh, audio acceptance package (port 4397) and owner guide `docs/v2-phase07c/GUIDE-PROPRIETAIRE-07C.md`. See `docs/v2-phase07c/README.md`.
+
+**Previous (2026-12-08, Phase 07-B.1):** owner review support and consolidation on `claude/v2-phase07b1-consolidation` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: canonical class, no « Reprendre » on closed editions (migration 0028 prepared, local fixture DBs only), class history, order-independent media store (ceiling 512), audio PoC corrected from the owner's export, explicit site identity `TEKA_V2_SITE_IDENTITY`, all 318 lessons played. Durable local preview (restart: Desktop « Démarrer Teka (test).command »). See `docs/v2-phase07b1/README.md` (17 owner decisions) and `QA-QC.md`.
 
 **Earlier (2026-12-08, Phase 07-A):** owner-testing preview ready at http://localhost:4500 (local, fictional data); February production suspended; voice choice, parent-journey decisions (one parent entry, V2 progress in reports, MS in the child form) and architecture B1/B2 await the owner. See `docs/v2-phase07a/README.md`.
 
