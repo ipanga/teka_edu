@@ -89,13 +89,18 @@ export default async function PilotEditorialHome({ searchParams }: { searchParam
   return (
     <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope} crumbs={crumbs}>
       <div className="page-head">
-        <p className="eyebrow">Pilote V2 · septembre · PS, MS, GS</p>
+        <p className="eyebrow">Pilote V2 · septembre 2026 – janvier 2027 · PS, MS, GS</p>
         <EdTitle>Éditions du pilote</EdTitle>
         <p className="lede">
           Tout est <strong>FICTIF</strong> : base de test jetable, évaluation privée seulement. Les médias listés dans le manifeste du pilote sont disponibles pour
           l’évaluation privée ; aucun n’est approuvé par une personne. Rien ici ne vaut publication en production.
         </p>
         <p className="small muted">Vos rôles pour le pilote : {gate.roles.join(", ")}.</p>
+        <p>
+          <Link className="btn btn-secondary" href="/pedagogie/pilote/tableau">
+            Tableau de bord du programme
+          </Link>
+        </p>
       </div>
       <section className="card stack" aria-labelledby="eds-h">
         <h2 id="eds-h">

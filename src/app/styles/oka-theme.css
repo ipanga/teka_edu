@@ -162,3 +162,11 @@ html[data-theme="oka"] .tag-ochre { background: var(--oka-sun-soft); color: #6E4
 @media (max-width: 560px) { .v2-domains li { grid-template-columns: 1fr auto; } .v2-domains__bar { grid-column: 1 / -1; } }
 .v2-month { border-top: 1px solid var(--hairline); padding: 10px 0; }
 .v2-month summary { cursor: pointer; font-weight: 750; min-height: 44px; display: flex; align-items: center; text-transform: capitalize; }
+
+/* Staff tables (TEKA-V2-P07B programme overview) */
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.data-table thead th { font-weight: 750; color: var(--muted); }
+.data-table tbody th { font-weight: 700; text-transform: capitalize; }
+.data-table .tag { margin-left: 6px; }
