@@ -29,7 +29,6 @@ export type AdminOverview = {
 export type AdminHouseholdRow = {
   householdId: string;
   status: string;
-  createdOn: string;
   owners: number;
   caregivers: number;
   childrenActive: number;
@@ -114,7 +113,6 @@ export async function adminHouseholds(tx: ContextTx, after: string | null, limit
   const rows = r.rows.map((x) => ({
     householdId: String(x.household_id),
     status: String(x.status),
-    createdOn: day(x.created_on),
     owners: n(x.owners),
     caregivers: n(x.caregivers),
     childrenActive: n(x.children_active),

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell, SaTitle } from "@/components/admin/AdminShell";
-import { fmtDate, shortRef } from "@/components/admin/format";
+import { shortRef } from "@/components/admin/format";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { adminHouseholds } from "@/server/admin/service";
 import { withAdminPage } from "@/server/pages/admin";
@@ -30,7 +30,6 @@ export default async function AdminHouseholds({ searchParams }: { searchParams: 
               <tr>
                 <th scope="col">Référence</th>
                 <th scope="col">Statut</th>
-                <th scope="col">Créé le</th>
                 <th scope="col">Responsables</th>
                 <th scope="col">Aidants</th>
                 <th scope="col">Enfants actifs</th>
@@ -46,7 +45,6 @@ export default async function AdminHouseholds({ searchParams }: { searchParams: 
                     <code className="hash">{shortRef(r.householdId)}</code>
                   </td>
                   <td>{STATUS_FR[r.status] ?? r.status}</td>
-                  <td>{fmtDate(r.createdOn)}</td>
                   <td className="num">{r.owners}</td>
                   <td className="num">{r.caregivers}</td>
                   <td className="num">{r.childrenActive}</td>

@@ -18,8 +18,8 @@
 --      Superadmin and editorial capabilities stay separate (an editorial_owner or pedagogical_admin is refused).
 --        session_ok()                 boolean probe for the page guard (never raises)
 --        overview()                   counts only (jsonb with fixed keys)
---        households(after, limit)     keyset page (<= 50) of households: opaque id, status, creation DATE, member and
---                                     child COUNTS; no name, e-mail, child name or birth date
+--        households(after, limit)     keyset page (<= 50) of households: opaque id, status, member and child COUNTS;
+--                                     no name, e-mail, child name, birth date or creation time
 --        enrollment_summary()         counts per source / academic year / class
 --        calendar_versions()          V2 calendar profile versions (reference data, no personal data)
 --        lesson_inventory()           editions per class and month (counts)
@@ -29,13 +29,19 @@
 --                                     (10 min, single use), appends one media_review_event row AND one audit_event row
 --                                     in the same transaction
 --      Cross-household reads exist only inside these functions and return aggregates or opaque ids only.
---   4. Narrow SELECT policies TO teka_migrator on the five FORCE-RLS household tables the aggregates count
---      (household, household_membership, child_profile, child_enrollment, teka_v2.child_grade_enrollment). Each is
---      true ONLY while a console definer runs in this transaction (teka_superadmin.reading(): a transaction-local
---      setting equal to the current transaction id, set and cleared by the definers). teka_app gains no policy.
+--   4. The V1 household tables (public.household, household_membership, child_profile, child_enrollment) are read
+--      ONLY through 4 aggregate helpers owned by teka_authz, the existing reviewed cross-household reader (its
+--      SELECT USING (true) policies and column grants of 0004 / 0006 / 0012, unchanged). They return counts, or
+--      child ids that never leave the console definers; EXECUTE for teka_migrator only (the definers' owner); each
+--      refuses unless a console definer runs in this transaction (setting teka_superadmin.reading = current xact id).
+--      The public catalog (tables, columns, grants, policies, functions) is NOT changed: that is a pinned invariant
+--      of every migration after 0023 (tests/integration/v2-foundation-sql.test.ts, rls/roles.test.ts).
+--   5. ONE SELECT policy TO teka_migrator on teka_v2.child_grade_enrollment (FORCE RLS; V2 enrollment counts),
+--      true only while a console definer runs in this transaction (teka_superadmin.reading()). teka_app gains none.
 --
--- WHAT IT KEEPS: every earlier table, column, constraint, trigger, grant and policy; STAFF_FUNCTIONS_AVAILABLE (a TS
--- constant) stays false; the readiness marker ('0023_production_purpose'); teka_authz / teka_editor are untouched.
+-- WHAT IT KEEPS: every earlier table, column, constraint, trigger, grant and policy; the whole public catalog;
+-- STAFF_FUNCTIONS_AVAILABLE (a TS constant) stays false; the readiness marker ('0023_production_purpose');
+-- teka_editor is untouched; teka_authz gains only the ownership of the 4 helpers (no schema USAGE, no new grant).
 -- Rollback: forward only by policy; docs/v2-phase07c/superadmin/rollback-0030.sql drops exactly the objects above.
 
 -- 0. Preconditions ---------------------------------------------------------------------------------
@@ -249,6 +255,78 @@ BEGIN
 END;
 $$;
 --> statement-breakpoint
+-- 3b. V1 household aggregates, owned by teka_authz (see header, point 4). Each refuses outside a console definer.
+CREATE FUNCTION teka_superadmin.authz_counts() RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+BEGIN
+  -- Gate (inlined: teka_authz has no USAGE on this schema): only inside a console definer of THIS transaction.
+  IF pg_catalog.pg_current_xact_id_if_assigned() IS NULL
+     OR pg_catalog.current_setting('teka_superadmin.reading', true) IS DISTINCT FROM pg_catalog.pg_current_xact_id_if_assigned()::text THEN
+    RAISE EXCEPTION 'superadmin request refused (superadmin_closed)' USING ERRCODE = 'TKS01', CONSTRAINT = 'superadmin_closed';
+  END IF;
+  RETURN pg_catalog.jsonb_build_object(
+    'householdsActive', (SELECT count(*) FROM public.household h WHERE h.status = 'active'),
+    'householdsOther', (SELECT count(*) FROM public.household h WHERE h.status <> 'active'),
+    'familyAdults', (SELECT count(DISTINCT m.user_id) FROM public.household_membership m WHERE m.status = 'active'),
+    'childrenActive', (SELECT count(*) FROM public.child_profile c WHERE c.archived_at IS NULL),
+    'childrenArchived', (SELECT count(*) FROM public.child_profile c WHERE c.archived_at IS NOT NULL),
+    'v1EnrollmentsOpen', (SELECT count(*) FROM public.child_enrollment e WHERE e.closed_at IS NULL));
+END;
+$$;
+--> statement-breakpoint
+CREATE FUNCTION teka_superadmin.authz_households(p_after uuid, p_limit integer)
+RETURNS TABLE (household_id uuid, status text, owners integer, caregivers integer, children_active integer, children_archived integer, v1_open integer)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+BEGIN
+  -- Gate (inlined: teka_authz has no USAGE on this schema): only inside a console definer of THIS transaction.
+  IF pg_catalog.pg_current_xact_id_if_assigned() IS NULL
+     OR pg_catalog.current_setting('teka_superadmin.reading', true) IS DISTINCT FROM pg_catalog.pg_current_xact_id_if_assigned()::text THEN
+    RAISE EXCEPTION 'superadmin request refused (superadmin_closed)' USING ERRCODE = 'TKS01', CONSTRAINT = 'superadmin_closed';
+  END IF;
+  RETURN QUERY
+    SELECT h.id, h.status,
+           (SELECT count(*)::integer FROM public.household_membership m WHERE m.household_id = h.id AND m.status = 'active' AND m.role = 'owner'),
+           (SELECT count(*)::integer FROM public.household_membership m WHERE m.household_id = h.id AND m.status = 'active' AND m.role = 'caregiver'),
+           (SELECT count(*)::integer FROM public.child_profile c WHERE c.household_id = h.id AND c.archived_at IS NULL),
+           (SELECT count(*)::integer FROM public.child_profile c WHERE c.household_id = h.id AND c.archived_at IS NOT NULL),
+           (SELECT count(*)::integer FROM public.child_enrollment e WHERE e.household_id = h.id AND e.closed_at IS NULL)
+      FROM public.household h
+     WHERE p_after IS NULL OR h.id > p_after
+     ORDER BY h.id
+     LIMIT LEAST(GREATEST(COALESCE(p_limit, 25), 1), 50);
+END;
+$$;
+--> statement-breakpoint
+CREATE FUNCTION teka_superadmin.authz_v1_enrollments()
+RETURNS TABLE (academic_year_id text, grade text, open_count integer, closed_count integer)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+BEGIN
+  -- Gate (inlined: teka_authz has no USAGE on this schema): only inside a console definer of THIS transaction.
+  IF pg_catalog.pg_current_xact_id_if_assigned() IS NULL
+     OR pg_catalog.current_setting('teka_superadmin.reading', true) IS DISTINCT FROM pg_catalog.pg_current_xact_id_if_assigned()::text THEN
+    RAISE EXCEPTION 'superadmin request refused (superadmin_closed)' USING ERRCODE = 'TKS01', CONSTRAINT = 'superadmin_closed';
+  END IF;
+  RETURN QUERY
+    SELECT e.academic_year_id, e.level, (count(*) FILTER (WHERE e.closed_at IS NULL))::integer, (count(*) FILTER (WHERE e.closed_at IS NOT NULL))::integer
+      FROM public.child_enrollment e GROUP BY e.academic_year_id, e.level;
+END;
+$$;
+--> statement-breakpoint
+CREATE FUNCTION teka_superadmin.authz_active_children_without_v1() RETURNS SETOF uuid
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+BEGIN
+  -- Gate (inlined: teka_authz has no USAGE on this schema): only inside a console definer of THIS transaction.
+  IF pg_catalog.pg_current_xact_id_if_assigned() IS NULL
+     OR pg_catalog.current_setting('teka_superadmin.reading', true) IS DISTINCT FROM pg_catalog.pg_current_xact_id_if_assigned()::text THEN
+    RAISE EXCEPTION 'superadmin request refused (superadmin_closed)' USING ERRCODE = 'TKS01', CONSTRAINT = 'superadmin_closed';
+  END IF;
+  RETURN QUERY
+    SELECT c.id FROM public.child_profile c
+     WHERE c.archived_at IS NULL
+       AND NOT EXISTS (SELECT 1 FROM public.child_enrollment e WHERE e.child_id = c.id AND e.closed_at IS NULL);
+END;
+$$;
+--> statement-breakpoint
 CREATE FUNCTION teka_superadmin.overview() RETURNS jsonb
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 DECLARE
@@ -257,20 +335,14 @@ DECLARE
 BEGIN
   SELECT * INTO a FROM teka_superadmin.actor(false);
   PERFORM teka_superadmin.begin_read();
-  out := pg_catalog.jsonb_build_object(
-    'householdsActive', (SELECT count(*) FROM public.household h WHERE h.status = 'active'),
-    'householdsOther', (SELECT count(*) FROM public.household h WHERE h.status <> 'active'),
-    'familyAdults', (SELECT count(DISTINCT m.user_id) FROM public.household_membership m WHERE m.status = 'active'),
+  out := teka_superadmin.authz_counts() || pg_catalog.jsonb_build_object(
     'staffGrants', (SELECT pg_catalog.jsonb_build_object(
         'superadmin', count(*) FILTER (WHERE g.role = 'superadmin'),
         'pedagogical_admin', count(*) FILTER (WHERE g.role = 'pedagogical_admin'),
         'editorial_owner', count(*) FILTER (WHERE g.role = 'editorial_owner'))
       FROM public.staff_role_grant g WHERE g.revoked_at IS NULL),
     'staffGrantsRevoked', (SELECT count(*) FROM public.staff_role_grant g WHERE g.revoked_at IS NOT NULL),
-    'childrenActive', (SELECT count(*) FROM public.child_profile c WHERE c.archived_at IS NULL),
-    'childrenArchived', (SELECT count(*) FROM public.child_profile c WHERE c.archived_at IS NOT NULL),
     'v2EnrollmentsOpen', (SELECT count(*) FROM teka_v2.child_grade_enrollment e WHERE e.closed_at IS NULL),
-    'v1EnrollmentsOpen', (SELECT count(*) FROM public.child_enrollment e WHERE e.closed_at IS NULL),
     'editions', (SELECT count(*) FROM teka_v2_pilot.lesson_edition),
     'visibleEditions', (SELECT count(*) FROM teka_v2_pilot.visible_edition),
     'canonicalLessonVersions', (SELECT count(*) FROM teka_v2.lesson_version),
@@ -282,7 +354,7 @@ END;
 $$;
 --> statement-breakpoint
 CREATE FUNCTION teka_superadmin.households(p_after uuid, p_limit integer)
-RETURNS TABLE (household_id uuid, status text, created_on date, owners integer, caregivers integer,
+RETURNS TABLE (household_id uuid, status text, owners integer, caregivers integer,
                children_active integer, children_archived integer, v2_open integer, v1_open integer)
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 DECLARE
@@ -292,17 +364,11 @@ BEGIN
   SELECT * INTO a FROM teka_superadmin.actor(false);
   PERFORM teka_superadmin.begin_read();
   RETURN QUERY
-    SELECT h.id, h.status, (h.created_at AT TIME ZONE 'UTC')::date,
-           (SELECT count(*)::integer FROM public.household_membership m WHERE m.household_id = h.id AND m.status = 'active' AND m.role = 'owner'),
-           (SELECT count(*)::integer FROM public.household_membership m WHERE m.household_id = h.id AND m.status = 'active' AND m.role = 'caregiver'),
-           (SELECT count(*)::integer FROM public.child_profile c WHERE c.household_id = h.id AND c.archived_at IS NULL),
-           (SELECT count(*)::integer FROM public.child_profile c WHERE c.household_id = h.id AND c.archived_at IS NOT NULL),
-           (SELECT count(*)::integer FROM teka_v2.child_grade_enrollment e WHERE e.household_id = h.id AND e.closed_at IS NULL),
-           (SELECT count(*)::integer FROM public.child_enrollment e WHERE e.household_id = h.id AND e.closed_at IS NULL)
-      FROM public.household h
-     WHERE p_after IS NULL OR h.id > p_after
-     ORDER BY h.id
-     LIMIT lim;
+    SELECT h.household_id, h.status, h.owners, h.caregivers, h.children_active, h.children_archived,
+           (SELECT count(*)::integer FROM teka_v2.child_grade_enrollment e WHERE e.household_id = h.household_id AND e.closed_at IS NULL),
+           h.v1_open
+      FROM teka_superadmin.authz_households(p_after, lim) h
+     ORDER BY h.household_id;
   PERFORM teka_superadmin.end_read();
 END;
 $$;
@@ -319,15 +385,13 @@ BEGIN
     SELECT 'v2'::text, e.academic_year_id, e.grade_code, (count(*) FILTER (WHERE e.closed_at IS NULL))::integer, (count(*) FILTER (WHERE e.closed_at IS NOT NULL))::integer
       FROM teka_v2.child_grade_enrollment e GROUP BY e.academic_year_id, e.grade_code
     UNION ALL
-    SELECT 'v1'::text, e.academic_year_id, e.level, (count(*) FILTER (WHERE e.closed_at IS NULL))::integer, (count(*) FILTER (WHERE e.closed_at IS NOT NULL))::integer
-      FROM public.child_enrollment e GROUP BY e.academic_year_id, e.level
+    SELECT 'v1'::text, v.academic_year_id, v.grade, v.open_count, v.closed_count
+      FROM teka_superadmin.authz_v1_enrollments() v
     UNION ALL
-    -- Active children with no open enrollment at all (neither V1 nor V2).
+    -- Active children with no open enrollment at all (neither V1 nor V2); the ids stay inside this function.
     SELECT 'none'::text, NULL::text, NULL::text, count(*)::integer, 0
-      FROM public.child_profile c
-     WHERE c.archived_at IS NULL
-       AND NOT EXISTS (SELECT 1 FROM teka_v2.child_grade_enrollment e WHERE e.child_id = c.id AND e.closed_at IS NULL)
-       AND NOT EXISTS (SELECT 1 FROM public.child_enrollment e WHERE e.child_id = c.id AND e.closed_at IS NULL)
+      FROM teka_superadmin.authz_active_children_without_v1() c(child_id)
+     WHERE NOT EXISTS (SELECT 1 FROM teka_v2.child_grade_enrollment e WHERE e.child_id = c.child_id AND e.closed_at IS NULL)
     ORDER BY 1, 2, 3;
   PERFORM teka_superadmin.end_read();
 END;
@@ -435,15 +499,7 @@ END;
 $$;
 --> statement-breakpoint
 
--- 5. Policies: the aggregates read the FORCE-RLS household tables only while a console definer runs ----------------
-CREATE POLICY household_superadmin_aggregate ON public.household FOR SELECT TO teka_migrator USING (teka_superadmin.reading());
---> statement-breakpoint
-CREATE POLICY household_membership_superadmin_aggregate ON public.household_membership FOR SELECT TO teka_migrator USING (teka_superadmin.reading());
---> statement-breakpoint
-CREATE POLICY child_profile_superadmin_aggregate ON public.child_profile FOR SELECT TO teka_migrator USING (teka_superadmin.reading());
---> statement-breakpoint
-CREATE POLICY child_enrollment_superadmin_aggregate ON public.child_enrollment FOR SELECT TO teka_migrator USING (teka_superadmin.reading());
---> statement-breakpoint
+-- 5. Policy: V2 enrollment counts read teka_v2.child_grade_enrollment only while a console definer runs ----------
 CREATE POLICY child_grade_enrollment_superadmin_aggregate ON teka_v2.child_grade_enrollment FOR SELECT TO teka_migrator USING (teka_superadmin.reading());
 --> statement-breakpoint
 
@@ -452,7 +508,32 @@ REVOKE ALL ON FUNCTION teka_superadmin.refuse_change(), teka_superadmin.refuse(t
   teka_superadmin.end_read(), teka_superadmin.session_status(uuid, uuid, timestamptz), teka_superadmin.context(), teka_superadmin.actor(boolean),
   teka_superadmin.session_ok(), teka_superadmin.overview(), teka_superadmin.households(uuid, integer), teka_superadmin.enrollment_summary(),
   teka_superadmin.calendar_versions(), teka_superadmin.lesson_inventory(), teka_superadmin.edition_history(timestamptz, uuid, integer),
-  teka_superadmin.media_reviews(), teka_superadmin.record_media_review(text, integer, text, text, text, text, text) FROM PUBLIC;
+  teka_superadmin.media_reviews(), teka_superadmin.record_media_review(text, integer, text, text, text, text, text),
+  teka_superadmin.authz_counts(), teka_superadmin.authz_households(uuid, integer),
+  teka_superadmin.authz_v1_enrollments(), teka_superadmin.authz_active_children_without_v1() FROM PUBLIC;
+--> statement-breakpoint
+-- The 4 aggregate helpers become teka_authz's, executable by the console definers' owner only. As in
+-- 0004 / 0006 / 0012: USAGE + CREATE on the schema are granted for the ownership change only and revoked at once.
+-- The EXECUTE grant to the migrator must come from the NEW owner (a self-grant of the old owner does not survive the
+-- ownership change): the migrator SETs ROLE teka_authz (its SET-only membership of 0004) for that one statement.
+GRANT USAGE, CREATE ON SCHEMA teka_superadmin TO teka_authz;
+--> statement-breakpoint
+ALTER FUNCTION teka_superadmin.authz_counts() OWNER TO teka_authz;
+--> statement-breakpoint
+ALTER FUNCTION teka_superadmin.authz_households(uuid, integer) OWNER TO teka_authz;
+--> statement-breakpoint
+ALTER FUNCTION teka_superadmin.authz_v1_enrollments() OWNER TO teka_authz;
+--> statement-breakpoint
+ALTER FUNCTION teka_superadmin.authz_active_children_without_v1() OWNER TO teka_authz;
+--> statement-breakpoint
+SET LOCAL ROLE teka_authz;
+--> statement-breakpoint
+GRANT EXECUTE ON FUNCTION teka_superadmin.authz_counts(), teka_superadmin.authz_households(uuid, integer),
+  teka_superadmin.authz_v1_enrollments(), teka_superadmin.authz_active_children_without_v1() TO teka_migrator;
+--> statement-breakpoint
+RESET ROLE;
+--> statement-breakpoint
+REVOKE USAGE, CREATE ON SCHEMA teka_superadmin FROM teka_authz;
 --> statement-breakpoint
 GRANT EXECUTE ON FUNCTION teka_superadmin.session_ok(), teka_superadmin.overview(), teka_superadmin.households(uuid, integer),
   teka_superadmin.enrollment_summary(), teka_superadmin.calendar_versions(), teka_superadmin.lesson_inventory(),
@@ -465,10 +546,10 @@ DO $$
 DECLARE
   bad int;
 BEGIN
-  -- Exactly 9 definers, all owned by the migrator, search_path pinned, executable by teka_app, never by PUBLIC,
+  -- Exactly 9 definers owned by the migrator, search_path pinned, executable by teka_app, never by PUBLIC,
   -- teka_editor or teka_authz; the 8 helpers are invokers nobody but the owner may execute.
   SELECT count(*) INTO bad FROM pg_catalog.pg_proc p
-   WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace
+   WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace AND NOT p.proname LIKE 'authz\_%'
      AND (pg_catalog.pg_get_userbyid(p.proowner) <> current_user OR p.proconfig IS NULL OR NOT ('search_path=pg_catalog, pg_temp' = ANY (p.proconfig))
           OR pg_catalog.has_function_privilege('public', p.oid, 'EXECUTE')
           OR pg_catalog.has_function_privilege('teka_editor', p.oid, 'EXECUTE') OR pg_catalog.has_function_privilege('teka_authz', p.oid, 'EXECUTE')
@@ -476,9 +557,20 @@ BEGIN
   IF bad <> 0 THEN
     RAISE EXCEPTION 'migration 0030 function check failed (% function(s))', bad;
   END IF;
-  IF (SELECT count(*) FROM pg_catalog.pg_proc p WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace AND p.prosecdef) <> 9
-     OR (SELECT count(*) FROM pg_catalog.pg_proc p WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace) <> 17 THEN
+  IF (SELECT count(*) FROM pg_catalog.pg_proc p WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace AND p.prosecdef AND NOT p.proname LIKE 'authz\_%') <> 9
+     OR (SELECT count(*) FROM pg_catalog.pg_proc p WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace) <> 21 THEN
     RAISE EXCEPTION 'migration 0030 function inventory check failed';
+  END IF;
+  -- The 4 authz_* definers: owner teka_authz, pinned search_path, executable by the migrator ONLY (never PUBLIC,
+  -- teka_app, teka_editor).
+  SELECT count(*) INTO bad FROM pg_catalog.pg_proc p
+   WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace AND p.proname LIKE 'authz\_%'
+     AND (pg_catalog.pg_get_userbyid(p.proowner) <> 'teka_authz' OR p.proconfig IS NULL OR NOT ('search_path=pg_catalog, pg_temp' = ANY (p.proconfig))
+          OR pg_catalog.has_function_privilege('public', p.oid, 'EXECUTE') OR pg_catalog.has_function_privilege('teka_app', p.oid, 'EXECUTE')
+          OR pg_catalog.has_function_privilege('teka_editor', p.oid, 'EXECUTE')
+          OR NOT p.prosecdef OR NOT pg_catalog.has_function_privilege(current_user, p.oid, 'EXECUTE'));
+  IF bad <> 0 OR (SELECT count(*) FROM pg_catalog.pg_proc p WHERE p.pronamespace = 'teka_superadmin'::pg_catalog.regnamespace AND p.proname LIKE 'authz\_%') <> 4 THEN
+    RAISE EXCEPTION 'migration 0030 authz helper check failed';
   END IF;
   -- teka_app reads nothing of the schema directly.
   IF pg_catalog.has_any_column_privilege('teka_app', 'teka_superadmin.media_review_event', 'SELECT')
@@ -489,8 +581,10 @@ BEGIN
      OR pg_catalog.has_schema_privilege('teka_editor', 'teka_superadmin', 'USAGE') OR pg_catalog.has_schema_privilege('teka_authz', 'teka_superadmin', 'USAGE') THEN
     RAISE EXCEPTION 'migration 0030 privilege check failed';
   END IF;
-  -- The five aggregate policies are the only policies for the migrator, all SELECT, all keyed on reading().
-  IF (SELECT count(*) FROM pg_catalog.pg_policies WHERE 'teka_migrator' = ANY (roles)) <> 5
+  -- One policy for the migrator, on teka_v2.child_grade_enrollment, SELECT, keyed on reading(); none in public.
+  IF (SELECT count(*) FROM pg_catalog.pg_policies WHERE 'teka_migrator' = ANY (roles)) <> 1
+     OR NOT EXISTS (SELECT 1 FROM pg_catalog.pg_policies WHERE 'teka_migrator' = ANY (roles) AND schemaname = 'teka_v2' AND tablename = 'child_grade_enrollment')
+     OR pg_catalog.has_schema_privilege('teka_authz', 'teka_superadmin', 'CREATE')
      OR EXISTS (SELECT 1 FROM pg_catalog.pg_policies WHERE 'teka_migrator' = ANY (roles) AND (cmd <> 'SELECT' OR qual <> 'teka_superadmin.reading()')) THEN
     RAISE EXCEPTION 'migration 0030 policy check failed';
   END IF;

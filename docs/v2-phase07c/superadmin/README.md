@@ -12,7 +12,7 @@ SVG sized by attributes). Read-only except ONE write: recording a media review /
 | # | Module | Page | State |
 |---|---|---|---|
 | 1 | Dashboard and system status | `/admin` | done (counts, DB class, media store, last backup rehearsal) |
-| 2 | Households and accounts | `/admin/foyers` | done (opaque 8-char reference, status, creation date, member/child/enrollment COUNTS; keyset pages of 25) |
+| 2 | Households and accounts | `/admin/foyers` | done (opaque 8-char reference, status, member/child/enrollment COUNTS; keyset pages of 25; no creation date: teka_authz has no grant on `household.created_at`) |
 | 3 | Enrollment, class, academic year | `/admin/inscriptions` | done (counts per source V1/V2 × year × class; active children without open enrollment) |
 | 4 | Curriculum and calendar | `/admin/programme` | done (classes, calendar versions, school days per month; read only) |
 | 5 | Lesson inventory and edition history | `/admin/lecons` | done (per month × class; event history, keyset pages of 50, actor by ROLE only) |
@@ -58,10 +58,21 @@ Superadministration / Administration pédagogique when that area's mode is on), 
    transaction, live session, credential version, active + verified adult, unrevoked `superadmin` grant,
    password_totp staff session with factor, 8 h / 30 min, DB class `fictional_fixture`. Explicit, minimal columns.
    Cross-household reads exist only inside these functions and return aggregates or opaque ids.
-   The five FORCE-RLS household tables get a `SELECT … TO teka_migrator USING (teka_superadmin.reading())` policy:
-   true only while a console definer runs in the current transaction (transaction-local setting equal to the current
-   transaction id). `teka_app` gains no policy; outside a definer the table owner still sees 0 rows (tested, including a
-   forged setting).
+   - V1 household tables (`public.household`, `household_membership`, `child_profile`, `child_enrollment`, FORCE RLS):
+     read ONLY through 4 SECURITY DEFINER helpers `teka_superadmin.authz_*` owned by **teka_authz** (the existing
+     reviewed cross-household reader; its 0004/0006/0012 policies and column grants are used as they are). EXECUTE for
+     `teka_migrator` only (the definers' owner; granted by the new owner via one `SET LOCAL ROLE teka_authz`
+     statement); each refuses (`superadmin_closed`) unless a console definer runs in the current transaction. teka_authz
+     gets no USAGE/CREATE on the schema (granted for the ownership change only, revoked at once, as 0004/0006/0012).
+     **The public catalog is not changed at all** — a pinned invariant of every migration after 0023
+     (`tests/integration/v2-foundation-sql.test.ts`, `tests/integration/rls/roles.test.ts`). A first design with
+     migrator policies on the public tables failed exactly those tests and was replaced.
+   - `teka_v2.child_grade_enrollment` (V2 enrollments): one `SELECT … TO teka_migrator USING
+     (teka_superadmin.reading())` policy, true only while a console definer runs in the current transaction.
+   - `teka_app` gains no policy; outside a definer the table owner still sees 0 household rows (tested, including a
+     forged setting); the authz helpers refuse when called directly by the migrator, and teka_app cannot execute them.
+   - Residual: the migrator owns the schema and could forge the transaction setting itself; the gate protects against
+     accidental use, not against the migration role (which can alter any of this anyway).
 
 ### Data minimisation
 No household name, e-mail, child first name, birth date, note or user id is returned by any console function.
@@ -106,9 +117,12 @@ Their API paths answer 404 until then. To finish: wire the security branch's ser
   `prevId` to 0029's snapshot id.
 - Snapshot `meta/0030_snapshot.json` = 0028's tables with a new id (the new table is outside the Drizzle schema, like
   0028's objects).
-- Self-check inside the migration: 9 definers / 17 functions, owner, search_path, privileges, the 5 migrator policies.
+- Self-check inside the migration: 9 migrator definers + 4 teka_authz helpers / 21 functions, owners, search_path,
+  privileges, exactly 1 migrator policy (teka_v2), none in public, no schema privilege left to teka_authz.
+- `tests/integration/v2-pilot-storage.test.ts` rollback simulation now also drops `teka_superadmin` first (same
+  convention as 0026 / 0027).
 - Rollback: `docs/v2-phase07c/superadmin/rollback-0030.sql`, rehearsed on a disposable clone (drop → schema gone, 0
-  migrator policies, 29 journal rows → re-applied cleanly).
+  migrator policies, teka_authz functions back to 31, 29 journal rows → re-applied cleanly).
 - Production: not applied, not authorised.
 
 ## Verification (local)

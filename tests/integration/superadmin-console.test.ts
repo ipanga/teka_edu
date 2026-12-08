@@ -127,6 +127,7 @@ describe("Superadmin console (migration 0030, local fixture mode)", () => {
       await c.query("rollback");
       expect(await c.query("select count(*) from teka_superadmin.media_review_event").then(() => null, (x: { code?: string }) => x.code)).toBe("42501");
       expect(await c.query("select teka_superadmin.reading()").then(() => null, (x: { code?: string }) => x.code)).toBe("42501");
+      expect(await c.query("select teka_superadmin.authz_counts()").then(() => null, (x: { code?: string }) => x.code)).toBe("42501");
     } finally {
       await c.end();
     }
@@ -145,7 +146,7 @@ describe("Superadmin console (migration 0030, local fixture mode)", () => {
     expect([o.householdsActive, o.childrenActive]).toEqual([truth.h, truth.c]);
     const hh = await json<{ rows: Record<string, unknown>[]; next: string | null }>(await api.get(w.superadmin, "/households"));
     expect(hh.rows.map((r) => r.householdId)).toEqual(expect.arrayContaining([w.hidA, w.hidB]));
-    expect(Object.keys(hh.rows[0]!).sort()).toEqual(["caregivers", "childrenActive", "childrenArchived", "createdOn", "householdId", "owners", "status", "v1Open", "v2Open"]);
+    expect(Object.keys(hh.rows[0]!).sort()).toEqual(["caregivers", "childrenActive", "childrenArchived", "householdId", "owners", "status", "v1Open", "v2Open"]);
     expect(hh.rows.find((r) => r.householdId === w.hidA)).toMatchObject({ owners: 1, caregivers: 1, childrenActive: 1 });
     const all: string[] = [];
     for (const p of GET_PATHS.filter((x) => !x.startsWith("/media/") && x !== "/nothing")) {
@@ -211,6 +212,10 @@ describe("Superadmin console (migration 0030, local fixture mode)", () => {
       // FORCE RLS still hides household rows from the table owner outside a console definer.
       expect((await m.pool.query<{ n: number }>("select count(*)::int as n from public.household")).rows[0]!.n).toBe(0);
       expect((await m.pool.query<{ n: number }>("select count(*)::int as n from teka_v2.child_grade_enrollment")).rows[0]!.n).toBe(0);
+      // The teka_authz aggregate helpers refuse outside a console definer, even for their only grantee (the migrator).
+      expect(await m.pool.query("select teka_superadmin.authz_counts()").then(() => null, (e: { code?: string; constraint?: string }) => [e.code, e.constraint])).toEqual(["TKS01", "superadmin_closed"]);
+      // No household-zone policy was added to public: only teka_app / teka_authz policies there (pinned by rls/roles.test.ts).
+      expect((await m.pool.query<{ n: number }>("select count(*)::int as n from pg_policies where 'teka_migrator' = any(roles) and schemaname = 'public'")).rows[0]!.n).toBe(0);
       // A forged setting outside the definer's transaction id does not open them either.
       const c = await m.pool.connect();
       try {
