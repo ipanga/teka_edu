@@ -171,8 +171,11 @@ const groupSpecOf = (illustrationId: string) => requestById.get(illustrationId)?
 /* ------------------------------------------------------------------ files and envelope */
 
 describe("pilot content files", () => {
-  it("contains exactly the three lesson descriptors and the media request index", () => {
-    expect(readdirSync(path.join(ROOT, PILOT_DIR)).sort()).toEqual([...Object.values(FILES), MEDIA_FILE].sort());
+  it("contains exactly the three lesson descriptors, their edition-2 sources and the media request index", () => {
+    // Phase 07-C decision 13: the derived edition-2 sources of the 2026-09-03 baselines (scripts/v2/september.ts
+    // SEPTEMBER_BASELINE_EDITION_2; tests/unit/v2-p07c-baseline-edition2.test.ts) live beside version 1.
+    const edition2 = Object.values(FILES).map((f) => f.replace(/\.json$/, "-edition-2.json"));
+    expect(readdirSync(path.join(ROOT, PILOT_DIR)).sort()).toEqual([...Object.values(FILES), ...edition2, MEDIA_FILE].sort());
   });
 
   it("wraps each descriptor in a provisional, unpinned local fixture envelope for its grade", () => {

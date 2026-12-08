@@ -7,6 +7,7 @@ import { Notice } from "@/components/ui/Notice";
 import { SiblingSwitch } from "@/components/v2/family/SiblingSwitch";
 import { GRADE_LABEL_FR, pilotDayFr } from "@/components/v2/pilot-family/copy";
 import { LIBRARY_DOMAINS } from "@/components/v2/pilot-library/domains";
+import { DONE_EARLIER_FR } from "@/components/v2/pilot-library/earlier";
 import { canUseV2 } from "@/server/v2/feature";
 import type { PilotHistoryEnrollment } from "@/server/v2/pilot/library";
 import { familyHref } from "@/shared/links";
@@ -144,9 +145,12 @@ export default async function V2ProgressPage({ searchParams }: { searchParams: P
                         <li key={l.lessonVersionId}>
                           <span className="v2-cal__date">{pilotDayFr(l.date)}</span>
                           <span className="v2-cal__title">{l.titleFr}</span>
-                          <span className={`v2-status is-${l.doneEarlier ? "completed" : l.status}`}>
-                            {l.doneEarlier ? "déjà terminé dans une classe précédente" : STATUS_FR[l.status]}
-                          </span>
+                          <span className={`v2-status is-${l.status}`}>{STATUS_FR[l.status]}</span>
+                          {l.doneEarlier ? (
+                            <span className="v2-status is-earlier" data-done-earlier="">
+                              {DONE_EARLIER_FR}
+                            </span>
+                          ) : null}
                           {l.status !== "new" ? (
                             <span className="v2-status">
                               {l.activitiesDone} / {l.activityCount} activités{l.runs > 1 ? ` · joué ${l.runs} fois` : ""}

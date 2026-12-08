@@ -121,7 +121,8 @@ describe("inventory", () => {
     const by = new Map(inv.rows.map((r) => [`${r.lessonKey}@${r.versionNo}`, r]));
     expect(by.get("pilot.september.LSN2-PS-0901@1")).toMatchObject({ provenance: "reconciled-by-content-pin", tool: "docs/v2-phase04/tools/publish-batch.mjs" });
     expect(by.get("pilot.ps.les-mots-du-jardin@1")).toMatchObject({ provenance: "inferred-from-key", sourceCommit: null });
-    expect(by.get("pilot.ps.les-mots-du-jardin@2")!.tool).toMatch(/not located in Git/);
+    expect(by.get("pilot.ps.les-mots-du-jardin@2")!.tool).toMatch(/publish-art\.mjs.*edition-2\.json/);
+    expect(fixtureToolOf("pilot.ps.les-mots-du-jardin", 3)).toMatch(/not located in Git/);
     expect(fixtureToolOf("pilot.january.LSN2-MS-0107", 2)).toMatch(/--correct$/);
     expect(fixtureToolOf("pilot.october.LSN2-PS-1001", 1)).toBe("docs/v2-december/tools/publish-december.mjs");
     expect(fixtureToolOf("something.else", 1)).toBe("unknown");

@@ -48,7 +48,7 @@ import { mediaRefKey } from "../../../src/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "../../../src/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_GRADES } from "../../../src/shared/contracts/v2/pilot-transport";
 import { pinCandidates, pinLesson, type MediaRequest, type PinnedCandidate } from "../media-history";
-import { COVERAGE_PATH as SEPTEMBER_COVERAGE, loadSeptemberInput, readSeptemberFiles, SEPTEMBER_BASELINE, SEPTEMBER_DIR, validateSeptember } from "../september";
+import { COVERAGE_PATH as SEPTEMBER_COVERAGE, loadSeptemberInput, readSeptemberFiles, SEPTEMBER_BASELINE, SEPTEMBER_BASELINE_EDITION_2, SEPTEMBER_DIR, validateSeptember } from "../september";
 import { loadMonthInput, MONTHS, readMonthFiles, validateMonth, type MonthConfig, type MonthName } from "../month";
 import { appendedPins, digestOf, loadPackage, PACKAGE_SCHEMA, ReleaseRefused, type Pin } from "../release-lib";
 
@@ -120,8 +120,11 @@ function refsOf(v: unknown, out = new Set<string>()): Set<string> {
  * September (Phase 07-B.1): the full September validator on the exported tree, the 63 authored candidates pinned like
  * every month, and the three byte-pinned 2026-09-03 baseline pilots (content/v2/pilot, media requests of
  * the reviewed media manifest, see below) pinned the same way, keyed pilot.<grade>.<slug> as the fixture published them.
+ * `baselineEdition` 2 (Phase 07-C) takes the baselines from their edition-2 sources (SEPTEMBER_BASELINE_EDITION_2,
+ * byte-pinned too) under the same historical keys; edition 1 is still validated by the September validator.
  */
-export async function septemberCandidates(root: string, index: SourceMedia["index"]): Promise<{ candidates: PinnedCandidate[]; rows: number; authoredValid: number }> {
+export type BaselineEdition = 1 | 2;
+export async function septemberCandidates(root: string, index: SourceMedia["index"], baselineEdition: BaselineEdition = 1): Promise<{ candidates: PinnedCandidate[]; rows: number; authoredValid: number }> {
   const report = validateSeptember(loadSeptemberInput(root), { kind: "full" });
   if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
   const files = [...readSeptemberFiles(root).entries()]
@@ -135,9 +138,12 @@ export async function septemberCandidates(root: string, index: SourceMedia["inde
   try {
     candidates = await pinCandidates(files, index);
     for (const grade of PILOT_GRADES) {
-      const pin = SEPTEMBER_BASELINE[grade];
+      const v1 = SEPTEMBER_BASELINE[grade];
+      const pin = baselineEdition === 2 ? SEPTEMBER_BASELINE_EDITION_2[grade] : v1;
       const slot = `${SEPTEMBER_BASELINE_DATE}/${grade}`;
-      const raw = JSON.parse(readFileSync(path.join(root, pin.source), "utf8")) as { grade?: unknown; plannedDate?: unknown; lesson?: unknown };
+      const bytes = readFileSync(path.join(root, pin.source));
+      if (baselineEdition === 2 && sha256(bytes) !== pin.sourceSha256) refuse("baseline_invalid", `${slot}: edition 2 source hash changed`);
+      const raw = JSON.parse(bytes.toString("utf8")) as { grade?: unknown; plannedDate?: unknown; lesson?: unknown };
       if (raw.grade !== grade || raw.plannedDate !== SEPTEMBER_BASELINE_DATE) refuse("baseline_invalid", slot);
       // The baselines predate per-lesson media requests: content/v2/pilot/media-requests.json holds Phase 03 texts that
       // the reviewed September manifest later re-described (e.g. MED2-PILOT-GARDEN@1). The manifest is authoritative
@@ -148,7 +154,7 @@ export async function septemberCandidates(root: string, index: SourceMedia["inde
         return e.kind === "audio" ? { mediaId: e.mediaId, version: e.version, kind: e.kind, transcriptFr: e.transcriptFr } : { mediaId: e.mediaId, version: e.version, kind: e.kind, altFr: e.altFr };
       });
       const content = await pinLesson(slot, raw.lesson, req, index, verified);
-      candidates.push({ slot, date: SEPTEMBER_BASELINE_DATE, grade, lessonId: pin.lessonId, lessonKey: baselineKey(pin.source, grade), content });
+      candidates.push({ slot, date: SEPTEMBER_BASELINE_DATE, grade, lessonId: pin.lessonId, lessonKey: baselineKey(v1.source, grade), content });
     }
   } catch (e) {
     if (e instanceof BuildRefused) throw e;
@@ -311,6 +317,11 @@ export type AssembleInput = {
   calendar: CalendarFacts;
   ledger: readonly LedgerEntry[];
   prior: readonly PriorManifest[];
+  /**
+   * Keys whose correction keeps resume policy "resume_allowed" instead of "closed" (only the 2026-09-03 baseline
+   * edition 2: an illustration-only change, published that way in the preview). Default: none.
+   */
+  resumeAllowed?: ReadonlySet<string>;
 };
 
 export type Assembled = {
@@ -333,7 +344,7 @@ export async function assemblePackage(input: AssembleInput): Promise<Assembled> 
   }
   const routes = new Set<string>();
   const keys = new Set<string>();
-  const editions: (Assembled["editions"][number] & { content: PilotLesson; resumePolicy: "closed" | null })[] = [];
+  const editions: (Assembled["editions"][number] & { content: PilotLesson; resumePolicy: "closed" | "resume_allowed" | null })[] = [];
   const unchanged: string[] = [];
   const issues: string[] = [];
   for (const c of [...input.candidates].sort((a, b) => (a.date === b.date ? (a.grade < b.grade ? -1 : 1) : a.date < b.date ? -1 : 1))) {
@@ -368,7 +379,7 @@ export async function assemblePackage(input: AssembleInput): Promise<Assembled> 
       slot: SLOT,
       contentPin,
       supersedes: old ? { lessonKey, versionNo: old.versionNo } : null,
-      resumePolicy: old ? "closed" : null,
+      resumePolicy: old ? (input.resumeAllowed?.has(lessonKey) ? "resume_allowed" : "closed") : null,
       content,
     });
   }
@@ -452,6 +463,8 @@ export type ReleaseInputs = {
   /** The code that built the package (review M4): commit of the builder checkout and whether it had local changes. */
   builder: BuilderProvenance;
   monthValidator: { ok: boolean; rows: number; authoredValid: number };
+  /** Present (2) only for the September build of the 2026-09-03 baseline edition 2 (Phase 07-C); absent otherwise. */
+  baselineEdition?: 2;
 };
 
 export type BuilderProvenance = { commit: string; dirty: boolean };
@@ -672,13 +685,49 @@ export type BuildMonthOptions = {
   firstRelease: boolean;
   builder: BuilderProvenance;
   out: string;
+  /** September only: 2 builds the 2026-09-03 baseline edition 2 as corrections of edition 1 (see baselineEditionLedgerIssues). */
+  baselineEdition?: BaselineEdition;
 };
+
+/**
+ * Phase 07-C: edition 2 of the three 2026-09-03 baselines is a correction of edition 1, never a first release. The
+ * ledger must hold each baseline key at version 1 with the exact edition-1 pin; the package must then contain exactly
+ * the three baseline keys at version 2, with the recorded edition-2 pins, superseding version 1 (resume allowed).
+ */
+export function baselineEditionLedgerIssues(ledger: readonly LedgerEntry[]): string[] {
+  const issues: string[] = [];
+  for (const grade of PILOT_GRADES) {
+    const key = baselineKey(SEPTEMBER_BASELINE[grade].source, grade);
+    const v1 = ledger.find((p) => p.lessonKey === key && p.versionNo === 1);
+    if (!v1) issues.push(`${key}@1:missing`);
+    else if (v1.contentPin !== SEPTEMBER_BASELINE_EDITION_2[grade].v1ContentPin) issues.push(`${key}@1:pin_differs`);
+  }
+  return issues;
+}
+export function baselineEditionPackageIssues(editions: Assembled["editions"]): string[] {
+  const want = new Map(PILOT_GRADES.map((g) => [baselineKey(SEPTEMBER_BASELINE[g].source, g), SEPTEMBER_BASELINE_EDITION_2[g].contentPin] as const));
+  const issues: string[] = [];
+  for (const e of editions) {
+    const pin = want.get(e.lessonKey);
+    if (pin === undefined) issues.push(`${e.lessonKey}@${e.versionNo}:not_a_baseline`);
+    else if (e.versionNo !== 2 || e.supersedes?.versionNo !== 1 || e.contentPin !== pin) issues.push(`${e.lessonKey}@${e.versionNo}:not_edition_2`);
+  }
+  if (editions.length !== want.size) issues.push(`editions:${editions.length}`);
+  return issues;
+}
 
 export async function buildMonth(o: BuildMonthOptions) {
   // Minor 10: never build "against nothing" by omission. Earlier manifests feed the O-3 re-bind check.
   if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
   if (o.prior.length > 0 && o.firstRelease) refuse("first_release_conflict", "--first-release with earlier manifests");
   const spec = monthSpec(o.monthName);
+  const baselineEdition = o.baselineEdition ?? 1;
+  if (baselineEdition === 2) {
+    if (spec.name !== "september") refuse("usage", "--baseline-edition is a September option");
+    if (o.firstRelease) refuse("baseline_edition_not_first_release", "edition 2 corrects a published edition 1: give the ledger and the earlier manifests");
+    const li = baselineEditionLedgerIssues(o.ledger);
+    if (li.length > 0) refuse("baseline_edition_ledger", li.join(" "));
+  }
   let validator: { ok: boolean; rows: number; authoredValid: number };
   let candidates: PinnedCandidate[];
   let calendar: CalendarFacts;
@@ -686,7 +735,7 @@ export async function buildMonth(o: BuildMonthOptions) {
   if (spec.name === "september") {
     calendar = calendarFacts(o.exportRoot);
     source = await loadSourceMedia(o.mediaRoot);
-    const sep = await septemberCandidates(o.exportRoot, source.index);
+    const sep = await septemberCandidates(o.exportRoot, source.index, baselineEdition);
     candidates = sep.candidates;
     validator = { ok: true, rows: sep.rows, authoredValid: sep.authoredValid };
   } else {
@@ -714,7 +763,12 @@ export async function buildMonth(o: BuildMonthOptions) {
     const hit = firstReleaseConflicts(candidates.map((c) => candidateKey(c, keyPrefix)), o.ledger);
     if (hit.length > 0) refuse("first_release_conflict", `ledger already pins ${hit[0]} (+${hit.length - 1})`);
   }
-  const assembled = await assemblePackage({ month: spec.month, keyPrefix, candidates, source, calendar, ledger: o.ledger, prior: o.prior });
+  const resumeAllowed = baselineEdition === 2 ? new Set(PILOT_GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g))) : undefined;
+  const assembled = await assemblePackage({ month: spec.month, keyPrefix, candidates, source, calendar, ledger: o.ledger, prior: o.prior, resumeAllowed });
+  if (baselineEdition === 2) {
+    const pi = baselineEditionPackageIssues(assembled.editions);
+    if (pi.length > 0) refuse("baseline_edition_mismatch", pi.slice(0, 8).join(" "));
+  }
   const inputs: ReleaseInputs = {
     month: spec.month,
     monthName: spec.name,
@@ -727,6 +781,7 @@ export async function buildMonth(o: BuildMonthOptions) {
     firstRelease: o.firstRelease,
     builder: o.builder,
     monthValidator: validator,
+    ...(baselineEdition === 2 ? { baselineEdition: 2 as const } : {}),
   };
   const written = await writePackage(o.out, assembled, inputs, o.ledger);
   return { ...written, editions: assembled.editions.length, corrections: assembled.editions.filter((e) => e.supersedes).length, unchanged: assembled.unchanged.length, assets: assembled.media.length };
