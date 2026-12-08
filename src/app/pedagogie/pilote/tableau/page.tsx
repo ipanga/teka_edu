@@ -65,7 +65,7 @@ export default async function ProgrammeDashboard() {
             <h2 id="prog-h">Leçons publiées par mois</h2>
             <p className="muted">
               Calendrier {view.calendar ? `${view.calendar.profileId}, version ${view.calendar.versionNo}` : "introuvable"}. « Jours couverts » : jours
-              d’école ayant une leçon visible. Total : {GRADES.map(([g, l], i) => `${l} ${totals[i]}`).join(" · ")}.
+              d’école ayant une leçon visible. Total : {GRADES.map(([, l], i) => `${l} ${totals[i]}`).join(" · ")}.
             </p>
             <div className="table-wrap">
               <table className="data-table">
