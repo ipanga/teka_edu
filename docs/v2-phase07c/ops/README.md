@@ -247,6 +247,11 @@ The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one 
 - a local stub HTTP endpoint for heartbeats;
 - a `ReadWritePaths` drop-in for the stand-in.
 
+Rerun after the fresh-review fix (commit `b035472`): `…/phase07c/ops/systemd-lab-r6-review2-b035472/`: `exit` =
+`lab exit=0`, **80/80 PASS**. New steps: the plain byte flip fails the daily unit (`remote_etag_changed`, alert); a
+new version with the original size and metadata fails the weekly full-check unit (`remote_new_version`); a pull with
+the copied ledger fetches the pushed versions and passes the pinned deep verify.
+
 Rerun after the 2026-12-08 review fix (commit `67ea277`, branch `claude/v2-p07c-ops-fix`):
 `…/phase07c/ops/systemd-lab-r5-opsfix-67ea277/`: `exit` = `lab exit=0`, **73/73 PASS**. New steps: the env file
 passes `--aws-profile ovh-media` on both lines and the credentials section is `[ovh-media]`; the profile reaches the
