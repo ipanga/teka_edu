@@ -85,9 +85,9 @@ class OffsiteBase(unittest.TestCase):
     def push_dir(self):
         return run_mo("push", "--repo", self.repo, "--dest-dir", self.dest, "--ledger", self.ledger)
 
-    def second_backup(self, stamp="20260109T000000Z"):
+    def second_backup(self, stamp="20260109T000000Z", tag="M9"):
         os.chmod(self.src, 0o755)
-        self.digests.append(add_manifest_dir(self.src, "M9"))
+        self.digests.append(add_manifest_dir(self.src, tag))
         code, out = run_mb("backup", "--media-root", self.src, "--repo", self.repo, "--encrypt-to", self.recip, "--stamp", stamp)
         self.assertEqual(code, 0, out)
         return out["snapshotSha256"]
@@ -132,7 +132,7 @@ class CopySet(OffsiteBase):
     def test_restore_from_offsite_copy(self):
         self.assertEqual(self.push_dir()[0], 0)
         pulled = os.path.join(self.t, "pulled")
-        code, out = run_mo("pull", "--dest-dir", self.dest, "--to", pulled)
+        code, out = run_mo("pull", "--dest-dir", self.dest, "--to", pulled, "--expect-snapshot-sha256", self.snap_sha)
         self.assertEqual(code, 0, out)
         code, out = run_mb("verify", "--repo", pulled, "--snapshot", "latest", "--deep", "--identity", self.key, "--expect-snapshot-sha256", self.snap_sha)
         self.assertEqual(code, 0, out)
@@ -156,17 +156,30 @@ class Tamper(OffsiteBase):
         code, out = run_mo("check", "--dest-dir", self.dest, "--ledger", self.ledger)
         self.assertEqual(code, 1)
         self.assertEqual({p["code"] for p in out["problems"]}, {"remote_conflict"})
-        # A later push never overwrites it and holds the next snapshot back.
+        with open(o, "rb") as fh:
+            tampered = fh.read()
+        # A later push never overwrites it. Since review MAJOR-2 a push no longer re-reads files its ledger already
+        # holds (same local SHA-256, same listed size), so a same-size alteration is found by `check`, not by push.
         self.second_backup()
         code, out = self.push_dir()
+        self.assertEqual(code, 0, out)
+        with open(o, "rb") as fh:
+            self.assertEqual(fh.read(), tampered)
+        code, out = run_mo("check", "--dest-dir", self.dest, "--ledger", self.ledger, "--full")
+        self.assertEqual((code, {p["code"] for p in out["problems"]}), (1, {"remote_conflict"}))
+        # A size change is seen from the listing alone, and push then refuses it and holds the next snapshot back.
+        with open(o, "ab") as fh:
+            fh.write(b"grown")
+        self.second_backup("20260110T000000Z", tag="M10")
+        code, out = self.push_dir()
         self.assertEqual(code, 1)
-        codes = {p["code"] for p in out["problems"]}
-        self.assertEqual(codes, {"remote_conflict", "snapshot_held_back"})
-        self.assertFalse(os.path.exists(os.path.join(self.dest, "snapshots", "20260109T000000Z.json")))
+        self.assertEqual({p["code"] for p in out["problems"]}, {"remote_conflict", "snapshot_held_back"})
+        self.assertFalse(os.path.exists(os.path.join(self.dest, "snapshots", "20260110T000000Z.json")))
         # The owner's restore path detects it too.
         pulled = os.path.join(self.t, "pulled")
-        self.assertEqual(run_mo("pull", "--dest-dir", self.dest, "--to", pulled)[0], 0)
-        code, out = run_mb("verify", "--repo", pulled, "--snapshot", "latest", "--expect-snapshot-sha256", self.snap_sha)
+        code, out = run_mo("pull", "--dest-dir", self.dest, "--to", pulled, "--expect-snapshot-sha256", self.snap_sha)
+        self.assertEqual((code, out["snapshot"]), (0, "20260108T000000Z.json"), out)
+        code, out = run_mb("verify", "--repo", pulled, "--snapshot", out["snapshot"], "--expect-snapshot-sha256", self.snap_sha)
         self.assertEqual(code, 1)
         self.assertIn("object_altered", json.dumps(out))
 
@@ -177,7 +190,7 @@ class Tamper(OffsiteBase):
         code, out = run_mo("check", "--dest-dir", self.dest, "--ledger", self.ledger)
         self.assertEqual((code, out["problems"][0]["code"]), (1, "remote_missing"))
         pulled = os.path.join(self.t, "pulled")
-        self.assertEqual(run_mo("pull", "--dest-dir", self.dest, "--to", pulled)[0], 0)
+        self.assertEqual(run_mo("pull", "--dest-dir", self.dest, "--to", pulled, "--expect-snapshot-sha256", self.snap_sha)[0], 0)
         code, out = run_mb("verify", "--repo", pulled, "--snapshot", "latest")
         self.assertEqual(code, 1)
         self.assertIn("object_missing", json.dumps(out))
@@ -196,7 +209,9 @@ class Tamper(OffsiteBase):
         with open(s, "w") as fh:
             fh.write(json.dumps(d))
         pulled = os.path.join(self.t, "pulled")
-        self.assertEqual(run_mo("pull", "--dest-dir", self.dest, "--to", pulled)[0], 0)
+        code, out = run_mo("pull", "--dest-dir", self.dest, "--to", pulled, "--expect-snapshot-sha256", self.snap_sha)
+        # The pull itself now refuses: no pulled snapshot hashes to the pinned out-of-band SHA-256.
+        self.assertEqual((code, out["problems"][0]["code"]), (1, "expected_snapshot_not_found"))
         code, out = run_mb("verify", "--repo", pulled, "--snapshot", "latest", "--expect-snapshot-sha256", self.snap_sha)
         self.assertEqual((code, out.get("code")), (3, "snapshot_sha256_mismatch"))
 
@@ -222,8 +237,9 @@ class S3StandIn(OffsiteBase):
         code, out = run_mo("check", "--ledger", self.ledger, "--repo", self.repo, *self.S3)
         self.assertEqual(code, 0, out)
         pulled = os.path.join(self.t, "pulled")
-        code, out = run_mo("pull", "--to", pulled, *self.S3)
+        code, out = run_mo("pull", "--to", pulled, "--expect-snapshot-sha256", self.snap_sha, *self.S3)
         self.assertEqual(code, 0, out)
+        self.assertEqual(out["snapshot"], "20260108T000000Z.json")
         self.assertEqual(run_mb("verify", "--repo", pulled, "--deep", "--identity", self.key, "--expect-snapshot-sha256", self.snap_sha)[0], 0)
 
     def test_interrupted_upload_never_publishes_snapshot(self):
@@ -246,7 +262,7 @@ class S3StandIn(OffsiteBase):
         # HEAD-level check cannot see bytes changed behind unchanged metadata (documented limit); the pull re-hash does.
         code, out = run_mo("check", "--ledger", self.ledger, *self.S3)
         self.assertEqual(code, 0, out)
-        code, out = run_mo("pull", "--to", os.path.join(self.t, "pulled"), *self.S3)
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "pulled"), "--expect-snapshot-sha256", self.snap_sha, *self.S3)
         self.assertEqual(code, 1)
         self.assertEqual(out["problems"][0]["code"], "remote_digest_mismatch")
 
@@ -265,9 +281,9 @@ class S3StandIn(OffsiteBase):
         m["Metadata"]["sha256"] = forged  # a writer with bucket credentials re-uploads with matching metadata
         with open(o + ".__meta.json", "w") as fh:
             json.dump(m, fh)
-        self.assertEqual(run_mo("check", "--ledger", self.ledger, *self.S3)[0], 1)  # the source's ledger still knows
+        self.assertEqual(run_mo("check", "--ledger", self.ledger, "--full", *self.S3)[0], 1)  # the source's ledger still knows
         pulled = os.path.join(self.t, "pulled")
-        self.assertEqual(run_mo("pull", "--to", pulled, *self.S3)[0], 0)
+        self.assertEqual(run_mo("pull", "--to", pulled, "--expect-snapshot-sha256", self.snap_sha, *self.S3)[0], 0)
         code, out = run_mb("verify", "--repo", pulled, "--expect-snapshot-sha256", self.snap_sha)
         self.assertEqual(code, 1)
         self.assertIn("object_altered", json.dumps(out))
@@ -319,13 +335,14 @@ class Interruption(OffsiteBase):
     def test_sigkill_mid_copy_then_rerun(self):
         snap, p = self._interrupt(signal.SIGKILL)
         self.assertEqual(p.returncode, -signal.SIGKILL)
+        p.stdout.close()
         self.assertTrue(os.listdir(os.path.join(self.dest, ".incoming")), "the partial copy stays in .incoming, never under a final name")
         self.assertFalse(os.path.exists(os.path.join(self.dest, "snapshots", "20260110T000000Z.json")))
         code, out = self.push_dir()
         self.assertEqual(code, 0, out)
         self.assertEqual(out["sweptPartials"], 1)
         pulled = os.path.join(self.t, "pulled")
-        self.assertEqual(run_mo("pull", "--dest-dir", self.dest, "--to", pulled)[0], 0)
+        self.assertEqual(run_mo("pull", "--dest-dir", self.dest, "--to", pulled, "--expect-snapshot-sha256", snap)[0], 0)
         code, out = run_mb("verify", "--repo", pulled, "--snapshot", "all", "--deep", "--identity", self.key)
         self.assertEqual(code, 0, out)
         self.assertEqual(run_mb("verify", "--repo", pulled, "--expect-snapshot-sha256", snap)[0], 0)
@@ -333,8 +350,185 @@ class Interruption(OffsiteBase):
     def test_sigterm_mid_copy_cleans_up(self):
         _, p = self._interrupt(signal.SIGTERM)
         out = json.loads(p.stdout.read())
+        p.stdout.close()
         self.assertEqual((p.returncode, out["code"]), (4, "interrupted"))
         self.assertEqual(os.listdir(os.path.join(self.dest, ".incoming")), [])
+
+
+class Scale(OffsiteBase):
+    """Review MAJOR-2: aws calls are O(new files); a run with nothing new makes a constant number of calls."""
+
+    def calls(self):
+        p = os.path.join(self.s3root, "calls.log")
+        if not os.path.exists(p):
+            return []
+        with open(p) as fh:
+            out = [json.loads(x) for x in fh if x.strip()]
+        os.unlink(p)
+        return out
+
+    @staticmethod
+    def ops(calls):
+        return [c[c.index("s3api") + 1] if "s3api" in c else "ls" for c in calls]
+
+    def push_s3(self, *extra):
+        return run_mo("push", "--repo", self.repo, "--ledger", self.ledger, "--retain-days", "400", *extra, *self.S3)
+
+    def test_push_calls_constant_when_nothing_is_new(self):
+        code, out = self.push_s3()
+        self.assertEqual(code, 0, out)
+        f = out["pushed"]
+        self.assertGreater(f, 5)
+        ops = self.ops(self.calls())
+        # 1 listing, then per new file: HEAD (never overwrite) + PUT + HEAD (verify) + get-object-retention.
+        self.assertEqual(len(ops), 1 + 4 * f, ops)
+        self.assertEqual((ops.count("ls"), ops.count("put-object"), ops.count("get-object-retention")), (1, f, f))
+        for _ in range(2):
+            code, out = self.push_s3()
+            self.assertEqual((code, out["pushed"], out["present"]), (0, 0, f), out)
+            self.assertEqual(self.ops(self.calls()), ["ls"])
+        # A new backup: only the new files cost calls, and the new snapshot is still pushed last.
+        new_sha = self.second_backup()
+        code, out = self.push_s3()
+        self.assertEqual(code, 0, out)
+        k = out["pushed"]
+        calls = self.calls()
+        self.assertEqual(len(calls), 1 + 4 * k, self.ops(calls))
+        self.assertLess(k, f)
+        self.assertEqual(out["snapshotSha256"], new_sha)
+        put_keys = [c[c.index("--key") + 1] for c in calls if "put-object" in c]
+        self.assertTrue(put_keys[-1].startswith("media/teka-v2/snapshots/"), put_keys)
+
+    def test_check_samples_a_bounded_rotating_window(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        self.calls()
+        code, out = run_mo("check", "--ledger", self.ledger, "--sample", "3", "--expect-object-lock", *self.S3)
+        self.assertEqual(code, 0, out)
+        self.assertEqual((out["checked"], out["mode"], out["objectLock"]), (3, "sample", True))
+        self.assertEqual(sorted(self.ops(self.calls())), sorted(["ls"] + ["head-object"] * 3 + ["get-object-retention"] * 3))
+        code, out = run_mo("check", "--ledger", self.ledger, "--sample", "0", *self.S3)
+        self.assertEqual((code, out["checked"]), (0, 0), out)
+        self.assertEqual(self.ops(self.calls()), ["ls"])
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", *self.S3)
+        self.assertEqual((code, out["checked"], out["mode"]), (0, out["remoteFiles"], "full"), out)
+        self.assertEqual(len(self.calls()), 1 + out["remoteFiles"])
+
+    def test_rotation_covers_every_file_and_full_check_finds_forged_digest(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        o = os.path.join(base, sorted(n for n in os.listdir(base) if "__" not in n)[-1])
+        with open(o + ".__meta.json") as fh:
+            m = json.load(fh)
+        m["Metadata"]["sha256"] = "0" * 64  # forged metadata, same size: only a HEAD against the ledger can see it
+        with open(o + ".__meta.json", "w") as fh:
+            json.dump(m, fh)
+        self.assertEqual(run_mo("check", "--ledger", self.ledger, "--sample", "0", *self.S3)[0], 0)
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", *self.S3)
+        self.assertEqual((code, {p["code"] for p in out["problems"]}), (1, {"remote_conflict"}), out)
+        total, n = out["remoteFiles"], 4
+        found = []
+        for rot in range((total + n - 1) // n):
+            code, out = run_mo("check", "--ledger", self.ledger, "--sample", str(n), "--rotation", str(rot), *self.S3)
+            if code == 1:
+                found.append(rot)
+        self.assertGreaterEqual(len(found), 1, found)  # one full rotation reaches every file
+        names = [f"n{i:02d}" for i in range(10)]
+        seen = set()
+        for rot in range(3):
+            w = mo.rotating_sample(names, 4, rot)
+            self.assertEqual(len(w), 4)
+            seen.update(w)
+        self.assertEqual(seen, set(names))
+
+    def test_listed_size_change_is_a_conflict_without_any_head(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        o = os.path.join(base, sorted(n for n in os.listdir(base) if "__" not in n)[0])
+        with open(o, "ab") as fh:
+            fh.write(b"grown")
+        self.calls()
+        code, out = run_mo("check", "--ledger", self.ledger, "--sample", "0", *self.S3)
+        self.assertEqual((code, out["problems"][0]["code"]), (1, "remote_conflict"))
+        self.assertEqual(self.ops(self.calls()), ["ls"])
+        code, out = self.push_s3()
+        self.assertEqual((code, {p["code"] for p in out["problems"]}), (1, {"remote_conflict"}), out)
+
+    def test_missing_object_lock_detected_on_push_and_check(self):
+        os.environ["FAKE_S3_DROP_LOCK"] = "1"  # a bucket/provider that silently ignores the retention headers
+        code, out = self.push_s3()
+        self.assertEqual(code, 1, out)
+        codes = {p["code"] for p in out["problems"]}
+        self.assertEqual(codes, {"object_lock_missing", "snapshot_held_back"}, out)
+        self.assertNotIn("snapshots/", json.dumps([c for c in self.calls() if "put-object" in c]))
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual((code, {p["code"] for p in out["problems"]}), (1, {"object_lock_missing"}), out)
+
+    def test_expired_retention_is_a_notice_not_a_failure(self):
+        self.assertEqual(self.push_s3()[0], 0)
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        o = os.path.join(base, sorted(n for n in os.listdir(base) if "__" not in n)[0])
+        with open(o + ".__meta.json") as fh:
+            m = json.load(fh)
+        m["until"] = "2020-01-01T00:00:00.000Z"
+        with open(o + ".__meta.json", "w") as fh:
+            json.dump(m, fh)
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual((code, out["noticeCount"], out["notices"][0]["code"]), (0, 1, "object_lock_expired"), out)
+        m["mode"] = "GOVERNANCE"
+        with open(o + ".__meta.json", "w") as fh:
+            json.dump(m, fh)
+        code, out = run_mo("check", "--ledger", self.ledger, "--full", "--expect-object-lock", *self.S3)
+        self.assertEqual((code, out["problems"][0]["code"]), (1, "object_lock_missing"), out)
+
+    def test_expect_object_lock_needs_s3(self):
+        code, out = run_mo("check", "--dest-dir", self.dest, "--expect-object-lock")
+        self.assertEqual((code, out["code"]), (2, "usage"))
+
+    def test_parse_ts(self):
+        for s in ("2027-01-01T00:00:00Z", "2027-01-01T00:00:00.000Z", "2027-01-01T00:00:00+00:00", "2027-01-01T01:00:00+01:00"):
+            self.assertEqual(mo.parse_ts(s).isoformat(), "2027-01-01T00:00:00+00:00", s)
+        for s in ("", None, "tomorrow", "2027-01-01"):
+            self.assertIsNone(mo.parse_ts(s))
+
+
+class PullPinned(OffsiteBase):
+    """Review MINOR-3: pull refuses an S3 object without a valid digest and requires the pinned snapshot SHA-256."""
+
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(run_mo("push", "--repo", self.repo, "--ledger", self.ledger, *self.S3)[0], 0)
+
+    def test_pull_requires_expect_snapshot_sha256(self):
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "p"), *self.S3)
+        self.assertEqual((code, out["code"]), (2, "usage"))
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "p"), "--expect-snapshot-sha256", "abc", *self.S3)
+        self.assertEqual((code, out["code"]), (2, "usage"))
+
+    def test_pull_wrong_pin_fails(self):
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "p"), "--expect-snapshot-sha256", "f" * 64, *self.S3)
+        self.assertEqual((code, [p["code"] for p in out["problems"]]), (1, ["expected_snapshot_not_found"]))
+
+    def _meta(self, fn):
+        base = os.path.join(self.s3root, "buckets", "teka-test-bucket", "media", "teka-v2", "objects")
+        o = os.path.join(base, sorted(n for n in os.listdir(base) if "__" not in n)[0])
+        with open(o + ".__meta.json") as fh:
+            m = json.load(fh)
+        fn(m)
+        with open(o + ".__meta.json", "w") as fh:
+            json.dump(m, fh)
+        return os.path.basename(o)
+
+    def test_pull_refuses_object_without_digest(self):
+        name = self._meta(lambda m: m["Metadata"].pop("sha256"))
+        pulled = os.path.join(self.t, "p")
+        code, out = run_mo("pull", "--to", pulled, "--expect-snapshot-sha256", self.snap_sha, *self.S3)
+        self.assertEqual((code, out["problems"]), (1, [{"code": "remote_no_digest", "name": "objects/" + name}]))
+        self.assertFalse(os.path.exists(os.path.join(pulled, "objects", name)))
+
+    def test_pull_refuses_object_with_invalid_digest(self):
+        self._meta(lambda m: m["Metadata"].__setitem__("sha256", "not-hex"))
+        code, out = run_mo("pull", "--to", os.path.join(self.t, "p"), "--expect-snapshot-sha256", self.snap_sha, *self.S3)
+        self.assertEqual((code, out["problems"][0]["code"]), (1, "remote_no_digest"))
 
 
 if __name__ == "__main__":
