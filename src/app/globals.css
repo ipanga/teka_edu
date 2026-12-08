@@ -220,11 +220,11 @@ legend { padding: 0; }
 .stack > .form-fields > *, .dialog-body > .form-fields > * { min-width: 0; }
 .choice { position: relative; display: inline-flex; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.choice span {
+.choice > span { /* Phase 07-A: direct child only, so a nested .lvl-mark is not drawn as a second box and radio. */
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--control-border);
   border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-sm); font-weight: 550; line-height: 1.25;
 }
-.choice span::before { content: ""; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--control-border); border-radius: 50%; background: var(--surface); }
+.choice > span::before { content: ""; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--control-border); border-radius: 50%; background: var(--surface); }
 .choice input[type="checkbox"] + span::before { border-radius: 4px; }
 .choice input:checked + span { border-color: var(--primary); background: var(--sage-soft); color: var(--primary); }
 .choice input[type="checkbox"]:checked + span::before { border: 0; background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
@@ -272,7 +272,7 @@ dialog.dialog::backdrop { background: rgba(32, 60, 53, 0.42); }
 .lvl-mark { display: inline-block; width: 10px; height: 10px; flex: none; }
 .lvl-ps { border-radius: 50%; background: var(--level-ps); }
 .lvl-gs { border-radius: 2px; transform: rotate(45deg) scale(0.9); background: var(--level-gs); }
-.choice span::before { flex: none; }
+.choice > span::before { flex: none; }
 .btn-sm { min-height: 36px; padding: 0 12px; font-size: var(--fs-sm); border-radius: 10px; }
 .banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; justify-content: space-between; padding: 16px 20px; border-radius: var(--r-lg); background: var(--ochre-soft); border: 1px solid #EBDDBF; }
 .banner p { max-width: 70ch; }
