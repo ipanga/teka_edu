@@ -33,8 +33,10 @@ it is a past month for the pilot. Adding it is an adapter, not a redesign.
 
 1. **Inputs from Git, not the working tree.** `git archive <commit>` of `content/v2`, the month's coverage TSV and the
    illustration library into a private temporary directory. Uncommitted edits can never reach a package; the commit id
-   and the month folder's tree id are recorded. Every `git` call runs with `-c core.autocrlf=false`, so a user or
-   system line-ending setting cannot change exported bytes.
+   and the month folder's tree id are recorded. Every `git` call runs with `-c core.autocrlf=false -c
+   core.attributesFile=/dev/null`, so a user or system line-ending or attributes setting cannot change exported bytes;
+   a non-empty `$GIT_COMMON_DIR/info/attributes` (unversioned) is refused (`git_attributes_override`). In-tree
+   `.gitattributes` of the content commit still apply (versioned with it; see the ops README known limits).
 0. **Builder provenance (before 1).** The content comes from `--rev`, but the builder code runs from the checkout: its
    `HEAD` is recorded as `inputs.builder.commit`, and a checkout with any local change (tracked or untracked) is
    refused (`builder_dirty`) unless `--allow-dirty-builder` is given, which is then recorded as

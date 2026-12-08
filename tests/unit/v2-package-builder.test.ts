@@ -18,6 +18,8 @@ import {
   builderProvenance,
   calendarFacts,
   exitCodeFor,
+  gitArgs,
+  gitExportGuard,
   ledgerText,
   loadSourceMedia,
   mediaRebinds,
@@ -280,5 +282,21 @@ describe("review fixes 2026-12-08 (M4, minor 10, minor 11)", () => {
     expect(exitCodeFor(new BuildRefused("usage"))).toBe(2);
     expect(exitCodeFor(new BuildRefused("prior_required"))).toBe(1);
     expect(exitCodeFor(new Error("boom"))).toBe(2);
+  });
+});
+
+describe("second review 2026-12-08: git attributes", () => {
+  it("neutralises the user attributes file and refuses unversioned info/attributes", () => {
+    expect(gitArgs("/r", ["archive"])).toEqual(["-c", "core.autocrlf=false", "-c", "core.attributesFile=/dev/null", "-C", "/r", "archive"]);
+    const repo = mkdtempSync(path.join(tmpdir(), "teka-p07b-attr-"));
+    try {
+      execFileSync("git", ["-C", repo, "init", "-q"]);
+      expect(() => gitExportGuard(repo)).not.toThrow();
+      mkdirSync(path.join(repo, ".git", "info"), { recursive: true });
+      writeFileSync(path.join(repo, ".git", "info", "attributes"), "*.json filter=fictif\n");
+      expect(() => gitExportGuard(repo)).toThrow(expect.objectContaining({ code: "git_attributes_override" }));
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
   });
 });

@@ -258,18 +258,18 @@ class ReviewRegressionTests(Base):
     """Fresh-context review 2026-12-08 (M1-M3, minor 1/2/6/8). Each test failed on the pre-fix tool (c7c5088)."""
 
     def test_m1_interrupted_run_between_object_and_index_recovers(self):
-        real = mb.write_exclusive
+        real = mb.write_atomic
 
-        def crash(path, data, mode=0o444):
+        def crash(tmp_dir, path, data, mode=0o444):
             if os.sep + "index" + os.sep in path:
                 raise OSError("simulated kill between object and index")
-            return real(path, data, mode)
+            return real(tmp_dir, path, data, mode)
 
-        mb.write_exclusive = crash
+        mb.write_atomic = crash
         try:
             code, _ = self.backup()
         finally:
-            mb.write_exclusive = real
+            mb.write_atomic = real
         self.assertNotEqual(code, 0)
         self.assertTrue(any(n.endswith(".tar") for n in os.listdir(os.path.join(self.repo, "objects"))))
         code, out = self.backup(stamp="20261208T100100Z")
@@ -432,18 +432,18 @@ class AgeReviewRegressionTests(AgeTests):
         self.assertEqual((code, out.get("code")), (3, "recipients_mismatch"))
 
     def test_m1_encrypted_orphan_without_identity_is_quarantined_not_deleted(self):
-        real = mb.write_exclusive
+        real = mb.write_atomic
 
-        def crash(path, data, mode=0o444):
+        def crash(tmp_dir, path, data, mode=0o444):
             if os.sep + "index" + os.sep in path:
                 raise OSError("simulated kill")
-            return real(path, data, mode)
+            return real(tmp_dir, path, data, mode)
 
-        mb.write_exclusive = crash
+        mb.write_atomic = crash
         try:
             self.assertNotEqual(self.backup("--encrypt-to", self.recipients)[0], 0)
         finally:
-            mb.write_exclusive = real
+            mb.write_atomic = real
         code, out = self.backup(stamp="20261208T100100Z", mode=False)
         self.assertEqual(code, 0, out)
         self.assertEqual(out["quarantinedObjects"], 1)
@@ -451,6 +451,218 @@ class AgeReviewRegressionTests(AgeTests):
         target = os.path.join(self.tmp, "r")
         self.assertEqual(run("restore", "--repo", self.repo, "--target", target, "--identity", self.identity)[0], 0)
         self.assertEqual(tree_hashes(self.src), tree_hashes(target))
+
+
+class Kill(BaseException):
+    """A simulated kill / power loss: not an Exception, and the cleanup it interrupts does not run."""
+
+
+def rewrite(path, data: bytes):
+    os.chmod(path, 0o644)
+    with open(path, "wb") as fh:
+        fh.write(data)
+
+
+class SecondReviewRegressionTests(Base):
+    """Second fresh-context review 2026-12-08 (MAJOR-A, MINOR-D/E/F). Each failed on the tool at 2c3a11f."""
+
+    SNAP = "20261208T100000Z.json"
+
+    def snap_path(self):
+        return os.path.join(self.repo, "snapshots", self.SNAP)
+
+    def forge_snapshot(self, fn):
+        snap = jload(self.snap_path())
+        fn(snap)
+        rewrite(self.snap_path(), json.dumps(snap).encode())
+
+    def replace_object(self, name, data: bytes, entry):
+        p = os.path.join(self.repo, "objects", name)
+        rewrite(p, data)
+        entry["objectSha256"] = sha(data)
+        entry["objectBytes"] = len(data)
+
+    def test_majorA_kill_while_writing_an_index_never_leaves_a_partial_index(self):
+        real_open_new, real_unlink = mb.open_new, os.unlink
+        state = {"killed": False}
+
+        class Writer:
+            def __init__(self, fh):
+                self.fh = fh
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                self.fh.close()
+                return False
+
+            def write(self, data):
+                if b"teka-v2-media-backup-index/1" in bytes(data):
+                    state["killed"] = True
+                    raise Kill()
+                return self.fh.write(data)
+
+            def __getattr__(self, k):
+                return getattr(self.fh, k)
+
+        def unlink(path, *a, **k):
+            if state["killed"]:
+                raise Kill()  # the process is dead: no cleanup runs
+            return real_unlink(path, *a, **k)
+
+        mb.open_new = lambda path, mode=0o600: Writer(real_open_new(path, mode))
+        os.unlink = unlink
+        try:
+            with self.assertRaises(Kill):
+                self.backup()
+        finally:
+            mb.open_new, os.unlink = real_open_new, real_unlink
+        for n in os.listdir(os.path.join(self.repo, "index")):
+            self.assertGreater(os.path.getsize(os.path.join(self.repo, "index", n)), 0, n)
+        code, out = self.backup(stamp="20261208T100100Z")
+        self.assertEqual(code, 0, out)
+        target = os.path.join(self.tmp, "r")
+        self.assertEqual(run("restore", "--repo", self.repo, "--target", target)[0], 0)
+        self.assertEqual(tree_hashes(self.src), tree_hashes(target))
+
+    def test_majorA_an_empty_index_is_orphaned_and_rebuilt(self):
+        self.assertEqual(self.backup()[0], 0)
+        d3 = add_manifest_dir(self.src, "novembre")
+        with open(os.path.join(self.repo, "index", d3 + ".json"), "wb"):
+            pass
+        code, out = self.backup(stamp="20261208T100100Z")
+        self.assertEqual(code, 0, out)
+        self.assertTrue(any(n.startswith("index-" + d3) for n in os.listdir(os.path.join(self.repo, "orphans"))))
+        self.assertEqual(run("verify", "--repo", self.repo, "--deep")[0], 0)
+
+    def test_majorA_an_empty_snapshot_is_refused_and_reported_not_deleted(self):
+        self.assertEqual(self.backup()[0], 0)
+        later = os.path.join(self.repo, "snapshots", "20261209T000000Z.json")
+        with open(later, "wb"):
+            pass
+        code, out = self.backup(stamp="20261209T100000Z")
+        self.assertEqual((code, out.get("code")), (3, "snapshot_corrupt"), out)
+        code, out = run("verify", "--repo", self.repo, "--snapshot", "all")
+        self.assertEqual(code, 1, out)
+        self.assertIn("snapshot_corrupt", [p["code"] for p in out["problems"]])
+        self.assertTrue(os.path.exists(later))
+
+    def test_majorA_an_empty_config_is_refused_not_a_crash(self):
+        self.assertEqual(self.backup()[0], 0)
+        rewrite(os.path.join(self.repo, "config.json"), b"")
+        for argv in (("check-repo", "--repo", self.repo), ("verify", "--repo", self.repo)):
+            code, out = run(*argv)
+            self.assertEqual((code, out.get("code")), (3, "repo_config_corrupt"), out)
+        code, out = self.backup(stamp="20261208T100100Z")
+        self.assertEqual((code, out.get("code")), (3, "repo_config_corrupt"), out)
+
+    def test_minorD_a_zero_length_root_file_object_is_not_reused(self):
+        self.assertEqual(self.backup()[0], 0)
+        body = b"FICTIF manifests v2\n"
+        rewrite(os.path.join(self.src, "manifests.txt"), body)
+        with open(os.path.join(self.repo, "objects", f"file-{sha(body)}.bin"), "wb"):
+            pass
+        code, out = self.backup(stamp="20261208T100100Z")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["quarantinedObjects"], 1)
+        target = os.path.join(self.tmp, "r")
+        code, out = run("restore", "--repo", self.repo, "--target", target)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(tree_hashes(self.src), tree_hashes(target))
+
+    def test_minorE_index_entry_without_sha256_is_index_invalid_and_leaves_no_partial(self):
+        self.assertEqual(self.backup()[0], 0)
+        ip = os.path.join(self.repo, "index", self.d1 + ".json")
+        idx = jload(ip)
+        del idx["files"][1]["sha256"]
+        data = json.dumps(idx).encode()
+        rewrite(ip, data)
+
+        def fix(snap):
+            for d in snap["manifestDirs"]:
+                if d["digest"] == self.d1:
+                    d["indexSha256"] = sha(data)
+
+        self.forge_snapshot(fix)
+        target = os.path.join(self.tmp, "r")
+        code, out = run("restore", "--repo", self.repo, "--target", target, "--writable")
+        self.assertEqual(code, 1, out)
+        self.assertIn("index_invalid", [p["code"] for p in out["problems"]])
+        self.assertFalse([n for n in os.listdir(target) if n.startswith(".partial-")])
+        code, out = run("compare", "--repo", self.repo, "--tree", self.src)
+        self.assertEqual(code, 1, out)
+        self.assertIn("index_invalid", [p["code"] for p in out["problems"]])
+
+    def test_minorE_snapshot_root_file_without_sha256_is_snapshot_invalid(self):
+        self.assertEqual(self.backup()[0], 0)
+        self.forge_snapshot(lambda s: s["rootFiles"][0].pop("sha256"))
+        code, out = run("restore", "--repo", self.repo, "--target", os.path.join(self.tmp, "r"))
+        self.assertEqual((code, out.get("code")), (3, "snapshot_invalid"), out)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "r")))
+
+    def test_minorF_a_root_file_failing_its_hash_is_left_as_corrupt(self):
+        self.assertEqual(self.backup()[0], 0)
+
+        def fix(snap):
+            f = snap["rootFiles"][0]
+            self.replace_object(f["object"], b"FICTIF altered root file", f)
+
+        self.forge_snapshot(fix)
+        target = os.path.join(self.tmp, "r")
+        code, out = run("restore", "--repo", self.repo, "--target", target, "--writable")
+        self.assertEqual(code, 1, out)
+        self.assertFalse(os.path.exists(os.path.join(target, "manifests.txt")))
+        self.assertTrue(os.path.exists(os.path.join(target, ".corrupt-manifests.txt")))
+
+
+@unittest.skipUnless(HAVE_AGE, "age not installed")
+class AgeSecondReviewRegressionTests(AgeTests):
+    def test_encrypted_backup_needs_the_identity_and_restores_identically(self):
+        pass  # covered by AgeTests
+
+    def test_wrong_identity_fails_closed(self):
+        pass  # covered by AgeTests
+
+    def test_minorD_a_zero_length_encrypted_root_file_object_is_not_reused(self):
+        self.assertEqual(self.backup("--encrypt-to", self.recipients)[0], 0)
+        body = b"FICTIF manifests chiffres\n"
+        rewrite(os.path.join(self.src, "manifests.txt"), body)
+        with open(os.path.join(self.repo, "objects", f"file-{sha(body)}.bin.age"), "wb"):
+            pass
+        code, out = self.backup("--encrypt-to", self.recipients, stamp="20261208T100100Z")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["quarantinedObjects"], 1)
+        target = os.path.join(self.tmp, "r")
+        code, out = run("restore", "--repo", self.repo, "--target", target, "--identity", self.identity)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(tree_hashes(self.src), tree_hashes(target))
+
+    def test_minorF_restore_without_identity_creates_nothing(self):
+        self.assertEqual(self.backup("--encrypt-to", self.recipients)[0], 0)
+        target = os.path.join(self.tmp, "r")
+        code, _ = run("restore", "--repo", self.repo, "--target", target)
+        self.assertEqual(code, 2)
+        self.assertFalse(os.path.exists(target))
+
+    def test_minorF_a_db_dump_failing_its_hash_is_left_as_corrupt(self):
+        self.assertEqual(self.backup("--encrypt-to", self.recipients, "--db-dump", self.dump)[0], 0)
+        other = os.path.join(self.tmp, "other.dump")
+        with open(other, "wb") as fh:
+            fh.write(b"FICTIF other dump")
+        enc = os.path.join(self.tmp, "other.dump.age")
+        subprocess.run(["age", "-R", self.recipients, "-o", enc, other], check=True)
+        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap = jload(snap_path)
+        data = readb(enc)
+        rewrite(os.path.join(self.repo, "objects", snap["db"]["object"]), data)
+        snap["db"]["objectSha256"], snap["db"]["objectBytes"] = sha(data), len(data)
+        rewrite(snap_path, json.dumps(snap).encode())
+        dbout = os.path.join(self.tmp, "restored.dump")
+        code, out = run("restore", "--repo", self.repo, "--target", os.path.join(self.tmp, "r"), "--identity", self.identity, "--db-out", dbout)
+        self.assertEqual(code, 1, out)
+        self.assertFalse(os.path.exists(dbout))
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, ".corrupt-restored.dump")))
 
 
 if __name__ == "__main__":

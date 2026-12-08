@@ -59,8 +59,21 @@ Repository layout (append-only, content-addressed; safe to sync off-site without
 | `compare --repo P --snapshot N --tree DIR [--expect-snapshot-sha256 H]` | byte check of a live or restored tree: missing, altered and extra files | 0, 1, 3 |
 | `check-repo --repo P [--require-encrypted]` | the repository exists (and is age-encrypted): `ExecStartPre` of the scheduled unit | 0, 3 |
 
-Exit codes: 0 ok; 1 integrity problem found (listed in the JSON); 2 usage; 3 refused (`code` in the JSON); 4 I/O
-failure (`io_failed`, `encrypt_failed`). Refusals of § 2 and every argument/mode refusal happen before any write. A
+Exit codes: 0 ok; 1 integrity problem found (listed in the JSON); 2 usage (including a missing `--identity` for an
+encrypted repository, checked before anything is created); 3 refused (`code` in the JSON); 4 I/O failure (`io_failed`,
+`encrypt_failed`).
+
+Crash safety (second review, MAJOR-A). `config.json`, every index and every snapshot are written to `tmp/`, fsynced,
+then hard-linked to their final name and the directory fsynced: a kill or power loss never leaves an empty or partial
+file under a final name (stray temp files are swept by the next backup). Files damaged anyway (older versions, disk,
+operator) are never deleted and never crash the tool: an empty or unparseable `config.json` → `repo_config_corrupt`
+(3); a snapshot → `snapshot_corrupt` (3 for backup/restore/compare/verify of that snapshot; a reported problem, exit 1,
+for `verify --snapshot all`); an index that is empty or fails the schema → moved to `orphans/index-<digest>…` by the
+next backup and rebuilt (`orphanedIndexes` in the output), `index_invalid` (exit 1) on verify/restore/compare.
+Existing root-file and DB objects are reused only after a check (plaintext: SHA-256; encrypted: plaintext SHA-256 with
+`--identity`, else age header and size), otherwise moved to `orphans/` and stored again. Snapshots and indexes are
+validated against their full schema (`snapshot_invalid`, `index_invalid`); restore removes its `.partial-*` directory on
+any failure, and a root file or DB dump failing its hash is left as `.corrupt-<name>`, never under its final name. Refusals of § 2 and every argument/mode refusal happen before any write. A
 failure after writing started (exit 3 `source_changed_during_backup`, or exit 4) writes no snapshot; it can leave
 complete objects or indexes of that run, which the next run reuses (index present) or, for an object without index,
 adopts after a full content check (plaintext repository, or `--identity` given) or moves to `orphans/` and stores again.

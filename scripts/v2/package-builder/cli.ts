@@ -30,7 +30,7 @@ import { chmodSync, constants as FSC, copyFileSync, lstatSync, mkdirSync, mkdtem
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
-import { BuildRefused, buildMonth, builderProvenance, exitCodeFor, gitArgs, ledgerText, monthConfig, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { BuildRefused, buildMonth, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthConfig, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
@@ -74,6 +74,7 @@ function exportRevision(rev: string, monthName: string): { root: string; commit:
     throw new BuildRefused("rev_unknown");
   }
   const cfg = monthConfig(monthName);
+  gitExportGuard(REPO_ROOT);
   const root = mkdtempSync(path.join(tmpdir(), "teka-p07b-export-"));
   const cleanup = () => rmSync(root, { recursive: true, force: true });
   try {

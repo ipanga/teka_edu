@@ -150,6 +150,11 @@ step b1-forged-wrote-nothing 0 test ! -e "$W/restore-forged/escape-p07b" -a ! -e
 step b1-refuse-wrong-snapshot-sha 3 $MB restore --repo "$W/repo-preview" --target "$W/restore-wrong-sha" --identity "$RUN/private/identity.txt" --expect-snapshot-sha256 0000000000000000000000000000000000000000000000000000000000000000
 age-keygen -o "$RUN/private/identity-2.txt" 2>/dev/null; age-keygen -y "$RUN/private/identity-2.txt" > "$W/recipients-2.txt"
 step b1-refuse-recipients-mismatch 3 $MB backup --media-root "$W/src-preview" --repo "$W/repo-preview" --encrypt-to "$W/recipients-2.txt"
+# second review 2026-12-08 MAJOR-A: an empty (crash-truncated) later snapshot is reported / refused, not a crash
+cp -cR "$W/repo-preview" "$W/repo-crash"; chmod -R u+w "$W/repo-crash"; : > "$W/repo-crash/snapshots/29991231T000000Z.json"
+step b1-verify-all-reports-corrupt-snapshot 1 $MB verify --repo "$W/repo-crash" --snapshot all
+step b1-backup-refuses-corrupt-snapshot 3 $MB backup --media-root "$W/src-preview" --repo "$W/repo-crash" --encrypt-to "$W/recipients.txt"
+step b1-corrupt-snapshot-kept 0 test -e "$W/repo-crash/snapshots/29991231T000000Z.json"
 step b1f-restore-refuses-nonempty-target 3 $MB restore --repo "$W/repo-preview" --target "$W/restore-preview" --identity "$RUN/private/identity.txt"
 # recurring run: unchanged source -> incremental (no new directory)
 step b1f-backup-incremental 0 $MB backup --media-root "$W/src-preview" --repo "$W/repo-preview" --encrypt-to "$W/recipients.txt" --required-digests "$W/required-preview.txt" --label "p07b rehearsal second run"

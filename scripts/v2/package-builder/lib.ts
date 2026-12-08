@@ -370,9 +370,31 @@ export type ReleaseInputs = {
 
 export type BuilderProvenance = { commit: string; dirty: boolean };
 
-/** `git` for provenance and exports: never converts line endings (core.autocrlf=false), whatever the user config. */
+/**
+ * `git` for provenance and exports: no line-ending conversion (core.autocrlf=false) and no user/system attributes file
+ * (core.attributesFile=/dev/null), whatever the local configuration. In-tree .gitattributes of the content commit are
+ * versioned and reviewed with it and still apply (known limit, ops README).
+ */
 export function gitArgs(repo: string, args: readonly string[]): string[] {
-  return ["-c", "core.autocrlf=false", "-C", repo, ...args];
+  return ["-c", "core.autocrlf=false", "-c", "core.attributesFile=/dev/null", "-C", repo, ...args];
+}
+
+/** Refuses an export that repository-local, unversioned attributes ($GIT_COMMON_DIR/info/attributes) could alter. */
+export function gitExportGuard(repo: string): void {
+  let common: string;
+  try {
+    common = execFileSync("git", gitArgs(repo, ["rev-parse", "--git-common-dir"]), { encoding: "utf8" }).trim();
+  } catch {
+    return refuse("builder_unknown", "the builder checkout is not a git work tree");
+  }
+  const info = path.join(path.resolve(repo, common), "info", "attributes");
+  let size: number;
+  try {
+    size = lstatSync(info).size;
+  } catch {
+    return;
+  }
+  if (size > 0) refuse("git_attributes_override", "info/attributes exists: unversioned attributes could change exported bytes");
 }
 
 /**
