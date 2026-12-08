@@ -113,6 +113,7 @@ describe("staff enrolment (pending staff bootstrap)", () => {
   });
 
   it("the enrolment code's slot is claimed: the same code cannot sign in; the NEXT code opens a password_totp staff session (8 h absolute) with the MFA-verified safe state", async () => {
+    advanceSlots(0); // TD-19 (07-C): frozen clock, the replay is the EXACT enrolment code (no boundary can make it a new one)
     const a = await staffAdult(h, t, "mfa.enrol.next");
     const { secret } = await enrol(h, a);
     const { mfa, status } = await passwordStep(h, a.email);
@@ -191,6 +192,7 @@ describe("staff enrolment (pending staff bootstrap)", () => {
 
 describe("MFA sign-in: replay, window, attempts and account lockout", () => {
   it("a replayed code is refused on every MFA path (account-global counter); a code two slots ahead is outside the window", async () => {
+    advanceSlots(0); // TD-19 (07-C): frozen clock, so codeAt(secret, 1) below is the EXACT code already used
     const a = await staffAdult(h, t, "mfa.replay");
     const { secret } = await enrol(h, a);
     const first = await mfaSignIn(h, a.email, secret, 1);

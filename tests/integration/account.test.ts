@@ -17,7 +17,7 @@ import { nativeRateKey } from "@/server/auth/rate-storage";
 import type { Tx } from "@/server/db/client";
 import { cookieJar, createHarness, GOOD_PASSWORD, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { resetRateLimits, resolutionFor, signIn, verifiedAdult } from "./helpers/flows";
-import { advanceSlots, codeAt, enrol, mfaCookieOf, mfaSignIn, passwordStep, staffAdult } from "./helpers/mfa";
+import { advanceSlots, codeAt, enrol, mfaCookieOf, mfaSignIn, passwordStep, staffAdult, wrongTotpFor } from "./helpers/mfa";
 import { noRegisteredSecret, registerSecret } from "./helpers/secrets";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
@@ -136,13 +136,18 @@ describe("recent authentication (step-up)", () => {
   });
 
   it("staff (actor-inferred): a password-only proof is impossible (422), a wrong TOTP is counted, a replayed TOTP fails, the right one gives password_totp", async () => {
+    // TD-19 (07-C): the clock is FROZEN and the replay sends the EXACT sign-in code string. Before, the replay was
+    // recomputed as codeAt(secret, 1) on the live clock: across a 30 s boundary that is the NEXT, never-used code,
+    // which the server rightly accepts (reproduced in security-totp-clock.test.ts).
+    advanceSlots(0);
     const a = await staffAdult(h, t, "acct.su.staff");
     const { secret } = await enrol(h, a);
+    const signInCode = await codeAt(secret, 1);
     const { cookie } = await mfaSignIn(h, a.email, secret, 1);
     expect(await code(await stepUp(cookie))).toEqual([422, "validation_failed"]);
-    expect(await code(await stepUp(cookie, { password: GOOD_PASSWORD, totpCode: "000000" }))).toEqual([401, "step_up_failed"]);
+    expect(await code(await stepUp(cookie, { password: GOOD_PASSWORD, totpCode: await wrongTotpFor(secret) }))).toEqual([401, "step_up_failed"]);
     expect((await q<{ n: number }>(sql`select failed_count as n from auth_mfa_state where user_id = ${a.userId}`))[0]!.n).toBe(1);
-    expect(await code(await stepUp(cookie, { password: GOOD_PASSWORD, totpCode: await codeAt(secret, 1) }))).toEqual([401, "step_up_failed"]); // replay of the sign-in slot
+    expect(await code(await stepUp(cookie, { password: GOOD_PASSWORD, totpCode: signInCode }))).toEqual([401, "step_up_failed"]); // replay of the sign-in code
     advanceSlots(1);
     expect(await json(await stepUp(cookie, { password: GOOD_PASSWORD, totpCode: await codeAt(secret, 1) }))).toMatchObject({ method: "password_totp" });
   });
