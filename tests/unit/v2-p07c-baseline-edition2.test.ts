@@ -5,14 +5,32 @@
  *   the recorded builder pin (digestOf);
  * - the builder's guards for --baseline-edition 2 (ledger must hold edition 1; package must be exactly the 3 editions);
  * - with the real September media root present (local machine), the builder's own pinning reproduces the published
- *   bytes. Offline; fictional fixture content only.
+ *   bytes;
+ * - review MAJOR-1 (2026-12-08): an ordinary September build (no flag) derives the baseline edition from the ledger, so
+ *   once edition 2 is recorded it never emits a version 3 with edition-1 content; the flag refusals through buildMonth.
+ *   Offline; fictional fixture content only.
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { baselineEditionLedgerIssues, baselineEditionPackageIssues, baselineKey, loadSourceMedia, septemberCandidates } from "../../scripts/v2/package-builder/lib";
-import { digestOf } from "../../scripts/v2/release-lib";
+import { afterAll, describe, expect, it } from "vitest";
+import {
+  baselineEditionFromLedger,
+  baselineEditionLedgerIssues,
+  baselineEditionPackageIssues,
+  baselineKey,
+  baselineRegressionIssues,
+  BuildRefused,
+  buildMonth,
+  type BuildMonthOptions,
+  type LedgerEntry,
+  loadSourceMedia,
+  priorManifestFrom,
+  RELEASE_MANIFEST_FILE,
+  septemberCandidates,
+} from "../../scripts/v2/package-builder/lib";
+import { appendedPins, digestOf, loadPackage } from "../../scripts/v2/release-lib";
 import { SEPTEMBER_BASELINE, SEPTEMBER_BASELINE_EDITION_2 } from "../../scripts/v2/september";
 import { pilotLesson } from "../../src/shared/contracts/v2/pilot";
 
@@ -104,6 +122,9 @@ describe("builder guards for --baseline-edition 2", () => {
     expect(baselineEditionLedgerIssues(v1)).toEqual([]);
     expect(baselineEditionLedgerIssues([])).toHaveLength(3);
     expect(baselineEditionLedgerIssues([{ ...v1[0]!, contentPin: "0".repeat(64) }, v1[1]!, v1[2]!])).toEqual([`${keys[0]}@1:pin_differs`]);
+    // Edition 2 already recorded: a second flag build is refused up front.
+    const v2 = GRADES.map((g, i) => ({ lessonKey: keys[i]!, versionNo: 2, contentPin: SEPTEMBER_BASELINE_EDITION_2[g].contentPin }));
+    expect(baselineEditionLedgerIssues([...v1, ...v2])).toEqual(keys.map((k) => `${k}@2:already_corrected`));
   });
   it("the package must be exactly the three edition-2 corrections with the recorded pins", () => {
     const ok = GRADES.map((g, i) => ({ lessonKey: keys[i]!, versionNo: 2, grade: g, date: "2026-09-03", slot: 1, contentPin: SEPTEMBER_BASELINE_EDITION_2[g].contentPin, supersedes: { lessonKey: keys[i]!, versionNo: 1 } }));
@@ -128,4 +149,137 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("with t
       }
     }
   }, 120_000);
+});
+
+/* ------------------------------------------------------------------ review MAJOR-1 (2026-12-08) */
+
+const KEYS = GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g));
+const LEDGER_V1: LedgerEntry[] = GRADES.map((g, i) => ({ lessonKey: KEYS[i]!, versionNo: 1, contentPin: SEPTEMBER_BASELINE_EDITION_2[g].v1ContentPin }));
+const LEDGER_V2: LedgerEntry[] = GRADES.map((g, i) => ({ lessonKey: KEYS[i]!, versionNo: 2, contentPin: SEPTEMBER_BASELINE_EDITION_2[g].contentPin }));
+async function refusal(p: Promise<unknown>): Promise<BuildRefused> {
+  try {
+    await p;
+  } catch (e) {
+    if (e instanceof BuildRefused) return e;
+    throw e;
+  }
+  throw new Error("expected a refusal");
+}
+
+describe("MAJOR-1: baseline source edition derived from the ledger (helpers)", () => {
+  it("no baseline in the ledger or only version 1 -> edition 1; edition 2 recorded -> edition 2", () => {
+    expect(baselineEditionFromLedger([])).toBe(1);
+    expect(baselineEditionFromLedger(LEDGER_V1)).toBe(1);
+    expect(baselineEditionFromLedger([...LEDGER_V1, ...LEDGER_V2])).toBe(2);
+  });
+  it("refuses a latest baseline pin it does not know, and baselines in different editions", () => {
+    const odd = [...LEDGER_V1, { ...LEDGER_V2[0]!, contentPin: "3".repeat(64) }, LEDGER_V2[1]!, LEDGER_V2[2]!];
+    expect(() => baselineEditionFromLedger(odd)).toThrow(expect.objectContaining({ code: "baseline_edition_unknown" }));
+    // Version 3 carrying edition-1 content (what the unfixed builder emitted) is not edition 2 either.
+    const regressed = [...LEDGER_V1, ...LEDGER_V2, { ...LEDGER_V1[0]!, versionNo: 3 }];
+    expect(() => baselineEditionFromLedger(regressed)).toThrow(expect.objectContaining({ code: "baseline_edition_unknown" }));
+    expect(() => baselineEditionFromLedger([...LEDGER_V1, LEDGER_V2[0]!])).toThrow(expect.objectContaining({ code: "baseline_edition_mixed" }));
+  });
+  it("regression guard: no edition superseding version >= 2 may carry the edition-1 pin", () => {
+    const e = (i: number, versionNo: number, contentPin: string) => ({ lessonKey: KEYS[i]!, versionNo, grade: GRADES[i]!, date: "2026-09-03", slot: 1, contentPin, supersedes: { lessonKey: KEYS[i]!, versionNo: versionNo - 1 } });
+    expect(baselineRegressionIssues([e(0, 3, LEDGER_V1[0]!.contentPin)])).toEqual([`${KEYS[0]}@3:edition_1_content`]);
+    expect(baselineRegressionIssues([e(0, 2, LEDGER_V2[0]!.contentPin)])).toEqual([]);
+    expect(baselineRegressionIssues([e(0, 3, "4".repeat(64))])).toEqual([]);
+  });
+});
+
+describe("MAJOR-1: refusals through buildMonth (before any media is read)", () => {
+  const work = mkdtempSync(path.join(tmpdir(), "teka-p07c-b2-refuse-"));
+  afterAll(() => rmSync(work, { recursive: true, force: true }));
+  const prior = [{ sha256: "5".repeat(64), assets: new Map<string, string>() }];
+  const base: BuildMonthOptions = {
+    monthName: "september",
+    exportRoot: ROOT,
+    contentCommit: "0".repeat(40),
+    contentTree: null,
+    mediaRoot: path.join(work, "no-media-root"),
+    ledger: LEDGER_V1,
+    ledgerSha256: null,
+    prior,
+    firstRelease: false,
+    builder: { commit: "0".repeat(40), dirty: false },
+    out: path.join(work, "never"),
+  };
+  it("--baseline-edition 2: another month, --first-release, a ledger without the exact edition 1, an already corrected ledger", async () => {
+    expect((await refusal(buildMonth({ ...base, monthName: "october", baselineEdition: 2 }))).code).toBe("usage");
+    expect((await refusal(buildMonth({ ...base, prior: [], firstRelease: true, baselineEdition: 2 }))).code).toBe("baseline_edition_not_first_release");
+    expect((await refusal(buildMonth({ ...base, ledger: [], baselineEdition: 2 }))).code).toBe("baseline_edition_ledger");
+    const bad = await refusal(buildMonth({ ...base, ledger: [{ ...LEDGER_V1[0]!, contentPin: "0".repeat(64) }, LEDGER_V1[1]!, LEDGER_V1[2]!], baselineEdition: 2 }));
+    expect([bad.code, bad.detail]).toEqual(["baseline_edition_ledger", `${KEYS[0]}@1:pin_differs`]);
+    expect((await refusal(buildMonth({ ...base, ledger: [...LEDGER_V1, ...LEDGER_V2], baselineEdition: 2 }))).code).toBe("baseline_edition_ledger");
+    expect(existsSync(base.out)).toBe(false);
+  });
+  it("default build: an unknown latest baseline pin or mixed baseline editions are refused", async () => {
+    const regressed = [...LEDGER_V1, ...LEDGER_V2, ...LEDGER_V1.map((p) => ({ ...p, versionNo: 3 }))];
+    expect((await refusal(buildMonth({ ...base, ledger: regressed }))).code).toBe("baseline_edition_unknown");
+    expect((await refusal(buildMonth({ ...base, ledger: [...LEDGER_V1, LEDGER_V2[1]!] }))).code).toBe("baseline_edition_mixed");
+    expect(existsSync(base.out)).toBe(false);
+  });
+});
+
+describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-1 end to end through buildMonth (real September media root, local machine only)", () => {
+  const work = mkdtempSync(path.join(tmpdir(), "teka-p07c-b2-e2e-"));
+  afterAll(() => rmSync(work, { recursive: true, force: true }));
+  const opts = (name: string, o: Partial<BuildMonthOptions>): BuildMonthOptions => ({
+    monthName: "september",
+    exportRoot: ROOT,
+    contentCommit: "0".repeat(40),
+    contentTree: null,
+    mediaRoot: SEPTEMBER_ROOT,
+    ledger: [],
+    ledgerSha256: null,
+    prior: [],
+    firstRelease: false,
+    builder: { commit: "0".repeat(40), dirty: false },
+    out: path.join(work, name),
+    ...o,
+  });
+  const priorOf = (dir: string) => priorManifestFrom(readFileSync(path.join(dir, "manifest.json")));
+  const editionsOf = async (dir: string) => (await loadPackage(dir)).editions;
+
+  it("first release -> edition 2 correction -> an ordinary correction build keeps edition 2 (no version 3 with edition-1 content)", async () => {
+    // 1. September first release: baselines at version 1 with the edition-1 pins.
+    const sep = path.join(work, "sep");
+    await buildMonth(opts("sep", { firstRelease: true }));
+    const sepEditions = await editionsOf(sep);
+    for (const [i, k] of KEYS.entries()) expect(sepEditions.find((e) => e.lessonKey === k)).toMatchObject({ versionNo: 1, contentPin: LEDGER_V1[i]!.contentPin });
+    const ledger1 = appendedPins([], sepEditions);
+
+    // 2. The edition-2 correction package (flag): exactly the three baselines at version 2.
+    const b2 = path.join(work, "b2");
+    const r2 = await buildMonth(opts("b2", { ledger: ledger1, prior: [priorOf(sep)], baselineEdition: 2 }));
+    expect([r2.editions, r2.corrections]).toEqual([3, 3]);
+    const ledger2 = [...ledger1, ...appendedPins(ledger1, await editionsOf(b2))];
+    for (const want of LEDGER_V2) expect(ledger2.filter((p) => p.lessonKey === want.lessonKey && p.versionNo === 2)).toEqual([want]);
+    const rm2 = JSON.parse(readFileSync(path.join(b2, RELEASE_MANIFEST_FILE), "utf8")) as { inputs: { baselineEdition?: number } };
+    expect(rm2.inputs.baselineEdition).toBe(2);
+
+    // 3. The regression scenario: an ordinary September build (no flag) with edition 2 in the ledger. Unfixed, it
+    //    pinned the edition-1 sources and emitted @3 for each baseline. Now the baselines are unchanged.
+    const prior2 = [priorOf(sep), priorOf(b2)];
+    const none = await refusal(buildMonth(opts("again", { ledger: ledger2, prior: prior2 })));
+    expect([none.code, none.detail]).toEqual(["nothing_to_publish", `${sepEditions.length} unchanged`]);
+    expect(existsSync(path.join(work, "again"))).toBe(false);
+
+    // 4. A real ordinary correction (one authored lesson's recorded pin differs): only that lesson is emitted; the
+    //    baselines stay unchanged at version 2, nothing at version 3, resume policy unchanged (default, closed).
+    const other = ledger2.find((p) => !KEYS.includes(p.lessonKey))!;
+    const ledger3 = ledger2.map((p) => (p === other ? { ...p, contentPin: "6".repeat(64) } : p));
+    const fix = path.join(work, "fix");
+    const r3 = await buildMonth(opts("fix", { ledger: ledger3, prior: prior2 }));
+    expect([r3.editions, r3.corrections, r3.unchanged]).toEqual([1, 1, sepEditions.length - 1]);
+    const fixEditions = await editionsOf(fix);
+    expect(fixEditions.map((e) => [e.lessonKey, e.versionNo])).toEqual([[other.lessonKey, 2]]);
+    const rm3 = JSON.parse(readFileSync(path.join(fix, RELEASE_MANIFEST_FILE), "utf8")) as { inputs: { baselineEdition?: number } };
+    expect(rm3.inputs.baselineEdition).toBeUndefined();
+
+    // 5. Without edition 2 in the ledger, an ordinary build still pins edition 1 (unchanged at version 1).
+    const again1 = await refusal(buildMonth(opts("again1", { ledger: ledger1, prior: [priorOf(sep)] })));
+    expect([again1.code, again1.detail]).toEqual(["nothing_to_publish", `${sepEditions.length} unchanged`]);
+  }, 600_000);
 });
