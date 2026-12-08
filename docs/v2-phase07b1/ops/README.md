@@ -237,3 +237,20 @@ Not done or not verified:
 - A foreign-owner repository is not tested: that needs a second user.
 - The off-site copy job is still not written.
 - N-1..N-4 stay documented known limits, except N-3: deleted plaintext is no longer written at all.
+
+### 8.1 Fresh-context review of these fixes: regressions fixed
+
+The review confirmed that every review-3 probe is fixed. It found regressions B-1, B-2 and B-3 and notes B-4 and B-6,
+all now fixed. The tests are in `scripts/v2/media-backup/tests/test_review4.py`; all 5 failed on 47dc34d
+(`fail-before/review4-final-on-47dc34d.log`).
+
+| # | Fix | Test |
+|---|---|---|
+| B-1 | Readers accept a missing `tmp/` or `orphans/` (the documented off-site copy set); `backup` recreates them with mode 0700. | `B1OffsiteCopy` (2 tests): check-repo, verify all, restore and compare on exactly `config.json`, `objects`, `index`, `snapshots` and `orphans`; a backup into that copy |
+| B-2 | A `--stamp` more than 300 s ahead of the clock is refused (`stamp_in_future`); an impossible date gives exit 2. Recovery for a snapshot in the future is documented (MEDIA-BACKUP.md § 3.1). | `B2FutureStamp` |
+| B-3 | In a read-only repository, readers open `.lock` read-only and lock it shared, or run unlocked without a `.lock`. They never sweep, and they report `warnings`. | `B3ReadOnlyRepo` (read-only repo with and without `.lock`: check-repo, verify, compare, restore) |
+| B-4 | Docs only: run the readers as the repository owner (MEDIA-BACKUP.md § 3.1 and § 4.3). | none |
+| B-6 | `check-repo` validates every snapshot, like `verify --snapshot all`. | `B6CheckRepoSnapshots` |
+
+The test stamps moved from 2026-12-08/09 to 2026-01-08/09/10. Several tests had used stamps in the future (tomorrow
+or 2999), which the new rule refuses.

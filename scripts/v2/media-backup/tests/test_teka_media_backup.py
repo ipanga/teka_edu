@@ -99,7 +99,7 @@ class Base(unittest.TestCase):
         make_writable(self.tmp)
         shutil.rmtree(self.tmp)
 
-    def backup(self, *extra, stamp="20261208T100000Z", mode=True):
+    def backup(self, *extra, stamp="20260108T100000Z", mode=True):
         flags = [] if LEGACY or not mode or "--encrypt-to" in extra else ["--plaintext"]
         return run("backup", "--media-root", self.src, "--repo", self.repo, "--stamp", stamp, *flags, *extra)
 
@@ -123,7 +123,7 @@ class PlainTests(Base):
         self.assertEqual(self.backup()[0], 0)
         idx1 = jload(os.path.join(self.repo, "index", self.d1 + ".json"))
         d3 = add_manifest_dir(self.src, "novembre")
-        code, out = self.backup(stamp="20261209T100000Z")
+        code, out = self.backup(stamp="20260109T100000Z")
         self.assertEqual(code, 0, out)
         self.assertEqual(out["newManifestDirs"], 1)
         self.assertEqual(out["manifestDirs"], 3)
@@ -132,12 +132,12 @@ class PlainTests(Base):
         t2 = os.path.join(self.tmp, "b.tar")
         self.assertEqual(mb.deterministic_tar(os.path.join(self.src, self.d1), idx1["files"], t1), idx1["tarSha256"])
         self.assertEqual(mb.deterministic_tar(os.path.join(self.src, self.d1), idx1["files"], t2), idx1["tarSha256"])
-        self.assertIn(d3, [d["digest"] for d in jload(os.path.join(self.repo, "snapshots", "20261209T100000Z.json"))["manifestDirs"]])
+        self.assertIn(d3, [d["digest"] for d in jload(os.path.join(self.repo, "snapshots", "20260109T100000Z.json"))["manifestDirs"]])
 
     def test_old_manifest_root_deleted_is_refused_mh2(self):
         self.assertEqual(self.backup()[0], 0)
         shutil.rmtree(os.path.join(self.src, self.d1))
-        code, out = self.backup(stamp="20261209T100000Z")
+        code, out = self.backup(stamp="20260109T100000Z")
         self.assertEqual(code, 3)
         self.assertEqual(out["code"], "manifest_root_deleted")
         self.assertEqual(len(os.listdir(os.path.join(self.repo, "snapshots"))), 1)
@@ -147,7 +147,7 @@ class PlainTests(Base):
         extra = b"FICTIF new file"
         with open(os.path.join(self.src, self.d1, f"{sha(extra)}.wav"), "wb") as fh:
             fh.write(extra)
-        code, out = self.backup(stamp="20261209T100000Z")
+        code, out = self.backup(stamp="20260109T100000Z")
         self.assertEqual((code, out["code"]), (3, "manifest_root_changed"))
 
     def test_corrupt_source_media_is_refused_before_any_write(self):
@@ -208,7 +208,7 @@ class PlainTests(Base):
         new_tar = os.path.join(self.tmp, "x.tar")
         mb.deterministic_tar(bad, [{**f, "sha256": mb.sha256_file(os.path.join(bad, f["name"]))} for f in idx["files"]], new_tar)
         shutil.copyfile(new_tar, obj)
-        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap_path = os.path.join(self.repo, "snapshots", "20260108T100000Z.json")
         snap = jload(snap_path)
         for d in snap["manifestDirs"]:
             if d["digest"] == self.d1:
@@ -272,7 +272,7 @@ class ReviewRegressionTests(Base):
             mb.write_atomic = real
         self.assertNotEqual(code, 0)
         self.assertTrue(any(n.endswith(".tar") for n in os.listdir(os.path.join(self.repo, "objects"))))
-        code, out = self.backup(stamp="20261208T100100Z")
+        code, out = self.backup(stamp="20260108T100100Z")
         self.assertEqual(code, 0, out)
         target = os.path.join(self.tmp, "r")
         self.assertEqual(run("restore", "--repo", self.repo, "--target", target)[0], 0)
@@ -280,7 +280,7 @@ class ReviewRegressionTests(Base):
 
     def test_m2_forged_snapshot_name_cannot_write_outside_the_target(self):
         self.assertEqual(self.backup()[0], 0)
-        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap_path = os.path.join(self.repo, "snapshots", "20260108T100000Z.json")
         for forged in ("../evil.txt", "/tmp/teka-mb-evil-%d.txt" % os.getpid()):
             snap = jload(snap_path)
             snap["rootFiles"][0]["name"] = forged
@@ -295,7 +295,7 @@ class ReviewRegressionTests(Base):
 
     def test_m2_index_altered_after_snapshot_is_reported_and_snapshot_hash_can_be_pinned(self):
         self.assertEqual(self.backup()[0], 0)
-        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap_path = os.path.join(self.repo, "snapshots", "20260108T100000Z.json")
         good = mb.sha256_file(snap_path)
         code, out = run("restore", "--repo", self.repo, "--target", os.path.join(self.tmp, "a"), "--expect-snapshot-sha256", "0" * 64)
         self.assertEqual((code, out.get("code")), (3, "snapshot_sha256_mismatch"))
@@ -353,7 +353,7 @@ class ReviewRegressionTests(Base):
         os.unlink(obj)
         files = [{**f, "sha256": mb.sha256_file(os.path.join(bad, f["name"]))} for f in idx["files"]]
         mb.deterministic_tar(bad, files, obj)
-        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap_path = os.path.join(self.repo, "snapshots", "20260108T100000Z.json")
         snap = jload(snap_path)
         for d in snap["manifestDirs"]:
             if d["digest"] == self.d1:
@@ -428,7 +428,7 @@ class AgeReviewRegressionTests(AgeTests):
         rec2 = os.path.join(self.tmp, "rec2.txt")
         with open(rec2, "w") as fh:
             fh.write(pub + "\n")
-        code, out = self.backup("--encrypt-to", rec2, stamp="20261209T100000Z")
+        code, out = self.backup("--encrypt-to", rec2, stamp="20260109T100000Z")
         self.assertEqual((code, out.get("code")), (3, "recipients_mismatch"))
 
     def test_m1_encrypted_orphan_without_identity_is_quarantined_not_deleted(self):
@@ -444,7 +444,7 @@ class AgeReviewRegressionTests(AgeTests):
             self.assertNotEqual(self.backup("--encrypt-to", self.recipients)[0], 0)
         finally:
             mb.write_atomic = real
-        code, out = self.backup(stamp="20261208T100100Z", mode=False)
+        code, out = self.backup(stamp="20260108T100100Z", mode=False)
         self.assertEqual(code, 0, out)
         self.assertEqual(out["quarantinedObjects"], 1)
         self.assertEqual(len(os.listdir(os.path.join(self.repo, "orphans"))), 1)
@@ -466,7 +466,7 @@ def rewrite(path, data: bytes):
 class SecondReviewRegressionTests(Base):
     """Second fresh-context review 2026-12-08 (MAJOR-A, MINOR-D/E/F). Each failed on the tool at 2c3a11f."""
 
-    SNAP = "20261208T100000Z.json"
+    SNAP = "20260108T100000Z.json"
 
     def snap_path(self):
         return os.path.join(self.repo, "snapshots", self.SNAP)
@@ -520,7 +520,7 @@ class SecondReviewRegressionTests(Base):
             mb.open_new, os.unlink = real_open_new, real_unlink
         for n in os.listdir(os.path.join(self.repo, "index")):
             self.assertGreater(os.path.getsize(os.path.join(self.repo, "index", n)), 0, n)
-        code, out = self.backup(stamp="20261208T100100Z")
+        code, out = self.backup(stamp="20260108T100100Z")
         self.assertEqual(code, 0, out)
         target = os.path.join(self.tmp, "r")
         self.assertEqual(run("restore", "--repo", self.repo, "--target", target)[0], 0)
@@ -531,17 +531,17 @@ class SecondReviewRegressionTests(Base):
         d3 = add_manifest_dir(self.src, "novembre")
         with open(os.path.join(self.repo, "index", d3 + ".json"), "wb"):
             pass
-        code, out = self.backup(stamp="20261208T100100Z")
+        code, out = self.backup(stamp="20260108T100100Z")
         self.assertEqual(code, 0, out)
         self.assertTrue(any(n.startswith("index-" + d3) for n in os.listdir(os.path.join(self.repo, "orphans"))))
         self.assertEqual(run("verify", "--repo", self.repo, "--deep")[0], 0)
 
     def test_majorA_an_empty_snapshot_is_refused_and_reported_not_deleted(self):
         self.assertEqual(self.backup()[0], 0)
-        later = os.path.join(self.repo, "snapshots", "20261209T000000Z.json")
+        later = os.path.join(self.repo, "snapshots", "20260109T000000Z.json")
         with open(later, "wb"):
             pass
-        code, out = self.backup(stamp="20261209T100000Z")
+        code, out = self.backup(stamp="20260109T100000Z")
         self.assertEqual((code, out.get("code")), (3, "snapshot_corrupt"), out)
         code, out = run("verify", "--repo", self.repo, "--snapshot", "all")
         self.assertEqual(code, 1, out)
@@ -554,7 +554,7 @@ class SecondReviewRegressionTests(Base):
         for argv in (("check-repo", "--repo", self.repo), ("verify", "--repo", self.repo)):
             code, out = run(*argv)
             self.assertEqual((code, out.get("code")), (3, "repo_config_corrupt"), out)
-        code, out = self.backup(stamp="20261208T100100Z")
+        code, out = self.backup(stamp="20260108T100100Z")
         self.assertEqual((code, out.get("code")), (3, "repo_config_corrupt"), out)
 
     def test_minorD_a_zero_length_root_file_object_is_not_reused(self):
@@ -563,7 +563,7 @@ class SecondReviewRegressionTests(Base):
         rewrite(os.path.join(self.src, "manifests.txt"), body)
         with open(os.path.join(self.repo, "objects", f"file-{sha(body)}.bin"), "wb"):
             pass
-        code, out = self.backup(stamp="20261208T100100Z")
+        code, out = self.backup(stamp="20260108T100100Z")
         self.assertEqual(code, 0, out)
         self.assertEqual(out["quarantinedObjects"], 1)
         target = os.path.join(self.tmp, "r")
@@ -630,7 +630,7 @@ class AgeSecondReviewRegressionTests(AgeTests):
         rewrite(os.path.join(self.src, "manifests.txt"), body)
         with open(os.path.join(self.repo, "objects", f"file-{sha(body)}.bin.age"), "wb"):
             pass
-        code, out = self.backup("--encrypt-to", self.recipients, stamp="20261208T100100Z")
+        code, out = self.backup("--encrypt-to", self.recipients, stamp="20260108T100100Z")
         self.assertEqual(code, 0, out)
         self.assertEqual(out["quarantinedObjects"], 1)
         target = os.path.join(self.tmp, "r")
@@ -652,7 +652,7 @@ class AgeSecondReviewRegressionTests(AgeTests):
             fh.write(b"FICTIF other dump")
         enc = os.path.join(self.tmp, "other.dump.age")
         subprocess.run(["age", "-R", self.recipients, "-o", enc, other], check=True)
-        snap_path = os.path.join(self.repo, "snapshots", "20261208T100000Z.json")
+        snap_path = os.path.join(self.repo, "snapshots", "20260108T100000Z.json")
         snap = jload(snap_path)
         data = readb(enc)
         rewrite(os.path.join(self.repo, "objects", snap["db"]["object"]), data)

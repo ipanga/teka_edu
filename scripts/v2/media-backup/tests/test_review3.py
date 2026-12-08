@@ -91,13 +91,13 @@ class M1PlaintextNeverOnRepoDisk(Base):
         return False
 
     def test_backup_streams_the_dump_and_sigterm_leaves_no_plaintext(self):
-        p = self.cli("backup", "--media-root", self.src, "--repo", self.repo, "--encrypt-to", self.recipients, "--db-dump", self.big, "--stamp", "20261208T100000Z")
+        p = self.cli("backup", "--media-root", self.src, "--repo", self.repo, "--encrypt-to", self.recipients, "--db-dump", self.big, "--stamp", "20260108T100000Z")
         self.term_when(p, self.tmp_has_big_file)
         self.assertEqual(plaintext_files(self.repo), [])
         self.assertFalse(age_children_alive(self.recipients))
 
     def test_backup_with_dump_then_restore_and_deep_verify_write_no_plaintext_in_repo(self):
-        code, out = run("backup", "--media-root", self.src, "--repo", self.repo, "--encrypt-to", self.recipients, "--db-dump", self.big, "--stamp", "20261208T100000Z")
+        code, out = run("backup", "--media-root", self.src, "--repo", self.repo, "--encrypt-to", self.recipients, "--db-dump", self.big, "--stamp", "20260108T100000Z")
         self.assertEqual(code, 0, out)
         self.assertEqual(plaintext_files(self.repo), [])
         # restore killed while decrypting the dump: nothing in the repository, no .partial left under --db-out's dir
@@ -168,14 +168,14 @@ class M2MetadataCannotHang(Base):
             r = self.cli("verify", "--repo", self.repo)
             self.assertEqual(r.returncode, 1, r.stdout)
             self.assertIn("index_", r.stdout)
-            r = self.cli("backup", "--media-root", self.src, "--repo", self.repo, "--stamp", "20261209T100000Z")
+            r = self.cli("backup", "--media-root", self.src, "--repo", self.repo, "--stamp", "20260109T100000Z")
             self.assertIn(r.returncode, (0, 3), r.stdout)
         except subprocess.TimeoutExpired:
             self.fail("hung on a FIFO index")
         snap = os.path.join(self.repo, "snapshots", "29991231T000000Z.json")
         os.symlink("/dev/zero", snap)
         try:
-            r = self.cli("backup", "--media-root", self.src, "--repo", self.repo, "--stamp", "29991231T000001Z")
+            r = self.cli("backup", "--media-root", self.src, "--repo", self.repo, "--stamp", "20260110T000000Z")
             self.assertEqual((r.returncode, json.loads(r.stdout)["code"]), (3, "snapshot_corrupt"), r.stdout)
             r = self.cli("verify", "--repo", self.repo, "--snapshot", "all")
             self.assertEqual(r.returncode, 1, r.stdout)
@@ -227,7 +227,7 @@ class Minor1Malformed(Base):
         code, out = run("verify", "--repo", self.repo, "--snapshot", "all")
         self.assertEqual(code, 1, out)
         self.assertIn("snapshot_corrupt", [p["code"] for p in out["problems"]])
-        code, out = self.backup(stamp="29991231T000001Z")
+        code, out = self.backup(stamp="20260110T000000Z")
         self.assertEqual((code, out.get("code")), (3, "snapshot_corrupt"))
 
     def test_config_fully_validated(self):
@@ -242,9 +242,9 @@ class Minor1Malformed(Base):
 
     def test_snapshot_fields_cannot_override_tool_fields(self):
         self.assertEqual(self.backup()[0], 0)
-        s = jload(os.path.join(self.repo, "snapshots", "20261208T100000Z.json"))
+        s = jload(os.path.join(self.repo, "snapshots", "20260108T100000Z.json"))
         s["manifestDirs"][0]["what"] = 5
-        with open(os.path.join(self.repo, "snapshots", "20261208T100001Z.json"), "w") as fh:
+        with open(os.path.join(self.repo, "snapshots", "20260108T100001Z.json"), "w") as fh:
             json.dump(s, fh)
         code, out = run("verify", "--repo", self.repo, "--snapshot", "latest")
         self.assertEqual((code, out.get("code")), (3, "snapshot_invalid"), out)
@@ -267,14 +267,14 @@ class Minor1Malformed(Base):
 class Minor2Regex(Base):
     def test_stamps_are_ascii_without_trailing_newline_and_newer_than_latest(self):
         self.assertEqual(self.backup(stamp="٢٠٢٦١٢٠٨T٠٠٠٠٠٠Z")[0], 2)
-        self.assertEqual(self.backup(stamp="20261208T000000Z\n")[0], 2)
+        self.assertEqual(self.backup(stamp="20260108T000000Z\n")[0], 2)
         self.assertFalse(os.path.exists(self.repo))
-        self.assertEqual(self.backup(stamp="20261208T100000Z")[0], 0)
-        code, out = self.backup(stamp="20261208T090000Z")
+        self.assertEqual(self.backup(stamp="20260108T100000Z")[0], 0)
+        code, out = self.backup(stamp="20260108T090000Z")
         self.assertEqual((code, out.get("code")), (3, "stamp_not_newer"))
         # a snapshot file with Unicode digits is not a snapshot (never "latest")
-        os.link(os.path.join(self.repo, "snapshots", "20261208T100000Z.json"), os.path.join(self.repo, "snapshots", "٢٠٢٦١٢٠٨T٠٠٠٠٠٠Z.json"))
-        self.assertEqual(run("verify", "--repo", self.repo)[1]["snapshots"], ["20261208T100000Z.json"])
+        os.link(os.path.join(self.repo, "snapshots", "20260108T100000Z.json"), os.path.join(self.repo, "snapshots", "٢٠٢٦١٢٠٨T٠٠٠٠٠٠Z.json"))
+        self.assertEqual(run("verify", "--repo", self.repo)[1]["snapshots"], ["20260108T100000Z.json"])
         self.assertIsNone(mb.DIGEST.fullmatch("a" * 64 + "\n"))
         self.assertFalse(mb.is_digest("a" * 64 + "\n"))
 
@@ -288,7 +288,7 @@ class Minor3Layout(Base):
             fh.write("keep")
         os.rmdir(os.path.join(self.repo, "tmp"))
         os.symlink(victim, os.path.join(self.repo, "tmp"))
-        code, out = self.backup(stamp="20261209T100000Z")
+        code, out = self.backup(stamp="20260109T100000Z")
         self.assertEqual((code, out.get("code")), (3, "repo_layout_invalid"), out)
         self.assertEqual(os.listdir(victim), ["important.txt"])
         self.assertEqual(run("verify", "--repo", self.repo)[0], 3)
@@ -315,7 +315,7 @@ class Minor4Locks(Base):
             os.mkdir(stray)
             self.assertEqual(run("verify", "--repo", self.repo)[0], 0)
             self.assertTrue(os.path.isdir(stray), "a reader must not sweep while another reader runs")
-            code, out = self.backup(stamp="20261209T100000Z")
+            code, out = self.backup(stamp="20260109T100000Z")
             self.assertEqual((code, out.get("code")), (3, "repo_locked"))
         finally:
             os.close(fd)
@@ -353,7 +353,7 @@ class Minor5Init(Base):
                 self.backup()
         finally:
             mb.write_atomic = real
-        code, out = self.backup(stamp="20261208T100100Z")
+        code, out = self.backup(stamp="20260108T100100Z")
         self.assertEqual(code, 0, out)
         self.assertEqual(run("verify", "--repo", self.repo)[0], 0)
         self.assertEqual([n for n in os.listdir(self.tmp) if ".init-" in n], [])

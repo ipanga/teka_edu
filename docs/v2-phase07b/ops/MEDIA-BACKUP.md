@@ -98,7 +98,7 @@ by every backup **out of band** (Better Stack heartbeat message body or the prod
 repository writer cannot edit) and pass it as `--expect-snapshot-sha256` to `restore` (and `verify`/`compare`) before
 trusting a snapshot; the run refuses with `snapshot_sha256_mismatch` otherwise.
 
-Unit tests (63: 43 + 20 third-review regressions in `tests/test_review3.py`; synthetic fictional stores, age tests
+Unit tests (68: 43 + 20 third-review regressions in `tests/test_review3.py` + 5 in `tests/test_review4.py`; synthetic fictional stores, age tests
 with a disposable key), warnings as errors:
 `python3 -I -W error -m unittest discover -s scripts/v2/media-backup/tests -v`. Kill-point sweep (forked child killed at
 every mutating call, then rerun + verify --deep + restore + compare):
@@ -118,6 +118,13 @@ Findings and fixes: `docs/v2-phase07b1/ops/README.md` § 8.
     inside the tool, so the cleanups run.
   - umask 077 for the whole run.
 - **Every command sweeps `tmp/` under the lock.** The sweep runs when the command can hold the lock exclusively.
+- **Repositories that are copies, or read only (review 4, B-1 and B-3).**
+  - Readers (`verify`, `restore`, `compare`, `check-repo`) accept a repository without `tmp/` or `orphans/`. That is
+    exactly the off-site copy set below. `backup` recreates both directories with mode 0700.
+  - When readers cannot write the repository, they open an existing `.lock` read-only and lock it shared. With no
+    `.lock`, they run unlocked. They never sweep in either case, and they report this in `warnings`
+    (`read_only_repository_not_swept`, `read_only_repository_unlocked`).
+  - `verify` and `restore` write nothing in the repository.
 - **Off-site copy:** `tmp/` and `.lock` are local working files. **Exclude them from the off-site copy** (copy only
   `config.json`, `objects/`, `index/`, `snapshots/`, `orphans/`).
 - **Metadata cannot hang or exhaust the tool (M-2).**
@@ -135,6 +142,22 @@ Findings and fixes: `docs/v2-phase07b1/ops/README.md` § 8.
   - Every pattern is ASCII-only `fullmatch`: no Unicode digits, no trailing newline.
   - A `--stamp` that is not newer than the latest snapshot is refused (`stamp_not_newer`), so "latest" is always the
     newest run. A clock going backwards fails the run loudly.
+  - A `--stamp` more than 5 minutes ahead of this host's clock is refused before anything is written
+    (`stamp_in_future`, review 4 B-2). A stamp that is not a real date is a usage error.
+  - **Recovery from a snapshot in the future.** This happens when a host clock once jumped ahead and every later run
+    says `stamp_not_newer: latest is <future>.json`.
+    1. Confirm that snapshot with `verify --snapshot <future>.json`. Its objects and indexes are shared, and nothing
+       is lost.
+    2. Record its `snapshotSha256` out of band.
+    3. Move that one file from `snapshots/` to `orphans/snapshot-<name>` as the repository owner. Never delete it.
+    4. Run the backup again; it writes a correctly dated snapshot of the same content.
+- **Ownership (review 4, B-4).** Every command checks that the repository directories belong to the running user.
+  On the VPS, run `verify`, `restore`, `compare` and `check-repo` as the repository owner
+  (`sudo -u teka-media-backup …`). On the owner's Mac, run them on the copy pulled from the bucket; the owner's
+  account owns that copy.
+- **`check-repo` (review 4, B-6).** It reads and validates every snapshot like `verify --snapshot all`. A FIFO,
+  symlink, oversized, unparseable or invalid snapshot fails it (`snapshot_corrupt` / `snapshot_invalid`, exit 3), so
+  the scheduled unit's `ExecStartPre` catches it before a backup.
 - **Repository layout (MINOR-3).**
   - The repository, `objects/`, `index/`, `snapshots/`, `tmp/` and `orphans/` must be real directories owned by the
     running user (`repo_layout_invalid`). A symlinked `tmp/` can no longer redirect the sweep.
@@ -201,7 +224,9 @@ files are tiny and can follow the DB retention (35 days proposed) once a monthly
 
 ### 4.3 Restore into an empty location
 
-1. Pull the repository (or the needed objects + index + snapshot) from the bucket into a new directory.
+1. Pull the repository (or the needed objects + index + snapshot) from the bucket into a new directory. The copy
+   has no `tmp/` and no `.lock`, which is expected. On the VPS, run steps 2 and 3 as the repository owner
+   (`sudo -u teka-media-backup`).
 2. `restore --repo REPO --snapshot <UTC>.json --target <new empty dir> --identity <key> --db-out <new file>
    --expect-snapshot-sha256 <hash recorded out of band for that snapshot>`; exit 0 required (every file re-hashed,
    every manifest digest checked; tree left read-only; dump 0600). Any `.corrupt-<digest>` directory means exit 1:
