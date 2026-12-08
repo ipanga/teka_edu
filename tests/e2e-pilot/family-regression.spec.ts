@@ -530,8 +530,8 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
     if (process.env.TEKA_QA_EXPECT_CLASS_HISTORY === "1") {
       // Enrollment design (07-B.1 TD-6, docs/v2-phase07b1/enrollment/README.md): figures are per class enrollment. A new
       // MS enrollment starts the day's game fresh; the earlier MS completion is kept and shown under « Classes
-      // précédentes » (and as « terminé » in the library, doneEarlier), never deleted. Whether the daily screen should
-      // also say « déjà fait » is an owner decision (07-B.1 README).
+      // précédentes », never deleted; elsewhere only the neutral, uncounted « fait dans une classe précédente » marker
+      // (owner decision 6, Phase 07-C).
       expect(stage, "a new class enrollment starts the day's game fresh").toBe("none");
       await page.goto(`/app/pilote/progression?enfant=${nf.childId}`);
       await expect(page.locator('section[aria-labelledby="p-earlier"]'), "the earlier class's game is listed under « Classes précédentes »").toContainText(msTitle);
