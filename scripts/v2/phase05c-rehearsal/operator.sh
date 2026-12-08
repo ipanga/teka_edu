@@ -511,6 +511,32 @@ print(json.dumps({"ok": ok, **r}))
 sys.exit(0 if ok else 1)
 PY2
 }
+# Phase 07-C: the reviewed emergency down script of 0028 (docs/v2-phase07b1/enrollment/rollback-0028.sql) on the RESTORED COPY
+# only, as teka_migrator: one transaction; edition_resumable and the fixture history policy gone; 0027 objects kept; journal one
+# shorter with head = 0027; no row changed (compared separately).
+b2_down_0028_copy() {
+  rbpg sh -c 'cat >/tmp/rollback-0028.sql' <"$REPO/docs/v2-phase07b1/enrollment/rollback-0028.sql"
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_RESTORE_DB" -c "set role teka_migrator" -f /tmp/rollback-0028.sql </dev/null
+  local r want
+  r=$(RB_SQLDB=$B2_RESTORE_DB rbsql -c "select json_build_object(
+      'db', current_database(),
+      'journal', (select count(*) from drizzle.__drizzle_migrations),
+      'headCreatedAt', (select max(created_at) from drizzle.__drizzle_migrations)::text,
+      'function0028', to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null,
+      'policy0028', (select count(*) from pg_policies where schemaname = 'teka_v2_pilot' and policyname = 'lesson_edition_family_history'),
+      'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')),
+      'functions0027', (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where (n.nspname, p.proname) in (('teka_v2', 'calendar_day_refusal'), ('teka_v2', 'assignment_learning_day'), ('teka_v2_pilot', 'edition_learning_day'))))")
+  echo "$r" >"$RUN/evidence/b2-down-0028-catalog.json"
+  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(len(e)-1, e[-2]["when"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  python3 -I - "$r" "$want" "$B2_RESTORE_DB" <<'PY2'
+import json, sys
+r = json.loads(sys.argv[1]); n, head = sys.argv[2].split(); db = sys.argv[3]
+ok = (r["db"] == db and r["journal"] == int(n) and r["headCreatedAt"] == head and r["function0028"] is False and r["policy0028"] == 0
+      and r["triggers0027"] == 2 and r["functions0027"] == 3)
+print(json.dumps({"ok": ok, **r}))
+sys.exit(0 if ok else 1)
+PY2
+}
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
@@ -542,9 +568,17 @@ b2_stages() {
   step b2_restored_equals_backup_source $EV fp-equal "$RUN/evidence/b2-fp-tools.json" "$RUN/evidence/b2-fp-restored.json"
   step b2_journal_restored b2_on_copy rb_journal "$RUN/evidence/b2-j-restored.json"
   step b2_restored_journal_equal $EV list-equal "$RUN/evidence/b2-j-tools.json" "$RUN/evidence/b2-j-restored.json"
-  step b2_down_0027_on_restored_copy b2_down_0027_copy
-  step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
-  step b2_down_0027_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json"
+  # Phase 07-C: the down script of the tree's HEAD migration (0027 or 0028), on the restored copy only.
+  local head_tag; head_tag=$(expect_final_tag) || return 1
+  case "$head_tag" in
+    0027_*) step b2_down_0027_on_restored_copy b2_down_0027_copy
+            step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
+            step b2_down_0027_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json";;
+    0028_*) step b2_down_0028_on_restored_copy b2_down_0028_copy
+            step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
+            step b2_down_0028_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json";;
+    *) skip b2_down_head_on_restored_copy NOT_EXECUTED "no reviewed down-script check for $head_tag";;
+  esac
   step b2_forward_deploy b2_forward_deploy
   step b2_journal_after_forward b2_on_prod rb_journal "$RUN/evidence/b2-j-forward.json"
   step b2_journal_unchanged_by_forward $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-forward.json"

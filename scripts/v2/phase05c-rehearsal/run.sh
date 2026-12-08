@@ -329,6 +329,17 @@ rehearse() {
   step backup_a backup a
   step backup_a_verify verify_backup a
 
+  # Phase 07-C: optional stepwise forward migration (TEKA_RH_MIGRATE_STEPS="0026_v2_release 0027_v2_calendar_learning_days"):
+  # the release path 0026 -> 0027 -> head, one migrate per step, with a fingerprint and the V1 subset check after each step.
+  local prev_fp="$RUN/evidence/fp-pre.json" mt
+  for mt in ${TEKA_RH_MIGRATE_STEPS:-}; do
+    [[ "$mt" =~ ^[0-9]{4}_[a-z0-9_]{1,60}$ ]] || die "bad TEKA_RH_MIGRATE_STEPS entry: $mt"
+    stagejson "migrate_step_${mt%%_*}" stage migrate "$mt"
+    stagejson "fingerprint_step_${mt%%_*}" stage fingerprint "/run/p05c/evidence/fp-step-${mt%%_*}.json"
+    step "v1_data_preserved_after_step_${mt%%_*}" $EV fp-subset "$prev_fp" "$RUN/evidence/fp-step-${mt%%_*}.json"
+    step "learner_v1_identical_after_step_${mt%%_*}" fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-step-${mt%%_*}.json" $LEARNER_V1_RELS
+    prev_fp="$RUN/evidence/fp-step-${mt%%_*}.json"
+  done
   stagejson migrate_all stage migrate all
   # The repository's own post-0026 expectation (targetIssues(..., "v2-final")): exactly teka_v2, teka_v2_pilot, teka_v2_release, each owned by
   # teka_migrator with no CREATE for teka_app / PUBLIC. Strict: nothing is tolerated here.
@@ -339,6 +350,9 @@ rehearse() {
   step migration_journal_prefix_and_append $EV journal-append "$RUN/evidence/j-pre.json" "$RUN/evidence/j-migrated.json" "$v1tag"
   step v1_data_preserved_after_migration $EV fp-subset "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-migrated.json"
   step learner_v1_identical_after_migration fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-migrated.json" $LEARNER_V1_RELS
+  [ -z "${TEKA_RH_MIGRATE_STEPS:-}" ] || step data_preserved_by_last_step $EV fp-subset "$prev_fp" "$RUN/evidence/fp-migrated.json"
+  # Phase 07-C: the 0028 objects and their least-privilege contract (no-op when the tree's head has no edition_resumable).
+  step head_0028_contract head_0028_contract
   stagejson toggles_default stage toggles
   step toggles_default_off python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["toggles"];sys.exit(0 if not any(t.values()) else 1)' "$RUN/evidence/toggles_default.json"
 
@@ -389,6 +403,11 @@ rehearse() {
   # Latest periodic backup (restore point B), a write after it (the RPO window), then total cluster loss and full restore.
   step backup_b backup b
   step backup_b_verify verify_backup b
+  # Phase 07-C: the production media path as well, teka_media_backup.py (MEDIA-BACKUP.md § 4.1), encrypted, DB dump bound to
+  # the same snapshot, required digests = the two approved manifests; deep verify with the identity; an off-site-shaped copy.
+  step media_tool_backup media_tool_backup "$ma" "$mb"
+  step media_tool_verify_deep media_tool_ok verify --repo "$RUN/mbrepo" --snapshot latest --deep --identity "$AGE_KEY" --expect-snapshot-sha256 "$(cat "$RUN/mb-snapshot.sha256" 2>/dev/null)"
+  step media_tool_wrong_snapshot_sha_refused media_tool_refused snapshot_sha256_mismatch verify --repo "$RUN/mbrepo" --snapshot latest --expect-snapshot-sha256 "$(printf '0%.0s' $(seq 1 64))"
   mark disaster_marker_written
   pgx psql -X -q -U "$ADMIN" -d "$DB" -c "create table public.p05c_post_backup_marker as select now() as written_at" >>"$RUN/log.txt" 2>&1
   mark disaster
@@ -401,6 +420,13 @@ rehearse() {
   step restored_equals_backup_b $EV fp-equal "$RUN/evidence/fp-rollback.json" "$RUN/evidence/fp-restored.json"
   step learner_rows_present_restored $EV fp-nonempty "$RUN/evidence/fp-restored.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
   step restored_store_integrity tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
+  # Phase 07-C: the same store restored from the media-tool repository (the off-site-shaped copy: no tmp/, no .lock) into a
+  # new empty directory; equal to the tar restore byte for byte, verified by the app's verifier, DB dump identical.
+  step media_tool_restore media_tool_restore
+  step media_tool_restore_equals_tar_restore diff -r "$RUN/media-store" "$RUN/mb-restore/store"
+  step media_tool_compare media_tool_ok compare --repo "$RUN/mb-offsite" --snapshot latest --tree "$RUN/mb-restore/store" --expect-snapshot-sha256 "$(cat "$RUN/mb-snapshot.sha256" 2>/dev/null)"
+  step media_tool_restored_store_integrity tools_ro_store "$RUN/mb-restore/store" stage verify-store /run/p05c/media-store "$ma" "$mb"
+  step media_tool_db_dump_identical bash -c '[ "$(shasum -a 256 "$1" | cut -d" " -f1)" = "$(cat "$2")" ] && echo "restored dump sha256 equal to the dump taken at backup time"' _ "$RUN/mb-restore/db.dump" "$RUN/backups/mb-db.dump.sha256"
   stagejson facts_restored stage facts restored
   step facts_restored_least_privilege facts_check "$RUN/evidence/facts_restored.json" strict
   step post_backup_marker_lost bash -c "[ \"\$(docker exec -i $PG psql -X -q -t -A -U $ADMIN -d $DB -c \"select to_regclass('public.p05c_post_backup_marker') is null\")\" = t ]"
@@ -413,6 +439,128 @@ rehearse() {
   step point_a_journal_equals_pre $EV fp-equal "$RUN/evidence/j-pre.json" "$RUN/evidence/j-point-a.json"
   step point_a_equals_pre_deployment $EV fp-equal "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-point-a.json"
   step learner_v1_rows_present_point_a $EV fp-nonempty "$RUN/evidence/fp-point-a.json" $LEARNER_V1_RELS
+
+  # Phase 07-C: the head migration's emergency down script on the (disposable) restored rig database, then a forward re-apply
+  # with the repository migrator: rows identical throughout, journal back to the migrated one, strict least privilege again.
+  if [ -n "${TEKA_RH_DOWN_SCRIPT:-}" ]; then
+    [[ "$TEKA_RH_DOWN_SCRIPT" =~ ^docs/[A-Za-z0-9_./-]+\.sql$ && "$TEKA_RH_DOWN_SCRIPT" != *..* && -f "$REPO/$TEKA_RH_DOWN_SCRIPT" ]] || die "bad TEKA_RH_DOWN_SCRIPT"
+    stagejson fingerprint_before_down stage fingerprint /run/p05c/evidence/fp-before-down.json
+    step head_down_script_refused_as_superuser head_down_refused_superuser
+    step head_down_script head_down
+    stagejson fingerprint_after_down stage fingerprint /run/p05c/evidence/fp-after-down.json
+    step head_down_kept_all_rows $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down.json"
+    step head_down_second_run_refused head_down_second_refused
+    stagejson reapply_head stage migrate all
+    step reapply_applied_exactly_one python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d);sys.exit(0 if d.get("applied")==1 else 1)' "$RUN/evidence/reapply_head.json"
+    stagejson journal_reapplied stage journal /run/p05c/evidence/j-reapplied.json
+    step reapplied_journal_equals_migrated $EV fp-equal "$RUN/evidence/j-migrated.json" "$RUN/evidence/j-reapplied.json"
+    stagejson fingerprint_reapplied stage fingerprint /run/p05c/evidence/fp-reapplied.json
+    step reapply_kept_all_rows $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-reapplied.json"
+    step head_0028_contract_after_reapply head_0028_contract
+    stagejson facts_reapplied stage facts restored
+    step facts_reapplied_least_privilege facts_check "$RUN/evidence/facts_reapplied.json" strict
+  else
+    skip head_down_script NOT_EXECUTED "TEKA_RH_DOWN_SCRIPT not set"
+  fi
+}
+
+# ---------------------------------------------------------------------------------------------- Phase 07-C additions
+
+media_tool() { python3 -I "$REPO/scripts/v2/media-backup/teka_media_backup.py" "$@"; }
+media_tool_ok() { local out rc=0; out=$(media_tool "$@") || rc=$?; echo "$out"; [ "$rc" = 0 ] && printf '%s' "$out" | grep -q '"ok": *true'; }
+media_tool_refused() { # media_tool_refused CODE args...: non-zero exit and the refusal/problem code in the JSON
+  local code=$1 out rc=0; shift
+  out=$(media_tool "$@") || rc=$?; echo "$out"
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q "$code"
+}
+media_tool_backup() { # media_tool_backup DIGEST_A DIGEST_B
+
+  printf '%s\n' "$AGE_RECIPIENT" >"$RUN/keys/media-recipients.txt"
+  printf '%s\n%s\n' "$1" "$2" >"$RUN/mb-required.txt"
+  local dump="$RUN/backups/mb-db.dump" out
+  # The plaintext dump exists only inside the 0700 run directory for the duration of the backup (the tool streams it into age).
+  pgx pg_dump -U "$ADMIN" -Fc -C -d "$DB" >"$dump"; chmod 600 "$dump"
+  shasum -a 256 "$dump" | cut -d' ' -f1 >"$RUN/backups/mb-db.dump.sha256"
+  out=$(media_tool backup --media-root "$RUN/media-store" --repo "$RUN/mbrepo" --encrypt-to "$RUN/keys/media-recipients.txt" \
+        --db-dump "$dump" --required-digests "$RUN/mb-required.txt" --label rehearsal) || { echo "$out"; rm -f "$dump"; return 1; }
+  rm -f "$dump"
+  echo "$out" | tee "$RUN/evidence/media_tool_backup.json"
+  python3 -I -c 'import json,sys;d=json.loads(sys.argv[1]);assert d["ok"] and d["encryption"]=="age" and d["db"] and d["requiredDigests"]==2;print(d["snapshotSha256"])' "$out" >"$RUN/mb-snapshot.sha256"
+  # The off-site copy set (MEDIA-BACKUP.md § 3.1): config.json, objects/, index/, snapshots/, orphans/; never tmp/ or .lock.
+  rm -rf "$RUN/mb-offsite"; mkdir -p "$RUN/mb-offsite"
+  (cd "$RUN/mbrepo" && tar -cf - config.json objects index snapshots orphans) | tar -C "$RUN/mb-offsite" -xf -
+  [ ! -e "$RUN/mb-offsite/tmp" ] && [ ! -e "$RUN/mb-offsite/.lock" ]
+}
+media_tool_restore() { # after the total loss: restore from the off-site-shaped copy, snapshot pinned by its out-of-band SHA-256
+  rm -rf "$RUN/mb-restore"; mkdir -p "$RUN/mb-restore"
+  media_tool_ok restore --repo "$RUN/mb-offsite" --snapshot latest --target "$RUN/mb-restore/store" --identity "$AGE_KEY" \
+    --db-out "$RUN/mb-restore/db.dump" --expect-snapshot-sha256 "$(cat "$RUN/mb-snapshot.sha256")"
+}
+tools_ro_store() { # tools_ro_store DIR stage ...: like tools_ro with DIR mounted read-only as the media store
+  local dir=$1; shift
+  dk run --rm --pull never --label "$LABEL" --name "$RIGP-tools-$$-$RANDOM" --network "$NET" \
+    --user "$(id -u):$(id -g)" --env-file "$RUN/tools.env" -e HOME=/tmp \
+    -v "$RUN/src:/repo:ro" -v "$RUN/keys:/run/p05c/keys" -v "$RUN/certs:/run/p05c/certs:ro" -v "$dir:/run/p05c/media-store:ro" -w /repo "$TOOLS_IMAGE" \
+    node_modules/.bin/tsx scripts/v2/phase05c-rehearsal/stages.ts "${@:2}"
+}
+# head_0028_contract: when the database has teka_v2_pilot.edition_resumable (migration 0028), its reviewed contract holds:
+# owner teka_migrator, SECURITY DEFINER, pinned search_path, EXECUTE for teka_app only (not PUBLIC), the family history policy
+# exists, and as teka_app (SET ROLE) edition_event stays unreadable and the function answers NULL while the family gate is closed
+# (or a boolean when open), false/NULL for an unknown id. Without the function (an earlier tree) it reports and passes.
+head_0028_contract() {
+  local r
+  r=$(pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" <<'SQL'
+select case when to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is null then '{"present":false}' else json_build_object(
+  'present', true,
+  'owner', (select pg_get_userbyid(proowner) from pg_proc where oid = 'teka_v2_pilot.edition_resumable(uuid)'::regprocedure),
+  'secdef', (select prosecdef from pg_proc where oid = 'teka_v2_pilot.edition_resumable(uuid)'::regprocedure),
+  'searchPath', (select array_to_string(proconfig, ',') from pg_proc where oid = 'teka_v2_pilot.edition_resumable(uuid)'::regprocedure),
+  'appExecute', has_function_privilege('teka_app', 'teka_v2_pilot.edition_resumable(uuid)', 'EXECUTE'),
+  'publicExecute', exists(select 1 from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a where p.oid = 'teka_v2_pilot.edition_resumable(uuid)'::regprocedure and a.grantee = 0 and a.privilege_type = 'EXECUTE'),
+  'historyPolicy', (select count(*) from pg_policies where schemaname = 'teka_v2_pilot' and tablename = 'lesson_edition' and policyname = 'lesson_edition_family_history'),
+  'appEventReadPrivilege', has_table_privilege('teka_app', 'teka_v2_pilot.edition_event', 'SELECT'))::text end
+SQL
+) || { echo "catalog query failed"; return 1; }
+  echo "$r"
+  case "$r" in *'"present":false'*|*'"present" : false'*) echo "no 0028 function in this tree: contract not applicable"; return 0;; esac
+  # As teka_app: edition_event rows visible (RLS) must be 0; the function on a random id must not be true.
+  local ev fn
+  ev=$(pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_app; select count(*) from teka_v2_pilot.edition_event" 2>&1) || ev="refused"
+  fn=$(pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_app; select coalesce(teka_v2_pilot.edition_resumable(gen_random_uuid())::text, 'null')" 2>&1) || { echo "teka_app could not execute: $fn"; return 1; }
+  echo "as teka_app: edition_event visible rows=$ev; edition_resumable(random)=$fn"
+  python3 -I - "$r" "$ev" "$fn" <<'PY'
+import json, sys
+r = json.loads(sys.argv[1]); ev, fn = sys.argv[2].strip(), sys.argv[3].strip()
+ok = (r["owner"] == "teka_migrator" and r["secdef"] is True and (r["searchPath"] or "").startswith("search_path=") and r["appExecute"] is True
+      and r["publicExecute"] is False and r["historyPolicy"] == 1 and ev in ("0", "refused") and fn in ("null", "false"))
+print(json.dumps({"ok": ok, "eventRowsAsApp": ev, "unknownIdAnswer": fn}))
+sys.exit(0 if ok else 1)
+PY
+}
+head_down_refused_superuser() { # the down script refuses a superuser session (it must run as teka_migrator); nothing changes
+  local out rc=0
+  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT" 2>&1) || rc=$?
+  echo "$out" | tail -2
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'non-superuser'
+}
+head_down() { # the reviewed emergency down script as teka_migrator, then the catalog: head = previous entry, 0028 objects gone
+  pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT"
+  local r want
+  r=$(pgx psql -X -q -t -A -U "$ADMIN" -d "$DB" -c "select json_build_object('journal', (select count(*) from drizzle.__drizzle_migrations), 'head', (select max(created_at) from drizzle.__drizzle_migrations)::text, 'fn', to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null, 'policy', (select count(*) from pg_policies where policyname = 'lesson_edition_family_history'), 'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')))")
+  echo "$r" >"$RUN/evidence/head-down-catalog.json"
+  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(len(e)-1, e[-2]["when"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  python3 -I - "$r" "$want" <<'PY'
+import json, sys
+r = json.loads(sys.argv[1]); n, head = sys.argv[2].split()
+ok = r["journal"] == int(n) and r["head"] == head and r["fn"] is False and r["policy"] == 0 and r["triggers0027"] == 2
+print(json.dumps({"ok": ok, **r})); sys.exit(0 if ok else 1)
+PY
+}
+head_down_second_refused() { # a second run of the down script on the already-rolled-back database is refused (not at 0028)
+  local out rc=0
+  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT" 2>&1) || rc=$?
+  echo "$out" | tail -2
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
 }
 restore_point_a() {
   pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d postgres -c "create database teka_e2e_p05c_prerestore owner teka_migrator template template0 encoding 'UTF8'"
