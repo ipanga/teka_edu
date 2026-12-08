@@ -6,6 +6,10 @@ et vrais sons d’instruments ou d’animaux. Source : le registre des sons (`SO
 `sound-registry/sound-registry.summary.json`, rubrique `requests`). Les décisions restent à l’owner (porte G5c pour
 toute source extérieure). Un contrôle automatique n’est jamais une validation d’écoute.
 
+Comptes rapprochés le 2026-12-08 avec le registre engagé (septembre 2026 à janvier 2027) : 4 499 fichiers audio
+distincts, 230 clips sensibles, **27 demandes d’enregistrement, dont 18 bloquantes** (8 en décision de l’owner,
+1 amélioration). Détail du rapprochement : `docs/v2-phase07a/SOUND-RECONCILIATION.md`.
+
 ## Priorités
 
 1. **Bloquant** : l’activité ne peut pas atteindre son objectif tant que le son n’existe pas. Ces activités restent
@@ -14,7 +18,7 @@ toute source extérieure). Un contrôle automatique n’est jamais une validatio
    l’objectif « reconnaître un son réel » n’est couvert qu’avec un vrai son.
 3. **Amélioration** : souhaitée, l’activité notée reste valable avec la voix.
 
-Les 187 clips « sensibles » de la page de relecture (syllabes, onomatopées, lettres, phonèmes) doivent tous être
+Les 230 clips « sensibles » du registre (187 de septembre à décembre, 43 nouveaux en janvier) (syllabes, onomatopées, lettres, phonèmes) doivent tous être
 écoutés par un francophone qualifié ; seuls ceux listés ci-dessous demandent en plus un enregistrement.
 
 ## Spécification commune d’enregistrement
@@ -35,8 +39,8 @@ Les 187 clips « sensibles » de la page de relecture (syllabes, onomatopées, l
 
 | Id | À enregistrer (texte exact) | Durée cible | Leçons qui l’utilisent | Remplace / accompagne |
 | --- | --- | --- | --- | --- |
-| REQ-PHON-S | [s:] tenu, « le serpent », sans voyelle après | 1 à 1,5 s | GS 2026-12-03 (gs1203-1, -2, -3), GS 2026-12-15 (gs1215-3) | 12 clips où la synthèse dit « sss » |
-| REQ-PHON-CH | [ʃ:] tenu (« chut » sans « ut »), sans voyelle après | 1 à 1,5 s | GS 2026-12-03 (gs1203-3), GS 2026-12-15 (gs1215-3) | 4 clips où la synthèse dit « ch » |
+| REQ-PHON-S | [s:] tenu, « le serpent », sans voyelle après | 1 à 1,5 s | GS 2026-12-03 (gs1203-1, -2, -3), GS 2026-12-15 (gs1215-3) ; le registre y rattache aussi GS 2027-01-26 (gs0126-1, mots modèles, voir section 5) | 13 clips où la synthèse dit « sss » (la synthèse lit en fait les noms de lettres « S S S ») |
+| REQ-PHON-CH | [ʃ:] tenu (« chut » sans « ut »), sans voyelle après | 1 à 1,5 s | GS 2026-12-03 (gs1203-3), GS 2026-12-15 (gs1215-3) | 4 clips où la synthèse dit « ch » (lu comme les lettres « C H ») |
 | REQ-PHON-M | [m:] tenu, lèvres fermées, 2 fois à 400 ms d’écart | 0,6 à 1,5 s | GS 2026-10-12 (gs1012-3), GS 2026-10-30 (gs1030-2), GS 2026-12-30 (gs1230-3) | 6 clips (dont « mmm » dit par la synthèse) |
 | REQ-PHON-P | /p/ seul (explosion des lèvres, pas de « peu »), 3 fois à 400 ms d’écart | 1,2 à 2 s | GS 2026-10-12 (gs1012-1), joué après le mot « poule » | 1 clip d’introduction |
 
@@ -65,12 +69,12 @@ MS 12-04 (ms1204-3, « natte » / « patte »). Si l’écouteur entend une conf
 
 | Id | À enregistrer | Durée cible | Effet | Leçons |
 | --- | --- | --- | --- | --- |
-| REQ-INST-TAMTAM | tam-tam / djembé : un coup grave isolé, puis deux coups (« boum, boum ») | 0,8 à 2 s | **bloquant** pour GS 12-14 (gs1214-1, grave/aigu) ; ailleurs amélioration ou décision | MS 11-05, GS 11-06, PS 11-12, MS 11-18, GS 11-20, MS 11-27, GS 12-14 |
-| REQ-INST-CLOCHE | petite clochette à main : un tintement, puis deux (« ding, ding ») | 0,8 à 2 s | **bloquant** pour GS 12-14 ; ailleurs amélioration ou décision | MS 11-05, GS 11-06, PS 11-12, MS 11-18, GS 11-20, MS 11-27, GS 12-14 |
-| REQ-INST-SIFFLET | sifflet : un coup court (« tuut ») et un coup long (« tuuut », environ 1 s) | 0,4 à 1,5 s | **bloquant** pour GS 12-14 (gs1214-1) | GS 12-14 |
-| REQ-INST-MARACAS | maracas : une secousse courte, puis deux (« tchic, tchic ») | 0,5 à 2 s | décision de l’owner | MS 11-05, GS 11-06, PS 11-12, MS 11-18, GS 11-20, MS 11-27 |
+| REQ-INST-TAMTAM | tam-tam / djembé : un coup grave isolé, puis deux coups (« boum, boum ») | 0,8 à 2 s | **bloquant** pour GS 12-14 (gs1214-1, grave/aigu) ; ailleurs amélioration ou décision | MS 11-05, GS 11-06, PS 11-12, MS 11-18, GS 11-20, MS 11-27, GS 12-14 ; janvier : MS 01-08, PS 01-08, GS 01-21 |
+| REQ-INST-CLOCHE | petite clochette à main : un tintement, puis deux (« ding, ding ») | 0,8 à 2 s | **bloquant** pour GS 12-14 ; ailleurs amélioration ou décision | MS 11-05, GS 11-06, PS 11-12, MS 11-18, GS 11-20, MS 11-27, GS 12-14 ; janvier : MS 01-08, PS 01-08, MS 01-19, GS 01-21 |
+| REQ-INST-SIFFLET | sifflet : un coup court (« tuut ») et un coup long (« tuuut », environ 1 s) | 0,4 à 1,5 s | **bloquant** pour GS 12-14 (gs1214-1) | GS 12-14 ; janvier : MS 01-08, PS 01-08 |
+| REQ-INST-MARACAS | maracas : une secousse courte, puis deux (« tchic, tchic ») | 0,5 à 2 s | décision de l’owner | MS 11-05, GS 11-06, PS 11-12, MS 11-18, GS 11-20, MS 11-27 ; janvier : MS 01-19 |
 | REQ-INST-QUALITES | un même instrument joué fort puis doux ; un son grave (tam-tam) puis aigu (clochette) ; chaque son isolé | 1 à 2 s chacun | décision de l’owner (objectif ART.SND.GS.01 « qualités contrastées » non couvert en novembre) | GS 11-06, GS 11-20 |
-| REQ-CORPS-PERCUSSIONS | mains : trois frappes fortes puis trois douces ; rapides puis lentes ; deux frappes de mains et une tape sur les genoux | 3 à 8 s | décision de l’owner (pratique guidée par l’adulte) | MS 11-05 (ms1105-3), GS 11-06 (gs1106-3) |
+| REQ-CORPS-PERCUSSIONS | mains : trois frappes fortes puis trois douces ; rapides puis lentes ; deux frappes de mains et une tape sur les genoux | 3 à 8 s | décision de l’owner (pratique guidée par l’adulte) | MS 11-05 (ms1105-3), GS 11-06 (gs1106-3) ; janvier : MS 01-08 (ms0108-3), MS 01-19 (ms0119-3), GS 01-21 (gs0121-3) |
 
 Les suites (« boum, ding, tchic… ») seront montées par l’équipe à partir des coups isolés, avec la même durée entre
 les sons, puis écoutées ; il n’est pas nécessaire d’enregistrer chaque suite.
@@ -80,8 +84,8 @@ les sons, puis écoutées ; il n’est pas nécessaire d’enregistrer chaque su
 | Id | À enregistrer | Durée cible | Effet | Leçons |
 | --- | --- | --- | --- | --- |
 | REQ-ANIM-OISEAU | petit oiseau : pépiements courts | 2 à 3 s | décision de l’owner | PS 11-02 (ps1102-1) |
-| REQ-ANIM-CHEVRE | chèvre : un bêlement | 1,5 à 2,5 s | décision de l’owner | PS 11-02 (ps1102-2) |
-| REQ-ANIM-CHIEN | chien : deux aboiements, ton non agressif | 1,5 à 2,5 s | décision de l’owner | PS 11-02 (ps1102-3) |
+| REQ-ANIM-CHEVRE | chèvre : un bêlement | 1,5 à 2,5 s | décision de l’owner | PS 11-02 (ps1102-2), PS 01-25 (ps0125-1) |
+| REQ-ANIM-CHIEN | chien : deux aboiements, ton non agressif | 1,5 à 2,5 s | décision de l’owner | PS 11-02 (ps1102-3), PS 01-25 (ps0125-2) |
 | REQ-AMB-COUR | ambiance de cour le matin : poule, chèvre, oiseau, sans voix humaine ni moteur | 6 à 8 s | amélioration (niveau bas sous la narration) | PS 11-26 (ps1126-1) |
 
 Facultatifs, déjà cités dans `AUDIO-SOUND-CATEGORIES.md` : chat, poule (« cot-cot »), mouton, pour les leçons PS de
@@ -89,28 +93,34 @@ décembre (12-14) qui utilisent aujourd’hui l’imitation par la voix, accepta
 
 ## 5. Janvier 2027 : besoins ajoutés (17 lignes, docs/v2-january/media/needs-sound-asset.tsv)
 
-Aucun élément noté de janvier ne dépend d’un son manquant : les activités notées restent sur l’imitation vocale ou des contrastes de mots entiers ;
-ces enregistrements améliorent ou débloquent l’usage prévu après écoute. Même spécification commune que ci-dessus. Spécifications détaillées (anglais) dans le fichier TSV.
+Les fiches de janvier indiquent que les activités notées restent sur l’imitation vocale ou des contrastes de mots
+entiers. **Le registre n’est pas d’accord pour 6 lignes** : les 5 lignes « mots modèles » sans cible existante
+(gs0108-3, ps0115-1, ps0115-2, gs0126-2, ms0128-3) y deviennent des demandes `REQ-UNMATCHED-…` de catégorie
+« phonème », donc **bloquantes**, et gs0126-1 est rattachée à REQ-PHON-S (bloquante). Règle prudente : ces items
+notés restent bloqués jusqu’à la décision de l’owner et la relecture éducative (enregistrement humain, ou
+confirmation que l’item se juge sur la voix de synthèse après écoute). Les lignes « son réel » s’ajoutent aux demandes
+existantes (colonne « Demande du registre ») ; le poussin et le chat n’ont pas de demande existante. Même
+spécification commune que ci-dessus. Spécifications détaillées (anglais) dans le fichier TSV.
 
-| Jour / niveau | Activité | Type | Statut | Ce qu’il faut enregistrer (extrait) |
+| Jour / niveau | Activité | Type | Demande du registre | Ce qu’il faut enregistrer (extrait) |
 | --- | --- | --- | --- | --- |
-| 2027-01-08/GS | gs0108-3 | mots modèles (voix humaine) | à enregistrer | Human recording of the model words « seau » and « scie » and of the item names « râteau », « oiseau », « chapeau », « parapluie », « pluie », with clear word endings (rhyme on the final vowel [o] / [i]), 3 takes each; li… |
-| 2027-01-08/MS | ms0108-1 | son réel | à enregistrer | Real bell and whistle played as the pattern « ding, ding, tuiit, tuiit » three times (about 7 s), to play after the voice imitation; the scored item stays on the voice imitation |
-| 2027-01-08/MS | ms0108-2 | son réel | à enregistrer | Real tam-tam and bell played as « boum, boum, ding » twice (about 5 s), after the voice imitation |
-| 2027-01-08/MS | ms0108-3 | son réel | à enregistrer | Human hand claps: four loud claps then four soft claps (about 5 s), model for the guided practice only |
-| 2027-01-08/PS | ps0108-1 | son réel | à enregistrer | Real chick peeping (short « piou-piou » cheeps), 2 s, to play after the voice imitation |
-| 2027-01-08/PS | ps0108-2 | son réel | à enregistrer | Real cat meow (two calm meows), 2 s |
-| 2027-01-15/PS | ps0115-1 | mots modèles (voix humaine) | à enregistrer | Human recording of the whole words « pain » and « main », clear initial [p] / [m], 3 takes each; the item is judged on whole words, not on a single sound |
-| 2027-01-15/PS | ps0115-2 | mots modèles (voix humaine) | à enregistrer | Human recording of the whole words « chat », « chapeau », « chaussettes », natural pace, 3 takes each (same start, different length) |
-| 2027-01-19/MS | ms0119-2 | son réel | à enregistrer | Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation |
-| 2027-01-19/MS | ms0119-3 | son réel | à enregistrer | Human hand claps: four slow claps (about 1 s apart) then four fast claps, model for the guided practice only |
-| 2027-01-21/GS | gs0121-1 | son réel | à enregistrer | Real sound pattern AAB: two tam-tam strokes then one small bell « ding », repeated twice (boum, boum, ding; boum, boum, ding), 4–5 s, steady tempo, to play after the voice imitation |
-| 2027-01-21/GS | gs0121-3 | son réel | à enregistrer | Body-percussion model for the adult: two hand claps then one short sung « ding », repeated three times, then the same pattern loud then soft, 8–10 s (guided practice only) |
-| 2027-01-25/PS | ps0125-1 | son réel | à enregistrer | Real goat bleat (« bêê »), 2–3 s, calm, to play after the voice imitation |
-| 2027-01-25/PS | ps0125-2 | son réel | à enregistrer | Real dog bark (two barks), 2 s, not aggressive |
-| 2027-01-26/GS | gs0126-1 | mots modèles (voix humaine) | à enregistrer | Human recording of « maman », « moto », « soleil », « salade » and of the item names « marteau », « seau », « mains », « sifflet », « mangue », « scie », with clear initial [m] and [s]; 400 ms between words |
-| 2027-01-26/GS | gs0126-2 | mots modèles (voix humaine) | à enregistrer | Human recording of the model words « tomate », « table », « tasse » and of « tortue », « mangue », « chien », with a clear initial [t] (unvoiced, not [d]); 400 ms between words |
-| 2027-01-28/MS | ms0128-3 | mots modèles (voix humaine) | à enregistrer | Human recording of the close word pairs « poule » / « boule » and « poussin » / « coussin », clear initial [p] / [b] / [k], each word said twice; Piper may blur [p]/[b] |
+| 2027-01-08/GS | gs0108-3 | mots modèles (voix humaine) | REQ-UNMATCHED-80E6B6B4 (bloquante) | Human recording of the model words « seau » and « scie » and of the item names « râteau », « oiseau », « chapeau », « parapluie », « pluie », with clear word endings (rhyme on the final vowel [o] / [i]), 3 takes each; li… |
+| 2027-01-08/MS | ms0108-1 | son réel | REQ-INST-CLOCHE, REQ-INST-SIFFLET | Real bell and whistle played as the pattern « ding, ding, tuiit, tuiit » three times (about 7 s), to play after the voice imitation; the scored item stays on the voice imitation |
+| 2027-01-08/MS | ms0108-2 | son réel | REQ-INST-TAMTAM, REQ-INST-CLOCHE | Real tam-tam and bell played as « boum, boum, ding » twice (about 5 s), after the voice imitation |
+| 2027-01-08/MS | ms0108-3 | son réel | REQ-CORPS-PERCUSSIONS | Human hand claps: four loud claps then four soft claps (about 5 s), model for the guided practice only |
+| 2027-01-08/PS | ps0108-1 | son réel | REQ-UNMATCHED-98C03F41 (décision) | Real chick peeping (short « piou-piou » cheeps), 2 s, to play after the voice imitation |
+| 2027-01-08/PS | ps0108-2 | son réel | REQ-UNMATCHED-B103AC28 (décision) | Real cat meow (two calm meows), 2 s |
+| 2027-01-15/PS | ps0115-1 | mots modèles (voix humaine) | REQ-UNMATCHED-B65DF1B7 (bloquante) | Human recording of the whole words « pain » and « main », clear initial [p] / [m], 3 takes each; the item is judged on whole words, not on a single sound |
+| 2027-01-15/PS | ps0115-2 | mots modèles (voix humaine) | REQ-UNMATCHED-C6E0559C (bloquante) | Human recording of the whole words « chat », « chapeau », « chaussettes », natural pace, 3 takes each (same start, different length) |
+| 2027-01-19/MS | ms0119-2 | son réel | REQ-INST-CLOCHE, REQ-INST-MARACAS | Real bell and maracas played as « ding, tchic, tchic » three times (about 7 s), after the voice imitation |
+| 2027-01-19/MS | ms0119-3 | son réel | REQ-CORPS-PERCUSSIONS | Human hand claps: four slow claps (about 1 s apart) then four fast claps, model for the guided practice only |
+| 2027-01-21/GS | gs0121-1 | son réel | REQ-INST-TAMTAM, REQ-INST-CLOCHE | Real sound pattern AAB: two tam-tam strokes then one small bell « ding », repeated twice (boum, boum, ding; boum, boum, ding), 4–5 s, steady tempo, to play after the voice imitation |
+| 2027-01-21/GS | gs0121-3 | son réel | REQ-CORPS-PERCUSSIONS | Body-percussion model for the adult: two hand claps then one short sung « ding », repeated three times, then the same pattern loud then soft, 8–10 s (guided practice only) |
+| 2027-01-25/PS | ps0125-1 | son réel | REQ-ANIM-CHEVRE | Real goat bleat (« bêê »), 2–3 s, calm, to play after the voice imitation |
+| 2027-01-25/PS | ps0125-2 | son réel | REQ-ANIM-CHIEN | Real dog bark (two barks), 2 s, not aggressive |
+| 2027-01-26/GS | gs0126-1 | mots modèles (voix humaine) | REQ-PHON-S (bloquante) | Human recording of « maman », « moto », « soleil », « salade » and of the item names « marteau », « seau », « mains », « sifflet », « mangue », « scie », with clear initial [m] and [s]; 400 ms between words |
+| 2027-01-26/GS | gs0126-2 | mots modèles (voix humaine) | REQ-UNMATCHED-902D47C1 (bloquante) | Human recording of the model words « tomate », « table », « tasse » and of « tortue », « mangue », « chien », with a clear initial [t] (unvoiced, not [d]); 400 ms between words |
+| 2027-01-28/MS | ms0128-3 | mots modèles (voix humaine) | REQ-UNMATCHED-E2E70B87 (bloquante) | Human recording of the close word pairs « poule » / « boule » and « poussin » / « coussin », clear initial [p] / [b] / [k], each word said twice; Piper may blur [p]/[b] |
 
 
 ## Alternatives (par ordre de préférence)
@@ -165,5 +175,8 @@ crédit et la mention « modifié ».
    voix ? Chaque ligne « décision de l’owner » attend ce choix (porte G5c pour toute source extérieure).
 4. Acceptez-vous une licence avec attribution et partage à l’identique (CC BY-SA, Wikimedia / Lingua Libre) dans
    l’application, ou seulement CC0 / domaine public / enregistrement maison ?
-5. GS 12-03, 12-14, 12-15 et 12-30 restent non publiables pour leurs items phonème / grave-aigu tant que les sons
-   n’existent pas : confirmez-vous ce blocage, ou faut-il réécrire ces items ?
+5. GS 10-12, 10-30, 12-03, 12-14, 12-15 et 12-30 (et les paires de novembre) restent non publiables pour leurs items
+   phonème / paire / grave-aigu tant que les sons n’existent pas : confirmez-vous ce blocage, ou faut-il réécrire ces
+   items ?
+6. Janvier : les 6 items que le registre classe bloquants (section 5) doivent-ils attendre un enregistrement humain,
+   ou l’owner accepte-t-il après écoute qu’ils se jugent sur la voix de synthèse ?
