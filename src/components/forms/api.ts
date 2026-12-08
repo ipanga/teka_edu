@@ -1,7 +1,14 @@
 "use client";
 
-import type { ZodType } from "zod";
+import { config as zodConfig, type ZodType } from "zod";
 import type { Problem } from "@/shared/contracts/problem";
+
+/**
+ * TEKA-V2-P07C: zod's JIT probe calls `Function("")` once; under the strict CSP (no 'unsafe-eval') the browser blocks it
+ * and reports a securitypolicyviolation on every page that parses a response (« Mon compte », the console's review form).
+ * The probe is harmless (zod falls back), but the report is noise in CSP checks: the client parses without JIT.
+ */
+zodConfig({ jitless: true });
 
 export type ApiResult<T> =
   | { ok: true; status: number; data: T }
