@@ -509,7 +509,15 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
     const back = (await apiGet(page, base)).body;
     expect(back.plans[0].lessonVersionId).toBe(msPlan.lessonVersionId);
     const stage = back.plans[0].run?.stage ?? "none";
-    if (process.env.TEKA_QA_EXPECT_CLASS_HISTORY === "1") expect(stage, "the earlier completed run is preserved and shown").toBe("complete");
+    if (process.env.TEKA_QA_EXPECT_CLASS_HISTORY === "1") {
+      // Enrollment design (07-B.1 TD-6, docs/v2-phase07b1/enrollment/README.md): figures are per class enrollment. A new
+      // MS enrollment starts the day's game fresh; the earlier MS completion is kept and shown under « Classes
+      // précédentes » (and as « terminé » in the library, doneEarlier), never deleted. Whether the daily screen should
+      // also say « déjà fait » is an owner decision (07-B.1 README).
+      expect(stage, "a new class enrollment starts the day's game fresh").toBe("none");
+      await page.goto(`/app/pilote/progression?enfant=${nf.childId}`);
+      await expect(page.locator("main")).toContainText(msTitle);
+    }
     else test.info().annotations.push({ type: "observed", description: `after MS -> GS -> MS the day's earlier MS run shows as: ${stage}` });
     await ctx.close();
   });
