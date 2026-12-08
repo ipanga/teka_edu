@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : activités complètes à écouter (07-C, non publié)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#acts">Aller aux activités</a>
+<header class="top">
+  <p class="banner banner--warn">Aperçu, non publié. Rien n’est changé dans les leçons ni dans l’application.</p>
+  <h1>Activités complètes, comme un enfant les entend</h1>
+  <p class="lead">Pour chaque activité réelle : <strong>▶ Tout écouter</strong> enchaîne l’introduction, la consigne,
+    « pas encore » (mauvaise réponse), l’aide, puis « bravo » (bonne réponse), avec les images. Vous pouvez aussi
+    écouter un écran seul.</p>
+  <p class="lead">Narration : le fichier déjà accepté le 8 décembre quand le texte est identique, sinon la narration
+    corrigée 07-C (nouvelle, à écouter). Les sons marqués « placeholder d’évaluation locale » sont synthétiques et ne
+    seront jamais utilisés en production. Les sons d’animaux réels sont des candidats sous licence libre.</p>
+  <fieldset class="source-pick"><legend>Narration jouée</legend>
+    <label class="choice"><input type="radio" name="src" value="main" checked> Corrigée / acceptée (07-C)</label>
+    <label class="choice"><input type="radio" name="src" value="lesson"> Clip actuel de la leçon (pour comparer)</label>
+  </fieldset>
+  <p><a href="index.html">← Retour à la page d’écoute (décisions et export)</a></p>
+  <p class="status" id="now" role="status" aria-live="polite"></p>
+</header>
+<main id="acts"></main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span>.</p></footer>
+<script src="data-activities.js"></script>
+<script src="activites.js"></script>
+</body>
+</html>

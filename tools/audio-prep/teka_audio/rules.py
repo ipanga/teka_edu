@@ -187,9 +187,9 @@ def plus_de_quantity(ctx, i):
     if ctx.w(i) != "plus" or ctx.next_word(i) not in ("de", "d'"):
         return None
     return Decision("", "phonemes", "plˈys",
-                    "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys] PROPOSÉ pour ne pas "
-                    "confondre avec la négation parlée « (il n')y a plus de » [ply]. L'OQLF classe « plus de » en [ply] : "
-                    "choix à trancher par le propriétaire et une écoute francophone qualifiée (règle désactivable)")
+                    "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys], décision du "
+                    "propriétaire (export 07-B.1 du 2026-12-08, PS 1202-3 : « Le son exact de « plus de » c'est "
+                    "[plys] »). Négation (« n'… plus de ») inchangée en [ply] ; pas de généralisation de « plus »")
 
 
 def plus_que(ctx, i):
@@ -367,8 +367,8 @@ RULES = [
     Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS], plus_addition),
     Rule("PLUS-FIXED", "expressions figées en [ply]", [OQLF_PLUS], plus_fixed_ply),
     Rule("PLUS-LE-DE", "le plus de (quantité)", ["owner 07-A U07/U15; Phase 01 gs01.q1/q4", OQLF_PLUS], plus_le_plus_de),
-    Rule("PLUS-DE-QUANTITY", "plus de (quantité, sans négation) : candidat [plys]",
-         ["Teka 07-B proposal (disambiguation)", OQLF_PLUS], plus_de_quantity),
+    Rule("PLUS-DE-QUANTITY", "plus de (quantité, sans négation) : [plys]",
+         ["owner 07-B.1 export 2026-12-08 (I-PS-POS-OQLF)", OQLF_PLUS], plus_de_quantity),
     Rule("PLUS-QUE", "plus que (comparaison)", ["owner 07-A U17", OQLF_PLUS], plus_que),
     Rule("PLUS-OU-MOINS", "plus ou moins", [OQLF_PLUS], plus_ou_moins),
     Rule("PLUS-PAUSE", "plus devant une pause", [OQLF_PLUS], plus_before_pause),
