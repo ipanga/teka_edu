@@ -539,7 +539,10 @@ async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string):
   const stale = attempts.filter((a) => a.state === "in_progress" && a.assignment_date === day && bySlot.get(a.slot) !== a.edition_id);
   const resumable = await resumableEditions(tx, [...new Set(stale.map((a) => a.edition_id))]);
   for (const a of stale) {
-    if (resumable.has(a.edition_id) && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
+    // A slot with NO visible edition (withdrawn, no successor that day) keeps offering its run even when closed: the
+    // next write hits the attempt guard, which ends it as-is with the friendly « corrected / ended » message
+    // (07-B behaviour). Otherwise nothing would ever end it (07-B.1 review MINOR-1).
+    if ((resumable.has(a.edition_id) || !bySlot.has(a.slot)) && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
   }
   const editions = await editionsById(tx, [...new Set(bySlot.values())]);
   const vacation = isVacationLearningDay(expandCalendar(route.config), day);

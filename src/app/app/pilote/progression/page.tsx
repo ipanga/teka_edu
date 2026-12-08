@@ -189,7 +189,7 @@ function EnrollmentHistory({ name, history }: { name: string; history: PilotHist
             ) : (
               <ul className="v2-cal__list" role="list">
                 {h.lessons.map((l) => (
-                  <li key={`${h.enrollmentId}:${l.date}:${l.titleFr ?? ""}`}>
+                  <li key={`${h.enrollmentId}:${l.editionId}`}>
                     <span className="v2-cal__date">{pilotDayFr(l.date)}</span>
                     <span className="v2-cal__title">{l.titleFr ?? "Jeu de ce jour"}</span>
                     <span className={`v2-status is-${l.status === "completed" ? "completed" : "in-progress"}`}>{l.status === "completed" ? "terminé" : "commencé, non terminé"}</span>

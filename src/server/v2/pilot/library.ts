@@ -327,6 +327,8 @@ export type PilotProgressLesson = {
 
 /** TEKA-V2-P07B1 (TD-6): one lesson of an earlier (closed) enrollment, read-only history. */
 export type PilotHistoryLesson = {
+  /** The edition id: unique per row of an enrollment (React key; two editions may share a date and a title). */
+  editionId: string;
   date: string;
   /** null when the edition is no longer readable (it is then listed by date only). */
   titleFr: string | null;
@@ -423,6 +425,7 @@ export async function pilotEnrollmentHistory(tx: ContextTx, householdId: string,
     const count = valid ? valid.activities.length : (r.summary_count ?? null);
     const list = byEnrollment.get(r.enrollment_id) ?? [];
     list.push({
+      editionId: r.edition_id,
       date: r.assignment_date,
       titleFr: valid ? valid.titleFr : null,
       status: r.completed ? "completed" : "started",

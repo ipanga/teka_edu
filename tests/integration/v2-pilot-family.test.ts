@@ -851,6 +851,29 @@ describe("superseded editions (resume policy decided by SQL)", () => {
     expect(pilotChildViewWire.parse(await body(await api.view(ownerA, stale))).plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: successor, run: null });
   });
 
+  it("withdrawn, closed, no successor (07-B.1 review MINOR-1): the run is still offered so the guard ends it as-is; nothing stays in progress", async () => {
+    const cid = await pilotChild("Noa");
+    // Slot 2's current visible edition (the « closed » test's successor), withdrawn below with no successor.
+    const edGone = (await asMigrator((c) => c.query<{ id: string }>(
+      "select edition_id::text as id from teka_v2_pilot.visible_edition where assignment_date = $1::date and slot = 2 and grade_code = 'PS'", [PILOT_FIXTURE_DAY],
+    ))).rows[0]!.id;
+    const s0 = await openSnap(ownerA, cid, edGone);
+    const s1 = (await step(ownerA, cid, s0, { type: "start", activityKey: PLAY[0]![0] })).snapshot;
+    await asMigrator((c) => c.query(
+      `insert into teka_v2_pilot.edition_event (edition_id, kind, content_sha256, supersedes_edition_id, resume_policy, reason, actor_user_id, actor_role)
+       select e.id, 'withdrawn', e.content_sha256, null, 'closed', 'test: withdrawn without successor', $2::uuid, 'editorial_owner' from teka_v2_pilot.lesson_edition e where e.id = $1::uuid`,
+      [edGone, randomUUID()],
+    ));
+    // Slot 2 has no visible edition any more: the closed run is still offered (not hidden forever) ...
+    const v = pilotChildViewWire.parse(await body(await api.view(ownerA, cid)));
+    expect(v.plans.find((p) => p.slot === 2)).toMatchObject({ lessonVersionId: edGone });
+    // ... and its next write is ended as-is by the guard, with the friendly code.
+    await expectProblem(await api.post(ownerA, cid, transition(s1, choose(PLAY[0]![0], PLAY[0]![1]))), 409, "lesson_not_available", { field: "key", code: "edition_closed" });
+    expect((await attempts(cid)).find((r) => r.edition_id === edGone)).toMatchObject({ state: "ended", cursor: 0 });
+    // Restore a visible edition on slot 2 for the later tests (a fresh publication, nothing superseded).
+    await publishEdition(KEY_CLOSED, 3, 2, fixtureLesson("Les mots du jardin quater"), null);
+  });
+
   it("resume_allowed: the run on the superseded edition continues to completion", async () => {
     const cid = await pilotChild("Elio");
     const s0 = await openSnap(ownerA, cid, edResume);
