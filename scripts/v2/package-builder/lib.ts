@@ -685,7 +685,11 @@ export type BuildMonthOptions = {
   firstRelease: boolean;
   builder: BuilderProvenance;
   out: string;
-  /** September only: 2 builds the 2026-09-03 baseline edition 2 as corrections of edition 1 (see baselineEditionLedgerIssues). */
+  /**
+   * September only: 2 builds the 2026-09-03 baseline edition 2 as corrections of edition 1 (see
+   * baselineEditionLedgerIssues). Absent: the baseline source edition is derived from the ledger
+   * (baselineEditionFromLedger), so an ordinary build after edition 2 keeps edition 2.
+   */
   baselineEdition?: BaselineEdition;
 };
 
@@ -701,8 +705,49 @@ export function baselineEditionLedgerIssues(ledger: readonly LedgerEntry[]): str
     const v1 = ledger.find((p) => p.lessonKey === key && p.versionNo === 1);
     if (!v1) issues.push(`${key}@1:missing`);
     else if (v1.contentPin !== SEPTEMBER_BASELINE_EDITION_2[grade].v1ContentPin) issues.push(`${key}@1:pin_differs`);
+    const top = latestVersion(ledger, key);
+    if (top > 1) issues.push(`${key}@${top}:already_corrected`);
   }
   return issues;
+}
+
+function latestVersion(ledger: readonly LedgerEntry[], key: string): number {
+  return ledger.reduce((n, p) => (p.lessonKey === key && p.versionNo > n ? p.versionNo : n), 0);
+}
+
+/**
+ * Review MAJOR-1 (2026-12-08): the baseline source edition of an ordinary September build (no --baseline-edition) is
+ * derived from the ledger, never assumed. Per baseline key: absent or latest version 1 -> edition 1; latest version >= 2
+ * whose pin is the recorded edition-2 pin -> edition 2 (so the baseline is "unchanged" and no version 3 with edition-1
+ * content can be emitted). Any other latest pin at version >= 2 is unknown to this builder and refused, and the three
+ * baselines must agree (edition 2 is only ever published as the three together).
+ */
+export function baselineEditionFromLedger(ledger: readonly LedgerEntry[]): BaselineEdition {
+  const seen = new Map<BaselineEdition, string[]>();
+  const unknown: string[] = [];
+  for (const grade of PILOT_GRADES) {
+    const key = baselineKey(SEPTEMBER_BASELINE[grade].source, grade);
+    const top = latestVersion(ledger, key);
+    let edition: BaselineEdition = 1;
+    if (top >= 2) {
+      const pin = ledger.find((p) => p.lessonKey === key && p.versionNo === top)!.contentPin;
+      if (pin === SEPTEMBER_BASELINE_EDITION_2[grade].contentPin) edition = 2;
+      else unknown.push(`${key}@${top}:unknown_baseline_edition`);
+    }
+    seen.set(edition, [...(seen.get(edition) ?? []), `${key}@${top}`]);
+  }
+  if (unknown.length > 0) refuse("baseline_edition_unknown", unknown.join(" "));
+  if (seen.size > 1) refuse("baseline_edition_mixed", [...seen.entries()].map(([e, ks]) => `edition${e}:${ks.join(",")}`).join(" "));
+  return seen.has(2) ? 2 : 1;
+}
+
+/**
+ * Defense in depth for MAJOR-1: an edition of a baseline key that supersedes version >= 2 (edition 2 or later) must
+ * never carry the edition-1 content pin.
+ */
+export function baselineRegressionIssues(editions: Assembled["editions"]): string[] {
+  const v1 = new Map(PILOT_GRADES.map((g) => [baselineKey(SEPTEMBER_BASELINE[g].source, g), SEPTEMBER_BASELINE_EDITION_2[g].v1ContentPin] as const));
+  return editions.filter((e) => e.supersedes !== null && e.supersedes.versionNo >= 2 && v1.get(e.lessonKey) === e.contentPin).map((e) => `${e.lessonKey}@${e.versionNo}:edition_1_content`);
 }
 export function baselineEditionPackageIssues(editions: Assembled["editions"]): string[] {
   const want = new Map(PILOT_GRADES.map((g) => [baselineKey(SEPTEMBER_BASELINE[g].source, g), SEPTEMBER_BASELINE_EDITION_2[g].contentPin] as const));
@@ -721,13 +766,15 @@ export async function buildMonth(o: BuildMonthOptions) {
   if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
   if (o.prior.length > 0 && o.firstRelease) refuse("first_release_conflict", "--first-release with earlier manifests");
   const spec = monthSpec(o.monthName);
-  const baselineEdition = o.baselineEdition ?? 1;
-  if (baselineEdition === 2) {
+  const baselineFlag = o.baselineEdition === 2;
+  if (baselineFlag) {
     if (spec.name !== "september") refuse("usage", "--baseline-edition is a September option");
     if (o.firstRelease) refuse("baseline_edition_not_first_release", "edition 2 corrects a published edition 1: give the ledger and the earlier manifests");
     const li = baselineEditionLedgerIssues(o.ledger);
     if (li.length > 0) refuse("baseline_edition_ledger", li.join(" "));
   }
+  // Flag: edition 2 as the correction of edition 1. Default: the edition the ledger already holds (MAJOR-1).
+  const baselineEdition: BaselineEdition = baselineFlag ? 2 : spec.name === "september" ? baselineEditionFromLedger(o.ledger) : 1;
   let validator: { ok: boolean; rows: number; authoredValid: number };
   let candidates: PinnedCandidate[];
   let calendar: CalendarFacts;
@@ -763,11 +810,14 @@ export async function buildMonth(o: BuildMonthOptions) {
     const hit = firstReleaseConflicts(candidates.map((c) => candidateKey(c, keyPrefix)), o.ledger);
     if (hit.length > 0) refuse("first_release_conflict", `ledger already pins ${hit[0]} (+${hit.length - 1})`);
   }
-  const resumeAllowed = baselineEdition === 2 ? new Set(PILOT_GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g))) : undefined;
+  const resumeAllowed = baselineFlag ? new Set(PILOT_GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g))) : undefined;
   const assembled = await assemblePackage({ month: spec.month, keyPrefix, candidates, source, calendar, ledger: o.ledger, prior: o.prior, resumeAllowed });
-  if (baselineEdition === 2) {
+  if (baselineFlag) {
     const pi = baselineEditionPackageIssues(assembled.editions);
     if (pi.length > 0) refuse("baseline_edition_mismatch", pi.slice(0, 8).join(" "));
+  } else if (spec.name === "september") {
+    const ri = baselineRegressionIssues(assembled.editions);
+    if (ri.length > 0) refuse("baseline_edition_regression", ri.join(" "));
   }
   const inputs: ReleaseInputs = {
     month: spec.month,
@@ -781,7 +831,7 @@ export async function buildMonth(o: BuildMonthOptions) {
     firstRelease: o.firstRelease,
     builder: o.builder,
     monthValidator: validator,
-    ...(baselineEdition === 2 ? { baselineEdition: 2 as const } : {}),
+    ...(baselineFlag ? { baselineEdition: 2 as const } : {}),
   };
   const written = await writePackage(o.out, assembled, inputs, o.ledger);
   return { ...written, editions: assembled.editions.length, corrections: assembled.editions.filter((e) => e.supersedes).length, unchanged: assembled.unchanged.length, assets: assembled.media.length };

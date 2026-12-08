@@ -46,11 +46,32 @@ correction package: each baseline becomes version 2 superseding version 1, `resu
 
 - another month (usage);
 - `--first-release`;
-- a ledger whose version-1 pins differ;
+- a ledger whose version-1 pins differ (`baseline_edition_ledger`);
+- a ledger that already holds a later baseline version (`baseline_edition_ledger`, `…:already_corrected`);
 - a package whose edition-2 pin differs.
 
+**Ordinary September builds after edition 2** (review MAJOR-1, 2026-12-08). Before the fix, a September build without
+`--baseline-edition` always pinned the edition-1 sources. Once edition 2 was in the ledger, such a build saw edition-1
+content differing from the @2 pin and emitted version 3 with edition-1 content (old illustrations, resume `closed`).
+Nothing refused it. Now the baseline source edition of a build without the flag is derived from the ledger
+(`baselineEditionFromLedger`):
+
+- no baseline key in the ledger, or latest version 1: edition-1 sources (unchanged behaviour);
+- latest version ≥ 2 with the recorded edition-2 pin: edition-2 sources, so the baselines are "unchanged" and no
+  version 3 is emitted;
+- latest version ≥ 2 with any other pin: refused (`baseline_edition_unknown`);
+- the three baselines in different editions: refused (`baseline_edition_mixed`).
+
+As a second guard, a build without the flag refuses (`baseline_edition_regression`) any baseline edition that supersedes
+version ≥ 2 while carrying the edition-1 pin. `inputs.baselineEdition` in the release manifest is still written only by
+the flag build; the edition a default build used is determined by the ledger it records (`ledgerSha256`).
+
 Tests: `tests/unit/v2-p07c-baseline-edition2.test.ts`. One of them rebuilds editions 1 and 2 byte for byte from the
-real September media root. Rehearsal script: `builder-baseline-v2.sh`.
+real September media root. Another goes through `buildMonth` end to end on that root (local machine only, skipped
+elsewhere): first release, then the edition-2 correction, then an ordinary build (refused `nothing_to_publish`, all
+unchanged), then an ordinary correction of one authored lesson (only that lesson, baselines stay at @2). The flag
+refusals and the derivation refusals are also exercised through `buildMonth`. Rehearsal scripts (evidence folder `phase07c/content/`):
+`builder-baseline-v2.sh`, and for MAJOR-1 `builder-baseline-v2-major1/run.sh`.
 
 A Phase 05-B isolated DB later published a version 3 with educator wording corrections
 (`/private/tmp/teka-v2-phase05b.Wl0K8L/report-evidence/isolated-append-receipt.json`). That version 3 is not in the
