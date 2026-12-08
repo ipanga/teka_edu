@@ -1,0 +1,36 @@
+# PROPOSAL, NOT INSTALLED. teka-v2-media-heartbeat@<job>.service: started by OnSuccess= of <job> only. Sends the
+# snapshot name and snapshotSha256 of /var/lib/<job>/last-run.json (out-of-band record, MEDIA-BACKUP.md § 3) to the
+# heartbeat URL in /etc/teka-edu-ops/<job>-heartbeat.url (owner-installed, root 0600, never printed).
+[Unit]
+Description=Teka V2 media success heartbeat for %i
+
+[Service]
+Type=oneshot
+User=teka-media-backup
+ExecStart=/usr/local/lib/teka-edu-ops/media-backup/notify.sh heartbeat /var/lib/%i/last-run.json
+LoadCredential=url:/etc/teka-edu-ops/%i-heartbeat.url
+ReadOnlyPaths=/var/lib/%i
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+TimeoutStartSec=2min

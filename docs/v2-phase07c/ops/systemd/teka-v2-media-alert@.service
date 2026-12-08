@@ -1,0 +1,35 @@
+# PROPOSAL, NOT INSTALLED. teka-v2-media-alert@<job>.service: started by OnFailure= of <job> (failure, timeout, kill).
+# Posts "<job> failed" to the alert URL in /etc/teka-edu-ops/<job>-alert.url (the Better Stack heartbeat "/fail" base the
+# owner creates; root 0600; never printed). No secret in the unit.
+[Unit]
+Description=Teka V2 media failure alert for %i
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+ExecStart=/usr/local/lib/teka-edu-ops/media-backup/notify.sh failure %i
+LoadCredential=url:/etc/teka-edu-ops/%i-alert.url
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+TimeoutStartSec=2min
