@@ -1,4 +1,4 @@
-# Open human and operational gates (consolidated), 2026-12-07 (updated after Phase 06-C / January 2027; G10–G11 added 2026-12-08, Phase 07-A)
+# Open human and operational gates (consolidated), 2026-12-07 (updated after Phase 06-C / January 2027; G10–G11 added 2026-12-08, Phase 07-A; Phase 07-B notes 2026-12-08)
 
 No agent closes any of these. Production unchanged; V2 disabled; nothing pushed, deployed, migrated or published.
 
@@ -15,8 +15,8 @@ No agent closes any of these. Production unchanged; V2 disabled; nothing pushed,
 | G6 Monitoring 14 days | One read-only capture on/after **2026-12-12T15:40Z**; not possible on 2026-12-07 (window incomplete); nothing extrapolated | Claude (capture), owner (Better Stack export) | NOT RUN (date not reached) | `G6-CAPTURE-PROCEDURE.md` |
 | G9 Pilot authorization | Signed stages (≤5 households) incl. migration 0027 on production as its own signed stage | Owner | OPEN; recommendation HOLD until G4/G5/G6 | `docs/v2-december/PHASE-06-AUTHORIZATION-PACKAGE.md` |
 | 05-C release rehearsal at 0027 | Local production-shaped rehearsal on the exact candidate tree | Claude (local rig), owner (authorization) | LOCAL REHEARSAL PASSED on the final tree d0d327e (72/30/67 steps, 0 failed, exact V1 image verified, 0 secret hits); production execution not authorized | `evidence/rehearsal-0027/REHEARSAL.md` |
-| G10 Owner testing (07-A) | Personal test of the local preview (parent + child journeys, 3 sizes), feedback in `REGISTRE-RETOURS.csv` | Owner | OPEN (preview ready 2026-12-08) | `docs/v2-phase07a/GUIDE-TEST-PROPRIETAIRE.md` |
-| G11 Voice selection | Blind A/B/C choice on 25 utterances; C (upmc « jessica », CC BY-SA 4.0) not confirmed for production; no mass regeneration before the choice | Owner (+ G5b listener) | OPEN | `docs/v2-phase07a/VOICE-COMPARISON.md`, http://127.0.0.1:4396/ |
+| G10 Owner testing (07-A → 07-B) | Personal test of the unified local preview (« Qui joue aujourd’hui ? », calendar, progress, sign-up, 3 sizes) and of the corrected listening package | Owner | OPEN (07-B preview ready 2026-12-08; 07-A P0 reports reproduced and fixed, owner re-test pending) | `docs/v2-phase07b/GUIDE-PROPRIETAIRE-07B.md` |
+| G11 Voice selection | 07-A blind result A 6 / B 12 / C 7 (C unclear 17/25): B is the **provisional reference only**, not approved. 07-B listening package (60 recordings, 8 « needs recording » cards) with candidate fixes per owner comment; two owner questions (« ch » sound vs letter names; « plus de » [plys]/[ply]); no regeneration of the 4,499 clips | Owner (+ G5b listener) | OPEN | `docs/v2-phase07b/audio/FINDINGS.md`, http://127.0.0.1:4397/ |
 | Owner content decisions | Recorded 2026-12-07 (vacation days optional; duplicate title kept). Open: J1-22, J3-12 (educator), sound policy (G5c) | Owner / educator | PARTLY DECIDED | `docs/DECISIONS.md` |
 | Independent technical review | 06-C: nine fresh-context reviews (Nov D/E, rehearsal, media store, phase F verification, final fixes, January ×3 pedagogical) — every blocker and major fixed; the last fix set (F-1…F-4) and the January phase D corrections are self-applied and not re-reviewed | Claude (fresh sessions) | DONE with residual minors | `evidence/review-06c/` |
 
