@@ -149,3 +149,22 @@ above (all four). No mutation route was called. No browser screenshot, no listen
 - TD-12 (packages carry only used media) is unaffected.
 - The canonical-store path was exercised by unit tests, the release selftest and the synthetic benchmark only (no
   canonical database run in this stream).
+
+## 6. Fresh-context review findings, fixed (2026-12-08)
+
+Evidence: `teka_edu-evidence/phase07b1/media/review-fixes/` (`receipt.txt`, `unit.log`, `fail-before-*.{log,txt}`).
+
+- **A-1** `pilotMediaIndexFor`: when several manifests resolve a lesson, they must now agree on the FULL entry
+  (canonical JSON) of every ref the lesson uses; a disagreement (same id@version and digest, other alt text /
+  dimensions) is treated as an O-3 rebinding and the lesson is refused (player: no media, as any unresolved lesson;
+  editor / history check: `entry_conflict:<activity>:<role>:<ref>`). Agreeing manifests still resolve (lowest digest).
+- **A-2** `PilotFixtureStore.disputed` lists the refs left out of the shared index; the server warns once per store
+  build (`[pilot-media] … disputed ref(s)`, ref keys only); `media-history-check` reports `disputedSharedRefs` and
+  prints a WARNING line. The owner preview store has none.
+- **A-3** `media-history.ts` `manifest` is documented as a position in the store as passed (ascending SHA-256 for an
+  app-loaded fixture store); `manifestSha256` is the order-free identifier.
+- **A-4** `readBundleFile` reads at most `min(size, max) + 1` bytes and requires exactly the fstat size.
+- **A-5** signed approval files (rehearsal and production) refuse duplicate member names (`invalid_json`).
+- Unit timeouts: the 120-order test took 1.3 s alone and 3.6 s in the full suite at load average ~10–12 (vitest
+  default 5 s): CPU contention on hundreds of real store loads. The three heavy tests now have an explicit 120 s
+  budget; every permutation is still checked.

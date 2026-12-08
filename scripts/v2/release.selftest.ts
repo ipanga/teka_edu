@@ -32,6 +32,7 @@ import {
   MAX_MANIFESTS,
   parseInvitation,
   readBundleFile,
+  rejectDuplicateKeys,
   ReleaseRefused,
   sha256,
   switchesFor,
@@ -112,6 +113,18 @@ try {
   refused("approver_key_unpinned", () => verifyApproval(files, expect, undefined, now));
   refused("approval_mismatch", () => verifyApproval(files, { ...expect, operator: "other" }, pinned, now));
   refused("approval_expired", () => verifyApproval(files, expect, pinned, Date.parse("2026-02-01T00:00:00Z")));
+  // Review 07-B.1 A-5: a correctly SIGNED approval with a duplicate key is refused (JSON.parse would keep the last one).
+  const dupBody = body.replace(/\}$/, ',"approvalReference":"SELFTEST"}');
+  const dup = { ...files, approval: file("approval-dup.json", dupBody), signature: file("approval-dup.sig", sign(null, Buffer.from(dupBody), privateKey).toString("base64")) };
+  refused("invalid_json", () => verifyApproval(dup, expect, pinned, now));
+  // Same key text in different objects, and inside string values, is not a duplicate.
+  assert.deepEqual(rejectDuplicateKeys('{"a":{"a":1},"b":[{"a":2},{"a":3}],"c":"\\"a\\":"}'), undefined);
+  refused("invalid_json", () => rejectDuplicateKeys('{"a":1,"b":{"x":1,"x":2}}', "t"));
+  refused("invalid_json", () => rejectDuplicateKeys('{"\\u0061":1,"a":2}', "t"));
+  // Review 07-B.1 A-4: exactly max bytes read, max+1 refused.
+  const exact = file("exact.json", "x".repeat(64));
+  assert.equal(readBundleFile(path.dirname(exact), "exact.json", 64).length, 64);
+  refused("unsafe_path", () => readBundleFile(path.dirname(exact), "exact.json", 63));
   writeFileSync(files.approval, `${body} `);
   refused("signature_invalid", () => verifyApproval(files, expect, pinned, now));
 } finally {

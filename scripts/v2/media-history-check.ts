@@ -29,7 +29,7 @@ import pg from "pg";
 import { assertDisposableDatabaseName, assertLocalDatabaseUrl } from "../../src/server/config/local-guards";
 import { V2_FOUNDATION_FIXTURE, V2_RELEASE_CONFIRM, V2_RELEASE_FLAG } from "../../src/server/v2/feature";
 import {
-  loadPilotFixtureIndexes,
+  loadPilotFixtureStore,
   loadPilotMediaIndex,
   PILOT_MEDIA_FIXTURE_MANIFESTS_ENV,
   PILOT_MEDIA_RELEASE_ROOT_ENV,
@@ -120,20 +120,21 @@ export async function loadServedStore(
   opts: { fixtureRoot?: string; manifests?: readonly string[]; releaseRoot?: string },
   databaseUrl: string,
   approvedDigests: readonly string[] = [],
-): Promise<{ store: ServedStore; manifests: string[] }> {
+): Promise<{ store: ServedStore; manifests: string[]; disputedSharedRefs: string[] }> {
   if ((opts.fixtureRoot === undefined) === (opts.releaseRoot === undefined)) return refuse("exactly_one_of_fixture_root_or_release_root");
   if (opts.fixtureRoot !== undefined) {
     const env: Record<string, string> = { TEKA_ENV: "test", TEKA_V2_FOUNDATION: V2_FOUNDATION_FIXTURE, DATABASE_URL: databaseUrl, [PILOT_MEDIA_ROOT_ENV]: absDir(opts.fixtureRoot, "fixture_root") };
     if (opts.manifests && opts.manifests.length > 0) {
       if (!opts.manifests.every((d) => SHA256_RE.test(d))) refuse("manifests_invalid");
       env[PILOT_MEDIA_FIXTURE_MANIFESTS_ENV] = opts.manifests.join(",");
-      const loaded = await loadPilotFixtureIndexes(env);
+      const loaded = await loadPilotFixtureStore(env);
       if (!loaded?.ok) return refuse(`store_unusable:${loaded?.reason ?? "not_a_store"}`);
-      return { store: { mode: "fixture", indexes: loaded.indexes }, manifests: [...opts.manifests] };
+      // Review 07-B.1 A-2: refs left out of the shared index (mascot / chooser / tutorial reads of them answer 404).
+      return { store: { mode: "fixture", indexes: loaded.store.indexes }, manifests: [...opts.manifests], disputedSharedRefs: [...loaded.store.disputed] };
     }
     const one = await loadPilotMediaIndex(env);
     if (!one.ok) return refuse(`root_unusable:${one.reason}`);
-    return { store: { mode: "fixture", indexes: [one.index] }, manifests: ["single-root"] };
+    return { store: { mode: "fixture", indexes: [one.index] }, manifests: ["single-root"], disputedSharedRefs: [] };
   }
   const env: Record<string, string> = {
     TEKA_ENV: "test",
@@ -148,11 +149,11 @@ export async function loadServedStore(
     const loaded = await loadPilotMediaIndex(env, d);
     if (loaded.ok) byDigest.set(d, loaded.index);
   }
-  return { store: { mode: "canonical", byDigest }, manifests: [...byDigest.keys()] };
+  return { store: { mode: "canonical", byDigest }, manifests: [...byDigest.keys()], disputedSharedRefs: [] };
 }
 
 /** Load rows, load the store, check. The whole read side of the CLI (also used by the integration regression). */
-export async function runMediaHistoryCheck(databaseUrl: string, opts: { fixtureRoot?: string; manifests?: readonly string[]; releaseRoot?: string }): Promise<EditionMediaReport & { servedManifests: string[] }> {
+export async function runMediaHistoryCheck(databaseUrl: string, opts: { fixtureRoot?: string; manifests?: readonly string[]; releaseRoot?: string }): Promise<EditionMediaReport & { servedManifests: string[]; disputedSharedRefs: string[] }> {
   const url = guardedDatabaseUrl(databaseUrl);
   const client = new pg.Client({ connectionString: url });
   await client.connect();
@@ -163,8 +164,8 @@ export async function runMediaHistoryCheck(databaseUrl: string, opts: { fixtureR
     await client.end();
   }
   const approved = rows.map((r) => r.approvedManifest).filter((d): d is string => typeof d === "string");
-  const { store, manifests } = await loadServedStore(opts, url, approved);
-  return { ...(await checkEditionMedia(rows, store)), servedManifests: manifests };
+  const { store, manifests, disputedSharedRefs } = await loadServedStore(opts, url, approved);
+  return { ...(await checkEditionMedia(rows, store)), servedManifests: manifests, disputedSharedRefs };
 }
 
 function parseArgs(argv: readonly string[]): { fixtureRoot?: string; manifests?: string[]; releaseRoot?: string; out: string } {
@@ -187,6 +188,9 @@ async function main(): Promise<number> {
   console.info(
     `editions ${report.editions}: resolved ${report.resolved}, unresolved ${report.unresolved}; with learner rows ${report.withAttempts} (unresolved ${report.withAttemptsUnresolved}); files verified ${report.bytesChecked}; manifests ${report.servedManifests.length}`,
   );
+  if (report.disputedSharedRefs.length > 0) {
+    console.info(`WARNING ${report.disputedSharedRefs.length} disputed ref(s) left out of the shared index (unqualified reads 404): ${report.disputedSharedRefs.slice(0, 20).join(" ")}`);
+  }
   for (const r of bad.slice(0, 40)) console.info(`UNRESOLVED ${r.date}/${r.grade} ${r.lessonKey} v${r.versionNo} ${r.state} attempts=${r.attempts}: ${r.issues.slice(0, 3).join(" ")}`);
   return bad.length === 0 ? 0 : 1;
 }

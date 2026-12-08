@@ -31,11 +31,12 @@
  * schema, eligibility, caps and per-file checks); none is merged with another for a lesson.
  * ORDER-INDEPENDENT (TEKA-V2-P07B1 TD-2): the listing order has no effect. The store is held in canonical order
  * (ascending manifest SHA-256). A lesson is resolved all-or-nothing against ONE manifest in which every one of its
- * media uses resolves (pilotMediaIssues empty): all such manifests pin identical ref -> digest -> transcript, the
- * lowest digest is taken so the choice is deterministic. A media request is served from a manifest holding a PERMITTED
+ * media uses resolves (pilotMediaIssues empty); when several do, they must agree on the full entry of every used ref
+ * (else the lesson is refused as an O-3 rebinding, review 07-B.1 A-1) and the lowest digest is taken. A media request is served from a manifest holding a PERMITTED
  * ref of its grant (content-addressed: holders of the digest, ascending). Unqualified reads (chooser, mascot,
  * tutorial, editorial reference) use the store's SHARED index: every ref on which all listed manifests holding it agree
- * exactly (same digest and same entry); a ref the manifests disagree on is absent (fail closed), never « the first ».
+ * exactly (same digest and same entry); a ref the manifests disagree on is absent (fail closed), never « the first »;
+ * such refs are exposed as PilotFixtureStore.disputed, warned once per store build and reported by media-history-check.
  * Unset: the single-root fixture behaviour, unchanged. Set but malformed: closed (root_invalid). Ignored entirely by
  * the canonical store and whenever canUseV2Foundations is false (production).
  *
@@ -881,13 +882,36 @@ function canonicalOrder(indexes: readonly PilotMediaIndex[]): readonly PilotMedi
 }
 
 /**
+ * Every manifest of `indexes` that resolves `lesson`, and the uses on which they do not agree on the FULL entry
+ * (review 07-B.1 A-1: alt text, dimensions, bytes, mime, ... ; canonical JSON, key order aside). Pure.
+ */
+function lessonResolution(lesson: PilotLesson, indexes: readonly PilotMediaIndex[]): { resolving: readonly PilotMediaIndex[]; conflicts: string[] } {
+  const activities = new Map(lesson.activities.map((a) => [a.key, a] as const));
+  const resolving = canonicalOrder(indexes).filter((idx) => resolvesAll(lesson, idx, activities));
+  const conflicts: string[] = [];
+  if (resolving.length > 1) {
+    const seen = new Set<string>();
+    for (const u of pilotMediaUses(lesson)) {
+      const key = mediaRefKey(u.ref);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const first = entryKey(resolving[0]!.byRef.get(key)!);
+      if (resolving.some((idx) => entryKey(idx.byRef.get(key)!) !== first)) conflicts.push(`entry_conflict:${u.activityKey}:${u.role}:${key}`);
+    }
+  }
+  return { resolving, conflicts };
+}
+
+/**
  * The index in which every media use of `lesson` resolves (pilotMediaIssues empty), or null. Pure and independent of
- * the order of `indexes` (TD-2): every resolving manifest pins the same ref -> digest -> transcript, and the one with
- * the lowest manifest SHA-256 is returned so the (cosmetic) alt text / dimensions shown never depend on a listing.
+ * the order of `indexes` (TD-2). When several manifests resolve it they must agree on the full entry of every ref the
+ * lesson uses (review 07-B.1 A-1): a disagreement is an O-3 rebinding (same id@version and digest, other text or
+ * dimensions) and the lesson is REFUSED (null; pilotMediaClosestIssues names the refs as entry_conflict), never decided
+ * by whichever digest sorts first. When they agree, the lowest manifest SHA-256 is returned (identical display).
  */
 export function pilotMediaIndexFor(lesson: PilotLesson, indexes: readonly PilotMediaIndex[]): PilotMediaIndex | null {
-  const activities = new Map(lesson.activities.map((a) => [a.key, a] as const));
-  return canonicalOrder(indexes).find((idx) => resolvesAll(lesson, idx, activities)) ?? null;
+  const r = lessonResolution(lesson, indexes);
+  return r.conflicts.length === 0 ? (r.resolving[0] ?? null) : null;
 }
 
 /**
@@ -895,6 +919,8 @@ export function pilotMediaIndexFor(lesson: PilotLesson, indexes: readonly PilotM
  * SHA-256), [] when one resolves it. Order-independent (TD-2); for editor / operator reports, never sent to families.
  */
 export function pilotMediaClosestIssues(lesson: PilotLesson, indexes: readonly PilotMediaIndex[]): string[] {
+  const r = lessonResolution(lesson, indexes);
+  if (r.conflicts.length > 0) return r.conflicts;
   let best: string[] | null = null;
   for (const idx of canonicalOrder(indexes)) {
     const issues = pilotMediaIssues(lesson, idx);
@@ -915,6 +941,8 @@ export type PilotFixtureStore = {
   readonly indexes: readonly PilotMediaIndex[];
   readonly holders: ReadonlyMap<string, readonly PilotMediaIndex[]>;
   readonly shared: PilotMediaIndex;
+  /** Refs left out of `shared` because the manifests holding them disagree (sorted; review 07-B.1 A-2). */
+  readonly disputed: readonly string[];
 };
 export type PilotFixtureStoreResult = { ok: true; store: PilotFixtureStore } | { ok: false; reason: PilotMediaIndexRefusal; issues?: string[] };
 
@@ -962,7 +990,8 @@ function buildStore(root: string, indexes: readonly PilotMediaIndex[]): PilotFix
   }
   for (const list of holders.values()) Object.freeze(list);
   const shared: PilotMediaIndex = Object.freeze({ byRef, bySha, [ROOT]: root, [ROOTS]: roots });
-  return Object.freeze({ indexes, holders, shared });
+  const disputed = Object.freeze([...refs].filter(([, v]) => v === null).map(([ref]) => ref).sort());
+  return Object.freeze({ indexes, holders, shared, disputed });
 }
 
 /**
@@ -1000,6 +1029,11 @@ export async function loadPilotFixtureStore(env: Readonly<Record<string, string 
   if (cached && cached.root === root.root && sameIndexes(cached.indexes, indexes)) return { ok: true, store: cached.store };
   const store = buildStore(root.root, Object.freeze(indexes));
   storeCache = { root: root.root, indexes: store.indexes, store };
+  // Once per store build (not per request): unqualified reads (mascot, chooser, tutorial) of these refs answer 404.
+  // Ref keys only, never a path or digest of the store.
+  if (store.disputed.length > 0) {
+    console.warn(`[pilot-media] fixture store: ${store.disputed.length} disputed ref(s) left out of the shared index: ${store.disputed.slice(0, 20).join(", ")}${store.disputed.length > 20 ? ", ..." : ""}`);
+  }
   return { ok: true, store };
 }
 
