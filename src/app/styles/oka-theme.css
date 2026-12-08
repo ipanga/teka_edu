@@ -187,3 +187,7 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sideba
 label.field { font-weight: 650; }
 label.field > :is(input, select, textarea) { font-weight: 400; }
 textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85rem; }
+.ed-events { overflow-wrap: anywhere; }
+.jr-table td.jr-when { white-space: nowrap; }
+.jr-table td > p { margin: 0; }
+.jr-table summary { cursor: pointer; min-height: 24px; color: var(--primary); font-weight: 650; }

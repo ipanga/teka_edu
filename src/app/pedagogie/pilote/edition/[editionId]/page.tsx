@@ -100,7 +100,7 @@ export default async function PilotEditionPage({ params }: { params: Promise<{ e
         {view.events.length === 0 ? (
           <p className="small muted">Aucun événement : brouillon.</p>
         ) : (
-          <ol className="small">
+          <ol className="small ed-events">
             {view.events.map((x) => (
               <li key={x.seq}>
                 {x.recordedAt} · <strong>{KIND_FR[x.kind] ?? x.kind}</strong> · {ROLE_FR[x.actorRole] ?? x.actorRole}

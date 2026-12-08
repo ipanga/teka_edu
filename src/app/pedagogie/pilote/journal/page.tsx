@@ -88,7 +88,7 @@ export default async function PilotJournalPage({ searchParams }: { searchParams:
               <p className="muted">Aucun événement pour ce filtre.</p>
             ) : (
               <div className="table-wrap">
-                <table className="data-table">
+                <table className="data-table jr-table">
                   <thead>
                     <tr>
                       <th scope="col">Quand</th>
@@ -101,7 +101,7 @@ export default async function PilotJournalPage({ searchParams }: { searchParams:
                   <tbody>
                     {view.entries.map((e) => (
                       <tr key={`${e.edition.id}-${e.kind}`}>
-                        <td>{WHEN.format(new Date(e.recordedAt))}</td>
+                        <td className="jr-when">{WHEN.format(new Date(e.recordedAt))}</td>
                         <td>
                           <span className={e.kind === "published" ? "tag" : "tag tag-ochre"}>{KIND_FR[e.kind]}</span>
                           {e.correction ? <span className="small muted"> (correction)</span> : null}
@@ -114,9 +114,16 @@ export default async function PilotJournalPage({ searchParams }: { searchParams:
                           </span>
                         </td>
                         <td>{e.byMe ? "vous" : ROLE_FR[e.actorRole]}</td>
-                        <td className="small">
-                          {e.resumePolicy ? <span>{RESUME_FR[e.resumePolicy]}</span> : null}
-                          {e.reason ? <span className="muted"> · {e.reason}</span> : null}
+                        <td className="small ed-events">
+                          {e.resumePolicy ? <p>{RESUME_FR[e.resumePolicy]}</p> : null}
+                          {e.reason && e.reason.length > 80 ? (
+                            <details>
+                              <summary>Motif enregistré</summary>
+                              <p className="muted">{e.reason}</p>
+                            </details>
+                          ) : e.reason ? (
+                            <p className="muted">{e.reason}</p>
+                          ) : null}
                         </td>
                       </tr>
                     ))}
