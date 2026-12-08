@@ -2,6 +2,7 @@
  * TEKA-V2-P07B B2: production lesson-package builder (scripts/v2/package-builder/lib.ts), offline.
  * Fictional bytes ("FICTIF <mediaId>@<version>") stand in for media; the lesson is the repository's packaged PS lesson.
  */
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,7 +14,10 @@ import { pilotLesson, pilotMediaUses, type PilotLesson } from "@/shared/contract
 import {
   assemblePackage,
   BuildRefused,
+  buildMonth,
+  builderProvenance,
   calendarFacts,
+  exitCodeFor,
   ledgerText,
   loadSourceMedia,
   mediaRebinds,
@@ -87,6 +91,8 @@ const INPUTS: ReleaseInputs = {
   foundationsSha256: "",
   ledgerSha256: null,
   priorManifests: [],
+  firstRelease: true,
+  builder: { commit: "1".repeat(40), dirty: false },
   monthValidator: { ok: true, rows: 2, authoredValid: 2 },
 };
 
@@ -229,5 +235,50 @@ describe("verify", () => {
   it("refuses a ledger that disagrees with a published pin", async () => {
     const e = await refusal(verifyPackage(path.join(work, "out-1"), [{ lessonKey: "pilot.october.LSN2-PS-1001", versionNo: 1, contentPin: "d".repeat(64) }]));
     expect(e.code).toBe("package_refused:pin_rewrite");
+  });
+});
+
+describe("review fixes 2026-12-08 (M4, minor 10, minor 11)", () => {
+  const git = (repo: string, ...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "-C", repo, ...args], { encoding: "utf8" });
+
+  it("M4: records the builder commit, refuses a dirty builder checkout unless explicitly allowed (and then records it)", () => {
+    const repo = mkdtempSync(path.join(tmpdir(), "teka-p07b-builder-git-"));
+    try {
+      git(repo, "init", "-q");
+      writeFileSync(path.join(repo, "a.txt"), "FICTIF\n");
+      git(repo, "add", "a.txt");
+      git(repo, "commit", "-q", "-m", "fictif");
+      const head = git(repo, "rev-parse", "HEAD").trim();
+      expect(builderProvenance(repo, false)).toEqual({ commit: head, dirty: false });
+      writeFileSync(path.join(repo, "a.txt"), "FICTIF modifié\n");
+      expect(() => builderProvenance(repo, false)).toThrow(expect.objectContaining({ code: "builder_dirty" }));
+      expect(builderProvenance(repo, true)).toEqual({ commit: head, dirty: true });
+      git(repo, "checkout", "-q", "--", "a.txt");
+      writeFileSync(path.join(repo, "untracked.ts"), "export {};\n");
+      expect(() => builderProvenance(repo, false)).toThrow(expect.objectContaining({ code: "builder_dirty" }));
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  it("M4: the release manifest records builder commit, dirty flag and the first-release declaration", async () => {
+    const out = path.join(work, "out-provenance");
+    await writePackage(out, await assemblePackage(input()), { ...INPUTS, builder: { commit: "2".repeat(40), dirty: true } }, []);
+    const rm = JSON.parse(readFileSync(path.join(out, RELEASE_MANIFEST_FILE), "utf8")) as { inputs: ReleaseInputs };
+    expect(rm.inputs.builder).toEqual({ commit: "2".repeat(40), dirty: true });
+    expect(rm.inputs.firstRelease).toBe(true);
+  });
+
+  it("minor 10: a build needs earlier manifests or an explicit first release, not both", async () => {
+    const base = { monthName: "october", exportRoot: work, contentCommit: "0".repeat(40), contentTree: null, mediaRoot: src, ledger: [], ledgerSha256: null, builder: INPUTS.builder, out: path.join(work, "never") };
+    expect((await refusal(buildMonth({ ...base, prior: [], firstRelease: false }))).code).toBe("prior_required");
+    const prior = [priorManifestFrom(source.manifestBytes)];
+    expect((await refusal(buildMonth({ ...base, prior, firstRelease: true }))).code).toBe("first_release_conflict");
+  });
+
+  it("minor 11: usage and unexpected errors exit 2, refusals exit 1", () => {
+    expect(exitCodeFor(new BuildRefused("usage"))).toBe(2);
+    expect(exitCodeFor(new BuildRefused("prior_required"))).toBe(1);
+    expect(exitCodeFor(new Error("boom"))).toBe(2);
   });
 });

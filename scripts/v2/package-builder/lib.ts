@@ -22,6 +22,7 @@
  *
  * It never connects to a database, never signs, approves or publishes anything, and never edits its inputs.
  */
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { constants as FSC, copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -360,8 +361,45 @@ export type ReleaseInputs = {
   foundationsSha256: string;
   ledgerSha256: string | null;
   priorManifests: string[];
+  /** True only when the operator declared a month with no earlier release manifest (--first-release). */
+  firstRelease: boolean;
+  /** The code that built the package (review M4): commit of the builder checkout and whether it had local changes. */
+  builder: BuilderProvenance;
   monthValidator: { ok: boolean; rows: number; authoredValid: number };
 };
+
+export type BuilderProvenance = { commit: string; dirty: boolean };
+
+/** `git` for provenance and exports: never converts line endings (core.autocrlf=false), whatever the user config. */
+export function gitArgs(repo: string, args: readonly string[]): string[] {
+  return ["-c", "core.autocrlf=false", "-C", repo, ...args];
+}
+
+/**
+ * Builder provenance (review M4). The content comes from --rev, but the builder code runs from the checkout: record its
+ * HEAD and refuse a checkout with local changes (tracked or untracked) unless allowDirty, which is then recorded.
+ */
+export function builderProvenance(repo: string, allowDirty: boolean): BuilderProvenance {
+  let commit: string;
+  let status: string;
+  try {
+    commit = execFileSync("git", gitArgs(repo, ["rev-parse", "--verify", "HEAD^{commit}"]), { encoding: "utf8" }).trim();
+    status = execFileSync("git", gitArgs(repo, ["status", "--porcelain=v1", "--untracked-files=all"]), { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  } catch {
+    return refuse("builder_unknown", "the builder checkout is not a git work tree");
+  }
+  if (!/^[0-9a-f]{40,64}$/.test(commit)) refuse("builder_unknown");
+  const dirty = status.trim().length > 0;
+  if (dirty && !allowDirty) refuse("builder_dirty", `${status.trim().split("\n").length} local change(s); commit them or pass --allow-dirty-builder (recorded)`);
+  return { commit, dirty };
+}
+
+/** Process exit code of a builder CLI error: 2 usage or unexpected, 1 refusal (documented in PACKAGE-BUILDER.md). */
+export function exitCodeFor(e: unknown): 1 | 2 {
+  if (e instanceof BuildRefused) return e.code === "usage" ? 2 : 1;
+  if (e && typeof e === "object" && "code" in e && (e as { name?: string }).name === "ReleaseRefused") return 1;
+  return 2;
+}
 
 function fileList(dir: string): { name: string; bytes: number; sha256: string }[] {
   return readdirSync(dir)
@@ -484,10 +522,16 @@ export type BuildMonthOptions = {
   ledger: readonly LedgerEntry[];
   ledgerSha256: string | null;
   prior: readonly PriorManifest[];
+  /** Explicit statement that no earlier release manifest exists for this month (minor 10). */
+  firstRelease: boolean;
+  builder: BuilderProvenance;
   out: string;
 };
 
 export async function buildMonth(o: BuildMonthOptions) {
+  // Minor 10: never build "against nothing" by omission. Earlier manifests feed the O-3 re-bind check.
+  if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
+  if (o.prior.length > 0 && o.firstRelease) refuse("first_release_conflict", "--first-release with earlier manifests");
   const cfg = monthConfig(o.monthName);
   const report = validateMonth(cfg, loadMonthInput(cfg, o.exportRoot), { kind: "full" });
   if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
@@ -516,6 +560,8 @@ export async function buildMonth(o: BuildMonthOptions) {
     foundationsSha256: calendar.foundationsSha256,
     ledgerSha256: o.ledgerSha256,
     priorManifests: [...new Set(o.prior.map((p) => p.sha256))].sort(),
+    firstRelease: o.firstRelease,
+    builder: o.builder,
     monthValidator: { ok: report.ok, rows: report.rows, authoredValid: report.counts.authored_valid },
   };
   const written = await writePackage(o.out, assembled, inputs, o.ledger);

@@ -5,10 +5,38 @@ published or approved. Self-review only.
 
 | Item | Document | Tool | State |
 | --- | --- | --- | --- |
-| B1 media root backup + restore (and rule MH-2) | [MEDIA-BACKUP.md](MEDIA-BACKUP.md) | `scripts/v2/media-backup/teka_media_backup.py` | tool + 16 tests; local encrypted backup/restore rehearsal passed; production not done |
-| B2 canonical package builder | [PACKAGE-BUILDER.md](PACKAGE-BUILDER.md) | `scripts/v2/package-builder/{lib,cli,rehearse-load}.ts` | tool + 12 tests; Oct–Jan reproducible; loaded into a disposable DB; nothing published |
-| Rehearsal results | [REHEARSAL.md](REHEARSAL.md) | `scripts/rehearsal.sh`, `scripts/checks.sh` | 67/67 steps PASS |
+| B1 media root backup + restore (and rule MH-2) | [MEDIA-BACKUP.md](MEDIA-BACKUP.md) | `scripts/v2/media-backup/teka_media_backup.py` | tool + 30 tests (review fixes 2026-12-08); local encrypted backup/restore rehearsal; production not done |
+| B2 canonical package builder | [PACKAGE-BUILDER.md](PACKAGE-BUILDER.md) | `scripts/v2/package-builder/{lib,cli,rehearse-load}.ts` | tool + 16 tests (review fixes 2026-12-08); Oct–Jan reproducible; loaded into a disposable DB; nothing published |
+| Rehearsal results | [REHEARSAL.md](REHEARSAL.md) | `scripts/rehearsal.sh`, `scripts/checks.sh` | first run 67/67 PASS; rerun after review fixes: see REHEARSAL.md |
 | Recurring schedule (proposal, not installed) | [MEDIA-BACKUP.md § 4.1](MEDIA-BACKUP.md) | `systemd/teka-v2-media-backup.{service,timer}` | proposal |
 
 MH-2 pointers were added to `docs/v2-phase05c/PRODUCTION-RUNBOOK.md` § 1.5 and gate G of
 `docs/v2-phase05b/ops/apply-rollback.md`.
+
+## Fresh-context review 2026-12-08: fixes and known limits
+
+A fresh-context reviewer session checked the B1/B2 tools. Fixed, each with a regression test that failed on the
+pre-fix code (record: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07b-ops/review-fixes-before/`):
+M1 (object without index after an interrupted run), M2 (forged snapshot names, index hash, exclusive no-follow
+outputs, out-of-band snapshot SHA-256), M3 (no implicit plaintext repository, DB dump only encrypted, recipients fixed,
+`check-repo` as `ExecStartPre`), M4 (builder commit and dirty flag recorded, dirty builder refused, `core.autocrlf=false`)
+and minors 1–8, 10, 11 (details in MEDIA-BACKUP.md § 3 and PACKAGE-BUILDER.md § 1–2).
+
+Known limits (documented, no code change):
+
+- **Review items 9 and 12 and the review NOTES.** The coordinator asked for them to be listed here as known limits, but
+  their text was not included in the message passed to this session, so they are **not restated here**. They must be
+  copied from the review report itself; this entry stays open until then.
+- Snapshots are not signed. age gives confidentiality, not authenticity; integrity against a repository writer rests on
+  the out-of-band `snapshotSha256` record (MEDIA-BACKUP.md § 3). Nothing yet writes that record in production (the
+  heartbeat body and release-record field are proposals).
+- Adopting an orphaned encrypted object needs `--identity`; the VPS has no identity, so on the host an interrupted run's
+  encrypted objects go to `orphans/` and are stored again (repository grows by at most one copy per interruption;
+  `orphans/` is never pruned automatically).
+- `source_changed_during_backup` detects a file changing between scan and copy; it does not freeze the store. The
+  store is append-only by rule (MH-2), so the backup should run outside an install window; `.partial-*` entries of an
+  install in progress are skipped and reported.
+- Builder provenance records the builder commit, not the installed `node_modules`; dependency drift is covered only by
+  `package-lock.json` being part of that commit.
+- The dirty-builder refusal is tested with a temporary Git repository in the unit tests; the rehearsal runs from a
+  clean checkout and checks that `dirty: false` and the commit are recorded, but it does not dirty the checkout.

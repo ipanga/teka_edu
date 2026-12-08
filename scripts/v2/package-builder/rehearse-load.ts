@@ -16,7 +16,7 @@
  * Environment (from the local test-cluster file, never printed): DATABASE_ADMIN_URL (local maintenance DB),
  * TEKA_DB_MIGRATOR_PASSWORD, TEKA_DB_APP_PASSWORD. TEKA_ENV must be test. Every release-lib guard applies unchanged
  * (assertExercise: local host, disposable name, teka_migrator; purpose canonical_rehearsal; teka_app privileges).
- * Output: one JSON report (exclusive create) without URL or secret. Exit 0 ok, 1 refused, 2 unexpected.
+ * Output: one JSON report (exclusive create) without URL or secret. Exit 0 ok, 1 refused (republish_not_unchanged included), 2 usage or unexpected.
  */
 import { createPrivateKey, createPublicKey, generateKeyPairSync, randomUUID, sign } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -148,6 +148,8 @@ async function load(a: Record<string, string[]>) {
       unchanged: count("unchanged"),
       supersedes: pkg.editions.filter((e) => e.supersedes !== null).length,
     });
+    // The idempotence claim (REHEARSAL.md): publishing an already published package changes nothing.
+    if (label === "republish" && (count("published") !== 0 || count("unchanged") !== results.length)) throw new Refused("republish_not_unchanged");
   };
   for (const p of packages) await publishOne(p, "publish");
   const re = a["--republish"]?.[0];
@@ -205,5 +207,5 @@ main(process.argv.slice(2))
     const code = e instanceof Refused ? e.code : e instanceof ReleaseRefused ? `release:${e.code}${e.detail ? `:${e.detail}` : ""}` : (e as { name?: string })?.name === "LocalGuardError" ? "local_guard" : "unexpected_error";
     if (code === "unexpected_error") console.error(String((e as { code?: string })?.code ?? (e as Error)?.name ?? ""));
     console.error(JSON.stringify({ ok: false, code }));
-    process.exit(code === "unexpected_error" ? 2 : 1);
+    process.exit(code === "unexpected_error" || code === "usage" ? 2 : 1);
   });

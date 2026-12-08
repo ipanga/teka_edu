@@ -30,7 +30,7 @@ Enforced by tooling, in order of defence:
 | --- | --- |
 | `publishPackage` / `verifyManifestStore` (release-lib) | a new manifest is refused unless every earlier approved digest is present in the read-only store (`manifest_would_orphan`) |
 | package builder (`scripts/v2/package-builder`, B2) | an id@version already in an earlier manifest keeps its exact SHA-256 (`media_rebind`); `install` never overwrites an existing digest directory (`store_entry_conflict`) |
-| `teka_media_backup.py backup` | refuses (exit 3, nothing written) when a directory recorded by an earlier snapshot is missing (`manifest_root_deleted`) or its files changed (`manifest_root_changed`), when a manifest does not hash to its directory name, when a media file does not hash to its name, or when a DB-approved digest is absent (`required_manifest_missing`) |
+| `teka_media_backup.py backup` | refuses (exit 3, before anything is written; an uninitialised repository is not even created) when a directory recorded by an earlier snapshot is missing (`manifest_root_deleted`) or its files changed (`manifest_root_changed`), when a manifest does not hash to its directory name, when a media file does not hash to its name, when an asset listed in a manifest is absent (`manifest_asset_missing`), or when a DB-approved digest is absent (`required_manifest_missing`); a file changing while it is being copied is refused too (`source_changed_during_backup`, exit 3, after writing started: see § 3 exit codes) |
 | `teka_media_backup.py compare` + `media-history-check.ts` | the release-checklist byte check (§ 5) |
 
 ## 3. The tool
@@ -44,21 +44,47 @@ Repository layout (append-only, content-addressed; safe to sync off-site without
 <repo>/config.json                    format, encryption "none" | "age", public age recipients (fixed at init)
 <repo>/objects/<digest>.tar[.age]     one deterministic tar per manifest directory (sorted, mtime 0, uid 0, 0444), written once
 <repo>/objects/file-<sha>.bin[.age]   top-level regular files of the root (fixture stores: manifests.txt)
-<repo>/objects/db-<sha>.dump[.age]    the matching pg_dump -Fc, when given
+<repo>/objects/db-<sha>.dump.age      the matching pg_dump -Fc, when given (encrypted repositories only)
+<repo>/orphans/                       objects of an interrupted run that could not be re-verified (moved there, never deleted)
 <repo>/index/<digest>.json            integrity manifest: name, bytes, SHA-256 of every file + tar SHA-256 + object SHA-256
 <repo>/snapshots/<UTC>.json           one run: every directory (historical included), root files, DB dump, required digests
 ```
 
 | Command | What it does | Exit |
 | --- | --- | --- |
-| `backup --media-root R --repo P [--encrypt-to RECIPIENTS] [--db-dump F] [--required-digests F] [--label T]` | scans and hashes the whole root, applies the MH-2 checks, stores only new directories (incremental), writes a snapshot | 0, 3 refused |
-| `verify --repo P [--snapshot N\|latest\|all]` | size + SHA-256 of every object and index of the snapshot (no key needed) | 0, 1 |
-| `verify … --deep --identity KEY` | also decrypts and checks every file inside every object against the index | 0, 1 |
-| `restore --repo P --snapshot N --target EMPTY [--identity KEY] [--db-out F]` | restores into a new or empty directory, verifies every file and manifest digest, makes it read-only (0444/0555) | 0, 1, 3 |
-| `compare --repo P --snapshot N --tree DIR` | byte check of a live or restored tree: missing, altered and extra files | 0, 1 |
+| `backup --media-root R --repo P (--encrypt-to RECIPIENTS \| --plaintext) [--db-dump F] [--required-digests F] [--label T] [--identity KEY]` | scans and hashes the whole root (ignoring and reporting `.partial-*` install staging entries), applies the MH-2 checks, stores only new directories (incremental), writes a snapshot and prints its SHA-256 | 0, 2, 3, 4 |
+| `verify --repo P [--snapshot N\|latest\|all] [--expect-snapshot-sha256 H]` | size + SHA-256 of every object and index of the snapshot (no key needed) | 0, 1, 3 |
+| `verify … --deep --identity KEY` | also decrypts and checks every file inside every object against the index | 0, 1, 3 |
+| `restore --repo P --snapshot N --target EMPTY [--identity KEY] [--db-out NEW] [--expect-snapshot-sha256 H]` | restores into a new or empty directory, verifies every file and manifest digest, makes it read-only (0444/0555); a directory failing verification is left as `.corrupt-<digest>`, never under its digest name; the DB dump is written 0600 | 0, 1, 3 |
+| `compare --repo P --snapshot N --tree DIR [--expect-snapshot-sha256 H]` | byte check of a live or restored tree: missing, altered and extra files | 0, 1, 3 |
+| `check-repo --repo P [--require-encrypted]` | the repository exists (and is age-encrypted): `ExecStartPre` of the scheduled unit | 0, 3 |
 
-Unit tests (16, synthetic fictional stores, age tests with a disposable key):
-`python3 -I -m unittest discover -s scripts/v2/media-backup/tests -v`.
+Exit codes: 0 ok; 1 integrity problem found (listed in the JSON); 2 usage; 3 refused (`code` in the JSON); 4 I/O
+failure (`io_failed`, `encrypt_failed`). Refusals of § 2 and every argument/mode refusal happen before any write. A
+failure after writing started (exit 3 `source_changed_during_backup`, or exit 4) writes no snapshot; it can leave
+complete objects or indexes of that run, which the next run reuses (index present) or, for an object without index,
+adopts after a full content check (plaintext repository, or `--identity` given) or moves to `orphans/` and stores again.
+
+Repository mode is fixed at the first run and never implicit:
+
+- the first `backup` needs `--encrypt-to RECIPIENTS` (production) or an explicit `--plaintext` (tests, fixtures)
+  (`encryption_mode_required`);
+- `--db-dump` is refused for a plaintext repository (`db_dump_needs_encryption`);
+- `--encrypt-to` with recipients other than `config.json`'s, or the other mode, is refused (`recipients_mismatch`,
+  `encryption_mode_mismatch`); the scheduled unit passes `--encrypt-to` on every run so a drifted recipients file
+  fails loudly.
+
+Integrity and authenticity. Every name a snapshot can make the tool read or write (directory digests, object names, root
+file names, DB object) is validated before use (`snapshot_invalid`), each index is checked against the snapshot's
+`indexSha256` (`index_altered`), and every output file is created with `O_CREAT|O_EXCL|O_NOFOLLOW`. **age gives
+confidentiality, not authenticity**: anyone who can write to the repository or the bucket can replace a snapshot and its
+objects with a self-consistent forgery encrypted to the public recipient. Therefore record the `snapshotSha256` printed
+by every backup **out of band** (Better Stack heartbeat message body or the production release record, which the
+repository writer cannot edit) and pass it as `--expect-snapshot-sha256` to `restore` (and `verify`/`compare`) before
+trusting a snapshot; the run refuses with `snapshot_sha256_mismatch` otherwise.
+
+Unit tests (30, synthetic fictional stores, age tests with a disposable key), warnings as errors:
+`python3 -I -W error -m unittest discover -s scripts/v2/media-backup/tests -v`.
 
 ## 4. Procedures
 
@@ -71,9 +97,12 @@ after it.
 1. 02:00 UTC: the shared `ovh-db-backup` dumps `teka_production` (after the owner applies
    `deploy/ovh/backup/teka_backup_include.py`, itself still "PREPARED, NOT AUTHORISED").
 2. 02:30 UTC, WEB VPS, root, `systemd` timer (proposal in `systemd/`):
-   `python3 -I teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-v2-media --label daily`
-   (repository initialised once with `--encrypt-to` = the same age recipient as the DB backups; the identity never
-   lives on the VPS). Exit ≠ 0 fails the unit; the Better Stack heartbeat hook marks success only on exit 0.
+   `ExecStartPre= check-repo --repo /srv/tootiye/backup/teka-v2-media --require-encrypted` (the timer never creates a
+   repository), then
+   `python3 -I teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-v2-media --label daily --encrypt-to /etc/teka-edu-ops/media-backup-recipients.txt`
+   (repository initialised once by the owner with `--encrypt-to` = the same age recipient as the DB backups; the
+   identity never lives on the VPS). Exit ≠ 0 fails the unit; the Better Stack heartbeat hook marks success only on
+   exit 0 and carries the printed `snapshotSha256` (out-of-band record, § 3).
 3. After step 2: off-site copy of new repository files to the existing OVH bucket under a separate prefix
    (e.g. `media/teka-v2/`), **copy only, never sync-with-delete**; object lock / retention as decided for the DB prefix.
 4. **After every publication or correction** (not only daily): run step 2 with
@@ -93,9 +122,11 @@ files are tiny and can follow the DB retention (35 days proposed) once a monthly
 ### 4.3 Restore into an empty location
 
 1. Pull the repository (or the needed objects + index + snapshot) from the bucket into a new directory.
-2. `restore --repo REPO --snapshot <UTC>.json --target <new empty dir> --identity <key> --db-out <new file>`; exit 0
-   required (every file re-hashed, every manifest digest checked; tree left read-only).
-3. `compare --repo REPO --snapshot <UTC>.json --tree <restored dir>`; exit 0 required.
+2. `restore --repo REPO --snapshot <UTC>.json --target <new empty dir> --identity <key> --db-out <new file>
+   --expect-snapshot-sha256 <hash recorded out of band for that snapshot>`; exit 0 required (every file re-hashed,
+   every manifest digest checked; tree left read-only; dump 0600). Any `.corrupt-<digest>` directory means exit 1:
+   do not use the tree.
+3. `compare --repo REPO --snapshot <UTC>.json --tree <restored dir> --expect-snapshot-sha256 <same>`; exit 0 required.
 4. Database: restore the matching dump into a NEW database with the reviewed recovery tooling
    (`deploy/ovh/backup/teka_db_recovery.py` / `RECOVERY_RUNBOOK.md`); for a drill, a disposable `teka_test_*` database.
 5. `media-history-check.ts --release-root <restored dir>` against the restored database: every edition ever published
@@ -105,15 +136,24 @@ files are tiny and can follow the DB retention (35 days proposed) once a monthly
 
 ## 5. Release-checklist byte check (MH-2)
 
-Before and after every publication, correction, activation, app/image rollback, host move or restore:
+For every publication, correction, activation, app/image rollback, host move or restore, in this order:
 
-- [ ] `teka_media_backup.py compare --repo <repo> --snapshot latest --tree <TEKA_V2_RELEASE_MEDIA_ROOT>` → exit 0
-      (no missing, altered or extra file in any historical root);
-- [ ] a fresh `backup … --required-digests <approved digests>` → exit 0 (no root deleted or rewritten);
-- [ ] `media-history-check.ts --release-root <root>` → exit 0 (every published edition resolves). Locally against a
-      disposable copy today; a production read-only variant needs its own owner authorization and operator wrapper
-      (`docs/v2-phase07a/MEDIA-HISTORY.md` § Strategy);
-- [ ] no command in the change deletes, moves or rewrites anything under the media root.
+Before the change:
+
+1. [ ] `teka_media_backup.py compare --repo <repo> --snapshot latest --tree <TEKA_V2_RELEASE_MEDIA_ROOT>
+       --expect-snapshot-sha256 <recorded>` → exit 0 (no missing, altered or extra file in any historical root, against
+       the last snapshot, before anything new is added);
+2. [ ] `media-history-check.ts --release-root <root>` → exit 0 (every edition published so far resolves). Locally
+       against a disposable copy today; a production read-only variant needs its own owner authorization and operator
+       wrapper (`docs/v2-phase07a/MEDIA-HISTORY.md` § Strategy);
+3. [ ] no command in the change deletes, moves or rewrites anything under the media root.
+
+After the new manifest directory is installed (and, for a publication, after the publish run):
+
+4. [ ] `backup … --encrypt-to <recipients> --required-digests <approved digests>` → exit 0 (the new directory is
+       stored; no root deleted or rewritten; every approved digest present); record the printed `snapshotSha256`;
+5. [ ] `media-history-check.ts --release-root <root>` → exit 0 (the new editions resolve too);
+6. [ ] `compare --repo <repo> --snapshot latest --tree <root> --expect-snapshot-sha256 <from step 4>` → exit 0.
 
 ## 6. What remains for production (owner-authorized steps, none done)
 
