@@ -32,9 +32,12 @@ class OwnerB1PlusDe(unittest.TestCase):
         self.assertEqual(word_final(self.plan("Awa n’est plus à la maison."), "plus"), "plyz")
 
     def test_plys_s_audible(self):
-        from teka_audio.acoustics import symbol_ms
-        ms = symbol_ms("wˈi, isˈiʲ il iʲ a plˈys də- banˈan, mˈɛm sɛʁˈe.", "a plˈys", PS, runs=4)
-        self.assertGreater(min(ms), 50)
+        # sibilant frames after « ply » before « de »: [plys] has a real [s], the OQLF [ply] form none
+        from teka_audio.acoustics import fricative_after
+        plys = fricative_after("wˈi, isˈiʲ il iʲ a plˈys də- banˈan, mˈɛm sɛʁˈe.", "a plˈys", PS, runs=4)
+        ply = fricative_after("wˈi, isˈiʲ il iʲ a ply də- banˈan, mˈɛm sɛʁˈe.", "a ply", PS, runs=4)
+        self.assertGreaterEqual(min(plys), 30)
+        self.assertLessEqual(max(ply), 10)
 
 
 class LedgerC(unittest.TestCase):
