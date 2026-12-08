@@ -43,7 +43,8 @@ pilots under their historical keys); see `docs/v2-phase07b1/ops/README.md`.
    `inputs.builder.dirty: true`. A production package must have `dirty: false`.
 0b. **Earlier manifests are mandatory.** `--prior-store`/`--prior-manifest` (step 6) or an explicit `--first-release`
    for a month that was never released (recorded as `inputs.firstRelease`); neither → `prior_required`, both →
-   `first_release_conflict`.
+   `first_release_conflict`. Any build that is not `--first-release` also needs a non-empty `--ledger`, otherwise
+   `ledger_required` (review m-5, 2026-12-08: without it every key was re-emitted at version 1).
 2. **Month validator** (`scripts/v2/month.ts`, mode `full`) on that tree: calendar slots, objectives, kinds, rubric,
    cross-month duplicates. Must be OK with every row authored.
 3. **Pinning** exactly as the fixture publish tool does (`media-history.ts pinCandidates`): every requested

@@ -773,6 +773,9 @@ export async function buildMonth(o: BuildMonthOptions) {
     const li = baselineEditionLedgerIssues(o.ledger);
     if (li.length > 0) refuse("baseline_edition_ledger", li.join(" "));
   }
+  // Review m-5 (2026-12-08): a build that is not a first release corrects published lessons, so it needs the ledger
+  // of their pins. Without it every key (the September baselines included) would be re-emitted at version 1.
+  if (!o.firstRelease && (o.ledgerSha256 === null || o.ledger.length === 0)) refuse("ledger_required", "--ledger <pins.json> of the published editions, or --first-release for a month never released");
   // Flag: edition 2 as the correction of edition 1. Default: the edition the ledger already holds (MAJOR-1).
   const baselineEdition: BaselineEdition = baselineFlag ? 2 : spec.name === "september" ? baselineEditionFromLedger(o.ledger) : 1;
   let validator: { ok: boolean; rows: number; authoredValid: number };
