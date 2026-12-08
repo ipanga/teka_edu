@@ -16,8 +16,10 @@
 --      teka_v2_pilot_step_up_required (the whole request rolls back; nothing is consumed). The actor must be the
 --      validated context adult (public.teka_ctx_user()). Operator / migrator writers (signed release tooling,
 --      labelled fixtures) are not the runtime role and are not affected. Lock order: the application locks the
---      session row and its proofs BEFORE the insert (src/server/v2/pilot/editorial.ts); the trigger takes the same
---      locks again (no-op when held), so the order session -> proof holds even if a caller forgets.
+--      session row and its proofs BEFORE the insert (src/server/v2/pilot/editorial.ts), and that pre-lock is what
+--      keeps the order session -> proof: BEFORE ROW triggers fire in name order, so edition_event_guard (route lock,
+--      pointer FOR UPDATE) runs before this trigger. A caller that skipped the pre-lock would still be refused or
+--      served correctly, but in the order route -> session -> proof (deadlock risk, aborted cleanly).
 --   3. Superadmin security functions (owner order 07-C B, C). SECURITY DEFINER, owner teka_migrator, pinned
 --      search_path, EXECUTE for teka_app only. Each first derives the actor from the validated request context
 --      (public.teka_ctx_user(): live session of THIS transaction, MFA staff session within 8 h / 30 min) and

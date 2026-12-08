@@ -83,17 +83,17 @@ describe("migrations", () => {
     // additive: the separate V2 schema; the legacy readiness marker stays 0023), 0025 (V2 Phase 03 additive: the
     // separate pilot schema teka_v2_pilot; the legacy readiness marker still stays 0023).
     // 0026 (V2 Phase 05-B release track), 0027 (V2 Phase 06 calendar learning days) and 0028 (V2 Phase 07-B.1 resumable
-    // flag and fixture history policy) follow; the marker stays 0023.
-    expect(applied.rows[0]!.n).toBe(29);
+    // flag and fixture history policy) and 0029 (V2 Phase 07-C security functions) follow; the marker stays 0023.
+    expect(applied.rows[0]!.n).toBe(30);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 29 });
+    expect(again).toEqual({ applied: 0, total: 30 });
     // ALL includes the reviewed latest: the last recorded migration is the journal's 0025 entry (drizzle stores `when`),
     // directly after the accepted Phase 02 0024.
     const journal = JSON.parse(readFileSync(path.join(MIGRATIONS_FOLDER, "meta/_journal.json"), "utf8")) as { entries: { tag: string; when: number }[] };
     const last = journal.entries[journal.entries.length - 1]!;
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     expect(journal.entries[24]!.tag).toBe("0024_v2_foundations");
-    expect(last.tag).toBe("0028_v2_resume_and_history");
+    expect(last.tag).toBe("0029_v2_security_admin");
     expect((await owner.query<{ w: string }>("select max(created_at)::text as w from drizzle.__drizzle_migrations")).rows[0]!.w).toBe(String(last.when));
     // The legacy readiness marker is unchanged by the V2 migration.
     expect((await owner.query<{ r: string }>("select public.teka_schema_release() as r")).rows[0]!.r).toBe("0023_production_purpose");

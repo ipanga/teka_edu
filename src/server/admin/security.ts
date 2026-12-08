@@ -100,7 +100,8 @@ export function parseAuditFilters(q: URLSearchParams): { ok: true; filters: Audi
     ["since", since],
     ["until", until],
   ] as const) {
-    if (v !== null && (!ISO_INSTANT.test(v) || Number.isNaN(Date.parse(v)))) errors.push({ field, code: "invalid" });
+    // Years 2000-2999 only: a value JavaScript accepts but PostgreSQL refuses must never reach the cast (review M2).
+    if (v !== null && (!ISO_INSTANT.test(v) || !/^2\d{3}-/.test(v) || Number.isNaN(Date.parse(v)))) errors.push({ field, code: "invalid" });
   }
   if (errors.length === 0 && since !== null && until !== null && Date.parse(until) <= Date.parse(since)) errors.push({ field: "until", code: "not_after_since" });
   if (errors.length) return { ok: false, errors };
@@ -155,6 +156,8 @@ export function adminSecurityAbort(e: unknown, requestId: string): Response | nu
   if (pg.code === "40P01" || pg.code === "40001") return problem(409, "version_conflict", { requestId });
   // The 0008 qualification trigger (backstop of the SQL pre-check).
   if (pg.code === "23514" && pg.constraint === "last_superadmin") return problem(409, "last_superadmin", { requestId });
+  // A filter instant PostgreSQL refuses at the cast (out of range / bad format): the caller's input, never a 500.
+  if (pg.code === "22008" || pg.code === "22007") return problem(400, "validation_failed", { requestId, errors: [{ field: "since", code: "invalid" }] });
   return null;
 }
 
@@ -201,6 +204,8 @@ async function guarded(req: Request, run: Run, opts: { body?: z.ZodType; mutatin
 
 /** GET /api/v1/admin/security/staff-grants[?includeRevoked=1] */
 export function staffGrantsHandler(req: Request): Promise<Response> {
+  // Disabled: the generic 404 before any validation (review M1), like the other two routes.
+  if (!adminSecurityConfigured()) return Promise.resolve(problem(404, "not_found"));
   const q = new URL(req.url).searchParams;
   const keys = [...new Set(q.keys())];
   const inc = q.get("includeRevoked");

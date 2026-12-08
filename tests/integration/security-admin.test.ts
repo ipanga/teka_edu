@@ -61,6 +61,9 @@ describe("Superadmin security API (0029)", () => {
       expect(await code(await api.grants(w().superadmin))).toEqual([404, "not_found"]);
       expect(await code(await api.audit(w().superadmin))).toEqual([404, "not_found"]);
       expect(await code(await api.revoke(w().superadmin, randomUUID()))).toEqual([404, "not_found"]);
+      // Review M1: an invalid query string must not reveal the route either.
+      expect(await code(await api.grants(null, "?bogus=1"))).toEqual([404, "not_found"]);
+      expect(await code(await api.audit(null, "?bogus=1"))).toEqual([404, "not_found"]);
     } finally {
       process.env.TEKA_V2_FOUNDATION = "fixture";
     }

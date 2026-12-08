@@ -160,6 +160,8 @@ export function pilotEditorialAbort(e: unknown, requestId: string): Response | n
     return problem(status, code, { requestId, ...(field ? { errors: [{ field: "edition", code: field }] } : {}) });
   }
   if (pg.code === "23503") return problem(422, "validation_failed", { requestId, errors: [{ field: "edition", code: "reference_unknown" }] });
+  // 07-C review M5: a Superadmin revocation of this adult racing this request (deadlock / serialization): nothing was kept.
+  if (pg.code === "40P01" || pg.code === "40001") return problem(409, "version_conflict", { requestId });
   return null;
 }
 

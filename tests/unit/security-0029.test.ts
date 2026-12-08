@@ -33,7 +33,7 @@ describe("docs/v2-phase07c/security/rollback-0029.sql identifies 0029 by its dig
 describe("Superadmin security API (pure parts)", () => {
   it("audit filters: defaults, bounds and refusals", () => {
     expect(parseAuditFilters(new URLSearchParams(""))).toEqual({ ok: true, filters: { before: null, limit: 50, actionPrefix: null, outcome: null, since: null, until: null } });
-    for (const bad of ["limit=0", "limit=101", "limit=abc", "before=0", "action=Admin", "outcome=ok", "since=2026-12-08", "foo=1", "limit=1&limit=2"]) {
+    for (const bad of ["limit=0", "limit=101", "limit=abc", "before=0", "action=Admin", "outcome=ok", "since=2026-12-08", "foo=1", "limit=1&limit=2", "since=0000-01-01T00:00:00Z", "until=1999-12-31T23:59:59Z"]) {
       expect([bad, parseAuditFilters(new URLSearchParams(bad)).ok]).toEqual([bad, false]);
     }
     expect(parseAuditFilters(new URLSearchParams("before=42&limit=100&action=admin.&outcome=denied&since=2026-12-01T00:00:00Z&until=2026-12-09T00:00:00%2B01:00")).ok).toBe(true);
