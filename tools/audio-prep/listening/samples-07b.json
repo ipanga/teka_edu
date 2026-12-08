@@ -4,7 +4,7 @@
  "sections": [
   {
    "id": "A",
-   "title": "Problèmes signalés par l'owner (07-A) : original et corrigé côte à côte",
+   "title": "Problèmes signalés par le propriétaire (07-A) : original et corrigé côte à côte",
    "intro": "L'original est le fichier exact entendu le 8 décembre 2026 (même octets, même SHA-256). Le corrigé est une nouvelle synthèse 07-B, même voix siwis. Une préférence 07-A n'est pas une approbation."
   },
   {
@@ -339,7 +339,7 @@
    "constructed": true,
    "grade": "GS",
    "text": "La lettre C. La lettre H.",
-   "expect": "« cé » puis « hache », séparés. Question à l'owner : dans « « ch » fait « chut » », faut-il dire le son [ʃ:] ou les noms de lettres ?"
+   "expect": "« cé » puis « hache », séparés. Décision du propriétaire (8 décembre) : dans les activités de conscience phonologique, on dit le son [ʃ], pas les noms des lettres (« cé, ache » seulement pour apprendre les lettres)."
   },
   {
    "id": "G-S-DIAG",

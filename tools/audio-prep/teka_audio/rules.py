@@ -151,7 +151,7 @@ def plus_negation(ctx, i):
         on = ctx.next_onset(i)
         return Decision("", "phonemes", "plyz" if on == "vowel" else _ply(ctx, i),
                         "négation ne… plus : [ply], [plyz] devant voyelle ; en fin de groupe écrit plyː (la synthèse "
-                        "ajoutait un [s] parasite, owner 07-B B-NEG)")
+                        "ajoutait un [s] parasite, propriétaire 07-B B-NEG)")
     return None
 
 
@@ -178,7 +178,7 @@ def plus_le_plus_de(ctx, i):
         return None
     if ctx.prev_word(i) in ("le", "la", "les") and ctx.next_word(i) in ("de", "d'"):
         return Decision("", "phonemes", "plˈys",
-                        "« le plus de » (superlatif de quantité) : [plys] demandé par l'owner (07-A U07, U15 ; Phase 01 "
+                        "« le plus de » (superlatif de quantité) : [plys] demandé par le propriétaire (07-A U07, U15 ; Phase 01 "
                         "gs01.q1/q4). L'OQLF ne traite pas ce cas ; à confirmer par une écoute francophone qualifiée")
     return None
 
@@ -189,7 +189,7 @@ def plus_de_quantity(ctx, i):
     return Decision("", "phonemes", "plˈys",
                     "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys] PROPOSÉ pour ne pas "
                     "confondre avec la négation parlée « (il n')y a plus de » [ply]. L'OQLF classe « plus de » en [ply] : "
-                    "choix à trancher par l'owner et une écoute francophone qualifiée (règle désactivable)")
+                    "choix à trancher par le propriétaire et une écoute francophone qualifiée (règle désactivable)")
 
 
 def plus_que(ctx, i):
@@ -197,7 +197,7 @@ def plus_que(ctx, i):
         return None
     if ctx.next_word(i) in ("que", "qu'"):
         return Decision("", "phonemes", "plˈys",
-                        "« plus que » (comparaison de quantité) : [plys] demandé par l'owner (07-A U17) ; l'OQLF note "
+                        "« plus que » (comparaison de quantité) : [plys] demandé par le propriétaire (07-A U17) ; l'OQLF note "
                         "« parfois » [plys]")
     return None
 
@@ -272,7 +272,7 @@ def numbers_cinq_six_dix_huit(ctx, i):
         "huit": {"isolated": "isolé ou pronom : [ɥit]", "det_vowel": "devant voyelle : [ɥit] (enchaînement)",
                  "det_consonant": "déterminant devant consonne : [ɥi]"},
         "cinq": {"isolated": "isolé ou pronom : [sɛ̃k] (OQLF : toujours)", "det_vowel": "devant voyelle : [sɛ̃k] (OQLF)",
-                 "det_consonant": "devant consonne : [sɛ̃k] gardé et tenu (ː) : l'OQLF admet [sɛ̃] et [sɛ̃k], l'owner "
+                 "det_consonant": "devant consonne : [sɛ̃k] gardé et tenu (ː) : l'OQLF admet [sɛ̃] et [sɛ̃k], le propriétaire "
                                   "demande un [k] audible (07-A U12, U16)"},
     }[w][role]
     return Decision("", "phonemes", ph, notes + " — rôle détecté : " + role)
@@ -337,7 +337,7 @@ def voiced_stop_hold(ctx, i):
         return None
     return Decision("", "hold_stop", None,
                     "consonne sonore finale tenue (ː) devant une consonne sourde : la synthèse la dévoisait "
-                    "(« mangues » entendu « manques », owner 07-A U04 ; mesure : experiments.json)")
+                    "(« mangues » entendu « manques », propriétaire 07-A U04 ; mesure : experiments.json)")
 
 
 def final_fricative_hold(ctx, i):
@@ -356,7 +356,7 @@ def final_fricative_hold(ctx, i):
     if not std.endswith("z"):
         return None
     return Decision("", "hold_final", None, "[z] final du mot tenu (zː) devant voyelle : la synthèse l'avalait "
-                    "(« phrase avant » entendu « frav… », owner 07-B B-NEG-REAL)")
+                    "(« phrase avant » entendu « frav… », propriétaire 07-B B-NEG-REAL)")
 
 
 RULES = [
