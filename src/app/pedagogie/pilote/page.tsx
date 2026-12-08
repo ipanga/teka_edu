@@ -96,9 +96,12 @@ export default async function PilotEditorialHome({ searchParams }: { searchParam
           l’évaluation privée ; aucun n’est approuvé par une personne. Rien ici ne vaut publication en production.
         </p>
         <p className="small muted">Vos rôles pour le pilote : {gate.roles.join(", ")}.</p>
-        <p>
+        <p className="ed-links">
           <Link className="btn btn-secondary" href="/pedagogie/pilote/tableau">
             Tableau de bord du programme
+          </Link>
+          <Link className="btn btn-secondary" href="/pedagogie/pilote/journal">
+            Journal des publications
           </Link>
         </p>
       </div>

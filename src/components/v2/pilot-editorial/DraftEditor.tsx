@@ -124,55 +124,55 @@ export function DraftEditor({ actor, seed }: { actor: string; seed: DraftSeed })
         Contenu FICTIF de test uniquement. Une version créée est immuable ; une correction crée la version suivante sur le même itinéraire (niveau, calendrier, date,
         créneau).
       </p>
-      <div className="row">
-        <label>
+      <div className="row ed-form-row">
+        <label className="field">
           Clé de leçon
-          <input value={f.lessonKey} onChange={(e) => set("lessonKey", e.target.value)} readOnly={locked} required />
+          <input className="input" value={f.lessonKey} onChange={(e) => set("lessonKey", e.target.value)} readOnly={locked} required />
         </label>
-        <label>
+        <label className="field field-narrow">
           Version attendue
-          <input type="number" min={1} max={1000} value={f.expectedVersionNo} onChange={(e) => set("expectedVersionNo", Number(e.target.value))} />
+          <input className="input" type="number" min={1} max={1000} value={f.expectedVersionNo} onChange={(e) => set("expectedVersionNo", Number(e.target.value))} />
         </label>
-        <label>
+        <label className="field field-narrow">
           Niveau
-          <select value={f.gradeCode} onChange={(e) => set("gradeCode", e.target.value as DraftSeed["gradeCode"])} disabled={locked}>
+          <select className="select" value={f.gradeCode} onChange={(e) => set("gradeCode", e.target.value as DraftSeed["gradeCode"])} disabled={locked}>
             <option value="PS">PS</option>
             <option value="MS">MS</option>
             <option value="GS">GS</option>
           </select>
         </label>
       </div>
-      <div className="row">
-        <label>
+      <div className="row ed-form-row">
+        <label className="field">
           Calendrier
-          <input value={f.profileId} onChange={(e) => set("profileId", e.target.value)} readOnly={locked} />
+          <input className="input" value={f.profileId} onChange={(e) => set("profileId", e.target.value)} readOnly={locked} />
         </label>
-        <label>
+        <label className="field field-narrow">
           Version du calendrier
-          <input type="number" min={1} value={f.calendarVersionNo} onChange={(e) => set("calendarVersionNo", Number(e.target.value))} readOnly={locked} />
+          <input className="input" type="number" min={1} value={f.calendarVersionNo} onChange={(e) => set("calendarVersionNo", Number(e.target.value))} readOnly={locked} />
         </label>
-        <label>
+        <label className="field">
           Date (septembre)
-          <input type="date" value={f.assignmentDate} onChange={(e) => set("assignmentDate", e.target.value)} readOnly={locked} />
+          <input className="input" type="date" value={f.assignmentDate} onChange={(e) => set("assignmentDate", e.target.value)} readOnly={locked} />
         </label>
-        <label>
+        <label className="field field-narrow">
           Créneau
-          <input type="number" min={1} max={4} value={f.slot} onChange={(e) => set("slot", Number(e.target.value))} readOnly={locked} />
+          <input className="input" type="number" min={1} max={4} value={f.slot} onChange={(e) => set("slot", Number(e.target.value))} readOnly={locked} />
         </label>
       </div>
-      <div className="row">
-        <label>
+      <div className="row ed-form-row">
+        <label className="field">
           Version publiée source (facultatif)
-          <input value={f.sourceReleaseId} onChange={(e) => set("sourceReleaseId", e.target.value)} placeholder="celle du calendrier" />
+          <input className="input" value={f.sourceReleaseId} onChange={(e) => set("sourceReleaseId", e.target.value)} placeholder="celle du calendrier" />
         </label>
-        <label>
+        <label className="field">
           Leçon Phase 02 de base (uuid, facultatif)
-          <input value={f.baseLessonVersionId} onChange={(e) => set("baseLessonVersionId", e.target.value)} />
+          <input className="input" value={f.baseLessonVersionId} onChange={(e) => set("baseLessonVersionId", e.target.value)} />
         </label>
       </div>
-      <label>
+      <label className="field">
         Contenu (JSON « teka-v2-pilot/1 », médias épinglés : mediaId, version, sha256)
-        <textarea className="mono" rows={18} spellCheck={false} value={f.content} onChange={(e) => set("content", e.target.value)} />
+        <textarea className="input mono" rows={18} spellCheck={false} value={f.content} onChange={(e) => set("content", e.target.value)} />
       </label>
       <p className="row">
         {!locked ? (

@@ -4,11 +4,13 @@ import { EditorialShell, EdTitle } from "@/components/editorial/EditorialShell";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { withEditorialPage } from "@/server/pages/editorial";
 import { pilotPageState } from "@/server/v2/pilot/editorial";
+import { pilotReferenceView } from "@/server/v2/pilot/journal";
 import { pilotProgrammeView } from "@/server/v2/pilot/programme";
 
 export const metadata: Metadata = { title: "Programme · tableau de bord" };
 export const dynamic = "force-dynamic";
 
+const DAY_FR = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const MONTH_FR = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 const GRADES = [
   ["PS", "Petite section"],
@@ -42,16 +44,17 @@ const GATES: { id: string; label: string }[] = [
 
 /**
  * TEKA-V2-P07B « Programme » overview of the pedagogical area: the lessons per month and class against the school
- * calendar, the media inventory and its release eligibility, and the open human gates. Read only; the same access as
+ * calendar, the media inventory and its release eligibility, and the open human gates; 07-B.1: the grades, academic years
+ * and calendar versions the platform knows (pilotReferenceView). Read only; the same access as
  * /pedagogie/pilote (MFA staff session, editorial SQL roles, pilot gate).
  */
 export default async function ProgrammeDashboard() {
   const page = await withEditorialPage(async ({ tx, scope }) => {
     const gate = await pilotPageState(tx, scope);
-    return { gate, view: gate.state === "ok" ? await pilotProgrammeView(tx) : null };
+    return { gate, view: gate.state === "ok" ? await pilotProgrammeView(tx) : null, ref: gate.state === "ok" ? await pilotReferenceView(tx) : null };
   });
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
-  const { view } = page.data;
+  const { view, ref } = page.data;
   const crumbs = [
     { href: "/pedagogie", label: "Paquets mensuels" },
     { href: "/pedagogie/pilote", label: "Éditions" },
@@ -111,6 +114,58 @@ export default async function ProgrammeDashboard() {
               </table>
             </div>
           </section>
+          {ref ? (
+            <section className="card stack" aria-labelledby="ref-h">
+              <h2 id="ref-h">Classes, années scolaires et calendriers</h2>
+              <p className="muted">Données de référence, en lecture seule. Les modifier reste une opération d’exploitation encadrée (hors de cette page).</p>
+              <div className="table-wrap">
+                <table className="data-table">
+                  <caption className="sr-only">Classes</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Classe</th>
+                      <th scope="col">Code</th>
+                      <th scope="col">État</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ref.grades.map((g) => (
+                      <tr key={g.code}>
+                        <td>{g.displayName}</td>
+                        <td>{g.code}</td>
+                        <td>{g.active ? <span className="tag">active</span> : <span className="tag tag-ochre">inactive</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="table-wrap">
+                <table className="data-table">
+                  <caption className="sr-only">Années scolaires et versions de calendrier</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Année scolaire</th>
+                      <th scope="col">Du … au …</th>
+                      <th scope="col">Calendriers (version, état de la publication)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ref.academicYears.map((y) => (
+                      <tr key={y.id}>
+                        <td>{y.id}</td>
+                        <td>
+                          {DAY_FR.format(new Date(`${y.startDate}T00:00:00Z`))} – {DAY_FR.format(new Date(`${y.endDate}T00:00:00Z`))}
+                        </td>
+                        <td>
+                          {ref.calendars.filter((c) => c.academicYearId === y.id).map((c) => `${c.profileId} v${c.versionNo} (${c.releaseStatus === "published" ? "publié" : c.releaseStatus})`).join(" · ") || "—"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
           <section className="card stack" aria-labelledby="media-h">
             <h2 id="media-h">Médias</h2>
             {view.media ? (
