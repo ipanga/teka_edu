@@ -11,6 +11,7 @@ import { TextField } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { HOUSEHOLD_NAME_MAX, type HouseholdCreated } from "@/shared/contracts/households";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
+import { familyHref } from "@/shared/links";
 
 /**
  * Creates the initial household (POST /api/v1/households). One Idempotency-Key per form
@@ -22,9 +23,9 @@ export function OnboardingForm() {
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<HouseholdCreated | null>(null);
   const [key] = useState(() => crypto.randomUUID());
-  const headingRef = useFocusOnReveal<HTMLHeadingElement>(done, true);
+  const headingRef = useFocusOnReveal<HTMLHeadingElement>(done !== null, true);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -38,7 +39,7 @@ export function OnboardingForm() {
     const r = await postJson<HouseholdCreated>("/api/v1/households", { displayName: name.trim() || null }, { "Idempotency-Key": key });
     if (r.ok) {
       setBusy(false);
-      setDone(true);
+      setDone(r.data ?? { id: "", role: "owner", version: 0 });
       return;
     }
     if (r.problem?.code === "initial_household_exists") {
@@ -74,8 +75,13 @@ export function OnboardingForm() {
           Votre foyer est prêt
         </h2>
         <p className="muted">Vous en êtes propriétaire. Il est privé : personne d’autre ne peut le voir.</p>
+        {/* TEKA-V2-P07B: the next step is the first child (its class, then its games); « Mes enfants » stays available. */}
+        <p>Prochaine étape : ajoutez votre enfant et choisissez sa classe.</p>
         <div className="row">
-          <Link className="btn btn-primary btn-lg" href="/app">
+          <Link className="btn btn-primary btn-lg" href={familyHref("/app/enfants/ajouter", done.id || null)}>
+            <Icon name="plus" /> Ajouter mon premier enfant
+          </Link>
+          <Link className="btn btn-secondary" href={familyHref("/app", done.id || null)}>
             Aller à Mes enfants
           </Link>
         </div>

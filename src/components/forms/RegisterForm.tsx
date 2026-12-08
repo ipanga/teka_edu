@@ -140,11 +140,13 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
             <CheckboxChoice id="reg-privacy" checked={privacy} onChange={setPrivacy} error={fieldError(errors, "reg-privacy")} disabled={busy}>
               J’ai lu la politique de confidentialité et j’accepte que mes données et celles des enfants que j’ajoute soient hébergées au Canada et sauvegardées en France (OVHcloud), et transmises à Cloudflare et Resend, hors de la RDC, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent.
             </CheckboxChoice>
-            <p className="small">
+            {/* TEKA-V2-P07B: a <div>, not a <p>: the buttons carry a <dialog>, which the HTML parser never keeps inside a
+                <p> (it closes the paragraph first), so the server HTML did not match React's tree (React error 418). */}
+            <div className="small">
               <LegalDialogButton doc="confidentialite">Lire la politique de confidentialité</LegalDialogButton>
               {" · "}
               <LegalDialogButton doc="conditions">Lire les conditions d’utilisation</LegalDialogButton>
-            </p>
+            </div>
           </fieldset>
           <Button type="submit" size="lg" loading={busy} loadingLabel="Création du compte…">
             Créer mon compte
