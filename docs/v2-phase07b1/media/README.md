@@ -106,7 +106,7 @@ Reading:
 
 ## 4. Tests and runs
 
-See § Results below for exit codes and counts (filled from the receipts).
+Exit codes and counts: § Results.
 
 - `tests/unit/v2-pilot-media-order.test.ts` (new, 8 tests): seven fictional packages (SEP, OCT, DEC; NOV v1/v5 with the
   same ids re-bound — historical; JAN v1/v2 — correction with superseded v1 and corrected v2). All 120 orders of five
@@ -120,6 +120,24 @@ See § Results below for exit codes and counts (filled from the receipts).
   production approval listing 512 digests verifies, 513 is refused.
 - App instance (port 4611, DB `teka_test_p07b1_media` = clone of the owner preview DB, the owner preview's media store
   read-only, build of this branch): see § Results.
+
+## Results (receipts under `teka_edu-evidence/phase07b1/media/`)
+
+| check | result | receipt |
+|---|---|---|
+| typecheck `tsc --noEmit -p .` | exit 0 | run in session after each change (last on `1e91fa1` + this doc) |
+| lint `eslint --max-warnings=0 src scripts tests` | exit 0 | idem (docs/ is outside the lint and tsconfig scope; the bench ran with tsx) |
+| unit, full (`vitest --project unit`) | exit 0, 74 files, **1672 passed** | `unit.log`, `unit.exit` |
+| release selftest (`scripts/v2/release.selftest.ts`) | exit 0 (offline, production, manifest-store guards OK) | `release-selftest.txt` |
+| integration, full (`npm run test:integration`, disposable `teka_ci*`) | exit 0, 51 files passed / 2 skipped, **920 passed / 28 skipped** | `integration/` (`head.txt` = `0509a5b`; `media-history.ts` report field was added during the run) |
+| synthetic benchmark N = 6…512 | exit 0, every lesson resolved, every editorial check passed | `bench/bench.json`, `bench/exit` |
+| app build (standalone, this branch) | exit 0 | `build.exit`, `build-head.txt` |
+| every published edition of the owner-DB clone through the app resolver, 6 orders (`media-history-check`) | exit 0 ×6: **323/323 editions resolved** (Sep 69, Oct 66, Nov 63, Dec 66, Jan 59), 189 with learner rows, 6,021 files SHA-256-verified; per-edition chosen manifest **identical across the 6 orders**; MS `LSN2-MS-0103` / `LSN2-MS-0112` v1 (superseded) and v2 (corrected) all resolve, 26 files each | `history-check/summary.txt`, `compare.json` |
+| HTTP on the app instance (4611, DB `teka_test_p07b1_media`, store read-only), 5 runs with 4 orders (preview, January v2 last, reversed, shuffled; preview twice) | identical in every order: Bisi's superseded `LSN2-MS-0112` v1 run history 26/26 media served and SHA-256-checked; library Amani PS 1,639/1,639 and Bisi MS 1,820/1,820 media served (Sep → day, corrected titles listed 2/2); editorial `/validate` of both corrected MS contents `available_private_evaluation`, 0 media issues, in every order (including January v2 listed LAST, the order the old `store[0]` check refused) | `http/summary.txt`, `http/*.json`, `http/orders-summary.txt` |
+
+Not covered over HTTP: the v2 editions and the superseded `LSN2-MS-0103` v1 have no run for the probed child, so the
+daily route returns no session for them (expected); they are covered by the library (v2) and by the app-resolver check
+above (all four). No mutation route was called. No browser screenshot, no listening, no human gate.
 
 ## 5. Limits and open points
 
