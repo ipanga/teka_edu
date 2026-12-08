@@ -114,6 +114,8 @@ export type EditionMediaResult = {
   attempts: number;
   /** Index (in the served list) of the manifest the server would use, or null. */
   manifest: number | null;
+  /** The chosen manifest's SHA-256 (fixture store / canonical), independent of the listing position. */
+  manifestSha256?: string | null;
   mediaUses: number;
   digestsVerified: number;
   issues: string[];
@@ -178,7 +180,7 @@ export async function checkEditionMedia(rows: readonly EditionMediaRow[], store:
       if (ok) verified += 1;
       else issues.push(`bytes_unverified:${sha.slice(0, 12)}`);
     }
-    results.push({ ...base, manifest: at, mediaUses: uses.length, digestsVerified: verified, issues });
+    results.push({ ...base, manifest: at, manifestSha256: idx.manifestSha256 ?? null, mediaUses: uses.length, digestsVerified: verified, issues });
   }
   const bad = results.filter((r) => r.issues.length > 0);
   return {
