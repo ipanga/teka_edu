@@ -35,7 +35,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .choice { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
 .choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--leaf); }
 .unclear-box input { accent-color: var(--terra); }
-.status { color: var(--ink-soft); font-size: .9rem; }
+.status { color: var(--ink-soft); font-size: .9rem; overflow-wrap: anywhere; }
 .nopref { margin-top: .4rem; }
 .foot { color: var(--ink-soft); font-size: .85rem; }
 audio { display: none; }
