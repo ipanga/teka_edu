@@ -119,26 +119,26 @@ export const FAMILY_COPY = {
   disabled: "Le pilote n’est pas activé dans cette base de démonstration. Rien n’est proposé pour le moment.",
 
   // Placement.
-  placementHeading: "Niveau pilote",
+  placementHeading: "Classe de l’enfant",
   placement: (source: PilotPlacementSource, grade: string | null): string => {
     switch (source) {
       case "v2_enrollment":
         return grade ? `${grade}, choisi pour le pilote.` : "Niveau choisi pour le pilote.";
       case "v1_level_mapping":
         return grade
-          ? `${grade}, repris de l’inscription actuelle de l’enfant (correspondance de démonstration).`
-          : "Repris de l’inscription actuelle de l’enfant (correspondance de démonstration).";
+          ? `${grade} : à confirmer. Les jeux apparaissent dès que vous confirmez la classe ci-dessous.`
+          : "Classe à confirmer : les jeux apparaissent dès que vous la confirmez ci-dessous.";
       case "none":
-        return "Aucun niveau pilote pour l’instant.";
+        return "Classe pas encore choisie.";
       case "unavailable":
         return "Le calendrier de ce profil n’est pas utilisable pour le pilote pour le moment.";
     }
   },
   placementCalendar: (profileId: string, versionNo: number, year: string) => `Calendrier ${profileId}, version ${versionNo}, année ${year}.`,
-  placementOwnerHint: "Vous pouvez choisir le niveau pilote de l’enfant. Cela ne change pas son inscription habituelle.",
-  placementReadOnly: "Seul le propriétaire du foyer peut choisir le niveau pilote.",
-  enrollLegend: "Choisir le niveau pilote",
-  enrollSubmit: "Enregistrer le niveau pilote",
+  placementOwnerHint: "Choisissez la classe de l’enfant à l’école (Petite, Moyenne ou Grande section), puis confirmez.",
+  placementReadOnly: "Seul le propriétaire du foyer peut choisir la classe de l’enfant.",
+  enrollLegend: "Classe de l’enfant",
+  enrollSubmit: "Confirmer la classe",
   enrollChange: "Changer le niveau pilote",
   enrollSaving: "Enregistrement du niveau…",
   enrollDone: "Niveau pilote enregistré.",
@@ -154,7 +154,7 @@ export const FAMILY_COPY = {
   // Plans.
   plansHeading: (day: string) => `Leçons pilotes du ${day}`,
   plansEmpty: "Aucune leçon pilote n’est prévue ce jour-là pour ce niveau.",
-  plansNeedPlacement: "Les leçons pilotes apparaîtront une fois le niveau pilote choisi.",
+  plansNeedPlacement: "Les jeux de l’enfant apparaîtront ici dès que sa classe sera confirmée.",
   planMeta: (grade: string, day: string, count: number, vacation = false) =>
     `${grade} · ${day} · ${count} activité${count > 1 ? "s" : ""}${vacation ? " · facultative (vacances)" : ""}`,
   runNone: "Pas encore commencée",

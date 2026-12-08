@@ -56,6 +56,9 @@ DCTX=$(docker context show) || die "docker context unavailable"
 [[ "$DCTX" =~ ^(desktop-linux|default)$ ]] || die "active docker context '$DCTX' is not local: refusing"
 DEP=$(docker context inspect "$DCTX" --format '{{.Endpoints.docker.Host}}') || die "docker context endpoint unavailable"
 case "$DEP" in unix:///var/run/docker.sock|unix://"$HOME"/.docker/run/docker.sock) ;; *) die "docker context '$DCTX' points at '$DEP', not a local socket: refusing";; esac
+export DOCKER_HOST="$DEP"; unset DOCKER_CONTEXT   # review Q-4: pinned for the whole run, child scripts included
+DNAME=$(docker info --format '{{.Name}}') || die "docker daemon unavailable"
+[[ "$DNAME" =~ ^(docker-desktop|colima|orbstack|$(hostname -s))$ ]] || die "docker daemon '$DNAME' is not the local Docker Desktop: refusing"
 # Review R-6: the kit must be committed (its commit is recorded), unless --allow-dirty-kit (then status + diff are recorded).
 KIT_HEAD=$(git -C "$REPO" rev-parse HEAD)
 KIT_DIRTY=$(git -C "$REPO" status --porcelain -- scripts/v2/phase05c-rehearsal)

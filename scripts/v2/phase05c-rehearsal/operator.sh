@@ -657,6 +657,7 @@ case "$CMD" in
     [ -n "$RUN" ] || RUN=$(mktemp -d "${TMPDIR:-/tmp}/teka-p05c-operator.XXXXXX")
     # A smoke rig that already exists belongs to someone else (a running smoke): refuse BEFORE doing anything, remove nothing.
     docker network inspect "$RB_NET_DB" >/dev/null 2>&1 && die "$RB_NET_DB exists (a smoke rig is up): not touching it; use 'stage --run-dir' for a finished --keep smoke"
+    docker_endpoint_guard   # review Q-3: the cleanup below must not reach a non-local daemon either
     # The base smoke is the unmodified run.sh.
     rc=0; bash "$RUNSH" smoke --keep --run-dir "$RUN" ${SMOKE_ARGS[@]+"${SMOKE_ARGS[@]}"} || rc=$?
     if [ "$rc" != 0 ]; then

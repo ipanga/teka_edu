@@ -142,15 +142,31 @@ function loadCandidates(batch) {
 }
 
 /** A manifest.json outside the repository, validated into the server's index structure. */
+/** SHA-256 of the exact manifest bytes that were parsed and validated, in load order (review Q-1/Q-2: same bytes, no path). */
+const checkedManifests = [];
 async function loadIndex(manifestFile, label) {
   if (path.basename(manifestFile) !== "manifest.json") refuse(`${label}:must_be_named_manifest.json`);
   const { real } = externalFile(manifestFile, label, PILOT_MEDIA_MANIFEST_MAX_BYTES);
-  const raw = readJson(real, label);
+  let bytes;
   try {
-    return await buildPilotMediaIndex(raw, path.dirname(real));
+    bytes = readFileSync(real);
+  } catch {
+    return refuse(`${label}:unreadable`);
+  }
+  let raw;
+  try {
+    raw = JSON.parse(bytes.toString("utf8"));
+  } catch {
+    return refuse(`${label}:invalid_json`); // never echo a parse error: it can quote the file
+  }
+  let index;
+  try {
+    index = await buildPilotMediaIndex(raw, path.dirname(real));
   } catch {
     return refuse(`${label}:invalid`);
   }
+  checkedManifests.push({ role: label, sha256: createHash("sha256").update(bytes).digest("hex") });
+  return index;
 }
 
 /** Pins a COPY of every lesson to the cloned manifest's exact (mediaId, version) entries, bytes verified. */
@@ -377,7 +393,7 @@ function writeReceipt(file, args, rows, outcome) {
     origin: ORIGIN,
     batch: args.batch,
     mode: `${args.correct ? "correct-" : ""}${args.publish ? "publish" : "plan"}`,
-    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort(), servedManifests: 1 + args.served.length, manifestSha256: [args.manifest, ...args.served].map((m) => ({ path: m, sha256: createHash("sha256").update(readFileSync(m)).digest("hex") })) } } : {}),
+    ...(args.correct ? { resumeRequest: { policy: args.resume.policy, defectsDeclared: args.resume.defects === null ? null : [...args.resume.defects].sort(), servedManifests: 1 + args.served.length, manifestSha256: checkedManifests.map((m) => ({ ...m })) } } : {}),
     scope: SCOPE,
     humanMediaApproval: "none",
     outcome,

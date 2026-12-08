@@ -123,7 +123,9 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
 
   const view = phase.kind === "ready" ? phase.view : null;
   const childHomeAvailable =
-    view !== null && view.enabled && view.access.canWrite && (view.placement.source === "v2_enrollment" || view.placement.source === "v1_level_mapping");
+    // Phase 07-A (owner test UX-B1): only a V2 enrollment can store a run; a V1 level mapping alone opens the parent
+    // screen, where the class is confirmed in one step, instead of a child home that wrongly said "no game today".
+    view !== null && view.enabled && view.access.canWrite && view.placement.source === "v2_enrollment";
   const screen = phase.kind !== "ready" ? phase.kind : open?.mode === "play" ? "play" : parentAsked || !childHomeAvailable ? "parent" : "home";
   const openLesson = open?.session.lessonVersionId ?? null;
 
@@ -595,7 +597,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
                   </Notice>
                 ) : null}
                 {v.plans.length === 0 ? (
-                  <p className="muted">{v.placement.source === "none" || v.placement.source === "unavailable" ? C.plansNeedPlacement : C.plansEmpty}</p>
+                  <p className="muted">{v.placement.source === "v2_enrollment" ? C.plansEmpty : C.plansNeedPlacement}</p>
                 ) : (
                   <ul className={f.planList} role="list" aria-label={C.plansHeading(dayFr)}>
                     {v.plans.map((p) => (
