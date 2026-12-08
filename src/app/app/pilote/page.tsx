@@ -9,6 +9,7 @@ import { Brand, OriginalIcon } from "@/components/v2/pilot-family/original";
 import f from "@/components/v2/pilot-family/pilot-family.module.css";
 import "@/components/v2/pilot-family/pilot-immersive.css";
 import "@/components/v2/pilot-phase01/phase01.css";
+import { Icon } from "@/components/ui/Icon";
 import { canUseV2 } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
@@ -54,6 +55,21 @@ export default async function PilotEntryPage({ searchParams }: { searchParams: P
         <div className="screen screen--parent">
           <header className="parent-bar">
             <Brand mascotSrc={mascotSrc} />
+            {/* TEKA-V2-P07B: this page is the family home; the adult pages stay one tap away. */}
+            <nav className={f.parentNav} aria-label="Espace parents">
+              <Link className={`btn btn--soft ${f.linkButton}`} href={familyHref("/app/pilote/calendrier", hid)}>
+                <Icon name="calendar" />
+                Calendrier
+              </Link>
+              <Link className={`btn btn--soft ${f.linkButton}`} href={familyHref("/app/pilote/progression", hid)}>
+                <Icon name="chart" />
+                Progression
+              </Link>
+              <Link className={`btn btn--soft ${f.linkButton}`} href={familyHref("/app/compte", hid)}>
+                <Icon name="user" />
+                Mon compte
+              </Link>
+            </nav>
           </header>
           <div className="parent-body">
             <h1 tabIndex={-1}>{C.entryTitle}</h1>

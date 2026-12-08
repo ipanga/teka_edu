@@ -14,7 +14,9 @@ export const metadata: Metadata = { title: "Calendrier" };
 
 const MONTH_FR = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 const WEEKDAYS = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."];
-const STATUS_FR = { new: "à faire", "in-progress": "en cours", completed: "terminée" } as const;
+const STATUS_FR = { new: "à faire", "in-progress": "en cours", completed: "terminé" } as const;
+/** A past game never played is not late: it is simply « pas joué » (nothing to catch up). */
+const statusFr = (status: keyof typeof STATUS_FR, when: PilotCalendarDay["when"]) => (status === "new" && when === "past" ? "pas joué" : STATUS_FR[status]);
 
 function monthLabel(month: string): string {
   const s = MONTH_FR.format(new Date(`${month}-01T00:00:00Z`));
@@ -29,7 +31,7 @@ function dayText(d: PilotCalendarDay): string {
       const optional = d.kind === "vacation_lesson" ? " (vacances : facultatif)" : "";
       if (d.when === "future") return `jeu prévu${optional}`;
       if (d.lessons.length === 0) return `pas de jeu disponible${optional}`;
-      return d.lessons.map((l) => `${l.titleFr} : ${STATUS_FR[l.status]}`).join(" ; ") + optional;
+      return d.lessons.map((l) => `${l.titleFr} : ${statusFr(l.status, d.when)}`).join(" ; ") + optional;
     }
     case "weekend":
       return "week-end";
@@ -134,10 +136,10 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                   `is-${d.kind}`,
                   d.when === "today" ? "is-today" : "",
                   d.beforeStart ? "is-before" : "",
-                  done ? "is-done" : going ? "is-going" : lesson && d.when !== "future" && d.lessons.length > 0 ? "is-todo" : "",
+                  done ? "is-done" : going ? "is-going" : lesson && d.when === "today" && d.lessons.length > 0 ? "is-todo" : lesson && d.when === "past" && d.lessons.length > 0 ? "is-unplayed" : "",
                 ].join(" ");
                 const label = `${pilotDayFr(d.date)}${d.when === "today" ? " (aujourd’hui)" : ""} : ${dayText(d)}`;
-                const mark = done ? "✓" : going ? "◐" : lesson && d.when !== "future" && d.lessons.length > 0 ? "●" : lesson && d.when === "future" ? "·" : "";
+                const mark = done ? "✓" : going ? "◐" : lesson && d.when === "today" && d.lessons.length > 0 ? "●" : lesson && d.when === "past" && d.lessons.length > 0 ? "○" : lesson && d.when === "future" ? "·" : "";
                 const inner = (
                   <>
                     <span className="v2-cal__n" aria-hidden="true">
@@ -172,7 +174,10 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                 <span className="v2-cal__mark is-going">◐</span> en cours
               </li>
               <li>
-                <span className="v2-cal__mark is-todo">●</span> à faire
+                <span className="v2-cal__mark is-todo">●</span> à faire aujourd’hui
+              </li>
+              <li>
+                <span className="v2-cal__mark is-unplayed">○</span> pas joué (rien à rattraper)
               </li>
               <li>
                 <span className="v2-cal__mark">·</span> à venir
@@ -191,7 +196,7 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                       <Link href={lessonHref(d)}>
                         <span className="v2-cal__date">{pilotDayFr(d.date)}</span>
                         <span className="v2-cal__title">{l.titleFr}</span>
-                        <span className={`v2-status is-${l.status}`}>{STATUS_FR[l.status]}</span>
+                        <span className={`v2-status is-${l.status === "new" && d.when === "past" ? "unplayed" : l.status}`}>{statusFr(l.status, d.when)}</span>
                         {d.kind === "vacation_lesson" ? <span className="v2-status">facultatif</span> : null}
                       </Link>
                     </li>

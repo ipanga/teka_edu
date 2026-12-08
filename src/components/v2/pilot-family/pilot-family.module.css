@@ -159,3 +159,7 @@ button.homeSound.homeSound:disabled {
     border-color: GrayText;
   }
 }
+
+/* TEKA-V2-P07B: parent links in the « Qui joue ? » bar (calm, wraps on phones). */
+.parentNav { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; justify-content: flex-end; }
+.parentNav :global(.btn) { min-height: 44px; font-size: 16px; padding: 6px 14px; border-width: 3px; }

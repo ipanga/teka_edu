@@ -22,15 +22,26 @@ const STATUS_FR: Record<LibraryStatus, string> = { new: "Nouveau", "in-progress"
 
 type Playing = { entry: LibraryEntry; n: number; run: ReturnType<typeof createRevisionRun> };
 
+const MONTH_FR = new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" });
+function monthName(m: string): string {
+  const s = MONTH_FR.format(new Date(`${m}-01T00:00:00Z`));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 export interface PilotLibraryProps {
   view: LibraryView;
+  /** TEKA-V2-P07B: month shown first (YYYY-MM, e.g. from the calendar); default: the latest month listed. */
+  initialMonth?: string | null;
   homeHref: string;
   switchHref: string;
   mascotSrc?: string;
 }
 
-export function PilotLibrary({ view, homeHref, switchHref, mascotSrc }: PilotLibraryProps) {
+export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMonth = null }: PilotLibraryProps) {
   const [playing, setPlaying] = useState<Playing | null>(null);
+  // TEKA-V2-P07B (UX-4 / M3): one month at a time instead of the whole year on one very long page.
+  const months = [...new Set(view.entries.map((e) => e.date?.slice(0, 7)).filter((m): m is string => !!m))].sort();
+  const [month, setMonth] = useState<string | null>(initialMonth && months.includes(initialMonth) ? initialMonth : (months.at(-1) ?? null));
   const [muted, setMuted] = useState(false);
   const [audio] = useState(() => createPilotAudioController());
   const heard = useSyncExternalStore(audio.subscribe, audio.getState, audio.getState);
@@ -96,7 +107,8 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc }: PilotLib
   };
   const heardEntry = view.entries.find((e) => e.lessonVersionId === heard.clipId) ?? null;
   const silentText = heardEntry?.intro && (heard.status === "error" || heard.status === "blocked") ? heardEntry.intro.transcriptFr : null;
-  const shelves = LIBRARY_DOMAINS.map((d) => ({ ...d, entries: view.entries.filter((e) => e.domain === d.code) })).filter((s) => s.entries.length > 0);
+  const shown = month === null ? view.entries : view.entries.filter((e) => e.date?.startsWith(month));
+  const shelves = LIBRARY_DOMAINS.map((d) => ({ ...d, entries: shown.filter((e) => e.domain === d.code) })).filter((s) => s.entries.length > 0);
 
   return (
     <div className="teka-phase01" ref={rootRef} data-pilot-immersive="">
@@ -137,6 +149,15 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc }: PilotLib
           ) : null}
           <p>Ici on rejoue pour s’entraîner : rien n’est enregistré.</p>
         </div>
+        {months.length > 1 ? (
+          <nav className="month-pick" aria-label="Choisir le mois">
+            {months.map((m) => (
+              <button key={m} type="button" className="btn btn--soft" aria-pressed={m === month} onClick={() => setMonth(m)}>
+                {monthName(m)}
+              </button>
+            ))}
+          </nav>
+        ) : null}
         <p role="status">{silentText ? `Le son ne marche pas. ${silentText}` : null}</p>
         {!view.canPlay && view.entries.length > 0 ? <p className="empty-note">Consultation seule : les jeux de cet enfant ne peuvent pas être lancés avec votre accès.</p> : null}
         {shelves.length === 0 ? <p className="empty-note">Aucun jeu disponible dans la bibliothèque pour le moment.</p> : null}
@@ -150,7 +171,7 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc }: PilotLib
                     <span className="act-card__art">
                       {e.cover ? (
                         <CoverFrame>
-                          <img src={e.cover.src} alt="" width={e.cover.widthPx} height={e.cover.heightPx} />
+                          <img src={e.cover.src} alt="" width={e.cover.widthPx} height={e.cover.heightPx} loading="lazy" decoding="async" />
                         </CoverFrame>
                       ) : null}
                     </span>

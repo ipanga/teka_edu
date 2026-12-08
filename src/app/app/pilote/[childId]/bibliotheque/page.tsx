@@ -49,6 +49,7 @@ export default async function PilotLibraryPage({
         homeHref={familyHref(`/app/pilote/${child.id}`, hid)}
         switchHref={familyHref("/app/pilote", hid)}
         mascotSrc={mascotSrc ?? undefined}
+        initialMonth={typeof sp.mois === "string" ? sp.mois : null}
       />
     </AppShell>
   );

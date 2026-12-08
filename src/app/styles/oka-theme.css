@@ -39,6 +39,8 @@ html[data-theme="oka"] {
 
 html[data-theme="oka"] :where(h1, h2) { font-weight: 800; letter-spacing: -0.005em; color: var(--oka-ink); }
 html[data-theme="oka"] .brand-name { font-weight: 800; }
+html[data-theme="oka"] .brand-mark circle { fill: var(--oka-leaf); }
+html[data-theme="oka"] .sidebar { min-height: 100dvh; }
 html[data-theme="oka"] .brand-name em { color: var(--oka-leaf); }
 
 /* Cards and panels: white paper, soft brown outline, the sticker shadow. */
@@ -138,6 +140,8 @@ html[data-theme="oka"] .tag-ochre { background: var(--oka-sun-soft); color: #6E4
 .v2-status.is-completed { background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
 .v2-status.is-in-progress { background: #E2F0FB; color: var(--oka-sky-deep); }
 .v2-status.is-new { background: #FFF3D6; color: #6E4A12; }
+.v2-status.is-unplayed { background: #F3EEE3; color: var(--oka-ink-soft); }
+.v2-cal__day.is-unplayed .v2-cal__mark, .v2-cal__mark.is-unplayed { color: var(--oka-ink-soft); }
 @media (max-width: 560px) {
   .v2-cal__grid { gap: 3px; }
   .v2-cal__day, .v2-cal__link { min-height: 48px; }

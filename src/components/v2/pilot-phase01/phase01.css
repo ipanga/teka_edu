@@ -441,3 +441,8 @@
   .teka-phase01 .option:hover:not(:disabled):not(:active):not(.is-out),
   .teka-phase01 .discover-card:hover { transform: none; }
 }
+
+/* TEKA-V2-P07B: library month picker (not in the Phase 01 prototype; same button language). */
+.teka-phase01 .month-pick { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 16px 18px; }
+.teka-phase01 .month-pick .btn { min-height: 48px; font-size: 18px; padding: 6px 18px; }
+.teka-phase01 .month-pick .btn[aria-pressed="true"] { background: var(--sun); }
