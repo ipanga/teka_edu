@@ -18,4 +18,11 @@ installation or restore drill.
 
 ## Fix status
 
-(Filled in by the integrator after the ops fixes are merged.)
+Merged into the integration branch at 01f3013 (ops commits bd22890, f7a11a5, 2c3a11f). M1–M4 and minors 1–4, 6–8,
+10, 11 fixed, each with a regression test except minor 4 (fsync, not deterministically testable) and minor 7 (docs).
+Fail-before evidence: `teka_edu-evidence/phase07b-ops/review-fixes-before/` (python 13 failing, builder 3 failing
+before the fix). After: Python 30 OK, builder 16/16, unit 1663, typecheck and lint clean
+(`phase07b-ops/checks-f7a11a5/exit`); rehearsal 81/81 steps, exit 0
+(`phase07b-ops/rehearsal-20261208T110657Z/exit`), including the new refusals. Minors 9, 12 and the notes are
+documented as known limits in `docs/v2-phase07b/ops/README.md`. Not exercised by the rehearsal: dirty-builder refusal
+and M1 recovery (unit tests only). The fixes were re-checked by a second fresh-context review: see below.

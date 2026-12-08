@@ -24,9 +24,21 @@ and minors 1–8, 10, 11 (details in MEDIA-BACKUP.md § 3 and PACKAGE-BUILDER.md
 
 Known limits (documented, no code change):
 
-- **Review items 9 and 12 and the review NOTES.** The coordinator asked for them to be listed here as known limits, but
-  their text was not included in the message passed to this session, so they are **not restated here**. They must be
-  copied from the review report itself; this entry stays open until then.
+- **Review 9: the ledger is not tied to real publication.** `ledger` is an operator file and can be run on a package
+  that was never published; nothing compares it with `teka_v2_pilot.lesson_edition`. A correction build with such a
+  ledger silently leaves out "unchanged" lessons that were never published, and a ledger lesson missing from the month
+  is ignored. Before production: derive the ledger from the operator receipt or a DB export, or check it against the
+  database before publishing.
+- **Review 12: package write durability.** No fsync of the written package; a leftover `<out>.partial-<pid>` with the
+  same PID fails with EEXIST; `renameSync` could replace an empty directory created at `<out>` after the existence
+  check. "Byte-identical" covers bytes, not file modes (umask).
+- **Review notes.** (a) The load rehearsal uses `withRehearsal(publishPackage)` with a synthetic approval: it does not
+  exercise `productionApproval`, `scripts/operator/v2-release.ts` or `teka-dbops.sh`. (b) The daily systemd snapshot
+  binds neither a DB dump nor the approved digests; that rests on the manual § 4.1 step 4 of MEDIA-BACKUP.md. (c) MH-2
+  compares against the newest snapshot only (ordered by name); a clock moved backwards, a forced `--stamp` or a
+  deleted snapshot file goes unnoticed. (d) `rehearsal.sh` passes database URLs on the command line; if the admin URL
+  holds a password it is visible in the local process list. (e) The legacy flat store layout (manifest at the store
+  root, allowed by release-lib) is not handled: root WAVs over 4 MiB fail closed and MH-2 does not cover root files.
 - Snapshots are not signed. age gives confidentiality, not authenticity; integrity against a repository writer rests on
   the out-of-band `snapshotSha256` record (MEDIA-BACKUP.md § 3). Nothing yet writes that record in production (the
   heartbeat body and release-record field are proposals).
