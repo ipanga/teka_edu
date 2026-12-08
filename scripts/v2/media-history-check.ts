@@ -11,7 +11,7 @@
  *   tsx scripts/v2/media-history-check.ts --release-root <abs dir> --out <abs new .json>
  *
  * --fixture-root alone: the single-root fixture (<dir>/manifest.json). With --manifests: the multi-manifest fixture
- * store (<dir>/<sha>/manifest.json, first listed = first tried), exactly as TEKA_V2_PILOT_MEDIA_ROOT /
+ * store (<dir>/<sha>/manifest.json, listing order has no effect), exactly as TEKA_V2_PILOT_MEDIA_ROOT /
  * TEKA_V2_PILOT_MEDIA_MANIFESTS. --release-root: the canonical layout; each edition is checked ONLY against the manifest
  * recorded in its edition_approval (as the app serves it).
  *

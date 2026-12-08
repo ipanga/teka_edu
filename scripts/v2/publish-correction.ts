@@ -26,7 +26,7 @@
  * refused whatever the policy (new bytes need a new media version).
  */
 import { canonicalJson } from "../../src/server/v2/pilot/authoring";
-import { pilotMediaIndexFor, pilotMediaIssues, type PilotMediaIndex } from "../../src/server/v2/pilot/media";
+import { pilotMediaClosestIssues, pilotMediaIndexFor, type PilotMediaIndex } from "../../src/server/v2/pilot/media";
 import { pilotLesson } from "../../src/shared/contracts/v2/pilot";
 
 export type ResumePolicy = "closed" | "resume_allowed";
@@ -136,14 +136,14 @@ export function o3Conflicts(oldContent: unknown, newContent: unknown): string[] 
 
 /**
  * Can a run already open on this (superseded) content still be played? The server resolves a lesson all-or-nothing
- * from ONE manifest (resolvePilotMedia -> pilotMediaIndexFor): [] when some served manifest resolves it, else that
- * first manifest's issues (codes name activity, role and ref only).
+ * from ONE manifest (resolvePilotMedia -> pilotMediaIndexFor): [] when some served manifest resolves it, else the
+ * closest manifest's issues, independent of the served order (codes name activity, role and ref only).
  */
 export function resumeMediaIssues(oldContent: unknown, served: ServedIndexes): string[] {
   const lesson = pilotLesson.safeParse(oldContent);
   if (!lesson.success) return ["old_content_invalid"];
   if (served.length === 0) return ["no_served_manifest"];
-  return pilotMediaIndexFor(lesson.data, served) ? [] : pilotMediaIssues(lesson.data, served[0]!);
+  return pilotMediaIndexFor(lesson.data, served) ? [] : pilotMediaClosestIssues(lesson.data, served);
 }
 
 /** The resume policy for one corrected row, or a refusal message. */

@@ -113,14 +113,16 @@ describe("fixture store switch (pilotFixtureManifests)", () => {
     }
   });
 
-  it("is off when unset or empty, on with 1..16 distinct exact digests, closed for anything else", () => {
+  it("is off when unset or empty, on with 1..PILOT_MEDIA_STORE_MAX_MANIFESTS distinct exact digests, closed for anything else", () => {
     expect(media.pilotFixtureManifests(FIXTURE)).toBeNull();
     expect(media.pilotFixtureManifests({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_MANIFESTS: "" })).toBeNull();
     expect(media.pilotFixtureManifests({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_MANIFESTS: list })).toEqual([SEP.digest, DEC.digest]);
-    const sixteen = Array.from({ length: 16 }, (_, i) => sha(String(i)));
-    expect(media.pilotFixtureManifests({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_MANIFESTS: sixteen.join(",") })).toHaveLength(16);
+    // TD-4: the former cap of 16 is no longer the store limit; the hard ceiling is PILOT_MEDIA_STORE_MAX_MANIFESTS.
+    const max = Array.from({ length: media.PILOT_MEDIA_STORE_MAX_MANIFESTS }, (_, i) => sha(String(i)));
+    expect(media.pilotFixtureManifests({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_MANIFESTS: max.slice(0, 17).join(",") })).toHaveLength(17);
+    expect(media.pilotFixtureManifests({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_MANIFESTS: max.join(",") })).toHaveLength(media.PILOT_MEDIA_STORE_MAX_MANIFESTS);
     for (const bad of [
-      [...sixteen, sha("16")].join(","),
+      [...max, sha("over")].join(","),
       `${SEP.digest},${SEP.digest}`,
       SEP.digest.toUpperCase(),
       `${SEP.digest},`,
@@ -180,17 +182,18 @@ describe("production and canonical behaviour unchanged", () => {
 });
 
 describe("fixture store loading", () => {
-  it("loads each listed manifest from its own subdirectory; unqualified reads use the first listed", async () => {
+  it("loads each listed manifest from its own subdirectory; unqualified reads use the shared (agreed) index", async () => {
     const root = store(SEP, DEC);
     const e = env(root, `${SEP.digest},${DEC.digest}`);
-    const first = await media.loadPilotMediaIndex(e);
-    expect(first.ok && first.index.byRef.has("MED2-SEP-CHAT@1")).toBe(true);
-    expect(first.ok && first.index.manifestSha256).toBe(SEP.digest);
+    const shared = await media.loadPilotMediaIndex(e);
+    // TD-2: no « first listed » any more; the shared index holds every ref the listed manifests agree on.
+    expect(shared.ok && shared.index.byRef.has("MED2-SEP-CHAT@1") && shared.index.byRef.has("MED2-DEC-CHAT@1")).toBe(true);
+    expect(shared.ok && shared.index.manifestSha256).toBeUndefined();
     const dec = await media.loadPilotMediaIndex(e, DEC.digest);
     expect(dec.ok && dec.index.byRef.has("MED2-DEC-CHAT@1")).toBe(true);
     expect(dec.ok && dec.index.byRef.has("MED2-SEP-CHAT@1")).toBe(false); // never merged
     const all = await media.loadPilotFixtureIndexes(e);
-    expect(all?.ok && all.indexes.map((i) => i.manifestSha256)).toEqual([SEP.digest, DEC.digest]);
+    expect(all?.ok && all.indexes.map((i) => i.manifestSha256)).toEqual([SEP.digest, DEC.digest].sort());
     expect(JSON.stringify(dec.ok && dec.index)).not.toContain(path.basename(root));
   });
 

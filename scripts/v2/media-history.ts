@@ -7,8 +7,8 @@
  * 1. Month candidates at a Git revision, pinned to one manifest the way the publish tool pins them
  *    (docs/v2-december/tools/publish-december.mjs pinAll: exact mediaId@version, kind, French text, bytes verified).
  * 2. checkEditionMedia: for every edition that was ever published, does its PINNED media resolve, with the SERVER's own
- *    rule, in the manifests a server would serve? Resolution is the app's: pilotMediaIndexFor (fixture store: first
- *    listed manifest in which every use resolves) or the edition's approved manifest (canonical store), and every
+ *    rule, in the manifests a server would serve? Resolution is the app's: pilotMediaIndexFor (fixture store: the
+ *    manifest in which every use resolves, independent of the listing order) or the edition's approved manifest (canonical store), and every
  *    pinned digest is re-read and SHA-256-verified with readPilotMediaFile. Nothing here writes anything.
  *
  * No path, cookie or child data is ever put in a report: editions are named by date, grade, lesson key and version.
@@ -17,7 +17,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pinPilotLesson, type UnpinnedPilotLesson } from "../../src/server/v2/pilot/authoring";
-import { buildPilotMediaIndex, pilotMediaIndexFor, pilotMediaIssues, readPilotMediaFile, type PilotMediaIndex } from "../../src/server/v2/pilot/media";
+import { buildPilotMediaIndex, pilotMediaClosestIssues, pilotMediaIndexFor, pilotMediaIssues, readPilotMediaFile, type PilotMediaIndex } from "../../src/server/v2/pilot/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "../../src/shared/contracts/v2/pilot";
 import { monthCandidate } from "./month";
 
@@ -130,8 +130,8 @@ export type EditionMediaReport = {
 };
 
 /**
- * The served manifests, in the server's order. Fixture store: every listed manifest (pilotMediaIndexFor picks the
- * first that resolves a lesson entirely). Canonical store: `byDigest` gives the index of each approved digest (each
+ * The served manifests. Fixture store: every listed manifest (pilotMediaIndexFor picks, independently of the order,
+ * the manifest that resolves a lesson entirely). Canonical store: `byDigest` gives the index of each approved digest (each
  * edition is resolved ONLY against its own approval, as family.ts / library.ts do).
  */
 export type ServedStore = { mode: "fixture"; indexes: readonly PilotMediaIndex[] } | { mode: "canonical"; byDigest: ReadonlyMap<string, PilotMediaIndex> };
@@ -158,13 +158,10 @@ export async function checkEditionMedia(rows: readonly EditionMediaRow[], store:
     if (store.mode === "fixture") idx = pilotMediaIndexFor(lesson, store.indexes);
     else idx = row.approvedManifest ? (store.byDigest.get(row.approvedManifest) ?? null) : null;
     if (!idx) {
-      const first = store.mode === "fixture" ? store.indexes[0] : undefined;
       const why =
         store.mode === "canonical"
           ? [row.approvedManifest ? "approved_manifest_not_served" : "no_approval"]
-          : first
-            ? pilotMediaIssues(lesson, first).slice(0, 8)
-            : ["no_manifest_served"];
+          : pilotMediaClosestIssues(lesson, store.indexes).slice(0, 8);
       results.push({ ...base, manifest: null, mediaUses: uses.length, digestsVerified: 0, issues: why });
       continue;
     }

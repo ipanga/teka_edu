@@ -30,7 +30,7 @@ import { json, problem } from "../../http/problem";
 import { withActor } from "../../http/route";
 import { canUseV2Foundations } from "../feature";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
-import { loadPilotMediaIndex, pilotMediaIssues, PILOT_MEDIA_ELIGIBILITY } from "./media";
+import { checkPilotLessonMedia, loadPilotMediaIndex, PILOT_MEDIA_ELIGIBILITY } from "./media";
 import type { FieldError, ProblemCode } from "@/shared/contracts/problem";
 import { calendarConfig } from "@/shared/contracts/v2/calendar";
 import { isIsoCivilDate, isoCivilDate, isYearMonth, recordVersion, safeText, sha256Hex } from "@/shared/contracts/v2/common";
@@ -338,14 +338,15 @@ export async function checkPilotDraft(
     } else badges.route = "free";
   }
 
-  // Media receipts (manifest entries), never an approval.
+  // Media receipts (manifest entries), never an approval. Fixture store: the lesson must resolve in ONE served
+  // manifest, whichever it is (TD-2: the listing order of the store no longer matters).
   if (lesson) {
-    const idx = await loadPilotMediaIndex();
+    const idx = await checkPilotLessonMedia(lesson);
     if (!idx.ok) {
       issues.push({ field: "media", code: `media_index_unavailable:${idx.reason}` });
       badges.media = "index_unavailable";
     } else {
-      const mi = pilotMediaIssues(lesson, idx.index);
+      const mi = idx.issues;
       for (const m of mi.slice(0, MAX_ISSUES)) issues.push({ field: "media", code: m });
       badges.media = mi.length === 0 ? "available_private_evaluation" : "missing";
     }
