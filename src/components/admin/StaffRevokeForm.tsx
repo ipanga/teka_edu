@@ -80,9 +80,10 @@ export function StaffRevokeForm({ grantId, actorId, label, self }: { grantId: st
           router.push("/connexion?etat=connexion-requise");
           return;
         }
+        // The revoked grant loses its form on the next render: the confirmation is carried by the page address.
         setState({ kind: "done", sessionsEnded: res.data.sessionsEnded });
         setReason("");
-        router.refresh();
+        router.push(`/admin/roles?revoques=1&fait=revocation&sessions=${res.data.sessionsEnded}`);
         return;
       }
       if (outcomeUnknown(res)) {

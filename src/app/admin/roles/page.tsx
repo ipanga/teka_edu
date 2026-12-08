@@ -23,6 +23,7 @@ const STATUS_FR: Record<string, string> = { active: "Compte actif", suspended: "
 export default async function AdminRoles({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const includeRevoked = sp.revoques === "1";
+  const done = sp.fait === "revocation" && typeof sp.sessions === "string" && /^[0-9]{1,4}$/.test(sp.sessions) ? Number(sp.sessions) : null;
   const page = await withAdminPage(async ({ tx }) => (adminSecurityConfigured() ? listStaffGrants(tx, includeRevoked) : null));
   if (page.kind === "closed") return <StaffAreaPage area="admin" />;
   const r = page.data;
@@ -32,6 +33,11 @@ export default async function AdminRoles({ searchParams }: { searchParams: Promi
       <SaTitle lede="Rôles du personnel (superadministration, administration pédagogique, responsable du contenu) et leur révocation. Chaque consultation et chaque révocation sont inscrites au journal d’audit.">
         Rôles du personnel
       </SaTitle>
+      {done !== null ? (
+        <p className="notice" role="status">
+          Rôle révoqué et inscrit au journal d’audit ; {done} session(s) de la personne terminée(s).
+        </p>
+      ) : null}
       {r === null ? (
         <p className="notice notice-ochre">Le volet sécurité n’est pas configuré sur cette instance (fondations V2 en mode local de test requises) : aucune donnée n’est lue.</p>
       ) : r.status !== "ok" ? (
