@@ -16,7 +16,7 @@ import {
   buildPilotMediaIndex,
   PILOT_MEDIA_ELIGIBILITY,
   PILOT_MEDIA_MANIFEST_MAX_BYTES,
-  PILOT_MEDIA_MAX_MANIFEST_CANDIDATES,
+  PILOT_MEDIA_STORE_MAX_MANIFESTS,
   PILOT_MEDIA_RELEASE_ELIGIBILITY,
   PILOT_MEDIA_RELEASE_SCHEMA,
   PILOT_MEDIA_SCHEMA,
@@ -124,8 +124,15 @@ async function releaseMediaIndex(rawManifest: { schema?: unknown; assets?: unkno
 
 /* ------------------------------------------------------------------ manifest store */
 
-/** Most manifests one media request tries (servePilotMedia slices to this); more would be silently unserved. */
-export const MAX_MANIFESTS = PILOT_MEDIA_MAX_MANIFEST_CANDIDATES;
+/**
+ * Most distinct approved manifest digests one canonical store may hold (TEKA-V2-P07B1 TD-4; was 16, the per-request
+ * candidate bound, which it is not: the app resolves each edition against its OWN approval only, and a media request
+ * tries only the approvals of the editions granting that digest). Every recorded digest is still verified at each
+ * publish and activation (verifyManifestStore). Costs and ceiling: docs/v2-phase07b1/media/README.md.
+ */
+export const MAX_MANIFESTS = PILOT_MEDIA_STORE_MAX_MANIFESTS;
+/** Signed production approvals carry the full sorted digest list: 67 bytes per digest at MAX_MANIFESTS, plus the rest. */
+export const PRODUCTION_APPROVAL_MAX_BYTES = 64 * 1024;
 
 const notWritable = (p: string): boolean => {
   try {
@@ -459,7 +466,7 @@ export type ProductionExpect = {
 
 /** Same detached Ed25519 scheme with a distinct schema, a distinct pinned key and the exact production identity. */
 export function verifyProductionApproval(files: ApprovalFiles, expect: ProductionExpect, pinnedKeySha256: string | undefined, now: number = Date.now()): VerifiedProductionApproval {
-  const bytes = readPath(files.approval, 16 * 1024);
+  const bytes = readPath(files.approval, PRODUCTION_APPROVAL_MAX_BYTES);
   const signature = Buffer.from(readPath(files.signature, 1024).toString("utf8").trim(), "base64");
   let keySha256: string;
   let ok: boolean;
@@ -664,7 +671,7 @@ export async function publishPackage(c: pg.Client, pkg: LoadedPackage, a: Pick<V
   const days = expandCalendar(parsed(calendarConfig, cal.settings, "calendar_state"));
 
   // 0026 keeps ONE approval per edition and the app serves each edition's media from the manifest recorded for it
-  // (at most MAX_MANIFESTS per request). A new digest is safe only if every earlier digest is still served unchanged:
+  // (each edition only from its own approval; MAX_MANIFESTS distinct digests per store). A new digest is safe only if every earlier digest is still served unchanged:
   // refuse unless each one is present and verified in the supplied store (publishing.md).
   const recorded = (await c.query<{ sha: string }>("select distinct media_manifest_sha256 as sha from teka_v2_release.edition_approval")).rows.map((r) => r.sha);
   const earlier = recorded.filter((sha) => sha !== pkg.mediaManifestSha256);

@@ -184,7 +184,7 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
     }
     return index;
   };
-  // Fixture store (local multi-month preview, media.ts header): each lesson uses the first listed manifest that
+  // Fixture store (local multi-month preview, media.ts header): each lesson uses the manifest that
   // resolves it entirely; a store that does not load gives no media at all. null: the paths above, unchanged.
   const store = release ? null : await loadPilotFixtureIndexes();
   const entries: LibraryEntry[] = [];

@@ -254,6 +254,10 @@ async function productionChecks(): Promise<void> {
   assert.deepEqual(publishManifestSet([m2, m1, m2], m1), [m1, m2]);
   assert.deepEqual(publishManifestSet([], m1), [m1]);
   refused("manifest_candidates_exceeded", () => publishManifestSet(Array.from({ length: MAX_MANIFESTS }, (_, i) => sha256(`r${i}`)), m1));
+  // TD-4 (07-B.1): the store ceiling is no longer the per-request bound of 16; a 17th and the MAX_MANIFESTS-th are accepted.
+  assert.ok(MAX_MANIFESTS >= 512);
+  assert.equal(publishManifestSet(Array.from({ length: 16 }, (_, i) => sha256(`s${i}`)), m1).length, 17);
+  assert.equal(publishManifestSet(Array.from({ length: MAX_MANIFESTS - 1 }, (_, i) => sha256(`t${i}`)), m1).length, MAX_MANIFESTS);
   assertApprovedManifestSet({ manifestDigests: [m1, m2] }, [m1, m2]);
   refused("approval_mismatch", () => assertApprovedManifestSet({ manifestDigests: [m1] }, [m1, m2]));
   refused("approval_mismatch", () => assertApprovedManifestSet({ manifestDigests: [m1, m2] }, [m1]));
@@ -324,6 +328,10 @@ async function productionChecks(): Promise<void> {
     refused("approval_mismatch", () => verifyProductionApproval(files({ action: "activate", manifestDigests: [m2, m1] }), act, pin, now));
     refused("approval_mismatch", () => verifyProductionApproval(files({ action: "activate", manifestDigests: [m1, m1] }), act, pin, now));
     refused("approval_mismatch", () => verifyProductionApproval(files({ action: "activate", manifestDigests: [m1, m2], attestsBackupReceipt: false }), act, pin, now));
+    // TD-4 (07-B.1): a full store (MAX_MANIFESTS sorted digests) fits the signed approval; one more is refused.
+    const full = Array.from({ length: MAX_MANIFESTS }, (_, i) => sha256(`full${i}`)).sort();
+    assert.equal(verifyProductionApproval(files({ action: "activate", manifestDigests: full }), act, pin, now).manifestDigests?.length, MAX_MANIFESTS);
+    refused("approval_invalid", () => verifyProductionApproval(files({ action: "activate", manifestDigests: [...full, sha256("over")].sort() }), act, pin, now));
     // The activation subject is the exact switch state: a read-only envelope is not an on envelope.
     const subjectOn = digestOf({ action: "activate", ...switchesFor("on") });
     const subjectRo = digestOf({ action: "activate", ...switchesFor("read-only") });
