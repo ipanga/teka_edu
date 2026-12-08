@@ -178,8 +178,8 @@ export function validHistoryAt(at: string): boolean {
   const day = new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d)));
   if (day.getUTCFullYear() !== Number(y) || day.getUTCMonth() !== Number(mo) - 1 || day.getUTCDate() !== Number(d)) return false;
   const off = /([+-])(\d{2})(?::(\d{2}))?$/.exec(at)!;
-  const [hh, mm] = /(\d{2}):(\d{2}):(\d{2})/.exec(at.slice(11))!.slice(1).map(Number) as [number, number];
-  return Number(off[2]) <= 15 && Number(off[3] ?? "0") <= 59 && hh <= 23 && mm <= 59;
+  const [hh, mm, ss] = /(\d{2}):(\d{2}):(\d{2})/.exec(at.slice(11))!.slice(1).map(Number) as [number, number, number];
+  return Number(off[2]) <= 15 && Number(off[3] ?? "0") <= 59 && hh <= 23 && mm <= 59 && ss <= 59;
 }
 
 export async function adminEditionHistory(tx: ContextTx, before: HistoryCursor | null, limit = HISTORY_PAGE): Promise<{ rows: EditionHistoryRow[]; next: HistoryCursor | null }> {

@@ -36,3 +36,15 @@ No BLOCKER; 2 MAJOR.
 | MINOR-2..4 | Credentials profile mismatch; `pull` accepts objects without digest; COMPLIANCE lock never checked | Fixed in `claude/v2-p07c-ops-fix` |
 | MINOR-5 | The 0028 rehearsal evidence does not cover the 0030 head | Debt: rerun the production-shaped rehearsal on the final head with the 0030→0029→0028 down chain before any release decision |
 | NOTE | Daily view shows no `doneEarlier` marker (only a fresh run) | Owner decision 6 as written; confirm in the guide |
+
+## Second fresh review: the review-fix branch (`git diff 5f2f274 claude/v2-p07c-fixes`)
+One read-only reviewer session (AI; ran the off-site unit tests only). No BLOCKER; builder MAJOR-1 fix confirmed fail-closed.
+| # | Finding | Disposition |
+|---|---|---|
+| M-1 | Off-site: bytes replaced with size and digest metadata kept are never detected (check compares size + metadata only) | Fixed in `claude/v2-p07c-ops-fix` (VersionId/ETag in the ledger, compared by check; pull by version); see its report |
+| m-1 | Off-site: a failed object-lock read-back clears itself on the next run | Fixed in `claude/v2-p07c-ops-fix` |
+| m-2 | rollback-0030 dependency guard saw functions only | **Fixed**: every dependent class (schema of triggers/policies/rules/defaults/constraints via their table; unresolved = refused); negative integration test (an outside view blocks the rollback) |
+| m-3 | History cursor seconds > 59 → 500 | **Fixed** (seconds ≤ 59; unit test) |
+| m-4 | Every 22xxx mapped to 400 on all security routes | **Fixed**: only 22007/22008/22009, only on the audit route |
+| m-5 | Builder: an ordinary build without `--ledger` re-emits baselines at @1 with edition-1 content | Fixed in `claude/v2-p07c-builder-fix` (`ledger_required`) |
+| NOTE | Media-history step 4 lost the "v5-only store gives no audio" check (the closed run is no longer offered, 0028 TD-3) | Accepted; history-path media coverage remains in steps 4–5 |

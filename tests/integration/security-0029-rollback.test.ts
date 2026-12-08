@@ -121,6 +121,10 @@ describe("rollback-0029.sql (emergency down script) on disposable databases", ()
     await withClient(t.fixtureUrl, (c) => c.query("update drizzle.__drizzle_migrations set hash = 'x' where created_at = 1797400000000"));
     await expect(run(t, DOWN_0030)).rejects.toThrow(/journal hash differs/);
     await withClient(t.fixtureUrl, (c) => c.query("update drizzle.__drizzle_migrations set hash = $1 where created_at = 1797400000000", [hash]));
+    // An object OUTSIDE teka_superadmin that depends on it (a view): refused, never dropped silently by CASCADE.
+    await run(t, "create view teka_v2.p07c_rollback_probe as select id from teka_superadmin.media_review_event");
+    await expect(run(t, DOWN_0030)).rejects.toThrow(/depends on it/);
+    await run(t, "drop view teka_v2.p07c_rollback_probe");
     expect({ ...(await catalog(t)), ...(await extra(t)) }).toEqual(full);
     // The rollback, then exactly the 0029 catalog; a second run refuses; then the 0029 down script is accepted.
     await run(t, DOWN_0030);

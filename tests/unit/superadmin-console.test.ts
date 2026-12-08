@@ -157,5 +157,6 @@ describe("07-C fresh review: history cursor instants PostgreSQL would refuse nev
     expect(validHistoryAt("2026-12-08 24:00:00+00")).toBe(false);
     expect(validHistoryAt("2026-12-08 10:00:00+20")).toBe(false);
     expect(validHistoryAt("2026-12-08 10:00:00+01:60")).toBe(false);
+    expect(validHistoryAt("2026-12-08 10:00:61+00")).toBe(false);
   });
 });

@@ -20,12 +20,29 @@ BEGIN
      IS DISTINCT FROM 'af1283d7fc9dce24091208af3da4f2198a8db7a19b4ae92241c418f59f07c0e1' THEN
     RAISE EXCEPTION 'refused: the recorded 0030 is not the reviewed 0030 file (journal hash differs)';
   END IF;
+  -- Any dependent object (view, policy, trigger, default, constraint, column type, function…) outside the schema,
+  -- except the one policy dropped explicitly below (07-C fresh review of fixes, m-2: functions only before).
   IF EXISTS (
-    SELECT 1 FROM pg_catalog.pg_depend d
-      JOIN pg_catalog.pg_proc p ON d.classid = 'pg_catalog.pg_proc'::regclass AND d.objid = p.oid
-     WHERE d.refobjid IN (SELECT oid FROM pg_catalog.pg_proc WHERE pronamespace = 'teka_superadmin'::regnamespace
-                          UNION SELECT oid FROM pg_catalog.pg_class WHERE relnamespace = 'teka_superadmin'::regnamespace)
-       AND p.pronamespace <> 'teka_superadmin'::regnamespace) THEN
+    SELECT 1
+      FROM pg_catalog.pg_depend d
+      CROSS JOIN LATERAL pg_catalog.pg_identify_object(d.classid, d.objid, d.objsubid) o
+     WHERE d.deptype IN ('n', 'a')
+       AND (d.refclassid, d.refobjid) IN (
+             SELECT 'pg_catalog.pg_proc'::regclass, oid FROM pg_catalog.pg_proc WHERE pronamespace = 'teka_superadmin'::regnamespace
+             UNION ALL SELECT 'pg_catalog.pg_class'::regclass, oid FROM pg_catalog.pg_class WHERE relnamespace = 'teka_superadmin'::regnamespace
+             UNION ALL SELECT 'pg_catalog.pg_type'::regclass, oid FROM pg_catalog.pg_type WHERE typnamespace = 'teka_superadmin'::regnamespace)
+       -- pg_identify_object gives no schema for triggers, policies, rules, defaults and constraints: their table's
+       -- schema decides. Anything unresolved counts as outside (refused: fail-closed).
+       AND coalesce(o.schema, (
+             SELECT n.nspname FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+              WHERE c.oid = CASE d.classid
+                WHEN 'pg_catalog.pg_trigger'::regclass THEN (SELECT tgrelid FROM pg_catalog.pg_trigger WHERE oid = d.objid)
+                WHEN 'pg_catalog.pg_policy'::regclass THEN (SELECT polrelid FROM pg_catalog.pg_policy WHERE oid = d.objid)
+                WHEN 'pg_catalog.pg_rewrite'::regclass THEN (SELECT ev_class FROM pg_catalog.pg_rewrite WHERE oid = d.objid)
+                WHEN 'pg_catalog.pg_attrdef'::regclass THEN (SELECT adrelid FROM pg_catalog.pg_attrdef WHERE oid = d.objid)
+                WHEN 'pg_catalog.pg_constraint'::regclass THEN (SELECT conrelid FROM pg_catalog.pg_constraint WHERE oid = d.objid)
+              END), '') <> 'teka_superadmin'
+       AND NOT (d.classid = 'pg_catalog.pg_policy'::regclass AND o.identity = 'child_grade_enrollment_superadmin_aggregate on teka_v2.child_grade_enrollment')) THEN
     RAISE EXCEPTION 'refused: an object outside teka_superadmin depends on it';
   END IF;
 END

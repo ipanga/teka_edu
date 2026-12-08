@@ -160,8 +160,15 @@ export function adminSecurityAbort(e: unknown, requestId: string): Response | nu
   // The 0008 qualification trigger (backstop of the SQL pre-check).
   if (pg.code === "23514" && pg.constraint === "last_superadmin") return problem(409, "last_superadmin", { requestId });
   // A filter instant PostgreSQL refuses at the cast (out of range / bad format): the caller's input, never a 500.
-  if (/^22/.test(pg.code ?? "")) return problem(400, "validation_failed", { requestId, errors: [{ field: "since/until", code: "invalid" }] });
   return null;
+}
+
+/** The audit route only: a filter instant PostgreSQL refuses at the cast (22007 format, 22008 range, 22009 zone) is the
+ * caller's input → 400. Other data exceptions stay 500s (07-C fresh review of fixes, m-4). */
+export function adminAuditAbort(e: unknown, requestId: string): Response | null {
+  const pg = pgError(e);
+  if (pg && (pg.code === "22007" || pg.code === "22008" || pg.code === "22009")) return problem(400, "validation_failed", { requestId, errors: [{ field: "since/until", code: "invalid" }] });
+  return adminSecurityAbort(e, requestId);
 }
 
 async function sqlCall<T>(tx: ContextTx, query: ReturnType<typeof sql>): Promise<T & { status: SqlStatus }> {
@@ -191,7 +198,7 @@ export async function auditPage(tx: ContextTx, f: AuditFilters, requestId: strin
 
 type Run = (tx: ContextTx, requestId: string, body: unknown) => Promise<Response>;
 
-async function guarded(req: Request, run: Run, opts: { body?: z.ZodType; mutating?: boolean; limit?: { key: (u: string) => string; windowSeconds: number; max: number } } = {}): Promise<Response> {
+async function guarded(req: Request, run: Run, opts: { body?: z.ZodType; mutating?: boolean; limit?: { key: (u: string) => string; windowSeconds: number; max: number }; abort?: typeof adminSecurityAbort } = {}): Promise<Response> {
   if (!adminSecurityConfigured()) return problem(404, "not_found");
   return withActor(
     req,
@@ -201,7 +208,7 @@ async function guarded(req: Request, run: Run, opts: { body?: z.ZodType; mutatin
       if (mismatch) return mismatch;
       return run(ctx.tx, ctx.requestId, ctx.body);
     },
-    { mutating: opts.mutating, body: opts.body, limit: opts.limit, abort: adminSecurityAbort },
+    { mutating: opts.mutating, body: opts.body, limit: opts.limit, abort: opts.abort ?? adminSecurityAbort },
   );
 }
 
@@ -244,5 +251,5 @@ export function auditHandler(req: Request): Promise<Response> {
   return guarded(req, async (tx, requestId) => {
     const r = await auditPage(tx, parsed.filters, requestId);
     return adminRefusal(r.status, requestId) ?? json(200, { events: r.events ?? [], nextBefore: r.nextBefore ?? null, filters: parsed.filters });
-  }, { limit: { key: (u) => `teka:admin-read:${u}`, ...ADMIN_READ_LIMIT } });
+  }, { limit: { key: (u) => `teka:admin-read:${u}`, ...ADMIN_READ_LIMIT }, abort: adminAuditAbort });
 }
