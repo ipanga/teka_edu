@@ -266,7 +266,7 @@ describe.skipIf(!ready)("historical media preservation across a correction (Nove
     serve("v1");
     const w = box.w;
     for (const grade of ["PS", "MS", "GS"] as const) {
-      const cid = await child(w, w.parentA, w.hidA, `Enfant P07A ${grade}`, grade === "GS" ? "GS" : "PS");
+      const cid = await child(w, w.parentA, w.hidA, `Enfant Historique ${({ PS: "Petit", MS: "Moyen", GS: "Grand" } as const)[grade]}`, grade === "GS" ? "GS" : "PS");
       const r = await enrollmentRoute.POST(
         req("POST", `/api/v2/foundation/children/${cid}/enrollment`, {
           cookie: w.parentA.cookie,

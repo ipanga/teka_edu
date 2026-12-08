@@ -5,12 +5,15 @@
 RUN=$1 STORE=$2 EVID=$3
 WT=$(cd "$(dirname "$0")/../../.." && pwd -P)
 export PATH="/Users/Apple/.nvm/versions/node/v24.23.0/bin:$PATH"
-source /private/tmp/teka-v2-phase05b.Wl0K8L/runtime-env.sh >/dev/null 2>&1 || { echo "env failed" > "$RUN/exit"; exit 2; }
+# Local test-cluster env (owner-authorized 2026-12-08: copied once from surviving local test files; teka_test_* only).
+ENV_FILE=${TEKA_P07A_ENV_FILE:-/Users/Apple/Documents/AppDev/Flutter/teka_edu-owner-preview/private/cluster.env}
+set -a; source "$ENV_FILE" >/dev/null 2>&1 || { echo "env failed" > "$RUN/exit"; exit 2; }; set +a
+export TEKA_ENV=test SMTP_HOST=127.0.0.1 SMTP_PORT=1029
 set -uo pipefail
 export DATABASE_ADMIN_URL="${DATABASE_ADMIN_URL%/*}/postgres" TEKA_DB_NAME=teka_ci
 unset TEKA_V2_PILOT_FIXTURE_DAY TEKA_V2_PILOT_MEDIA_ROOT TEKA_V2_PILOT_MEDIA_MANIFESTS
 export TEKA_P07A_STORE="$STORE" TEKA_P07A_EVIDENCE="$EVID"
-dbs() { psql "$DATABASE_ADMIN_URL" -At -c "select datname from pg_database where datname like 'teka%' order by 1"; }
+dbs() { /opt/homebrew/bin/psql "$DATABASE_ADMIN_URL" -At -c "select datname from pg_database where datname like 'teka%' order by 1"; }
 cd "$WT"
 { git rev-parse HEAD; git status --short; } > "$RUN/head.txt"
 dbs > "$RUN/dbs-before.txt"
