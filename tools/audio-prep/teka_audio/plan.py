@@ -11,7 +11,7 @@ import re
 
 from . import rules as R
 from .numbers import is_number_word, number_to_words
-from .text import NUMBER, PUNCT, QCLOSE, QOPEN, WORD, normalize_word, tokenize
+from .text import NUMBER, PUNCT, QCLOSE, QOPEN, WORD, normalize_word, onset_class, tokenize
 
 CONFIG = Path(__file__).resolve().parent.parent / "config"
 PAUSES = json.loads((CONFIG / "pauses.json").read_text(encoding="utf-8"))
@@ -20,6 +20,7 @@ LEX = json.loads((CONFIG / "lexicon.json").read_text(encoding="utf-8"))
 
 MARKS = "ˈˌ-ː"
 LIAISON_CONSONANTS = "ztnpʁkɡ"
+VOWELS = set("aeiouyɛɔøœəɑɐ")
 SPLIT_KINDS = ("sentence", "colon", "semicolon", "quote", "enumeration", "counting", "ellipsis", "micro")
 PLAN_SCHEMA = "teka-v2-narration-plan/1"
 
@@ -340,6 +341,12 @@ class Planner:
                         final = ctxph[:-1] if ctxph[-1] == b[-1] else ctxph.replace(b[-1], "", 1)
                     else:
                         continue  # nothing to drop: rule not applicable here
+                elif d.kind == "hold_final":
+                    nxt = base(pw[n + 1])[:1] if n + 1 < len(pw) else ""
+                    if base(ctxph)[-1:] == "z" and nxt in VOWELS:
+                        final = ctxph + "ː"
+                    else:
+                        continue
                 elif d.kind == "hold_stop":
                     nxt = base(pw[n + 1])[:1] if n + 1 < len(pw) else ""
                     if base(ctxph)[-1:] in R.VOICED_STOPS and nxt in R.VOICELESS:
@@ -362,7 +369,26 @@ class Planner:
             if nxt is not None and any(t.kind == PUNCT and t.text == "," for t in toks[last_i + 1:nxt]):
                 s += ","
             out.append(s)
-        phon = " ".join(out) + term
+        # HIATUS-NASAL-JOIN (07-B.1, owner I-PS-INTRO « rythme peu naturel »): a nasal vowel followed, without
+        # punctuation, by a word with an aspirated h (« en haut ») made the model stretch the hiatus: about 700 ms for
+        # « en haut » at PS pace (gap 139-151 ms + long vowels, measured). Writing the two words without a space keeps
+        # the hiatus (no liaison) and removed the gap (2,624 -> 2,473 ms for the chunk).
+        joined = []
+        for n in range(len(out) - 1):
+            g, nxt = groups[n], groups[n + 1]
+            if out[n].endswith("\u0303") and onset_class(ctx.spoken.get(nxt[0], toks[nxt[0]].text)) == "h_aspire" \
+                    and len(nxt) == 1 and len(g) == 1:
+                joined.append(n)
+                applied.append({"rule": "HIATUS-NASAL-JOIN", "word": toks[g[-1]].text + " " + toks[nxt[0]].text,
+                                "offset": toks[g[-1]].start, "espeak": out[n] + " " + out[n + 1],
+                                "final": out[n] + out[n + 1], "changed": True,
+                                "note": "voyelle nasale + h aspiré dans le même groupe : mots liés sans espace (sans "
+                                        "liaison), la synthèse étirait l'hiatus (owner 07-B I-PS-INTRO)",
+                                "sources": ["owner 07-B I-PS-INTRO", "evidence: phase07b1/audio/diagnostics"]})
+        phon = ""
+        for n, s in enumerate(out):
+            phon += s + ("" if n in joined or n == len(out) - 1 else " ")
+        phon += term
         return ({"type": "speech", "text": text, "terminal": term, "phonemes": phon, "espeakRaw": raw,
                  "mapping": mapping, "words": words}, applied)
 

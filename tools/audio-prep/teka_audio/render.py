@@ -14,6 +14,11 @@ PROVENANCE_REQUIRED = ["schema", "assetKey", "pipelineVersion", "gitCommit", "in
                        "output", "timeline", "status", "createdAt"]
 
 
+DSP_SLOTS = {"phoneme.s.sustained": "s", "phoneme.ch.sustained": "ʃ", "phoneme.m.sustained": "m",
+             "animal.serpent": "s"}
+DSP_RELATIVE_RMS = {"s": 0.35, "ʃ": 0.4, "m": 0.5}  # fricatives are quieter than vowels in speech
+
+
 class NeedsRecording(RuntimeError):
     pass
 
@@ -62,10 +67,21 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
         elif seg["type"] == "recording_slot":
             if not preview_slots:
                 raise NeedsRecording("%s needs an authorized recording (%s)" % (seg["soundId"], seg["request"]))
-            s = silence(rate, seg["previewSilenceMs"])
+            sym = DSP_SLOTS.get(seg["soundId"]) if preview_slots == "dsp" else None
+            if sym:
+                from .dsp_sounds import RATE as DRATE, resample_linear, synthesize as dsp
+                d, dmeta = dsp(sym)
+                s = resample_linear(d, DRATE, rate)
+                speech = np.concatenate([p for p in parts if len(p)]) if parts else np.zeros(1)
+                ref = np.sqrt(np.mean(speech[np.abs(speech) > 1e-3] ** 2)) if np.any(np.abs(speech) > 1e-3) else 0.1
+                s = s / (np.sqrt(np.mean(s ** 2)) + 1e-12) * ref * DSP_RELATIVE_RMS[sym]
+                note = "SYNTHETIC DSP stand-in (%s), not a human voice; NOT releasable" % dmeta["label"]
+            else:
+                s = silence(rate, seg["previewSilenceMs"])
+                note = "silent placeholder in a preview; NOT releasable"
             timeline.append({"segment": k, "type": "recording_slot", "soundId": seg["soundId"],
-                             "startMs": round(pos * 1000 / rate), "durationMs": seg["previewSilenceMs"],
-                             "note": "silent placeholder in a preview; NOT releasable"})
+                             "startMs": round(pos * 1000 / rate), "durationMs": round(len(s) * 1000 / rate),
+                             "note": note})
             parts.append(s)
             pos += len(s)
     parts.append(silence(rate, plan["tail_ms"]))
@@ -95,7 +111,8 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
         "status": {"listening": "pending (no human decision recorded)", "pedagogy": "pending",
                    "rights": "open: " + profile.get("rights", "not reviewed"),
                    "release": "not releasable: Phase 07-B proof of concept" + (
-                       "; contains silent recording-slot placeholders" if plan["needsRecording"] else "")},
+                       ("; contains SYNTHETIC DSP stand-ins for recording slots" if preview_slots == "dsp" else
+                        "; contains silent recording-slot placeholders") if plan["needsRecording"] else "")},
         "createdAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     return data, prov

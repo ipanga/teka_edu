@@ -41,8 +41,9 @@ class PlusRules(unittest.TestCase):
         self.assertEqual(word_final(self.plan("Deux plus trois, ça fait cinq."), "plus"), "plˈys")
 
     def test_negation_silent_s(self):
-        self.assertEqual(word_final(self.plan("Il n’y en a plus."), "plus"), "ply")
-        self.assertEqual(word_final(self.plan("Il ne pleut plus, et le jardin a soif."), "plus"), "ply")
+        # 07-B.1: group-final silent-s « plus » is written plyː (the model added a parasitic [s] after « ply »)
+        self.assertEqual(word_final(self.plan("Il n’y en a plus."), "plus"), "plyː")
+        self.assertEqual(word_final(self.plan("Il ne pleut plus, et le jardin a soif."), "plus"), "plyː")
 
     def test_negation_before_vowel_liaison(self):
         self.assertEqual(word_final(self.plan("Awa n’est plus à la maison."), "plus"), "plyz")
@@ -64,7 +65,7 @@ class PlusRules(unittest.TestCase):
         self.assertEqual(word_final(self.plan("C’est le plus petit nombre."), "plus"), "ply")
 
     def test_fixed_expressions(self):
-        self.assertEqual(word_final(self.plan("Il en veut en plus."), "plus"), "ply")
+        self.assertEqual(word_final(self.plan("Il en veut en plus."), "plus"), "plyː")  # group-final (07-B.1)
         self.assertEqual(word_final(self.plan("Il est plus ou moins content."), "plus"), "plyz")
 
     def test_quantity_rule_can_be_disabled(self):

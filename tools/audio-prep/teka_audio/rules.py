@@ -125,6 +125,20 @@ class Context:
 
 
 # ---------------- plus ----------------
+# Phase 07-B.1 finding (owner 07-B export, B-NEG and B-NEG-REAL « Le "s" n'est pas muet ») : the plan asked for [ply]
+# but the siwis model adds a 130-290 ms [s]-like fricative after a GROUP-FINAL « ply » (measured: spectral share
+# above 3.5 kHz > 0.6 for 230-250 ms in « Il n'y en a plus. », 130-160 ms before the comma in « Il ne pleut plus, »;
+# not after « vu », « dessus », « jus », nor after « ply » before a consonant). The model learned it from training
+# speech in which « plus » was said [plys] while the transcription said ply. A lengthened vowel « plyː » removed the
+# fricative in every measured run (12 seeds x 3 grades x 5 contexts: 0 ms), so a silent-s « plus » before a pause is
+# written plyː. Evidence: phase07b1/audio/diagnostics/plus-hiss.txt; regression test test_plus_silent_s_no_fricative.
+PLY_GROUP_FINAL = "plyː"
+
+
+def _ply(ctx, i):
+    return PLY_GROUP_FINAL if ctx.next_onset(i) == "pause" else "ply"
+
+
 def _is_num(w):
     return w is not None and (is_number_word(w) or w.isdigit())
 
@@ -135,8 +149,9 @@ def plus_negation(ctx, i):
     before = ctx.clause_before(i)
     if "ne" in before or "n'" in before:
         on = ctx.next_onset(i)
-        return Decision("", "phonemes", "plyz" if on == "vowel" else "ply",
-                        "négation ne… plus : [ply], [plyz] devant voyelle")
+        return Decision("", "phonemes", "plyz" if on == "vowel" else _ply(ctx, i),
+                        "négation ne… plus : [ply], [plyz] devant voyelle ; en fin de groupe écrit plyː (la synthèse "
+                        "ajoutait un [s] parasite, owner 07-B B-NEG)")
     return None
 
 
@@ -145,7 +160,8 @@ def plus_fixed_ply(ctx, i):
         return None
     p, n = ctx.prev_word(i), ctx.next_word(i)
     if p in ("en", "non", "au", "sans", "ni") or (p == "de" and n != "en"):
-        return Decision("", "phonemes", "ply", "expression figée (en plus, non plus, de plus, au plus…) : [ply]")
+        return Decision("", "phonemes", _ply(ctx, i), "expression figée (en plus, non plus, de plus, au plus…) : [ply]"
+                        " ; plyː en fin de groupe (pas de [s] parasite)")
     return None
 
 
@@ -242,6 +258,12 @@ def numbers_cinq_six_dix_huit(ctx, i):
     role = number_role(ctx, i)
     iso, dv, dc = NUMBER_FORMS[w]
     ph = {"isolated": iso, "det_vowel": dv, "det_consonant": dc}[role]
+    if w == "cinq" and role == "isolated" and ctx.next_onset(i) in ("consonant", "h_aspire"):
+        # 07-B.1, owner A-U12 « le premier 5 est prononcé "sen" » : « Le chiffre 5 se dit » -> the [k] of a cinq
+        # that is NOT a determiner but is followed by a consonant without a pause lasted 23-35 ms (measured), so it
+        # is held like the determiner case (104-128 ms measured, isolated cinq: 128-139 ms).
+        return Decision("", "phonemes", dc, "cinq (nom du nombre) suivi d'une consonne sans pause : [k] tenu (ː), "
+                        "owner 07-B A-U12 « sen au lieu de senk » — rôle détecté : " + role)
     notes = {
         "six": {"isolated": "pronom, nom ou fin de groupe : [sis] (OQLF)", "det_vowel": "déterminant devant voyelle : [siz]",
                 "det_consonant": "déterminant devant consonne : [si]"},
@@ -318,6 +340,25 @@ def voiced_stop_hold(ctx, i):
                     "(« mangues » entendu « manques », owner 07-A U04 ; mesure : experiments.json)")
 
 
+def final_fricative_hold(ctx, i):
+    """Word-final [z] of the word itself (not a liaison) before a vowel: held (zː).
+
+    07-B.1, owner B-NEG-REAL « "phrase" est prononcé "frav" au lieu de "fraz" ». espeak gives fʁˈaz correctly; in
+    « la phrase avant » the model reduced [z] to 23 ms with no frication (measured), so the listener hears « fra-avant ».
+    zː gave 58-81 ms with frication. Only [z] was measured; ʒ and v are left untouched.
+    """
+    if ctx.next_onset(i) != "vowel" or ctx.std is None:
+        return None
+    w = ctx.w(i)
+    if not w or len(w) < 3 or "'" in w:
+        return None
+    std = "".join(c for c in ctx.std(w) if c not in "ˈˌ-ː")
+    if not std.endswith("z"):
+        return None
+    return Decision("", "hold_final", None, "[z] final du mot tenu (zː) devant voyelle : la synthèse l'avalait "
+                    "(« phrase avant » entendu « frav… », owner 07-B B-NEG-REAL)")
+
+
 RULES = [
     Rule("LEX-WORD", "Correction lexicale d'un mot mal phonétisé par espeak-ng", ["config/lexicon.json"], lexicon_word),
     Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
@@ -340,6 +381,8 @@ RULES = [
          liaison_optional_omitted),
     Rule("STOP-HOLD", "consonne sonore finale tenue", ["owner 07-A U04", "evidence: capabilities/experiments.json"],
          voiced_stop_hold),
+    Rule("FRIC-HOLD-Z", "[z] final tenu devant voyelle", ["owner 07-B B-NEG-REAL", "evidence: phase07b1/audio/diagnostics"],
+         final_fricative_hold),
 ]
 RULES_BY_ID = {r.id: r for r in RULES}
 
