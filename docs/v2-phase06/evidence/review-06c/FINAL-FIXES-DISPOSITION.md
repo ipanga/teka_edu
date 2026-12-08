@@ -13,3 +13,11 @@ Self-applied by the coordinating Claude Code session; not re-reviewed.
 | F-8 | NOTE | Open for the accessibility gate (G5f): visible short date vs full-date accessible name. |
 | F-9 | NOTE | Resolved by the final-tree rehearsal re-run (the kit at the final commit is what is proven). |
 | F-10, F-11, F-12 | NOTE | Accepted and recorded; F-12 (public base images/npm during candidate builds) is inherent to a local rebuild and recorded in REHEARSAL.md scope. |
+
+
+## Phase 07-A addendum (2026-12-08)
+
+The F-1 receipt no longer records manifest paths: since commit 5af5a0b (review 07-A Q-1/Q-2) `resumeRequest.manifestSha256`
+lists `{ role, sha256 }` of the exact bytes parsed and validated. A real plan-only run against the owner preview
+(2026-12-08, evidence `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07a-f1-correction-plan/`) wrote
+nothing (pilot table fingerprints identical before/after) and its 5 hashes match the real manifest bytes.

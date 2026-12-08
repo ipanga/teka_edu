@@ -126,8 +126,8 @@ export const FAMILY_COPY = {
         return grade ? `${grade}, choisi pour le pilote.` : "Niveau choisi pour le pilote.";
       case "v1_level_mapping":
         return grade
-          ? `${grade} : à confirmer. Les jeux apparaissent dès que vous confirmez la classe ci-dessous.`
-          : "Classe à confirmer : les jeux apparaissent dès que vous la confirmez ci-dessous.";
+          ? `${grade} : à confirmer. Les jeux apparaissent dès que la classe est confirmée.`
+          : "Classe à confirmer : les jeux apparaissent dès qu’elle est confirmée.";
       case "none":
         return "Classe pas encore choisie.";
       case "unavailable":

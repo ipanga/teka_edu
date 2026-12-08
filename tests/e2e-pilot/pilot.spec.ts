@@ -896,7 +896,8 @@ async function openChildPage(k: Kit): Promise<void> {
   await expect(name).toBeAttached();
   registerPrivate(((await name.textContent()) ?? "").trim());
   const v = await childView(k.page, k.child.id);
-  const placed = v.placement.source === "v2_enrollment" || v.placement.source === "v1_level_mapping";
+  // Phase 07-A UX-B1: only a V2 enrollment opens the child home; a V1 level mapping opens the class confirmation.
+  const placed = v.placement.source === "v2_enrollment";
   const homeByDefault = v.enabled && v.access.canWrite && placed;
   if (k.child.placed) expect(homeByDefault, "a child marked placed lands on the child home").toBe(true);
   if (homeByDefault) {
