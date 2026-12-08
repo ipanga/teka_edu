@@ -1,0 +1,613 @@
+#!/usr/bin/env python3
+"""Teka V2 media backup: OFF-SITE COPY of a teka_media_backup.py repository (Phase 07-C, owner decision 14). PROPOSAL.
+
+Nothing here has run against production, the WEB VPS or an OVH bucket. Installing it and creating the bucket
+credentials are owner-authorized production steps (docs/v2-phase07c/ops/README.md § 3).
+
+Copies the documented off-site copy set of an age-encrypted repository (docs/v2-phase07b/ops/MEDIA-BACKUP.md § 3.1):
+config.json, objects/, orphans/, index/, snapshots/. Never tmp/ and never .lock. Copy only: nothing is ever deleted or
+overwritten at the destination. Order: config.json, objects/, orphans/, index/, then snapshots/ last, so a snapshot
+reaches the destination only after every file it references.
+
+  push   --repo R DEST [--ledger FILE] [--retain-days N]   copy new files; verify each one at the destination
+  check  DEST [--ledger FILE] [--repo R]                   every destination file is listed and (s3) carries a digest;
+                                                           with --ledger: every pushed file is still there with its
+                                                           recorded size + SHA-256 (dir: re-hashed; s3: HEAD metadata);
+                                                           with --repo: every local file is present and equal
+  pull   DEST --to NEWDIR                                  download the copy set into a NEW directory (owner restore
+                                                           on the Mac), each file re-hashed against its recorded
+                                                           SHA-256; then use teka_media_backup.py verify --deep /
+                                                           restore --expect-snapshot-sha256 on NEWDIR
+DEST is either `--dest-dir DIR` (a mounted stand-in, tests) or `--s3-bucket B --s3-prefix P --s3-endpoint URL
+[--aws-profile NAME]` (aws CLI s3api, the call pattern of deploy/ovh/backup/teka-db-snapshot-job.sh; credentials come
+from the environment, e.g. a systemd credential named in AWS_SHARED_CREDENTIALS_FILE, never from an argument).
+
+Integrity: each uploaded file carries its SHA-256 (dir: re-hashed after the atomic link; s3: Content-MD5 on upload,
+x-amz-meta-sha256, then HEAD must report the same size and digest). The local ledger (append-only JSON lines) records
+what was pushed; a local file that changed after it was pushed is reported (`local_changed`, exit 1: the repository is
+append-only, so that is tampering or damage) and NOT pushed. A destination file that differs from the local one is
+reported (`remote_conflict`, exit 1) and never overwritten. Authenticity still rests on the out-of-band snapshotSha256
+(MEDIA-BACKUP.md § 3): pass it to teka_media_backup.py --expect-snapshot-sha256 after a pull.
+
+Exit codes: 0 ok; 1 integrity problem (listed); 2 usage; 3 refused (code); 4 I/O failure or interrupted (SIGTERM /
+SIGINT, after cleanup). Every outcome is ONE JSON line on stdout; no credential or URL is printed.
+Python 3.9+ standard library; run with `python3 -I`.
+"""
+import argparse
+import base64
+import datetime as _dt
+import errno
+import fcntl
+import hashlib
+import json
+import os
+import re
+import signal
+import stat
+import subprocess
+import sys
+import time
+from typing import Dict, List, Optional, Tuple
+
+COPY_SET_DIRS = ("objects", "orphans", "index", "snapshots")  # in copy order; config.json first, snapshots last
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,200}", re.ASCII)
+HEX64 = re.compile(r"[0-9a-f]{64}", re.ASCII)
+PREFIX = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,200}", re.ASCII)
+BUCKET = re.compile(r"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]", re.ASCII)
+LOCK_WAIT_S = 60
+CHUNK = 1 << 20
+
+
+class Refused(Exception):
+    def __init__(self, code: str, detail: str = ""):
+        super().__init__(code)
+        self.code, self.detail = code, detail
+
+
+class IOFail(Exception):
+    def __init__(self, code: str, detail: str = ""):
+        super().__init__(code)
+        self.code, self.detail = code, detail
+
+
+class Interrupted(Exception):
+    pass
+
+
+def _on_signal(signum, _frame):
+    raise Interrupted(signal.Signals(signum).name)
+
+
+def sha256_fd(fd: int) -> Tuple[str, int]:
+    h, n = hashlib.sha256(), 0
+    while True:
+        b = os.read(fd, CHUNK)
+        if not b:
+            return h.hexdigest(), n
+        h.update(b)
+        n += len(b)
+
+
+def hash_regular(path: str) -> Tuple[str, int, str]:
+    """(sha256, bytes, base64 md5) of a regular file opened without following links."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0))
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise Refused("not_a_regular_file", path)
+        h, m, n = hashlib.sha256(), hashlib.md5(), 0
+        while True:
+            b = os.read(fd, CHUNK)
+            if not b:
+                break
+            h.update(b)
+            m.update(b)
+            n += len(b)
+        return h.hexdigest(), n, base64.b64encode(m.digest()).decode()
+    finally:
+        os.close(fd)
+
+
+# ------------------------------------------------------------------------------------------------ local repository
+def scan_repo(repo: str) -> Tuple[List[str], List[str]]:
+    """The copy set of a repository, in copy order, and what was ignored. Refuses a plaintext repository."""
+    st = os.lstat(repo)
+    if not stat.S_ISDIR(st.st_mode):
+        raise Refused("repo_invalid", "not a directory")
+    cfgp = os.path.join(repo, "config.json")
+    fd = os.open(cfgp, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0))
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode) or os.fstat(fd).st_size > 65536:
+            raise Refused("repo_config_corrupt")
+        cfg = json.loads(os.read(fd, 65537).decode("utf-8"))
+    except ValueError:
+        raise Refused("repo_config_corrupt")
+    finally:
+        os.close(fd)
+    if not isinstance(cfg, dict) or cfg.get("encryption") != "age":
+        # Off-site copies are only ever of an age-encrypted repository (media and DB dump encrypted before leaving).
+        raise Refused("repo_not_encrypted")
+    names = ["config.json"]
+    ignored = []
+    for top in sorted(os.listdir(repo)):
+        if top not in ("config.json",) + COPY_SET_DIRS:
+            ignored.append(top)  # tmp/, .lock, anything else: never copied
+    for sub in COPY_SET_DIRS:
+        d = os.path.join(repo, sub)
+        try:
+            dst = os.lstat(d)
+        except FileNotFoundError:
+            continue  # orphans/ may be absent in a copy
+        if not stat.S_ISDIR(dst.st_mode):
+            raise Refused("repo_layout_invalid", sub)
+        for n in sorted(os.listdir(d)):
+            p = os.path.join(d, n)
+            if not NAME.fullmatch(n) or not stat.S_ISREG(os.lstat(p).st_mode):
+                ignored.append(f"{sub}/{n}")
+                continue
+            names.append(f"{sub}/{n}")
+    return names, ignored
+
+
+class RepoReadLock:
+    """Shared flock on <repo>/.lock (read-only open): never copies while teka_media_backup.py backup holds it."""
+
+    def __init__(self, repo: str):
+        self.fd = -1
+        p = os.path.join(repo, ".lock")
+        try:
+            self.fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+        except FileNotFoundError:
+            raise Refused("repo_lock_missing", "the repository has no .lock: not a repository written by the backup tool")
+        deadline = time.monotonic() + LOCK_WAIT_S
+        while True:
+            try:
+                fcntl.flock(self.fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                return
+            except OSError as e:
+                if e.errno not in (errno.EWOULDBLOCK, errno.EAGAIN) or time.monotonic() > deadline:
+                    os.close(self.fd)
+                    raise Refused("repo_locked", "a backup is running")
+                time.sleep(0.5)
+
+    def close(self):
+        if self.fd >= 0:
+            os.close(self.fd)
+            self.fd = -1
+
+
+class Ledger:
+    """Append-only JSON lines {name, sha256, bytes, at}; a torn last line (crash) is ignored."""
+
+    def __init__(self, path: Optional[str], lock: bool = True):
+        self.path, self.entries = path, {}  # type: Optional[str], Dict[str, dict]
+        self.fd = -1
+        if not path:
+            return
+        if lock:
+            self.fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW, 0o600)
+        else:
+            self.fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            fcntl.flock(self.fd, (fcntl.LOCK_EX if lock else fcntl.LOCK_SH) | fcntl.LOCK_NB)  # one push at a time per ledger
+        except OSError:
+            os.close(self.fd)
+            raise Refused("ledger_locked", "another off-site copy is running")
+        data = b""
+        while True:
+            b = os.read(self.fd, CHUNK)
+            if not b:
+                break
+            data += b
+        for line in data.split(b"\n"):
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(e, dict) and isinstance(e.get("name"), str) and HEX64.fullmatch(str(e.get("sha256", ""))):
+                self.entries[e["name"]] = e
+
+    def add(self, name: str, sha: str, size: int):
+        if self.fd < 0:
+            return
+        e = {"name": name, "sha256": sha, "bytes": size, "at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        os.write(self.fd, (json.dumps(e, sort_keys=True) + "\n").encode())
+        os.fsync(self.fd)
+        self.entries[name] = e
+
+    def close(self):
+        if self.fd >= 0:
+            os.close(self.fd)
+            self.fd = -1
+
+
+# ------------------------------------------------------------------------------------------------ destinations
+class DirDest:
+    """A directory standing in for the bucket (tests; or a mounted, separately backed-up volume). Atomic, no overwrite."""
+
+    def __init__(self, root: str):
+        self.root = os.path.abspath(root)
+        st = os.lstat(self.root)
+        if not stat.S_ISDIR(st.st_mode):
+            raise Refused("dest_invalid", "not a directory")
+        self.incoming = os.path.join(self.root, ".incoming")
+        self.tmp = None  # type: Optional[str]
+
+    def describe(self) -> str:
+        return "dir"
+
+    def sweep(self) -> int:
+        """Remove leftovers of an interrupted push (only this tool writes .incoming)."""
+        n = 0
+        if os.path.isdir(self.incoming) and not os.path.islink(self.incoming):
+            for x in os.listdir(self.incoming):
+                os.unlink(os.path.join(self.incoming, x))
+                n += 1
+        return n
+
+    def head(self, name: str) -> Optional[Tuple[int, Optional[str]]]:
+        p = os.path.join(self.root, name)
+        try:
+            st = os.lstat(p)
+        except FileNotFoundError:
+            return None
+        if not stat.S_ISREG(st.st_mode):
+            return (-1, None)
+        return (st.st_size, hash_regular(p)[0])
+
+    def put(self, src: str, name: str, sha: str, size: int, md5: str):
+        os.makedirs(self.incoming, mode=0o700, exist_ok=True)
+        sub = os.path.dirname(name)
+        if sub:
+            os.makedirs(os.path.join(self.root, sub), mode=0o700, exist_ok=True)
+        self.tmp = os.path.join(self.incoming, f"{os.getpid()}-{os.urandom(6).hex()}")
+        sfd = os.open(src, os.O_RDONLY | os.O_NOFOLLOW)
+        dfd = os.open(self.tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            h, n = hashlib.sha256(), 0
+            while True:
+                b = os.read(sfd, CHUNK)
+                if not b:
+                    break
+                h.update(b)
+                n += len(b)
+                os.write(dfd, b)
+            os.fsync(dfd)
+        finally:
+            os.close(sfd)
+            os.close(dfd)
+        if h.hexdigest() != sha or n != size:
+            raise Refused("source_changed_during_copy", name)
+        final = os.path.join(self.root, name)
+        try:
+            os.link(self.tmp, final)  # never replaces an existing name
+        except FileExistsError:
+            raise Refused("remote_appeared_during_copy", name)
+        os.unlink(self.tmp)
+        self.tmp = None
+        for d in (os.path.dirname(final), self.incoming):
+            fd = os.open(d, os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        got = self.head(name)
+        if got != (size, sha):
+            raise IOFail("verify_after_put_failed", name)
+
+    def cleanup(self):
+        if self.tmp:
+            try:
+                os.unlink(self.tmp)
+            except FileNotFoundError:
+                pass
+            self.tmp = None
+
+    def list(self) -> List[str]:
+        out = []
+        if os.path.isfile(os.path.join(self.root, "config.json")):
+            out.append("config.json")
+        for sub in COPY_SET_DIRS:
+            d = os.path.join(self.root, sub)
+            if os.path.isdir(d):
+                out += [f"{sub}/{n}" for n in sorted(os.listdir(d))]
+        return out
+
+    def get(self, name: str, out_path: str):
+        src = os.path.join(self.root, name)
+        sfd = os.open(src, os.O_RDONLY | os.O_NOFOLLOW)
+        dfd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            while True:
+                b = os.read(sfd, CHUNK)
+                if not b:
+                    break
+                os.write(dfd, b)
+            os.fsync(dfd)
+        finally:
+            os.close(sfd)
+            os.close(dfd)
+
+    def recorded_sha(self, name: str) -> Optional[str]:
+        return None  # a directory has no metadata: pull relies on teka_media_backup.py verify
+
+
+class S3Dest:
+    """aws CLI s3api against the existing bucket (prefix-scoped credentials supplied through the environment)."""
+
+    def __init__(self, bucket: str, prefix: str, endpoint: str, profile: Optional[str], retain_days: int):
+        if not BUCKET.fullmatch(bucket):
+            raise Refused("dest_invalid", "bucket name")
+        if not PREFIX.fullmatch(prefix) or ".." in prefix or prefix.endswith("/"):
+            raise Refused("dest_invalid", "prefix")
+        if not re.fullmatch(r"https://[A-Za-z0-9.-]+(:[0-9]{1,5})?", endpoint, re.ASCII) and not os.environ.get("TEKA_OFFSITE_TEST_ENDPOINT_OK"):
+            raise Refused("endpoint_not_https")
+        self.bucket, self.prefix, self.endpoint, self.profile, self.retain_days = bucket, prefix, endpoint, profile, retain_days
+        for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"):
+            if k in os.environ:
+                raise Refused("credentials_in_environment", "use a credentials file (systemd credential), not variables")
+        self.tmp = None
+
+    def describe(self) -> str:
+        return "s3"
+
+    def _aws(self, *args: str) -> subprocess.CompletedProcess:
+        cmd = ["aws"]
+        if self.profile:
+            cmd += ["--profile", self.profile]
+        cmd += ["--endpoint-url", self.endpoint, "--output", "json"] + list(args)
+        try:
+            return subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=3600)
+        except FileNotFoundError:
+            raise Refused("aws_cli_missing")
+        except subprocess.TimeoutExpired:
+            raise IOFail("aws_timeout", args[1] if len(args) > 1 else "")
+
+    def key(self, name: str) -> str:
+        return f"{self.prefix}/{name}"
+
+    def sweep(self) -> int:
+        return 0  # an S3 PUT is atomic: nothing partial ever appears under a key
+
+    def head(self, name: str) -> Optional[Tuple[int, Optional[str]]]:
+        r = self._aws("s3api", "head-object", "--bucket", self.bucket, "--key", self.key(name))
+        if r.returncode != 0:
+            err = r.stderr.decode(errors="replace")
+            if "404" in err or "Not Found" in err or "NoSuchKey" in err:
+                return None
+            raise IOFail("s3_head_failed", name)
+        try:
+            d = json.loads(r.stdout)
+            meta = {k.lower(): v for k, v in (d.get("Metadata") or {}).items()}
+            return (int(d["ContentLength"]), meta.get("sha256"))
+        except (ValueError, KeyError, TypeError):
+            raise IOFail("s3_head_unparseable", name)
+
+    def put(self, src: str, name: str, sha: str, size: int, md5: str):
+        args = ["s3api", "put-object", "--bucket", self.bucket, "--key", self.key(name), "--body", src,
+                "--content-md5", md5, "--metadata", f"sha256={sha}"]
+        if self.retain_days > 0:
+            until = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=self.retain_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            args += ["--object-lock-mode", "COMPLIANCE", "--object-lock-retain-until-date", until]
+        r = self._aws(*args)
+        if r.returncode != 0:
+            raise IOFail("s3_put_failed", name)
+        if self.head(name) != (size, sha):
+            raise IOFail("verify_after_put_failed", name)
+
+    def cleanup(self):
+        pass
+
+    def list(self) -> List[str]:
+        # `aws s3 ls --recursive` (s3api list-objects-v2 is broken on the DB VPS aws-cli build: OVH handoff § 12).
+        cmd = ["aws"] + (["--profile", self.profile] if self.profile else []) + ["--endpoint-url", self.endpoint, "s3", "ls", "--recursive", f"s3://{self.bucket}/{self.prefix}/"]
+        try:
+            r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=3600)
+        except FileNotFoundError:
+            raise Refused("aws_cli_missing")
+        if r.returncode not in (0, 1):  # 1 = empty prefix for `s3 ls`
+            raise IOFail("s3_list_failed")
+        out = []
+        for line in r.stdout.decode(errors="replace").splitlines():
+            parts = line.split(None, 3)
+            if len(parts) == 4 and parts[3].startswith(self.prefix + "/"):
+                out.append(parts[3][len(self.prefix) + 1:])
+        return sorted(out)
+
+    def get(self, name: str, out_path: str):
+        r = self._aws("s3api", "get-object", "--bucket", self.bucket, "--key", self.key(name), out_path)
+        if r.returncode != 0:
+            raise IOFail("s3_get_failed", name)
+
+    def recorded_sha(self, name: str) -> Optional[str]:
+        h = self.head(name)
+        return h[1] if h else None
+
+
+def make_dest(a) -> object:
+    if a.dest_dir and a.s3_bucket:
+        raise Refused("usage", "give --dest-dir or --s3-bucket, not both")
+    if a.dest_dir:
+        return DirDest(a.dest_dir)
+    if a.s3_bucket and a.s3_prefix and a.s3_endpoint:
+        return S3Dest(a.s3_bucket, a.s3_prefix, a.s3_endpoint, a.aws_profile, getattr(a, "retain_days", 0) or 0)
+    raise Refused("usage", "a destination is required")
+
+
+def order_key(name: str) -> Tuple[int, str]:
+    top = name.split("/", 1)[0]
+    rank = {"config.json": 0, "objects": 1, "orphans": 2, "index": 3, "snapshots": 4}[top]
+    return (rank, name)
+
+
+# ------------------------------------------------------------------------------------------------ commands
+def cmd_push(a) -> dict:
+    repo = os.path.abspath(a.repo)
+    lock = RepoReadLock(repo)
+    ledger = Ledger(a.ledger)
+    dest = make_dest(a)
+    pushed, present, problems, nbytes = [], 0, [], 0
+    try:
+        swept = dest.sweep()
+        names, ignored = scan_repo(repo)
+        names.sort(key=order_key)
+        for name in names:
+            sha, size, md5 = hash_regular(os.path.join(repo, name))
+            led = ledger.entries.get(name)
+            if led and led["sha256"] != sha:
+                problems.append({"code": "local_changed", "name": name})
+                continue
+            got = dest.head(name)
+            if got is not None:
+                if got == (size, sha):
+                    present += 1
+                    if not led:
+                        ledger.add(name, sha, size)
+                    continue
+                problems.append({"code": "remote_conflict", "name": name, "remoteBytes": got[0]})
+                continue
+            if name.startswith("snapshots/") and problems:
+                # Never publish a snapshot while a file it may reference is missing or wrong at the destination.
+                problems.append({"code": "snapshot_held_back", "name": name})
+                continue
+            dest.put(os.path.join(repo, name), name, sha, size, md5)
+            ledger.add(name, sha, size)
+            pushed.append(name)
+            nbytes += size
+        snaps = [n for n in names if n.startswith("snapshots/")]
+        last = snaps[-1] if snaps else None
+        out = {"cmd": "push", "ok": not problems, "dest": dest.describe(), "pushed": len(pushed), "present": present,
+               "bytesPushed": nbytes, "ignored": ignored, "sweptPartials": swept, "problems": problems[:200], "problemCount": len(problems)}
+        if last:
+            # The notifier's heartbeat body (same fields as the backup's): the newest snapshot now off-site.
+            out["snapshot"] = last.split("/", 1)[1]
+            out["snapshotSha256"] = hash_regular(os.path.join(repo, last))[0]
+        return out
+    finally:
+        dest.cleanup()
+        ledger.close()
+        lock.close()
+
+
+def cmd_check(a) -> dict:
+    dest = make_dest(a)
+    problems, checked = [], 0
+    remote = dest.list()
+    for name in remote:
+        top = name.split("/", 1)[0]
+        if name != "config.json" and (top not in COPY_SET_DIRS or not NAME.fullmatch(name.split("/", 1)[-1])):
+            problems.append({"code": "remote_unexpected", "name": name})
+            continue
+        got = dest.head(name)
+        checked += 1
+        if isinstance(dest, S3Dest) and (got is None or not got[1] or not HEX64.fullmatch(got[1])):
+            problems.append({"code": "remote_no_digest", "name": name})
+    if a.ledger:
+        # The source host's own record of what it pushed: each entry must be at the destination, same size and digest.
+        led = Ledger(a.ledger, lock=False)
+        rset = set(remote)
+        for name, e in sorted(led.entries.items()):
+            if name not in rset:
+                problems.append({"code": "remote_missing", "name": name})
+            elif dest.head(name) != (int(e["bytes"]), e["sha256"]):
+                problems.append({"code": "remote_conflict", "name": name})
+        led.close()
+    if a.repo:
+        names, _ = scan_repo(os.path.abspath(a.repo))
+        rset = set(remote)
+        for name in names:
+            sha, size, _ = hash_regular(os.path.join(a.repo, name))
+            if name not in rset:
+                problems.append({"code": "remote_missing", "name": name})
+            elif dest.head(name) != (size, sha):
+                problems.append({"code": "remote_conflict", "name": name})
+    return {"cmd": "check", "ok": not problems, "dest": dest.describe(), "remoteFiles": len(remote), "checked": checked,
+            "problems": problems[:200], "problemCount": len(problems)}
+
+
+def cmd_pull(a) -> dict:
+    dest = make_dest(a)
+    to = os.path.abspath(a.to)
+    if os.path.lexists(to) and (not os.path.isdir(to) or os.listdir(to)):
+        raise Refused("target_not_empty")
+    remote = [n for n in dest.list() if n == "config.json" or (n.split("/", 1)[0] in COPY_SET_DIRS and NAME.fullmatch(n.split("/", 1)[-1]))]
+    if "config.json" not in remote:
+        raise Refused("remote_not_a_repository")
+    os.makedirs(to, mode=0o700, exist_ok=True)
+    for sub in COPY_SET_DIRS:
+        os.makedirs(os.path.join(to, sub), mode=0o700, exist_ok=True)
+    problems, n = [], 0
+    for name in sorted(remote, key=order_key):
+        out = os.path.join(to, name)
+        dest.get(name, out)
+        rec = dest.recorded_sha(name)
+        if rec is not None and hash_regular(out)[0] != rec:
+            os.rename(out, out + ".corrupt")
+            problems.append({"code": "remote_digest_mismatch", "name": name})
+        n += 1
+    # The backup tool expects its local working directories; a pulled copy gets an empty tmp/ (never copied off-site).
+    os.makedirs(os.path.join(to, "tmp"), mode=0o700, exist_ok=True)
+    return {"cmd": "pull", "ok": not problems, "dest": dest.describe(), "files": n, "target": to,
+            "next": "teka_media_backup.py verify --deep --identity KEY --expect-snapshot-sha256 H, then restore",
+            "problems": problems[:200], "problemCount": len(problems)}
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="teka_media_offsite.py", description="Off-site copy of a teka_media_backup repository")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def dest_args(x):
+        x.add_argument("--dest-dir")
+        x.add_argument("--s3-bucket")
+        x.add_argument("--s3-prefix")
+        x.add_argument("--s3-endpoint")
+        x.add_argument("--aws-profile")
+
+    s = sub.add_parser("push")
+    s.add_argument("--repo", required=True)
+    s.add_argument("--ledger")
+    s.add_argument("--retain-days", type=int, default=0)
+    dest_args(s)
+    c = sub.add_parser("check")
+    c.add_argument("--repo")
+    c.add_argument("--ledger")
+    dest_args(c)
+    g = sub.add_parser("pull")
+    g.add_argument("--to", required=True)
+    dest_args(g)
+    return p
+
+
+def main(argv: List[str]) -> int:
+    os.umask(0o077)
+    signal.signal(signal.SIGTERM, _on_signal)
+    signal.signal(signal.SIGINT, _on_signal)
+    try:
+        a = parser().parse_args(argv)
+    except SystemExit:
+        print(json.dumps({"ok": False, "code": "usage"}))
+        return 2
+    try:
+        if getattr(a, "retain_days", 0) and not 0 <= a.retain_days <= 3650:
+            raise Refused("usage", "--retain-days 0..3650")
+        r = {"push": cmd_push, "check": cmd_check, "pull": cmd_pull}[a.cmd](a)
+        print(json.dumps(r, sort_keys=True))
+        return 0 if r["ok"] else 1
+    except Refused as e:
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": e.code, "detail": e.detail}))
+        return 2 if e.code == "usage" else 3
+    except IOFail as e:
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": e.code, "detail": e.detail}))
+        return 4
+    except Interrupted as e:
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": "interrupted", "detail": str(e)}))
+        return 4
+    except OSError as e:
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": "io_failed", "detail": errno.errorcode.get(e.errno or 0, "")}))
+        return 4
+    except Exception as e:  # noqa: BLE001 - one JSON line, never a traceback
+        print(json.dumps({"cmd": a.cmd, "ok": False, "code": "unexpected_error", "detail": type(e).__name__}))
+        return 4
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

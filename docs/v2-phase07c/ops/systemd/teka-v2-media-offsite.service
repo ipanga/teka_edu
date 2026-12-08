@@ -1,0 +1,57 @@
+# PROPOSAL, NOT INSTALLED (docs/v2-phase07c/ops/README.md § 3). WEB VPS. Started by OnSuccess= of the backup only.
+# Copies the off-site copy set (config.json, objects/, orphans/, index/, snapshots/ last; never tmp/ or .lock) of the
+# age-encrypted repository to the existing OVH bucket under its own prefix: copy only, never overwrite, never delete;
+# each object with a COMPLIANCE retention; then re-checks every file it ever pushed (ledger) at the destination.
+# Reads the repository READ-ONLY (shared lock: never during a backup). Network only for HTTPS to the endpoint.
+# Owner prerequisites: /etc/teka-edu-ops/media-offsite.env (non-secret destination arguments) and the prefix-scoped S3
+# credentials file /etc/teka-edu-ops/media-offsite-aws-credentials (root 0600; passed as a systemd credential).
+[Unit]
+Description=Teka V2 media backup off-site copy (copy only, verified)
+OnFailure=teka-v2-media-alert@teka-v2-media-offsite.service
+OnSuccess=teka-v2-media-heartbeat@teka-v2-media-offsite.service
+
+[Service]
+Type=oneshot
+User=teka-media-backup
+Group=teka-media-backup
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=6h
+StateDirectory=teka-v2-media-offsite
+StateDirectoryMode=0700
+EnvironmentFile=/etc/teka-edu-ops/media-offsite.env
+LoadCredential=aws-credentials:/etc/teka-edu-ops/media-offsite-aws-credentials
+Environment=AWS_SHARED_CREDENTIALS_FILE=%d/aws-credentials AWS_CONFIG_FILE=/dev/null HOME=/nonexistent
+ExecStart=/bin/sh -c 'exec /usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py push --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --ledger "$STATE_DIRECTORY/ledger.jsonl" $TEKA_OFFSITE_DEST_ARGS > "$STATE_DIRECTORY/last-run.json.new" && mv "$STATE_DIRECTORY/last-run.json.new" "$STATE_DIRECTORY/last-run.json"'
+ExecStartPost=/bin/sh -c 'exec /usr/bin/python3 -I /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py check --ledger "$STATE_DIRECTORY/ledger.jsonl" $TEKA_OFFSITE_CHECK_ARGS'
+ProtectSystem=strict
+ReadOnlyPaths=/srv/tootiye/backup/teka-media-backup
+InaccessiblePaths=-/srv/tootiye/production
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+DevicePolicy=closed
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
