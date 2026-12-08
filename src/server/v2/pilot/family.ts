@@ -147,6 +147,16 @@ const CLOSED: Gate = { read: false, write: false, enrollmentWrite: false };
 const gateMemo = new WeakMap<ContextTx, Promise<Gate>>();
 const entryMemo = new WeakMap<ContextTx, Map<string, Promise<PilotClock | null>>>();
 
+/**
+ * Drop this transaction's gate/entry memo. Called before every re-read « as a new request would » after a lock wait
+ * (and by diagnose): a concurrent commit (toggles, family_open, admission) becomes visible after the wait under READ
+ * COMMITTED, and the memo must not hide it (07-C review M2).
+ */
+function forgetPilotMemos(tx: ContextTx): void {
+  gateMemo.delete(tx);
+  entryMemo.delete(tx);
+}
+
 async function pilotGate(tx: ContextTx): Promise<Gate> {
   let memo = gateMemo.get(tx);
   if (!memo) {
@@ -702,7 +712,8 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
 type WriteScope = Scope & { route: Route; day: string; userId: string };
 
 /** child:record on current facts (context first), the write gate, the open V2 enrollment route and the fixture day. */
-async function writeScope(tx: ContextTx, actor: Identity, cid: string): Promise<WriteScope> {
+async function writeScope(tx: ContextTx, actor: Identity, cid: string, fresh = false): Promise<WriteScope> {
+  if (fresh) forgetPilotMemos(tx);
   const f = await recordFactsNow(tx, actor, cid);
   if (f.archived) refuse(409, "child_archived");
   const configured = (await pilotClock(tx, f.householdId))?.day ?? null;
@@ -720,7 +731,7 @@ async function writeScope(tx: ContextTx, actor: Identity, cid: string): Promise<
 /** Why a pilot write did not happen, on current facts (fresh statements). Never returns. */
 async function diagnose(tx: ContextTx, actor: Identity, cid: string): Promise<never> {
   await requireLiveContext(tx);
-  await writeScope(tx, actor, cid);
+  await writeScope(tx, actor, cid, true);
   throw new Error("v2 pilot write refused without a diagnosable cause");
 }
 
@@ -863,7 +874,7 @@ export async function openPilotRun(tx: ContextTx, actor: Identity, childId: stri
 
   await lockRoute(tx, first.route.enrollmentId, first.day, firstPlan.slot);
   // Fresh statements after the wait: facts, gate, enrollment and plans as a new request would see them.
-  const ws = await writeScope(tx, actor, cid);
+  const ws = await writeScope(tx, actor, cid, true);
   if (ws.route.enrollmentId !== first.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_changed" }]);
   const plan = (await plansFor(tx, ws, ws.route, ws.day)).find((p) => p.edition.id === action.lessonVersionId) ?? notOffered();
 
@@ -915,7 +926,7 @@ async function replayPilotRun(
   if (p0.edition_id !== editionId || p0.enrollment_id !== first.route.enrollmentId) mismatch();
   await lockRoute(tx, first.route.enrollmentId, first.day, p0.slot);
   // Fresh statements after the wait.
-  const ws = await writeScope(tx, actor, cid);
+  const ws = await writeScope(tx, actor, cid, true);
   if (ws.route.enrollmentId !== first.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_changed" }]);
   const pred = (await attemptById(tx, ws, fromId)) ?? runNotFound();
   if (pred.edition_id !== editionId || pred.enrollment_id !== ws.route.enrollmentId) mismatch();
@@ -978,7 +989,7 @@ export async function pilotTransition(tx: ContextTx, actor: Identity, childId: s
   const scope0 = await writeScope(tx, actor, cid);
   const locked = (await lockAttempt(tx, scope0, attemptId)) ?? runNotFound();
   // Fresh statements after the lock wait.
-  const ws = await writeScope(tx, actor, cid);
+  const ws = await writeScope(tx, actor, cid, true);
   if (locked.enrollment_id !== ws.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "key", code: "run_of_closed_enrollment" }]);
 
   const edition = (await editionsById(tx, [locked.edition_id])).get(locked.edition_id) ?? runNotFound();

@@ -112,7 +112,7 @@ export default async function V2ProgressPage({ searchParams }: { searchParams: P
                       {/* An SVG attribute, not a style attribute: the CSP style-src allows no inline styles (a style width was dropped
                           and every bar showed full). */}
                       <svg viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false">
-                        <rect x="0" y="0" height="10" width={Math.min(100, Math.round((100 * d.done) / Math.max(1, d.offered)))} />
+                        <rect x="0" y="0" height="10" width={Math.max(0, Math.min(100, Math.round((100 * d.done) / Math.max(1, d.offered))))} />
                       </svg>
                     </span>
                     <span className="v2-domains__n">

@@ -427,6 +427,35 @@ describe("feature gate and database gate (default-off)", () => {
     await expectProblem(await open(ownerA, cid, edMain), 404, "not_found", { field: "pilot", code: "v2_pilot_unavailable" });
     expect(await attempts(cid)).toEqual([]);
   });
+
+  it("gate closed WHILE the open waits on the route lock (07-C review M2): fresh gate after the wait, 404 v2_pilot_unavailable (not 500), nothing written", async () => {
+    const cid = await pilotChild("Iris");
+    await setToggles({ familyRead: true, familyProgress: true });
+    const enr = (await fixtureExec(t, "select id::text as id from teka_v2.child_grade_enrollment where child_id = $1 and closed_at is null", [cid])).rows[0] as { id: string };
+    const key = `teka.v2pilot.family:${enr.id}/${PILOT_FIXTURE_DAY}/1`;
+    const holder = new pg.Client({ connectionString: t.migratorUrl });
+    await holder.connect();
+    try {
+      await holder.query("begin");
+      await holder.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [key]);
+      const pending = open(ownerA, cid, edMain); // reads an OPEN gate, then waits on the route lock
+      // Wait until the request is really blocked on that advisory lock.
+      for (let i = 0; ; i += 1) {
+        const w = await holder.query<{ n: number }>("select count(*)::int as n from pg_locks where locktype = 'advisory' and not granted");
+        if ((w.rows[0]?.n ?? 0) > 0) break;
+        if (i > 200) throw new Error("the open never waited on the route lock");
+        await new Promise((r) => setTimeout(r, 25));
+      }
+      // The gate closes and commits while the request waits.
+      await asMigrator((c) => c.query("update teka_v2_pilot.runtime_toggle set family_progress = false where id = 1"));
+      await holder.query("commit");
+      await expectProblem(await pending, 404, "not_found", { field: "pilot", code: "v2_pilot_unavailable" });
+    } finally {
+      await holder.query("rollback").catch(() => undefined);
+      await holder.end();
+    }
+    expect(await attempts(cid)).toEqual([]);
+  });
 });
 
 /* ------------------------------------------------------------------ view */

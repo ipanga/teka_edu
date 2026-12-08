@@ -40,10 +40,10 @@ function isGrade(v: unknown): v is V2Grade {
 }
 
 /*
- * Per request transaction memo (TD-14, 07-B.1): the catalog answer and each household's classes are read once per
- * transaction, not once per component (a V1 child page asked 4 times + 3 times). Safe because every caller only READS
- * classes (pages and the V1 learning facts); no code path writes an enrollment and then reads it back in the same
- * transaction. A future writer must not reuse a transaction that already read classes.
+ * Per request transaction memo (TD-14, 07-B.1): the catalog answer and each household's classes (childClassesOf, used
+ * by page loaders only) are read once per transaction. childV2Class is NEVER memoized: the V1 learning facts re-read it
+ * « as a new request would » after a lock wait (learning.ts authorizeRecord), when a concurrent class change may have
+ * committed (07-C review M1). The catalog answer cannot change within a transaction.
  */
 const readableMemo = new WeakMap<ContextTx, Promise<boolean>>();
 const classesMemo = new WeakMap<ContextTx, Map<string, Promise<ChildClasses>>>();
@@ -54,6 +54,7 @@ function sidecarReadable(tx: ContextTx): Promise<boolean> {
   if (!m) {
     m = readSidecarReadable(tx);
     readableMemo.set(tx, m);
+    m.catch(() => readableMemo.delete(tx));
   }
   return m;
 }
@@ -80,6 +81,8 @@ export function childClassesOf(tx: ContextTx, householdId: string): Promise<Chil
   if (!m) {
     m = readChildClasses(tx, householdId);
     byHousehold.set(householdId, m);
+    const map = byHousehold;
+    m.catch(() => map.delete(householdId));
   }
   return m;
 }
@@ -95,9 +98,16 @@ async function readChildClasses(tx: ContextTx, householdId: string): Promise<Chi
   return { byChild, v2Household: r.rows.length > 0 };
 }
 
-/** The open V2 class of one child (null: none readable, or no sidecar). Served from the household's memoized classes. */
+/** The open V2 class of one child (null: none readable, or no sidecar). Always a fresh statement (see the memo note). */
 export async function childV2Class(tx: ContextTx, householdId: string, childId: string): Promise<{ grade: V2Grade; academicYearId: string } | null> {
-  return (await childClassesOf(tx, householdId)).byChild.get(childId) ?? null;
+  if (!(await sidecarReadable(tx))) return null;
+  const r = await tx.execute<{ grade_code: string; academic_year_id: string }>(sql`
+    select e.grade_code, e.academic_year_id
+      from teka_v2.child_grade_enrollment e
+     where e.household_id = ${householdId}::uuid and e.child_id = ${childId}::uuid and e.closed_at is null
+     limit 1`);
+  const row = r.rows[0];
+  return row && isGrade(row.grade_code) ? { grade: row.grade_code, academicYearId: row.academic_year_id } : null;
 }
 
 export const ARCHIVED_CLASS_HIDDEN = "Classe non affichée (profil archivé)";

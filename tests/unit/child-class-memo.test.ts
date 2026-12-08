@@ -21,13 +21,35 @@ function fakeTx(readable = true): { tx: ContextTx; calls: () => number } {
   return { tx, calls: () => n };
 }
 
+function changingTx(): { tx: ContextTx; setGrade: (g: string) => void; calls: () => number } {
+  let n = 0;
+  let grade = "MS";
+  const tx = {
+    execute: () => {
+      n += 1;
+      if (n === 1) return Promise.resolve({ rows: [{ ok: true }] });
+      // childV2Class's own query returns grade_code/academic_year_id; childClassesOf's adds child_id/open.
+      return Promise.resolve({ rows: [{ child_id: C, grade_code: grade, academic_year_id: "y", open: true }] });
+    },
+  } as unknown as ContextTx;
+  return { tx, setGrade: (g) => (grade = g), calls: () => n };
+}
+
+describe("childV2Class is never memoized (07-C review M1: V1 re-reads facts after a lock wait)", () => {
+  it("a class change committed during the wait is seen by the second read in the same transaction", async () => {
+    const { tx, setGrade, calls } = changingTx();
+    expect((await childV2Class(tx, H, C))?.grade).toBe("MS");
+    setGrade("GS"); // a concurrent enrollChild committed while this transaction waited on the child lock
+    expect((await childV2Class(tx, H, C))?.grade).toBe("GS");
+    expect(calls()).toBe(3); // catalog once (memoized: cannot change), then one fresh query per read
+  });
+});
+
 describe("canonical class memo per transaction", () => {
-  it("catalog + one household query, whatever the number of readers in the same transaction", async () => {
+  it("page loaders: catalog + one household query, whatever the number of childClassesOf readers", async () => {
     const { tx, calls } = fakeTx();
-    expect(await childV2Class(tx, H, C)).toEqual({ grade: "MS", academicYearId: "y" });
     expect((await childClassesOf(tx, H)).byChild.get(C)?.grade).toBe("MS");
-    expect(await childV2Class(tx, H, C)).toEqual({ grade: "MS", academicYearId: "y" });
-    await Promise.all([childClassesOf(tx, H), childV2Class(tx, H, C)]);
+    await Promise.all([childClassesOf(tx, H), childClassesOf(tx, H)]);
     expect(calls()).toBe(2);
   });
 
