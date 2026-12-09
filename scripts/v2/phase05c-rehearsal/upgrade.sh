@@ -137,6 +137,21 @@ up_ready_refused() {
   out=$(dk exec "$RB_WEB" node -e "fetch('http://127.0.0.1:3000/api/health/ready').then(async r=>{const b=await r.json().catch(()=>({}));console.log(r.status,b.status);process.exit(r.status===503&&b.status!=='ready'?0:1)}).catch(()=>process.exit(2))" 2>&1) || rc=$?
   echo "readiness: $out"; [ "$rc" = 0 ]
 }
+# Every public relation identical (rows + digest) except public.mail_outbox, which the LIVE V1 image keeps updating (its mail
+# worker retries the synthetic sign-up mail: the rig has no route out); for that one relation, no row may be lost.
+# (r1 of this rig compared it too and failed on the V1 mail worker's retry bookkeeping, not on the migration.)
+up_public_equal_but_outbox() { # A B
+  python3 -I - "$1" "$2" <<'PY'
+import json, sys
+a, b = (json.load(open(p)) for p in sys.argv[1:3])
+ka = {k: v for k, v in a.items() if k.startswith("public.") and k != "public.mail_outbox"}
+kb = {k: v for k, v in b.items() if k.startswith("public.") and k != "public.mail_outbox"}
+diff = sorted(k for k in set(ka) | set(kb) if ka.get(k) != kb.get(k))
+lost = b.get("public.mail_outbox", {}).get("rows", -1) < a.get("public.mail_outbox", {}).get("rows", 0)
+print(json.dumps({"ok": not diff and not lost, "differing": diff, "outboxRowsLost": lost, "relations": len(ka)}))
+sys.exit(0 if not diff and not lost else 1)
+PY
+}
 up_web_is() { docker inspect -f '{{.Image}}' "$RB_WEB" | grep -qx "$1" || { echo "the running container is not $1"; return 1; }; echo "running: $1"; }
 up_no_v2_env() { if docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$RB_WEB" | grep -q '^TEKA_V2_'; then echo "V2 settings present"; return 1; fi; echo "no TEKA_V2_* setting"; }
 
@@ -212,6 +227,7 @@ upgrade() {
   step up_refused_v1_tree_with_0031_tag expect_refused up_refused_v1_tree_with_0031_tag 'refused: target_mismatch' prodops_v1prefix migrate --backup-sha256="$(backup_digest)" --expect-final-tag 0031_v2_not_assessed
   step up_journal_after_refusals rb_journal "$RUN/evidence/j-0023-c.json"
   step up_journal_unchanged_by_refusals $EV list-equal "$RUN/evidence/j-0023.json" "$RUN/evidence/j-0023-c.json"
+  step up_fingerprint_pre_migrate rb_fingerprint "$RUN/evidence/fp-pre-migrate.json"
   step up_migrate_0024_0031 expect_out up_migrate_0024_0031 'migrate ok: applied 8, 32 recorded' prodops_migrate --backup-sha256="$(backup_digest)"
   step up_migrate_pending_list grep -q 'target 0031_v2_not_assessed: 8 pending (0024_v2_foundations, 0025_v2_pilot, 0026_v2_release, 0027_v2_calendar_learning_days, 0028_v2_resume_and_history, 0029_v2_security_admin, 0030_v2_superadmin_console, 0031_v2_not_assessed)' "$RUN/evidence/up_migrate_0024_0031.txt"
   step up_migrate_replay_noop expect_out up_migrate_replay_noop 'migrate ok: applied 0, 32 recorded' prodops_migrate --backup-sha256="$(backup_digest)"
@@ -222,7 +238,8 @@ upgrade() {
   step up_v1_ready_on_0031 rb_ready_private
   step up_app_facts_0031_marker_still_0023 rb_app_facts
   step up_fingerprint_0031 rb_fingerprint "$RUN/evidence/fp-0031.json"
-  step up_public_rows_identical_by_migrate $EV fp-equal "$RUN/evidence/fp-0023.json" "$RUN/evidence/fp-0031.json" public.
+  step up_public_rows_identical_by_migrate up_public_equal_but_outbox "$RUN/evidence/fp-pre-migrate.json" "$RUN/evidence/fp-0031.json"
+  step up_public_rows_not_lost_since_0023 $EV fp-no-row-loss "$RUN/evidence/fp-0023.json" "$RUN/evidence/fp-0031.json" public.
 
   # ---- D. R10: V2 learner rows, then the exact V1 image restarted on that database
   step up_seed_v2_learner_rows up_seed_v2
