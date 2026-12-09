@@ -144,7 +144,7 @@ function MediaTable({ inv, f }: { inv: Extract<Awaited<ReturnType<typeof adminMe
                   </ul>
                 </td>
                 <td>
-                  <Link href={`/admin/medias/revue?id=${encodeURIComponent(a.mediaId)}&v=${a.version}&sha=${a.sha256}`}>Revoir et consigner</Link>
+                  <Link className="btn btn-secondary btn-sm" href={`/admin/medias/revue?id=${encodeURIComponent(a.mediaId)}&v=${a.version}&sha=${a.sha256}`}>Revoir et consigner</Link>
                 </td>
               </tr>
             ))}

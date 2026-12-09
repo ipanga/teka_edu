@@ -124,7 +124,7 @@ export function LoginForm({ notice, suite = null, retour = null }: { notice: Log
             disabled={busy}
           />
           <p>
-            <Link href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
+            <Link className="solo-link" href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
           </p>
           <Button type="submit" size="lg" loading={busy} loadingLabel="Connexion…">
             Se connecter

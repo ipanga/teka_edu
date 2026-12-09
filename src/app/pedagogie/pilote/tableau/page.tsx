@@ -93,7 +93,7 @@ export default async function ProgrammeDashboard() {
                   {view.months.map((m) => (
                     <tr key={m.month}>
                       <th scope="row">
-                        <Link href={`/pedagogie/pilote?mois=${m.month}`}>{MONTH_FR.format(new Date(`${m.month}-01T00:00:00Z`))}</Link>
+                        <Link className="ed-row-link" href={`/pedagogie/pilote?mois=${m.month}`}>{MONTH_FR.format(new Date(`${m.month}-01T00:00:00Z`))}</Link>
                       </th>
                       <td>
                         {m.eligibleDays} ({m.vacationDays})

@@ -21,7 +21,7 @@ export default function ForgotPasswordPage() {
         />
       </div>
       <p className="small form-foot">
-        <Link href="/connexion">Retour à la connexion</Link>
+        <Link className="solo-link" href="/connexion">Retour à la connexion</Link>
       </p>
     </div>
   );

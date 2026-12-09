@@ -32,7 +32,7 @@ export default async function AdminMediaReview({ searchParams }: { searchParams:
       </SaTitle>
       <div className="stack-lg">
         <p>
-          <Link href="/admin/medias">← Retour à l’inventaire</Link>
+          <Link className="back-link" href="/admin/medias">← Retour à l’inventaire</Link>
         </p>
         <section className="card stack" aria-labelledby="facts-h">
           <h2 id="facts-h">Fiche</h2>
