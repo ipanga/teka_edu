@@ -6,6 +6,7 @@ import type { ContextTx } from "../db/context";
 import { listMyHouseholds } from "../services/households";
 import type { HouseholdView } from "@/shared/contracts/households";
 import { DISPLAY_PARAM } from "@/shared/links";
+import { canUseV2 } from "../v2/feature";
 import { withPageContext } from "./actor";
 import { decideFamilyMode, decideOnboardingMode, type FamilyMode } from "./family-mode";
 import { DISPLAY_HINT_HEADER, pickBaseHousehold, pickDisplayedHousehold, type BasePick } from "./display";
@@ -121,6 +122,8 @@ export async function loadOnboardingShell(): Promise<{ actor: Actor; owner: bool
   const cookie = (await cookies()).get(DISPLAY_HOUSEHOLD_COOKIE)?.value ?? null;
   const { actor, data } = await withPageContext(async (a, tx) => {
     if (a.memberships.some((m) => m.role === "owner")) return { owner: true };
+    // V2 off (production today): no household query at all, the shell stays V1 exactly as before (07-D review MINOR).
+    if (!canUseV2()) return { owner: false };
     const households = await listMyHouseholds(tx, a);
     const base = pickBaseHousehold(households, null, cookie);
     await decideOnboardingMode(tx, base.kind === "ok" ? base.household.id : null);
