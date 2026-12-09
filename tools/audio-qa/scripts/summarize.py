@@ -36,16 +36,27 @@ PRON_CATS = {"phone_missing", "phone_added", "phone_substituted", "liaison", "ph
              "word_missing", "word_extra", "human_form"}
 
 
+PHONE_CATS = {"phone_missing", "phone_added", "phone_substituted", "liaison", "phones_many"}
+
+
 def lingref_agreement(o, sus):
-    """Acoustic verdict on each lingref TEXT-level suspected defect of this file (not ground truth):
-    confirmed = a pronunciation finding on that word; not_confirmed = the file was analysed and no such finding."""
+    """Acoustic verdict on each lingref TEXT-level suspected defect of this file (neither side is ground truth):
+    confirmed    = a phone-level finding on that word whose edited phone is one where the synthesis request and
+                   lingref's expected form differ (e.g. an inserted [z] for a forbidden liaison);
+    inconclusive = only word-level / human-form findings on the word (transcriber noise or a name): listening needed;
+    not_confirmed = no finding on the word (the audio matched the expected form, or the defect is not detectable)."""
     res = []
     for s_ in sus:
         surf = (s_.get("surface") or "").lower().strip("’'")
-        hit = [f for f in o["findings"] if f["category"] in PRON_CATS and f["severity"] in ("critical", "review", "human")
-               and surf and str(f.get("expected") or "").lower().split(" /")[0].strip() in (surf, surf.split("’")[-1])]
-        res.append(dict(s_, acoustic="confirmed" if hit else "not_confirmed",
-                        findings=[f["category"] for f in hit]))
+        req = set(s_.get("requested") or [])
+        exp = set((s_.get("expected") or [[]])[0]) if s_.get("expected") else set()
+        diff = req ^ exp
+        on = [f for f in o["findings"] if f["severity"] in ("critical", "review", "human") and surf
+              and str(f.get("expected") or "").lower().split(" /")[0].strip() in (surf, surf.split("’")[-1])]
+        conf = [f for f in on if f["category"] in PHONE_CATS and any(
+            (op[1] in diff or op[2] in diff) for op in (f.get("observed") or []) if isinstance(op, list) and len(op) == 3)]
+        verdict = "confirmed" if conf else "inconclusive" if on else "not_confirmed"
+        res.append(dict(s_, acoustic=verdict, findings=sorted({f["category"] for f in (conf or on)})))
     return res
 
 
@@ -113,7 +124,7 @@ def main(work, docs, corrections=None):
                 rows.append({"id": o["id"], "surface": x.get("surface"), "rule": x.get("rule_id"),
                              "acoustic": x["acoustic"], "status": o["status"]})
     summ["lingrefSuspectedAgreement"] = {"note": "text-level predictions checked acoustically; neither side is ground "
-                                                 "truth; confirmed = a pronunciation finding on the same word",
+                                                 "truth; confirmed = a phone-level finding on that word at a phone where request and expected form differ; inconclusive = only word-level or human-form findings (listen); not_confirmed = no finding",
                                          "counts": dict(agree), "files": len(seen),
                                          "fileStatus": dict(Counter(r["status"] for r in rows)), "rows": rows}
     os.makedirs(docs, exist_ok=True)

@@ -189,10 +189,15 @@ def decide(ev, T):
         crit = pw.get(wi, {}).get("critical", []) if wi is not None else []
         conf = len(crit) >= T["words"]["confirmPhones"]
         if d["type"] in ("extra", "repeated"):
-            ins_crit = sum(len(v["critical"]) for v in pw.values())
+            # an inserted word must be backed by INSERTED phones (not by any phone edit elsewhere in the file)
+            ins_crit = sum(1 for v in pw.values() for o in v["critical"] if o["op"] == "ins")
             conf = ins_crit >= T["words"]["confirmPhonesInsertion"]
         tt = _time_of_word(ev, wi) if wi is not None else None
         sev = "critical" if conf else T["words"].get("unconfirmedSeverity", "review")
+        if d["type"] == "extra" and (soft or any(w.get("humanReview") or w.get("imitation") for w in words)):
+            # transcribers split names / spelled sounds into extra words (« Oka » -> « au cas », « sss » -> « c'est »):
+            # never auto-failed when the text holds a human-review form (coordinator 2026-12-09)
+            sev = "human" if conf else sev
         if wi is not None and wi < len(words) and (words[wi].get("humanReview") or words[wi].get("imitation")):
             sev = "human"
         if conf and wi is not None:
