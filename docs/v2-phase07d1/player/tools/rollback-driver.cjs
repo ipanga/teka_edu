@@ -2,7 +2,8 @@
 /**
  * TEKA-V2-P07D.1 (TD-32) app-rollback demonstration driver: signs in as the FICTIONAL parent of the disposable clone
  * through the real sign-in page, then uses the real family pilot API of whichever build serves <origin>.
- *   node rollback-driver.cjs <origin> skip <childId>   open the day's lesson; start; « skip / audio_unavailable » once
+ *   node rollback-driver.cjs <origin> skip <childId>   open the day's lesson (replay a completed run); start; « skip /
+ *                                                       audio_unavailable » once (the run stays in progress)
  *   node rollback-driver.cjs <origin> view <childId>   status of the child view, of the lesson session and of the page
  * Output: one JSON line (statuses, snapshot fields; no cookie, no password).
  */
@@ -54,7 +55,10 @@ async function main() {
       return;
     }
     if (!plan) throw new Error("no plan for this child on the fixture day");
-    const opened = await api("POST", base, { type: "open", lessonVersionId: plan.lessonVersionId });
+    let opened = await api("POST", base, { type: "open", lessonVersionId: plan.lessonVersionId });
+    // A completed run is replayed (a fresh run after it), as the garden's « Rejouer » does.
+    const first = opened.body?.session?.snapshot;
+    if (first?.stage === "complete") opened = await api("POST", base, { type: "open", lessonVersionId: plan.lessonVersionId, replay: true, replayFromKey: first.key });
     let s = opened.body?.session?.snapshot;
     const acts = opened.body?.session?.lesson?.content?.activities ?? [];
     const steps = [];

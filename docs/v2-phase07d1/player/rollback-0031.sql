@@ -35,6 +35,7 @@ BEGIN
                 AND d.refobjid IN ('teka_v2_pilot.not_assessed_guard()'::regprocedure, 'teka_v2_pilot.compat_reading()'::regprocedure,
                                    'teka_v2_pilot.rollback_compat_counts()'::regprocedure)))
        AND NOT coalesce(CASE d.classid
+             WHEN 'pg_catalog.pg_attrdef'::regclass THEN (SELECT a.adrelid FROM pg_catalog.pg_attrdef a WHERE a.oid = d.objid) = 'teka_v2_pilot.attempt_not_assessed'::regclass
              WHEN 'pg_catalog.pg_class'::regclass THEN (SELECT i.indrelid FROM pg_catalog.pg_index i WHERE i.indexrelid = d.objid) = 'teka_v2_pilot.attempt_not_assessed'::regclass
              WHEN 'pg_catalog.pg_constraint'::regclass THEN (SELECT c.conrelid FROM pg_catalog.pg_constraint c WHERE c.oid = d.objid) = 'teka_v2_pilot.attempt_not_assessed'::regclass
              WHEN 'pg_catalog.pg_trigger'::regclass THEN (SELECT t.tgrelid FROM pg_catalog.pg_trigger t WHERE t.oid = d.objid) = 'teka_v2_pilot.attempt_not_assessed'::regclass

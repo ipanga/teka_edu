@@ -160,6 +160,13 @@ describe("audio controller: heard to the end", () => {
   });
 });
 
+describe("muted adult note", () => {
+  it("names the action the adult can take (restore, not retry)", () => {
+    expect(COPY.notAssessedNoteMuted).toContain("Remettez le son");
+    expect(COPY.notAssessedNoteMuted).not.toContain("Réessayez");
+  });
+});
+
 describe("end screen counts", () => {
   const lesson = { titleFr: "Une leçon", parentSummaryFr: "Résumé.", activities: [] } as unknown as Parameters<typeof PilotCompletion>[0]["lesson"];
   const html = (props: Partial<Parameters<typeof PilotCompletion>[0]>) =>

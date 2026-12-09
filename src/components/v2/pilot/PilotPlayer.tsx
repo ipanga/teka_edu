@@ -551,7 +551,7 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
                     <blockquote className={styles.adultText}>
                       <p>{adultText}</p>
                     </blockquote>
-                    {soundUnavailable ? <p className={styles.adultNote}>{COPY.notAssessedNote}</p> : visualNoSound ? <p className={styles.adultNote}>{COPY.visualAdultNote}</p> : null}
+                    {soundUnavailable ? <p className={styles.adultNote}>{muted ? COPY.notAssessedNoteMuted : COPY.notAssessedNote}</p> : visualNoSound ? <p className={styles.adultNote}>{COPY.visualAdultNote}</p> : null}
                   </section>
                 ) : null}
                 {activity ? (
