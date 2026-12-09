@@ -5,6 +5,7 @@ import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { withEditorialPage } from "@/server/pages/editorial";
 import { pilotPageState } from "@/server/v2/pilot/editorial";
 import { parsePilotJournalFilters, pilotJournalView, PILOT_JOURNAL_KINDS, type PilotJournalKind } from "@/server/v2/pilot/journal";
+import { CLASS_ENTRIES_FR } from "@/shared/class-labels";
 
 export const metadata: Metadata = { title: "Journal des publications" };
 export const dynamic = "force-dynamic";
@@ -12,11 +13,7 @@ export const dynamic = "force-dynamic";
 const KIND_FR: Record<PilotJournalKind, string> = { published: "Publiée", withdrawn: "Retirée", superseded: "Remplacée" };
 const ROLE_FR = { pedagogical_admin: "administration pédagogique", editorial_owner: "responsable du contenu" } as const;
 const RESUME_FR = { resume_allowed: "reprise des séances commencées autorisée", closed: "séances commencées fermées" } as const;
-const GRADES = [
-  ["PS", "Petite section"],
-  ["MS", "Moyenne section"],
-  ["GS", "Grande section"],
-] as const;
+const GRADES = CLASS_ENTRIES_FR;
 const WHEN = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Kinshasa" });
 const DAY = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 

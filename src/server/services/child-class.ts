@@ -2,11 +2,11 @@
  * TEKA-V2-P07B1 (TD-1): the CANONICAL class of a child, for every screen and every journey (V1 or V2, V2 on or off).
  *
  * A child enrolled through V2 has its class in the sidecar teka_v2.child_grade_enrollment (PS, MS or GS). Its V1
- * public.child_enrollment.level is a legacy value: V1 knows PS and GS only, so a V2 Moyenne Section child carries a V1
+ * public.child_enrollment.level is a legacy value: V1 knows PS and GS only, so a V2 Moyenne section child carries a V1
  * placeholder « PS », and a class changed in V2 never changes the V1 row (src/server/v2/application/enrollment.ts). The
  * rule is therefore: the open V2 enrollment, when there is one, IS the child's class; the V1 level is shown only for a
  * child that has no open V2 enrollment. This holds whether or not V2 is switched on for the deployment or the household
- * (a fallback or a rollback to the V1 screens never shows a Moyenne Section child as Petite Section).
+ * (a fallback or a rollback to the V1 screens never shows a Moyenne section child as Petite section).
  *
  * This module is deliberately NOT a V2 module: it imports nothing from src/server/v2, ignores the V2 feature flags and
  * toggles, and asks the catalog first, so a database without migration 0024 (or a role without access to teka_v2) simply
@@ -16,10 +16,12 @@
  */
 import { sql } from "drizzle-orm";
 import type { ContextTx } from "../db/context";
+import { CLASS_LABEL_FR } from "@/shared/class-labels";
 
 export type V2Grade = "PS" | "MS" | "GS";
-export const V2_GRADE_LABEL: Record<V2Grade, string> = { PS: "Petite Section", MS: "Moyenne Section", GS: "Grande Section" };
-const V1_LABEL: Record<string, string> = { PS: "Petite Section", GS: "Grande Section" };
+/** TEKA-V2-P07D1: one spelling for V1 and V2 (src/shared/class-labels.ts). */
+export const V2_GRADE_LABEL: Readonly<Record<V2Grade, string>> = CLASS_LABEL_FR;
+const V1_LABEL: Record<string, string> = { PS: CLASS_LABEL_FR.PS, GS: CLASS_LABEL_FR.GS };
 
 export type ChildClasses = {
   /** The open V2 class of each readable, non-archived child that has one. */
@@ -125,7 +127,7 @@ export function classLabel(classes: ChildClasses, child: { id: string; archived:
 
 /**
  * The V1 learning screens and services must not serve the V1 level's lessons to a child whose canonical class is
- * another one (a V2 Moyenne Section child holds a V1 placeholder « PS »; a class changed in V2 leaves the V1 row as it
+ * another one (a V2 Moyenne section child holds a V1 placeholder « PS »; a class changed in V2 leaves the V1 row as it
  * was). True when the child's open V2 class differs from its V1 level.
  */
 export function v1LevelSuperseded(v2: { grade: V2Grade } | null | undefined, v1Level: string | null): boolean {

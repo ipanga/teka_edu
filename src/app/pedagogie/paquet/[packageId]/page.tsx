@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { monthSlots, packageCards, packageView } from "@/server/editorial/views";
 import { withEditorialPage } from "@/server/pages/editorial";
 import { instantFr } from "@/shared/format-fr";
+import { CLASS_LABEL_FR, classInTextFr } from "@/shared/class-labels";
 import { DECISION_LABEL, monthFr, STATE_LABEL, VISIBILITY_LABEL } from "@/shared/i18n/editorial-fr";
 
 export const metadata: Metadata = { title: "Paquet mensuel" };
@@ -88,10 +89,10 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
             <code className="hash">{pkg.packageId}</code>
           </dd>
           <dt>Niveaux</dt>
-          <dd>{pkg.levels.map((l) => (l === "PS" ? "Petite section" : "Grande section")).join(" et ")}</dd>
+          <dd>{pkg.levels.map((l) => CLASS_LABEL_FR[l]).join(" et ")}</dd>
           <dt>Créneaux éligibles</dt>
           <dd>
-            {expected.PS} en petite section · {expected.GS} en grande section (projection scellée du calendrier)
+            {expected.PS} en {classInTextFr("PS")} · {expected.GS} en {classInTextFr("GS")} (projection scellée du calendrier)
           </dd>
           <dt>Révision du programme</dt>
           <dd>

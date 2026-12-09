@@ -34,7 +34,7 @@ export async function ChildrenOverview({ searchParams, entry }: { searchParams: 
     async (a, tx, d) => {
       const list = await listChildren(tx, a, d.displayed.id);
       // TEKA-V2-P07B1 (TD-1): the canonical classes, read whether or not V2 is on (a V1 fallback never shows a V2
-      // Moyenne Section child as Petite Section).
+      // Moyenne section child as Petite section).
       const classes = await childClassesOf(tx, d.displayed.id);
       if (!(await import("@/server/v2/feature")).canUseV2()) return { list, classes, v2: null, grades: new Map<string, "PS" | "MS" | "GS">() };
       const { pilotEntry, pilotGradesOf } = await import("@/server/v2/pilot/family");

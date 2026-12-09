@@ -3,14 +3,11 @@
  * the reference rows the console's SQL functions return (calendar versions, lesson inventory). No database access.
  */
 import { calendarConfig } from "@/shared/contracts/v2/calendar";
+import { CLASS_ENTRIES_FR } from "@/shared/class-labels";
 import { expandCalendar, summarizeCalendar } from "../v2/planning/calendar";
 import type { CalendarVersionRow, LessonInventoryRow } from "./service";
 
-export const GRADES = [
-  ["PS", "Petite section"],
-  ["MS", "Moyenne section"],
-  ["GS", "Grande section"],
-] as const;
+export const GRADES = CLASS_ENTRIES_FR;
 
 export type CalendarView = {
   profileId: string;

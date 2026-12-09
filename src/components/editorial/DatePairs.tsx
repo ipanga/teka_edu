@@ -1,7 +1,8 @@
 import type { Level, ReviewLesson, ReviewOverview } from "@/server/editorial/views";
+import { CLASS_LABEL_FR } from "@/shared/class-labels";
 import { dayFr } from "@/shared/format-fr";
 
-const LEVEL_FR: Record<Level, string> = { PS: "Petite section", GS: "Grande section" };
+const LEVEL_FR: Readonly<Record<Level, string>> = { PS: CLASS_LABEL_FR.PS, GS: CLASS_LABEL_FR.GS };
 
 /** Every date of the month, with that date's lesson for each level (or none), in date order. */
 export function pairByDate(overview: ReviewOverview, levels: Level[]): { date: string; cells: { level: Level; lesson: ReviewLesson | null }[] }[] {

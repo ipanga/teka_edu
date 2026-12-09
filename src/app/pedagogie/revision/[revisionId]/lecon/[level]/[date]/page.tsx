@@ -14,6 +14,7 @@ import { isLearningDay } from "@/shared/contracts/learning-dates";
 import { editorialOffers } from "@/shared/editorial-offers";
 import { lessonContent } from "@/shared/contracts/lesson";
 import { dayFr } from "@/shared/format-fr";
+import { CLASS_LABEL_FR, classInTextFr } from "@/shared/class-labels";
 import { monthFr, STATE_LABEL } from "@/shared/i18n/editorial-fr";
 import { ACTIVITY_KIND_LABEL, EVIDENCE_LABEL } from "@/shared/i18n/learning-fr";
 
@@ -94,7 +95,7 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
       <div className="page-head">
         <p className="eyebrow">
           {fixture || rehearsal ? <ScopeTag scope={head.executionScope} /> : null}
-          {lesson.level === "PS" ? "Petite section" : "Grande section"} · {dayFr(lesson.date)} · révision n°{head.revisionNo}
+          {CLASS_LABEL_FR[lesson.level]} · {dayFr(lesson.date)} · révision n°{head.revisionNo}
           {head.state ? ` · ${STATE_LABEL[head.state]}` : ""}
           {head.latest ? "" : " · révision remplacée"}
         </p>
@@ -114,7 +115,7 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
           ) : null}
           {other ? (
             <Link className="btn btn-secondary btn-sm" href={`${href(other)}#main`}>
-              Même jour en {other.level === "PS" ? "petite section" : "grande section"}
+              Même jour en {classInTextFr(other.level)}
             </Link>
           ) : null}
           <Link className="btn btn-quiet btn-sm" href={`/pedagogie/revision/${head.packageRevisionId}#par-date`}>

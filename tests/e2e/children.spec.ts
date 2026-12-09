@@ -30,11 +30,11 @@ test("owner: two same-level siblings (same-name notice), list and chooser, profi
   await adultWithHousehold(page, request, "kids.owner", "Foyer Mila");
   await page.goto("/app");
   await expect(page.getByRole("heading", { name: "Aucun profil d’enfant pour l’instant" })).toBeVisible();
-  const mila = await addChild(page, "Mila", "Petite Section", "2026-10-19");
+  const mila = await addChild(page, "Mila", "Petite section", "2026-10-19");
   await page.getByRole("button", { name: "Ajouter un autre enfant" }).click();
   await page.getByLabel("Prénom d’usage ou surnom").fill("Mila");
   await expect(page.getByRole("status").filter({ hasText: "porte déjà ce prénom" })).toBeVisible();
-  const noe = await addChild(page, "Noé", "Petite Section", "2026-10-21");
+  const noe = await addChild(page, "Noé", "Petite section", "2026-10-21");
   expect(mila).not.toBe(noe);
 
   // List: two cards side by side on desktop, the same-class note after them.
@@ -60,7 +60,7 @@ test("owner: two same-level siblings (same-name notice), list and chooser, profi
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`/app/enfants/${mila}`);
   await expect(page.getByRole("heading", { level: 1, name: "Mila" })).toBeVisible();
-  await expect(page.locator("dd", { hasText: "Petite Section" })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "Petite section" })).toBeVisible();
   await expect(page.locator("dd", { hasText: "19 octobre 2026" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Séances et suivi" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Changer d’enfant" }).getByRole("link", { name: /Mila/ })).toHaveAttribute("aria-current", "page");
@@ -76,16 +76,16 @@ test("owner: two same-level siblings (same-name notice), list and chooser, profi
   // The page re-renders from version 2 (kept internal: the header shows level and year,
   // never an id fragment or a version number).
   await expect(page.getByRole("heading", { level: 1, name: "Gérer le profil de Mila-Rose" })).toBeVisible();
-  await expect(page.locator(".kid-id")).toHaveText("Petite Section · année 2026-2027 · profil privé de votre foyer");
+  await expect(page.locator(".kid-id")).toHaveText("Petite section · année 2026-2027 · profil privé de votre foyer");
   await expect(page.getByText(/version \d/)).toHaveCount(0);
   expect(((await (await page.request.get(`/api/v1/children/${mila}`)).json()) as { version: number }).version).toBe(2);
   await page.getByRole("button", { name: "Changer de niveau" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Niveau changé : Grande Section" })).toBeVisible();
-  await expect(page.getByText(/Petite Section · 2026-2027, close le/)).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Niveau changé : Grande section" })).toBeVisible();
+  await expect(page.getByText(/Petite section · 2026-2027, close le/)).toBeVisible();
   await page.goto(`/app/enfants/${mila}`);
-  await expect(page.locator("dd", { hasText: "Grande Section" })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "Grande section" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Inscriptions précédentes" })).toBeVisible();
-  await expect(page.locator(".history li", { hasText: "Petite Section · 2026-2027" })).toBeVisible();
+  await expect(page.locator(".history li", { hasText: "Petite section · 2026-2027" })).toBeVisible();
 
   // Archive (confirmation dialog), read-only, listed separately, restore.
   await page.goto(`/app/enfants/${mila}/modifier`);
@@ -134,7 +134,7 @@ test("add form: error summary, field errors, loading state, then success with fo
   await summary.getByRole("link").first().click();
   await expect(page.locator("#add-name")).toBeFocused();
   await page.locator("#add-name").fill("Mila 2026");
-  await page.locator("label.choice", { hasText: "Petite Section" }).click();
+  await page.locator("label.choice", { hasText: "Petite section" }).click();
   await page.locator("#add-start").fill("2027-07-03");
   await page.getByRole("button", { name: "Créer le profil" }).click();
   await expect(page.locator("#add-name-err")).toContainText("deux chiffres ou plus");
@@ -156,7 +156,7 @@ test("add form: error summary, field errors, loading state, then success with fo
 
 test("optimistic concurrency: a second tab's stale save is refused with a conflict notice; nothing is overwritten", async ({ page, request, context }) => {
   await adultWithHousehold(page, request, "kids.conflict", "Foyer Conflit");
-  const id = await addChild(page, "Noé", "Petite Section");
+  const id = await addChild(page, "Noé", "Petite section");
   const second = await context.newPage();
   await page.goto(`/app/enfants/${id}/modifier`);
   await second.goto(`/app/enfants/${id}/modifier`);
@@ -176,15 +176,15 @@ test("isolation over real HTTP: other owner and ungranted caregiver get 404; rea
   const pa = await ca.newPage();
   await adultWithHousehold(pa, request, "iso.owner.a", "Foyer A");
   const hidA = await householdOf(pa);
-  const mila = await addChild(pa, "Mila", "Petite Section");
-  const noe = await addChild(pa, "Noé", "Petite Section");
+  const mila = await addChild(pa, "Mila", "Petite section");
+  const noe = await addChild(pa, "Noé", "Petite section");
   const cookieA = await cookieHeader(ca);
 
   await resetRateLimits();
   const cb = await browser.newContext();
   const pb = await cb.newPage();
   await adultWithHousehold(pb, request, "iso.owner.b", "Foyer B");
-  const sami = await addChild(pb, "Sami", "Petite Section");
+  const sami = await addChild(pb, "Sami", "Petite section");
   const cookieB = await cookieHeader(cb);
 
   // Owner B: A's children answer exactly like unknown ids (API and page); positive controls.
@@ -286,7 +286,7 @@ test("session revoked while a write waits for the child row lock (real HTTP): PA
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   const email = await adultWithHousehold(page, request, "kids.race", "Foyer Course");
-  const id = await addChild(page, "Lou", "Petite Section");
+  const id = await addChild(page, "Lou", "Petite section");
   const headers = async () => ({ cookie: await cookieHeader(ctx), origin: BASE, "content-type": "application/json" });
   const send = async (kind: "patch" | "archive", expectedVersion: number) =>
     kind === "patch"
@@ -350,7 +350,7 @@ test("session revoked while a write waits for the child row lock (real HTTP): PA
 
 test("private headers on child pages and child APIs", async ({ page, request, context }) => {
   await adultWithHousehold(page, request, "kids.headers", "Foyer H");
-  const id = await addChild(page, "Ama", "Grande Section");
+  const id = await addChild(page, "Ama", "Grande section");
   const cookie = await cookieHeader(context);
   for (const path of [`/app/enfants/${id}`, `/app/enfants/${id}/modifier`, "/app/enfants/archives", "/app/enfants/ajouter"]) {
     const r = await request.get(path, { headers: { cookie } });
@@ -371,9 +371,9 @@ test("children screens at 4 viewports (owner, caregiver read-only, not found): a
   const po = await co.newPage();
   await adultWithHousehold(po, request, "kids.visual", "Foyer Visuel");
   const hid = await householdOf(po);
-  const mila = await addChild(po, "Mila", "Petite Section", "2026-10-19");
-  await addChild(po, "Noé", "Petite Section");
-  const imani = await addChild(po, "Imani", "Grande Section");
+  const mila = await addChild(po, "Mila", "Petite section", "2026-10-19");
+  await addChild(po, "Noé", "Petite section");
+  const imani = await addChild(po, "Imani", "Grande section");
   // One archived profile with a closed enrollment, through the real routes.
   const v = ((await (await po.request.get(`/api/v1/children/${imani}`)).json()) as { version: number }).version;
   await po.request.post(`/api/v1/children/${imani}/enrollments`, { headers: { origin: BASE }, data: { level: "PS", academicYear: "2026-2027", expectedVersion: v } });

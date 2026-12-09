@@ -5,7 +5,7 @@
  * services, row-level security as the restricted role teka_app) on a disposable
  * PostgreSQL 17 database. Real HTTP and the browser flow: tests/e2e/invitations.spec.ts.
  *
- * Fixtures (owner request §7): household A (owner A) with two Petite Section children
+ * Fixtures (owner request §7): household A (owner A) with two Petite section children
  * Mila and Noé (same class) and Imani (GS); household B (owner B) with an unrelated child
  * Sami. Caregivers are created ONLY through the real invitation flow: owner creates the
  * invitation, the e-mailed link is read from the labelled RECORDING mailer (the E2E suite

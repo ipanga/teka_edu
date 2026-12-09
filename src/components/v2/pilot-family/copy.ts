@@ -4,12 +4,10 @@
  * descriptor. Typography: U+202F narrow no-break space before ; : ? ! and inside « ».
  */
 import type { PilotGrade, PilotPlacementSource, PilotRefusalKind } from "@/shared/contracts/v2/pilot-transport";
+import { CLASS_LABEL_FR, classListFr } from "@/shared/class-labels";
 
-export const GRADE_LABEL_FR: Record<PilotGrade, string> = {
-  PS: "Petite section",
-  MS: "Moyenne section",
-  GS: "Grande section",
-};
+/** The shared class labels (src/shared/class-labels.ts, TEKA-V2-P07D1). */
+export const GRADE_LABEL_FR: Readonly<Record<PilotGrade, string>> = CLASS_LABEL_FR;
 
 const DAY_FR = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const DATETIME_FR = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Africa/Kinshasa" });
@@ -152,7 +150,7 @@ export const FAMILY_COPY = {
   },
   // TEKA-V2-P07D: plain words for parents (the technical calendar id and version stay in the staff areas).
   placementCalendar: (year: string) => `Année scolaire ${year} (calendrier scolaire de la RDC).`,
-  placementOwnerHint: "Choisissez la classe de l’enfant à l’école (Petite, Moyenne ou Grande section), puis confirmez.",
+  placementOwnerHint: `Choisissez la classe de l’enfant à l’école (${classListFr(["PS", "MS", "GS"], "ou")}), puis confirmez.`,
   placementReadOnly: "Seul le propriétaire du foyer peut choisir la classe de l’enfant.",
   enrollLegend: "Classe de l’enfant",
   enrollSubmit: "Confirmer la classe",

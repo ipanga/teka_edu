@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { CLASS_LABEL_FR } from "@/shared/class-labels";
 
 function describedBy(...ids: (string | undefined)[]): string | undefined {
   const v = ids.filter(Boolean).join(" ");
@@ -149,7 +150,7 @@ export function LessonChoices({
         return (
           <div className="stack" key={lv}>
             <div className="row">
-              <span className="tag">{lv === "PS" ? "Petite section" : "Grande section"}</span>
+              <span className="tag">{CLASS_LABEL_FR[lv]}</span>
               <button
                 type="button"
                 className="btn btn-quiet btn-sm"

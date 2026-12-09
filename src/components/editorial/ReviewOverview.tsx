@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Level, ReviewLesson, ReviewOverview as Overview, ReviewPriority } from "@/server/editorial/views";
+import { CLASS_LABEL_FR } from "@/shared/class-labels";
 import { dayFr } from "@/shared/format-fr";
 import { EVIDENCE_LABEL } from "@/shared/i18n/learning-fr";
 
-const LEVEL_FR: Record<Level, string> = { PS: "Petite section", GS: "Grande section" };
+const LEVEL_FR: Readonly<Record<Level, string>> = { PS: CLASS_LABEL_FR.PS, GS: CLASS_LABEL_FR.GS };
 const KIND_FR: Record<string, string> = { micro_block: "Micro-bloc", play: "Jeu", story: "Histoire", block: "Bloc" };
 const SLOT_TAG_FR: Record<string, string> = { review: "compétence révisée", focus: "objectif travaillé", observe: "repère de la matrice" };
 

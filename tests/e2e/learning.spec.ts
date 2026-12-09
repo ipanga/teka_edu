@@ -601,7 +601,7 @@ liveTest("a recorded catch-up block keeps its PINNED source activity after the s
     await expect(slot.getByRole("heading", { name: "1. Le panier des rimes" })).toBeVisible();
     await expect(slot.getByText("Activité prévue remplacée le 22 octobre 2026 par un bloc de rattrapage")).toBeVisible();
     await expect(slot.getByText("Activité réellement faite le 22 octobre 2026 :")).toBeVisible();
-    await expect(slot.getByText("activité 1 « Qu’a fait l’autre ? » de la leçon prévue le 20 octobre 2026 (Grande Section).", { exact: false })).toBeVisible();
+    await expect(slot.getByText("activité 1 « Qu’a fait l’autre ? » de la leçon prévue le 20 octobre 2026 (Grande section).", { exact: false })).toBeVisible();
     await expect(page.getByText("Titre révisé après coup")).toHaveCount(0);
     await expect(slot.getByText(/^Faite le/)).toHaveCount(0);
     await slot.getByText("Guide de l’activité faite").click();

@@ -21,6 +21,7 @@ import {
   normalizeChildName,
   type Level,
 } from "@/shared/contracts/children";
+import { CLASS_LABEL_FR, classListFr } from "@/shared/class-labels";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
 import type { PilotEnrollmentOfferWire } from "@/shared/contracts/v2/pilot-transport";
 import { familyHref } from "@/shared/links";
@@ -47,7 +48,7 @@ export function startDateIssue(value: string): string | null {
  */
 /** TEKA-V2-P07B: the three classes of a V2 family. */
 type Grade = "PS" | "MS" | "GS";
-const GRADE_LABEL: Record<Grade, string> = { PS: "Petite Section", MS: "Moyenne Section", GS: "Grande Section" };
+const GRADE_LABEL: Readonly<Record<Grade, string>> = CLASS_LABEL_FR;
 /**
  * The V1 profile still needs its legacy V1 level (V1 knows PS and GS only). For a V2 family it is a technical
  * placeholder that is never shown: the V2 class is the child's class everywhere (docs/v2-phase07b/README.md, TD-1).
@@ -89,7 +90,7 @@ export function AddChildForm({ householdId, existingNames, v2Offer = null }: { h
     const errs: FormError[] = [];
     const issue = childNameIssue(normalized);
     if (issue) errs.push({ field: "add-name", message: NAME_MESSAGES[issue] });
-    if (!level) errs.push({ field: "add-level-ps", message: v2 ? "Choisissez la classe : Petite, Moyenne ou Grande Section." : "Choisissez Petite Section ou Grande Section." });
+    if (!level) errs.push({ field: "add-level-ps", message: v2 ? `Choisissez la classe : ${classListFr(grades, "ou")}.` : `Choisissez ${classListFr(["PS", "GS"], "ou")}.` });
     const s = startDateIssue(start);
     if (s) errs.push({ field: "add-start", message: s });
     setErrors(errs);

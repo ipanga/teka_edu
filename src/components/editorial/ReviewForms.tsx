@@ -20,6 +20,7 @@ import {
   type ImportParse,
 } from "@/shared/contracts/editorial-ui";
 import { DECLARED_ATTRIBUTIONS } from "@/shared/contracts/editorial";
+import { CLASS_LABEL_FR } from "@/shared/class-labels";
 import { isGenuineScope, REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope } from "@/shared/contracts/provenance";
 import {
   ATTRIBUTION_LABEL,
@@ -264,11 +265,11 @@ export function ImportRevisionForm({
         <section className="card card-flat stack" aria-labelledby="import-preview-h">
           <h3 id="import-preview-h">Contenu du fichier « {chosen?.name} »</h3>
           <dl className="kv-table">
-            <dt>Petite section</dt>
+            <dt>{CLASS_LABEL_FR.PS}</dt>
             <dd>
               {parsed.summary.PS} leçon(s) sur {expected.PS} créneau(x) éligibles {parsed.summary.PS === expected.PS ? "" : "— incomplet : le contrôle technique échouera"}
             </dd>
-            <dt>Grande section</dt>
+            <dt>{CLASS_LABEL_FR.GS}</dt>
             <dd>
               {parsed.summary.GS} leçon(s) sur {expected.GS} créneau(x) éligibles {parsed.summary.GS === expected.GS ? "" : "— incomplet : le contrôle technique échouera"}
             </dd>
