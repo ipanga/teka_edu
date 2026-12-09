@@ -19,7 +19,7 @@ npx tsx scripts/v2/package-builder/cli.ts build --month <september|october|novem
     (--prior-store <abs release store>... [--prior-manifest <abs manifest.json>...] | --first-release) \
     [--release-manifest <abs release-manifest.json>...] \
     [--unpublished-release <release-manifest sha256>...] [--new-key <lessonKey>...] \
-    [--allow-dirty-builder] [--baseline-edition 2]
+    [--allow-dirty-builder] [--baseline-edition 2 | --baseline-edition <n≥3> --baseline-key <baseline lessonKey>...]
 npx tsx scripts/v2/package-builder/cli.ts verify  --package <dir> [--ledger <pins.json>]
 npx tsx scripts/v2/package-builder/cli.ts install --package <dir> --store <abs release store>   # append-only, read-only entry
 npx tsx scripts/v2/package-builder/cli.ts ledger  --package <dir> [--ledger <old>] --out <new pins.json>
@@ -73,6 +73,38 @@ pilots under their historical keys); see `docs/v2-phase07b1/ops/README.md`.
    refused (`baseline_edition_changed`) instead of emitting a new baseline version. Before, that version, once
    recorded, made every later September build fail with `baseline_edition_unknown` until a code change. A baseline
    changes only through a reviewed `--baseline-edition` build.
+0f. **Baseline editions ≥ 3 (Phase 07-D.1, 2026-12-09).** Edition n of a 2026-09-03 baseline is read from
+   `content/v2/pilot/<grade>-<slug>-edition-<n>.json` of the exported commit (edition 1: the pilot file; edition 2:
+   the `-edition-2.json` file pinned in `september.ts`). It replaces the edition the ledger holds **only** by an
+   explicit declaration: `--baseline-edition <n> --baseline-key <key>` (one `--baseline-key` per corrected baseline,
+   e.g. `pilot.ps.les-mots-du-jardin`). Refused (`baseline_edition_declaration`, nothing written) unless every named
+   key is a baseline whose ledger edition is exactly n−1 and has its edition-n file, and every baseline that has an
+   edition-n file is named; `usage` for n < 2, a non-September month or `--baseline-key` without n ≥ 3;
+   `baseline_edition_not_first_release` with `--first-release`. The usual history guards apply first (ledger
+   required, `ledger_stale`, `ledger_partial`, …). The package must be exactly the named baselines, each at its latest
+   version + 1 superseding it, with a pin the key never had (`baseline_edition_mismatch`: `not_declared`,
+   `not_after_<v>`, `earlier_content`, `<key>:unchanged`); resume policy `closed` (unlike edition 2, an
+   illustration-only change). The declaration is logged in `release-manifest.json` `inputs.baselineEdition` = n and
+   `inputs.baselineCorrections` (per key: grade, edition, versionNo, supersedesVersionNo, contentPin, source and its
+   raw SHA-256) and echoed in the JSON line (`baselineEdition`, `declaredBaselineKeys`).
+   **Derivation afterwards (no flag).** Each baseline's edition is derived per grade from the ledger and the release
+   history (`baselineSourcesFromLedger`): latest version 1 → edition 1; version 2 with the recorded edition-2 pin →
+   edition 2; any later pin only if a release manifest of the history (`--prior-store`) declares that key, version and
+   pin in `baselineCorrections` (source path must follow the convention), and that source must still have the
+   declared SHA-256 (`baseline_invalid: … edition <n> source hash changed`). Refused as `baseline_edition_unknown`:
+   an undeclared pin, the edition-1 pin above version 1, the edition-2 pin above version 2, or an earlier declared
+   pin above its version (any regression to an older edition); `baseline_edition_mixed`: edition 1 beside a later
+   edition (editions ≥ 2 may differ by grade). An ordinary build still refuses any baseline change
+   (`baseline_edition_changed`). `--baseline-edition 2` keeps its Phase 07-C behaviour (all three, resume allowed)
+   and is refused once any baseline is past edition 1. Tests: `tests/unit/v2-p07d1-baseline-edition-n.test.ts`.
+   Review fixes (fresh-context review 2026-12-09): a baseline already at edition n keeps its declared edition-n file,
+   so another baseline can be corrected to edition n later on its own; declarations are read only from the
+   digest-named `release-<sha256>.json` files of `--prior-store` (a `--release-manifest` never declares one) and must
+   match their manifest (September, `inputs.baselineEdition` = edition, the grade's own key, version ≥ edition, source
+   on the convention); an edition-n path that is not a regular file (e.g. a symbolic link) is refused
+   (`baseline_invalid`). Limit: unlike edition 2, an edition-n file is not hash-pinned in code and the September
+   validator does not read it; the builder checks only grade, planned date, the declared hash and media pinning, so
+   the owner's review of that file (and of the commit given to `--rev`) is the content gate.
 2. **Month validator** (`scripts/v2/month.ts`, mode `full`) on that tree: calendar slots, objectives, kinds, rubric,
    cross-month duplicates. Must be OK with every row authored.
 3. **Pinning** exactly as the fixture publish tool does (`media-history.ts pinCandidates`): every requested

@@ -90,10 +90,10 @@ def answers(M, a):
 
 NOTES = {  # agent observations (reading, not an educator review)
     "LSN2-PS-9001": ["L’image d’accueil du jardin (MED2-PILOT-GARDEN@2) est remplacée par la chaise de l’exemple sur cette seule introduction : la première activité perd son image d’accueil. La chaise (bibliothèque de septembre P04) n’apparaît dans aucune activité de la leçon.",
-                     "Édition 3 d’une leçon de référence : le générateur de paquets n’a aujourd’hui aucun chemin pour une édition 3 (refus <code>baseline_invalid</code> à blanc). Il faudrait une extension revue du générateur, comme pour l’édition 2."],
+                     "Édition 3 d’une leçon de référence : construite à blanc par le chemin ajouté au générateur le 2026-12-09 (<code>--baseline-edition 3 --baseline-key</code>, déclaration consignée dans le manifeste) ; version 3 remplaçant la 2, reprise fermée. Non publiée ; l’édition 2 jouable ne change pas."],
     "LSN2-MS-9001": ["Nouvelle image MED2-PILOT-ART-DEMO-MS-GROUPING@3 (05-B) : même mise en page que @2 ; l’orange est posée sur le panier alors que le texte alternatif dit « à côté du panier » (déjà relevé en 05-B).",
                      "L’intro de tri-3 (« le chat ») reste : le chat est déjà noté dans tri-1 et tri-2 avant cette démonstration (convention de l’audit 05 : pas un défaut).",
-                     "Édition 3 d’une leçon de référence : même limite du générateur que PS (refus <code>baseline_invalid</code>)."],
+                     "Édition 3 d’une leçon de référence : construite à blanc comme PS (version 3 remplaçant la 2), non publiée."],
     "LSN2-MS-9005": ["La nouvelle image (05-B) montre une adulte qui allume une lampe électrique, fenêtre de nuit avec la lune. L’image notée « le dîner » (MED2-P04-ART-SUPPER-LAMP) montre aussi une lampe et une fenêtre de nuit : la démonstration enseigne l’indice (« il fait nuit ») plutôt que l’image elle-même. À juger par une éducatrice, ainsi que la lampe électrique à interrupteur (la scène du dîner montre une lampe-tempête)."],
     "LSN2-PS-9012": ["Les deux introductions utilisent le même tissu rouge (05-B), au rendu presque photographique. Le tissu n’est rangé dans aucune activité."],
     "LSN2-GS-9012": ["Ajout 07-D.1 (pas dans 05-B) : dans gs-b2-0908-1, l’image du groupe « aliments » était la mangue, notée ensuite dans gs-b2-0908-2 ; elle devient le pain de l’exemple corrigé (aucune nouvelle image).",
@@ -115,8 +115,9 @@ def main():
     rend = {f["mediaRef"]: f for f in load(EV / "audio-render/run-2/render-manifest.json")["files"]}
     p07d = {(i["lessonId"], i["activity"], i["field"]): i for i in load(P07D_DATA)["items"]}
     triage = load(REPO / "docs/v2-phase07d1/content/triage-30.json")
-    dry = load(EV / "builder-dryrun/run-2/package-cand-summary.json")
-    steps = [l.split("\t") for l in (EV / "builder-dryrun/run-2/steps.tsv").read_text().splitlines()]
+    dry = load(EV / "builder-dryrun/run-4/pkg-cand-summary.json")
+    dry3 = load(EV / "builder-dryrun/run-4/pkg-b3-summary.json")
+    steps = [l.split("\t") for l in (EV / "builder-dryrun/run-4/steps.tsv").read_text().splitlines()]
     verify = load(EV / "baseline-db-verify/run-1/verify.json")
     ident = load(EV / "baseline-db-verify/run-1/db-identity.json")
     p54 = load(EV / "sept-audio-54/presence.json")
@@ -135,7 +136,7 @@ def main():
     w('<h2 id="resume">Résumé</h2><div class="card"><ul>'
       '<li><strong>%d champs de texte</strong> corrigés dans <strong>%d leçons</strong> (défauts A1–A7, B2, B3, C-MS10) ; %d nouveaux fichiers audio rendus par la chaîne de prononciation 07-D, voix B (<code>siwis-07b-poc</code>, provisoire, non approuvée), version <code>@3</code> (le <code>@1</code> est le clip jouable, le <code>@2</code> le rendu 05-B jamais adopté).</li>'
       '<li>Vérification texte/données : défauts de démonstration dans les éditions actuelles <strong>%d</strong>, dans les candidates <strong>%d</strong> ; contrôles particuliers (B2, B3, C-MS10) échoués : actuelles %d, candidates %d.</li>'
-      '<li>Générateur de paquets, à blanc sur un magasin jetable : les <strong>8</strong> leçons de septembre deviennent de nouvelles éditions (version 2 remplaçant la 1) ; les 2 leçons de référence du 2026-09-03 (A1, A2, édition 3) sont <strong>refusées</strong> : le générateur n’a pas de chemin pour une édition 3.</li>'
+      '<li>Générateur de paquets, à blanc sur un magasin jetable : les <strong>8</strong> leçons de septembre deviennent de nouvelles éditions (version 2 remplaçant la 1) ; les 2 leçons de référence du 2026-09-03 (A1, A2) deviennent l’<strong>édition 3</strong> (version 3 remplaçant la 2) par déclaration explicite au générateur. Les 10 leçons, donc les 16 corrections, sont construites ; rien n’est publié.</li>'
       '<li>Images : aucune nouvelle illustration à demander ; les images utilisées existent (bibliothèque de septembre ou 05-B). Les 5 images 05-B utilisées sont générées par IA, sans revue artistique, éducatrice ni droits (G4).</li>'
       '<li>Les 30 autres propositions (consignes guidées par l’adulte) : classées en a/b/c, recommandation par ligne (§ Les 30 autres).</li></ul></div>'
       % (nfields, len(idx["lessons"]), len(rend), sum(len(d["current"]["leaks"]) for d in demo.values()),
@@ -150,7 +151,7 @@ def main():
             if not c["field"].endswith("Fr"):
                 continue
             n += 1
-            st = ("candidate locale — refusée par le générateur (édition 3 d’une référence : outil à étendre)" if L["baseline"]
+            st = ("candidate locale — acceptée à blanc comme édition 3 (déclaration explicite)" if L["baseline"]
                   else "candidate locale — acceptée à blanc comme nouvelle édition")
             w('<li><strong>%d.</strong> %s %s <code>%s</code> %s — %s <span class="tag">nouvelle écoute requise</span></li>'
               % (n, L["grade"], L["date"], c["activity"], E(FIELD_FR[c["field"]]), E(st)))
@@ -240,15 +241,18 @@ def main():
       % (p54["count"], ", ".join("%s %d" % (k, v) for k, v in p54["categories"].items()), p54["problems"]))
     # builder
     w('<h2 id="build">Générateur de paquets : essai à blanc (magasin jetable, rien de publié)</h2><div class="card"><ul class="plain">%s</ul>'
-      '<p>Paquet candidat : %d nouvelles éditions, statut <code>%s</code> ; %d nouveaux clips épinglés, tous égaux aux rendus. Racine média candidate <code>%s</code>.</p></div>'
+      '<p>Paquet candidat (septembre) : %d nouvelles éditions, statut <code>%s</code> ; %d nouveaux clips épinglés, tous égaux aux rendus. '
+      'Paquet édition 3 (A1, A2) : %d éditions (%s), statut <code>%s</code> ; %d nouveaux clips épinglés, égaux aux rendus : %s. Racine média candidate <code>%s</code>.</p></div>'
       % ("".join("<li><code>%s</code> — attendu %s %s, obtenu %s %s : <strong>%s</strong></li>" % (E(s[0]), s[1], E(s[3]), s[2], E(s[4]), s[5]) for s in steps),
-         len(dry["editions"]), E(dry["releaseStatus"]), dry["newAudioPinned"], E(dry["inputs"]["mediaRootManifestSha256"])))
+         len(dry["editions"]), E(dry["releaseStatus"]), dry["newAudioPinned"],
+         len(dry3["editions"]), E(", ".join("%s@%d" % (e["lessonKey"], e["versionNo"]) for e in dry3["editions"])), E(dry3["status"]), dry3["newAudioPinned"],
+         "oui" if dry3["newAudioPinsEqualRender"] else "NON", E(dry["inputs"]["mediaRootManifestSha256"])))
     w('<h2 id="nonfait">Ce qui n’est pas vérifié</h2><div class="card"><ul>'
       '<li>Aucune écoute : personne n’a écouté les 16 nouveaux fichiers ni l’intro corrigée de ps1202-3. Les contrôles automatiques (volume, crêtes) ne remplacent pas l’écoute.</li>'
       '<li>Aucune revue éducatrice ; le contrôle des démonstrations lit les textes et les identifiants d’images, il ne regarde pas le contenu des images.</li>'
       '<li>Images 05-B : pas de revue artistique, éducatrice ni de droits (G4).</li>'
       '<li>Aucun essai sur l’application (lecteur), aucun essai avec des enfants.</li>'
-      '<li>Les éditions 3 des références (A1, A2) ne passent pas le générateur : outil à étendre par une modification revue.</li></ul></div>')
+      '<li>Le chemin « édition 3 » du générateur est vérifié par des tests et cet essai à blanc ; la relecture indépendante de ce changement est à faire séparément.</li></ul></div>')
     w('</main><footer class="meta">Page statique générée par <code>docs/v2-phase07d1/content/tools/render-site.py</code> ; aucun script, aucun accès réseau.</footer></body></html>')
     (SITE / "index.html").write_text("".join(h), encoding="utf-8")
     sums = ["%s  %s" % (sha(p.read_bytes()), p.relative_to(SITE)) for p in sorted(SITE.rglob("*")) if p.is_file()]

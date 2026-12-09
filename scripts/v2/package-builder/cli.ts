@@ -7,7 +7,7 @@
  *                                                 (--prior-store <abs store>… | --prior-manifest <abs manifest.json>… | --first-release)
  *                                                 [--release-manifest <abs release-manifest.json>…]
  *                                                 [--unpublished-release <release-manifest sha256>…] [--new-key <lessonKey>…]
- *                                                 [--allow-dirty-builder] [--baseline-edition 2]
+ *                                                 [--allow-dirty-builder] [--baseline-edition 2 | --baseline-edition <n>=3.. --baseline-key <key>…]
  *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
  *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
  *   tsx scripts/v2/package-builder/cli.ts ledger  --package <abs dir> [--ledger <abs pins.json>] --out <abs new pins.json>
@@ -31,6 +31,9 @@
  *          changes a 2026-09-03 baseline (baseline_edition_changed).
  *          --baseline-edition 2 (September only, Phase 07-C): the 2026-09-03 baseline edition 2 as a correction package
  *          (exactly 3 editions superseding edition 1, resume allowed); needs a ledger holding edition 1, never --first-release.
+ *          --baseline-edition <n>=3.. --baseline-key <key>… (Phase 07-D.1): edition n (content/v2/pilot/<file>-edition-<n>.json)
+ *          of exactly the named baselines, each at ledger edition n-1, as corrections (resume closed); declared in
+ *          inputs.baselineCorrections, from which later ordinary builds derive the edition (PACKAGE-BUILDER.md 0f).
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
  * install: copies manifest.json + media files into <store>/<mediaManifestSha256>/ (exclusive create, then read-only
  *          0444/0555), re-verified. An existing identical entry is accepted unchanged; a different one is refused.
@@ -49,11 +52,11 @@ import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
 import { placeholderLesson, SYNTHETIC_KEY_PREFIX, SYNTHETIC_MONTH, writeFictionalRoot } from "./synthetic";
 import { assemblePackage, calendarFacts, firstReleaseConflicts, loadSourceMedia, writePackage, type ReleaseInputs } from "./lib";
-import { BuildRefused, buildMonth, releaseFileName, releaseManifestFrom, releasesOfStore, uniqueReleases, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { BuildRefused, buildMonth, releaseFileName, releaseManifestFrom, releasesOfStore, uniqueReleases, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest, type ReleaseHistoryEntry } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
-const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-release", "--new-key"]);
+const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-release", "--new-key", "--baseline-key"]);
 const FLAGS = new Set(["--first-release", "--allow-dirty-builder"]);
 
 function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
@@ -68,7 +71,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--unpublished-release", "--new-key"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--baseline-key", "--unpublished-release", "--new-key"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -118,18 +121,29 @@ function readLedger(file: string | undefined) {
   return { pins: parseLedger(bytes.toString("utf8")), sha: sha256(bytes) };
 }
 
+/**
+ * Review 2026-12-09 finding 2: baseline-edition declarations are trusted only from the digest-named release files of
+ * a --prior-store (written by install). A --release-manifest (legacy, any path) never declares a baseline edition.
+ */
+function withoutDeclarations(r: ReleaseHistoryEntry): ReleaseHistoryEntry {
+  const { baselineCorrections: _ignored, ...rest } = r;
+  return rest;
+}
+
 async function build(argv: readonly string[]) {
-  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition", "--release-manifest", "--unpublished-release", "--new-key"]);
+  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition", "--baseline-key", "--release-manifest", "--unpublished-release", "--new-key"]);
   const monthName = one(a, "--month");
   const be = a["--baseline-edition"]?.[0];
-  if (be !== undefined && be !== "2") throw new BuildRefused("usage", "--baseline-edition 2");
+  if (be !== undefined && !/^[1-9][0-9]{0,2}$/.test(be)) throw new BuildRefused("usage", "--baseline-edition <n>");
+  const baselineEdition = be === undefined ? undefined : Number(be);
+  const baselineKeys = a["--baseline-key"] ?? [];
   const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
   const ledger = readLedger(a["--ledger"]?.[0]);
   const prior: PriorManifest[] = [...(a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s)), ...(a["--prior-manifest"] ?? []).map((f) => priorManifestFrom(readFileSync(f)))];
   // Review MINOR-6/8: an official correction build reads its history from the append-only store, never from a
   // hand-picked subset of manifests.
   if (!a["--first-release"] && !a["--prior-store"]) throw new BuildRefused("prior_store_required", "--prior-store <abs release store> (its release-<sha256>.json files are the release history), or --first-release");
-  const releases = uniqueReleases([...(a["--prior-store"] ?? []).flatMap((s) => releasesOfStore(s)), ...(a["--release-manifest"] ?? []).map((f) => releaseManifestFrom(readFileSync(f)))]);
+  const releases = uniqueReleases([...(a["--prior-store"] ?? []).flatMap((s) => releasesOfStore(s)), ...(a["--release-manifest"] ?? []).map((f) => withoutDeclarations(releaseManifestFrom(readFileSync(f))))]);
   const exp = exportRevision(one(a, "--rev"), monthName);
   try {
     const r = await buildMonth({
@@ -147,9 +161,10 @@ async function build(argv: readonly string[]) {
       firstRelease: Boolean(a["--first-release"]),
       builder,
       out: one(a, "--out"),
-      ...(be === "2" ? { baselineEdition: 2 as const } : {}),
+      ...(baselineEdition !== undefined ? { baselineEdition } : {}),
+      ...(baselineKeys.length > 0 ? { baselineKeys } : {}),
     });
-    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), releaseManifests: releases.length, declaredNewKeys: a["--new-key"] ?? [], declaredUnpublishedReleases: a["--unpublished-release"] ?? [], ...r };
+    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), baselineEdition: baselineEdition ?? null, declaredBaselineKeys: baselineKeys, releaseManifests: releases.length, declaredNewKeys: a["--new-key"] ?? [], declaredUnpublishedReleases: a["--unpublished-release"] ?? [], ...r };
   } finally {
     exp.cleanup();
   }

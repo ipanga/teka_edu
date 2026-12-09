@@ -29,7 +29,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { chmodSync, closeSync, constants as FSC, copyFileSync, fsyncSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, closeSync, constants as FSC, copyFileSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { canonicalJson, packageDigest, readFoundationsPackage } from "../../../src/server/v2/application/importer";
 import {
@@ -126,9 +126,32 @@ function refsOf(v: unknown, out = new Set<string>()): Set<string> {
  * the reviewed media manifest, see below) pinned the same way, keyed pilot.<grade>.<slug> as the fixture published them.
  * `baselineEdition` 2 (Phase 07-C) takes the baselines from their edition-2 sources (SEPTEMBER_BASELINE_EDITION_2,
  * byte-pinned too) under the same historical keys; edition 1 is still validated by the September validator.
+ * Phase 07-D.1: the source of each baseline can also be given per grade (BaselineSources): edition n >= 3 is read from
+ * content/v2/pilot/<grade>-<slug>-edition-<n>.json (baselineEditionSource) and must have the declared byte hash.
  */
-export type BaselineEdition = 1 | 2;
-export async function septemberCandidates(root: string, index: SourceMedia["index"], baselineEdition: BaselineEdition = 1): Promise<{ candidates: PinnedCandidate[]; rows: number; authoredValid: number }> {
+export type BaselineEdition = number;
+/** Per grade: the edition whose source is pinned, that source (repo-relative) and its required raw SHA-256 (null: edition 1, validated by the September validator). */
+export type BaselineSource = { edition: number; source: string; sourceSha256: string | null };
+export type BaselineSources = Readonly<Record<(typeof PILOT_GRADES)[number], BaselineSource>>;
+type PilotGrade = (typeof PILOT_GRADES)[number];
+
+/** Source file of edition n of a 2026-09-03 baseline: edition 1 is the pilot file, n >= 2 is <pilot file>-edition-<n>.json. */
+export function baselineEditionSource(grade: PilotGrade, edition: number): string {
+  if (!Number.isInteger(edition) || edition < 1) return refuse("usage", `baseline edition ${String(edition)}`);
+  const v1 = SEPTEMBER_BASELINE[grade].source;
+  return edition === 1 ? v1 : v1.replace(/\.json$/, `-edition-${edition}.json`);
+}
+
+/** Editions 1 and 2 are recorded in september.ts; later editions come from a declaration (see baselineSourcesFromLedger). */
+export function knownBaselineSource(grade: PilotGrade, edition: 1 | 2): BaselineSource {
+  return edition === 1
+    ? { edition: 1, source: SEPTEMBER_BASELINE[grade].source, sourceSha256: null }
+    : { edition: 2, source: SEPTEMBER_BASELINE_EDITION_2[grade].source, sourceSha256: SEPTEMBER_BASELINE_EDITION_2[grade].sourceSha256 };
+}
+const uniformSources = (edition: 1 | 2): BaselineSources => ({ PS: knownBaselineSource("PS", edition), MS: knownBaselineSource("MS", edition), GS: knownBaselineSource("GS", edition) });
+
+export async function septemberCandidates(root: string, index: SourceMedia["index"], baselineEdition: 1 | 2 | BaselineSources = 1): Promise<{ candidates: PinnedCandidate[]; rows: number; authoredValid: number }> {
+  const sources = typeof baselineEdition === "number" ? uniformSources(baselineEdition) : baselineEdition;
   const report = validateSeptember(loadSeptemberInput(root), { kind: "full" });
   if (!report.ok) refuse("month_invalid", report.issues.slice(0, 8).join(" "));
   const files = [...readSeptemberFiles(root).entries()]
@@ -143,10 +166,14 @@ export async function septemberCandidates(root: string, index: SourceMedia["inde
     candidates = await pinCandidates(files, index);
     for (const grade of PILOT_GRADES) {
       const v1 = SEPTEMBER_BASELINE[grade];
-      const pin = baselineEdition === 2 ? SEPTEMBER_BASELINE_EDITION_2[grade] : v1;
+      const src = sources[grade];
       const slot = `${SEPTEMBER_BASELINE_DATE}/${grade}`;
-      const bytes = readFileSync(path.join(root, pin.source));
-      if (baselineEdition === 2 && sha256(bytes) !== pin.sourceSha256) refuse("baseline_invalid", `${slot}: edition 2 source hash changed`);
+      if (src.source !== baselineEditionSource(grade, src.edition)) refuse("baseline_invalid", `${slot}: edition ${src.edition} source path`);
+      if (src.edition > 1 && src.sourceSha256 === null) refuse("baseline_invalid", `${slot}: edition ${src.edition} source hash missing`);
+      const file = path.join(root, src.source);
+      if (!existsSync(file)) refuse("baseline_invalid", `${slot}: edition ${src.edition} source missing`);
+      const bytes = readFileSync(file);
+      if (src.sourceSha256 !== null && sha256(bytes) !== src.sourceSha256) refuse("baseline_invalid", `${slot}: edition ${src.edition} source hash changed`);
       const raw = JSON.parse(bytes.toString("utf8")) as { grade?: unknown; plannedDate?: unknown; lesson?: unknown };
       if (raw.grade !== grade || raw.plannedDate !== SEPTEMBER_BASELINE_DATE) refuse("baseline_invalid", slot);
       // The baselines predate per-lesson media requests: content/v2/pilot/media-requests.json holds Phase 03 texts that
@@ -158,7 +185,7 @@ export async function septemberCandidates(root: string, index: SourceMedia["inde
         return e.kind === "audio" ? { mediaId: e.mediaId, version: e.version, kind: e.kind, transcriptFr: e.transcriptFr } : { mediaId: e.mediaId, version: e.version, kind: e.kind, altFr: e.altFr };
       });
       const content = await pinLesson(slot, raw.lesson, req, index, verified);
-      candidates.push({ slot, date: SEPTEMBER_BASELINE_DATE, grade, lessonId: pin.lessonId, lessonKey: baselineKey(v1.source, grade), content });
+      candidates.push({ slot, date: SEPTEMBER_BASELINE_DATE, grade, lessonId: v1.lessonId, lessonKey: baselineKey(v1.source, grade), content });
     }
   } catch (e) {
     if (e instanceof BuildRefused) throw e;
@@ -467,8 +494,17 @@ export type ReleaseInputs = {
   /** The code that built the package (review M4): commit of the builder checkout and whether it had local changes. */
   builder: BuilderProvenance;
   monthValidator: { ok: boolean; rows: number; authoredValid: number };
-  /** Present (2) only for the September build of the 2026-09-03 baseline edition 2 (Phase 07-C); absent otherwise. */
-  baselineEdition?: 2;
+  /**
+   * Present only for a September build of a 2026-09-03 baseline edition declared with --baseline-edition: 2 (Phase 07-C)
+   * or n >= 3 (Phase 07-D.1); absent otherwise.
+   */
+  baselineEdition?: number;
+  /**
+   * Phase 07-D.1, only with --baseline-edition n >= 3: the explicit declaration of each baseline correction (key, the
+   * version it supersedes, the new version and its pin, the edition and its source with raw SHA-256). Later builds read
+   * it back from the release history to know which source an edition >= 3 in the ledger came from.
+   */
+  baselineCorrections?: BaselineCorrection[];
   /**
    * Phase 07-D, every build that is not a first release: the release manifests (sha256) it was checked against, the
    * installed-but-unpublished releases (release-manifest digests) and the new lesson keys the operator declared.
@@ -478,6 +514,7 @@ export type ReleaseInputs = {
 };
 
 export type BuilderProvenance = { commit: string; dirty: boolean };
+export type BaselineCorrection = { lessonKey: string; grade: string; edition: number; versionNo: number; supersedesVersionNo: number; contentPin: string; source: string; sourceSha256: string };
 
 /**
  * `git` for provenance and exports: no line-ending conversion (core.autocrlf=false) and no user/system attributes file
@@ -697,10 +734,13 @@ export type BuildMonthOptions = {
   out: string;
   /**
    * September only: 2 builds the 2026-09-03 baseline edition 2 as corrections of edition 1 (see
-   * baselineEditionLedgerIssues). Absent: the baseline source edition is derived from the ledger
-   * (baselineEditionFromLedger), so an ordinary build after edition 2 keeps edition 2.
+   * baselineEditionLedgerIssues). n >= 3 (Phase 07-D.1) builds edition n of the baselines named in `baselineKeys` as
+   * corrections of their edition n-1 (see baselineCorrectionPlan). Absent: the baseline source edition of each grade is
+   * derived from the ledger and the release history (baselineSourcesFromLedger), so an ordinary build keeps it.
    */
-  baselineEdition?: BaselineEdition;
+  baselineEdition?: number;
+  /** Phase 07-D.1, required with baselineEdition >= 3 (refused otherwise): the baseline lesson keys corrected. */
+  baselineKeys?: readonly string[];
   /** Phase 07-D: release manifests of every package installed in the prior store (required unless first release). */
   releases?: readonly ReleaseHistoryEntry[];
   /** Phase 07-D: release-manifest digests of installed packages that were never published (explicit, recorded). */
@@ -743,23 +783,95 @@ function latestVersion(ledger: readonly LedgerEntry[], key: string): number {
  * content can be emitted). Any other latest pin at version >= 2 is unknown to this builder and refused, and the three
  * baselines must agree (edition 2 is only ever published as the three together).
  */
-export function baselineEditionFromLedger(ledger: readonly LedgerEntry[]): BaselineEdition {
-  const seen = new Map<BaselineEdition, string[]>();
+export function baselineEditionFromLedger(ledger: readonly LedgerEntry[], releases: readonly ReleaseHistoryEntry[] = []): BaselineEdition {
+  return Math.max(...Object.values(baselineSourcesFromLedger(ledger, releases)).map((s) => s.edition));
+}
+
+/**
+ * Phase 07-D.1: the per-grade form of baselineEditionFromLedger. A latest baseline pin at version >= 2 is edition 2 when
+ * it is the recorded edition-2 pin; otherwise it must be declared, with the same key, version and pin, by a
+ * baselineCorrections entry of a release manifest of the history (an edition >= 3 built with --baseline-edition), whose
+ * source path follows baselineEditionSource. Anything else stays baseline_edition_unknown (an edition-1 pin above
+ * version 1 included), and edition 1 never mixes with a later edition (edition 2 was published as the three together).
+ * Editions >= 2 may differ between grades (edition 3 corrects only the baselines that needed it).
+ */
+export function baselineSourcesFromLedger(ledger: readonly LedgerEntry[], releases: readonly ReleaseHistoryEntry[] = []): BaselineSources {
+  const declared = releases.flatMap((r) => r.baselineCorrections ?? []);
+  const out = {} as Record<PilotGrade, BaselineSource>;
+  const seen = new Map<string, string[]>();
   const unknown: string[] = [];
   for (const grade of PILOT_GRADES) {
     const key = baselineKey(SEPTEMBER_BASELINE[grade].source, grade);
     const top = latestVersion(ledger, key);
-    let edition: BaselineEdition = 1;
+    let src = knownBaselineSource(grade, 1);
     if (top >= 2) {
       const pin = ledger.find((p) => p.lessonKey === key && p.versionNo === top)!.contentPin;
-      if (pin === SEPTEMBER_BASELINE_EDITION_2[grade].contentPin) edition = 2;
-      else unknown.push(`${key}@${top}:unknown_baseline_edition`);
+      const decl = declared.filter((c) => c.lessonKey === key && c.versionNo === top && c.contentPin === pin);
+      const sources = new Set(decl.map((c) => `${c.edition}:${c.source}:${c.sourceSha256}`));
+      // Edition 2 was only ever version 2: its pin above version 2 is a regression to an older edition (refused).
+      if (pin === SEPTEMBER_BASELINE_EDITION_2[grade].contentPin && top === 2) src = knownBaselineSource(grade, 2);
+      else if (pin === SEPTEMBER_BASELINE_EDITION_2[grade].contentPin) unknown.push(`${key}@${top}:edition_2_content`);
+      else if (declared.some((c) => c.lessonKey === key && c.versionNo < top && c.contentPin === pin)) unknown.push(`${key}@${top}:earlier_edition_content`);
+      else if (pin === SEPTEMBER_BASELINE_EDITION_2[grade].v1ContentPin) unknown.push(`${key}@${top}:edition_1_content`);
+      else if (decl.length === 0) unknown.push(`${key}@${top}:unknown_baseline_edition`);
+      else if (sources.size > 1 || decl[0]!.grade !== grade || decl[0]!.source !== baselineEditionSource(grade, decl[0]!.edition)) unknown.push(`${key}@${top}:declaration_invalid`);
+      else src = { edition: decl[0]!.edition, source: decl[0]!.source, sourceSha256: decl[0]!.sourceSha256 };
     }
-    seen.set(edition, [...(seen.get(edition) ?? []), `${key}@${top}`]);
+    out[grade] = src;
+    const bucket = src.edition === 1 ? "edition1" : "edition2+";
+    seen.set(bucket, [...(seen.get(bucket) ?? []), `${key}@${top}`]);
   }
   if (unknown.length > 0) refuse("baseline_edition_unknown", unknown.join(" "));
-  if (seen.size > 1) refuse("baseline_edition_mixed", [...seen.entries()].map(([e, ks]) => `edition${e}:${ks.join(",")}`).join(" "));
-  return seen.has(2) ? 2 : 1;
+  if (seen.size > 1) refuse("baseline_edition_mixed", [...seen.entries()].map(([e, ks]) => `${e}:${ks.join(",")}`).join(" "));
+  return out;
+}
+
+/**
+ * Phase 07-D.1: --baseline-edition n >= 3, the explicit correction of baselines already at edition n-1. Every key named
+ * (baselineKeys) must be a 2026-09-03 baseline whose ledger edition (baselineSourcesFromLedger) is exactly n-1, and its
+ * edition-n source must exist in the exported tree; every baseline below edition n whose edition-n source exists must
+ * be named (no silent extra correction; a baseline already at edition n keeps it, review 2026-12-09 finding 1). Returns the sources to pin (named grades at edition n, the others unchanged) or refuses.
+ */
+export function baselineCorrectionPlan(o: { edition: number; keys: readonly string[]; current: BaselineSources; hashOf: (rel: string) => string | null }): { sources: BaselineSources; keys: Set<string> } {
+  if (!Number.isInteger(o.edition) || o.edition < 3) return refuse("usage", "--baseline-edition");
+  const byKey = new Map(PILOT_GRADES.map((g) => [baselineKey(SEPTEMBER_BASELINE[g].source, g), g] as const));
+  const named = new Set(o.keys);
+  const issues: string[] = [];
+  if (named.size === 0) issues.push("no --baseline-key");
+  if (named.size !== o.keys.length) issues.push("duplicate --baseline-key");
+  for (const k of named) if (!byKey.has(k)) issues.push(`${k}:not_a_baseline`);
+  const sources = { ...o.current } as Record<PilotGrade, BaselineSource>;
+  for (const [key, grade] of byKey) {
+    const rel = baselineEditionSource(grade, o.edition);
+    const hash = o.hashOf(rel);
+    const present = hash !== null;
+    const cur = o.current[grade].edition;
+    if (named.has(key)) {
+      if (cur !== o.edition - 1) issues.push(`${key}:ledger_edition_${cur}_not_${o.edition - 1}`);
+      if (!present) issues.push(`${key}:edition_${o.edition}_source_missing`);
+      // The hash of the exported bytes is recorded in the declaration; septemberCandidates re-checks it when pinning.
+      if (hash !== null) sources[grade] = { edition: o.edition, source: rel, sourceSha256: hash };
+    } else if (present && cur < o.edition) issues.push(`${key}:edition_${o.edition}_source_present_but_not_declared`);
+    // A baseline already at edition n (declared earlier) keeps its declared source; its hash is re-checked when pinning.
+  }
+  if (issues.length > 0) refuse("baseline_edition_declaration", issues.join(" "));
+  return { sources, keys: named };
+}
+
+/** Phase 07-D.1: the package of --baseline-edition n >= 3 is exactly the named baselines, each superseding its latest version with a new pin. */
+export function baselineCorrectionPackageIssues(editions: Assembled["editions"], keys: ReadonlySet<string>, ledger: readonly LedgerEntry[]): string[] {
+  const issues: string[] = [];
+  for (const e of editions) {
+    if (!keys.has(e.lessonKey)) {
+      issues.push(`${e.lessonKey}@${e.versionNo}:not_declared`);
+      continue;
+    }
+    const top = latestVersion(ledger, e.lessonKey);
+    if (e.versionNo !== top + 1 || e.supersedes?.versionNo !== top) issues.push(`${e.lessonKey}@${e.versionNo}:not_after_${top}`);
+    if (ledger.some((p) => p.lessonKey === e.lessonKey && p.contentPin === e.contentPin)) issues.push(`${e.lessonKey}@${e.versionNo}:earlier_content`);
+  }
+  for (const k of keys) if (!editions.some((e) => e.lessonKey === k)) issues.push(`${k}:unchanged`);
+  return issues.sort();
 }
 
 /**
@@ -785,11 +897,11 @@ export function baselineEditionPackageIssues(editions: Assembled["editions"]): s
 /* ------------------------------------------------------------------ release history (Phase 07-D, TD-31 / TD-23) */
 
 /** What a build needs from an earlier release manifest: its identity, its media manifest and the pins it appended. */
-export type ReleaseHistoryEntry = { sha256: string; month: string | null; mediaManifestSha256: string; lessons: LedgerEntry[] };
+export type ReleaseHistoryEntry = { sha256: string; month: string | null; mediaManifestSha256: string; lessons: LedgerEntry[]; baselineCorrections?: BaselineCorrection[] };
 
 /** A `release-manifest.json` written by this builder (strict on the fields used; never trusted for bytes). */
 export function releaseManifestFrom(bytes: Buffer): ReleaseHistoryEntry {
-  let raw: { schema?: unknown; inputs?: { month?: unknown }; package?: { mediaManifestSha256?: unknown; lessons?: unknown } };
+  let raw: { schema?: unknown; inputs?: { month?: unknown; baselineCorrections?: unknown }; package?: { mediaManifestSha256?: unknown; lessons?: unknown } };
   try {
     raw = JSON.parse(bytes.toString("utf8")) as typeof raw;
   } catch {
@@ -804,7 +916,25 @@ export function releaseManifestFrom(bytes: Buffer): ReleaseHistoryEntry {
       return refuse("release_manifest_invalid", "lesson");
     return { lessonKey: e.lessonKey, versionNo: e.versionNo as number, contentPin: e.contentPin };
   });
-  return { sha256: sha256(bytes), month: typeof raw.inputs?.month === "string" ? raw.inputs.month : null, mediaManifestSha256: pkg.mediaManifestSha256, lessons };
+  const bc = raw.inputs?.baselineCorrections;
+  if (bc === undefined) return { sha256: sha256(bytes), month: typeof raw.inputs?.month === "string" ? raw.inputs.month : null, mediaManifestSha256: pkg.mediaManifestSha256, lessons };
+  if (!Array.isArray(bc) || bc.length === 0) return refuse("release_manifest_invalid", "baselineCorrections");
+  const hex = (v: unknown) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+  const int = (v: unknown, min: number) => Number.isInteger(v) && (v as number) >= min;
+  const corrections = (bc as unknown[]).map((x) => {
+    const c = x as Record<string, unknown>;
+    if (!c || Object.keys(c).length !== 8 || typeof c.lessonKey !== "string" || !(PILOT_GRADES as readonly unknown[]).includes(c.grade) || !int(c.edition, 3) || !int(c.versionNo, 2) || !int(c.supersedesVersionNo, 1) || c.supersedesVersionNo !== (c.versionNo as number) - 1 || !hex(c.contentPin) || typeof c.source !== "string" || !hex(c.sourceSha256))
+      return refuse("release_manifest_invalid", "baselineCorrection");
+    // Review 2026-12-09 finding 2: a declaration belongs to a September --baseline-edition build of that same edition,
+    // for the baseline key of its grade, at a version that can hold that edition.
+    const g = c.grade as PilotGrade;
+    if (raw.inputs?.month !== SEPTEMBER_MONTH || (raw.inputs as { baselineEdition?: unknown }).baselineEdition !== c.edition || c.lessonKey !== baselineKey(SEPTEMBER_BASELINE[g].source, g) || (c.versionNo as number) < (c.edition as number) || c.source !== baselineEditionSource(g, c.edition as number))
+      return refuse("release_manifest_invalid", "baselineCorrection:inconsistent");
+    // A declaration names exactly one edition the package appended (same key, version and pin).
+    if (!lessons.some((l) => l.lessonKey === c.lessonKey && l.versionNo === c.versionNo && l.contentPin === c.contentPin)) return refuse("release_manifest_invalid", "baselineCorrection:not_in_package");
+    return { lessonKey: c.lessonKey, grade: g, edition: c.edition as number, versionNo: c.versionNo as number, supersedesVersionNo: c.supersedesVersionNo, contentPin: c.contentPin as string, source: c.source, sourceSha256: c.sourceSha256 as string };
+  });
+  return { sha256: sha256(bytes), month: typeof raw.inputs?.month === "string" ? raw.inputs.month : null, mediaManifestSha256: pkg.mediaManifestSha256, lessons, baselineCorrections: corrections };
 }
 
 /**
@@ -900,15 +1030,30 @@ export function baselineChangeIssues(editions: Assembled["editions"]): string[] 
   return editions.filter((e) => keys.has(e.lessonKey) && e.supersedes !== null).map((e) => `${e.lessonKey}@${e.versionNo}:supersedes_${e.supersedes!.versionNo}`);
 }
 
+const isLink = (f: string) => {
+  try {
+    return lstatSync(f).isSymbolicLink();
+  } catch {
+    return false;
+  }
+};
+
 export async function buildMonth(o: BuildMonthOptions) {
   // Minor 10: never build "against nothing" by omission. Earlier manifests feed the O-3 re-bind check.
   if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
   if (o.prior.length > 0 && o.firstRelease) refuse("first_release_conflict", "--first-release with earlier manifests");
   const spec = monthSpec(o.monthName);
-  const baselineFlag = o.baselineEdition === 2;
-  if (baselineFlag) {
+  const be = o.baselineEdition;
+  if (be !== undefined && (!Number.isInteger(be) || be < 2)) refuse("usage", "--baseline-edition <n>, n >= 2");
+  const baselineFlag = be === 2;
+  // Phase 07-D.1: edition n >= 3 of named baselines, as the explicit correction of their edition n-1.
+  const correctionEdition = be !== undefined && be >= 3 ? be : null;
+  if ((o.baselineKeys ?? []).length > 0 && correctionEdition === null) refuse("usage", "--baseline-key needs --baseline-edition <n>, n >= 3");
+  if (be !== undefined) {
     if (spec.name !== "september") refuse("usage", "--baseline-edition is a September option");
-    if (o.firstRelease) refuse("baseline_edition_not_first_release", "edition 2 corrects a published edition 1: give the ledger and the earlier manifests");
+    if (o.firstRelease) refuse("baseline_edition_not_first_release", `edition ${be} corrects a published edition ${be - 1}: give the ledger and the earlier manifests`);
+  }
+  if (baselineFlag) {
     const li = baselineEditionLedgerIssues(o.ledger);
     if (li.length > 0) refuse("baseline_edition_ledger", li.join(" "));
   }
@@ -935,8 +1080,28 @@ export async function buildMonth(o: BuildMonthOptions) {
     const hi = releaseHistoryIssues({ ledger: o.ledger, prior: o.prior, releases, unpublishedReleases: unpublished });
     if (hi) refuse(hi.code, hi.detail);
   }
-  // Flag: edition 2 as the correction of edition 1. Default: the edition the ledger already holds (MAJOR-1).
-  const baselineEdition: BaselineEdition = baselineFlag ? 2 : spec.name === "september" ? baselineEditionFromLedger(o.ledger) : 1;
+  // Flag 2: edition 2 as the correction of edition 1. Flag n >= 3: edition n of the named baselines, the others as the
+  // ledger holds them. Default: the edition each baseline already has in the ledger and release history (MAJOR-1).
+  let baselineSources: BaselineSources = uniformSources(1);
+  let correctionKeys = new Set<string>();
+  if (spec.name === "september") {
+    if (baselineFlag) baselineSources = uniformSources(2);
+    else {
+      const current = baselineSourcesFromLedger(o.ledger, releases);
+      if (correctionEdition === null) baselineSources = current;
+      else {
+        const hashOf = (rel: string) => {
+          const f = path.join(o.exportRoot, rel);
+          if (!existsSync(f) && !isLink(f)) return null;
+          if (!lstatSync(f).isFile()) return refuse("baseline_invalid", `${rel}: not a regular file`);
+          return sha256(readFileSync(f));
+        };
+        const plan = baselineCorrectionPlan({ edition: correctionEdition, keys: o.baselineKeys ?? [], current, hashOf });
+        baselineSources = plan.sources;
+        correctionKeys = plan.keys;
+      }
+    }
+  }
   let validator: { ok: boolean; rows: number; authoredValid: number };
   let candidates: PinnedCandidate[];
   let calendar: CalendarFacts;
@@ -944,7 +1109,7 @@ export async function buildMonth(o: BuildMonthOptions) {
   if (spec.name === "september") {
     calendar = calendarFacts(o.exportRoot);
     source = await loadSourceMedia(o.mediaRoot);
-    const sep = await septemberCandidates(o.exportRoot, source.index, baselineEdition);
+    const sep = await septemberCandidates(o.exportRoot, source.index, baselineSources);
     candidates = sep.candidates;
     validator = { ok: true, rows: sep.rows, authoredValid: sep.authoredValid };
   } else {
@@ -982,6 +1147,9 @@ export async function buildMonth(o: BuildMonthOptions) {
   if (baselineFlag) {
     const pi = baselineEditionPackageIssues(assembled.editions);
     if (pi.length > 0) refuse("baseline_edition_mismatch", pi.slice(0, 8).join(" "));
+  } else if (correctionEdition !== null) {
+    const pi = baselineCorrectionPackageIssues(assembled.editions, correctionKeys, o.ledger);
+    if (pi.length > 0) refuse("baseline_edition_mismatch", pi.slice(0, 8).join(" "));
   } else if (spec.name === "september") {
     const ri = baselineRegressionIssues(assembled.editions);
     if (ri.length > 0) refuse("baseline_edition_regression", ri.join(" "));
@@ -1000,7 +1168,17 @@ export async function buildMonth(o: BuildMonthOptions) {
     firstRelease: o.firstRelease,
     builder: o.builder,
     monthValidator: validator,
-    ...(baselineFlag ? { baselineEdition: 2 as const } : {}),
+    ...(baselineFlag ? { baselineEdition: 2 } : {}),
+    ...(correctionEdition !== null
+      ? {
+          baselineEdition: correctionEdition,
+          baselineCorrections: assembled.editions.map((e) => {
+            const grade = PILOT_GRADES.find((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g) === e.lessonKey)!;
+            const src = baselineSources[grade];
+            return { lessonKey: e.lessonKey, grade, edition: correctionEdition, versionNo: e.versionNo, supersedesVersionNo: e.supersedes!.versionNo, contentPin: e.contentPin, source: src.source, sourceSha256: src.sourceSha256! };
+          }),
+        }
+      : {}),
     ...(o.firstRelease
       ? {}
       : { history: { releaseManifests: [...new Set(releases.map((r) => r.sha256))].sort(), unpublishedReleases: [...new Set(unpublished)].sort(), newKeys: [...new Set(newKeys)].sort() } }),
