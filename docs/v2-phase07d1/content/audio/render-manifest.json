@@ -1,0 +1,1246 @@
+{
+ "schema": "teka-v2-p07d1-candidate-audio/1",
+ "profile": "siwis-07b-poc",
+ "engine": {
+  "provider": "piper",
+  "engine": "piper-tts 1.5.0",
+  "onnxruntime": "1.32.0",
+  "onnx": "1.19.1",
+  "numpy": "2.5.5",
+  "phonemizer": "espeak-ng 1.52.0.1 (bundled piper/espeakbridge.so)",
+  "espeakbridgeSha256": "9455cb411cafadf067b98703ca09bd70f4fb4bc127e9a4f8e7c451d14904799a",
+  "model": "voice.onnx",
+  "modelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+  "configSha256": "df814aa3dfedd00510a07144442cc0a220ff21e43d03c3b078444fc0be68fc37",
+  "sampleRate": 22050,
+  "speaker": null,
+  "randomOps": [
+   "/dp/RandomNormalLike",
+   "/RandomNormalLike"
+  ],
+  "determinism": "RandomNormalLike ops seeded in memory (seed + op index); fresh ONNX session per clip"
+ },
+ "pipeline": {
+  "lexiconVersion": "teka-lexicon/2026.12.09-d1",
+  "lexiconSha256": "ddb3839aa2db368e184b39dffd27c026a588352411c8bee2d8794af9399277e6",
+  "rulesVersion": "teka-rules/2026.12.09-d1",
+  "rulesSha256": "0cf594c314f11da5f0706c157c41c6a559dd3f1013ed21f7eabba165060a13aa",
+  "pausesSha256": "7a18b3d20ee3438534efa518cfd0456b3b335e3f88155593f9244cf8ed873222"
+ },
+ "gitCommit": "f20777635295242d5d6047d615fffdf868a7ec8e",
+ "count": 16,
+ "statusFr": "nouvelle écoute requise",
+ "files": [
+  {
+   "lessonId": "LSN2-PS-9001",
+   "grade": "PS",
+   "date": "2026-09-03",
+   "activity": "ecoute-pomme",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@3",
+   "replaces": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@1",
+   "phase05bRender": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2",
+   "transcriptFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+   "narrationMarkup": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+   "markupSha256": "e8db022824dfe3fa93f86126d948adcbffc2b5abfb179e5cd05257f6b823864c",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"PS\">Bienvenue dans le jardin d’Oka! <break time=\"420ms\" teka:kind=\"sentence\"/> Écoute le mot, puis touche l’image qui va avec. <break time=\"420ms\" teka:kind=\"sentence\"/> Un exemple: <break time=\"380ms\" teka:kind=\"colon\"/> j’entends <break time=\"300ms\" teka:kind=\"quote\"/> la chaise. <break time=\"420ms\" teka:kind=\"sentence\"/> Voilà la chaise. <break time=\"420ms\" teka:kind=\"sentence\"/> Maintenant, écoute bien.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Bienvenue dans le jardin d’Oka",
+      "phonemes": "bjɛ̃vnˈy dɑ̃ lə- ʒaʁdˈɛ̃ dokˈa!"
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Écoute le mot, puis touche l’image qui va avec",
+      "phonemes": "ekˈut lə- mˈo, pyˈi tˈuʃ limˈaʒ ki vˈa avˈɛk."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Un exemple",
+      "phonemes": "œ̃n ɛɡzˈɑ̃pl:"
+     },
+     {
+      "t": "pause",
+      "ms": 380,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "j’entends",
+      "phonemes": "ʒɑ̃tˈɑ̃,"
+     },
+     {
+      "t": "pause",
+      "ms": 300,
+      "kind": "quote"
+     },
+     {
+      "t": "speech",
+      "text": "la chaise",
+      "phonemes": "la- ʃˈɛz."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Voilà la chaise",
+      "phonemes": "vwalˌa la- ʃˈɛz."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Maintenant, écoute bien",
+      "phonemes": "mɛ̃tnˈɑ̃, ekˈut bjˈɛ̃."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "44fd166338a7e2d4c208daf414c9893b6496a8413c591de32810139e61b207ab",
+   "sha256": "269c7c9944984cd37a353672d9a29d0cd5756ad4e6c6014deb2a84eaf7c4c6fc",
+   "bytes": 612088,
+   "durationMs": 13879,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -2.89,
+    "clippedSamples": 0,
+    "durationMs": 13879
+   },
+   "file": "store/audio/269c7c9944984cd37a353672d9a29d0cd5756ad4e6c6014deb2a84eaf7c4c6fc.wav",
+   "provenance": "store/provenance/269c7c9944984cd37a353672d9a29d0cd5756ad4e6c6014deb2a84eaf7c4c6fc.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.28,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9001",
+   "grade": "MS",
+   "date": "2026-09-03",
+   "activity": "tri-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@3",
+   "replaces": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@1",
+   "phase05bRender": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@2",
+   "transcriptFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+   "narrationMarkup": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+   "markupSha256": "10e21bf2fee1a253ee134c67493522c9a863a6099f8cb1450980ad4ee5ef5865",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Oka range ses images. <break time=\"360ms\" teka:kind=\"sentence\"/> Les fruits vont dans le panier. <break time=\"360ms\" teka:kind=\"sentence\"/> Les animaux vont avec la tortue. <break time=\"360ms\" teka:kind=\"sentence\"/> Regarde: <break time=\"330ms\" teka:kind=\"colon\"/> l’orange est un fruit, je la mets dans le panier. <break time=\"360ms\" teka:kind=\"sentence\"/> La chèvre est un animal, je la <teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">mets</teka:w> avec la tortue. <break time=\"360ms\" teka:kind=\"sentence\"/> À toi de ranger!</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Oka range ses images",
+      "phonemes": "okˈa ʁˈɑ̃ʒ se-z imˈaʒ."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Les fruits vont dans le panier",
+      "phonemes": "le- fʁyˈi vˈɔ̃ dɑ̃ lə- panjˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Les animaux vont avec la tortue",
+      "phonemes": "le-z animˈo vˈɔ̃ avˌɛk la- tɔʁtˈy."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Regarde",
+      "phonemes": "ʁəɡˈaʁd:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "l’orange est un fruit, je la mets dans le panier",
+      "phonemes": "loʁˈɑ̃ʒ ɛt œ̃ fʁyˈi, ʒə- la- mˈɛ dɑ̃ lə- panjˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "La chèvre est un animal, je la mets avec la tortue",
+      "phonemes": "la- ʃˈɛvʁ ɛt œ̃n animˈal, ʒə- la- mˈɛ avˌɛk la- tɔʁtˈy."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "À toi de ranger",
+      "phonemes": "a twˌa də- ʁɑ̃ʒˈe!"
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "89ce55af6fc499003c3f7d6d48aa48f783f8df4899f401e5af09a7be540c3f6f",
+   "sha256": "57eaddc01b1fece09ef51d86f9a85766427063f570ecbbd7318809cb5812b8e8",
+   "bytes": 692466,
+   "durationMs": 15701,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -1.76,
+    "clippedSamples": 0,
+    "durationMs": 15701
+   },
+   "file": "store/audio/57eaddc01b1fece09ef51d86f9a85766427063f570ecbbd7318809cb5812b8e8.wav",
+   "provenance": "store/provenance/57eaddc01b1fece09ef51d86f9a85766427063f570ecbbd7318809cb5812b8e8.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9001",
+   "grade": "MS",
+   "date": "2026-09-03",
+   "activity": "tri-2",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@3",
+   "replaces": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@1",
+   "phase05bRender": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@2",
+   "transcriptFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+   "narrationMarkup": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+   "markupSha256": "2441c703769717446c5e97ec2e60447bba4d12eaded76651802dc0419df0d1e8",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Nouveau tour! <break time=\"360ms\" teka:kind=\"sentence\"/> Rappelle-toi: <break time=\"330ms\" teka:kind=\"colon\"/> un fruit va dans le panier, un animal va avec la tortue. <break time=\"360ms\" teka:kind=\"sentence\"/> Par exemple, l’<teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">ananas</teka:w> est un fruit: <break time=\"330ms\" teka:kind=\"colon\"/> il irait dans le panier. <break time=\"360ms\" teka:kind=\"sentence\"/> Range maintenant les <teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">nouvelles</teka:w> images.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Nouveau tour",
+      "phonemes": "nuvˈo tˈuʁ!"
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Rappelle-toi",
+      "phonemes": "ʁapˈɛl twˈa:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "un fruit va dans le panier, un animal va avec la tortue",
+      "phonemes": "œ̃ fʁyˈi vˈa dɑ̃ lə- panjˈe, œ̃n animˈal vˈa avˌɛk la- tɔʁtˈy."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Par exemple, l’ananas est un fruit",
+      "phonemes": "paʁ ɛɡzˈɑ̃pl, lananˈaz ɛt œ̃ fʁyˈi:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "il irait dans le panier",
+      "phonemes": "il iʁˈɛ dɑ̃ lə- panjˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Range maintenant les nouvelles images",
+      "phonemes": "ʁˈɑ̃ʒ mɛ̃tnˈɑ̃ le- nuvˈɛl imˈaʒ."
+     }
+    ],
+    "rules": [
+     {
+      "rule": "IMPERATIVE-CLITIC",
+      "word": "Rappelle-toi",
+      "from": "ʁapˈɛltwˈa",
+      "to": "ʁapˈɛl twˈa",
+      "changed": true,
+      "note": "impératif + pronom complément : pronom détaché et accentué (owner 07-A U11/U20 : « rythme peu naturel »)"
+     },
+     {
+      "rule": "LIAISON-OPTIONAL-OMIT",
+      "word": "nouvelles",
+      "from": "nuvˈɛlz",
+      "to": "nuvˈɛl",
+      "changed": true,
+      "note": "liaison facultative (nom pluriel, verbe) non réalisée : choix de clarté du projet"
+     }
+    ],
+    "warnings": [
+     "rule LIAISON-OPTIONAL-OMIT on 'ananas' skipped: word is part of an elided/multiword group"
+    ],
+    "disabledRules": []
+   },
+   "planSha256": "bf2aa1d33c682218aa7bdf03e6d553a4f21b5b5846b6911c0ef165bcf05895e1",
+   "sha256": "78344b14727eb06b37bdf6490ba3e7e487a43c7465647661c015c2fda7ae4519",
+   "bytes": 580936,
+   "durationMs": 13172,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -3.52,
+    "clippedSamples": 0,
+    "durationMs": 13172
+   },
+   "file": "store/audio/78344b14727eb06b37bdf6490ba3e7e487a43c7465647661c015c2fda7ae4519.wav",
+   "provenance": "store/provenance/78344b14727eb06b37bdf6490ba3e7e487a43c7465647661c015c2fda7ae4519.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9005",
+   "grade": "MS",
+   "date": "2026-09-07",
+   "activity": "ms0907-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-V-MS-0907-1-INTRO@3",
+   "replaces": "MED2-P04-V-MS-0907-1-INTRO@1",
+   "phase05bRender": "MED2-P04-V-MS-0907-1-INTRO@2",
+   "transcriptFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+   "narrationMarkup": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+   "markupSha256": "c1ce138fbddd1151a0d7449247a9f767a88d128a52daf6445939f437bea9013e",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Voici le ciel du matin et le ciel du soir. <break time=\"360ms\" teka:kind=\"sentence\"/> Un exemple: <break time=\"330ms\" teka:kind=\"colon\"/> il fait nuit, on allume la lampe. <break time=\"360ms\" teka:kind=\"sentence\"/> Cette image va avec le soir.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Voici le ciel du matin et le ciel du soir",
+      "phonemes": "vwasˌi lə- sjˈɛl dy- matˈɛ̃ e lə- sjˈɛl dy- swˈaʁ."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Un exemple",
+      "phonemes": "œ̃n ɛɡzˈɑ̃pl:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "il fait nuit, on allume la lampe",
+      "phonemes": "il fˈɛ nyˈi, ɔ̃n alˈym la- lˈɑ̃p."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Cette image va avec le soir",
+      "phonemes": "sɛt imˈaʒ vˈa avˌɛk lə- swˈaʁ."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "10759b495658cf065a7a4b5ea3e704cf8db4297b7d77ad8a81168a7f80649445",
+   "sha256": "204b45f318872777b2759db4cd8f985c66385cd317ec9ba01559184e190e7ebc",
+   "bytes": 423920,
+   "durationMs": 9612,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -4.24,
+    "clippedSamples": 0,
+    "durationMs": 9612
+   },
+   "file": "store/audio/204b45f318872777b2759db4cd8f985c66385cd317ec9ba01559184e190e7ebc.wav",
+   "provenance": "store/provenance/204b45f318872777b2759db4cd8f985c66385cd317ec9ba01559184e190e7ebc.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-PS-9012",
+   "grade": "PS",
+   "date": "2026-09-08",
+   "activity": "d0908-tomate-banane",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-VOICE-PS-0908-A1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-PS-0908-A1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-PS-0908-A1-INTRO@2",
+   "transcriptFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+   "narrationMarkup": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+   "markupSha256": "500e8e603f6f9061552943967607613614295c78f1af87c4e8face0091534a3e",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"PS\">Regarde comment je fais. <break time=\"420ms\" teka:kind=\"sentence\"/> Voici un tissu. <break time=\"420ms\" teka:kind=\"sentence\"/> Il est rouge. <break time=\"420ms\" teka:kind=\"sentence\"/> Alors je le <teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">mets</teka:w> avec le panier rouge.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Regarde comment je fais",
+      "phonemes": "ʁəɡˈaʁd kɔmˌɑ̃ ʒə- fˈɛ."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Voici un tissu",
+      "phonemes": "vwasˌiʲ œ̃ tisˈy."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Il est rouge",
+      "phonemes": "il ɛ ʁˈuʒ."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Alors je le mets avec le panier rouge",
+      "phonemes": "alˌɔʁ ʒə- lə- mˈɛ avˌɛk lə- panjˈe ʁˈuʒ."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "0d3accabfa829a83bc39ca21192273084046a0bd7315c2a40e52352c4af0d691",
+   "sha256": "da79c69090c215541cab07a7ec789c488aad63e0d5707c32ba25c48c5fc84ec1",
+   "bytes": 341772,
+   "durationMs": 7749,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -3.69,
+    "clippedSamples": 0,
+    "durationMs": 7749
+   },
+   "file": "store/audio/da79c69090c215541cab07a7ec789c488aad63e0d5707c32ba25c48c5fc84ec1.wav",
+   "provenance": "store/provenance/da79c69090c215541cab07a7ec789c488aad63e0d5707c32ba25c48c5fc84ec1.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.28,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-PS-9012",
+   "grade": "PS",
+   "date": "2026-09-08",
+   "activity": "d0908-poivron-citron",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-VOICE-PS-0908-A2-INTRO@3",
+   "replaces": "MED2-P04-VOICE-PS-0908-A2-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-PS-0908-A2-INTRO@2",
+   "transcriptFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+   "narrationMarkup": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+   "markupSha256": "b83a39716bc3dd18d75338d9c7a5d75ad840fed3a2658585451d6cc514ad7831",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"PS\">D’autres <teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">choses</teka:w> arrivent du marché. <break time=\"420ms\" teka:kind=\"sentence\"/> Je regarde d’abord le tissu: <break time=\"380ms\" teka:kind=\"colon\"/> rouge. <break time=\"420ms\" teka:kind=\"sentence\"/> Écoute, puis regarde bien chaque couleur.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "D’autres choses arrivent du marché",
+      "phonemes": "dotʁ ʃˈoz aʁˈiv dy- maʁʃˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Je regarde d’abord le tissu",
+      "phonemes": "ʒə- ʁəɡˈaʁd dabˈɔʁ lə- tisˈy:"
+     },
+     {
+      "t": "pause",
+      "ms": 380,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "rouge",
+      "phonemes": "ʁˈuʒ."
+     },
+     {
+      "t": "pause",
+      "ms": 420,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Écoute, puis regarde bien chaque couleur",
+      "phonemes": "ekˈut, pyˈi ʁəɡˈaʁd bjˈɛ̃ ʃak kulˈœʁ."
+     }
+    ],
+    "rules": [
+     {
+      "rule": "LIAISON-OPTIONAL-OMIT",
+      "word": "choses",
+      "from": "ʃˈozz",
+      "to": "ʃˈoz",
+      "changed": true,
+      "note": "liaison facultative (nom pluriel, verbe) non réalisée : choix de clarté du projet"
+     }
+    ],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "aadd75836e65f5d51c05f8e4a55a23213f4b896b34bb4f985249fc0ff95ac558",
+   "sha256": "ce0d5018c27b4a3045c97f4baaa587cb9f6528e8f53a4ae9bc4a3020a80f3429",
+   "bytes": 407104,
+   "durationMs": 9230,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -3.11,
+    "clippedSamples": 0,
+    "durationMs": 9230
+   },
+   "file": "store/audio/ce0d5018c27b4a3045c97f4baaa587cb9f6528e8f53a4ae9bc4a3020a80f3429.wav",
+   "provenance": "store/provenance/ce0d5018c27b4a3045c97f4baaa587cb9f6528e8f53a4ae9bc4a3020a80f3429.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.28,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-GS-9012",
+   "grade": "GS",
+   "date": "2026-09-08",
+   "activity": "gs-b2-0908-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-VOICE-GS-0908-A1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-GS-0908-A1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0908-A1-INTRO@2",
+   "transcriptFr": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+   "narrationMarkup": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+   "markupSha256": "4f7fc2badf0283892b2ed8e2af4c4149d4de0d1a5ebd84207fd50ce0c437d125",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"GS\">Oka range les mots par familles. <break time=\"320ms\" teka:kind=\"sentence\"/> Regarde: <break time=\"300ms\" teka:kind=\"colon\"/> le pain, cela se mange. <break time=\"320ms\" teka:kind=\"sentence\"/> Alors le pain va dans la famille des aliments.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Oka range les mots par familles",
+      "phonemes": "okˈa ʁˈɑ̃ʒ le- mˈo paʁ famˈij."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Regarde",
+      "phonemes": "ʁəɡˈaʁd:"
+     },
+     {
+      "t": "pause",
+      "ms": 300,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "le pain, cela se mange",
+      "phonemes": "lə- pˈɛ̃, səlˌa sə- mˈɑ̃ʒ."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Alors le pain va dans la famille des aliments",
+      "phonemes": "alˌɔʁ lə- pˈɛ̃ vˈa dɑ̃ la- famˈij de-z alimˈɑ̃."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "80b6602f52887daad53468acfab1f6e22fa135d61254f60399e440d0c4af63fb",
+   "sha256": "97c69c118484d7bbe085aa18348d3a92df1c83cced1c99442a190066cd8c52aa",
+   "bytes": 340702,
+   "durationMs": 7725,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -3.09,
+    "clippedSamples": 0,
+    "durationMs": 7725
+   },
+   "file": "store/audio/97c69c118484d7bbe085aa18348d3a92df1c83cced1c99442a190066cd8c52aa.wav",
+   "provenance": "store/provenance/97c69c118484d7bbe085aa18348d3a92df1c83cced1c99442a190066cd8c52aa.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.1,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9013",
+   "grade": "MS",
+   "date": "2026-09-09",
+   "activity": "ms0909-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-VOICE-MS-0909-1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-MS-0909-1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0909-1-INTRO@2",
+   "transcriptFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+   "narrationMarkup": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+   "markupSha256": "ede3b7a50d589a43f3a8401b06c58cb1336e404fd12c39cf88a2ee61be2fad55",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Exemple: <break time=\"330ms\" teka:kind=\"colon\"/> la fille regarde un livre sur la natte. <break time=\"360ms\" teka:kind=\"sentence\"/> La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. <break time=\"360ms\" teka:kind=\"sentence\"/> Écoute bien la phrase suivante.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Exemple",
+      "phonemes": "ɛɡzˈɑ̃pl:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "la fille regarde un livre sur la natte",
+      "phonemes": "la- fˈij ʁəɡˈaʁd œ̃ lˈivʁ syʁ la- nˈat."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte",
+      "phonemes": "la- fʁˈaz dˈi sə- kɛl fˈɛ, ʁəɡaʁdˈe œ̃ lˈivʁ, e u ɛl ˈɛ, syʁ la- nˈat."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Écoute bien la phrase suivante",
+      "phonemes": "ekˈut bjˈɛ̃ la- fʁˈaz syivˈɑ̃t."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "33e9670be2da059cee58e0dc9f3387737af182328383adc19b477d074bf073a5",
+   "sha256": "8a8036ae5ef56ebb2d37c90a7fcac97744beb3bb8b6df0388df615959aceaccb",
+   "bytes": 471084,
+   "durationMs": 10681,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -2.75,
+    "clippedSamples": 0,
+    "durationMs": 10681
+   },
+   "file": "store/audio/8a8036ae5ef56ebb2d37c90a7fcac97744beb3bb8b6df0388df615959aceaccb.wav",
+   "provenance": "store/provenance/8a8036ae5ef56ebb2d37c90a7fcac97744beb3bb8b6df0388df615959aceaccb.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9014",
+   "grade": "MS",
+   "date": "2026-09-10",
+   "activity": "ms0910-1",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "mediaRef": "MED2-P04-VOICE-MS-0910-1-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-MS-0910-1-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0910-1-PROMPT@2",
+   "transcriptFr": "Touche l’objet qui est grand et rond.",
+   "narrationMarkup": "Touche l’objet qui est grand et rond.",
+   "markupSha256": "daa2fee2af179fee69fb53a8e7a313cf97c5bad949fcf6121620f9bcd52c29bb",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Touche l’objet qui est grand et rond.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Touche l’objet qui est grand et rond",
+      "phonemes": "tˈuʃ lɔbʒˈɛ kiʲ ɛ ɡʁˈɑ̃t e ʁˈɔ̃."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "9c46c481d44c7b4434b6769ace47d55ba96d7e164debf9a3a2b65d580a6824a5",
+   "sha256": "806f90ccb519bb14830bbfdd9a872babc311ef35a33b293ca9f10ebe2d0c0e2d",
+   "bytes": 106118,
+   "durationMs": 2405,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -4.64,
+    "clippedSamples": 0,
+    "durationMs": 2405
+   },
+   "file": "store/audio/806f90ccb519bb14830bbfdd9a872babc311ef35a33b293ca9f10ebe2d0c0e2d.wav",
+   "provenance": "store/provenance/806f90ccb519bb14830bbfdd9a872babc311ef35a33b293ca9f10ebe2d0c0e2d.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-GS-9014",
+   "grade": "GS",
+   "date": "2026-09-10",
+   "activity": "gs-b2-0910-3",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "mediaRef": "MED2-P04-VOICE-GS-0910-A3-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-GS-0910-A3-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0910-A3-PROMPT@2",
+   "transcriptFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+   "narrationMarkup": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+   "markupSha256": "4a214c13af0ab8f9bf51f76a0634b88b675fc745b66f10e3183a7685dbc05dc3",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"GS\">Moïse n’a rien mangé depuis le matin. <break time=\"320ms\" teka:kind=\"sentence\"/> Il est affamé. <break time=\"320ms\" teka:kind=\"sentence\"/> Quelle image le montre?</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Moïse n’a rien mangé depuis le matin",
+      "phonemes": "mɔˈiz na ʁjˌɛ̃ mɑ̃ʒˈe dəpyˌi lə- matˈɛ̃."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Il est affamé",
+      "phonemes": "il ɛt afamˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Quelle image le montre",
+      "phonemes": "kɛl imˈaʒ lə- mˈɔ̃tʁ?"
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "9caaeb7d096f7b4ee8669eee57f566f43b34511345db943877020a0b5dab8078",
+   "sha256": "fcde24bde9a0f66a5ea17e59361e0026f680e10dffc7daa92dcef0b23072a3ea",
+   "bytes": 229390,
+   "durationMs": 5201,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -5.03,
+    "clippedSamples": 0,
+    "durationMs": 5201
+   },
+   "file": "store/audio/fcde24bde9a0f66a5ea17e59361e0026f680e10dffc7daa92dcef0b23072a3ea.wav",
+   "provenance": "store/provenance/fcde24bde9a0f66a5ea17e59361e0026f680e10dffc7daa92dcef0b23072a3ea.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.1,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-GS-9014",
+   "grade": "GS",
+   "date": "2026-09-10",
+   "activity": "gs-b2-0910-3",
+   "role": "retry_audio",
+   "field": "retryFr",
+   "mediaRef": "MED2-P04-VOICE-GS-0910-A3-RETRY@3",
+   "replaces": "MED2-P04-VOICE-GS-0910-A3-RETRY@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0910-A3-RETRY@2",
+   "transcriptFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+   "narrationMarkup": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+   "markupSha256": "236582659885ff935e46309c7b9e61a711e7a8373f30ab2ea4f9ea761a973ad1",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"GS\">Pas encore. <break time=\"320ms\" teka:kind=\"sentence\"/> Réécoute: <break time=\"300ms\" teka:kind=\"colon\"/> Moïse n’a rien mangé. <break time=\"320ms\" teka:kind=\"sentence\"/> Regarde chaque image.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Pas encore",
+      "phonemes": "paz ɑ̃kˈɔʁ."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Réécoute",
+      "phonemes": "ʁeekˈut:"
+     },
+     {
+      "t": "pause",
+      "ms": 300,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "Moïse n’a rien mangé",
+      "phonemes": "mɔˈiz na ʁjˌɛ̃ mɑ̃ʒˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Regarde chaque image",
+      "phonemes": "ʁəɡˈaʁd ʃak imˈaʒ."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "77fea467c8660a0d1985eda8940d0bb31db553d0447f1d71cb6c317bf1ad130a",
+   "sha256": "d7971351572438ce1f90ec469f24def90d4798446b7259bde09d8915d717a7a8",
+   "bytes": 260528,
+   "durationMs": 5907,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -2.7,
+    "clippedSamples": 0,
+    "durationMs": 5907
+   },
+   "file": "store/audio/d7971351572438ce1f90ec469f24def90d4798446b7259bde09d8915d717a7a8.wav",
+   "provenance": "store/provenance/d7971351572438ce1f90ec469f24def90d4798446b7259bde09d8915d717a7a8.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.1,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9016",
+   "grade": "MS",
+   "date": "2026-09-14",
+   "activity": "ms0914-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-VOICE-MS-0914-1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-MS-0914-1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0914-1-INTRO@2",
+   "transcriptFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+   "narrationMarkup": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+   "markupSha256": "b525136d94ee0333d562c9044c9700e222daeb1d0080510e9a5cb7e55df1388f",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Voici la famille de la cuisine et la famille des habits. <break time=\"360ms\" teka:kind=\"sentence\"/> Exemple: <break time=\"330ms\" teka:kind=\"colon\"/> la louche sert à servir le repas. <break time=\"360ms\" teka:kind=\"sentence\"/> Elle va avec la cuisine.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Voici la famille de la cuisine et la famille des habits",
+      "phonemes": "vwasˌi la- famˈij də- la- kyizˈin e la- famˈij de-z abˈi."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Exemple",
+      "phonemes": "ɛɡzˈɑ̃pl:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "la louche sert à servir le repas",
+      "phonemes": "la- lˈuʃ sˈɛʁ a sɛʁvˈiʁ lə- ʁəpˈa."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Elle va avec la cuisine",
+      "phonemes": "ɛl vˈa avˌɛk la- kyizˈin."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "2dee2fc3836e7fa0f041133591b6e3e2d906ac6e47657af9a5eb74769e2322e9",
+   "sha256": "0cf405f7a8f2d43a941e5de04637822b7245247e8c0239210540690d951157f4",
+   "bytes": 398914,
+   "durationMs": 9045,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -3.57,
+    "clippedSamples": 0,
+    "durationMs": 9045
+   },
+   "file": "store/audio/0cf405f7a8f2d43a941e5de04637822b7245247e8c0239210540690d951157f4.wav",
+   "provenance": "store/provenance/0cf405f7a8f2d43a941e5de04637822b7245247e8c0239210540690d951157f4.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-MS-9016",
+   "grade": "MS",
+   "date": "2026-09-14",
+   "activity": "ms0914-2",
+   "role": "intro_audio",
+   "field": "introFr",
+   "mediaRef": "MED2-P04-VOICE-MS-0914-2-INTRO@3",
+   "replaces": "MED2-P04-VOICE-MS-0914-2-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0914-2-INTRO@2",
+   "transcriptFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+   "narrationMarkup": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+   "markupSha256": "0cddba7620b9a4af253f6684f3e6de5cf7cd7a28c5e133d801980d12d6904e26",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"MS\">Un autre exemple: <break time=\"330ms\" teka:kind=\"colon\"/> on met les <teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">chaussettes</teka:w> aux pieds. <break time=\"360ms\" teka:kind=\"sentence\"/> Les chaussettes sont des habits. <break time=\"360ms\" teka:kind=\"sentence\"/> Maintenant, quatre <teka:w teka:rule=\"LIAISON-OPTIONAL-OMIT\" teka:op=\"drop_liaison\">objets</teka:w> attendent leur famille.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Un autre exemple",
+      "phonemes": "œ̃n otʁ ɛɡzˈɑ̃pl:"
+     },
+     {
+      "t": "pause",
+      "ms": 330,
+      "kind": "colon"
+     },
+     {
+      "t": "speech",
+      "text": "on met les chaussettes aux pieds",
+      "phonemes": "ɔ̃ mˈɛ le- ʃosˈɛt o pjˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Les chaussettes sont des habits",
+      "phonemes": "le- ʃosˈɛt sˈɔ̃ de-z abˈi."
+     },
+     {
+      "t": "pause",
+      "ms": 360,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Maintenant, quatre objets attendent leur famille",
+      "phonemes": "mɛ̃tnˈɑ̃, kˈatʁ ɔbʒˈɛ atˈɑ̃d lœʁ famˈij."
+     }
+    ],
+    "rules": [
+     {
+      "rule": "LIAISON-OPTIONAL-OMIT",
+      "word": "chaussettes",
+      "from": "ʃosˈɛtz",
+      "to": "ʃosˈɛt",
+      "changed": true,
+      "note": "liaison facultative (nom pluriel, verbe) non réalisée : choix de clarté du projet"
+     },
+     {
+      "rule": "LIAISON-OPTIONAL-OMIT",
+      "word": "objets",
+      "from": "ɔbʒˈɛz",
+      "to": "ɔbʒˈɛ",
+      "changed": true,
+      "note": "liaison facultative (nom pluriel, verbe) non réalisée : choix de clarté du projet"
+     }
+    ],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "98c1c0531c2a80fd9fdeba9e0a91d938222111e3be0feb3a8c131536142fe909",
+   "sha256": "c9a7eb37c0088fa94046ac47bee909ee30fb8848eeffe1af78bfc48e1cad98f4",
+   "bytes": 351144,
+   "durationMs": 7961,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -4.28,
+    "clippedSamples": 0,
+    "durationMs": 7961
+   },
+   "file": "store/audio/c9a7eb37c0088fa94046ac47bee909ee30fb8848eeffe1af78bfc48e1cad98f4.wav",
+   "provenance": "store/provenance/c9a7eb37c0088fa94046ac47bee909ee30fb8848eeffe1af78bfc48e1cad98f4.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.15,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "activity": "gs-b3-0916-1",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A1-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-GS-0916-A1-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0916-A1-PROMPT@2",
+   "transcriptFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+   "narrationMarkup": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+   "markupSha256": "6ee89b70708ab7244c3148664eac9b8a0bd5a80d8f276d521fcd348d60f3662e",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"GS\">Avant de manger, l’enfant se lave les mains. <break time=\"320ms\" teka:kind=\"sentence\"/> Touche la bonne suite d’images.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "Avant de manger, l’enfant se lave les mains",
+      "phonemes": "avˌɑ̃ də- mɑ̃ʒˈe, lɑ̃fˈɑ̃ sə- lˈav le- mˈɛ̃."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Touche la bonne suite d’images",
+      "phonemes": "tˈuʃ la- bˈɔn syˈit dimˈaʒ."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "4905b883260d022a453dd34eeadd05e5c953e6b93ad2cdf6a9ee3d99331832b7",
+   "sha256": "beb80592775efb25add12eed67fe783534f475efa205076be38cbc169b0214c2",
+   "bytes": 211866,
+   "durationMs": 4803,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -3.89,
+    "clippedSamples": 0,
+    "durationMs": 4803
+   },
+   "file": "store/audio/beb80592775efb25add12eed67fe783534f475efa205076be38cbc169b0214c2.wav",
+   "provenance": "store/provenance/beb80592775efb25add12eed67fe783534f475efa205076be38cbc169b0214c2.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.1,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "activity": "gs-b3-0916-1",
+   "role": "help_audio",
+   "field": "helpFr",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A1-HELP@3",
+   "replaces": "MED2-P04-VOICE-GS-0916-A1-HELP@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0916-A1-HELP@2",
+   "transcriptFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+   "narrationMarkup": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+   "markupSha256": "170a10ee40c20054cf8e1abb9d6b11e2c2fa28a419add26ba5b94de5a0ba6672",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"GS\">L’image de gauche se passe en premier. <break time=\"320ms\" teka:kind=\"sentence\"/> Qu’est-ce que l’enfant fait avant de manger?</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "L’image de gauche se passe en premier",
+      "phonemes": "limˈaʒ də- ɡˈoʃ sə- pˈas ɑ̃ pʁəmjˈe."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Qu’est-ce que l’enfant fait avant de manger",
+      "phonemes": "kɛs kˈə lɑ̃fˈɑ̃ fˈɛt avˈɑ̃ də- mɑ̃ʒˈe?"
+     }
+    ],
+    "rules": [],
+    "warnings": [
+     "espeak word mapping fallback in chunk 'Qu’est-ce que l’enfant fait avant de manger'"
+    ],
+    "disabledRules": []
+   },
+   "planSha256": "e0a827f4bc147aa4d9691e663866056519882e579338d83c06106dc93cc36a13",
+   "sha256": "217790eec7560800c0ee1cc37d811eba6565af01885b6b04cc69cd5a0fbd1a4c",
+   "bytes": 202760,
+   "durationMs": 4597,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -5.11,
+    "clippedSamples": 0,
+    "durationMs": 4597
+   },
+   "file": "store/audio/217790eec7560800c0ee1cc37d811eba6565af01885b6b04cc69cd5a0fbd1a4c.wav",
+   "provenance": "store/provenance/217790eec7560800c0ee1cc37d811eba6565af01885b6b04cc69cd5a0fbd1a4c.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.1,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "activity": "gs-b3-0916-2",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A2-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-GS-0916-A2-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0916-A2-PROMPT@2",
+   "transcriptFr": "L’enfant range son bol après le repas. Touche la bonne suite.",
+   "narrationMarkup": "L’enfant range son bol après le repas. Touche la bonne suite.",
+   "markupSha256": "e85f7bb17c6f5e6ce00a7489dab44a38f1bc9dc707e5952e8b919529b3d848c2",
+   "ssml": "<speak version=\"1.1\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:teka=\"https://teka.local/ns/narration/1\" xml:lang=\"fr-FR\" teka:grade=\"GS\">L’enfant range son bol après le repas. <break time=\"320ms\" teka:kind=\"sentence\"/> Touche la bonne suite.</speak>",
+   "plan": {
+    "segments": [
+     {
+      "t": "speech",
+      "text": "L’enfant range son bol après le repas",
+      "phonemes": "lɑ̃fˈɑ̃ ʁˈɑ̃ʒ sɔ̃ bˈɔl apʁˌɛ lə- ʁəpˈa."
+     },
+     {
+      "t": "pause",
+      "ms": 320,
+      "kind": "sentence"
+     },
+     {
+      "t": "speech",
+      "text": "Touche la bonne suite",
+      "phonemes": "tˈuʃ la- bˈɔn syˈit."
+     }
+    ],
+    "rules": [],
+    "warnings": [],
+    "disabledRules": []
+   },
+   "planSha256": "117065e104adecfd00d757e35d256c3a1797760b6f3c2edf36a3fc3b990f77e6",
+   "sha256": "c1eae66701da233099d68c107ba4fe409b296c831cb7df7c7decf7ce0837fcf8",
+   "bytes": 168554,
+   "durationMs": 3821,
+   "technical": {
+    "lufs": -20.0,
+    "truePeakDbtp": -4.85,
+    "clippedSamples": 0,
+    "durationMs": 3821
+   },
+   "file": "store/audio/c1eae66701da233099d68c107ba4fe409b296c831cb7df7c7decf7ce0837fcf8.wav",
+   "provenance": "store/provenance/c1eae66701da233099d68c107ba4fe409b296c831cb7df7c7decf7ce0837fcf8.json",
+   "voiceProfile": "siwis-07b-poc",
+   "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+   "lengthScale": 1.1,
+   "statusFr": "nouvelle écoute requise",
+   "listening": "pending (no human decision recorded)"
+  }
+ ]
+}

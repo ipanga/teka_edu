@@ -63,7 +63,8 @@ remettre si vous le souhaitez.
    Adopter = nouvelle édition + nouvelle écoute ; A1 et A2 touchent les leçons du 3 septembre (édition 3). Rapport :
    `docs/v2-phase07d/content/RAPPROCHEMENT-SEPTEMBRE.md`.
 9. **ps1202-3** : comparez « édition précédente » et « édition corrigée (non approuvée) » ; relecture éducateur nécessaire.
-10. **Leçons du 3 septembre, édition 2** : sources revérifiées (0 écart) ; les adopter comme sources officielles : oui / non.
+10. **Leçons du 3 septembre, édition 2** : sources revérifiées (0 écart). *Décidé en 07-D.1 (2026-12-09) : acceptées par le
+    propriétaire comme base technique seulement (ni pédagogie, ni médias, ni droits) ; voir `docs/v2-phase07d1/content/README.md`.*
 11. **54 fichiers audio de septembre non utilisés** : conservés et classés (46 + 8), rien n'est supprimé. Aucune décision
     requise tant que vous ne voulez pas les retirer.
 

@@ -1,0 +1,48 @@
+{
+ "schema": "teka-v2-p07d1-triage-30/1",
+ "statusFr": "Proposition seulement : le propriétaire décide. Aucune de ces 30 formulations n’est adoptée, rendue ou publiée.",
+ "principleFr": "Teka Edu V2 reste surtout interactif, sur écran et adapté à l’apprentissage autonome de l’enfant d’âge préscolaire. Les activités guidées par un adulte ou avec du matériel physique ne sont qu’une pratique complémentaire et ne sont jamais évaluées automatiquement comme une maîtrise.",
+ "contextFr": "Les 30 activités sont toutes de type guided_practice : le lecteur ne juge jamais ces activités (src/server/v2/pilot/family.ts exclut guided_practice du décompte des activités réussies) et affiche déjà son propre bouton « J’ai fini » (src/components/v2/pilot/GuidedPractice.tsx, copy.ts guidedDone). La phrase ajoutée « touche « J’ai fini » » répète donc un bouton déjà présent. Le dossier 05-B ne documente aucune raison pour ces 30 réécritures (« raison non documentée »).",
+ "classes": {
+  "a": "amélioration pédagogique essentielle",
+  "b": "hausse inutile de l’implication de l’adulte ou du besoin de matériel physique",
+  "c": "autre / neutre"
+ },
+ "recommendationsFr": {
+  "a": "Proposé : préparer une édition candidate (nouvelle écoute requise), sans la phrase « touche « J’ai fini » » qui répète le bouton ; revue éducatrice.",
+  "b": "Proposé : ne pas adopter ; garder la consigne actuelle.",
+  "c": "Proposé : garder la consigne actuelle (pas de défaut ; une nouvelle édition et une nouvelle écoute ne se justifient pas)."
+ },
+ "items": [
+  {"n": 4, "activity": "ms0904-1", "class": "b", "whyFr": "La consigne passe sous la conduite de l’adulte (« L’adulte prend le ballon… Quand il dit « à toi »… ») ; l’aide le dit déjà. Aucun défaut documenté pour la consigne. Le défaut C-MS04 (l’intro nomme Nino et Sara alors que les images d’intro demandées montrent Oka et un ami) porte sur les images d’intro, pas sur cette consigne : le dossier dit « garder l’audio » ; il reste ouvert à part."},
+  {"n": 5, "activity": "ms0904-2", "class": "c", "whyFr": "Précise qui tient le crayon ; même implication de l’adulte, même matériel (le crayon est déjà dans l’intro et l’aide). C-MS04 : voir le n° 4."},
+  {"n": 7, "activity": "gs-b1-0907-1", "class": "c", "whyFr": "Passe du « vous » (« Jouez… dites ») au « tu » et détaille les étapes ; même scène, même matériel."},
+  {"n": 8, "activity": "gs-b1-0907-2", "class": "c", "whyFr": "Même scène avec le ballon (déjà dans l’intro et l’aide) ; passe au « tu »."},
+  {"n": 16, "activity": "d0911-marcher", "class": "b", "whyFr": "Remplace le signal d’Oka à l’écran (l’intro : « Quand Oka lève la patte, c’est stop ») par le « stop » dit par l’adulte, et demande de se lever : l’écran perd son rôle."},
+  {"n": 17, "activity": "d0911-melange", "class": "c", "whyFr": "Reformule l’enchaînement (marcher, taper, stop) ; même implication."},
+  {"n": 18, "activity": "d0911-taper", "class": "b", "whyFr": "Comme le n° 16 : le signal passe d’Oka à la voix de l’adulte."},
+  {"n": 19, "activity": "gs-b2-0911-1", "class": "c", "whyFr": "« Avec un adulte, répète » devient « Écoute l’adulte, puis répète » : même implication."},
+  {"n": 20, "activity": "gs-b2-0911-2", "class": "c", "whyFr": "Ajoute « Regarde Oka » ; « répète après l’adulte » : même implication."},
+  {"n": 21, "activity": "d0914-dort", "class": "c", "whyFr": "Précise l’ordre (une image, puis l’autre) ; même implication."},
+  {"n": 22, "activity": "d0914-ecoute", "class": "c", "whyFr": "Précise « une à la fois » ; même implication."},
+  {"n": 23, "activity": "d0914-enfant", "class": "b", "whyFr": "Aujourd’hui l’enfant redit seul ce que fait l’enfant de l’image ; la proposition exige d’abord le modèle de l’adulte."},
+  {"n": 29, "activity": "ms0917-1", "class": "b", "whyFr": "Ajoute une étape de l’adulte (« Il redit ta phrase ») ; le modèle est déjà donné par l’intro audio."},
+  {"n": 30, "activity": "ms0917-2", "class": "c", "whyFr": "Retire « avec un adulte » et lie « puis » aux deux images : ne hausse pas l’implication ; pas de défaut documenté."},
+  {"n": 31, "activity": "ms0917-3", "class": "c", "whyFr": "L’adulte pose la question au lieu de l’enfant qui « dit » : même implication ; « à ta façon » accepte une réponse libre."},
+  {"n": 32, "activity": "ms0918-1", "class": "b", "whyFr": "La fin du jeu est donnée par l’adulte (« Quand il dit « le jeu est fini » ») : plus de mise en scène par l’adulte."},
+  {"n": 33, "activity": "ms0918-2", "class": "c", "whyFr": "Ajoute « chacun son tour » ; même matériel (livre) et même implication."},
+  {"n": 34, "activity": "ms0918-3", "class": "b", "whyFr": "Ajoute un objet physique à ranger et un échange « à toi » mené avec l’adulte."},
+  {"n": 35, "activity": "gs-b4-0922-1", "class": "a", "whyFr": "« Montre le garçon au panier » : l’image montre deux garçons qui se ressemblent (MED2-P04-ART-B4-GS-TWO-BOYS-BASKET) ; montrer le bon relie la relative « qui porte le panier » à son référent (objectif de la leçon) et retire « avec un adulte ». Reste une activité guidée, non évaluée."},
+  {"n": 36, "activity": "gs-b4-0922-2", "class": "a", "whyFr": "« Montre l’enfant qui attend » : l’image montre deux enfants (MED2-P04-ART-WAIT-FOR-BALL, « un enfant attend pendant qu’un autre joue ») ; même apport que le n° 35 ; remplace « Répétez ensemble »."},
+  {"n": 37, "activity": "gs-b4-0922-3", "class": "c", "whyFr": "Deux images d’un seul enfant chacune : « montre chaque image » ne fait pas choisir un référent ; passe du « vous » au « tu »."},
+  {"n": 38, "activity": "d0924-livre", "class": "b", "whyFr": "Demande un vrai livre tenu par l’adulte. (Point positif à garder si le propriétaire le souhaite : « avec un mot ou un geste » inclut l’enfant qui parle peu.)"},
+  {"n": 39, "activity": "d0924-sandales", "class": "b", "whyFr": "Demande d’essayer de mettre de vraies sandales."},
+  {"n": 40, "activity": "d0924-tasse", "class": "a", "whyFr": "Sécurité : « Ne grimpe pas » passe dans la consigne (aujourd’hui seulement dans l’aide, entendue sur demande) pour une scène où la tasse est trop haute ; n’ajoute ni matériel ni adulte (le grand est déjà dans la consigne actuelle)."},
+  {"n": 41, "activity": "gs-b4-0925-1", "class": "c", "whyFr": "Ajoute « écoute son choix » (point de vue de l’autre) ; même implication."},
+  {"n": 42, "activity": "gs-b4-0925-2", "class": "b", "whyFr": "Ajoute « essayez-en une » : une mise en pratique physique avec l’adulte."},
+  {"n": 43, "activity": "gs-b4-0925-3", "class": "b", "whyFr": "Ajoute un jeu avec un objet à passer, mené avec l’adulte, avant l’explication."},
+  {"n": 44, "activity": "ms0929-1", "class": "c", "whyFr": "Précise l’ordre image par image ; même implication."},
+  {"n": 45, "activity": "ms0929-2", "class": "c", "whyFr": "Réordonne la phrase ; même implication."},
+  {"n": 46, "activity": "ms0929-3", "class": "c", "whyFr": "Relie « d’abord » et « après » aux deux images et retire « à un adulte » ; pas de défaut documenté."}
+ ]
+}
