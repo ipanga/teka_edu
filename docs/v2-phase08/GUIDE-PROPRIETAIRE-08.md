@@ -22,7 +22,7 @@ Résultat honnête sur 4 726 fichiers :
 | Défauts sûrs | 48 |
 | À écouter | 3 839 |
 
-- L'outil ne réduit l'écoute que d'environ 20 %.
+- L'outil ne réduit l'écoute que d'environ 18 %.
 - Il repère bien les coupures, la saturation, les mots manquants ou répétés, les silences et les nombres faux.
 - Il ne sait **pas** juger de façon fiable :
   - « plus » ;
