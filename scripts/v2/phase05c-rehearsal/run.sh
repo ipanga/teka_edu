@@ -385,6 +385,8 @@ rehearse() {
   step learner_v2 learner v2
   stagejson fingerprint_learner stage fingerprint /run/p05c/evidence/fp-learner.json
   step learner_rows_present_after_v2 $EV fp-nonempty "$RUN/evidence/fp-learner.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
+  # Phase 07-D.1 (TD-32): the rollback preflight as the migrator on the populated rig DB (no not-assessed record): exit 0.
+  step rollback_preflight_safe_after_learner rollback_preflight 0
   stagejson rel_publish_b tools_ro stage release publish /run/p05c/pkg/package-B /run/p05c/media-store
   step store_integrity_ab tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
   # Phase 06: learner progress IS written now (learner_v2 above, real pilot routes); the old placeholder is gone.
@@ -464,7 +466,7 @@ rehearse() {
   local chain="${TEKA_RH_DOWN_CHAIN:-${TEKA_RH_DOWN_SCRIPT:-}}"
   if [ -n "$chain" ]; then
     local -a downs; read -r -a downs <<<"$chain"
-    local s k=0 n=${#downs[@]} tag prev dropped=""
+    local s k=0 n=${#downs[@]} tag prev
     for s in "${downs[@]}"; do
       [[ "$s" =~ ^docs/[A-Za-z0-9_./-]+\.sql$ && "$s" != *..* && -f "$REPO/$s" ]] || die "bad down script in the chain: $s"
     done
@@ -478,9 +480,9 @@ rehearse() {
       stagejson "fingerprint_after_down_${tag%%_*}" stage fingerprint "/run/p05c/evidence/fp-after-down-${tag%%_*}.json"
       # rollback-0030 drops schema teka_superadmin by design (its header: export the review records first): every other
       # relation identical, and the dropped ones must have been EMPTY (else a failure: rows lost).
-      [ "${tag%%_*}" = 0030 ] && dropped=teka_superadmin.
-      if [ -n "$dropped" ]; then
-        step "down_${tag%%_*}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json" "$dropped"
+      local -a dropped; mapfile -t dropped < <(down_dropped_prefixes "${tag%%_*}")
+      if [ "${#dropped[@]}" -gt 0 ]; then
+        step "down_${tag%%_*}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json" "${dropped[@]}"
       else
         step "down_${tag%%_*}_kept_all_rows" $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json"
       fi
@@ -498,6 +500,7 @@ rehearse() {
     step reapply_kept_all_rows $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-reapplied.json"
     step head_0028_contract_after_reapply head_0028_contract
     step head_0029_0030_contract_after_reapply head_0029_0030_contract
+    step rollback_preflight_safe_after_reapply rollback_preflight 0
     stagejson facts_reapplied stage facts restored
     step facts_reapplied_least_privilege facts_check "$RUN/evidence/facts_reapplied.json" strict
   else
@@ -506,6 +509,11 @@ rehearse() {
 }
 
 # ---------------------------------------------------------------------------------------------- Phase 07-D additions
+# Phase 07-D.1: relations a reviewed down script DROPS by design ("NNNN prefix"); each must be EMPTY when dropped (else rows
+# lost). A later migration whose down script drops a relation adds its line here.
+DOWN_DROPS=("0031 teka_v2_pilot.attempt_not_assessed" "0030 teka_superadmin.")
+# down_dropped_prefixes NNNN: the prefixes dropped by every down script from the head back to and including NNNN.
+down_dropped_prefixes() { local d; for d in "${DOWN_DROPS[@]}"; do [ "${d%% *}" -ge "$1" ] 2>/dev/null && echo "${d#* }"; done; return 0; }
 journal_tag_from_end() { # journal_tag_from_end K: the tag of the K-th entry from the end of this tree's journal (1 = head)
   python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(e[-int(sys.argv[2])]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$1"
 }
@@ -520,6 +528,14 @@ catalog_snapshot() {
 # catalog_equal REFERENCE ACTUAL: identical catalogs, exactly, except the dump + restore deparse rewrites of catalog.py's
 # explicit allow-list (applied to both sides and reported by item); on a difference, the differing items.
 catalog_equal() { python3 -I "$HERE/catalog.py" equal "$1" "$2"; }
+# rollback_preflight EXIT: scripts/v2/rollback-preflight.ts --target 07c as teka_migrator (the tree's CLI, TLS); exit = EXIT.
+# Skipped (no-op pass with a note) when the tree has no preflight (before 07-D.1).
+rollback_preflight() {
+  [ -f "$REPO/scripts/v2/rollback-preflight.ts" ] || { echo "no rollback preflight in this tree"; return 0; }
+  local rc=0
+  tools sh -c 'TEKA_PREFLIGHT_DATABASE_URL="$DATABASE_MIGRATOR_URL" exec node_modules/.bin/tsx scripts/v2/rollback-preflight.ts --target 07c' || rc=$?
+  echo "preflight exit $rc (expected $1)"; [ "$rc" = "$1" ]
+}
 down_refused_superuser() { # down_refused_superuser SCRIPT: refused for a superuser session; nothing changes (one transaction)
   local out rc=0
   out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$1" 2>&1) || rc=$?

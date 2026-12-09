@@ -72,8 +72,9 @@ def main(argv):
         # Phase 07-D: fp-equal-except <before.json> <after.json> <dropped-prefix>: every relation OUTSIDE the prefix is identical;
         # relations under the prefix (a down script that drops them by design, e.g. rollback-0030 drops teka_superadmin)
         # must have held ZERO rows in BEFORE (else rows were lost: a failure), and must be absent in AFTER.
-        a, b, prefix = load(argv[2]), load(argv[3]), argv[4]
-        if not prefix:
+        # Phase 07-D.1: one or more prefixes (argv[4:]; a down chain removes the objects of several migrations).
+        a, b, prefix = load(argv[2]), load(argv[3]), tuple(argv[4:])
+        if not prefix or not all(prefix):
             print(json.dumps({"ok": False, "problem": "empty_prefix"})); sys.exit(1)
         dropped = sorted(k for k in a if k.startswith(prefix))
         lost = [k for k in dropped if a[k].get("rows", -1) != 0]
