@@ -21,7 +21,7 @@ LEX = json.loads((CONFIG / "lexicon.json").read_text(encoding="utf-8"))
 MARKS = "ˈˌ-ː"
 LIAISON_CONSONANTS = "ztnpʁkɡ"
 VOWELS = set("aeiouyɛɔøœəɑɐ")
-SPLIT_KINDS = ("sentence", "colon", "semicolon", "quote", "enumeration", "counting", "ellipsis", "micro")
+SPLIT_KINDS = ("sentence", "colon", "semicolon", "quote", "enumeration", "counting", "ellipsis", "micro", "explicit")
 PLAN_SCHEMA = "teka-v2-narration-plan/1"
 
 
@@ -43,6 +43,26 @@ def _slot_for(token):
         if w in s.get("textForms", []):
             return sid
     return None
+
+
+def annotation_decision(a):
+    """Narration-markup annotation -> a forced rule decision (letter names, explicit IPA), or None."""
+    if a is None:
+        return None
+    if a["kind"] == "letter":
+        return R.Decision("LETTER-NAME", "phonemes", a["phonemes"], "nom de la lettre « %s » (balise {lettre:}) : jamais "
+                          "le phonème" % a["value"], ["config/lexicon.json letterNames", "OWN-2026-12-08-PHONEME-NOT-LETTER"])
+    if a["kind"] == "ipa":
+        return R.Decision("MARKUP-IPA", "phonemes", a["phonemes"], "phonèmes imposés par la balise {ipa:} (choix d'auteur "
+                          "relu)", ["narration markup"])
+    return None
+
+
+def _generic_slot(sid, ann):
+    if sid in SOUNDS["sounds"]:
+        return SOUNDS["sounds"][sid]
+    return {"label": sid, "request": "REQ-" + sid.upper().replace(".", "-"), "status": "needs_recording",
+            "spec": "voir config/real-sounds.json", "why": "balise %s" % ann.get("raw", "")}
 
 
 class Planner:
@@ -72,7 +92,18 @@ class Planner:
         return self._pair[key]
 
     # ---- plan ----
-    def build(self, uid, text, grade, source=None):
+    def build_markup(self, uid, markup, grade, source=None):
+        """Narration markup (teka_audio.markup) -> plan. Records the markup, its digest and the lexicon/rule versions."""
+        from .markup import markup_sha, strip, to_planner_input, versions
+        text, ann, pauses = to_planner_input(markup)
+        plan = self.build(uid, text, grade, source, annotations=ann, pauses=pauses, display=strip(markup))
+        plan["narrationMarkup"] = markup
+        plan["markupSha256"] = markup_sha(markup)
+        plan["pronunciation"] = versions()
+        plan["planSha256"] = plan_digest(plan)
+        return plan
+
+    def build(self, uid, text, grade, source=None, annotations=None, pauses=None, display=None):
         g = self.policy["grades"][grade]
         toks = tokenize(text)
         spoken = {}
@@ -81,14 +112,26 @@ class Planner:
                 spoken[i] = number_to_words(int(t.text))
         ctx = R.Context(toks, spoken, std=self.standalone)
         widx = [i for i, t in enumerate(toks) if t.kind in (WORD, NUMBER)]
-        slots = {i: _slot_for(toks[i]) for i in widx}
-        decisions = {i: (None if slots[i] else R.decide(ctx, i, self.disabled)) for i in widx}
+        ann = {i: annotations[toks[i].start] for i in widx if annotations and toks[i].start in annotations}
+        self._ann = ann
+        slots = {}
+        for i in widx:
+            a = ann.get(i)
+            slots[i] = a["soundId"] if a and a["kind"] in ("phoneme", "real_sound") else (None if a else _slot_for(toks[i]))
+        decisions = {i: (None if slots[i] else (annotation_decision(ann.get(i)) or R.decide(ctx, i, self.disabled)))
+                     for i in widx}
+        imit = [(off, a["end"]) for off, a in (annotations or {}).items() if a["kind"] == "imitation"]
         warnings = []
 
         # boundaries between consecutive words
         bounds = {}
+        explicit_ms = {}
         for a, b in zip(widx, widx[1:]):
             bounds[(a, b)] = self._boundary(toks, ctx, widx, a, b, spoken)
+            hit = [ms for off, ms in (pauses or {}).items() if toks[a].end <= off <= toks[b].start]
+            if hit:
+                bounds[(a, b)] = ("explicit", "markup {pause:%d}" % hit[0])
+                explicit_ms[(a, b)] = hit[0]
         # recording slots are always isolated by quote boundaries
         for (a, b), kind in list(bounds.items()):
             if (slots[a] or slots[b]) and kind[0] == "none":
@@ -118,7 +161,7 @@ class Planner:
                     if cur:
                         segments.append(("speech", cur))
                         cur = []
-                    segments.append(("pause", kind, why))
+                    segments.append(("pause", kind, why, explicit_ms.get((i, widx[n + 1]))))
         if cur:
             segments.append(("speech", cur))
 
@@ -126,11 +169,16 @@ class Planner:
         rules_applied = []
         for seg in segments:
             if seg[0] == "pause":
-                out.append({"type": "pause", "ms": g[seg[1]], "kind": seg[1], "reason": seg[2]})
+                out.append({"type": "pause", "ms": seg[3] if seg[1] == "explicit" else g[seg[1]], "kind": seg[1],
+                            "reason": seg[2]})
             elif seg[0] == "slot":
                 sid = slots[seg[1]]
-                s = SOUNDS["sounds"][sid]
-                out.append({"type": "recording_slot", "soundId": sid, "display": toks[seg[1]].text, "label": s["label"],
+                a = ann.get(seg[1], {})
+                s = _generic_slot(sid, a)
+                out.append({"type": "recording_slot", "soundId": sid, "display": a.get("raw", toks[seg[1]].text),
+                            "nature": {"phoneme": "phoneme (sustained sound, never the letter name)",
+                                       "real_sound": "real recording (licensed), never synthesized"}.get(
+                                a.get("kind"), "recording slot"), "label": s["label"],
                             "request": s["request"], "status": s["status"], "spec": s["spec"], "why": s["why"],
                             "previewSilenceMs": 900})
             else:
@@ -149,7 +197,12 @@ class Planner:
             merged.pop(0)
         while merged and merged[-1]["type"] == "pause":
             merged.pop()
-        plan = {"schema": PLAN_SCHEMA, "id": uid, "grade": grade, "displayText": text, "source": source,
+        for seg_ in merged:
+            if seg_["type"] == "speech":
+                for w in seg_["words"]:
+                    w["imitation"] = any(s0 <= w.get("offset", -1) < e0 for s0, e0 in imit)
+                seg_["imitation"] = any(w["imitation"] for w in seg_["words"])
+        plan = {"schema": PLAN_SCHEMA, "id": uid, "grade": grade, "displayText": display or text, "source": source,
                 "spokenText": " ".join(ctx.spoken.get(i, toks[i].text) for i in widx),
                 "lead_ms": g["lead"], "tail_ms": g["tail"], "segments": merged, "rulesApplied": rules_applied,
                 "warnings": warnings, "disabledRules": list(self.disabled),
@@ -184,7 +237,8 @@ class Planner:
         for m in self.policy["microPauses"]:
             if m["position"] == "sentence_initial" and initial and normalize_word(toks[a].text) == m["after"]:
                 return ("micro", m["id"])
-            if m["after"] == "<letter-name>" and is_letter_name(toks, a):
+            if m["after"] == "<letter-name>" and (is_letter_name(toks, a) or
+                                                  getattr(self, "_ann", {}).get(a, {}).get("kind") == "letter"):
                 return ("micro", m["id"])
         return ("none", "")
 
@@ -234,7 +288,19 @@ class Planner:
         left = item_words(a, -1)
         right = item_words(b, 1)
         items = [list(reversed(x)) for x in reversed(left)] + right
-        items = [x for x in items if x]
+        # 07-D: a final « X et Y » / « X ou Y » is two items (« M, L, S et R », « des pommes, des poires et des
+        # bananes »): no pause is added at « et », only at the commas
+        split = []
+        for x in items:
+            cur = []
+            for w in x:
+                if normalize_word(w) in ("et", "ou") and cur:
+                    split.append(cur)
+                    cur = []
+                else:
+                    cur.append(w)
+            split.append(cur)
+        items = [x for x in split if x]
         if len(items) < 2:
             return None
         if all(len(x) == 1 and (is_number_word(normalize_word(x[0])) or x[0].isdigit()) for x in items):
@@ -359,7 +425,7 @@ class Planner:
                                 "final": final, "changed": base(final) != base(ctxph) or final != ctxph,
                                 "note": d.note, "sources": d.sources})
             words.append({"display": " ".join(toks[i].text for i in g), "spoken": gtext[n], "espeak": ctxph,
-                          "final": final, "rule": rule, "note": note})
+                          "final": final, "rule": rule, "note": note, "offset": toks[g[0]].start})
         # rebuild the phoneme string, keeping internal commas
         out = []
         for n, (g, wd) in enumerate(zip(groups, words)):

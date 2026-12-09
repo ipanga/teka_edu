@@ -19,6 +19,11 @@ DSP_SLOTS = {"phoneme.s.sustained": "s", "phoneme.ch.sustained": "ʃ", "phoneme.
 DSP_RELATIVE_RMS = {"s": 0.35, "ʃ": 0.4, "m": 0.5}  # fricatives are quieter than vowels in speech
 
 
+def _versions():
+    from .markup import versions
+    return versions()
+
+
 class NeedsRecording(RuntimeError):
     pass
 
@@ -75,7 +80,8 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
                 speech = np.concatenate([p for p in parts if len(p)]) if parts else np.zeros(1)
                 ref = np.sqrt(np.mean(speech[np.abs(speech) > 1e-3] ** 2)) if np.any(np.abs(speech) > 1e-3) else 0.1
                 s = s / (np.sqrt(np.mean(s ** 2)) + 1e-12) * ref * DSP_RELATIVE_RMS[sym]
-                note = "SYNTHETIC DSP stand-in (%s), not a human voice; NOT releasable" % dmeta["label"]
+                note = ("SYNTHETIC DSP stand-in (%s), not a human voice; « placeholder d'évaluation locale », NOT "
+                        "releasable" % dmeta["label"])
             else:
                 s = silence(rate, seg["previewSilenceMs"])
                 note = "silent placeholder in a preview; NOT releasable"
@@ -97,7 +103,11 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
         "assetKey": asset_key,
         "pipelineVersion": PIPELINE_VERSION,
         "gitCommit": git_commit,
-        "input": {"displayText": plan["displayText"], "grade": grade, "source": plan.get("source")},
+        "input": {"displayText": plan["displayText"], "grade": grade, "source": plan.get("source"),
+                  "textSha256": sha256(plan["displayText"].encode("utf-8")).hexdigest(),
+                  **({"narrationMarkup": plan["narrationMarkup"], "markupSha256": plan["markupSha256"]}
+                     if "narrationMarkup" in plan else {})},
+        "pronunciation": plan.get("pronunciation") or _versions(),
         "plan": {"planSha256": plan["planSha256"], "schema": plan["schema"], "spokenText": plan["spokenText"],
                  "segments": plan["segments"], "rulesApplied": plan["rulesApplied"], "warnings": plan["warnings"],
                  "needsRecording": plan["needsRecording"]},
@@ -110,7 +120,7 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
         "timeline": timeline,
         "status": {"listening": "pending (no human decision recorded)", "pedagogy": "pending",
                    "rights": "open: " + profile.get("rights", "not reviewed"),
-                   "release": "not releasable: Phase 07-B proof of concept" + (
+                   "release": "not releasable: local listening candidate (pipeline %s)" % PIPELINE_VERSION + (
                        ("; contains SYNTHETIC DSP stand-ins for recording slots" if preview_slots == "dsp" else
                         "; contains silent recording-slot placeholders") if plan["needsRecording"] else "")},
         "createdAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

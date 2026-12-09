@@ -6,6 +6,7 @@ Layers (each one reviewable on its own):
   rules.py       context-aware pronunciation rules (plus, cinq/six/dix/huit, liaisons, word fixes)
   pauses.py      pedagogical pause policy (per grade) and boundary planning
   sounds.py      real-sound references that synthesis must not fake (needs_recording)
+  markup.py      narration markup ({lettre:} {phoneme:} {son:} {imitation:} {pause:} {ipa:}) -> planner input; pure SSML
   plan.py        narration plan = speech chunks + pauses + recording slots, with every rule applied
   providers/     replaceable TTS engines (Piper first; espeak-ng for evaluation)
   audio.py       trim, fades, silence, BS.1770 loudness, true peak, metrics, WAV I/O
@@ -15,4 +16,4 @@ Layers (each one reviewable on its own):
 Automated checks never replace human listening.
 """
 
-PIPELINE_VERSION = "teka-audio-prep/0.7.2-c"
+PIPELINE_VERSION = "teka-audio-prep/0.8.0-d"

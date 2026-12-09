@@ -1,8 +1,38 @@
 {
- "schema": "teka-v2-pronunciation-lexicon/1",
- "note": "Whole-word phoneme overrides in the espeak-ng phoneme inventory the voice was trained on. Each entry states why. Applied everywhere the word appears (they are word fixes, not context rules).",
+ "schema": "teka-v2-pronunciation-lexicon/2",
+ "version": "teka-lexicon/2026.12.09-d1",
+ "changelog": [
+  {"version": "teka-lexicon/2026.12.08-c1", "change": "« chut » = ʃˈyt (07-A U25)."},
+  {"version": "teka-lexicon/2026.12.09-d1", "change": "Schema 2: version, justification and citations per entry; letter names; phoneme symbols -> recording slots; voice-imitation words (narrator imitations of animals, never presented as real sounds)."}
+ ],
+ "note": "Whole-word phoneme overrides in the espeak-ng phoneme inventory the voice was trained on. Each entry states why. Applied everywhere the word appears (they are word fixes, not context rules: context rules live in config/pronunciation-rules.json + teka_audio/rules.py). The displayed text is never changed.",
  "entries": {
-  "chut": {"phonemes": "ʃˈyt", "source": "probe: espeak-ng 1.52 (bundled and CLI) gives ʃˈy without the final [t]; owner 07-A U25: « \"chut\" est prononcé \"shu\" au lieu de \"shut\" »"}
+  "chut": {
+   "phonemes": "ʃˈyt",
+   "source": "probe: espeak-ng 1.52 (bundled and CLI) gives ʃˈy without the final [t]; owner 07-A U25: « \"chut\" est prononcé \"shu\" au lieu de \"shut\" »",
+   "justification": "Interjection « chut » is pronounced [ʃyt] (final t sounded); owner decision 2026-12-08: « Chut ! » = /ʃyt/.",
+   "citations": ["https://www.cnrtl.fr/definition/chut", "owner 07-A U25", "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md § Owner pronunciation decisions"]
+  }
  },
- "multiwordGroups": [["parce", "que"], ["parce", "qu’"], ["parce", "qu'"], ["tout", "le", "temps"]]
+ "multiwordGroups": [["parce", "que"], ["parce", "qu’"], ["parce", "qu'"], ["tout", "le", "temps"]],
+ "letterNames": {
+  "justification": "Letter names (« la lettre R ») are said as the French letter name, never as the phoneme; phonemes (« le son sss ») are never said as letter names (owner decision 2026-12-08 PHONEME-NOT-LETTER).",
+  "citations": ["owner decision OWN-2026-12-08-PHONEME-NOT-LETTER"],
+  "ipa": {"a": "ˈa", "b": "bˈe", "c": "sˈe", "d": "dˈe", "e": "ˈə", "f": "ˈɛf", "g": "ʒˈe", "h": "ˈaʃ", "i": "ˈi", "j": "ʒˈi",
+          "k": "kˈa", "l": "ˈɛl", "m": "ˈɛm", "n": "ˈɛn", "o": "ˈo", "p": "pˈe", "q": "kˈy", "r": "ˈɛʁ", "s": "ˈɛs", "t": "tˈe",
+          "u": "ˈy", "v": "vˈe", "w": "dublə vˈe", "x": "ˈiks", "y": "iɡʁˈɛk", "z": "zˈɛd"}
+ },
+ "phonemes": {
+  "justification": "A phoneme taught in phonological awareness (« le son sss ») is a sustained sound, never the spelled letter name (« ès-ès-ès »). The synthesis voice cannot hold it (~0.16 s max), so it is a recording slot: an authorized adult recording or, for local evaluation only, a synthetic DSP stand-in labelled « placeholder d'évaluation locale ».",
+  "citations": ["owner decision OWN-2026-12-08-PHONEME-NOT-LETTER", "owner decision OWN-2026-12-08-07C-AUDIO", "evidence: capabilities/experiments.json (sustain limits)"],
+  "slots": {"s": "phoneme.s.sustained", "ʃ": "phoneme.ch.sustained", "m": "phoneme.m.sustained"},
+  "spellings": {"sss": "s", "ss": "s", "ssss": "s", "ch": "ʃ", "chh": "ʃ", "chhh": "ʃ", "mmm": "m", "mm": "m"}
+ },
+ "imitations": {
+  "justification": "Words with which the narrator imitates an animal (« miaou », « cot-cot »). They are spoken by the voice and labelled « imitation par la voix »; they are never presented as, or silently replaced by, a real recording. A real recording is a separate, licensed sound with its own sha256 (owner decision 07-C: animal recognition uses genuine recordings).",
+  "citations": ["owner decision OWN-2026-12-08-07C-AUDIO"],
+  "words": {"miaou": "animal.chat", "cot-cot": "animal.poule", "cot": "animal.poule", "piou-piou": "animal.poussin", "cui-cui": "animal.oiseau",
+            "bêê": "animal.chevre", "bê": "animal.chevre", "ouaf": "animal.chien", "ouaf-ouaf": "animal.chien", "cocorico": "animal.coq",
+            "coin-coin": "animal.canard", "meuh": "animal.vache", "hi-han": "animal.ane", "groin-groin": "animal.cochon"}
+ }
 }
