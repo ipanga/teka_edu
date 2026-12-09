@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from teka_audio_qa import decide as D, inventory as I  # noqa: E402
-from teka_audio_qa.batch import expect_key, run as batch_run  # noqa: E402
+from teka_audio_qa.batch import run as batch_run  # noqa: E402
 
 CORRECTABLE = {"phone_missing", "phone_added", "phone_substituted", "liaison", "phones_many", "word_missing",
                "word_extra", "word_substituted", "word_repeated", "word_truncated", "pause_missing", "truncation",
@@ -76,13 +76,12 @@ def evaluate(work, corr, attempt):
                                 "file": os.path.join(corr, r["file"]), "canonicalText": r["text"], "grade": r["grade"],
                                 "track": "narration"}, ensure_ascii=False) + "\n")
     # expectations are text-only: reuse the batch's expectation file (same texts)
-    batch_run(os.path.join(ew, "items.jsonl"), os.path.join(work, "expect-out.jsonl"), ew)
-    T = D.load_thresholds()
-    idx = {r["id"]: r for r in json.load(open(os.path.join(ew, "evidence-index.json")))}
+    batch_run(os.path.join(ew, "items.jsonl"), ew)
+    from teka_audio_qa.evaluate import iter_decisions
+    dec = {it["id"]: d for it, ev, d in iter_decisions(ew, os.path.join(work, "expect-out-lingref.jsonl"))}
     with open(os.path.join(corr, "evaluated.jsonl"), "a", encoding="utf-8") as fo:
         for r in renders:
-            ev = json.load(open(os.path.join(ew, idx["%s#a%d" % (r["newRef"], attempt)]["evidence"]), encoding="utf-8"))
-            d = D.decide(ev, T)
+            d = dec["%s#a%d" % (r["newRef"], attempt)]
             fo.write(json.dumps({"ref": r["ref"], "newRef": r["newRef"], "attempt": attempt, "sha256": r["sha256"],
                                  "file": os.path.join(corr, r["file"]), "provenance": os.path.join(corr, r["provenance"]),
                                  "status": d["status"], "findings": d["findings"], "reason": r.get("reason"),

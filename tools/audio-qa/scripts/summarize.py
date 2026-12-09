@@ -34,22 +34,17 @@ def expected_str(exp):
 
 def main(work, docs, corrections=None):
     T = D.load_thresholds()
-    items = [json.loads(l) for l in open(os.path.join(work, "items.jsonl"), encoding="utf-8")]
-    idx = {r["id"]: r for r in json.load(open(os.path.join(work, "evidence-index.json")))}
+    from teka_audio_qa.evaluate import iter_decisions
     corr = defaultdict(list)
     if corrections and os.path.isfile(os.path.join(corrections, "evaluated.jsonl")):
         for l in open(os.path.join(corrections, "evaluated.jsonl"), encoding="utf-8"):
             r = json.loads(l)
             corr[r["ref"]].append(r)
     out, missing = [], []
-    for it in items:
-        r = idx.get(it["id"])
-        if not r or not os.path.isfile(os.path.join(work, r["evidence"])):
+    for it, ev, d in iter_decisions(work, os.path.join(work, "expect-out-lingref.jsonl"), T):
+        if ev is None:
             missing.append(it["id"])
             continue
-        ev = json.load(open(os.path.join(work, r["evidence"]), encoding="utf-8"))
-        ev["item"] = dict(ev.get("item", {}), **{k: it[k] for k in ("grade", "track")})
-        d = D.decide(ev, T)
         for f in d["findings"]:
             f["categoryFr"] = CAT_FR.get(f["category"], f["category"])
         kinds = sorted({a.split("/")[-1] for a in it.get("activities", []) if a.count("/") >= 2})
@@ -59,7 +54,7 @@ def main(work, docs, corrections=None):
                     "assessmentClass": it.get("assessmentClass"), "priority": it["priority"], "source": it["source"],
                     "lessons": it.get("lessons", []), "text": it["canonicalText"], "expected": expected_str(ev.get("expect")),
                     "asrText": (ev.get("asr") or {}).get("text"), "status": d["status"], "findings": d["findings"],
-                    "evidenceKey": r["key"], "rateMsPerPhone": ev.get("rateMsPerPhone"),
+                    "evidenceKey": ev.get("key"), "decisionKey": d.get("decisionKey"), "rateMsPerPhone": ev.get("rateMsPerPhone"),
                     "corrected": corr.get(it["id"], []), "sampled": False})
     rng = random.Random(20261211)
     strata = defaultdict(list)

@@ -79,6 +79,20 @@ class PhoneRecognizer:
                  "score": round(float(s.score), 3)} for n, s in enumerate(spans)]
 
 
+class Aligner:
+    """CTC forced alignment from STORED emissions (vocab only, no model load): used at decision time, so a new
+    expectation (lingref variants, rule change) never needs the neural model again."""
+
+    def __init__(self):
+        import json as _j
+        import torch
+        self.torch = torch
+        self.tok2id = _j.load(open(os.path.join(MODEL_DIR, "vocab.json"), encoding="utf-8"))
+        self.blank = self.tok2id.get("[PAD]", 0)
+
+    align = PhoneRecognizer.align
+
+
 def load_16k(path):
     """Decode any delivered format to 16 kHz mono float32 with ffmpeg (host)."""
     import subprocess

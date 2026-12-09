@@ -57,12 +57,21 @@ def prepare(work):
     print(len(items), "items;", len(texts), "texts;", Counter((i["split"], i["label"]) for i in items))
 
 
-def load_evidence(work):
-    idx = json.load(open(os.path.join(work, "evidence-index.json")))
-    out = []
-    for r in idx:
-        out.append(json.load(open(os.path.join(work, r["evidence"]), encoding="utf-8")))
-    return out
+EXPECT_FILE = "expect-out-lingref.jsonl"  # expect-out-planner.jsonl = the pre-lingref adapter (comparison)
+
+
+def load_rows(work, expect_file=None, T=None):
+    from .evaluate import iter_decisions
+    rows = []
+    for it, ev, d in iter_decisions(work, os.path.join(work, expect_file or EXPECT_FILE), T):
+        if ev is not None:
+            relabel(it, ev)
+        rows.append((it, d, ev or {"item": it}))
+    return rows
+
+
+def load_evidence(work, expect_file=None):
+    return [ev for _, _, ev in load_rows(work, expect_file)]
 
 
 def derive(work, write=False):
@@ -144,16 +153,8 @@ def relabel(it, ev):
             it["label"] = "variant_old_rule"
 
 
-def evaluate(work, split, T=None, quiet=False):
-    T = T or D.load_thresholds()
-    rows = []
-    for e in load_evidence(work):
-        it = e["item"]
-        if split != "all" and it["split"] != split:
-            continue
-        relabel(it, e)
-        d = D.decide(e, T)
-        rows.append((it, d, e))
+def evaluate(work, split, T=None, quiet=False, expect_file=None):
+    rows = [r for r in load_rows(work, expect_file, T) if split == "all" or r[0]["split"] == split]
     return metrics(rows, quiet)
 
 
@@ -204,4 +205,5 @@ if __name__ == "__main__":
     elif cmd == "derive":
         derive(work, "--write" in sys.argv)
     elif cmd == "evaluate":
-        evaluate(work, sys.argv[3] if len(sys.argv) > 3 else "calibration")
+        evaluate(work, sys.argv[3] if len(sys.argv) > 3 else "calibration",
+                 expect_file=sys.argv[sys.argv.index("--expect") + 1] if "--expect" in sys.argv else None)

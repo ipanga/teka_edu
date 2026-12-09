@@ -136,6 +136,10 @@ def decide(ev, T):
                     t=_time_of_word(ev, s["afterWord"])))
     if any(w.get("imitation") for w in exp["words"]):
         fs.append(F("imitation", "human", "imitation / onomatopée : jugée à l'écoute"))
+    hr = exp.get("humanReview") or []
+    if hr:  # lingref human-review forms (names, onomatopoeia, spelled syllables): never auto-failed, always heard
+        fs.append(F("human_form", "human", "forme à valider à l'écoute (nom propre, onomatopée, syllabe épelée)",
+                    observed=sorted({"%s (%s)" % (h.get("surface"), h.get("rule_id")) for h in hr})))
     # ---------------- words + phones
     pw = phone_words(ev)
     words = exp["words"]
@@ -156,6 +160,8 @@ def decide(ev, T):
             conf = ins_crit >= T["words"]["confirmPhonesInsertion"]
         tt = _time_of_word(ev, wi) if wi is not None else None
         sev = "critical" if conf else T["words"].get("unconfirmedSeverity", "review")
+        if wi is not None and wi < len(words) and (words[wi].get("humanReview") or words[wi].get("imitation")):
+            sev = "human"
         if conf and wi is not None:
             confirmed_words.add(wi)
         fs.append(F("word_" + d["type"], sev, ("mot %s (transcription + phonèmes)" if conf else
@@ -166,6 +172,11 @@ def decide(ev, T):
         if not v["critical"] or wi in confirmed_words:
             continue
         w = words[wi] if wi < len(words) else {"spoken": "?", "variants": []}
+        if w.get("humanReview") or w.get("imitation"):
+            fs.append(F("human_form", "human", "écart phonémique sur une forme à valider à l'écoute",
+                        t=_rec_time(ev, v["critical"]), expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
+                        observed=[[o["op"], o["expected"], o["observed"]] for o in v["critical"]]))
+            continue
         n_crit_words += 1
         kinds = sorted({o["op"] for o in v["critical"]})
         cat = ("phone_missing" if kinds == ["del"] else "phone_added" if kinds == ["ins"] else "phone_substituted")
