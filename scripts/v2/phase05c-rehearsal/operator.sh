@@ -480,8 +480,12 @@ b2_on_copy() { RB_SQLDB=$B2_RESTORE_DB "$@"; b2_read_db_is "$2" "$B2_RESTORE_DB"
 # Review R-3: the sidecar FILE.db written by rb_fingerprint / rb_journal names the database actually read; it must be the expected one.
 b2_read_db_is() { local d; d=$(cut -d'|' -f1 "$1.db"); [ "$d" = "$2" ] || { echo "$1 was read from '$d', not $2"; return 1; }; echo "$(basename "$1") read from $(cat "$1.db")"; }
 b2_on_prod() { "$@"; b2_read_db_is "$2" "$RB_DB"; }
+# Phase 07-D (r1 finding): the copy database is OWNED BY teka_migrator, as the owner's restore tool creates it
+# (deploy/ovh/backup/teka_restore_rehearsal.py: CREATE DATABASE … OWNER teka_migrator) and as production is provisioned.
+# Owned by postgres, the public schema (owner pg_database_owner) gave teka_migrator no access there, and the 0029 down
+# script (which names public.* objects) failed with an error instead of its own guard message.
 b2_restore_fresh() { # the encrypted B2 dump restored into a NEW database of the same cluster (owners kept); a wrong key was already refused
-  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "create database $B2_RESTORE_DB template template0 encoding 'UTF8'" </dev/null
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "create database $B2_RESTORE_DB owner teka_migrator template template0 encoding 'UTF8'" </dev/null
   age -d -i "$RUN/keys/b2.agekey" "$RUN/backups/b2/db.dump.age" | rbpg pg_restore -U postgres -d "$B2_RESTORE_DB" --exit-on-error
 }
 # The reviewed emergency down script of 0027, on the RESTORED COPY only (never on the rig's teka_production), as teka_migrator:
@@ -543,7 +547,7 @@ b2_copy_down_refused() {
   local out rc=0 f; f=/tmp/p07d-$(basename "$1")
   rbpg sh -c "cat >$f" <"$REPO/$1"
   out=$(rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_RESTORE_DB" -c "set role teka_migrator" -f "$f" </dev/null 2>&1) || rc=$?
-  echo "$out" | tail -2
+  echo "exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|FATAL|psql)' | head -3
   [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
 }
 # b2_copy_down SCRIPT K: the script; then the journal holds the first N-K entries (head = the (K+1)-th from the end), and the

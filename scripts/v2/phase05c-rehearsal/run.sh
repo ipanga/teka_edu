@@ -553,13 +553,13 @@ PY
 down_refused_superuser() { # down_refused_superuser SCRIPT: refused for a superuser session; nothing changes (one transaction)
   local out rc=0
   out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$1" 2>&1) || rc=$?
-  echo "$out" | tail -2
+  echo "exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|FATAL|psql)' | head -3
   [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'non-superuser'
 }
 down_refused_not_at() { # down_refused_not_at SCRIPT: as teka_migrator, refused because the database is not exactly at its tag
   local out rc=0
   out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$1" 2>&1) || rc=$?
-  echo "$out" | tail -2
+  echo "exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|FATAL|psql)' | head -3
   [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
 }
 down_one() { # down_one SCRIPT K: the script as teka_migrator; then journal = first N-K entries, head = the (K+1)-th from the end
@@ -696,31 +696,7 @@ print(json.dumps({"ok": ok, "eventRowsAsApp": ev, "unknownIdAnswer": fn}))
 sys.exit(0 if ok else 1)
 PY
 }
-head_down_refused_superuser() { # the down script refuses a superuser session (it must run as teka_migrator); nothing changes
-  local out rc=0
-  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT" 2>&1) || rc=$?
-  echo "$out" | tail -2
-  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'non-superuser'
-}
-head_down() { # the reviewed emergency down script as teka_migrator, then the catalog: head = previous entry, 0028 objects gone
-  pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT"
-  local r want
-  r=$(pgx psql -X -q -t -A -U "$ADMIN" -d "$DB" -c "select json_build_object('journal', (select count(*) from drizzle.__drizzle_migrations), 'head', (select max(created_at) from drizzle.__drizzle_migrations)::text, 'fn', to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null, 'policy', (select count(*) from pg_policies where policyname = 'lesson_edition_family_history'), 'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')))")
-  echo "$r" >"$RUN/evidence/head-down-catalog.json"
-  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(len(e)-1, e[-2]["when"])' "$REPO/src/server/db/migrations/meta/_journal.json")
-  python3 -I - "$r" "$want" <<'PY'
-import json, sys
-r = json.loads(sys.argv[1]); n, head = sys.argv[2].split()
-ok = r["journal"] == int(n) and r["head"] == head and r["fn"] is False and r["policy"] == 0 and r["triggers0027"] == 2
-print(json.dumps({"ok": ok, **r})); sys.exit(0 if ok else 1)
-PY
-}
-head_down_second_refused() { # a second run of the down script on the already-rolled-back database is refused (not at 0028)
-  local out rc=0
-  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT" 2>&1) || rc=$?
-  echo "$out" | tail -2
-  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
-}
+# (Phase 07-D: the single-script head_down* helpers were replaced by down_refused_superuser / down_one / down_refused_not_at.)
 restore_point_a() {
   pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d postgres -c "create database teka_e2e_p05c_prerestore owner teka_migrator template template0 encoding 'UTF8'"
   age -d -i "$AGE_KEY" "$RUN/backups/a/db.dump.age" | pgx pg_restore -U "$ADMIN" -d teka_e2e_p05c_prerestore --exit-on-error --no-owner --role=teka_migrator
