@@ -28,6 +28,7 @@ import {
   type BuildMonthOptions,
   type LedgerEntry,
   ledgerText,
+  releaseManifestFrom,
   loadSourceMedia,
   priorManifestFrom,
   RELEASE_MANIFEST_FILE,
@@ -197,8 +198,10 @@ describe("MAJOR-1: baseline source edition derived from the ledger (helpers)", (
 describe("MAJOR-1: refusals through buildMonth (before any media is read)", () => {
   const work = mkdtempSync(path.join(tmpdir(), "teka-p07c-b2-refuse-"));
   afterAll(() => rmSync(work, { recursive: true, force: true }));
-  const prior = [{ sha256: "5".repeat(64), assets: new Map<string, string>() }];
+  // Phase 07-D: one release-schema prior manifest, accounted for by one (empty) release manifest.
+  const prior = [{ sha256: "5".repeat(64), assets: new Map<string, string>(), release: true }];
   const base: BuildMonthOptions = {
+    releases: [{ sha256: "a".repeat(64), month: "2026-09", mediaManifestSha256: "5".repeat(64), lessons: [] }],
     monthName: "september",
     exportRoot: ROOT,
     contentCommit: "0".repeat(40),
@@ -270,6 +273,7 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     ledgerSha256: (o.ledger ?? []).length > 0 ? createHash("sha256").update(ledgerText(o.ledger!)).digest("hex") : null,
   });
   const priorOf = (dir: string) => priorManifestFrom(readFileSync(path.join(dir, "manifest.json")));
+  const rmOf = (dir: string) => releaseManifestFrom(readFileSync(path.join(dir, RELEASE_MANIFEST_FILE)));
   const editionsOf = async (dir: string) => (await loadPackage(dir)).editions;
 
   it("first release -> edition 2 correction -> an ordinary correction build keeps edition 2 (no version 3 with edition-1 content)", async () => {
@@ -282,7 +286,7 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
 
     // 2. The edition-2 correction package (flag): exactly the three baselines at version 2.
     const b2 = path.join(work, "b2");
-    const r2 = await buildMonth(opts("b2", { ledger: ledger1, prior: [priorOf(sep)], baselineEdition: 2 }));
+    const r2 = await buildMonth(opts("b2", { ledger: ledger1, prior: [priorOf(sep)], releases: [rmOf(sep)], baselineEdition: 2 }));
     expect([r2.editions, r2.corrections]).toEqual([3, 3]);
     const ledger2 = [...ledger1, ...appendedPins(ledger1, await editionsOf(b2))];
     for (const want of LEDGER_V2) expect(ledger2.filter((p) => p.lessonKey === want.lessonKey && p.versionNo === 2)).toEqual([want]);
@@ -292,7 +296,8 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     // 3. The regression scenario: an ordinary September build (no flag) with edition 2 in the ledger. Unfixed, it
     //    pinned the edition-1 sources and emitted @3 for each baseline. Now the baselines are unchanged.
     const prior2 = [priorOf(sep), priorOf(b2)];
-    const none = await refusal(buildMonth(opts("again", { ledger: ledger2, prior: prior2 })));
+    const releases2 = [rmOf(sep), rmOf(b2)];
+    const none = await refusal(buildMonth(opts("again", { ledger: ledger2, prior: prior2, releases: releases2 })));
     expect([none.code, none.detail]).toEqual(["nothing_to_publish", `${sepEditions.length} unchanged`]);
     expect(existsSync(path.join(work, "again"))).toBe(false);
 
@@ -300,8 +305,10 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     //    baselines stay unchanged at version 2, nothing at version 3, resume policy unchanged (default, closed).
     const other = ledger2.find((p) => !KEYS.includes(p.lessonKey))!;
     const ledger3 = ledger2.map((p) => (p === other ? { ...p, contentPin: "6".repeat(64) } : p));
+    // Phase 07-D: the ledger must agree with the release manifests, so the simulated earlier history says the same.
+    const sepRm3 = { ...rmOf(sep), lessons: rmOf(sep).lessons.map((l) => (l.lessonKey === other.lessonKey ? { ...l, contentPin: "6".repeat(64) } : l)) };
     const fix = path.join(work, "fix");
-    const r3 = await buildMonth(opts("fix", { ledger: ledger3, prior: prior2 }));
+    const r3 = await buildMonth(opts("fix", { ledger: ledger3, prior: prior2, releases: [sepRm3, rmOf(b2)] }));
     expect([r3.editions, r3.corrections, r3.unchanged]).toEqual([1, 1, sepEditions.length - 1]);
     const fixEditions = await editionsOf(fix);
     expect(fixEditions.map((e) => [e.lessonKey, e.versionNo])).toEqual([[other.lessonKey, 2]]);
@@ -318,7 +325,7 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("MAJOR-
     expect(existsSync(path.join(work, "octledger")) || existsSync(path.join(work, "nobaselines"))).toBe(false);
 
     // 5. Without edition 2 in the ledger, an ordinary build still pins edition 1 (unchanged at version 1).
-    const again1 = await refusal(buildMonth(opts("again1", { ledger: ledger1, prior: [priorOf(sep)] })));
+    const again1 = await refusal(buildMonth(opts("again1", { ledger: ledger1, prior: [priorOf(sep)], releases: [rmOf(sep)] })));
     expect([again1.code, again1.detail]).toEqual(["nothing_to_publish", `${sepEditions.length} unchanged`]);
   }, 600_000);
 });
