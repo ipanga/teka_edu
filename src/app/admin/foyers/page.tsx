@@ -24,7 +24,7 @@ export default async function AdminHouseholds({ searchParams }: { searchParams: 
       <SaTitle lede="Chaque foyer est désigné par une référence opaque. Aucun nom de foyer, adresse e-mail, prénom ou date de naissance n’est affiché.">Foyers et comptes</SaTitle>
       <section className="card stack" aria-labelledby="hh-h">
         <h2 id="hh-h">Foyers ({rows.length} sur cette page)</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" role="region" aria-labelledby="hh-h" tabIndex={0}>
           <table className="data-table">
             <thead>
               <tr>
@@ -57,7 +57,7 @@ export default async function AdminHouseholds({ searchParams }: { searchParams: 
           </table>
         </div>
         <nav className="sa-pager" aria-label="Pages des foyers">
-          {after ? <Link href="/admin/foyers">Première page</Link> : null}
+          {after ? <Link className="btn btn-quiet" href="/admin/foyers">Première page</Link> : null}
           {next ? (
             <Link className="btn btn-secondary" href={`/admin/foyers?apres=${next}`}>
               Page suivante

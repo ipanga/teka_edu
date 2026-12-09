@@ -32,7 +32,7 @@ export default async function AdminReadiness() {
       <div className="stack-lg">
         <section className="card stack" aria-labelledby="cov-h">
           <h2 id="cov-h">Couverture {cal ? `(${cal.profileId}, version ${cal.versionNo})` : "(aucun calendrier publié)"}</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" role="region" aria-labelledby="cov-h" tabIndex={0}>
             <table className="data-table">
               <thead>
                 <tr>

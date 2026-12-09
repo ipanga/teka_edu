@@ -23,7 +23,7 @@ export default async function AdminEnrollments() {
         {(["v2", "v1"] as const).map((src) => (
           <section key={src} className="card stack" aria-labelledby={`enr-${src}`}>
             <h2 id={`enr-${src}`}>{SOURCE_FR[src]}</h2>
-            <div className="table-wrap">
+            <div className="table-wrap" role="region" aria-labelledby={`enr-${src}`} tabIndex={0}>
               <table className="data-table">
                 <thead>
                   <tr>

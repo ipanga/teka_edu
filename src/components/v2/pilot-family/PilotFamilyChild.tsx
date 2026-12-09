@@ -709,7 +709,7 @@ function Placement({ view, busy, onEnroll }: { view: PilotChildViewWire; busy: b
     <section className={f.panel} aria-labelledby="pilot-placement-h">
       <h2 id="pilot-placement-h">{C.placementHeading}</h2>
       <p>{C.placement(p.source, gradeLabel)}</p>
-      {p.calendar && p.academicYearId ? <p className="muted">{C.placementCalendar(p.calendar.profileId, p.calendar.versionNo, p.academicYearId)}</p> : null}
+      {p.calendar && p.academicYearId ? <p className="muted">{C.placementCalendar(p.academicYearId)}</p> : null}
       {offer ? (
         <form
           className={f.stack}

@@ -50,3 +50,10 @@ body:has([data-pilot-chooser]) .tabbar {
 body:has([data-pilot-chooser]) main {
   padding-bottom: 0;
 }
+
+/* TEKA-V2-P07D: the parent zone (not the chooser, which hides the shell) sits inside the family shell, whose top bar
+   (phones) or sidebar (wide screens) already shows the brand: its own Phase 01 brand bar would repeat « Teka Edu »
+   twice on the same screen. The bar is not rendered there; nothing else of the zone changes. */
+.app [data-pilot-parent]:not([data-pilot-chooser]) .parent-bar {
+  display: none;
+}
