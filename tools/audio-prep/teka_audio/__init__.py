@@ -13,6 +13,8 @@ Layers (each one reviewable on its own):
   render.py      plan -> audio bytes + provenance
   store.py       append-only media store (new bytes never overwrite old ones)
   owner_import.py  owner listening exports -> reconciled decision record
+  lingref/       French linguistic REFERENCE engine (Phase 08): all acceptable pronunciations of a text, used by
+                 automated audio QA; never changes what the synthesis requests (docs/v2-phase08/linguistic)
 Automated checks never replace human listening.
 """
 
