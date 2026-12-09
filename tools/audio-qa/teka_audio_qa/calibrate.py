@@ -76,8 +76,15 @@ def load_evidence(work, expect_file=None):
 
 def derive(work, write=False):
     """Ranges from human-accepted narration of the CALIBRATION split (+ documented margins)."""
-    evs = [e for e in load_evidence(work) if e["item"]["label"] == "human_accepted"
-           and e["item"]["track"] == "narration" and e["item"]["split"] == "calibration"]
+    rows = load_rows(work)
+    evs = [e for it, d, e in rows if it["label"] == "human_accepted"
+           and it["track"] == "narration" and it["split"] == "calibration"]
+    conf = Counter()
+    for it, d, e in rows:
+        if it["split"] == "calibration" and it["label"] in POS and e.get("phoneDiff"):
+            for o in e["phoneDiff"]["ops"]:
+                if o["op"] == "sub":
+                    conf[(o["expected"], o["observed"])] += 1
     T = D.load_thresholds()
     lufs, tp, tails, leads, gaps, rates = [], [], [], [], [], defaultdict(list)
     for e in evs:
@@ -111,6 +118,10 @@ def derive(work, write=False):
         if der["maxGapMs"]:
             T2["pauses"]["maxGapReviewMs"] = int(der["maxGapMs"] * 1.5)
             T2["pauses"]["maxGapFailMs"] = int(der["maxGapMs"] * 2.2)
+        # recogniser confusions: SUBSTITUTIONS seen >= 3 times on accepted/clean calibration files (never deletions or
+        # insertions: those carry the critical errors: missing final consonant, added liaison)
+        T2["phones"]["recognizerConfusions"] = sorted([list(k) for k, v in conf.items() if v >= 3])
+        T2["derivedFrom"]["confusionCounts"] = {"%s>%s" % k: v for k, v in conf.most_common() if v >= 3}
         for g, (lo, hi, n) in der["rateMsPerPhone"].items():
             T2["rate"]["msPerPhone"][g] = [round(lo * 0.88, 1), round(hi * 1.12, 1)]
         Path(D.CONFIG).write_text(json.dumps(T2, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -146,6 +157,9 @@ def old_rule_class(it, exp):
 
 
 def relabel(it, ev):
+    if it["label"] == "positive_clean" and any(not w.get("requestOk", True) for w in (ev.get("expect") or {}).get("words", [])):
+        # the clean render faithfully says what was REQUESTED, but lingref judges that request wrong: not a positive
+        it["label"] = "clean_request_conflict"
     if it.get("kind") == "old_rules" and it["label"] == "negative_old_rule":
         cls, rules = old_rule_class(it, ev.get("expect"))
         it["oldRuleClass"], it["oldRuleRules"] = cls, rules

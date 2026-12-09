@@ -75,7 +75,7 @@ def raw(item, asr, recog, wav16, work):
 def derive(ev, exp, item, aligner, work):
     """Expectation-dependent evidence (cheap): word diff, phone diff, alignment, word times. Mutates ev."""
     import numpy as np
-    for k in ("wordDiff", "phoneDiff", "alignment", "wordTimes", "expectedPhones", "slots"):
+    for k in ("wordDiff", "phoneDiff", "alignment", "wordTimes", "expectedPhones", "slots", "alignScore"):
         ev.pop(k, None)
     ev["errors"] = [e for e in ev.get("errors", []) if not e.startswith(("no expectation", "align"))]
     ev["expect"] = exp
@@ -101,6 +101,8 @@ def derive(ev, exp, item, aligner, work):
                 ali = aligner.align(lp, ref)
                 ev["alignment"] = ali
                 known = [i for i, p in enumerate(ref) if p in aligner.tok2id]
+                if ali:  # forced-alignment posterior of each EXPECTED phone (GOP-like presence evidence)
+                    ev["alignScore"] = {str(known[k]): a["score"] for k, a in enumerate(ali) if k < len(known)}
                 wt = word_times(exp, ali, [owner[i] for i in known]) if ali else None
                 ev["wordTimes"] = {str(k): v for k, v in (wt or {}).items()}
             except Exception as e:

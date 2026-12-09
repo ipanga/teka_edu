@@ -24,6 +24,8 @@ STATUS_ORDER = ["AUTO_PASS", "HUMAN_REVIEW_REQUIRED", "AUTO_FAIL", "UNVERIFIED"]
 def load_thresholds(path=CONFIG):
     t = json.loads(Path(path).read_text(encoding="utf-8"))
     t["_sha256"] = sha256(Path(path).read_bytes()).hexdigest()
+    set_confusions(t.get("phones", {}).get("recognizerConfusions"))
+    _KEEP["score"] = t.get("phones", {}).get("alignKeepScore")
     return t
 
 
@@ -32,11 +34,24 @@ def F(cat, sev, reason, t=None, expected=None, observed=None, **meas):
             "observed": observed, "measurements": meas or None}
 
 
+_CONF = set()
+
+
+def set_confusions(pairs):
+    """Recogniser confusions DERIVED from accepted/clean calibration files (thresholds.json phones.recognizerConfusions):
+    an edit listed there is treated as minor (the recogniser makes it on correct audio)."""
+    _CONF.clear()
+    for a, b in pairs or []:
+        _CONF.add((a, b))
+
+
 def op_class(op):
     """Phone edit -> 'critical' | 'minor'."""
     e, o = op["expected"], op["observed"]
     if op["op"] == "match":
         return None
+    if (e or "-", o or "-") in _CONF:
+        return "minor"
     if op["op"] in ("del", "ins"):
         p = e or o
         return "minor" if p == "ə" or p in P.GLIDES else "critical"
@@ -47,11 +62,19 @@ def op_class(op):
     return "critical"
 
 
+_KEEP = {"score": None}
+
+
 def phone_words(ev):
-    """-> {word index: {'critical': [ops], 'minor': [ops]}}"""
+    """-> {word index: {'critical': [ops], 'minor': [ops]}}. A missing/substituted EXPECTED phone whose forced-
+    alignment posterior is >= phones.alignKeepScore is treated as present (greedy decoding missed it): minor."""
     out = {}
+    sc = ev.get("alignScore") or {}
     for op in ev.get("phoneDiff", {}).get("ops", []):
         c = op_class(op)
+        if c == "critical" and _KEEP["score"] is not None and op["op"] in ("del", "sub") and \
+                sc.get(str(op["refIndex"]), 0) >= _KEEP["score"]:
+            c = "minor"
         if c and op["word"] is not None:
             out.setdefault(op["word"], {"critical": [], "minor": []})[c].append(op)
     return out
@@ -168,6 +191,7 @@ def decide(ev, T):
                                               "mot %s selon la transcription seule (non confirmé)") % _fr(d["type"]),
                     t=tt, expected=d.get("expected"), observed=d.get("observed")))
     n_crit_words = 0
+    pending = []
     for wi, v in sorted(pw.items()):
         if not v["critical"] or wi in confirmed_words:
             continue
@@ -180,17 +204,46 @@ def decide(ev, T):
         n_crit_words += 1
         kinds = sorted({o["op"] for o in v["critical"]})
         cat = ("phone_missing" if kinds == ["del"] else "phone_added" if kinds == ["ins"] else "phone_substituted")
-        if wi in sens and any(r["word"].lower() in w["spoken"].lower() and ("LIAISON" in r["rule"]) for r in exp.get("ruleHits", [])):
+        at_end = any((o["op"] == "ins") or (o["refIndex"] is not None and _is_last_phone(ev, o, wi)) for o in v["critical"])
+        if w.get("liaisonAfter") in ("obligatory", "optional", "forbidden") and at_end and \
+                all((o["expected"] or o["observed"]) in P.CONSONANTS for o in v["critical"]):
             cat = "liaison"
-        fs.append(F(cat, "review", "phonèmes différents de la prononciation attendue" + (" (mot sensible : %s)" % w.get("rule") if wi in sens else ""),
+        sensitive = is_sensitive(w)
+        pending.append((wi, w, v, cat, sensitive))
+    n_sens = sum(1 for p in pending if p[4])
+    route = n_sens >= 1 or len(pending) >= T["phones"].get("reviewMinWords", 1)
+    for wi, w, v, cat, sensitive in pending:
+        fs.append(F(cat, "review" if route else "info",
+                    "phonèmes différents de la prononciation attendue" + (" (mot sensible : %s)" % w.get("rule") if sensitive else ""),
                     t=_rec_time(ev, v["critical"]) or _time_of_word(ev, wi), expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
                     observed=[[o["op"], o["expected"], o["observed"]] for o in v["critical"]],
-                    sensitive=wi in sens))
+                    sensitive=sensitive, requestOk=w.get("requestOk", True)))
     if n_crit_words >= T["phones"]["failCriticalWords"]:
         fs.append(F("phones_many", "critical", "nombreux écarts phonémiques (%d mots)" % n_crit_words, observed=n_crit_words))
     # ---------------- rate + pauses (ranges derived from accepted references)
     _rate_pause(ev, exp, T, fs)
     return finish(fs, ev, T)
+
+
+SENSITIVE_RULE_PREFIXES = ("LR-NUM", "LR-PLUS", "LR-LIAISON-OBLIG", "LR-LIAISON-FORBIDDEN-TU", "LR-HOMOGRAPH",
+                           "LR-LETTER", "LR-FOREIGN", "NUM-", "PLUS-", "LIAISON-TU", "OU-FINAL")
+
+
+def is_sensitive(w):
+    """Pronunciation-sensitive word: numbers, « plus », obligatory/excluded liaisons, homographs, letter names,
+    foreign-phone risks, or a synthesis request lingref judged wrong (request_ok false)."""
+    if not w.get("requestOk", True):
+        return True
+    rules = (w.get("rule") or "").split(",")
+    if any(r.startswith(SENSITIVE_RULE_PREFIXES) for r in rules):
+        return True
+    return w.get("liaisonAfter") == "obligatory"
+
+
+def _is_last_phone(ev, o, wi):
+    ops = ev["phoneDiff"]["ops"]
+    later = [x for x in ops if x["word"] == wi and x["refIndex"] is not None and x["refIndex"] > o["refIndex"]]
+    return not later
 
 
 def _fr(t):

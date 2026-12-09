@@ -73,7 +73,7 @@ class PhoneRecognizer:
         except Exception:
             return None
         ali = ali[0].numpy()
-        spans = F.merge_tokens(torch.tensor(ali), scores[0].exp())
+        spans = F.merge_tokens(torch.tensor(ali), scores[0].exp(), blank=self.blank)  # default blank=0 is « a »
         known = [p for p in phones if p in self.tok2id]
         return [{"phone": known[n], "start": round(s.start * FRAME_S, 3), "end": round(s.end * FRAME_S, 3),
                  "score": round(float(s.score), 3)} for n, s in enumerate(spans)]
