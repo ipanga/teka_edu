@@ -33,13 +33,53 @@ export type ReadinessFacts = {
   privileged: boolean | null;
   purposeClass: string | null;
   schemaRelease: string | null;
+  /** How many of V2_REQUIRED_OBJECTS the catalog shows (null when the probe could not tell). */
+  v2Objects: number | null;
 };
+
+/**
+ * Phase 08 (gate R05): the V2 migrations 0024-0031 never change the LEGACY marker above, so the marker alone cannot see a
+ * database where they are missing. This build's code needs them (ROLLBACK.md: never run 07-D.1+ code on a database
+ * without 0031), so a production readiness probe also requires ONE characteristic object of EACH of those migrations,
+ * read from the catalog only (pg_class / pg_proc + pg_namespace: readable by any role, no USAGE needed, no table read).
+ * It is a PRESENCE check (an additive later migration keeps this build ready, as V1 stays ready on 0031); the exact
+ * journal digests stay the migrator's `verify` (scripts/db/production/production-db.ts). Unit-pinned: one entry per
+ * journal migration after 0023, each object created by that migration's SQL. The exact V1 image is unaffected (its own
+ * code checks only the legacy marker), so the V1 rollback semantics do not change.
+ */
+export const V2_REQUIRED_OBJECTS = [
+  { migration: "0024_v2_foundations", kind: "table", schema: "teka_v2", name: "child_grade_enrollment" },
+  { migration: "0025_v2_pilot", kind: "table", schema: "teka_v2_pilot", name: "lesson_attempt" },
+  { migration: "0026_v2_release", kind: "table", schema: "teka_v2_release", name: "pilot_household" },
+  { migration: "0027_v2_calendar_learning_days", kind: "function", schema: "teka_v2_pilot", name: "edition_learning_day" },
+  { migration: "0028_v2_resume_and_history", kind: "function", schema: "teka_v2_pilot", name: "edition_resumable" },
+  { migration: "0029_v2_security_admin", kind: "function", schema: "teka_v2_pilot", name: "edition_event_step_up" },
+  { migration: "0030_v2_superadmin_console", kind: "table", schema: "teka_superadmin", name: "media_review_event" },
+  { migration: "0031_v2_not_assessed", kind: "table", schema: "teka_v2_pilot", name: "attempt_not_assessed" },
+] as const;
+
+const SQL_IDENT = /^[a-z][a-z0-9_]{0,62}$/;
+/** The catalog count of V2_REQUIRED_OBJECTS, as one constant SQL expression (identifiers checked; no parameter). */
+function v2ObjectsSql(): string {
+  const rows = V2_REQUIRED_OBJECTS.map((o) => {
+    if (!SQL_IDENT.test(o.schema) || !SQL_IDENT.test(o.name)) throw new Error("readiness: invalid V2 object identifier");
+    return `('${o.kind === "table" ? "r" : "f"}', '${o.schema}', '${o.name}')`;
+  }).join(", ");
+  return `(select count(*)::int from (values ${rows}) as v(k, s, n) where
+    (v.k = 'r' and exists (select 1 from pg_catalog.pg_class c join pg_catalog.pg_namespace ns on ns.oid = c.relnamespace
+                           where ns.nspname = v.s and c.relname = v.n and c.relkind in ('r', 'p')))
+    or (v.k = 'f' and exists (select 1 from pg_catalog.pg_proc p join pg_catalog.pg_namespace ns on ns.oid = p.pronamespace
+                              where ns.nspname = v.s and p.proname = v.n)))`;
+}
+/** The catalog-only subquery of PRODUCTION_PROBE that counts V2_REQUIRED_OBJECTS (exported for its tests). */
+export const V2_OBJECTS_SQL = v2ObjectsSql();
 
 /**
  * PURE (unit-tested): whether the facts of the runtime connection prove a READY production deployment: the pinned
  * database, the runtime role in both session and current position, no superuser / BYPASSRLS, a VALID production purpose
- * seal (class canonical_production: a missing, copied, renamed or restored seal reads 'closed'), and exactly the schema
- * level this code expects (an incomplete or newer migration state is not ready).
+ * seal (class canonical_production: a missing, copied, renamed or restored seal reads 'closed'), exactly the legacy schema
+ * level this code expects (an incomplete or newer legacy state is not ready), and every V2 migration object this build
+ * needs (V2_REQUIRED_OBJECTS: a database not yet migrated to 0031 is not ready).
  */
 export function productionReady(f: ReadinessFacts): boolean {
   return (
@@ -48,7 +88,8 @@ export function productionReady(f: ReadinessFacts): boolean {
     f.sessionUser === PRODUCTION_DATABASE.runtimeRole &&
     f.privileged === false &&
     f.purposeClass === "canonical_production" &&
-    f.schemaRelease === EXPECTED_SCHEMA_RELEASE
+    f.schemaRelease === EXPECTED_SCHEMA_RELEASE &&
+    f.v2Objects === V2_REQUIRED_OBJECTS.length
   );
 }
 
@@ -60,7 +101,8 @@ export function productionReady(f: ReadinessFacts): boolean {
 export const PRODUCTION_PROBE = `select current_database() as database, current_user as cur_user, session_user as ses_user,
   (select r.rolsuper or r.rolbypassrls from pg_catalog.pg_roles r where r.rolname = current_user) as privileged,
   case when to_regprocedure('public.teka_database_purpose_class()') is not null then public.teka_database_purpose_class() end as purpose_class,
-  case when to_regprocedure('public.teka_schema_release()') is not null then public.teka_schema_release() end as schema_release`;
+  case when to_regprocedure('public.teka_schema_release()') is not null then public.teka_schema_release() end as schema_release,
+  ${V2_OBJECTS_SQL} as v2_objects`;
 
 async function probe(pool: Pool, production: boolean): Promise<boolean> {
   const client = await pool.connect();
@@ -70,9 +112,15 @@ async function probe(pool: Pool, production: boolean): Promise<boolean> {
     await client.query(`set local statement_timeout = ${READINESS_STATEMENT_TIMEOUT_MS}`);
     let ok: boolean;
     if (production) {
-      const r = await client.query<{ database: string; cur_user: string; ses_user: string; privileged: boolean | null; purpose_class: string | null; schema_release: string | null }>(
-        PRODUCTION_PROBE,
-      );
+      const r = await client.query<{
+        database: string;
+        cur_user: string;
+        ses_user: string;
+        privileged: boolean | null;
+        purpose_class: string | null;
+        schema_release: string | null;
+        v2_objects: number | null;
+      }>(PRODUCTION_PROBE);
       const x = r.rows[0];
       ok =
         x !== undefined &&
@@ -83,6 +131,7 @@ async function probe(pool: Pool, production: boolean): Promise<boolean> {
           privileged: x.privileged,
           purposeClass: x.purpose_class,
           schemaRelease: x.schema_release,
+          v2Objects: x.v2_objects,
         });
     } else {
       const r = await client.query<{ ok: number }>("select 1 as ok");
