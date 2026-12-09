@@ -60,3 +60,6 @@
 /* Wide tables (audit journal): keep columns readable on phones; the .table-wrap scrolls horizontally instead. */
 .sa .sa-wide { min-width: 760px; }
 .sa .sa-wide td { overflow-wrap: break-word; }
+/* TEKA-V2-P07D: an action button in a table cell keeps its words on one line (it was squeezed to 41 x 274 px on phones;
+   the table wrapper scrolls instead). */
+.sa td .btn { white-space: nowrap; }

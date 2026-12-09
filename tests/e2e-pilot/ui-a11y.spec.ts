@@ -167,7 +167,7 @@ function measure(): Measure {
 }
 
 /** Keyboard pass: every visible focusable control is reached by Tab in order, each with a visible focus change. */
-async function keyboardPass(page: Page): Promise<{ focusables: number; reached: number; missing: string[]; noVisibleFocus: string[] }> {
+async function keyboardPass(page: Page): Promise<{ focusables: number; reached: number; missing: string[]; noVisibleFocus: string[]; nativeFocusOnly: string[] }> {
   const key = BROWSER === "webkit" ? "Alt+Tab" : "Tab";
   const ids = await page.evaluate(() => {
     const visible = (e: Element) => {
@@ -187,6 +187,7 @@ async function keyboardPass(page: Page): Promise<{ focusables: number; reached: 
   });
   const reached = new Set<string>();
   const noVisibleFocus: string[] = [];
+  const nativeFocus = new Set<string>();
   await page.locator("body").focus().catch(() => {});
   // A date input is several Tab stops (day, month, year, picker): the budget is generous, the pass ends when all are reached.
   for (let i = 0; i < ids * 4 + 20 && reached.size < ids; i += 1) {
@@ -199,23 +200,28 @@ async function keyboardPass(page: Page): Promise<{ focusables: number; reached: 
       const sig = () => parts.map((x) => { const c = getComputedStyle(x); return `${c.outlineStyle}|${c.outlineWidth}|${c.outlineColor}|${c.boxShadow}|${c.borderColor}|${c.backgroundColor}|${c.textDecorationLine}`; }).join("/");
       const on = getComputedStyle(e);
       const strongOutline = on.outlineStyle !== "none" && parseFloat(on.outlineWidth) >= 2;
+      // A date input is focused segment by segment inside the browser's own control, which highlights the active segment
+      // (native indicator, not readable from the page). It is never blurred here: re-focusing it would restart at its
+      // first segment and trap the pass. Recorded as "native" instead of measured.
+      const nativeSegments = e instanceof HTMLInputElement && ["date", "time", "datetime-local", "month", "week"].includes(e.type);
       const focused = sig();
       let unfocused = focused;
-      if (!strongOutline) {
+      if (!strongOutline && !nativeSegments) {
         // Same element unfocused: the focus must change something visible. Focus is put back without a click.
         e.blur();
         unfocused = sig();
         e.focus({ focusVisible: true });
       }
       const name = `${e.tagName.toLowerCase()}${(e as HTMLInputElement).type ? "[" + (e as HTMLInputElement).type + "]" : ""}${e.id ? "#" + e.id : ""} « ${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 32)} »`;
-      return { kbd: e.getAttribute("data-kbd"), visibleChange: strongOutline || unfocused !== focused, name };
+      return { kbd: e.getAttribute("data-kbd"), visibleChange: strongOutline || nativeSegments || unfocused !== focused, native: nativeSegments && !strongOutline, name };
     });
     if (!r) continue;
     if (r.kbd !== null) reached.add(r.kbd);
     if (!r.visibleChange) noVisibleFocus.push(r.name);
+    if (r.native) nativeFocus.add(r.name);
   }
   const missing = await page.evaluate((got) => [...document.querySelectorAll<HTMLElement>("[data-kbd]")].filter((e) => !got.includes(e.getAttribute("data-kbd")!)).map((e) => `${e.tagName.toLowerCase()} « ${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 32)} »`), [...reached]);
-  return { focusables: ids, reached: reached.size, missing, noVisibleFocus: [...new Set(noVisibleFocus)] };
+  return { focusables: ids, reached: reached.size, missing, noVisibleFocus: [...new Set(noVisibleFocus)], nativeFocusOnly: [...nativeFocus] };
 }
 
 /** All checks of one page; returns the list of failures (empty = pass) and records the measurements. */
