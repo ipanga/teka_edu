@@ -1,0 +1,284 @@
+{
+  "fixture": "teka-v2-pilot-fixture/1",
+  "provisional": true,
+  "grade": "MS",
+  "plannedDate": "2026-09-03",
+  "mediaPinning": "unpinned",
+  "lesson": {
+    "schema": "teka-v2-pilot/1",
+    "titleFr": "Le panier d’Oka",
+    "parentSummaryFr": "Objectif travaillé : ranger des images dans deux catégories, les fruits et les animaux. Votre enfant touche une image, puis le panier pour un fruit ou la tortue pour un animal. L’écran observe seulement cette reconnaissance et ce rangement, pas la parole. Si vous le souhaitez, en regardant un livre d’images, demandez « Fruit ou animal ? ». C’est facultatif.",
+    "objectiveIds": [
+      "LAN.VOC.MS.02"
+    ],
+    "activities": [
+      {
+        "key": "tri-1",
+        "kind": "sort_by_group",
+        "objectiveId": "LAN.VOC.MS.02",
+        "introFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+        "introAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-INTRO",
+          "version": 3
+        },
+        "introIllustration": {
+          "mediaId": "MED2-PILOT-ART-DEMO-MS-GROUPING",
+          "version": 3
+        },
+        "promptFr": "Touche une image, puis touche le panier si c’est un fruit, ou la tortue si c’est un animal.",
+        "promptAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-PROMPT",
+          "version": 1
+        },
+        "helpFr": "Regarde l’image : est-ce un fruit ou un animal ? Un fruit va dans le panier. Un animal, qui bouge tout seul, va avec la tortue.",
+        "helpAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-HELP",
+          "version": 1
+        },
+        "positiveFr": "Bravo, tout est bien rangé ! La pomme et la banane sont des fruits ; le chat et l’oiseau sont des animaux.",
+        "positiveAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-POS",
+          "version": 1
+        },
+        "retryFr": "Une image n’est pas encore à sa place. Le fruit va dans le panier, l’animal va avec la tortue.",
+        "retryAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-RETRY",
+          "version": 1
+        },
+        "params": {
+          "groups": [
+            {
+              "key": "fruits",
+              "labelFr": "les fruits",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BASKET",
+                "version": 2
+              }
+            },
+            {
+              "key": "animaux",
+              "labelFr": "les animaux",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-TURTLE",
+                "version": 2
+              }
+            }
+          ],
+          "items": [
+            {
+              "key": "pomme",
+              "labelFr": "la pomme",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-APPLE",
+                "version": 2
+              },
+              "groupKey": "fruits"
+            },
+            {
+              "key": "chat",
+              "labelFr": "le chat",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-CAT",
+                "version": 2
+              },
+              "groupKey": "animaux"
+            },
+            {
+              "key": "banane",
+              "labelFr": "la banane",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BANANA",
+                "version": 2
+              },
+              "groupKey": "fruits"
+            },
+            {
+              "key": "oiseau",
+              "labelFr": "l’oiseau",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BIRD",
+                "version": 2
+              },
+              "groupKey": "animaux"
+            }
+          ]
+        }
+      },
+      {
+        "key": "tri-2",
+        "kind": "sort_by_group",
+        "objectiveId": "LAN.VOC.MS.02",
+        "introFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+        "introAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-INTRO",
+          "version": 3
+        },
+        "introIllustration": {
+          "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+          "version": 1
+        },
+        "promptFr": "Range chaque image : touche-la, puis touche le panier pour un fruit, ou la tortue pour un animal.",
+        "promptAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-PROMPT",
+          "version": 1
+        },
+        "helpFr": "Prends une image à la fois. Demande-toi : fruit ou animal ? Puis touche le panier ou la tortue.",
+        "helpAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-HELP",
+          "version": 1
+        },
+        "positiveFr": "Bravo ! La mangue est un fruit ; la poule et le chat sont des animaux.",
+        "positiveAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-POS",
+          "version": 1
+        },
+        "retryFr": "Presque ! Une image s’est trompée de place. Regarde-les encore : fruit dans le panier, animal avec la tortue.",
+        "retryAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-RETRY",
+          "version": 1
+        },
+        "params": {
+          "groups": [
+            {
+              "key": "fruits",
+              "labelFr": "les fruits",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BASKET",
+                "version": 2
+              }
+            },
+            {
+              "key": "animaux",
+              "labelFr": "les animaux",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-TURTLE",
+                "version": 2
+              }
+            }
+          ],
+          "items": [
+            {
+              "key": "poule",
+              "labelFr": "la poule",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-HEN",
+                "version": 2
+              },
+              "groupKey": "animaux"
+            },
+            {
+              "key": "mangue",
+              "labelFr": "la mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              },
+              "groupKey": "fruits"
+            },
+            {
+              "key": "chat",
+              "labelFr": "le chat",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-CAT",
+                "version": 2
+              },
+              "groupKey": "animaux"
+            }
+          ]
+        }
+      },
+      {
+        "key": "tri-3",
+        "kind": "sort_by_group",
+        "objectiveId": "LAN.VOC.MS.02",
+        "introFr": "Dernier tour ! Un exemple : le chat est un animal, il irait avec la tortue. À toi de ranger les fruits et les animaux de ce tour.",
+        "introAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-INTRO",
+          "version": 1
+        },
+        "introIllustration": {
+          "mediaId": "MED2-PILOT-ART-CAT",
+          "version": 2
+        },
+        "promptFr": "Range toutes les images : le panier pour les fruits, la tortue pour les animaux.",
+        "promptAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-PROMPT",
+          "version": 1
+        },
+        "helpFr": "Regarde bien une image, puis demande-toi : fruit ou animal ? Le panier garde les fruits, la tortue garde les animaux.",
+        "helpAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-HELP",
+          "version": 1
+        },
+        "positiveFr": "Super, tu as tout rangé ! La banane et la mangue sont des fruits ; l’oiseau et la poule sont des animaux.",
+        "positiveAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-POS",
+          "version": 1
+        },
+        "retryFr": "Pas encore. Regarde chaque image et demande-toi : fruit ou animal ? Puis range-la au bon endroit.",
+        "retryAudio": {
+          "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-RETRY",
+          "version": 1
+        },
+        "params": {
+          "groups": [
+            {
+              "key": "fruits",
+              "labelFr": "les fruits",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BASKET",
+                "version": 2
+              }
+            },
+            {
+              "key": "animaux",
+              "labelFr": "les animaux",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-TURTLE",
+                "version": 2
+              }
+            }
+          ],
+          "items": [
+            {
+              "key": "oiseau",
+              "labelFr": "l’oiseau",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BIRD",
+                "version": 2
+              },
+              "groupKey": "animaux"
+            },
+            {
+              "key": "mangue",
+              "labelFr": "la mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              },
+              "groupKey": "fruits"
+            },
+            {
+              "key": "poule",
+              "labelFr": "la poule",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-HEN",
+                "version": 2
+              },
+              "groupKey": "animaux"
+            },
+            {
+              "key": "banane",
+              "labelFr": "la banane",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BANANA",
+                "version": 2
+              },
+              "groupKey": "fruits"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

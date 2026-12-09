@@ -1,0 +1,689 @@
+{
+ "schema": "teka-v2-p07d1-candidates/1",
+ "status": "candidate_not_approved",
+ "statusFr": "candidate non approuvée — non publiée, absente de l’aperçu propriétaire, nouvelle écoute requise",
+ "newAudioVersion": 3,
+ "lessons": [
+  {
+   "lessonId": "LSN2-PS-9001",
+   "grade": "PS",
+   "date": "2026-09-03",
+   "title": "Les mots du jardin",
+   "baseline": true,
+   "currentSource": "content/v2/pilot/ps-les-mots-du-jardin-edition-2.json",
+   "candidateFile": "pilot/ps-les-mots-du-jardin-edition-3-candidate.json",
+   "currentEdition": 2,
+   "candidateEdition": 3,
+   "reasons": [
+    "A1"
+   ],
+   "leakTerms": {
+    "ecoute-pomme": [
+     "pomme"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "ecoute-pomme",
+     "field": "introFr",
+     "oldText": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. On essaie ensemble : écoute bien, la pomme. Cherche la pomme, ronde et rouge, puis touche-la.",
+     "newText": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+     "oldAudio": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@1",
+     "phase05bAudio": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2",
+     "phase05bAudioSha256": "6dc446669c82333abf909f7869052002d36e4abdcfc87e5adf31599bde9e59fe",
+     "newAudio": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@3"
+    },
+    {
+     "activity": "ecoute-pomme",
+     "field": "introIllustration",
+     "old": "MED2-PILOT-GARDEN@2",
+     "new": "MED2-P04-ART-CHAIR@1",
+     "newFrom": "racine média septembre",
+     "oldAlt": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+     "newAlt": "Une chaise."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-MS-9001",
+   "grade": "MS",
+   "date": "2026-09-03",
+   "title": "Le panier d’Oka",
+   "baseline": true,
+   "currentSource": "content/v2/pilot/ms-le-panier-d-oka-edition-2.json",
+   "candidateFile": "pilot/ms-le-panier-d-oka-edition-3-candidate.json",
+   "currentEdition": 2,
+   "candidateEdition": 3,
+   "reasons": [
+    "A2"
+   ],
+   "leakTerms": {
+    "tri-1": [
+     "pomme",
+     "chat"
+    ],
+    "tri-2": [
+     "banane"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "tri-1",
+     "field": "introFr",
+     "oldText": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : la pomme est un fruit, je la mets dans le panier. Le chat est un animal, je le mets avec la tortue. À toi de ranger !",
+     "newText": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+     "oldAudio": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@1",
+     "phase05bAudio": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@2",
+     "phase05bAudioSha256": "bbc41fb4eda6485e188708ad5907c477182267250bb81175b361f64a381d3a9a",
+     "newAudio": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@3"
+    },
+    {
+     "activity": "tri-1",
+     "field": "introIllustration",
+     "old": "MED2-PILOT-ART-DEMO-MS-GROUPING@2",
+     "new": "MED2-PILOT-ART-DEMO-MS-GROUPING@3",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "À gauche, la pomme est avec le panier. À droite, le chat est avec la tortue.",
+     "newAlt": "Une orange à côté du panier et une chèvre à côté de la tortue."
+    },
+    {
+     "activity": "tri-2",
+     "field": "introFr",
+     "oldText": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, la banane est un fruit : elle irait dans le panier. Range maintenant les nouvelles images.",
+     "newText": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+     "oldAudio": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@1",
+     "phase05bAudio": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@2",
+     "phase05bAudioSha256": "34242815b0d2e8232a4780d486972ab81365702c8f434977c081048a1885b52f",
+     "newAudio": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@3"
+    },
+    {
+     "activity": "tri-2",
+     "field": "introIllustration",
+     "old": "MED2-PILOT-ART-BANANA@2",
+     "new": "MED2-P04-ART-B3-PS-PINEAPPLE@1",
+     "newFrom": "racine média septembre",
+     "oldAlt": "Une banane jaune.",
+     "newAlt": "Un ananas."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-MS-9005",
+   "grade": "MS",
+   "date": "2026-09-07",
+   "title": "Le matin, le midi, le soir",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-07/MS.json",
+   "candidateFile": "september/2026-09-07/MS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "A3"
+   ],
+   "leakTerms": {
+    "ms0907-1": [
+     "rentre",
+     "couche"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "ms0907-1",
+     "field": "introFr",
+     "oldText": "Voici le ciel du matin et le ciel du soir. Un exemple : le soleil se couche et l’enfant rentre. Cette image va avec le soir.",
+     "newText": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+     "oldAudio": "MED2-P04-V-MS-0907-1-INTRO@1",
+     "phase05bAudio": "MED2-P04-V-MS-0907-1-INTRO@2",
+     "phase05bAudioSha256": "91de1a87660393ec59ea2a8858cd17ccf838b6a8bdb230b3c0947aa8f470a02d",
+     "newAudio": "MED2-P04-V-MS-0907-1-INTRO@3"
+    },
+    {
+     "activity": "ms0907-1",
+     "field": "introIllustration",
+     "old": "MED2-P04-ART-HOME-DUSK@1",
+     "new": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP@1",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "Oka rentre à la maison. Le soleil se couche.",
+     "newAlt": "Un adulte allume une lampe. Il fait nuit dehors."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-PS-9012",
+   "grade": "PS",
+   "date": "2026-09-08",
+   "title": "Les couleurs du marché",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-08/PS.json",
+   "candidateFile": "september/2026-09-08/PS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "A7"
+   ],
+   "leakTerms": {
+    "d0908-tomate-banane": [
+     "pomme"
+    ],
+    "d0908-poivron-citron": [
+     "pomme"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "d0908-tomate-banane",
+     "field": "introFr",
+     "oldText": "Regarde comment je fais. Voici une pomme. Elle est rouge. Alors je la mets avec le panier rouge.",
+     "newText": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+     "oldAudio": "MED2-P04-VOICE-PS-0908-A1-INTRO@1",
+     "phase05bAudio": "MED2-P04-VOICE-PS-0908-A1-INTRO@2",
+     "phase05bAudioSha256": "2bbb25554605007122fa3f0eddc60ceb97173955db9729896ac953dcc5c7b5fd",
+     "newAudio": "MED2-P04-VOICE-PS-0908-A1-INTRO@3"
+    },
+    {
+     "activity": "d0908-tomate-banane",
+     "field": "introIllustration",
+     "old": "MED2-PILOT-ART-APPLE@1",
+     "new": "MED2-P05B-ART-PS-CLOTH-RED@1",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "Une pomme rouge.",
+     "newAlt": "Un tissu rouge."
+    },
+    {
+     "activity": "d0908-poivron-citron",
+     "field": "introFr",
+     "oldText": "D’autres choses arrivent du marché. Je regarde d’abord la pomme : rouge. Écoute, puis regarde bien chaque couleur.",
+     "newText": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+     "oldAudio": "MED2-P04-VOICE-PS-0908-A2-INTRO@1",
+     "phase05bAudio": "MED2-P04-VOICE-PS-0908-A2-INTRO@2",
+     "phase05bAudioSha256": "b99dbbab346ba4dc59fbc262981dfa86efd15c4e54e9226f3e5290fa076160cd",
+     "newAudio": "MED2-P04-VOICE-PS-0908-A2-INTRO@3"
+    },
+    {
+     "activity": "d0908-poivron-citron",
+     "field": "introIllustration",
+     "old": "MED2-PILOT-ART-APPLE@1",
+     "new": "MED2-P05B-ART-PS-CLOTH-RED@1",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "Une pomme rouge.",
+     "newAlt": "Un tissu rouge."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-GS-9012",
+   "grade": "GS",
+   "date": "2026-09-08",
+   "title": "Où range-t-on les mots ?",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-08/GS.json",
+   "candidateFile": "september/2026-09-08/GS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "A6"
+   ],
+   "leakTerms": {
+    "gs-b2-0908-1": [
+     "mangue"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "gs-b2-0908-1",
+     "field": "introFr",
+     "oldText": "Oka range les mots par familles. Regarde : une mangue, cela se mange. Alors la mangue va dans la famille des aliments.",
+     "newText": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+     "oldAudio": "MED2-P04-VOICE-GS-0908-A1-INTRO@1",
+     "phase05bAudio": "MED2-P04-VOICE-GS-0908-A1-INTRO@2",
+     "phase05bAudioSha256": "0889c2dc8ebef1e49f3c3d76281bfaf17b413199df4bb3d65ed7dd2adfc3f385",
+     "newAudio": "MED2-P04-VOICE-GS-0908-A1-INTRO@3"
+    },
+    {
+     "activity": "gs-b2-0908-1",
+     "field": "introIllustration",
+     "old": "MED2-PILOT-ART-MANGO@1",
+     "new": "MED2-P05B-ART-GS-BREAD@1",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "Une mangue jaune et orange.",
+     "newAlt": "Un pain."
+    },
+    {
+     "activity": "gs-b2-0908-1",
+     "field": "group:aliments:illustration",
+     "old": "MED2-PILOT-ART-MANGO@1",
+     "new": "MED2-P05B-ART-GS-BREAD@1",
+     "addedIn": "07-D.1",
+     "why": "A6 (07-D.1) : l’image du groupe « aliments » était la mangue, notée dans gs-b2-0908-2 ; elle devient le pain de l’exemple corrigé",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "Une mangue jaune et orange.",
+     "newAlt": "Un pain."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-MS-9013",
+   "grade": "MS",
+   "date": "2026-09-09",
+   "title": "La petite phrase longue",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-09/MS.json",
+   "candidateFile": "september/2026-09-09/MS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "A4"
+   ],
+   "leakTerms": {
+    "ms0909-1": [
+     "dort",
+     "dormir"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "ms0909-1",
+     "field": "introFr",
+     "oldText": "Exemple : la fille dort sur la natte. La phrase dit ce qu’elle fait, dormir, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+     "newText": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+     "oldAudio": "MED2-P04-VOICE-MS-0909-1-INTRO@1",
+     "phase05bAudio": "MED2-P04-VOICE-MS-0909-1-INTRO@2",
+     "phase05bAudioSha256": "af5d4d4c2387ae0688f29e8fa79943c0804834b542adfd07ebdf595fa292094a",
+     "newAudio": "MED2-P04-VOICE-MS-0909-1-INTRO@3"
+    },
+    {
+     "activity": "ms0909-1",
+     "field": "introIllustration",
+     "old": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT@1",
+     "new": "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+     "newFrom": "racine média septembre",
+     "oldAlt": "Une fille dort sur une natte.",
+     "newAlt": "Une fille regarde un livre sur une natte."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-MS-9014",
+   "grade": "MS",
+   "date": "2026-09-10",
+   "title": "Grand, petit, rond",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-10/MS.json",
+   "candidateFile": "september/2026-09-10/MS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "C-MS10"
+   ],
+   "leakTerms": {},
+   "changes": [
+    {
+     "activity": "ms0910-1",
+     "field": "promptFr",
+     "oldText": "Touche le ballon ou la boîte qui est grand et rond.",
+     "newText": "Touche l’objet qui est grand et rond.",
+     "oldAudio": "MED2-P04-VOICE-MS-0910-1-PROMPT@1",
+     "phase05bAudio": "MED2-P04-VOICE-MS-0910-1-PROMPT@2",
+     "phase05bAudioSha256": "17569938c83f9b90770c628dfff55d9279f0407d9068e77aae82b3b2afb238a8",
+     "newAudio": "MED2-P04-VOICE-MS-0910-1-PROMPT@3"
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-GS-9014",
+   "grade": "GS",
+   "date": "2026-09-10",
+   "title": "Le mot dans la phrase",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-10/GS.json",
+   "candidateFile": "september/2026-09-10/GS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "B3"
+   ],
+   "leakTerms": {},
+   "changes": [
+    {
+     "activity": "gs-b2-0910-3",
+     "field": "promptFr",
+     "oldText": "Moïse n’a rien mangé depuis le matin. Il est affamé. Touche Moïse.",
+     "newText": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+     "oldAudio": "MED2-P04-VOICE-GS-0910-A3-PROMPT@1",
+     "phase05bAudio": "MED2-P04-VOICE-GS-0910-A3-PROMPT@2",
+     "phase05bAudioSha256": "62679e77c6b5000ac4df5556da2705937a379c40caf04d343ec311d9bbf8ce64",
+     "newAudio": "MED2-P04-VOICE-GS-0910-A3-PROMPT@3"
+    },
+    {
+     "activity": "gs-b2-0910-3",
+     "field": "retryFr",
+     "oldText": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque enfant.",
+     "newText": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+     "oldAudio": "MED2-P04-VOICE-GS-0910-A3-RETRY@1",
+     "phase05bAudio": "MED2-P04-VOICE-GS-0910-A3-RETRY@2",
+     "phase05bAudioSha256": "c2743195dd24a31b75e18bf4eba1bad383898ec96b1fcac7562bd704996f8475",
+     "newAudio": "MED2-P04-VOICE-GS-0910-A3-RETRY@3"
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-MS-9016",
+   "grade": "MS",
+   "date": "2026-09-14",
+   "title": "Les amis de la même famille",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-14/MS.json",
+   "candidateFile": "september/2026-09-14/MS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "A5"
+   ],
+   "leakTerms": {
+    "ms0914-1": [
+     "marmite"
+    ],
+    "ms0914-2": [
+     "robe"
+    ]
+   },
+   "changes": [
+    {
+     "activity": "ms0914-1",
+     "field": "introFr",
+     "oldText": "Voici la famille de la cuisine et la famille des habits. Exemple : la marmite sert à préparer le repas. Elle va avec la cuisine.",
+     "newText": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+     "oldAudio": "MED2-P04-VOICE-MS-0914-1-INTRO@1",
+     "phase05bAudio": "MED2-P04-VOICE-MS-0914-1-INTRO@2",
+     "phase05bAudioSha256": "d2500e96394b0c3335fa12a6fb53455a154c8a7f04a9cdfde9544a6954b454da",
+     "newAudio": "MED2-P04-VOICE-MS-0914-1-INTRO@3"
+    },
+    {
+     "activity": "ms0914-1",
+     "field": "introIllustration",
+     "old": "MED2-P04-ART-B2-MS-POT@1",
+     "new": "MED2-P05B-ART-MS-LADLE@1",
+     "newFrom": "05-B (nouvelle image)",
+     "oldAlt": "Une marmite.",
+     "newAlt": "Une louche."
+    },
+    {
+     "activity": "ms0914-2",
+     "field": "introFr",
+     "oldText": "Un autre exemple : on met la robe sur soi. La robe est un habit. Maintenant, quatre objets attendent leur famille.",
+     "newText": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+     "oldAudio": "MED2-P04-VOICE-MS-0914-2-INTRO@1",
+     "phase05bAudio": "MED2-P04-VOICE-MS-0914-2-INTRO@2",
+     "phase05bAudioSha256": "056a18b5819e4fb01d3b66e76b1e3038d3fe508e9884224fbaf58e15e9f5f149",
+     "newAudio": "MED2-P04-VOICE-MS-0914-2-INTRO@3"
+    },
+    {
+     "activity": "ms0914-2",
+     "field": "introIllustration",
+     "old": "MED2-P04-ART-B2-MS-DRESS@1",
+     "new": "MED2-P04-ART-B5-GS-SOCKS@1",
+     "newFrom": "racine média septembre",
+     "oldAlt": "Une robe.",
+     "newAlt": "Des chaussettes."
+    }
+   ]
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "title": "Avant ou après le repas ?",
+   "baseline": false,
+   "currentSource": "content/v2/september/2026-09-16/GS.json",
+   "candidateFile": "september/2026-09-16/GS.json",
+   "currentEdition": 1,
+   "candidateEdition": 2,
+   "reasons": [
+    "B2"
+   ],
+   "leakTerms": {},
+   "changes": [
+    {
+     "activity": "gs-b3-0916-1",
+     "field": "promptFr",
+     "oldText": "L’enfant se lave les mains avant de manger. Touche la bonne suite d’images.",
+     "newText": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+     "oldAudio": "MED2-P04-VOICE-GS-0916-A1-PROMPT@1",
+     "phase05bAudio": "MED2-P04-VOICE-GS-0916-A1-PROMPT@2",
+     "phase05bAudioSha256": "780925277cb4bcd162221f74a1ce62554aca27e0819dd9ff0d9490c3cafa58b1",
+     "newAudio": "MED2-P04-VOICE-GS-0916-A1-PROMPT@3"
+    },
+    {
+     "activity": "gs-b3-0916-1",
+     "field": "helpFr",
+     "oldText": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait en premier dans la phrase ?",
+     "newText": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+     "oldAudio": "MED2-P04-VOICE-GS-0916-A1-HELP@1",
+     "phase05bAudio": "MED2-P04-VOICE-GS-0916-A1-HELP@2",
+     "phase05bAudioSha256": "3201a16f7a790f4b2b98a92e764d592586d77718537e0415dc7a151e4ecd0d67",
+     "newAudio": "MED2-P04-VOICE-GS-0916-A1-HELP@3"
+    },
+    {
+     "activity": "gs-b3-0916-2",
+     "field": "promptFr",
+     "oldText": "Après le repas, l’enfant range son bol. Touche la bonne suite.",
+     "newText": "L’enfant range son bol après le repas. Touche la bonne suite.",
+     "oldAudio": "MED2-P04-VOICE-GS-0916-A2-PROMPT@1",
+     "phase05bAudio": "MED2-P04-VOICE-GS-0916-A2-PROMPT@2",
+     "phase05bAudioSha256": "66ba567b388c14801019b4c06e9213436d88b53c1d25e623aec8664e902ec657",
+     "newAudio": "MED2-P04-VOICE-GS-0916-A2-PROMPT@3"
+    }
+   ]
+  }
+ ],
+ "audio": [
+  {
+   "lessonId": "LSN2-PS-9001",
+   "grade": "PS",
+   "date": "2026-09-03",
+   "activity": "ecoute-pomme",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. Un exemple : j’entends « la chaise ». Voilà la chaise. Maintenant, écoute bien.",
+   "mediaRef": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@3",
+   "replaces": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@1",
+   "phase05bRender": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2",
+   "candidateFile": "pilot/ps-les-mots-du-jardin-edition-3-candidate.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9001",
+   "grade": "MS",
+   "date": "2026-09-03",
+   "activity": "tri-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : l’orange est un fruit, je la mets dans le panier. La chèvre est un animal, je la mets avec la tortue. À toi de ranger !",
+   "mediaRef": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@3",
+   "replaces": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@1",
+   "phase05bRender": "MED2-PILOT-VOICE-MS-TRI-1-INTRO@2",
+   "candidateFile": "pilot/ms-le-panier-d-oka-edition-3-candidate.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9001",
+   "grade": "MS",
+   "date": "2026-09-03",
+   "activity": "tri-2",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, l’ananas est un fruit : il irait dans le panier. Range maintenant les nouvelles images.",
+   "mediaRef": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@3",
+   "replaces": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@1",
+   "phase05bRender": "MED2-PILOT-VOICE-MS-TRI-2-INTRO@2",
+   "candidateFile": "pilot/ms-le-panier-d-oka-edition-3-candidate.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9005",
+   "grade": "MS",
+   "date": "2026-09-07",
+   "activity": "ms0907-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+   "mediaRef": "MED2-P04-V-MS-0907-1-INTRO@3",
+   "replaces": "MED2-P04-V-MS-0907-1-INTRO@1",
+   "phase05bRender": "MED2-P04-V-MS-0907-1-INTRO@2",
+   "candidateFile": "september/2026-09-07/MS.json"
+  },
+  {
+   "lessonId": "LSN2-PS-9012",
+   "grade": "PS",
+   "date": "2026-09-08",
+   "activity": "d0908-tomate-banane",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+   "mediaRef": "MED2-P04-VOICE-PS-0908-A1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-PS-0908-A1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-PS-0908-A1-INTRO@2",
+   "candidateFile": "september/2026-09-08/PS.json"
+  },
+  {
+   "lessonId": "LSN2-PS-9012",
+   "grade": "PS",
+   "date": "2026-09-08",
+   "activity": "d0908-poivron-citron",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+   "mediaRef": "MED2-P04-VOICE-PS-0908-A2-INTRO@3",
+   "replaces": "MED2-P04-VOICE-PS-0908-A2-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-PS-0908-A2-INTRO@2",
+   "candidateFile": "september/2026-09-08/PS.json"
+  },
+  {
+   "lessonId": "LSN2-GS-9012",
+   "grade": "GS",
+   "date": "2026-09-08",
+   "activity": "gs-b2-0908-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Oka range les mots par familles. Regarde : le pain, cela se mange. Alors le pain va dans la famille des aliments.",
+   "mediaRef": "MED2-P04-VOICE-GS-0908-A1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-GS-0908-A1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0908-A1-INTRO@2",
+   "candidateFile": "september/2026-09-08/GS.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9013",
+   "grade": "MS",
+   "date": "2026-09-09",
+   "activity": "ms0909-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+   "mediaRef": "MED2-P04-VOICE-MS-0909-1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-MS-0909-1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0909-1-INTRO@2",
+   "candidateFile": "september/2026-09-09/MS.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9014",
+   "grade": "MS",
+   "date": "2026-09-10",
+   "activity": "ms0910-1",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "textFr": "Touche l’objet qui est grand et rond.",
+   "mediaRef": "MED2-P04-VOICE-MS-0910-1-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-MS-0910-1-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0910-1-PROMPT@2",
+   "candidateFile": "september/2026-09-10/MS.json"
+  },
+  {
+   "lessonId": "LSN2-GS-9014",
+   "grade": "GS",
+   "date": "2026-09-10",
+   "activity": "gs-b2-0910-3",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "textFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+   "mediaRef": "MED2-P04-VOICE-GS-0910-A3-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-GS-0910-A3-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0910-A3-PROMPT@2",
+   "candidateFile": "september/2026-09-10/GS.json"
+  },
+  {
+   "lessonId": "LSN2-GS-9014",
+   "grade": "GS",
+   "date": "2026-09-10",
+   "activity": "gs-b2-0910-3",
+   "role": "retry_audio",
+   "field": "retryFr",
+   "textFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+   "mediaRef": "MED2-P04-VOICE-GS-0910-A3-RETRY@3",
+   "replaces": "MED2-P04-VOICE-GS-0910-A3-RETRY@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0910-A3-RETRY@2",
+   "candidateFile": "september/2026-09-10/GS.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9016",
+   "grade": "MS",
+   "date": "2026-09-14",
+   "activity": "ms0914-1",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+   "mediaRef": "MED2-P04-VOICE-MS-0914-1-INTRO@3",
+   "replaces": "MED2-P04-VOICE-MS-0914-1-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0914-1-INTRO@2",
+   "candidateFile": "september/2026-09-14/MS.json"
+  },
+  {
+   "lessonId": "LSN2-MS-9016",
+   "grade": "MS",
+   "date": "2026-09-14",
+   "activity": "ms0914-2",
+   "role": "intro_audio",
+   "field": "introFr",
+   "textFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+   "mediaRef": "MED2-P04-VOICE-MS-0914-2-INTRO@3",
+   "replaces": "MED2-P04-VOICE-MS-0914-2-INTRO@1",
+   "phase05bRender": "MED2-P04-VOICE-MS-0914-2-INTRO@2",
+   "candidateFile": "september/2026-09-14/MS.json"
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "activity": "gs-b3-0916-1",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "textFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A1-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-GS-0916-A1-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0916-A1-PROMPT@2",
+   "candidateFile": "september/2026-09-16/GS.json"
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "activity": "gs-b3-0916-1",
+   "role": "help_audio",
+   "field": "helpFr",
+   "textFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A1-HELP@3",
+   "replaces": "MED2-P04-VOICE-GS-0916-A1-HELP@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0916-A1-HELP@2",
+   "candidateFile": "september/2026-09-16/GS.json"
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "grade": "GS",
+   "date": "2026-09-16",
+   "activity": "gs-b3-0916-2",
+   "role": "prompt_audio",
+   "field": "promptFr",
+   "textFr": "L’enfant range son bol après le repas. Touche la bonne suite.",
+   "mediaRef": "MED2-P04-VOICE-GS-0916-A2-PROMPT@3",
+   "replaces": "MED2-P04-VOICE-GS-0916-A2-PROMPT@1",
+   "phase05bRender": "MED2-P04-VOICE-GS-0916-A2-PROMPT@2",
+   "candidateFile": "september/2026-09-16/GS.json"
+  }
+ ]
+}

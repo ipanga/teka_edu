@@ -1,0 +1,484 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9013",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La petite phrase longue",
+      "parentSummaryFr": "Votre enfant écoute une phrase qui dit une action et un lieu, puis touche la scène qui correspond. L’écran observe la compréhension, pas la parole. À la maison, vous pouvez dire : « Pose la cuillère sur la table. » C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0909-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-1-INTRO",
+            "version": 3
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+            "version": 1
+          },
+          "promptFr": "La fille mange sous l’arbre. Touche cette image.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-1-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Cherche d’abord la fille qui mange. Puis regarde où elle est.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-1-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui, la fille mange sous l’arbre.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-1-POS",
+            "version": 1
+          },
+          "retryFr": "Écoute encore : que fait-elle, et où ? Sous l’arbre.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-1-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "mange-natte",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange-arbre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit-arbre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mange-arbre"
+          }
+        },
+        {
+          "key": "ms0909-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Un autre exemple : la fille mange sur la natte. Manger, c’est l’action. Sur la natte, c’est l’endroit. Écoute la nouvelle phrase.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-2-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+            "version": 1
+          },
+          "promptFr": "La fille dort sur la natte. Touche cette image.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-2-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Quelle fille ferme les yeux pour dormir ? Est-elle sur la natte ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-2-HELP",
+            "version": 1
+          },
+          "positiveFr": "Bravo, la fille dort sur la natte.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-2-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Écoute les deux parties : elle dort, sur la natte.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "dort-arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit-natte",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort-natte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dort-natte"
+          }
+        },
+        {
+          "key": "ms0909-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Encore un exemple : la fille mange sous l’arbre. Une phrase peut dire deux choses. Écoute-la jusqu’à la fin.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+            "version": 1
+          },
+          "promptFr": "La fille regarde un livre sous l’arbre. Touche cette image.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-3-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Cherche le livre. Puis vérifie : la fille est-elle sous l’arbre ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-3-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui, la fille regarde un livre sous l’arbre.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-3-POS",
+            "version": 1
+          },
+          "retryFr": "Écoute encore jusqu’au bout : un livre, sous l’arbre.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0909-3-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "lit-arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit-natte",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort-arbre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "lit-arbre"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Same girl, same mat, same tree and same framing in every scene; only the action or the place changes. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sur une natte.",
+        "contentDetail": "NEW. Base scene set: one girl lying asleep, eyes closed, on a woven mat in open ground. No tree.",
+        "usedBy": [
+          "MS:ms0909-2:choice:dort-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "NEW. Same girl as GIRL-SLEEP-MAT asleep on the grass under a large tree. No mat.",
+        "usedBy": [
+          "MS:ms0909-2:choice:dort-arbre",
+          "MS:ms0909-3:choice:dort-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sur une natte.",
+        "contentDetail": "NEW. Same girl sitting on the same mat, eating from a bowl with a spoon. No tree.",
+        "usedBy": [
+          "MS:ms0909-1:choice:mange-natte",
+          "MS:ms0909-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "NEW. Same girl sitting on the grass under the same tree, eating from a bowl with a spoon. No mat.",
+        "usedBy": [
+          "MS:ms0909-1:choice:mange-arbre",
+          "MS:ms0909-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille regarde un livre sur une natte.",
+        "contentDetail": "NEW. Same girl sitting on the same mat, looking at an open picture book without lettering. No tree.",
+        "usedBy": [
+          "MS:ms0909-2:choice:lit-natte",
+          "MS:ms0909-3:choice:lit-natte",
+          "MS:ms0909-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille regarde un livre sous un arbre.",
+        "contentDetail": "NEW. Same girl sitting under the same tree, looking at the same picture book. No mat.",
+        "usedBy": [
+          "MS:ms0909-1:choice:lit-arbre",
+          "MS:ms0909-3:choice:lit-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-1-INTRO",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : la fille regarde un livre sur la natte. La phrase dit ce qu’elle fait, regarder un livre, et où elle est, sur la natte. Écoute bien la phrase suivante."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-1:prompt_audio"
+        ],
+        "transcriptFr": "La fille mange sous l’arbre. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-1:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord la fille qui mange. Puis regarde où elle est."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la fille mange sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-1:retry_audio"
+        ],
+        "transcriptFr": "Écoute encore : que fait-elle, et où ? Sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-2:intro_audio"
+        ],
+        "transcriptFr": "Un autre exemple : la fille mange sur la natte. Manger, c’est l’action. Sur la natte, c’est l’endroit. Écoute la nouvelle phrase."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-2:prompt_audio"
+        ],
+        "transcriptFr": "La fille dort sur la natte. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-2:help_audio"
+        ],
+        "transcriptFr": "Quelle fille ferme les yeux pour dormir ? Est-elle sur la natte ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo, la fille dort sur la natte."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute les deux parties : elle dort, sur la natte."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-3:intro_audio"
+        ],
+        "transcriptFr": "Encore un exemple : la fille mange sous l’arbre. Une phrase peut dire deux choses. Écoute-la jusqu’à la fin."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-3:prompt_audio"
+        ],
+        "transcriptFr": "La fille regarde un livre sous l’arbre. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-3:help_audio"
+        ],
+        "transcriptFr": "Cherche le livre. Puis vérifie : la fille est-elle sous l’arbre ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, la fille regarde un livre sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0909-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0909-3:retry_audio"
+        ],
+        "transcriptFr": "Écoute encore jusqu’au bout : un livre, sous l’arbre."
+      }
+    ]
+  }
+}
