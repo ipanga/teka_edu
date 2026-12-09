@@ -5,7 +5,8 @@ automatic phonemizer/espeak fr-fr targets. Its symbols ARE IPA (identity mapping
 ɥ, ɑ (back a), ʲ, ɐ, h, x. The expectation side (teka_audio planner = espeak-ng 1.52 IPA) is folded onto the model set
 by EXPECTED_FOLD; anything unknown is kept and will surface as a substitution (never silently dropped).
 CONFUSABLE groups are pairs the recognizer (and natural French variation) does not separate reliably: a substitution
-inside a group is a MINOR finding, never a critical one (vowel aperture e/ɛ, o/ɔ, ø/œ/ə, ɛ̃/œ̃, y/ɥ/w glide).
+inside a group is a MINOR finding (exactly lingref's equivalences e/ɛ, o/ɔ, ø/œ, ɛ̃/œ̃, a/ɑ; ɥ/y and ɲ/nj are folded
+before comparison). Since 2026-12-09 review: ø/ə and y/w are NOT equivalent (« deux » [də] is an error).
 """
 
 MODEL_PHONES = ["a", "b", "d", "e", "f", "i", "j", "k", "l", "m", "n", "o", "p", "s", "t", "u", "v", "w", "y", "z",
@@ -16,7 +17,7 @@ MODEL_TO_IPA = {p: p for p in MODEL_PHONES}  # identity: the model's vocabulary 
 EXPECTED_FOLD = {"ɑ": "a", "ɐ": "a", "ɥ": "y", "g": "ɡ", "r": "ʁ", "ʀ": "ʁ", "ɜ": "ə", "ʲ": "", "ˈ": "", "ˌ": "",
                  "ː": "", "-": "", ".": "", ",": "", "!": "", "?": "", ";": "", ":": "", "ʔ": "", "h": "", "x": "ʁ"}
 
-CONFUSABLE = [{"e", "ɛ"}, {"o", "ɔ"}, {"ø", "œ", "ə"}, {"ɛ̃", "œ̃"}, {"y", "w"}]
+CONFUSABLE = [{"e", "ɛ"}, {"o", "ɔ"}, {"ø", "œ"}, {"ɛ̃", "œ̃"}, {"a", "ɑ"}]  # = lingref equivalence classes only
 VOWELS = {"a", "e", "i", "o", "u", "y", "ø", "œ", "ə", "ɛ", "ɔ", "œ̃", "ɑ̃", "ɔ̃", "ɛ̃"}
 NASALS_V = {"œ̃", "ɑ̃", "ɔ̃", "ɛ̃"}
 GLIDES = {"j", "w"}

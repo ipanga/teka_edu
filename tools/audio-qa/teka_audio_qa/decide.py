@@ -24,8 +24,9 @@ STATUS_ORDER = ["AUTO_PASS", "HUMAN_REVIEW_REQUIRED", "AUTO_FAIL", "UNVERIFIED"]
 def load_thresholds(path=CONFIG):
     t = json.loads(Path(path).read_text(encoding="utf-8"))
     t["_sha256"] = sha256(Path(path).read_bytes()).hexdigest()
-    set_confusions(t.get("phones", {}).get("recognizerConfusions"))
-    _KEEP["score"] = t.get("phones", {}).get("alignKeepScore")
+    for k in ("recognizerConfusions", "alignKeepScore"):
+        if t.get("phones", {}).get(k):
+            raise ValueError("phones.%s is no longer allowed (silent downgrade, review 2026-12-09)" % k)
     return t
 
 
@@ -50,15 +51,13 @@ def op_class(op):
     e, o = op["expected"], op["observed"]
     if op["op"] == "match":
         return None
-    if (e or "-", o or "-") in _CONF:
-        return "minor"
     if op["op"] in ("del", "ins"):
         p = e or o
         return "minor" if p == "ə" or p in P.GLIDES else "critical"
     if P.confusable(e, o):
         return "minor"
-    if e in P.VOWELS and o in P.VOWELS:
-        return "critical" if (e in P.NASALS_V) != (o in P.NASALS_V) else "minor"
+    # any other substitution, oral vowel included (« deux » [ø]->[ə]), is critical: no data-derived downgrades
+    # (review 2026-12-09: recogniser-confusion lists and alignment-presence overrides masked real errors)
     return "critical"
 
 
@@ -67,14 +66,11 @@ _KEEP = {"score": None}
 
 def phone_words(ev):
     """-> {word index: {'critical': [ops], 'minor': [ops]}}. A missing/substituted EXPECTED phone whose forced-
-    alignment posterior is >= phones.alignKeepScore is treated as present (greedy decoding missed it): minor."""
+    alignment posterior is kept as evidence only: it never downgrades an edit (review 2026-12-09)."""
     out = {}
     sc = ev.get("alignScore") or {}
     for op in ev.get("phoneDiff", {}).get("ops", []):
         c = op_class(op)
-        if c == "critical" and _KEEP["score"] is not None and op["op"] in ("del", "sub") and \
-                sc.get(str(op["refIndex"]), 0) >= _KEEP["score"]:
-            c = "minor"
         if c and op["word"] is not None:
             out.setdefault(op["word"], {"critical": [], "minor": []})[c].append(op)
     return out
@@ -237,6 +233,11 @@ def decide(ev, T):
         fs.append(F("phones_many", "critical", "nombreux écarts phonémiques (%d mots)" % n_crit_words, observed=n_crit_words))
     # ---------------- rate + pauses (ranges derived from accepted references)
     _rate_pause(ev, exp, T, fs)
+    # ---------------- categories the automatic check cannot judge reliably: always heard by a person
+    hit = unreliable_hits(exp, T)
+    if hit:
+        fs.append(F("unreliable_category", "review", "catégorie non fiable : écoute humaine obligatoire",
+                    observed=hit, categories=sorted({h["category"] for h in hit})))
     return finish(fs, ev, T)
 
 
@@ -253,6 +254,20 @@ def is_sensitive(w):
     if any(r.startswith(SENSITIVE_RULE_PREFIXES) for r in rules):
         return True
     return w.get("liaisonAfter") == "obligatory"
+
+
+def unreliable_hits(exp, T):
+    """Words whose lingref rules put them in a category documented as NOT reliably detected (config: unreliable)."""
+    U = T.get("unreliable", {})
+    out = []
+    for wi, w in enumerate((exp or {}).get("words", [])):
+        rules = [r for r in (w.get("rule") or "").split(",") if r]
+        for cat, spec in U.get("categories", {}).items():
+            if any(r.startswith(tuple(spec.get("rulePrefixes", []))) and r not in spec.get("exclude", [])
+                   for r in rules) or (spec.get("liaisonAfter") and w.get("liaisonAfter") in spec["liaisonAfter"]):
+                out.append({"category": cat, "word": w.get("display"), "index": wi})
+                break
+    return out
 
 
 def _is_last_phone(ev, o, wi):
