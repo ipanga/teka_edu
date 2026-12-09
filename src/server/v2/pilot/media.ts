@@ -97,6 +97,19 @@ export const PILOT_MEDIA_MAX_MANIFEST_CANDIDATES = 16;
  * grades fit) with measured costs: docs/v2-phase07b1/media/README.md (TEKA-V2-P07B1 TD-4).
  */
 export const PILOT_MEDIA_STORE_MAX_MANIFESTS = 512;
+/**
+ * TD-26 (Phase 07-D, preparatory only): the preview-style fixture store keeps EVERY listed manifest resident. Under the
+ * production-like limits (0.75 vCPU / 512 MiB, V8 heap limit 259 MiB) 120 manifests fitted (heap 147 MiB) and 256 aborted
+ * with « JavaScript heap out of memory » (docs/v2-phase07c/ops/README.md § 5). From this many listed manifests a store
+ * build logs a warning (never a refusal: the list stays valid up to PILOT_MEDIA_STORE_MAX_MANIFESTS). The remedy is the
+ * school-year partition (docs/v2-phase07d/release/MEDIA-PARTITION-NOTE.md), not a larger heap.
+ */
+export const PILOT_FIXTURE_STORE_WARN_MANIFESTS = 96;
+/** The warning line for a fixture store of `count` listed manifests, or null below the threshold. Pure; counts only. */
+export function pilotFixtureStoreSizeWarning(count: number): string | null {
+  if (!(count >= PILOT_FIXTURE_STORE_WARN_MANIFESTS)) return null;
+  return `[pilot-media] fixture store: ${count} manifests listed (warning from ${PILOT_FIXTURE_STORE_WARN_MANIFESTS}); every one stays resident and 256 exhausted a 512 MiB heap in the 07-C bench: list one school year only (TD-26)`;
+}
 /** Parsed manifests kept per process for per-edition (canonical) and single-root loads (LRU; memory bound). */
 const INDEX_CACHE_MAX = 64;
 /** Sized for five September batches of about 200 refs each (~1000), with 2x headroom (docs/v2-phase03/MEDIA.md). */
@@ -1029,6 +1042,9 @@ export async function loadPilotFixtureStore(env: Readonly<Record<string, string 
   if (cached && cached.root === root.root && sameIndexes(cached.indexes, indexes)) return { ok: true, store: cached.store };
   const store = buildStore(root.root, Object.freeze(indexes));
   storeCache = { root: root.root, indexes: store.indexes, store };
+  // TD-26: once per store build (not per request), a count only.
+  const size = pilotFixtureStoreSizeWarning(indexes.length);
+  if (size) console.warn(size);
   // Once per store build (not per request): unqualified reads (mascot, chooser, tutorial) of these refs answer 404.
   // Ref keys only, never a path or digest of the store.
   if (store.disputed.length > 0) {

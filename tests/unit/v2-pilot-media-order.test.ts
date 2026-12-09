@@ -320,6 +320,39 @@ describe("TD-4: more than 16 manifests, bounded by PILOT_MEDIA_STORE_MAX_MANIFES
   });
 });
 
+describe("TD-26 (Phase 07-D): fixture store size warning well below the measured 256-manifest heap exhaustion", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("the threshold is well below 256 and the line carries counts only", () => {
+    expect(media.PILOT_FIXTURE_STORE_WARN_MANIFESTS).toBe(96);
+    expect(media.PILOT_FIXTURE_STORE_WARN_MANIFESTS).toBeLessThan(256 / 2);
+    expect(media.pilotFixtureStoreSizeWarning(0)).toBeNull();
+    expect(media.pilotFixtureStoreSizeWarning(95)).toBeNull();
+    expect(media.pilotFixtureStoreSizeWarning(Number.NaN)).toBeNull();
+    const w = media.pilotFixtureStoreSizeWarning(96);
+    expect(w).toMatch(/^\[pilot-media\] fixture store: 96 manifests listed .*TD-26\)$/);
+    expect(w).not.toMatch(/[0-9a-f]{64}|\//);
+  });
+
+  it("a store build at the threshold warns once (not per request) and still loads (a warning, never a refusal)", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const n = media.PILOT_FIXTURE_STORE_WARN_MANIFESTS;
+    const pkgs = Array.from({ length: n }, (_, i) => pkg(`W${i}`, [lessonMedia(`W${i}`, `W${i}`)]));
+    const e = { ...FIXTURE, TEKA_V2_PILOT_MEDIA_ROOT: storeOf(pkgs), TEKA_V2_PILOT_MEDIA_MANIFESTS: pkgs.map((p) => p.digest).join(",") };
+    const all = await media.loadPilotFixtureStore(e);
+    expect(all?.ok && all.store.indexes.length).toBe(n);
+    await media.loadPilotFixtureStore(e);
+    const size = warn.mock.calls.filter((c) => String(c[0]).includes("manifests listed"));
+    expect(size).toHaveLength(1);
+    expect(String(size[0]![0])).toContain(`${n} manifests listed`);
+    // Below the threshold: no size warning.
+    warn.mockClear();
+    const few = pkgs.slice(0, 3);
+    await media.loadPilotFixtureStore({ ...FIXTURE, TEKA_V2_PILOT_MEDIA_ROOT: storeOf(few), TEKA_V2_PILOT_MEDIA_MANIFESTS: few.map((p) => p.digest).join(",") });
+    expect(warn.mock.calls.filter((c) => String(c[0]).includes("manifests listed"))).toHaveLength(0);
+  }, HEAVY_TEST_MS);
+});
+
 describe("review 07-B.1 A-1: resolving manifests must agree on every entry the lesson uses", () => {
   afterEach(() => vi.unstubAllEnvs());
   /** Same ids, same digests, same transcripts as `base`, but one entry's displayed text / dimensions changed. */
