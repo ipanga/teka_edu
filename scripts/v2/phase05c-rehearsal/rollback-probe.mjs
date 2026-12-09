@@ -6,6 +6,9 @@
 //   edge     health, private-only readiness, ingress refusals (no proof / internal client hop), unauthenticated access
 //   signup   one synthetic adult signs up through the edge chain (and a cross-origin sign-up is refused)
 //   session  sign-in, /me, households, child creation, the child's session history, tamper / no-proof / isolation negatives
+//   revisit  the same adult again: profile, its household, its child, the history route (nothing created)
+//   pages    Phase 08 (R10, upgrade.sh): the same adult's V1 family PAGES (server-rendered HTML through the edge chain), for a family
+//            whose household also holds V2 learner rows on the upgraded database
 // Output carries check names and HTTP statuses only: never a cookie, token, address, password or response body.
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -127,11 +130,38 @@ async function revisitStage() {
   record("another family's household is not visible (isolation)", (await call(`/api/v1/households/${FIXTURE_HOUSEHOLD}/children`, { headers: edge, cookie })).status, 404);
 }
 
+// Phase 08 (R10): V1's family pages for the synthetic adult's household and child (status codes only).
+async function pagesStage() {
+  const signIn = await call("/api/v1/auth/sign-in/email", { method: "POST", headers: { ...edge, ...jsonHeaders }, body: JSON.stringify({ email: EMAIL, password: PASSWORD }) });
+  record("sign-in through the edge chain", signIn.status, 200);
+  const cookie = cookieHeader(signIn.setCookie);
+  if (!cookie) {
+    record("a session cookie was issued", 0, 1);
+    return;
+  }
+  const households = await call("/api/v1/households", { headers: edge, cookie });
+  const hid = Array.isArray(households.json?.items) ? households.json.items[0]?.id : undefined;
+  const list = typeof hid === "string" ? await call(`/api/v1/households/${hid}/children`, { headers: edge, cookie }) : { json: null };
+  const childId = Array.isArray(list.json?.items) ? list.json.items[0]?.id : undefined;
+  record("the family's child is listed", typeof childId === "string" ? 1 : 0, 1);
+  const pages = ["/app", "/app/aujourdhui", "/app/enfants", "/app/calendrier", "/app/foyer", "/app/compte"];
+  if (typeof childId === "string") pages.push(`/app/enfants/${childId}`, `/app/enfants/${childId}/progression`);
+  for (const p of pages) {
+    const r = await call(p, { headers: edge, cookie });
+    // A page may redirect within the family area (e.g. /app -> /app/aujourdhui); an error page or the sign-in page is a failure.
+    const loc = r.headers.get("location") ?? "";
+    record(`page ${p.replace(/[0-9a-f-]{36}/, "<child>")}`, r.status, [200, 307, 308], { toSignIn: loc.includes("/connexion") });
+    if (loc.includes("/connexion")) record(`page ${p.replace(/[0-9a-f-]{36}/, "<child>")} does not send the signed-in adult to sign-in`, 0, 1);
+  }
+  record("page without the edge proof is refused", (await call("/app", { cookie })).status, 403);
+}
+
 const stage = process.argv[2];
 if (stage === "edge") await edgeStage();
 else if (stage === "signup") await signupStage();
 else if (stage === "session") await sessionStage();
 else if (stage === "revisit") await revisitStage();
+else if (stage === "pages") await pagesStage();
 else {
   console.error(JSON.stringify({ failed: true, code: "usage" }));
   process.exit(2);
