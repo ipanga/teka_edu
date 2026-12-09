@@ -609,10 +609,13 @@ def liaison(T, w):
     ppw = pp.head if pp is not None and not T.broken(pp, p) else None
     n_letter = n.ann is not None and n.ann["kind"] == "letter" or (len(nh) == 1 and T.broken(n, T.nxt(n)))
     n_verb = _verbish(nh) and not n_letter
+    p = T.prv(w)
+    pw = p.head if p is not None and not T.broken(p, w) else None
     if nh in ("et", "ou") and (is_number_word(h) or h.isdigit()):
         return ("forbidden", "LR-LIAISON-FORBIDDEN-NUMBER-NAME", c)
     if nh == "et" and not h.endswith(("s", "x")) and h not in ("tout", "c'est") and not w.norm.endswith("'est") \
-            and h not in ("est", "sont", "ont", "font", "vont") and h not in DETERMINERS_SG_LATENT | {"un"}:
+            and h not in ("est", "sont", "ont", "font", "vont") and h not in DETERMINERS_SG_LATENT | {"un"} \
+            and not _verbish(h) and not (pw in SUBJECT_PRON or (p is not None and p.first in ("j'", "n'"))):
         return ("forbidden", "LR-LIAISON-FORBIDDEN-SINGULAR", c)
     if (h, nh) in LOCUTIONS_OBLIG or (w.norm, nh) in LOCUTIONS_OBLIG:
         if (h, nh) in LOCUTIONS_OPT:
