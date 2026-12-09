@@ -139,6 +139,50 @@ needs a fresh-context review):
      - replay is refused after a rollback.
    - `deploy/ovh/web/tests/test_offline_qa.py`: the ruleset proof is unchanged.
 
+### 4a. Timing constraint: one record covers about 24 h (review note, relfix 2026-12-09)
+
+**Where the 24 h comes from.** A record lasts at most 24 h from `created_utc` (`teka_release.py:103, 1206-1208`).
+The record is verified again, expiry included, at `load` and again at `deploy` (`teka-release.sh:781-798`).
+
+**What happens in between.** The production sequence runs: `load` → backup (snapshot + `RECEIPT VALID`) → `verify` →
+`migrate` → `verify` → `deploy`.
+- The dbops steps (verify, migrate) take the migrator image from the load-time evidence (`teka-dbops.sh:174-182`).
+  They do not re-check the expiry.
+- There is no "deploy-only" operation. `deploy` requires `consumed <approval> load` for the **same** record
+  (`teka-release.sh:785`).
+
+**The constraint.** Plan the whole window so that `deploy` starts before `expires_utc`. Sign the record just before
+`load`, not the day before. Avoid the 01:45–02:15 UTC snapshot window.
+
+**Recovery if the record expires after `migrate` and before `deploy`.**
+1. The database is already at 0031. The exact V1 image keeps serving it (R10), so there is no outage and no urgency.
+2. The owner signs a fresh record for the same commit.
+3. Dry-run `load`, then `load` again under the new record.
+4. Re-run `verify` (read-only; it must say 32).
+5. Then `deploy`.
+
+Do not re-run `migrate`. A replay would be a no-op anyway ("applied 0").
+
+Not verified: whether a second `load` of an already loaded commit under a new record is accepted as-is
+(`approved/<sha>.env` already exists). This must be covered by a test in the §4 change before relying on it.
+
+### 4b. Further review notes for the §4 design (not implemented)
+- **Lineage.** The subsequent record's `replaces` must name the release that is `current` at both load and deploy
+  time. Make "the candidate commit descends from `replaces.release_sha`" a recorded check, or else justify it in the
+  record's statement (for example, a hotfix branch).
+- **Bind the expected final migration tag.** Add `expected_final_tag` (for this release `0031_v2_not_assessed`) to the
+  signed record. `teka-dbops.sh` would then refuse a `migrate --expect-final-tag` that differs. Today the tag is typed
+  by the operator and is not signed.
+- **Open owner decisions:**
+  1. Scope form: open-ended (`subsequent-ovh-production` usable for any later release that names the current one),
+     or one scope per release (the record names the release number or the target commit). Recommended: per release
+     through `replaces`, which already makes each record single-generation.
+  2. Key rotation: whether to rotate the owner signing key before the first subsequent release, and how
+     `ALLOWED_SIGNERS_SHA256` is re-pinned (an owner-only VPS step).
+  3. Who reads the WEB image ID for `replaces.web_image_id`, and in which digest form. The deploy check accepts
+     either the config digest (`docker image inspect` `.Id`) or the manifest digest (`teka-release.sh:796`). The
+     record must name one form explicitly, and the reader must be the owner on WEB via `status` (not an agent).
+
 ## 5. Owner decisions and actions (numbered)
 
 1. **Decision (owner):** choose A, B or another option. If A, write a dated amendment to the P1 text in

@@ -181,7 +181,8 @@ Two independent paths; either one makes V2 unreachable, and both are idempotent.
    `status` names the lock holder (live/dead/unknown), unpublished lock temps (`.lock.new.*`, `.dbops-lock.new.*`) and a
    residual `v2.env.next`.
 3. Schema, data, approvals and media folders are kept. Migrations are forward only.
-4. **After an application rollback to V1** the database is still at 0026 and the exact V1 *migrator* refuses the extra
+4. **After an application rollback to V1** the database stays at its forward head (0031 for the Phase 08 release;
+   this sentence first said 0026, from Phase 05-C) and the exact V1 *migrator* refuses the extra
    V2 schemas (B2). Database tooling (verify, backup checks, switches) keeps using the newer, schema-compatible migrator
    of the release that applied the migrations, through `teka-dbops.sh <newer sha>`; its approved evidence and image are
    kept by `rollback` (see `ROLLBACK-REHEARSAL.md` § Operational rollback).

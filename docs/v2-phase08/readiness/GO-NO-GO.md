@@ -22,13 +22,20 @@ Gate details and evidence: `RELEASE-GATES.md`. Procedure: `ROLLOUT-PLAN.md`. Les
 **Technical blockers (Claude Code can close these locally, then a fresh-context review):**
 1. **R45, release mode.** The offline-signed first-release mode cannot deploy a later image. The `github_environment`
    mode needs a ruleset re-review. Without this, no 07-D.1 image can reach production.
-2. **R04 and R05, runbooks.**
-   - The 07-C ops order (deploy before migrate, "applied 5") contradicts ROLLBACK.md §3.
-   - The readiness marker cannot detect a missing 0031.
-   - The plan makes migrator `verify` the gate.
-3. **R03.** `migrate` 0023→0031 with the production tool has never been rehearsed (only `verify`).
-4. **R10.** The exact V1 image has never served a database holding V2 learner rows (rollback after pilot data).
-5. **R44.** The Q8 launch budget has not been measured.
+2. **R04 and R05: met locally (relfix, 2026-12-09; reviewed by a fresh-context session, 0 blocker / 0 major).**
+   - The runbooks now agree: migrate 0024–0031 (applied 8) before the app; final tag 0031; down chain 0031→0027;
+     no preflight for the V1 rollback.
+   - Production readiness requires the 8 V2 objects (candidate 503 at 0023, 200 at 0031).
+   - Remaining: rerun on the final RC.
+3. **R03: met locally.** The production DB tool's `migrate` took a production-shaped 0023 database to 0031:
+   "applied 8, 32 recorded", refusals change nothing (`upgrade.sh`). Production execution: R58, owner.
+4. **R10: met locally.** The exact V1 image serves a 0031 database holding V2 learner rows; V2 rows are untouched.
+   Caveat: the rows were SQL-seeded, not written by the V2 app.
+5. **R44: not met as written.**
+   - First activity visible at p75 416 ms.
+   - Answers usable at p75 4.8 s, because audio-dependent answers wait for the instruction clip to end.
+   - 1 of 9 day×grade combinations is over 1 MiB (WAV prompts, ~335 KB pictures).
+   - Decisions needed: metric definition (owner/QA); media pipeline (`R44-LAUNCH-BUDGET.md`).
 6. **R24 and R30.**
    - Placeholder sounds must not ship. The affected lessons are excluded or replaced (see lessons-318).
    - No credits page exists.

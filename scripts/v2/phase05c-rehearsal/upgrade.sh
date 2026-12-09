@@ -82,7 +82,7 @@ expect_out() {
   out=$("$@" 2>&1) || rc=$?
   printf '%s\n' "$out" >"$RUN/evidence/$name.txt"; printf '%s\n' "$out" | tail -3
   [ "$rc" = 0 ] || { echo "exit $rc"; return 1; }
-  printf '%s\n' "$out" | grep -Eq "$rx" || { echo "expected output /$rx/ not found"; return 1; }
+  grep -Eq "$rx" <<<"$out" || { echo "expected output /$rx/ not found"; return 1; }
 }
 # expect_refused NAME REGEX cmd...: cmd must exit non-zero with REGEX in its output (kept in evidence/NAME.txt).
 expect_refused() {
@@ -90,14 +90,15 @@ expect_refused() {
   out=$("$@" 2>&1) || rc=$?
   printf '%s\n' "$out" >"$RUN/evidence/$name.txt"; printf '%s\n' "$out" | tail -2
   [ "$rc" != 0 ] || { echo "was NOT refused"; return 1; }
-  printf '%s\n' "$out" | grep -Eq "$rx" || { echo "refusal /$rx/ not found"; return 1; }
+  grep -Eq "$rx" <<<"$out" || { echo "refusal /$rx/ not found"; return 1; }
 }
 backup_digest() { cat "$RUN/backups/pre-0031.dump.sha256"; }
 up_backup() { # the pre-migration dump (custom format) and its digest: the "owner-recorded" backup reference the migrate step names
   mkdir -p "$RUN/backups"
   rbpg pg_dump -U postgres -Fc -d "$RB_DB" >"$RUN/backups/pre-0031.dump"
   [ -s "$RUN/backups/pre-0031.dump" ] && shasum -a 256 "$RUN/backups/pre-0031.dump" | cut -d' ' -f1 >"$RUN/backups/pre-0031.dump.sha256"
-  rbpg pg_restore --list <"$RUN/backups/pre-0031.dump" | grep -q 'TABLE DATA drizzle __drizzle_migrations ' && echo "dump ok: $(backup_digest)"
+  local list; list=$(rbpg pg_restore --list <"$RUN/backups/pre-0031.dump") || return 1
+  grep -q 'TABLE DATA drizzle __drizzle_migrations ' <<<"$list" && echo "dump ok: $(backup_digest)"
 }
 # The upgraded journal = the 0023 journal unchanged, followed by EXACTLY this tree's entries after 0023 (createdAt = when, hash = file sha256).
 up_journal_append() { # PRE POST
@@ -131,11 +132,23 @@ up_fk_check() { rbpg sh -c 'cat >/tmp/fkcheck.sql' <"$HERE/fk-check.sql"; rbpg p
 up_v2_rows() { # the seeded V2 learner relations are non-empty: enrollment, runs, events, not-assessed side row, invitation
   $EV fp-nonempty "$1" teka_v2.child_grade_enrollment teka_v2_pilot.lesson_attempt teka_v2_pilot.attempt_event teka_v2_pilot.attempt_not_assessed teka_v2_release.pilot_household
 }
+# Catalog facts from the database itself (superuser, catalog only): how many of the 8 characteristic V2 objects that
+# readiness counts (src/server/health.ts V2_REQUIRED_OBJECTS, one per migration 0024-0031) exist, and how many of the
+# V2 schemas (teka_v2, teka_v2_pilot, teka_v2_release, teka_superadmin) exist.
+UP_V2_OBJECTS_SQL="select (select count(*) from (values ('teka_v2','child_grade_enrollment'),('teka_v2_pilot','lesson_attempt'),('teka_v2_release','pilot_household'),('teka_superadmin','media_review_event'),('teka_v2_pilot','attempt_not_assessed')) t(s,n) join pg_namespace ns on ns.nspname=t.s join pg_class c on c.relnamespace=ns.oid and c.relname=t.n and c.relkind in ('r','p')) + (select count(*) from (values ('teka_v2_pilot','edition_learning_day'),('teka_v2_pilot','edition_resumable'),('teka_v2_pilot','edition_event_step_up')) t(s,n) where exists (select 1 from pg_proc p join pg_namespace ns on ns.oid=p.pronamespace where ns.nspname=t.s and p.proname=t.n))"
+up_v2_absent() { # no V2 schema and none of the 8 readiness objects
+  local o n; o=$(rbsql -c "$UP_V2_OBJECTS_SQL") || return 1
+  n=$(rbsql -c "select count(*) from pg_namespace where nspname in ('teka_v2','teka_v2_pilot','teka_v2_release','teka_superadmin')") || return 1
+  echo "V2 readiness objects: $o of 8; V2 schemas: $n"; [ "$o" = 0 ] && [ "$n" = 0 ]
+}
+up_v2_complete() { local o; o=$(rbsql -c "$UP_V2_OBJECTS_SQL") || return 1; echo "V2 readiness objects: $o of 8"; [ "$o" = 8 ]; }
 # Readiness must be REFUSED (503, not ready) from inside the container: the candidate on a database without the V2 migrations.
 up_ready_refused() {
   local out rc=0
   out=$(dk exec "$RB_WEB" node -e "fetch('http://127.0.0.1:3000/api/health/ready').then(async r=>{const b=await r.json().catch(()=>({}));console.log(r.status,b.status);process.exit(r.status===503&&b.status!=='ready'?0:1)}).catch(()=>process.exit(2))" 2>&1) || rc=$?
-  echo "readiness: $out"; [ "$rc" = 0 ]
+  echo "readiness: $out"; [ "$rc" = 0 ] || return 1
+  # the 503 must be the V2-objects refusal: the database still answers and holds none of the 8 objects
+  up_v2_absent
 }
 # Every public relation identical (rows + digest) except public.mail_outbox, which the LIVE V1 image keeps updating (its mail
 # worker retries the synthetic sign-up mail: the rig has no route out); for that one relation, no row may be lost.
@@ -152,8 +165,8 @@ print(json.dumps({"ok": not diff and not lost, "differing": diff, "outboxRowsLos
 sys.exit(0 if not diff and not lost else 1)
 PY
 }
-up_web_is() { docker inspect -f '{{.Image}}' "$RB_WEB" | grep -qx "$1" || { echo "the running container is not $1"; return 1; }; echo "running: $1"; }
-up_no_v2_env() { if docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$RB_WEB" | grep -q '^TEKA_V2_'; then echo "V2 settings present"; return 1; fi; echo "no TEKA_V2_* setting"; }
+up_web_is() { local img; img=$(dk inspect -f '{{.Image}}' "$RB_WEB") || return 1; grep -qx "$1" <<<"$img" || { echo "the running container is not $1"; return 1; }; echo "running: $1"; }
+up_no_v2_env() { local env; env=$(dk inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$RB_WEB") || return 1; if grep -q '^TEKA_V2_' <<<"$env"; then echo "V2 settings present"; return 1; fi; echo "no TEKA_V2_* setting"; }
 
 up_finish() {
   local rc=$?
@@ -227,11 +240,13 @@ upgrade() {
   step up_refused_v1_tree_with_0031_tag expect_refused up_refused_v1_tree_with_0031_tag 'refused: target_mismatch' prodops_v1prefix migrate --backup-sha256="$(backup_digest)" --expect-final-tag 0031_v2_not_assessed
   step up_journal_after_refusals rb_journal "$RUN/evidence/j-0023-c.json"
   step up_journal_unchanged_by_refusals $EV list-equal "$RUN/evidence/j-0023.json" "$RUN/evidence/j-0023-c.json"
+  step up_v2_absent_after_refusals up_v2_absent
   step up_fingerprint_pre_migrate rb_fingerprint "$RUN/evidence/fp-pre-migrate.json"
   step up_migrate_0024_0031 expect_out up_migrate_0024_0031 'migrate ok: applied 8, 32 recorded' prodops_migrate --backup-sha256="$(backup_digest)"
   step up_migrate_pending_list grep -q 'target 0031_v2_not_assessed: 8 pending (0024_v2_foundations, 0025_v2_pilot, 0026_v2_release, 0027_v2_calendar_learning_days, 0028_v2_resume_and_history, 0029_v2_security_admin, 0030_v2_superadmin_console, 0031_v2_not_assessed)' "$RUN/evidence/up_migrate_0024_0031.txt"
   step up_migrate_replay_noop expect_out up_migrate_replay_noop 'migrate ok: applied 0, 32 recorded' prodops_migrate --backup-sha256="$(backup_digest)"
   step up_verify_at_0031 expect_out up_verify_at_0031 'verify ok: 32 migration' prodops verify
+  step up_v2_objects_complete_at_0031 up_v2_complete
   step up_journal_0031 rb_journal "$RUN/evidence/j-0031.json"
   stagejson up_journal_is_0023_plus_tree_0024_0031 up_journal_append "$RUN/evidence/j-0023.json" "$RUN/evidence/j-0031.json"
   step up_v1_still_serving_after_migrate up_web_is "$V1_EXACT"
