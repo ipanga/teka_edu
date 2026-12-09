@@ -8,12 +8,13 @@ T=/usr/local/lib/teka-edu-ops/media-backup
 MEDIA=/srv/tootiye/production/media/v2-release
 RPARENT=/srv/tootiye/backup/teka-media-backup; REPO=$RPARENT/teka-v2-media
 U=teka-media-backup
-step() { # step NAME EXPECT(0|nz) cmd...
+step() { # step NAME EXPECT(0|nz|1..9) cmd...
   local n=$1 want=$2 rc=0; shift 2
   echo "=== $n: $*" >>"$O/steps.log"
   "$@" >>"$O/steps.log" 2>&1 || rc=$?
   local ok=FAIL
-  if [ "$want" = 0 ] && [ $rc = 0 ]; then ok=PASS; elif [ "$want" = nz ] && [ $rc != 0 ]; then ok=PASS; fi
+  if [ "$want" = 0 ] && [ $rc = 0 ]; then ok=PASS; elif [ "$want" = nz ] && [ $rc != 0 ]; then ok=PASS
+  elif [[ "$want" =~ ^[1-9]$ ]] && [ $rc = "$want" ]; then ok=PASS; fi  # Phase 07-D.1: an exact non-zero exit
   printf '%s\t%s\t%s\t%s\n' "$n" "$want" "$rc" "$ok" | tee -a "$O/steps.tsv"
 }
 wait_inactive() { local u=$1 i; for i in $(seq 1 600); do s=$(systemctl show -p ActiveState --value "$u"); case "$s" in activating|deactivating|reloading) sleep 0.5;; *) echo "$u $s"; return 0;; esac; done; return 1; }
@@ -87,6 +88,8 @@ systemctl daemon-reload; systemctl start lab-stub.service; sleep 1
 
 # ------------------------------------------------------------------ static checks
 U_ALL="teka-v2-media-backup.service teka-v2-media-backup.timer teka-v2-media-offsite.service teka-v2-media-offsite-check.service teka-v2-media-offsite-check.timer teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service"
+# Phase 07-D.1: the privileged lab must never touch the Docker VM's binfmt_misc (it removed the Rosetta amd64 handler in r8-r10).
+step lab_binfmt_units_masked_and_inactive 0 bash -c "for u in systemd-binfmt.service proc-sys-fs-binfmt_misc.automount proc-sys-fs-binfmt_misc.mount; do [ \"\$(systemctl is-enabled \$u 2>/dev/null)\" = masked ] && ! systemctl is-active --quiet \$u || { echo \"\$u not masked/inactive\"; exit 1; }; done; echo binfmt units masked and inactive"
 step systemd_analyze_verify 0 bash -c "cd /etc/systemd/system && systemd-analyze verify $U_ALL"
 step env_file_names_profile_and_lock_check 0 bash -c "[ \"\$(grep -c -- '--aws-profile ovh-media' /etc/teka-edu-ops/media-offsite.env)\" = 2 ] && grep -q -- '--expect-object-lock' /etc/teka-edu-ops/media-offsite.env && grep -qx '\[ovh-media\]' /etc/teka-edu-ops/media-offsite-aws-credentials"
 for u in teka-v2-media-backup.service teka-v2-media-offsite.service teka-v2-media-offsite-check.service teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service; do
@@ -240,6 +243,8 @@ step offsite_restore_equals_live 0 diff -r "$MEDIA" /root/restored
 step offsite_restore_compare 0 python3 -I "$T/teka_media_backup.py" compare --repo /root/pulled --snapshot latest --tree "$MEDIA" --expect-snapshot-sha256 "$SNAP"
 B=/srv/fake-s3/buckets/ovh-vps-db-backups-2026/media/teka-v2
 OBJ=$(ls "$B/objects" | grep -v '__' | head -1)
+# Phase 07-D.1: keep the pristine bytes + metadata of OBJ (see offsite_pull_by_ledger_* below).
+cp -p "$B/objects/$OBJ" /root/obj-pristine; cp -p "$B/objects/$OBJ.__meta.json" /root/obj-pristine.meta
 printf 'Z' | dd of="$B/objects/$OBJ" bs=1 seek=100 conv=notrunc status=none
 step tampered_offsite_pull_detects nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled2 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}"
 # Review M-1: the PLAIN byte flip (size and x-amz-meta-sha256 unchanged) must fail the daily unit's check by itself.
@@ -273,16 +278,81 @@ systemctl reset-failed; : >/var/log/stub.log
 step replaced_version_full_check_fails nz bash -c "systemctl start teka-v2-media-offsite-check.service; systemctl show -p Result --value teka-v2-media-offsite-check.service | grep -qx success"
 step replaced_version_reported 0 bash -c "journalctl --no-pager -o cat -u teka-v2-media-offsite-check.service | grep -q remote_new_version"
 cp /var/lib/teka-v2-media-offsite/ledger.jsonl /root/offsite-ledger.jsonl
+# Phase 07-D.1 expectation change (stand-in model of 07-D review MINOR-5, fake_aws.py): the CURRENT version of a key is
+# <key> itself, so the in-place byte flip of OBJ above corrupts the pushed version (the only one OBJ has), as storage-level
+# corruption would. Before, the stand-in kept a separate pristine copy for a by-version GET, so the ledger pull passed
+# while OBJ was corrupt. Now the ledger pull must name exactly OBJ (remote_digest_mismatch) and nothing for OBJ2, whose
+# pushed version is intact behind the replacing one (fetched by VersionId).
+step offsite_pull_by_ledger_versions_flags_only_corrupt_obj 0 bash -c "out=\$(python3 -I '$T/teka_media_offsite.py' pull --to /root/pulled-vc --expect-snapshot-sha256 '$SNAP' --ledger /root/offsite-ledger.jsonl ${S3A[*]}); rc=\$?; echo \"\$out\"; [ \$rc = 1 ] && printf '%s' \"\$out\" | python3 -I -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d[\"problems\"] == [{\"code\": \"remote_digest_mismatch\", \"name\": \"objects/$OBJ\"}] and d[\"byVersion\"] == d[\"files\"] else 1)'"
+# The positive case (r6/r7 claim, now proven with OBJ repaired): the replaced OBJ2 is restored from its pushed version.
+cp -p "$B/objects/$OBJ" /root/obj-corrupt; cp -p "$B/objects/$OBJ.__meta.json" /root/obj-corrupt.meta
+cp -p /root/obj-pristine "$B/objects/$OBJ"; cp -p /root/obj-pristine.meta "$B/objects/$OBJ.__meta.json"
 step offsite_pull_by_ledger_versions 0 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled-v --expect-snapshot-sha256 "$SNAP" --ledger /root/offsite-ledger.jsonl "${S3A[@]}"
 step offsite_pull_by_ledger_versions_verify_pinned 0 bash -c "n=\$(ls /root/pulled-v/snapshots | tail -1); python3 -I '$T/teka_media_backup.py' verify --repo /root/pulled-v --snapshot \"\$n\" --deep --identity /root/owner/identity.txt --expect-snapshot-sha256 '$SNAP'"
+cp -p /root/obj-corrupt "$B/objects/$OBJ"; cp -p /root/obj-corrupt.meta "$B/objects/$OBJ.__meta.json"
 systemctl reset-failed
 rm -rf /root/pulled3
 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled3 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}" >>"$O/steps.log" 2>&1
-step forged_metadata_caught_by_pinned_verify nz python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled3 --snapshot all --expect-snapshot-sha256 "$SNAP"
+# Phase 07-D.1 test fix: with `--snapshot all` the pinned verify was refused as `usage` (exit 2: a pin needs one snapshot),
+# so r6/r7 passed this step for the wrong reason. Now: the pinned latest snapshot, and the failure must name OBJ.
+step forged_metadata_caught_by_pinned_verify 0 bash -c "out=\$(python3 -I '$T/teka_media_backup.py' verify --repo /root/pulled3 --snapshot latest --expect-snapshot-sha256 '$SNAP'); rc=\$?; echo \"\$out\"; [ \$rc != 0 ] && ! printf '%s' \"\$out\" | grep -q '\"code\": \"usage\"' && printf '%s' \"\$out\" | grep -q '${OBJ:0:12}'"
 mv "$B/snapshots/$(ls "$B/snapshots" | grep -v __ | tail -1)" /root/removed-snapshot
 rm -rf /root/pulled4
 step incomplete_offsite_pull_pin_not_found nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled4 --expect-snapshot-sha256 "$SNAP" "${S3A[@]}"
 step incomplete_offsite_latest_not_pinned_snapshot nz python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled4 --snapshot latest --expect-snapshot-sha256 "$SNAP"
+
+# ------------------------------------------------------------------ Phase 07-D.1: the 07-D tool behaviours (TD-30, review 6)
+# Each on its own fresh prefix of the stand-in (the main prefix above is deliberately damaged), as the backup user, from the
+# repository at its latest snapshot (pin = SNAP). The stand-in's fault switches are fake_aws.py's (FAKE_S3_RACE_REPUT,
+# FAKE_S3_UNVERSIONED, FAKE_S3_PUT_STDOUT_GARBAGE); they model a concurrent writer / an unversioned bucket / a broken proxy.
+RL=/srv/lab-td30; install -d -o "$U" -g "$U" -m 0700 "$RL"
+SB=(--s3-bucket ovh-vps-db-backups-2026 --s3-endpoint http://stand-in --aws-profile ovh-media)
+# mo OUT [ENV=VAL...] -- ARGS...: the off-site tool as the backup user; stdout (one JSON line) into OUT; exit = the tool's.
+mo() { local out=$1; shift; local -a ev=(); while [ "$1" != -- ]; do ev+=("$1"); shift; done; shift
+  sudo -u "$U" env FAKE_S3_ROOT=/srv/fake-s3 TEKA_OFFSITE_TEST_ENDPOINT_OK=1 "${ev[@]}" python3 -I "$T/teka_media_offsite.py" "$@" >"$out"; local rc=$?; cat "$out"; return $rc; }
+# jok FILE PYEXPR [LEDGER [ARG]]: PYEXPR over d (the JSON line) and L (the LEDGER's non-pending entries) must be true.
+jok() { python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); L=[json.loads(x) for x in open(sys.argv[3])] if len(sys.argv) > 3 else []; L=[e for e in L if not e.get("pending")]; r=eval(sys.argv[2]); print("assert", bool(r)); sys.exit(0 if r else 1)' "$@"; }
+# (a) Review-6 MINOR-4: a concurrent re-put (same bytes) right after each put: the verified version v1 is recorded, push
+#     exits 1 with only the non-fatal remote_new_version, the snapshot is still pushed; then check --full flags every key.
+step td30_race_same_push_exit_1 1 mo "$RL/race-same.json" FAKE_S3_RACE_REPUT=same -- push --repo "$REPO" --ledger "$RL/race-same.jsonl" --s3-prefix media/teka-v2-race-same --retain-days 400 "${SB[@]}"
+step td30_race_same_only_remote_new_version 0 jok "$RL/race-same.json" '{p["code"] for p in d["problems"]} == {"remote_new_version"} and d["problemCount"] == d["pushed"] and d["snapshotSha256"] == sys.argv[4]' "$RL/race-same.jsonl" "$SNAP"
+step td30_race_same_ledger_records_own_version_v1 0 jok "$RL/race-same.json" 'len(L) == d["pushed"] and {e["versionId"] for e in L} == {"v1"} and any(e["name"].startswith("snapshots/") for e in L)' "$RL/race-same.jsonl"
+step td30_race_same_retention_read_by_version 0 python3 -I -c 'import json,sys; c=[json.loads(x) for x in open("/srv/fake-s3/calls.log")]; r=[a for a in c if "get-object-retention" in a and any(str(x).startswith("media/teka-v2-race-same/") for x in a)]; ok=bool(r) and all("--version-id" in a and a[a.index("--version-id") + 1] == "v1" for a in r); print("retention reads", len(r), "all name v1:", ok); sys.exit(0 if ok else 1)'
+step td30_race_same_full_check_reports_every_key 1 mo "$RL/race-same-check.json" -- check --ledger "$RL/race-same.jsonl" --full --expect-object-lock --min-retain-days 400 --s3-prefix media/teka-v2-race-same "${SB[@]}"
+# With the production check arguments the HEAD describes the CURRENT (concurrent, unlocked) version, so its retention is
+# also reported (object_lock_missing); remote_new_version must be on every recorded key and nothing else may appear.
+step td30_race_same_full_check_codes 0 jok "$RL/race-same-check.json" '{p["code"] for p in d["problems"]} <= {"remote_new_version", "object_lock_missing"} and {p["name"] for p in d["problems"] if p["code"] == "remote_new_version"} == {e["name"] for e in L}' "$RL/race-same.jsonl"
+# (b) The same with FORGED concurrent bytes (same size, original x-amz-meta-sha256): the verified upload still succeeds and
+#     a pull with the ledger restores the pushed versions; the pinned deep verify passes.
+step td30_race_forge_push_exit_1 1 mo "$RL/race-forge.json" FAKE_S3_RACE_REPUT=forge -- push --repo "$REPO" --ledger "$RL/race-forge.jsonl" --s3-prefix media/teka-v2-race-forge --retain-days 400 "${SB[@]}"
+step td30_race_forge_only_remote_new_version_v1 0 jok "$RL/race-forge.json" '{p["code"] for p in d["problems"]} == {"remote_new_version"} and {e["versionId"] for e in L} == {"v1"}' "$RL/race-forge.jsonl"
+cp "$RL/race-forge.jsonl" /root/race-forge-ledger.jsonl
+step td30_race_forge_pull_with_ledger 0 python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled-race --expect-snapshot-sha256 "$SNAP" --ledger /root/race-forge-ledger.jsonl --s3-prefix media/teka-v2-race-forge "${S3A[@]:0:2}" --s3-endpoint http://stand-in
+step td30_race_forge_pull_deep_verify_pinned 0 python3 -I "$T/teka_media_backup.py" verify --repo /root/pulled-race --snapshot latest --deep --identity /root/owner/identity.txt --expect-snapshot-sha256 "$SNAP"
+step td30_race_forge_pull_without_ledger_fails nz python3 -I "$T/teka_media_offsite.py" pull --to /root/pulled-race-nl --expect-snapshot-sha256 "$SNAP" --s3-prefix media/teka-v2-race-forge "${S3A[@]:0:2}" --s3-endpoint http://stand-in
+# (c) pull --ledger: a name only in the listing (never pushed by this host) is NOT fetched; notice + `attention`; exit 0.
+#     The same with a ledger that lacks an object the pinned snapshot references: pinned_snapshot_references_skipped (07-D NOTE-3).
+X64=$(printf 'e%.0s' $(seq 1 64))
+printf 'x' >/root/listing-only.bin
+aws --endpoint-url http://stand-in s3api put-object --bucket ovh-vps-db-backups-2026 --key "media/teka-v2-race-forge/objects/$X64.tar.age" --body /root/listing-only.bin --metadata "sha256=$(sha256sum /root/listing-only.bin | cut -d' ' -f1)" >>"$O/steps.log" 2>&1
+step td30_pull_ledger_skips_listing_only 0 bash -c "python3 -I '$T/teka_media_offsite.py' pull --to /root/pulled-skip --expect-snapshot-sha256 '$SNAP' --ledger /root/race-forge-ledger.jsonl --s3-prefix media/teka-v2-race-forge --s3-bucket ovh-vps-db-backups-2026 --s3-endpoint http://stand-in >/root/pulled-skip.json; rc=\$?; cat /root/pulled-skip.json; [ \$rc = 0 ]"
+step td30_pull_ledger_skip_reported_with_attention 0 jok /root/pulled-skip.json 'd["skippedNotInLedgerCount"] == 1 and d["notices"] == [{"code": "remote_not_in_ledger_skipped", "name": "objects/" + "e" * 64 + ".tar.age"}] and "attention" in d and d["byVersion"] == d["files"]'
+step td30_pull_ledger_skipped_file_not_fetched nz test -e "/root/pulled-skip/objects/$X64.tar.age"
+REFD=$(python3 -I -c 'import json,sys; s=json.load(open(sys.argv[1])); print(s["manifestDirs"][0]["object"])' "/root/pulled-race/snapshots/$(ls /root/pulled-race/snapshots | tail -1)")
+grep -vF "\"objects/$REFD\"" /root/race-forge-ledger.jsonl >/root/race-forge-ledger-minus1.jsonl
+step td30_pull_ledger_missing_referenced_object_fails 1 bash -c "python3 -I '$T/teka_media_offsite.py' pull --to /root/pulled-skip2 --expect-snapshot-sha256 '$SNAP' --ledger /root/race-forge-ledger-minus1.jsonl --s3-prefix media/teka-v2-race-forge --s3-bucket ovh-vps-db-backups-2026 --s3-endpoint http://stand-in >/root/pulled-skip2.json; rc=\$?; cat /root/pulled-skip2.json; exit \$rc"
+step td30_pull_ledger_missing_referenced_object_code 0 jok /root/pulled-skip2.json '{"code": "pinned_snapshot_references_skipped", "name": "objects/'"$REFD"'"} in d["problems"]'
+# (d) Review-6 MINOR-3/5: object lock on an UNVERSIONED bucket. The first push stores the object but its put returns no
+#     VersionId: refused (put_no_version_id, exit 4, nothing recorded). The rerun finds the object present but unrecorded:
+#     never adopted under lock without a VersionId (adopt_no_version_id, exit 4).
+step td30_unversioned_put_refused 4 mo "$RL/unv1.json" FAKE_S3_UNVERSIONED=1 -- push --repo "$REPO" --ledger "$RL/unv.jsonl" --s3-prefix media/teka-v2-unversioned --retain-days 400 "${SB[@]}"
+step td30_unversioned_put_code 0 jok "$RL/unv1.json" 'd["code"] == "put_no_version_id"'
+step td30_unversioned_nothing_recorded 0 bash -c "! grep -q '\"versionId\"' '$RL/unv.jsonl' && echo no ledger entry with a version"
+step td30_unversioned_adoption_refused 4 mo "$RL/unv2.json" FAKE_S3_UNVERSIONED=1 -- push --repo "$REPO" --ledger "$RL/unv.jsonl" --s3-prefix media/teka-v2-unversioned --retain-days 400 "${SB[@]}"
+step td30_unversioned_adoption_code 0 jok "$RL/unv2.json" 'd["code"] == "adopt_no_version_id"'
+# (e) Review-6 MINOR-5: a put whose output is not JSON (e.g. a proxy page) is never taken as verified.
+step td30_put_unparseable_refused 4 mo "$RL/garbage.json" FAKE_S3_PUT_STDOUT_GARBAGE=1 -- push --repo "$REPO" --ledger "$RL/garbage.jsonl" --s3-prefix media/teka-v2-garbage --retain-days 400 "${SB[@]}"
+step td30_put_unparseable_code 0 jok "$RL/garbage.json" 'd["code"] == "s3_put_unparseable"'
 
 journalctl --no-pager -o short-iso -u 'teka-v2-media*' >"$O/journal.txt" 2>&1
 cp /var/log/stub.log "$O/stub-last.log"

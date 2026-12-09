@@ -194,6 +194,8 @@ rc_run=0; bash "$WORK/tree/$KITREL/run.sh" run "${V1ARGS[@]}" --tools-image "$TO
 note "run.sh run exit $rc_run"
 # ---------------------------------------------------------------- 7. smoke + operator + B2
 note "operator.sh all"
+# Phase 07-D.1 (TD-33): the `run` rig's catalogs of the same tree are the B2 copy's forward references.
+export TEKA_RH_CATALOG_REF_DIR="$WORK/run/evidence"
 rc_op=0; bash "$WORK/tree/$KITREL/operator.sh" all "${V1ARGS[@]}" --tools-image "$TOOLS_REF" --operator-image "$OP_REF" --scope full --run-dir "$WORK/smoke" >"$OUT/operator-all.txt" 2>&1 || rc_op=$?
 note "operator.sh all exit $rc_op"
 
