@@ -1,190 +1,551 @@
 {
  "schema": "teka-audioqa-08-summary/1",
- "generatedAt": "2026-12-09T17:11:38.643705Z",
+ "generatedAt": "2026-12-09T20:27:15.132376Z",
  "totals": {
   "analysed": 4726,
-  "AUTO_PASS": 1758,
-  "AUTO_FAIL": 53,
-  "HUMAN_REVIEW_REQUIRED": 2915,
+  "AUTO_PASS": 936,
+  "AUTO_FAIL": 48,
+  "HUMAN_REVIEW_REQUIRED": 3742,
   "UNVERIFIED": 0,
   "correctedCandidates": 182,
   "notAnalysed": 0
  },
- "thresholdsSha256": "2fd9cb6fd1fa31236fbcde3d580f48915a17a0b71f40e7b7326c002143270396",
+ "thresholdsSha256": "4fcc2744bde2069f05a39138a4166f103245eb9a35632e4d6852477035546d02",
  "byMonth": {
   "december": {
-   "HUMAN_REVIEW_REQUIRED": 628,
-   "AUTO_PASS": 329,
-   "AUTO_FAIL": 23
+   "HUMAN_REVIEW_REQUIRED": 763,
+   "AUTO_FAIL": 16,
+   "AUTO_PASS": 201
   },
   "january": {
-   "HUMAN_REVIEW_REQUIRED": 528,
-   "AUTO_PASS": 314,
-   "AUTO_FAIL": 3
+   "HUMAN_REVIEW_REQUIRED": 710,
+   "AUTO_PASS": 133,
+   "AUTO_FAIL": 2
   },
   "november": {
-   "HUMAN_REVIEW_REQUIRED": 627,
-   "AUTO_PASS": 304,
-   "AUTO_FAIL": 9
+   "HUMAN_REVIEW_REQUIRED": 761,
+   "AUTO_FAIL": 12,
+   "AUTO_PASS": 167
   },
   "october": {
-   "HUMAN_REVIEW_REQUIRED": 608,
-   "AUTO_FAIL": 10,
-   "AUTO_PASS": 372
+   "HUMAN_REVIEW_REQUIRED": 777,
+   "AUTO_FAIL": 9,
+   "AUTO_PASS": 204
   },
   "september": {
-   "AUTO_PASS": 439,
-   "HUMAN_REVIEW_REQUIRED": 524,
-   "AUTO_FAIL": 8
+   "HUMAN_REVIEW_REQUIRED": 731,
+   "AUTO_FAIL": 9,
+   "AUTO_PASS": 231
   }
  },
  "byGrade": {
   "GS": {
-   "AUTO_PASS": 537,
-   "HUMAN_REVIEW_REQUIRED": 1026,
-   "AUTO_FAIL": 23
+   "HUMAN_REVIEW_REQUIRED": 1324,
+   "AUTO_FAIL": 22,
+   "AUTO_PASS": 240
   },
   "MS": {
-   "AUTO_PASS": 614,
-   "HUMAN_REVIEW_REQUIRED": 948,
-   "AUTO_FAIL": 20
+   "HUMAN_REVIEW_REQUIRED": 1293,
+   "AUTO_PASS": 271,
+   "AUTO_FAIL": 18
   },
   "PS": {
-   "HUMAN_REVIEW_REQUIRED": 941,
-   "AUTO_PASS": 607,
-   "AUTO_FAIL": 10
+   "HUMAN_REVIEW_REQUIRED": 1125,
+   "AUTO_PASS": 425,
+   "AUTO_FAIL": 8
   }
  },
  "byPriority": {
   "1": {
-   "AUTO_PASS": 196,
-   "HUMAN_REVIEW_REQUIRED": 372,
-   "AUTO_FAIL": 13
+   "HUMAN_REVIEW_REQUIRED": 545,
+   "AUTO_FAIL": 13,
+   "AUTO_PASS": 23
   },
   "2": {
-   "HUMAN_REVIEW_REQUIRED": 120,
-   "AUTO_PASS": 2,
-   "AUTO_FAIL": 3
+   "HUMAN_REVIEW_REQUIRED": 121,
+   "AUTO_FAIL": 4
   },
   "3": {
-   "AUTO_PASS": 619,
-   "HUMAN_REVIEW_REQUIRED": 912,
-   "AUTO_FAIL": 14
+   "AUTO_PASS": 388,
+   "HUMAN_REVIEW_REQUIRED": 1146,
+   "AUTO_FAIL": 11
   },
   "4": {
-   "HUMAN_REVIEW_REQUIRED": 11,
-   "AUTO_FAIL": 1,
-   "AUTO_PASS": 4
+   "HUMAN_REVIEW_REQUIRED": 13,
+   "AUTO_PASS": 3
   },
   "5": {
-   "HUMAN_REVIEW_REQUIRED": 255,
-   "AUTO_FAIL": 2,
-   "AUTO_PASS": 176
+   "HUMAN_REVIEW_REQUIRED": 339,
+   "AUTO_PASS": 91,
+   "AUTO_FAIL": 3
   },
   "6": {
-   "AUTO_PASS": 761,
-   "HUMAN_REVIEW_REQUIRED": 1245,
-   "AUTO_FAIL": 20
+   "HUMAN_REVIEW_REQUIRED": 1578,
+   "AUTO_PASS": 431,
+   "AUTO_FAIL": 17
   }
  },
  "byAssessmentClass": {
   "None": {
-   "HUMAN_REVIEW_REQUIRED": 11,
-   "AUTO_FAIL": 1,
-   "AUTO_PASS": 4
+   "HUMAN_REVIEW_REQUIRED": 13,
+   "AUTO_PASS": 3
   },
   "adult_guided": {
-   "HUMAN_REVIEW_REQUIRED": 427,
-   "AUTO_PASS": 198,
-   "AUTO_FAIL": 5
+   "HUMAN_REVIEW_REQUIRED": 469,
+   "AUTO_PASS": 158,
+   "AUTO_FAIL": 3
   },
   "audio_dependent": {
-   "AUTO_PASS": 657,
-   "HUMAN_REVIEW_REQUIRED": 1068,
-   "AUTO_FAIL": 15
+   "HUMAN_REVIEW_REQUIRED": 1322,
+   "AUTO_PASS": 402,
+   "AUTO_FAIL": 16
   },
   "visual": {
-   "AUTO_PASS": 899,
-   "HUMAN_REVIEW_REQUIRED": 1409,
-   "AUTO_FAIL": 32
+   "HUMAN_REVIEW_REQUIRED": 1938,
+   "AUTO_FAIL": 29,
+   "AUTO_PASS": 373
   }
  },
  "bySource": {
   "candidate-07d1": {
-   "HUMAN_REVIEW_REQUIRED": 11,
-   "AUTO_FAIL": 1,
-   "AUTO_PASS": 4
+   "HUMAN_REVIEW_REQUIRED": 13,
+   "AUTO_PASS": 3
   },
   "library": {
-   "AUTO_PASS": 1754,
-   "HUMAN_REVIEW_REQUIRED": 2904,
-   "AUTO_FAIL": 52
+   "HUMAN_REVIEW_REQUIRED": 3729,
+   "AUTO_FAIL": 48,
+   "AUTO_PASS": 933
   }
  },
  "filesWithCategory": {
-  "liaison": 981,
+  "unreliable_category": 2190,
+  "liaison": 971,
   "word_substituted": 876,
+  "phone_substituted": 875,
   "human_form": 766,
   "pause_missing": 660,
-  "phone_missing": 561,
-  "phone_substituted": 378,
-  "phone_added": 352,
+  "phone_missing": 614,
+  "click": 368,
+  "phone_added": 346,
+  "rate": 317,
   "word_missing": 265,
-  "rate": 216,
-  "true_peak": 177,
   "word_extra": 119,
+  "loudness": 81,
   "imitation": 57,
-  "loudness": 48,
-  "phones_many": 25,
   "soft_word": 25,
   "phoneme_slot": 16,
+  "phones_many": 10,
   "word_repeated": 1
  },
  "autoPassSample": [
   "MED2-P04-VOICE-GS-0914-A3-PROMPT@1",
-  "MED2-DEC-V-GS-1231-2-RETRY@1",
-  "MED2-JAN-V-MS-0111-2-RETRY@1",
-  "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-PROMPT@1",
-  "MED2-P04-VOICE-MS-0923-1-RETRY@1",
-  "MED2-P04-VOICE-PS-0925-A3-PROMPT@1",
-  "MED2-P04-VOICE-GS-0928-A1-HELP@1",
-  "MED2-OCT-V-MS-1019-1-INTRO@1",
+  "MED2-P04-VOICE-PS-0914-A3-HELP@1",
+  "MED2-P04-VOICE-GS-0916-A1-HELP@1",
+  "MED2-P04-VOICE-MS-0917-1-RETRY@1",
+  "MED2-OCT-V-GS-1006-1-RETRY@1",
+  "MED2-OCT-V-GS-1006-3-PROMPT@1",
+  "MED2-OCT-V-MS-1009-3-INTRO@1",
+  "MED2-OCT-V-GS-1015-2-PROMPT@1",
+  "MED2-OCT-V-PS-1020-2-HELP@1",
+  "MED2-NOV-V-GS-1110-2-PROMPT@1",
+  "MED2-DEC-V-GS-1204-1-POS@1",
+  "MED2-DEC-V-GS-1204-1-PROMPT@1",
+  "MED2-DEC-V-GS-1204-2-PROMPT@1",
+  "MED2-DEC-V-GS-1230-2-PROMPT@1",
+  "MED2-JAN-V-GS-0105-2-PROMPT@1",
+  "MED2-P04-V-MS-0901-1-POS@1",
+  "MED2-P04-V-MS-0901-1-PROMPT@1",
+  "MED2-P04-V-MS-0901-3-PROMPT@1",
+  "MED2-P04-VOICE-GS-0901-A1-PROMPT@1",
+  "MED2-P04-VOICE-GS-0901-A2-POS@1",
+  "MED2-P04-VOICE-GS-0901-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0901-A3-PROMPT@1",
+  "MED2-P04-VOICE-PS-0901-A2-INTRO@1",
+  "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-POS@1",
+  "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-PROMPT@1",
+  "MED2-PILOT-VOICE-PS-ECOUTE-POMME-HELP@1",
+  "MED2-PILOT-VOICE-PS-ECOUTE-POMME-PROMPT@1",
+  "MED2-P04-VOICE-GS-0904-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0904-A3-POS@1",
+  "MED2-P04-VOICE-PS-0908-A1-POS@1",
+  "MED2-P04-VOICE-PS-0908-A2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0909-1-HELP@1",
+  "MED2-P04-VOICE-MS-0909-1-POS@1",
+  "MED2-P04-VOICE-MS-0909-1-PROMPT@1",
+  "MED2-P04-VOICE-MS-0909-2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0909-3-POS@1",
+  "MED2-P04-VOICE-MS-0909-3-RETRY@1",
+  "MED2-P04-VOICE-GS-0910-A2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0910-2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0910-3-PROMPT@1",
+  "MED2-P04-VOICE-MS-0910-3-RETRY@1",
+  "MED2-P04-VOICE-PS-0910-A1-PROMPT@1",
+  "MED2-P04-VOICE-MS-0914-1-HELP@1",
+  "MED2-P04-VOICE-MS-0914-2-POS@1",
+  "MED2-P04-VOICE-MS-0914-3-PROMPT@1",
+  "MED2-P04-VOICE-MS-0915-1-POS@1",
+  "MED2-P04-VOICE-MS-0915-2-RETRY@1",
+  "MED2-P04-VOICE-GS-0916-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0918-A1-RETRY@1",
+  "MED2-P04-VOICE-GS-0918-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0918-A2-RETRY@1",
+  "MED2-P04-VOICE-PS-0921-A2-POS@1",
+  "MED2-P04-VOICE-PS-0921-A2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0922-1-POS@1",
+  "MED2-P04-VOICE-MS-0922-1-PROMPT@1",
+  "MED2-P04-VOICE-MS-0922-1-RETRY@1",
+  "MED2-P04-VOICE-MS-0923-1-POS@1",
+  "MED2-P04-VOICE-MS-0923-2-POS@1",
+  "MED2-P04-VOICE-PS-0923-A2-POS@1",
+  "MED2-P04-VOICE-PS-0923-A3-RETRY@1",
+  "MED2-P04-VOICE-GS-0924-A1-POS@1",
+  "MED2-P04-VOICE-MS-0925-2-HELP@1",
+  "MED2-P04-VOICE-MS-0925-2-RETRY@1",
+  "MED2-P04-VOICE-PS-0925-A1-RETRY@1",
+  "MED2-P04-VOICE-GS-0928-A1-POS@1",
+  "MED2-P04-VOICE-PS-0929-A2-HELP@1",
+  "MED2-P04-VOICE-PS-0929-A2-POS@1",
+  "MED2-P04-VOICE-PS-0929-A2-PROMPT@1",
+  "MED2-P04-VOICE-PS-0929-A3-HELP@1",
+  "MED2-OCT-V-MS-1001-2-PROMPT@1",
+  "MED2-OCT-V-PS-1001-1-RETRY@1",
+  "MED2-OCT-V-PS-1001-2-RETRY@1",
+  "MED2-OCT-V-GS-1005-3-INTRO@1",
+  "MED2-OCT-V-MS-1005-2-HELP@1",
+  "MED2-OCT-V-MS-1005-3-POS@1",
+  "MED2-OCT-V-PS-1006-2-PROMPT@1",
+  "MED2-OCT-V-PS-1006-3-HELP@1",
+  "MED2-OCT-V-PS-1006-3-PROMPT@1",
+  "MED2-OCT-V-MS-1009-2-POS@1",
+  "MED2-OCT-V-PS-1012-2-PROMPT@1",
+  "MED2-OCT-V-MS-1013-2-HELP@1",
+  "MED2-OCT-V-PS-1015-1-PROMPT@1",
+  "MED2-OCT-V-GS-1016-3-HELP@1",
+  "MED2-OCT-V-GS-1016-3-POS@1",
+  "MED2-OCT-V-GS-1016-3-PROMPT@1",
+  "MED2-OCT-V-MS-1019-1-PROMPT@1",
+  "MED2-OCT-V-MS-1019-1-RETRY@1",
   "MED2-OCT-V-PS-1019-2-PROMPT@1",
+  "MED2-OCT-V-GS-1021-3-RETRY@1",
+  "MED2-OCT-V-PS-1021-3-PROMPT@1",
+  "MED2-OCT-V-GS-1026-1-RETRY@1",
+  "MED2-OCT-V-GS-1026-2-RETRY@1",
+  "MED2-OCT-V-PS-1026-1-POS@1",
+  "MED2-OCT-V-PS-1026-1-PROMPT@1",
+  "MED2-OCT-V-MS-1027-1-POS@1",
+  "MED2-OCT-V-MS-1027-1-PROMPT@1",
   "MED2-OCT-V-GS-1028-2-POS@1",
-  "MED2-NOV-V-MS-1116-1-PROMPT@1",
-  "MED2-NOV-V-PS-1120-2-HELP@1",
-  "MED2-NOV-V-GS-1126-1-POS@1",
-  "MED2-DEC-V-MS-1201-2-RETRY@1",
-  "MED2-DEC-V-PS-1216-1-HELP@1",
-  "MED2-DEC-V-MS-1231-2-POS@1",
-  "MED2-P04-V-MS-0904-2-POS@1",
-  "MED2-OCT-V-PS-1013-2-RETRY@1",
-  "MED2-OCT-V-MS-1028-2-RETRY@1",
-  "MED2-OCT-V-GS-1029-1-RETRY@1",
-  "MED2-NOV-V-MS-1110-2-HELP@1",
-  "MED2-NOV-V-GS-1116-3-HELP@1",
-  "MED2-NOV-V-PS-1124-1-INTRO@1",
-  "MED2-DEC-V-GS-1210-2-POS@1",
-  "MED2-DEC-V-PS-1218-3-INTRO@1",
-  "MED2-JAN-V-GS-0107-2-RETRY@1",
-  "MED2-JAN-V-PS-0107-3-HELP@1",
-  "MED2-JAN-V-MS-0112-3-HELP@1",
-  "MED2-JAN-V-GS-0121-2-HELP@1",
-  "MED2-JAN-V-PS-0127-3-INTRO@1"
+  "MED2-OCT-V-PS-1028-1-POS@1",
+  "MED2-OCT-V-PS-1028-2-PROMPT@1",
+  "MED2-OCT-V-PS-1028-3-RETRY@1",
+  "MED2-OCT-V-PS-1030-1-POS@1",
+  "MED2-NOV-V-GS-1102-2-HELP@1",
+  "MED2-NOV-V-GS-1102-2-POS@1",
+  "MED2-NOV-V-GS-1104-3-INTRO@1",
+  "MED2-NOV-V-MS-1104-1-RETRY@1",
+  "MED2-NOV-V-MS-1104-2-HELP@1",
+  "MED2-NOV-V-MS-1104-2-PROMPT@1",
+  "MED2-NOV-V-PS-1104-2-PROMPT@1",
+  "MED2-NOV-V-MS-1105-2-HELP@1",
+  "MED2-NOV-V-MS-1109-2-PROMPT@1",
+  "MED2-NOV-V-PS-1110-1-POS@1",
+  "MED2-NOV-V-PS-1110-3-PROMPT@1",
+  "MED2-NOV-V-PS-1111-1-POS@1",
+  "MED2-NOV-V-GS-1116-2-HELP@1",
+  "MED2-NOV-V-GS-1116-2-INTRO@1",
+  "MED2-NOV-V-PS-1116-2-POS@1",
+  "MED2-NOV-V-MS-1118-1-INTRO@1",
+  "MED2-NOV-V-PS-1118-1-RETRY@1",
+  "MED2-NOV-V-PS-1120-1-HELP@1",
+  "MED2-NOV-V-MS-1124-1-HELP@1",
+  "MED2-NOV-V-MS-1124-2-HELP@1",
+  "MED2-NOV-V-GS-1125-1-RETRY@1",
+  "MED2-NOV-V-GS-1125-2-PROMPT@1",
+  "MED2-NOV-V-MS-1125-2-HELP@1",
+  "MED2-NOV-V-MS-1125-3-POS@1",
+  "MED2-NOV-V-MS-1125-3-PROMPT@1",
+  "MED2-NOV-V-PS-1125-1-HELP@1",
+  "MED2-NOV-V-PS-1125-1-PROMPT@1",
+  "MED2-NOV-V-GS-1126-2-PROMPT@1",
+  "MED2-NOV-V-MS-1127-2-HELP@1",
+  "MED2-NOV-V-MS-1130-3-INTRO@1",
+  "MED2-NOV-V-MS-1130-3-RETRY@1",
+  "MED2-DEC-V-GS-1201-2-POS@1",
+  "MED2-DEC-V-GS-1201-2-PROMPT@1",
+  "MED2-DEC-V-GS-1201-3-POS@1",
+  "MED2-DEC-V-GS-1201-3-PROMPT@1",
+  "MED2-DEC-V-MS-1201-2-POS@1",
+  "MED2-DEC-V-MS-1201-3-RETRY@1",
+  "MED2-DEC-V-PS-1201-1-RETRY@1",
+  "MED2-DEC-V-PS-1201-2-POS@1",
+  "MED2-DEC-V-GS-1203-2-HELP@1",
+  "MED2-DEC-V-MS-1203-2-POS@1",
+  "MED2-DEC-V-PS-1203-1-HELP@1",
+  "MED2-DEC-V-PS-1203-2-RETRY@1",
+  "MED2-DEC-V-PS-1203-3-HELP@1",
+  "MED2-DEC-V-PS-1203-3-RETRY@1",
+  "MED2-DEC-V-GS-1204-3-INTRO@1",
+  "MED2-DEC-V-MS-1204-2-POS@1",
+  "MED2-DEC-V-MS-1204-2-PROMPT@1",
+  "MED2-DEC-V-PS-1204-1-HELP@1",
+  "MED2-DEC-V-PS-1204-2-POS@1",
+  "MED2-DEC-V-GS-1207-1-PROMPT@1",
+  "MED2-DEC-V-GS-1207-1-RETRY@1",
+  "MED2-DEC-V-GS-1207-2-POS@1",
+  "MED2-DEC-V-GS-1207-2-PROMPT@1",
+  "MED2-DEC-V-PS-1207-1-PROMPT@1",
+  "MED2-DEC-V-PS-1207-2-HELP@1",
+  "MED2-DEC-V-PS-1207-2-PROMPT@1",
+  "MED2-DEC-V-PS-1207-3-RETRY@1",
+  "MED2-DEC-V-PS-1216-1-PROMPT@1",
+  "MED2-DEC-V-GS-1221-2-HELP@1",
+  "MED2-DEC-V-PS-1221-1-POS@1",
+  "MED2-DEC-V-MS-1222-1-POS@1",
+  "MED2-DEC-V-GS-1223-1-POS@1",
+  "MED2-DEC-V-GS-1223-2-POS@1",
+  "MED2-DEC-V-GS-1223-2-PROMPT@1",
+  "MED2-DEC-V-MS-1223-2-PROMPT@1",
+  "MED2-DEC-V-PS-1223-2-RETRY@1",
+  "MED2-DEC-V-MS-1231-3-POS@1",
+  "MED2-DEC-V-MS-1231-3-RETRY@1",
+  "MED2-JAN-V-GS-0105-2-HELP@1",
+  "MED2-JAN-V-GS-0105-3-HELP@1",
+  "MED2-JAN-V-MS-0115-2-PROMPT@1",
+  "MED2-JAN-V-PS-0115-1-PROMPT@1",
+  "MED2-JAN-V-GS-0120-2-INTRO@1",
+  "MED2-JAN-V-GS-0120-2-PROMPT@1",
+  "MED2-JAN-V-MS-0128-1-HELP@1",
+  "MED2-JAN-V-PS-0128-2-POS@1",
+  "MED2-P04-V-MS-0902-3-HELP@1",
+  "MED2-P04-VOICE-GS-0902-A1-HELP@1",
+  "MED2-P04-VOICE-GS-0902-A3-RETRY@1",
+  "MED2-P04-V-MS-0907-1-RETRY@1",
+  "MED2-P04-V-MS-0907-3-RETRY@1",
+  "MED2-P04-VOICE-GS-0907-A2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0908-1-HELP@1",
+  "MED2-P04-VOICE-PS-0909-A1-PROMPT@1",
+  "MED2-P04-VOICE-MS-0911-1-PROMPT@1",
+  "MED2-P04-VOICE-PS-0911-A2-HELP@1",
+  "MED2-P04-VOICE-PS-0914-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0915-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0915-A3-HELP@1",
+  "MED2-P04-VOICE-GS-0915-A3-RETRY@1",
+  "MED2-P04-VOICE-GS-0917-A3-PROMPT@1",
+  "MED2-P04-VOICE-MS-0918-1-HELP@1",
+  "MED2-P04-VOICE-MS-0918-2-POS@1",
+  "MED2-P04-VOICE-MS-0921-1-HELP@1",
+  "MED2-P04-VOICE-GS-0922-A3-RETRY@1",
+  "MED2-P04-VOICE-PS-0922-A2-PROMPT@1",
+  "MED2-P04-VOICE-MS-0924-2-POS@1",
+  "MED2-P04-VOICE-MS-0924-2-PROMPT@1",
+  "MED2-P04-VOICE-PS-0924-A2-PROMPT@1",
+  "MED2-P04-VOICE-GS-0925-A2-RETRY@1",
+  "MED2-P04-VOICE-GS-0925-A3-POS@1",
+  "MED2-P04-VOICE-GS-0925-A3-RETRY@1",
+  "MED2-P04-VOICE-MS-0929-3-RETRY@1",
+  "MED2-P04-VOICE-PS-0930-A1-POS@1",
+  "MED2-OCT-V-PS-1002-1-PROMPT@1",
+  "MED2-OCT-V-PS-1002-2-PROMPT@1",
+  "MED2-OCT-V-PS-1005-3-PROMPT@1",
+  "MED2-OCT-V-MS-1006-1-PROMPT@1",
+  "MED2-OCT-V-MS-1006-3-PROMPT@1",
+  "MED2-OCT-V-MS-1007-1-PROMPT@1",
+  "MED2-OCT-V-PS-1007-1-HELP@1",
+  "MED2-OCT-V-PS-1007-2-HELP@1",
+  "MED2-OCT-V-PS-1007-2-POS@1",
+  "MED2-OCT-V-PS-1007-3-PROMPT@1",
+  "MED2-OCT-V-GS-1009-3-POS@1",
+  "MED2-OCT-V-GS-1014-1-INTRO@1",
+  "MED2-OCT-V-GS-1014-1-POS@1",
+  "MED2-OCT-V-GS-1014-2-PROMPT@1",
+  "MED2-OCT-V-MS-1015-1-HELP@1",
+  "MED2-OCT-V-MS-1015-2-POS@1",
+  "MED2-OCT-V-GS-1016-1-POS@1",
+  "MED2-OCT-V-MS-1021-2-PROMPT@1",
+  "MED2-OCT-V-MS-1021-3-POS@1",
+  "MED2-OCT-V-MS-1021-3-PROMPT@1",
+  "MED2-OCT-V-MS-1022-3-POS@1",
+  "MED2-OCT-V-PS-1022-3-HELP@1",
+  "MED2-OCT-V-MS-1023-1-PROMPT@1",
+  "MED2-OCT-V-MS-1023-2-PROMPT@1",
+  "MED2-OCT-V-MS-1023-2-RETRY@1",
+  "MED2-OCT-V-PS-1023-1-PROMPT@1",
+  "MED2-OCT-V-GS-1027-2-HELP@1",
+  "MED2-OCT-V-PS-1027-1-RETRY@1",
+  "MED2-OCT-V-MS-1028-2-HELP@1",
+  "MED2-OCT-V-GS-1029-2-RETRY@1",
+  "MED2-OCT-V-GS-1029-3-HELP@1",
+  "MED2-OCT-V-PS-1029-1-RETRY@1",
+  "MED2-OCT-V-PS-1029-2-RETRY@1",
+  "MED2-NOV-V-MS-1102-1-RETRY@1",
+  "MED2-NOV-V-MS-1102-2-PROMPT@1",
+  "MED2-NOV-V-GS-1103-1-RETRY@1",
+  "MED2-NOV-V-GS-1106-3-POS@1",
+  "MED2-NOV-V-MS-1106-3-PROMPT@1",
+  "MED2-NOV-V-PS-1106-2-RETRY@1",
+  "MED2-NOV-V-PS-1106-3-HELP@1",
+  "MED2-NOV-V-PS-1106-3-POS@1",
+  "MED2-NOV-V-MS-1109-3-POS@1",
+  "MED2-NOV-V-PS-1109-2-RETRY@1",
+  "MED2-NOV-V-PS-1109-3-HELP@1",
+  "MED2-NOV-V-MS-1113-2-PROMPT@1",
+  "MED2-NOV-V-GS-1117-3-HELP@1",
+  "MED2-NOV-V-PS-1119-2-HELP@1",
+  "MED2-NOV-V-MS-1120-3-POS@1",
+  "MED2-NOV-V-MS-1123-3-POS@1",
+  "MED2-NOV-V-GS-1124-1-POS@1",
+  "MED2-NOV-V-GS-1124-3-POS@1",
+  "MED2-NOV-V-PS-1124-2-RETRY@1",
+  "MED2-NOV-V-MS-1126-1-PROMPT@1",
+  "MED2-NOV-V-PS-1127-1-POS@1",
+  "MED2-DEC-V-GS-1202-1-RETRY@1",
+  "MED2-DEC-V-MS-1202-2-HELP@1",
+  "MED2-DEC-V-PS-1202-1-POS@1",
+  "MED2-DEC-V-PS-1202-2-PROMPT@1",
+  "MED2-DEC-V-MS-1204-3-POS@1",
+  "MED2-DEC-V-MS-1207-1-RETRY@1",
+  "MED2-DEC-V-MS-1207-2-RETRY@1",
+  "MED2-DEC-V-MS-1208-2-INTRO@1",
+  "MED2-DEC-V-PS-1208-2-POS@1",
+  "MED2-DEC-V-MS-1210-3-PROMPT@1",
+  "MED2-DEC-V-MS-1214-3-HELP@1",
+  "MED2-DEC-V-PS-1216-3-POS@1",
+  "MED2-DEC-V-GS-1217-1-RETRY@1",
+  "MED2-DEC-V-MS-1217-3-HELP@1",
+  "MED2-DEC-V-PS-1217-1-POS@1",
+  "MED2-DEC-V-MS-1221-3-RETRY@1",
+  "MED2-DEC-V-GS-1224-1-POS@1",
+  "MED2-DEC-V-MS-1224-1-POS@1",
+  "MED2-DEC-V-PS-1224-1-HELP@1",
+  "MED2-DEC-V-PS-1228-1-HELP@1",
+  "MED2-DEC-V-PS-1228-1-POS@1",
+  "MED2-DEC-V-GS-1229-2-POS@1",
+  "MED2-DEC-V-MS-1229-3-HELP@1",
+  "MED2-DEC-V-PS-1229-1-INTRO@1",
+  "MED2-DEC-V-PS-1229-1-RETRY@1",
+  "MED2-DEC-V-PS-1229-2-POS@1",
+  "MED2-DEC-V-PS-1229-3-RETRY@1",
+  "MED2-DEC-V-PS-1230-2-POS@1",
+  "MED2-DEC-V-PS-1230-2-PROMPT@1",
+  "MED2-JAN-V-MS-0105-2-PROMPT@1",
+  "MED2-JAN-V-MS-0105-3-PROMPT@1",
+  "MED2-JAN-V-PS-0106-3-INTRO@1",
+  "MED2-JAN-V-GS-0107-1-POS@1",
+  "MED2-JAN-V-GS-0107-3-POS@1",
+  "MED2-JAN-V-PS-0107-3-INTRO@1",
+  "MED2-JAN-V-GS-0111-2-PROMPT@1",
+  "MED2-JAN-V-GS-0112-2-HELP@1",
+  "MED2-JAN-V-MS-0113-2-POS@1",
+  "MED2-JAN-V-MS-0113-2-PROMPT@1",
+  "MED2-JAN-V-PS-0113-1-PROMPT@1",
+  "MED2-JAN-V-PS-0113-3-POS@1",
+  "MED2-JAN-V-PS-0114-1-PROMPT@1",
+  "MED2-JAN-V-GS-0115-2-PROMPT@1",
+  "MED2-JAN-V-MS-0115-3-HELP@1",
+  "MED2-JAN-V-MS-0115-3-INTRO@1",
+  "MED2-JAN-V-PS-0115-3-HELP@1",
+  "MED2-JAN-V-PS-0118-1-POS@1",
+  "MED2-JAN-V-GS-0120-3-INTRO@1",
+  "MED2-JAN-V-GS-0120-3-POS@1",
+  "MED2-JAN-V-MS-0120-2-PROMPT@1",
+  "MED2-JAN-V-PS-0120-2-POS@1",
+  "MED2-JAN-V-MS-0121-1-POS@1",
+  "MED2-JAN-V-PS-0121-2-HELP@1",
+  "MED2-JAN-V-PS-0121-3-POS@1",
+  "MED2-JAN-V-GS-0122-2-HELP@1",
+  "MED2-JAN-V-PS-0122-1-PROMPT@1",
+  "MED2-JAN-V-PS-0122-2-HELP@1",
+  "MED2-JAN-V-GS-0127-3-INTRO@1",
+  "MED2-JAN-V-MS-0127-3-PROMPT@1",
+  "MED2-JAN-V-PS-0127-3-INTRO@1",
+  "MED2-JAN-V-PS-0128-3-POS@1",
+  "MED2-JAN-V-GS-0129-3-POS@1",
+  "MED2-JAN-V-MS-0129-2-HELP@1",
+  "MED2-JAN-V-MS-0129-3-POS@1",
+  "MED2-JAN-V-PS-0129-1-HELP@1",
+  "MED2-JAN-V-PS-0129-2-POS@1"
  ],
+ "autoPassSamplePlan": {
+  "GS|audio|optvar": {
+   "autoPass": 87,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "GS|audio|plain": {
+   "autoPass": 28,
+   "sampled": 28,
+   "boundIfZeroDefects": 0.101
+  },
+  "GS|other|optvar": {
+   "autoPass": 115,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "GS|other|plain": {
+   "autoPass": 10,
+   "sampled": 10,
+   "boundIfZeroDefects": 0.259
+  },
+  "MS|audio|optvar": {
+   "autoPass": 69,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "MS|audio|plain": {
+   "autoPass": 31,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "MS|other|optvar": {
+   "autoPass": 144,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "MS|other|plain": {
+   "autoPass": 27,
+   "sampled": 27,
+   "boundIfZeroDefects": 0.105
+  },
+  "PS|audio|optvar": {
+   "autoPass": 124,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "PS|audio|plain": {
+   "autoPass": 63,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "PS|other|optvar": {
+   "autoPass": 180,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  },
+  "PS|other|plain": {
+   "autoPass": 58,
+   "sampled": 29,
+   "boundIfZeroDefects": 0.098
+  }
+ },
+ "autoPassSampleNote": "defect rate among AUTO_PASS per stratum, one-sided 95 %: 0 defects in n=29 -> <=10 %, n=59 -> <=5 %, n=299 -> <=1 %; not the false-acceptance rate of the check",
+ "unreliableRouted": {
+  "liaison_obligatory": 1019,
+  "liaison_forbidden": 632,
+  "number": 906,
+  "plus": 241
+ },
  "notAnalysed": [],
  "lingrefSuspectedAgreement": {
   "note": "text-level predictions checked acoustically; neither side is ground truth; confirmed = a phone-level finding on that word at a phone where request and expected form differ; inconclusive = only word-level or human-form findings (listen); not_confirmed = no finding",
   "counts": {
    "not_confirmed": 18,
-   "confirmed": 49,
-   "inconclusive": 117
+   "confirmed": 50,
+   "inconclusive": 116
   },
   "files": 141,
   "fileStatus": {
-   "AUTO_PASS": 8,
-   "HUMAN_REVIEW_REQUIRED": 173,
-   "AUTO_FAIL": 3
+   "HUMAN_REVIEW_REQUIRED": 180,
+   "AUTO_FAIL": 4
   },
   "rows": [
    {
@@ -192,7 +553,7 @@
     "surface": "trois",
     "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-P04-VOICE-MS-0921-1-POS@1",
@@ -248,7 +609,7 @@
     "surface": "trois",
     "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-DEC-V-GS-1204-1-HELP@1",
@@ -262,7 +623,7 @@
     "surface": "trait",
     "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-DEC-V-MS-1215-2-PROMPT@1",
@@ -276,7 +637,7 @@
     "surface": "trois",
     "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-JAN-V-GS-0106-1-INTRO@1",
@@ -290,14 +651,14 @@
     "surface": "trois",
     "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-JAN-V-MS-0106-3-POS@1",
     "surface": "trois",
     "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-JAN-V-MS-0125-3-INTRO@1",
@@ -318,7 +679,7 @@
     "surface": "trois",
     "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-P04-VOICE-GS-0910-A3-HELP@1",
@@ -359,8 +720,8 @@
     "id": "MED2-P04-VOICE-MS-0915-3-HELP@1",
     "surface": "coud",
     "rule": "LR-FOREIGN-PHONE",
-    "acoustic": "confirmed",
-    "status": "HUMAN_REVIEW_REQUIRED"
+    "acoustic": "inconclusive",
+    "status": "AUTO_FAIL"
    },
    {
     "id": "MED2-P04-VOICE-PS-0916-A2-PROMPT@1",
@@ -394,8 +755,8 @@
     "id": "MED2-P04-VOICE-GS-0924-A3-RETRY@1",
     "surface": "coud",
     "rule": "LR-FOREIGN-PHONE",
-    "acoustic": "confirmed",
-    "status": "HUMAN_REVIEW_REQUIRED"
+    "acoustic": "inconclusive",
+    "status": "AUTO_FAIL"
    },
    {
     "id": "MED2-P04-VOICE-PS-0924-A1-HELP@1",
@@ -416,7 +777,7 @@
     "surface": "l’ananas",
     "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
     "acoustic": "not_confirmed",
-    "status": "AUTO_PASS"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-OCT-V-PS-1002-2-HELP@1",
@@ -436,21 +797,21 @@
     "id": "MED2-OCT-V-GS-1016-2-HELP@1",
     "surface": "pull",
     "rule": "LR-FOREIGN-PHONE",
-    "acoustic": "inconclusive",
+    "acoustic": "confirmed",
     "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-OCT-V-GS-1016-2-PROMPT@1",
     "surface": "pull",
     "rule": "LR-FOREIGN-PHONE",
-    "acoustic": "inconclusive",
+    "acoustic": "confirmed",
     "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-OCT-V-GS-1016-2-RETRY@1",
     "surface": "pull",
     "rule": "LR-FOREIGN-PHONE",
-    "acoustic": "inconclusive",
+    "acoustic": "confirmed",
     "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
@@ -1347,7 +1708,7 @@
     "surface": "haut",
     "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
     "acoustic": "confirmed",
-    "status": "AUTO_FAIL"
+    "status": "HUMAN_REVIEW_REQUIRED"
    },
    {
     "id": "MED2-JAN-V-GS-0115-3-POS@1",

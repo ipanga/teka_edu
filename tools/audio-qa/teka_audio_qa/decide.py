@@ -264,7 +264,9 @@ def unreliable_hits(exp, T):
         rules = [r for r in (w.get("rule") or "").split(",") if r]
         for cat, spec in U.get("categories", {}).items():
             if any(r.startswith(tuple(spec.get("rulePrefixes", []))) and r not in spec.get("exclude", [])
-                   for r in rules) or (spec.get("liaisonAfter") and w.get("liaisonAfter") in spec["liaisonAfter"]):
+                   for r in rules) or (spec.get("liaisonAfter") and w.get("liaisonAfter") in spec["liaisonAfter"]) \
+                    or ((w.get("display") or "").lower().strip("’'") in spec.get("surfaces", [])) \
+                    or (spec.get("digits") and any(ch.isdigit() for ch in (w.get("display") or ""))):
                 out.append({"category": cat, "word": w.get("display"), "index": wi})
                 break
     return out

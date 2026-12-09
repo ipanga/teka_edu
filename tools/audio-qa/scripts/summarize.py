@@ -16,6 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from teka_audio_qa import decide as D  # noqa: E402
 
+SAMPLE_N = 29
+
 CAT_FR = {"integrity": "intégrité", "format": "format", "clipping": "écrêtage", "true_peak": "crête vraie",
           "loudness": "niveau sonore", "truncation": "coupure / bord abrupt", "unexpected_silence": "silence inattendu",
           "click": "clic", "human_track": "piste humaine (phonème isolé / son réel)", "analysis": "analyse incomplète",
@@ -23,7 +25,8 @@ CAT_FR = {"integrity": "intégrité", "format": "format", "clipping": "écrêtag
           "word_missing": "mot manquant", "word_extra": "mot en trop", "word_substituted": "mot remplacé",
           "word_repeated": "mot répété", "word_truncated": "fin de phrase manquante", "phone_missing": "phonème manquant",
           "phone_added": "phonème ajouté", "phone_substituted": "phonème remplacé", "liaison": "liaison",
-          "phones_many": "nombreux écarts phonémiques", "rate": "débit", "pause_missing": "pause manquante"}
+          "phones_many": "nombreux écarts phonémiques", "rate": "débit", "pause_missing": "pause manquante",
+          "unreliable_category": "catégorie non fiable", "human_form": "forme à valider à l'écoute"}
 
 
 def expected_str(exp):
@@ -83,17 +86,30 @@ def main(work, docs, corrections=None):
                     "lessons": it.get("lessons", []), "text": it["canonicalText"], "expected": expected_str(ev.get("expect")),
                     "asrText": (ev.get("asr") or {}).get("text"), "status": d["status"], "findings": d["findings"],
                     "evidenceKey": ev.get("key"), "decisionKey": d.get("decisionKey"), "rateMsPerPhone": ev.get("rateMsPerPhone"),
-                    "corrected": corr.get(it["id"], []), "sampled": False})
+                    "corrected": corr.get(it["id"], []), "sampled": False,
+                    "notCertified": T.get("unreliable", {}).get("neverCertifiedByAutoPass", []),
+                    "optionalVariation": any(w.get("liaisonAfter") == "optional" or "LR-SCHWA-OPTIONAL" in (w.get("rule") or "")
+                                             for w in (ev.get("expect") or {}).get("words", []))})
         if it.get("lingrefSuspected"):
             out[-1]["lingrefSuspected"] = lingref_agreement(out[-1], it["lingrefSuspected"])
-    rng = random.Random(20261211)
+    # AUTO_PASS sample (review 2026-12-09): strata = grade x audio-dependent x « optional-variation risk » (optional
+    # liaison or optional schwa in the expectation); n = min(29, stratum size). 0 defects heard in n = 29 bounds the
+    # stratum's defect rate among AUTO_PASS files at <= 10 % (one-sided 95 %): 1 - 0.05**(1/n). It measures the
+    # defect rate AMONG AUTO_PASS, not the false-acceptance rate of the check.
+    rng = random.Random(20261214)
     strata = defaultdict(list)
     for o in out:
         if o["status"] == "AUTO_PASS":
-            strata[(o["month"], o["grade"])].append(o)
+            o["stratum"] = "%s|%s|%s" % (o["grade"], "audio" if o["assessmentClass"] == "audio_dependent" else "other",
+                                         "optvar" if o.get("optionalVariation") else "plain")
+            strata[o["stratum"]].append(o)
+    sample_plan = {}
     for k in sorted(strata):
-        for o in rng.sample(strata[k], min(2, len(strata[k]))):
+        n = min(SAMPLE_N, len(strata[k]))
+        for o in rng.sample(sorted(strata[k], key=lambda x: x["id"]), n):
             o["sampled"] = True
+        sample_plan[k] = {"autoPass": len(strata[k]), "sampled": n,
+                          "boundIfZeroDefects": round(1 - 0.05 ** (1 / n), 3) if n else None}
     tot = Counter(o["status"] for o in out)
     totals = {"analysed": len(out), "AUTO_PASS": tot["AUTO_PASS"], "AUTO_FAIL": tot["AUTO_FAIL"],
               "HUMAN_REVIEW_REQUIRED": tot["HUMAN_REVIEW_REQUIRED"], "UNVERIFIED": tot["UNVERIFIED"],
@@ -113,7 +129,12 @@ def main(work, docs, corrections=None):
             "thresholdsSha256": T["_sha256"], "byMonth": by(lambda o: o["month"]), "byGrade": by(lambda o: o["grade"]),
             "byPriority": by(lambda o: o["priority"]), "byAssessmentClass": by(lambda o: o["assessmentClass"]),
             "bySource": by(lambda o: o["source"]), "filesWithCategory": dict(cats.most_common()),
-            "autoPassSample": [o["id"] for o in out if o["sampled"]], "notAnalysed": missing}
+            "autoPassSample": [o["id"] for o in out if o["sampled"]], "autoPassSamplePlan": sample_plan,
+            "autoPassSampleNote": "defect rate among AUTO_PASS per stratum, one-sided 95 %: 0 defects in n=29 -> <=10 %, "
+                                  "n=59 -> <=5 %, n=299 -> <=1 %; not the false-acceptance rate of the check",
+            "unreliableRouted": dict(Counter(c for o in out for f in o["findings"] if f["category"] == "unreliable_category"
+                                             for c in (f.get("measurements") or {}).get("categories", []))),
+            "notAnalysed": missing}
     seen, agree = set(), Counter()
     rows = []
     for o in out:
@@ -154,6 +175,10 @@ def markdown(s):
     a = s["lingrefSuspectedAgreement"]
     L += ["", "### lingref suspected defects, acoustic check", "", a["note"] + ".", "",
           "Files: %d; per suspected word: %s; file status: %s." % (a["files"], a["counts"], a["fileStatus"]), ""]
+    L += ["### Unreliable categories routed to humans (files per category)", "", json.dumps(s["unreliableRouted"],
+          ensure_ascii=False), "", "### AUTO_PASS listening sample (risk-stratified)", "", s["autoPassSampleNote"] + ".", "",
+          "| stratum | AUTO_PASS | sampled | bound if 0 defects |", "|---|---|---|---|"]
+    L += ["| %s | %d | %d | %s |" % (k, v["autoPass"], v["sampled"], v["boundIfZeroDefects"]) for k, v in s["autoPassSamplePlan"].items()]
     return "\n".join(L) + "\n"
 
 

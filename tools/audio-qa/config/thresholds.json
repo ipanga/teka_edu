@@ -142,7 +142,31 @@
      "LR-NUM-",
      "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
      "LR-LIAISON-FORBIDDEN-NUMERAL"
-    ]
+    ],
+    "surfaces": [
+     "deux",
+     "trois",
+     "quatre",
+     "cinq",
+     "six",
+     "sept",
+     "huit",
+     "neuf",
+     "dix",
+     "onze",
+     "douze",
+     "treize",
+     "quatorze",
+     "quinze",
+     "seize",
+     "vingt",
+     "trente",
+     "cent",
+     "mille",
+     "zéro"
+    ],
+    "digits": true,
+    "note": "« un/une » not matched (mostly articles): numeric « un » is NOT routed by this rule"
    },
    "liaison_obligatory": {
     "rulePrefixes": [
