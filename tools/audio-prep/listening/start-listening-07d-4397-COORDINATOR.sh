@@ -7,6 +7,9 @@ set -u
 C=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07c/audio
 E=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07d/audio
 mkdir -p "$E/logs"
+if [ -f "$E/logs/server-4397.pid" ] && ps -p "$(cat "$E/logs/server-4397.pid")" -o command= 2>/dev/null | grep -q "http.server 4397.*phase07d/audio/site"; then
+  echo "déjà en marche : http://127.0.0.1:4397/"; exit 0
+fi
 if [ -f "$C/logs/server-4397.pid" ]; then
   P=$(cat "$C/logs/server-4397.pid")
   if ps -p "$P" -o command= 2>/dev/null | grep -q "http.server 4397"; then kill "$P"; sleep 1; fi
