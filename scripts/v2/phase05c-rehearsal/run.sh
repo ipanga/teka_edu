@@ -289,6 +289,10 @@ learner_hid() { python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])
 LEARNER_V1_RELS="public.learning_session public.activity_event public.session_day_binding public.published_lesson public.lesson_revision"
 HOUSEHOLD_RELS="public.household public.household_membership public.household_invitation public.child_profile public.child_enrollment public.child_grant public.invitation_child_grant"
 LEARNER_V2_RELS="teka_v2_pilot.lesson_attempt teka_v2_pilot.attempt_event teka_v2.child_grade_enrollment"
+# Phase 07-D.1 (review): 0031's side table of not-assessed records. Compared for identity with the learner relations, NOT
+# required non-empty: the rig's learner writes no skip (a side row would make the 0031 down chain refuse on this rig by
+# design); the refusal with a record is proven on a seeded B2 copy (operator.sh B2_REFUSES_WITH_ROWS).
+LEARNER_V2_SIDE_RELS="teka_v2_pilot.attempt_not_assessed"
 fp_equal_rels() { # fp_equal_rels A B REL...: each named relation identical (rows + digest) in both fingerprints
   local a=$1 b=$2 r; shift 2
   for r in "$@"; do $EV fp-equal "$a" "$b" "$r" >/dev/null || { echo "changed: $r"; return 1; }; done
@@ -409,7 +413,7 @@ rehearse() {
   step v1_data_preserved_after_rollback $EV fp-subset "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" public.
   step v1_household_and_learning_identical_since_pre fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-rollback.json" $HOUSEHOLD_RELS $LEARNER_V1_RELS
   # Publish B (superseding edition), revoke, emergency off: the learner history written before them is unchanged.
-  step learner_identical_after_release_ops fp_equal_rels "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
+  step learner_identical_after_release_ops fp_equal_rels "$RUN/evidence/fp-learner.json" "$RUN/evidence/fp-rollback.json" $LEARNER_V1_RELS $LEARNER_V2_RELS $(learner_side_rels "$RUN/evidence/fp-learner.json")
 
   # Latest periodic backup (restore point B), a write after it (the RPO window), then total cluster loss and full restore.
   step backup_b backup b
@@ -528,6 +532,8 @@ catalog_snapshot() {
 # catalog_equal REFERENCE ACTUAL: identical catalogs, exactly, except the dump + restore deparse rewrites of catalog.py's
 # explicit allow-list (applied to both sides and reported by item); on a difference, the differing items.
 catalog_equal() { python3 -I "$HERE/catalog.py" equal "$1" "$2"; }
+# learner_side_rels FP: the LEARNER_V2_SIDE_RELS present in that fingerprint (a tree before 0031 has none).
+learner_side_rels() { local r; for r in $LEARNER_V2_SIDE_RELS; do python3 -I -c 'import json,sys;sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$1" "$r" && echo "$r"; done; return 0; }
 # rollback_preflight EXIT: scripts/v2/rollback-preflight.ts --target 07c as teka_migrator (the tree's CLI, TLS); exit = EXIT.
 # Skipped (no-op pass with a note) when the tree has no preflight (before 07-D.1).
 rollback_preflight() {
