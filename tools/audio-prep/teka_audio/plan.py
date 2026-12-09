@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 from . import rules as R
-from .numbers import is_number_word, number_to_words
+from .numbers import is_number_word, spoken_number
 from .text import NUMBER, PUNCT, QCLOSE, QOPEN, WORD, normalize_word, onset_class, tokenize
 
 CONFIG = Path(__file__).resolve().parent.parent / "config"
@@ -21,6 +21,8 @@ LEX = json.loads((CONFIG / "lexicon.json").read_text(encoding="utf-8"))
 MARKS = "ˈˌ-ː"
 LIAISON_CONSONANTS = "ztnpʁkɡ"
 VOWELS = set("aeiouyɛɔøœəɑɐ")
+LIST_DETERMINERS = {"un", "une", "des", "le", "la", "les", "l'", "du", "de", "d'", "mon", "ma", "mes", "ton", "ta", "tes",
+                    "son", "sa", "ses", "ce", "cet", "cette", "ces", "notre", "nos", "votre", "vos", "leur", "leurs"}
 SPLIT_KINDS = ("sentence", "colon", "semicolon", "quote", "enumeration", "counting", "ellipsis", "micro", "explicit")
 PLAN_SCHEMA = "teka-v2-narration-plan/1"
 
@@ -109,7 +111,7 @@ class Planner:
         spoken = {}
         for i, t in enumerate(toks):
             if t.kind == NUMBER:
-                spoken[i] = number_to_words(int(t.text))
+                spoken[i] = spoken_number(t.text)
         ctx = R.Context(toks, spoken, std=self.standalone)
         widx = [i for i, t in enumerate(toks) if t.kind in (WORD, NUMBER)]
         ann = {i: annotations[toks[i].start] for i in widx if annotations and toks[i].start in annotations}
@@ -308,6 +310,16 @@ class Planner:
         mx = self.policy["enumerationMaxItemWords"]
         if len(items) >= 3 and all(len(x) <= mx for x in items):
             return "enumeration"
+        # 07-D.1: a list of noun phrases introduced by a verb without a colon (« Je vois un chat, un chien et une
+        # poule ») : the first item carries the lead words, so it is longer. Counted as an enumeration only when the
+        # structure is parallel: every later item is a short determiner + noun group and the first item ENDS with one
+        # of the same length (a clause comma such as « Quand il pleut, Oka court, saute et rit » is not a list).
+        if len(items) >= 3 and all(len(x) <= mx for x in items[1:]) and \
+                all(normalize_word(x[0]) in LIST_DETERMINERS or is_number_word(normalize_word(x[0])) for x in items[1:]):
+            k = len(items[1])
+            tail = items[0][-k:]
+            if len(items[0]) > k and (normalize_word(tail[0]) in LIST_DETERMINERS or is_number_word(normalize_word(tail[0]))):
+                return "enumeration"
         return None
 
     def _groups(self, toks, ctx, idxs):

@@ -63,6 +63,11 @@ def parse(markup):
         kind, val = m.group(1), m.group(2).strip()
         if kind == "lettre" and (len(val) != 1 or val.lower() not in LETTER_IPA):
             raise MarkupError("lettre: one letter expected, got %r" % val)
+        if kind == "phoneme" and "|" in val:
+            # 07-D.1: {phoneme:s|s} = slot s, displayed as « s » (a single quoted letter after « le son »)
+            val, shown = (x.strip() for x in val.split("|", 1))
+            if not shown or "|" in shown:
+                raise MarkupError("phoneme: '<slot>|<displayed spelling>' expected, got %r" % m.group(2))
         if kind == "phoneme" and val not in PHONEME_SLOTS:
             raise MarkupError("phoneme: no recording slot for %r (known: %s)" % (val, ", ".join(PHONEME_SLOTS)))
         if kind == "pause" and not (val.isdigit() and 40 <= int(val) <= 2000):
@@ -88,6 +93,8 @@ def strip(markup):
     def rep(m):
         k, v = m.group(1), m.group(2).strip()
         if k == "phoneme":
+            if "|" in v:
+                return v.split("|", 1)[1].strip()
             return show.get(v, v)
         if k == "ipa":
             return v.split("|", 1)[1]
@@ -115,6 +122,13 @@ def auto_markup(display):
         key = inner.lower()
         if key in PHONEME_SPELLINGS:
             return "« {phoneme:%s} »" % PHONEME_SPELLINGS[key]
+        # 07-D.1: « le son « s » » / « le son « m » » : a single quoted letter announced as a SOUND is the phoneme
+        # (recording slot), never the letter name « ès » / « èm » (owner PHONEME-NOT-LETTER). Only letters with a
+        # recording slot are converted; any other single letter after « son » (« le son « a » », a vowel the voice
+        # can say) is left as written for the author to review.
+        before = re.findall(r"[\w'’]+", display[:m.start()].lower())
+        if len(inner) == 1 and before and before[-1] in ("son", "sons") and inner.lower() in PHONEME_SLOTS:
+            return "« {phoneme:%s|%s} »" % (inner.lower(), inner)
         parts = [p for p in re.split(r"[\s,!.]+", key) if p]
         if parts and all(p in IMITATIONS for p in parts):
             return "« {imitation:%s} »" % inner
@@ -217,12 +231,12 @@ def markup_sha(markup):
 def analyse(markup, grade, policy=None):
     """Pure: word decisions + boundaries without the phonemizer. Returns (tokens, words, bounds)."""
     from . import rules as R
-    from .numbers import number_to_words
+    from .numbers import spoken_number
     from .plan import PAUSES, Planner, annotation_decision
     from .text import NUMBER, WORD, tokenize
     text, ann, pauses = to_planner_input(markup)
     toks = tokenize(text)
-    spoken = {i: number_to_words(int(t.text)) for i, t in enumerate(toks) if t.kind == NUMBER}
+    spoken = {i: spoken_number(t.text) for i, t in enumerate(toks) if t.kind == NUMBER}
     ctx = R.Context(toks, spoken, std=None)
     widx = [i for i, t in enumerate(toks) if t.kind in (WORD, NUMBER)]
     pl = Planner(None, policy=policy or PAUSES)

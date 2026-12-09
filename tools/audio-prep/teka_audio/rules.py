@@ -161,6 +161,25 @@ def _is_num(w):
     return w is not None and (is_number_word(w) or w.isdigit())
 
 
+def plus_pas_comparative(ctx, i):
+    """07-D.1: « ne… pas plus » / « pas plus » : the negation is carried by « pas »; « plus » is the comparative
+    (davantage), not the negation « ne… plus ». OQLF: davantage is [plys] before a pause or in stressed position
+    (« économiser plus » [plys]), [ply] before a consonant (« plus souvent »), [plyz] before a vowel (« plus inspiré »).
+    Before 07-D.1 PLUS-NEG caught « ils ne sont pas plus nombreux » (same [ply]) but also « il n'en faut pas plus. »,
+    which it wrote plyː (negation form) instead of [plys]. « pas plus de » keeps [ply] (davantage before a consonant):
+    the owner's [plys] for « plus de » (PLUS-DE-QUANTITY) was given for an affirmative sentence and is not generalised."""
+    if ctx.w(i) != "plus" or ctx.prev_word(i) != "pas":
+        return None
+    on = ctx.next_onset(i)
+    if on == "pause":
+        return Decision("", "phonemes", "plˈys", "« pas plus » en fin de groupe : comparatif (davantage) suivi d'une "
+                        "pause : [plys] (OQLF) ; ce n'est pas la négation « ne… plus »")
+    if on == "vowel":
+        return Decision("", "phonemes", "plyz", "« pas plus » + voyelle : comparatif, liaison [plyz] (OQLF)")
+    return Decision("", "phonemes", "ply", "« pas plus » + consonne : comparatif devant consonne [ply] (OQLF) ; "
+                    "ce n'est pas la négation « ne… plus »")
+
+
 def plus_negation(ctx, i):
     if ctx.w(i) != "plus":
         return None
@@ -220,6 +239,9 @@ def plus_le_plus_de(ctx, i):
 def plus_de_quantity(ctx, i):
     if ctx.w(i) != "plus" or ctx.next_word(i) not in ("de", "d'"):
         return None
+    before = ctx.clause_before(i)
+    if "ne" in before or "n'" in before:
+        return None  # 07-D.1: never under negation (the owner decision was given for an affirmative sentence)
     return Decision("", "phonemes", "plˈys",
                     "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys], décision du "
                     "propriétaire (export 07-B.1 du 2026-12-08, PS 1202-3 : « Le son exact de « plus de » c'est "
@@ -263,6 +285,7 @@ def plus_before_consonant(ctx, i):
 
 
 # ---------------- numbers ----------------
+MULTIPLIED = {"mille", "million", "millions", "milliard", "milliards"}
 NUMBER_FORMS = {
     # word: (isolated / pronoun / noun, determiner + vowel, determiner + consonant)
     "six": ("sˈis", "sˈiz", "sˈi"),
@@ -280,6 +303,11 @@ def number_role(ctx, i):
     if on == "pause":
         return "isolated"
     n = ctx.next_word(i)
+    if n in MULTIPLIED:
+        # 07-D.1: « six mille », « dix millions » : the number multiplies the next number word and is said like a
+        # determiner before a consonant, [si] [di] (OQLF « Vingt-six mille billets » [vẽtsimil], « soixante-dix
+        # millions » [swasãtdimiljɔ̃]). « cent » is NOT listed: OQLF « l'usage hésite » between [si] and [sis].
+        return "det_consonant"
     if n in NON_NOUN_FOLLOWERS or _is_num(n):
         return "isolated"
     return "det_vowel" if on == "vowel" else "det_consonant"
@@ -362,6 +390,24 @@ def lexicon_word(ctx, i):
     return None
 
 
+def ou_final_vowel(ctx, i):
+    """07-D.1 phonemizer fix: espeak-ng (the version bundled with the voice) turns the final [u] of words in -oues /
+    -ouent into the glide [w] with no vowel: « jouent » ʒw, « roues » ʁˈw, « joues » ʒw (probe 2026-12-09:
+    phase07d1/audio/checks/liaison-probe.txt), and makes a liaison « jouent ensemble » ʒwt. The singular is right
+    (« joue » ʒˈu, « roue » ʁˈu). TLFi: (il) joue [ʒu], roue [ʀu]; the plural -s and the 3rd-person -ent are silent, so
+    the plural forms are said like the singular. The word gets the singular vowel [u]; no liaison (an optional
+    liaison after a plural verb is not made, LIAISON-OPTIONAL-OMIT policy)."""
+    w = ctx.w(i)
+    if not w or ctx.std is None or not w.endswith(("oues", "ouent")) or len(w) < 4:
+        return None
+    ph = ctx.std(w)
+    if not ph.endswith("w"):
+        return None
+    ph = ph[:-1] + ("u" if "ˈ" in ph else "ˈu")
+    return Decision("", "phonemes", ph, "-oues / -ouent : [u] final comme au singulier (« joue » [ʒu], TLFi) ; "
+                    "espeak-ng donnait la semi-voyelle [w] sans voyelle")
+
+
 def voiced_stop_hold(ctx, i):
     """Final voiced stop before a voiceless consonant (« mangues sont ») is lengthened: the model devoices it."""
     if ctx.next_onset(i) not in ("consonant",):
@@ -398,6 +444,8 @@ RULES = [
     Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
          imperative_clitic),
     Rule("PLUS-PROPER-NOUN", "plus devant un nom propre : [ply]", [OQLF_PLUS], plus_proper_noun),
+    Rule("PLUS-PAS-COMPARATIVE", "pas plus : comparatif (davantage), pas la négation ne… plus", [OQLF_PLUS],
+         plus_pas_comparative),
     Rule("PLUS-NEG", "plus dans ne… plus", [OQLF_PLUS], plus_negation),
     Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS, LAROUSSE_PLUS], plus_addition),
     Rule("PLUS-NON-NI", "non plus, ni plus ni moins, de plus en plus (2e) : [ply]", [OQLF_PLUS], plus_non_ni),
@@ -413,6 +461,9 @@ RULES = [
     Rule("PLUS-C", "plus devant consonne", [OQLF_PLUS], plus_before_consonant),
     Rule("NUM-CINQ-SIX-DIX-HUIT", "cinq, six, dix, huit selon le contexte", [OQLF_CINQ, OQLF_SIXDIX, "owner 07-A U12/U16"],
          numbers_cinq_six_dix_huit),
+    Rule("OU-FINAL-VOWEL", "-oues / -ouent : [u] final (espeak-ng donnait [w])",
+         ["https://www.cnrtl.fr/definition/jouer", "https://www.cnrtl.fr/definition/roue",
+          "evidence: phase07d1/audio/checks/liaison-probe.txt"], ou_final_vowel),
     Rule("LIAISON-TU-VERB", "liaison interdite après tu + verbe en -s", [OQLF_EXCLUDED, "Phase 01 ui.tuto.3"], liaison_tu_verb),
     Rule("LIAISON-OPTIONAL-OMIT", "liaison facultative omise", [OQLF_OPTIONAL, "owner 07-A U13: « Liaison à améliorer »"],
          liaison_optional_omitted),

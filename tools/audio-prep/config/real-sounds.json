@@ -209,5 +209,78 @@
    ]
   }
  },
- "note07d": "07-D: owner listening decisions (07-C export, 2026-12-09) recorded per exact delivery file (sha256). Accepted = listening judgment only; a free licence is not rights clearance (G4) and nothing is released. Voice imitations (« miaou », « cot-cot ») are a different thing: config/lexicon.json imitations, labelled as imitation."
+ "note07d": "07-D: owner listening decisions (07-C export, 2026-12-09) recorded per exact delivery file (sha256). Accepted = listening judgment only; a free licence is not rights clearance (G4) and nothing is released. Voice imitations (« miaou », « cot-cot ») are a different thing: config/lexicon.json imitations, labelled as imitation.",
+ "note07d1": "07-D.1 (2026-12-09): new real-sound candidates downloaded without login/antibot (Wikimedia Commons, Internet Archive); originals in <EV>/phase07d1/audio/real-sounds/originals/<id>/ with source.json. No acceptance: the owner decides by listening. Owner 07-C choices (chat-c3, poule-c1, poussin-c1, coq-c2) and refusals unchanged.",
+ "candidates07d1": [
+  {
+   "id": "chevre-e1",
+   "sound": "animal.chevre",
+   "license": "CC BY-SA 3.0",
+   "author": "Frank Schulte",
+   "sourcePage": "https://archive.org/details/aporee_11915_13992",
+   "originalSha256": "506f6bdf2362dae40d853104db7669ec37d0f4318139ac133d2905a67686482a",
+   "realVsImitationEvidence": "radio aporee field recording by Frank Schulte, 2011-09-17, « A group of goats on a meadow in a corral nearby the road. The sounds of them bleating and eating grass. In the distance … passing traffic » (trilingual description, project « Klangraum Our »).",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  },
+  {
+   "id": "chien-e1",
+   "sound": "animal.chien",
+   "license": "CC0",
+   "author": "Nicholas A. Judy",
+   "sourcePage": "https://archive.org/details/Designers-Choice-Collection-Animals",
+   "originalSha256": "74e680fdc52cd6186c9e7b43793a8f32af65770740edaa2b3d1cd461fc3cdb67",
+   "realVsImitationEvidence": "Collection description: animals « recorded, edited and designed by Nicholas A. Judy »; the file name states the device (Samsung Galaxy smartphone, close-up) and « Large Dog, Barking »; the same collection labels its imitations explicitly (« Snake Hiss, Simulated, Vocal », « Human Imitation »), this one is not so labelled.",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  },
+  {
+   "id": "chien-e2",
+   "sound": "animal.chien",
+   "license": "CC0",
+   "author": "Nicholas A. Judy",
+   "sourcePage": "https://archive.org/details/Designers-Choice-Collection-Animals",
+   "originalSha256": "e4fd5c551cb1f11730ea8b1d1652d158f561bd00f831c43b409d1e5be5541fe3",
+   "realVsImitationEvidence": "Same collection and evidence as chien-e1; « Jasper » is the dog's name (other files: « Jasper Panting », « Jasper Whimper »); not labelled as imitation or designed.",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  },
+  {
+   "id": "chien-e3",
+   "sound": "animal.chien",
+   "license": "CC BY-SA 4.0",
+   "author": "Armartinell",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File%3APerro_ladrando.ogg",
+   "originalSha256": "d73b94e272d2bdfb9197269e934fa8a9c685f20249bfa330a11ed0b0d81e4eb2",
+   "realVsImitationEvidence": "Own work (« {{own}} ») by Armartinell, 2020-07-03, description « Perro mediano ladrando y bufando al interior de una casa » (medium-size dog barking and huffing inside a house); categories Dogs barking, Audio files of animal sounds.",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  },
+  {
+   "id": "chien-e4",
+   "sound": "animal.chien",
+   "license": "CC BY-SA 4.0",
+   "author": "User:Dr. Nono YesMaybe",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File%3ADog_barking.webm",
+   "originalSha256": "5e84a05f8ee4107290e07bf38a05c44f524bb3cd0e768bd2d7a237fa7e5101f0",
+   "realVsImitationEvidence": "Own work by Dr. Nono YesMaybe, 2019-12-02, « A dog barking. », category Dogs barking.",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  },
+  {
+   "id": "chien-e5",
+   "sound": "animal.chien",
+   "license": "CC BY-SA 4.0",
+   "author": "MichaeltheFox8621",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARottweiler_Barking.oga",
+   "originalSha256": "606c128422df18d21dd415fafe840a38965581d4a523425b95ba24e5a09b4096",
+   "realVsImitationEvidence": "Own work by MichaeltheFox8621, 2018-09-06, « A medium rottweiler barking at the field. », categories Dogs barking, Rottweiler.",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  },
+  {
+   "id": "serpent-e1",
+   "sound": "animal.serpent",
+   "license": "Public domain",
+   "author": null,
+   "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARattlesnake.ogg",
+   "originalSha256": "145f92830ee8219e08d30d88f84966d5d5a5b94cdbbe1ebb9defa70bd79e6755",
+   "realVsImitationEvidence": "US Fish and Wildlife Service recording (« Rattlesnake sound, taken from http://www.fws.gov/video/sound.htm », {{PD-USGov-FWS}}), category Audio files of animal sounds from the USFWS.",
+   "status": "candidate, not listened to (owner decision pending); rights G4 open"
+  }
+ ]
 }
