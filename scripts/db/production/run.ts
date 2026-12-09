@@ -68,7 +68,7 @@ async function main(argv: string[]): Promise<void> {
   const settings = readMigratorSettings(process.env);
   const client = await connectMigrator(settings);
   try {
-    // Explicit expectation: no extra schema = the V1 state; any extra schema must be EXACTLY the reviewed post-0026 set
+    // Explicit expectation: no extra schema = the V1 state; any extra schema must be EXACTLY a reviewed V2 set (post-0026, or post-0030 with teka_superadmin)
     // (partial, unknown, wrong-owner or over-granted schemas stay refused). Not a blanket allowance.
     const present = (await readTargetFacts(client)).extraSchemas.length;
     const facts = await assertDedicatedTarget(client, settings.expectedSystemIdentifier, present === 0 ? "v1" : "v2-final");

@@ -480,8 +480,12 @@ b2_on_copy() { RB_SQLDB=$B2_RESTORE_DB "$@"; b2_read_db_is "$2" "$B2_RESTORE_DB"
 # Review R-3: the sidecar FILE.db written by rb_fingerprint / rb_journal names the database actually read; it must be the expected one.
 b2_read_db_is() { local d; d=$(cut -d'|' -f1 "$1.db"); [ "$d" = "$2" ] || { echo "$1 was read from '$d', not $2"; return 1; }; echo "$(basename "$1") read from $(cat "$1.db")"; }
 b2_on_prod() { "$@"; b2_read_db_is "$2" "$RB_DB"; }
+# Phase 07-D (r1 finding): the copy database is OWNED BY teka_migrator, as the owner's restore tool creates it
+# (deploy/ovh/backup/teka_restore_rehearsal.py: CREATE DATABASE … OWNER teka_migrator) and as production is provisioned.
+# Owned by postgres, the public schema (owner pg_database_owner) gave teka_migrator no access there, and the 0029 down
+# script (which names public.* objects) failed with an error instead of its own guard message.
 b2_restore_fresh() { # the encrypted B2 dump restored into a NEW database of the same cluster (owners kept); a wrong key was already refused
-  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "create database $B2_RESTORE_DB template template0 encoding 'UTF8'" </dev/null
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "create database $B2_RESTORE_DB owner teka_migrator template template0 encoding 'UTF8'" </dev/null
   age -d -i "$RUN/keys/b2.agekey" "$RUN/backups/b2/db.dump.age" | rbpg pg_restore -U postgres -d "$B2_RESTORE_DB" --exit-on-error
 }
 # The reviewed emergency down script of 0027, on the RESTORED COPY only (never on the rig's teka_production), as teka_migrator:
@@ -537,6 +541,69 @@ print(json.dumps({"ok": ok, **r}))
 sys.exit(0 if ok else 1)
 PY2
 }
+# Phase 07-D: the down CHAIN of a 0030 head on the RESTORED COPY only (never on the rig's teka_production), as teka_migrator.
+# b2_copy_down_refused SCRIPT: refused because the copy is not exactly at the script's tag (out of order, or a second run).
+b2_copy_down_refused() {
+  local out rc=0 f; f=/tmp/p07d-$(basename "$1")
+  rbpg sh -c "cat >$f" <"$REPO/$1"
+  out=$(rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_RESTORE_DB" -c "set role teka_migrator" -f "$f" </dev/null 2>&1) || rc=$?
+  echo "exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|FATAL|psql)' | head -3
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
+}
+# b2_copy_down SCRIPT K: the script; then the journal holds the first N-K entries (head = the (K+1)-th from the end), and the
+# objects of the removed tag are gone while those of the earlier tags stay (0030: schema + its teka_v2 policy; 0029: the step-up
+# trigger + function and the four teka_admin_* functions; 0028: edition_resumable + the history policy; 0027 objects kept).
+b2_copy_down() {
+  local f; f=/tmp/p07d-$(basename "$1")
+  rbpg sh -c "cat >$f" <"$REPO/$1"
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_RESTORE_DB" -c "set role teka_migrator" -f "$f" </dev/null
+  local r want
+  r=$(RB_SQLDB=$B2_RESTORE_DB rbsql -c "select json_build_object(
+      'db', current_database(),
+      'journal', (select count(*) from drizzle.__drizzle_migrations),
+      'headCreatedAt', (select max(created_at) from drizzle.__drizzle_migrations)::text,
+      'schema0030', to_regnamespace('teka_superadmin') is not null,
+      'policy0030', (select count(*) from pg_policies where schemaname = 'teka_v2' and policyname = 'child_grade_enrollment_superadmin_aggregate'),
+      'trigger0029', (select count(*) from pg_trigger where not tgisinternal and tgname = 'edition_event_step_up'),
+      'function0029', to_regprocedure('teka_v2_pilot.edition_event_step_up()') is not null,
+      'admin0029', (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'teka\\_admin\\_%'),
+      'function0028', to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null,
+      'policy0028', (select count(*) from pg_policies where schemaname = 'teka_v2_pilot' and policyname = 'lesson_edition_family_history'),
+      'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')))")
+  echo "$r" >"$RUN/evidence/b2-down-$(basename "$1" .sql)-catalog.json"
+  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];k=int(sys.argv[2]);print(len(e)-k, e[-k-1]["when"], e[-k]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$2")
+  python3 -I - "$r" "$want" "$B2_RESTORE_DB" <<'PY2'
+import json, sys
+r = json.loads(sys.argv[1]); n, head, removed = sys.argv[2].split(); db = sys.argv[3]; removed = int(removed)
+# Present iff the object's migration is still recorded (its number is below the removed one).
+want = {"schema0030": removed > 30, "policy0030": int(removed > 30), "trigger0029": int(removed > 29), "function0029": removed > 29,
+        "admin0029": 4 if removed > 29 else 0, "function0028": removed > 28, "policy0028": int(removed > 28), "triggers0027": 2 if removed > 27 else 0}
+bad = {k: [r[k], v] for k, v in want.items() if r[k] != v}
+ok = r["db"] == db and r["journal"] == int(n) and r["headCreatedAt"] == head and not bad
+print(json.dumps({"ok": ok, "removed": removed, "mismatch": bad, **r}))
+sys.exit(0 if ok else 1)
+PY2
+}
+# Phase 07-D (backup-tool continuity after the application rollback): the DB-backup format of the production job (plain
+# pg_dump of teka_production as postgres, zstd, age) of the database at the new head, restored by the owner's
+# deploy/ovh/backup/teka_restore_rehearsal.py (REAL age + zstd, its own disposable offline container): the restored copy must
+# read the seal `closed`, hold the canonical_production binding of this rig's cluster, and the plain-dump scanner must accept
+# every line of a dump that holds the 0029 / 0030 objects. Throw-away identity (the B2 key); no secret in the evidence.
+b2_owner_restore_tool() {
+  local d="$RUN/backups/b2-plain" ts key sysid sha
+  mkdir -p "$d"; chmod 700 "$d"
+  ts=$(date -u +%Y%m%dT%H%M%SZ); key="postgresql/teka_production/teka_production_$ts.sql.zst.age"
+  rbpg pg_dump -U postgres --no-password --lock-wait-timeout=30s --dbname="$RB_DB" --format=plain </dev/null | zstd -q -c | age -r "$(age-keygen -y "$RUN/keys/b2.agekey")" -o "$d/plain.sql.zst.age"
+  sha=$(shasum -a 256 "$d/plain.sql.zst.age" | cut -d' ' -f1)
+  sysid=$(RB_SQLDB=postgres rbsql -c "select system_identifier from pg_control_system()")
+  rm -f "$RUN/evidence/b2-owner-restore.json"
+  local rc=0
+  env -u DOCKER_HOST -u DOCKER_CONTEXT python3 -I "$REPO/deploy/ovh/backup/teka_restore_rehearsal.py" --encrypted "$d/plain.sql.zst.age" --key "$key" \
+    --expected-sha256 "$sha" --expected-system-identifier "$sysid" --identity "$RUN/keys/b2.agekey" --target-db teka_restore_check_p07d \
+    --evidence-out "$RUN/evidence/b2-owner-restore.json" >/dev/null || rc=$?
+  python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]));print(json.dumps({k:e.get(k) for k in ("result","dump_format","decryption","decompression","restore","problems","refused","cleanup","rehearsal_server_version_num")}));r=e.get("restored") or {};print(json.dumps({"purpose_class":r.get("purpose_class"),"migrations":r.get("migrations"),"latest_migration":r.get("latest_migration")}))' "$RUN/evidence/b2-owner-restore.json" || return 1
+  [ "$rc" = 0 ] && grep -q '"result": "PASS"' "$RUN/evidence/b2-owner-restore.json"
+}
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
@@ -552,6 +619,8 @@ b2_stages() {
   step b2_newer_migrator_verify_after_rollback prodops verify
   step b2_backup_encrypted b2_backup
   step b2_backup_verified b2_verify_backup
+  # Phase 07-D: the production DB-backup format restored by the owner's restore tool, with V1 serving on the new head.
+  step b2_owner_restore_tool_plain_dump b2_owner_restore_tool
   step b2_newer_migrator_migrate_is_noop b2_migrate_noop
   step b2_newer_migrator_migrate_repeat_is_noop b2_migrate_noop
   step b2_migrate_wrong_tag_refused b2_wrong_tag
@@ -568,7 +637,7 @@ b2_stages() {
   step b2_restored_equals_backup_source $EV fp-equal "$RUN/evidence/b2-fp-tools.json" "$RUN/evidence/b2-fp-restored.json"
   step b2_journal_restored b2_on_copy rb_journal "$RUN/evidence/b2-j-restored.json"
   step b2_restored_journal_equal $EV list-equal "$RUN/evidence/b2-j-tools.json" "$RUN/evidence/b2-j-restored.json"
-  # Phase 07-C: the down script of the tree's HEAD migration (0027 or 0028), on the restored copy only.
+  # Phase 07-C: the down script of the tree's HEAD migration (0027 or 0028; 07-D: the 0030 chain), on the restored copy only.
   local head_tag; head_tag=$(expect_final_tag) || return 1
   case "$head_tag" in
     0027_*) step b2_down_0027_on_restored_copy b2_down_0027_copy
@@ -577,6 +646,18 @@ b2_stages() {
     0028_*) step b2_down_0028_on_restored_copy b2_down_0028_copy
             step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
             step b2_down_0028_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json";;
+    0030_*) # Phase 07-D: the guarded chain 0030 -> 0029 -> 0028 on the restored copy; each next script refused out of order first.
+            local -a chain=(docs/v2-phase07c/superadmin/rollback-0030.sql docs/v2-phase07c/security/rollback-0029.sql docs/v2-phase07b1/enrollment/rollback-0028.sql)
+            local i t
+            for i in 0 1 2; do
+              t=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-int(sys.argv[2])]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$((i + 1))")
+              [ "$i" -lt 2 ] && step "b2_down_${t}_next_script_refused_out_of_order" b2_copy_down_refused "${chain[$((i + 1))]}"
+              step "b2_down_${t}_on_restored_copy" b2_copy_down "${chain[$i]}" "$((i + 1))"
+              step "b2_fingerprint_copy_after_down_${t}" b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down-${t}.json"
+              # rollback-0030 drops teka_superadmin by design: every other relation identical, the dropped ones were EMPTY.
+              step "b2_down_${t}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down-${t}.json" teka_superadmin.
+              step "b2_down_${t}_second_run_refused" b2_copy_down_refused "${chain[$i]}"
+            done;;
     *) skip b2_down_head_on_restored_copy NOT_EXECUTED "no reviewed down-script check for $head_tag";;
   esac
   step b2_forward_deploy b2_forward_deploy

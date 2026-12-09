@@ -152,10 +152,21 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
 /**
  * Which extra schemas the target may hold. Always explicit:
  *  - "v1": none (default; anything unrelated to V2).
- *  - "v2-final": exactly the reviewed post-0026 set, each owned by teka_migrator, no CREATE for teka_app / PUBLIC, no PUBLIC USAGE.
+ *  - "v2-final": exactly one of the reviewed V2 sets (V2_REVIEWED_SCHEMA_SETS), each schema owned by teka_migrator, no CREATE
+ *    for teka_app / PUBLIC, no PUBLIC USAGE, and every schema of the set described by the catalog read.
  */
 export type SchemaExpectation = "v1" | "v2-final";
 export const V2_FINAL_SCHEMAS = ["teka_v2", "teka_v2_pilot", "teka_v2_release"] as const;
+/** Migration 0030 (local Superadmin console) adds this schema (owner teka_migrator, USAGE for teka_app only). */
+export const V2_SUPERADMIN_SCHEMA = "teka_superadmin";
+/**
+ * The reviewed V2 schema sets, sorted: post-0026..0029, and post-0030 (Phase 07-D: before this, a database at the 0030 head
+ * was refused by every production DB tool, verify included). Nothing else is ever accepted: no partial set, no extra schema.
+ */
+export const V2_REVIEWED_SCHEMA_SETS: readonly (readonly string[])[] = [
+  [...V2_FINAL_SCHEMAS].sort(),
+  [...V2_FINAL_SCHEMAS, V2_SUPERADMIN_SCHEMA].sort(),
+];
 
 /**
  * Pure: every reason the target is NOT the dedicated Teka production database with the reviewed role model.
@@ -174,10 +185,14 @@ export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | 
     if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
   } else {
     const have = [...f.extraSchemas].sort();
-    if (JSON.stringify(have) !== JSON.stringify([...V2_FINAL_SCHEMAS])) issues.push(`schemas are not exactly the reviewed post-0026 set (${have.length} found)`);
-    for (const name of V2_FINAL_SCHEMAS) {
+    const set = V2_REVIEWED_SCHEMA_SETS.find((s) => JSON.stringify(s) === JSON.stringify(have));
+    if (!set) issues.push(`schemas are not exactly a reviewed V2 set (post-0026 or post-0030; ${have.length} found)`);
+    for (const name of set ?? V2_FINAL_SCHEMAS) {
       const d = f.schemaDetails.find((x) => x.name === name);
-      if (!d) continue;
+      if (!d) {
+        if (set) issues.push(`schema ${name} has no catalog details`);
+        continue;
+      }
       if (d.owner !== PRODUCTION_DATABASE.migratorRole) issues.push(`schema ${name} is not owned by teka_migrator`);
       if (d.appCreate || d.publicCreate || d.publicUsage) issues.push(`schema ${name} grants CREATE to teka_app or CREATE/USAGE to PUBLIC`);
     }

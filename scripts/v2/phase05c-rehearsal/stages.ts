@@ -310,7 +310,7 @@ async function main(argv: string[]): Promise<void> {
       // TLS, identity and least privilege, as teka_migrator then teka_app, over the pinned-CA TLS connection.
       const m = await withClient(urls.migrator, async (c) => {
         const f = await readTargetFacts(c);
-        // The repository's own expectation: no extra schema before the V2 migrations ("v1"), exactly the reviewed post-0026 set after.
+        // The repository's own expectation: no extra schema before the V2 migrations ("v1"), exactly a reviewed V2 set after (post-0026, or post-0030 with teka_superadmin).
         const issues = targetIssues(f, null, args[0] === "v1" ? "v1" : "v2-final");
         const unexpected = issues.filter((i) => !EXPECTED_RIG_DEVIATIONS.has(i));
         return { tls: f.ssl, tlsVersion: f.tlsVersion, serverVersionNum: f.serverVersionNum, owner: f.databaseOwner, publicConnect: f.publicConnect, extraSchemas: f.extraSchemas, roles: f.roles.map((r) => r.name), rigDeviationsExpected: issues.length - unexpected.length, productionTargetIssuesUnexpected: unexpected };

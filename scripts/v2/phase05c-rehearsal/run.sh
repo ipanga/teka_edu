@@ -338,9 +338,12 @@ rehearse() {
     stagejson "fingerprint_step_${mt%%_*}" stage fingerprint "/run/p05c/evidence/fp-step-${mt%%_*}.json"
     step "v1_data_preserved_after_step_${mt%%_*}" $EV fp-subset "$prev_fp" "$RUN/evidence/fp-step-${mt%%_*}.json"
     step "learner_v1_identical_after_step_${mt%%_*}" fp_equal_rels "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-step-${mt%%_*}.json" $LEARNER_V1_RELS
+    # Phase 07-D: the catalog at this tag, the reference a down script back to this tag must reproduce exactly.
+    step "catalog_step_${mt%%_*}" catalog_snapshot "$RUN/evidence/cat-step-${mt%%_*}.json"
     prev_fp="$RUN/evidence/fp-step-${mt%%_*}.json"
   done
   stagejson migrate_all stage migrate all
+  step catalog_migrated catalog_snapshot "$RUN/evidence/cat-migrated.json"
   # The repository's own post-0026 expectation (targetIssues(..., "v2-final")): exactly teka_v2, teka_v2_pilot, teka_v2_release, each owned by
   # teka_migrator with no CREATE for teka_app / PUBLIC. Strict: nothing is tolerated here.
   stagejson facts_v2 stage facts v2
@@ -353,6 +356,8 @@ rehearse() {
   [ -z "${TEKA_RH_MIGRATE_STEPS:-}" ] || step data_preserved_by_last_step $EV fp-subset "$prev_fp" "$RUN/evidence/fp-migrated.json"
   # Phase 07-C: the 0028 objects and their least-privilege contract (no-op when the tree's head has no edition_resumable).
   step head_0028_contract head_0028_contract
+  # Phase 07-D: the 0029 / 0030 objects' least-privilege contract (no-op on an earlier head).
+  step head_0029_0030_contract head_0029_0030_contract
   stagejson toggles_default stage toggles
   step toggles_default_off python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["toggles"];sys.exit(0 if not any(t.values()) else 1)' "$RUN/evidence/toggles_default.json"
 
@@ -417,6 +422,9 @@ rehearse() {
   stagejson fingerprint_restored stage fingerprint /run/p05c/evidence/fp-restored.json
   stagejson journal_restored stage journal /run/p05c/evidence/j-restored.json
   step restored_journal_equals_migrated $EV fp-equal "$RUN/evidence/j-migrated.json" "$RUN/evidence/j-restored.json"
+  # Phase 07-D: the catalog comparator is stable across dump + restore (else the down-chain comparisons below would mean nothing).
+  step catalog_restored catalog_snapshot "$RUN/evidence/cat-restored.json"
+  step restored_catalog_equals_migrated catalog_equal "$RUN/evidence/cat-migrated.json" "$RUN/evidence/cat-restored.json"
   step restored_equals_backup_b $EV fp-equal "$RUN/evidence/fp-rollback.json" "$RUN/evidence/fp-restored.json"
   step learner_rows_present_restored $EV fp-nonempty "$RUN/evidence/fp-restored.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
   step restored_store_integrity tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
@@ -442,26 +450,184 @@ rehearse() {
 
   # Phase 07-C: the head migration's emergency down script on the (disposable) restored rig database, then a forward re-apply
   # with the repository migrator: rows identical throughout, journal back to the migrated one, strict least privilege again.
-  if [ -n "${TEKA_RH_DOWN_SCRIPT:-}" ]; then
-    [[ "$TEKA_RH_DOWN_SCRIPT" =~ ^docs/[A-Za-z0-9_./-]+\.sql$ && "$TEKA_RH_DOWN_SCRIPT" != *..* && -f "$REPO/$TEKA_RH_DOWN_SCRIPT" ]] || die "bad TEKA_RH_DOWN_SCRIPT"
+  # Phase 07-D: a CHAIN of down scripts, head first (TEKA_RH_DOWN_CHAIN="…/rollback-0030.sql …/rollback-0029.sql …/rollback-0028.sql");
+  # TEKA_RH_DOWN_SCRIPT (one script) is the chain of one. For script k (k = 1..n) the k-th journal entry from the end is removed:
+  #   refused as superuser; the NEXT script of the chain refused out of order (the database is not at its tag yet); the script as
+  #   teka_migrator; journal = the first N-k entries with the right head; rows identical; the catalog EXACTLY equal to the
+  #   forward-step catalog captured at that tag (TEKA_RH_MIGRATE_STEPS must include it); a second run refused.
+  # Then one forward re-apply by the repository migrator: applied n, journal and catalog equal to the migrated ones, rows kept,
+  # contracts and strict least privilege again.
+  local chain="${TEKA_RH_DOWN_CHAIN:-${TEKA_RH_DOWN_SCRIPT:-}}"
+  if [ -n "$chain" ]; then
+    local -a downs; read -r -a downs <<<"$chain"
+    local s k=0 n=${#downs[@]} tag prev dropped=""
+    for s in "${downs[@]}"; do
+      [[ "$s" =~ ^docs/[A-Za-z0-9_./-]+\.sql$ && "$s" != *..* && -f "$REPO/$s" ]] || die "bad down script in the chain: $s"
+    done
     stagejson fingerprint_before_down stage fingerprint /run/p05c/evidence/fp-before-down.json
-    step head_down_script_refused_as_superuser head_down_refused_superuser
-    step head_down_script head_down
-    stagejson fingerprint_after_down stage fingerprint /run/p05c/evidence/fp-after-down.json
-    step head_down_kept_all_rows $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down.json"
-    step head_down_second_run_refused head_down_second_refused
+    for s in "${downs[@]}"; do
+      k=$((k + 1))
+      tag=$(journal_tag_from_end "$k"); prev=$(journal_tag_from_end "$((k + 1))")
+      step "down_${tag%%_*}_refused_as_superuser" down_refused_superuser "$s"
+      [ "$k" -lt "$n" ] && step "down_${tag%%_*}_next_script_refused_out_of_order" down_refused_not_at "${downs[$k]}"
+      step "down_${tag%%_*}" down_one "$s" "$k"
+      stagejson "fingerprint_after_down_${tag%%_*}" stage fingerprint "/run/p05c/evidence/fp-after-down-${tag%%_*}.json"
+      # rollback-0030 drops schema teka_superadmin by design (its header: export the review records first): every other
+      # relation identical, and the dropped ones must have been EMPTY (else a failure: rows lost).
+      [ "${tag%%_*}" = 0030 ] && dropped=teka_superadmin.
+      if [ -n "$dropped" ]; then
+        step "down_${tag%%_*}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json" "$dropped"
+      else
+        step "down_${tag%%_*}_kept_all_rows" $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json"
+      fi
+      step "down_${tag%%_*}_catalog_snapshot" catalog_snapshot "$RUN/evidence/cat-after-down-${tag%%_*}.json"
+      step "down_${tag%%_*}_catalog_equals_forward_${prev%%_*}" catalog_equal "$RUN/evidence/cat-step-${prev%%_*}.json" "$RUN/evidence/cat-after-down-${tag%%_*}.json"
+      step "down_${tag%%_*}_second_run_refused" down_refused_not_at "$s"
+    done
     stagejson reapply_head stage migrate all
-    step reapply_applied_exactly_one python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d);sys.exit(0 if d.get("applied")==1 else 1)' "$RUN/evidence/reapply_head.json"
+    step reapply_applied_exactly_chain python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d);sys.exit(0 if d.get("applied")==int(sys.argv[2]) else 1)' "$RUN/evidence/reapply_head.json" "$n"
     stagejson journal_reapplied stage journal /run/p05c/evidence/j-reapplied.json
     step reapplied_journal_equals_migrated $EV fp-equal "$RUN/evidence/j-migrated.json" "$RUN/evidence/j-reapplied.json"
+    step catalog_reapplied catalog_snapshot "$RUN/evidence/cat-reapplied.json"
+    step reapplied_catalog_equals_migrated catalog_equal "$RUN/evidence/cat-migrated.json" "$RUN/evidence/cat-reapplied.json"
     stagejson fingerprint_reapplied stage fingerprint /run/p05c/evidence/fp-reapplied.json
     step reapply_kept_all_rows $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-reapplied.json"
     step head_0028_contract_after_reapply head_0028_contract
+    step head_0029_0030_contract_after_reapply head_0029_0030_contract
     stagejson facts_reapplied stage facts restored
     step facts_reapplied_least_privilege facts_check "$RUN/evidence/facts_reapplied.json" strict
   else
-    skip head_down_script NOT_EXECUTED "TEKA_RH_DOWN_SCRIPT not set"
+    skip head_down_script NOT_EXECUTED "neither TEKA_RH_DOWN_CHAIN nor TEKA_RH_DOWN_SCRIPT set"
   fi
+}
+
+# ---------------------------------------------------------------------------------------------- Phase 07-D additions
+journal_tag_from_end() { # journal_tag_from_end K: the tag of the K-th entry from the end of this tree's journal (1 = head)
+  python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(e[-int(sys.argv[2])]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$1"
+}
+# catalog_snapshot FILE: the security-relevant catalog of every Teka schema (public, teka_v2, teka_v2_pilot, teka_v2_release,
+# teka_superadmin), by name and definition digest; ACL items SORTED (a dump + restore may reorder them) and a NULL ACL read as
+# its explicit default (acldefault: pg_dump drops an explicit ACL equal to the default, the restored copy then holds NULL);
+# CHECK constraints by name + columns only (r1 of 07-D: 13 of 694 CHECK expressions deparse differently after a pg_dump
+# round trip, e.g. re-parsed casts; every other constraint by its full definition); plus the journal.
+# Same shape as tests/integration/security-0029-rollback.test.ts catalog(), widened to all V2 schemas.
+catalog_snapshot() {
+  pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" >"$1" <<'SQL'
+with ns as (select oid, nspname from pg_namespace where nspname in ('public', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release', 'teka_superadmin'))
+select json_build_object(
+  'schemas', (select coalesce(json_agg(json_build_object('n', n.nspname, 'o', pg_get_userbyid(n.nspowner),
+      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(n.nspacl, acldefault('n', n.nspowner))) i)) order by n.nspname), '[]')
+    from pg_namespace n where n.nspname !~ '^pg_' and n.nspname <> 'information_schema'),
+  'functions', (select coalesce(json_agg(json_build_object('sig', p.oid::regprocedure::text, 'd', md5(pg_get_functiondef(p.oid)), 'o', pg_get_userbyid(p.proowner),
+      'sd', p.prosecdef, 'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(p.proacl, acldefault('f', p.proowner))) i),
+      'c', md5(coalesce(obj_description(p.oid, 'pg_proc'), ''))) order by p.oid::regprocedure::text), '[]')
+    from pg_proc p join ns on ns.oid = p.pronamespace where p.prokind in ('f', 'p')),
+  'relations', (select coalesce(json_agg(json_build_object('n', c.oid::regclass::text, 'k', c.relkind, 'o', pg_get_userbyid(c.relowner), 'rls', c.relrowsecurity, 'force', c.relforcerowsecurity,
+      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(c.relacl, acldefault((case when c.relkind = 'S' then 's' else 'r' end)::"char", c.relowner))) i),
+      'c', md5(coalesce(obj_description(c.oid, 'pg_class'), ''))) order by c.oid::regclass::text), '[]')
+    from pg_class c join ns on ns.oid = c.relnamespace),
+  'columns', (select md5(coalesce(string_agg(concat_ws('|', a.attrelid::regclass::text, a.attname, format_type(a.atttypid, a.atttypmod), a.attnotnull,
+      (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(a.attacl) i)), ';' order by a.attrelid::regclass::text, a.attnum), ''))
+    from pg_attribute a join pg_class c on c.oid = a.attrelid join ns on ns.oid = c.relnamespace where a.attnum > 0 and not a.attisdropped),
+  'constraints', (select coalesce(json_agg(json_build_object('t', con.conrelid::regclass::text, 'n', con.conname, 'v', con.convalidated,
+      'd', case when con.contype = 'c' then 'check(' || coalesce((select string_agg(a.attname, ',' order by a.attnum) from pg_attribute a where a.attrelid = con.conrelid and a.attnum = any(con.conkey)), '') || ')'
+                else md5(pg_get_constraintdef(con.oid)) end) order by con.conrelid::regclass::text, con.conname), '[]')
+    from pg_constraint con join ns on ns.oid = con.connamespace where con.conrelid <> 0),
+  'triggers', (select coalesce(json_agg(json_build_object('t', tg.tgrelid::regclass::text, 'g', tg.tgname, 'd', md5(pg_get_triggerdef(tg.oid))) order by tg.tgrelid::regclass::text, tg.tgname), '[]')
+    from pg_trigger tg join pg_class c on c.oid = tg.tgrelid join ns on ns.oid = c.relnamespace where not tg.tgisinternal),
+  'policies', (select coalesce(json_agg(json_build_object('s', schemaname, 't', tablename, 'p', policyname, 'r', roles::text, 'cmd', cmd, 'q', md5(coalesce(qual, '')), 'w', md5(coalesce(with_check, ''))) order by schemaname, tablename, policyname), '[]')
+    from pg_policies where schemaname in ('public', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release', 'teka_superadmin')),
+  'journal', (select json_build_object('n', count(*), 'head', max(created_at)::text) from drizzle.__drizzle_migrations))::text
+SQL
+  python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(json.dumps({k:(len(v) if isinstance(v,list) else v) for k,v in d.items()}))' "$1"
+}
+catalog_equal() { # catalog_equal REFERENCE ACTUAL: identical catalogs; on a difference, name the keys and the first differing items
+  python3 -I - "$1" "$2" <<'PY'
+import json, sys
+a, b = (json.load(open(p)) for p in sys.argv[1:3])
+diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+for k in diff:
+    x, y = a.get(k), b.get(k)
+    if isinstance(x, list) and isinstance(y, list):
+        sx, sy = {json.dumps(i, sort_keys=True) for i in x}, {json.dumps(i, sort_keys=True) for i in y}
+        print(json.dumps({"key": k, "onlyInReference": sorted(sx - sy)[:5], "onlyInActual": sorted(sy - sx)[:5]}))
+    else:
+        print(json.dumps({"key": k, "reference": x, "actual": y}))
+print(json.dumps({"equal": not diff, "differingKeys": diff}))
+sys.exit(0 if not diff else 1)
+PY
+}
+down_refused_superuser() { # down_refused_superuser SCRIPT: refused for a superuser session; nothing changes (one transaction)
+  local out rc=0
+  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$1" 2>&1) || rc=$?
+  echo "exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|FATAL|psql)' | head -3
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'non-superuser'
+}
+down_refused_not_at() { # down_refused_not_at SCRIPT: as teka_migrator, refused because the database is not exactly at its tag
+  local out rc=0
+  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$1" 2>&1) || rc=$?
+  echo "exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|FATAL|psql)' | head -3
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
+}
+down_one() { # down_one SCRIPT K: the script as teka_migrator; then journal = first N-K entries, head = the (K+1)-th from the end
+  pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$1"
+  local r want
+  r=$(pgx psql -X -q -t -A -U "$ADMIN" -d "$DB" -c "select json_build_object('journal', (select count(*) from drizzle.__drizzle_migrations), 'head', (select max(created_at) from drizzle.__drizzle_migrations)::text)")
+  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];k=int(sys.argv[2]);print(len(e)-k, e[-k-1]["when"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$2")
+  python3 -I - "$r" "$want" <<'PY'
+import json, sys
+r = json.loads(sys.argv[1]); n, head = sys.argv[2].split()
+ok = r["journal"] == int(n) and r["head"] == head
+print(json.dumps({"ok": ok, "expectJournal": int(n), "expectHead": head, **r})); sys.exit(0 if ok else 1)
+PY
+}
+# head_0029_0030_contract: when 0029 / 0030 objects exist, their reviewed least-privilege contract holds. 0029: the step-up
+# trigger on edition_event, the teka_admin_* definers SECURITY DEFINER with a pinned search_path, none PUBLIC-executable.
+# 0030: schema teka_superadmin owned by teka_migrator, USAGE for teka_app, no CREATE for teka_app / PUBLIC, no PUBLIC USAGE;
+# no function PUBLIC-executable; teka_app holds no privilege on media_review_event; as teka_app session_ok() is false (no
+# console session in this transaction). Without the objects (an earlier head) it reports and passes.
+head_0029_0030_contract() {
+  local r
+  r=$(pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" <<'SQL'
+select json_build_object(
+  'has0029', to_regprocedure('public.teka_admin_revoke_staff_grant(uuid,text,text)') is not null,
+  'stepUpTrigger', (select count(*) from pg_trigger where not tgisinternal and tgname = 'edition_event_step_up' and tgrelid = 'teka_v2_pilot.edition_event'::regclass),
+  'adminFns', (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'teka\_admin\_%'),
+  'adminFnsDefinerPinned', (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'teka\_admin\_%' and p.proname <> 'teka_admin_actor'
+       and p.prosecdef and array_to_string(p.proconfig, ',') like 'search_path=%'),
+  'publicExecutable0029', (select count(*) from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+       where ((p.pronamespace = 'public'::regnamespace and p.proname like 'teka\_admin\_%') or p.oid = coalesce(to_regprocedure('teka_v2_pilot.edition_event_step_up()'), 0))
+         and a.grantee = 0 and a.privilege_type = 'EXECUTE'),
+  'has0030', to_regnamespace('teka_superadmin') is not null,
+  'saOwner', (select pg_get_userbyid(nspowner) from pg_namespace where nspname = 'teka_superadmin'),
+  'saAppUsage', case when to_regnamespace('teka_superadmin') is null then null else has_schema_privilege('teka_app', 'teka_superadmin', 'USAGE') end,
+  'saAppCreate', case when to_regnamespace('teka_superadmin') is null then null else has_schema_privilege('teka_app', 'teka_superadmin', 'CREATE') end,
+  'saPublic', (select count(*) from pg_namespace n, aclexplode(n.nspacl) a where n.nspname = 'teka_superadmin' and a.grantee = 0),
+  'saPublicExecutable', (select count(*) from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+       where p.pronamespace = coalesce(to_regnamespace('teka_superadmin'), 0) and a.grantee = 0 and a.privilege_type = 'EXECUTE'),
+  'appTablePrivs', case when to_regclass('teka_superadmin.media_review_event') is null then null else
+       has_table_privilege('teka_app', 'teka_superadmin.media_review_event', 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') end)::text
+SQL
+) || { echo "catalog query failed"; return 1; }
+  echo "$r"
+  local sess="n/a"
+  case "$r" in *'"has0030" : true'*|*'"has0030":true'*)
+    sess=$(pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_app; select teka_superadmin.session_ok()::text" 2>&1) || { echo "teka_app could not execute session_ok: $sess"; return 1; };;
+  esac
+  echo "as teka_app: teka_superadmin.session_ok()=$sess"
+  python3 -I - "$r" "$sess" <<'PY'
+import json, sys
+r = json.loads(sys.argv[1]); sess = sys.argv[2].strip()
+ok = True
+if r["has0029"]:
+    ok &= r["stepUpTrigger"] == 1 and r["adminFns"] == 4 and r["adminFnsDefinerPinned"] == 3 and r["publicExecutable0029"] == 0
+if r["has0030"]:
+    ok &= (r["saOwner"] == "teka_migrator" and r["saAppUsage"] is True and r["saAppCreate"] is False and r["saPublic"] == 0
+           and r["saPublicExecutable"] == 0 and r["appTablePrivs"] is False and sess == "false")
+if not r["has0029"] and not r["has0030"]:
+    print("no 0029/0030 objects in this tree: contract not applicable")
+print(json.dumps({"ok": bool(ok)})); sys.exit(0 if ok else 1)
+PY
 }
 
 # ---------------------------------------------------------------------------------------------- Phase 07-C additions
@@ -537,31 +703,7 @@ print(json.dumps({"ok": ok, "eventRowsAsApp": ev, "unknownIdAnswer": fn}))
 sys.exit(0 if ok else 1)
 PY
 }
-head_down_refused_superuser() { # the down script refuses a superuser session (it must run as teka_migrator); nothing changes
-  local out rc=0
-  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT" 2>&1) || rc=$?
-  echo "$out" | tail -2
-  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'non-superuser'
-}
-head_down() { # the reviewed emergency down script as teka_migrator, then the catalog: head = previous entry, 0028 objects gone
-  pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT"
-  local r want
-  r=$(pgx psql -X -q -t -A -U "$ADMIN" -d "$DB" -c "select json_build_object('journal', (select count(*) from drizzle.__drizzle_migrations), 'head', (select max(created_at) from drizzle.__drizzle_migrations)::text, 'fn', to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null, 'policy', (select count(*) from pg_policies where policyname = 'lesson_edition_family_history'), 'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')))")
-  echo "$r" >"$RUN/evidence/head-down-catalog.json"
-  want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(len(e)-1, e[-2]["when"])' "$REPO/src/server/db/migrations/meta/_journal.json")
-  python3 -I - "$r" "$want" <<'PY'
-import json, sys
-r = json.loads(sys.argv[1]); n, head = sys.argv[2].split()
-ok = r["journal"] == int(n) and r["head"] == head and r["fn"] is False and r["policy"] == 0 and r["triggers0027"] == 2
-print(json.dumps({"ok": ok, **r})); sys.exit(0 if ok else 1)
-PY
-}
-head_down_second_refused() { # a second run of the down script on the already-rolled-back database is refused (not at 0028)
-  local out rc=0
-  out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -c "set role teka_migrator" -f - <"$REPO/$TEKA_RH_DOWN_SCRIPT" 2>&1) || rc=$?
-  echo "$out" | tail -2
-  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q 'not exactly at migration'
-}
+# (Phase 07-D: the single-script head_down* helpers were replaced by down_refused_superuser / down_one / down_refused_not_at.)
 restore_point_a() {
   pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d postgres -c "create database teka_e2e_p05c_prerestore owner teka_migrator template template0 encoding 'UTF8'"
   age -d -i "$AGE_KEY" "$RUN/backups/a/db.dump.age" | pgx pg_restore -U "$ADMIN" -d teka_e2e_p05c_prerestore --exit-on-error --no-owner --role=teka_migrator

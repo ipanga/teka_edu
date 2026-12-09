@@ -113,6 +113,44 @@ describe("post-0026 exact V2 schema expectation", () => {
   });
 });
 
+// Phase 07-D (release stream): migration 0030 adds the schema teka_superadmin. Before this fix the "v2-final" rule
+// accepted exactly the three post-0026 schemas, so EVERY production DB tool (run.ts verify / migrate, the release CLI's
+// target proof) refused a database at the 0030 head: "schemas are not exactly the reviewed post-0026 set (4 found)".
+// That broke database-tool continuity after an application rollback with the database left at the new head.
+describe("post-0030 V2 schema expectation (teka_superadmin)", () => {
+  const names = ["teka_v2", "teka_v2_pilot", "teka_v2_release", "teka_superadmin"];
+  const at0030 = (): TargetFacts => {
+    const f = good();
+    f.extraSchemas = [...names];
+    f.schemaDetails = names.map((name) => ({ name, owner: "teka_migrator", appCreate: false, publicCreate: false, publicUsage: false }));
+    return f;
+  };
+
+  it("accepts the reviewed 0030 set (the three V2 schemas plus teka_superadmin)", () => {
+    expect(targetIssues(at0030(), null, "v2-final")).toEqual([]);
+    expect(targetIssues(at0030(), "7702221477327130662", "v2-final")).toEqual([]);
+  });
+  it("keeps V1 refusing it", () => {
+    expect(targetIssues(at0030(), null, "v1").length).toBeGreaterThan(0);
+  });
+
+  const cases: [string, (f: TargetFacts) => void][] = [
+    ["teka_superadmin without the V2 base", (f) => ((f.extraSchemas = ["teka_superadmin"]), (f.schemaDetails = f.schemaDetails.slice(3)))],
+    ["teka_superadmin with a partial V2 base", (f) => ((f.extraSchemas = ["teka_v2", "teka_superadmin"]), (f.schemaDetails = [f.schemaDetails[0]!, f.schemaDetails[3]!]))],
+    ["a fifth schema", (f) => f.extraSchemas.push("teka_v3")],
+    ["teka_superadmin owned by another role", (f) => (f.schemaDetails[3]!.owner = "postgres")],
+    ["teka_superadmin with runtime CREATE", (f) => (f.schemaDetails[3]!.appCreate = true)],
+    ["teka_superadmin with PUBLIC CREATE", (f) => (f.schemaDetails[3]!.publicCreate = true)],
+    ["teka_superadmin with PUBLIC USAGE", (f) => (f.schemaDetails[3]!.publicUsage = true)],
+    ["teka_superadmin listed without its details", (f) => (f.schemaDetails = f.schemaDetails.slice(0, 3))],
+  ];
+  it.each(cases)("refuses %s", (_label, mutate) => {
+    const f = at0030();
+    mutate(f);
+    expect(targetIssues(f, null, "v2-final").length).toBeGreaterThan(0);
+  });
+});
+
 describe("migrator settings", () => {
   const env = { TEKA_ENV: "production", [CONFIRM_VARIABLE]: "teka_production" };
   const files = (dsn: string | undefined) => (n: string) => (n === MIGRATOR_SECRET_FILE ? dsn : n === "teka_db_ca.pem" ? CA : undefined);
