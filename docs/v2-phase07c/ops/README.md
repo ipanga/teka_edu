@@ -10,6 +10,43 @@ Evidence (append-only): `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence
 
 ## 1. Release-candidate pins (migration 0028; placeholders for 0029 and 0030)
 
+> **Phase 08 correction (2026-12-09, gates R04/R06).** The table below is the historical 07-C pin set (tree `fed6462`,
+> head 0028). The release tree is now head **0031** (32 journal entries). The current pins are in § 1.0 just below;
+> § 1.1 is rewritten for the 0031 release (migrate BEFORE the app deploy). The local image IDs are never release artifacts.
+
+### 1.0 Phase 08 re-pin on the final tree (head `0031_v2_not_assessed`)
+
+Computed with `shasum -a 256` on `claude/v2-p08-relfix` (tree of commit `909d586`); the migration files 0024–0031 are
+also pinned in code (`scripts/db/production/production-db.ts` 0030/0031 journal identities; `tests/unit/production-purpose.test.ts`).
+
+| Artifact | SHA-256 |
+|---|---|
+| `meta/_journal.json` (32 entries; last `0031_v2_not_assessed`, `when` 1797500000000) | `9a90af6bcb5952bcb6e4840fcd2f16f5a7535ca8ebf6cc3f6415b5528b6116f3` |
+| `0024_v2_foundations.sql` | `ed142241b7a12394480858e7ad027fcef33b7d608d4045b2b6d253a83708e00e` |
+| `0025_v2_pilot.sql` | `76d5bdb2a2afc65c758778f637071670d4e365deb6137f30ccc406e01058eeb0` |
+| `0026_v2_release.sql` | `cfd6a59128d79508d48f7f3c8c60bacdb9824c7fd79bbd38c55e16d05526d147` |
+| `0027_v2_calendar_learning_days.sql` | `234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab` |
+| `0028_v2_resume_and_history.sql` | `3d778a768ba19e01b9bbee36a555dc1165b8ed26b22bb922d16b80c820bd44e9` |
+| `0029_v2_security_admin.sql` | `4866d740ad9db9378c3d87839bd03917f16d9b6a35f05f4e07b4bee62576bb7d` |
+| `0030_v2_superadmin_console.sql` (= `V2_SUPERADMIN_MIGRATION.hash`) | `af1283d7fc9dce24091208af3da4f2198a8db7a19b4ae92241c418f59f07c0e1` |
+| `0031_v2_not_assessed.sql` (= `V2_NOT_ASSESSED_MIGRATION.hash`) | `d436cf7c8a191477db9af71436e95079370920cd4de88ad662c57f4abe86034d` |
+| Down `docs/v2-phase07d1/player/rollback-0031.sql` | `521e25905776589f73943e16a4bce6bbe03417b55496555c7c3e8e99c19375da` |
+| Down `docs/v2-phase07c/superadmin/rollback-0030.sql` | `8be86358b7e1cde0976c88ab4ccbdf2e904e54a44616e3a615b7a18f76175eb8` |
+| Down `docs/v2-phase07c/security/rollback-0029.sql` | `ea3850b2371f5f8b74629bf4877b429786d67381d1a1e884442a42c3280fb4de` |
+| Down `docs/v2-phase07b1/enrollment/rollback-0028.sql` | `da3628d4e8fe72d673d7cc76df41224e9ef696b7710ae329693b4421b5143d36` |
+| Down `docs/v2-phase06/rollback-0027.sql` | `d12c3f64fb44f649d2b9aefd2d66689f5ba046f3ed74abb8d91a879c29e0f103` |
+| `scripts/db/production/run.ts` / `run-lib.ts` / `production-db.ts` | `c7740009…6651` / `40b4ccc4…007d` / `fd1414b1…152e` |
+| `scripts/v2/rollback-preflight.ts` | `c767d44ef88db5ed1197f2317354bcd31fc4b20539a1cc7cf6c09cb8e6a0fae9` |
+| `deploy/ovh/db/provision-teka-production.sql` (unchanged) | `c4472871bc3a63a35c4fac8c4b95f304ffda187e374cf87c8cb2ac816d0368d5` |
+| `deploy/ovh/compose.production.yaml` (unchanged, = installed V1 Compose) | `51150d3dadbab3c364b1a59da559eddee999faf583d6310043a6891b35731ebd` |
+| Exact V1 rollback image (release `17d3b785`, linux/amd64) | `sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d` |
+
+The production migration files 0000–0023 of this tree are byte-identical to the V1 release commit `17d3b785`, and its
+journal is exactly this tree's first 24 entries (checked by `scripts/v2/phase05c-rehearsal/upgrade.sh`, step
+`up_v1_prefix_equal_to_v1_release`), so `migrate` needs no `--accept-changed-applied` on production's recorded journal.
+
+### 1.0b Historical 07-C pins (tree `fed6462`, head 0028)
+
 These pins come from `artifacts.json` of the rehearsal run in § 2 (candidate `fed6462`, the exact tree):
 
 | Artifact | SHA-256 / ID |
@@ -47,29 +84,41 @@ builds and behaves. The production expected final tag becomes
   3. extend the down-script dispatch in `operator.sh` (`b2_down_<tag>_copy`) and in `head_down` (run.sh), with
      catalog expectations for each new migration's objects. Today only 0027 and 0028 have a reviewed down-script check;
      any other head records `NOT_EXECUTED`.
-- The production runbooks still name `0026`/`0027` as the final tag (`apply-rollback.md` § 2, `PRODUCTION-RUNBOOK.md`).
-  They must be updated deliberately when the final tag is fixed. This stream did not edit them.
+- (Phase 08) The final tag is fixed at `0031_v2_not_assessed`; `apply-rollback.md` § 2 and § 1.1 below now name it.
+  `docs/v2-phase05c/PRODUCTION-RUNBOOK.md` keeps its historical 0026/0027 examples; § 1.1 here is the procedure.
 
-### 1.1 Signed-operator procedure for the 0028 (or later) release (nothing here is authorized)
+### 1.1 Signed-operator procedure for the 0031 release (Phase 08 correction; nothing here is authorized)
 
 Each **[OWNER]** step needs the owner's explicit written authorization for that step (`DEVELOPMENT_WORKFLOW.md`
-§ 0.5). Stop at the first mismatch. Production is today at V1, migration tag `0023_production_purpose`, release
-`17d3b785` (rehearsal V1 proof), so the release applies 0024 → 0028 in one migrator run.
+§ 0.5). Stop at the first mismatch. Production's recorded state is V1 release `17d3b785` (live since 2026-11-21,
+`PROJECT_CONTEXT.md`), migration head `0023_production_purpose`. That head is inferred from the attested V1 proof; no
+read-only `verify` of production is on record, so step 3a records it first. The release applies **0024 → 0031: 8
+migrations** in one migrator run.
+
+**Order (Phase 08, R04): migrate BEFORE deploying the 07-D.1/08 application.** The V2 migrations are additive and the
+running exact V1 image keeps serving on them (V1 readiness reads only the legacy marker, which stays
+`0023_production_purpose`). The 07-D.1/08 application needs 0031 (`docs/v2-phase07d1/player/ROLLBACK.md` § 3), and since
+Phase 08 (R05) its production readiness also requires one catalog object of each migration 0024–0031
+(`src/server/health.ts` `V2_REQUIRED_OBJECTS`): deployed on an unmigrated database it stays NOT ready and the deploy
+tool does not accept it. Rehearsed locally: `scripts/v2/phase05c-rehearsal/upgrade.sh` (see
+`docs/v2-phase08/readiness/RELEASE-GATES.md` R03/R05/R10). The earlier 07-C order (deploy at step 3, then migrate,
+"applied 5") is withdrawn.
 
 | # | Gate / step | Who | Evidence required before going on |
 |---|---|---|---|
-| G0 | Human gates G4, G5a–g, G6, G9, G10, G11 decided for what is released; G9 (pilot authorization) signed | Owner | `docs/v2-phase06/OPEN-GATES.md` rows closed by the owner |
-| G1 | Fresh-context review of 0028 (done: `REVIEW-0028.md`, no blocker), of 0029/0030 when they exist, and of this kit diff | Claude (fresh session) | review files |
-| G2 | § 2 rehearsal rerun on the **final** commit: run/smoke/operator 0 failed, V1 `EXACT_VERIFIED`, secret scan 0 hits | Claude (local) | `exit-receipt.json`, `SHA256SUMS` |
-| G3 | Candidate built by the release workflow from the same commit; artifact digest recorded | Owner + CI | candidate run, artifact digest |
-| 1 | **[OWNER]** Pre-migration encrypted DB snapshot (`systemctl start teka-db-snapshot.service`), object key recorded; never between 01:45 and 02:15 UTC | Owner | `TEKA_SNAPSHOT_OK … key=…` line |
-| 2 | **[OWNER]** Media byte check before the change (MEDIA-BACKUP.md § 5 items 1–3) | Owner | compare exit 0 |
-| 3 | **[OWNER]** Deploy the candidate web image with V2 switched off (`teka-release.sh`); readiness 200 | Owner | release record |
-| 4 | **[OWNER]** `… run --rm migrator verify`, then `migrate --backup-sha256=<ciphertext sha of step 1> --expect-final-tag <final tag>`; expect `applied 5` (0024–0028), plus 0029/0030 if adopted | Owner | migrator output |
-| 5 | Migrator `verify` (v2-final facts strict); 0028 contract (§ 2 `head_0028_contract`, read-only SQL) | Owner | output |
+| G0 | Human gates decided for what is released (`docs/v2-phase08/readiness/RELEASE-GATES.md`; older ids in `docs/v2-phase06/OPEN-GATES.md`); pilot authorization signed | Owner | gate rows closed by the owner |
+| G1 | Fresh-context reviews of 0028–0031 and of the final kit/health diff | Claude (fresh session) | review files |
+| G2 | Rehearsal rerun on the **final** commit (§ 2 kit with `TEKA_RB_EXPECT_FINAL_TAG=0031_v2_not_assessed`, plus `upgrade.sh`): 0 failed, V1 `EXACT_VERIFIED`, secret scan 0 hits | Claude (local) | `exit-receipt.json`, `SHA256SUMS`, `summary.json` |
+| G3 | Candidate built by the release workflow from the same commit; artifact digest recorded; a release mode able to deploy it (R45, `docs/v2-phase08/readiness/RELEASE-MODE-PROPOSAL.md`) | Owner + CI | candidate run, artifact digest |
+| 1 | **[OWNER]** Pre-migration encrypted DB snapshot (`systemctl start teka-db-snapshot.service`), object key recorded; `teka_backup_receipt.py validate` prints `RECEIPT VALID`; never between 01:45 and 02:15 UTC | Owner | snapshot line + receipt |
+| 2 | **[OWNER]** Media byte check (MEDIA-BACKUP.md § 5 items 1–3). Before the first V2 media exist: record "no V2 media yet" | Owner | compare exit 0, or the note |
+| 3a | **[OWNER]** `teka-dbops.sh … migrator <sha> -- verify` (read-only): records production's journal count (expected 24) | Owner | `verify ok: 24 migration(s) recorded` |
+| 3b | **[OWNER]** `… -- migrate --backup-sha256=<ciphertext sha of step 1> --expect-final-tag 0031_v2_not_assessed`. Expect `target 0031_v2_not_assessed: 8 pending (0024_v2_foundations, …, 0031_v2_not_assessed)` and `migrate ok: applied 8, 32 recorded`. V1 keeps serving during and after | Owner | migrator output |
+| 4 | **[OWNER]** `… -- verify` again (v2-final facts strict, 0030/0031 journal identities): `verify ok: 32 migration(s) recorded`; V1 readiness still 200 | Owner | output |
+| 5 | **[OWNER]** Deploy the candidate web image with V2 switched off (`teka-release.sh`); readiness 200 (requires the sealed DB, the legacy marker AND every 0024–0031 object) | Owner | release record |
 | 6 | **[OWNER, signed]** Calendar, publication (`scripts/operator/v2-release.ts --production`, Ed25519 approval with the pinned owner key, approval file ≤ 64 KiB, ≤ 512 digests), invitations (≤ 5 households), `switches read-only`, then `on` | Owner | signed approvals, receipts |
 | 7 | **[OWNER]** Post-publication media backup with `--required-digests`; off-site copy; record `snapshotSha256` out of band | Owner | heartbeat body / release record |
-| R | Rollback: `switches off` (emergency, no envelope); application rollback to the exact V1 image `sha256:f3000c6b…`. The DB stays forward (0028 is additive), and DB tooling keeps the newer migrator. `rollback-0028.sql` only on an explicit owner decision, as `teka_migrator` | Owner | § 2 B2 rows |
+| R | Rollback: `switches off` (emergency, no envelope); application rollback to the exact V1 image `sha256:f3000c6b…` with `teka-release.sh rollback`. The DB stays forward at 0031 (additive; the exact V1 image serves a 0031 database holding V2 learner rows: `upgrade.sh` R10 steps). DB tooling keeps the newer migrator. **The rollback preflight (`scripts/v2/rollback-preflight.ts`) is needed only for an application rollback to a 07-C build; production never ran 07-C or 07-D, so it is NOT part of the V1 rollback** (R09; no production entry point exists for it). Down scripts only on an explicit owner decision, as `teka_migrator`, in order **0031 → 0030 → 0029 → 0028 → 0027** (files in § 1.0); `rollback-0031.sql` refuses while not-assessed records exist, `rollback-0030.sql` drops the Superadmin schema (data loss flagged by the rehearsal) | Owner | § 2 B2 rows; `upgrade.sh` summary |
 
 No signing key was used. The rehearsal signs with throw-away Ed25519 keys inside disposable rigs only.
 

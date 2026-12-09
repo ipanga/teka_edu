@@ -2,6 +2,10 @@
 
 No agent closes any of these. Production unchanged; V2 disabled; nothing pushed, deployed, migrated or published.
 
+> **Superseded for release decisions (2026-12-09):** the current gate list is the Phase 08 checklist
+> [`docs/v2-phase08/readiness/RELEASE-GATES.md`](../v2-phase08/readiness/RELEASE-GATES.md) (ids R01–R60; the old ids
+> G4, G5a–g, G6, G9–G11 are kept there in brackets). This table is kept as history and is no longer updated.
+
 | Gate | What is needed | Who | State | Where |
 | --- | --- | --- | --- | --- |
 | G4 Rights | 06-C re-verification of 16 licence/terms sources: 3 of the 10 questions resolved by evidence (ChatGPT plan does not change image ownership; no "made with AI" mention required; writing to the voice maintainer no longer useful). 7 need the owner: reference images supplied, authorship of Oka / Phase 01 art, voice choice (siwis model licence unclear, speaker rights not licensed by CC BY), credits page, target countries, free/paid, counsel | Owner (+ counsel if wanted) | OPEN | `QUESTIONNAIRE-DROITS.md` (French, ≈15 min), `RIGHTS-EVIDENCE.md` § Phase 06-C |

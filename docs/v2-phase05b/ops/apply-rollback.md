@@ -9,9 +9,9 @@ part of this procedure ([../rollout.md](../rollout.md) is a separate, unapproved
 | # | Gate | State on 2026-12-06 |
 | --- | --- | --- |
 | A | **Root-level manifest dependency.** Media serving, the daily lesson and the library read `<root>/<digest>/`. Shared mascot and tutorial media use a separately approved exact digest, not an unpinned root-level `manifest.json` | **Resolved in code, not in production.** Optional exact `TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256` names the shared root-level manifest; its value is fixed at approval time. **Human clearance of the shared media remains open** (rights pending) |
-| B | A teka-release.sh release containing 0026-aware code is deployed, verified, and `releases/teka.env` exists | Not done |
-| C | Migrations through `0026_v2_release.sql` applied under its own authorization (§2) | Not applied to production (final 0026 applied and repeated in the lab). Synthetic candidate recovery with the final 0026 (27 migrations in total) passed: 98 relations, 12439 rows, 1311 pins, 0 unresolved. A separate app fallback accepted the Phase 05 verified PS/MS/GS data, including completed history. Synthetic evidence, not production approval |
-| D | Compatibility of the **previous** application image with the migrated database proven (rollback target) | Unverified |
+| B | A teka-release.sh release containing V2-aware code is deployed, verified, and `releases/teka.env` exists. **Phase 08 order: AFTER gate C** (the 07-D.1/08 app needs 0031; its readiness refuses a database without 0024–0031) | Not done |
+| C | Migrations through `0031_v2_not_assessed.sql` (0024–0031, 8 migrations; Phase 08 correction, formerly "through 0026") applied under its own authorization (§2), BEFORE gate B | Not applied to production (final 0026 applied and repeated in the lab). Synthetic candidate recovery with the final 0026 (27 migrations in total) passed: 98 relations, 12439 rows, 1311 pins, 0 unresolved. A separate app fallback accepted the Phase 05 verified PS/MS/GS data, including completed history. Synthetic evidence, not production approval |
+| D | Compatibility of the **previous** application image with the migrated database proven (rollback target) | **Local only (Phase 08):** the exact V1 image `sha256:f3000c6b…` served a 0031 database holding V2 learner rows on the production-shaped rig (`scripts/v2/phase05c-rehearsal/upgrade.sh`, R10 in `docs/v2-phase08/readiness/RELEASE-GATES.md`). Production: unverified |
 | E | Reviewed production route for calendar, publication, approvals, invitations and switches | **Written, not authorized.** `scripts/operator/v2-release.ts --production` has signed, offline-guarded `calendar` (atomic draft import and publication), `publish`, `invite` and `switches on\|read-only` (activation needs read-only before on, exact manifests, 1..5 unrevoked admissions, canonical approved visible editions and a published calendar); `switches off` and `revoke` need no envelope. Evidence: offline selftest and focused fictional integration, no live execution. **Open:** pinned TLS end to end, installer / one-shot command integration (no migrator entrypoint), owner authorization and acceptance checks (see `../publishing.md`) |
 | F | Second media batch: multiple per-SHA approved manifests (`scripts/v2/release-lib.ts`, app resolution per digest) | Supported in code; not executed in production. An approval is still one immutable row per edition |
 | G | Media root included in an encrypted backup with a tested restore | **Tooling and a local restore rehearsal only (2026-12-08):** `scripts/v2/media-backup/teka_media_backup.py`, procedure and MH-2 rule in `docs/v2-phase07b/ops/MEDIA-BACKUP.md`, evidence in `docs/v2-phase07b/ops/REHEARSAL.md`. **Production: not done** (install, schedule, off-site copy and a production restore drill each need owner authorization) |
@@ -46,23 +46,33 @@ dc_base() { dc --env-file "$REL" -f "$BASE" "$@"; }
 dc_over() { dc --env-file "$REL" --env-file "$OPT" -f "$BASE" -f "$OVER" "$@"; }
 ```
 
-## 2. Migration 0026 (separate authorization)
+## 2. Migrations 0024–0031 (separate authorization; Phase 08 correction, formerly "Migration 0026")
 
-Follow `deploy/ovh/RUNBOOK.md`: verified encrypted pre-migration dump, then the one-shot migrator from the reviewed
-release (`deploy/ovh/compose.migrator.yaml`, project `teka-prod-dbops`):
+Follow `deploy/ovh/RUNBOOK.md` § 6 step 3 and `docs/v2-phase07c/ops/README.md` § 1.1: verified encrypted
+pre-migration dump (`RECEIPT VALID`), then the one-shot migrator of the reviewed release through `teka-dbops.sh`:
 
 ```text
-… run --rm migrator verify
-… run --rm migrator migrate --backup-sha256=<hex of the verified dump> --expect-final-tag 0026_v2_release
+… migrator <sha> -- verify                      # production's recorded head: expected 24 migrations (0023_production_purpose)
+… migrator <sha> -- migrate --backup-sha256=<hex of the verified dump> --expect-final-tag 0031_v2_not_assessed
+                                                # expected: 8 pending (0024 … 0031), "migrate ok: applied 8, 32 recorded"
+… migrator <sha> -- verify                      # "verify ok: 32 migration(s) recorded"
 ```
 
-- Review the exact SQL of `src/server/db/migrations/0026_v2_release.sql` and every earlier unapplied migration (the
-  recorded production release predates the V2 migrations; read the real applied list first).
+- This runs BEFORE the V2-aware application is deployed (gate B). The exact V1 image keeps serving on the migrated
+  database: its readiness reads only `public.teka_schema_release()`, which every V2 migration leaves at
+  `0023_production_purpose`.
+- Review the exact SQL of 0024–0031 (pins: `docs/v2-phase07c/ops/README.md` § 1.0). Read the real applied list first
+  (step `verify`); production's head is inferred, not yet recorded.
 - After it, both `teka_v2_release` switches are false and no household is invited. `canonical_db()` also requires the
   sealed `canonical_production` class.
-- It adds a foreign key to `public.household` (brief lock on a V1 table), replaces `teka_v2_pilot.family_open`, replaces
-  two checks on `lesson_edition` and adds restrictive RLS policies. `public.teka_schema_release()` is unchanged.
-- Forward only. Application rollback does not undo it. Do not hand-write a down migration.
+- 0026 adds a foreign key to `public.household` (brief lock on a V1 table), replaces `teka_v2_pilot.family_open`,
+  replaces two checks on `lesson_edition` and adds restrictive RLS policies. `public.teka_schema_release()` is unchanged
+  by every migration 0024–0031.
+- Forward only in normal operation. Application rollback (to V1) does not undo it and needs no down script and no
+  rollback preflight (the preflight concerns a 07-C application target only; production never ran 07-C or 07-D). The
+  reviewed emergency down scripts exist (0031 → 0030 → 0029 → 0028 → 0027, files and pins in
+  `docs/v2-phase07c/ops/README.md` § 1.0) and run only on an explicit owner decision, as `teka_migrator`. Do not
+  hand-write another one.
 
 ## 3. Install media (private, read-only, digest-addressed)
 
