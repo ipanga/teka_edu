@@ -144,7 +144,9 @@ main:focus { outline: none; }
 .legal h3 { margin-top: 6px; }
 
 /* ---------- Common blocks ---------- */
-.page-head { display: grid; gap: 10px; margin-bottom: clamp(20px, 3vw, 32px); }
+/* TEKA-V2-P07D: one column that never grows past the page (WebKit sized the implicit column to the account sub-navigation's
+   full width: 32 px of horizontal scroll at 390 px; the sub-navigation scrolls inside itself instead). */
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: clamp(20px, 3vw, 32px); }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.01em; }
 .lede { max-width: 62ch; color: var(--muted); font-size: var(--fs-lg); }
 .muted { color: var(--muted); }
@@ -271,6 +273,13 @@ dialog.dialog::backdrop { background: rgba(32, 60, 53, 0.42); }
 .select {
   width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--control-border); border-radius: var(--r-md);
   background: var(--surface); color: var(--text);
+}
+/* TEKA-V2-P07D: Safari / WebKit ignores the height of a native menu (25 px there): the list keeps the same look with its own
+   chevron (two gradients, no image URL for the CSP), so every engine gets the 46 px target. */
+.select {
+  -webkit-appearance: none; appearance: none; padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
 }
 .select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

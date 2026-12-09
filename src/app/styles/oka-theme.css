@@ -66,7 +66,7 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-qu
 
 /* Forms */
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .input,
-html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .select { border-radius: 14px; border: 2px solid #B8A48E; background: #FFFFFF; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .select { border-radius: 14px; border: 2px solid #B8A48E; background-color: #FFFFFF; } /* TEKA-V2-P07D: colour only, the chevron image stays */
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice > span { border-radius: 999px; border-width: 2px; }
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice input:checked + span { border-color: var(--oka-leaf); background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
 
