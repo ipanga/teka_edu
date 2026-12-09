@@ -36,11 +36,13 @@ type State = Awaited<ReturnType<BrowserContext["storageState"]>>;
 /**
  * Documented exceptions to the 44 px target (each still passes 24 px):
  *  - a radio / checkbox wrapped by its label: the label is the target and is measured instead;
- *  - a day cell of the V2 month grid on phones (seven columns in 390 px; each day is also a 44 px row of « Les jeux du
- *    mois » below the grid): owner proposal, not an unsolicited redesign;
- *  - a link inside running text (WCAG 2.5.8 « inline » exception).
+ *  - a link inside running text (WCAG 2.5.8 « inline » exception);
+ *  - a day of the V1 month grid (/app/calendrier, V2 off) on phones: V1 pages may change only in label text and the
+ *    selected-chip contrast in 07-D.1 (owner order §6.4, §6.6); its layout is not changed.
+ * TEKA-V2-P07D1: the V2 calendar exception (« v2-cal-day-phone ») is gone: on phones the V2 month shows Monday to Friday and
+ * every day link is ≥ 44 px.
  */
-const TARGET_44_EXCEPTIONS = ["wrapped-input", "v2-cal-day-phone", "inline-text-link"] as const;
+const TARGET_44_EXCEPTIONS = ["wrapped-input", "inline-text-link", "v1-cal-day-phone"] as const;
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -151,7 +153,7 @@ function measure(): Measure {
       continue;
     }
     if (inline) except("inline-text-link");
-    else if (phone && e.classList.contains("v2-cal__link")) except("v2-cal-day-phone");
+    else if (phone && e.matches(".cal-grid a.day") && !document.querySelector(".app[data-family]")) except("v1-cal-day-phone");
     else under44.push(`${label(e)} ${size}`);
   }
   return {
@@ -224,8 +226,20 @@ async function keyboardPass(page: Page): Promise<{ focusables: number; reached: 
   return { focusables: ids, reached: reached.size, missing, noVisibleFocus: [...new Set(noVisibleFocus)], nativeFocusOnly: [...nativeFocus] };
 }
 
-/** All checks of one page; returns the list of failures (empty = pass) and records the measurements. */
-async function auditPage(browser: Browser, origin: string, state: State | undefined, who: string, url: string): Promise<string[]> {
+/**
+ * All checks of one page; returns the list of failures (empty = pass) and records the measurements. `prepare` runs after
+ * each load and before the measurements (e.g. open a menu or a disclosure: the audit then covers that state); `tag`
+ * names the state in the results.
+ */
+async function auditPage(
+  browser: Browser,
+  origin: string,
+  state: State | undefined,
+  who: string,
+  url: string,
+  prepare?: (page: Page, width: number) => Promise<void>,
+  tag = "",
+): Promise<string[]> {
   const fails: string[] = [];
   const { ctx, page, errors } = await context(browser, origin, state);
   for (const vp of VIEWPORTS) {
@@ -233,7 +247,8 @@ async function auditPage(browser: Browser, origin: string, state: State | undefi
     await page.emulateMedia({ reducedMotion: "reduce" });
     const res = await page.goto(url);
     await page.waitForLoadState("networkidle");
-    const at = `${who} ${url.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "<id>")} @${vp.w}`;
+    if (prepare) await prepare(page, vp.w);
+    const at = `${who} ${url.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "<id>")}${tag ? ` [${tag}]` : ""} @${vp.w}`;
     if (res?.status() !== 200) fails.push(`${at}: HTTP ${res?.status()}`);
     const m = await page.evaluate(measure);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -255,7 +270,7 @@ async function auditPage(browser: Browser, origin: string, state: State | undefi
       for (const x of kbd.noVisibleFocus) fails.push(`${at}: no visible focus ${x}`);
     }
     mkdirSync(OUT, { recursive: true });
-    appendFileSync(`${OUT}/results.jsonl`, JSON.stringify({ browser: BROWSER, who, url: url.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "<id>"), viewport: vp.w, status: res?.status(), ...m, axe: violations, keyboard: kbd }) + "\n");
+    appendFileSync(`${OUT}/results.jsonl`, JSON.stringify({ browser: BROWSER, who, url: url.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "<id>"), state: tag || null, viewport: vp.w, status: res?.status(), ...m, axe: violations, keyboard: kbd }) + "\n");
   }
   for (const e of errors) fails.push(`${who} ${url}: ${e}`);
   await ctx.close();
@@ -419,5 +434,183 @@ test.describe("Superadmin console", () => {
     await ctx.close();
     expect(href, "a review link in the inventory").not.toBeNull();
     expect(await auditPage(browser, V2, await stateFor(browser, "admin"), "admin", href!)).toEqual([]);
+  });
+});
+
+/* ------------------------------------------------------------------ TEKA-V2-P07D1 (owner order §6) */
+
+test.describe("V1 pages (V2 off, same database): selected chips AA, labels, nothing else changed", () => {
+  // /app at 390 px shows the .kid-chooser (selected child); /app/aujourdhui and /app/calendrier the .kid-nav selected link.
+  for (const url of ["/app", "/app/aujourdhui", "/app/calendrier", "/app/compte"]) {
+    test(`V1 ${url}`, async ({ browser }) => {
+      expect(await auditPage(browser, V1, await stateFor(browser, "parentV1"), "parent-v1", url)).toEqual([]);
+    });
+  }
+  test("V1 selected chips: text contrast ≥ 4.5:1 (computed), V1 menu unchanged", async ({ browser }) => {
+    const { ctx, page } = await context(browser, V1, await stateFor(browser, "parentV1"));
+    const ratio = (sel: string) =>
+      page.locator(sel).first().evaluate((e) => {
+        const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const s = getComputedStyle(e);
+        const [a, b] = [lum(rgb(s.color)), lum(rgb(s.backgroundColor))];
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/app");
+    expect(await ratio('.kid-chooser button[aria-pressed="true"]')).toBeGreaterThanOrEqual(4.5);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const url of ["/app/aujourdhui", "/app/calendrier"]) {
+      await page.goto(url);
+      expect(await ratio('.kid-nav a[aria-current="page"]'), url).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(await sidebar(page)).toEqual(V1_MENU);
+    await ctx.close();
+  });
+});
+
+test.describe("V2 calendar on phones (TD-35)", () => {
+  test("390 px: Monday to Friday only, every day link ≥ 44 px, « Les jeux du mois » kept; 1440 px: seven columns", async ({ browser }) => {
+    const { ctx, page } = await context(browser, V2, await stateFor(browser, "parent"));
+    await page.goto("/app/pilote");
+    const href = await page.locator('main a[href^="/app/pilote/"]').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname).find((h) => /^\/app\/pilote\/[0-9a-f-]{36}$/.test(h)) ?? "");
+    const kid = href.split("/")[3]!;
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/app/pilote/calendrier?enfant=${kid}`);
+    const grid = page.locator("ol.v2-cal__grid");
+    const cols = () => grid.evaluate((g) => getComputedStyle(g).gridTemplateColumns.split(" ").length);
+    await expect(grid).toHaveClass(/is-weekdays-phone/);
+    expect(await cols()).toBe(5);
+    await expect(page.locator(".v2-cal__wd:visible")).toHaveText(["Lun.", "Mar.", "Mer.", "Jeu.", "Ven."]);
+    const sizes = await page.locator("a.v2-cal__link:visible").evaluateAll((as) => as.map((a) => a.getBoundingClientRect()).map((r) => Math.min(r.width, r.height)));
+    expect(sizes.length).toBeGreaterThan(0);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
+    await expect(page.locator(".v2-cal__wknote")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Les jeux du mois" })).toBeVisible();
+    expect(await page.locator(".v2-cal__list a").count()).toBeGreaterThan(0);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(await cols()).toBe(7);
+    await expect(page.locator(".v2-cal__wknote")).toBeHidden();
+    await ctx.close();
+  });
+});
+
+test.describe("Superadmin menu on phones (TD-35)", () => {
+  const toggle = (page: Page) => page.locator("button.sa-nav-toggle");
+  test("disclosure: closed by default at 390 px, button with aria-expanded / aria-controls, keyboard, Escape, route change; desktop unchanged; no JavaScript = open", async ({ browser }) => {
+    const { ctx, page, errors } = await context(browser, V2, await stateFor(browser, "admin"));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/admin/journal");
+    const links = page.locator("#sa-nav-panel ul a");
+    await expect(toggle(page)).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle(page)).toHaveAttribute("aria-controls", "sa-nav-panel");
+    await expect(toggle(page)).toContainText("Journal d’audit");
+    await expect(links.first()).toBeHidden();
+    // Keyboard: Tab reaches the button, Enter opens, the links follow in Tab order, Escape closes and keeps focus.
+    await toggle(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(links).toHaveCount(10);
+    await expect(links.first()).toBeVisible();
+    await page.keyboard.press(BROWSER === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(links.first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle(page)).toBeFocused();
+    await expect(links.first()).toBeHidden();
+    // Space opens too; choosing a module navigates, closes the menu and moves focus to the new page title.
+    await page.keyboard.press("Space");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("link", { name: "Foyers et comptes" }).click();
+    await page.waitForURL((u) => u.pathname === "/admin/foyers");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle(page)).toContainText("Foyers et comptes");
+    await expect(page.locator("main h1")).toBeFocused();
+    // Desktop: no button, the side menu as before.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(toggle(page)).toBeHidden();
+    await expect(links).toHaveCount(10);
+    for (const l of await links.all()) await expect(l).toBeVisible();
+    expect(errors).toEqual([]);
+    await ctx.close();
+    // Without JavaScript the menu is open and the button absent (no dead end).
+    const nojs = await browser.newContext({ baseURL: V2, storageState: await stateFor(browser, "admin"), javaScriptEnabled: false, locale: "fr-FR", viewport: { width: 390, height: 844 } });
+    const p2 = await nojs.newPage();
+    await p2.goto("/admin/journal");
+    await expect(p2.locator("button.sa-nav-toggle")).toBeHidden();
+    await expect(p2.locator("#sa-nav-panel ul a")).toHaveCount(10);
+    for (const l of await p2.locator("#sa-nav-panel ul a").all()) await expect(l).toBeVisible();
+    await nojs.close();
+  });
+  test("superadmin /admin with the phone menu OPEN", async ({ browser }) => {
+    const open = async (page: Page) => {
+      if (await toggle(page).isVisible()) {
+        await toggle(page).click();
+        await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+      }
+    };
+    expect(await auditPage(browser, V2, await stateFor(browser, "admin"), "admin", "/admin", open, "menu open")).toEqual([]);
+  });
+});
+
+test.describe("Audit log cards on phones (TD-35)", () => {
+  test("≤ 600 px: one card per event with the table's cells (same data, same order); > 600 px: the table; pager unchanged", async ({ browser }) => {
+    const { ctx, page } = await context(browser, V2, await stateFor(browser, "admin"));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/admin/journal");
+    const table = page.locator(".sa-table-only table");
+    const cards = page.locator("ol.sa-cards > li");
+    await expect(table).toBeVisible();
+    await expect(cards.first()).toBeHidden();
+    const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").trim();
+    const rows = (await table.locator("tbody tr").evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent)))).map((r) => r.map(norm));
+    const heads = (await table.locator("thead th").allTextContents()).map(norm);
+    const cardData = (await cards.evaluateAll((lis) => lis.map((li) => [...li.querySelectorAll("dt, dd")].map((x) => x.textContent)))).map((r) => r.map(norm));
+    expect(rows.length).toBeGreaterThan(0);
+    expect(cardData).toEqual(rows.map((r) => r.flatMap((cell, i) => [heads[i]!, cell])));
+    const pager = norm(await page.locator('nav[aria-label="Pages du journal"]').textContent());
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(cards.first()).toBeVisible();
+    await expect(table).toBeHidden();
+    expect(await cards.count()).toBe(rows.length);
+    expect(norm(await page.locator('nav[aria-label="Pages du journal"]').textContent())).toBe(pager);
+    const fit = await cards.first().evaluate((li) => li.getBoundingClientRect().right <= document.documentElement.clientWidth);
+    expect(fit).toBe(true);
+    await ctx.close();
+  });
+});
+
+test.describe("Mon compte: other devices collapsed (owner order §6.5)", () => {
+  test("this device first; « Voir les autres appareils (N) » closed then open; sign-out actions kept", async ({ browser }) => {
+    // A second session of the same fictional parent (another browser context) so that « other devices » exist.
+    const other = await context(browser, V2);
+    await signIn(other.page, FX.parent);
+    const { ctx, page } = await context(browser, V2, await stateFor(browser, "parent"));
+    await page.goto("/app/compte");
+    const rows = page.locator("#sec-dev .device-row");
+    await expect(rows.first()).toContainText("Cet appareil");
+    const n = (await rows.count()) - 1;
+    expect(n).toBeGreaterThan(0);
+    const summary = page.locator("#sec-dev details.sessions-others > summary");
+    await expect(summary).toHaveText(`Voir les autres appareils (${n})`);
+    await expect(rows.nth(1)).toBeHidden();
+    await expect(page.getByRole("button", { name: "Déconnecter les autres appareils" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Déconnecter tous les appareils, y compris celui-ci" })).toBeVisible();
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(rows.nth(1)).toBeVisible();
+    await expect(rows.nth(1).getByRole("button", { name: /^Déconnecter/ })).toBeVisible();
+    await ctx.close();
+    for (const [tag, prepare] of [
+      ["others collapsed", undefined],
+      ["others open", async (p: Page) => { await p.locator("#sec-dev details.sessions-others > summary").click(); }],
+    ] as const) {
+      expect(await auditPage(browser, V2, await stateFor(browser, "parent"), "parent", "/app/compte", prepare, tag)).toEqual([]);
+    }
+    await other.ctx.close();
   });
 });
