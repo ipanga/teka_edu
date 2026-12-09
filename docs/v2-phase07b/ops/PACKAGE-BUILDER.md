@@ -16,9 +16,9 @@ only `teka-v2-pilot-package/1` with `isolated_evaluation_only` media, while prod
 npx tsx scripts/v2/package-builder/cli.ts build --month <september|october|november|december|january> --rev <reviewed commit> \
     --media-root <abs month media root> --out <abs new dir> \
     [--ledger <abs pins.json>] \
-    (--prior-store <abs release store>... | --prior-manifest <abs manifest.json>... | --first-release) \
+    (--prior-store <abs release store>... [--prior-manifest <abs manifest.json>...] | --first-release) \
     [--release-manifest <abs release-manifest.json>...] \
-    [--unpublished-media-manifest <sha256>...] [--new-key <lessonKey>...] \
+    [--unpublished-release <release-manifest sha256>...] [--new-key <lessonKey>...] \
     [--allow-dirty-builder] [--baseline-edition 2]
 npx tsx scripts/v2/package-builder/cli.ts verify  --package <dir> [--ledger <pins.json>]
 npx tsx scripts/v2/package-builder/cli.ts install --package <dir> --store <abs release store>   # append-only, read-only entry
@@ -49,22 +49,24 @@ pilots under their historical keys); see `docs/v2-phase07b1/ops/README.md`.
    `ledger_required` (review m-5, 2026-12-08: without it every key was re-emitted at version 1). That ledger must hold
    at least one `pilot.<month>.*` key (`ledger_month_missing`), and for September the three 2026-09-03 baseline keys
    (`baseline_ledger_missing`) (review m-4).
-0c. **The ledger must not be older than the store (Phase 07-D, TD-31).** Every build that is not `--first-release` needs
-   `--release-manifest` for each package whose release media manifest is among the prior manifests (keep every
-   package's `release-manifest.json`; `install` does not copy it into the store). Refused: none given
-   (`release_history_required`); a release-schema manifest of the store with no release manifest
-   (`release_manifest_missing`); a release manifest whose media manifest is not in the prior set
-   (`release_manifest_unknown`); a ledger that lacks an edition one of them appended, or holds another pin for it
-   (`ledger_stale`). The release store is append-only, so a ledger written before the newest installed package (for
-   example the September ledger from before the 2026-09-03 edition 2) is refused. A package that was installed but
-   never published is declared by its media-manifest digest, `--unpublished-media-manifest <sha256>` (only a
-   release-schema manifest of the prior set that no given release manifest covers; else
-   `release_unpublished_invalid`). Fixture-schema manifests (Phase 04–06 stores, owner preview) are not anchors.
-   Limit: `--prior-manifest` lets the operator pass a subset of the store; use `--prior-store` for production builds.
+0c. **The ledger must not be older than the store (Phase 07-D, TD-31; review MINOR-6/8).** Every build that is not
+   `--first-release` needs at least one `--prior-store` (`prior_store_required`; `--prior-manifest` alone is refused
+   by the CLI). `install` copies each package's `release-manifest.json` into the store as `release-<sha256>.json`
+   (read-only; a plain root file, kept by the media backup as a root file); `build` reads every such file of each
+   `--prior-store` (a name that is not the digest of its bytes → `prior_store_invalid`). Packages installed before
+   Phase 07-D have no such file: pass their `release-manifest.json` with `--release-manifest` (same digest = same
+   release, counted once). Releases are keyed by their own digest, never by the media-manifest digest, so two
+   text-only corrections that share one media manifest are two releases and both are required. Refused: no release
+   at all (`release_history_required`); a release-schema media manifest of the store that no release names
+   (`release_manifest_missing`); a release whose media manifest is not in the prior set (`release_manifest_unknown`);
+   a ledger that lacks an edition a release appended, or holds another pin for it (`ledger_stale`). A package that
+   was installed but never published is declared by its release-manifest digest, `--unpublished-release <sha256>`
+   (else `release_unpublished_invalid`); its editions are then not required in the ledger. Fixture-schema manifests
+   (Phase 04–06 stores, owner preview) are not anchors.
 0d. **The ledger must cover the month (Phase 07-D, TD-23).** After pinning, every lesson key of the month must be in
    the ledger, otherwise `ledger_partial` names the keys (`<key>:not_in_ledger`). A key that is new on purpose is named
    with `--new-key <lessonKey>`; the named set must be exactly the missing set (`<key>:named_but_not_missing`).
-   `--release-manifest` digests, `--unpublished-media-manifest` and `--new-key` are recorded in
+   The release digests used, `--unpublished-release` and `--new-key` are recorded in
    `release-manifest.json` `inputs.history` (absent on first releases) and echoed in the command's JSON line.
 0e. **An ordinary September build never changes a 2026-09-03 baseline (Phase 07-D, TD-23 lockout).** If the builder's
    re-pin of a baseline differs from the ledger (for example after a media entry changed in the root), the build is
@@ -105,9 +107,9 @@ any input or output byte changes. `status` is always `built_unapproved`.
 3. Owner signs a production approval (`teka-v2-release-approval-production/1`) naming `packageSha256` and the exact
    manifest set; the signed operator publishes through `teka-dbops.sh` (`docs/v2-phase05c/PRODUCTION-RUNBOOK.md` §3).
 4. After the operator receipt: `ledger --package … --ledger <previous> --out <next>` becomes the next build's ledger
-   (or the ledger derived from the database, `release-replay.ts ledger --db`, compared with `ledger-check`); keep the
-   package's `release-manifest.json` with the release records: every later build passes it with `--release-manifest`
-   (step 0c); run a media backup with `--required-digests` (`MEDIA-BACKUP.md` § 4.1 step 4).
+   (or the ledger derived from the database, `release-replay.ts ledger --db`, compared with `ledger-check`). The
+   `install` of step 2 already put `release-<sha256>.json` into the store copy: transfer it to the production store
+   with the media directory (step 0c reads it); run a media backup with `--required-digests` (`MEDIA-BACKUP.md` § 4.1 step 4).
 
 ## 4. Load rehearsal (disposable local database)
 
@@ -127,8 +129,10 @@ Exit 0 ok, 1 refused, 2 usage or unexpected.
   publication, because editions pin bytes).
 - Each package carries its own copy of shared media (a new directory per manifest, m5); deduplication is a store-level
   change.
-- The release manifests are files the operator keeps (step 0c); their integrity is not re-verified by `build` (the
-  package directory is not required). A forged or edited release manifest can only make a build refuse, or accept a
-  ledger that agrees with it.
+- The store's `release-<sha256>.json` files are checked against their names, not against their package directories
+  (not required at build time). Editing one changes its name; removing one from the store (outside the tools) hides
+  that release unless its media manifest is then uncovered (`release_manifest_missing`).
+- `synthetic-future` (test fixture only, fictional placeholder content) does not run the Phase 07-D history and
+  coverage checks (review NOTE-9); it is never an official package.
 - The ledger is a file the operator keeps; the database (`teka_v2_pilot.lesson_edition`) remains the authority and
   `publishPackage` refuses any pin rewrite on its own.

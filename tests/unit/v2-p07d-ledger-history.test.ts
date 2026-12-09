@@ -3,7 +3,8 @@
  * - TD-31 stale ledger: a ledger older than the newest release installed in the store (e.g. the pre-edition-2
  *   September ledger once the edition-2 package exists) is refused (`ledger_stale`); the release manifests of every
  *   release-schema manifest of the store are required (`release_manifest_missing` / `release_manifest_unknown`);
- *   an installed but never published package is declared explicitly (`--unpublished-media-manifest`, recorded);
+ *   an installed but never published package is declared explicitly (`--unpublished-release`, recorded);
+ * - review MINOR-6/8: releases are keyed by their own digest and read from the store (release-<sha256>.json);
  * - TD-23 partial ledger: every key of the month must be in the ledger unless named (`--new-key`, recorded), else
  *   `ledger_partial`;
  * - TD-23 lockout: an ordinary September build whose baseline re-pin differs from the ledger is refused
@@ -13,7 +14,7 @@
  * Offline; no database; packages are written to a temporary directory and removed.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -27,6 +28,9 @@ import {
   ledgerCoverageIssues,
   ledgerText,
   priorManifestFrom,
+  releaseFileName,
+  releasesOfStore,
+  uniqueReleases,
   RELEASE_MANIFEST_FILE,
   releaseHistoryIssues,
   releaseManifestFrom,
@@ -58,21 +62,52 @@ describe("release history helpers (TD-31)", () => {
   const A = rel("a", "1", [pin("k1", 1, "c"), pin("k2", 1, "d")]);
   const B = rel("b", "2", [pin("k1", 2, "e")]);
   it("accepts a ledger that holds every edition of every release of the store", () => {
-    expect(releaseHistoryIssues({ ledger: [...A.lessons, ...B.lessons], prior: [prior("1"), prior("2")], releases: [A, B], unpublishedMediaManifests: [] })).toBeNull();
+    expect(releaseHistoryIssues({ ledger: [...A.lessons, ...B.lessons], prior: [prior("1"), prior("2")], releases: [A, B], unpublishedReleases: [] })).toBeNull();
     // Fixture-schema manifests (owner preview, Phase 04-06 stores) are not release anchors.
-    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("9", false)], releases: [A], unpublishedMediaManifests: [] })).toBeNull();
+    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("9", false)], releases: [A], unpublishedReleases: [] })).toBeNull();
   });
   it("refuses: no release manifest, a stale ledger, a pin that differs, a missing or foreign release manifest", () => {
-    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1")], releases: [], unpublishedMediaManifests: [] })?.code).toBe("release_history_required");
-    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A, B], unpublishedMediaManifests: [] })).toEqual({ code: "ledger_stale", detail: "k1@2:missing" });
-    expect(releaseHistoryIssues({ ledger: [pin("k1", 1, "c"), pin("k2", 1, "f"), ...B.lessons], prior: [prior("1"), prior("2")], releases: [A, B], unpublishedMediaManifests: [] })).toEqual({ code: "ledger_stale", detail: "k2@1:pin_differs" });
-    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A], unpublishedMediaManifests: [] })).toEqual({ code: "release_manifest_missing", detail: `media_${h("2").slice(0, 12)}` });
-    expect(releaseHistoryIssues({ ledger: [...A.lessons, ...B.lessons], prior: [prior("1")], releases: [A, B], unpublishedMediaManifests: [] })?.code).toBe("release_manifest_unknown");
+    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1")], releases: [], unpublishedReleases: [] })?.code).toBe("release_history_required");
+    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A, B], unpublishedReleases: [] })).toEqual({ code: "ledger_stale", detail: "k1@2:missing" });
+    expect(releaseHistoryIssues({ ledger: [pin("k1", 1, "c"), pin("k2", 1, "f"), ...B.lessons], prior: [prior("1"), prior("2")], releases: [A, B], unpublishedReleases: [] })).toEqual({ code: "ledger_stale", detail: "k2@1:pin_differs" });
+    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A], unpublishedReleases: [] })).toEqual({ code: "release_manifest_missing", detail: `media_${h("2").slice(0, 12)}` });
+    expect(releaseHistoryIssues({ ledger: [...A.lessons, ...B.lessons], prior: [prior("1")], releases: [A, B], unpublishedReleases: [] })?.code).toBe("release_manifest_unknown");
   });
-  it("an installed package never published is declared by its media-manifest digest, and only such a one", () => {
-    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A], unpublishedMediaManifests: [h("2")] })).toBeNull();
-    for (const bad of [h("1"), h("3"), "2"]) expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A], unpublishedMediaManifests: [bad] })?.code).toBe("release_unpublished_invalid");
-    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("9", false)], releases: [A], unpublishedMediaManifests: [h("9")] })?.code).toBe("release_unpublished_invalid");
+  it("an installed package never published is declared by its release-manifest digest, and only such a one", () => {
+    expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A, B], unpublishedReleases: [h("b")] })).toBeNull();
+    for (const bad of [h("2"), h("c"), "b"]) expect(releaseHistoryIssues({ ledger: A.lessons, prior: [prior("1"), prior("2")], releases: [A, B], unpublishedReleases: [bad] })?.code).toBe("release_unpublished_invalid");
+  });
+  it("review MINOR-6/8: releases are keyed by their own digest, so two releases sharing one media manifest are both required", () => {
+    // P1 (k1@2) and P2 (k2@2) are text-only corrections with the SAME media manifest M (digest "3").
+    const P1 = rel("d", "3", [pin("k1", 2, "e")]);
+    const P2 = rel("f", "3", [pin("k2", 2, "9")]);
+    const stale = [...A.lessons, ...P2.lessons]; // stops before P1
+    // Keyed by media digest (07-D r1), giving only P2 covered M and the stale ledger passed:
+    expect(releaseHistoryIssues({ ledger: stale, prior: [prior("1"), prior("3")], releases: [A, P2], unpublishedReleases: [] })).toBeNull();
+    // ... which is why the CLI now reads every release of the store (releasesOfStore): with both, it is refused.
+    expect(releaseHistoryIssues({ ledger: stale, prior: [prior("1"), prior("3")], releases: [A, P1, P2], unpublishedReleases: [] })).toEqual({ code: "ledger_stale", detail: "k1@2:missing" });
+  });
+  it("releasesOfStore reads every release-<sha256>.json of a store, checks each name against its bytes, and dedupes", () => {
+    const store = mkdtempSync(path.join(tmpdir(), "teka-p07d-releases-"));
+    try {
+      const doc = (lessons: LedgerEntry[]) => Buffer.from(JSON.stringify({ schema: "teka-v2-production-release-manifest/1", inputs: { month: "2026-09" }, package: { mediaManifestSha256: h("3"), lessons } }));
+      const b1 = doc([pin("k1", 2, "e")]);
+      const b2 = doc([pin("k2", 2, "9")]);
+      const sh = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+      writeFileSync(path.join(store, releaseFileName(sh(b1))), b1);
+      writeFileSync(path.join(store, releaseFileName(sh(b2))), b2);
+      mkdirSync(path.join(store, h("3")));
+      const rs = releasesOfStore(store);
+      expect(rs.map((r) => r.sha256).sort()).toEqual([sh(b1), sh(b2)].sort());
+      expect(uniqueReleases([...rs, ...rs])).toHaveLength(2);
+      writeFileSync(path.join(store, releaseFileName(h("0"))), b1);
+      expect(() => releasesOfStore(store)).toThrow(expect.objectContaining({ code: "prior_store_invalid" }));
+      rmSync(path.join(store, releaseFileName(h("0"))));
+      writeFileSync(path.join(store, "release-notes.json"), "{}");
+      expect(() => releasesOfStore(store)).toThrow(expect.objectContaining({ code: "prior_store_invalid" }));
+    } finally {
+      rmSync(store, { recursive: true, force: true });
+    }
   });
   it("releaseManifestFrom is strict on the fields it uses", () => {
     const ok = { schema: "teka-v2-production-release-manifest/1", inputs: { month: "2026-09" }, package: { mediaManifestSha256: h("1"), lessons: [{ lessonKey: "k", versionNo: 1, contentPin: h("c"), grade: "PS" }] } };
@@ -156,7 +191,7 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("end to
     // The current ledger passes the history check (nothing changed: nothing to publish).
     expect((await refusal(buildMonth(opts("current", { ledger: ledger2, prior: prior2, releases: releases2 })))).code).toBe("nothing_to_publish");
     // Edition 2 installed but never published, declared explicitly: the older ledger is then the right one.
-    expect((await refusal(buildMonth(opts("declared", { ledger: ledger1, prior: prior2, releases: [rmOf(sep)], unpublishedMediaManifests: [priorOf(b2).sha256] })))).code).toBe("nothing_to_publish");
+    expect((await refusal(buildMonth(opts("declared", { ledger: ledger1, prior: prior2, unpublishedReleases: [rmOf(b2).sha256], releases: releases2 })))).code).toBe("nothing_to_publish");
 
     // TD-23 partial ledger: one authored key K missing from the ledger (and from the history, as if never released).
     const K = ledger2.find((p) => !KEYS.includes(p.lessonKey))!.lessonKey;
@@ -174,7 +209,7 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("end to
     expect([r.editions, r.corrections]).toEqual([1, 0]);
     expect((await editionsOf(named)).map((e) => [e.lessonKey, e.versionNo])).toEqual([[K, 1]]);
     const rm = JSON.parse(readFileSync(path.join(named, RELEASE_MANIFEST_FILE), "utf8")) as { inputs: { history?: unknown } };
-    expect(rm.inputs.history).toEqual({ releaseManifests: [sepWithoutK.sha256, rmOf(b2).sha256].sort(), unpublishedMediaManifests: [], newKeys: [K] });
+    expect(rm.inputs.history).toEqual({ releaseManifests: [sepWithoutK.sha256, rmOf(b2).sha256].sort(), unpublishedReleases: [], newKeys: [K] });
 
     // TD-23 lockout: the ledger's edition-1 pin of one baseline differs from the builder's re-pin (as after a media
     // change). Unfixed, the build emitted that baseline at version 2 with a pin that is neither edition 1 nor the

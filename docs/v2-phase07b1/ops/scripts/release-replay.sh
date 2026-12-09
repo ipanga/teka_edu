@@ -106,10 +106,11 @@ step ledger-check-refuses-stale 1 $R ledger-check --db "$DB" --ledger "$W/ledger
 
 ########## 3. January correction (v2 media root, content of $CONTENT_REV), built from the DB ledger ##########
 chmod 755 "$W/release-store"
-# Phase 07-D (TD-31): the release manifest of every package installed in the store; the ledger must hold all their pins.
-RMS=(); for l in sep oct nov dec jan1; do RMS+=(--release-manifest "$W/pkg-$l/release-manifest.json"); done
-step build-jan2-A 0 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan2" --out "$W/pkg-jan2" --ledger "$W/ledger-db-1.json" --prior-store "$W/release-store" "${RMS[@]}"
-step build-jan2-B 0 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan2" --out "$W/pkg-jan2-B" --ledger "$W/ledger-db-1.json" --prior-store "$W/release-store" "${RMS[@]}"
+# Phase 07-D (TD-31, review MINOR-6/8): the store's release-<sha256>.json files (written by install) are the release
+# history; the ledger must hold every edition they appended.
+step store-has-5-releases 0 bash -c "test \$(ls '$W/release-store' | grep -c '^release-[0-9a-f]\{64\}\.json\$') -eq 5"
+step build-jan2-A 0 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan2" --out "$W/pkg-jan2" --ledger "$W/ledger-db-1.json" --prior-store "$W/release-store"
+step build-jan2-B 0 $B build --month january --rev $CONTENT_REV --media-root "$ROOT_jan2" --out "$W/pkg-jan2-B" --ledger "$W/ledger-db-1.json" --prior-store "$W/release-store"
 step diff-jan2 0 diff -r "$W/pkg-jan2" "$W/pkg-jan2-B"
 step jan2-is-2-corrections 0 python3 -I -c 'import json,sys;p=json.load(open(sys.argv[1]))["package"];c=[l for l in p["lessons"] if l.get("supersedes")];assert p["editions"]==2 and len(c)==2,(p["editions"],len(c));print([l["lessonKey"] for l in c])' "$W/pkg-jan2/release-manifest.json"
 step install-jan2 0 $B install --package "$W/pkg-jan2" --store "$W/release-store"

@@ -6,7 +6,7 @@
  *                                                 [--ledger <abs pins.json>]
  *                                                 (--prior-store <abs store>… | --prior-manifest <abs manifest.json>… | --first-release)
  *                                                 [--release-manifest <abs release-manifest.json>…]
- *                                                 [--unpublished-media-manifest <sha256>…] [--new-key <lessonKey>…]
+ *                                                 [--unpublished-release <release-manifest sha256>…] [--new-key <lessonKey>…]
  *                                                 [--allow-dirty-builder] [--baseline-edition 2]
  *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
  *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
@@ -20,11 +20,13 @@
  *          Earlier release manifests (--prior-store/--prior-manifest) are required, or an explicit --first-release.
  *          Without --first-release a --ledger is required too (ledger_required, review m-5) that holds this month's
  *          pilot.<month>.* keys (ledger_month_missing) and, for September, the 3 baseline keys (baseline_ledger_missing).
- *          Phase 07-D (TD-31/TD-23): without --first-release, --release-manifest is required for EVERY package whose
- *          release manifest is in the prior store/manifests (release_manifest_missing / release_manifest_unknown), and
- *          the ledger must contain every edition they appended with the same pin (ledger_stale): an older ledger is
- *          refused. An installed package that was never published is declared by its media-manifest digest
- *          (--unpublished-media-manifest). Every lesson key of the month must already be in the ledger unless named by
+ *          Phase 07-D (TD-31/TD-23, review MINOR-6/8): without --first-release, at least one --prior-store is required
+ *          (prior_store_required; --prior-manifest alone is refused). The store's installed release manifests
+ *          (release-<sha256>.json, written by install) plus any --release-manifest (packages installed before Phase 07-D)
+ *          are the history: every release-schema media manifest must belong to one (release_manifest_missing), and the
+ *          ledger must contain every edition they appended with the same pin (ledger_stale): an older ledger is
+ *          refused. An installed package that was never published is declared by its release-manifest digest
+ *          (--unpublished-release). Every lesson key of the month must already be in the ledger unless named by
  *          --new-key (ledger_partial). All three are recorded in inputs.history. An ordinary September build never
  *          changes a 2026-09-03 baseline (baseline_edition_changed).
  *          --baseline-edition 2 (September only, Phase 07-C): the 2026-09-03 baseline edition 2 as a correction package
@@ -32,6 +34,8 @@
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
  * install: copies manifest.json + media files into <store>/<mediaManifestSha256>/ (exclusive create, then read-only
  *          0444/0555), re-verified. An existing identical entry is accepted unchanged; a different one is refused.
+ *          Then copies release-manifest.json to <store>/release-<its sha256>.json (0444; an existing one is re-hashed and
+ *          kept): the release history every later build reads from the store (Phase 07-D).
  *          This is the append-only store layout the app serves (TEKA_V2_RELEASE_MEDIA_ROOT). Local stores only.
  * ledger:  previous ledger + the pins the package appends (lessonKey, versionNo, contentPin), written exclusively;
  *          only after the package was really published (operator receipt) should it become the next build's ledger.
@@ -45,11 +49,11 @@ import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
 import { placeholderLesson, SYNTHETIC_KEY_PREFIX, SYNTHETIC_MONTH, writeFictionalRoot } from "./synthetic";
 import { assemblePackage, calendarFacts, firstReleaseConflicts, loadSourceMedia, writePackage, type ReleaseInputs } from "./lib";
-import { BuildRefused, buildMonth, releaseManifestFrom, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { BuildRefused, buildMonth, releaseFileName, releaseManifestFrom, releasesOfStore, uniqueReleases, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
-const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-media-manifest", "--new-key"]);
+const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-release", "--new-key"]);
 const FLAGS = new Set(["--first-release", "--allow-dirty-builder"]);
 
 function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
@@ -64,7 +68,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--unpublished-media-manifest", "--new-key"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--unpublished-release", "--new-key"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -115,19 +119,22 @@ function readLedger(file: string | undefined) {
 }
 
 async function build(argv: readonly string[]) {
-  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition", "--release-manifest", "--unpublished-media-manifest", "--new-key"]);
+  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition", "--release-manifest", "--unpublished-release", "--new-key"]);
   const monthName = one(a, "--month");
   const be = a["--baseline-edition"]?.[0];
   if (be !== undefined && be !== "2") throw new BuildRefused("usage", "--baseline-edition 2");
   const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
   const ledger = readLedger(a["--ledger"]?.[0]);
   const prior: PriorManifest[] = [...(a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s)), ...(a["--prior-manifest"] ?? []).map((f) => priorManifestFrom(readFileSync(f)))];
-  const releases = (a["--release-manifest"] ?? []).map((f) => releaseManifestFrom(readFileSync(f)));
+  // Review MINOR-6/8: an official correction build reads its history from the append-only store, never from a
+  // hand-picked subset of manifests.
+  if (!a["--first-release"] && !a["--prior-store"]) throw new BuildRefused("prior_store_required", "--prior-store <abs release store> (its release-<sha256>.json files are the release history), or --first-release");
+  const releases = uniqueReleases([...(a["--prior-store"] ?? []).flatMap((s) => releasesOfStore(s)), ...(a["--release-manifest"] ?? []).map((f) => releaseManifestFrom(readFileSync(f)))]);
   const exp = exportRevision(one(a, "--rev"), monthName);
   try {
     const r = await buildMonth({
       releases,
-      unpublishedMediaManifests: a["--unpublished-media-manifest"] ?? [],
+      unpublishedReleases: a["--unpublished-release"] ?? [],
       newKeys: a["--new-key"] ?? [],
       monthName,
       exportRoot: exp.root,
@@ -142,7 +149,7 @@ async function build(argv: readonly string[]) {
       out: one(a, "--out"),
       ...(be === "2" ? { baselineEdition: 2 as const } : {}),
     });
-    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), releaseManifests: releases.length, declaredNewKeys: a["--new-key"] ?? [], declaredUnpublishedMediaManifests: a["--unpublished-media-manifest"] ?? [], ...r };
+    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), releaseManifests: releases.length, declaredNewKeys: a["--new-key"] ?? [], declaredUnpublishedReleases: a["--unpublished-release"] ?? [], ...r };
   } finally {
     exp.cleanup();
   }
@@ -216,7 +223,7 @@ async function install(argv: readonly string[]) {
   try {
     if (!lstatSync(entry).isDirectory()) throw new BuildRefused("store_entry_conflict");
     if (!same()) throw new BuildRefused("store_entry_conflict", "an entry with this digest exists with other bytes: never overwrite (MH-2)");
-    return { cmd: "install", ok: true, status: "unchanged", mediaManifestSha256: v.mediaManifestSha256, files: names.length };
+    return { cmd: "install", ok: true, status: "unchanged", mediaManifestSha256: v.mediaManifestSha256, files: names.length, release: installRelease(dir, store) };
   } catch (e) {
     if (e instanceof BuildRefused) throw e;
     if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw new BuildRefused("store_unusable");
@@ -241,7 +248,37 @@ async function install(argv: readonly string[]) {
     rmSync(partial, { recursive: true, force: true });
     throw e;
   }
-  return { cmd: "install", ok: true, status: "installed", mediaManifestSha256: v.mediaManifestSha256, files: names.length };
+  return { cmd: "install", ok: true, status: "installed", mediaManifestSha256: v.mediaManifestSha256, files: names.length, release: installRelease(dir, store) };
+}
+
+/**
+ * Phase 07-D (review MINOR-6/8): the package's release-manifest.json goes into the store as release-<sha256>.json,
+ * written exclusively through a partial file and made read-only. An existing file of that name is re-hashed and kept
+ * (same digest = same bytes); any other bytes are refused. Two packages sharing one media manifest leave two files.
+ */
+function installRelease(dir: string, store: string): { releaseManifestSha256: string; status: "installed" | "unchanged" } {
+  const bytes = readFileSync(path.join(dir, "release-manifest.json"));
+  const digest = sha256(bytes);
+  const target = path.join(store, releaseFileName(digest));
+  try {
+    const st = lstatSync(target);
+    if (!st.isFile() || sha256(readFileSync(target)) !== digest) throw new BuildRefused("store_entry_conflict", `${releaseFileName(digest).slice(0, 20)}: other bytes`);
+    return { releaseManifestSha256: digest, status: "unchanged" };
+  } catch (e) {
+    if (e instanceof BuildRefused) throw e;
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw new BuildRefused("store_unusable");
+  }
+  const partial = path.join(store, `.partial-release-${digest.slice(0, 16)}-${process.pid}`);
+  try {
+    writeFileSync(partial, bytes, { flag: "wx", mode: 0o444 });
+    chmodSync(partial, 0o444);
+    if (sha256(readFileSync(partial)) !== digest) throw new BuildRefused("store_copy_mismatch", "release manifest");
+    renameSync(partial, target);
+  } catch (e) {
+    rmSync(partial, { force: true });
+    throw e;
+  }
+  return { releaseManifestSha256: digest, status: "installed" };
 }
 
 async function ledgerCmd(argv: readonly string[]) {
