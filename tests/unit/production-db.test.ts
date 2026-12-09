@@ -3,9 +3,10 @@
  * production database with the reviewed least-privilege role model (pure rules; the real connection is rehearsed on a
  * disposable TLS cluster, deploy/ovh/rehearsal/).
  */
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONFIRM_VARIABLE, MIGRATOR_SECRET_FILE, ProductionDbError, readMigratorSettings, targetIssues, type TargetFacts } from "../../scripts/db/production/production-db";
+import { CONFIRM_VARIABLE, MIGRATOR_SECRET_FILE, V2_SUPERADMIN_MIGRATION, ProductionDbError, readMigratorSettings, targetIssues, type TargetFacts } from "../../scripts/db/production/production-db";
 
 const CA = readFileSync(new URL("../fixtures/production-pki/test-ca.pem", import.meta.url), "utf8");
 const PW = "Migrator-password-0123456789abcdef";
@@ -25,6 +26,7 @@ const good = (): TargetFacts => ({
   extraSchemas: [],
   schemaDetails: [],
   publicConnect: false,
+  superadminJournal: "absent",
   roles: [
     { name: "teka_app", login: true, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: 12 },
     { name: "teka_authz", login: false, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: -1 },
@@ -123,6 +125,7 @@ describe("post-0030 V2 schema expectation (teka_superadmin)", () => {
     const f = good();
     f.extraSchemas = [...names];
     f.schemaDetails = names.map((name) => ({ name, owner: "teka_migrator", appCreate: false, publicCreate: false, publicUsage: false }));
+    f.superadminJournal = "reviewed";
     return f;
   };
 
@@ -148,6 +151,47 @@ describe("post-0030 V2 schema expectation (teka_superadmin)", () => {
     const f = at0030();
     mutate(f);
     expect(targetIssues(f, null, "v2-final").length).toBeGreaterThan(0);
+  });
+});
+
+// Phase 07-D review MINOR-1: teka_superadmin is accepted only when the migration journal records 0030 (created_at
+// 1797400000000) with the reviewed hash, and required when it does. Before this, the schema set alone decided.
+describe("teka_superadmin tied to the 0030 journal row", () => {
+  const base = ["teka_v2", "teka_v2_pilot", "teka_v2_release"];
+  const facts = (schemas: string[], journal: TargetFacts["superadminJournal"]): TargetFacts => {
+    const f = good();
+    f.extraSchemas = [...schemas];
+    f.schemaDetails = schemas.map((name) => ({ name, owner: "teka_migrator", appCreate: false, publicCreate: false, publicUsage: false }));
+    f.superadminJournal = journal;
+    return f;
+  };
+
+  it("pins the journal identity to the reviewed 0030 SQL and _journal.json", () => {
+    const sql = readFileSync(new URL("../../src/server/db/migrations/0030_v2_superadmin_console.sql", import.meta.url));
+    expect(createHash("sha256").update(sql).digest("hex")).toBe(V2_SUPERADMIN_MIGRATION.hash);
+    const journal = JSON.parse(readFileSync(new URL("../../src/server/db/migrations/meta/_journal.json", import.meta.url), "utf8")) as { entries: { tag: string; when: number }[] };
+    expect(journal.entries.find((e) => e.tag === "0030_v2_superadmin_console")?.when).toBe(V2_SUPERADMIN_MIGRATION.createdAt);
+  });
+  it("accepts 0029 recorded without the schema and 0030 recorded with it", () => {
+    expect(targetIssues(facts(base, "absent"), null, "v2-final")).toEqual([]);
+    expect(targetIssues(facts([...base, "teka_superadmin"], "reviewed"), null, "v2-final")).toEqual([]);
+  });
+  it("refuses a stray teka_superadmin on a database recorded at 0029", () => {
+    expect(targetIssues(facts([...base, "teka_superadmin"], "absent"), null, "v2-final")).toContain("teka_superadmin is present but the journal does not record the reviewed 0030");
+  });
+  it("refuses 0030 recorded without teka_superadmin", () => {
+    expect(targetIssues(facts(base, "reviewed"), null, "v2-final")).toContain("the journal records 0030 but teka_superadmin is absent");
+  });
+  it("refuses 0030 recorded with an unreviewed hash, schema present or not", () => {
+    expect(targetIssues(facts([...base, "teka_superadmin"], "hash_mismatch"), null, "v2-final")).toContain("migration journal records 0030 with an unreviewed hash");
+    expect(targetIssues(facts(base, "hash_mismatch"), null, "v2-final")).toContain("migration journal records 0030 with an unreviewed hash");
+  });
+  it("refuses an unreadable journal", () => {
+    expect(targetIssues(facts(base, "unreadable"), null, "v2-final")).toContain("migration journal is not readable");
+  });
+  it("refuses a V1 target whose journal records 0030", () => {
+    expect(targetIssues(facts([], "reviewed"), null, "v1")).toContain("the journal records 0030 but teka_superadmin is absent");
+    expect(targetIssues(facts([], "absent"), null, "v1")).toEqual([]);
   });
 });
 
