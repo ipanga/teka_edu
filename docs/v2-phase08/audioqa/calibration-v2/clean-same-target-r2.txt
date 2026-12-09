@@ -1,0 +1,8 @@
+False alarm control: the CLEAN render of each risk text, checked for a finding on the SAME target word (routing off).
+add_forbidden_liaison clean with a finding on the target word: 2 / 20
+drop_oblig_liaison clean with a finding on the target word: 2 / 22
+glide_drop clean with a finding on the target word: 9 / 22
+num_final_s clean with a finding on the target word: 13 / 21
+oral_vowel clean with a finding on the target word: 1 / 22
+plus_swap clean with a finding on the target word: 4 / 24
+wrong_number clean with a finding on the target word: 7 / 24

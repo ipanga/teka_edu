@@ -1,0 +1,1762 @@
+{
+ "schema": "teka-p08-audioqa-binding/1",
+ "status": "built_unapproved (dry run; nothing published)",
+ "eligibility": "AUTO_PASS or HUMAN_REVIEW_REQUIRED (AUTO_FAIL never bound); HRR files still need listening",
+ "originalsWithCandidates": 95,
+ "bound": 89,
+ "boundByStatus": {
+  "HUMAN_REVIEW_REQUIRED": 89
+ },
+ "boundByLoop": {
+  "liaison-forbidden": 35,
+  "corrections": 54
+ },
+ "refused": [
+  {
+   "mediaId": "MED2-DEC-V-GS-1216-1-PROMPT",
+   "candidate": "MED2-DEC-V-GS-1216-1-PROMPT@2",
+   "reason": "AUTO_FAIL on every attempt of the latest candidate version (never bound)",
+   "statuses": {
+    "a1": "AUTO_FAIL",
+    "a2": "AUTO_FAIL"
+   }
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1202-1-POS",
+   "candidate": "MED2-DEC-V-MS-1202-1-POS@2",
+   "reason": "AUTO_FAIL on every attempt of the latest candidate version (never bound)",
+   "statuses": {
+    "a1": "AUTO_FAIL",
+    "a2": "AUTO_FAIL"
+   }
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1222-1-POS",
+   "candidate": "MED2-DEC-V-PS-1222-1-POS@2",
+   "reason": "AUTO_FAIL on every attempt of the latest candidate version (never bound)",
+   "statuses": {
+    "a1": "AUTO_FAIL",
+    "a2": "AUTO_FAIL"
+   }
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1117-1-RETRY",
+   "candidate": "MED2-NOV-V-MS-1117-1-RETRY@2",
+   "reason": "AUTO_FAIL on every attempt of the latest candidate version (never bound)",
+   "statuses": {
+    "a1": "AUTO_FAIL",
+    "a2": "AUTO_FAIL"
+   }
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1023-1-INTRO",
+   "candidate": "MED2-OCT-V-GS-1023-1-INTRO@2",
+   "reason": "AUTO_FAIL on every attempt of the latest candidate version (never bound)",
+   "statuses": {
+    "a1": "AUTO_FAIL",
+    "a2": "AUTO_FAIL"
+   }
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-GS-0924-A3-HELP",
+   "candidate": "MED2-P04-VOICE-GS-0924-A3-HELP@2",
+   "reason": "AUTO_FAIL on every attempt of the latest candidate version (never bound)",
+   "statuses": {
+    "a1": "AUTO_FAIL",
+    "a2": "AUTO_FAIL"
+   }
+  }
+ ],
+ "lessonsAffected": 62,
+ "lessonsByMonth": {
+  "december": 17,
+  "january": 6,
+  "november": 16,
+  "october": 10,
+  "september": 13
+ },
+ "lessons": [
+  {
+   "file": "content/v2/december/2026-12-02/MS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-MS-1202-1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-MS-1202-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-02/PS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-PS-1202-3-INTRO",
+     "role": "intro",
+     "from": 2,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-04/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1204-2-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-15/MS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-MS-1215-2-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-16/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1216-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-GS-1216-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-GS-1216-3-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-17/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1217-1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-17/MS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-MS-1217-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-MS-1217-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-18/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1218-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-21/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1221-1-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-22/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1222-2-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-22/PS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-PS-1222-2-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-PS-1222-3-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-23/MS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-MS-1223-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-24/PS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-PS-1224-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-PS-1224-1-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-28/MS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-MS-1228-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-29/PS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-PS-1229-2-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-DEC-V-PS-1229-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-30/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1230-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-DEC-V-GS-1230-2-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/december/2026-12-31/GS.json",
+   "month": "december",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-DEC-V-GS-1231-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/january/2027-01-13/PS.json",
+   "month": "january",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-JAN-V-PS-0113-3-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/january/2027-01-15/GS.json",
+   "month": "january",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-JAN-V-GS-0115-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-JAN-V-GS-0115-3-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-JAN-V-GS-0115-3-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/january/2027-01-18/GS.json",
+   "month": "january",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-JAN-V-GS-0118-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/january/2027-01-18/MS.json",
+   "month": "january",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-JAN-V-MS-0118-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/january/2027-01-20/GS.json",
+   "month": "january",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-JAN-V-GS-0120-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/january/2027-01-25/MS.json",
+   "month": "january",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-JAN-V-MS-0125-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-02/MS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-MS-1102-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-03/GS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-GS-1103-2-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-11/MS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-MS-1111-2-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-11/PS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-PS-1111-2-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-12/GS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-GS-1112-3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-13/GS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-GS-1113-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-NOV-V-GS-1113-3-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-17/MS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-MS-1117-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-NOV-V-MS-1117-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-18/GS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-GS-1118-1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-18/PS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-PS-1118-3-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-19/MS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-MS-1119-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-20/MS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-MS-1120-3-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-20/PS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-PS-1120-2-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-23/GS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-GS-1123-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-23/PS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-PS-1123-1-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-24/MS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-MS-1124-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-NOV-V-MS-1124-2-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/november/2026-11-25/PS.json",
+   "month": "november",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-NOV-V-PS-1125-3-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-02/GS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-GS-1002-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-02/PS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-PS-1002-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-14/MS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-MS-1014-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-15/GS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-GS-1015-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-OCT-V-GS-1015-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-OCT-V-GS-1015-2-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-19/GS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-GS-1019-3-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-19/MS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-MS-1019-1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-OCT-V-MS-1019-2-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-OCT-V-MS-1019-3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-21/MS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-MS-1021-1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-OCT-V-MS-1021-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-OCT-V-MS-1021-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-23/GS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-GS-1023-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-26/MS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-MS-1026-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-OCT-V-MS-1026-3-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/october/2026-10-30/MS.json",
+   "month": "october",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-OCT-V-MS-1030-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-01/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-V-MS-0901-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-02/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-V-MS-0902-1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-10/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0910-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+     "role": "prompt",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0910-1-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-14/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0914-3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-14/PS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-PS-0914-A2-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-15/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0915-3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-15/PS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-18/GS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-GS-0918-A3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-21/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0921-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-22/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0922-1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-24/GS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-GS-0924-A3-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-24/PS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-PS-0924-A1-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-P04-VOICE-PS-0924-A3-HELP",
+     "role": "help",
+     "from": 1,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "file": "content/v2/september/2026-09-29/MS.json",
+   "month": "september",
+   "lessonId": null,
+   "changes": [
+    {
+     "mediaId": "MED2-P04-VOICE-MS-0929-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  }
+ ],
+ "bindings": [
+  {
+   "mediaId": "MED2-DEC-V-GS-1204-2-HELP",
+   "candidate": "MED2-DEC-V-GS-1204-2-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "6a022a6585508f5c7d798bc4472cd8b2b13769c82881812b8f8f3a256a4d5fba"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1216-1-POS",
+   "candidate": "MED2-DEC-V-GS-1216-1-POS@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "433722a7ac8f617c51dd33602a2f19b91a4c4006dc0772e311d10bb6617ba3db"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1216-2-INTRO",
+   "candidate": "MED2-DEC-V-GS-1216-2-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "f9feb1d9ab122b1f0fa4c5ff982d8a9ea649f46f853b75f347d082e6e1967634"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1216-3-RETRY",
+   "candidate": "MED2-DEC-V-GS-1216-3-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "5197b2692381e7c787c60f2cbea57ea4944b36cbdd479ef3990051cc349b3b09"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1217-1-HELP",
+   "candidate": "MED2-DEC-V-GS-1217-1-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "a388ae85794843b4b7c822897059c7ca69f1b4f3966f5626aa2726b220202af9"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1218-1-INTRO",
+   "candidate": "MED2-DEC-V-GS-1218-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "d5cad618ecf65176208b2f407e1a2136bd40ea03ec024cf8802c0ca438bd39c0"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1221-1-PROMPT",
+   "candidate": "MED2-DEC-V-GS-1221-1-PROMPT@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "ead85704d92635a51ec1de1f1887c0ee9ade3ec5146a1c305865348341ad6255"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1222-2-POS",
+   "candidate": "MED2-DEC-V-GS-1222-2-POS@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "e76f4b01e4ba8f8ccd4ee23cb146bc2b3c252ec9796acfeade8f54de5f303fdc"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1230-1-RETRY",
+   "candidate": "MED2-DEC-V-GS-1230-1-RETRY@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "baca7340965d7ba54d92f215e34cfb31cb43bd997e67b497078aaa8f6863c187"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1230-2-HELP",
+   "candidate": "MED2-DEC-V-GS-1230-2-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "7cbed53d11579fa43d57587da9abc0b72b3e1cc7c04189f9d8e63a7e425144b2"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1231-3-INTRO",
+   "candidate": "MED2-DEC-V-GS-1231-3-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "0d820ea01a99bd6a974f02a69613a5cf8b0ab436aef1199dcf9a4c934f085bca"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1202-1-HELP",
+   "candidate": "MED2-DEC-V-MS-1202-1-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "1f3ff5cc83a6dd2476c3f8f7e8d92018f30d182c0af2bd4f801b4dc087265643"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1202-1-INTRO",
+   "candidate": "MED2-DEC-V-MS-1202-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "53edaf1827ef7d28ca7a3607ba25007ef272946e5b61cc98ec8f05ca9cd8989c"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1215-2-PROMPT",
+   "candidate": "MED2-DEC-V-MS-1215-2-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "b17080d2e2ef1bc83237cd23ee61fe32b000dffd7f7c6b7d3842f36ad2c07b85"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1217-1-RETRY",
+   "candidate": "MED2-DEC-V-MS-1217-1-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "858d85312f7578c1681d8f0130d6bd8fe1bc65d268f5b7b639f8688b2ee8e759"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1217-3-INTRO",
+   "candidate": "MED2-DEC-V-MS-1217-3-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "a42df3032794691781e6187f5c64bfc641fa06b9f709264220fcfd1fc97194ab"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1223-3-INTRO",
+   "candidate": "MED2-DEC-V-MS-1223-3-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "33c85fdb37375d1cdebf615a3e19ed2bb23ac0ec01fbfe28e55697a97bda929f"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1228-1-INTRO",
+   "candidate": "MED2-DEC-V-MS-1228-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "bb522446f7790be8619f6cd3696534d34237aa1c3acaa6d46adff9fea4d0fd95"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1202-3-INTRO",
+   "candidate": "MED2-DEC-V-PS-1202-3-INTRO@3",
+   "attempt": 2,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "8426c9af4180a8ba53d1ab608a354f2a8f496111d26924ae1c6e079c18b85bed"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1222-2-RETRY",
+   "candidate": "MED2-DEC-V-PS-1222-2-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "f3229cd909310d1feef4e4680f958869f6d96729fbbfda435a8c3fbe3f647925"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1222-3-PROMPT",
+   "candidate": "MED2-DEC-V-PS-1222-3-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "4a91fb3f830a0e7956e797e8de098f569af348203f9131edc91998e6eb706025"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1224-1-INTRO",
+   "candidate": "MED2-DEC-V-PS-1224-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "eea71536067b953a48cfe397415e336c9fb83a83f820c9ad43be01cbb3d3630e"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1224-1-PROMPT",
+   "candidate": "MED2-DEC-V-PS-1224-1-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "dbcefb996ac9242d19bb3b265acbcc5ddfee11fccb86c9273c6856d02a96a351"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1229-2-RETRY",
+   "candidate": "MED2-DEC-V-PS-1229-2-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "5fdba415069035b237bcc2df5d443ddf726300f27079f10622c28bdc3b633b27"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1229-3-INTRO",
+   "candidate": "MED2-DEC-V-PS-1229-3-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "44cc75dbaca9ac564091e8c13b7168b4d6508ebd0dfd6eb3a68da5cb94c94fb6"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-INTRO",
+   "candidate": "MED2-JAN-V-GS-0115-3-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "0c15d70f096263955f13189a4971fa54de36dcefb0cf022a70576be6d27ab17e"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-POS",
+   "candidate": "MED2-JAN-V-GS-0115-3-POS@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "e91f40cfdcfe7e27b825d95191fc64b44b559d7c975e66b5b8859e101c96ec88"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-RETRY",
+   "candidate": "MED2-JAN-V-GS-0115-3-RETRY@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "7cbf2792b71d82649a2b6665ed8dfc389637dc9678478ea287b41178113af3f9"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0118-1-INTRO",
+   "candidate": "MED2-JAN-V-GS-0118-1-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "69dc2791fccc31279e27bc332592b5bfa35ad4f3eaf00a6d0f4329a0f232309b"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0120-1-INTRO",
+   "candidate": "MED2-JAN-V-GS-0120-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "ad32b1cabf12ba0d19b84c8e41c3a665828b704e3448b091a4d70811f42f96d8"
+  },
+  {
+   "mediaId": "MED2-JAN-V-MS-0118-1-RETRY",
+   "candidate": "MED2-JAN-V-MS-0118-1-RETRY@2",
+   "attempt": 2,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "f576b541aadf9b6e5612cd1860633f7459d1d7e2d60f26d9c8c56c2791023cad"
+  },
+  {
+   "mediaId": "MED2-JAN-V-MS-0125-3-INTRO",
+   "candidate": "MED2-JAN-V-MS-0125-3-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "e5cb16b04a0cc650b15bae7fca42691de5f8d186b90c98cb7f33f3c2d7755d60"
+  },
+  {
+   "mediaId": "MED2-JAN-V-PS-0113-3-PROMPT",
+   "candidate": "MED2-JAN-V-PS-0113-3-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "5bbe592ce1ad43b341611c9d6db05c2f7177b6c349aa574e0feb605fba7d1575"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-2-POS",
+   "candidate": "MED2-NOV-V-GS-1103-2-POS@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "a559d4790b59d0fc88415bc2baacb7f5abf3a1c607775954d0ffbf8ada43eec1"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
+   "candidate": "MED2-NOV-V-GS-1103-3-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "620f2ce357bbd5bd4a36915cdb11ab4efea4cbb7b4ca59cddb04e38473e1be3e"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",
+   "candidate": "MED2-NOV-V-GS-1103-3-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "6e0462cf9ff11683c863f2adf7c69563dbe733f26c239c0e2f9eff237cace23c"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1112-3-HELP",
+   "candidate": "MED2-NOV-V-GS-1112-3-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "8feb4259d4008e52c6be4dad9c9796feda2c1ba49fed0700132d97a90e71fe17"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1113-3-INTRO",
+   "candidate": "MED2-NOV-V-GS-1113-3-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "08c4fdc581faf3435fdcffdf79721ba8c4bc98fc7982800c853ea703901bd8f2"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1113-3-PROMPT",
+   "candidate": "MED2-NOV-V-GS-1113-3-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "1d67bd1b07e2601c012ffd7a7d49a1159a029d99aeb0fee9fc3731f7af374b63"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1118-1-HELP",
+   "candidate": "MED2-NOV-V-GS-1118-1-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "aacc77883d84d188245222660220e25b880621354e3c673fb2cf0d5c03841b0e"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1123-2-INTRO",
+   "candidate": "MED2-NOV-V-GS-1123-2-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "f698cbefb6ed2d2c035ea7ecf4dd2917b83ca06d20151bd64f46f1950fcda343"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1102-3-INTRO",
+   "candidate": "MED2-NOV-V-MS-1102-3-INTRO@2",
+   "attempt": 2,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "833e59a556243d5dc364348a0fc125b33ede92886d809f7a24db19ab41682a7c"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1111-2-POS",
+   "candidate": "MED2-NOV-V-MS-1111-2-POS@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "67416871a9d17a65b74b3a665bcc394ee380555e49b9e0bdb5de743a6057e675"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1117-1-POS",
+   "candidate": "MED2-NOV-V-MS-1117-1-POS@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "092dbfe68121643ec0a81b60374a96b95298bc8604e51b7fd9a322b4ad7204da"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1117-2-INTRO",
+   "candidate": "MED2-NOV-V-MS-1117-2-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "6ebe31ac4d2409132c8a1f3119738c63b9759ffa8d41a140cbebc4a009f68b40"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1119-1-INTRO",
+   "candidate": "MED2-NOV-V-MS-1119-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "d46a2b92b94bab6b0bd428218876413eb1fb8b4045144014919d1ffdeb0bbac4"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1120-3-PROMPT",
+   "candidate": "MED2-NOV-V-MS-1120-3-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "87f3a2885da71900cf88557b21493bdfa576f36fb42a17af7c3b991bc9ea1559"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1124-1-RETRY",
+   "candidate": "MED2-NOV-V-MS-1124-1-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "2044636eb397c7064275274ec15d9a579b38f9135c03513e161a9ff69480b651"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1124-2-PROMPT",
+   "candidate": "MED2-NOV-V-MS-1124-2-PROMPT@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "08d2c887ea1eb374b673d46e0b1b2f5bd57b3ed9654485d37d29774baa4d1348"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1111-2-PROMPT",
+   "candidate": "MED2-NOV-V-PS-1111-2-PROMPT@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "d90e530ca30fc6cdbc2dc3bdba7e7082b72aaae22ead03a1a010d62ba50ecd6d"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1118-3-PROMPT",
+   "candidate": "MED2-NOV-V-PS-1118-3-PROMPT@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "3d5690a8b5b2b24ab889546c8321ec4d8acef826d203dcd0241ca23f9b31ed42"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1120-2-RETRY",
+   "candidate": "MED2-NOV-V-PS-1120-2-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "608cfa7852653abd192d09907d3305f542203d549f729aff9af7b394b743fb00"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1123-1-PROMPT",
+   "candidate": "MED2-NOV-V-PS-1123-1-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "ff582bb759037dd7235e0d0127e7471e4304654e8cea78e183cd37fc0c9d1d39"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1125-3-PROMPT",
+   "candidate": "MED2-NOV-V-PS-1125-3-PROMPT@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "9438f9a50f6d198fcc9b28720ce90cd89a32c83b948300cd7433fce65a1d525e"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1002-2-INTRO",
+   "candidate": "MED2-OCT-V-GS-1002-2-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "eeb3025f8f141469c2bbcbbf11b514a616a1a1576f955ca72a4463b5f44391f4"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1015-1-INTRO",
+   "candidate": "MED2-OCT-V-GS-1015-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "8860d0bfd82e7683269c172a0c3f86b9005077bdd0d5f7cb355192711a804853"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1015-1-RETRY",
+   "candidate": "MED2-OCT-V-GS-1015-1-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "ef3693fe7a48533f146af14ee55f67e1faca17f61f81763a1298ffdb2d0eee93"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1015-2-HELP",
+   "candidate": "MED2-OCT-V-GS-1015-2-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "6195dd5b22bf05a734569cb8bacc5469adac8aa95b6bbc9c9d0037b5c940ae55"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1019-3-POS",
+   "candidate": "MED2-OCT-V-GS-1019-3-POS@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "0d5b0c5af6a3029ba80ed509c7536df6c0a09be0dcc9cb69990e774f83a8d56b"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1023-1-POS",
+   "candidate": "MED2-OCT-V-GS-1023-1-POS@2",
+   "attempt": 2,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "cc5307b180a05b201e09293c23d45b02aef3715bd33e47831d1757e9b2b6244e"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1014-1-INTRO",
+   "candidate": "MED2-OCT-V-MS-1014-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "5809c8807f0bac702bec9affa1b167ee884f4598b7ddd2439c4403dc3168beb1"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1019-1-HELP",
+   "candidate": "MED2-OCT-V-MS-1019-1-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "d86411627ab62dfad1a09c907cb5d97e3bc74b6f98808bf042c4a43077a011b2"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1019-2-HELP",
+   "candidate": "MED2-OCT-V-MS-1019-2-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "89233bc2fe2739317630af4b5fa97f8b089220a5210e84de158bf75efeab1fbb"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1019-3-HELP",
+   "candidate": "MED2-OCT-V-MS-1019-3-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "0cd7fd944643a6886c7194a86b3e8fcf1b3135f8a0fb6f7f45501951a059545a"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-1-HELP",
+   "candidate": "MED2-OCT-V-MS-1021-1-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "4800eee528f5442772e70fe641a2945e20a280880ef7603beaf252d24c896f03"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-1-POS",
+   "candidate": "MED2-OCT-V-MS-1021-1-POS@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "862cd55de3572e50656821c8210eee3be2a525c6109b24fab982753d6b20c377"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-2-INTRO",
+   "candidate": "MED2-OCT-V-MS-1021-2-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "c8d5b1ea1a6e0dc719c1288b39e9b816c26a440a9811788354ed035dcfea086e"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1026-1-RETRY",
+   "candidate": "MED2-OCT-V-MS-1026-1-RETRY@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "50680eb578a35830cdf295fc78ba0172b06ff0bdaef440430a5e4b0f6c48c193"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1026-3-RETRY",
+   "candidate": "MED2-OCT-V-MS-1026-3-RETRY@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "9ee9794eeede43f608c9b713d6f08fb14cbc6e315b31f9562fe65fe697dffabe"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1030-2-INTRO",
+   "candidate": "MED2-OCT-V-MS-1030-2-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "381b0ae60ac1b745e08b4d7692f7ca7cd0c2c7a576ac9b1fabfecff8ab7a3563"
+  },
+  {
+   "mediaId": "MED2-OCT-V-PS-1002-3-INTRO",
+   "candidate": "MED2-OCT-V-PS-1002-3-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "6e09ca6c83fdc22a39c59ecefb19e2d5b9ca81898c3f5ff2cee47cc04ff38ae2"
+  },
+  {
+   "mediaId": "MED2-P04-V-MS-0901-1-INTRO",
+   "candidate": "MED2-P04-V-MS-0901-1-INTRO@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "97a47b778518be3685352a8951c67b3ba8ee3e1d3043f57d756fea8be31f9908"
+  },
+  {
+   "mediaId": "MED2-P04-V-MS-0902-1-INTRO",
+   "candidate": "MED2-P04-V-MS-0902-1-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "891f79fbef6d4586b3fc3820997deb69c47077a8e4588e1304a16c474e2a04a1"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-GS-0918-A3-HELP",
+   "candidate": "MED2-P04-VOICE-GS-0918-A3-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "83dbbcf9b05319fb13ee02e4e341dc71be5986bb57d76dc0ef5cdb787800b9cc"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-GS-0924-A3-RETRY",
+   "candidate": "MED2-P04-VOICE-GS-0924-A3-RETRY@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "74eba0e9e1f82dafa069b4762c606ecb0e1575caa3da1f4a67dc772a78b5abf9"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-POS",
+   "candidate": "MED2-P04-VOICE-MS-0910-1-POS@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "c5f36f13d922ccc12d672136e0fe910a22aae0c141284ae531475148f06be9ca"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+   "candidate": "MED2-P04-VOICE-MS-0910-1-PROMPT@5",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "081ca541825e46d853dcb219c472d0824080881636cd701e35b2b1c180971141"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-RETRY",
+   "candidate": "MED2-P04-VOICE-MS-0910-1-RETRY@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "76b805f13d1e44694b52465e29f393a64c3631bc89a2714f4e63511d7c91d32c"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0914-3-HELP",
+   "candidate": "MED2-P04-VOICE-MS-0914-3-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "0c20f6769d8fa6efdb88382520aa03a695be214a131987a94c70e2ffba7062fe"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0915-3-HELP",
+   "candidate": "MED2-P04-VOICE-MS-0915-3-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "5a598ac89bc76997b02713b4ae972c8eb52676ddafe0a79ed6276db92082a548"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "candidate": "MED2-P04-VOICE-MS-0921-1-POS@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "8bb2d7e2d76e5d915a6bfbe34a0141da1edcf673eb20b7ee01875fae501476a8"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO",
+   "candidate": "MED2-P04-VOICE-MS-0921-2-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "668ccd8110452a1278079b6dc0c287389918e21d0ccbeba8ce8280583bd78407"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0921-3-INTRO",
+   "candidate": "MED2-P04-VOICE-MS-0921-3-INTRO@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "69c527a3355b49adb613d7a3647bd16384e0b803916d566a5b5babc00355026f"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0922-1-HELP",
+   "candidate": "MED2-P04-VOICE-MS-0922-1-HELP@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "24207e4e620ae8be4120204b5f1f47c56ad850b8bc5d6ac0124464221bd3acf4"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0929-1-POS",
+   "candidate": "MED2-P04-VOICE-MS-0929-1-POS@2",
+   "attempt": 1,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "bef33fcf68ba3029e9969e517e1812947d8fa21238b8904013b0b94297b6a57e"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0914-A2-HELP",
+   "candidate": "MED2-P04-VOICE-PS-0914-A2-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "0701854a106d35e914fc488ae34b438232fdd15aec0cb73a64c0dff53b35053e"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO",
+   "candidate": "MED2-P04-VOICE-PS-0915-A1-INTRO@2",
+   "attempt": 2,
+   "loop": "corrections",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "8dc57e0f89a661c0794c6ef39cffe53d5b6b673c23446aa477f26051360c4e78"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0924-A1-HELP",
+   "candidate": "MED2-P04-VOICE-PS-0924-A1-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "93a97e75517d5760c66b73c9914e7c8172306fcc3be3152546035a2683d3a763"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0924-A3-HELP",
+   "candidate": "MED2-P04-VOICE-PS-0924-A3-HELP@3",
+   "attempt": 1,
+   "loop": "liaison-forbidden",
+   "status": "HUMAN_REVIEW_REQUIRED",
+   "sha256": "1fcfaed698a795df0d1e19cc7a2087f0181dec8a344fd55d7d8a577ba8b75535"
+  }
+ ]
+}

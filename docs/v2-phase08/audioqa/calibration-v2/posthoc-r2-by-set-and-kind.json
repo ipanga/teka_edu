@@ -1,0 +1,912 @@
+{
+ "thresholdsSha256": "e75f22f9b679f69b942c25b292a4492bfd78136d20ea826233e97c3daeccf9d7",
+ "note": "POST HOC (rules changed after the held-out run of 5355a07): calibration and held-out splits are SEEN material; risk1 (96 texts) and risk2 (new texts) were never used to drive a rule or threshold change",
+ "calibration": {
+  "n": 403,
+  "negatives": 226,
+  "positives": 156,
+  "recall": 0.969,
+  "falseAcceptance": 0.031,
+  "falseRejection": 0.006,
+  "positivesFlagged": 0.878,
+  "humanShare": 0.707,
+  "autoFailPrecision": 0.989
+ },
+ "heldout": {
+  "n": 405,
+  "negatives": 233,
+  "positives": 151,
+  "recall": 0.987,
+  "falseAcceptance": 0.013,
+  "falseRejection": 0.033,
+  "positivesFlagged": 0.901,
+  "humanShare": 0.741,
+  "autoFailPrecision": 0.931
+ },
+ "unseen-risk2": {
+  "n": 135,
+  "negatives": 63,
+  "positives": 71,
+  "recall": 1.0,
+  "falseAcceptance": 0.0,
+  "falseRejection": 0.014,
+  "positivesFlagged": 0.93,
+  "humanShare": 0.956,
+  "autoFailPrecision": 0.0
+ },
+ "bySet": {
+  "owner": {
+   "recall": {
+    "x": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.59,
+     1.0
+    ]
+   },
+   "falseAcceptance": {
+    "x": 0,
+    "n": 7,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.41
+    ]
+   },
+   "falseRejection": {
+    "x": 1,
+    "n": 38,
+    "rate": 0.026,
+    "ci95": [
+     0.001,
+     0.138
+    ]
+   },
+   "positivesToHuman": {
+    "x": 36,
+    "n": 38,
+    "rate": 0.947,
+    "ci95": [
+     0.823,
+     0.994
+    ]
+   },
+   "positivesAutoPass": {
+    "x": 1,
+    "n": 38,
+    "rate": 0.026,
+    "ci95": [
+     0.001,
+     0.138
+    ]
+   },
+   "statusByLabel": {
+    "human_accepted": {
+     "HUMAN_REVIEW_REQUIRED": 36,
+     "AUTO_PASS": 1,
+     "AUTO_FAIL": 1
+    },
+    "human_rejected": {
+     "HUMAN_REVIEW_REQUIRED": 6,
+     "AUTO_FAIL": 1
+    }
+   }
+  },
+  "controlled": {
+   "recall": {
+    "x": 350,
+    "n": 360,
+    "rate": 0.972,
+    "ci95": [
+     0.95,
+     0.987
+    ]
+   },
+   "falseAcceptance": {
+    "x": 10,
+    "n": 360,
+    "rate": 0.028,
+    "ci95": [
+     0.013,
+     0.05
+    ]
+   },
+   "falseRejection": {
+    "x": 1,
+    "n": 173,
+    "rate": 0.006,
+    "ci95": [
+     0.0,
+     0.032
+    ]
+   },
+   "positivesToHuman": {
+    "x": 144,
+    "n": 173,
+    "rate": 0.832,
+    "ci95": [
+     0.768,
+     0.885
+    ]
+   },
+   "positivesAutoPass": {
+    "x": 28,
+    "n": 173,
+    "rate": 0.162,
+    "ci95": [
+     0.11,
+     0.225
+    ]
+   },
+   "statusByLabel": {
+    "negative_controlled": {
+     "HUMAN_REVIEW_REQUIRED": 195,
+     "AUTO_FAIL": 145,
+     "AUTO_PASS": 9
+    },
+    "negative_old_rule": {
+     "HUMAN_REVIEW_REQUIRED": 10,
+     "AUTO_PASS": 1
+    },
+    "positive_clean": {
+     "HUMAN_REVIEW_REQUIRED": 144,
+     "AUTO_PASS": 28,
+     "AUTO_FAIL": 1
+    }
+   }
+  },
+  "risk1": {
+   "recall": {
+    "x": 92,
+    "n": 92,
+    "rate": 1.0,
+    "ci95": [
+     0.961,
+     1.0
+    ]
+   },
+   "falseAcceptance": {
+    "x": 0,
+    "n": 92,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.039
+    ]
+   },
+   "falseRejection": {
+    "x": 4,
+    "n": 96,
+    "rate": 0.042,
+    "ci95": [
+     0.011,
+     0.103
+    ]
+   },
+   "positivesToHuman": {
+    "x": 87,
+    "n": 96,
+    "rate": 0.906,
+    "ci95": [
+     0.829,
+     0.956
+    ]
+   },
+   "positivesAutoPass": {
+    "x": 5,
+    "n": 96,
+    "rate": 0.052,
+    "ci95": [
+     0.017,
+     0.117
+    ]
+   },
+   "statusByLabel": {
+    "negative_controlled": {
+     "AUTO_FAIL": 26,
+     "HUMAN_REVIEW_REQUIRED": 66
+    },
+    "positive_clean": {
+     "HUMAN_REVIEW_REQUIRED": 87,
+     "AUTO_FAIL": 4,
+     "AUTO_PASS": 5
+    }
+   }
+  },
+  "risk2": {
+   "recall": {
+    "x": 63,
+    "n": 63,
+    "rate": 1.0,
+    "ci95": [
+     0.943,
+     1.0
+    ]
+   },
+   "falseAcceptance": {
+    "x": 0,
+    "n": 63,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.057
+    ]
+   },
+   "falseRejection": {
+    "x": 1,
+    "n": 71,
+    "rate": 0.014,
+    "ci95": [
+     0.0,
+     0.076
+    ]
+   },
+   "positivesToHuman": {
+    "x": 65,
+    "n": 71,
+    "rate": 0.915,
+    "ci95": [
+     0.825,
+     0.968
+    ]
+   },
+   "positivesAutoPass": {
+    "x": 5,
+    "n": 71,
+    "rate": 0.07,
+    "ci95": [
+     0.023,
+     0.157
+    ]
+   },
+   "statusByLabel": {
+    "negative_controlled": {
+     "HUMAN_REVIEW_REQUIRED": 63
+    },
+    "positive_clean": {
+     "HUMAN_REVIEW_REQUIRED": 65,
+     "AUTO_FAIL": 1,
+     "AUTO_PASS": 5
+    }
+   }
+  }
+ },
+ "byKind": {
+  "owner_rejected": {
+   "n": 7,
+   "final": 7,
+   "acoustic": 6,
+   "autoFail": 1,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.59,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 6,
+    "n": 7,
+    "rate": 0.857,
+    "ci95": [
+     0.421,
+     0.996
+    ]
+   }
+  },
+  "drop_final_consonant": {
+   "n": 28,
+   "final": 28,
+   "acoustic": 27,
+   "autoFail": 1,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 27,
+    "n": 28,
+    "rate": 0.964,
+    "ci95": [
+     0.817,
+     0.999
+    ]
+   }
+  },
+  "sub_consonant": {
+   "n": 27,
+   "final": 27,
+   "acoustic": 27,
+   "autoFail": 5,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   }
+  },
+  "drop_consonant": {
+   "n": 27,
+   "final": 27,
+   "acoustic": 26,
+   "autoFail": 5,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 26,
+    "n": 27,
+    "rate": 0.963,
+    "ci95": [
+     0.81,
+     0.999
+    ]
+   }
+  },
+  "nasal_to_oral": {
+   "n": 26,
+   "final": 26,
+   "acoustic": 26,
+   "autoFail": 0,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 26,
+    "n": 26,
+    "rate": 1.0,
+    "ci95": [
+     0.868,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 26,
+    "n": 26,
+    "rate": 1.0,
+    "ci95": [
+     0.868,
+     1.0
+    ]
+   }
+  },
+  "add_liaison": {
+   "n": 23,
+   "final": 22,
+   "acoustic": 21,
+   "autoFail": 3,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 22,
+    "n": 23,
+    "rate": 0.957,
+    "ci95": [
+     0.781,
+     0.999
+    ]
+   },
+   "acousticRate": {
+    "x": 21,
+    "n": 23,
+    "rate": 0.913,
+    "ci95": [
+     0.72,
+     0.989
+    ]
+   }
+  },
+  "drop_word": {
+   "n": 28,
+   "final": 28,
+   "acoustic": 28,
+   "autoFail": 27,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   }
+  },
+  "repeat_word": {
+   "n": 28,
+   "final": 28,
+   "acoustic": 28,
+   "autoFail": 27,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   }
+  },
+  "drop_pause": {
+   "n": 26,
+   "final": 24,
+   "acoustic": 23,
+   "autoFail": 0,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 24,
+    "n": 26,
+    "rate": 0.923,
+    "ci95": [
+     0.749,
+     0.991
+    ]
+   },
+   "acousticRate": {
+    "x": 23,
+    "n": 26,
+    "rate": 0.885,
+    "ci95": [
+     0.698,
+     0.976
+    ]
+   }
+  },
+  "truncate": {
+   "n": 28,
+   "final": 28,
+   "acoustic": 28,
+   "autoFail": 28,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 28,
+    "n": 28,
+    "rate": 1.0,
+    "ci95": [
+     0.877,
+     1.0
+    ]
+   }
+  },
+  "clip": {
+   "n": 27,
+   "final": 27,
+   "acoustic": 27,
+   "autoFail": 27,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   }
+  },
+  "rate_fast": {
+   "n": 27,
+   "final": 25,
+   "acoustic": 23,
+   "autoFail": 0,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 25,
+    "n": 27,
+    "rate": 0.926,
+    "ci95": [
+     0.757,
+     0.991
+    ]
+   },
+   "acousticRate": {
+    "x": 23,
+    "n": 27,
+    "rate": 0.852,
+    "ci95": [
+     0.663,
+     0.958
+    ]
+   }
+  },
+  "rate_slow": {
+   "n": 27,
+   "final": 23,
+   "acoustic": 17,
+   "autoFail": 1,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 23,
+    "n": 27,
+    "rate": 0.852,
+    "ci95": [
+     0.663,
+     0.958
+    ]
+   },
+   "acousticRate": {
+    "x": 17,
+    "n": 27,
+    "rate": 0.63,
+    "ci95": [
+     0.424,
+     0.806
+    ]
+   }
+  },
+  "silence_gap": {
+   "n": 27,
+   "final": 27,
+   "acoustic": 27,
+   "autoFail": 21,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 27,
+    "n": 27,
+    "rate": 1.0,
+    "ci95": [
+     0.872,
+     1.0
+    ]
+   }
+  },
+  "old_rules": {
+   "n": 11,
+   "final": 10,
+   "acoustic": 7,
+   "autoFail": 0,
+   "onTarget": 0,
+   "targeted": 0,
+   "finalRate": {
+    "x": 10,
+    "n": 11,
+    "rate": 0.909,
+    "ci95": [
+     0.587,
+     0.998
+    ]
+   },
+   "acousticRate": {
+    "x": 7,
+    "n": 11,
+    "rate": 0.636,
+    "ci95": [
+     0.308,
+     0.891
+    ]
+   }
+  },
+  "wrong_number": {
+   "n": 24,
+   "final": 24,
+   "acoustic": 24,
+   "autoFail": 24,
+   "onTarget": 24,
+   "targeted": 24,
+   "finalRate": {
+    "x": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.858,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.858,
+     1.0
+    ]
+   },
+   "onTargetRate": {
+    "x": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.858,
+     1.0
+    ]
+   }
+  },
+  "oral_vowel": {
+   "n": 22,
+   "final": 22,
+   "acoustic": 22,
+   "autoFail": 0,
+   "onTarget": 19,
+   "targeted": 22,
+   "finalRate": {
+    "x": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.846,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.846,
+     1.0
+    ]
+   },
+   "onTargetRate": {
+    "x": 19,
+    "n": 22,
+    "rate": 0.864,
+    "ci95": [
+     0.651,
+     0.971
+    ]
+   }
+  },
+  "plus_swap": {
+   "n": 24,
+   "final": 24,
+   "acoustic": 23,
+   "autoFail": 1,
+   "onTarget": 7,
+   "targeted": 24,
+   "finalRate": {
+    "x": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.858,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 23,
+    "n": 24,
+    "rate": 0.958,
+    "ci95": [
+     0.789,
+     0.999
+    ]
+   },
+   "onTargetRate": {
+    "x": 7,
+    "n": 24,
+    "rate": 0.292,
+    "ci95": [
+     0.126,
+     0.511
+    ]
+   }
+  },
+  "drop_oblig_liaison": {
+   "n": 22,
+   "final": 22,
+   "acoustic": 18,
+   "autoFail": 1,
+   "onTarget": 17,
+   "targeted": 22,
+   "finalRate": {
+    "x": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.846,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 18,
+    "n": 22,
+    "rate": 0.818,
+    "ci95": [
+     0.597,
+     0.948
+    ]
+   },
+   "onTargetRate": {
+    "x": 17,
+    "n": 22,
+    "rate": 0.773,
+    "ci95": [
+     0.546,
+     0.922
+    ]
+   }
+  },
+  "num_final_s": {
+   "n": 21,
+   "final": 21,
+   "acoustic": 21,
+   "autoFail": 0,
+   "onTarget": 21,
+   "targeted": 21,
+   "finalRate": {
+    "x": 21,
+    "n": 21,
+    "rate": 1.0,
+    "ci95": [
+     0.839,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 21,
+    "n": 21,
+    "rate": 1.0,
+    "ci95": [
+     0.839,
+     1.0
+    ]
+   },
+   "onTargetRate": {
+    "x": 21,
+    "n": 21,
+    "rate": 1.0,
+    "ci95": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  "add_forbidden_liaison": {
+   "n": 20,
+   "final": 20,
+   "acoustic": 17,
+   "autoFail": 0,
+   "onTarget": 16,
+   "targeted": 20,
+   "finalRate": {
+    "x": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci95": [
+     0.832,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 17,
+    "n": 20,
+    "rate": 0.85,
+    "ci95": [
+     0.621,
+     0.968
+    ]
+   },
+   "onTargetRate": {
+    "x": 16,
+    "n": 20,
+    "rate": 0.8,
+    "ci95": [
+     0.563,
+     0.943
+    ]
+   }
+  },
+  "glide_drop": {
+   "n": 22,
+   "final": 22,
+   "acoustic": 22,
+   "autoFail": 0,
+   "onTarget": 22,
+   "targeted": 22,
+   "finalRate": {
+    "x": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.846,
+     1.0
+    ]
+   },
+   "acousticRate": {
+    "x": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.846,
+     1.0
+    ]
+   },
+   "onTargetRate": {
+    "x": 22,
+    "n": 22,
+    "rate": 1.0,
+    "ci95": [
+     0.846,
+     1.0
+    ]
+   }
+  }
+ }
+}

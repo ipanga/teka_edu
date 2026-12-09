@@ -1,0 +1,678 @@
+{
+ "schema": "teka-request-diff/1",
+ "rulesCompared": [
+  "LIAISON-FORBIDDEN-SCOPED"
+ ],
+ "versions": {
+  "lexiconVersion": "teka-lexicon/2026.12.09-d1",
+  "lexiconSha256": "ddb3839aa2db368e184b39dffd27c026a588352411c8bee2d8794af9399277e6",
+  "rulesVersion": "teka-rules/2026.12.09-p08.1",
+  "rulesSha256": "914ed3151534f59c8203844d934092a38ec5e0144ef76c8990ae49d6b1db6e3c",
+  "pausesSha256": "7a18b3d20ee3438534efa518cfd0456b3b335e3f88155593f9244cf8ed873222"
+ },
+ "texts": 4665,
+ "planned": 4665,
+ "errors": [],
+ "in07dSet": 70,
+ "in07d1Candidates": 16,
+ "changed": 35,
+ "changed07d": 1,
+ "changed07d1": 1,
+ "diffs": [
+  {
+   "mediaId": "MED2-P04-V-MS-0901-1-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Voici la cour. Écoute un exemple : cet enfant pousse. Ses mains font avancer quelque chose. Maintenant, écoute bien et regarde les trois images.",
+   "markup": "Voici la cour. Écoute un exemple : cet enfant pousse. Ses mains font avancer quelque chose. Maintenant, écoute bien et regarde les trois images.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "vwasˌi la- kˈuʁ.",
+    "ekˈut œ̃n ɛɡzˈɑ̃pl:",
+    "sɛt ɑ̃fˈɑ̃ pˈus.",
+    "se- mˈɛ̃ fˈɔ̃t avɑ̃sˈe kˌɛlkə ʃˈɔz.",
+    "mɛ̃tnˈɑ̃, ekˈut bjˈɛ̃n e ʁəɡˈaʁd le- tʁwˈaz imˈaʒ."
+   ],
+   "after": [
+    "vwasˌi la- kˈuʁ.",
+    "ekˈut œ̃n ɛɡzˈɑ̃pl:",
+    "sɛt ɑ̃fˈɑ̃ pˈus.",
+    "se- mˈɛ̃ fˈɔ̃t avɑ̃sˈe kˌɛlkə ʃˈɔz.",
+    "mɛ̃tnˈɑ̃, ekˈut bjˈɛ̃ e ʁəɡˈaʁd le- tʁwˈaz imˈaʒ."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": true,
+   "text": "Touche le ballon ou la boîte qui est grand et rond.",
+   "markup": "Touche l’objet qui est grand et rond.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "tˈuʃ lɔbʒˈɛ kiʲ ɛ ɡʁˈɑ̃t e ʁˈɔ̃."
+   ],
+   "after": [
+    "tˈuʃ lɔbʒˈɛ kiʲ ɛ ɡʁˈɑ̃ e ʁˈɔ̃."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-POS",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Oui, ce ballon est grand et rond.",
+   "markup": "Oui, ce ballon est grand et rond.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "wˈi, sə- balˈɔ̃ ɛ ɡʁˈɑ̃t e ʁˈɔ̃."
+   ],
+   "after": [
+    "wˈi, sə- balˈɔ̃ ɛ ɡʁˈɑ̃ e ʁˈɔ̃."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-RETRY",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Écoute encore les deux mots : grand et rond.",
+   "markup": "Écoute encore les deux mots : grand et rond.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "ekˈut ɑ̃kˌɔʁ le- dˈø mˈo:",
+    "ɡʁˈɑ̃t e ʁˈɔ̃."
+   ],
+   "after": [
+    "ekˈut ɑ̃kˌɔʁ le- dˈø mˈo:",
+    "ɡʁˈɑ̃ e ʁˈɔ̃."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0914-A2-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Écoute le grand encore une fois. Tu peux aussi mimer en parlant.",
+   "markup": "Écoute le grand encore une fois. Tu peux aussi mimer en parlant.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "ekˈut lə- ɡʁˈɑ̃t ɑ̃kˌɔʁ yn fwˈa.",
+    "ty pˈø osˌi mimˈe ɑ̃ paʁlˈɑ̃."
+   ],
+   "after": [
+    "ekˈut lə- ɡʁˈɑ̃ ɑ̃kˌɔʁ yn fwˈa.",
+    "ty pˈø osˌi mimˈe ɑ̃ paʁlˈɑ̃."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "markup": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "wˈi:",
+    "tʁwˈa pˈɔm, sɛ plˈys kə dˈøz e plˈys kˈyn."
+   ],
+   "after": [
+    "wˈi:",
+    "tʁwˈa pˈɔm, sɛ plˈys kə dˈø e plˈys kˈyn."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0924-A1-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Ne grimpe pas. Va vers un grand et dis : « Aide-moi, s’il te plaît. »",
+   "markup": "Ne grimpe pas. Va vers un grand et dis : « Aide-moi, s’il te plaît. »",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "nə- ɡʁˈɛ̃p pˈa.",
+    "vˈa vɛʁ œ̃ ɡʁˈɑ̃t e dˈi:",
+    "ˈɛd mwˈa, sil tə- plˈɛ."
+   ],
+   "after": [
+    "nə- ɡʁˈɛ̃p pˈa.",
+    "vˈa vɛʁ œ̃ ɡʁˈɑ̃ e dˈi:",
+    "ˈɛd mwˈa, sil tə- plˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0924-A3-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Montre les sandales au grand et demande son aide.",
+   "markup": "Montre les sandales au grand et demande son aide.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "mˈɔ̃tʁ le- sɑ̃dˈal o ɡʁˈɑ̃t e dəmˈɑ̃d sɔ̃n ˈɛd."
+   ],
+   "after": [
+    "mˈɔ̃tʁ le- sɑ̃dˈal o ɡʁˈɑ̃ e dəmˈɑ̃d sɔ̃n ˈɛd."
+   ]
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1019-3-POS",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Oui : le seau, la chaise et le parapluie ont chacun une vue d’en haut et une vue de côté.",
+   "markup": "Oui : le seau, la chaise et le parapluie ont chacun une vue d’en haut et une vue de côté.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "wˈi:",
+    "lə- sˈo, la- ʃˈɛzː e lə- paʁaplyˈiʲ ˈɔ̃ ʃakˈœ̃n yn vˈy dɑ̃ ˈot e yn vˈy də- kotˈe."
+   ],
+   "after": [
+    "wˈi:",
+    "lə- sˈo, la- ʃˈɛzː e lə- paʁaplyˈiʲ ˈɔ̃ ʃakˈœ̃n yn vˈy dɑ̃ ˈo e yn vˈy də- kotˈe."
+   ]
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-1-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Le cylindre ressemble à un tuyau : il est rond en haut et en bas, et droit sur le côté.",
+   "markup": "Le cylindre ressemble à un tuyau : il est rond en haut et en bas, et droit sur le côté.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "lə- silˈɛ̃dʁ ʁəsˈɑ̃bl a œ̃ tyijˈo:",
+    "il ɛ ʁˈɔ̃ ɑ̃ˈot e ɑ̃ bˈa, e dʁwˈa syʁ lə- kotˈe."
+   ],
+   "after": [
+    "lə- silˈɛ̃dʁ ʁəsˈɑ̃bl a œ̃ tyijˈo:",
+    "il ɛ ʁˈɔ̃ ɑ̃ˈo e ɑ̃ bˈa, e dʁwˈa syʁ lə- kotˈe."
+   ]
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-1-POS",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Oui, c’est le cylindre : rond en haut et en bas.",
+   "markup": "Oui, c’est le cylindre : rond en haut et en bas.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "wˈi, sɛ lə- silˈɛ̃dʁ:",
+    "ʁˈɔ̃ ɑ̃ˈot e ɑ̃ bˈa."
+   ],
+   "after": [
+    "wˈi, sɛ lə- silˈɛ̃dʁ:",
+    "ʁˈɔ̃ ɑ̃ˈo e ɑ̃ bˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1026-1-RETRY",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Pas encore. Compte les cases depuis le un et cherche la case vide.",
+   "markup": "Pas encore. Compte les cases depuis le un et cherche la case vide.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "paz ɑ̃kˈɔʁ.",
+    "kˈɔ̃t le- kˈaz dəpyˌi lə- œ̃n e ʃˈɛʁʃ la- kˈaz vˈid."
+   ],
+   "after": [
+    "paz ɑ̃kˈɔʁ.",
+    "kˈɔ̃t le- kˈaz dəpyˌi lə- œ̃ e ʃˈɛʁʃ la- kˈaz vˈid."
+   ]
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1026-3-RETRY",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Pas encore. Compte depuis le un et arrête-toi après le deux.",
+   "markup": "Pas encore. Compte depuis le un et arrête-toi après le deux.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "paz ɑ̃kˈɔʁ.",
+    "kˈɔ̃t dəpyˌi lə- œ̃n e aʁˈɛttwˌa apʁˌɛ lə- dˈø."
+   ],
+   "after": [
+    "paz ɑ̃kˈɔʁ.",
+    "kˈɔ̃t dəpyˌi lə- œ̃ e aʁˈɛttwˌa apʁˌɛ lə- dˈø."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-2-POS",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Oui : « dix » s’écrit avec le chiffre un et le chiffre zéro.",
+   "markup": "Oui : « dix » s’écrit avec le chiffre un et le chiffre zéro.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "wˈi:",
+    "dˈis,",
+    "sekʁˈi avˌɛk lə- ʃˈifʁ œ̃n e lə- ʃˈifʁ zeʁˈo."
+   ],
+   "after": [
+    "wˈi:",
+    "dˈis,",
+    "sekʁˈi avˌɛk lə- ʃˈifʁ œ̃ e lə- ʃˈifʁ zeʁˈo."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Sur les cartes à points, la rangée du haut a toujours cinq points. Pars de cinq, puis continue en bas : ça aide à compter vite.",
+   "markup": "Sur les cartes à points, la rangée du haut a toujours cinq points. Pars de cinq, puis continue en bas : ça aide à compter vite.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "syʁ le- kˈaʁt a pwˈɛ̃, la- ʁɑ̃ʒˈe dy- ˈot a tuʒˌuʁ sˈɛ̃kː pwˈɛ̃.",
+    "paʁ də- sˈɛ̃k, pyˈi kɔ̃tinˈy ɑ̃ bˈa:",
+    "sa ˈɛd a kɔ̃tˈe vˈit."
+   ],
+   "after": [
+    "syʁ le- kˈaʁt a pwˈɛ̃, la- ʁɑ̃ʒˈe dy- ˈo a tuʒˌuʁ sˈɛ̃kː pwˈɛ̃.",
+    "paʁ də- sˈɛ̃k, pyˈi kɔ̃tinˈy ɑ̃ bˈa:",
+    "sa ˈɛd a kɔ̃tˈe vˈit."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Pour les points, pars de cinq en haut et continue en bas. Pour les objets, touche chacun une fois.",
+   "markup": "Pour les points, pars de cinq en haut et continue en bas. Pour les objets, touche chacun une fois.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "puʁ le- pwˈɛ̃, paʁ də- sˈɛ̃k ɑ̃ˈot e kɔ̃tinˈy ɑ̃ bˈa.",
+    "puʁ le-z ɔbʒˈɛ, tˈuʃ ʃakˈœ̃n yn fwˈa."
+   ],
+   "after": [
+    "puʁ le- pwˈɛ̃, paʁ də- sˈɛ̃k ɑ̃ˈo e kɔ̃tinˈy ɑ̃ bˈa.",
+    "puʁ le-z ɔbʒˈɛ, tˈuʃ ʃakˈœ̃n yn fwˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1113-3-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Écoute le grand et répète chaque petite phrase. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Écoute le grand et répète chaque petite phrase. Touche « J’ai fini » quand c’est fait.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "ekˈut lə- ɡʁˈɑ̃t e ʁepˈɛt ʃak pətˈit fʁˈaz.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ekˈut lə- ɡʁˈɑ̃ e ʁepˈɛt ʃak pətˈit fʁˈaz.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1117-2-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Un nombre peut se partager de plusieurs façons. Cinq, c’est par exemple trois et deux. Il y a encore d’autres façons.",
+   "markup": "Un nombre peut se partager de plusieurs façons. Cinq, c’est par exemple trois et deux. Il y a encore d’autres façons.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "œ̃ nˈɔ̃bʁ pˈø sə- paʁtaʒˈe də- plyzjˌœʁ fasˈɔ̃.",
+    "sˈɛ̃k, sɛ paʁ ɛɡzˈɑ̃pl tʁwˈaz e dˈø.",
+    "il iʲ a ɑ̃kˌɔʁ dotʁ fasˈɔ̃."
+   ],
+   "after": [
+    "œ̃ nˈɔ̃bʁ pˈø sə- paʁtaʒˈe də- plyzjˌœʁ fasˈɔ̃.",
+    "sˈɛ̃k, sɛ paʁ ɛɡzˈɑ̃pl tʁwˈa e dˈø.",
+    "il iʲ a ɑ̃kˌɔʁ dotʁ fasˈɔ̃."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1118-1-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Pars de trois et avance : une case, deux cases. Dis les nombres.",
+   "markup": "Pars de trois et avance : une case, deux cases. Dis les nombres.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "paʁ də- tʁwˈaz e avˈɑ̃s:",
+    "yn kˈaz, dˈø kˈaz.",
+    "dˈi le- nˈɔ̃bʁ."
+   ],
+   "after": [
+    "paʁ də- tʁwˈa e avˈɑ̃s:",
+    "yn kˈaz, dˈø kˈaz.",
+    "dˈi le- nˈɔ̃bʁ."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1120-3-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Écoute la description du grand et montre l’image. Puis décris-en une. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Écoute la description du grand et montre l’image. Puis décris-en une. Touche « J’ai fini » quand c’est fait.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "ekˈut la- dɛskʁipsjˈɔ̃ dy- ɡʁˈɑ̃t e mˈɔ̃tʁ limˈaʒ.",
+    "pyˈi dekʁˈiɑ̃n ˈyn.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ekˈut la- dɛskʁipsjˈɔ̃ dy- ɡʁˈɑ̃ e mˈɔ̃tʁ limˈaʒ.",
+    "pyˈi dekʁˈiɑ̃n ˈyn.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1123-1-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Regarde Oka avec le grand et dis comment il se sent. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Regarde Oka avec le grand et dis comment il se sent. Touche « J’ai fini » quand c’est fait.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "ʁəɡˈaʁd okˈa avˌɛk lə- ɡʁˈɑ̃t e dˈi kɔmˌɑ̃ il sə- sˈɑ̃.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ʁəɡˈaʁd okˈa avˌɛk lə- ɡʁˈɑ̃ e dˈi kɔmˌɑ̃ il sə- sˈɑ̃.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1125-3-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Écoute les mots du grand et répète-les. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Écoute les mots du grand et répète-les. Touche « J’ai fini » quand c’est fait.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "ekˈut le- mˈo dy- ɡʁˈɑ̃t e ʁepˈɛtlˈe-.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ekˈut le- mˈo dy- ɡʁˈɑ̃ e ʁepˈɛtlˈe-.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1215-2-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Avec un adulte, allonge la phrase : dis quand et où tu dis bonjour. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Avec un adulte, allonge la phrase : dis quand et où tu dis bonjour. Touche « J’ai fini » quand c’est fait.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "avˌɛk œ̃n adˈylt, alˈɔ̃ʒ la- fʁˈaz:",
+    "dˈi kɑ̃t e u ty dˈi bɔ̃ʒˈuʁ.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "avˌɛk œ̃n adˈylt, alˈɔ̃ʒ la- fʁˈaz:",
+    "dˈi kɑ̃ e u ty dˈi bɔ̃ʒˈuʁ.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1217-3-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Exemple : trois tasses en haut et une tasse en bas. Ensemble, cela fait quatre tasses.",
+   "markup": "Exemple : trois tasses en haut et une tasse en bas. Ensemble, cela fait quatre tasses.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "ɛɡzˈɑ̃pl:",
+    "tʁwˈa tˈas ɑ̃ˈot e yn tˈas ɑ̃ bˈa.",
+    "ɑ̃sˈɑ̃bl, səlˌa fˈɛ kˈatʁ tˈas."
+   ],
+   "after": [
+    "ɛɡzˈɑ̃pl:",
+    "tʁwˈa tˈas ɑ̃ˈo e yn tˈas ɑ̃ bˈa.",
+    "ɑ̃sˈɑ̃bl, səlˌa fˈɛ kˈatʁ tˈas."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1222-3-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Écoute le grand et montre la bonne image. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Écoute le grand et montre la bonne image. Touche « J’ai fini » quand c’est fait.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "ekˈut lə- ɡʁˈɑ̃t e mˈɔ̃tʁ la- bˈɔn imˈaʒ.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ekˈut lə- ɡʁˈɑ̃ e mˈɔ̃tʁ la- bˈɔn imˈaʒ.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1223-3-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Jouons à « je décris, tu trouves ». L’adulte décrit une image sans dire laquelle. Toi, tu écoutes bien et tu la montres du doigt.",
+   "markup": "Jouons à « je décris, tu trouves ». L’adulte décrit une image sans dire laquelle. Toi, tu écoutes bien et tu la montres du doigt.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "ʒwˈɔ̃ a ʒə- dekʁˈi, ty tʁˈuv.",
+    "ladˈylt dekʁˈi yn imˈaʒ sɑ̃ dˈiʁ lakˈɛl.",
+    "twˈa, ty ekˈut bjˈɛ̃n e ty la- mˈɔ̃tʁ dy- dwˈa."
+   ],
+   "after": [
+    "ʒwˈɔ̃ a ʒə- dekʁˈi, ty tʁˈuv.",
+    "ladˈylt dekʁˈi yn imˈaʒ sɑ̃ dˈiʁ lakˈɛl.",
+    "twˈa, ty ekˈut bjˈɛ̃ e ty la- mˈɔ̃tʁ dy- dwˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1224-1-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Regarde Oka avec le grand et fais la même tête. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Regarde Oka avec le grand et fais la même tête. Touche « J’ai fini » quand c’est fait.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "ʁəɡˈaʁd okˈa avˌɛk lə- ɡʁˈɑ̃t e fˈɛ la- mˈɛm tˈɛt.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ʁəɡˈaʁd okˈa avˌɛk lə- ɡʁˈɑ̃ e fˈɛ la- mˈɛm tˈɛt.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1230-1-RETRY",
+   "in07dSet": true,
+   "in07d1Candidates": false,
+   "text": "Pas encore. Cherche la grande lettre avec une boucle en haut et une jambe en bas.",
+   "markup": "Pas encore. Cherche la grande lettre avec une boucle en haut et une jambe en bas.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "paz ɑ̃kˈɔʁ.",
+    "ʃˈɛʁʃ la- ɡʁˈɑ̃d lˈɛtʁ avˌɛk yn bˈukl ɑ̃ˈot e yn ʒˈɑ̃b ɑ̃ bˈa."
+   ],
+   "after": [
+    "paz ɑ̃kˈɔʁ.",
+    "ʃˈɛʁʃ la- ɡʁˈɑ̃d lˈɛtʁ avˌɛk yn bˈukl ɑ̃ˈo e yn ʒˈɑ̃b ɑ̃ bˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1230-2-HELP",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Le m minuscule est petit, avec deux bosses. Le M en capitale est grand et pointu.",
+   "markup": "Le {lettre:m} minuscule est petit, avec deux bosses. Le {lettre:M} en capitale est grand et pointu.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "lə- ˈɛm,",
+    "minyskˈyl ɛ pətˈi, avˌɛk dˈø bˈɔs.",
+    "lə- ˈɛm,",
+    "ɑ̃ kapitˈal ɛ ɡʁˈɑ̃t e pwɛ̃tˈy."
+   ],
+   "after": [
+    "lə- ˈɛm,",
+    "minyskˈyl ɛ pətˈi, avˌɛk dˈø bˈɔs.",
+    "lə- ˈɛm,",
+    "ɑ̃ kapitˈal ɛ ɡʁˈɑ̃ e pwɛ̃tˈy."
+   ]
+  },
+  {
+   "mediaId": "MED2-JAN-V-PS-0113-3-PROMPT",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Regarde les cuillères. Quand le grand en ajoute ou en enlève une, dis ce qui a changé. Touche « J’ai fini » quand c’est fait.",
+   "markup": "Regarde les cuillères. Quand le grand en ajoute ou en enlève une, dis ce qui a changé. Touche « J’ai fini » quand c’est fait.",
+   "grade": "PS",
+   "version": 1,
+   "before": [
+    "ʁəɡˈaʁd le- kyijˈɛʁ.",
+    "kɑ̃ lə- ɡʁˈɑ̃t ɑ̃n aʒˈut u ɑ̃n ɑ̃lˈɛv ˈyn, dˈi sə- kiʲ a ʃɑ̃ʒˈe.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ],
+   "after": [
+    "ʁəɡˈaʁd le- kyijˈɛʁ.",
+    "kɑ̃ lə- ɡʁˈɑ̃ ɑ̃n aʒˈut u ɑ̃n ɑ̃lˈɛv ˈyn, dˈi sə- kiʲ a ʃɑ̃ʒˈe.",
+    "tˈuʃ,",
+    "ʒe finˈi,",
+    "kɑ̃ sɛ fˈɛ."
+   ]
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Une fusée, c’est plusieurs pièces : un grand rectangle jaune au milieu, un triangle rouge en haut et deux petits triangles bleus en bas.",
+   "markup": "Une fusée, c’est plusieurs pièces : un grand rectangle jaune au milieu, un triangle rouge en haut et deux petits triangles bleus en bas.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "yn fyzˈe, sɛ plyzjˌœʁ pjˈɛs:",
+    "œ̃ ɡʁˈɑ̃ ʁɛktˈɑ̃ɡl ʒˈon o miljˈø, œ̃ tʁiˈɑ̃ɡl ʁˈuʒ ɑ̃ˈot e dˈø pətˈi tʁiˈɑ̃ɡl blˈø ɑ̃ bˈa."
+   ],
+   "after": [
+    "yn fyzˈe, sɛ plyzjˌœʁ pjˈɛs:",
+    "œ̃ ɡʁˈɑ̃ ʁɛktˈɑ̃ɡl ʒˈon o miljˈø, œ̃ tʁiˈɑ̃ɡl ʁˈuʒ ɑ̃ˈo e dˈø pətˈi tʁiˈɑ̃ɡl blˈø ɑ̃ bˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-POS",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Oui : cette fusée a son triangle rouge en haut et ses deux petits triangles bleus en bas.",
+   "markup": "Oui : cette fusée a son triangle rouge en haut et ses deux petits triangles bleus en bas.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "wˈi:",
+    "sɛt fyzˈe a sɔ̃ tʁiˈɑ̃ɡl ʁˈuʒ ɑ̃ˈot e se- dˈø pətˈi tʁiˈɑ̃ɡl blˈø ɑ̃ bˈa."
+   ],
+   "after": [
+    "wˈi:",
+    "sɛt fyzˈe a sɔ̃ tʁiˈɑ̃ɡl ʁˈuʒ ɑ̃ˈo e se- dˈø pətˈi tʁiˈɑ̃ɡl blˈø ɑ̃ bˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-RETRY",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Pas encore. Sur cette fusée, une pièce n’a pas la bonne couleur. Vérifie le haut et le bas.",
+   "markup": "Pas encore. Sur cette fusée, une pièce n’a pas la bonne couleur. Vérifie le haut et le bas.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "paz ɑ̃kˈɔʁ.",
+    "syʁ sɛt fyzˈe, yn pjˈɛs na pa la- bˈɔn kulˈœʁ.",
+    "veʁifˈi lə- ˈot e lə- bˈa."
+   ],
+   "after": [
+    "paz ɑ̃kˈɔʁ.",
+    "syʁ sɛt fyzˈe, yn pjˈɛs na pa la- bˈɔn kulˈœʁ.",
+    "veʁifˈi lə- ˈo e lə- bˈa."
+   ]
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0118-1-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Regarde : deux poussins sont dans la cour, et un autre arrive. Deux et encore un, cela fait trois poussins.",
+   "markup": "Regarde : deux poussins sont dans la cour, et un autre arrive. Deux et encore un, cela fait trois poussins.",
+   "grade": "GS",
+   "version": 1,
+   "before": [
+    "ʁəɡˈaʁd:",
+    "dˈø pusˈɛ̃ sˈɔ̃ dɑ̃ la- kˈuʁ, e œ̃n otʁ aʁˈiv.",
+    "dˈøz e ɑ̃kˌɔʁ ˈœ̃, səlˌa fˈɛ tʁwˈa pusˈɛ̃."
+   ],
+   "after": [
+    "ʁəɡˈaʁd:",
+    "dˈø pusˈɛ̃ sˈɔ̃ dɑ̃ la- kˈuʁ, e œ̃n otʁ aʁˈiv.",
+    "dˈø e ɑ̃kˌɔʁ ˈœ̃, səlˌa fˈɛ tʁwˈa pusˈɛ̃."
+   ]
+  },
+  {
+   "mediaId": "MED2-JAN-V-MS-0125-3-INTRO",
+   "in07dSet": false,
+   "in07d1Candidates": false,
+   "text": "Un nombre peut se partager en deux parts. Cinq, par exemple, c’est trois et deux.",
+   "markup": "Un nombre peut se partager en deux parts. Cinq, par exemple, c’est trois et deux.",
+   "grade": "MS",
+   "version": 1,
+   "before": [
+    "œ̃ nˈɔ̃bʁ pˈø sə- paʁtaʒˈe ɑ̃ dˈø pˈaʁ.",
+    "sˈɛ̃k, paʁ ɛɡzˈɑ̃pl, sɛ tʁwˈaz e dˈø."
+   ],
+   "after": [
+    "œ̃ nˈɔ̃bʁ pˈø sə- paʁtaʒˈe ɑ̃ dˈø pˈaʁ.",
+    "sˈɛ̃k, paʁ ɛɡzˈɑ̃pl, sɛ tʁwˈa e dˈø."
+   ]
+  }
+ ]
+}
