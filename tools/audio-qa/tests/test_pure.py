@@ -108,6 +108,49 @@ class Decisions(unittest.TestCase):
         with self.assertRaises(ValueError):
             decide.load_thresholds(f.name)
 
+    def _one(self, word, ipa, heard):
+        ev = self.base_ev(expect=exp_of([(word, ipa, None)]), asr={"refWords": [word]}, expectedPhones=len(ipa))
+        ev["phoneDiff"] = compare.phone_diff(ev["expect"], heard)
+        return decide.decide(ev, self.T)
+
+    def test_glide_loss_is_reviewed(self):  # re-review 2026-12-09 MAJOR-1
+        for word, ipa, heard in (("fille", "fij", ["f", "i"]), ("moi", "mwa", ["m", "a"]), ("oui", "wi", ["i"])):
+            d = self._one(word, ipa, heard)
+            self.assertEqual(d["status"], "HUMAN_REVIEW_REQUIRED", word)
+            self.assertIn("glide", {f["category"] for f in d["findings"]}, word)
+
+    def test_hiatus_glide_insertion_stays_minor(self):
+        self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "i"), "minor")
+        self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "a"), "glide")
+        self.assertEqual(decide.op_class({"op": "del", "expected": "j", "observed": None}, "i"), "glide")
+
+    def test_more_downgrades_refused(self):  # re-review 2026-12-09 (e)
+        import json, tempfile
+        for sec, key, val in (("phones", "reviewMinWords", 2), ("words", "unconfirmedSeverity", "info")):
+            t = json.loads(decide.CONFIG.read_text(encoding="utf-8"))
+            t[sec][key] = val
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                json.dump(t, f)
+            with self.assertRaises(ValueError):
+                decide.load_thresholds(f.name)
+        self.assertFalse(hasattr(decide, "set_confusions"))
+
+    def test_routing_ordinals_counting_punct(self):  # re-review (a) (b) (c) (d)
+        def cats(words):
+            e = exp_of([(w, "x", None) for w in words])
+            return {h["category"] for h in decide.unreliable_hits(e, self.T)}
+        self.assertIn("number", cats(["le", "premier"]))
+        self.assertIn("number", cats(["la", "troisième,"]))
+        self.assertIn("number", cats(["«deux»"]))
+        self.assertIn("number", cats(["compte", "un", "par", "un"]))
+        self.assertIn("number", cats(["une", "seule"]))
+        self.assertEqual(cats(["un", "chat"]), set())
+        e = exp_of([("quand", "kɑ̃", None), ("il", "il", None)])
+        e["words"][0]["liaisonAfter"] = "optional"
+        self.assertIn("liaison_normative", {h["category"] for h in decide.unreliable_hits(e, self.T)})
+        self.assertEqual(decide._norm("(deux),"), "deux")
+        self.assertEqual(decide._norm("l’un"), "un")
+
     def test_phone_drop_goes_to_review_not_pass(self):
         ev = self.base_ev()
         ev["phoneDiff"] = compare.phone_diff(ev["expect"], ["s", "ɛ̃"])

@@ -112,7 +112,8 @@ class Planner:
         for i, t in enumerate(toks):
             if t.kind == NUMBER:
                 spoken[i] = spoken_number(t.text)
-        ctx = R.Context(toks, spoken, std=self.standalone)
+        mref = (source or {}).get("mediaRef") if isinstance(source, dict) else None
+        ctx = R.Context(toks, spoken, std=self.standalone, media=mref.rsplit("@", 1)[0] if mref else None)
         widx = [i for i, t in enumerate(toks) if t.kind in (WORD, NUMBER)]
         ann = {i: annotations[toks[i].start] for i in widx if annotations and toks[i].start in annotations}
         self._ann = ann

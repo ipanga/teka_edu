@@ -52,11 +52,12 @@ def rule_seen(rid, ex_, e):
 
 class Registry(unittest.TestCase):
     def test_versions(self):
-        self.assertEqual(REG["version"], "teka-lingref-rules/2026.12.09-p08.1")
+        self.assertEqual(REG["version"], "teka-lingref-rules/2026.12.09-p08.2")
         self.assertEqual(L.LEX["version"], "teka-lingref-lexicon/2026.12.09-p08.1")
         self.assertEqual(REG["changelog"][-1]["version"], REG["version"])
         v = E.versions()
-        self.assertEqual(v["synthesisRules"], "teka-rules/2026.12.09-d1.1")  # synthesis registry unchanged
+        # p08.1 synthesis registry: LIAISON-FORBIDDEN-SCOPED (audio-QA, media-scoped; request diff recorded)
+        self.assertEqual(v["synthesisRules"], "teka-rules/2026.12.09-p08.1")
         self.assertEqual(v["synthesisLexicon"], "teka-lexicon/2026.12.09-d1")
 
     def test_every_rule_documented_and_sourced(self):
@@ -265,3 +266,20 @@ class WithPlanner(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LingrefP082(unittest.TestCase):
+    """re-review 2026-12-09 (c): no doubled liaison consonant, no [ʁ] variant after an -er infinitive."""
+
+    def test_no_liaison_variant_helper(self):
+        self.assertTrue(E._no_liaison_variant("LR-LIAISON-OPTIONAL-PLURAL", "z", ["ʃ", "o", "z"]))
+        self.assertTrue(E._no_liaison_variant("LR-LIAISON-OPTIONAL-INFINITIVE", "ʁ", ["a", "v", "ɑ̃", "s", "e"]))
+        self.assertFalse(E._no_liaison_variant("LR-LIAISON-OPTIONAL-PLURAL", "z", ["ʃ", "a"]))
+        self.assertFalse(E._no_liaison_variant("LR-LIAISON-OBLIG-DET", "z", ["l", "e"]))
+
+    @needs_voice
+    def test_choses_and_avancer_with_planner(self):
+        ex_ = L.expect("Il range les choses avec soin. Il faut avancer un peu.", "MS", {"planner": planner()})
+        w = {x["surface"]: x for x in ex_["words"]}
+        self.assertNotIn("ʃozz", ["".join(v) if isinstance(v, list) else v for v in w["choses"]["variants"]])
+        self.assertFalse(any(("".join(v) if isinstance(v, list) else v).endswith("eʁ") for v in w["avancer"]["variants"]))

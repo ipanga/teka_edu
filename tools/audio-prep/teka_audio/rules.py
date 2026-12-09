@@ -26,6 +26,12 @@ TLFI_PLUS = "https://www.cnrtl.fr/definition/plus"
 LAROUSSE_PLUS = "https://www.larousse.fr/dictionnaires/francais/plus/61811"
 OQLF_OPTIONAL = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
 
+LIAISON_SCOPE_DOC = json.loads((Path(__file__).resolve().parent.parent / "config" / "liaison-forbidden-scope.json")
+                               .read_text(encoding="utf-8"))
+LIAISON_SCOPE = {}
+for _e in LIAISON_SCOPE_DOC["items"]:
+    LIAISON_SCOPE.setdefault(_e["mediaId"], set()).add((_e["word"], _e["next"]))
+
 LEXICON = json.loads((Path(__file__).resolve().parent.parent / "config" / "lexicon.json").read_text(encoding="utf-8"))
 
 # Words after which a following number is not a determiner (the number is a pronoun / number name: « six et quatre »).
@@ -75,7 +81,8 @@ class Rule:
 class Context:
     """Token-level context for rules. i, j are indices into ctx.tokens."""
 
-    def __init__(self, tokens, spoken, std=None):
+    def __init__(self, tokens, spoken, std=None, media=None):
+        self.media = media    # source media id without version (only the synthesis planner sets it)
         self.tokens = tokens
         self.spoken = spoken  # token index -> spoken word (digits already written as words)
         self.std = std        # word -> standalone espeak phonemes (provided by the planner)
@@ -341,6 +348,16 @@ def numbers_cinq_six_dix_huit(ctx, i):
 
 
 # ---------------- liaisons ----------------
+def liaison_forbidden_scoped(ctx, i):
+    """Phase 08 audio-QA: forbidden liaison (OQLF excluded contexts: after a singular noun/adjective, after a number
+    name, after interrogative « quand ») that espeak-ng realised (« grand‿et » ɡʁˈɑ̃t e). Applied ONLY at the boundaries
+    pinned per media id in config/liaison-forbidden-scope.json, so no other synthesis request changes."""
+    pins = LIAISON_SCOPE.get(ctx.media)
+    if pins and (ctx.w(i), ctx.next_word(i)) in pins:
+        return Decision("", "drop_liaison", None, "liaison interdite (contexte exclu OQLF), portée limitée par média")
+    return None
+
+
 def liaison_tu_verb(ctx, i):
     """Excluded liaison after a 2nd person singular verb ending in s (« tu sais | utiliser »). Phase 01 ui.tuto.3."""
     w = ctx.w(i)
@@ -440,6 +457,9 @@ def final_fricative_hold(ctx, i):
 
 
 RULES = [
+    Rule("LIAISON-FORBIDDEN-SCOPED", "liaison interdite réalisée par espeak-ng, limitée aux médias listés",
+         [OQLF_EXCLUDED, "config/liaison-forbidden-scope.json", "phase08 audio-QA correction loop"],
+         liaison_forbidden_scoped),
     Rule("LEX-WORD", "Correction lexicale d'un mot mal phonétisé par espeak-ng", ["config/lexicon.json"], lexicon_word),
     Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
          imperative_clitic),

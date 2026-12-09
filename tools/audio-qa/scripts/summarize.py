@@ -1,6 +1,6 @@
 """Batch evidence -> decisions -> results.json (dashboard input) + summary JSON/MD (docs).
 
-    venv/bin/python scripts/summarize.py <batch-work> <docs-dir> [--corrections <corrections-work>]
+    venv/bin/python scripts/summarize.py <batch-work> <docs-dir> [--corrections <dir>[,<dir>...]]
 
 Every item of items.jsonl gets a status (decided with the current config/thresholds.json). AUTO_PASS sample: stratified
 random (month x grade, 2 per stratum, random.Random(20261211)) for human spot-listening. Corrections (if given): the
@@ -63,14 +63,29 @@ def lingref_agreement(o, sus):
     return res
 
 
+SOUND_RULES = ("LR-LETTER", "LR-SYLL", "LR-PHONEME", "LR-SOUND")
+
+
+def _sound_sensitive(text, exp):
+    """Letter names, spelled syllables or « le son … » texts: content whose correctness depends on a single sound."""
+    import re
+    if re.search(r"\b(le|du|au) son\b|\bsyllabe|\blettre", (text or "").lower()):
+        return True
+    return any(r.startswith(SOUND_RULES) for w in (exp or {}).get("words", []) for r in (w.get("rule") or "").split(",") if r)
+
+
 def main(work, docs, corrections=None):
     T = D.load_thresholds()
     from teka_audio_qa.evaluate import iter_decisions
     corr = defaultdict(list)
-    if corrections and os.path.isfile(os.path.join(corrections, "evaluated.jsonl")):
-        for l in open(os.path.join(corrections, "evaluated.jsonl"), encoding="utf-8"):
-            r = json.loads(l)
-            corr[r["ref"]].append(r)
+    for cdir in (corrections or "").split(","):  # several correction loops (comma-separated dirs)
+        ef = next((os.path.join(cdir, n) for n in ("evaluated-v2.jsonl", "evaluated.jsonl")
+                   if cdir and os.path.isfile(os.path.join(cdir, n))), None)
+        if ef:
+            for l in open(ef, encoding="utf-8"):
+                r = json.loads(l)
+                r.setdefault("loop", os.path.basename(cdir.rstrip("/")))
+                corr[r["ref"]].append(r)
     out, missing = [], []
     for it, ev, d in iter_decisions(work, os.path.join(work, "expect-out-lingref.jsonl"), T):
         if ev is None:
@@ -88,6 +103,7 @@ def main(work, docs, corrections=None):
                     "evidenceKey": ev.get("key"), "decisionKey": d.get("decisionKey"), "rateMsPerPhone": ev.get("rateMsPerPhone"),
                     "corrected": corr.get(it["id"], []), "sampled": False,
                     "notCertified": T.get("unreliable", {}).get("neverCertifiedByAutoPass", []),
+                    "soundSensitive": _sound_sensitive(it["canonicalText"], ev.get("expect")),
                     "optionalVariation": any(w.get("liaisonAfter") == "optional" or "LR-SCHWA-OPTIONAL" in (w.get("rule") or "")
                                              for w in (ev.get("expect") or {}).get("words", []))})
         if it.get("lingrefSuspected"):
@@ -100,8 +116,12 @@ def main(work, docs, corrections=None):
     strata = defaultdict(list)
     for o in out:
         if o["status"] == "AUTO_PASS":
-            o["stratum"] = "%s|%s|%s" % (o["grade"], "audio" if o["assessmentClass"] == "audio_dependent" else "other",
-                                         "optvar" if o.get("optionalVariation") else "plain")
+            # re-review (g): two more strata: sound-sensitive content (letter names, syllables, « le son … ») and the
+            # 07-D.1 candidates, so neither is drowned in a large regular stratum
+            o["stratum"] = "%s|%s|%s|%s" % (o["grade"], "audio" if o["assessmentClass"] == "audio_dependent" else "other",
+                                            "optvar" if o.get("optionalVariation") else "plain",
+                                            "candidate" if o["source"] != "library" else
+                                            "sound" if o.get("soundSensitive") else "regular")
             strata[o["stratum"]].append(o)
     sample_plan = {}
     for k in sorted(strata):

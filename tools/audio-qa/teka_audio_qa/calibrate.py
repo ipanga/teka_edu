@@ -76,7 +76,7 @@ def prepare(work):
         items.append({"id": "H:" + r["sampleId"], "sha256": r["sha256"], "file": r["file"],
                       "canonicalText": r["text"] or "", "grade": r["grade"] or "GS", "track": r["track"],
                       "label": r["label"], "kind": "human", "splitV1": r["split"], "comment": r["comment"],
-                      "decision": r["decision"], "origin": "owner"})
+                      "decision": r["decision"], "origin": "owner", "set": "owner"})
     csplit = json.load(open(EV + "/calibration/controlled/split.json"))
     for sub in ("controlled", "controlled-risk"):
         lp = EV + "/calibration/%s/labels.jsonl" % sub
@@ -87,11 +87,21 @@ def prepare(work):
             items.append({"id": "K:" + r["id"], "sha256": r["sha256"], "file": EV + "/calibration/%s/" % sub + r["file"],
                           "canonicalText": r["text"], "grade": r["grade"], "track": "narration", "label": r["label"],
                           "kind": r["kind"], "critical": r["critical"], "detail": r["detail"], "origin": "synthetic",
+                          "set": "risk1" if sub == "controlled-risk" else "controlled",
                           "splitV1": ("calibration" if r["group"] in csplit["calibration"] else "heldout")
                           if sub == "controlled" else None})
     sp = split_v2(items, EV + "/calibration/split-v2.json")
     for it in items:
         it["split"] = sp["assign"][it["id"]]
+    # risk set 2 (re-review 2026-12-09): new texts, UNSEEN by any tuning or rule change; outside split v2 on purpose
+    lp = EV + "/calibration/controlled-risk2/labels.jsonl"
+    if os.path.isfile(lp):
+        for l in open(lp, encoding="utf-8"):
+            r = json.loads(l)
+            items.append({"id": "K:" + r["id"], "sha256": r["sha256"], "file": EV + "/calibration/controlled-risk2/" + r["file"],
+                          "canonicalText": r["text"], "grade": r["grade"], "track": "narration", "label": r["label"],
+                          "kind": r["kind"], "critical": r["critical"], "detail": r["detail"], "origin": "synthetic",
+                          "set": "risk2", "splitV1": None, "split": "unseen-risk2"})
     with open(os.path.join(work, "items.jsonl"), "w", encoding="utf-8") as f:
         for it in items:
             f.write(json.dumps(it, ensure_ascii=False) + "\n")

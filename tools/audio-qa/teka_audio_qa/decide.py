@@ -27,6 +27,11 @@ def load_thresholds(path=CONFIG):
     for k in ("recognizerConfusions", "alignKeepScore"):
         if t.get("phones", {}).get(k):
             raise ValueError("phones.%s is no longer allowed (silent downgrade, review 2026-12-09)" % k)
+    # re-review 2026-12-09: these settings re-introduce downgrades (an anomaly reported as info -> AUTO_PASS)
+    if t.get("phones", {}).get("reviewMinWords", 1) > 1:
+        raise ValueError("phones.reviewMinWords > 1 is not allowed (single-word anomalies must be reviewed)")
+    if t.get("words", {}).get("unconfirmedSeverity", "review") == "info":
+        raise ValueError("words.unconfirmedSeverity = info is not allowed (unconfirmed word anomalies must be reviewed)")
     return t
 
 
@@ -35,25 +40,25 @@ def F(cat, sev, reason, t=None, expected=None, observed=None, **meas):
             "observed": observed, "measurements": meas or None}
 
 
-_CONF = set()
+HIATUS_AFTER = {"j": "i", "w": "u"}
 
 
-def set_confusions(pairs):
-    """Recogniser confusions DERIVED from accepted/clean calibration files (thresholds.json phones.recognizerConfusions):
-    an edit listed there is treated as minor (the recogniser makes it on correct audio)."""
-    _CONF.clear()
-    for a, b in pairs or []:
-        _CONF.add((a, b))
-
-
-def op_class(op):
-    """Phone edit -> 'critical' | 'minor'."""
+def op_class(op, prev_expected=None):
+    """Phone edit -> 'critical' | 'glide' | 'minor'. A glide lost or added (« fille » [fi], « moi » [ma], « oui » [i])
+    is a 'glide' edit, reported for review (re-review 2026-12-09); only the documented hiatus glide, [j] inserted after
+    [i] / [w] after [u] before a vowel (« il y a » [ilija]), stays minor."""
     e, o = op["expected"], op["observed"]
     if op["op"] == "match":
         return None
     if op["op"] in ("del", "ins"):
         p = e or o
-        return "minor" if p == "ə" or p in P.GLIDES else "critical"
+        if p == "ə":
+            return "minor"
+        if p in P.GLIDES:
+            if op["op"] == "ins" and prev_expected == HIATUS_AFTER.get(p):
+                return "minor"
+            return "glide"
+        return "critical"
     if P.confusable(e, o):
         return "minor"
     # any other substitution, oral vowel included (« deux » [ø]->[ə]), is critical: no data-derived downgrades
@@ -68,11 +73,13 @@ def phone_words(ev):
     """-> {word index: {'critical': [ops], 'minor': [ops]}}. A missing/substituted EXPECTED phone whose forced-
     alignment posterior is kept as evidence only: it never downgrades an edit (review 2026-12-09)."""
     out = {}
-    sc = ev.get("alignScore") or {}
+    prev = None
     for op in ev.get("phoneDiff", {}).get("ops", []):
-        c = op_class(op)
+        c = op_class(op, prev)
+        if op.get("expected"):
+            prev = op["expected"]
         if c and op["word"] is not None:
-            out.setdefault(op["word"], {"critical": [], "minor": []})[c].append(op)
+            out.setdefault(op["word"], {"critical": [], "minor": [], "glide": []})[c].append(op)
     return out
 
 
@@ -229,6 +236,17 @@ def decide(ev, T):
                     t=_rec_time(ev, v["critical"]) or _time_of_word(ev, wi), expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
                     observed=[[o["op"], o["expected"], o["observed"]] for o in v["critical"]],
                     sensitive=sensitive, requestOk=w.get("requestOk", True)))
+    hiatus = set(T.get("glides", {}).get("hiatusWords", []))
+    for wi, v in sorted(pw.items()):
+        if not v.get("glide") or wi in confirmed_words:
+            continue
+        w = words[wi] if wi < len(words) else {"spoken": "?", "variants": []}
+        if _norm(w.get("display") or w.get("spoken")) in hiatus:
+            continue
+        sev = "human" if (w.get("humanReview") or w.get("imitation")) else "review"
+        fs.append(F("glide", sev, "semi-voyelle [j]/[w] perdue ou ajoutée", t=_rec_time(ev, v["glide"]) or _time_of_word(ev, wi),
+                    expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
+                    observed=[[o["op"], o["expected"], o["observed"]] for o in v["glide"]]))
     if n_crit_words >= T["phones"]["failCriticalWords"]:
         fs.append(F("phones_many", "critical", "nombreux écarts phonémiques (%d mots)" % n_crit_words, observed=n_crit_words))
     # ---------------- rate + pauses (ranges derived from accepted references)
@@ -256,17 +274,37 @@ def is_sensitive(w):
     return w.get("liaisonAfter") == "obligatory"
 
 
+def _norm(s):
+    """Surface normalisation for list matching: lower case, typographic apostrophes, every non-letter/digit stripped
+    from both ends (« (deux) », « deux, », « « deux » », « l'un » -> « un »)."""
+    s = (s or "").lower().replace("’", "'").replace("ʼ", "'")
+    s = s.split("'")[-1] if "'" in s.strip("'") else s
+    i, j = 0, len(s)
+    while i < j and not s[i].isalnum():
+        i += 1
+    while j > i and not s[j - 1].isalnum():
+        j -= 1
+    return s[i:j]
+
+
 def unreliable_hits(exp, T):
-    """Words whose lingref rules put them in a category documented as NOT reliably detected (config: unreliable)."""
+    """Words whose lingref rules put them in a category documented as NOT reliably detected (config: unreliable).
+    A category matches by rule prefix, liaison kind, surface (normalised), digits, surface+liaison kind
+    (« quand », « tout » before a vowel), or a word sequence (« un par un », « une seule »)."""
     U = T.get("unreliable", {})
     out = []
-    for wi, w in enumerate((exp or {}).get("words", [])):
+    ws = (exp or {}).get("words", [])
+    norm = [_norm(w.get("display") or w.get("spoken")) for w in ws]
+    for wi, w in enumerate(ws):
         rules = [r for r in (w.get("rule") or "").split(",") if r]
         for cat, spec in U.get("categories", {}).items():
+            sl = spec.get("surfaceLiaison", {})
             if any(r.startswith(tuple(spec.get("rulePrefixes", []))) and r not in spec.get("exclude", [])
                    for r in rules) or (spec.get("liaisonAfter") and w.get("liaisonAfter") in spec["liaisonAfter"]) \
-                    or ((w.get("display") or "").lower().strip("’'") in spec.get("surfaces", [])) \
-                    or (spec.get("digits") and any(ch.isdigit() for ch in (w.get("display") or ""))):
+                    or (norm[wi] in spec.get("surfaces", [])) \
+                    or (norm[wi] in sl and w.get("liaisonAfter") in sl[norm[wi]]) \
+                    or (spec.get("digits") and any(ch.isdigit() for ch in (w.get("display") or ""))) \
+                    or any(norm[wi:wi + len(q)] == q for q in spec.get("sequences", [])):
                 out.append({"category": cat, "word": w.get("display"), "index": wi})
                 break
     return out

@@ -99,6 +99,26 @@ def evaluate(work, corr, attempt):
     print("evaluated attempt", attempt, len(renders))
 
 
+def redecide(work, corr, out_name="evaluated-v2.jsonl"):
+    """Re-decide every evaluated candidate from its CACHED raw evidence with the current thresholds/routing (no model
+    run, no audio). Writes a NEW file; the earlier evaluated.jsonl is kept as the historical record."""
+    from teka_audio_qa.evaluate import iter_decisions
+    old = [json.loads(l) for l in open(os.path.join(corr, "evaluated.jsonl"), encoding="utf-8")]
+    dec = {}
+    for a in sorted({e["attempt"] for e in old}):
+        ew = os.path.join(corr, "eval-a%d" % a)
+        for it, ev, d in iter_decisions(ew, os.path.join(work, "expect-out-lingref.jsonl")):
+            dec[it["id"]] = d
+    with open(os.path.join(corr, out_name), "w", encoding="utf-8") as fo:
+        for e in old:
+            d = dec["%s#a%d" % (e["newRef"], e["attempt"])]
+            fo.write(json.dumps(dict(e, statusV1=e["status"], status=d["status"], findings=d["findings"],
+                                     decisionKey=d.get("decisionKey"),
+                                     escalated=e["attempt"] == 2 and d["status"] != "AUTO_PASS"),
+                                ensure_ascii=False) + "\n")
+    print("re-decided", len(old))
+
+
 def retry(work, corr):
     ev = [json.loads(l) for l in open(os.path.join(corr, "evaluated.jsonl"), encoding="utf-8")]
     a1 = {}
@@ -121,5 +141,7 @@ if __name__ == "__main__":
         plan(a[1], a[2], int(a[a.index("--max") + 1]) if "--max" in a else None)
     elif a[0] == "evaluate":
         evaluate(a[1], a[2], int(a[3]))
+    elif a[0] == "redecide":
+        redecide(a[1], a[2])
     elif a[0] == "retry":
         retry(a[1], a[2])

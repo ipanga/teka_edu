@@ -196,11 +196,21 @@ class VoiceMarkupPlan(unittest.TestCase):
                 if not ex.get("needsVoice"):
                     continue
                 with self.subTest(rule=rid):
-                    p = planner().build_markup("t", example_markup(ex), ex.get("grade", "GS"))
+                    src = {"mediaRef": ex["mediaRef"]} if ex.get("mediaRef") else None
+                    p = planner().build_markup("t", example_markup(ex), ex.get("grade", "GS"), src)
                     rules = [r["rule"] for r in p["rulesApplied"] if r["word"] == ex["word"]]
                     self.assertIn(rid, rules)
                     if "expect" in ex:
                         self.assertEqual(word_final(p, ex["word"]), ex["expect"])
+
+    def test_scoped_forbidden_liaison_only_for_listed_media(self):
+        mk = M.auto_markup("Oui, ce ballon est grand et rond.")
+        on = planner().build_markup("t", mk, "MS", {"mediaRef": "MED2-P04-VOICE-MS-0910-1-POS@9"})
+        off = planner().build_markup("t", mk, "MS", {"mediaRef": "MED2-OTHER@1"})
+        none = planner().build_markup("t", mk, "MS")
+        self.assertEqual(word_final(on, "grand"), "ɡʁˈɑ̃")
+        self.assertEqual(word_final(off, "grand"), word_final(none, "grand"))
+        self.assertNotIn("LIAISON-FORBIDDEN-SCOPED", [r["rule"] for r in off["rulesApplied"]])
 
     def test_plan_records_markup_and_versions(self):
         p = planner().build_markup("t", M.auto_markup("On revoit quatre lettres : M, L, S et R."), "GS")

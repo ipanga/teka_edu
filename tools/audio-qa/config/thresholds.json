@@ -163,10 +163,80 @@
      "trente",
      "cent",
      "mille",
-     "zéro"
+     "zéro",
+     "premier",
+     "première",
+     "premiers",
+     "premières",
+     "deuxième",
+     "deuxièmes",
+     "second",
+     "seconde",
+     "troisième",
+     "quatrième",
+     "cinquième",
+     "sixième",
+     "septième",
+     "huitième",
+     "neuvième",
+     "dixième",
+     "onzième",
+     "douzième",
+     "vingtième",
+     "centième"
     ],
     "digits": true,
-    "note": "« un/une » not matched (mostly articles): numeric « un » is NOT routed by this rule"
+    "note": "« un/une » alone are not matched (mostly articles); counting uses ARE routed by sequence: un seul / une seule, un par un, une par une, un à un, un/une de plus/de moins (re-review 2026-12-09 b). Ordinals (premier … vingtième) and any digit (1er, 2e, 3) are routed (re-review a). Surfaces are matched after punctuation normalisation (re-review d). Examples kept as articles: « un chat », « une pomme », « Prends une carte ».",
+    "sequences": [
+     [
+      "un",
+      "seul"
+     ],
+     [
+      "une",
+      "seule"
+     ],
+     [
+      "un",
+      "par",
+      "un"
+     ],
+     [
+      "une",
+      "par",
+      "une"
+     ],
+     [
+      "un",
+      "à",
+      "un"
+     ],
+     [
+      "une",
+      "à",
+      "une"
+     ],
+     [
+      "un",
+      "de",
+      "plus"
+     ],
+     [
+      "une",
+      "de",
+      "plus"
+     ],
+     [
+      "un",
+      "de",
+      "moins"
+     ],
+     [
+      "une",
+      "de",
+      "moins"
+     ]
+    ]
    },
    "liaison_obligatory": {
     "rulePrefixes": [
@@ -184,6 +254,23 @@
     "exclude": [
      "LR-LIAISON-FORBIDDEN-PUNCT"
     ]
+   },
+   "letter_name": {
+    "rulePrefixes": [
+     "LR-LETTER-NAME"
+    ],
+    "note": "letter names spoken alone (« le m », « la lettre B ») are audio-dependent: no injected kind yet, so routed (re-review g)"
+   },
+   "liaison_normative": {
+    "surfaceLiaison": {
+     "quand": [
+      "optional"
+     ],
+     "tout": [
+      "optional"
+     ]
+    },
+    "note": "« quand il/on », « tout à » : lingref tags the liaison optional although normative usage makes it (re-review c): routed to listening"
    }
   },
   "neverCertifiedByAutoPass": [
@@ -192,5 +279,13 @@
    "prosody / intonation / naturalness",
    "imperative-clitic micro-pauses"
   ]
+ },
+ "glides": {
+  "hiatusWords": [
+   "qui",
+   "y",
+   "voici"
+  ],
+  "note": "A lost or added [j]/[w] is a review finding (re-review 2026-12-09 MAJOR-1: « fille » [fi], « moi » [ma], « oui » [i]); exceptions: [j] inserted after [i] / [w] after [u] before a vowel (hiatus glide, decide.op_class) and these documented hiatus words where lingref allows both."
  }
 }

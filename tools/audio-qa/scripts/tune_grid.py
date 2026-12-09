@@ -20,8 +20,9 @@ from teka_audio_qa import calibrate as C, decide as D  # noqa: E402
 
 PRON = {"drop_final_consonant", "drop_consonant", "sub_consonant", "nasal_to_oral", "add_liaison", "old_rules",
         "wrong_number", "oral_vowel", "plus_swap", "drop_oblig_liaison"}
-GRID = {"words.unconfirmedSeverity": ["review", "info"], "phones.reviewMinWords": [1, 2],
-        "words.confirmPhones": [1, 2], "clicks.maxSilentFramesWithJump": [0, 3], "phones.failCriticalWords": [3, 4, 6]}
+# re-review 2026-12-09 (e): words.unconfirmedSeverity=info and phones.reviewMinWords>1 removed from the grid (they
+# re-introduce downgrades; load_thresholds refuses them).
+GRID = {"words.confirmPhones": [1, 2], "clicks.maxSilentFramesWithJump": [0, 3], "phones.failCriticalWords": [3, 4, 6]}
 
 
 def setp(T, key, v):
@@ -56,7 +57,10 @@ def main(work, log):
     res.sort(key=lambda r: (-r["recall"], -r["pronRecall"], r["goodFlagged"], r["goodAutoFail"]))
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                           cwd=Path(__file__).resolve().parent).stdout.strip()
-    rec = {"at": datetime.datetime.utcnow().isoformat() + "Z", "gitHead": head, "split": "calibration (split v2)",
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], capture_output=True, text=True,
+                           cwd=Path(__file__).resolve().parents[1]).stdout.strip()
+    rec = {"at": datetime.datetime.utcnow().isoformat() + "Z", "gitHead": head, "toolsDirty": bool(dirty),
+           "split": "calibration (split v2)",
            "splitSha256": json.load(open(C.EV + "/calibration/split-v2.json"))["splitSha256"],
            "baseThresholdsSha256": T0["_sha256"], "grid": GRID, "nRows": len(rows), "chosen": res[0], "all": res}
     Path(log).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

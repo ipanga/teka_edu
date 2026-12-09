@@ -53,12 +53,16 @@ def summary(rows, T):
     T0 = copy.deepcopy(T)
     T0["unreliable"] = {"categories": {}}
     narr = [r for r in rows if r[0]["track"] == "narration" and r[0]["label"] in NEG | POS]
-    out = {"bySource": {}, "byKind": {}, "owner": {}}
-    for src in ("owner", "synthetic"):
-        rs = [r for r in narr if r[0].get("origin", "owner" if r[0]["kind"] == "human" else "synthetic") == src]
+    out = {"bySource": {}, "bySet": {}, "byKind": {}, "owner": {}}
+    groups = [("bySource", src, [r for r in narr if r[0].get("origin", "owner" if r[0]["kind"] == "human" else
+                                                                  "synthetic") == src]) for src in ("owner", "synthetic")]
+    # by material (MAJOR-2): risk1/risk2 = texts never used to drive a rule or threshold change (closest to held-out)
+    groups += [("bySet", st, [r for r in narr if r[0].get("set") == st])
+               for st in ("owner", "controlled", "risk1", "risk2") if any(r[0].get("set") == st for r in narr)]
+    for key, src, rs in groups:
         neg = [r for r in rs if r[0]["label"] in NEG]
         pos = [r for r in rs if r[0]["label"] in POS]
-        out["bySource"][src] = {
+        out[key][src] = {
             "recall": rate(sum(r[1]["status"] != "AUTO_PASS" for r in neg), len(neg)),
             "falseAcceptance": rate(sum(r[1]["status"] == "AUTO_PASS" for r in neg), len(neg)),
             "falseRejection": rate(sum(r[1]["status"] == "AUTO_FAIL" for r in pos), len(pos)),

@@ -1,0 +1,255 @@
+{
+ "schema": "teka-liaison-forbidden-scope/1",
+ "version": "2026.12.09-p08.1",
+ "note": "Forbidden liaisons that espeak-ng realises and that lingref (OQLF) excludes, for these media ids ONLY (Phase 08 audio-QA correction loop). Each entry pins one boundary: word followed by next. Outside this list the rule never fires.",
+ "citations": [
+  "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+ ],
+ "items": [
+  {
+   "mediaId": "MED2-P04-V-MS-0901-1-INTRO",
+   "word": "bien",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-POS",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0910-1-RETRY",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0914-A2-HELP",
+   "word": "grand",
+   "next": "encore",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "word": "deux",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0924-A1-HELP",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-P04-VOICE-PS-0924-A3-HELP",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-OCT-V-GS-1019-3-POS",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-1-HELP",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1021-1-POS",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1026-1-RETRY",
+   "word": "un",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-OCT-V-MS-1026-3-RETRY",
+   "word": "un",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-2-POS",
+   "word": "un",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-3-INTRO",
+   "word": "haut",
+   "next": "a",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1103-3-HELP",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1113-3-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1117-2-INTRO",
+   "word": "trois",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-GS-1118-1-HELP",
+   "word": "trois",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-MS-1120-3-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1123-1-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-NOV-V-PS-1125-3-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1215-2-PROMPT",
+   "word": "quand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1217-3-INTRO",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1222-3-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-MS-1223-3-INTRO",
+   "word": "bien",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-PS-1224-1-PROMPT",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1230-1-RETRY",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-DEC-V-GS-1230-2-HELP",
+   "word": "grand",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-JAN-V-PS-0113-3-PROMPT",
+   "word": "grand",
+   "next": "en",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-INTRO",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-POS",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0115-3-RETRY",
+   "word": "haut",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-JAN-V-GS-0118-1-INTRO",
+   "word": "deux",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  },
+  {
+   "mediaId": "MED2-JAN-V-MS-0125-3-INTRO",
+   "word": "trois",
+   "next": "et",
+   "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+   "source": "phase08/linguistic/suspected-defects.json; acoustically confirmed (phase08/audioqa)"
+  }
+ ]
+}

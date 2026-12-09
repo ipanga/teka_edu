@@ -42,7 +42,9 @@ def pause_kinds(text):
 
 class Versions(unittest.TestCase):
     def test_rules_version_bumped_and_changelog(self):
-        self.assertEqual(REG["version"], "teka-rules/2026.12.09-d1.1")
+        # 07-D.1 introduced d1.1; later versions (p08.1: media-scoped LIAISON-FORBIDDEN-SCOPED) append to the changelog
+        self.assertIn("teka-rules/2026.12.09-d1.1", [c["version"] for c in REG["changelog"]])
+        self.assertEqual(REG["version"], "teka-rules/2026.12.09-p08.1")
         self.assertEqual(REG["changelog"][-1]["version"], REG["version"])
         self.assertEqual(M.versions()["rulesVersion"], REG["version"])
 

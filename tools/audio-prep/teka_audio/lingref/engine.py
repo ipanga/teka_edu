@@ -715,6 +715,16 @@ def pron_phones(p):
 
 
 # ---- schwa / silent letters
+def _no_liaison_variant(lrule, c, core):
+    """p08.2 (re-review 2026-12-09 c): no '+consonant' variant when
+    * the word already ENDS with that consonant sound (« choses avec » ʃoz: enchaînement, not a second [z]; was ʃozz);
+    * optional [ʁ] liaison after an -er infinitive (« avancer un » [avɑ̃seʁ]): OQLF lists it as optional but it is a
+      formal/archaic usage never used in child narration, so an inserted [ʁ] must not be accepted as correct."""
+    if core and core[-1] == c:
+        return True
+    return lrule == "LR-LIAISON-OPTIONAL-INFINITIVE" and c == "ʁ"
+
+
 def schwa_variants(ph, prev_last=None, next_first=None, clitic=False, stressed=False, initial_ok=True):
     """Optional schwa deletions of a phone list (three-consonant guard). Returns (variants, kept_positions)."""
     out = []
@@ -898,13 +908,14 @@ def build(text, grade, markup=None, planner=None, policy=PAUSES):
             variants = []
         elif main is not None:
             variants = _ipa_list(main.variants)
-            if main.liaison is None and lcls in ("obligatory", "optional") and lcons:
+            if main.liaison is None and lcls in ("obligatory", "optional") and lcons and \
+                    not _no_liaison_variant(lrule, lcons, variants[0] if variants else None):
                 withc = [v + [lcons] for v in variants]
                 variants = withc if lcls == "obligatory" else variants + withc
         elif req_core is not None:
             variants = [req_core]
             c = lcons or req_lc
-            if lcls in ("obligatory", "optional") and c:
+            if lcls in ("obligatory", "optional") and c and not _no_liaison_variant(lrule, c, req_core):
                 withc = [req_core + [c]]
                 if req_core and req_core[-1] in ("ɔ̃", "ɛ̃", "ɑ̃", "œ̃") and c == "n":
                     den = {"ɔ̃": "ɔ", "ɛ̃": "ɛ", "ɑ̃": "ɑ̃", "œ̃": "œ̃"}[req_core[-1]]

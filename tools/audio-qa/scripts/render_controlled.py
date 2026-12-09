@@ -113,7 +113,8 @@ NUM_IPA = {"un": "œ̃", "deux": "dø", "trois": "tʁwa", "quatre": "katʁ", "ci
 NUM_SWAP = {"deux": "trois", "trois": "quatre", "quatre": "cinq", "cinq": "six", "six": "sept", "sept": "huit",
             "huit": "neuf", "neuf": "dix", "dix": "deux"}
 ORAL_SUB = {"ø": "ə", "i": "e", "u": "y", "y": "u", "a": "ɔ", "e": "i", "o": "u", "ɛ": "a", "ɔ": "a", "œ": "o"}
-TARGETED = {"wrong_number", "oral_vowel", "plus_swap", "drop_oblig_liaison"}
+TARGETED = {"wrong_number", "oral_vowel", "plus_swap", "drop_oblig_liaison",
+            "glide_drop", "add_forbidden_liaison", "num_final_s"}  # last three: risk set 2 (re-review 2026-12-09)
 CRITICAL |= TARGETED
 
 
@@ -183,6 +184,26 @@ def corrupt_target(plan, kind, tgt):
                 return None, "obligatory liaison not realised in the plan"
         else:
             return None, "obligatory liaison not realised in the plan"
+    elif kind == "glide_drop":
+        ks = [k for k in ph if u[k][0] in ("j", "w")]
+        if not ks:
+            return None, "no glide in the planned token"
+        new = join(u[:ks[0]] + u[ks[0] + 1:])
+        set_token(p, si, ti, new)
+    elif kind == "add_forbidden_liaison":
+        c = tgt["consonant"]
+        if not ph or u[ph[-1]][0] == c:
+            return None, "consonant already realised"
+        if ti + 1 >= len(toks) or any(ch in PUNCT for ch in tok):
+            return None, "no following word in the same segment"
+        new = join(u[:ph[-1] + 1] + [(c, True)] + u[ph[-1] + 1:])
+        set_token(p, si, ti, new)
+    elif kind == "num_final_s":
+        if not ph or u[ph[-1]][0] != "s":
+            return None, "final s not planned"
+        repl = [] if tgt.get("form") in ("si", "di") else [("z", True)]
+        new = join(u[:ph[-1]] + repl + u[ph[-1] + 1:])
+        set_token(p, si, ti, new)
     else:
         raise ValueError(kind)
     p["planSha256"] = plan_digest(p)
