@@ -238,6 +238,12 @@ liveTest("sessions: coarse labels; selected, others and all revocation with rece
 
   // Selected session (B): the dialog asks for the password; empty, then wrong, then right.
   await pa.setViewportSize({ width: 360, height: 800 });
+  // TEKA-V2-P07D1: this device first; the two others behind « Voir les autres appareils (2) » (native disclosure).
+  await expect(rows.first()).toContainText("Cet appareil");
+  const othersToggle = pa.locator("#sec-dev summary", { hasText: "Voir les autres appareils (2)" });
+  await expect(othersToggle).toBeVisible();
+  await expect(pa.getByRole("button", { name: "Déconnecter Firefox · Windows" })).toBeHidden();
+  await othersToggle.click();
   const opener = pa.getByRole("button", { name: "Déconnecter Firefox · Windows" });
   await opener.click();
   const dialog = pa.getByRole("dialog", { name: "Déconnecter Firefox · Windows ?" });
