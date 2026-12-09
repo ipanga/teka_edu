@@ -38,7 +38,8 @@ reaches the destination only after every file it references.
 Scale (review MAJOR-2): push lists the destination ONCE (`aws s3 ls --recursive`, which the CLI paginates) and spends
 aws calls only on files that are new or whose listed size disagrees with the ledger: a file already in the ledger with an
 unchanged local SHA-256 and the same listed size costs no call. A new file costs HEAD (never overwrite) + PUT + HEAD
-(verify) [+ get-object-retention with --retain-days]. So a run with nothing new makes exactly 1 aws call, and the
+(verify) [+ HEAD of the current version when the put returned a VersionId (review MINOR-4: a later version is reported
+as a non-fatal remote_new_version problem) + get-object-retention with --retain-days]. So a run with nothing new makes exactly 1 aws call, and the
 snapshot pushed last is reached in O(new files) calls. Local files are still re-hashed every run (local_changed).
 The HEAD and the retention read-back after a put name the VersionId that put returned (Phase 07-D, TD-30; with
 --retain-days a put without a VersionId is refused: put_no_version_id). The ledger entry of an S3 upload is written only
@@ -528,7 +529,14 @@ class S3Dest:
             raise IOFail("verify_after_put_failed", name)
         # The identity of the version just verified: a later version under the same key (a put by anyone holding the
         # write credential, even with the same size and a matching x-amz-meta-sha256) changes VersionId and/or ETag.
-        return {"versionId": m["versionId"], "etag": m["etag"]}
+        ident = {"versionId": m["versionId"], "etag": m["etag"]}
+        if put_vid:
+            # Phase 07-D review MINOR-4: ONE HEAD of the current version. If it is not the version this put created,
+            # someone wrote the key in between; the verified (locked) version is still recorded, and cmd_push reports a
+            # non-fatal remote_new_version problem (as `check` would on its next run).
+            cur = self.head_meta(name)
+            ident["currentVersionId"] = cur["versionId"] if cur else ""
+        return ident
 
     def cleanup(self):
         pass
@@ -665,6 +673,11 @@ def cmd_push(a) -> dict:
                     # read-back failed). Same bytes (ETag = local MD5), and the retention this host asked for when it
                     # uploaded (pending record) or, without one, the full policy from now (review 3 M-1).
                     if check_lock:
+                        # Phase 07-D review MINOR-3: object lock implies a versioned bucket. Like a put without a
+                        # VersionId (put_no_version_id), an object without one is never adopted under lock: its
+                        # retention could not be tied to a version and the ledger would record no version to pull.
+                        if not m["versionId"]:
+                            raise IOFail("adopt_no_version_id", name)
                         pend = ledger.pending.get(name)
                         req = parse_ts(pend.get("retainUntil")) if pend and pend.get("sha256") == sha else None
                         floor = (req - one_day) if req else _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=retain_days - 1)
@@ -688,6 +701,10 @@ def cmd_push(a) -> dict:
             ident = dest.put(os.path.join(repo, name), name, sha, size, md5, until)
             pushed.append(name)
             nbytes += size
+            if s3 and (ident or {}).get("versionId") and ident.get("currentVersionId") != ident["versionId"]:
+                # MINOR-4: a later version landed after this put. Non-fatal for this run (the verified version is the one
+                # recorded and pulled by VersionId), reported after the loop so it does not hold back the snapshot.
+                late.append({"code": "remote_new_version", "name": name})
             if led:
                 # A file this host already pushed was gone from the destination (deleted, or hidden by a delete
                 # marker): under object lock that must not happen. Copied again, and a FAILURE (review 3 m-1). It is
@@ -850,6 +867,25 @@ def cmd_check(a) -> dict:
             "problems": problems[:200], "problemCount": len(problems), "notices": notices[:200], "noticeCount": len(notices)}
 
 
+def snapshot_refs(path: str) -> set:
+    """Repository names a backup snapshot (teka_media_backup.py SNAPSHOT_SCHEMA) needs: each manifest directory's object
+    and index, each root file's object, the DB dump object. Unreadable or malformed: empty (verify --deep decides)."""
+    refs = set()
+    try:
+        with open(path, "rb") as fh:
+            snap = json.loads(fh.read())
+        for d in snap.get("manifestDirs") or []:
+            refs.add("objects/" + str(d["object"]))
+            refs.add("index/" + str(d["digest"]) + ".json")
+        for f in snap.get("rootFiles") or []:
+            refs.add("objects/" + str(f["object"]))
+        if isinstance(snap.get("db"), dict):
+            refs.add("objects/" + str(snap["db"]["object"]))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return set()
+    return refs
+
+
 def cmd_pull(a) -> dict:
     if not HEX64.fullmatch(a.expect_snapshot_sha256 or ""):
         raise Refused("usage", "--expect-snapshot-sha256 must be the 64-hex out-of-band snapshotSha256")
@@ -919,10 +955,21 @@ def cmd_pull(a) -> dict:
     # The backup tool expects its local working directories; a pulled copy gets an empty tmp/ (never copied off-site).
     os.makedirs(os.path.join(to, "tmp"), mode=0o700, exist_ok=True)
     notices = [{"code": "remote_not_in_ledger_skipped", "name": x} for x in skipped]
+    if pinned and skipped:
+        # Phase 07-D review NOTE-3: a skipped name that the pinned snapshot references is a FAILURE (the restore would
+        # miss it), not a notice. The pinned snapshot was just fetched and matched the out-of-band SHA-256.
+        refs = snapshot_refs(os.path.join(to, "snapshots", pinned))
+        for x in skipped:
+            if x in refs:
+                problems.append({"code": "pinned_snapshot_references_skipped", "name": x})
     out = {"cmd": "pull", "ok": not problems, "dest": dest.describe(), "files": n, "target": to, "byVersion": byversion,
            "next": "teka_media_backup.py verify --deep --identity KEY --snapshot NAME --expect-snapshot-sha256 H, then restore with the same pins",
            "problems": problems[:200], "problemCount": len(problems), "skippedNotInLedgerCount": len(skipped),
            "notices": notices[:200], "noticeCount": len(notices)}
+    if skipped:
+        # Prominent: the output is printed with sorted keys, so "attention" is the first field a reader sees.
+        out["attention"] = (f"{len(skipped)} name(s) listed at the destination but absent from the push ledger were NOT "
+                            "fetched (notices: remote_not_in_ledger_skipped); investigate who wrote them")
     if pinned:
         out["snapshot"] = pinned
     return out

@@ -41,7 +41,9 @@ class VersionTiedVerification(OffsiteBase):
     def test_concurrent_same_bytes_reput_no_false_lock_failure_and_own_version_recorded(self):
         os.environ["FAKE_S3_RACE_REPUT"] = "same"
         code, out = self.push_s3()
-        self.assertEqual(code, 0, out)
+        # Review MINOR-4 (test_review6): the later version is now reported by push too, non-fatally (exit 1, all recorded).
+        self.assertEqual(code, 1, out)
+        self.assertEqual({p["code"] for p in out["problems"]}, {"remote_new_version"})
         es = self.entries()
         self.assertTrue(es)
         # Every ledger entry names the version THIS host put (v1), never the concurrent one (v2).
@@ -62,7 +64,8 @@ class VersionTiedVerification(OffsiteBase):
     def test_concurrent_forged_reput_does_not_fail_the_verified_upload(self):
         os.environ["FAKE_S3_RACE_REPUT"] = "forge"
         code, out = self.push_s3()
-        self.assertEqual(code, 0, out)
+        self.assertEqual(code, 1, out)  # review MINOR-4: remote_new_version only, non-fatal
+        self.assertEqual({p["code"] for p in out["problems"]}, {"remote_new_version"})
         self.assertEqual({e["versionId"] for e in self.entries()}, {"v1"})
         # With the ledger, the pull fetches the pushed versions and the pinned snapshot is found.
         del os.environ["FAKE_S3_RACE_REPUT"]
