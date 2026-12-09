@@ -46,13 +46,12 @@ Evidence: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/final
    - mostly synthetic labels;
    - sampling that bounded nothing.
 
-   All are addressed in v2 (`5355a07`, `3ffe59d`, `bc165d5`). The fixes themselves have **not** been re-reviewed by a fresh session.
+   All are addressed in v2 (`5355a07`, `3ffe59d`, `bc165d5`). A second fresh review confirmed the BLOCKER resolved and found 2 MAJOR (glide downgrade; v2 held-out reuse not disclosed) and MINORs. All were fixed in round 2 (`1ac4797`, `e3c7092`, `37b03f7`): audio-qa 24/24, container 137 OK, site 32/32 in WebKit and Brave. Round 2 has not been re-reviewed.
 
 ## Not verified
 
 - No human listening; no educator, rights or device tests.
 - No production access.
 - Firefox only through earlier probes.
-- The regenerated candidates are not re-decided under v2 and not bound into lessons; no builder dry run.
 - The licence chain of the WavLM base model beyond its model card.
-- The v2 audio-QA fixes were not reviewed by a fresh session.
+- Round 2 of the audio QA was not re-reviewed by a fresh session.

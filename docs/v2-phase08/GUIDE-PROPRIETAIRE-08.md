@@ -18,9 +18,9 @@ Résultat honnête sur 4 726 fichiers :
 
 | Statut | Fichiers |
 |---|---|
-| Passés automatiquement | 936 |
+| Passés automatiquement | 839 |
 | Défauts sûrs | 48 |
-| À écouter | 3 742 |
+| À écouter | 3 839 |
 
 - L'outil ne réduit l'écoute que d'environ 20 %.
 - Il repère bien les coupures, la saturation, les mots manquants ou répétés, les silences et les nombres faux.

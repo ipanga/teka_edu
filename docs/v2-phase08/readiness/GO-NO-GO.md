@@ -74,7 +74,8 @@ Models are kept outside Git (2.5 GB). Peak memory is about 5 GB.
 **Calibration, version 2.** This version follows a fresh-context review that found 1 BLOCKER and several MAJORs in v1.
 - The sets were split by text before any tuning. The grid search and its log are committed. The held-out set was
   evaluated once, with that run recorded.
-- Held-out results: recall 0.979, false acceptance 0.021, false rejection 0.033. 73 % of files go to a human.
+- Held-out results: recall 0.979, false acceptance 0.021, false rejection 0.033. 73 % of files go to a human. A second fresh review found these figures **optimistic**: the held-out pool had already been seen in v1. The closest to a true held-out is the new risk texts, never used for tuning: recall 63/63, false rejection 1/71.
+- Round 2 (after that second review): glide loss, ordinals, counting « un/une », letter names and normative liaisons now go to a human.
 - Most labels are synthetic:
   - 230 injected defects, with recall 225/230 (95 % CI 0.95–0.99);
   - real owner decisions: 7 of 7 rejected files flagged, and 1 of 38 accepted files wrongly failed (tiny samples).
@@ -88,8 +89,8 @@ Models are kept outside Git (2.5 GB). Peak memory is about 5 GB.
 
 | Status | Files |
 |---|---|
-| AUTO_PASS | 936 |
-| HUMAN_REVIEW_REQUIRED | 3,742 |
+| AUTO_PASS | 839 |
+| HUMAN_REVIEW_REQUIRED | 3,839 |
 | AUTO_FAIL | 48 |
 | UNVERIFIED | 0 |
 
@@ -104,6 +105,11 @@ Models are kept outside Git (2.5 GB). Peak memory is about 5 GB.
 - forbidden liaisons are mostly unresolved (a planner cause is suspected);
 - not re-decided with the v2 rules, and not bound into lessons. The builder dry run has not been done.
 
+**Round 2 corrections and dry run.**
+- Under v2, none of the 94 corrections passes automatically: 88 go to human review and 6 still fail.
+- Forbidden-liaison cause found: the voice engine attaches the consonant to the left word. A scoped rule changes exactly 35 voice requests. Those were re-rendered as new versions, and all 35 were escalated, because the phone recogniser still reports the consonant (probably a limit of the recogniser; not proven without listening).
+- Builder dry run: 89 candidates bound into 62 lessons, status built_unapproved, 54/54 steps; 6 refused.
+
 **Effect on lessons-318.** No disposition changes automatically.
 - The 48 AUTO_FAIL items and the unresolved regenerations are listening priorities.
 - A lesson ships only once its scored audio has been listened to, or has passed under the approved policy.
@@ -117,7 +123,7 @@ Models are kept outside Git (2.5 GB). Peak memory is about 5 GB.
 4. Isolated phonemes, animal sounds and other real sounds are always listened to (separate track).
 5. AUTO_PASS is never recorded as human approval.
 
-**Honest bottom line.** The tool cuts listening by about 20 %, not to a small sample. 3,742 files still need a person,
+**Honest bottom line.** The tool cuts listening by about 20 %, not to a small sample. 3,839 files still need a person,
 or the owner explicitly accepts a narrower scope. It does reliably sort out truncation, clipping, missing or
 repeated words, long silences and wrong numbers.
 

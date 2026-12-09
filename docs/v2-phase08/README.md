@@ -10,7 +10,7 @@ Owner order « TEKA EDU V2 — PHASE 08 ».
 for three reasons:
 - the human gates, R45 (release mode), the off-site and restore drills, and the time-bound monitoring evidence (not
   before 2026-12-12 15:40 UTC) are still open;
-- the audio QA leaves 3,742 files that need a person to listen;
+- the audio QA leaves 3,839 files that need a person to listen;
 - the owner has not yet approved the audio policy.
 
 ## What was delivered
@@ -19,7 +19,7 @@ for three reasons:
 |---|---|---|
 | TEKA Audio QA | Local, free toolchain (`tools/audio-qa/`): word recognition, phoneme recognition, forced alignment, acoustic and prosodic checks, a resumable cache, a correction loop | `audioqa/README` (in the tool), `audioqa/TOOLS-AND-LICENSES.md` |
 | Calibration | v2, after a fresh review (1 BLOCKER and MAJORs in v1, all fixed). Split by text; tuning code committed; held-out set evaluated once. Recall 0.979 on mostly synthetic labels. Unreliable categories always go to a human | `audioqa/CALIBRATION.md` |
-| Batch Sep–Jan | 4,726 items: 936 AUTO_PASS, 3,742 human review, 48 AUTO_FAIL, 0 unverified | `audioqa/BATCH-SUMMARY.md` |
+| Batch Sep–Jan | 4,726 items (round 2, after a second fresh review): 839 AUTO_PASS, 3,839 human review, 48 AUTO_FAIL, 0 unverified. 62 lessons built as unpublished correction candidates (dry run 54/54) | `audioqa/BATCH-SUMMARY.md` |
 | Corrections | 94 new versions rendered (v1 rules), 10 now pass. Nothing published; builder dry run not done | `audioqa/CORRECTIONS.md` |
 | Review page | `http://127.0.0.1:4398/controle.html`: totals, filters, play the flagged passage, original against candidate, accept/reject/comment, AUTO_PASS sample; WebKit and Brave 32/32 | `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/audioqa/site` |
 | Linguistic engine | `teka_audio.lingref`: 88 rules with sources (OQLF, Académie, CNRTL), with acceptable variants. 0 change to current voice requests. 186 suspected defects, 31 human-review forms | `linguistic/README.md` |
