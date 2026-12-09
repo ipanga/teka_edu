@@ -1,15 +1,213 @@
 {
- "schema": "teka-v2-real-sound-references/1",
+ "schema": "teka-v2-real-sound-references/2",
  "note": "Sounds that speech synthesis must not fake. status needs_recording until an authorized recording (adult French speaker with a written release, or a licensed sound file with archived licence page, uploader, date and sha256) is registered and passes human listening. Ids link to the Phase 06 recording requests (docs/v2-phase06/DEMANDE-ENREGISTREMENTS.md).",
  "authorization": "Owner authorization per source (gate G5c); written release for a human voice: use in Teka, unlimited duration, editing allowed, no model training. No paid source without explicit owner authorization.",
  "sounds": {
-  "phoneme.s.sustained": {"label": "[s:] tenu (le serpent)", "request": "REQ-PHON-S", "spec": "[s:] continu 1 à 1,5 s, sans voyelle avant ni après (jamais « ès-ès-ès »)", "textForms": ["sss", "ss", "ssss"], "status": "needs_recording", "why": "probe: espeak-ng reads « sss » as letter names ɛsɛsɛs; Piper cannot hold [s] alone beyond ~0.16 s (experiments.json, continuous)"},
-  "phoneme.ch.sustained": {"label": "[ʃ:] tenu (« chhh »)", "request": "REQ-PHON-CH", "spec": "[ʃ:] continu 1 à 1,5 s, sans « ut » ni voyelle", "textForms": ["ch", "chh", "chhh"], "status": "needs_recording", "why": "probe: espeak-ng reads « ch » as letter names sˌeˈaʃ (C, H); Piper holds [ʃ] at most ~0.17 s"},
-  "phoneme.m.sustained": {"label": "[m:] tenu", "request": "REQ-PHON-M", "spec": "[m:] continu 1 à 1,5 s, bouche fermée", "textForms": ["mmm", "mm"], "status": "needs_recording", "why": "Piper renders a short voiced [m] (~0.1 s) only"},
-  "animal.serpent": {"label": "serpent qui siffle", "request": "REQ-PHON-S", "spec": "voix humaine [s:] continu ou sifflement réel ; jamais des noms de lettres", "textForms": [], "status": "needs_recording", "why": "same as phoneme.s.sustained"},
-  "animal.chevre": {"label": "chèvre : un bêlement", "request": "REQ-ANIM-CHEVRE", "spec": "bêlement réel, 1,5 à 2,5 s", "textForms": [], "status": "needs_recording", "why": "a real animal sound; synthesis of the word « bêê » is a voice imitation, not the sound"},
-  "animal.chien": {"label": "chien : deux aboiements, ton non agressif", "request": "REQ-ANIM-CHIEN", "spec": "aboiements réels, 1,5 à 2,5 s", "textForms": [], "status": "needs_recording", "why": "real animal sound"},
-  "animal.oiseau": {"label": "petit oiseau : pépiements courts", "request": "REQ-ANIM-OISEAU", "spec": "pépiements réels, 2 à 3 s", "textForms": [], "status": "needs_recording", "why": "real animal sound; « cui-cui » spoken by the narrator stays a voice imitation"},
-  "pair.pain-bain": {"label": "paire minimale « pain » / « bain » (voix humaine)", "request": "REQ-PAIR-PAIN-BAIN", "spec": "mots entiers, voix adulte, 400 ms entre les mots", "textForms": [], "status": "needs_recording", "why": "scored minimal-pair items need an adult recording when the model does not deliver the contrast reliably (audio standard, Phonemes row)"}
- }
+  "phoneme.s.sustained": {
+   "label": "[s:] tenu (le serpent)",
+   "request": "REQ-PHON-S",
+   "spec": "[s:] continu 1 à 1,5 s, sans voyelle avant ni après (jamais « ès-ès-ès »)",
+   "textForms": [
+    "sss",
+    "ss",
+    "ssss"
+   ],
+   "status": "needs_recording",
+   "why": "probe: espeak-ng reads « sss » as letter names ɛsɛsɛs; Piper cannot hold [s] alone beyond ~0.16 s (experiments.json, continuous)"
+  },
+  "phoneme.ch.sustained": {
+   "label": "[ʃ:] tenu (« chhh »)",
+   "request": "REQ-PHON-CH",
+   "spec": "[ʃ:] continu 1 à 1,5 s, sans « ut » ni voyelle",
+   "textForms": [
+    "ch",
+    "chh",
+    "chhh"
+   ],
+   "status": "needs_recording",
+   "why": "probe: espeak-ng reads « ch » as letter names sˌeˈaʃ (C, H); Piper holds [ʃ] at most ~0.17 s"
+  },
+  "phoneme.m.sustained": {
+   "label": "[m:] tenu",
+   "request": "REQ-PHON-M",
+   "spec": "[m:] continu 1 à 1,5 s, bouche fermée",
+   "textForms": [
+    "mmm",
+    "mm"
+   ],
+   "status": "needs_recording",
+   "why": "Piper renders a short voiced [m] (~0.1 s) only"
+  },
+  "animal.serpent": {
+   "label": "serpent qui siffle",
+   "request": "REQ-PHON-S",
+   "spec": "voix humaine [s:] continu ou sifflement réel ; jamais des noms de lettres",
+   "textForms": [],
+   "status": "needs_recording",
+   "why": "same as phoneme.s.sustained"
+  },
+  "animal.chevre": {
+   "label": "chèvre : un bêlement",
+   "request": "REQ-ANIM-CHEVRE",
+   "spec": "bêlement réel, 1,5 à 2,5 s",
+   "textForms": [],
+   "status": "needs_recording",
+   "why": "a real animal sound; synthesis of the word « bêê » is a voice imitation, not the sound"
+  },
+  "animal.chien": {
+   "label": "chien : deux aboiements, ton non agressif",
+   "request": "REQ-ANIM-CHIEN",
+   "spec": "aboiements réels, 1,5 à 2,5 s",
+   "textForms": [],
+   "status": "needs_recording",
+   "why": "real animal sound"
+  },
+  "animal.oiseau": {
+   "label": "petit oiseau : pépiements courts",
+   "request": "REQ-ANIM-OISEAU",
+   "spec": "pépiements réels, 2 à 3 s",
+   "textForms": [],
+   "status": "needs_recording",
+   "why": "real animal sound; « cui-cui » spoken by the narrator stays a voice imitation"
+  },
+  "pair.pain-bain": {
+   "label": "paire minimale « pain » / « bain » (voix humaine)",
+   "request": "REQ-PAIR-PAIN-BAIN",
+   "spec": "mots entiers, voix adulte, 400 ms entre les mots",
+   "textForms": [],
+   "status": "needs_recording",
+   "why": "scored minimal-pair items need an adult recording when the model does not deliver the contrast reliably (audio standard, Phonemes row)"
+  },
+  "animal.chat": {
+   "label": "chat : un miaulement",
+   "request": "REQ-UNMATCHED-B103AC28",
+   "spec": "enregistrement réel",
+   "textForms": [],
+   "why": "real animal sound (recognition)",
+   "status": "owner_accepted_by_listening (rights G4 open; not released)",
+   "nature": "genuine animal recording",
+   "accepted": [
+    {
+     "deliverySha256": "17d7021c8a5bd770e7b8bab55227d45e1bb2e1e6da46f5d0f9cc183227cfa6cf",
+     "masterSha256": "4ecef944718a631ac569241d35737a1968fef9a361983dca9e5c8eb1abd4ba71",
+     "originalSha256": "5672d956e6eee58e4d5c54f645ed38df480e77693a95cd537b5464145c68fae0",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "author": "Tsester",
+     "sourcePage": "https://commons.wikimedia.org/wiki/File%3A2015-11-24.%CE%BD%CE%B9%CE%B1%CE%BF%CF%8D%CF%81%CE%B9%CF%83%CE%BC%CE%B1.%CE%9D%CE%B9%CE%AC%CE%BF%CF%85.noise_reduced.flac",
+     "attribution": "\"2015-11-24.νιαούρισμα.Νιάου.noise reduced.flac\" by Tsester, CC0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3A2015-11-24.%CE%BD%CE%B9%CE%B1%CE%BF%CF%8D%CF%81%CE%B9%CF%83%CE%BC%CE%B1.%CE%9D%CE%B9%CE%AC%CE%BF%CF%85.noise_reduced.flac)",
+     "evidenceDir": "phase07c/audio/real-sounds (originals/chat-c3, masters/, delivery/)",
+     "decision": "accepter (owner 07-C export 2026-12-09, sha256-bound)"
+    }
+   ],
+   "refused": [
+    {
+     "deliverySha256": "383d1eca49ce5e63c531fe1b6a5f8be4cb2c3ff972904953ec638f90f56e5041",
+     "originalSha256": "c5ae80383913b599b697bdb03481807dce908b44497f68583183530c6490f9d4",
+     "author": "freemaster2",
+     "license": "CC0"
+    },
+    {
+     "deliverySha256": "d9eaf5a94924835f85bf0664865aa7bbb7af86c055d37654ea75a13f57701a9d",
+     "originalSha256": "dfe040906e879e92ea0521717a304786e0694a47b436c8faf7e773aa46b5bbf2",
+     "author": "George Miquilena",
+     "license": "CC0"
+    }
+   ]
+  },
+  "animal.poule": {
+   "label": "poule : caquètement",
+   "request": "facultatif",
+   "spec": "enregistrement réel",
+   "textForms": [],
+   "why": "real animal sound (recognition)",
+   "status": "owner_accepted_by_listening (rights G4 open; not released)",
+   "nature": "genuine animal recording",
+   "accepted": [
+    {
+     "deliverySha256": "e0ac6761b2139854a24f5a452527b3e2c994c5f00a96af17d972db8140fdfb59",
+     "masterSha256": "d1069d4c956634df9cf31d92140172e6bad68bc932a76b7ce49ffa7c8adee3e7",
+     "originalSha256": "ee35b6771854d44ded26f20616d9777b0aedfe6f7764af5d18a621e136fa077f",
+     "license": "Public domain",
+     "licenseUrl": null,
+     "author": "alys",
+     "sourcePage": "https://commons.wikimedia.org/wiki/File%3AHen_announcing_shes_lain_an_egg.ogg",
+     "attribution": "\"Hen announcing shes lain an egg.ogg\" by alys, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3AHen_announcing_shes_lain_an_egg.ogg)",
+     "evidenceDir": "phase07c/audio/real-sounds (originals/poule-c1, masters/, delivery/)",
+     "decision": "accepter (owner 07-C export 2026-12-09, sha256-bound)"
+    }
+   ],
+   "refused": [
+    {
+     "deliverySha256": "12fc7c7b3b7d15394b6f9d626e6d5a1070131642a3362f28859bd2cbaa0677f5",
+     "originalSha256": "b0c9871c29161df11805a416a5aeb55f2e070b9deeca6fe5d18522cad1abb1a6",
+     "author": "alys",
+     "license": "Public domain"
+    },
+    {
+     "deliverySha256": "2edd51a9a5d33549a3b2de2a52429e4f9ccaf69096463598ced086ea45d855d9",
+     "originalSha256": "32f2c45210a99c57ec842f034908f54d7f72d46128139b09110c28aed30f6bfc",
+     "author": "alys",
+     "license": "Public domain"
+    }
+   ]
+  },
+  "animal.poussin": {
+   "label": "poussin : piaillements",
+   "request": "REQ-UNMATCHED-98C03F41",
+   "spec": "enregistrement réel",
+   "textForms": [],
+   "why": "real animal sound (recognition)",
+   "status": "owner_accepted_by_listening (rights G4 open; not released)",
+   "nature": "genuine animal recording",
+   "accepted": [
+    {
+     "deliverySha256": "126e64991afbdf6a55e8df8d26160a1cb1e1107cc802396dcae35b308ac6bd83",
+     "masterSha256": "80ede415cf3b4cdc3d458d896ce56227bc89018fb133d386ec9288ea3e1a5c8f",
+     "originalSha256": "7ff4f4247253328c6e29c5694ba5d8028f6aa2ab1b18043807981496cf47f188",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "author": "Md. Tahmid Hossain",
+     "sourcePage": "https://commons.wikimedia.org/wiki/File%3A%E0%A6%AE%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9A%E0%A6%BE%E0%A6%B0_%E0%A6%A1%E0%A6%BE%E0%A6%95.oga",
+     "attribution": "\"মুরগির বাচ্চার ডাক.oga\" by Md. Tahmid Hossain, CC0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3A%E0%A6%AE%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9A%E0%A6%BE%E0%A6%B0_%E0%A6%A1%E0%A6%BE%E0%A6%95.oga)",
+     "evidenceDir": "phase07c/audio/real-sounds (originals/poussin-c1, masters/, delivery/)",
+     "decision": "accepter (owner 07-C export 2026-12-09, sha256-bound)"
+    }
+   ],
+   "refused": []
+  },
+  "animal.coq": {
+   "label": "coq : un chant (facultatif)",
+   "request": "facultatif",
+   "spec": "enregistrement réel",
+   "textForms": [],
+   "why": "real animal sound (recognition)",
+   "status": "owner_accepted_by_listening (rights G4 open; not released)",
+   "nature": "genuine animal recording",
+   "accepted": [
+    {
+     "deliverySha256": "39a408da2310f2c2f285cabaee9405f4f3e69ab0e23ce00405b3437897d1e5b1",
+     "masterSha256": "054262292e8d8f329a2c3e53563e9fc3eca76ea7f7afb2f2bb35a8a8a91272c1",
+     "originalSha256": "e17a57aeb9238d94d8ad685a2438de6969b874fc279b4bf17d611d0a7d82073d",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "author": "Filo gèn'",
+     "sourcePage": "https://commons.wikimedia.org/wiki/File%3AYoung_rooster_crowing.ogg",
+     "attribution": "\"Young rooster crowing.ogg\" by Filo gèn', CC BY-SA 4.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File%3AYoung_rooster_crowing.ogg)",
+     "evidenceDir": "phase07c/audio/real-sounds (originals/coq-c2, masters/, delivery/)",
+     "decision": "accepter (owner 07-C export 2026-12-09, sha256-bound)",
+     "licenceObligations": "CC BY-SA 4.0: attribution required; adaptations (our trimmed/normalized file) shared under the same licence"
+    }
+   ],
+   "refused": [
+    {
+     "deliverySha256": "ef99b05cf61f2c12757c92817788d37571378d80081d876c319202f234138849",
+     "originalSha256": "75deb3499d5af6237563629af901911775c4d6a6110fc315132d56239b9d0515",
+     "author": "alys",
+     "license": "Public domain"
+    }
+   ]
+  }
+ },
+ "note07d": "07-D: owner listening decisions (07-C export, 2026-12-09) recorded per exact delivery file (sha256). Accepted = listening judgment only; a free licence is not rights clearance (G4) and nothing is released. Voice imitations (« miaou », « cot-cot ») are a different thing: config/lexicon.json imitations, labelled as imitation."
 }

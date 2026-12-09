@@ -79,8 +79,8 @@ check("phoneme placeholders labelled", ph >= 1, { ph });
 check("format results shown (rounds 1 and 2)", (await page.locator("#formats table.reveal").count()) === 2);
 
 // decision flow on a corrected file: full play unlocks, export carries the exact sha256
-const target = page.locator(".col--after .clip", { has: page.locator("input[type=radio][disabled]") }).first();
-const tsha = await target.getAttribute("data-sha");
+const tsha = await page.locator(".col--after .clip", { has: page.locator("input[type=radio][disabled]") }).first().getAttribute("data-sha");
+const target = page.locator(`.col--after .clip[data-sha="${tsha}"]`).first(); // pinned: the filtered locator would move on once unlocked
 await target.locator("button", { hasText: "Écouter" }).first().click();
 await page.waitForFunction((sha) => !document.querySelector(`.col--after .clip[data-sha="${sha}"] input[type=radio]`).disabled, tsha, { timeout: 60000 });
 await target.locator("input[value=accepter]").check();
