@@ -8,7 +8,8 @@
  * run, so such runs stay unreadable by 07-C for good: a rollback to 07-C is REFUSED while any exists.
  * Runs that 07-D.1 wrote are readable by 07-C, but 07-C ignores the not-assessed side records: a lesson in which nothing
  * was assessed reads « terminé » there, and the separate assessed / not-assessed counts disappear. That is a documented
- * loss of meaning, not of data (the records stay and reappear when 07-D.1 is redeployed), so it needs an explicit
+ * loss of meaning, not of data (the records stay; after redeploying 07-D.1 the per-run history shows them, but a run
+ * FINISHED under 07-C keeps its 07-C summary, so summary-based views count it as completed), so it needs an explicit
  * acknowledgement (--accept-not-assessed-hidden).
  * The migrator cannot read the household zone (FORCE RLS): without 0031's counting function nothing can be verified,
  * so the preflight refuses (fail-closed).
@@ -71,7 +72,7 @@ export function decide(target: RollbackTarget, counts: unknown, acknowledgeHidde
   if (counts.runsWithNotAssessedRecords > 0) hidden.push(`${counts.runsWithNotAssessedRecords} run(s) have activities passed without a result; 07-C does not show « non évaluée » nor the separate counts`);
   if (counts.completedNothingAssessed > 0) hidden.push(`${counts.completedNothingAssessed} completed run(s) assessed nothing; 07-C counts them « terminé » (07-D.1 offers them again)`);
   if (hidden.length > 0 && !acknowledgeHidden) return { exit: 4, verdict: "refused_needs_acknowledgement", reasons: [...hidden, "rerun with --accept-not-assessed-hidden after the owner accepts this (records are kept)"] };
-  return { exit: 0, verdict: "safe", reasons: hidden.length > 0 ? [...hidden, "acknowledged: records are kept and reappear with 07-D.1"] : ["no run is unreadable by 07-C and none carries a not-assessed record"] };
+  return { exit: 0, verdict: "safe", reasons: hidden.length > 0 ? [...hidden, "acknowledged: records are kept; after rolling forward only the per-run history shows them for runs finished under 07-C"] : ["no run is unreadable by 07-C and none carries a not-assessed record"] };
 }
 
 /** The one read, in a READ ONLY transaction, as the migrator (counts only; nothing is written). */

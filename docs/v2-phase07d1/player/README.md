@@ -47,6 +47,12 @@ stay visual, because the adult can say them.
 
 **Server.** `transitions.ts` accepts `skip` only for audio-dependent activities. Visual and guided skips get 409.
 
+**Limit (fresh review MINOR-1).** The server cannot observe the device. It accepts an answer on an audio-dependent
+activity whether or not the instruction was heard, and a modified client could skip an audio-dependent activity at
+any moment, including after a wrong answer. Neither forges a correct result: a skipped activity never counts as
+completed, and a lesson where everything was skipped is never « terminé ». The "heard" gate is a client-side
+safeguard for honest use, not a security control.
+
 **All skipped.** If every judged activity was skipped, the lesson is unfinished: never « terminé », offered again.
 This behaviour is from 07-D and is kept.
 
