@@ -84,9 +84,9 @@ export function applyPilotTransition(
     case "skip": {
       if (current.stage !== "practice" || activity.kind === "guided_practice" || t.reason !== "audio_unavailable") return conflict;
       const index = current.activityIndex + 1;
-      return index >= lesson.activities.length
-        ? next({ activityIndex: lesson.activities.length, stage: "complete", lastResult: null })
-        : next({ activityIndex: index, stage: "intro", lastResult: null });
+      const done = index >= lesson.activities.length;
+      const out = next({ activityIndex: done ? lesson.activities.length : index, stage: done ? "complete" : "intro", lastResult: null });
+      return out.status === "applied" ? { status: "applied", snapshot: { ...out.snapshot, notAssessed: [...(current.notAssessed ?? []), activity.key] } } : out;
     }
     default:
       return conflict;

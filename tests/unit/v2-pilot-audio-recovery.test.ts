@@ -42,6 +42,7 @@ class FakeAudio implements PilotAudioElement {
   preload = "";
   paused = true;
   srcSets: string[] = [];
+  error: { code: number } | null = null;
   loads = 0;
   plays: { resolve: () => void; reject: (e: unknown) => void }[] = [];
   private listeners = new Map<string, Set<() => void>>();
@@ -222,6 +223,30 @@ describe("audio recovery (TD-29)", () => {
     el.plays.at(-1)!.reject(domError("AbortError"));
     await again;
     expect(audio.getState().status).toBe("idle");
+  });
+
+  it("replaying the same clip after a final error (or with element.error set) reloads its source (07-D review MINOR-3)", async () => {
+    const { el, clock, audio } = setup();
+    void audio.play("prompt:a", "/prompt");
+    for (let i = 0; i < 3; i++) {
+      el.emit("error");
+      clock.advance(2_000);
+    }
+    expect(audio.getState().status).toBe("error");
+    const sets = el.srcSets.length;
+    const loads = el.loads;
+    const again = audio.play("prompt:a", "/prompt"); // direct play/toggle, without a stop() in between
+    expect(el.srcSets).toHaveLength(sets + 1);
+    expect(el.loads).toBe(loads + 1);
+    el.plays.at(-1)!.resolve();
+    await again;
+    expect(audio.getState()).toEqual({ clipId: "prompt:a", status: "playing" });
+    // A media error the element still holds (e.g. after a pause) also forces a reload of the same url.
+    audio.pause();
+    el.error = { code: 2 };
+    const loads2 = el.loads;
+    void audio.play("prompt:a", "/prompt");
+    expect(el.loads).toBe(loads2 + 1);
   });
 
   it("a refused autoplay is « blocked » at once (no reload); pause disarms the watchdog", async () => {

@@ -38,7 +38,7 @@ import {
   type PilotSessionWire,
 } from "@/shared/contracts/v2/pilot-transport";
 import "@/components/v2/pilot-phase01/phase01.css";
-import { FAMILY_COPY as C, GRADE_LABEL_FR, pilotDayFr, pilotInstantFr } from "./copy";
+import { FAMILY_COPY as C, GRADE_LABEL_FR, notAssessedFr, pilotDayFr, pilotInstantFr } from "./copy";
 import { Brand, Mascot, OriginalIcon } from "./original";
 import f from "./pilot-family.module.css";
 // Global on purpose (a CSS module cannot reach the shell): every rule is keyed on a pilot attribute.
@@ -642,9 +642,25 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
 
 /* ------------------------------------------------------------------ parts */
 
+/**
+ * TEKA-V2-P07D (review MAJOR-1): a finished run is « Terminée » (with « dont N non évaluée(s) » when activities were
+ * passed without a result), except when nothing could be assessed: it is then not done and is offered again.
+ */
+function finishedFr(run: { notAssessed?: number; unassessed?: true }): string {
+  return run.unassessed ? C.runUnassessed : run.notAssessed ? `${C.runComplete}, ${notAssessedFr(run.notAssessed)}` : C.runComplete;
+}
+
+/** The same fields from a run snapshot (server rule: family.ts assessmentOf). */
+function snapshotAssessment(skipped: readonly string[] | undefined, activities: readonly { kind: string }[], index: number): { notAssessed?: number; unassessed?: true } {
+  const n = skipped?.length ?? 0;
+  if (n === 0) return {};
+  const judged = activities.slice(0, index).filter((a) => a.kind !== "guided_practice").length;
+  return { notAssessed: n, ...(judged - n <= 0 ? { unassessed: true as const } : {}) };
+}
+
 function runStatus(plan: PilotPlanWire): string {
   const run = plan.run;
-  return run === null ? C.runNone : run.stage === "complete" ? C.runComplete : C.runProgress(run.activityIndex, plan.activityCount);
+  return run === null ? C.runNone : run.stage === "complete" ? finishedFr(run) : C.runProgress(run.activityIndex, plan.activityCount);
 }
 
 /** The prototype's activity card for one planned lesson of the day (real title, resolved picture). */
@@ -665,7 +681,7 @@ function DayTile({
   const run = plan.run;
   const complete = run?.stage === "complete";
   const label = complete ? C.replay : run === null ? C.start : C.resume;
-  const badge = complete ? "completed" : run === null ? "new" : "in-progress";
+  const badge = complete && !run.unassessed ? "completed" : run === null ? "new" : "in-progress";
   const status = runStatus(plan);
   return (
     <li className="act-item">
@@ -805,7 +821,7 @@ function FollowUp({ session, onClose }: { session: PilotSessionWire; onClose: ()
       </h2>
       <p>{lesson.parentSummaryFr}</p>
       <p>
-        <strong>{s === null ? C.followNotStarted : s.stage === "complete" ? C.runComplete : C.runProgress(s.activityIndex, count)}</strong>
+        <strong>{s === null ? C.followNotStarted : s.stage === "complete" ? finishedFr(snapshotAssessment(s.notAssessed, lesson.activities, s.activityIndex)) : C.runProgress(s.activityIndex, count)}</strong>
       </p>
       <h3>{C.historyHeading}</h3>
       {session.history.length === 0 ? (
@@ -815,7 +831,7 @@ function FollowUp({ session, onClose }: { session: PilotSessionWire; onClose: ()
           {session.history.map((h, i) => (
             <li key={`${h.startedAt}-${i}`}>
               <span>{C.historyEntry(pilotInstantFr(h.startedAt), h.completedAt ? pilotInstantFr(h.completedAt) : null, h.replay)}</span>
-              <span className="small muted">{h.stage === "complete" ? C.runComplete : C.runProgress(h.activityIndex, count)}</span>
+              <span className="small muted">{h.stage === "complete" ? finishedFr(h) : C.runProgress(h.activityIndex, count)}</span>
             </li>
           ))}
         </ul>

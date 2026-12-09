@@ -196,6 +196,10 @@ test.describe(`instruction sound: recovery, written fallback, not assessed — f
       expect(truth?.state).toBe("completed");
       expect(truth?.summary).toMatchObject({ activitiesCompleted: l!.content.activities.length - 1, activitiesNotAssessed: 1 });
     }
+    // 07-D review MAJOR-1: one activity was assessed, so the day's plan reads « Terminée, dont 1 non évaluée » (latest run).
+    await page.goto(`/app/pilote/${l!.childId}`);
+    await expect.poll(() => page.getByText("Terminée, dont 1 non évaluée").count(), { timeout: 15_000 }).toBeGreaterThan(0);
+    await shoot(page, "plan-not-assessed");
     expect(errors).toEqual([]);
     await ctx.close();
   });

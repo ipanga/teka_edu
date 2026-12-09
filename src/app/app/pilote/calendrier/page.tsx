@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { SiblingSwitch } from "@/components/v2/family/SiblingSwitch";
-import { GRADE_LABEL_FR, pilotDayFr } from "@/components/v2/pilot-family/copy";
+import { GRADE_LABEL_FR, notAssessedFr, pilotDayFr } from "@/components/v2/pilot-family/copy";
 import { DONE_EARLIER_FR } from "@/components/v2/pilot-library/earlier";
 import { canUseV2 } from "@/server/v2/feature";
 import type { PilotCalendarDay } from "@/server/v2/pilot/library";
@@ -32,7 +32,10 @@ function dayText(d: PilotCalendarDay): string {
       const optional = d.kind === "vacation_lesson" ? " (vacances : facultatif)" : "";
       if (d.when === "future") return `jeu prévu${optional}`;
       if (d.lessons.length === 0) return `pas de jeu disponible${optional}`;
-      return d.lessons.map((l) => `${l.titleFr} : ${statusFr(l.status, d.when)}${l.doneEarlier ? ` (${DONE_EARLIER_FR})` : ""}`).join(" ; ") + optional;
+      return (
+        d.lessons.map((l) => `${l.titleFr} : ${statusFr(l.status, d.when)}${l.notAssessed > 0 ? ` (${notAssessedFr(l.notAssessed)})` : ""}${l.doneEarlier ? ` (${DONE_EARLIER_FR})` : ""}`).join(" ; ") +
+        optional
+      );
     }
     case "weekend":
       return "week-end";

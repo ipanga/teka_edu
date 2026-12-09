@@ -219,6 +219,13 @@ describe("reference transitions", () => {
     // Skipping the last activity completes the run.
     const last = atCompare();
     expect(step(last, skip("plus-de-balles"))).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null });
+    // 07-D review MINOR-2: the snapshot itself lists the skipped keys and carries them through later transitions, so the
+    // « non évaluée » marks survive a reload or a resume.
+    expect(next.notAssessed).toEqual(["ecoute-chat"]);
+    const later = step(next, { type: "start", activityKey: LESSON.content.activities[1]!.key });
+    expect(later.notAssessed).toEqual(["ecoute-chat"]);
+    expect(step({ ...last, notAssessed: ["ecoute-chat"] }, skip("plus-de-balles")).notAssessed).toEqual(["ecoute-chat", "plus-de-balles"]);
+    expect(practice.notAssessed).toBeUndefined();
   });
 
   it("detects incoherent snapshots and orders snapshots by run key then revision", () => {

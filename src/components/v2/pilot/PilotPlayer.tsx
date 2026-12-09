@@ -74,10 +74,9 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   const [muted, setMuted] = useState(false);
   const [helpFor, setHelpFor] = useState<string | null>(null);
   const [exampleOpen, setExampleOpen] = useState(false);
-  // TEKA-V2-P07D: the activity whose instruction (prompt) sound could not be played, and the activities passed without
-  // a result in this session. Answers are never sent while the instruction is unheard (not-assessed rule).
+  // TEKA-V2-P07D: the activity whose instruction (prompt) sound could not be played. Answers are never sent while the
+  // instruction is unheard (not-assessed rule); the activities passed without a result come with the stored snapshot.
   const [unheard, setUnheard] = useState<string | null>(null);
-  const [skipped, setSkipped] = useState<readonly string[]>([]);
   const replayHintId = useId();
   const exampleId = useId();
   const sound = useSyncExternalStore(audio.subscribe, audio.getState, audio.getState);
@@ -294,8 +293,6 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
       announce(COPY.conflict);
       return;
     }
-    const t = request.transition;
-    if (t.type === "skip") setSkipped((keys) => (keys.includes(t.activityKey) ? keys : [...keys, t.activityKey]));
     if (isSnapshotForLesson(lesson, next) && isSnapshotCoherent(content, next)) autoPlay(next);
   };
 
@@ -327,7 +324,7 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
       <PilotCompletion
         lesson={content}
         actions={completionActions}
-        notAssessed={skipped}
+        notAssessed={shown.notAssessed}
         art={
           firstPicture && media.illustrations[mediaRefKey(firstPicture)] ? (
             <span className={["visual", "visual--image", styles.block].join(" ")}>

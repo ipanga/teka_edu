@@ -176,6 +176,8 @@ export const FAMILY_COPY = {
   runNone: "Pas encore commencée",
   runProgress: (index: number, count: number) => `En cours : activité ${Math.min(index + 1, count)} sur ${count}`,
   runComplete: "Terminée",
+  /** TEKA-V2-P07D (review MAJOR-1): the end was reached but nothing could be assessed (the sound did not play). */
+  runUnassessed: "Pas évaluée (le son n’a pas pu être joué) : à rejouer",
   start: "Commencer",
   resume: "Reprendre",
   replay: "Recommencer",
@@ -216,3 +218,6 @@ export const FAMILY_COPY = {
   lessonUpdated: "Oka a préparé une nouvelle version de ce jeu. Reviens au jardin pour la commencer.",
   lessonUpdatedBack: "Retour au jardin",
 } as const;
+
+/** TEKA-V2-P07D: a completed lesson where activities were passed without a result (the instruction's sound could not play). */
+export const notAssessedFr = (n: number) => `dont ${n} non évaluée${n > 1 ? "s" : ""}`;
