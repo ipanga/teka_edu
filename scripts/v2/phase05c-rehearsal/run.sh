@@ -499,27 +499,32 @@ journal_tag_from_end() { # journal_tag_from_end K: the tag of the K-th entry fro
   python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(e[-int(sys.argv[2])]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$1"
 }
 # catalog_snapshot FILE: the security-relevant catalog of every Teka schema (public, teka_v2, teka_v2_pilot, teka_v2_release,
-# teka_superadmin), by name and definition digest; ACL items SORTED (a dump + restore may reorder them); plus the journal.
+# teka_superadmin), by name and definition digest; ACL items SORTED (a dump + restore may reorder them) and a NULL ACL read as
+# its explicit default (acldefault: pg_dump drops an explicit ACL equal to the default, the restored copy then holds NULL);
+# CHECK constraints by name + columns only (r1 of 07-D: 13 of 694 CHECK expressions deparse differently after a pg_dump
+# round trip, e.g. re-parsed casts; every other constraint by its full definition); plus the journal.
 # Same shape as tests/integration/security-0029-rollback.test.ts catalog(), widened to all V2 schemas.
 catalog_snapshot() {
   pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" >"$1" <<'SQL'
 with ns as (select oid, nspname from pg_namespace where nspname in ('public', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release', 'teka_superadmin'))
 select json_build_object(
   'schemas', (select coalesce(json_agg(json_build_object('n', n.nspname, 'o', pg_get_userbyid(n.nspowner),
-      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(n.nspacl) i)) order by n.nspname), '[]')
+      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(n.nspacl, acldefault('n', n.nspowner))) i)) order by n.nspname), '[]')
     from pg_namespace n where n.nspname !~ '^pg_' and n.nspname <> 'information_schema'),
   'functions', (select coalesce(json_agg(json_build_object('sig', p.oid::regprocedure::text, 'd', md5(pg_get_functiondef(p.oid)), 'o', pg_get_userbyid(p.proowner),
-      'sd', p.prosecdef, 'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(p.proacl) i),
+      'sd', p.prosecdef, 'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(p.proacl, acldefault('f', p.proowner))) i),
       'c', md5(coalesce(obj_description(p.oid, 'pg_proc'), ''))) order by p.oid::regprocedure::text), '[]')
     from pg_proc p join ns on ns.oid = p.pronamespace where p.prokind in ('f', 'p')),
   'relations', (select coalesce(json_agg(json_build_object('n', c.oid::regclass::text, 'k', c.relkind, 'o', pg_get_userbyid(c.relowner), 'rls', c.relrowsecurity, 'force', c.relforcerowsecurity,
-      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(c.relacl) i),
+      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(c.relacl, acldefault((case when c.relkind = 'S' then 's' else 'r' end)::"char", c.relowner))) i),
       'c', md5(coalesce(obj_description(c.oid, 'pg_class'), ''))) order by c.oid::regclass::text), '[]')
     from pg_class c join ns on ns.oid = c.relnamespace),
   'columns', (select md5(coalesce(string_agg(concat_ws('|', a.attrelid::regclass::text, a.attname, format_type(a.atttypid, a.atttypmod), a.attnotnull,
       (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(a.attacl) i)), ';' order by a.attrelid::regclass::text, a.attnum), ''))
     from pg_attribute a join pg_class c on c.oid = a.attrelid join ns on ns.oid = c.relnamespace where a.attnum > 0 and not a.attisdropped),
-  'constraints', (select coalesce(json_agg(json_build_object('t', con.conrelid::regclass::text, 'n', con.conname, 'd', md5(pg_get_constraintdef(con.oid))) order by con.conrelid::regclass::text, con.conname), '[]')
+  'constraints', (select coalesce(json_agg(json_build_object('t', con.conrelid::regclass::text, 'n', con.conname, 'v', con.convalidated,
+      'd', case when con.contype = 'c' then 'check(' || coalesce((select string_agg(a.attname, ',' order by a.attnum) from pg_attribute a where a.attrelid = con.conrelid and a.attnum = any(con.conkey)), '') || ')'
+                else md5(pg_get_constraintdef(con.oid)) end) order by con.conrelid::regclass::text, con.conname), '[]')
     from pg_constraint con join ns on ns.oid = con.connamespace where con.conrelid <> 0),
   'triggers', (select coalesce(json_agg(json_build_object('t', tg.tgrelid::regclass::text, 'g', tg.tgname, 'd', md5(pg_get_triggerdef(tg.oid))) order by tg.tgrelid::regclass::text, tg.tgname), '[]')
     from pg_trigger tg join pg_class c on c.oid = tg.tgrelid join ns on ns.oid = c.relnamespace where not tg.tgisinternal),
