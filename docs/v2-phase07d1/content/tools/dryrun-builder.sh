@@ -51,8 +51,8 @@ st install-cand 0 - B install --package $W/pkg-cand --store $S
 st ledger-3 0 - B ledger --package $W/pkg-cand --ledger $W/ledger-2.json --out $W/ledger-3.json
 st cand-rebuild-nothing-to-publish 1 nothing_to_publish B build --month september --rev $C1 --media-root $RC --out $W/x3 --ledger $W/ledger-3.json --prior-store $S
 # 3. the 2026-09-03 edition-3 candidates (A1, A2): the builder has no edition-3 path (expected refusal, recorded)
-st baseline3-refused 1 ANY B build --month september --rev $C2 --media-root $RC --out $W/x4 --ledger $W/ledger-2.json --prior-store $S
-st baseline3-refused-flag 1 ANY B build --month september --rev $C2 --media-root $RC --out $W/x5 --ledger $W/ledger-2.json --prior-store $S --baseline-edition 2
+st baseline3-refused 1 ANY B build --month september --rev $C2 --media-root $RC --out $W/x4 --ledger $W/ledger-3.json --prior-store $S
+st baseline3-refused-flag 1 ANY B build --month september --rev $C2 --media-root $RC --out $W/x5 --ledger $W/ledger-3.json --prior-store $S --baseline-edition 2
 st nothing-written 0 - bash -c "! ls -d $W/x* 2>/dev/null | grep -q ."
 shasum -a 256 $W/ledger-*.json $W/pkg-*/release-manifest.json > "$RUN/SHA256SUMS"
 echo "$(awk -F"\t" '$6!="PASS"{f++} END{print "fails=" f+0 " steps=" NR}' "$RUN/steps.tsv") at=$(date -u +%FT%TZ)" > "$RUN/exit"
