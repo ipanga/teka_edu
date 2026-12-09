@@ -97,6 +97,14 @@ pilots under their historical keys); see `docs/v2-phase07b1/ops/README.md`.
    edition (editions ≥ 2 may differ by grade). An ordinary build still refuses any baseline change
    (`baseline_edition_changed`). `--baseline-edition 2` keeps its Phase 07-C behaviour (all three, resume allowed)
    and is refused once any baseline is past edition 1. Tests: `tests/unit/v2-p07d1-baseline-edition-n.test.ts`.
+   Review fixes (fresh-context review 2026-12-09): a baseline already at edition n keeps its declared edition-n file,
+   so another baseline can be corrected to edition n later on its own; declarations are read only from the
+   digest-named `release-<sha256>.json` files of `--prior-store` (a `--release-manifest` never declares one) and must
+   match their manifest (September, `inputs.baselineEdition` = edition, the grade's own key, version ≥ edition, source
+   on the convention); an edition-n path that is not a regular file (e.g. a symbolic link) is refused
+   (`baseline_invalid`). Limit: unlike edition 2, an edition-n file is not hash-pinned in code and the September
+   validator does not read it; the builder checks only grade, planned date, the declared hash and media pinning, so
+   the owner's review of that file (and of the commit given to `--rev`) is the content gate.
 2. **Month validator** (`scripts/v2/month.ts`, mode `full`) on that tree: calendar slots, objectives, kinds, rubric,
    cross-month duplicates. Must be OK with every row authored.
 3. **Pinning** exactly as the fixture publish tool does (`media-history.ts pinCandidates`): every requested

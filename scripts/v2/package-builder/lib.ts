@@ -829,8 +829,8 @@ export function baselineSourcesFromLedger(ledger: readonly LedgerEntry[], releas
 /**
  * Phase 07-D.1: --baseline-edition n >= 3, the explicit correction of baselines already at edition n-1. Every key named
  * (baselineKeys) must be a 2026-09-03 baseline whose ledger edition (baselineSourcesFromLedger) is exactly n-1, and its
- * edition-n source must exist in the exported tree; every baseline whose edition-n source exists must be named (no
- * silent extra correction). Returns the sources to pin (named grades at edition n, the others unchanged) or refuses.
+ * edition-n source must exist in the exported tree; every baseline below edition n whose edition-n source exists must
+ * be named (no silent extra correction; a baseline already at edition n keeps it, review 2026-12-09 finding 1). Returns the sources to pin (named grades at edition n, the others unchanged) or refuses.
  */
 export function baselineCorrectionPlan(o: { edition: number; keys: readonly string[]; current: BaselineSources; hashOf: (rel: string) => string | null }): { sources: BaselineSources; keys: Set<string> } {
   if (!Number.isInteger(o.edition) || o.edition < 3) return refuse("usage", "--baseline-edition");
@@ -851,7 +851,8 @@ export function baselineCorrectionPlan(o: { edition: number; keys: readonly stri
       if (!present) issues.push(`${key}:edition_${o.edition}_source_missing`);
       // The hash of the exported bytes is recorded in the declaration; septemberCandidates re-checks it when pinning.
       if (hash !== null) sources[grade] = { edition: o.edition, source: rel, sourceSha256: hash };
-    } else if (present) issues.push(`${key}:edition_${o.edition}_source_present_but_not_declared`);
+    } else if (present && cur < o.edition) issues.push(`${key}:edition_${o.edition}_source_present_but_not_declared`);
+    // A baseline already at edition n (declared earlier) keeps its declared source; its hash is re-checked when pinning.
   }
   if (issues.length > 0) refuse("baseline_edition_declaration", issues.join(" "));
   return { sources, keys: named };
@@ -922,11 +923,16 @@ export function releaseManifestFrom(bytes: Buffer): ReleaseHistoryEntry {
   const int = (v: unknown, min: number) => Number.isInteger(v) && (v as number) >= min;
   const corrections = (bc as unknown[]).map((x) => {
     const c = x as Record<string, unknown>;
-    if (!c || Object.keys(c).length !== 8 || typeof c.lessonKey !== "string" || typeof c.grade !== "string" || !int(c.edition, 3) || !int(c.versionNo, 2) || !int(c.supersedesVersionNo, 1) || c.supersedesVersionNo !== (c.versionNo as number) - 1 || !hex(c.contentPin) || typeof c.source !== "string" || !hex(c.sourceSha256))
+    if (!c || Object.keys(c).length !== 8 || typeof c.lessonKey !== "string" || !(PILOT_GRADES as readonly unknown[]).includes(c.grade) || !int(c.edition, 3) || !int(c.versionNo, 2) || !int(c.supersedesVersionNo, 1) || c.supersedesVersionNo !== (c.versionNo as number) - 1 || !hex(c.contentPin) || typeof c.source !== "string" || !hex(c.sourceSha256))
       return refuse("release_manifest_invalid", "baselineCorrection");
+    // Review 2026-12-09 finding 2: a declaration belongs to a September --baseline-edition build of that same edition,
+    // for the baseline key of its grade, at a version that can hold that edition.
+    const g = c.grade as PilotGrade;
+    if (raw.inputs?.month !== SEPTEMBER_MONTH || (raw.inputs as { baselineEdition?: unknown }).baselineEdition !== c.edition || c.lessonKey !== baselineKey(SEPTEMBER_BASELINE[g].source, g) || (c.versionNo as number) < (c.edition as number) || c.source !== baselineEditionSource(g, c.edition as number))
+      return refuse("release_manifest_invalid", "baselineCorrection:inconsistent");
     // A declaration names exactly one edition the package appended (same key, version and pin).
     if (!lessons.some((l) => l.lessonKey === c.lessonKey && l.versionNo === c.versionNo && l.contentPin === c.contentPin)) return refuse("release_manifest_invalid", "baselineCorrection:not_in_package");
-    return { lessonKey: c.lessonKey, grade: c.grade, edition: c.edition as number, versionNo: c.versionNo as number, supersedesVersionNo: c.supersedesVersionNo, contentPin: c.contentPin as string, source: c.source, sourceSha256: c.sourceSha256 as string };
+    return { lessonKey: c.lessonKey, grade: g, edition: c.edition as number, versionNo: c.versionNo as number, supersedesVersionNo: c.supersedesVersionNo, contentPin: c.contentPin as string, source: c.source, sourceSha256: c.sourceSha256 as string };
   });
   return { sha256: sha256(bytes), month: typeof raw.inputs?.month === "string" ? raw.inputs.month : null, mediaManifestSha256: pkg.mediaManifestSha256, lessons, baselineCorrections: corrections };
 }
@@ -1024,6 +1030,14 @@ export function baselineChangeIssues(editions: Assembled["editions"]): string[] 
   return editions.filter((e) => keys.has(e.lessonKey) && e.supersedes !== null).map((e) => `${e.lessonKey}@${e.versionNo}:supersedes_${e.supersedes!.versionNo}`);
 }
 
+const isLink = (f: string) => {
+  try {
+    return lstatSync(f).isSymbolicLink();
+  } catch {
+    return false;
+  }
+};
+
 export async function buildMonth(o: BuildMonthOptions) {
   // Minor 10: never build "against nothing" by omission. Earlier manifests feed the O-3 re-bind check.
   if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
@@ -1078,7 +1092,9 @@ export async function buildMonth(o: BuildMonthOptions) {
       else {
         const hashOf = (rel: string) => {
           const f = path.join(o.exportRoot, rel);
-          return existsSync(f) && lstatSync(f).isFile() ? sha256(readFileSync(f)) : null;
+          if (!existsSync(f) && !isLink(f)) return null;
+          if (!lstatSync(f).isFile()) return refuse("baseline_invalid", `${rel}: not a regular file`);
+          return sha256(readFileSync(f));
         };
         const plan = baselineCorrectionPlan({ edition: correctionEdition, keys: o.baselineKeys ?? [], current, hashOf });
         baselineSources = plan.sources;

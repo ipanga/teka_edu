@@ -45,6 +45,32 @@ Page (French, static, no script, CSP `default-src 'none'`): `…/phase07d1/conte
   candidates (A1, A2) are refused** (`baseline_invalid`; with the flag `baseline_edition_ledger`): the builder has no
   edition-3 path. Adding one is a reviewed builder change (not done). run-1: baseline steps used a stale ledger
   (script bug), see `run-1.NOTE`.
+- **Update 2026-12-09, builder edition-n path (commit 5cdc132, dry-run fix d8dffce).** The builder now builds edition
+  n >= 3 of a 2026-09-03 baseline only by explicit declaration: `--baseline-edition <n> --baseline-key <key>…`, source
+  `content/v2/pilot/<file>-edition-<n>.json`, each named key at ledger edition exactly n-1, every baseline with an
+  edition-n file named; the package is exactly those keys at latest+1 (resume closed); the declaration is recorded in
+  `release-manifest.json` `inputs.baselineCorrections` and later ordinary builds derive the edition from it
+  (`docs/v2-phase07b/ops/PACKAGE-BUILDER.md` 0f). Tests `tests/unit/v2-p07d1-baseline-edition-n.test.ts` (9; all 9 fail
+  on the previous builder, `…/checks/edition-n-fail-before/`; the old CLI refused `--baseline-edition 3` as usage).
+  Checks `…/checks/edition-n-r2/`: tsc 0, eslint 0, builder unit 74/74, full unit 1815/1815. Dry run
+  `…/builder-dryrun/run-4/` **29/29 steps as expected**: the 8 September candidates as v2 (same package digest
+  `f53ffa32…` as run-2) and **A1/A2 as edition 3** (`pilot.ps.les-mots-du-jardin@3`, `pilot.ms.le-panier-d-oka@3`
+  superseding 2, `built_unapproved`, 3 new clips pinned = renders): all 10 candidate lessons (16 corrections, 16/16 new
+  clips) built, none published. Refused as designed: no flag (`nothing_to_publish`), flag 2, n = 4, MS not declared,
+  no key, stale ledger, no edition-3 source, a second edition 3; after edition 3 an ordinary build is
+  `nothing_to_publish`, without the edition-3 file `baseline_invalid`, with the older ledger `ledger_stale`. The
+  edition-3 files exist only in the local dry-run commit object; `content/` on the branch is unchanged. run-3 is
+  invalid (script bug: new paths not added to the commit), see `run-3.NOTE`. Page regenerated (`…/site/`; previous
+  page kept as `…/site-r1-before-edition3/`).
+  Fresh-context reviewer session (read the diff 8ec680f..d8dffce and the builder code, ran the 3 baseline test files;
+  did not run real builds, install/ledger/verify or the validator against an edition-n file): no path to an
+  undeclared edition or older content found; 1 major (fail-closed) + 3 minor findings, all addressed in the review-fix
+  commit: a later edition-3 correction of another baseline was blocked (fixed); declarations were accepted from any
+  `--release-manifest` path and checked loosely (now only from `--prior-store` release files, consistency-checked);
+  edition-n content is not hash-pinned in code (documented limit: owner review of the file is the gate); a symlinked
+  edition-n file escaped the undeclared check (now refused). The 3 new tests for these fail on d8dffce
+  (`…/checks/edition-n-review-fail-before/`). The CLI-only rule (declarations stripped from `--release-manifest`) has
+  no unit test. The fixes were not re-reviewed by a fresh session.
 
 ## 2. The 30 other wording proposals (proposal; the owner decides)
 
@@ -91,4 +117,4 @@ Kept: 54/54 re-hashed, 46 + 8, 0 problems; the 46 still tracked in Git (`tools/c
 ## Not verified
 
 No listening; no educator review; pictures judged only by id/alt text and an agent look; no player/browser run of
-the candidate lessons; no publication or DB load of the candidate package; baseline edition 3 not buildable.
+the candidate lessons; no publication or DB load of the candidate packages (edition 3 included).

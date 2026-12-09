@@ -12,7 +12,7 @@
  * Offline; the edition-3 sources here are FICTIONAL (edition 2 with a changed title), never real content.
  */
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -126,6 +126,9 @@ describe("edition n >= 3: helpers", () => {
     expect(d({ current: ok.sources }).detail).toBe(`${KEYS[0]}:ledger_edition_3_not_2 ${KEYS[1]}:ledger_edition_3_not_2`);
     expect(d({ current: baselineSourcesFromLedger(LEDGER_V1) }).code).toBe("baseline_edition_declaration");
     expect(d({ edition: 2 }).code).toBe("usage");
+    // Review 2026-12-09 finding 1: PS and MS already at edition 3 (their files present), GS corrected later on its own.
+    const later = baselineCorrectionPlan({ edition: 3, keys: [KEYS[2]!], current: ok.sources, hashOf: (rel) => (rel.endsWith("-edition-3.json") ? h("e") : null) });
+    expect([later.sources.PS, later.sources.MS, later.sources.GS.edition]).toEqual([ok.sources.PS, ok.sources.MS, 3]);
   });
   it("package: exactly the named keys, each after its latest version, never with an earlier pin", () => {
     const ledger = [...LEDGER_V1, ...LEDGER_V2];
@@ -139,9 +142,13 @@ describe("edition n >= 3: helpers", () => {
   it("release manifests: a declaration must name an edition of the same package, and be well formed", () => {
     const lessons = [{ lessonKey: KEYS[0]!, versionNo: 3, contentPin: h("3") }];
     const c = { lessonKey: KEYS[0]!, grade: "PS", edition: 3, versionNo: 3, supersedesVersionNo: 2, contentPin: h("3"), source: baselineEditionSource("PS", 3), sourceSha256: h("e") };
-    const doc = (bc: unknown) => Buffer.from(JSON.stringify({ schema: "teka-v2-production-release-manifest/1", inputs: { month: "2026-09", baselineCorrections: bc }, package: { mediaManifestSha256: h("5"), lessons } }));
+    const doc = (bc: unknown) => Buffer.from(JSON.stringify({ schema: "teka-v2-production-release-manifest/1", inputs: { month: "2026-09", baselineEdition: 3, baselineCorrections: bc }, package: { mediaManifestSha256: h("5"), lessons } }));
     expect(releaseManifestFrom(doc([c])).baselineCorrections).toEqual([c]);
-    for (const bad of [[], [{ ...c, contentPin: h("4") }], [{ ...c, edition: 2 }], [{ ...c, supersedesVersionNo: 1 }], [{ ...c, extra: 1 }], "x"])
+    // Review 2026-12-09 finding 2: edition other than the build's, another grade's key, an unknown grade, a version
+    // below the edition, a source off the convention.
+    const ms = { ...c, grade: "MS" };
+    const off = { ...c, source: "content/v2/pilot/elsewhere.json" };
+    for (const bad of [[], [{ ...c, contentPin: h("4") }], [{ ...c, edition: 2 }], [{ ...c, supersedesVersionNo: 1 }], [{ ...c, extra: 1 }], "x", [{ ...c, edition: 4, source: baselineEditionSource("PS", 4) }], [ms], [{ ...c, grade: "CP" }], [off]])
       expect(() => releaseManifestFrom(doc(bad))).toThrow(expect.objectContaining({ code: "release_manifest_invalid" }));
   });
 });
@@ -266,6 +273,17 @@ describe.skipIf(!existsSync(path.join(SEPTEMBER_ROOT, "manifest.json")))("editio
     expect((await refusal(buildMonth(opts("stale3", { ledger: ledger2, prior: prior3, releases: releases3 })))).code).toBe("ledger_stale");
     expect((await refusal(buildMonth(opts("nohistory", { ledger: ledger3, prior: prior2, releases: releases2 })))).code).toBe("baseline_edition_unknown");
     for (const n of ["after", "changed", "again3", "stale3", "nohistory"]) gone(n);
+    // Review 2026-12-09 finding 1: GS corrected later, on its own, while PS and MS are already at edition 3.
+    const e3gs = exportOf("e3gs", { PS: "Les mots du jardin (fictif 3)", MS: "Le panier d'Oka (fictif 3)", GS: "Les coquillages d'Oka (fictif 3)" });
+    const gs = path.join(work, "gs3");
+    const rgs = await buildMonth(opts("gs3", { exportRoot: e3gs, ledger: ledger3, prior: prior3, releases: releases3, baselineEdition: 3, baselineKeys: [KEYS[2]!] }));
+    expect([rgs.editions, (await editionsOf(gs)).map((e) => [e.lessonKey, e.versionNo])]).toEqual([1, [[KEYS[2], 3]]]);
+    // Finding 4: an edition-n file that is a symbolic link is refused, never treated as absent.
+    const linked = exportOf("linked", { PS: "Les mots du jardin (fictif 3)", MS: "Le panier d'Oka (fictif 3)" });
+    symlinkSync(path.join(linked, e3path("PS", 3)), path.join(linked, e3path("GS", 3)));
+    const ln = await refusal(buildMonth(opts("linked3", { exportRoot: linked, ledger: ledger3, prior: prior3, releases: releases3, baselineEdition: 3, baselineKeys: [KEYS[2]!] })));
+    expect([ln.code, ln.detail]).toEqual(["baseline_invalid", `${e3path("GS", 3)}: not a regular file`]);
+    gone("linked3");
     // The playable edition-2 sources were not touched.
     for (const g of GRADES) expect(createHash("sha256").update(readFileSync(path.join(ROOT, SEPTEMBER_BASELINE_EDITION_2[g].source))).digest("hex")).toBe(SEPTEMBER_BASELINE_EDITION_2[g].sourceSha256);
   }, 900_000);

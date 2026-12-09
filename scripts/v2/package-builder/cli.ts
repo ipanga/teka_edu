@@ -52,7 +52,7 @@ import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
 import { placeholderLesson, SYNTHETIC_KEY_PREFIX, SYNTHETIC_MONTH, writeFictionalRoot } from "./synthetic";
 import { assemblePackage, calendarFacts, firstReleaseConflicts, loadSourceMedia, writePackage, type ReleaseInputs } from "./lib";
-import { BuildRefused, buildMonth, releaseFileName, releaseManifestFrom, releasesOfStore, uniqueReleases, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { BuildRefused, buildMonth, releaseFileName, releaseManifestFrom, releasesOfStore, uniqueReleases, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest, type ReleaseHistoryEntry } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
@@ -121,6 +121,15 @@ function readLedger(file: string | undefined) {
   return { pins: parseLedger(bytes.toString("utf8")), sha: sha256(bytes) };
 }
 
+/**
+ * Review 2026-12-09 finding 2: baseline-edition declarations are trusted only from the digest-named release files of
+ * a --prior-store (written by install). A --release-manifest (legacy, any path) never declares a baseline edition.
+ */
+function withoutDeclarations(r: ReleaseHistoryEntry): ReleaseHistoryEntry {
+  const { baselineCorrections: _ignored, ...rest } = r;
+  return rest;
+}
+
 async function build(argv: readonly string[]) {
   const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition", "--baseline-key", "--release-manifest", "--unpublished-release", "--new-key"]);
   const monthName = one(a, "--month");
@@ -134,7 +143,7 @@ async function build(argv: readonly string[]) {
   // Review MINOR-6/8: an official correction build reads its history from the append-only store, never from a
   // hand-picked subset of manifests.
   if (!a["--first-release"] && !a["--prior-store"]) throw new BuildRefused("prior_store_required", "--prior-store <abs release store> (its release-<sha256>.json files are the release history), or --first-release");
-  const releases = uniqueReleases([...(a["--prior-store"] ?? []).flatMap((s) => releasesOfStore(s)), ...(a["--release-manifest"] ?? []).map((f) => releaseManifestFrom(readFileSync(f)))]);
+  const releases = uniqueReleases([...(a["--prior-store"] ?? []).flatMap((s) => releasesOfStore(s)), ...(a["--release-manifest"] ?? []).map((f) => withoutDeclarations(releaseManifestFrom(readFileSync(f))))]);
   const exp = exportRevision(one(a, "--rev"), monthName);
   try {
     const r = await buildMonth({
