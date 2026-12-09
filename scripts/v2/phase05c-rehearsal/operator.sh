@@ -442,12 +442,28 @@ b2_wrong_tag_later() { # a pin to a LATER (non-existent) tag than the tree's jou
 }
 # The owner-reviewed escape hatch: with the applied 0026 digest changed, --accept-changed-applied must list EXACTLY that tag. A wrong
 # list is refused; the exact list is accepted (nothing pending: applied 0). The original digest is put back afterwards (always).
+# Phase 07-D.1: journal rows the production DB tools PIN by identity (scripts/db/production/production-db.ts): created_at ->
+# the target issue a changed hash raises. A changed pinned row is refused by the TARGET check (before any digest
+# comparison) and can never be accepted by --accept-changed-applied. A later pinned migration adds its line here.
+declare -A B2_PINNED=(
+  [1797400000000]="migration journal records 0030 with an unreviewed hash; teka_superadmin is present but the journal does not record the reviewed 0030"
+  [1797500000000]="migration journal records 0031 with an unreviewed hash; teka_v2_pilot.attempt_not_assessed is present but the journal does not record the reviewed 0031"
+)
+# Extra issue when a pinned row is changed while a LATER pinned migration is recorded on top of it (0031 needs the reviewed 0030).
+declare -A B2_PINNED_ABOVE=( [1797400000000]="the journal records 0031 without the reviewed 0030" )
+b2_head_created_at() { rbsql -c "select max(created_at) from drizzle.__drizzle_migrations"; }
 b2_accept_changed() {
   local id orig rc=0 out bk; bk=$(cat "$RUN/backups/b2/db.dump.age.sha256")
-  id=$(rbsql -c "select id from drizzle.__drizzle_migrations order by id desc offset 1 limit 1")
+  # The most recent applied migration that is NOT pinned (07-D.1: at a 0031 head the second-to-last row, 0030, is pinned).
+  local pins; pins=$(printf '%s ' "${!B2_PINNED[@]}")
+  local pick; pick=$(python3 -I -c 'import json,sys
+e=json.load(open(sys.argv[1]))["entries"]; pins={int(x) for x in sys.argv[2].split()}
+i=[k for k in range(len(e) - 2, 0, -1) if e[k]["when"] not in pins][0]
+print(e[i]["when"], e[i]["tag"], e[i - 1]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$pins") || return 1
+  local at tag wrong; read -r at tag wrong <<<"$pick"
+  id=$(rbsql -c "select id from drizzle.__drizzle_migrations where created_at = $at")
   orig=$(rbsql -c "select hash from drizzle.__drizzle_migrations where id = $id")
-  local tag; tag=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-2]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")
-  local wrong; wrong=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-3]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  echo "changed applied row: $tag (created_at $at); wrong accept list: $wrong"
   rb_journal "$RUN/opwork/j.accept.orig"
   rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
   { b2_refused b2_accept_wrong_list 'refused: digest_mismatch' prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$wrong" &&
@@ -471,8 +487,11 @@ b2_tamper() {
   # Phase 07-D (r4, review MINOR-1): a changed 0030 row is refused EARLIER, by the target check (teka_superadmin is tied
   # to the reviewed 0030 journal row), before the migrator compares applied digests. Its refusal is matched as the whole
   # line, issues and order exact; any other changed row must still give the migrator's digest_mismatch.
-  if [ "$at" = 1797400000000 ]; then
-    rx='^\[production-db\] refused: target_refused: migration journal records 0030 with an unreviewed hash; teka_superadmin is present but the journal does not record the reviewed 0030$'
+  if [ -n "${B2_PINNED[$at]:-}" ]; then
+    # Phase 07-D.1: the pinned rows' issues (B2_PINNED), plus the issue of a later pinned row recorded on top of it.
+    local msg="${B2_PINNED[$at]}"
+    [ -n "${B2_PINNED_ABOVE[$at]:-}" ] && [ "$(b2_head_created_at)" != "$at" ] && msg="$msg; ${B2_PINNED_ABOVE[$at]}"
+    rx="^\\[production-db\\] refused: target_refused: $(printf '%s' "$msg" | sed 's/[.[\*^$()+?{|]/\\&/g')\$"
   else
     rx='^\[production-db\] refused: digest_mismatch: applied file\(s\) changed since they were applied: [0-9]{4}_[a-z0-9_]+; '
   fi
