@@ -269,6 +269,27 @@ The lab is `docs/v2-phase07c/ops/lab/{Dockerfile,run-lab.sh,lab-tests.sh}`: one 
 - a local stub HTTP endpoint for heartbeats;
 - a `ReadWritePaths` drop-in for the stand-in.
 
+Rerun with the Phase 07-D tool (Phase 07-D.1 release stream, 2026-12-09). Evidence:
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07d1/release/`.
+- `systemd-lab-r8-unchanged-9751441/`: the unchanged 07-C lab on the 07-D tool, **78/80**.
+  - Both failures are in `offsite_pull_by_ledger_versions`. The cause is a 07-D change to the S3 **stand-in**, not to the
+    tool: the current version of a key is now `<key>` itself.
+  - So the lab's in-place byte flip now corrupts the only pushed version of that object.
+  - Before, the stand-in kept a separate pristine copy, so the ledger pull passed although the object was corrupt.
+- Commit `36a04df`: the ledger pull must now flag exactly that object (`remote_digest_mismatch`), then pass once the
+  object is repaired.
+- Test fix: `forged_metadata_caught_by_pinned_verify` passed for the wrong reason in r6 and r7. It used `--snapshot all`
+  with a pin, which is refused as `usage`. It now pins `latest` and requires `object_altered` on the forged object.
+- 24 new steps cover the 07-D behaviours (concurrent re-put same/forge, `pull --ledger` skip/attention, NOTE-3 refusal,
+  unversioned `put_no_version_id`/`adopt_no_version_id`, `s3_put_unparseable`).
+- Result: r10 (`36a04df`) **104/104**.
+- **Incident:** the privileged lab's `systemd-binfmt.service` cleared the Docker Desktop VM's binfmt handlers. That
+  removed **Rosetta amd64** from about 09:04 UTC: amd64 builds and containers now fail with `exec format error`.
+  Rehearsal r6 failed on this.
+  - Fix (`2fa882d`): the unit and the binfmt_misc mount/automount are masked in the lab image, and a lab step asserts it.
+  - Result: r11 **105/105**, with the binfmt entries identical before and after the run (`binfmt/`).
+  - **Rosetta is still missing.** Restoring it needs a Docker Desktop restart, which also restarts `:3006` (owner, §0.5).
+
 Rerun after the third-review fix (commit `e1bc175`): `…/phase07c/ops/systemd-lab-r7-review3-e1bc175/`: `exit` =
 `lab exit=0`, **80/80 PASS** (same steps as r6, with `--min-retain-days 400` in the check arguments). The short-lock,
 forged-adoption, `etag_not_md5`, `remote_not_in_ledger` and hidden-key pull cases are covered by unit tests only, not
