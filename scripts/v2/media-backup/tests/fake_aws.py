@@ -12,6 +12,8 @@ $FAKE_S3_RACE_REPUT=same|forge (Phase 07-D, TD-30): right after each put, a SECO
 the caller's verification HEAD, without lock headers (a concurrent re-put by a holder of the write credential): `same`
 re-puts the same bytes and metadata; `forge` puts other bytes of the same size with the original x-amz-meta-sha256.
 get-object-retention accepts --version-id (the retention of that version).
+$FAKE_S3_UNVERSIONED=1 (Phase 07-D review MINOR-5): put-object and head-object report no VersionId (an unversioned
+bucket). $FAKE_S3_PUT_STDOUT_GARBAGE=1: put-object stores the object but prints output that is not JSON.
 Versioned bucket model: every put creates a new VersionId (v1, v2, ... per key; the bytes and metadata of each version
 are kept as <key>.__ver.<id>[.__meta.json]); the current version is <key> + <key>.__meta.json. HEAD reports VersionId
 and an ETag computed from the CURRENT bytes (MD5, as S3 for a single-part upload without SSE-KMS/SSE-C), so even a byte
@@ -68,7 +70,10 @@ def main(argv):
                 etag = '"' + hashlib.md5(fh.read()).hexdigest() + '"'
             if os.environ.get("FAKE_S3_MULTIPART_ETAG"):
                 etag = etag[:-1] + '-2"'  # what a multipart upload (or SSE-KMS) would report
-            print(json.dumps({"ContentLength": os.path.getsize(obj), "ETag": etag, "VersionId": m.get("version"), "Metadata": m.get("Metadata", {}), "ObjectLockMode": m.get("mode"), "ObjectLockRetainUntilDate": m.get("until")}))
+            d = {"ContentLength": os.path.getsize(obj), "ETag": etag, "VersionId": m.get("version"), "Metadata": m.get("Metadata", {}), "ObjectLockMode": m.get("mode"), "ObjectLockRetainUntilDate": m.get("until")}
+            if os.environ.get("FAKE_S3_UNVERSIONED"):
+                del d["VersionId"]
+            print(json.dumps(d))
             return 0
         if op == "put-object":
             n = int(open(os.path.join(ROOT, "puts")).read()) if os.path.exists(os.path.join(ROOT, "puts")) else 0
@@ -115,7 +120,13 @@ def main(argv):
                 json.dump(rec2, open(meta, "w"))
                 with open(obj, "wb") as fh:
                     fh.write(other)
-            print(json.dumps({"ETag": '"' + hashlib.md5(body).hexdigest() + '"', "VersionId": version}))
+            if os.environ.get("FAKE_S3_PUT_STDOUT_GARBAGE"):
+                print("<html>proxy error</html>")
+                return 0
+            d = {"ETag": '"' + hashlib.md5(body).hexdigest() + '"', "VersionId": version}
+            if os.environ.get("FAKE_S3_UNVERSIONED"):
+                del d["VersionId"]
+            print(json.dumps(d))
             return 0
         if op == "get-object-retention":
             if not os.path.isfile(obj):

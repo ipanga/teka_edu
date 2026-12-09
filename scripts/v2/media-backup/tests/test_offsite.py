@@ -381,8 +381,9 @@ class Scale(OffsiteBase):
         f = out["pushed"]
         self.assertGreater(f, 5)
         ops = self.ops(self.calls())
-        # 1 listing, then per new file: HEAD (never overwrite) + PUT + HEAD (verify) + get-object-retention.
-        self.assertEqual(len(ops), 1 + 4 * f, ops)
+        # 1 listing, then per new file: HEAD (never overwrite) + PUT + HEAD (verify the put's version) + HEAD (current
+        # version, Phase 07-D review MINOR-4) + get-object-retention.
+        self.assertEqual(len(ops), 1 + 5 * f, ops)
         self.assertEqual((ops.count("ls"), ops.count("put-object"), ops.count("get-object-retention")), (1, f, f))
         for _ in range(2):
             code, out = self.push_s3()
@@ -394,7 +395,7 @@ class Scale(OffsiteBase):
         self.assertEqual(code, 0, out)
         k = out["pushed"]
         calls = self.calls()
-        self.assertEqual(len(calls), 1 + 4 * k, self.ops(calls))
+        self.assertEqual(len(calls), 1 + 5 * k, self.ops(calls))
         self.assertLess(k, f)
         self.assertEqual(out["snapshotSha256"], new_sha)
         put_keys = [c[c.index("--key") + 1] for c in calls if "put-object" in c]
