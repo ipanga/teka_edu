@@ -7,7 +7,7 @@ WORD, NUMBER, PUNCT, QOPEN, QCLOSE, SPACE = "word", "number", "punct", "qopen", 
 
 APOS = "'’"
 _TOKEN_RE = re.compile(
-    r"(?P<number>\d+)"
+    r"(?P<number>\d+(?:ères|ère|èmes|ème|ers|er|res|re|es|e|è)(?![^\W\d_])|\d+)"
     r"|(?P<word>(?i:aujourd['’]hui|presqu['’]île|quelqu['’]un)"
     r"|(?i:jusqu|lorsqu|puisqu|quoiqu|qu|[cdjlmnst])['’](?=[^\W\d_])"
     r"|[^\W\d_]+(?:[-‐][^\W\d_]+)*)"
