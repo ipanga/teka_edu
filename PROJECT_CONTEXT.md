@@ -2,7 +2,9 @@
 
 ## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07, Phase 06-C)
 
-**Latest (2026-12-09, Phase 07-D):** product quality on `claude/v2-phase07d-quality` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: audio recovery and no assessment without sound in the player, onboarding navigation and accessibility, versioned narration pipeline with a before/after listening page (port 4397), September reconciliation, builder and release tooling closure (rehearsal to 0030). Owner guide `docs/v2-phase07d/GUIDE-PROPRIETAIRE-07D.md`. See `docs/v2-phase07d/README.md`.
+**Latest (2026-12-09, Phase 07-D.1):** targeted corrections on `claude/v2-phase07d1-corrections` (local, tag `v2-phase07d1-candidate`), PASS WITH BLOCKERS, stopped at the owner gate: rollback-compatible not-assessed storage (migration 0031 + enforced preflight), audio-dependent assessment policy, narration rules d1.1, 16 September corrections as candidate editions, small-screen UI fixes. Owner guide `docs/v2-phase07d1/GUIDE-PROPRIETAIRE-07D1.md`. See `docs/v2-phase07d1/README.md`.
+
+**Previous (2026-12-09, Phase 07-D):** product quality on `claude/v2-phase07d-quality` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: audio recovery and no assessment without sound in the player, onboarding navigation and accessibility, versioned narration pipeline with a before/after listening page (port 4397), September reconciliation, builder and release tooling closure (rehearsal to 0030). Owner guide `docs/v2-phase07d/GUIDE-PROPRIETAIRE-07D.md`. See `docs/v2-phase07d/README.md`.
 
 **Previous (2026-12-08, Phase 07-C):** final consolidation on `claude/v2-phase07c-final` (local), PASS WITH BLOCKERS, stopped at the owner acceptance gate: local Superadmin console (0030) and security hardening (0029) on fixture databases only, new class starts fresh, audio acceptance package (port 4397) and owner guide `docs/v2-phase07c/GUIDE-PROPRIETAIRE-07C.md`. See `docs/v2-phase07c/README.md`.
 
