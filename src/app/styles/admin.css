@@ -17,6 +17,21 @@
 .sa-nav a[aria-current="page"] { background: var(--oka-sun-soft); border-color: var(--oka-line); box-shadow: var(--oka-lift-adult); }
 .sa-nav a:focus-visible { outline: 3px solid var(--oka-focus); outline-offset: 2px; }
 .sa-nav-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--oka-line-soft); padding-top: 8px; }
+/* TEKA-V2-P07D1 (TD-35): module menu collapsible on phones (AdminNav.tsx). The button exists only once the page is
+   hydrated ([data-collapsible]); without JavaScript the menu stays open. Above 760 px nothing changes. */
+.sa-nav-panel { display: grid; gap: 8px; }
+.sa-nav-toggle { display: none; }
+@media (max-width: 760px) {
+  .sa-nav[data-collapsible] .sa-nav-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--oka-line-soft); background: var(--oka-paper); color: var(--oka-ink); font: inherit; font-weight: 700; text-align: start; cursor: pointer; }
+  .sa-nav[data-collapsible] .sa-nav-toggle:hover { background: var(--oka-leaf-soft); }
+  .sa-nav[data-collapsible] .sa-nav-toggle:focus-visible { outline: 3px solid var(--oka-focus); outline-offset: 2px; }
+  .sa-nav[data-collapsible] .sa-nav-toggle .icon { flex: none; transition: transform 160ms ease; }
+  .sa-nav[data-collapsible][data-open] .sa-nav-toggle .icon { transform: rotate(180deg); }
+  .sa-nav[data-collapsible]:not([data-open]) .sa-nav-panel { display: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .sa-nav[data-collapsible] .sa-nav-toggle .icon { transition: none; }
+}
 .sa-main { width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(18px, 3vw, 36px) clamp(14px, 3vw, 36px) 72px; min-width: 0; }
 .sa-title { overflow-wrap: anywhere; font-weight: 800; color: var(--oka-ink); }
 .sa .card { background: var(--oka-paper); border: 2px solid var(--oka-line-soft); border-radius: var(--oka-radius-adult); box-shadow: var(--oka-lift-adult); }
@@ -60,6 +75,17 @@
 /* Wide tables (audit journal): keep columns readable on phones; the .table-wrap scrolls horizontally instead. */
 .sa .sa-wide { min-width: 760px; }
 .sa .sa-wide td { overflow-wrap: break-word; }
+/* TEKA-V2-P07D1 (TD-35): a wide table becomes one card per row at ≤ 600 px (journal d’audit); same cells, same order. */
+.sa-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sa-card { border: 2px solid var(--oka-line-soft); border-radius: 14px; padding: 12px 14px; background: var(--oka-paper); }
+.sa-card .sa-kv { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.sa-kv-row { display: contents; }
+.sa-card .sa-kv-row { display: grid; grid-template-columns: minmax(6.5em, max-content) minmax(0, 1fr); gap: 2px 12px; }
+.sa-cards-only { display: none; }
+@media (max-width: 600px) {
+  .sa-cards-only { display: grid; }
+  .sa-table-only { display: none; }
+}
 /* TEKA-V2-P07D: an action button in a table cell keeps its words on one line (it was squeezed to 41 x 274 px on phones;
    the table wrapper scrolls instead). */
 .sa td .btn { white-space: nowrap; }

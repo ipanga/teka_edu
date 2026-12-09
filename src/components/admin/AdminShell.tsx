@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdminNav, type AdminNavItem } from "@/components/admin/AdminNav";
 import { RouteFocus } from "@/components/editorial/RouteFocus";
 import { SignOutButton } from "@/components/shell/SignOutButton";
 import { Brand } from "@/components/ui/Brand";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 
 export type AdminSection = "tableau" | "foyers" | "inscriptions" | "programme" | "lecons" | "medias" | "roles" | "publication" | "journal" | "sauvegardes";
 
-const NAV: { id: AdminSection; href: string; label: string; icon: IconName }[] = [
+const NAV: (AdminNavItem & { id: AdminSection })[] = [
   { id: "tableau", href: "/admin", label: "Tableau de bord", icon: "chart" },
   { id: "foyers", href: "/admin/foyers", label: "Foyers et comptes", icon: "home" },
   { id: "inscriptions", href: "/admin/inscriptions", label: "Inscriptions et classes", icon: "users" },
@@ -48,25 +49,19 @@ export function AdminShell({ current, children }: { current: AdminSection; child
           </div>
         </header>
         <div className="sa-body">
-          <nav className="sa-nav" aria-label="Modules de la superadministration">
-            <ul>
-              {NAV.map((n) => (
-                <li key={n.id}>
-                  <Link href={n.href} aria-current={current === n.id ? "page" : undefined}>
-                    <Icon name={n.icon} />
-                    <span>{n.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="sa-nav-foot">
-              <Link href="/app/compte" className="sa-account">
-                <Icon name="user" />
-                <span>Mon compte et sécurité</span>
-              </Link>
-              <SignOutButton />
-            </div>
-          </nav>
+          <AdminNav
+            items={NAV}
+            current={current}
+            foot={
+              <>
+                <Link href="/app/compte" className="sa-account">
+                  <Icon name="user" />
+                  <span>Mon compte et sécurité</span>
+                </Link>
+                <SignOutButton />
+              </>
+            }
+          />
           <main id="main" className="sa-main view" tabIndex={-1}>
             {children}
           </main>

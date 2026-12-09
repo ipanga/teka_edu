@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { AdminShell, SaTitle } from "@/components/admin/AdminShell";
 import { fmtDateTime, shortRef } from "@/components/admin/format";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
@@ -30,6 +31,32 @@ function filterQuery(sp: Record<string, string | string[] | undefined>): URLSear
 
 /** Metadata is shown by its keys only (values may name targets of other areas); the SQL read already excludes secrets. */
 const metaKeys = (m: unknown) => (m && typeof m === "object" && !Array.isArray(m) ? Object.keys(m).sort().join(", ") : "");
+
+const COLUMNS = ["Date", "Action", "Résultat", "Auteur", "Cible", "Motif / détails"] as const;
+
+/** The six cells of one event, shared by the table and the phone cards (same data, nothing more). */
+function auditCells(e: AuditEventView): ReactNode[] {
+  return [
+    fmtDateTime(e.occurredAt),
+    <code key="a">{e.action}</code>,
+    OUTCOME_FR[e.outcome],
+    <>
+      {ACTOR_FR[e.actorType]}
+      {e.actorUserId ? (
+        <>
+          {" "}
+          <code className="hash">{shortRef(e.actorUserId)}</code>
+        </>
+      ) : null}
+      {e.actorLabel && e.actorType !== "adult" ? ` · ${e.actorLabel}` : ""}
+    </>,
+    e.targetType ? `${e.targetType}${e.targetId ? ` · ${e.targetId.length > 40 ? shortRef(e.targetId) : e.targetId}` : ""}` : "—",
+    <>
+      {e.reason ?? ""}
+      {metaKeys(e.metadata) ? <span className="hint"> ({metaKeys(e.metadata)})</span> : null}
+    </>,
+  ];
+}
 
 /**
  * Module 9: restricted audit records, read by the SECURITY stream's public.teka_admin_audit_page (migration 0029):
@@ -90,46 +117,44 @@ export default async function AdminAudit({ searchParams }: { searchParams: Promi
         {d.kind === "read" && d.r.status === "ok" ? (
           <section className="card stack" aria-labelledby="audit-h">
             <h2 id="audit-h">Événements ({events.length} sur cette page, du plus récent au plus ancien)</h2>
-            <div className="table-wrap" role="region" aria-labelledby="audit-h" tabIndex={0}>
+            {/* TEKA-V2-P07D1 (TD-35): the same rows twice, from the same cells: a table above 600 px, cards on phones (admin.css
+                .sa-cards-only / .sa-table-only; the hidden one is display:none, so it is neither seen nor read). */}
+            <div className="table-wrap sa-table-only" role="region" aria-labelledby="audit-h" tabIndex={0}>
               <table className="data-table sa-wide">
                 <thead>
                   <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Action</th>
-                    <th scope="col">Résultat</th>
-                    <th scope="col">Auteur</th>
-                    <th scope="col">Cible</th>
-                    <th scope="col">Motif / détails</th>
+                    {COLUMNS.map((c) => (
+                      <th scope="col" key={c}>
+                        {c}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
                   {events.map((e) => (
                     <tr key={e.id}>
-                      <td>{fmtDateTime(e.occurredAt)}</td>
-                      <td>
-                        <code>{e.action}</code>
-                      </td>
-                      <td>{OUTCOME_FR[e.outcome]}</td>
-                      <td>
-                        {ACTOR_FR[e.actorType]}
-                        {e.actorUserId ? (
-                          <>
-                            {" "}
-                            <code className="hash">{shortRef(e.actorUserId)}</code>
-                          </>
-                        ) : null}
-                        {e.actorLabel && e.actorType !== "adult" ? ` · ${e.actorLabel}` : ""}
-                      </td>
-                      <td>{e.targetType ? `${e.targetType}${e.targetId ? ` · ${e.targetId.length > 40 ? shortRef(e.targetId) : e.targetId}` : ""}` : "—"}</td>
-                      <td>
-                        {e.reason ?? ""}
-                        {metaKeys(e.metadata) ? <span className="hint"> ({metaKeys(e.metadata)})</span> : null}
-                      </td>
+                      {auditCells(e).map((cell, i) => (
+                        <td key={COLUMNS[i]}>{cell}</td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <ol className="sa-cards sa-cards-only" aria-labelledby="audit-h">
+              {events.map((e) => (
+                <li key={e.id} className="sa-card">
+                  <dl className="sa-kv">
+                    {auditCells(e).map((cell, i) => (
+                      <div key={COLUMNS[i]} className="sa-kv-row">
+                        <dt>{COLUMNS[i]}</dt>
+                        <dd>{cell}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ol>
             {/* TEKA-V2-P07D: same pager as « Foyers » and « Médias » (a 44 px button in a labelled navigation). */}
             <nav className="sa-pager" aria-label="Pages du journal">
               {nextHref ? (
