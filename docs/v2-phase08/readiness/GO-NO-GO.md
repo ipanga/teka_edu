@@ -58,15 +58,68 @@ Gate details and evidence: `RELEASE-GATES.md`. Procedure: `ROLLOUT-PLAN.md`. Les
 - R18: DRC legal;
 - R08 and R14: residual acceptance.
 
-## Audio QA results (slot for the coordinator)
+## Audio QA results (Phase 08)
 
-> **[TO BE FILLED BY THE COORDINATOR. Phase 08 audio-QA stream results are pending.]**
-> - Toolchain version, calibration set, held-out result (precision and recall against human decisions):
-> - Clips processed (Sep 2026–Jan 2027) / AUTO_PASS / NEEDS_HUMAN / FAIL:
-> - Targeted regenerations proposed (as new versions):
-> - Effect on lessons-318 dispositions:
-> - Policy proposed for owner approval (R34). Reminder: AUTO_PASS is never human approval, and the sensitive-audio
->   listening (R35) stays human.
+Filled in by the coordinator on 2026-12-09. Details: `docs/v2-phase08/audioqa/CALIBRATION.md`,
+`BATCH-SUMMARY.md`, `CORRECTIONS.md`, `TOOLS-AND-LICENSES.md`.
+
+**Toolchain.** TEKA Audio QA (`tools/audio-qa/`), local and free:
+- whisper.cpp 1.9.6 with large-v3-turbo q5_0;
+- the French WavLM phoneme model (imenba6 @dc60fc6);
+- torchaudio forced alignment, Parselmouth and FFmpeg;
+- expectations from `teka_audio.lingref` (88 sourced rules).
+
+Models are kept outside Git (2.5 GB). Peak memory is about 5 GB.
+
+**Calibration, version 2.** This version follows a fresh-context review that found 1 BLOCKER and several MAJORs in v1.
+- The sets were split by text before any tuning. The grid search and its log are committed. The held-out set was
+  evaluated once, with that run recorded.
+- Held-out results: recall 0.979, false acceptance 0.021, false rejection 0.033. 73 % of files go to a human.
+- Most labels are synthetic:
+  - 230 injected defects, with recall 225/230 (95 % CI 0.95–0.99);
+  - real owner decisions: 7 of 7 rejected files flagged, and 1 of 38 accepted files wrongly failed (tiny samples).
+- Categories that are **not reliable**, so they are always sent to a human:
+  - « plus » [ply]/[plys]: only 7 of 24 injected swaps were caught;
+  - numbers; obligatory and forbidden liaisons;
+  - speech rate within ±35 %; vowel length; prosody.
+- v1 figures are kept as superseded; they overstated reliability.
+
+**Batch, Sep 2026–Jan 2027.** 4,726 items, all analysed:
+
+| Status | Files |
+|---|---|
+| AUTO_PASS | 936 |
+| HUMAN_REVIEW_REQUIRED | 3,742 |
+| AUTO_FAIL | 48 |
+| UNVERIFIED | 0 |
+
+- The linguistic engine predicted 186 defects. Acoustically, 49 were confirmed, 117 were inconclusive and 18 were not
+  confirmed.
+- A stratified sample of 326 AUTO_PASS files is planned. If a stratum of 29 shows 0 defects, that bounds its defect
+  rate to ≤ 10 % with 95 % confidence.
+
+**Targeted regenerations** (v1 run, new versions only, nothing overwritten, nothing published):
+- 100 items selected and 94 rendered;
+- after at most 2 attempts: 10 AUTO_PASS, 70 human review, 14 still AUTO_FAIL;
+- forbidden liaisons are mostly unresolved (a planner cause is suspected);
+- not re-decided with the v2 rules, and not bound into lessons. The builder dry run has not been done.
+
+**Effect on lessons-318.** No disposition changes automatically.
+- The 48 AUTO_FAIL items and the unresolved regenerations are listening priorities.
+- A lesson ships only once its scored audio has been listened to, or has passed under the approved policy.
+
+**Policy proposed for owner approval (R34):**
+1. AUTO_FAIL means the file is corrected (as a new version) or its lesson is excluded.
+2. HUMAN_REVIEW_REQUIRED means human listening, in priority order: sound-sensitive activities first, then the
+   unreliable categories.
+3. AUTO_PASS files are accepted for the pilot only if the 326-file stratified sample finds no defect in any stratum
+   (a 10 % bound per stratum). Any defect found means that whole stratum goes to listening.
+4. Isolated phonemes, animal sounds and other real sounds are always listened to (separate track).
+5. AUTO_PASS is never recorded as human approval.
+
+**Honest bottom line.** The tool cuts listening by about 20 %, not to a small sample. 3,742 files still need a person,
+or the owner explicitly accepts a narrower scope. It does reliably sort out truncation, clipping, missing or
+repeated words, long silences and wrong numbers.
 
 ## Lessons (proposal, `lessons-318-SUMMARY.md`)
 
