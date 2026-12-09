@@ -469,6 +469,9 @@ function progressDoc(run: number, s: PilotRunSnapshot, notAssessed: readonly str
  * unavailable) is not « completed »; activitiesNotAssessed (present only when > 0) counts them.
  */
 function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLesson, passed: number, notAssessed = 0) {
+  // Judged activities actually answered (guided practice is never judged): 0 with skips = nothing was assessed, and the
+  // lesson is then not counted as « terminé » for the parent (library.ts COUNTED_DONE, review 07-D MAJOR-1).
+  const judgedPassed = lesson.activities.slice(0, passed).filter((a) => a.kind !== "guided_practice").length;
   return {
     schema: SUMMARY_SCHEMA,
     outcome,
@@ -476,7 +479,7 @@ function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLe
     replay: run > 1,
     activityCount: lesson.activities.length,
     activitiesCompleted: Math.max(passed - notAssessed, 0),
-    ...(notAssessed > 0 ? { activitiesNotAssessed: notAssessed } : {}),
+    ...(notAssessed > 0 ? { activitiesNotAssessed: notAssessed, activitiesAssessed: Math.max(judgedPassed - notAssessed, 0) } : {}),
     objectiveIds: [...lesson.objectiveIds],
   };
 }
@@ -485,10 +488,22 @@ function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLe
 function snapshotOf(a: AttemptRow, lesson: Pick<PilotPlayerLesson, "lessonId" | "version">): PilotRunSnapshot {
   const p = progressOf(a);
   if (p.snapshot.activityIndex !== a.cursor) throw new Error("a stored pilot attempt's cursor and snapshot disagree");
-  return { key: a.id, lessonId: lesson.lessonId, lessonVersion: lesson.version, revision: a.revision, ...p.snapshot };
+  const skipped = p.notAssessed ?? [];
+  return { key: a.id, lessonId: lesson.lessonId, lessonVersion: lesson.version, revision: a.revision, ...p.snapshot, ...(skipped.length > 0 ? { notAssessed: [...skipped] } : {}) };
 }
 
-function historyEntry(a: AttemptRow): PilotHistoryEntryWire {
+/**
+ * TEKA-V2-P07D (review MAJOR-1): the wire fields of a run with activities passed without a result. `unassessed`: it
+ * reached the end and no judged activity was answered (same rule as library.ts COUNTED_DONE).
+ */
+function assessmentOf(p: StoredProgress, lesson: PilotLesson): { notAssessed?: number; unassessed?: true } {
+  const skipped = p.notAssessed?.length ?? 0;
+  if (skipped === 0) return {};
+  const judged = lesson.activities.slice(0, p.snapshot.activityIndex).filter((x) => x.kind !== "guided_practice").length;
+  return { notAssessed: skipped, ...(p.snapshot.stage === "complete" && judged - skipped <= 0 ? { unassessed: true as const } : {}) };
+}
+
+function historyEntry(a: AttemptRow, lesson: PilotLesson): PilotHistoryEntryWire {
   const p = progressOf(a);
   return {
     startedAt: iso(a.started_at),
@@ -496,6 +511,7 @@ function historyEntry(a: AttemptRow): PilotHistoryEntryWire {
     stage: p.snapshot.stage,
     activityIndex: p.snapshot.activityIndex,
     replay: p.run > 1,
+    ...assessmentOf(p, lesson),
   };
 }
 
@@ -619,7 +635,8 @@ async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string):
 }
 
 function planWire(p: Plan, gradeCode: PilotGrade): PilotPlanWire {
-  const run = p.latest ? progressOf(p.latest).snapshot : null;
+  const stored = p.latest ? progressOf(p.latest) : null;
+  const run = stored?.snapshot ?? null;
   return {
     lessonVersionId: p.edition.id,
     slot: p.slot,
@@ -630,7 +647,7 @@ function planWire(p: Plan, gradeCode: PilotGrade): PilotPlanWire {
     activityCount: p.lesson.content.activities.length,
     duringVacation: p.duringVacation,
     // key: the latest run's key, i.e. the replayFromKey of a « Recommencer » from the plans.
-    run: run && p.latest ? { key: p.latest.id, stage: run.stage, activityIndex: run.activityIndex } : null,
+    run: run && p.latest && stored ? { key: p.latest.id, stage: run.stage, activityIndex: run.activityIndex, ...assessmentOf(stored, p.lesson.content) } : null,
   };
 }
 
@@ -650,7 +667,7 @@ async function sessionOf(tx: ContextTx, scope: Scope, edition: EditionRow, lesso
     lesson: { lessonId: lesson.lessonId, version: lesson.version, content: lesson.content },
     media: await mediaFor(tx, edition.id, lesson.content, scope.childId),
     snapshot: shown ? snapshotOf(shown, lesson) : null,
-    history: runs.slice(0, HISTORY_MAX).map(historyEntry),
+    history: runs.slice(0, HISTORY_MAX).map((a) => historyEntry(a, lesson.content)),
   };
 }
 
@@ -1030,7 +1047,8 @@ export async function pilotTransition(tx: ContextTx, actor: Identity, childId: s
   const p = progressOf(locked);
   const complete = next.stage === "complete";
   // Not assessed (TEKA-V2-P07D): the skipped activity is recorded by key, never as a result.
-  const notAssessed = request.transition.type === "skip" ? [...(p.notAssessed ?? []), request.transition.activityKey] : (p.notAssessed ?? []);
+  // (applyPilotTransition carries the stored list forward and appends the skipped activity's key.)
+  const notAssessed = next.notAssessed ?? [];
   const summary = complete ? summaryDoc("completed", p.run, lesson.content, next.activityIndex, notAssessed.length) : null;
   const upd = await savepoint(tx, (sp) =>
     sp.execute<{ revision: number }>(sql`

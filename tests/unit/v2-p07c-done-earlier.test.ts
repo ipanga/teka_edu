@@ -26,6 +26,8 @@ describe("earlier-class marker", () => {
   it("server statuses come from the current enrollment; earlier completion is only the marker", () => {
     const lib = src("src/server/v2/pilot/library.ts");
     expect(lib).toMatch(/const runs = await runsOf\(tx, scope, true\);\n\s+const ever = await runsOf\(tx, scope\);/);
-    expect(lib).toContain("bool_or(a.state = 'completed' and a.enrollment_id = ${scope.enrollmentId}::uuid) as completed");
+    // TEKA-V2-P07D (review MAJOR-1): « completed » is the counted completion (COUNTED_DONE: completed and not all skipped).
+    expect(lib).toContain("bool_or(${COUNTED_DONE} and a.enrollment_id = ${scope.enrollmentId}::uuid) as completed");
+    expect(lib).toMatch(/const COUNTED_DONE = sql`\(a\.state = 'completed' and /);
   });
 });

@@ -165,6 +165,8 @@ export const pilotRunSnapshotWire = z.object({
   stage: z.enum(PILOT_STAGES),
   lastResult: z.enum(PILOT_RESULTS).nullable(),
   transition: z.enum(PILOT_TRANSITION_TYPES).nullable(),
+  /** TEKA-V2-P07D: activities of this run passed without a result (audio unavailable). Absent: none. */
+  notAssessed: z.array(pilotKey).max(PILOT_MAX_ACTIVITIES).readonly().optional(),
 });
 export type PilotRunSnapshotWire = z.output<typeof pilotRunSnapshotWire>;
 
@@ -246,11 +248,21 @@ export const pilotEnrollmentOfferWire = z.object({
 });
 export type PilotEnrollmentOfferWire = z.output<typeof pilotEnrollmentOfferWire>;
 
+/**
+ * TEKA-V2-P07D (review MAJOR-1): activities of a run passed without a result (audio unavailable); `unassessed`: the
+ * run reached the end with NO judged activity answered, so the parent never sees it as « Terminée ». Absent: none.
+ */
+const pilotAssessmentFields = {
+  notAssessed: z.number().int().min(1).max(PILOT_MAX_ACTIVITIES).optional(),
+  unassessed: z.literal(true).optional(),
+};
+
 /** Run summary of one plan for the child (no score, no timing, no adult). `key`: the run's key (replayFromKey of a replay). */
 export const pilotRunSummaryWire = z.object({
   key: pilotRunKey,
   stage: z.enum(PILOT_STAGES),
   activityIndex: z.number().int().min(0).max(PILOT_MAX_ACTIVITIES),
+  ...pilotAssessmentFields,
 });
 
 export const pilotPlanWire = z.object({
@@ -278,6 +290,7 @@ export const pilotHistoryEntryWire = z.object({
   stage: z.enum(PILOT_STAGES),
   activityIndex: z.number().int().min(0).max(PILOT_MAX_ACTIVITIES),
   replay: z.boolean(),
+  ...pilotAssessmentFields,
 });
 export type PilotHistoryEntryWire = z.output<typeof pilotHistoryEntryWire>;
 

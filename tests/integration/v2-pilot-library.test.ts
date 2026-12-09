@@ -22,7 +22,7 @@ import { resetEnvCacheForTests } from "@/server/config/env";
 import { json } from "@/server/http/problem";
 import { withActor } from "@/server/http/route";
 import { learningAbort } from "@/server/learning/http";
-import { pilotLibraryView } from "@/server/v2/pilot/library";
+import { pilotCalendarView, pilotLibraryView, pilotProgressView } from "@/server/v2/pilot/library";
 import { PILOT_FIXTURE_DAY_ENV } from "@/server/v2/pilot/fixture-day";
 import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_FIXTURE_MANIFESTS_ENV, PILOT_MEDIA_ROOT_ENV } from "@/server/v2/pilot/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "@/shared/contracts/v2/pilot";
@@ -208,22 +208,27 @@ async function grant(a: Adult, cid: string, permission: "read" | "record"): Prom
 
 /* ------------------------------------------------------------------ daily play (the real route) */
 
-async function openDaily(cid: string, lessonVersionId: string): Promise<Snap> {
-  const r = await post(ownerA, cid, { type: "open", lessonVersionId });
+async function openDaily(cid: string, lessonVersionId: string, replayFromKey?: string): Promise<Snap> {
+  const r = await post(ownerA, cid, replayFromKey ? { type: "open", lessonVersionId, replay: true, replayFromKey } : { type: "open", lessonVersionId });
   expect([200, 201]).toContain(r.status);
   return pilotOpenResultWire.parse(await body<unknown>(r)).session.snapshot as Snap;
 }
 
-async function completeDaily(cid: string, lessonVersionId: string): Promise<void> {
-  let s = await openDaily(cid, lessonVersionId);
+/** TEKA-V2-P07D: `skip(i)` passes activity i without a result (skip / audio_unavailable) instead of answering it. */
+async function completeDaily(cid: string, lessonVersionId: string, skip: (index: number) => boolean = () => false, replayFromKey?: string): Promise<void> {
+  let s = await openDaily(cid, lessonVersionId, replayFromKey);
   const send = async (transition: Record<string, unknown>) => {
     const r = await post(ownerA, cid, { type: "transition", request: { key: s.key, revision: s.revision, sequence: s.sequence + 1, transition } });
     expect(r.status).toBe(200);
     s = pilotTransitionOutcomeWire.parse(await body<unknown>(r)).outcome.snapshot;
   };
-  for (const a of LESSON.activities) {
+  for (const [i, a] of LESSON.activities.entries()) {
     if (a.kind !== "listen_and_choose") throw new Error("fixture expects listen_and_choose");
     await send({ type: "start", activityKey: a.key });
+    if (skip(i)) {
+      await send({ type: "skip", activityKey: a.key, reason: "audio_unavailable" });
+      continue;
+    }
     await send({ type: "answer", activityKey: a.key, answer: { kind: "listen_and_choose", choiceKey: a.params.correctKey } });
     await send({ type: "advance", activityKey: a.key });
   }
@@ -363,6 +368,52 @@ describe("daily history invariance", () => {
     await view(ownerA, cid);
 
     expect(await daily(cid)).toEqual(before);
+  });
+});
+
+describe("activities passed without a result (TEKA-V2-P07D review MAJOR-1)", () => {
+  const progress = async (cid: string) => {
+    const r = await withActor(req("GET", `/app/pilote/progression?child=${cid}`, { cookie: ownerA.cookie }), async (actor, ctx) => json(200, await pilotProgressView(ctx.tx, actor, cid)), { abort: learningAbort });
+    expect(r.status).toBe(200);
+    return body<Awaited<ReturnType<typeof pilotProgressView>>>(r);
+  };
+  const calendar = async (cid: string) => {
+    const r = await withActor(req("GET", `/app/pilote/calendrier?child=${cid}`, { cookie: ownerA.cookie }), async (actor, ctx) => json(200, await pilotCalendarView(ctx.tx, actor, cid)), { abort: learningAbort });
+    expect(r.status).toBe(200);
+    return body<Awaited<ReturnType<typeof pilotCalendarView>>>(r);
+  };
+
+  it("a run with EVERY judged activity skipped is never « terminé » (library, progress, calendar) and stays playable; one assessed activity counts, with « dont N non évaluée(s) »", async () => {
+    const cid = await child("Lib Sans Son");
+    const count = LESSON.activities.length;
+    await completeDaily(cid, edMain, () => true); // nothing assessed
+    await completeDaily(cid, edOther, (i) => i === 0); // one not assessed, the rest answered
+    const stored = await fixtureExec(t, "select edition_id::text as e, state, summary from teka_v2_pilot.lesson_attempt where child_id = $1", [cid]);
+    expect(stored.rows.map((r) => (r as { state: string }).state)).toEqual(["completed", "completed"]);
+
+    const lib = await view(ownerA, cid);
+    const byId = new Map(lib.entries.map((e) => [e.lessonVersionId, e]));
+    expect(byId.get(edMain)).toMatchObject({ status: "in-progress", doneEarlier: false });
+    expect(byId.get(edMain)!.notAssessed).toBeUndefined();
+    expect(byId.get(edMain)!.play).not.toBeNull();
+    expect(byId.get(edOther)).toMatchObject({ status: "completed", notAssessed: 1 });
+
+    const prog = await progress(cid);
+    const pMain = prog.lessons.find((l) => l.lessonVersionId === edMain);
+    const pOther = prog.lessons.find((l) => l.lessonVersionId === edOther);
+    expect(pMain).toMatchObject({ status: "in-progress", notAssessed: 0, activitiesDone: 0 });
+    expect(pOther).toMatchObject({ status: "completed", notAssessed: 1, activitiesDone: count - 1 });
+
+    const cal = await calendar(cid);
+    const lessons = cal.days.flatMap((d) => d.lessons);
+    expect(lessons.find((l) => l.lessonVersionId === edMain)).toMatchObject({ status: "in-progress", notAssessed: 0 });
+    expect(lessons.find((l) => l.lessonVersionId === edOther)).toMatchObject({ status: "completed", notAssessed: 1 });
+
+    // Played again with an answer: the lesson then counts as usual (a counted completion without skips wins).
+    const done = await fixtureExec(t, "select id::text as id from teka_v2_pilot.lesson_attempt where child_id = $1 and edition_id = $2", [cid, edMain]);
+    await completeDaily(cid, edMain, () => false, (done.rows[0] as { id: string }).id);
+    expect((await view(ownerA, cid)).entries.find((e) => e.lessonVersionId === edMain)).toMatchObject({ status: "completed" });
+    expect((await progress(cid)).lessons.find((l) => l.lessonVersionId === edMain)).toMatchObject({ status: "completed", notAssessed: 0, activitiesDone: count });
   });
 });
 

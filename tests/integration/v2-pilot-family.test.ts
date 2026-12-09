@@ -83,7 +83,7 @@ const api = registeredApi({
 });
 
 type ProblemJson = { status: number; code: string; errors?: { field: string; code: string }[] };
-type Snap = { key: string; lessonId: string; lessonVersion: number; revision: number; sequence: number; activityIndex: number; stage: string; lastResult: string | null; transition: string | null };
+type Snap = { key: string; lessonId: string; lessonVersion: number; revision: number; sequence: number; activityIndex: number; stage: string; lastResult: string | null; transition: string | null; notAssessed?: readonly string[] };
 
 const expectNoStore = (r: Response) => expect(r.headers.get("cache-control")).toContain("no-store");
 
@@ -695,7 +695,9 @@ describe("open, transitions, idempotency and concurrency", () => {
     // Applied: the next introduction, no result at all (never "correct" / "retry").
     const s2 = await step(ownerA, cid, s1, skip(k0));
     expect(s2.status).toBe("applied");
-    expect(s2.snapshot).toMatchObject({ activityIndex: 1, stage: "intro", lastResult: null, transition: "skip", revision: s1.revision + 1 });
+    expect(s2.snapshot).toMatchObject({ activityIndex: 1, stage: "intro", lastResult: null, transition: "skip", revision: s1.revision + 1, notAssessed: [k0] });
+    // 07-D review MINOR-2: a reload (open again) returns the same list, so the « non évaluée » marks survive.
+    expect((await openSnap(ownerA, cid, edMain)).notAssessed).toEqual([k0]);
     const id = s2.snapshot.key;
     const row = await attemptRow(id);
     expect(row.progress).toMatchObject({ notAssessed: [k0], snapshot: { lastResult: null, transition: "skip", activityIndex: 1 } });
@@ -713,11 +715,31 @@ describe("open, transitions, idempotency and concurrency", () => {
     const [k2] = PLAY[2]!;
     s = (await step(ownerA, cid, s, { type: "start", activityKey: k2 })).snapshot;
     const done = (await step(ownerA, cid, s, skip(k2))).snapshot;
-    expect(done).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null });
+    expect(done).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null, notAssessed: [k0, k2] });
     const [final] = await attempts(cid);
     expect(final).toMatchObject({ state: "completed", cursor: 3 });
-    expect(final!.summary).toEqual({ schema: "teka-v2-pilot-summary/1", outcome: "completed", run: 1, replay: false, activityCount: 3, activitiesCompleted: 1, activitiesNotAssessed: 2, objectiveIds: [OBJECTIVE] });
+    expect(final!.summary).toEqual({ schema: "teka-v2-pilot-summary/1", outcome: "completed", run: 1, replay: false, activityCount: 3, activitiesCompleted: 1, activitiesNotAssessed: 2, activitiesAssessed: 1, objectiveIds: [OBJECTIVE] });
     expect((await attemptRow(id)).progress).toMatchObject({ notAssessed: [k0, k2] });
+    // 07-D review MAJOR-1: one activity was assessed, so the plan and the history show « Terminée » with the count.
+    const v = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${edMain}`)));
+    expect(v.plans[0]!.run).toEqual({ key: id, stage: "complete", activityIndex: 3, notAssessed: 2 });
+    expect(v.session?.history[0]).toMatchObject({ stage: "complete", notAssessed: 2 });
+    expect(v.session?.history[0]?.unassessed).toBeUndefined();
+  });
+
+  it("not assessed (07-D review MAJOR-1): a run with EVERY judged activity skipped is marked unassessed on the plan and in the history", async () => {
+    const cid = await pilotChild("Noa");
+    let s = await openSnap(ownerA, cid, edMain);
+    for (const [k] of PLAY) {
+      s = (await step(ownerA, cid, s, { type: "start", activityKey: k })).snapshot;
+      s = (await step(ownerA, cid, s, { type: "skip", activityKey: k, reason: "audio_unavailable" })).snapshot;
+    }
+    expect(s).toMatchObject({ stage: "complete", notAssessed: PLAY.map(([k]) => k) });
+    const [row] = await attempts(cid);
+    expect(row!.summary).toMatchObject({ activitiesCompleted: 0, activitiesNotAssessed: 3, activitiesAssessed: 0 });
+    const v = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${edMain}`)));
+    expect(v.plans[0]!.run).toEqual({ key: s.key, stage: "complete", activityIndex: 3, notAssessed: 3, unassessed: true });
+    expect(v.session?.history[0]).toMatchObject({ stage: "complete", notAssessed: 3, unassessed: true });
   });
 
   it("never trusts the client: stale or ahead revision / sequence, wrong activity, invalid answer", async () => {

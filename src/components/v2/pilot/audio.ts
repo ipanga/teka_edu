@@ -45,6 +45,8 @@ export interface PilotAudioElement {
   removeAttribute(name: string): void;
   addEventListener(type: string, listener: () => void): void;
   removeEventListener(type: string, listener: () => void): void;
+  /** The element's MediaError, if it holds one (HTMLMediaElement.error). */
+  readonly error?: unknown;
 }
 
 /** Property signatures (not methods): every member is a bound closure, safe to pass around. */
@@ -283,7 +285,10 @@ export function createPilotAudioController(
       set({ clipId, status: "error" });
       return;
     }
-    if (currentSrc !== src) {
+    // A source that failed (final error of this controller, or a MediaError the element still holds) is loaded again;
+    // only resetting currentTime would leave the element on its failed load (07-D review MINOR-3).
+    const failed = state.status === "error" || (a.error !== undefined && a.error !== null);
+    if (currentSrc !== src || failed) {
       a.pause();
       a.src = src;
       currentSrc = src;

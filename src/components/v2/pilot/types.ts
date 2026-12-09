@@ -81,6 +81,11 @@ export interface PilotRunSnapshot {
   lastResult: PilotResult | null;
   /** The transition that produced this snapshot, or null for a fresh run. */
   transition: PilotTransitionType | null;
+  /**
+   * TEKA-V2-P07D: keys of the activities of this run passed WITHOUT a result (skip / audio_unavailable), in order.
+   * Absent when there are none. Carried by every later snapshot so the « non évaluée » marks survive a reload.
+   */
+  notAssessed?: readonly string[];
 }
 
 /* ------------------------------------------------------------------ transitions */

@@ -19,6 +19,8 @@ export interface LibraryEntry {
    * this is a neutral marker « fait dans une classe précédente », never shown or counted as « Fini ».
    */
   doneEarlier?: boolean;
+  /** TEKA-V2-P07D: completed with N activities passed without a result (« dont N non évaluée(s) »). Absent: none. */
+  notAssessed?: number;
   cover: { src: string; widthPx: number; heightPx: number } | null;
   intro: { src: string; transcriptFr: string } | null;
   /** null when this adult may not run activities for the child (read only). */

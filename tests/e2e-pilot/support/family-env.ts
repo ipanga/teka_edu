@@ -12,7 +12,10 @@ export type StorageState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 export async function context(browser: Browser, origin: string, state?: StorageState): Promise<{ ctx: BrowserContext; page: Page; errors: string[] }> {
   const ctx = await browser.newContext({ baseURL: origin, storageState: state, locale: "fr-FR", timezoneId: "Africa/Kinshasa", serviceWorkers: "block" });
   // Nothing leaves the local apps.
-  await ctx.route("**/*", (r) => (new URL(r.request().url()).hostname.match(/^(localhost|127\.0\.0\.1)$/) ? r.continue() : r.abort()));
+  // A request the page cancelled meanwhile (e.g. a media element reloading its source) may already be handled: ignored.
+  await ctx.route("**/*", (r) => (new URL(r.request().url()).hostname.match(/^(localhost|127\.0\.0\.1)$/) ? r.continue() : r.abort()).catch((e: unknown) => {
+    if (!String(e).includes("already handled")) throw e;
+  }));
   const page = await ctx.newPage();
   const errors: string[] = [];
   // WebKit raises a page error for every Next.js RSC prefetch that a navigation cancels (« Fetch API cannot load
