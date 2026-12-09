@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9018",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Avant ou après le repas ?",
+      "parentSummaryFr": "Objectif travaillé : comprendre « avant » et « après » dans des phrases sur le repas (se laver les mains, manger, ranger le bol). À la maison, vous pouvez demander : « Que fais-tu avant de manger ? Et après ? » C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs-b3-0916-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Exemple, de gauche à droite : je mouille mes mains avant de les savonner. Je les sèche après les avoir savonnées.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A1-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+            "version": 1
+          },
+          "promptFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A1-PROMPT",
+            "version": 3
+          },
+          "helpFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A1-HELP",
+            "version": 3
+          },
+          "positiveFr": "Oui : d’abord il se lave les mains, et après il mange.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A1-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. « Avant de manger » : le lavage vient d’abord, à gauche.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A1-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "manger-laver",
+                "labelFr": "manger, puis se laver les mains",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-PAIR-EAT-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver-manger",
+                "labelFr": "se laver les mains, puis manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-PAIR-WASH-EAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger-ranger",
+                "labelFr": "manger, puis ranger le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-PAIR-EAT-CLEAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "laver-manger"
+          }
+        },
+        {
+          "key": "gs-b3-0916-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Rappelle-toi l’exemple : avant, c’est en premier ; après, c’est ensuite. On regarde de gauche à droite.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A2-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+            "version": 1
+          },
+          "promptFr": "L’enfant range son bol après le repas. Touche la bonne suite.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A2-PROMPT",
+            "version": 3
+          },
+          "helpFr": "Cherche le repas, puis ce qui vient ensuite, à droite.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A2-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui : il mange, et après il range son bol.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A2-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Le bol se range après le repas : le repas est d’abord.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "manger-ranger",
+                "labelFr": "manger, puis ranger le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-PAIR-EAT-CLEAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger-manger",
+                "labelFr": "ranger le bol, puis manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-PAIR-CLEAR-EAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver-manger",
+                "labelFr": "se laver les mains, puis manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-PAIR-WASH-EAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "manger-ranger"
+          }
+        },
+        {
+          "key": "gs-b3-0916-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Maintenant, une seule image par réponse. Comme dans l’exemple, écoute bien le mot : avant, ou après.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+            "version": 1
+          },
+          "promptFr": "Que fait l’enfant après avoir mangé ?",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A3-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Le repas est fini. Qu’est-ce qui vient ensuite ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A3-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui : après avoir mangé, il range son bol vide.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A3-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. On cherche ce qui se passe après, pas avant ni pendant le repas.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0916-A3-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "laver",
+                "labelFr": "se laver les mains",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "ranger le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ranger"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.",
+        "contentDetail": "Worked example only: three equal panels left to right: wet hands under water, soapy hands, hands dried with a cloth. No day-moment scene, sun, moon or bed.",
+        "usedBy": [
+          "GS:gs-b3-0916-1:intro_illustration",
+          "GS:gs-b3-0916-2:intro_illustration",
+          "GS:gs-b3-0916-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-PAIR-WASH-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux images : à gauche, un enfant se lave les mains ; à droite, il mange.",
+        "contentDetail": "NEW composite, no new scene: two equal square panels side by side with the same neutral gap. Left MED2-P04-ART-B2-MS-MEAL-CHILD-WASH, right MED2-P04-ART-B2-MS-MEAL-CHILD-EAT, unchanged.",
+        "usedBy": [
+          "GS:gs-b3-0916-1:choice:laver-manger",
+          "GS:gs-b3-0916-2:choice:laver-manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-PAIR-EAT-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux images : à gauche, un enfant mange ; à droite, il se lave les mains.",
+        "contentDetail": "NEW composite, no new scene: same panel layout as MED2-P04-ART-B3-GS-PAIR-WASH-EAT. Left MEAL-CHILD-EAT, right MEAL-CHILD-WASH.",
+        "usedBy": [
+          "GS:gs-b3-0916-1:choice:manger-laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-PAIR-EAT-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux images : à gauche, un enfant mange ; à droite, il range son bol.",
+        "contentDetail": "NEW composite, no new scene: same panel layout. Left MEAL-CHILD-EAT, right MEAL-CHILD-CLEAR.",
+        "usedBy": [
+          "GS:gs-b3-0916-1:choice:manger-ranger",
+          "GS:gs-b3-0916-2:choice:manger-ranger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-PAIR-CLEAR-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux images : à gauche, un enfant range son bol ; à droite, il mange.",
+        "contentDetail": "NEW composite, no new scene: same panel layout. Left MEAL-CHILD-CLEAR, right MEAL-CHILD-EAT.",
+        "usedBy": [
+          "GS:gs-b3-0916-2:choice:ranger-manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant se lave les mains avant le repas.",
+        "contentDetail": "NEW. One child washing hands at a basin; a full bowl of food waits untouched on the table behind.",
+        "usedBy": [
+          "GS:gs-b3-0916-3:choice:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant mange dans son bol.",
+        "contentDetail": "NEW. Same child and table: sitting, eating from the bowl with a spoon.",
+        "usedBy": [
+          "GS:gs-b3-0916-3:choice:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant range son bol vide.",
+        "contentDetail": "NEW. Same child and table: carrying the clearly empty bowl away from the table.",
+        "usedBy": [
+          "GS:gs-b3-0916-3:choice:ranger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple, de gauche à droite : je mouille mes mains avant de les savonner. Je les sèche après les avoir savonnées."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A1-PROMPT",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-1:prompt_audio"
+        ],
+        "transcriptFr": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A1-HELP",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-1:help_audio"
+        ],
+        "transcriptFr": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord il se lave les mains, et après il mange."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Avant de manger » : le lavage vient d’abord, à gauche."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’exemple : avant, c’est en premier ; après, c’est ensuite. On regarde de gauche à droite."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A2-PROMPT",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-2:prompt_audio"
+        ],
+        "transcriptFr": "L’enfant range son bol après le repas. Touche la bonne suite."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-2:help_audio"
+        ],
+        "transcriptFr": "Cherche le repas, puis ce qui vient ensuite, à droite."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : il mange, et après il range son bol."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le bol se range après le repas : le repas est d’abord."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, une seule image par réponse. Comme dans l’exemple, écoute bien le mot : avant, ou après."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-3:prompt_audio"
+        ],
+        "transcriptFr": "Que fait l’enfant après avoir mangé ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-3:help_audio"
+        ],
+        "transcriptFr": "Le repas est fini. Qu’est-ce qui vient ensuite ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : après avoir mangé, il range son bol vide."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0916-A3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b3-0916-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On cherche ce qui se passe après, pas avant ni pendant le repas."
+      }
+    ]
+  }
+}

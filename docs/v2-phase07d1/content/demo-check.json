@@ -1,0 +1,572 @@
+{
+ "schema": "teka-v2-p07d1-demo-check/1",
+ "summary": {
+  "lessons": 10,
+  "currentLeaks": 32,
+  "candidateLeaks": 0,
+  "candidateSpecificFailed": 0,
+  "currentSpecificFailed": 6
+ },
+ "lessons": [
+  {
+   "lessonId": "LSN2-PS-9001",
+   "reasons": [
+    "A1"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "word_leak",
+      "demo": "ecoute-pomme",
+      "scoredIn": "ecoute-pomme",
+      "item": "pomme",
+      "word": "pomme"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ecoute-pomme",
+      "term": "pomme"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "note_distractor_shown",
+      "demo": "ecoute-fleur",
+      "scoredIn": "ecoute-mangue",
+      "item": "feuille",
+      "mediaId": "MED2-PILOT-ART-LEAF"
+     }
+    ],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [
+     {
+      "kind": "note_distractor_shown",
+      "demo": "ecoute-fleur",
+      "scoredIn": "ecoute-mangue",
+      "item": "feuille",
+      "mediaId": "MED2-PILOT-ART-LEAF"
+     }
+    ],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-MS-9001",
+   "reasons": [
+    "A2"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "word_leak",
+      "demo": "tri-1",
+      "scoredIn": "tri-1",
+      "item": "pomme",
+      "word": "pomme"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "tri-1",
+      "scoredIn": "tri-1",
+      "item": "chat",
+      "word": "chat"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "tri-1",
+      "scoredIn": "tri-2",
+      "item": "chat",
+      "word": "chat"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "tri-1",
+      "term": "pomme"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "tri-1",
+      "term": "chat"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "tri-2",
+      "scoredIn": "tri-3",
+      "item": "banane",
+      "word": "banane"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "tri-2",
+      "term": "banane"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "note_rescored_after_first_assessment",
+      "demo": "tri-2",
+      "demoWhere": "intro",
+      "scoredIn": "tri-3",
+      "item": "banane",
+      "mediaId": "MED2-PILOT-ART-BANANA"
+     }
+    ],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-MS-9005",
+   "reasons": [
+    "A3"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "picture_leak",
+      "demo": "ms0907-1",
+      "demoWhere": "intro",
+      "scoredIn": "ms0907-2",
+      "item": "retour",
+      "mediaId": "MED2-P04-ART-HOME-DUSK"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ms0907-1",
+      "term": "rentre"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ms0907-1",
+      "term": "couche"
+     }
+    ],
+    "notes": [],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-PS-9012",
+   "reasons": [
+    "A7"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "picture_leak",
+      "demo": "d0908-tomate-banane",
+      "demoWhere": "intro",
+      "scoredIn": "d0908-marche",
+      "item": "pomme",
+      "mediaId": "MED2-PILOT-ART-APPLE"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "d0908-tomate-banane",
+      "scoredIn": "d0908-marche",
+      "item": "pomme",
+      "word": "pomme"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "d0908-tomate-banane",
+      "term": "pomme"
+     },
+     {
+      "kind": "picture_leak",
+      "demo": "d0908-poivron-citron",
+      "demoWhere": "intro",
+      "scoredIn": "d0908-marche",
+      "item": "pomme",
+      "mediaId": "MED2-PILOT-ART-APPLE"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "d0908-poivron-citron",
+      "scoredIn": "d0908-marche",
+      "item": "pomme",
+      "word": "pomme"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "d0908-poivron-citron",
+      "term": "pomme"
+     }
+    ],
+    "notes": [],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-GS-9012",
+   "reasons": [
+    "A6"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "picture_leak",
+      "demo": "gs-b2-0908-1",
+      "demoWhere": "intro",
+      "scoredIn": "gs-b2-0908-2",
+      "item": "mangue",
+      "mediaId": "MED2-PILOT-ART-MANGO"
+     },
+     {
+      "kind": "picture_leak",
+      "demo": "gs-b2-0908-1",
+      "demoWhere": "group:aliments",
+      "scoredIn": "gs-b2-0908-2",
+      "item": "mangue",
+      "mediaId": "MED2-PILOT-ART-MANGO"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "gs-b2-0908-1",
+      "scoredIn": "gs-b2-0908-2",
+      "item": "mangue",
+      "word": "mangue"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "gs-b2-0908-1",
+      "term": "mangue"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "note_rescored_after_first_assessment",
+      "demo": "gs-b2-0908-2",
+      "demoWhere": "group:aliments",
+      "scoredIn": "gs-b2-0908-3",
+      "item": "pomme",
+      "mediaId": "MED2-PILOT-ART-APPLE"
+     }
+    ],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [
+     {
+      "kind": "note_rescored_after_first_assessment",
+      "demo": "gs-b2-0908-2",
+      "demoWhere": "group:aliments",
+      "scoredIn": "gs-b2-0908-3",
+      "item": "pomme",
+      "mediaId": "MED2-PILOT-ART-APPLE"
+     }
+    ],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-MS-9013",
+   "reasons": [
+    "A4"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "picture_leak",
+      "demo": "ms0909-1",
+      "demoWhere": "intro",
+      "scoredIn": "ms0909-2",
+      "item": "dort-natte",
+      "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT"
+     },
+     {
+      "kind": "sentence_leak",
+      "demo": "ms0909-1",
+      "scoredIn": "ms0909-2",
+      "sentence": "la fille dort sur la natte"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ms0909-1",
+      "term": "dort"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ms0909-1",
+      "term": "dormir"
+     }
+    ],
+    "notes": [],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [
+     {
+      "kind": "note_distractor_shown",
+      "demo": "ms0909-1",
+      "scoredIn": "ms0909-2",
+      "item": "lit-natte",
+      "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT"
+     },
+     {
+      "kind": "note_distractor_shown",
+      "demo": "ms0909-1",
+      "scoredIn": "ms0909-3",
+      "item": "lit-natte",
+      "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT"
+     }
+    ],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-MS-9014",
+   "reasons": [
+    "C-MS10"
+   ],
+   "current": {
+    "leaks": [],
+    "notes": [
+     {
+      "kind": "note_distractor_shown",
+      "demo": "ms0910-1",
+      "scoredIn": "ms0910-3",
+      "item": "carree-grande",
+      "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-BIG"
+     }
+    ],
+    "specific": [
+     {
+      "check": "C-MS10 agreement: no « la boîte qui est grand »",
+      "activity": "ms0910-1",
+      "prompt": "Touche le ballon ou la boîte qui est grand et rond.",
+      "ok": false
+     },
+     {
+      "check": "C-MS10 both clues needed (a big non-round and a round non-big distractor)",
+      "activity": "ms0910-1",
+      "choices": [
+       "boite-grande",
+       "ballon-grand",
+       "ballon-petit"
+      ],
+      "ok": true
+     }
+    ]
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [
+     {
+      "kind": "note_distractor_shown",
+      "demo": "ms0910-1",
+      "scoredIn": "ms0910-3",
+      "item": "carree-grande",
+      "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-BIG"
+     }
+    ],
+    "specific": [
+     {
+      "check": "C-MS10 agreement: no « la boîte qui est grand »",
+      "activity": "ms0910-1",
+      "prompt": "Touche l’objet qui est grand et rond.",
+      "ok": true
+     },
+     {
+      "check": "C-MS10 both clues needed (a big non-round and a round non-big distractor)",
+      "activity": "ms0910-1",
+      "choices": [
+       "boite-grande",
+       "ballon-grand",
+       "ballon-petit"
+      ],
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "lessonId": "LSN2-GS-9014",
+   "reasons": [
+    "B3"
+   ],
+   "current": {
+    "leaks": [],
+    "notes": [],
+    "specific": [
+     {
+      "check": "B3 the prompt no longer asks to touch Moïse (every picture is Moïse)",
+      "activity": "gs-b2-0910-3",
+      "prompt": "Moïse n’a rien mangé depuis le matin. Il est affamé. Touche Moïse.",
+      "ok": false
+     },
+     {
+      "check": "B3 retry no longer says « chaque enfant »",
+      "activity": "gs-b2-0910-3",
+      "retry": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque enfant.",
+      "ok": false
+     }
+    ]
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [],
+    "specific": [
+     {
+      "check": "B3 the prompt no longer asks to touch Moïse (every picture is Moïse)",
+      "activity": "gs-b2-0910-3",
+      "prompt": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+      "ok": true
+     },
+     {
+      "check": "B3 retry no longer says « chaque enfant »",
+      "activity": "gs-b2-0910-3",
+      "retry": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "lessonId": "LSN2-MS-9016",
+   "reasons": [
+    "A5"
+   ],
+   "current": {
+    "leaks": [
+     {
+      "kind": "picture_leak",
+      "demo": "ms0914-1",
+      "demoWhere": "intro",
+      "scoredIn": "ms0914-3",
+      "item": "marmite",
+      "mediaId": "MED2-P04-ART-B2-MS-POT"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "ms0914-1",
+      "scoredIn": "ms0914-3",
+      "item": "marmite",
+      "word": "marmite"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ms0914-1",
+      "term": "marmite"
+     },
+     {
+      "kind": "picture_leak",
+      "demo": "ms0914-2",
+      "demoWhere": "intro",
+      "scoredIn": "ms0914-3",
+      "item": "robe",
+      "mediaId": "MED2-P04-ART-B2-MS-DRESS"
+     },
+     {
+      "kind": "word_leak",
+      "demo": "ms0914-2",
+      "scoredIn": "ms0914-3",
+      "item": "robe",
+      "word": "robe"
+     },
+     {
+      "kind": "leak_term_05b",
+      "demo": "ms0914-2",
+      "term": "robe"
+     }
+    ],
+    "notes": [],
+    "specific": []
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [],
+    "specific": []
+   }
+  },
+  {
+   "lessonId": "LSN2-GS-9018",
+   "reasons": [
+    "B2"
+   ],
+   "current": {
+    "leaks": [],
+    "notes": [],
+    "specific": [
+     {
+      "check": "B2 order of mention reversed vs the correct picture order",
+      "activity": "gs-b3-0916-1",
+      "prompt": "L’enfant se lave les mains avant de manger. Touche la bonne suite d’images.",
+      "correct": "laver-manger",
+      "ok": false
+     },
+     {
+      "check": "B2 help does not say « first in the sentence »",
+      "activity": "gs-b3-0916-1",
+      "help": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait en premier dans la phrase ?",
+      "ok": false
+     },
+     {
+      "check": "B2 order of mention reversed vs the correct picture order",
+      "activity": "gs-b3-0916-2",
+      "prompt": "Après le repas, l’enfant range son bol. Touche la bonne suite.",
+      "correct": "manger-ranger",
+      "ok": false
+     },
+     {
+      "check": "B2 help does not say « first in the sentence »",
+      "activity": "gs-b3-0916-2",
+      "help": "Cherche le repas, puis ce qui vient ensuite, à droite.",
+      "ok": true
+     }
+    ]
+   },
+   "candidate": {
+    "leaks": [],
+    "notes": [],
+    "specific": [
+     {
+      "check": "B2 order of mention reversed vs the correct picture order",
+      "activity": "gs-b3-0916-1",
+      "prompt": "Avant de manger, l’enfant se lave les mains. Touche la bonne suite d’images.",
+      "correct": "laver-manger",
+      "ok": true
+     },
+     {
+      "check": "B2 help does not say « first in the sentence »",
+      "activity": "gs-b3-0916-1",
+      "help": "L’image de gauche se passe en premier. Qu’est-ce que l’enfant fait avant de manger ?",
+      "ok": true
+     },
+     {
+      "check": "B2 order of mention reversed vs the correct picture order",
+      "activity": "gs-b3-0916-2",
+      "prompt": "L’enfant range son bol après le repas. Touche la bonne suite.",
+      "correct": "manger-ranger",
+      "ok": true
+     },
+     {
+      "check": "B2 help does not say « first in the sentence »",
+      "activity": "gs-b3-0916-2",
+      "help": "Cherche le repas, puis ce qui vient ensuite, à droite.",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ]
+}

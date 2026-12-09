@@ -1,0 +1,610 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9005",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le matin, le midi, le soir",
+      "parentSummaryFr": "Votre enfant range des activités familières avec le matin ou avec le soir, en s’aidant de la lumière des images. Ensuite, parlez ensemble de la façon de se préparer chez vous : chaque famille a ses habitudes.",
+      "objectiveIds": [
+        "TEM.TIME.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms0907-1",
+          "kind": "sort_by_group",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir.",
+          "introAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-1-INTRO",
+            "version": 3
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+            "version": 1
+          },
+          "promptFr": "Range chaque image avec le matin ou avec le soir.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-1-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Regarde le ciel. Est-ce que le jour commence, ou est-ce que la nuit arrive ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-1-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui : ici, on se réveille le matin et on dort le soir.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-1-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Regarde la lumière dans chaque image.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-1-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "matin",
+                "labelFr": "le matin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-MORNING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "soir",
+                "labelFr": "le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-EVENING",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "le réveil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAKE",
+                  "version": 1
+                },
+                "groupKey": "matin"
+              },
+              {
+                "key": "dodo",
+                "labelFr": "le sommeil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                },
+                "groupKey": "soir"
+              }
+            ]
+          }
+        },
+        {
+          "key": "ms0907-2",
+          "kind": "sort_by_group",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Un exemple : le jour se lève et l’enfant se réveille. C’est le matin. Regarde maintenant de nouvelles images.",
+          "introAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-2-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-WAKE",
+            "version": 1
+          },
+          "promptFr": "Touche une image, puis le ciel du matin ou du soir.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-2-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Un soleil qui se lève montre le matin. La nuit qui arrive montre le soir.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-2-HELP",
+            "version": 1
+          },
+          "positiveFr": "Bravo, chaque image est avec son moment.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-2-POS",
+            "version": 1
+          },
+          "retryFr": "Une image n’est pas encore à sa place. Observe le ciel.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "matin",
+                "labelFr": "le matin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-MORNING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "soir",
+                "labelFr": "le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-EVENING",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "retour",
+                "labelFr": "le retour à la maison",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-HOME-DUSK",
+                  "version": 1
+                },
+                "groupKey": "soir"
+              },
+              {
+                "key": "ecole",
+                "labelFr": "le départ à l’école",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "version": 1
+                },
+                "groupKey": "matin"
+              },
+              {
+                "key": "diner",
+                "labelFr": "le dîner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                },
+                "groupKey": "soir"
+              }
+            ]
+          }
+        },
+        {
+          "key": "ms0907-3",
+          "kind": "sort_by_group",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Un exemple : le soleil se lève et l’enfant part à l’école. C’est le matin. À toi pour ces autres moments.",
+          "introAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range les images : le matin ou le soir.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-3-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Prends une image à la fois. Cherche le soleil qui se lève, ou la nuit.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-3-HELP",
+            "version": 1
+          },
+          "positiveFr": "Bravo ! Avec un adulte, raconte comment tu te prépares : d’abord, puis ensuite.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-3-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Regarde dehors dans chaque image.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-V-MS-0907-3-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "matin",
+                "labelFr": "le matin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-MORNING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "soir",
+                "labelFr": "le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-EVENING",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "toilette",
+                "labelFr": "la toilette",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "version": 1
+                },
+                "groupKey": "matin"
+              },
+              {
+                "key": "pyjama",
+                "labelFr": "le pyjama",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "version": 1
+                },
+                "groupKey": "soir"
+              },
+              {
+                "key": "dejeuner",
+                "labelFr": "le petit déjeuner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+                  "version": 1
+                },
+                "groupKey": "matin"
+              },
+              {
+                "key": "dodo",
+                "labelFr": "le sommeil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                },
+                "groupKey": "soir"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Clear light cues. No text, letters, numerals, clocks, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "NEW. Morning anchor: sun just rising, pale fresh sky, a crowing rooster. No people.",
+        "usedBy": [
+          "MS:ms0907-1:group:matin",
+          "MS:ms0907-2:group:matin",
+          "MS:ms0907-3:group:matin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
+        "contentDetail": "NEW. Evening anchor: orange to dark blue dusk, moon and first stars. No people.",
+        "usedBy": [
+          "MS:ms0907-1:group:soir",
+          "MS:ms0907-2:group:soir",
+          "MS:ms0907-3:group:soir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "Oka wakes up in bed at sunrise.",
+        "usedBy": [
+          "MS:ms0907-1:item:reveil",
+          "MS:ms0907-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka dort. La lune brille.",
+        "contentDetail": "Oka sleeps while the moon shines.",
+        "usedBy": [
+          "MS:ms0907-1:item:dodo",
+          "MS:ms0907-3:item:dodo"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-HOME-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka rentre à la maison. Le soleil se couche.",
+        "contentDetail": "Oka returns home with a backpack at sunset.",
+        "usedBy": [
+          "MS:ms0907-2:item:retour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant part à l’école au lever du soleil.",
+        "contentDetail": "NEW. One child with a school bag leaving home, rising sun and pale morning sky.",
+        "usedBy": [
+          "MS:ms0907-2:item:ecole",
+          "MS:ms0907-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant dîne à la lumière d’une lampe.",
+        "contentDetail": "NEW. One child eating, lit lamp, dark blue window with moon.",
+        "usedBy": [
+          "MS:ms0907-2:item:diner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WASH-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant se lave le visage au lever du jour.",
+        "contentDetail": "NEW. One child washing their face, rising sun visible, pale sky.",
+        "usedBy": [
+          "MS:ms0907-3:item:toilette"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant met son pyjama à la nuit tombée.",
+        "contentDetail": "NEW. One child putting on pyjamas, lit lamp, dark window with stars.",
+        "usedBy": [
+          "MS:ms0907-3:item:pyjama"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant prend le petit déjeuner au lever du jour.",
+        "contentDetail": "NEW. One child eating at a table, rising sun clearly visible in the window.",
+        "usedBy": [
+          "MS:ms0907-3:item:dejeuner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-1-INTRO",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-1:intro_audio"
+        ],
+        "transcriptFr": "Voici le ciel du matin et le ciel du soir. Un exemple : il fait nuit, on allume la lampe. Cette image va avec le soir."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image avec le matin ou avec le soir."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-1:help_audio"
+        ],
+        "transcriptFr": "Regarde le ciel. Est-ce que le jour commence, ou est-ce que la nuit arrive ?"
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ici, on se réveille le matin et on dort le soir."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde la lumière dans chaque image."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-2:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : le jour se lève et l’enfant se réveille. C’est le matin. Regarde maintenant de nouvelles images."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche une image, puis le ciel du matin ou du soir."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-2:help_audio"
+        ],
+        "transcriptFr": "Un soleil qui se lève montre le matin. La nuit qui arrive montre le soir."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo, chaque image est avec son moment."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-2:retry_audio"
+        ],
+        "transcriptFr": "Une image n’est pas encore à sa place. Observe le ciel."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-3:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : le soleil se lève et l’enfant part à l’école. C’est le matin. À toi pour ces autres moments."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les images : le matin ou le soir."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-3:help_audio"
+        ],
+        "transcriptFr": "Prends une image à la fois. Cherche le soleil qui se lève, ou la nuit."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo ! Avec un adulte, raconte comment tu te prépares : d’abord, puis ensuite."
+      },
+      {
+        "mediaId": "MED2-P04-V-MS-0907-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde dehors dans chaque image."
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "altFr": "Un adulte allume une lampe. Il fait nuit dehors.",
+        "contentDetail": "One adult safely lights a lamp indoors; dark window with the moon. No child coming home, eating, dressing or sleeping.",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0907-1:intro_illustration"
+        ]
+      }
+    ]
+  }
+}

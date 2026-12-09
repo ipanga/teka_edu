@@ -210,8 +210,10 @@ Nothing was deleted or moved.
 
 ## Owner decisions needed
 
-1. Adopt the derived edition-2 sources as the canonical 2026-09-03 baselines. The bytes are exact, but the source is a
-   reconstruction by transform, and the v2 art is AI-generated (G4 open).
+1. ~~Adopt the derived edition-2 sources as the canonical 2026-09-03 baselines.~~ **Decided (Phase 07-D.1, owner order
+   §5.3, recorded 2026-12-09):** the owner accepts them as the TECHNICAL baseline, after re-verification of provenance
+   and database identity (`docs/v2-phase07d1/content/README.md` §3). Technical only: not a pedagogical, media or
+   rights (G4) approval.
 2. Review the ps1202-3 wording. An educator must review it and someone must listen to the new clip before it goes into
    the owner preview, which the coordinator decides.
 3. Decide on the Phase 05-B version-2 wording corrections (46 clips). Either adopt them into the September sources as

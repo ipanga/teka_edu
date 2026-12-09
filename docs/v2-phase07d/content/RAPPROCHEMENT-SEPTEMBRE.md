@@ -33,7 +33,7 @@ Points communs à toute adoption :
 
 - l’ancien fichier reste dans le magasin historique (rien n’est supprimé) ; les éditions déjà publiées et les traces d’apprentissage qui y renvoient ne changent pas ;
 - chaque leçon adoptée devient une nouvelle édition (nouvelle empreinte de contenu), à revoir par une éducatrice ;
-- pour les leçons de référence du 2026-09-03 (A1, A2), l’édition visible est déjà l’édition 2 : une adoption serait une **édition 3**, après la décision du propriétaire sur l’édition 2 (décision 13) ;
+- pour les leçons de référence du 2026-09-03 (A1, A2), l’édition visible est déjà l’édition 2 : une adoption serait une **édition 3** (07-D.1, 2026-12-09 : le propriétaire a accepté l’édition 2 comme base technique seulement ; voir `docs/v2-phase07d1/content/README.md`) ;
 - 5 des 6 nouvelles images 05-B accompagnent des intros de cette liste (la 6e, BOY-RUN-HOUSE, sert au choix B1, sans audio) ; générées par IA, revue éducatrice et droits G4 en attente.
 
 Statuts proposés :
