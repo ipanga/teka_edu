@@ -71,6 +71,12 @@ Page (French, static, no script, CSP `default-src 'none'`): `…/phase07d1/conte
   edition-n file escaped the undeclared check (now refused). The 3 new tests for these fail on d8dffce
   (`…/checks/edition-n-review-fail-before/`). The CLI-only rule (declarations stripped from `--release-manifest`) has
   no unit test. The fixes were not re-reviewed by a fresh session.
+  Final verification at 26fe3f9 (clean tree; receipt `…/final-driver.exit`): `…/checks/edition-n-r3/` tsc 0, eslint 0,
+  builder unit 74/74, full unit 1815/1815; dry run `…/builder-dryrun/run-5/` 29/29 (package digests identical to
+  run-4: candidates `f53ffa32…`, edition 3 `64bff40a…`); rehearsal 07-B `…/rehearsals/rehearsal-07b-20261209T110410Z/`
+  84/84 PASS; release replay 07-B.1 `…/rehearsals/release-replay-20261209T110410Z/` 84/84 PASS (disposable clone
+  `teka_test_p07b1_ops_inv` re-made from a read-only dump of the owner preview, dropped by the replay). The
+  20261209T105831Z rehearsal runs are invalid (tree edited during the run: `builder_dirty`), see its `.NOTE`.
 
 ## 2. The 30 other wording proposals (proposal; the owner decides)
 
