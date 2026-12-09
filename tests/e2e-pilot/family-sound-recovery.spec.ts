@@ -111,7 +111,7 @@ test.describe(`instruction sound: recovery, written fallback, not assessed — f
     const cut = exact(l!.prompts[0]!);
     await page.route(cut, (r) => {
       requests += 1;
-      return requests <= 2 ? r.abort("connectionreset") : r.continue();
+      return requests <= 2 ? r.abort("connectionreset") : r.fallback();
     });
     const served = page.waitForResponse((r) => r.url() === l!.prompts[0] && [200, 206].includes(r.status()), { timeout: 30_000 });
     await startPractice(page, l!);
