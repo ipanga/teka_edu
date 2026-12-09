@@ -1,7 +1,14 @@
-# Teka Edu on OVHcloud: production runbook (PREPARED, NOT AUTHORISED)
+# Teka Edu on OVHcloud: production runbook (V1 release executed 2026-11-21; V2 steps NOT AUTHORISED)
 
-Status: prepared on branch `codex/phase4-ovh-production-readiness`. **Nothing here has been run against the WEB or DB
-VPS.** Every step marked OWNER needs the owner's separate, explicit authorisation for that step. Infrastructure facts
+Status (corrected in Phase 08, 2026-12-09; this is not a GO). Prepared on branch `codex/phase4-ovh-production-readiness`.
+The owner used it for the first OVHcloud release: V1 release `17d3b785` has been live at edu.tootiye.com since
+2026-11-21 (`PROJECT_CONTEXT.md`, `docs/DECISIONS.md` 2026-11-21), migration head `0023_production_purpose`, offline
+signed approval mode. The repository holds no read-back of the live hosts, so §10 still applies. **No V2 step has been
+run against the WEB or DB VPS:** migrations 0024–0031, the V2 application, publication and activation each need the
+owner's own authorisation (`docs/v2-phase08/readiness/RELEASE-GATES.md`, `ROLLOUT-PLAN.md`; the GO/NO-GO is
+`docs/v2-phase08/readiness/GO-NO-GO.md`). A later web release is blocked by the offline mode's first-release gate
+(R45, `docs/v2-phase08/readiness/RELEASE-MODE-PROPOSAL.md`). Every step marked OWNER needs the owner's separate,
+explicit authorisation for that step. Infrastructure facts
 come from the dated handoff (2026-11-18, `migration_ovhcloud/docs/handoffs/TEKA_EDU_OVHCLOUD_PRODUCTION_DEPLOYMENT_HANDOFF.md`)
 and must be re-checked (§10) before use.
 
@@ -225,6 +232,13 @@ for rulesets. Until that review, it is no detached cryptographic authority.
    `run.ts` only RECORDS the digest it is given (an audit reference); it verifies nothing. Since 0023,
    `/api/health/ready` is 200 ONLY on the sealed `teka_production` at the code's exact schema level as `teka_app`
    (`deploy/ovh/PRODUCTION_PURPOSE.md`): an unsealed or incompletely migrated database blocks step 4.
+
+   **V2 release (Phase 08, R04/R05).** The V2 release's DB step is `verify` (expected 24 recorded: production's head
+   `0023_production_purpose`), then `migrate --backup-sha256=<hex> --expect-final-tag 0031_v2_not_assessed` (expected 8
+   pending 0024–0031, `applied 8, 32 recorded`), then `verify` (32). It runs BEFORE step 4: the running V1 image keeps
+   serving (the legacy marker stays 0023), and the V2-capable application is ready only when the marker is 0023 AND one
+   catalog object of each migration 0024–0031 exists (`src/server/health.ts` `V2_REQUIRED_OBJECTS`). Order and
+   rollback: `docs/v2-phase07c/ops/README.md` § 1.1. Rehearsed locally only (`scripts/v2/phase05c-rehearsal/upgrade.sh`).
 4. **WEB, deploy (dry run first).**
    `sudo …/teka-release.sh --root /srv/tootiye/production deploy <web image id printed by load> <sha>`
    `--confirm=<first 12 hex of that ID> [--dry-run]`

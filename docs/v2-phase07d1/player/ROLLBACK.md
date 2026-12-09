@@ -102,7 +102,16 @@ It never discards a learning record. Exercised on disposable clones (§6).
 
 Never deploy 07-D.1 code on a database without 0031: every pilot read would fail.
 
+Phase 08 (R04/R05): for production this means one migrator run 0024 → 0031 (8 migrations, `--expect-final-tag
+0031_v2_not_assessed`) before the application deploy (`docs/v2-phase07c/ops/README.md` § 1.1). The 08 build's
+production readiness now enforces it: it is not ready unless one catalog object of each migration 0024–0031 exists
+(`src/server/health.ts` `V2_REQUIRED_OBJECTS`).
+
 ## 4. Enforced preflight before any application rollback to 07-C
+
+Scope (Phase 08, R09): this preflight protects a rollback to a **07-C** application only. A rollback to the exact V1
+image does not need it (V1 reads no V2 table) and production has no entry point for it (`teka-dbops.sh` runs only the
+migrator CLI and `v2-release.ts`); it becomes a production need only if a 07-C build is ever a production target.
 
 `scripts/v2/rollback-preflight.ts`. It runs as the migrator in a READ ONLY repeatable-read transaction and makes one
 call to `rollback_compat_counts()`. It prints one JSON line with counts and reasons only, never the DSN.

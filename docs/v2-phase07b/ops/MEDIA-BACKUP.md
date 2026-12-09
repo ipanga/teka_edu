@@ -199,10 +199,13 @@ after it.
 
 1. 02:00 UTC: the shared `ovh-db-backup` dumps `teka_production` (after the owner applies
    `deploy/ovh/backup/teka_backup_include.py`, itself still "PREPARED, NOT AUTHORISED").
-2. 02:30 UTC, WEB VPS, dedicated user `teka-media-backup` (review 3), `systemd` timer (proposal in `systemd/`):
-   `ExecStartPre= check-repo --repo /srv/tootiye/backup/teka-v2-media --require-encrypted` (the timer never creates a
+2. 02:30 UTC, WEB VPS, dedicated user `teka-media-backup` (review 3), `systemd` timer. Phase 08 correction: the repository
+   path is the 07-C one, `/srv/tootiye/backup/teka-media-backup/teka-v2-media` (the tested units are
+   `docs/v2-phase07c/ops/systemd/`; the older `systemd/` proposal in this folder named `/srv/tootiye/backup/teka-v2-media`
+   and is superseded):
+   `ExecStartPre= check-repo --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --require-encrypted` (the timer never creates a
    repository), then
-   `python3 -I teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-v2-media --label daily --encrypt-to /etc/teka-edu-ops/media-backup-recipients.txt`
+   `python3 -I teka_media_backup.py backup --media-root /srv/tootiye/production/media/v2-release --repo /srv/tootiye/backup/teka-media-backup/teka-v2-media --label daily --encrypt-to /etc/teka-edu-ops/media-backup-recipients.txt`
    (repository initialised once by the owner with `--encrypt-to` = the same age recipient as the DB backups; the
    identity never lives on the VPS). Exit ≠ 0 fails the unit; the Better Stack heartbeat hook marks success only on
    exit 0 and carries the printed `snapshotSha256` (out-of-band record, § 3).

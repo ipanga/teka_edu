@@ -212,8 +212,8 @@ describe.skipIf(!LAB)("migration 0023 in the dedicated disposable lab cluster: c
     it("readiness: the production probe as teka_app is READY; as the migrator it is not", async () => {
       const probe = async (url: string) =>
         withClient(url, async (c) => {
-          const x = (await c.query<{ database: string; cur_user: string; ses_user: string; privileged: boolean; purpose_class: string; schema_release: string }>(PRODUCTION_PROBE)).rows[0]!;
-          return productionReady({ database: x.database, currentUser: x.cur_user, sessionUser: x.ses_user, privileged: x.privileged, purposeClass: x.purpose_class, schemaRelease: x.schema_release });
+          const x = (await c.query<{ database: string; cur_user: string; ses_user: string; privileged: boolean; purpose_class: string; schema_release: string; v2_objects: number }>(PRODUCTION_PROBE)).rows[0]!;
+          return productionReady({ database: x.database, currentUser: x.cur_user, sessionUser: x.ses_user, privileged: x.privileged, purposeClass: x.purpose_class, schemaRelease: x.schema_release, v2Objects: x.v2_objects });
         });
       expect(await probe(appProd)).toBe(true);
       expect(await probe(migProd)).toBe(false);
@@ -519,8 +519,8 @@ describe.skipIf(!LAB)("migration 0023 in the dedicated disposable lab cluster: c
         });
         expect((await attempt(mig, "insert into public.database_purpose (id, purpose) values (1, 'canonical_production')")).ok).toBe(false);
         const ready = await withClient(app, async (c) => {
-          const x = (await c.query<{ database: string; cur_user: string; ses_user: string; privileged: boolean; purpose_class: string; schema_release: string }>(PRODUCTION_PROBE)).rows[0]!;
-          return productionReady({ database: x.database, currentUser: x.cur_user, sessionUser: x.ses_user, privileged: x.privileged, purposeClass: x.purpose_class, schemaRelease: x.schema_release });
+          const x = (await c.query<{ database: string; cur_user: string; ses_user: string; privileged: boolean; purpose_class: string; schema_release: string; v2_objects: number }>(PRODUCTION_PROBE)).rows[0]!;
+          return productionReady({ database: x.database, currentUser: x.cur_user, sessionUser: x.ses_user, privileged: x.privileged, purposeClass: x.purpose_class, schemaRelease: x.schema_release, v2Objects: x.v2_objects });
         });
         expect(ready).toBe(false);
       } finally {

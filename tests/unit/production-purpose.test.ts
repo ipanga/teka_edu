@@ -12,7 +12,7 @@ import { ProductionDbError, readMigratorSettings } from "../../scripts/db/produc
 import { PARTICIPATION_STATEMENT } from "../../scripts/operator/provision-editorial-lib";
 import { PRODUCTION_DATABASE, PRODUCTION_EDITORIAL, productionEditorialIssues, refusedEnvironmentIssues } from "@/server/config/production";
 import { CANONICAL_PRODUCTION_CONFIRMATION, CANONICAL_PRODUCTION_DATABASE, expectedPurposeClass, parseEditorialMode } from "@/server/editorial/config";
-import { EXPECTED_SCHEMA_RELEASE, productionReady, type ReadinessFacts } from "@/server/health";
+import { EXPECTED_SCHEMA_RELEASE, PRODUCTION_PROBE, productionReady, V2_REQUIRED_OBJECTS, type ReadinessFacts } from "@/server/health";
 import { EXECUTION_SCOPES, isGenuineScope, manifestScope, scopeTextIssue } from "@/shared/contracts/provenance";
 import { SCOPE_LABEL } from "@/shared/i18n/editorial-fr";
 
@@ -185,7 +185,7 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     expect(EXPECTED_SCHEMA_RELEASE).not.toBe(tail()!.tag);
     expect(EXPECTED_SCHEMA_RELEASE).not.toBe(pilot()!.tag);
     expect(EXPECTED_SCHEMA_RELEASE).toBe(journal().entries[23]!.tag);
-    const good: ReadinessFacts = { database: "teka_production", currentUser: "teka_app", sessionUser: "teka_app", privileged: false, purposeClass: "canonical_production", schemaRelease: "0023_production_purpose" };
+    const good: ReadinessFacts = { database: "teka_production", currentUser: "teka_app", sessionUser: "teka_app", privileged: false, purposeClass: "canonical_production", schemaRelease: "0023_production_purpose", v2Objects: V2_REQUIRED_OBJECTS.length };
     expect(productionReady(good)).toBe(true);
     for (const s of [tail()!.tag, pilot()!.tag, "0024_future", "0022_editorial_canonical_readiness", "0023_production_purpose ", ""]) expect([s, productionReady({ ...good, schemaRelease: s })]).toEqual([s, false]);
   });
@@ -264,7 +264,7 @@ describe("provenance: canonical_production is genuine content with the canonical
 });
 
 describe("readiness: production facts and bounded probing", () => {
-  const good: ReadinessFacts = { database: "teka_production", currentUser: "teka_app", sessionUser: "teka_app", privileged: false, purposeClass: "canonical_production", schemaRelease: EXPECTED_SCHEMA_RELEASE };
+  const good: ReadinessFacts = { database: "teka_production", currentUser: "teka_app", sessionUser: "teka_app", privileged: false, purposeClass: "canonical_production", schemaRelease: EXPECTED_SCHEMA_RELEASE, v2Objects: V2_REQUIRED_OBJECTS.length };
 
   it("ready only for the pinned database, runtime role, unprivileged, sealed production class and exact schema level", () => {
     expect(productionReady(good)).toBe(true);
@@ -279,8 +279,31 @@ describe("readiness: production facts and bounded probing", () => {
       { purposeClass: null },
       { schemaRelease: null },
       { schemaRelease: "0024_future" },
+      // Phase 08 R05: a database without every V2 migration object (0024-0031) is not ready for this build.
+      { v2Objects: null },
+      { v2Objects: 0 },
+      { v2Objects: V2_REQUIRED_OBJECTS.length - 1 },
+      { v2Objects: V2_REQUIRED_OBJECTS.length + 1 },
     ];
     for (const b of bad) expect([b, productionReady({ ...good, ...b })]).toEqual([b, false]);
+  });
+
+  it("R05: one characteristic catalog object per journal migration after 0023, each created by that migration's own SQL", () => {
+    const entries = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { tag: string }[] }).entries;
+    // Adding a migration 0032 fails here until it is given its own object (or the decision is recorded).
+    expect(V2_REQUIRED_OBJECTS.map((o) => o.migration)).toEqual(entries.slice(24).map((e) => e.tag));
+    for (const o of V2_REQUIRED_OBJECTS) {
+      const code = read(`${M}${o.migration}.sql`);
+      const rx = new RegExp(`\\bCREATE\\s+${o.kind === "table" ? "TABLE" : "FUNCTION"}\\s+"?${o.schema}"?\\."?${o.name}"?\\s*\\(`, "i");
+      expect([o.migration, rx.test(code)]).toEqual([o.migration, true]);
+      // No earlier migration creates it: presence really means "this migration ran".
+      for (const e of entries.slice(0, entries.findIndex((x) => x.tag === o.migration))) expect([e.tag, o.name, rx.test(read(`${M}${e.tag}.sql`))]).toEqual([e.tag, o.name, false]);
+    }
+    // The probe reads the catalog only (no V2 table or function is called) and names every object.
+    expect(PRODUCTION_PROBE).toContain("pg_catalog.pg_class");
+    expect(PRODUCTION_PROBE).toContain("pg_catalog.pg_proc");
+    for (const o of V2_REQUIRED_OBJECTS) expect(PRODUCTION_PROBE).toContain(`'${o.schema}', '${o.name}'`);
+    expect(PRODUCTION_PROBE).not.toMatch(/\bfrom\s+teka_(v2|v2_pilot|v2_release|superadmin)\./i);
   });
 
   afterEach(() => {

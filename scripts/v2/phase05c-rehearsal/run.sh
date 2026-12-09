@@ -403,7 +403,7 @@ rehearse() {
 
   # Application rollback of the exact V1 image needs production-shaped configuration (secret files, pinned 10.20.0.2 endpoint, TLS IP SAN,
   # edge chain): it is the separate `smoke` command, never approximated here with a bare container.
-  if [ "$v1status" = EXACT_VERIFIED ]; then skip v1_rollback_exact_image NOT_EXECUTED "image proven (see v1.json); production-shaped rollback is run.sh smoke"; else skip v1_rollback_exact_image BLOCKED "no exact production V1 image proof: $(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("reason"))' "$RUN/evidence/v1.json")"; fi
+  if [ "$v1status" = EXACT_VERIFIED ]; then skip v1_rollback_exact_image NOT_EXECUTED "image proven (see v1.json); this rig is not production-shaped (DB teka_e2e_p05c_rehearsal at host db, class canonical_rehearsal) and the exact V1 image accepts only the pinned teka_production shape: the rollback is run.sh smoke, and on a 0031 database holding V2 learner rows upgrade.sh (Phase 08 R10)"; else skip v1_rollback_exact_image BLOCKED "no exact production V1 image proof: $(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("reason"))' "$RUN/evidence/v1.json")"; fi
   stagejson fingerprint_after_rollback stage fingerprint /run/p05c/evidence/fp-rollback.json
   # Phase 06: the learner's V2 sign-in legitimately writes public.auth_session / auth_rate_limit / audit_event / mail_outbox (sign-in
   # notice), so the strict subset of the V1 (public.) relations is taken from the fingerprint AFTER the learner writes: release ops,
