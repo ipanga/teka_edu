@@ -50,6 +50,15 @@ def plan(work, corr, maxn=None):
         if cats & NOT_AUTOMATIC or not cats & CORRECTABLE:
             continue
         sel.append(o)
+    # coordinator 2026-12-09 (c): lingref suspected defects CONFIRMED acoustically are correction candidates too; the
+    # correction forces lingref's expected form on that word only ({ipa:…|word} markup, text unchanged).
+    have = {o["id"] for o in sel}
+    for o in res["items"]:
+        conf = [x for x in o.get("lingrefSuspected", []) if x["acoustic"] == "confirmed" and x.get("expected")]
+        if o["source"] == "library" and conf and o["id"] not in have and o["status"] != "AUTO_PASS":
+            o = dict(o, ipaOverrides=[{"surface": x["surface"], "wordIndex": x.get("word_index"),
+                                       "ipa": "".join(x["expected"][0]), "rule": x.get("rule_id")} for x in conf])
+            sel.append(o)
     sel.sort(key=lambda o: (o["priority"], o["date"]))
     if maxn:
         sel = sel[:maxn]
@@ -60,9 +69,10 @@ def plan(work, corr, maxn=None):
             f.write(json.dumps({"ref": o["id"], "newRef": "%s@%d" % (mid, hi.get(mid, int(v)) + 1), "text": o["text"],
                                 "grade": o["grade"], "attempt": 1, "lessonId": (o["lessons"] or [None])[0],
                                 "role": o["role"], "reason": sorted({f["category"] for f in o["findings"]
-                                                                     if f["severity"] == "critical"})},
+                                                                     if f["severity"] == "critical"})
+                                or ["lingref-confirmed"], "ipaOverrides": o.get("ipaOverrides", [])},
                                ensure_ascii=False) + "\n")
-    print("selected", len(sel), "AUTO_FAIL library items for attempt 1")
+    print("selected", len(sel), "items for attempt 1 (%d with lingref ipa overrides)" % sum(1 for o in sel if o.get("ipaOverrides")))
 
 
 def evaluate(work, corr, attempt):

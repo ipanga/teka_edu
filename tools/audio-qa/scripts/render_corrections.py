@@ -23,6 +23,19 @@ from teka_audio.store import AppendOnlyStore  # noqa: E402
 PROFILE = "siwis-07b-poc"
 
 
+def apply_ipa(mk, surface, ipa):
+    """Force lingref's expected phones on the ONE untagged occurrence of `surface` (ambiguous -> not applied)."""
+    import re
+    parts = re.split(r"(\{[^{}]*\})", mk)
+    pat = re.compile(r"(?<![\w’'-])%s(?![\w’'-])" % re.escape(surface))
+    hits = [(i, m) for i, p in enumerate(parts) if not p.startswith("{") for m in pat.finditer(p)]
+    if len(hits) != 1:
+        return mk, False
+    i, m = hits[0]
+    parts[i] = parts[i][:m.start()] + "{ipa:%s|%s}" % (ipa, surface) + parts[i][m.end():]
+    return "".join(parts), True
+
+
 def main(spec):
     out = "/out"
     prof = load_profile(PROFILE)
@@ -40,6 +53,15 @@ def main(spec):
         if (s["newRef"], s["attempt"]) in done:
             continue
         mk = s.get("markup") or auto_markup(s["text"])
+        skipped = []
+        for ov in s.get("ipaOverrides") or []:
+            mk, ok = apply_ipa(mk, ov["surface"], ov["ipa"])
+            if not ok:
+                skipped.append(ov["surface"])
+        if skipped:
+            fo.write(json.dumps({**s, "skipped": "ambiguous ipa override (escalate): " + ", ".join(skipped)},
+                                ensure_ascii=False) + "\n")
+            continue
         if strip(mk) != s["text"]:
             raise SystemExit("markup does not strip to the displayed text: " + s["ref"])
         key = "p08:%s#a%d" % (s["newRef"], s["attempt"])

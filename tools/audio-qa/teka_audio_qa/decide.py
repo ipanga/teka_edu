@@ -119,14 +119,24 @@ def decide(ev, T):
         fs.append(F("true_peak", "critical", "crête vraie trop haute", expected="<= %s dBTP" % T["loudness"]["truePeakFailDbtp"], observed=tp))
     elif tp is not None and tp > T["loudness"]["truePeakReviewDbtp"]:
         fs.append(F("true_peak", "review", "crête vraie au-dessus des références acceptées", expected="<= %s" % T["loudness"]["truePeakReviewDbtp"], observed=tp))
-    if lu is not None:
+    sep = track in ("phoneme", "real_sound")
+    if lu is not None and sep:
+        # separate track (§8): narration loudness/edge/pause ranges do not apply; level is only an indication
+        lo, hi = T["loudness"]["lufsRange"]
+        if lu < lo - 2 * T["loudness"]["failMarginLu"] or lu > hi + T["loudness"]["failMarginLu"]:
+            fs.append(F("loudness", "review", "niveau très éloigné de la narration (à vérifier à l'écoute)", observed=lu))
+    elif lu is not None:
         lo, hi = T["loudness"]["lufsRange"]
         if lu < lo - T["loudness"]["failMarginLu"] or lu > hi + T["loudness"]["failMarginLu"]:
             fs.append(F("loudness", "critical", "niveau sonore hors plage", expected=[lo, hi], observed=lu))
         elif lu < lo or lu > hi:
             fs.append(F("loudness", "review", "niveau sonore hors de la plage des références acceptées", expected=[lo, hi], observed=lu))
     sil = a.get("silence") or {}
-    if sil:
+    if sil and sep:
+        if sil["tailMs"] == 0 and sil["endEdgeDb"] > T["edges"]["abruptEndEdgeDb"]:
+            fs.append(F("truncation", "review", "son jusqu'au dernier échantillon (à vérifier à l'écoute)",
+                        observed=sil["tailMs"], endEdgeDb=sil["endEdgeDb"]))
+    elif sil:
         if sil["tailMs"] < T["edges"]["minTailMs"] and sil["endEdgeDb"] > T["edges"]["abruptEndEdgeDb"]:
             fs.append(F("truncation", "critical", "fin coupée : parole jusqu'au dernier échantillon",
                         t=[sil["speechEnd"], sil["speechEnd"]], expected=">= %d ms de silence final" % T["edges"]["minTailMs"],
