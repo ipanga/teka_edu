@@ -71,8 +71,8 @@ These pins come from `artifacts.json` of the rehearsal run in § 2 (candidate `f
 
 The local image IDs are **not** production artifacts. A production release is built by the existing release workflow
 (GitHub candidate artifact, signed offline record, `teka-release.sh`). This rehearsal only shows that the exact tree
-builds and behaves. The production expected final tag becomes
-`--expect-final-tag 0028_v2_resume_and_history`, or the head of the final tree if 0029/0030 are adopted.
+builds and behaves. (Historical, 07-C: at that time the expected final tag was `0028_v2_resume_and_history`.
+Superseded: the final tree's tag is `0031_v2_not_assessed`, § 1.0 and § 1.1.)
 
 **Placeholders.**
 
@@ -118,7 +118,7 @@ tool does not accept it. Rehearsed locally: `scripts/v2/phase05c-rehearsal/upgra
 | 5 | **[OWNER]** Deploy the candidate web image with V2 switched off (`teka-release.sh`); readiness 200 (requires the sealed DB, the legacy marker AND every 0024–0031 object) | Owner | release record |
 | 6 | **[OWNER, signed]** Calendar, publication (`scripts/operator/v2-release.ts --production`, Ed25519 approval with the pinned owner key, approval file ≤ 64 KiB, ≤ 512 digests), invitations (≤ 5 households), `switches read-only`, then `on` | Owner | signed approvals, receipts |
 | 7 | **[OWNER]** Post-publication media backup with `--required-digests`; off-site copy; record `snapshotSha256` out of band | Owner | heartbeat body / release record |
-| R | Rollback: `switches off` (emergency, no envelope); application rollback to the exact V1 image `sha256:f3000c6b…` with `teka-release.sh rollback`. The DB stays forward at 0031 (additive; the exact V1 image serves a 0031 database holding V2 learner rows: `upgrade.sh` R10 steps). DB tooling keeps the newer migrator. **The rollback preflight (`scripts/v2/rollback-preflight.ts`) is needed only for an application rollback to a 07-C build; production never ran 07-C or 07-D, so it is NOT part of the V1 rollback** (R09; no production entry point exists for it). Down scripts only on an explicit owner decision, as `teka_migrator`, in order **0031 → 0030 → 0029 → 0028 → 0027** (files in § 1.0); `rollback-0031.sql` refuses while not-assessed records exist, `rollback-0030.sql` drops the Superadmin schema (data loss flagged by the rehearsal) | Owner | § 2 B2 rows; `upgrade.sh` summary |
+| R | Rollback: `switches off` (emergency, no envelope); application rollback to the exact V1 image `sha256:f3000c6b…` with `teka-release.sh rollback`. The DB stays forward at 0031 (additive; the exact V1 image serves a 0031 database holding V2 learner rows: `upgrade.sh` R10 steps). DB tooling keeps the newer migrator. **The rollback preflight (`scripts/v2/rollback-preflight.ts`) is needed only for an application rollback to a 07-C build; production never ran 07-C or 07-D, so it is NOT part of the V1 rollback** (R09; no production entry point exists for it). Down scripts only on an explicit owner decision, as `teka_migrator`, in order **0031 → 0030 → 0029 → 0028 → 0027** (files in § 1.0); `rollback-0031.sql` refuses while not-assessed records exist, `rollback-0030.sql` drops the Superadmin schema (data loss flagged by the rehearsal). No down script exists for 0026, 0025 or 0024. A full undo is a restore of the step-1 dump, which loses every V1 and V2 write since the snapshot (owner disaster-recovery decision). ON DELETE CASCADE paths from `public.household` / `child_profile` into V2 learner tables: see `docs/v2-phase05b/ops/apply-rollback.md` § 2 | Owner | § 2 B2 rows; `upgrade.sh` summary |
 
 No signing key was used. The rehearsal signs with throw-away Ed25519 keys inside disposable rigs only.
 

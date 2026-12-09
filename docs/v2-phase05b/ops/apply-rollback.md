@@ -72,7 +72,28 @@ pre-migration dump (`RECEIPT VALID`), then the one-shot migrator of the reviewed
   rollback preflight (the preflight concerns a 07-C application target only; production never ran 07-C or 07-D). The
   reviewed emergency down scripts exist (0031 → 0030 → 0029 → 0028 → 0027, files and pins in
   `docs/v2-phase07c/ops/README.md` § 1.0) and run only on an explicit owner decision, as `teka_migrator`. Do not
-  hand-write another one.
+  hand-write another one. No down script exists for 0024, 0025 or 0026, so the chain ends at 0027. A full undo of 0024–0031 means restoring the
+  verified pre-migration dump. That restore loses **every** write since the snapshot, V1 included: accounts,
+  households, children, sessions, mail ledger, plus all V2 rows. It is a disaster-recovery decision for the owner,
+  not a rollback step.
+- **Cascades from V1 rows into V2 learner history.** Two V2 → V1 foreign keys are `ON DELETE CASCADE`, and they
+  chain on:
+  - `public.household` → `public.child_profile` → `teka_v2.child_grade_enrollment` → `teka_v2_pilot.lesson_attempt` →
+    `attempt_event` and `attempt_not_assessed`;
+  - `public.household` → `teka_v2_release.pilot_household`.
+
+  The V2 guard triggers fire on INSERT/UPDATE only (TRUNCATE is refused). So a row DELETE of a household or child
+  silently erases that child's V2 history.
+
+  Who can trigger it today:
+  - `teka_app` has no DELETE on household, child_profile or auth_user, so neither the V1 nor the V2 app can.
+  - better-auth `deleteUser` is disabled (`src/server/auth/auth.ts:452`).
+  - No script under `scripts/` or `deploy/` deletes these rows. The operator and recovery scripts delete only auth
+    session, challenge, permit and verification rows (`scripts/operator/*-lib.ts`, `deploy/ovh/backup/teka_db_recovery.py`).
+  - `teka_migrator` and the superuser *do* hold DELETE.
+
+  Rule: never hand-delete a household, child or user in production. Any future purge or erasure procedure must
+  account for the V2 history first (owner decision).
 
 ## 3. Install media (private, read-only, digest-addressed)
 
