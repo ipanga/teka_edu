@@ -298,7 +298,21 @@ async function verify(child, expected) {
 }
 
 /** Gives the correct answer of one activity; the last click is the one that is sent. */
+// TEKA-V2-P07D.1 (owner order §3), as play-day.cjs: an audio-dependent activity opens its answers only once its
+// instruction has been heard to its end; press « Écouter la consigne » (a real pointer gesture) when the player asks.
+async function waitForAnswers() {
+  const stop = Date.now() + 60_000;
+  while (await evaluate(`Boolean(${first(".step--choice [data-answers-locked]")})`).catch(() => true)) {
+    if (Date.now() > stop) throw new CheckFailed("the instruction was never heard (answers stayed locked)");
+    if (await evaluate(`Boolean(${named("button", "Écouter la consigne")})`).catch(() => false)) {
+      await click(named("button", "Écouter la consigne"), "« Écouter la consigne »");
+    }
+    await sleep(250);
+  }
+}
+
 async function answer(activity) {
+  await waitForAnswers();
   const p = activity.params;
   const send = (element) => write(element, `${activity.kind} answer`);
   const press = (element) => click(element, `${activity.kind} control`);
