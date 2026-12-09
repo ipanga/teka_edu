@@ -96,3 +96,8 @@ Per injected defect kind, as calibration flagged / n (auto-fail) → held-out fl
   - e/ɛ, o/ɔ, ø/œ and ɛ̃/œ̃ (by design these are equivalences, not errors).
 - **Main cost.** About 60 % of good files are still flagged for review (recogniser noise on short words and names). The configuration chooses extra reviews over missed defects, as the brief requires.
 - **No independent check.** This calibration is a self-evaluation by the developing agent, not an independent review. Synthetic negatives are imperfect proxies for real defects.
+
+## Changes after the held-out evaluation (disclosed; re-measured, not re-tuned)
+- An extra word is now confirmed only by INSERTED phones, and is routed to a human when the text holds a lingref
+  human-review form or a spelled sound (coordinator rule: human forms are never auto-failed). Calibration
+  metrics unchanged; held-out false rejection 0.058 → 0.048, recall unchanged (0.895).

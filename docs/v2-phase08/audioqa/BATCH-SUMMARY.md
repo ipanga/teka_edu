@@ -1,8 +1,8 @@
 # Phase 08 AUDIO-QA: batch summary
 
-Generated 2026-12-09T17:03:36.198164Z; thresholds sha256 2fd9cb6fd1fa3123. **AUTO_PASS is not a human approval**; listening, educator, rights and production-eligibility decisions remain separate and open.
+Generated 2026-12-09T17:11:38.643705Z; thresholds sha256 2fd9cb6fd1fa3123. **AUTO_PASS is not a human approval**; listening, educator, rights and production-eligibility decisions remain separate and open.
 
-Analysed 4726 items (AUTO_PASS 1758, HUMAN_REVIEW_REQUIRED 2915, AUTO_FAIL 53, UNVERIFIED 0, correctedCandidates 0, notAnalysed 0).
+Analysed 4726 items (AUTO_PASS 1758, HUMAN_REVIEW_REQUIRED 2915, AUTO_FAIL 53, UNVERIFIED 0, correctedCandidates 182, notAnalysed 0).
 
 ### By month
 

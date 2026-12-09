@@ -1,13 +1,13 @@
 {
  "schema": "teka-audioqa-08-summary/1",
- "generatedAt": "2026-12-09T17:03:36.198164Z",
+ "generatedAt": "2026-12-09T17:11:38.643705Z",
  "totals": {
   "analysed": 4726,
   "AUTO_PASS": 1758,
   "AUTO_FAIL": 53,
   "HUMAN_REVIEW_REQUIRED": 2915,
   "UNVERIFIED": 0,
-  "correctedCandidates": 0,
+  "correctedCandidates": 182,
   "notAnalysed": 0
  },
  "thresholdsSha256": "2fd9cb6fd1fa31236fbcde3d580f48915a17a0b71f40e7b7326c002143270396",
