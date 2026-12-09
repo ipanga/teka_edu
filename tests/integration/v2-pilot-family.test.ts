@@ -858,7 +858,7 @@ describe("open, transitions, idempotency and concurrency", () => {
     expect((await compatCounts()).unreadableBy07c).toMatchObject({ completed: 1 });
   });
 
-  it("TD-32 (07-D.1): the 0031 side table refuses a row not tied to a skip of that revision and any update; the migrator reads nothing outside the counter; teka_app cannot run the counter", async () => {
+  it("TD-32 (07-D.1): the 0031 side table refuses a row not tied to a skip of that revision and any update; the migrator reads nothing without the transaction-id GUC (a forged value opens nothing); teka_app cannot run the counter", async () => {
     const cid = await pilotChild("Sacha");
     let s = await openSnap(ownerA, cid, edMain);
     const [k0, right0] = PLAY[0]!;
@@ -878,7 +878,10 @@ describe("open, transitions, idempotency and concurrency", () => {
     const s2 = (await step(ownerA, cid, s, { type: "advance", activityKey: k0 })).snapshot;
     expect(s2.notAssessed).toBeUndefined();
     expect(await sideRows(id)).toEqual([]);
-    // The migrator, outside the counter, sees no attempt and no side row (FORCE RLS; the compat policy is gated).
+    // The migrator without the gate sees no attempt and no side row (FORCE RLS; the compat policy is gated), and a forged
+    // value opens nothing. NOT a confidentiality boundary against the migrator itself (07-D.1 review M1): a migrator
+    // session that sets the GUC to its own transaction id reads the rows, as with 0030's teka_superadmin.reading(); the
+    // migrator owns these tables and could disable RLS anyway. The gate keeps the read out of ordinary migrator sessions.
     const seen = await asMigrator(async (c) => {
       const a = await c.query("select count(*)::int as n from teka_v2_pilot.lesson_attempt");
       const b = await c.query("select count(*)::int as n from teka_v2_pilot.attempt_not_assessed");

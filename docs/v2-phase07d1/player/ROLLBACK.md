@@ -208,3 +208,43 @@ runbooks themselves are unchanged (they still pin 0027 until an owner-authorized
 **For the release stream.** 0031 must be rehearsed (apply, verify, down on a disposable clone) before any adoption.
 `docs/v2-phase07b1/qa/tools/play-day.cjs` and `tests/e2e-pilot/support/play.ts` now wait for the instruction to be
 heard on audio-dependent activities: 318-day runs need this version.
+
+## 8. Fresh-context review (one read-only reviewer session, 2026-12-09)
+
+Result: no critical and no major finding; six minor findings. What the review covered: the diff 9751441..8f6ff4d of
+0031, family.ts, library.ts, the down script, the preflight, production-db.ts and the player gate. It ran no test
+and no database.
+
+Addressed in the third commit (tests and docs only; 0031, its hash and the 8f6ff4d build are unchanged):
+
+- **M1.** The gated compat policies are not a confidentiality boundary against the migrator. A migrator session that
+  sets the GUC to its own transaction id reads the rows, exactly as with 0030's `teka_superadmin.reading()`. The
+  migrator owns these tables and could disable RLS anyway. The claim and the integration test title are corrected.
+  teka_app has no path through these policies.
+- **M4.** The down script now takes ACCESS EXCLUSIVE locks on both tables before counting.
+  Re-run (`rollback/down-script-lock.log`):
+  - The lock block executes.
+  - It refuses correctly while records exist (rb3 and rb4: exit 3).
+  - Not re-shown after this change: the success path on a database with zero records. It was shown before the
+    change (`down-script.log`), and every local 0031 clone now holds records.
+- **Documentation.** The pin test reference in the down script is corrected.
+
+Open (recorded for the coordinator, not fixed here):
+
+- **M2.** The 0031 guard accepts a side row for an activity that was answered correctly and then advanced. On the
+  stored row a skip and a correct advance look identical. The guard also does not check the audio-dependent class.
+  Only raw SQL as teka_app could do this; the application inserts side rows only on its own skip path. It is a
+  defence-in-depth gap. A fix needs either a revision-level record of the transition type or a class check in SQL.
+- **M3.** The "unreadable by 07-C" predicate does not re-check:
+  - the `schema` literal
+  - the `run` range
+  - integer types
+  - the JSON string `"null"`
+
+  No application version writes these, so in practice it is not fail-closed only for hand-made rows.
+- **M5.** `lockAttempt` (SELECT ... FOR UPDATE at READ COMMITTED) can return a stale not-assessed list after waiting
+  on a concurrent skip. Effect: a resend can show one fewer « non évaluée » mark until the next reload. Stored data
+  is never wrong. Fix: re-read the side rows after the lock.
+- **M6.** A client-only edge: a router refresh that switches to another run at the same activity, without a
+  stop or a play in between, could carry the "heard" marker over.
+- **0031 self-check.** It does not assert the roles and conditions of its two migrator policies.

@@ -107,5 +107,33 @@ running).
 
 ## Tests and evidence
 
-See the final section of this file (filled after the runs). Evidence:
-`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07d1/player/`.
+Node: `/Users/Apple/.nvm/versions/node/v24.23.0/bin`.
+Evidence: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07d1/player/`.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Types | `npx tsc --noEmit -p .` | exit 0 (`unit/tsc.exit`) |
+| Lint | `npx eslint src tests scripts --max-warnings=0` | exit 0 (`unit/eslint.exit`) |
+| Unit | `npx vitest run tests/unit` | exit 0, 90 files, 1827 tests passed (`unit/unit-final.log`) |
+| Integration, full | `docs/v2-phase07b1/qa/tools/run-integration.sh <out>` | exit 0: 960 passed, 28 skipped (21 lab-only production-purpose, 7 v2-media-history), 0 failed (`integration/full`) |
+| Integration, family after the review edits | `run-integration.sh <out> tests/integration/v2-pilot-family.test.ts` | exit 0, 33 passed (`integration/run3`) |
+| e2e, Chromium, one day (2026-11-10), build 8f6ff4d | `docs/v2-phase07d1/player/tools/run-e2e-0031.sh <build> 2026-11-10 <out> chromium` (shared lock, ports 4601/4641; 0031 applied to the fresh clone) | exit 0: 23 passed, 0 skipped. This includes the reseeded TD-37 test and the 3 new 07-D.1 sound cases (`e2e/2026-11-10-chromium`) |
+| App rollback, real records | `rollback/rollback-demo.sh` | receipt `demo exit=0`. See ROLLBACK.md §6 |
+| Screenshots | `docs/v2-phase07d1/player/tools/shots.cjs` | Before = 07-D 243202a, after = 07-D.1 8f6ff4d, 1280 px and 390 px (`screens/`): fallback, muted, end screen, end-screen parent panel, day plan |
+
+**Fail before / pass after.**
+
+| Defect | Before | After |
+| --- | --- | --- |
+| TD-32 | 07-C answered 500 for the lessons holding 07-D runs (demo A3) | 07-C answers 200 for runs written by 07-D.1 (A7, B5). The rollback is refused by the preflight while 07-D rows exist. |
+| Voluntary mute | 07-D left the answers of an audio-dependent activity open while muted (`screens/shots.log`: `answersLocked=0`) | Answers locked (`answersLocked=1`) |
+| TD-37 | The test skipped on every day | It passes |
+
+**Not verified.**
+- WebKit and Firefox.
+- Other days and the 318-day run.
+- Real devices.
+- Listening quality.
+- Educator review of the classification.
+- 07-D production DB tools run on a 0031 database (analysis only).
+- The 0031 down-script success path after the LOCK change.

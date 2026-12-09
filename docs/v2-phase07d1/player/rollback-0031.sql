@@ -2,11 +2,20 @@
 -- Disposable / local databases only; production never received 0031. Run as teka_migrator, AFTER the application no
 -- longer runs 07-D.1 code (07-D.1 needs the table). Removes exactly what 0031 added, and its journal row.
 -- Guards: non-superuser migrator; database EXACTLY at 0031 and the recorded 0031 is the reviewed file (journal hash
--- literal = SHA-256 of 0031, kept equal by tests/unit/rollback-preflight.test.ts); and NO not-assessed record exists
+-- literal = SHA-256 of 0031, kept equal by tests/unit/v2-p07d1-assessment.test.ts); and NO not-assessed record exists
 -- (counted through 0031's own function: the migrator cannot read the household zone directly). It never discards a
 -- learning record: with records present it refuses, and the side table simply stays (the 07-C code ignores it; the
 -- production DB tools accept a database at 0031).
 BEGIN;
+-- 07-D.1 review M4: no side row may be committed between the count below and the DROP (a still-running 07-D.1 app
+-- waits on this lock, then fails; nothing is dropped silently).
+DO $$
+BEGIN
+  IF pg_catalog.to_regclass('teka_v2_pilot.attempt_not_assessed') IS NOT NULL THEN
+    LOCK TABLE teka_v2_pilot.attempt_not_assessed, teka_v2_pilot.lesson_attempt IN ACCESS EXCLUSIVE MODE;
+  END IF;
+END
+$$;
 DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = current_user AND (rolsuper OR rolbypassrls)) THEN
