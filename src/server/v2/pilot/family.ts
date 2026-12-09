@@ -195,6 +195,17 @@ async function readPilotGate(tx: ContextTx): Promise<Gate> {
   return { read, write: read && f.rows[0]?.w === true, enrollmentWrite: v2.family_enrollment_write === true };
 }
 
+/**
+ * TEKA-V2-P07D (TD-7): whether a household created NOW, by an adult who has none yet (/bienvenue), would be a V2
+ * household. Fixture mode admits every household (pilotClock answers for any id without a query), so the answer is the
+ * database read gate. Canonical mode admits only households with a recorded invitation, which a household that does
+ * not exist yet cannot have: never. Decides navigation only; every V2 page and API still re-decides access itself.
+ */
+export async function pilotAdmitsNewHousehold(tx: ContextTx): Promise<boolean> {
+  if (!canUseV2Foundations()) return false;
+  return (await pilotGate(tx)).read;
+}
+
 /** Whether a V2 entry link may be offered: the household is admitted (pilotClock) AND the database read gate is open. */
 export async function pilotEntry(tx: ContextTx, householdId: string): Promise<PilotClock | null> {
   let byHousehold = entryMemo.get(tx);

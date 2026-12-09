@@ -31,3 +31,20 @@ export async function decideFamilyMode(tx: ContextTx, householdId: string | null
   cell().mode = mode;
   return mode;
 }
+
+/**
+ * TEKA-V2-P07D (TD-7): the onboarding page (/bienvenue). An adult who already belongs to a household (a caregiver) gets
+ * that household's mode (decideFamilyMode); an adult with none gets the mode their first household will have once
+ * created (pilotAdmitsNewHousehold: V2 only in fixture mode with the read gate open). With canUseV2() false nothing V2
+ * is imported and the mode stays "v1", exactly as before.
+ */
+export async function decideOnboardingMode(tx: ContextTx, householdId: string | null): Promise<FamilyMode> {
+  if (householdId !== null) return decideFamilyMode(tx, householdId);
+  let mode: FamilyMode = "v1";
+  if (canUseV2()) {
+    const { pilotAdmitsNewHousehold } = await import("../v2/pilot/family");
+    mode = (await pilotAdmitsNewHousehold(tx)) ? "v2" : "v1";
+  }
+  cell().mode = mode;
+  return mode;
+}

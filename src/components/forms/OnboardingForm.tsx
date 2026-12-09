@@ -18,7 +18,7 @@ import { familyHref } from "@/shared/links";
  * instance: a retry after a network error replays the same creation instead of
  * creating a second household. The key lives in memory only.
  */
-export function OnboardingForm() {
+export function OnboardingForm({ childrenHref = "/app" }: { childrenHref?: "/app" | "/app/enfants" } = {}) {
   const [name, setName] = useState("");
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
@@ -81,7 +81,8 @@ export function OnboardingForm() {
           <Link className="btn btn-primary btn-lg" href={familyHref("/app/enfants/ajouter", done.id || null)}>
             <Icon name="plus" /> Ajouter mon premier enfant
           </Link>
-          <Link className="btn btn-secondary" href={familyHref("/app", done.id || null)}>
+          {/* TEKA-V2-P07D: « Mes enfants » is /app in V1 but /app/enfants for a V2 household (/app opens « Qui joue ? »). */}
+          <Link className="btn btn-secondary" href={familyHref(childrenHref, done.id || null)}>
             Aller à Mes enfants
           </Link>
         </div>
