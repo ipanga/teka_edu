@@ -1,0 +1,246 @@
+"""Evidence -> findings -> status (AUTO_PASS / AUTO_FAIL / HUMAN_REVIEW_REQUIRED / UNVERIFIED).
+
+Thresholds come from config/thresholds.json (ranges DERIVED from human-accepted references by calibrate.py, recorded
+with their provenance there; never universal constants). Policy (owner §2, §6): missing a critical error is worse
+than an extra review, so
+  * AUTO_FAIL   = a supported, specific defect with corroborating evidence (e.g. a word missing in the transcript AND
+                  in the phones; clipping; decode error; truncated end; an unexpected long silence).
+  * HUMAN_REVIEW_REQUIRED = any unconfirmed or single-source pronunciation anomaly, any category the toolchain does
+                  not detect reliably (isolated phonemes, imitations, recording slots, real sounds, prosody
+                  preference), or a measurement outside the accepted range.
+  * UNVERIFIED  = a required analysis step failed (no expectation, ASR/phone model error) -> never a pass.
+  * AUTO_PASS   = every check ran and nothing above was found. NOT a human approval.
+"""
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from . import phoneset as P
+
+CONFIG = Path(__file__).resolve().parents[1] / "config" / "thresholds.json"
+STATUS_ORDER = ["AUTO_PASS", "HUMAN_REVIEW_REQUIRED", "AUTO_FAIL", "UNVERIFIED"]
+
+
+def load_thresholds(path=CONFIG):
+    t = json.loads(Path(path).read_text(encoding="utf-8"))
+    t["_sha256"] = sha256(Path(path).read_bytes()).hexdigest()
+    return t
+
+
+def F(cat, sev, reason, t=None, expected=None, observed=None, **meas):
+    return {"category": cat, "severity": sev, "reason": reason, "time": t, "expected": expected,
+            "observed": observed, "measurements": meas or None}
+
+
+def op_class(op):
+    """Phone edit -> 'critical' | 'minor'."""
+    e, o = op["expected"], op["observed"]
+    if op["op"] == "match":
+        return None
+    if op["op"] in ("del", "ins"):
+        p = e or o
+        return "minor" if p == "ə" or p in P.GLIDES else "critical"
+    if P.confusable(e, o):
+        return "minor"
+    if e in P.VOWELS and o in P.VOWELS:
+        return "critical" if (e in P.NASALS_V) != (o in P.NASALS_V) else "minor"
+    return "critical"
+
+
+def phone_words(ev):
+    """-> {word index: {'critical': [ops], 'minor': [ops]}}"""
+    out = {}
+    for op in ev.get("phoneDiff", {}).get("ops", []):
+        c = op_class(op)
+        if c and op["word"] is not None:
+            out.setdefault(op["word"], {"critical": [], "minor": []})[c].append(op)
+    return out
+
+
+def _time_of_word(ev, wi):
+    wt = ev.get("wordTimes") or {}
+    return wt.get(str(wi))
+
+
+def _rec_time(ev, ops):
+    ph = ev.get("phones") or []
+    js = [o["recIndex"] for o in ops if o.get("recIndex") is not None and o["recIndex"] < len(ph)]
+    if js:
+        return [ph[min(js)]["start"], ph[max(js)]["end"]]
+    return None
+
+
+def decide(ev, T):
+    item = ev.get("item", {})
+    track = item.get("track", "narration")
+    fs = []
+    a = ev.get("acoustic") or {}
+    pr = a.get("probe") or {}
+    # ---------------- integrity / format (all tracks)
+    if ev.get("errors") and any(e.startswith("acoustic") for e in ev["errors"]):
+        fs.append(F("integrity", "critical", "décodage impossible", observed=ev["errors"]))
+    if a.get("decodeError") or pr.get("probeError"):
+        fs.append(F("integrity", "critical", "erreur de décodage FFmpeg", observed=a.get("decodeError") or pr.get("probeError")))
+    if a.get("empty") or a.get("silenceOnly"):
+        fs.append(F("integrity", "critical", "fichier vide ou silencieux", observed=a.get("samples")))
+    ok_fmt = (pr.get("codec") in T["format"]["codecs"] and pr.get("channels") == 1
+              and pr.get("sampleRate") in T["format"]["sampleRates"])
+    if pr and not ok_fmt:
+        fs.append(F("format", "review", "format inattendu", expected=T["format"], observed=pr))
+    cl = a.get("clipping") or {}
+    if cl.get("clipRuns3", 0) > T["clipping"]["maxRuns3"] or cl.get("clippedSamples", 0) > T["clipping"]["maxSamples"]:
+        fs.append(F("clipping", "critical", "écrêtage", observed=cl, **cl))
+    ld = a.get("loudness") or {}
+    tp, lu = ld.get("truePeakDbtp"), ld.get("integratedLufs")
+    if tp is not None and tp > T["loudness"]["truePeakFailDbtp"]:
+        fs.append(F("true_peak", "critical", "crête vraie trop haute", expected="<= %s dBTP" % T["loudness"]["truePeakFailDbtp"], observed=tp))
+    elif tp is not None and tp > T["loudness"]["truePeakReviewDbtp"]:
+        fs.append(F("true_peak", "review", "crête vraie au-dessus des références acceptées", expected="<= %s" % T["loudness"]["truePeakReviewDbtp"], observed=tp))
+    if lu is not None:
+        lo, hi = T["loudness"]["lufsRange"]
+        if lu < lo - T["loudness"]["failMarginLu"] or lu > hi + T["loudness"]["failMarginLu"]:
+            fs.append(F("loudness", "critical", "niveau sonore hors plage", expected=[lo, hi], observed=lu))
+        elif lu < lo or lu > hi:
+            fs.append(F("loudness", "review", "niveau sonore hors de la plage des références acceptées", expected=[lo, hi], observed=lu))
+    sil = a.get("silence") or {}
+    if sil:
+        if sil["tailMs"] < T["edges"]["minTailMs"] and sil["endEdgeDb"] > T["edges"]["abruptEndEdgeDb"]:
+            fs.append(F("truncation", "critical", "fin coupée : parole jusqu'au dernier échantillon",
+                        t=[sil["speechEnd"], sil["speechEnd"]], expected=">= %d ms de silence final" % T["edges"]["minTailMs"],
+                        observed=sil["tailMs"], endEdgeDb=sil["endEdgeDb"]))
+        elif sil["tailMs"] < T["edges"]["minTailMs"]:
+            fs.append(F("truncation", "review", "silence final très court", observed=sil["tailMs"]))
+        if sil["leadMs"] < T["edges"]["minLeadMs"]:
+            fs.append(F("truncation", "review", "début abrupt (silence initial très court)", t=[0, sil["speechStart"]],
+                        observed=sil["leadMs"]))
+        for g in sil.get("internalGaps", []):
+            if g["ms"] > T["pauses"]["maxGapFailMs"]:
+                fs.append(F("unexpected_silence", "critical", "silence anormalement long au milieu", t=[g["start"], g["end"]],
+                            expected="<= %d ms" % T["pauses"]["maxGapFailMs"], observed=g["ms"]))
+            elif g["ms"] > T["pauses"]["maxGapReviewMs"]:
+                fs.append(F("unexpected_silence", "review", "silence plus long que toutes les pauses acceptées",
+                            t=[g["start"], g["end"]], expected="<= %d ms" % T["pauses"]["maxGapReviewMs"], observed=g["ms"]))
+    ck = a.get("clicks") or {}
+    if ck.get("silentFramesWithJump", 0) > T["clicks"]["maxSilentFramesWithJump"]:
+        fs.append(F("click", "review", "clic ou raccord dans un silence", observed=ck))
+    # ---------------- separate tracks: targeted human validation (owner §8)
+    if track in ("phoneme", "real_sound"):
+        fs.append(F("human_track", "human", "phonème isolé / son réel : validation humaine ciblée obligatoire (§8)"))
+        return finish(fs, ev, T)
+    exp = ev.get("expect")
+    if exp is None or "asr" not in ev or "phoneDiff" not in ev:
+        fs.append(F("analysis", "unverified", "analyse incomplète", observed=ev.get("errors")))
+        return finish(fs, ev, T)
+    for s in exp.get("slots", []):
+        fs.append(F("phoneme_slot", "human", "emplacement de son/phonème (%s) : jamais jugé automatiquement" % s["soundId"],
+                    t=_time_of_word(ev, s["afterWord"])))
+    if any(w.get("imitation") for w in exp["words"]):
+        fs.append(F("imitation", "human", "imitation / onomatopée : jugée à l'écoute"))
+    # ---------------- words + phones
+    pw = phone_words(ev)
+    words = exp["words"]
+    sens = {i for i, w in enumerate(words) if w.get("rule")}
+    wd = [d for d in ev.get("wordDiff", []) if d["type"] != "soft"]
+    soft = [d for d in ev.get("wordDiff", []) if d["type"] == "soft"]
+    if soft and not exp.get("slots"):
+        fs.append(F("soft_word", "human", "graphie de son / imitation : vérification à l'écoute",
+                    observed=[(d["expected"], d["observed"]) for d in soft]))
+    ref_words = ev["asr"]["refWords"]
+    confirmed_words = set()
+    for d in wd:
+        wi = _map_ref_word(d.get("refIndex"), ref_words, words)
+        crit = pw.get(wi, {}).get("critical", []) if wi is not None else []
+        conf = len(crit) >= T["words"]["confirmPhones"]
+        if d["type"] in ("extra", "repeated"):
+            ins_crit = sum(len(v["critical"]) for v in pw.values())
+            conf = ins_crit >= T["words"]["confirmPhonesInsertion"]
+        tt = _time_of_word(ev, wi) if wi is not None else None
+        sev = "critical" if conf else T["words"].get("unconfirmedSeverity", "review")
+        if conf and wi is not None:
+            confirmed_words.add(wi)
+        fs.append(F("word_" + d["type"], sev, ("mot %s (transcription + phonèmes)" if conf else
+                                              "mot %s selon la transcription seule (non confirmé)") % _fr(d["type"]),
+                    t=tt, expected=d.get("expected"), observed=d.get("observed")))
+    n_crit_words = 0
+    for wi, v in sorted(pw.items()):
+        if not v["critical"] or wi in confirmed_words:
+            continue
+        w = words[wi] if wi < len(words) else {"spoken": "?", "variants": []}
+        n_crit_words += 1
+        kinds = sorted({o["op"] for o in v["critical"]})
+        cat = ("phone_missing" if kinds == ["del"] else "phone_added" if kinds == ["ins"] else "phone_substituted")
+        if wi in sens and any(r["word"].lower() in w["spoken"].lower() and ("LIAISON" in r["rule"]) for r in exp.get("ruleHits", [])):
+            cat = "liaison"
+        fs.append(F(cat, "review", "phonèmes différents de la prononciation attendue" + (" (mot sensible : %s)" % w.get("rule") if wi in sens else ""),
+                    t=_rec_time(ev, v["critical"]) or _time_of_word(ev, wi), expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
+                    observed=[[o["op"], o["expected"], o["observed"]] for o in v["critical"]],
+                    sensitive=wi in sens))
+    if n_crit_words >= T["phones"]["failCriticalWords"]:
+        fs.append(F("phones_many", "critical", "nombreux écarts phonémiques (%d mots)" % n_crit_words, observed=n_crit_words))
+    # ---------------- rate + pauses (ranges derived from accepted references)
+    _rate_pause(ev, exp, T, fs)
+    return finish(fs, ev, T)
+
+
+def _fr(t):
+    return {"missing": "manquant", "extra": "en trop", "substituted": "remplacé", "repeated": "répété",
+            "truncated": "tronqué (fin)"}.get(t, t)
+
+
+def _map_ref_word(ri, ref_words, words):
+    """normalised-text word index -> expectation word index (by cumulative normalised forms)."""
+    if ri is None:
+        return None
+    from .textnorm import words as tw
+    k = 0
+    for wi, w in enumerate(words):
+        n = len(tw(w["spoken"])) or 1
+        if ri < k + n:
+            return wi
+        k += n
+    return len(words) - 1 if words else None
+
+
+def _rate_pause(ev, exp, T, fs):
+    sil = (ev.get("acoustic") or {}).get("silence")
+    if not sil:
+        return
+    grade = (ev.get("item") or {}).get("grade") or "GS"
+    gaps = sil.get("internalGaps", [])
+    speech_s = sil["speechEnd"] - sil["speechStart"] - sum(g["ms"] for g in gaps) / 1000
+    n = ev.get("expectedPhones") or 0
+    if n >= 8 and speech_s > 0:
+        msp = speech_s * 1000 / n
+        lo, hi = T["rate"]["msPerPhone"][grade]
+        ev["rateMsPerPhone"] = round(msp, 1)
+        if msp < lo * (1 - T["rate"]["failMargin"]) or msp > hi * (1 + T["rate"]["failMargin"]):
+            fs.append(F("rate", "critical", "débit très éloigné des références acceptées (%s)" % grade, expected=[lo, hi], observed=round(msp, 1)))
+        elif msp < lo or msp > hi:
+            fs.append(F("rate", "review", "débit hors de la plage des références acceptées (%s)" % grade, expected=[lo, hi], observed=round(msp, 1)))
+    wt = ev.get("wordTimes") or {}
+    for p in exp.get("pauses", []):
+        if not p["required"]:
+            continue
+        a, b = wt.get(str(p["afterWord"])), wt.get(str(p["afterWord"] + 1))
+        if not a or not b:
+            continue
+        lo, hi = a[1] - 0.06, b[0] + 0.06
+        best = max([min(g["end"], hi) - max(g["start"], lo) for g in gaps] + [0.0]) * 1000
+        need = T["pauses"]["minMsByKind"].get(p["kind"], T["pauses"]["minMsByKind"]["default"])
+        if best < need:
+            fs.append(F("pause_missing", "review", "pause attendue (%s) absente ou trop courte" % p["kind"], t=[a[1], b[0]],
+                        expected=">= %d ms" % need, observed=round(best)))
+
+
+def finish(fs, ev, T):
+    sev = {f["severity"] for f in fs}
+    if "unverified" in sev:
+        st = "UNVERIFIED"
+    elif "critical" in sev:
+        st = "AUTO_FAIL"
+    elif sev & {"review", "human"}:
+        st = "HUMAN_REVIEW_REQUIRED"
+    else:
+        st = "AUTO_PASS"
+    return {"status": st, "findings": fs, "thresholdsSha256": T.get("_sha256"),
+            "note": "AUTO_PASS n'est jamais une validation humaine"}

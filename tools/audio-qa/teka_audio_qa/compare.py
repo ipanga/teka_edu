@@ -3,11 +3,13 @@
 Both are weighted Levenshtein alignments with a full backtrace; the result is a list of edit operations that the
 decision layer turns into findings. Nothing here decides a status.
 """
+import re
+
 from . import phoneset as P
 from .textnorm import strip_accents
 
 
-def align(ref, hyp, sub_cost, ins_cost=1.0, del_cost=1.0):
+def align(ref, hyp, sub_cost, ins_cost=lambda p: 1.0, del_cost=lambda p: 1.0):
     """-> list of (op, i, j): op in match/sub/del/ins; i index in ref (or None), j index in hyp (or None)."""
     n, m = len(ref), len(hyp)
     D = [[0.0] * (m + 1) for _ in range(n + 1)]
@@ -43,11 +45,24 @@ def align(ref, hyp, sub_cost, ins_cost=1.0, del_cost=1.0):
 
 
 # ------------------------------------------------------------------ words
+def fold_fr(w):
+    """Rough French homophone key for TRANSCRIBER spelling choices (seau/sceau/saut, capitale/capital, plural -s).
+    Only used to ignore orthographic differences between two written forms; never applied to the audio side."""
+    w = strip_accents(w.lower())
+    for a, b in (("sc", "s"), ("eau", "o"), ("aux", "o"), ("au", "o"), ("qu", "k"), ("gu", "g"), ("ph", "f"),
+                 ("ll", "l"), ("nn", "n"), ("mm", "m"), ("tt", "t"), ("ss", "s"), ("rr", "r"), ("ai", "e"), ("ei", "e")):
+        w = w.replace(a, b)
+    w = re.sub(r"c(?=[aou])", "k", w)
+    while len(w) > 2 and w[-1] in "sxtde":
+        w = w[:-1]
+    return w
+
+
 def _wsub(a, b):
     if a == b:
         return 0.0
-    if strip_accents(a) == strip_accents(b):
-        return 0.1  # accent-only spelling difference of the transcriber: not a speech error
+    if strip_accents(a) == strip_accents(b) or fold_fr(a) == fold_fr(b):
+        return 0.1  # spelling/homophone difference of the transcriber: not evidence of a speech error
     return 1.0
 
 
@@ -67,7 +82,7 @@ def word_diff(ref_words, hyp_words, soft=()):
             out.append({"type": "soft", "refIndex": i, "hypIndex": j, "expected": e, "observed": o})
             continue
         if op == "del":
-            t = "truncated" if i > last_matched and i >= n_ref - 3 else "missing"
+            t = "truncated" if i > last_matched else "missing"
         elif op == "ins":
             prev_h = hyp_words[j - 1] if j > 0 else None
             nxt_h = hyp_words[j + 1] if j + 1 < len(hyp_words) else None

@@ -1,0 +1,69 @@
+{
+ "schema": "teka-audio-qa-thresholds/1",
+ "status": "INITIAL (before calibration): replaced by calibrate.py --write with ranges derived from human-accepted references",
+ "format": {
+  "codecs": [
+   "pcm_s16le",
+   "mp3"
+  ],
+  "sampleRates": [
+   22050,
+   24000,
+   44100,
+   48000
+  ]
+ },
+ "clipping": {
+  "maxRuns3": 0,
+  "maxSamples": 2
+ },
+ "loudness": {
+  "lufsRange": [
+   -24,
+   -16
+  ],
+  "failMarginLu": 4,
+  "truePeakReviewDbtp": -1.0,
+  "truePeakFailDbtp": -0.3
+ },
+ "edges": {
+  "minTailMs": 60,
+  "minLeadMs": 30,
+  "abruptEndEdgeDb": -20
+ },
+ "clicks": {
+  "maxSilentFramesWithJump": 0
+ },
+ "pauses": {
+  "maxGapReviewMs": 700,
+  "maxGapFailMs": 1000,
+  "minMsByKind": {
+   "default": 150
+  }
+ },
+ "words": {
+  "confirmPhones": 1,
+  "confirmPhonesInsertion": 2,
+  "unconfirmedSeverity": "review"
+ },
+ "phones": {
+  "failCriticalWords": 4
+ },
+ "rate": {
+  "failMargin": 0.25,
+  "msPerPhone": {
+   "PS": [
+    60,
+    130
+   ],
+   "MS": [
+    55,
+    120
+   ],
+   "GS": [
+    50,
+    115
+   ]
+  }
+ }
+}

@@ -1,0 +1,170 @@
+"""Calibration (owner §6): benchmark set -> evidence -> derived ranges -> decisions -> metrics, split held fixed.
+
+    python3 -m teka_audio_qa.calibrate prepare  <work>            items.jsonl + expect-in.jsonl
+    (toolbox) expect_batch.py; (venv) python -m teka_audio_qa.batch <work>/items.jsonl <work>/expect-out.jsonl <work>
+    python  -m teka_audio_qa.calibrate derive   <work> [--write]  ranges from HUMAN-ACCEPTED calibration-split files
+    python  -m teka_audio_qa.calibrate evaluate <work> <split>    metrics for calibration | heldout | all
+
+Labels: positives = human_accepted (owner exports) + positive_clean (clean renders: known to say the text, NOT
+human-accepted); negatives = human_rejected + negative_controlled + negative_old_rule. "Flagged" = any status other
+than AUTO_PASS. Recall = flagged negatives / negatives; false acceptance = AUTO_PASS negatives / negatives;
+precision = negatives among flagged; false rejection = AUTO_FAIL among positives; human share = HUMAN_REVIEW among
+all. Model agreement or confidence is never used as ground truth: ground truth = the human decision or the known,
+deliberate construction of the file.
+"""
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+import os
+import sys
+from pathlib import Path
+
+from . import decide as D
+from .batch import expect_key
+
+EV = "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/audioqa"
+NEG = {"human_rejected", "negative_controlled", "negative_old_rule"}
+POS = {"human_accepted", "positive_clean"}
+
+
+def prepare(work):
+    os.makedirs(work, exist_ok=True)
+    items, seen = [], set()
+    csplit = json.load(open(EV + "/calibration/controlled/split.json"))
+    cal_groups = set(csplit["calibration"])
+    for l in open(EV + "/calibration/human/labels.jsonl", encoding="utf-8"):
+        r = json.loads(l)
+        if (r["sha256"], r["label"]) in seen:
+            continue
+        seen.add((r["sha256"], r["label"]))
+        items.append({"id": "H:" + r["sampleId"], "sha256": r["sha256"], "file": r["file"],
+                      "canonicalText": r["text"] or "", "grade": r["grade"] or "GS", "track": r["track"],
+                      "label": r["label"], "kind": "human", "split": r["split"], "comment": r["comment"],
+                      "decision": r["decision"]})
+    for l in open(EV + "/calibration/controlled/labels.jsonl", encoding="utf-8"):
+        r = json.loads(l)
+        items.append({"id": "K:" + r["id"], "sha256": r["sha256"], "file": EV + "/calibration/controlled/" + r["file"],
+                      "canonicalText": r["text"], "grade": r["grade"], "track": "narration", "label": r["label"],
+                      "kind": r["kind"], "critical": r["critical"], "detail": r["detail"],
+                      "split": "calibration" if r["group"] in cal_groups else "heldout"})
+    with open(os.path.join(work, "items.jsonl"), "w", encoding="utf-8") as f:
+        for it in items:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    texts = {(it["canonicalText"], it["grade"]) for it in items if it["canonicalText"]}
+    with open(os.path.join(work, "expect-in.jsonl"), "w", encoding="utf-8") as f:
+        for t, g in sorted(texts):
+            f.write(json.dumps({"key": expect_key(t, g), "text": t, "grade": g}, ensure_ascii=False) + "\n")
+    print(len(items), "items;", len(texts), "texts;", Counter((i["split"], i["label"]) for i in items))
+
+
+def load_evidence(work):
+    idx = json.load(open(os.path.join(work, "evidence-index.json")))
+    out = []
+    for r in idx:
+        out.append(json.load(open(os.path.join(work, r["evidence"]), encoding="utf-8")))
+    return out
+
+
+def derive(work, write=False):
+    """Ranges from human-accepted narration of the CALIBRATION split (+ documented margins)."""
+    evs = [e for e in load_evidence(work) if e["item"]["label"] == "human_accepted"
+           and e["item"]["track"] == "narration" and e["item"]["split"] == "calibration"]
+    T = D.load_thresholds()
+    lufs, tp, tails, leads, gaps, rates = [], [], [], [], [], defaultdict(list)
+    for e in evs:
+        a = e.get("acoustic") or {}
+        if a.get("loudness"):
+            lufs.append(a["loudness"]["integratedLufs"])
+            tp.append(a["loudness"]["truePeakDbtp"])
+        s = a.get("silence")
+        if s:
+            tails.append(s["tailMs"])
+            leads.append(s["leadMs"])
+            gaps += [g["ms"] for g in s["internalGaps"]]
+            n = e.get("expectedPhones") or 0
+            sp = s["speechEnd"] - s["speechStart"] - sum(g["ms"] for g in s["internalGaps"]) / 1000
+            if n >= 8:
+                rates[e["item"]["grade"]].append(sp * 1000 / n)
+    der = {"n": len(evs), "lufs": [min(lufs), max(lufs)], "truePeak": max(tp), "tailMs": [min(tails), max(tails)],
+           "leadMs": [min(leads), max(leads)], "maxGapMs": max(gaps) if gaps else None,
+           "rateMsPerPhone": {g: [round(min(v), 1), round(max(v), 1), len(v)] for g, v in rates.items()}}
+    print(json.dumps(der, indent=1))
+    if write:
+        # margins are documented, not tuned on held-out data: loudness +/-2 LU, peak +0.5 dB, rate +/-12 %,
+        # gaps: longest accepted gap x 1.5 for review, x 2.2 for fail; tail: half the shortest accepted tail
+        T2 = {k: v for k, v in T.items() if not k.startswith("_")}
+        T2["status"] = "DERIVED by calibrate.py derive --write from %d human-accepted calibration-split files" % len(evs)
+        T2["derivedFrom"] = der
+        T2["loudness"]["lufsRange"] = [round(der["lufs"][0] - 2, 1), round(der["lufs"][1] + 2, 1)]
+        T2["loudness"]["truePeakReviewDbtp"] = round(der["truePeak"] + 0.5, 1)
+        T2["edges"]["minTailMs"] = int(der["tailMs"][0] / 2)
+        T2["edges"]["minLeadMs"] = int(der["leadMs"][0] / 2)
+        if der["maxGapMs"]:
+            T2["pauses"]["maxGapReviewMs"] = int(der["maxGapMs"] * 1.5)
+            T2["pauses"]["maxGapFailMs"] = int(der["maxGapMs"] * 2.2)
+        for g, (lo, hi, n) in der["rateMsPerPhone"].items():
+            T2["rate"]["msPerPhone"][g] = [round(lo * 0.88, 1), round(hi * 1.12, 1)]
+        Path(D.CONFIG).write_text(json.dumps(T2, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return der
+
+
+def evaluate(work, split, T=None, quiet=False):
+    T = T or D.load_thresholds()
+    rows = []
+    for e in load_evidence(work):
+        it = e["item"]
+        if split != "all" and it["split"] != split:
+            continue
+        d = D.decide(e, T)
+        rows.append((it, d, e))
+    return metrics(rows, quiet)
+
+
+def metrics(rows, quiet=False):
+    narr = [(it, d, e) for it, d, e in rows if it["track"] == "narration"]
+    neg = [r for r in narr if r[0]["label"] in NEG]
+    pos = [r for r in narr if r[0]["label"] in POS]
+    flagged = [r for r in narr if r[1]["status"] != "AUTO_PASS"]
+    m = {"n": len(narr), "negatives": len(neg), "positives": len(pos),
+         "recall": round(sum(1 for r in neg if r[1]["status"] != "AUTO_PASS") / max(1, len(neg)), 3),
+         "falseAcceptance": round(sum(1 for r in neg if r[1]["status"] == "AUTO_PASS") / max(1, len(neg)), 3),
+         "precision": round(sum(1 for r in flagged if r[0]["label"] in NEG) / max(1, len(flagged)), 3),
+         "falseRejection": round(sum(1 for r in pos if r[1]["status"] == "AUTO_FAIL") / max(1, len(pos)), 3),
+         "positivesFlagged": round(sum(1 for r in pos if r[1]["status"] != "AUTO_PASS") / max(1, len(pos)), 3),
+         "humanShare": round(sum(1 for r in narr if r[1]["status"] == "HUMAN_REVIEW_REQUIRED") / max(1, len(narr)), 3),
+         "autoFailPrecision": round(sum(1 for r in narr if r[1]["status"] == "AUTO_FAIL" and r[0]["label"] in NEG)
+                                    / max(1, sum(1 for r in narr if r[1]["status"] == "AUTO_FAIL")), 3),
+         "statusByLabel": {}, "byKind": {}, "missed": [], "positiveFindings": Counter()}
+    for it, d, e in narr:
+        m["statusByLabel"].setdefault(it["label"], Counter())[d["status"]] += 1
+        k = it["kind"] if it["kind"] != "human" else "human:" + it["label"]
+        b = m["byKind"].setdefault(k, {"n": 0, "flagged": 0, "autoFail": 0, "categories": Counter()})
+        b["n"] += 1
+        b["flagged"] += d["status"] != "AUTO_PASS"
+        b["autoFail"] += d["status"] == "AUTO_FAIL"
+        for f in d["findings"]:
+            b["categories"][f["category"]] += 1
+        if it["label"] in NEG and d["status"] == "AUTO_PASS":
+            m["missed"].append({"id": it["id"], "kind": it["kind"], "detail": it.get("detail"),
+                                "comment": it.get("comment")})
+        if it["label"] in POS:
+            for f in d["findings"]:
+                m["positiveFindings"][f["category"] + ":" + f["severity"]] += 1
+    other = [(it, d) for it, d, e in rows if it["track"] != "narration"]
+    m["separateTracks"] = Counter((it["track"], d["status"]) for it, d in other)
+    m["separateTracks"] = {"%s/%s" % k: v for k, v in m["separateTracks"].items()}
+    m["timing"] = {"meanAnalyseS": round(sum(e.get("timing", {}).get("analyseS", 0) for _, _, e in rows) / max(1, len(rows)), 3),
+                   "meanAsrS": round(sum(e.get("timing", {}).get("asrPerFileS", 0) for _, _, e in rows) / max(1, len(rows)), 3)}
+    if not quiet:
+        print(json.dumps(m, indent=1, ensure_ascii=False, default=dict))
+    return m
+
+
+if __name__ == "__main__":
+    cmd, work = sys.argv[1], sys.argv[2]
+    if cmd == "prepare":
+        prepare(work)
+    elif cmd == "derive":
+        derive(work, "--write" in sys.argv)
+    elif cmd == "evaluate":
+        evaluate(work, sys.argv[3] if len(sys.argv) > 3 else "calibration")
