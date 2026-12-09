@@ -1,7 +1,8 @@
 #!/bin/bash
 # TEKA-V2-P07B.1 QA: the family regression suite (tests/e2e-pilot/family-regression.spec.ts) on ONE fixture day, against a
 # built application, on a FRESH clone of the fictional owner-preview database (teka_test_p07b1_qa, re-cloned each time):
-# a V2 app on 4601 and a V1-mode app (V2 + editorial off) on 4641, same database and day.
+# a V2 app on 4601 and a V1-mode app (V2 + editorial off) on 4641, same database and day. Since 07-D the suite also runs
+# family-resume-corrected.spec.ts and family-sound-recovery.spec.ts (playwright.family-regression.config.ts).
 # usage: run-e2e.sh <standalone-build-dir> <day> <out-dir> [browser=chromium]
 set -uo pipefail; umask 077
 build=$1; day=$2; out=$3; browser=${4:-chromium}
@@ -36,7 +37,9 @@ fx=$(mktemp "$Q/private/e2e-fx.XXXXXX"); trap 'rm -f "$fx"' EXIT
     'children', (select json_agg(json_build_object('id', id, 'grade', grade_code, 'name', preferred_name)) from kids),
     'other', (select json_build_object('householdId', household_id, 'childId', id, 'name', preferred_name) from other))" > "$fx" || finish 3 "fixture failed"
 cd "$REPO"
-TEKA_QA_REGRESSION=fixture TEKA_QA_DAY=$day TEKA_QA_FIXTURE=$fx TEKA_QA_BROWSER=$browser \
+# 07-D: the spec files of the suite build their corrected-edition fixture on THIS disposable clone (TEKA_QA_DB_URL, admin
+# connection, process environment only, never logged); TEKA_QA_SHOTS / TEKA_QA_SHOT_LABEL pass through when set.
+TEKA_QA_REGRESSION=fixture TEKA_QA_DAY=$day TEKA_QA_FIXTURE=$fx TEKA_QA_BROWSER=$browser TEKA_QA_DB_URL="$DBURL" \
   node node_modules/@playwright/test/cli.js test -c playwright.family-regression.config.ts ${TEKA_QA_GREP:+-g "$TEKA_QA_GREP"} > "$out/e2e.log" 2>&1; rc=$?
 cp test-results/v2-family-regression/report.json "$out/report.json" 2>/dev/null
 python3 - "$out/report.json" > "$out/summary.txt" 2>&1 <<'PY'

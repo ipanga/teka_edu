@@ -18,9 +18,11 @@ export interface PilotCompletionProps {
   actions?: ReactNode;
   /** Decorative picture shown as the finished sticker. */
   art?: ReactNode;
+  /** TEKA-V2-P07D: activities passed without a result in this session (the instruction's sound could not be played). */
+  notAssessed?: readonly string[];
 }
 
-export function PilotCompletion({ lesson, actions, art }: PilotCompletionProps) {
+export function PilotCompletion({ lesson, actions, art, notAssessed = [] }: PilotCompletionProps) {
   const headingId = useId();
   const okaClass = useOkaClass("cheer");
   return (
@@ -46,7 +48,10 @@ export function PilotCompletion({ lesson, actions, art }: PilotCompletionProps) 
               {lesson.activities.map((a) => (
                 <li key={a.key}>
                   <PilotIcon name="check" className="icon" />
-                  <span>{a.promptFr}</span>
+                  <span>
+                    {a.promptFr}
+                    {notAssessed.includes(a.key) ? <em className="muted"> ({COPY.notAssessedMark})</em> : null}
+                  </span>
                 </li>
               ))}
             </ol>

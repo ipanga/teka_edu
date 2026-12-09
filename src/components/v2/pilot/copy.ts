@@ -20,6 +20,16 @@ export const COPY = {
   audioBlocked: "Touche le haut-parleur pour entendre.",
   audioError: "Le son ne marche pas pour le moment. Le texte est affiché.",
   audioMissing: "Pas de son pour ce passage. Le texte est affiché.",
+  // TEKA-V2-P07D: an interrupted download is retried by itself first; then the adult decides.
+  audioRetrying: "Le son arrive…",
+  retrySound: "Réessayer le son",
+  adultRegion: "Consigne écrite pour l’adulte",
+  adultHeading: "Pour l’adulte qui accompagne",
+  adultRead: "Lisez à voix haute :",
+  // The not-assessed rule: without the instruction's sound the answers are not judged.
+  notAssessedNote: "Sans le son de la consigne, la réponse ne serait pas évaluée. Réessayez le son, ou passez cette activité : elle ne sera pas évaluée.",
+  skipNotAssessed: "Passer sans évaluer",
+  notAssessedMark: "non évaluée : le son n’a pas pu être joué",
 
   // Game bar, pause and sound panel (Phase 01 composition).
   pauseTitle: "Pause",

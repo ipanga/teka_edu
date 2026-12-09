@@ -55,7 +55,14 @@ export type { MediaRef };
  */
 export type PilotStage = "intro" | "practice" | "solved" | "complete";
 
-export type PilotTransitionType = "start" | "answer" | "advance";
+export type PilotTransitionType = "start" | "answer" | "advance" | "skip";
+
+/**
+ * TEKA-V2-P07D: why an activity is passed without an answer. Only "audio_unavailable": the instruction's sound could
+ * not be played, so nothing the child does there is judged (never "correct" / "retry"); the run moves on and the
+ * activity is stored as not assessed.
+ */
+export type PilotSkipReason = "audio_unavailable";
 
 /** The persisted state of one child's run of one lesson version. Plain JSON. */
 export interface PilotRunSnapshot {
@@ -81,7 +88,8 @@ export interface PilotRunSnapshot {
 export type PilotTransition =
   | { type: "start"; activityKey: string }
   | { type: "answer"; activityKey: string; answer: PilotAnswer }
-  | { type: "advance"; activityKey: string };
+  | { type: "advance"; activityKey: string }
+  | { type: "skip"; activityKey: string; reason: PilotSkipReason };
 
 /**
  * One request to move the run forward. `revision` is the snapshot's revision as the client saw

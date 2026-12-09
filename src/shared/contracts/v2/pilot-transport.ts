@@ -148,7 +148,9 @@ export type PilotMediaWire = z.output<typeof pilotMediaWire>;
 /* ------------------------------------------------------------------ run snapshot / transitions */
 
 export const PILOT_STAGES = ["intro", "practice", "solved", "complete"] as const;
-export const PILOT_TRANSITION_TYPES = ["start", "answer", "advance"] as const;
+export const PILOT_TRANSITION_TYPES = ["start", "answer", "advance", "skip"] as const;
+/** TEKA-V2-P07D: the only reason to pass an activity without an answer (not assessed). */
+export const PILOT_SKIP_REASONS = ["audio_unavailable"] as const;
 
 /** Opaque server key of one run (the snapshot key; the server's attempt id). */
 export const pilotRunKey = z.string().min(1).max(128);
@@ -170,6 +172,7 @@ export const pilotTransitionWire = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("start"), activityKey: pilotKey }),
   z.strictObject({ type: z.literal("answer"), activityKey: pilotKey, answer: pilotAnswer }),
   z.strictObject({ type: z.literal("advance"), activityKey: pilotKey }),
+  z.strictObject({ type: z.literal("skip"), activityKey: pilotKey, reason: z.enum(PILOT_SKIP_REASONS) }),
 ]);
 
 export const pilotTransitionRequestWire = z.strictObject({
