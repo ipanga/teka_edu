@@ -9,7 +9,8 @@ test("registration → verification (real inbox) → login → household → emp
   const email = await adultWithHousehold(page, request, "journey", "Foyer Essai");
 
   await page.getByRole("link", { name: "Aller à Mes enfants" }).click();
-  await expect(page).toHaveURL(/\/app$/);
+  // Phase 07-D (TD-7): the link carries the new household (familyHref), so the page opens on that household.
+  await expect(page).toHaveURL(/\/app\?foyer=[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { level: 1, name: "Mes enfants" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aucun profil d’enfant pour l’instant" })).toBeVisible();
   // Phase 3B.1: the only child operation offered is the REAL add form (database-backed,

@@ -72,6 +72,9 @@ test("household success: focus moves to the confirmation heading, visible on mob
   const heading = page.getByRole("heading", { name: "Votre foyer est prêt" });
   await expect(heading).toBeFocused();
   expect(await inViewport(page, "h2[tabindex='-1']")).toBe(true);
+  // Phase 07-B: the next action is the first child; « Mes enfants » stays reachable right after it.
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Ajouter mon premier enfant" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Aller à Mes enfants" })).toBeFocused();
 });
