@@ -8,6 +8,10 @@ Optional fault injection for tests: $FAKE_S3_FAIL_PUT_AFTER=N fails the (N+1)-th
 $FAKE_S3_DROP_LOCK=1 stores objects WITHOUT their requested retention (a provider/bucket that ignores lock headers).
 $FAKE_S3_MULTIPART_ETAG=1 reports a non-MD5 ETag ("<hex>-2").
 $FAKE_S3_SHORT_LOCK=1 stores COMPLIANCE until now + 2 days whatever was requested (a provider that caps retention).
+$FAKE_S3_RACE_REPUT=same|forge (Phase 07-D, TD-30): right after each put, a SECOND version lands under the same key before
+the caller's verification HEAD, without lock headers (a concurrent re-put by a holder of the write credential): `same`
+re-puts the same bytes and metadata; `forge` puts other bytes of the same size with the original x-amz-meta-sha256.
+get-object-retention accepts --version-id (the retention of that version).
 Versioned bucket model: every put creates a new VersionId (v1, v2, ... per key; the bytes and metadata of each version
 are kept as <key>.__ver.<id>[.__meta.json]); the current version is <key> + <key>.__meta.json. HEAD reports VersionId
 and an ETag computed from the CURRENT bytes (MD5, as S3 for a single-part upload without SSE-KMS/SSE-C), so even a byte
@@ -48,7 +52,10 @@ def main(argv):
         obj = os.path.join(ROOT, "buckets", bucket, key)
         meta = obj + ".__meta.json"
         vid = opt(args, "--version-id")
-        if vid and op in ("head-object", "get-object"):
+        cur_is_vid = bool(vid) and os.path.isfile(obj) and os.path.isfile(meta) and json.load(open(meta)).get("version") == vid
+        if vid and op in ("head-object", "get-object", "get-object-retention") and not cur_is_vid:
+            # An older version: its own copy. The CURRENT version is <key> + <key>.__meta.json (tests that alter the
+            # current object or its lock in place alter that version, as on S3 where both describe one version).
             obj = os.path.join(ROOT, "buckets", bucket, key) + ".__ver." + vid
             meta = obj + ".__meta.json"
             if not os.path.isfile(obj):
@@ -97,6 +104,17 @@ def main(argv):
             json.dump(rec, open(meta, "w"))
             os.replace(tmp, obj)
             open(os.path.join(ROOT, "puts"), "w").write(str(n + 1))
+            race = os.environ.get("FAKE_S3_RACE_REPUT")
+            if race in ("same", "forge"):
+                other = body if race == "same" else bytes(len(body)) if body[:1] != b"\0" else b"\1" * len(body)
+                v2 = "v" + str(int(version[1:]) + 1)
+                rec2 = {"Metadata": md, "mode": None, "until": None, "version": v2}
+                with open(obj + ".__ver." + v2, "wb") as fh:
+                    fh.write(other)
+                json.dump(rec2, open(obj + ".__ver." + v2 + ".__meta.json", "w"))
+                json.dump(rec2, open(meta, "w"))
+                with open(obj, "wb") as fh:
+                    fh.write(other)
             print(json.dumps({"ETag": '"' + hashlib.md5(body).hexdigest() + '"', "VersionId": version}))
             return 0
         if op == "get-object-retention":
