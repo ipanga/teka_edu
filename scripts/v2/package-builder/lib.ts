@@ -17,6 +17,9 @@
  *     calendar of the same commit, one route (grade, date, slot 1) per edition, grade in the pilot grade list;
  *   - append-only pins: a lessonKey@version already in the ledger keeps its content pin; a changed lesson becomes
  *     version N+1 superseding N (resume policy closed); an unchanged one is left out;
+ *   - release history (Phase 07-D, TD-31 / TD-23): unless first release, the ledger must hold every edition of the
+ *     release manifests of the packages installed in the prior store (no stale ledger), every key of the month (or
+ *     the keys named new), and an ordinary September build never changes a 2026-09-03 baseline;
  *   - append-only media: an id@version present in any earlier manifest (prior store or manifest files) must keep its
  *     exact SHA-256 (rule O-3 / MH-2);
  *   - self-verification of the written directory with release-lib loadPackage (schema, fiction markers, pins, normal
@@ -79,7 +82,8 @@ export const sha256 = (b: Buffer | string) => createHash("sha256").update(b).dig
 /* ------------------------------------------------------------------ inputs */
 
 export type LedgerEntry = Pin;
-export type PriorManifest = { sha256: string; assets: ReadonlyMap<string, string> };
+/** `release`: the manifest has the release schema (written by this builder, installed into a release store). */
+export type PriorManifest = { sha256: string; assets: ReadonlyMap<string, string>; release?: boolean };
 
 /** A month.ts month (October onwards). September is built by its own adapter (monthSpec / septemberCandidates). */
 export function monthConfig(name: string): MonthConfig {
@@ -221,7 +225,7 @@ export function priorManifestFrom(bytes: Buffer): PriorManifest {
     if (typeof a?.mediaId !== "string" || typeof a.version !== "number" || typeof a.sha256 !== "string") refuse("prior_manifest_invalid", "asset");
     assets.set(`${a.mediaId as string}@${a.version as number}`, a.sha256 as string);
   }
-  return { sha256: sha256(bytes), assets };
+  return { sha256: sha256(bytes), assets, release: raw.schema === PILOT_MEDIA_RELEASE_SCHEMA };
 }
 
 /** Every `<sha>/manifest.json` of a release (or fixture) store; the directory name must be the manifest's digest. */
@@ -465,6 +469,11 @@ export type ReleaseInputs = {
   monthValidator: { ok: boolean; rows: number; authoredValid: number };
   /** Present (2) only for the September build of the 2026-09-03 baseline edition 2 (Phase 07-C); absent otherwise. */
   baselineEdition?: 2;
+  /**
+   * Phase 07-D, every build that is not a first release: the release manifests (sha256) it was checked against, the
+   * installed-but-unpublished media manifests and the new lesson keys the operator declared. Absent on first releases.
+   */
+  history?: { releaseManifests: string[]; unpublishedMediaManifests: string[]; newKeys: string[] };
 };
 
 export type BuilderProvenance = { commit: string; dirty: boolean };
@@ -691,6 +700,12 @@ export type BuildMonthOptions = {
    * (baselineEditionFromLedger), so an ordinary build after edition 2 keeps edition 2.
    */
   baselineEdition?: BaselineEdition;
+  /** Phase 07-D: release manifests of every package installed in the prior store (required unless first release). */
+  releases?: readonly ReleaseHistoryEntry[];
+  /** Phase 07-D: media-manifest digests of installed packages that were never published (explicit, recorded). */
+  unpublishedMediaManifests?: readonly string[];
+  /** Phase 07-D: lesson keys of the month that are new (absent from the ledger) on purpose (explicit, recorded). */
+  newKeys?: readonly string[];
 };
 
 /**
@@ -766,6 +781,95 @@ export function baselineEditionPackageIssues(editions: Assembled["editions"]): s
   return issues;
 }
 
+/* ------------------------------------------------------------------ release history (Phase 07-D, TD-31 / TD-23) */
+
+/** What a build needs from an earlier release manifest: its identity, its media manifest and the pins it appended. */
+export type ReleaseHistoryEntry = { sha256: string; month: string | null; mediaManifestSha256: string; lessons: LedgerEntry[] };
+
+/** A `release-manifest.json` written by this builder (strict on the fields used; never trusted for bytes). */
+export function releaseManifestFrom(bytes: Buffer): ReleaseHistoryEntry {
+  let raw: { schema?: unknown; inputs?: { month?: unknown }; package?: { mediaManifestSha256?: unknown; lessons?: unknown } };
+  try {
+    raw = JSON.parse(bytes.toString("utf8")) as typeof raw;
+  } catch {
+    return refuse("release_manifest_invalid", "json");
+  }
+  const pkg = raw?.package;
+  if (raw?.schema !== RELEASE_MANIFEST_SCHEMA || !pkg || typeof pkg.mediaManifestSha256 !== "string" || !/^[0-9a-f]{64}$/.test(pkg.mediaManifestSha256) || !Array.isArray(pkg.lessons))
+    return refuse("release_manifest_invalid", "schema");
+  const lessons = (pkg.lessons as unknown[]).map((l) => {
+    const e = l as Record<string, unknown>;
+    if (!e || typeof e.lessonKey !== "string" || !Number.isInteger(e.versionNo) || typeof e.contentPin !== "string" || !/^[0-9a-f]{64}$/.test(e.contentPin))
+      return refuse("release_manifest_invalid", "lesson");
+    return { lessonKey: e.lessonKey, versionNo: e.versionNo as number, contentPin: e.contentPin };
+  });
+  return { sha256: sha256(bytes), month: typeof raw.inputs?.month === "string" ? raw.inputs.month : null, mediaManifestSha256: pkg.mediaManifestSha256, lessons };
+}
+
+/**
+ * Phase 07-D (TD-31, stale ledger): a build that is not a first release must be given the release manifests of the
+ * packages already installed in the release store (--release-manifest), and the ledger must contain every edition
+ * they appended, with the same pin. The release store is append-only, so it is the anchor: every release-schema
+ * manifest among the prior manifests must belong to one of the given release manifests (or be declared, by its
+ * digest, as installed but never published). A ledger older than the newest release (e.g. a pre-edition-2 September
+ * ledger once the edition-2 package is in the store) is therefore refused, and so is an incomplete set of release
+ * manifests. Returns null when consistent, else the refusal code and detail (keys, versions and digest prefixes only).
+ */
+export function releaseHistoryIssues(o: {
+  ledger: readonly LedgerEntry[];
+  prior: readonly PriorManifest[];
+  releases: readonly ReleaseHistoryEntry[];
+  unpublishedMediaManifests: readonly string[];
+}): { code: string; detail: string } | null {
+  if (o.releases.length === 0) return { code: "release_history_required", detail: "--release-manifest <abs release-manifest.json> of every package installed in the release store" };
+  const priorSha = new Set(o.prior.map((p) => p.sha256));
+  const foreign = o.releases.filter((r) => !priorSha.has(r.mediaManifestSha256)).map((r) => `${r.sha256.slice(0, 12)}:media_${r.mediaManifestSha256.slice(0, 12)}_not_in_prior`);
+  if (foreign.length > 0) return { code: "release_manifest_unknown", detail: foreign.slice(0, 8).join(" ") };
+  const covered = new Set(o.releases.map((r) => r.mediaManifestSha256));
+  const releasePrior = new Set(o.prior.filter((p) => p.release).map((p) => p.sha256));
+  const badDecl = o.unpublishedMediaManifests.filter((d) => !/^[0-9a-f]{64}$/.test(d) || !releasePrior.has(d) || covered.has(d)).map((d) => d.slice(0, 12));
+  if (badDecl.length > 0) return { code: "release_unpublished_invalid", detail: `${badDecl.slice(0, 8).join(" ")}: not an uncovered release manifest of the prior store` };
+  const declared = new Set(o.unpublishedMediaManifests);
+  const missing = [...releasePrior].filter((d) => !covered.has(d) && !declared.has(d)).sort();
+  if (missing.length > 0) return { code: "release_manifest_missing", detail: missing.slice(0, 8).map((d) => `media_${d.slice(0, 12)}`).join(" ") };
+  const pins = new Map<string, string>(o.ledger.map((p) => [`${p.lessonKey}@${p.versionNo}`, p.contentPin]));
+  const stale: string[] = [];
+  for (const r of o.releases)
+    for (const l of r.lessons) {
+      const k = `${l.lessonKey}@${l.versionNo}`;
+      const have = pins.get(k);
+      if (have === undefined) stale.push(`${k}:missing`);
+      else if (have !== l.contentPin) stale.push(`${k}:pin_differs`);
+    }
+  if (stale.length > 0) return { code: "ledger_stale", detail: [...new Set(stale)].sort().slice(0, 12).join(" ") };
+  return null;
+}
+
+/**
+ * Phase 07-D (TD-23, partial ledger): every lesson key of the month must already be in the ledger, except the keys the
+ * operator names explicitly (--new-key, recorded in the release manifest). The named set must equal the missing set.
+ */
+export function ledgerCoverageIssues(keys: readonly string[], ledger: readonly LedgerEntry[], newKeys: readonly string[]): string[] {
+  const inLedger = new Set(ledger.map((p) => p.lessonKey));
+  const all = new Set(keys);
+  const named = new Set(newKeys);
+  return [
+    ...[...all].filter((k) => !inLedger.has(k) && !named.has(k)).map((k) => `${k}:not_in_ledger`),
+    ...[...named].filter((k) => !all.has(k) || inLedger.has(k)).map((k) => `${k}:named_but_not_missing`),
+  ].sort();
+}
+
+/**
+ * Phase 07-D (TD-23 lockout): an ordinary September build (no --baseline-edition) never changes a 2026-09-03 baseline.
+ * Before, a re-pin that differed from the recorded edition (e.g. a media entry changed in the root) was emitted as a new
+ * version; once recorded, every later September build was refused (baseline_edition_unknown) until a code change.
+ * Now such a build is refused before anything is written.
+ */
+export function baselineChangeIssues(editions: Assembled["editions"]): string[] {
+  const keys = new Set(PILOT_GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g)));
+  return editions.filter((e) => keys.has(e.lessonKey) && e.supersedes !== null).map((e) => `${e.lessonKey}@${e.versionNo}:supersedes_${e.supersedes!.versionNo}`);
+}
+
 export async function buildMonth(o: BuildMonthOptions) {
   // Minor 10: never build "against nothing" by omission. Earlier manifests feed the O-3 re-bind check.
   if (o.prior.length === 0 && !o.firstRelease) refuse("prior_required", "--prior-store/--prior-manifest, or --first-release for a month never released");
@@ -791,6 +895,15 @@ export async function buildMonth(o: BuildMonthOptions) {
       const missing = baselineLedgerMissing(o.ledger);
       if (missing.length > 0) refuse("baseline_ledger_missing", missing.join(" "));
     }
+  }
+  const releases = o.releases ?? [];
+  const unpublished = o.unpublishedMediaManifests ?? [];
+  const newKeys = o.newKeys ?? [];
+  if (o.firstRelease && (releases.length > 0 || unpublished.length > 0 || newKeys.length > 0)) refuse("first_release_conflict", "--release-manifest / --unpublished-media-manifest / --new-key with --first-release");
+  // Phase 07-D (TD-31): the ledger must be at least as new as every release installed in the store.
+  if (!o.firstRelease) {
+    const hi = releaseHistoryIssues({ ledger: o.ledger, prior: o.prior, releases, unpublishedMediaManifests: unpublished });
+    if (hi) refuse(hi.code, hi.detail);
   }
   // Flag: edition 2 as the correction of edition 1. Default: the edition the ledger already holds (MAJOR-1).
   const baselineEdition: BaselineEdition = baselineFlag ? 2 : spec.name === "september" ? baselineEditionFromLedger(o.ledger) : 1;
@@ -829,6 +942,11 @@ export async function buildMonth(o: BuildMonthOptions) {
     const hit = firstReleaseConflicts(candidates.map((c) => candidateKey(c, keyPrefix)), o.ledger);
     if (hit.length > 0) refuse("first_release_conflict", `ledger already pins ${hit[0]} (+${hit.length - 1})`);
   }
+  // Phase 07-D (TD-23): a ledger holding only part of the month's keys would re-emit the others at version 1.
+  if (!o.firstRelease) {
+    const ci = ledgerCoverageIssues(candidates.map((c) => candidateKey(c, keyPrefix)), o.ledger, newKeys);
+    if (ci.length > 0) refuse("ledger_partial", ci.slice(0, 12).join(" "));
+  }
   const resumeAllowed = baselineFlag ? new Set(PILOT_GRADES.map((g) => baselineKey(SEPTEMBER_BASELINE[g].source, g))) : undefined;
   const assembled = await assemblePackage({ month: spec.month, keyPrefix, candidates, source, calendar, ledger: o.ledger, prior: o.prior, resumeAllowed });
   if (baselineFlag) {
@@ -837,6 +955,8 @@ export async function buildMonth(o: BuildMonthOptions) {
   } else if (spec.name === "september") {
     const ri = baselineRegressionIssues(assembled.editions);
     if (ri.length > 0) refuse("baseline_edition_regression", ri.join(" "));
+    const ci = baselineChangeIssues(assembled.editions);
+    if (ci.length > 0) refuse("baseline_edition_changed", `${ci.join(" ")}: an ordinary build never changes a 2026-09-03 baseline (re-pin differs from the ledger; stop and review)`);
   }
   const inputs: ReleaseInputs = {
     month: spec.month,
@@ -851,6 +971,9 @@ export async function buildMonth(o: BuildMonthOptions) {
     builder: o.builder,
     monthValidator: validator,
     ...(baselineFlag ? { baselineEdition: 2 as const } : {}),
+    ...(o.firstRelease
+      ? {}
+      : { history: { releaseManifests: [...new Set(releases.map((r) => r.sha256))].sort(), unpublishedMediaManifests: [...new Set(unpublished)].sort(), newKeys: [...new Set(newKeys)].sort() } }),
   };
   const written = await writePackage(o.out, assembled, inputs, o.ledger);
   return { ...written, editions: assembled.editions.length, corrections: assembled.editions.filter((e) => e.supersedes).length, unchanged: assembled.unchanged.length, assets: assembled.media.length };

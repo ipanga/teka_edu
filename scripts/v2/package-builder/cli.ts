@@ -5,6 +5,8 @@
  *                                                 --media-root <abs month root> --out <abs new dir>
  *                                                 [--ledger <abs pins.json>]
  *                                                 (--prior-store <abs store>… | --prior-manifest <abs manifest.json>… | --first-release)
+ *                                                 [--release-manifest <abs release-manifest.json>…]
+ *                                                 [--unpublished-media-manifest <sha256>…] [--new-key <lessonKey>…]
  *                                                 [--allow-dirty-builder] [--baseline-edition 2]
  *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
  *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
@@ -18,6 +20,13 @@
  *          Earlier release manifests (--prior-store/--prior-manifest) are required, or an explicit --first-release.
  *          Without --first-release a --ledger is required too (ledger_required, review m-5) that holds this month's
  *          pilot.<month>.* keys (ledger_month_missing) and, for September, the 3 baseline keys (baseline_ledger_missing).
+ *          Phase 07-D (TD-31/TD-23): without --first-release, --release-manifest is required for EVERY package whose
+ *          release manifest is in the prior store/manifests (release_manifest_missing / release_manifest_unknown), and
+ *          the ledger must contain every edition they appended with the same pin (ledger_stale): an older ledger is
+ *          refused. An installed package that was never published is declared by its media-manifest digest
+ *          (--unpublished-media-manifest). Every lesson key of the month must already be in the ledger unless named by
+ *          --new-key (ledger_partial). All three are recorded in inputs.history. An ordinary September build never
+ *          changes a 2026-09-03 baseline (baseline_edition_changed).
  *          --baseline-edition 2 (September only, Phase 07-C): the 2026-09-03 baseline edition 2 as a correction package
  *          (exactly 3 editions superseding edition 1, resume allowed); needs a ledger holding edition 1, never --first-release.
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
@@ -36,11 +45,11 @@ import path from "node:path";
 import { appendedPins, loadPackage } from "../release-lib";
 import { placeholderLesson, SYNTHETIC_KEY_PREFIX, SYNTHETIC_MONTH, writeFictionalRoot } from "./synthetic";
 import { assemblePackage, calendarFacts, firstReleaseConflicts, loadSourceMedia, writePackage, type ReleaseInputs } from "./lib";
-import { BuildRefused, buildMonth, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
+import { BuildRefused, buildMonth, releaseManifestFrom, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest } from "./lib";
 import { REPO_ROOT } from "../month";
 
 type Args = Record<string, string[]>;
-const MULTI = new Set(["--prior-store", "--prior-manifest"]);
+const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-media-manifest", "--new-key"]);
 const FLAGS = new Set(["--first-release", "--allow-dirty-builder"]);
 
 function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
@@ -55,7 +64,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--unpublished-media-manifest", "--new-key"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -106,16 +115,20 @@ function readLedger(file: string | undefined) {
 }
 
 async function build(argv: readonly string[]) {
-  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition"]);
+  const a = parseArgs(argv, ["--month", "--rev", "--media-root", "--out", "--ledger", "--prior-store", "--prior-manifest", "--first-release", "--allow-dirty-builder", "--baseline-edition", "--release-manifest", "--unpublished-media-manifest", "--new-key"]);
   const monthName = one(a, "--month");
   const be = a["--baseline-edition"]?.[0];
   if (be !== undefined && be !== "2") throw new BuildRefused("usage", "--baseline-edition 2");
   const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
   const ledger = readLedger(a["--ledger"]?.[0]);
   const prior: PriorManifest[] = [...(a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s)), ...(a["--prior-manifest"] ?? []).map((f) => priorManifestFrom(readFileSync(f)))];
+  const releases = (a["--release-manifest"] ?? []).map((f) => releaseManifestFrom(readFileSync(f)));
   const exp = exportRevision(one(a, "--rev"), monthName);
   try {
     const r = await buildMonth({
+      releases,
+      unpublishedMediaManifests: a["--unpublished-media-manifest"] ?? [],
+      newKeys: a["--new-key"] ?? [],
       monthName,
       exportRoot: exp.root,
       contentCommit: exp.commit,
@@ -129,7 +142,7 @@ async function build(argv: readonly string[]) {
       out: one(a, "--out"),
       ...(be === "2" ? { baselineEdition: 2 as const } : {}),
     });
-    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), ...r };
+    return { cmd: "build", ok: true, month: monthName, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, priorManifests: prior.length, firstRelease: Boolean(a["--first-release"]), releaseManifests: releases.length, declaredNewKeys: a["--new-key"] ?? [], declaredUnpublishedMediaManifests: a["--unpublished-media-manifest"] ?? [], ...r };
   } finally {
     exp.cleanup();
   }

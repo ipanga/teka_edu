@@ -72,8 +72,8 @@ mkdir -p "$W/release-store"
 step b2-build-nov-hist 0 $B build --month november --rev $HIST_REV --media-root "$EVID/v2-november-2026/media-root-v1" --out "$W/pkg-nov-hist" --first-release
 step b2-install-nov-hist 0 $B install --package "$W/pkg-nov-hist" --store "$W/release-store"
 step b2-ledger-nov-hist 0 $B ledger --package "$W/pkg-nov-hist" --out "$W/ledger-1.json"
-step b2-build-nov-correction 0 $B build --month november --rev $CONTENT_REV --media-root "$ROOT_nov" --out "$W/pkg-nov-cor" --ledger "$W/ledger-1.json" --prior-store "$W/release-store"
-step b2-build-nov-correction-again 0 $B build --month november --rev $CONTENT_REV --media-root "$ROOT_nov" --out "$W/pkg-nov-cor-B" --ledger "$W/ledger-1.json" --prior-store "$W/release-store"
+step b2-build-nov-correction 0 $B build --month november --rev $CONTENT_REV --media-root "$ROOT_nov" --out "$W/pkg-nov-cor" --ledger "$W/ledger-1.json" --prior-store "$W/release-store" --release-manifest "$W/pkg-nov-hist/release-manifest.json"
+step b2-build-nov-correction-again 0 $B build --month november --rev $CONTENT_REV --media-root "$ROOT_nov" --out "$W/pkg-nov-cor-B" --ledger "$W/ledger-1.json" --prior-store "$W/release-store" --release-manifest "$W/pkg-nov-hist/release-manifest.json"
 step b2-diff-nov-correction 0 diff -r "$W/pkg-nov-cor" "$W/pkg-nov-cor-B"
 for p in october december january nov-cor; do d="$W/pkg-$p"; [ -d "$d" ] || d="$W/pkg-$p-A"; step "b2-install-$p" 0 $B install --package "$d" --store "$W/release-store"; done
 step b2-install-again-unchanged 0 $B install --package "$W/pkg-january-A" --store "$W/release-store"
