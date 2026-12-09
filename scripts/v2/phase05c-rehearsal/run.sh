@@ -460,7 +460,7 @@ rehearse() {
   local chain="${TEKA_RH_DOWN_CHAIN:-${TEKA_RH_DOWN_SCRIPT:-}}"
   if [ -n "$chain" ]; then
     local -a downs; read -r -a downs <<<"$chain"
-    local s k=0 n=${#downs[@]} tag prev
+    local s k=0 n=${#downs[@]} tag prev dropped=""
     for s in "${downs[@]}"; do
       [[ "$s" =~ ^docs/[A-Za-z0-9_./-]+\.sql$ && "$s" != *..* && -f "$REPO/$s" ]] || die "bad down script in the chain: $s"
     done
@@ -472,7 +472,14 @@ rehearse() {
       [ "$k" -lt "$n" ] && step "down_${tag%%_*}_next_script_refused_out_of_order" down_refused_not_at "${downs[$k]}"
       step "down_${tag%%_*}" down_one "$s" "$k"
       stagejson "fingerprint_after_down_${tag%%_*}" stage fingerprint "/run/p05c/evidence/fp-after-down-${tag%%_*}.json"
-      step "down_${tag%%_*}_kept_all_rows" $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json"
+      # rollback-0030 drops schema teka_superadmin by design (its header: export the review records first): every other
+      # relation identical, and the dropped ones must have been EMPTY (else a failure: rows lost).
+      [ "${tag%%_*}" = 0030 ] && dropped=teka_superadmin.
+      if [ -n "$dropped" ]; then
+        step "down_${tag%%_*}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json" "$dropped"
+      else
+        step "down_${tag%%_*}_kept_all_rows" $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-after-down-${tag%%_*}.json"
+      fi
       step "down_${tag%%_*}_catalog_snapshot" catalog_snapshot "$RUN/evidence/cat-after-down-${tag%%_*}.json"
       step "down_${tag%%_*}_catalog_equals_forward_${prev%%_*}" catalog_equal "$RUN/evidence/cat-step-${prev%%_*}.json" "$RUN/evidence/cat-after-down-${tag%%_*}.json"
       step "down_${tag%%_*}_second_run_refused" down_refused_not_at "$s"

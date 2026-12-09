@@ -68,6 +68,23 @@ def main(argv):
             ok = not diff
         print(json.dumps({"ok": ok, "differing": diff[:20], "relationsBefore": len(a), "relationsAfter": len(b)}))
         sys.exit(0 if ok else 1)
+    elif cmd == "fp-equal-except":
+        # Phase 07-D: fp-equal-except <before.json> <after.json> <dropped-prefix>: every relation OUTSIDE the prefix is identical;
+        # relations under the prefix (a down script that drops them by design, e.g. rollback-0030 drops teka_superadmin)
+        # must have held ZERO rows in BEFORE (else rows were lost: a failure), and must be absent in AFTER.
+        a, b, prefix = load(argv[2]), load(argv[3]), argv[4]
+        if not prefix:
+            print(json.dumps({"ok": False, "problem": "empty_prefix"})); sys.exit(1)
+        dropped = sorted(k for k in a if k.startswith(prefix))
+        lost = [k for k in dropped if a[k].get("rows", -1) != 0]
+        still = sorted(k for k in b if k.startswith(prefix))
+        ka = {k: v for k, v in a.items() if not k.startswith(prefix)}
+        kb = {k: v for k, v in b.items() if not k.startswith(prefix)}
+        diff = sorted(k for k in set(ka) | set(kb) if ka.get(k) != kb.get(k))
+        ok = not diff and not lost and not still and bool(dropped)
+        print(json.dumps({"ok": ok, "differing": diff[:20], "droppedEmpty": [k for k in dropped if k not in lost], "rowsLost": lost,
+                          "stillPresent": still, "relationsBefore": len(ka), "relationsAfter": len(kb)}))
+        sys.exit(0 if ok else 1)
     elif cmd == "fp-nonempty":
         # fp-nonempty <fp.json> <relation>...: every named relation exists in the fingerprint and holds at least one row
         # (Phase 06, review R-1: an "equal" fingerprint of an empty relation proves nothing).

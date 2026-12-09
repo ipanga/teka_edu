@@ -654,7 +654,8 @@ b2_stages() {
               [ "$i" -lt 2 ] && step "b2_down_${t}_next_script_refused_out_of_order" b2_copy_down_refused "${chain[$((i + 1))]}"
               step "b2_down_${t}_on_restored_copy" b2_copy_down "${chain[$i]}" "$((i + 1))"
               step "b2_fingerprint_copy_after_down_${t}" b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down-${t}.json"
-              step "b2_down_${t}_kept_all_rows" $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down-${t}.json"
+              # rollback-0030 drops teka_superadmin by design: every other relation identical, the dropped ones were EMPTY.
+              step "b2_down_${t}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down-${t}.json" teka_superadmin.
               step "b2_down_${t}_second_run_refused" b2_copy_down_refused "${chain[$i]}"
             done;;
     *) skip b2_down_head_on_restored_copy NOT_EXECUTED "no reviewed down-script check for $head_tag";;
