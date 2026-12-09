@@ -442,12 +442,28 @@ b2_wrong_tag_later() { # a pin to a LATER (non-existent) tag than the tree's jou
 }
 # The owner-reviewed escape hatch: with the applied 0026 digest changed, --accept-changed-applied must list EXACTLY that tag. A wrong
 # list is refused; the exact list is accepted (nothing pending: applied 0). The original digest is put back afterwards (always).
+# Phase 07-D.1: journal rows the production DB tools PIN by identity (scripts/db/production/production-db.ts): created_at ->
+# the target issue a changed hash raises. A changed pinned row is refused by the TARGET check (before any digest
+# comparison) and can never be accepted by --accept-changed-applied. A later pinned migration adds its line here.
+declare -A B2_PINNED=(
+  [1797400000000]="migration journal records 0030 with an unreviewed hash; teka_superadmin is present but the journal does not record the reviewed 0030"
+  [1797500000000]="migration journal records 0031 with an unreviewed hash; teka_v2_pilot.attempt_not_assessed is present but the journal does not record the reviewed 0031"
+)
+# Extra issue when a pinned row is changed while a LATER pinned migration is recorded on top of it (0031 needs the reviewed 0030).
+declare -A B2_PINNED_ABOVE=( [1797400000000]="the journal records 0031 without the reviewed 0030" )
+b2_head_created_at() { rbsql -c "select max(created_at) from drizzle.__drizzle_migrations"; }
 b2_accept_changed() {
   local id orig rc=0 out bk; bk=$(cat "$RUN/backups/b2/db.dump.age.sha256")
-  id=$(rbsql -c "select id from drizzle.__drizzle_migrations order by id desc offset 1 limit 1")
+  # The most recent applied migration that is NOT pinned (07-D.1: at a 0031 head the second-to-last row, 0030, is pinned).
+  local pins; pins=$(printf '%s ' "${!B2_PINNED[@]}")
+  local pick; pick=$(python3 -I -c 'import json,sys
+e=json.load(open(sys.argv[1]))["entries"]; pins={int(x) for x in sys.argv[2].split()}
+i=[k for k in range(len(e) - 2, 0, -1) if e[k]["when"] not in pins][0]
+print(e[i]["when"], e[i]["tag"], e[i - 1]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$pins") || return 1
+  local at tag wrong; read -r at tag wrong <<<"$pick"
+  id=$(rbsql -c "select id from drizzle.__drizzle_migrations where created_at = $at")
   orig=$(rbsql -c "select hash from drizzle.__drizzle_migrations where id = $id")
-  local tag; tag=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-2]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")
-  local wrong; wrong=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-3]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")
+  echo "changed applied row: $tag (created_at $at); wrong accept list: $wrong"
   rb_journal "$RUN/opwork/j.accept.orig"
   rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
   { b2_refused b2_accept_wrong_list 'refused: digest_mismatch' prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$wrong" &&
@@ -471,8 +487,11 @@ b2_tamper() {
   # Phase 07-D (r4, review MINOR-1): a changed 0030 row is refused EARLIER, by the target check (teka_superadmin is tied
   # to the reviewed 0030 journal row), before the migrator compares applied digests. Its refusal is matched as the whole
   # line, issues and order exact; any other changed row must still give the migrator's digest_mismatch.
-  if [ "$at" = 1797400000000 ]; then
-    rx='^\[production-db\] refused: target_refused: migration journal records 0030 with an unreviewed hash; teka_superadmin is present but the journal does not record the reviewed 0030$'
+  if [ -n "${B2_PINNED[$at]:-}" ]; then
+    # Phase 07-D.1: the pinned rows' issues (B2_PINNED), plus the issue of a later pinned row recorded on top of it.
+    local msg="${B2_PINNED[$at]}"
+    [ -n "${B2_PINNED_ABOVE[$at]:-}" ] && [ "$(b2_head_created_at)" != "$at" ] && msg="$msg; ${B2_PINNED_ABOVE[$at]}"
+    rx="^\\[production-db\\] refused: target_refused: $(printf '%s' "$msg" | sed 's/[.[\*^$()+?{|]/\\&/g')\$"
   else
     rx='^\[production-db\] refused: digest_mismatch: applied file\(s\) changed since they were applied: [0-9]{4}_[a-z0-9_]+; '
   fi
@@ -578,14 +597,16 @@ b2_copy_down() {
       'admin0029', (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'teka\\_admin\\_%'),
       'function0028', to_regprocedure('teka_v2_pilot.edition_resumable(uuid)') is not null,
       'policy0028', (select count(*) from pg_policies where schemaname = 'teka_v2_pilot' and policyname = 'lesson_edition_family_history'),
-      'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')))")
+      'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')),
+      'table0031', to_regclass('teka_v2_pilot.attempt_not_assessed') is not null,
+      'function0031', to_regprocedure('teka_v2_pilot.rollback_compat_counts()') is not null)")
   echo "$r" >"$RUN/evidence/b2-down-$(basename "$1" .sql)-catalog.json"
   want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];k=int(sys.argv[2]);print(len(e)-k, e[-k-1]["when"], e[-k]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$2")
   python3 -I - "$r" "$want" "$B2_RESTORE_DB" <<'PY2'
 import json, sys
 r = json.loads(sys.argv[1]); n, head, removed = sys.argv[2].split(); db = sys.argv[3]; removed = int(removed)
 # Present iff the object's migration is still recorded (its number is below the removed one).
-want = {"schema0030": removed > 30, "policy0030": int(removed > 30), "trigger0029": int(removed > 29), "function0029": removed > 29,
+want = {"table0031": removed > 31, "function0031": removed > 31, "schema0030": removed > 30, "policy0030": int(removed > 30), "trigger0029": int(removed > 29), "function0029": removed > 29,
         "admin0029": 4 if removed > 29 else 0, "function0028": removed > 28, "policy0028": int(removed > 28), "triggers0027": 2 if removed > 27 else 0}
 bad = {k: [r[k], v] for k, v in want.items() if r[k] != v}
 ok = r["db"] == db and r["journal"] == int(n) and r["headCreatedAt"] == head and not bad
@@ -663,7 +684,35 @@ b2_nonempty_drop() {
   [ "$rc" != 0 ] || { echo "the dropped-relations check PASSED although a seeded row was dropped"; return 1; }
   python3 -I -c 'import json,sys;d=json.loads(sys.argv[1]);p=sys.argv[2];lost=d["rowsLost"];ok=bool(lost) and all(k.startswith(p) for k in lost) and not d["differing"] and not d["stillPresent"];print("flagged rowsLost", lost, "ok", ok);sys.exit(0 if ok else 1)' "$out" "$prefix"
 }
+# Down scripts that must REFUSE while records exist: "TAG|EXPECTED_MESSAGE|SEED_SQL". The 0031 seed is inserted as postgres
+# with session_replication_role = replica (no user or foreign-key triggers fire, in this session only, on a disposable copy):
+# it does NOT exercise 0031's insert guard (covered by the integration tests), only the down script's refusal.
+B2_REFUSES_WITH_ROWS=(
+  "0031|not-assessed learning records exist|set session_replication_role = replica; insert into teka_v2_pilot.attempt_not_assessed (attempt_id, household_id, child_id, activity_index, activity_key, sequence, revision, reason, recorded_by_user_id) values (gen_random_uuid(), gen_random_uuid(), gen_random_uuid(), 0, 'p07d1-seed', 1, 2, 'audio_unavailable', gen_random_uuid())"
+)
+# b2_refuses_with_rows SCRIPT_INDEX TAG MESSAGE SEED: another restored copy, the chain before SCRIPT_INDEX, the seed, then the TAG
+# script must exit non-zero with MESSAGE, and change nothing (journal and fingerprint identical, the seeded row kept).
+b2_refuses_with_rows() {
+  local idx=$1 tag=$2 msg=$3 seed=$4 j f out rc=0 ev="$RUN/evidence/b2-refuse-$2"
+  local -a chain; read -r -a chain <<<"$(b2_down_chain)"
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "drop database if exists $B2_SEEDED_DB" -c "create database $B2_SEEDED_DB owner teka_migrator template template0 encoding 'UTF8'" </dev/null || return 1
+  age -d -i "$RUN/keys/b2.agekey" "$RUN/backups/b2/db.dump.age" | rbpg pg_restore -U postgres -d "$B2_SEEDED_DB" --exit-on-error || return 1
+  for ((j = 0; j < idx; j++)); do
+    f=/tmp/p07d1-ref-$(basename "${chain[$j]}"); rbpg sh -c "cat >$f" <"$REPO/${chain[$j]}"
+    rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_SEEDED_DB" -c "set role teka_migrator" -f "$f" </dev/null || { echo "chain script ${chain[$j]} failed"; return 1; }
+  done
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_SEEDED_DB" <<<"$seed" || { echo "seed failed"; return 1; }
+  RB_SQLDB=$B2_SEEDED_DB rb_fingerprint "$ev-before.json"; b2_read_db_is "$ev-before.json" "$B2_SEEDED_DB" || return 1
+  RB_SQLDB=$B2_SEEDED_DB rb_journal "$ev-j-before.json"
+  f=/tmp/p07d1-ref-$(basename "${chain[$idx]}"); rbpg sh -c "cat >$f" <"$REPO/${chain[$idx]}"
+  out=$(rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_SEEDED_DB" -c "set role teka_migrator" -f "$f" </dev/null 2>&1) || rc=$?
+  echo "down script ${chain[$idx]} on the seeded copy: exit $rc"; printf '%s\n' "$out" | grep -E '^(ERROR|psql)' | head -3
+  [ "$rc" != 0 ] && printf '%s' "$out" | grep -q "$msg" || { echo "expected a refusal with: $msg"; return 1; }
+  RB_SQLDB=$B2_SEEDED_DB rb_fingerprint "$ev-after.json"; RB_SQLDB=$B2_SEEDED_DB rb_journal "$ev-j-after.json"
+  $EV fp-equal "$ev-before.json" "$ev-after.json" && $EV list-equal "$ev-j-before.json" "$ev-j-after.json"
+}
 b2_seeded_cleanup() { rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "drop database if exists $B2_SEEDED_DB" </dev/null && echo "$B2_SEEDED_DB dropped"; }
+b2_prior_prodops() { dk image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$TEKA_RH_PRIOR_OPERATOR_IMAGE" || return 1; OPERATOR_IMAGE=$TEKA_RH_PRIOR_OPERATOR_IMAGE; OPERATOR_ID=""; prodops "$@"; }
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
@@ -677,6 +726,10 @@ b2_stages() {
   step b2_journal_before b2_on_prod rb_journal "$RUN/evidence/b2-j-before.json"
   stagejson b2_db_head_is_expected_tag b2_head_is_expected "$RUN/evidence/b2-j-before.json"
   step b2_newer_migrator_verify_after_rollback prodops verify
+  # Phase 07-D.1: the PREVIOUS release's production DB tools (TEKA_RH_PRIOR_OPERATOR_IMAGE, e.g. the 07-D operator image) on
+  # this database at the new head: `verify` must accept it (an app + tools rollback must not lose the DB tools).
+  if [ -n "${TEKA_RH_PRIOR_OPERATOR_IMAGE:-}" ]; then step b2_prior_release_tools_verify_accepts_head b2_prior_prodops verify
+  else skip b2_prior_release_tools_verify_accepts_head NOT_EXECUTED "TEKA_RH_PRIOR_OPERATOR_IMAGE unset"; fi
   step b2_backup_encrypted b2_backup
   step b2_backup_verified b2_verify_backup
   # Phase 07-D: the production DB-backup format restored by the owner's restore tool, with V1 serving on the new head.
@@ -726,8 +779,9 @@ b2_stages() {
               [ "$i" -lt "$((n - 1))" ] && step "b2_down_${t}_next_script_refused_out_of_order" b2_copy_down_refused "${chain[$((i + 1))]}"
               step "b2_down_${t}_on_restored_copy" b2_copy_down "${chain[$i]}" "$((i + 1))"
               step "b2_fingerprint_copy_after_down_${t}" b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down-${t}.json"
-              # rollback-0030 drops teka_superadmin by design: every other relation identical, the dropped ones were EMPTY.
-              step "b2_down_${t}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down-${t}.json" teka_superadmin.
+              # Down scripts drop relations by design (DOWN_DROPS in run.sh): every other relation identical, the dropped ones were EMPTY.
+              local -a dropped; mapfile -t dropped < <(down_dropped_prefixes "$t")
+              step "b2_down_${t}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down-${t}.json" "${dropped[@]}"
               step "b2_catalog_copy_after_down_${t}" b2_catalog "$RUN/evidence/b2-cat-copy-down-${t}.json" "$B2_RESTORE_DB"
               b2_ref_step "b2_down_${t}_catalog_equals_run_rig_forward_${p}" "cat-step-${p}" "$RUN/evidence/b2-cat-copy-down-${t}.json"
               step "b2_down_${t}_second_run_refused" b2_copy_down_refused "${chain[$i]}"
@@ -739,6 +793,15 @@ b2_stages() {
                 [ "${d%%|*}" = "$t" ] || continue
                 local rest=${d#*|}
                 step "b2_down_${t}_nonempty_drop_flagged_on_seeded_copy" b2_nonempty_drop "$i" "$t" "${rest%%|*}" "${rest#*|}"
+              done
+            done
+            # Phase 07-D.1: a down script that REFUSES while records exist, on another seeded copy (B2_REFUSES_WITH_ROWS).
+            for ((i = 0; i < n; i++)); do
+              t=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-int(sys.argv[2])]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$((i + 1))")
+              for d in "${B2_REFUSES_WITH_ROWS[@]}"; do
+                [ "${d%%|*}" = "$t" ] || continue
+                local r2=${d#*|}
+                step "b2_down_${t}_refused_with_records_on_seeded_copy" b2_refuses_with_rows "$i" "$t" "${r2%%|*}" "${r2#*|}"
               done
             done
             step b2_seeded_copy_dropped b2_seeded_cleanup

@@ -128,7 +128,10 @@ def flatten_left_and(tokens):
         first = ops[0]
         if len(first) == 1 and first[0][0] == "g":
             sub = split_and(first[0][1])
-            if len(sub) > 1:
+            # Hardened (07-D.1 review): only when every operand of the inner AND is itself ONE parenthesised group, the
+            # shape pg_get_constraintdef prints for an AND node (each argument deparsed in parentheses).
+            if len(sub) > 1 and all(len([t for t in o if not (t[0] == "t" and not t[1].strip())]) == 1 and
+                                    [t for t in o if not (t[0] == "t" and not t[1].strip())][0][0] == "g" for o in sub):
                 ops = sub + ops[1:]
                 n += 1
                 continue
@@ -217,6 +220,7 @@ NEGATIVE = [
     ("operands reordered", PAIRS[1][0], "CHECK (((label = btrim(label)) AND (char_length(label) >= 1) AND (char_length(label) <= 120)))"),
     ("non-first AND flattened", "CHECK (((a > 0) AND ((b > 0) AND (b < 9))))", "CHECK (((a > 0) AND (b > 0) AND (b < 9)))"),
     ("AND inside a literal", "CHECK ((x = '(a) AND (b)'::text))", "CHECK ((x = 'a AND b'::text))"),
+    ("inner AND operand not parenthesised (not the deparse shape)", "CHECK (((a > 0 AND b > 0) AND (c > 0)))", "CHECK ((a > 0 AND b > 0 AND (c > 0)))"),
     ("OR left-nesting (not observed, not allowed)", "CHECK ((((a > 0) OR (b > 0)) OR (c > 0)))", "CHECK (((a > 0) OR (b > 0) OR (c > 0)))"),
 ]
 
