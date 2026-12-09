@@ -112,7 +112,7 @@ call to `rollback_compat_counts()`. It prints one JSON line with counts and reas
 | 0 | safe | No run unreadable by 07-C. Not-assessed facts are either absent or acknowledged with `--accept-not-assessed-hidden`. |
 | 2 | refused_unreadable | Any run in the 07-D shape (in progress, completed or ended). Acknowledgement does not lift this. Roll forward instead. |
 | 3 | cannot_verify | 0031 is absent, or the counts are unrecognised. Fail-closed. |
-| 4 | refused_needs_acknowledgement | Side records exist, or completed runs that assessed nothing exist. 07-C would show « terminé » and no separate counts. The records are kept and reappear with 07-D.1. |
+| 4 | refused_needs_acknowledgement | Side records exist, or completed runs that assessed nothing exist. 07-C would show « terminé » and no separate counts. The records are kept. After rolling forward, only the per-run history shows them again: a run *finished under 07-C* keeps the 07-C summary (skipped activities counted in `activitiesCompleted`, no `activitiesNotAssessed`), so library, calendar and progression show it as completed (fresh review MINOR-2). |
 | 1 | usage or connection error | |
 
 ## 5. Supported rollback target
@@ -248,3 +248,9 @@ Open (recorded for the coordinator, not fixed here):
 - **M6.** A client-only edge: a router refresh that switches to another run at the same activity, without a
   stop or a play in between, could carry the "heard" marker over.
 - **0031 self-check.** It does not assert the roles and conditions of its two migrator policies.
+
+### Second fresh-context review (merged tree, 2026-12-09), open items
+
+- **MINOR-2** (above, §4 exit 4): a run finished under 07-C after an acknowledged rollback stays « completed » in the summary-based views after rolling forward. Documented; a code fix (derive counts for completed runs from the side rows in `library.ts`) is deferred.
+- **MINOR-5**: `rollback_compat_counts()` has no sanity check against an empty read. If a future restrictive policy applying to all roles hid the rows from the migrator's counting policy, every count would be 0 and the preflight would say "safe". Mitigation until fixed: before any rollback, compare the preflight's `runs` with `select n_live_tup from pg_stat_user_tables where relname = 'lesson_attempt'` (approximate, must not be far above `runs`). A self-check that the migrator policies exist is deferred.
+- M2, M3 confirmed independently; M5, M6 still open.
