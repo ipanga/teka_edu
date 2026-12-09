@@ -14,6 +14,8 @@ MODELS = os.environ.get("TEKA_QA_MODELS", "/Users/Apple/Documents/AppDev/Flutter
 MODEL_DIR = os.path.join(MODELS, "wavlm-fr-phoneme")
 MODEL_ID = "imenba6/wavlm-large-fr-phoneme-recognition@dc60fc6e146a5883d2884a5dca3330f1a7128abd"
 FRAME_S = 0.02
+BUCKET = 16000  # samples (1 s)
+RECOGNISER_VERSION = MODEL_ID + "+norm-then-pad-1s"
 
 
 class PhoneRecognizer:
@@ -30,11 +32,18 @@ class PhoneRecognizer:
         self.tok2id = vocab
 
     def emissions(self, wav16):
+        """Normalise on the file itself, then zero-pad to a 1 s bucket (MPS compiles one graph per input shape;
+        bucketing bounds that to ~30 graphs) and crop the emissions back to the file's own frame count."""
         torch = self.torch
-        x = self.proc(wav16, sampling_rate=16000, return_tensors="pt").input_values.to(self.device)
+        x = self.proc(wav16, sampling_rate=16000, return_tensors="pt").input_values
+        n = x.shape[1]
+        b = int(-(-n // BUCKET) * BUCKET)
+        if b > n:
+            x = torch.nn.functional.pad(x, (0, b - n))
         with torch.inference_mode():
-            logits = self.model(x).logits[0].float()
-        return torch.log_softmax(logits, dim=-1).cpu()
+            logits = self.model(x.to(self.device)).logits[0].float()
+        keep = min(logits.shape[0], int(n / 320) + 1)
+        return torch.log_softmax(logits[:keep], dim=-1).cpu()
 
     def recognise(self, lp):
         """Greedy CTC over log-probs -> [{phone, start, end, conf}]."""

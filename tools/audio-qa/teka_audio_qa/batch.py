@@ -16,7 +16,7 @@ import sys
 import time
 
 from . import PIPELINE_VERSION, analyze, asr
-from .phonrec import MODEL_ID
+from .phonrec import RECOGNISER_VERSION as MODEL_ID
 
 CHUNK = 64
 

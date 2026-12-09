@@ -108,6 +108,42 @@ def derive(work, write=False):
     return der
 
 
+ERROR_RULES = {"LEX-WORD", "IMPERATIVE-CLITIC", "PLUS-PROPER-NOUN", "PLUS-PAS-COMPARATIVE", "PLUS-NEG", "PLUS-ADD",
+               "PLUS-NON-NI", "PLUS-LE-DE", "PLUS-DE-QUANTITY", "PLUS-QUE", "PLUS-OU-MOINS", "PLUS-PAUSE", "PLUS-V",
+               "PLUS-C", "NUM-CINQ-SIX-DIX-HUIT", "OU-FINAL-VOWEL", "LIAISON-TU-VERB"}
+# legitimate variation or duration-only rules: an old (espeak default) rendering there is NOT an error
+VARIANT_RULES = {"LIAISON-OPTIONAL-OMIT", "PLUS-LOCUTION-VAR", "STOP-HOLD", "FRIC-HOLD-Z", "HIATUS-NASAL-JOIN"}
+
+
+def _toks(segs):
+    out = []
+    for s in segs:
+        out += ["".join(c for c in t if c not in "ˈˌː-.,!?;:") for t in s.split(" ")]
+    return [t for t in out if t]
+
+
+def old_rule_class(it, exp):
+    """Which rules does the pre-fix rendering actually contradict? -> ('error'|'variant', [rules])."""
+    old, new = _toks(it["detail"]["oldPhonemes"]), _toks(it["detail"]["newPhonemes"])
+    words = (exp or {}).get("words", [])
+    rules = set()
+    if len(old) == len(new) == len(words):
+        for k, (a, b) in enumerate(zip(old, new)):
+            if a != b:
+                rules.add(words[k].get("rule") or "ESPEAK-CONTEXT")
+    else:
+        rules = set(it["detail"].get("rulesClean", [])) or {"UNATTRIBUTED"}
+    return ("error" if rules & ERROR_RULES else "variant"), sorted(rules)
+
+
+def relabel(it, ev):
+    if it.get("kind") == "old_rules" and it["label"] == "negative_old_rule":
+        cls, rules = old_rule_class(it, ev.get("expect"))
+        it["oldRuleClass"], it["oldRuleRules"] = cls, rules
+        if cls == "variant":
+            it["label"] = "variant_old_rule"
+
+
 def evaluate(work, split, T=None, quiet=False):
     T = T or D.load_thresholds()
     rows = []
@@ -115,6 +151,7 @@ def evaluate(work, split, T=None, quiet=False):
         it = e["item"]
         if split != "all" and it["split"] != split:
             continue
+        relabel(it, e)
         d = D.decide(e, T)
         rows.append((it, d, e))
     return metrics(rows, quiet)
