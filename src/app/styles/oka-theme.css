@@ -18,6 +18,8 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) {
   --primary-hover: var(--oka-leaf-deep);
   --on-primary: #FFFFFF;
   --sage-tint: var(--oka-leaf-soft);
+  /* TEKA-V2-P07D1 (TD-35): text of a selected chip on --sage-tint; leaf on leaf-soft is 4.46:1, leaf-deep reaches AA. */
+  --primary-on-tint: var(--oka-leaf-deep);
   --sage-soft: #F1FAF1;
   --ochre-tint: var(--oka-sun-soft);
   --ochre-soft: #FFF3D6;
@@ -68,6 +70,9 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-qu
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .input,
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .select { border-radius: 14px; border: 2px solid #B8A48E; background-color: #FFFFFF; } /* TEKA-V2-P07D: colour only, the chevron image stays */
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice > span { border-radius: 999px; border-width: 2px; }
+/* TEKA-V2-P07D1 (usability walk): a checkbox label can run over many lines (registration consent): a pill turned it into an
+   oval whose border crossed the first and last lines at 390 px. Checkboxes get the adult card radius; radios stay pills. */
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice input[type="checkbox"] + span { border-radius: var(--oka-radius-adult); }
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice input:checked + span { border-color: var(--oka-leaf); background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
 
 /* Family shell: cream sidebar, yellow « you are here », same tab bar. */
@@ -162,6 +167,14 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sideba
   .v2-cal__link, .v2-cal__day:not(:has(.v2-cal__link)) { padding: 4px; }
   .v2-cal__wd { font-size: 0.72rem; }
   .v2-cal__date { min-width: 0; width: 100%; }
+}
+/* TEKA-V2-P07D1 (TD-35): seven columns leave 39 px per day on a 390 px phone. Up to 440 px the month shows Monday to
+   Friday (≥ 44 px per day link) unless a weekend day of that month is a game (the page then keeps seven columns). */
+.v2-cal__wknote { display: none; }
+@media (max-width: 440px) {
+  .v2-cal__grid.is-weekdays-phone { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .v2-cal__grid.is-weekdays-phone > .is-wkcol { display: none; }
+  .v2-cal__wknote { display: block; font-size: 0.9rem; }
 }
 
 .v2-tiles { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }

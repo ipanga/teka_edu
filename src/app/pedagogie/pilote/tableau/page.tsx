@@ -6,17 +6,14 @@ import { withEditorialPage } from "@/server/pages/editorial";
 import { pilotPageState } from "@/server/v2/pilot/editorial";
 import { pilotReferenceView } from "@/server/v2/pilot/journal";
 import { pilotProgrammeView } from "@/server/v2/pilot/programme";
+import { CLASS_ENTRIES_FR } from "@/shared/class-labels";
 
 export const metadata: Metadata = { title: "Programme · tableau de bord" };
 export const dynamic = "force-dynamic";
 
 const DAY_FR = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const MONTH_FR = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
-const GRADES = [
-  ["PS", "Petite section"],
-  ["MS", "Moyenne section"],
-  ["GS", "Grande section"],
-] as const;
+const GRADES = CLASS_ENTRIES_FR;
 const ELIGIBILITY_FR: Record<string, string> = {
   isolated_evaluation_only: "évaluation isolée seulement (droits de diffusion non validés)",
   invited_household_pilot: "pilote des foyers invités",

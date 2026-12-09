@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { canUseV2Foundations } from "@/server/v2/feature";
+import { classListFr } from "@/shared/class-labels";
 
 function Point({ icon, title, text }: { icon: IconName; title: string; text: string }) {
   return (
@@ -25,7 +26,7 @@ export default function LandingPage() {
         <div className="stack-lg">
           <p className="eyebrow">
             <Icon name="sprout" />
-            {v2 ? "Petite, Moyenne et Grande Section · 2026-2027" : "Petite et Grande Section · 2026-2027"}
+            {v2 ? `${classListFr(["PS", "MS", "GS"], "et")} · 2026-2027` : `${classListFr(["PS", "GS"], "et")} · 2026-2027`}
           </p>
           <h1>Accompagner son enfant en français, un soir à la fois.</h1>
           <p className="lede">
@@ -70,7 +71,7 @@ export default function LandingPage() {
             text={
               v2
                 ? "Quelques activités courtes par jour d’école, avec un adulte à côté. L’enfant peut s’arrêter quand il veut\u202f: le jeu reprend où il s’est arrêté."
-                : "Environ 45 minutes souples par enfant\u202f; pour la Petite Section, 10 à 15 minutes guidées seulement."
+                : "Environ 45 minutes souples par enfant\u202f; pour la petite section, 10 à 15 minutes guidées seulement."
             }
           />
           <Point

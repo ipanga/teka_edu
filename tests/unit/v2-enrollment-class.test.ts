@@ -14,20 +14,20 @@ const classes = (entries: [string, "PS" | "MS" | "GS"][], v2Household = entries.
 });
 
 describe("canonical class (TD-1)", () => {
-  it("the open V2 class wins over the V1 level: a V2 Moyenne Section child with a V1 placeholder PS reads « Moyenne Section »", () => {
+  it("the open V2 class wins over the V1 level: a V2 Moyenne section child with a V1 placeholder PS reads « Moyenne section »", () => {
     const c = classes([
       ["bisi", "MS"],
       ["kito", "GS"],
     ]);
-    expect(classLabel(c, { id: "bisi", archived: false, v1Level: "PS" })).toBe("Moyenne Section");
-    expect(classLabel(c, { id: "kito", archived: false, v1Level: "PS" })).toBe("Grande Section");
+    expect(classLabel(c, { id: "bisi", archived: false, v1Level: "PS" })).toBe("Moyenne section");
+    expect(classLabel(c, { id: "kito", archived: false, v1Level: "PS" })).toBe("Grande section");
   });
 
   it("without a V2 class: the V1 level (V1 households unchanged), else « Sans inscription »", () => {
-    expect(classLabel(NO_CLASSES, { id: "a", archived: false, v1Level: "PS" })).toBe("Petite Section");
-    expect(classLabel(NO_CLASSES, { id: "a", archived: false, v1Level: "GS" })).toBe("Grande Section");
+    expect(classLabel(NO_CLASSES, { id: "a", archived: false, v1Level: "PS" })).toBe("Petite section");
+    expect(classLabel(NO_CLASSES, { id: "a", archived: false, v1Level: "GS" })).toBe("Grande section");
     expect(classLabel(NO_CLASSES, { id: "a", archived: false, v1Level: null })).toBe("Sans inscription");
-    expect(classLabel(NO_CLASSES, { id: "a", archived: true, v1Level: "PS" })).toBe("Petite Section");
+    expect(classLabel(NO_CLASSES, { id: "a", archived: true, v1Level: "PS" })).toBe("Petite section");
   });
 
   it("an archived child of a V2 household (its sidecar is not readable) never shows a possible placeholder level", () => {
@@ -41,7 +41,7 @@ describe("canonical class (TD-1)", () => {
     expect(v1LevelSuperseded(null, "PS")).toBe(false);
     expect(v1LevelSuperseded(undefined, null)).toBe(false);
     expect(v1LevelSuperseded({ grade: "MS" }, null)).toBe(true);
-    expect(managedByV2Message("Bisi", "MS")).toContain("Bisi (Moyenne Section)");
+    expect(managedByV2Message("Bisi", "MS")).toContain("Bisi (Moyenne section)");
   });
 });
 

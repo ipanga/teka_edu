@@ -306,9 +306,11 @@ dialog.dialog::backdrop { background: rgba(32, 60, 53, 0.42); }
 .avatar .lvl-mark { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border: 2px solid var(--surface); }
 .avatar-lg { width: 64px; height: 64px; font-size: 2rem; border-radius: 20px; }
 .avatar-xs { width: 32px; height: 32px; font-size: 1rem; border-radius: 50%; }
+/* Selected chips: --primary-on-tint is set only by an identity whose --primary fails AA on --sage-tint (oka-theme.css,
+   TEKA-V2-P07D1); the « Atelier clair » keeps --primary (unchanged). */
 .kid-chooser { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .kid-chooser button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 5px; border-radius: var(--r-pill); border: 1.5px solid var(--control-border); background: var(--surface); color: var(--text); font-weight: 650; font-size: var(--fs-sm); cursor: pointer; }
-.kid-chooser button[aria-pressed="true"] { border-color: var(--primary); background: var(--sage-tint); color: var(--primary); }
+.kid-chooser button[aria-pressed="true"] { border-color: var(--primary); background: var(--sage-tint); color: var(--primary-on-tint, var(--primary)); }
 .kid-grid { display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .kid-card { display: grid; gap: 14px; align-content: start; }
 .kid-head { display: flex; gap: 14px; align-items: center; min-width: 0; }
@@ -318,7 +320,7 @@ dialog.dialog::backdrop { background: rgba(32, 60, 53, 0.42); }
 .kid-id { font-size: var(--fs-xs); color: var(--muted); }
 .kid-nav { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
 .kid-nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 5px; border-radius: var(--r-pill); border: 1.5px solid var(--control-border); background: var(--surface); color: var(--text); font-weight: 650; font-size: var(--fs-sm); text-decoration: none; }
-.kid-nav a[aria-current="page"] { border-color: var(--primary); background: var(--sage-tint); color: var(--primary); }
+.kid-nav a[aria-current="page"] { border-color: var(--primary); background: var(--sage-tint); color: var(--primary-on-tint, var(--primary)); }
 .history { list-style: none; display: grid; gap: 0; }
 .history li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
 .history li:first-child { border-top: 0; }

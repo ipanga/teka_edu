@@ -171,7 +171,7 @@ async function loadFacts(tx: ContextTx, actor: Identity, childId: string): Promi
        where child_id = ${childId}::uuid and household_id = ${row.household_id}::uuid and closed_at is null`);
     const x = e.rows[0];
     if (x) facts.enrollment = { id: x.id, level: x.level, academicYearId: x.academic_year_id, yearStart: x.year_start, yearEnd: x.year_end, lowerBound: x.lower_bound };
-    // TEKA-V2-P07B1 (TD-1): a child whose open V2 class differs from its V1 level (a V2 Moyenne Section child holds a V1
+    // TEKA-V2-P07B1 (TD-1): a child whose open V2 class differs from its V1 level (a V2 Moyenne section child holds a V1
     // placeholder « PS »; a class changed in V2 leaves the V1 row as it was) has no usable V1 enrollment: V1 never serves
     // the lessons of the wrong class, whether or not V2 is on (fallback / rollback). The screens say why (child-class.ts).
     const v2 = await childV2Class(tx, row.household_id, childId);

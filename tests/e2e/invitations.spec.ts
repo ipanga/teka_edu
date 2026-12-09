@@ -74,18 +74,18 @@ async function owner(browser: Browser, request: APIRequestContext, label: string
 
 test("invitation end to end: per-child access (none by default), mail without family details, generic page before sign-in, the handoff survives sign-up / verification / sign-in, minimal preview, atomic acceptance, only the granted child", async ({ browser, request }) => {
   const o = await owner(browser, request, "inv.owner", "Foyer Lumière");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
-  const noe = await addChild(o.page, "Noé", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
+  const noe = await addChild(o.page, "Noé", "Petite section");
 
   // Owner: « Mon foyer » - nothing pre-selected for any child.
   await o.page.goto("/app/foyer");
-  for (const name of ["Mila · Petite Section", "Noé · Petite Section"]) {
+  for (const name of ["Mila · Petite section", "Noé · Petite section"]) {
     await expect(o.page.getByRole("group", { name }).getByRole("radio", { name: "Aucun accès" })).toBeChecked();
   }
   const invitee = fictionalEmail("inv.newcomer");
   const t0 = Date.now();
   await o.page.getByLabel("Adresse e-mail de la personne").fill(invitee);
-  await o.page.getByRole("group", { name: "Mila · Petite Section" }).locator("label.choice", { hasText: "Lire les progrès" }).click();
+  await o.page.getByRole("group", { name: "Mila · Petite section" }).locator("label.choice", { hasText: "Lire les progrès" }).click();
   await o.page.getByRole("button", { name: "Envoyer l’invitation" }).click();
   const sent = o.page.getByRole("status").filter({ hasText: "Invitation envoyée à" });
   await expect(sent).toBeVisible();
@@ -168,7 +168,7 @@ test("invitation end to end: per-child access (none by default), mail without fa
 
 test("refused states in the browser: wrong account, revoked, expired then resent, accepted replay, unknown and missing tokens - none shows a child or household name", async ({ browser, request }) => {
   const o = await owner(browser, request, "inv.states.owner", "Foyer Étoile");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   await resetRateLimits();
   const cx = await browser.newContext();
   const px = await cx.newPage();
@@ -235,8 +235,8 @@ test("refused states in the browser: wrong account, revoked, expired then resent
 
 test("owner manages access per child (read vs read+record, effective on the caregiver's next request), version conflicts, removal; a caregiver sees masked addresses and only its own access, and can leave", async ({ browser, request }) => {
   const o = await owner(browser, request, "mgr.owner", "Foyer Soleil");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
-  const noe = await addChild(o.page, "Noé", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
+  const noe = await addChild(o.page, "Noé", "Petite section");
   // Two caregivers through the real flow.
   const carers: { context: BrowserContext; page: Page; email: string }[] = [];
   for (const label of ["mgr.care.one", "mgr.care.two"]) {
@@ -255,8 +255,8 @@ test("owner manages access per child (read vs read+record, effective on the care
   await o.page.goto("/app/foyer");
   await o.page.getByRole("button", { name: `Modifier les accès de ${one.email}` }).click();
   const dlg = o.page.getByRole("dialog", { name: `Accès de ${one.email}` });
-  await expect(dlg.getByRole("group", { name: "Mila · Petite Section" }).getByRole("radio", { name: "Lecture", exact: true })).toBeChecked();
-  await dlg.getByRole("group", { name: "Noé · Petite Section" }).locator("label.choice", { hasText: "Lecture et saisie" }).click();
+  await expect(dlg.getByRole("group", { name: "Mila · Petite section" }).getByRole("radio", { name: "Lecture", exact: true })).toBeChecked();
+  await dlg.getByRole("group", { name: "Noé · Petite section" }).locator("label.choice", { hasText: "Lecture et saisie" }).click();
   await dlg.getByRole("button", { name: "Enregistrer les accès" }).click();
   await expect(o.page.getByRole("status").filter({ hasText: `Accès de ${one.email} mis à jour` })).toBeVisible();
   const noeAsOne = await one.page.request.get(`/api/v1/children/${noe}`);
@@ -270,7 +270,7 @@ test("owner manages access per child (read vs read+record, effective on the care
   await tab2.goto("/app/foyer");
   await o.page.reload();
   await o.page.getByRole("button", { name: `Modifier les accès de ${one.email}` }).click();
-  await o.page.getByRole("dialog", { name: `Accès de ${one.email}` }).getByRole("group", { name: "Mila · Petite Section" }).locator("label.choice", { hasText: "Aucun accès" }).click();
+  await o.page.getByRole("dialog", { name: `Accès de ${one.email}` }).getByRole("group", { name: "Mila · Petite section" }).locator("label.choice", { hasText: "Aucun accès" }).click();
   await o.page.getByRole("dialog", { name: `Accès de ${one.email}` }).getByRole("button", { name: "Enregistrer les accès" }).click();
   await expect(o.page.getByRole("status").filter({ hasText: "mis à jour" })).toBeVisible();
   // Revocation is effective on the caregiver's next request (same live session).
@@ -320,14 +320,14 @@ test("owner manages access per child (read vs read+record, effective on the care
 test("R44 multi-household display at runtime: no background display write; a FAILED and a DELAYED switch acknowledgement never make a page drift; child B -> general navigation stays B; switch back to A; B's denied child stays 404 after the switch (positive controls on real routes)", async ({ browser, request }) => {
   // Household B (owner B): Mila (granted to X) and Noé (not granted).
   const b = await owner(browser, request, "r44.owner.b", "Foyer B");
-  const milaB = await addChild(b.page, "Mila", "Petite Section");
-  const noeB = await addChild(b.page, "Noé", "Petite Section");
+  const milaB = await addChild(b.page, "Mila", "Petite section");
+  const noeB = await addChild(b.page, "Noé", "Petite section");
   // Household C: unrelated.
   const c = await owner(browser, request, "r44.owner.c", "Foyer C");
-  const samiC = await addChild(c.page, "Sami", "Petite Section");
+  const samiC = await addChild(c.page, "Sami", "Petite section");
   // X owns Foyer A and is invited into B through the real flow.
   const x = await owner(browser, request, "r44.x", "Foyer A");
-  const ama = await addChild(x.page, "Ama", "Grande Section");
+  const ama = await addChild(x.page, "Ama", "Grande section");
   const t0 = Date.now();
   await inviteViaApi(b.page, b.hid, x.email, [{ childId: milaB, permission: "read" }]);
   await acceptInBrowser(x.page, (await invitationMail(request, x.email, t0)).link);
@@ -446,7 +446,7 @@ test("R44 multi-household display at runtime: no background display write; a FAI
 
 test("invitation endpoints over real HTTP: same-origin JSON only, no GET side effect, strict bodies, no-store problem+json, generic answers, cross-household ids 404 with positive controls", async ({ browser, request }) => {
   const a = await owner(browser, request, "http.owner.a", "Foyer A");
-  const mila = await addChild(a.page, "Mila", "Petite Section");
+  const mila = await addChild(a.page, "Mila", "Petite section");
   const b = await owner(browser, request, "http.owner.b", "Foyer B");
   const email = fictionalEmail("http.target");
   const t0 = Date.now();
@@ -508,7 +508,7 @@ test("invitation endpoints over real HTTP: same-origin JSON only, no GET side ef
 
 test("acceptance while the invitee's session is revoked as it waits for the invitation lock (real HTTP): 401, no membership, invitation still pending; same lock without revocation: 201", async ({ browser, request }) => {
   const o = await owner(browser, request, "race.inv.owner", "Foyer Course");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   await resetRateLimits();
   const ci = await browser.newContext();
   const pi = await ci.newPage();
@@ -581,7 +581,7 @@ const UNSUPPORTED_CLAIMS = /Rien n’a été accepté|Aucun accès n’a été a
 
 test("acceptance COMMITTED by the real server but its response lost on the way to the browser: never « nothing accepted »; the page re-reads the server state (handoff cookie retained -> confirmed joined; cookie already cleared -> honest « not confirmed » with recovery)", async ({ browser, request }) => {
   const o = await owner(browser, request, "lost.owner", "Foyer Perdu");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
 
   for (const variant of ["cookie retained", "cookie cleared"] as const) {
     const inv = await inviteeOnPreview(browser, request, o, `lost.${variant === "cookie retained" ? "kept" : "cleared"}`, mila);
@@ -645,7 +645,7 @@ test("acceptance COMMITTED by the real server but its response lost on the way t
 
 test("acceptance with an unknown outcome, controls: request dropped BEFORE the server (nothing committed) -> preview kept, says pending at the last check, a real retry joins; a gateway error AFTER a real commit -> confirmed joined, never a failure", async ({ browser, request }) => {
   const o = await owner(browser, request, "lost.ctl.owner", "Foyer Contrôle");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
 
   // FAILURE INJECTION: the request is aborted in the browser and never reaches the server.
   const a = await inviteeOnPreview(browser, request, o, "lost.ctl.before", mila);
@@ -690,7 +690,7 @@ test("acceptance with an unknown outcome, controls: request dropped BEFORE the s
 
 test("« Pas maintenant » after the SAME account accepted in another real browser: the local view only says what clearing this browser's handoff did, never « nothing accepted »", async ({ browser, request }) => {
   const o = await owner(browser, request, "aside.owner", "Foyer Ailleurs");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   const first = await inviteeOnPreview(browser, request, o, "aside.invitee", mila);
 
   // Second, independent browser context of the same adult: opens the link and accepts (real).
@@ -720,7 +720,7 @@ test("« Pas maintenant » after the SAME account accepted in another real brows
 
 test("« Pas maintenant » whose clear request fails (dropped, then a gateway error): the preview stays, the error is announced, the buttons are usable again, the cookie is kept; a real clear then works (positive control)", async ({ browser, request }) => {
   const o = await owner(browser, request, "clear.owner", "Foyer Retenu");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   const inv = await inviteeOnPreview(browser, request, o, "clear.invitee", mila);
   const aside = inv.page.getByRole("button", { name: "Pas maintenant" });
   // Neutral: a failed clear may still have been applied server-side with its answer lost.
@@ -786,7 +786,7 @@ const DIRECT_SUCCESS = "Votre compte fait maintenant partie de ce foyer";
 
 test("acceptance COMMITTED by the real server, then an UNUSABLE success body reaches the browser (empty, malformed, JSON null, wrong shape): no crash, no stuck button, no success or failure invented from the body, accept never re-sent; the page re-reads the server state (cookie retained -> confirmed joined; cookie cleared -> honest « not confirmed »)", async ({ browser, request }) => {
   const o = await owner(browser, request, "unusable.owner", "Foyer Illisible");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   const cases = [
     { label: "empty", body: "", jar: "retained" },
     { label: "malformed", body: '{"membershipId":', jar: "cleared" },
@@ -843,7 +843,7 @@ test("acceptance COMMITTED by the real server, then an UNUSABLE success body rea
 
 test("initial preview whose success body is unusable or of the wrong shape (real server status kept): an announced « cannot verify » state, no endless loading, no crash, no invented preview or child name; the retry shows the real preview (positive control)", async ({ browser, request }) => {
   const o = await owner(browser, request, "unusable.pv.owner", "Foyer Muet");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   const cases = [
     { label: "empty", body: "" },
     { label: "malformed", body: '{"status":"pend' },
@@ -889,7 +889,7 @@ test("initial preview whose success body is unusable or of the wrong shape (real
 
 test("uncertainty re-check (after a real commit whose answer was lost) whose preview body is unusable or of the wrong shape, or an error without a readable problem: stays « not confirmed » and announced, never joined or failed from the body, never re-accepts; the next real re-check confirms (positive control)", async ({ browser, request }) => {
   const o = await owner(browser, request, "unusable.rc.owner", "Foyer Recontrôle");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
   const cases = [
     { label: "null", body: "null" },
     { label: "wrongshape", body: '{"status":"pending","grants":[]}' },
@@ -960,8 +960,8 @@ test("uncertainty re-check (after a real commit whose answer was lost) whose pre
 
 test("household and invitation screens at 4 viewports: axe, no overflow, structure (owner, caregiver, invitee states)", async ({ browser, request }) => {
   const o = await owner(browser, request, "inv.visual.owner", "Foyer Visuel");
-  const mila = await addChild(o.page, "Mila", "Petite Section");
-  await addChild(o.page, "Noé", "Petite Section");
+  const mila = await addChild(o.page, "Mila", "Petite section");
+  await addChild(o.page, "Noé", "Petite section");
   // An accepted caregiver, a pending and a revoked invitation for realistic lists.
   await resetRateLimits();
   const cc = await browser.newContext();

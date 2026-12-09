@@ -57,7 +57,7 @@ async function owner(browser: Browser, request: APIRequestContext, label: string
 test("household switcher: disabled until the new document is hydrated, then the last double switch of R44 works (controlled script release)", async ({ browser, request }) => {
   await secretStep("R44 readiness", async () => {
     const b = await owner(browser, request, "hyd.r44.b", "Foyer B");
-    const milaB = await addChild(b.page, "Mila", "Petite Section");
+    const milaB = await addChild(b.page, "Mila", "Petite section");
     registerPrivate(milaB);
     const x = await owner(browser, request, "hyd.r44.x", "Foyer A");
     const t0 = Date.now();

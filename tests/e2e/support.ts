@@ -236,7 +236,7 @@ export async function verifiedAdult(page: Page, request: APIRequestContext, labe
 }
 
 /** Adds a child through the real form; returns the new child id (from the success link). */
-export async function addChild(page: Page, name: string, level: "Petite Section" | "Grande Section", startDate?: string): Promise<string> {
+export async function addChild(page: Page, name: string, level: "Petite section" | "Grande section", startDate?: string): Promise<string> {
   await page.goto("/app/enfants/ajouter");
   await page.getByLabel("Prénom d’usage ou surnom").fill(name);
   await page.locator("label.choice", { hasText: level }).click();

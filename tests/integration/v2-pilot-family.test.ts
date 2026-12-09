@@ -1018,7 +1018,7 @@ async function readIn<T>(a: Adult, read: (actor: Actor, tx: ContextTx) => Promis
 }
 
 describe("TEKA-V2-P07B1 enrollment: canonical class (TD-1), history after a class change (TD-6), refusal state (TD-13)", () => {
-  it("a V2 Moyenne Section child (V1 placeholder PS) is MS on every class read; V1 serves it nothing; a consistent PS child is unchanged", async () => {
+  it("a V2 Moyenne section child (V1 placeholder PS) is MS on every class read; V1 serves it nothing; a consistent PS child is unchanged", async () => {
     const ms = await v1Child(ownerA, hidA, "Bisi");
     const r = await api.enroll(ownerA, ms, { gradeCode: "MS", academicYear: YEAR, calendar: { profileId: PILOT_FIXTURE_CALENDAR_PROFILE_ID, versionNo: 1 }, startDate: null });
     expect(r.status).toBe(201);
@@ -1033,7 +1033,7 @@ describe("TEKA-V2-P07B1 enrollment: canonical class (TD-1), history after a clas
         psToday: await today(tx, actor, ps),
       };
     });
-    expect([got.ms, got.ps, got.v2Household]).toEqual(["Moyenne Section", "Petite Section", true]);
+    expect([got.ms, got.ps, got.v2Household]).toEqual(["Moyenne section", "Petite section", true]);
     // V1 never treats the PS placeholder as the MS child's class (fallback / rollback): no V1 enrollment, no lesson.
     expect(got.msToday).toMatchObject({ enrollmentId: null, reason: "no_open_enrollment", plannedLesson: null, startable: false });
     expect(got.psToday.enrollmentId).not.toBeNull();

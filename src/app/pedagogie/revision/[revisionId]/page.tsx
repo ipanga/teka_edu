@@ -14,6 +14,7 @@ import { withEditorialPage } from "@/server/pages/editorial";
 import { editorialGuide } from "@/shared/editorial-guide";
 import { editorialOffers } from "@/shared/editorial-offers";
 import { dayFr, instantFr } from "@/shared/format-fr";
+import { CLASS_LABEL_FR } from "@/shared/class-labels";
 import {
   ATTRIBUTION_LABEL,
   ATTRIBUTION_LEGACY,
@@ -40,7 +41,7 @@ export const metadata: Metadata = { title: "Révision d’un paquet" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const GATES = ["technical", "pedagogical", "linguistic", "media"] as const;
 const roleFr = (r: string) => ROLE_LABEL[r as keyof typeof ROLE_LABEL] ?? r;
-const levelFr = (l: Level) => (l === "PS" ? "Petite section" : "Grande section");
+const levelFr = (l: Level) => CLASS_LABEL_FR[l];
 /** Phase 3E: who the work is attributed to; rows before migration 0022 are legacy, never "verified human". */
 const attributionFr = (a: Gate["attribution"]) => (a ? ATTRIBUTION_LABEL[a] : ATTRIBUTION_LEGACY);
 

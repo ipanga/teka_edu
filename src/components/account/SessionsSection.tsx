@@ -66,6 +66,54 @@ export function SessionsSection({
   }
 
   const common = { method, fresh, onSignedOut, onUnknown: unknown };
+  const current = sessions.filter((s) => s.current);
+  const rest = sessions.filter((s) => !s.current);
+  // The index is the position in the whole list (stable dialog ids, as before: rv-0, rv-1, …).
+  const row = (s: SessionView) => {
+    const i = sessions.indexOf(s);
+    return (
+      <li key={s.id} className="device-row">
+        <span className="avatar avatar-xs" aria-hidden="true">
+          <Icon name={s.os === "iOS" || s.os === "Android" ? "phone" : "device"} />
+        </span>
+        <div>
+          <strong>
+            {s.browser} · {s.os}
+          </strong>
+          {s.current ? (
+            <>
+              {" "}
+              <span className="pill pill-ok">Cet appareil</span>
+            </>
+          ) : null}
+          <p className="small muted">Dernière activité le {dayFr(s.lastActiveDay)}</p>
+        </div>
+        <RevokeAction
+          id={`rv-${i}`}
+          {...common}
+          openerLabel={
+            <>
+              {s.current ? "Fermer cette session" : "Déconnecter"}
+              <span className="sr-only">
+                {" "}
+                {s.browser} · {s.os}
+              </span>
+            </>
+          }
+          title={s.current ? "Fermer la session de cet appareil ?" : `Déconnecter ${s.browser} · ${s.os} ?`}
+          confirmLabel={s.current ? "Fermer cette session" : "Déconnecter"}
+          run={() => sendJson("DELETE", `/api/v1/account/sessions/${encodeURIComponent(s.id)}`, {}, {}, revokeResponse)}
+          onDone={(r) => done(r, s.current ? "current" : "one")}
+          onMissing={async () => {
+            await reload();
+            setNote({ tone: "ochre", text: "Cette session était déjà fermée. La liste vient d’être relue." });
+          }}
+        >
+          <p>{s.current ? "Vous serez déconnecté·e de cet appareil." : "Ce navigateur devra se reconnecter avec le mot de passe."}</p>
+        </RevokeAction>
+      </li>
+    );
+  };
   return (
     <section className="card stack" id="sec-dev" aria-labelledby="h-dev">
       <div className="card-head">
@@ -79,50 +127,28 @@ export function SessionsSection({
           <p>{note.text}</p>
         </Notice>
       ) : null}
-      <ul className="list-plain" aria-label="Sessions ouvertes">
-        {sessions.map((s, i) => (
-          <li key={s.id} className="device-row">
-            <span className="avatar avatar-xs" aria-hidden="true">
-              <Icon name={s.os === "iOS" || s.os === "Android" ? "phone" : "device"} />
+      {/* TEKA-V2-P07D1 (owner order §6.5): this device first; the other devices behind a native disclosure (keyboard and
+          screen-reader ready, no JavaScript needed to open it). Every sign-out action and its confirmation are unchanged. */}
+      {current.length > 0 ? (
+        <ul className="list-plain" aria-label="Session de cet appareil">
+          {current.map(row)}
+        </ul>
+      ) : null}
+      {rest.length > 0 ? (
+        <details className="disclosure sessions-others">
+          <summary>
+            <span>
+              Voir les autres appareils ({rest.length})
             </span>
-            <div>
-              <strong>
-                {s.browser} · {s.os}
-              </strong>
-              {s.current ? (
-                <>
-                  {" "}
-                  <span className="pill pill-ok">Cet appareil</span>
-                </>
-              ) : null}
-              <p className="small muted">Dernière activité le {dayFr(s.lastActiveDay)}</p>
-            </div>
-            <RevokeAction
-              id={`rv-${i}`}
-              {...common}
-              openerLabel={
-                <>
-                  {s.current ? "Fermer cette session" : "Déconnecter"}
-                  <span className="sr-only">
-                    {" "}
-                    {s.browser} · {s.os}
-                  </span>
-                </>
-              }
-              title={s.current ? "Fermer la session de cet appareil ?" : `Déconnecter ${s.browser} · ${s.os} ?`}
-              confirmLabel={s.current ? "Fermer cette session" : "Déconnecter"}
-              run={() => sendJson("DELETE", `/api/v1/account/sessions/${encodeURIComponent(s.id)}`, {}, {}, revokeResponse)}
-              onDone={(r) => done(r, s.current ? "current" : "one")}
-              onMissing={async () => {
-                await reload();
-                setNote({ tone: "ochre", text: "Cette session était déjà fermée. La liste vient d’être relue." });
-              }}
-            >
-              <p>{s.current ? "Vous serez déconnecté·e de cet appareil." : "Ce navigateur devra se reconnecter avec le mot de passe."}</p>
-            </RevokeAction>
-          </li>
-        ))}
-      </ul>
+            <Icon name="down" />
+          </summary>
+          <div className="disclosure-body">
+            <ul className="list-plain" aria-label="Autres appareils connectés">
+              {rest.map(row)}
+            </ul>
+          </div>
+        </details>
+      ) : null}
       <div className="row">
         {others > 0 ? (
           <RevokeAction

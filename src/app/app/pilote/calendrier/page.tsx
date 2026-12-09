@@ -69,6 +69,13 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
   const i = month ? months.indexOf(month) : -1;
   const days = (data?.days ?? []).filter((d) => d.date.slice(0, 7) === month);
   const lead = days[0] ? (new Date(`${days[0].date}T00:00:00Z`).getUTCDay() + 6) % 7 : 0;
+  const isLink = (d: PilotCalendarDay) => (d.kind === "lesson" || d.kind === "vacation_lesson") && !d.beforeStart && d.when !== "future" && d.lessons.length > 0;
+  /*
+   * TEKA-V2-P07D1 (TD-35): on phones the month shows Monday to Friday only (five columns, every day link ≥ 44 px), as long as
+   * no Saturday or Sunday of the month is itself a game link; « Les jeux du mois » below still lists every game.
+   */
+  const weekCol = (k: number) => k >= 5;
+  const weekdaysOnly = !days.some((d, j) => weekCol((lead + j) % 7) && isLink(d));
   const base = (m: string) => familyHref(`/app/pilote/calendrier?enfant=${selected?.id ?? ""}&mois=${m}`, hid);
   const lessonHref = (d: PilotCalendarDay) =>
     selected ? familyHref(d.when === "today" ? `/app/pilote/${selected.id}` : `/app/pilote/${selected.id}/bibliotheque?mois=${d.date.slice(0, 7)}`, hid) : "#";
@@ -121,16 +128,17 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                 <span />
               )}
             </div>
-            <ol className="v2-cal__grid" role="list" aria-label={`Jours de ${month ? monthLabel(month) : ""}`}>
-              {WEEKDAYS.map((w) => (
-                <li key={w} className="v2-cal__wd" aria-hidden="true">
+            <ol className={`v2-cal__grid${weekdaysOnly ? " is-weekdays-phone" : ""}`} role="list" aria-label={`Jours de ${month ? monthLabel(month) : ""}`}>
+              {WEEKDAYS.map((w, k) => (
+                <li key={w} className={`v2-cal__wd${weekCol(k) ? " is-wkcol" : ""}`} aria-hidden="true">
                   {w}
                 </li>
               ))}
               {Array.from({ length: lead }, (_, k) => (
-                <li key={`pad-${k}`} className="v2-cal__pad" aria-hidden="true" />
+                // A month starting on a weekend needs no leading cell in the five-column phone layout.
+                <li key={`pad-${k}`} className={`v2-cal__pad${weekCol(k) || weekCol(lead) ? " is-wkcol" : ""}`} aria-hidden="true" />
               ))}
-              {days.map((d) => {
+              {days.map((d, j) => {
                 const n = Number(d.date.slice(8));
                 const lesson = (d.kind === "lesson" || d.kind === "vacation_lesson") && !d.beforeStart;
                 const done = d.lessons.length > 0 && d.lessons.every((l) => l.status === "completed");
@@ -140,6 +148,7 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                   `is-${d.kind}`,
                   d.when === "today" ? "is-today" : "",
                   d.beforeStart ? "is-before" : "",
+                  weekCol((lead + j) % 7) ? "is-wkcol" : "",
                   done ? "is-done" : going ? "is-going" : lesson && d.when === "today" && d.lessons.length > 0 ? "is-todo" : lesson && d.when === "past" && d.lessons.length > 0 ? "is-unplayed" : "",
                 ].join(" ");
                 const label = `${pilotDayFr(d.date)}${d.when === "today" ? " (aujourd’hui)" : ""} : ${dayText(d)}`;
@@ -159,7 +168,7 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                 );
                 return (
                   <li key={d.date} className={cls} title={label}>
-                    {lesson && d.when !== "future" && d.lessons.length > 0 ? (
+                    {isLink(d) ? (
                       <Link href={lessonHref(d)} className="v2-cal__link">
                         {inner}
                       </Link>
@@ -170,6 +179,7 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
                 );
               })}
             </ol>
+            {weekdaysOnly ? <p className="v2-cal__wknote muted">Sur un téléphone, seuls les jours d’école (lundi à vendredi) sont affichés : il n’y a pas de jeu le week-end.</p> : null}
             <ul className="v2-cal__legend" aria-label="Légende">
               <li>
                 <span className="v2-cal__mark is-done">✓</span> terminé

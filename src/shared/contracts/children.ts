@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CLASS_LABEL_FR } from "../class-labels";
 
 export const CHILD_NAME_MAX = 40;
 
@@ -13,7 +14,8 @@ export const CURRENT_ACADEMIC_YEAR = ACADEMIC_YEARS[0];
 
 export const LEVELS = ["PS", "GS"] as const;
 export type Level = (typeof LEVELS)[number];
-export const LEVEL_LABEL: Record<Level, string> = { PS: "Petite Section", GS: "Grande Section" };
+/** V1 levels, same spelling as V2 (src/shared/class-labels.ts, TEKA-V2-P07D1). */
+export const LEVEL_LABEL: Readonly<Record<Level, string>> = { PS: CLASS_LABEL_FR.PS, GS: CLASS_LABEL_FR.GS };
 
 export const ENGLISH_STEPS = ["S1", "S2", "S3", "S4"] as const;
 export type EnglishStep = (typeof ENGLISH_STEPS)[number];
