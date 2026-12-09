@@ -18,7 +18,7 @@ mk_commit() { # <ref> <message> <dst=src>...
   local ref=$1 msg=$2; shift 2; local idx; idx=$(mktemp "$RUN/w/index.XXXXXX"); rm -f "$idx"
   GIT_INDEX_FILE=$idx git read-tree "$REV"
   for pair in "$@"; do local dst=${pair%%=*} src=${pair#*=}; local blob; blob=$(git hash-object -w "$src")
-    GIT_INDEX_FILE=$idx git update-index --cacheinfo 100644,"$blob","$dst"; done
+    GIT_INDEX_FILE=$idx git update-index --add --cacheinfo 100644,"$blob","$dst"; done
   local tree; tree=$(GIT_INDEX_FILE=$idx git write-tree); rm -f "$idx"
   local c; c=$(git commit-tree "$tree" -p "$REV" -m "$msg"); git update-ref "$ref" "$c"; echo "$c"; }
 SEPF=(); for f in $CD/september/*/*.json; do SEPF+=("content/v2/${f#$CD/}=$f"); done
