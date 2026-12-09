@@ -39,9 +39,15 @@ export interface PilotPracticeProps {
   onAdvance: () => void;
   /** The help panel opened or closed. The owner of the sound decides what to play. */
   onHelpToggle?: (open: boolean) => void;
+  /**
+   * TEKA-V2-P07D: the instruction's sound could not be played. The answers are not offered (inert, aria-disabled):
+   * nothing is sent, so nothing can be judged; the player shows the adult's written instruction and « Passer sans
+   * évaluer ».
+   */
+  locked?: boolean;
 }
 
-export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLast, busy, onAnswer, onAdvance, onHelpToggle }: PilotPracticeProps) {
+export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLast, busy, onAnswer, onAdvance, onHelpToggle, locked = false }: PilotPracticeProps) {
   const { audio } = usePilotPlayer();
   const headingId = useId();
   const helpId = useId();
@@ -50,7 +56,7 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
   const mechanicRef = useRef<HTMLDivElement>(null);
 
   const showRetry = !solved && (lastResult === "retry" || lastResult === "invalid") && dismissed !== feedbackKey;
-  const disabled = busy || solved;
+  const disabled = busy || solved || locked;
   const okaClass = useOkaClass(solved && activity.kind !== "guided_practice" ? "cheer" : showRetry ? "think" : "neutral");
 
   const toggleHelp = () => {
@@ -87,7 +93,7 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
           </div>
           <PilotAudioHint clipId={promptClipId(activity.key)} audio={activity.promptAudio} />
 
-          <div ref={mechanicRef} className={styles.mechanic}>
+          <div ref={mechanicRef} className={styles.mechanic} data-answers-locked={locked || undefined}>
             {renderMechanic(activity, mechanic)}
           </div>
         </div>

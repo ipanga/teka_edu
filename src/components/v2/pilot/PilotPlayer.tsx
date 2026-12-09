@@ -23,7 +23,7 @@ import { introClipId, PilotIntro } from "./PilotIntro";
 import { helpClipId, PilotPractice, promptClipId } from "./PilotPractice";
 import { isNewerSnapshot, isSnapshotCoherent, isSnapshotForLesson } from "./snapshot";
 import { mediaRefKey, type MediaRef } from "@/shared/contracts/v2/media";
-import type { PilotAnswer } from "@/shared/contracts/v2/pilot";
+import type { PilotActivity, PilotAnswer } from "@/shared/contracts/v2/pilot";
 import type {
   PilotMediaAssets,
   PilotPlayerLesson,
@@ -74,6 +74,10 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   const [muted, setMuted] = useState(false);
   const [helpFor, setHelpFor] = useState<string | null>(null);
   const [exampleOpen, setExampleOpen] = useState(false);
+  // TEKA-V2-P07D: the activity whose instruction (prompt) sound could not be played, and the activities passed without
+  // a result in this session. Answers are never sent while the instruction is unheard (not-assessed rule).
+  const [unheard, setUnheard] = useState<string | null>(null);
+  const [skipped, setSkipped] = useState<readonly string[]>([]);
   const replayHintId = useId();
   const exampleId = useId();
   const sound = useSyncExternalStore(audio.subscribe, audio.getState, audio.getState);
@@ -118,6 +122,12 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   const content = lesson.content;
   const activity = shown.stage === "complete" ? undefined : content.activities[shown.activityIndex];
   const complete = shown.stage === "complete";
+
+  // The instruction is unheard once its clip ends in a final error (automatic reloads spent), heard again once it plays.
+  if (activity && sound.clipId === promptClipId(activity.key)) {
+    if (sound.status === "error" && unheard !== activity.key) setUnheard(activity.key);
+    else if (sound.status === "playing" && unheard === activity.key) setUnheard(null);
+  }
 
   const clipOf = (id: string, ref: MediaRef): Clip | null => {
     const asset = media.audio[mediaRefKey(ref)];
@@ -284,6 +294,8 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
       announce(COPY.conflict);
       return;
     }
+    const t = request.transition;
+    if (t.type === "skip") setSkipped((keys) => (keys.includes(t.activityKey) ? keys : [...keys, t.activityKey]));
     if (isSnapshotForLesson(lesson, next) && isSnapshotCoherent(content, next)) autoPlay(next);
   };
 
@@ -297,6 +309,12 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   const current = Math.min(shown.activityIndex + 1, total);
   const playable = isSnapshotForLesson(lesson, shown) && isSnapshotCoherent(content, shown);
   const onIntro = playable && shown.stage === "intro" && activity !== undefined;
+  // Not-assessed rule (TEKA-V2-P07D): a judged activity whose instruction sound is missing or could not be played
+  // offers no answer; the adult reads the written instruction, retries the sound or passes it without a result.
+  const promptMissing = activity !== undefined && media.audio[mediaRefKey(activity.promptAudio)] === undefined;
+  const answersLocked =
+    playable && shown.stage === "practice" && activity !== undefined && activity.kind !== "guided_practice" && (promptMissing || unheard === activity.key);
+  const promptClip = activity ? clipOf(promptClipId(activity.key), activity.promptAudio) : null;
   const firstPicture = content.activities[0]?.introIllustration;
 
   let body: ReactNode;
@@ -309,6 +327,7 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
       <PilotCompletion
         lesson={content}
         actions={completionActions}
+        notAssessed={skipped}
         art={
           firstPicture && media.illustrations[mediaRefKey(firstPicture)] ? (
             <span className={["visual", "visual--image", styles.block].join(" ")}>
@@ -341,19 +360,24 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
         onAnswer={(answer: PilotAnswer) => transition({ type: "answer", activityKey: activity.key, answer })}
         onAdvance={() => transition({ type: "advance", activityKey: activity.key })}
         onHelpToggle={toggleHelp}
+        locked={answersLocked}
       />
     );
   }
 
   const soundFailed = sound.status === "error";
-  const silent = !complete && (muted || soundFailed);
+  const silent = !complete && (muted || soundFailed || answersLocked);
+  // The written words the sound should have said, for the accompanying adult (failure only; a chosen mute keeps the bubble).
+  const adultText = answersLocked && activity ? activity.promptFr : soundFailed ? clipText(activity, sound.clipId) : null;
+  // A final error always follows a clip that was played (lastClip), so it can be tried again.
+  const canRetrySound = soundFailed || (answersLocked && promptClip !== null);
 
   return (
     <PilotPlayerProvider media={media} announce={announce} audio={audio}>
       <OkaContext value={{ src: mascotSrc, speaking: sound.status === "playing" }}>
         <div className="teka-phase01" role="region" aria-label={COPY.playerRegion} aria-busy={pending !== null || undefined}>
           {/* One grade-ps class for every level: the reference's yellow game bar. */}
-          <div ref={screenRef} className="screen screen--player grade-ps" data-silent={silent || failed !== null} onKeyDown={onKeyDown}>
+          <div ref={screenRef} className="screen screen--player grade-ps" data-silent={silent || failed !== null} data-audio-unavailable={answersLocked || undefined} onKeyDown={onKeyDown}>
             <p className="sr-only">{COPY.brand}</p>
             {onIntro ? null : <Title className="sr-only">{content.titleFr}</Title>}
             <header className="player-bar">
@@ -386,6 +410,7 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
                     aria-describedby={replayHintId}
                     aria-disabled={phaseClip === null ? true : undefined}
                     data-audio-status={phaseClip && sound.clipId === phaseClip.id ? sound.status : "idle"}
+                    data-audio-retry={phaseClip && sound.clipId === phaseClip.id ? sound.retry : undefined}
                     onClick={() => (phaseClip ? listen(phaseClip) : announce(COPY.audioMissing))}
                   >
                     <PilotIcon name="replay" className="icon icon--lg" />
@@ -422,22 +447,45 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
                   <PilotIcon name="mute" className="icon icon--xl" />
                 </span>
                 <p className="nosound__text" role="status">
-                  {muted ? COPY.soundMuted : COPY.audioError}
+                  {soundFailed ? COPY.audioError : answersLocked && promptMissing ? COPY.audioMissing : muted ? COPY.soundMuted : COPY.audioError}
                 </p>
                 <div className="nosound__actions">
-                  <button
-                    type="button"
-                    className="btn btn--primary"
-                    onClick={() => {
-                      // A failed clip is retried; after a mute the current phase is said again.
-                      const clip = soundFailed ? lastClip.current : phaseClip;
-                      if (clip) listen(clip);
-                      else setSound(true);
-                    }}
-                  >
-                    <PilotIcon name="speaker" className="icon icon--lg" />
-                    <span>{COPY.restoreSound}</span>
-                  </button>
+                  {soundFailed || (answersLocked && !muted) ? (
+                    canRetrySound ? (
+                      // « Réessayer le son »: the failed clip (or the unheard instruction) again, with a fresh retry budget.
+                      <button type="button" className="btn btn--primary" onClick={() => {
+                        const clip = soundFailed ? lastClip.current : promptClip;
+                        if (clip) listen(clip);
+                      }}>
+                        <PilotIcon name="retry" className="icon icon--lg" />
+                        <span>{COPY.retrySound}</span>
+                      </button>
+                    ) : null
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn--primary"
+                      onClick={() => {
+                        // After a mute the current phase is said again.
+                        if (phaseClip) listen(phaseClip);
+                        else setSound(true);
+                      }}
+                    >
+                      <PilotIcon name="speaker" className="icon icon--lg" />
+                      <span>{COPY.restoreSound}</span>
+                    </button>
+                  )}
+                  {answersLocked && activity ? (
+                    <button
+                      type="button"
+                      className="btn btn--soft"
+                      aria-disabled={pending !== null || undefined}
+                      onClick={() => pending === null && transition({ type: "skip", activityKey: activity.key, reason: "audio_unavailable" })}
+                    >
+                      <PilotIcon name="next" className="icon icon--lg" />
+                      <span>{COPY.skipNotAssessed}</span>
+                    </button>
+                  ) : null}
                   {activity ? (
                     <button type="button" className="btn btn--soft" aria-expanded={exampleOpen} aria-controls={exampleId} onClick={() => setExampleOpen((open) => !open)}>
                       <PilotIcon name="books" className="icon icon--lg" />
@@ -449,6 +497,16 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
                     <span>{COPY.stop}</span>
                   </button>
                 </div>
+                {adultText ? (
+                  <section className={["nosound__adult", styles.adult].join(" ")} aria-label={COPY.adultRegion} data-adult-fallback="">
+                    <h3 className={styles.adultHeading}>{COPY.adultHeading}</h3>
+                    <p className={styles.adultLead}>{COPY.adultRead}</p>
+                    <blockquote className={styles.adultText}>
+                      <p>{adultText}</p>
+                    </blockquote>
+                    {answersLocked ? <p className={styles.adultNote}>{COPY.notAssessedNote}</p> : null}
+                  </section>
+                ) : null}
                 {activity ? (
                   // The activity's own worked introduction, shown again: nothing is saved or advanced.
                   <div id={exampleId} className={["nosound__example", styles.example].join(" ")} role="group" aria-label={COPY.exampleRegion} hidden={!exampleOpen}>
@@ -497,6 +555,18 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
       </OkaContext>
     </PilotPlayerProvider>
   );
+}
+
+/** The written words of one clip of `activity` (null: not one of its clips). */
+function clipText(activity: PilotActivity | undefined, clipId: string | null): string | null {
+  if (!activity || clipId === null) return null;
+  const k = activity.key;
+  if (clipId === introClipId(k)) return activity.introFr;
+  if (clipId === promptClipId(k)) return activity.promptFr;
+  if (clipId === helpClipId(k)) return activity.helpFr;
+  if (clipId === feedbackClipId(k, "correct")) return activity.positiveFr;
+  if (clipId === feedbackClipId(k, "retry")) return activity.retryFr;
+  return null;
 }
 
 /** A run that cannot be played: said in the stage, where the activity would be. */

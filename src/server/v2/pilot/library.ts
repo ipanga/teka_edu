@@ -251,7 +251,8 @@ async function runsOf(tx: ContextTx, scope: Scope, currentEnrollmentOnly = false
   const h = await tx.execute<RunRow>(sql`
     select a.edition_id::text as edition_id, count(*)::int as runs, bool_or(a.state = 'completed') as completed,
            bool_or(a.enrollment_id = ${scope.enrollmentId}::uuid) as started,
-           coalesce(max((a.summary->>'activitiesCompleted')::int), max(case when a.state = 'in_progress' then a.cursor end), 0)::int as best_done,
+           -- TEKA-V2-P07D: activities passed without a result (audio unavailable) are not « done ».
+           coalesce(max((a.summary->>'activitiesCompleted')::int), max(case when a.state = 'in_progress' then greatest(a.cursor - (case when jsonb_typeof(a.progress->'notAssessed') = 'array' then jsonb_array_length(a.progress->'notAssessed') else 0 end), 0) end), 0)::int as best_done,
            max(e.activity_count)::int as activity_count,
            max(a.updated_at)::text as last_at,
            min(a.finished_at) filter (where a.state = 'completed')::text as first_done_at
@@ -415,7 +416,7 @@ export async function pilotEnrollmentHistory(tx: ContextTx, householdId: string,
   }>(sql`
     select a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.assignment_date::text as assignment_date,
            count(*)::int as runs, bool_or(a.state = 'completed') as completed,
-           coalesce(max((a.summary->>'activitiesCompleted')::int), max(a.cursor), 0)::int as best_done,
+           coalesce(max((a.summary->>'activitiesCompleted')::int), max(greatest(a.cursor - (case when jsonb_typeof(a.progress->'notAssessed') = 'array' then jsonb_array_length(a.progress->'notAssessed') else 0 end), 0)), 0)::int as best_done,
            max((a.summary->>'activityCount')::int) as summary_count,
            max(a.updated_at) as last_at,
            (array_agg(e.content))[1] as content, max(e.activity_count)::int as activity_count,

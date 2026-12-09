@@ -680,6 +680,46 @@ describe("open, transitions, idempotency and concurrency", () => {
     expect(c).toEqual({ status: "conflict", snapshot: done });
   });
 
+  it("not assessed (TEKA-V2-P07D): « skip / audio_unavailable » passes a judged activity WITHOUT a result, stored by key and left out of the summary; refused anywhere else", async () => {
+    const cid = await pilotChild("Nina");
+    const s0 = await openSnap(ownerA, cid, edMain);
+    const [k0] = PLAY[0]!;
+    const [k1, right1] = PLAY[1]!;
+    const skip = (activityKey: string, reason = "audio_unavailable") => ({ type: "skip", activityKey, reason });
+    // Not on an introduction, never with another reason (strict wire), never for another activity.
+    expect(await step(ownerA, cid, s0, skip(k0))).toEqual({ status: "conflict", snapshot: s0 });
+    const s1 = (await step(ownerA, cid, s0, { type: "start", activityKey: k0 })).snapshot;
+    expect((await api.post(ownerA, cid, transition(s1, skip(k0, "bored")))).status).toBe(422);
+    expect((await api.post(ownerA, cid, transition(s1, { ...skip(k0), result: "correct" }))).status).toBe(422);
+    expect(await step(ownerA, cid, s1, skip(k1))).toEqual({ status: "conflict", snapshot: s1 });
+    // Applied: the next introduction, no result at all (never "correct" / "retry").
+    const s2 = await step(ownerA, cid, s1, skip(k0));
+    expect(s2.status).toBe("applied");
+    expect(s2.snapshot).toMatchObject({ activityIndex: 1, stage: "intro", lastResult: null, transition: "skip", revision: s1.revision + 1 });
+    const id = s2.snapshot.key;
+    const row = await attemptRow(id);
+    expect(row.progress).toMatchObject({ notAssessed: [k0], snapshot: { lastResult: null, transition: "skip", activityIndex: 1 } });
+    expect(row.cursor).toBe(1);
+    // An identical resend is answered as-is (nothing written twice).
+    const resend = await api.post(ownerA, cid, transition(s1, skip(k0)));
+    expect(resend.status).toBe(200);
+    expect((await attemptRow(id)).revision).toBe(s2.snapshot.revision);
+    // A solved activity was already answered: it cannot be skipped afterwards.
+    let s = (await step(ownerA, cid, s2.snapshot, { type: "start", activityKey: k1 })).snapshot;
+    s = (await step(ownerA, cid, s, choose(k1, right1))).snapshot;
+    expect(await step(ownerA, cid, s, skip(k1))).toEqual({ status: "conflict", snapshot: s });
+    s = (await step(ownerA, cid, s, { type: "advance", activityKey: k1 })).snapshot;
+    // The last activity is skipped too: the run completes, the summary counts only the answered activity.
+    const [k2] = PLAY[2]!;
+    s = (await step(ownerA, cid, s, { type: "start", activityKey: k2 })).snapshot;
+    const done = (await step(ownerA, cid, s, skip(k2))).snapshot;
+    expect(done).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null });
+    const [final] = await attempts(cid);
+    expect(final).toMatchObject({ state: "completed", cursor: 3 });
+    expect(final!.summary).toEqual({ schema: "teka-v2-pilot-summary/1", outcome: "completed", run: 1, replay: false, activityCount: 3, activitiesCompleted: 1, activitiesNotAssessed: 2, objectiveIds: [OBJECTIVE] });
+    expect((await attemptRow(id)).progress).toMatchObject({ notAssessed: [k0, k2] });
+  });
+
   it("never trusts the client: stale or ahead revision / sequence, wrong activity, invalid answer", async () => {
     const cid = await pilotChild("Remi");
     const s0 = await openSnap(ownerA, cid, edMain);

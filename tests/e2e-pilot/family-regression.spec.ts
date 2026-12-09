@@ -20,6 +20,7 @@ import { FAMILY_COPY as C, GRADE_LABEL_FR, pilotDayFr } from "../../src/componen
 import { eligibleDates, expandCalendar, isVacationLearningDay } from "../../src/server/v2/planning/calendar";
 import { calendarConfig } from "../../src/shared/contracts/v2/calendar";
 import { PILOT_FIXTURE_CALENDAR_PROFILE_ID } from "../../src/shared/contracts/v2/pilot-transport";
+import { context as familyContext, signIn as familySignIn } from "./support/family-env";
 import { apiGet, apiSend, correctedRunPath, playTodayFromGarden, playToEnd, type ServedLesson } from "./support/play";
 
 /* ------------------------------------------------------------------ inputs */
@@ -49,27 +50,8 @@ const VACATION_DAYS = OFFERED.length - SCHOOL_DAYS;
 
 const shared: { owner?: Awaited<ReturnType<BrowserContext["storageState"]>>; newFamily?: { email: string; state: Awaited<ReturnType<BrowserContext["storageState"]>>; childId: string } } = {};
 
-async function context(browser: Browser, origin: string, state?: Awaited<ReturnType<BrowserContext["storageState"]>>): Promise<{ ctx: BrowserContext; page: Page; errors: string[] }> {
-  const ctx = await browser.newContext({ baseURL: origin, storageState: state, locale: "fr-FR", timezoneId: "Africa/Kinshasa", serviceWorkers: "block" });
-  // Nothing leaves the local apps.
-  await ctx.route("**/*", (r) => (new URL(r.request().url()).hostname.match(/^(localhost|127\.0\.0\.1)$/) ? r.continue() : r.abort()));
-  const page = await ctx.newPage();
-  const errors: string[] = [];
-  // WebKit raises a page error for every Next.js RSC prefetch that a navigation cancels (« Fetch API cannot load
-  // <same-origin url>?_rsc=… due to access control checks. », split by WebKit between name and message). It is a
-  // cancelled background fetch, not an application error (diagnosed 2026-12-08, 07-B.1): exactly that pattern on this
-  // origin is set aside and counted; every other page error still fails the test.
-  const host = new URL(origin).host.replace(/[.]/g, "\\.");
-  const prefetchUrl = new RegExp(`^/{0,2}${host}/[^ ]*[?&]_rsc=[^ ]* due to access control checks\\.$`);
-  page.on("pageerror", (e) => {
-    if (/^Fetch API cannot load https?$/.test(e.name) && prefetchUrl.test(e.message)) {
-      test.info().annotations.push({ type: "webkit cancelled prefetch", description: e.message.slice(0, 160) });
-      return;
-    }
-    errors.push(`pageerror ${e.name}: ${e.message.slice(0, 200)}`);
-  });
-  return { ctx, page, errors };
-}
+const context = familyContext;
+const signIn = (page: Page, email: string) => familySignIn(page, email, PASSWORD);
 
 /** The owner's signed-in storage state, created once per worker (a failed test restarts the worker). */
 async function ownerState(browser: Browser): Promise<Awaited<ReturnType<BrowserContext["storageState"]>>> {
@@ -80,26 +62,6 @@ async function ownerState(browser: Browser): Promise<Awaited<ReturnType<BrowserC
     await ctx.close();
   }
   return shared.owner;
-}
-
-/** The app allows 5 sign-ins per minute and client address (auth.ts « /sign-in/email »: window 60, max 5). The suite
- * signs in more often than that, so a refused attempt waits out the window and tries again (the limit is respected,
- * never reset or raised from the test). */
-async function signIn(page: Page, email: string): Promise<void> {
-  for (let attempt = 0; ; attempt += 1) {
-    await page.goto("/connexion");
-    await page.getByLabel(/adresse e-mail/i).fill(email);
-    await page.locator('input[type="password"]').first().fill(PASSWORD);
-    await page.getByRole("button", { name: /se connecter/i }).last().click();
-    try {
-      await page.waitForURL((u) => u.pathname.startsWith("/app") || u.pathname.startsWith("/bienvenue") || u.pathname.startsWith("/invitation"), { timeout: 15_000 });
-      return;
-    } catch (e) {
-      if (attempt >= 2) throw e;
-      test.info().annotations.push({ type: "sign-in rate limit", description: `attempt ${attempt + 1} not accepted; waiting out the 60 s window` });
-      await page.waitForTimeout(62_000);
-    }
-  }
 }
 
 /** Newest message to `email` whose text holds a link of `origin` matching `re` (Mailpit search, read-only). */

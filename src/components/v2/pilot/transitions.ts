@@ -10,7 +10,12 @@
  *   practice  answer(a) retry       practice(a), lastResult "retry"
  *   practice  answer(a) invalid     practice(a), lastResult "invalid"
  *   solved    advance(a)            intro(a+1), or complete when a was the last activity
+ *   practice  skip(a) [judged kind]  intro(a+1) / complete, lastResult null: NOT assessed (TEKA-V2-P07D)
  *   anything else                   conflict (the current snapshot, unchanged)
+ *
+ * skip: the instruction's sound could not be played (reason "audio_unavailable"), so the activity is passed without
+ * any judgement; the server stores it as not assessed. Only a judged kind in practice may be skipped (guided_practice
+ * is never judged and is acknowledged with its own « J'ai fini »; a solved activity was already answered).
  */
 import { checkPilotAnswer, type PilotLesson } from "@/shared/contracts/v2/pilot";
 import { isSnapshotCoherent, isSnapshotForLesson } from "./snapshot";
@@ -71,6 +76,13 @@ export function applyPilotTransition(
     }
     case "advance": {
       if (current.stage !== "solved") return conflict;
+      const index = current.activityIndex + 1;
+      return index >= lesson.activities.length
+        ? next({ activityIndex: lesson.activities.length, stage: "complete", lastResult: null })
+        : next({ activityIndex: index, stage: "intro", lastResult: null });
+    }
+    case "skip": {
+      if (current.stage !== "practice" || activity.kind === "guided_practice" || t.reason !== "audio_unavailable") return conflict;
       const index = current.activityIndex + 1;
       return index >= lesson.activities.length
         ? next({ activityIndex: lesson.activities.length, stage: "complete", lastResult: null })

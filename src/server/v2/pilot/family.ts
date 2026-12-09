@@ -37,6 +37,13 @@
  * answer with checkPilotAnswer). An identical resend is recognised by the SQL digest
  * public.teka_jsonb_sha256 of the request (= last_mutation_sha256), never by comparing client JSON.
  * No answer content is stored (only its digest): progress and summary carry no score, no mastery.
+ *
+ * TEKA-V2-P07D not-assessed rule: a "skip" transition (reason audio_unavailable: the instruction's sound could not be
+ * played on the child's device) passes a judged activity WITHOUT a result. The server cannot observe the device, so it
+ * never upgrades anything on that claim: it only accepts the skip where applyPilotTransition allows it (practice of a
+ * judged activity, never a solved one), stores no lastResult, lists the activity key in progress.notAssessed and
+ * leaves it out of the summary's activitiesCompleted (activitiesNotAssessed counts it). An answer is still judged only
+ * from the stored lesson with checkPilotAnswer; the player never sends one while the sound is unavailable.
  */
 import { sql } from "drizzle-orm";
 import { z } from "zod";
@@ -435,6 +442,8 @@ const storedProgress = z.strictObject({
   /** 1 for the first run of this (enrollment, edition), n + 1 for the replay successor of completed run n. */
   run: z.number().int().min(1).max(1000),
   snapshot: storedSnapshot,
+  /** TEKA-V2-P07D: activity keys passed without a result (audio unavailable), in order. Absent: none. */
+  notAssessed: z.array(z.string().min(1).max(32)).max(32).optional(),
 });
 type StoredProgress = z.output<typeof storedProgress>;
 
@@ -444,23 +453,30 @@ function progressOf(a: AttemptRow): StoredProgress {
   return p.data;
 }
 
-function progressDoc(run: number, s: PilotRunSnapshot): StoredProgress {
-  return { schema: PROGRESS_SCHEMA, run, snapshot: { sequence: s.sequence, activityIndex: s.activityIndex, stage: s.stage, lastResult: s.lastResult, transition: s.transition } };
+function progressDoc(run: number, s: PilotRunSnapshot, notAssessed: readonly string[] = []): StoredProgress {
+  return {
+    schema: PROGRESS_SCHEMA,
+    run,
+    snapshot: { sequence: s.sequence, activityIndex: s.activityIndex, stage: s.stage, lastResult: s.lastResult, transition: s.transition },
+    ...(notAssessed.length > 0 ? { notAssessed: [...notAssessed] } : {}),
+  };
 }
 
 /**
  * De-identified parent summary of a finished run, derived from the completed actions only: how many
  * activities were completed out of how many, the lesson's objectives, the run number. No score, no
- * mastery, no retry count, no timing, no adult.
+ * mastery, no retry count, no timing, no adult. TEKA-V2-P07D: an activity passed without a result (audio
+ * unavailable) is not « completed »; activitiesNotAssessed (present only when > 0) counts them.
  */
-function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLesson, activitiesCompleted: number) {
+function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLesson, passed: number, notAssessed = 0) {
   return {
     schema: SUMMARY_SCHEMA,
     outcome,
     run,
     replay: run > 1,
     activityCount: lesson.activities.length,
-    activitiesCompleted,
+    activitiesCompleted: Math.max(passed - notAssessed, 0),
+    ...(notAssessed > 0 ? { activitiesNotAssessed: notAssessed } : {}),
     objectiveIds: [...lesson.objectiveIds],
   };
 }
@@ -771,9 +787,10 @@ async function savepoint<T>(tx: ContextTx, write: (sp: ContextTx) => Promise<T>)
 async function endAsIs(tx: ContextTx, ws: WriteScope, a: AttemptRow, lesson: PilotLesson | null): Promise<boolean> {
   const p = progressOf(a);
   const sha = await digestOf(tx, { op: "end", attempt: a.id, revision: a.revision });
+  const skipped = p.notAssessed?.length ?? 0;
   const summary = lesson
-    ? summaryDoc("ended", p.run, lesson, a.cursor)
-    : { schema: SUMMARY_SCHEMA, outcome: "ended", run: p.run, replay: p.run > 1, activitiesCompleted: a.cursor };
+    ? summaryDoc("ended", p.run, lesson, a.cursor, skipped)
+    : { schema: SUMMARY_SCHEMA, outcome: "ended", run: p.run, replay: p.run > 1, activitiesCompleted: Math.max(a.cursor - skipped, 0), ...(skipped > 0 ? { activitiesNotAssessed: skipped } : {}) };
   const r = await savepoint(tx, (sp) =>
     sp.execute(sql`
       update teka_v2_pilot.lesson_attempt
@@ -1012,12 +1029,14 @@ export async function pilotTransition(tx: ContextTx, actor: Identity, childId: s
   const next = outcome.snapshot;
   const p = progressOf(locked);
   const complete = next.stage === "complete";
-  const summary = complete ? summaryDoc("completed", p.run, lesson.content, next.activityIndex) : null;
+  // Not assessed (TEKA-V2-P07D): the skipped activity is recorded by key, never as a result.
+  const notAssessed = request.transition.type === "skip" ? [...(p.notAssessed ?? []), request.transition.activityKey] : (p.notAssessed ?? []);
+  const summary = complete ? summaryDoc("completed", p.run, lesson.content, next.activityIndex, notAssessed.length) : null;
   const upd = await savepoint(tx, (sp) =>
     sp.execute<{ revision: number }>(sql`
       update teka_v2_pilot.lesson_attempt
          set revision = ${next.revision}, state = ${complete ? "completed" : "in_progress"}, cursor = ${next.activityIndex},
-             progress = ${JSON.stringify(progressDoc(p.run, next))}::jsonb, summary = ${summary === null ? null : JSON.stringify(summary)}::jsonb,
+             progress = ${JSON.stringify(progressDoc(p.run, next, notAssessed))}::jsonb, summary = ${summary === null ? null : JSON.stringify(summary)}::jsonb,
              last_mutation_key = ${keyOf("t", next.revision, sha)}, last_mutation_sha256 = ${sha}, last_updated_by_user_id = ${ws.userId}::uuid
        where id = ${locked.id}::uuid and household_id = ${ws.householdId}::uuid and child_id = ${ws.childId}::uuid
          and revision = ${current.revision} and state = 'in_progress'

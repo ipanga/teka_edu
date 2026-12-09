@@ -200,6 +200,27 @@ describe("reference transitions", () => {
     expect(applyPilotTransition(LESSON, out.snapshot, r).status).toBe("conflict");
   });
 
+  it("skip (TEKA-V2-P07D, audio unavailable): a judged activity in practice is passed WITHOUT a result; refused anywhere else", () => {
+    const skip = (key: string): PilotTransition => ({ type: "skip", activityKey: key, reason: "audio_unavailable" });
+    const intro = fresh();
+    // Not on the introduction, not on another activity, not with another reason.
+    expect(applyPilotTransition(LESSON, intro, req(intro, skip("ecoute-chat"))).status).toBe("conflict");
+    const practice = step(intro, { type: "start", activityKey: "ecoute-chat" });
+    expect(applyPilotTransition(LESSON, practice, req(practice, skip("plus-de-balles"))).status).toBe("conflict");
+    const forged = { type: "skip", activityKey: "ecoute-chat", reason: "bored" } as unknown as PilotTransition;
+    expect(applyPilotTransition(LESSON, practice, req(practice, forged)).status).toBe("conflict");
+    // Practice (also after a retry): the next introduction, no result, never "correct".
+    const retried = step(practice, { type: "answer", activityKey: "ecoute-chat", answer: { kind: "listen_and_choose", choiceKey: "vache" } });
+    const next = step(retried, skip("ecoute-chat"));
+    expect(next).toMatchObject({ activityIndex: 1, stage: "intro", lastResult: null, transition: "skip", revision: retried.revision + 1 });
+    // A solved activity was already answered: it cannot be skipped.
+    const solved = step(practice, { type: "answer", activityKey: "ecoute-chat", answer: { kind: "listen_and_choose", choiceKey: "chat" } });
+    expect(applyPilotTransition(LESSON, solved, req(solved, skip("ecoute-chat"))).status).toBe("conflict");
+    // Skipping the last activity completes the run.
+    const last = atCompare();
+    expect(step(last, skip("plus-de-balles"))).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null });
+  });
+
   it("detects incoherent snapshots and orders snapshots by run key then revision", () => {
     expect(isSnapshotCoherent(CONTENT, { ...fresh(), stage: "solved" })).toBe(false);
     expect(isSnapshotCoherent(CONTENT, { ...fresh(), activityIndex: 3 })).toBe(false);
@@ -373,10 +394,15 @@ describe("single-channel audio controller", () => {
   const setup = () => {
     const el = new FakeAudio();
     let created = 0;
-    const audio = createPilotAudioController(() => {
-      created++;
-      return el;
-    });
+    // No automatic reload and no real timer here: the recovery state machine has its own suite
+    // (v2-pilot-audio-recovery.test.ts); without a retry budget a failure is the final "error" at once.
+    const audio = createPilotAudioController(
+      () => {
+        created++;
+        return el;
+      },
+      { maxRetries: 0, timers: { setTimeout: () => 0, clearTimeout: () => undefined } },
+    );
     return { el, audio, created: () => created };
   };
 
@@ -640,6 +666,30 @@ describe("PilotPlayer markup", () => {
     const html = decode(render(fresh(), { illustrations: {}, audio: {} }));
     expect(html).not.toContain("<img");
     expect(html).toContain(COPY.audioMissing);
+  });
+
+  it("instruction sound unavailable (TEKA-V2-P07D): answers inert, the adult's written instruction, « Passer sans évaluer »", () => {
+    const practice = step(fresh(), { type: "start", activityKey: "ecoute-chat" });
+    const prompt = mediaRefKey(CONTENT.activities[0]!.promptAudio);
+    const noPrompt: PilotMediaAssets = { illustrations: MEDIA.illustrations, audio: Object.fromEntries(Object.entries(MEDIA.audio).filter(([k]) => k !== prompt)) };
+    const html = decode(render(practice, noPrompt));
+    expect(html).toContain(`data-audio-unavailable="true"`);
+    expect(html).toContain(`data-answers-locked="true"`);
+    expect(html).toContain(COPY.adultHeading);
+    expect(html).toMatch(new RegExp(`<blockquote[^>]*><p>${CONTENT.activities[0]!.promptFr}</p></blockquote>`));
+    expect(html).toContain(COPY.notAssessedNote);
+    expect(html).toContain(`>${COPY.skipNotAssessed}<`);
+    expect(html).toContain(COPY.audioMissing);
+    expect(html).not.toContain(`>${COPY.retrySound}<`); // nothing to retry: the clip is not resolved
+    // Every choice is inert: nothing can be sent, so nothing can be judged.
+    const choices = html.match(/<button\b[^>]*class="option[^"]*"[^>]*>/g) ?? [];
+    expect(choices).toHaveLength(3);
+    for (const c of choices) expect(c).toContain(`aria-disabled="true"`);
+    // With the sound resolved: no lock, no adult panel.
+    const normal = decode(render(practice));
+    expect(normal).not.toContain("data-audio-unavailable");
+    expect(normal).not.toContain(COPY.adultHeading);
+    expect(normal).not.toContain(COPY.skipNotAssessed);
   });
 
   it("completion: friendly for the child, factual for the parent, no mastery or score claim", () => {

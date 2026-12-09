@@ -57,6 +57,16 @@ span.coverInner.coverInner {
 }
 span.coverInner.coverInner.coverInner > * { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
 
+/* TEKA-V2-P07D: the written instruction for the accompanying adult when the sound cannot play (no-sound panel,
+   under the actions; Phase 01 paper, line and ink colours). */
+.adult.adult { flex-basis: 100%; display: grid; gap: 6px; margin: 0; padding: 12px 16px; text-align: left;
+  background: var(--paper); border: 3px solid var(--line); border-radius: 18px; }
+.adultHeading.adultHeading { margin: 0; font-size: 16px; }
+.adultLead.adultLead { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+.adultText.adultText { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.adultText.adultText p { margin: 0; }
+.adultNote.adultNote { margin: 0; font-size: 15px; font-weight: 500; }
+
 /* No-sound panel: the worked example under the actions. */
 .example.example { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .example.example[hidden] { display: none; }
