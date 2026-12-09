@@ -613,6 +613,57 @@ b2_owner_restore_tool() {
   python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]));print(json.dumps({k:e.get(k) for k in ("result","dump_format","decryption","decompression","restore","problems","refused","cleanup","rehearsal_server_version_num")}));r=e.get("restored") or {};print(json.dumps({"purpose_class":r.get("purpose_class"),"migrations":r.get("migrations"),"latest_migration":r.get("latest_migration")}))' "$RUN/evidence/b2-owner-restore.json" || return 1
   [ "$rc" = 0 ] && grep -q '"result": "PASS"' "$RUN/evidence/b2-owner-restore.json"
 }
+# ---- Phase 07-D.1 (TD-33): the full catalog (catalog.sql / catalog.py, as run.sh) on the B2 rig.
+# b2_catalog FILE DB: the catalog of DB on this rig (the copy or the rig's own database), read as postgres.
+b2_catalog() {
+  rbpg psql -X -q -t -A -v ON_ERROR_STOP=1 -U postgres -d "$2" <"$HERE/catalog.sql" >"$1" || { echo "catalog query failed on $2"; return 1; }
+  python3 -I "$HERE/catalog.py" counts "$1"
+}
+# b2_ref_step NAME REF ACTUAL: ACTUAL equal to the `run` rig's catalog REF (cat-migrated, cat-step-NNNN) of the SAME candidate
+# tree (TEKA_RH_CATALOG_REF_DIR = that rig's evidence directory; candidate.sh sets it). Without it: NOT_EXECUTED, never a pass.
+b2_ref_step() {
+  local ref="${TEKA_RH_CATALOG_REF_DIR:-}/$2.json"
+  if [ -n "${TEKA_RH_CATALOG_REF_DIR:-}" ] && [ -f "$ref" ]; then step "$1" catalog_equal "$ref" "$3"
+  else skip "$1" NOT_EXECUTED "no run-rig catalog reference $2 (TEKA_RH_CATALOG_REF_DIR unset or file missing)"; fi
+}
+# b2_down_chain: the reviewed down scripts, head first: TEKA_RH_DOWN_CHAIN when set (a later migration adds its script there),
+# else the 07-D default chain for a 0030 head.
+b2_down_chain() {
+  if [ -n "${TEKA_RH_DOWN_CHAIN:-}" ]; then echo "$TEKA_RH_DOWN_CHAIN"
+  else echo "docs/v2-phase07c/superadmin/rollback-0030.sql docs/v2-phase07c/security/rollback-0029.sql docs/v2-phase07b1/enrollment/rollback-0028.sql"; fi
+}
+# Down scripts that DROP data by design, with the fictional seed row that proves the rehearsal flags it: "TAG PREFIX SEED_SQL".
+# rollback-0030.sql drops schema teka_superadmin with its review records (its header: export them first); it does not refuse.
+B2_DROPS_BY_DESIGN=(
+  "0030|teka_superadmin.|insert into teka_superadmin.media_review_event (recorded_at, media_id, media_version, sha256, review_decision, rights_status, note, actor_user_id, step_up_id, request_id) values (now(), 'MED2-P07D1-SEED', 1, repeat('a', 64), 'in_review', 'unknown', 'rehearsal seed (fictional)', gen_random_uuid(), gen_random_uuid(), 'p07d1-seed')"
+)
+B2_SEEDED_DB=teka_p07d1_seeded
+# b2_nonempty_drop SCRIPT_INDEX TAG PREFIX SEED: on ANOTHER restored copy of the B2 dump, the chain's scripts before SCRIPT_INDEX
+# (to reach TAG), one seeded row under PREFIX, then the TAG script. Expected (documented): the script completes (exit 0) and
+# drops the row with its schema; the rehearsal's dropped-relations check (evidence.py fp-equal-except) must FAIL and name the
+# seeded relation as rowsLost, with no other relation changed. A pass of that check here would mean the guard misses data loss.
+b2_nonempty_drop() {
+  local idx=$1 tag=$2 prefix=$3 seed=$4 j f out rc=0 ev="$RUN/evidence/b2-seeded-$2"
+  local -a chain; read -r -a chain <<<"$(b2_down_chain)"
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "drop database if exists $B2_SEEDED_DB" -c "create database $B2_SEEDED_DB owner teka_migrator template template0 encoding 'UTF8'" </dev/null || return 1
+  age -d -i "$RUN/keys/b2.agekey" "$RUN/backups/b2/db.dump.age" | rbpg pg_restore -U postgres -d "$B2_SEEDED_DB" --exit-on-error || return 1
+  for ((j = 0; j < idx; j++)); do
+    f=/tmp/p07d1-seed-$(basename "${chain[$j]}"); rbpg sh -c "cat >$f" <"$REPO/${chain[$j]}"
+    rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_SEEDED_DB" -c "set role teka_migrator" -f "$f" </dev/null || { echo "chain script ${chain[$j]} failed"; return 1; }
+  done
+  rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_SEEDED_DB" -c "$seed" </dev/null || { echo "seed failed"; return 1; }
+  RB_SQLDB=$B2_SEEDED_DB rb_fingerprint "$ev-before.json"; b2_read_db_is "$ev-before.json" "$B2_SEEDED_DB" || return 1
+  python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));r={k:v["rows"] for k,v in d.items() if k.startswith(sys.argv[2])};print("seeded:",r);sys.exit(0 if any(r.values()) else 1)' "$ev-before.json" "$prefix" || return 1
+  f=/tmp/p07d1-seed-$(basename "${chain[$idx]}"); rbpg sh -c "cat >$f" <"$REPO/${chain[$idx]}"
+  out=$(rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$B2_SEEDED_DB" -c "set role teka_migrator" -f "$f" </dev/null 2>&1) || rc=$?
+  echo "down script ${chain[$idx]} on the seeded copy: exit $rc (documented: completes, drops the records)"; [ "$rc" = 0 ] || { printf '%s\n' "$out" | tail -3; return 1; }
+  RB_SQLDB=$B2_SEEDED_DB rb_fingerprint "$ev-after.json"; b2_read_db_is "$ev-after.json" "$B2_SEEDED_DB" || return 1
+  rc=0; out=$($EV fp-equal-except "$ev-before.json" "$ev-after.json" "$prefix") || rc=$?
+  echo "$out"
+  [ "$rc" != 0 ] || { echo "the dropped-relations check PASSED although a seeded row was dropped"; return 1; }
+  python3 -I -c 'import json,sys;d=json.loads(sys.argv[1]);p=sys.argv[2];lost=d["rowsLost"];ok=bool(lost) and all(k.startswith(p) for k in lost) and not d["differing"] and not d["stillPresent"];print("flagged rowsLost", lost, "ok", ok);sys.exit(0 if ok else 1)' "$out" "$prefix"
+}
+b2_seeded_cleanup() { rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "drop database if exists $B2_SEEDED_DB" </dev/null && echo "$B2_SEEDED_DB dropped"; }
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
@@ -646,6 +697,11 @@ b2_stages() {
   step b2_restored_equals_backup_source $EV fp-equal "$RUN/evidence/b2-fp-tools.json" "$RUN/evidence/b2-fp-restored.json"
   step b2_journal_restored b2_on_copy rb_journal "$RUN/evidence/b2-j-restored.json"
   step b2_restored_journal_equal $EV list-equal "$RUN/evidence/b2-j-tools.json" "$RUN/evidence/b2-j-restored.json"
+  # Phase 07-D.1 (TD-33): full catalog of the rig's database and of the restored copy; both against the `run` rig's head.
+  step b2_catalog_source b2_catalog "$RUN/evidence/b2-cat-source.json" "$RB_DB"
+  step b2_catalog_restored b2_catalog "$RUN/evidence/b2-cat-restored.json" "$B2_RESTORE_DB"
+  step b2_restored_catalog_equals_source catalog_equal "$RUN/evidence/b2-cat-source.json" "$RUN/evidence/b2-cat-restored.json"
+  b2_ref_step b2_source_catalog_equals_run_rig_head cat-migrated "$RUN/evidence/b2-cat-source.json"
   # Phase 07-C: the down script of the tree's HEAD migration (0027 or 0028; 07-D: the 0030 chain), on the restored copy only.
   local head_tag; head_tag=$(expect_final_tag) || return 1
   case "$head_tag" in
@@ -655,18 +711,38 @@ b2_stages() {
     0028_*) step b2_down_0028_on_restored_copy b2_down_0028_copy
             step b2_fingerprint_copy_after_down b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down.json"
             step b2_down_0028_kept_all_rows $EV fp-equal "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down.json";;
-    0030_*) # Phase 07-D: the guarded chain 0030 -> 0029 -> 0028 on the restored copy; each next script refused out of order first.
-            local -a chain=(docs/v2-phase07c/superadmin/rollback-0030.sql docs/v2-phase07c/security/rollback-0029.sql docs/v2-phase07b1/enrollment/rollback-0028.sql)
-            local i t
-            for i in 0 1 2; do
+    0029_*|0030_*|0031_*|0032_*|0033_*|0034_*|0035_*)
+            # Phase 07-D: the guarded chain (0030 -> 0029 -> 0028) on the restored copy; each next script refused out of order first.
+            # Phase 07-D.1: the chain is b2_down_chain (TEKA_RH_DOWN_CHAIN, else the 07-D default); after each script the FULL
+            # catalog of the copy must equal the `run` rig's forward catalog at the tag it went back to (TD-33).
+            if [ -z "${TEKA_RH_DOWN_CHAIN:-}" ] && [[ "$head_tag" != 0030_* ]]; then
+              skip b2_down_head_on_restored_copy NOT_EXECUTED "head $head_tag: set TEKA_RH_DOWN_CHAIN (the default chain starts at 0030)"
+            else
+            local -a chain; read -r -a chain <<<"$(b2_down_chain)"
+            local i t p n=${#chain[@]} d
+            for ((i = 0; i < n; i++)); do
               t=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-int(sys.argv[2])]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$((i + 1))")
-              [ "$i" -lt 2 ] && step "b2_down_${t}_next_script_refused_out_of_order" b2_copy_down_refused "${chain[$((i + 1))]}"
+              p=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-int(sys.argv[2])]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$((i + 2))")
+              [ "$i" -lt "$((n - 1))" ] && step "b2_down_${t}_next_script_refused_out_of_order" b2_copy_down_refused "${chain[$((i + 1))]}"
               step "b2_down_${t}_on_restored_copy" b2_copy_down "${chain[$i]}" "$((i + 1))"
               step "b2_fingerprint_copy_after_down_${t}" b2_on_copy rb_fingerprint "$RUN/evidence/b2-fp-copy-down-${t}.json"
               # rollback-0030 drops teka_superadmin by design: every other relation identical, the dropped ones were EMPTY.
               step "b2_down_${t}_kept_all_rows_outside_dropped_empty_schema" $EV fp-equal-except "$RUN/evidence/b2-fp-restored.json" "$RUN/evidence/b2-fp-copy-down-${t}.json" teka_superadmin.
+              step "b2_catalog_copy_after_down_${t}" b2_catalog "$RUN/evidence/b2-cat-copy-down-${t}.json" "$B2_RESTORE_DB"
+              b2_ref_step "b2_down_${t}_catalog_equals_run_rig_forward_${p}" "cat-step-${p}" "$RUN/evidence/b2-cat-copy-down-${t}.json"
               step "b2_down_${t}_second_run_refused" b2_copy_down_refused "${chain[$i]}"
-            done;;
+            done
+            # Phase 07-D.1: a down script that drops data by design, on ANOTHER copy with one seeded row: flagged as rows lost.
+            for ((i = 0; i < n; i++)); do
+              t=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-int(sys.argv[2])]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$((i + 1))")
+              for d in "${B2_DROPS_BY_DESIGN[@]}"; do
+                [ "${d%%|*}" = "$t" ] || continue
+                local rest=${d#*|}
+                step "b2_down_${t}_nonempty_drop_flagged_on_seeded_copy" b2_nonempty_drop "$i" "$t" "${rest%%|*}" "${rest#*|}"
+              done
+            done
+            step b2_seeded_copy_dropped b2_seeded_cleanup
+            fi;;
     *) skip b2_down_head_on_restored_copy NOT_EXECUTED "no reviewed down-script check for $head_tag";;
   esac
   step b2_forward_deploy b2_forward_deploy

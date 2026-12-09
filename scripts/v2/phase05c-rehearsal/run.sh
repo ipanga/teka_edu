@@ -331,6 +331,8 @@ rehearse() {
 
   # Phase 07-C: optional stepwise forward migration (TEKA_RH_MIGRATE_STEPS="0026_v2_release 0027_v2_calendar_learning_days"):
   # the release path 0026 -> 0027 -> head, one migrate per step, with a fingerprint and the V1 subset check after each step.
+  # Phase 07-D.1 (TD-33): the comparator's allow-list rewrite on the recorded dump + restore pairs, and its negative controls.
+  step catalog_comparator_selftest python3 -I "$HERE/catalog.py" selftest
   local prev_fp="$RUN/evidence/fp-pre.json" mt
   for mt in ${TEKA_RH_MIGRATE_STEPS:-}; do
     [[ "$mt" =~ ^[0-9]{4}_[a-z0-9_]{1,60}$ ]] || die "bad TEKA_RH_MIGRATE_STEPS entry: $mt"
@@ -505,58 +507,17 @@ rehearse() {
 journal_tag_from_end() { # journal_tag_from_end K: the tag of the K-th entry from the end of this tree's journal (1 = head)
   python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];print(e[-int(sys.argv[2])]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json" "$1"
 }
-# catalog_snapshot FILE: the security-relevant catalog of every Teka schema (public, teka_v2, teka_v2_pilot, teka_v2_release,
-# teka_superadmin), by name and definition digest; ACL items SORTED (a dump + restore may reorder them) and a NULL ACL read as
-# its explicit default (acldefault: pg_dump drops an explicit ACL equal to the default, the restored copy then holds NULL);
-# CHECK constraints by name + columns only (r1 of 07-D: 13 of 694 CHECK expressions deparse differently after a pg_dump
-# round trip, e.g. re-parsed casts; every other constraint by its full definition); plus the journal.
-# Same shape as tests/integration/security-0029-rollback.test.ts catalog(), widened to all V2 schemas.
+# catalog_snapshot FILE: the schema catalog of every Teka schema (catalog.sql: schemas, extensions, functions, relations,
+# columns with DEFAULT expressions, constraints with FULL definitions incl. CHECK expressions, indexes (pg_get_indexdef),
+# views (pg_get_viewdef), sequences, types / enums / domains, triggers, policies, default ACLs; plus the journal).
+# Phase 07-D.1 (TD-33): replaces the 07-D digest-only shape that compared CHECK constraints by name + columns only.
 catalog_snapshot() {
-  pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" >"$1" <<'SQL'
-with ns as (select oid, nspname from pg_namespace where nspname in ('public', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release', 'teka_superadmin'))
-select json_build_object(
-  'schemas', (select coalesce(json_agg(json_build_object('n', n.nspname, 'o', pg_get_userbyid(n.nspowner),
-      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(n.nspacl, acldefault('n', n.nspowner))) i)) order by n.nspname), '[]')
-    from pg_namespace n where n.nspname !~ '^pg_' and n.nspname <> 'information_schema'),
-  'functions', (select coalesce(json_agg(json_build_object('sig', p.oid::regprocedure::text, 'd', md5(pg_get_functiondef(p.oid)), 'o', pg_get_userbyid(p.proowner),
-      'sd', p.prosecdef, 'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(p.proacl, acldefault('f', p.proowner))) i),
-      'c', md5(coalesce(obj_description(p.oid, 'pg_proc'), ''))) order by p.oid::regprocedure::text), '[]')
-    from pg_proc p join ns on ns.oid = p.pronamespace where p.prokind in ('f', 'p')),
-  'relations', (select coalesce(json_agg(json_build_object('n', c.oid::regclass::text, 'k', c.relkind, 'o', pg_get_userbyid(c.relowner), 'rls', c.relrowsecurity, 'force', c.relforcerowsecurity,
-      'acl', (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(coalesce(c.relacl, acldefault((case when c.relkind = 'S' then 's' else 'r' end)::"char", c.relowner))) i),
-      'c', md5(coalesce(obj_description(c.oid, 'pg_class'), ''))) order by c.oid::regclass::text), '[]')
-    from pg_class c join ns on ns.oid = c.relnamespace),
-  'columns', (select md5(coalesce(string_agg(concat_ws('|', a.attrelid::regclass::text, a.attname, format_type(a.atttypid, a.atttypmod), a.attnotnull,
-      (select coalesce(string_agg(i::text, ',' order by i::text), '') from unnest(a.attacl) i)), ';' order by a.attrelid::regclass::text, a.attnum), ''))
-    from pg_attribute a join pg_class c on c.oid = a.attrelid join ns on ns.oid = c.relnamespace where a.attnum > 0 and not a.attisdropped),
-  'constraints', (select coalesce(json_agg(json_build_object('t', con.conrelid::regclass::text, 'n', con.conname, 'v', con.convalidated,
-      'd', case when con.contype = 'c' then 'check(' || coalesce((select string_agg(a.attname, ',' order by a.attnum) from pg_attribute a where a.attrelid = con.conrelid and a.attnum = any(con.conkey)), '') || ')'
-                else md5(pg_get_constraintdef(con.oid)) end) order by con.conrelid::regclass::text, con.conname), '[]')
-    from pg_constraint con join ns on ns.oid = con.connamespace where con.conrelid <> 0),
-  'triggers', (select coalesce(json_agg(json_build_object('t', tg.tgrelid::regclass::text, 'g', tg.tgname, 'd', md5(pg_get_triggerdef(tg.oid))) order by tg.tgrelid::regclass::text, tg.tgname), '[]')
-    from pg_trigger tg join pg_class c on c.oid = tg.tgrelid join ns on ns.oid = c.relnamespace where not tg.tgisinternal),
-  'policies', (select coalesce(json_agg(json_build_object('s', schemaname, 't', tablename, 'p', policyname, 'r', roles::text, 'cmd', cmd, 'q', md5(coalesce(qual, '')), 'w', md5(coalesce(with_check, ''))) order by schemaname, tablename, policyname), '[]')
-    from pg_policies where schemaname in ('public', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release', 'teka_superadmin')),
-  'journal', (select json_build_object('n', count(*), 'head', max(created_at)::text) from drizzle.__drizzle_migrations))::text
-SQL
-  python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(json.dumps({k:(len(v) if isinstance(v,list) else v) for k,v in d.items()}))' "$1"
+  pgx psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" <"$HERE/catalog.sql" >"$1" || { echo "catalog query failed"; return 1; }
+  python3 -I "$HERE/catalog.py" counts "$1"
 }
-catalog_equal() { # catalog_equal REFERENCE ACTUAL: identical catalogs; on a difference, name the keys and the first differing items
-  python3 -I - "$1" "$2" <<'PY'
-import json, sys
-a, b = (json.load(open(p)) for p in sys.argv[1:3])
-diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
-for k in diff:
-    x, y = a.get(k), b.get(k)
-    if isinstance(x, list) and isinstance(y, list):
-        sx, sy = {json.dumps(i, sort_keys=True) for i in x}, {json.dumps(i, sort_keys=True) for i in y}
-        print(json.dumps({"key": k, "onlyInReference": sorted(sx - sy)[:5], "onlyInActual": sorted(sy - sx)[:5]}))
-    else:
-        print(json.dumps({"key": k, "reference": x, "actual": y}))
-print(json.dumps({"equal": not diff, "differingKeys": diff}))
-sys.exit(0 if not diff else 1)
-PY
-}
+# catalog_equal REFERENCE ACTUAL: identical catalogs, exactly, except the dump + restore deparse rewrites of catalog.py's
+# explicit allow-list (applied to both sides and reported by item); on a difference, the differing items.
+catalog_equal() { python3 -I "$HERE/catalog.py" equal "$1" "$2"; }
 down_refused_superuser() { # down_refused_superuser SCRIPT: refused for a superuser session; nothing changes (one transaction)
   local out rc=0
   out=$(pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" -f - <"$REPO/$1" 2>&1) || rc=$?
