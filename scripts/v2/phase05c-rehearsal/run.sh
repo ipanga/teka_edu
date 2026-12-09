@@ -246,8 +246,10 @@ verify_backup() {
   for f in db.dump globals.sql media.tar; do [ "$(shasum -a 256 "$b/$f.age" | cut -d' ' -f1)" = "$(cat "$b/$f.age.sha256")" ]; done
   age -d -i "$AGE_KEY" "$b/db.dump.age" | pgx pg_restore --list >"$b/db.list"
   [ "$(wc -l <"$b/db.list")" -gt 50 ]
-  age -d -i "$AGE_KEY" "$b/globals.sql.age" | grep -q "CREATE ROLE teka_migrator;"
-  age -d -i "$AGE_KEY" "$b/media.tar.age" | tar -tf - >"$b/media.list"
+  # Phase 07-D.1: both readers drain their input. `grep -q` / `tar -t` may stop before EOF; age then gets SIGPIPE and, with
+  # pipefail, the step failed although the backup was intact (diagnostic run of 2026-12-09, backup_b_verify; offline recheck OK).
+  age -d -i "$AGE_KEY" "$b/globals.sql.age" | grep -c "CREATE ROLE teka_migrator;" >/dev/null
+  age -d -i "$AGE_KEY" "$b/media.tar.age" | { tar -tf - >"$b/media.list"; cat >/dev/null; }
   # One fixture-unique wrong key per backup label (age-keygen refuses to overwrite an existing output file).
   local wrong="$RUN/keys/wrong-$1.agekey"
   rm -f "$wrong"
