@@ -390,7 +390,7 @@ rehearse() {
   stagejson fingerprint_learner stage fingerprint /run/p05c/evidence/fp-learner.json
   step learner_rows_present_after_v2 $EV fp-nonempty "$RUN/evidence/fp-learner.json" $LEARNER_V1_RELS $LEARNER_V2_RELS
   # Phase 07-D.1 (TD-32): the rollback preflight as the migrator on the populated rig DB (no not-assessed record): exit 0.
-  step rollback_preflight_safe_after_learner rollback_preflight 0
+  preflight_step rollback_preflight_safe_after_learner 0
   stagejson rel_publish_b tools_ro stage release publish /run/p05c/pkg/package-B /run/p05c/media-store
   step store_integrity_ab tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
   # Phase 06: learner progress IS written now (learner_v2 above, real pilot routes); the old placeholder is gone.
@@ -481,6 +481,8 @@ rehearse() {
       step "down_${tag%%_*}_refused_as_superuser" down_refused_superuser "$s"
       [ "$k" -lt "$n" ] && step "down_${tag%%_*}_next_script_refused_out_of_order" down_refused_not_at "${downs[$k]}"
       step "down_${tag%%_*}" down_one "$s" "$k"
+      # Phase 07-D.1: without 0031 the preflight cannot verify (exit 3: « do not roll back » unless 0031 is present).
+      [ "${tag%%_*}" = 0031 ] && preflight_step down_0031_rollback_preflight_cannot_verify 3
       stagejson "fingerprint_after_down_${tag%%_*}" stage fingerprint "/run/p05c/evidence/fp-after-down-${tag%%_*}.json"
       # rollback-0030 drops schema teka_superadmin by design (its header: export the review records first): every other
       # relation identical, and the dropped ones must have been EMPTY (else a failure: rows lost).
@@ -504,7 +506,7 @@ rehearse() {
     step reapply_kept_all_rows $EV fp-equal "$RUN/evidence/fp-before-down.json" "$RUN/evidence/fp-reapplied.json"
     step head_0028_contract_after_reapply head_0028_contract
     step head_0029_0030_contract_after_reapply head_0029_0030_contract
-    step rollback_preflight_safe_after_reapply rollback_preflight 0
+    preflight_step rollback_preflight_safe_after_reapply 0
     stagejson facts_reapplied stage facts restored
     step facts_reapplied_least_privilege facts_check "$RUN/evidence/facts_reapplied.json" strict
   else
@@ -535,12 +537,18 @@ catalog_equal() { python3 -I "$HERE/catalog.py" equal "$1" "$2"; }
 # learner_side_rels FP: the LEARNER_V2_SIDE_RELS present in that fingerprint (a tree before 0031 has none).
 learner_side_rels() { local r; for r in $LEARNER_V2_SIDE_RELS; do python3 -I -c 'import json,sys;sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$1" "$r" && echo "$r"; done; return 0; }
 # rollback_preflight EXIT: scripts/v2/rollback-preflight.ts --target 07c as teka_migrator (the tree's CLI, TLS); exit = EXIT.
-# Skipped (no-op pass with a note) when the tree has no preflight (before 07-D.1).
+# The rehearsal proves exit 0 (populated DB at 0031, no not-assessed record) and exit 3 (0031 absent, after its down
+# script). Exit 2 (runs 07-C cannot read) and exit 4 (not-assessed records, until acknowledged) are proven by the unit and
+# integration tests of the player stream, NOT here (the rig's learner writes no such run).
 rollback_preflight() {
-  [ -f "$REPO/scripts/v2/rollback-preflight.ts" ] || { echo "no rollback preflight in this tree"; return 0; }
   local rc=0
   tools sh -c 'TEKA_PREFLIGHT_DATABASE_URL="$DATABASE_MIGRATOR_URL" exec node_modules/.bin/tsx scripts/v2/rollback-preflight.ts --target 07c' || rc=$?
   echo "preflight exit $rc (expected $1)"; [ "$rc" = "$1" ]
+}
+# preflight_step NAME EXIT: the preflight as a step; NOT_EXECUTED (never a pass) when the tree has no preflight (before 07-D.1).
+preflight_step() {
+  if [ -f "$REPO/scripts/v2/rollback-preflight.ts" ]; then step "$1" rollback_preflight "$2"
+  else skip "$1" NOT_EXECUTED "no scripts/v2/rollback-preflight.ts in this tree"; fi
 }
 down_refused_superuser() { # down_refused_superuser SCRIPT: refused for a superuser session; nothing changes (one transaction)
   local out rc=0
