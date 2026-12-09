@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : écoute 07-D.1, avant / corrigé</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#acts">Aller aux activités</a>
+<header class="top">
+  <p class="banner">Page de travail locale : aucun son n’est publié, aucune décision n’est envoyée.</p>
+  <h1>Voix d’Oka : écoute 07-D.1, avant / corrigé</h1>
+  <p class="lead">Pour quelques activités complètes de PS, MS et GS, chaque écran montre <strong>avant</strong> (le clip
+    actuel de la leçon, et la narration de la page 07-C quand il y en avait une) et <strong>corrigé 07-D</strong>
+    (règles de prononciation versionnées). Écoutez l’un puis l’autre, puis décidez pour le fichier corrigé.</p>
+  <p class="lead" id="rerender-note"></p>
+  <p class="lead">Nouveau en 07-D.1 : d’autres enregistrements réels de chien, de chèvre et de serpent à écouter
+    (section « Sons d’animaux réels », marqués « nouveau 07-D.1 »), avec pour chacun la preuve tirée de la source
+    qu’il s’agit d’un vrai animal (l’agent n’a rien écouté). Vous pouvez importer votre export de la page 07-D.</p>
+  <p class="lead">Vos décisions déjà prises (07-A, 07-B, 07-B.1, 07-C) sont chargées et affichées « Déjà décidé » :
+    elles ne valent que pour le fichier identique (même SHA-256) et ne sont pas redemandées. Un fichier marqué
+    « Inchangé » est exactement le fichier que vous aviez déjà accepté.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#g-PS">PS</a><a href="#g-MS">MS</a><a href="#g-GS">GS</a>
+    <a href="#real">Sons d’animaux réels</a><a href="#formats">Formats audio</a>
+    <a href="activites.html">Activités complètes (enchaînées)</a>
+  </nav>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+    <label>Rôle <select id="role">
+      <option value="">— choisir —</option><option value="owner">Owner</option>
+      <option value="francophone">Francophone qualifié·e</option><option value="enseignant">Enseignant·e</option>
+      <option value="autre">Autre</option></select></label>
+    <label>Écoute avec <select id="device">
+      <option value="">— choisir —</option><option value="casque">Casque</option>
+      <option value="portable">Haut-parleurs d’ordinateur portable</option><option value="telephone">Téléphone</option>
+      <option value="autre">Autre</option></select></label>
+  </div>
+  <fieldset class="filter"><legend>Afficher</legend>
+    <label class="choice"><input type="radio" name="filter" value="todo" checked> Reste à écouter</label>
+    <label class="choice"><input type="radio" name="filter" value="all"> Tout</label>
+  </fieldset>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter mes décisions (JSON)</button>
+    <label class="btn btn--quiet file-btn">Importer des décisions (JSON)
+      <input type="file" id="import-json" accept="application/json,.json"></label>
+    <button type="button" id="reset" class="btn btn--quiet">Effacer mes réponses</button>
+  </div>
+  <p class="status" id="import-status" role="status" aria-live="polite"></p>
+  <p class="note">« Accepter » est un jugement d’écoute sur un fichier précis : ni une validation pédagogique, ni une
+    autorisation de publication. « Imitation par la voix » = la narratrice imite l’animal ; « enregistrement réel » =
+    un vrai animal enregistré, sous licence libre (une licence libre n’est pas une autorisation de droits). Les sons
+    marqués « candidat de test local » (/s/, /ʃ/, /m/ tenus) sont synthétiques et ne seront jamais utilisés en production. Aucun
+    contrôle automatique ne remplace votre écoute.</p>
+</header>
+<main id="acts"></main>
+<section id="real" class="formats" aria-labelledby="real-title"></section>
+<section id="formats" class="formats" aria-labelledby="fmt-title"></section>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span> · règles <span id="rules"></span>.</p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
