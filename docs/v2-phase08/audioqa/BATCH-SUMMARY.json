@@ -1,0 +1,1480 @@
+{
+ "schema": "teka-audioqa-08-summary/1",
+ "generatedAt": "2026-12-09T17:11:38.643705Z",
+ "totals": {
+  "analysed": 4726,
+  "AUTO_PASS": 1758,
+  "AUTO_FAIL": 53,
+  "HUMAN_REVIEW_REQUIRED": 2915,
+  "UNVERIFIED": 0,
+  "correctedCandidates": 182,
+  "notAnalysed": 0
+ },
+ "thresholdsSha256": "2fd9cb6fd1fa31236fbcde3d580f48915a17a0b71f40e7b7326c002143270396",
+ "byMonth": {
+  "december": {
+   "HUMAN_REVIEW_REQUIRED": 628,
+   "AUTO_PASS": 329,
+   "AUTO_FAIL": 23
+  },
+  "january": {
+   "HUMAN_REVIEW_REQUIRED": 528,
+   "AUTO_PASS": 314,
+   "AUTO_FAIL": 3
+  },
+  "november": {
+   "HUMAN_REVIEW_REQUIRED": 627,
+   "AUTO_PASS": 304,
+   "AUTO_FAIL": 9
+  },
+  "october": {
+   "HUMAN_REVIEW_REQUIRED": 608,
+   "AUTO_FAIL": 10,
+   "AUTO_PASS": 372
+  },
+  "september": {
+   "AUTO_PASS": 439,
+   "HUMAN_REVIEW_REQUIRED": 524,
+   "AUTO_FAIL": 8
+  }
+ },
+ "byGrade": {
+  "GS": {
+   "AUTO_PASS": 537,
+   "HUMAN_REVIEW_REQUIRED": 1026,
+   "AUTO_FAIL": 23
+  },
+  "MS": {
+   "AUTO_PASS": 614,
+   "HUMAN_REVIEW_REQUIRED": 948,
+   "AUTO_FAIL": 20
+  },
+  "PS": {
+   "HUMAN_REVIEW_REQUIRED": 941,
+   "AUTO_PASS": 607,
+   "AUTO_FAIL": 10
+  }
+ },
+ "byPriority": {
+  "1": {
+   "AUTO_PASS": 196,
+   "HUMAN_REVIEW_REQUIRED": 372,
+   "AUTO_FAIL": 13
+  },
+  "2": {
+   "HUMAN_REVIEW_REQUIRED": 120,
+   "AUTO_PASS": 2,
+   "AUTO_FAIL": 3
+  },
+  "3": {
+   "AUTO_PASS": 619,
+   "HUMAN_REVIEW_REQUIRED": 912,
+   "AUTO_FAIL": 14
+  },
+  "4": {
+   "HUMAN_REVIEW_REQUIRED": 11,
+   "AUTO_FAIL": 1,
+   "AUTO_PASS": 4
+  },
+  "5": {
+   "HUMAN_REVIEW_REQUIRED": 255,
+   "AUTO_FAIL": 2,
+   "AUTO_PASS": 176
+  },
+  "6": {
+   "AUTO_PASS": 761,
+   "HUMAN_REVIEW_REQUIRED": 1245,
+   "AUTO_FAIL": 20
+  }
+ },
+ "byAssessmentClass": {
+  "None": {
+   "HUMAN_REVIEW_REQUIRED": 11,
+   "AUTO_FAIL": 1,
+   "AUTO_PASS": 4
+  },
+  "adult_guided": {
+   "HUMAN_REVIEW_REQUIRED": 427,
+   "AUTO_PASS": 198,
+   "AUTO_FAIL": 5
+  },
+  "audio_dependent": {
+   "AUTO_PASS": 657,
+   "HUMAN_REVIEW_REQUIRED": 1068,
+   "AUTO_FAIL": 15
+  },
+  "visual": {
+   "AUTO_PASS": 899,
+   "HUMAN_REVIEW_REQUIRED": 1409,
+   "AUTO_FAIL": 32
+  }
+ },
+ "bySource": {
+  "candidate-07d1": {
+   "HUMAN_REVIEW_REQUIRED": 11,
+   "AUTO_FAIL": 1,
+   "AUTO_PASS": 4
+  },
+  "library": {
+   "AUTO_PASS": 1754,
+   "HUMAN_REVIEW_REQUIRED": 2904,
+   "AUTO_FAIL": 52
+  }
+ },
+ "filesWithCategory": {
+  "liaison": 981,
+  "word_substituted": 876,
+  "human_form": 766,
+  "pause_missing": 660,
+  "phone_missing": 561,
+  "phone_substituted": 378,
+  "phone_added": 352,
+  "word_missing": 265,
+  "rate": 216,
+  "true_peak": 177,
+  "word_extra": 119,
+  "imitation": 57,
+  "loudness": 48,
+  "phones_many": 25,
+  "soft_word": 25,
+  "phoneme_slot": 16,
+  "word_repeated": 1
+ },
+ "autoPassSample": [
+  "MED2-P04-VOICE-GS-0914-A3-PROMPT@1",
+  "MED2-DEC-V-GS-1231-2-RETRY@1",
+  "MED2-JAN-V-MS-0111-2-RETRY@1",
+  "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-PROMPT@1",
+  "MED2-P04-VOICE-MS-0923-1-RETRY@1",
+  "MED2-P04-VOICE-PS-0925-A3-PROMPT@1",
+  "MED2-P04-VOICE-GS-0928-A1-HELP@1",
+  "MED2-OCT-V-MS-1019-1-INTRO@1",
+  "MED2-OCT-V-PS-1019-2-PROMPT@1",
+  "MED2-OCT-V-GS-1028-2-POS@1",
+  "MED2-NOV-V-MS-1116-1-PROMPT@1",
+  "MED2-NOV-V-PS-1120-2-HELP@1",
+  "MED2-NOV-V-GS-1126-1-POS@1",
+  "MED2-DEC-V-MS-1201-2-RETRY@1",
+  "MED2-DEC-V-PS-1216-1-HELP@1",
+  "MED2-DEC-V-MS-1231-2-POS@1",
+  "MED2-P04-V-MS-0904-2-POS@1",
+  "MED2-OCT-V-PS-1013-2-RETRY@1",
+  "MED2-OCT-V-MS-1028-2-RETRY@1",
+  "MED2-OCT-V-GS-1029-1-RETRY@1",
+  "MED2-NOV-V-MS-1110-2-HELP@1",
+  "MED2-NOV-V-GS-1116-3-HELP@1",
+  "MED2-NOV-V-PS-1124-1-INTRO@1",
+  "MED2-DEC-V-GS-1210-2-POS@1",
+  "MED2-DEC-V-PS-1218-3-INTRO@1",
+  "MED2-JAN-V-GS-0107-2-RETRY@1",
+  "MED2-JAN-V-PS-0107-3-HELP@1",
+  "MED2-JAN-V-MS-0112-3-HELP@1",
+  "MED2-JAN-V-GS-0121-2-HELP@1",
+  "MED2-JAN-V-PS-0127-3-INTRO@1"
+ ],
+ "notAnalysed": [],
+ "lingrefSuspectedAgreement": {
+  "note": "text-level predictions checked acoustically; neither side is ground truth; confirmed = a phone-level finding on that word at a phone where request and expected form differ; inconclusive = only word-level or human-form findings (listen); not_confirmed = no finding",
+  "counts": {
+   "not_confirmed": 18,
+   "confirmed": 49,
+   "inconclusive": 117
+  },
+  "files": 141,
+  "fileStatus": {
+   "AUTO_PASS": 8,
+   "HUMAN_REVIEW_REQUIRED": 173,
+   "AUTO_FAIL": 3
+  },
+  "rows": [
+   {
+    "id": "MED2-P04-VOICE-GS-0914-A1-POS@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0921-1-POS@1",
+    "surface": "deux",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1103-2-POS@1",
+    "surface": "un",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1103-3-HELP@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1103-3-INTRO@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1106-2-POS@2",
+    "surface": "dernier",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1113-3-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1117-2-INTRO@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1123-3-POS@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1204-1-HELP@1",
+    "surface": "trait",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1204-1-RETRY@1",
+    "surface": "trait",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1215-2-PROMPT@1",
+    "surface": "quand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1217-1-POS@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0106-1-INTRO@1",
+    "surface": "premier",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0106-2-POS@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0106-3-POS@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0125-3-INTRO@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-V-MS-0901-1-INTRO@1",
+    "surface": "bien",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0908-2-POS@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-P04-VOICE-GS-0910-A3-HELP@1",
+    "surface": "sent-il",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0910-1-POS@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0910-1-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0910-1-RETRY@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-PS-0914-A2-HELP@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0915-3-HELP@1",
+    "surface": "coud",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-PS-0916-A2-PROMPT@1",
+    "surface": "nouveaux",
+    "rule": "LR-LIAISON-OBLIG-ADJECTIVE",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-GS-0918-A3-HELP@1",
+    "surface": "coud",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-MS-0922-1-HELP@1",
+    "surface": "court-elle",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-GS-0924-A3-HELP@1",
+    "surface": "Coud-on",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_FAIL"
+   },
+   {
+    "id": "MED2-P04-VOICE-GS-0924-A3-RETRY@1",
+    "surface": "coud",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-PS-0924-A1-HELP@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-PS-0924-A3-HELP@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-P04-VOICE-GS-0929-A1-POS@1",
+    "surface": "l’ananas",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_PASS"
+   },
+   {
+    "id": "MED2-OCT-V-PS-1002-2-HELP@1",
+    "surface": "A-t-il",
+    "rule": "LR-LETTER-NAME",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-GS-1015-2-POS@1",
+    "surface": "trait",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-GS-1016-2-HELP@1",
+    "surface": "pull",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-GS-1016-2-PROMPT@1",
+    "surface": "pull",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-GS-1016-2-RETRY@1",
+    "surface": "pull",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-GS-1019-3-POS@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1019-1-HELP@1",
+    "surface": "sert-il",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1019-2-HELP@1",
+    "surface": "sert-il",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1019-3-HELP@1",
+    "surface": "sert-on",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-PS-1019-3-INTRO@1",
+    "surface": "dernières",
+    "rule": "LR-LIAISON-OBLIG-ADJECTIVE",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1021-1-HELP@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1021-1-POS@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1026-1-RETRY@1",
+    "surface": "un",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-OCT-V-MS-1026-3-RETRY@1",
+    "surface": "un",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1103-2-HELP@1",
+    "surface": "A-t-elle",
+    "rule": "LR-LETTER-NAME",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1105-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-1-INTRO@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1106-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1111-1-POS@1",
+    "surface": "to",
+    "rule": "LR-SYLLABLE-ORAL",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1111-2-POS@1",
+    "surface": "llère",
+    "rule": "LR-SYLLABLE-ORAL",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1112-3-HELP@1",
+    "surface": "part-elle",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1112-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1113-1-RETRY@1",
+    "surface": "L’ananas",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1118-1-HELP@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-3-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1118-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-1-INTRO@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-2-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-GS-1120-3-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1120-3-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1120-2-POS@1",
+    "surface": "l’ananas",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1120-2-RETRY@1",
+    "surface": "sert-elle",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1123-1-PROMPT@1",
+    "surface": "premier",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1123-1-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1124-1-RETRY@1",
+    "surface": "sert-elle",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1125-3-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1127-3-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1127-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-MS-1127-3-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-NOV-V-PS-1127-3-HELP@1",
+    "surface": "as",
+    "rule": "LR-HOMOGRAPH-AS",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-PS-1202-2-HELP@1",
+    "surface": "A-t-elle",
+    "rule": "LR-LETTER-NAME",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1204-2-HELP@1",
+    "surface": "deux",
+    "rule": "LR-LIAISON-OBLIG-DETERMINER",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1204-3-HELP@1",
+    "surface": "trait",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-1-INTRO@1",
+    "surface": "Ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1214-2-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-1-INTRO@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-INTRO@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1214-2-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1217-1-HELP@1",
+    "surface": "vient-il",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1217-3-INTRO@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1221-1-PROMPT@1",
+    "surface": "court-elle",
+    "rule": "LR-LIAISON-OBLIG-INVERSION",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-PS-1222-3-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-MS-1223-3-INTRO@1",
+    "surface": "bien",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-PS-1224-1-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-PS-1229-2-HELP@1",
+    "surface": "A-t-il",
+    "rule": "LR-LETTER-NAME",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1230-1-RETRY@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-DEC-V-GS-1230-2-HELP@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-PS-0105-3-HELP@1",
+    "surface": "L’ananas",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-INTRO@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-2-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0108-2-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-PS-0113-3-PROMPT@1",
+    "surface": "grand",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0115-3-INTRO@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "AUTO_FAIL"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0115-3-POS@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0115-3-RETRY@1",
+    "surface": "haut",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0118-1-INTRO@1",
+    "surface": "Deux",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0118-1-RETRY@1",
+    "surface": "trois",
+    "rule": "LR-LIAISON-FORBIDDEN-NUMBER-NAME",
+    "acoustic": "not_confirmed",
+    "status": "AUTO_FAIL"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-INTRO@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0119-2-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0121-1-HELP@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0121-1-POS@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0121-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0121-1-PROMPT@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0121-1-RETRY@1",
+    "surface": "ding",
+    "rule": "LR-FOREIGN-PHONE",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-GS-0128-2-INTRO@1",
+    "surface": "premier",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "inconclusive",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   },
+   {
+    "id": "MED2-JAN-V-MS-0129-2-INTRO@1",
+    "surface": "plein",
+    "rule": "LR-LIAISON-FORBIDDEN-SINGULAR",
+    "acoustic": "not_confirmed",
+    "status": "HUMAN_REVIEW_REQUIRED"
+   }
+  ]
+ }
+}

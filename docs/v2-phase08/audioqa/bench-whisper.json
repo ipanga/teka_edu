@@ -1,0 +1,88 @@
+{
+ "files": 111,
+ "audioSeconds": 572.5,
+ "whisper": "whisper.cpp version: 1.9.6",
+ "models": {
+  "small-q5_1": {
+   "exit": 0,
+   "wallSeconds": 35.0,
+   "realTimeFactor": 0.0611,
+   "peakRssMB": 559.2,
+   "modelBytes": 190085487,
+   "werAcceptedMean": 0.127,
+   "werCleanMean": 0.1187,
+   "filesWithAnyWordErrorAccepted": 22,
+   "filesWithAnyWordErrorClean": 31,
+   "nAccepted": 38,
+   "nClean": 49,
+   "detection": {
+    "drop_word": [
+     8,
+     8
+    ],
+    "repeat_word": [
+     8,
+     8
+    ],
+    "truncate": [
+     7,
+     8
+    ]
+   }
+  },
+  "medium-q5_0": {
+   "exit": 0,
+   "wallSeconds": 89.4,
+   "realTimeFactor": 0.1562,
+   "peakRssMB": 1167.1,
+   "modelBytes": 539212467,
+   "werAcceptedMean": 0.0908,
+   "werCleanMean": 0.0964,
+   "filesWithAnyWordErrorAccepted": 18,
+   "filesWithAnyWordErrorClean": 24,
+   "nAccepted": 38,
+   "nClean": 49,
+   "detection": {
+    "drop_word": [
+     8,
+     8
+    ],
+    "repeat_word": [
+     8,
+     8
+    ],
+    "truncate": [
+     7,
+     8
+    ]
+   }
+  },
+  "large-v3-turbo-q5_0": {
+   "exit": 0,
+   "wallSeconds": 108.6,
+   "realTimeFactor": 0.1897,
+   "peakRssMB": 894.7,
+   "modelBytes": 574041195,
+   "werAcceptedMean": 0.0839,
+   "werCleanMean": 0.0633,
+   "filesWithAnyWordErrorAccepted": 17,
+   "filesWithAnyWordErrorClean": 17,
+   "nAccepted": 38,
+   "nClean": 49,
+   "detection": {
+    "drop_word": [
+     8,
+     8
+    ],
+    "repeat_word": [
+     8,
+     8
+    ],
+    "truncate": [
+     7,
+     8
+    ]
+   }
+  }
+ }
+}

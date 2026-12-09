@@ -1,0 +1,135 @@
+{
+ "schema": "teka-audio-qa-thresholds/1",
+ "status": "DERIVED by calibrate.py derive --write from 18 human-accepted calibration-split files",
+ "format": {
+  "codecs": [
+   "pcm_s16le",
+   "mp3"
+  ],
+  "sampleRates": [
+   22050,
+   24000,
+   44100,
+   48000
+  ]
+ },
+ "clipping": {
+  "maxRuns3": 0,
+  "maxSamples": 2
+ },
+ "loudness": {
+  "lufsRange": [
+   -21.9,
+   -17.7
+  ],
+  "failMarginLu": 4,
+  "truePeakReviewDbtp": -1.5,
+  "truePeakFailDbtp": -0.3
+ },
+ "edges": {
+  "minTailMs": 155,
+  "minLeadMs": 75,
+  "abruptEndEdgeDb": -20
+ },
+ "clicks": {
+  "maxSilentFramesWithJump": 3
+ },
+ "pauses": {
+  "maxGapReviewMs": 825,
+  "maxGapFailMs": 1210,
+  "minMsByKind": {
+   "default": 150
+  }
+ },
+ "words": {
+  "confirmPhones": 2,
+  "confirmPhonesInsertion": 2,
+  "unconfirmedSeverity": "review"
+ },
+ "phones": {
+  "failCriticalWords": 4,
+  "recognizerConfusions": [
+   [
+    "e",
+    "ɛ"
+   ],
+   [
+    "u",
+    "o"
+   ],
+   [
+    "œ̃",
+    "ɑ̃"
+   ],
+   [
+    "ɛ̃",
+    "a"
+   ]
+  ],
+  "reviewMinWords": 1,
+  "alignKeepScore": 0.5
+ },
+ "rate": {
+  "failMargin": 0.25,
+  "msPerPhone": {
+   "PS": [
+    84.3,
+    200.8
+   ],
+   "MS": [
+    70.7,
+    116.7
+   ],
+   "GS": [
+    68.0,
+    136.1
+   ]
+  }
+ },
+ "derivedFrom": {
+  "n": 18,
+  "lufs": [
+   -19.9,
+   -19.7
+  ],
+  "truePeak": -2.0,
+  "tailMs": [
+   310,
+   390
+  ],
+  "leadMs": [
+   150,
+   160
+  ],
+  "maxGapMs": 550,
+  "rateMsPerPhone": {
+   "PS": [
+    95.8,
+    179.3,
+    5
+   ],
+   "GS": [
+    77.3,
+    121.5,
+    9
+   ],
+   "MS": [
+    80.3,
+    104.2,
+    4
+   ]
+  },
+  "confusionCounts": {
+   "e>ɛ": 9,
+   "ɛ̃>a": 5,
+   "œ̃>ɑ̃": 5,
+   "u>o": 4
+  }
+ },
+ "tuning": {
+  "split": "calibration only",
+  "date": "2026-12-09",
+  "criterion": "max recall (all and pronunciation kinds) first, then fewest clean/accepted files flagged; grid over unconfirmedSeverity, reviewMinWords, confirmPhones, click count, failCriticalWords, alignKeepScore",
+  "heldOutEvaluatedOnce": true
+ }
+}

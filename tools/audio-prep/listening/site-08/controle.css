@@ -1,0 +1,55 @@
+/* Phase 08 « Contrôle automatique » page. Loaded after the unchanged 07-D.1 style.css (same Oka tokens). */
+#banner { font-size: 1.05rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem; margin: .4rem 0 1rem; }
+.tile { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: .5rem .7rem; display: flex; flex-direction: column; min-width: 0; }
+.tile-n { font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.tile-l { font-size: .9rem; color: var(--ink-soft); font-weight: 600; overflow-wrap: anywhere; }
+.tile--AUTO_FAIL { border-color: var(--terra); }
+.tile--AUTO_PASS { border-style: dashed; }
+.filters { border: 2px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .5rem 1rem; padding: .3rem .9rem .7rem; min-width: 0; margin: .6rem 0; }
+.filters legend { font-weight: 700; padding: 0 .3rem; }
+.filters label { display: flex; flex-direction: column; font-weight: 600; font-size: .95rem; min-width: 0; }
+.filters select { width: 100%; min-height: 44px; }
+.qa-card { min-width: 0; }
+.qa-card.done { border-color: var(--leaf); }
+.qa-card .qa-id { font-size: 1.05rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }
+.meta { margin: .2rem 0 .5rem; font-size: .95rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.qa-card .text { font-size: 1.15rem; overflow-wrap: anywhere; }
+.qa-card .expect { overflow-wrap: anywhere; }
+.sub { font-size: 1rem; margin: .8rem 0 .3rem; }
+.findings { list-style: none; padding: 0; margin: .2rem 0 .8rem; display: grid; gap: .5rem; }
+.finding { background: #f3f6fb; border-radius: 12px; padding: .45rem .7rem; min-width: 0; }
+.finding p { margin: .2rem 0; overflow-wrap: anywhere; }
+.f-head { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; }
+.cat { font-weight: 700; }
+.sev { border: 2px solid var(--line); border-radius: 999px; padding: 0 .5rem; font-size: .8rem; font-weight: 700; }
+.sev--critical { background: #fbeee6; color: var(--terra); border-color: var(--terra); }
+.sev--review { background: var(--sun-soft); }
+.sev--human { background: #e8f0fb; }
+.sev--unverified { background: #eee; }
+.f-time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.f-meas { font-size: .88rem; color: var(--ink-soft); }
+.btn--small { min-height: 44px; padding: .3rem .9rem; font-size: .95rem; margin: .2rem 0; }
+.qa-cmp { display: grid; grid-template-columns: 1fr; gap: .8rem; min-width: 0; }
+.qa-cmp--two { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.qa-file { border: 2px solid #d9c9b4; border-radius: 14px; padding: .5rem .7rem; min-width: 0; }
+.qa-file--corrige { border-color: var(--leaf); background: #f7fcf7; }
+.qa-file .badges { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.qa-file .label { font-weight: 700; margin-right: .3rem; }
+.qa-file .controls { margin: .4rem 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.st--AUTO_FAIL { background: #fbeee6; color: var(--terra); border-color: var(--terra); }
+.st--HUMAN_REVIEW_REQUIRED { background: var(--sun-soft); }
+.st--UNVERIFIED { background: #eee; }
+.st--AUTO_PASS { background: #eef1f7; border-style: dashed; }
+.decide { border: 0; padding: 0; margin: .4rem 0 0; min-width: 0; }
+.decide legend { font-weight: 700; font-size: .95rem; padding: 0; }
+.decide .decision { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .2rem 0 .4rem; }
+.decide .comment { display: block; font-weight: 600; font-size: .9rem; }
+.decide textarea { width: 100%; max-width: 100%; }
+.pre { margin: .4rem 0; }
+.empty { font-style: italic; }
+@media (max-width: 40rem) {
+  .qa-cmp--two { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters { grid-template-columns: 1fr; }
+}
