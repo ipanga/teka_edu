@@ -115,5 +115,43 @@ class Inventory(unittest.TestCase):
         self.assertEqual(inventory.assessment_class("x", "bad"), "audio_dependent")
 
 
+def _lr(words, pauses=(), hr=()):
+    return {"text": "t", "grade": "GS", "words": words, "pauses": list(pauses), "humanReview": list(hr),
+            "fingerprint": "f", "versions": {"lingrefRules": "r"}}
+
+
+class LingrefTests(unittest.TestCase):
+    def test_liaison_variants(self):
+        e = expect.from_lingref(_lr([
+            {"index": 0, "surface": "six", "variants": [["s", "i"]], "liaison_after": "obligatory", "liaison_consonant": "z"},
+            {"index": 1, "surface": "mets", "variants": [["m", "ɛ"]], "liaison_after": "optional", "liaison_consonant": "z"},
+            {"index": 2, "surface": "bien", "variants": [["b", "j", "ɛ̃"]], "liaison_after": "forbidden", "liaison_consonant": "n"}]))
+        self.assertEqual([w["variants"] for w in e["words"]], [["siz"], ["mɛ", "mɛz"], ["bjɛ̃"]])
+        self.assertEqual(e["ruleVersion"], "r")
+
+    def test_slot_and_pause_remap(self):
+        e = expect.from_lingref(_lr([
+            {"index": 0, "surface": "son", "variants": [["s", "ɔ̃"]]},
+            {"index": 1, "surface": "sss", "slot": {"soundId": "phoneme.s"}, "kind": "sustained_sound_slot"},
+            {"index": 2, "surface": "comme", "variants": [["k", "ɔ", "m"]]}],
+            pauses=[{"after_word_index": 1, "kind": "quote", "required": True, "planned_ms": 220}]))
+        self.assertEqual(len(e["words"]), 2)
+        self.assertEqual(e["slots"][0]["soundId"], "phoneme.s")
+        self.assertEqual(e["pauses"][0]["afterWord"], 0)
+
+    def test_human_form_never_auto_fails(self):
+        T = decide.load_thresholds()
+        exp = expect.from_lingref(_lr([{"index": 0, "surface": "Oka", "variants": [["o", "k", "a"]], "human_review": True}],
+                                      hr=[{"surface": "Oka", "rule_id": "LR-PROPER"}]))
+        ev = {"item": {"track": "narration", "grade": "GS"}, "expect": exp, "asr": {"text": "aucun", "refWords": ["oka"], "words": []},
+              "wordDiff": [{"type": "substituted", "refIndex": 0, "expected": "oka", "observed": "aucun"}],
+              "phoneDiff": {"ops": [{"op": "sub", "expected": "a", "observed": "ɛ̃", "word": 0, "refIndex": 2, "hypIndex": 2},
+                                    {"op": "del", "expected": "k", "observed": None, "word": 0, "refIndex": 1, "hypIndex": None}]},
+              "acoustic": {}}
+        d = decide.decide(ev, T)
+        self.assertNotEqual(d["status"], "AUTO_FAIL")
+        self.assertIn("human_form", {f["category"] for f in d["findings"]})
+
+
 if __name__ == "__main__":
     unittest.main()

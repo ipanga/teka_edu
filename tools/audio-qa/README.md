@@ -39,14 +39,14 @@ python3 scripts/human_labels.py $EV/calibration/human
 python3 scripts/make_calibration_spec.py <repo> $EV/calibration/controlled
 scripts/run-toolbox.sh $EV/calibration/controlled python -I /qa/scripts/render_controlled.py /out/spec.jsonl
 $PY -m teka_audio_qa.calibrate prepare $EV/calibration/work
-scripts/run-toolbox.sh $EV/calibration/work python -I /qa/scripts/expect_batch.py /out/expect-in.jsonl /out/expect-out.jsonl
-$PY -m teka_audio_qa.batch $EV/calibration/work/items.jsonl $EV/calibration/work/expect-out.jsonl $EV/calibration/work
+scripts/run-toolbox.sh $EV/calibration/work python -I /qa/scripts/expect_batch.py /out/expect-in.jsonl /out/expect-out-lingref.jsonl
+$PY -m teka_audio_qa.batch $EV/calibration/work/items.jsonl $EV/calibration/work   # raw model evidence only
 $PY -m teka_audio_qa.calibrate derive $EV/calibration/work --write   # ranges from human-accepted files only
 $PY -m teka_audio_qa.calibrate evaluate $EV/calibration/work calibration   # then heldout, once
 # batch (owner §9), resumable (re-run the same command; cached evidence is reused by key)
 $PY scripts/make_batch_items.py <repo> $EV/batch
-scripts/run-toolbox.sh $EV/batch python -I /qa/scripts/expect_batch.py /out/expect-in.jsonl /out/expect-out.jsonl
-$PY -m teka_audio_qa.batch $EV/batch/items.jsonl $EV/batch/expect-out.jsonl $EV/batch
+scripts/run-toolbox.sh $EV/batch python -I /qa/scripts/expect_batch.py /out/expect-in.jsonl /out/expect-out-lingref.jsonl
+$PY -m teka_audio_qa.batch $EV/batch/items.jsonl $EV/batch
 $PY scripts/summarize.py $EV/batch <repo>/docs/v2-phase08/audioqa
 ```
 Long runs: wrap in `nohup … ; echo exit=$? > $EV/receipts/<name>.exit` and check the receipt before re-running.
@@ -55,10 +55,12 @@ Long runs: wrap in `nohup … ; echo exit=$? > $EV/receipts/<name>.exit` and che
 
 (A) words: whisper.cpp large-v3-turbo (no prompt, French, beam 5) vs the canonical text, both normalised by
 `textnorm` (numbers spelled out with `teka_audio.numbers`); transcriber spelling/homophone differences are ignored.
-(B) phones: WavLM French CTC phones vs the expected pronunciation (`expect.py`: one interface; planner adapter today,
-`teka_audio.lingref` multi-variant when it lands: set `BACKEND = "lingref"`). Phone set table: `docs/v2-phase08/audioqa/PHONESET.md`.
+(B) phones: WavLM French CTC phones vs the expected pronunciation (`expect.py`: `teka_audio.lingref.expect` with
+acceptable variants, liaison classes, pauses and human-review forms; `BACKEND = "planner"` keeps the older adapter). Phone set table: `docs/v2-phase08/audioqa/PHONESET.md`.
 (C) CTC forced alignment of the expected phones (localisation and durations only). (D) FFmpeg integrity + EBU R128
 + true peak, clipping, silences, edges, clicks in silence, Praat f0, speaking rate, pauses at expected boundaries.
 `decide.py` turns evidence into findings and a status with `config/thresholds.json` (derived ranges, recorded).
-Cache key: audio sha256 + canonical text + expectation fingerprint (includes rule/lexicon versions) + whisper model
-and version + phone model revision + pipeline version; decisions add the threshold-config sha256.
+Two layers: `batch.py` stores RAW model evidence (whisper words, recognised phones, CTC emissions as float16 .npy),
+keyed by audio sha256 + whisper model/version + phone-model revision + pipeline version; `evaluate.py` derives
+word/phone diffs and forced alignment from that evidence + the expectation (no model load) and `decide.py` decides.
+A new expectation, rule version or threshold never re-runs the models. Decision key: raw key + canonical text + expectation fingerprint + rule version + threshold-config sha256.
