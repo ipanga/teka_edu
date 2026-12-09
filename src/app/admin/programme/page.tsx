@@ -33,7 +33,7 @@ export default async function AdminProgramme() {
         </section>
         <section className="card stack" aria-labelledby="cal-h">
           <h2 id="cal-h">Versions du calendrier</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" role="region" aria-labelledby="cal-h" tabIndex={0}>
             <table className="data-table">
               <thead>
                 <tr>
@@ -67,7 +67,7 @@ export default async function AdminProgramme() {
             <h2 id="month-h">
               Jours d’école par mois ({cal.profileId}, version {cal.versionNo})
             </h2>
-            <div className="table-wrap">
+            <div className="table-wrap" role="region" aria-labelledby="month-h" tabIndex={0}>
               <table className="data-table">
                 <thead>
                   <tr>

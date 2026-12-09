@@ -150,7 +150,8 @@ export const FAMILY_COPY = {
         return "Le calendrier de ce profil n’est pas disponible pour le moment.";
     }
   },
-  placementCalendar: (profileId: string, versionNo: number, year: string) => `Calendrier ${profileId}, version ${versionNo}, année ${year}.`,
+  // TEKA-V2-P07D: plain words for parents (the technical calendar id and version stay in the staff areas).
+  placementCalendar: (year: string) => `Année scolaire ${year} (calendrier scolaire de la RDC).`,
   placementOwnerHint: "Choisissez la classe de l’enfant à l’école (Petite, Moyenne ou Grande section), puis confirmez.",
   placementReadOnly: "Seul le propriétaire du foyer peut choisir la classe de l’enfant.",
   enrollLegend: "Classe de l’enfant",

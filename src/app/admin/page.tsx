@@ -63,8 +63,12 @@ export default async function AdminDashboard() {
           <p className="notice notice-ochre">
             <Icon name="info" />
             <span className="notice-body">
-              Cette console ne ferme aucune validation humaine (G4, G5a–g, G6, G9, G10, G11) et ne rend aucun média diffusable. Voir{" "}
-              <Link href="/admin/publication">Préparation de la publication</Link>.
+              {/* TEKA-V2-P07D: one inline run (a <span>: the notice is a <p>), so the link stays inside the sentence; the
+                  notice grid made the bare link a full-width row of its own. */}
+              <span>
+                Cette console ne ferme aucune validation humaine (G4, G5a–g, G6, G9, G10, G11) et ne rend aucun média diffusable. Voir{" "}
+                <Link href="/admin/publication">Préparation de la publication</Link>.
+              </span>
             </span>
           </p>
         </section>

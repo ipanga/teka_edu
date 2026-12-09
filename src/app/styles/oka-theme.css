@@ -66,7 +66,7 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .btn-qu
 
 /* Forms */
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .input,
-html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .select { border-radius: 14px; border: 2px solid #B8A48E; background: #FFFFFF; }
+html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .select { border-radius: 14px; border: 2px solid #B8A48E; background-color: #FFFFFF; } /* TEKA-V2-P07D: colour only, the chevron image stays */
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice > span { border-radius: 999px; border-width: 2px; }
 html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .choice input:checked + span { border-color: var(--oka-leaf); background: var(--oka-leaf-soft); color: var(--oka-leaf-deep); }
 
@@ -142,6 +142,9 @@ html:is([data-theme="oka"], :has(.app[data-family="v2"], .teka-phase01)) .sideba
 .v2-cal__list li, .v2-cal__list a { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
 .v2-cal__list li { padding: 10px 12px; border-radius: 14px; background: #FFFCF4; border: 1px solid var(--hairline); }
 .v2-cal__list a { color: var(--oka-ink); text-decoration: none; width: 100%; }
+/* TEKA-V2-P07D: a linked row is one 44 px target (the link fills the row instead of its 25 px text line). */
+.v2-cal__list li:has(> a) { padding: 0; }
+.v2-cal__list li > a { min-height: 44px; padding: 10px 12px; border-radius: 14px; }
 .v2-cal__list a:hover .v2-cal__title { text-decoration: underline; }
 .v2-cal__date { color: var(--oka-ink-soft); min-width: 15em; }
 .v2-cal__title { font-weight: 750; flex: 1 1 12em; }

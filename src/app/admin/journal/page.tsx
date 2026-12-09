@@ -90,7 +90,7 @@ export default async function AdminAudit({ searchParams }: { searchParams: Promi
         {d.kind === "read" && d.r.status === "ok" ? (
           <section className="card stack" aria-labelledby="audit-h">
             <h2 id="audit-h">Événements ({events.length} sur cette page, du plus récent au plus ancien)</h2>
-            <div className="table-wrap">
+            <div className="table-wrap" role="region" aria-labelledby="audit-h" tabIndex={0}>
               <table className="data-table sa-wide">
                 <thead>
                   <tr>
@@ -130,7 +130,16 @@ export default async function AdminAudit({ searchParams }: { searchParams: Promi
                 </tbody>
               </table>
             </div>
-            {nextHref ? <Link href={nextHref}>Page suivante (plus anciens)</Link> : <p className="hint">Fin du journal pour ces filtres.</p>}
+            {/* TEKA-V2-P07D: same pager as « Foyers » and « Médias » (a 44 px button in a labelled navigation). */}
+            <nav className="sa-pager" aria-label="Pages du journal">
+              {nextHref ? (
+                <Link className="btn btn-secondary" href={nextHref}>
+                  Page suivante (plus anciens)
+                </Link>
+              ) : (
+                <p className="hint">Fin du journal pour ces filtres.</p>
+              )}
+            </nav>
           </section>
         ) : null}
       </div>

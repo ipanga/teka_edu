@@ -27,7 +27,7 @@ export default async function AdminBackups() {
       ) : (
         <section className="card stack" aria-labelledby="runs-h">
           <h2 id="runs-h">Dernières répétitions ({s.runs.length})</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" role="region" aria-labelledby="runs-h" tabIndex={0}>
             <table className="data-table">
               <thead>
                 <tr>

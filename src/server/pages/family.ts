@@ -7,7 +7,7 @@ import { listMyHouseholds } from "../services/households";
 import type { HouseholdView } from "@/shared/contracts/households";
 import { DISPLAY_PARAM } from "@/shared/links";
 import { withPageContext } from "./actor";
-import { decideFamilyMode, type FamilyMode } from "./family-mode";
+import { decideFamilyMode, decideOnboardingMode, type FamilyMode } from "./family-mode";
 import { DISPLAY_HINT_HEADER, pickBaseHousehold, pickDisplayedHousehold, type BasePick } from "./display";
 
 export type FamilyContext<T> = {
@@ -110,6 +110,23 @@ export async function loadAccountShell(searchParams: Record<string, string | str
   });
   if (data.base.kind === "missing") notFound();
   return { actor, households: data.households, household: data.base.kind === "ok" ? data.base.household : null };
+}
+
+/**
+ * TEKA-V2-P07D (TD-7): the onboarding page (/bienvenue). Same actor resolution as requireFamilyActor; an adult who owns
+ * a household is told so (the page redirects to /app). Otherwise the family mode of the shell is decided here, so a V2
+ * adult sees the V2 navigation (decideOnboardingMode); V1 and V2-off render exactly as before (mode "v1").
+ */
+export async function loadOnboardingShell(): Promise<{ actor: Actor; owner: boolean }> {
+  const cookie = (await cookies()).get(DISPLAY_HOUSEHOLD_COOKIE)?.value ?? null;
+  const { actor, data } = await withPageContext(async (a, tx) => {
+    if (a.memberships.some((m) => m.role === "owner")) return { owner: true };
+    const households = await listMyHouseholds(tx, a);
+    const base = pickBaseHousehold(households, null, cookie);
+    await decideOnboardingMode(tx, base.kind === "ok" ? base.household.id : null);
+    return { owner: false };
+  });
+  return { actor, owner: data.owner };
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

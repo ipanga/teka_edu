@@ -48,7 +48,7 @@ export default async function AdminRoles({ searchParams }: { searchParams: Promi
             {includeRevoked ? "Tous les rôles" : "Rôles actifs"} ({grants.length})
           </h2>
           <p>
-            {includeRevoked ? <Link href="/admin/roles">Afficher seulement les rôles actifs</Link> : <Link href="/admin/roles?revoques=1">Afficher aussi les rôles révoqués</Link>}
+            {includeRevoked ? <Link className="solo-link" href="/admin/roles">Afficher seulement les rôles actifs</Link> : <Link className="solo-link" href="/admin/roles?revoques=1">Afficher aussi les rôles révoqués</Link>}
           </p>
           <ul className="stack sa-grants">
             {grants.map((g) => (

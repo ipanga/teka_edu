@@ -28,7 +28,7 @@ export default async function AdminLessons({ searchParams }: { searchParams: Pro
       <div className="stack-lg">
         <section className="card stack" aria-labelledby="inv-h">
           <h2 id="inv-h">Inventaire</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" role="region" aria-labelledby="inv-h" tabIndex={0}>
             <table className="data-table">
               <thead>
                 <tr>
@@ -61,7 +61,7 @@ export default async function AdminLessons({ searchParams }: { searchParams: Pro
         </section>
         <section className="card stack" aria-labelledby="hist-h">
           <h2 id="hist-h">Historique des éditions</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" role="region" aria-labelledby="hist-h" tabIndex={0}>
             <table className="data-table">
               <thead>
                 <tr>

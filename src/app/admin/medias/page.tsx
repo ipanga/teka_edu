@@ -98,7 +98,7 @@ function MediaTable({ inv, f }: { inv: Extract<Awaited<ReturnType<typeof adminMe
         {view.total} média(s) · page {view.page} sur {view.pages}
       </h2>
       <p className="muted">{inv.manifests.length} manifeste(s) chargés. Production : non diffusable pour tous les médias ci-dessous (motifs indiqués).</p>
-      <div className="table-wrap">
+      <div className="table-wrap" role="region" aria-labelledby="med-h" tabIndex={0}>
         <table className="data-table">
           <thead>
             <tr>
@@ -144,7 +144,7 @@ function MediaTable({ inv, f }: { inv: Extract<Awaited<ReturnType<typeof adminMe
                   </ul>
                 </td>
                 <td>
-                  <Link href={`/admin/medias/revue?id=${encodeURIComponent(a.mediaId)}&v=${a.version}&sha=${a.sha256}`}>Revoir et consigner</Link>
+                  <Link className="btn btn-secondary btn-sm" href={`/admin/medias/revue?id=${encodeURIComponent(a.mediaId)}&v=${a.version}&sha=${a.sha256}`}>Revoir et consigner</Link>
                 </td>
               </tr>
             ))}
@@ -152,7 +152,7 @@ function MediaTable({ inv, f }: { inv: Extract<Awaited<ReturnType<typeof adminMe
         </table>
       </div>
       <nav className="sa-pager" aria-label="Pages des médias">
-        {view.page > 1 ? <Link href={query(f, view.page - 1)}>Page précédente</Link> : null}
+        {view.page > 1 ? <Link className="btn btn-quiet" href={query(f, view.page - 1)}>Page précédente</Link> : null}
         {view.page < view.pages ? (
           <Link className="btn btn-secondary" href={query(f, view.page + 1)}>
             Page suivante
