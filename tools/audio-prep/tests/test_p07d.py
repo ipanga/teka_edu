@@ -237,8 +237,9 @@ class LedgerD(unittest.TestCase):
     def test_07c_import_zero_mismatches(self):
         from teka_audio import ledger_d
         import tempfile
-        repo = Path(__file__).resolve().parents[3]
-        docs = Path("/repo-docs") if Path("/repo-docs/v2-phase07c").exists() else repo / "docs"
+        here = Path(__file__).resolve()
+        docs = Path("/repo-docs") if Path("/repo-docs/v2-phase07c").exists() else \
+            (here.parents[3] / "docs" if len(here.parents) > 3 else Path("/nonexistent"))
         if not (EV / "phase07d/owner-input").exists() or not (docs / "v2-phase07c/audio").exists():
             self.skipTest("evidence or docs not available")
         with tempfile.TemporaryDirectory() as t:

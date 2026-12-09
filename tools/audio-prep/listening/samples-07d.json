@@ -1,0 +1,32 @@
+{
+ "schema": "teka-v2-listening-package-spec-07d/1",
+ "profile": "siwis-07b-poc",
+ "note": "Representative set only (owner Phase 07-D §5-6): a handful of complete activities per grade. The lesson audio library is NOT regenerated. Narration markup = auto_markup(displayed text) unless an override is given here (reviewed authoring field).",
+ "activities": [
+  {"id": "A-PS-1202-3", "file": "december/2026-12-02/PS.json", "activity": "ps1202-3", "why": "« plus de » [plys] (accepté le 9 décembre), « le plus de », « il y en a plus » [plys] devant une pause ; narration complète"},
+  {"id": "A-PS-1211-1", "file": "december/2026-12-11/PS.json", "activity": "ps1211-1", "why": "histoire avec imitation « miaou, miaou ! » par la voix, puis le vrai miaulement accepté (chat-c3)", "realSoundAfter": {"intro": "animal.chat"}},
+  {"id": "A-PS-1214-2", "file": "december/2026-12-14/PS.json", "activity": "ps1214-2", "why": "imitations « cui-cui », « cot-cot » ; vraie poule acceptée (poule-c1) après la consigne", "realSoundAfter": {"prompt": "animal.poule"}},
+  {"id": "A-PS-0108-1", "file": "january/2027-01-08/PS.json", "activity": "ps0108-1", "why": "« la voix qui imite » : imitation distincte du vrai son ; vrais poule (poule-c1) et poussin (poussin-c1) acceptés", "realSoundAfter": {"intro": "animal.poule", "prompt": "animal.poussin"}},
+  {"id": "A-PS-0108-2", "file": "january/2027-01-08/PS.json", "activity": "ps0108-2", "why": "imitation « miaou » puis vrai chat accepté (chat-c3)", "realSoundAfter": {"prompt": "animal.chat"}},
+  {"id": "A-MS-1202-1", "file": "december/2026-12-02/MS.json", "activity": "ms1202-1", "why": "« autant », « cinq mangues » ([k] tenu), retour positif"},
+  {"id": "A-MS-0125-2", "file": "january/2027-01-25/MS.json", "activity": "ms0125-2", "why": "chiffre écrit « 5 » lu « cinq », « cinq » entre guillemets, quantités"},
+  {"id": "A-MS-0112-1", "file": "january/2027-01-12/MS.json", "activity": "ms0112-1", "why": "nombres et chiffres (« le 3 ; … le 5 »), énumération, « Range-la » (impératif + pronom)"},
+  {"id": "A-MS-1204-3", "file": "december/2026-12-04/MS.json", "activity": "ms1204-3", "why": "paire minimale « natte, patte » : pause explicite entre les deux mots (balise {pause:})",
+   "markup": {"intro": "Certains mots se ressemblent beaucoup. Écoute : natte,{pause:450} patte. Ils ne commencent pas pareil. Avec un adulte, écoute et compare d’autres mots presque pareils."}},
+  {"id": "A-GS-1202-1", "file": "december/2026-12-02/GS.json", "activity": "gs1202-1", "why": "« le plus de » [plys], « plus que » [plys], neuf / huit / six"},
+  {"id": "A-GS-1202-2", "file": "december/2026-12-02/GS.json", "activity": "gs1202-2", "why": "« plus de place » [plys], « le plus petit » [ply], « le moins », cinq / six / sept"},
+  {"id": "A-GS-1203-3", "file": "december/2026-12-03/GS.json", "activity": "gs1203-3", "why": "phonèmes [s:] et [ʃ:] (jamais les noms des lettres) : placeholder d'évaluation locale ; « chut » ; énumération « les sandales, la chemise, le pantalon »"},
+  {"id": "A-GS-1230-1", "file": "december/2026-12-30/GS.json", "activity": "gs1230-1", "why": "noms des lettres « M, L, S et R », « le l minuscule », « le R » (lettre, pas phonème)"},
+  {"id": "A-GS-1201-2", "file": "december/2026-12-01/GS.json", "activity": "gs1201-2", "why": "négation « Il ne pleut plus, » [ply] en fin de groupe ; « phrase avant »"}
+ ],
+ "realSoundCards": [
+  {"sound": "chat", "soundId": "animal.chat", "title": "Chat"},
+  {"sound": "poule", "soundId": "animal.poule", "title": "Poule"},
+  {"sound": "poussin", "soundId": "animal.poussin", "title": "Poussin"},
+  {"sound": "coq", "soundId": "animal.coq", "title": "Coq (facultatif)"},
+  {"sound": "chien", "soundId": "animal.chien", "title": "Chien"},
+  {"sound": "chevre", "soundId": "animal.chevre", "title": "Chèvre"},
+  {"sound": "oiseau", "soundId": "animal.oiseau", "title": "Petit oiseau"},
+  {"sound": "serpent", "soundId": "animal.serpent", "title": "Serpent qui siffle"}
+ ]
+}

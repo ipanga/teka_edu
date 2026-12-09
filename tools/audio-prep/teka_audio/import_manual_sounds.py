@@ -1,8 +1,9 @@
 """Import real sounds the owner downloaded by hand (Freesound / Pixabay). Standard library only; run on the host:
 
-    python3 -I tools/audio-prep/teka_audio/import_manual_sounds.py [--dry-run]
+    python3 -I tools/audio-prep/teka_audio/import_manual_sounds.py [--phase 07d] [--dry-run]
 
-For every entry of <EV>/phase07c/audio/real-sounds/manual-download-list.json whose `requiredFilename` is present in
+(--phase 07c = <EV>/phase07c/audio/real-sounds, the default for compatibility; --phase 07d = <EV>/phase07d/audio/...)
+For every entry of <EV>/<phase>/audio/real-sounds/manual-download-list.json whose `requiredFilename` is present in
 `manual-inbox/`: hash it and COPY it unmodified into a new folder `originals/<animal>-m<n>/` with a `source.json`
 (page, author, licence as listed, sha256, bytes). Never overwrites or deletes: an existing folder with the same bytes is
 reported as already imported, with other bytes as a conflict (exit 1). The inbox file is left in place.
@@ -17,14 +18,17 @@ from pathlib import Path
 import shutil
 import sys
 
-ROOT = Path(os.environ.get("TEKA_EVIDENCE_ROOT", "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence")) \
-    / "phase07c/audio/real-sounds"
+EVR = Path(os.environ.get("TEKA_EVIDENCE_ROOT", "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence"))
+ROOT = EVR / "phase07c/audio/real-sounds"
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--phase", default="07c", choices=["07c", "07d"])
     a = ap.parse_args()
+    global ROOT
+    ROOT = EVR / ("phase%s/audio/real-sounds" % a.phase)
     entries = json.loads((ROOT / "manual-download-list.json").read_text(encoding="utf-8"))
     inbox = ROOT / "manual-inbox"
     rc, done = 0, 0
@@ -46,6 +50,7 @@ def main():
                 "licenceVerifiedOnPageByAgent": e["licenceVerifiedOnPage"],
                 "attribution": "« %s » par %s, %s, %s" % (e["title"], e["author"], e["licenceAsShownOnPage"], e["pageUrl"]),
                 "sha256": digest, "bytes": len(data), "originalFilename": e["requiredFilename"],
+                "file": e["requiredFilename"], "nature": e.get("nature", "real animal recording per the page (owner confirms)"),
                 "importedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "downloadedBy": "owner (manual download; no automated access)", "suitability": e["suitabilityNotes"],
                 "agentListened": False, "ownerToConfirm": "licence text on the page, real animal, suitability (G4)"}
