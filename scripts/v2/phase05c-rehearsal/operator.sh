@@ -463,13 +463,22 @@ b2_accept_changed() {
 # b2_tamper INDEX NAME: replace the recorded digest of one applied migration (journal row by application order, 1-based from the end), run
 # the pinned migrate, expect digest_mismatch, then put the digest back (always) and require the journal to be identical to before.
 b2_tamper() {
-  local back=$1 name=$2 id orig rc=0
+  local back=$1 name=$2 id orig at rx rc=0
   id=$(rbsql -c "select id from drizzle.__drizzle_migrations order by id desc offset $((back - 1)) limit 1")
   orig=$(rbsql -c "select hash from drizzle.__drizzle_migrations where id = $id")
+  at=$(rbsql -c "select created_at from drizzle.__drizzle_migrations where id = $id")
   [[ "$orig" =~ ^[0-9a-f]{64}$ ]] || { echo "no journal row $back"; return 1; }
+  # Phase 07-D (r4, review MINOR-1): a changed 0030 row is refused EARLIER, by the target check (teka_superadmin is tied
+  # to the reviewed 0030 journal row), before the migrator compares applied digests. Its refusal is matched as the whole
+  # line, issues and order exact; any other changed row must still give the migrator's digest_mismatch.
+  if [ "$at" = 1797400000000 ]; then
+    rx='^\[production-db\] refused: target_refused: migration journal records 0030 with an unreviewed hash; teka_superadmin is present but the journal does not record the reviewed 0030$'
+  else
+    rx='^\[production-db\] refused: digest_mismatch: applied file\(s\) changed since they were applied: [0-9]{4}_[a-z0-9_]+; '
+  fi
   rb_journal "$RUN/opwork/j.$name.orig"
   rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
-  b2_refused "$name" 'refused: digest_mismatch' prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" || rc=$?
+  b2_refused "$name" "$rx" prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" || rc=$?
   rbsql -c "update drizzle.__drizzle_migrations set hash = '$orig' where id = $id" >/dev/null
   rb_journal "$RUN/opwork/j.$name.restored"
   $EV list-equal "$RUN/opwork/j.$name.orig" "$RUN/opwork/j.$name.restored" || { echo "journal not restored"; return 1; }
