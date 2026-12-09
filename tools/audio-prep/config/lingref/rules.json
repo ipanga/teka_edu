@@ -1,0 +1,2773 @@
+{
+ "schema": "teka-v2-lingref-rules/1",
+ "version": "teka-lingref-rules/2026.12.09-p08.1",
+ "changelog": [
+  {
+   "version": "teka-lingref-rules/2026.12.09-p08.1",
+   "change": "Created (Phase 08 linguistic stream): French linguistic reference engine teka_audio.lingref. Reference only: the synthesis registry teka-rules/2026.12.09-d1.1 and lexicon teka-lexicon/2026.12.09-d1 are unchanged."
+  }
+ ],
+ "principles": [
+  "Every acceptable pronunciation is listed; correctness is never 'pronounce every letter'.",
+  "Variation recorded by OQLF/TLFi (optional liaisons, schwa, cinq before consonant, plus in locutions...) yields several variants, all accepted.",
+  "Owner choices are accepted variants, never the only correct French unless a reference says so.",
+  "Uncertain pronunciations (character names, onomatopoeia) are HUMAN-REVIEW items, never errors."
+ ],
+ "rhythm": {
+  "PS": {
+   "notes": [
+    "débit lent et clair, une consigne principale à la fois",
+    "pauses de phrase ≈ 420 ms, énumération ≈ 320 ms, comptage ≈ 380 ms (config/pauses.json)",
+    "ne pas découper chaque virgule (rythme naturel)"
+   ]
+  },
+  "MS": {
+   "notes": [
+    "séquences courtes enchaînées",
+    "pauses de phrase ≈ 360 ms, énumération ≈ 280 ms"
+   ]
+  },
+  "GS": {
+   "notes": [
+    "phrasé naturel et intentionnel",
+    "pauses de phrase ≈ 320 ms, énumération ≈ 240 ms"
+   ]
+  }
+ },
+ "rules": {
+  "LR-PLUS-ADDITION": {
+   "category": "plus",
+   "title": "plus = signe de l'addition : [plys]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : « Deux plus deux égalent quatre » [plys].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Trois plus un, ça fait quatre.",
+      "word": "plus",
+      "variants": [
+       "plys"
+      ]
+     },
+     {
+      "text": "Deux plus deux égalent quatre.",
+      "word": "plus",
+      "variants": [
+       "plys"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il n’y en a plus.",
+      "word": "plus"
+     },
+     {
+      "text": "Il en faut plus.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-FIXED-PLY": {
+   "category": "plus",
+   "title": "non plus, ni plus ni moins, 2e plus de « de plus en plus » : [ply]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : [ply] dans non plus, ni plus ni moins et le second plus de de plus en plus.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Moi non plus.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ]
+     },
+     {
+      "text": "Il grandit de plus en plus.",
+      "word": "plus",
+      "occurrence": 2,
+      "variants": [
+       "ply"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il grandit de plus en plus.",
+      "word": "plus",
+      "occurrence": 1
+     },
+     {
+      "text": "Il en faut plus.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-LIAISON-PLYZ": {
+   "category": "plus",
+   "title": "plus devant voyelle (davantage), plus ou moins, qui plus est, 1er plus de « de plus en plus » : [plyz]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : liaison [plyz] devant voyelle ou h muet, dans plus ou moins, qui plus est et le premier plus de de plus en plus.",
+   "examples": {
+    "positive": [
+     {
+      "text": "C’est le plus amusant.",
+      "word": "plus",
+      "variants": [
+       "plyz"
+      ],
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Il est plus ou moins content.",
+      "word": "plus",
+      "variants": [
+       "plyz"
+      ]
+     },
+     {
+      "text": "Il grandit de plus en plus.",
+      "word": "plus",
+      "occurrence": 1,
+      "variants": [
+       "plyz"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il voit plus Oka.",
+      "word": "plus"
+     },
+     {
+      "text": "Nous devrions venir plus souvent.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-PROPER-NOUN": {
+   "category": "plus",
+   "title": "plus devant un nom propre : [ply], pas de liaison",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : « Elle ne voit plus André » [ply] : pas de liaison devant un nom propre.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Elle ne voit plus Awa.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ],
+      "liaison": "forbidden"
+     },
+     {
+      "text": "Il voit plus Oka.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Elle n’est plus à la maison.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-NEGATION": {
+   "category": "plus",
+   "title": "négation ne… plus : [ply], [plyz] devant voyelle",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : [ply] dans la négation ne… plus (« Jérôme n'a plus faim ») ; [plyz] devant voyelle (« Awa n'est plus à la maison »). « ne… pas plus » n'est pas cette négation (plus = davantage).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il n’y en a plus.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ]
+     },
+     {
+      "text": "Elle n’est plus à la maison.",
+      "word": "plus",
+      "variants": [
+       "plyz"
+      ]
+     },
+     {
+      "text": "Il n’a plus que deux billes.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il n’en faut pas plus.",
+      "word": "plus"
+     },
+     {
+      "text": "Il y a plus de bananes.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-LOCUTION-VARIATION": {
+   "category": "plus",
+   "title": "en plus, de plus, au plus, sans plus, bien plus : [ply] ou [plys]",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus",
+    "https://www.cnrtl.fr/definition/plus"
+   ],
+   "rationale": "OQLF : « on peut aussi » [ply] dans au plus, bien plus, de plus, tout au plus ; TLFi note [plys] à la pause. Variation légitime : les deux sont acceptés.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Et en plus, il pleut.",
+      "word": "plus",
+      "variants": [
+       "ply",
+       "plys"
+      ]
+     },
+     {
+      "text": "De plus, Oka chante.",
+      "word": "plus",
+      "variants": [
+       "ply",
+       "plys"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Moi non plus.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-PAUSE": {
+   "category": "plus",
+   "title": "plus (davantage) en fin de groupe ou accentué, « il y a plus » : [plys]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : [plys] devant une pause ou en position accentuée (« économiser plus ») ; toujours dans « il y a plus ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il en faut plus.",
+      "word": "plus",
+      "variants": [
+       "plys"
+      ]
+     },
+     {
+      "text": "Qui en a le plus ?",
+      "word": "plus",
+      "variants": [
+       "plys"
+      ]
+     },
+     {
+      "text": "Il n’en faut pas plus.",
+      "word": "plus",
+      "variants": [
+       "plys"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il n’y en a plus.",
+      "word": "plus"
+     },
+     {
+      "text": "Il est plus grand.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-QUE": {
+   "category": "plus",
+   "title": "plus que (comparaison) : [plys] ou [ply]",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus",
+    "owner 07-A U17 (config/pronunciation-rules.json PLUS-QUE)"
+   ],
+   "rationale": "OQLF : plus est « parfois » [plys] dans plus que ; [ply] reste correct. Le propriétaire a demandé [plys] (07-A U17) : choix du projet, les deux sont acceptés.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il a plus que toi.",
+      "word": "plus",
+      "variants": [
+       "plys",
+       "ply"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il n’a plus que deux billes.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-DE-QUANTITY": {
+   "category": "plus",
+   "title": "plus de (quantité, sans ne) / le plus de : [plys] ou [ply]",
+   "status": "variation (owner choice)",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus",
+    "owner 07-B.1 export 2026-12-08 PS 1202-3 ; Phase 01 gs01.q1/q4"
+   ],
+   "rationale": "OQLF : davantage devant consonne [ply] ; le propriétaire a demandé [plys] pour « plus de » affirmatif et « le plus de » (owner 07-A U07/U15, 07-B.1). Les deux sont des prononciations françaises courantes : les deux sont acceptés (le choix du projet est demandé en premier).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a plus de bananes.",
+      "word": "plus",
+      "variants": [
+       "plys",
+       "ply"
+      ]
+     },
+     {
+      "text": "Où y a-t-il le plus de bananes ?",
+      "word": "plus",
+      "variants": [
+       "plys",
+       "ply"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il ne veut plus de pain.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-PLUS-CONSONANT": {
+   "category": "plus",
+   "title": "plus (davantage, comparatif) devant consonne : [ply]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : « Nous devrions venir plus souvent » [ply].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il est plus grand.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ]
+     },
+     {
+      "text": "Nous devrions venir plus souvent.",
+      "word": "plus",
+      "variants": [
+       "ply"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il en faut plus.",
+      "word": "plus"
+     }
+    ]
+   }
+  },
+  "LR-NUM-SIX-DIX": {
+   "category": "numbers",
+   "title": "six, dix : [sis]/[siz]/[si], [dis]/[diz]/[di] selon l'emploi",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciation/prononciation-des-nombres/prononciation-de-six-et-dix"
+   ],
+   "rationale": "OQLF : déterminant devant consonne [si]/[di], devant voyelle [siz]/[diz] ; pronom, nom, ordinal, fin de groupe [sis]/[dis] ; dates : [sis] toujours possible, [si] devant un mois à consonne, [siz] devant un mois à voyelle ; « pour cent » : les deux ; devant mille/millions : [si]/[di].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a six pommes.",
+      "word": "six",
+      "variants": [
+       "si"
+      ]
+     },
+     {
+      "text": "J’ai dix ans.",
+      "word": "dix",
+      "variants": [
+       "diz"
+      ],
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Il en reste dix.",
+      "word": "dix",
+      "variants": [
+       "dis"
+      ]
+     },
+     {
+      "text": "Le 6 décembre, il pleut.",
+      "word": "6",
+      "variants": [
+       "sis",
+       "si"
+      ]
+     },
+     {
+      "text": "Regarde la page 6.",
+      "word": "6",
+      "variants": [
+       "sis"
+      ]
+     },
+     {
+      "text": "Les cartes de six vont avec le six.",
+      "word": "six",
+      "variants": [
+       "sis"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "C’est la sixième case.",
+      "word": "sixième"
+     },
+     {
+      "text": "Il y a sept pommes.",
+      "word": "sept"
+     }
+    ]
+   }
+  },
+  "LR-NUM-CINQ": {
+   "category": "numbers",
+   "title": "cinq : [sɛ̃k] ; déterminant devant consonne [sɛ̃k] ou [sɛ̃]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23135/la-prononciation/prononciation-des-nombres/prononciation-de-cinq",
+    "owner 07-A U12/U16"
+   ],
+   "rationale": "OQLF : le q se prononce la plupart du temps ; devant consonne après un déterminant numéral, [sɛ̃k] et [sɛ̃] sont tous deux possibles ; pronom, nom, ordinal, dates : [sɛ̃k]. Le projet demande [sɛ̃k] (owner).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a cinq pommes.",
+      "word": "cinq",
+      "variants": [
+       "sɛ̃k",
+       "sɛ̃"
+      ]
+     },
+     {
+      "text": "Dis « cinq », puis le nombre suivant.",
+      "word": "cinq",
+      "variants": [
+       "sɛ̃k"
+      ]
+     },
+     {
+      "text": "J’en ai compté cinq.",
+      "word": "cinq",
+      "variants": [
+       "sɛ̃k"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "C’est le cinquième jour.",
+      "word": "cinquième"
+     }
+    ]
+   }
+  },
+  "LR-NUM-HUIT": {
+   "category": "numbers",
+   "title": "huit : [ɥit], [ɥi] devant consonne (déterminant)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23149/la-prononciation/prononciation-des-nombres/prononciation-de-huit"
+   ],
+   "rationale": "OQLF : t prononcé devant voyelle ou h muet et devant avril, août, octobre ; généralement muet devant consonne.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a huit pommes.",
+      "word": "huit",
+      "variants": [
+       "ɥi"
+      ]
+     },
+     {
+      "text": "Il en reste huit.",
+      "word": "huit",
+      "variants": [
+       "ɥit"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "C’est le huitième jour.",
+      "word": "huitième"
+     }
+    ]
+   }
+  },
+  "LR-NUM-NEUF": {
+   "category": "numbers",
+   "title": "neuf : [nœf], [nœv] devant ans, heures, hommes, autres",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23136/la-prononciation/prononciation-des-nombres/prononciation-de-sept-et-neuf"
+   ],
+   "rationale": "OQLF : f prononcé ; [nœv] devant ans, autres, heures, hommes.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a neuf pommes.",
+      "word": "neuf",
+      "variants": [
+       "nœf"
+      ]
+     },
+     {
+      "text": "Elle a neuf ans.",
+      "word": "neuf",
+      "variants": [
+       "nœv"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il est tout neuf.",
+      "word": "tout"
+     }
+    ]
+   }
+  },
+  "LR-NUM-SEPT": {
+   "category": "numbers",
+   "title": "sept : [sɛt] (p muet, t prononcé)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23136/la-prononciation/prononciation-des-nombres/prononciation-de-sept-et-neuf"
+   ],
+   "rationale": "OQLF : le p de sept ne se prononce pas, le t se prononce.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a sept pommes.",
+      "word": "sept",
+      "variants": [
+       "sɛt"
+      ]
+     },
+     {
+      "text": "Six, sept, huit.",
+      "word": "sept",
+      "variants": [
+       "sɛt"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il y a six pommes.",
+      "word": "six"
+     }
+    ]
+   }
+  },
+  "LR-NUM-VINGT": {
+   "category": "numbers",
+   "title": "vingt : [vɛ̃], [vɛ̃t] devant voyelle et de 21 à 29 ; t muet dans quatre-vingt-x",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23141/la-prononciation/prononciation-des-nombres/prononciation-de-vingt"
+   ],
+   "rationale": "OQLF : t final généralement muet ; prononcé devant voyelle ou h muet et de 21 à 29 ; muet quand vingt est multiplié (81, 92).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a vingt pommes.",
+      "word": "vingt",
+      "variants": [
+       "vɛ̃"
+      ]
+     },
+     {
+      "text": "Il y a vingt amis.",
+      "word": "vingt",
+      "variants": [
+       "vɛ̃t"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il y a dix pommes.",
+      "word": "dix"
+     }
+    ]
+   }
+  },
+  "LR-NUM-DIX-COMPOUND": {
+   "category": "numbers",
+   "title": "dix-sept [disɛt], dix-huit [dizɥit], dix-neuf [diznœf]",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/la-prononciation/prononciation-des-nombres",
+    "https://www.cnrtl.fr/definition/dix"
+   ],
+   "rationale": "TLFi/OQLF : x de dix = [s] dans dix-sept, [z] dans dix-huit et dix-neuf ; dix-huit devant consonne (déterminant) : t muet possible.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a dix-sept billes.",
+      "word": "dix-sept",
+      "variants": [
+       "disɛt"
+      ]
+     },
+     {
+      "text": "Il en reste dix-neuf.",
+      "word": "dix-neuf",
+      "variants": [
+       "diznœf"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il y a dix billes.",
+      "word": "dix"
+     }
+    ]
+   }
+  },
+  "LR-NUM-ORDINAL": {
+   "category": "numbers",
+   "title": "1er, 1re, 2e… : lecture ordinale (premier, deuxième)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/la-prononciation/prononciation-des-nombres",
+    "config/pronunciation-rules.json ORDINAL-DIGITS (07-D.1)"
+   ],
+   "rationale": "Un chiffre suivi de er/re/e/ème se lit comme un ordinal (« 1er » = premier), jamais « un e ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Le 1er jour, Oka chante.",
+      "word": "1er",
+      "spoken": "premier"
+     },
+     {
+      "text": "C’est la 2e case.",
+      "word": "2e",
+      "spoken": "deuxième"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il y a 5 pommes.",
+      "word": "5"
+     }
+    ]
+   }
+  },
+  "LR-NUM-DIGITS": {
+   "category": "numbers",
+   "title": "chiffres : lecture cardinale (5 = cinq)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/la-prononciation/prononciation-des-nombres",
+    "teka_audio/numbers.py"
+   ],
+   "rationale": "Un nombre écrit en chiffres se lit comme le cardinal ; le contexte (six/dix…) s'applique ensuite au mot lu.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il y a 5 pommes.",
+      "word": "5",
+      "spoken": "cinq"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le 1er jour, Oka chante.",
+      "word": "1er"
+     }
+    ]
+   }
+  },
+  "LR-MATH-OPERATOR": {
+   "category": "maths",
+   "title": "opérateurs : plus [plys], moins [mwɛ̃], fois [fwa] entre deux nombres",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus",
+    "https://www.cnrtl.fr/definition/moins"
+   ],
+   "rationale": "Entre deux nombres, plus est l'addition [plys] (OQLF), moins [mwɛ̃] (liaison facultative devant un nombre à voyelle), fois [fwa].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Trois plus un, ça fait quatre.",
+      "word": "plus"
+     },
+     {
+      "text": "Cinq moins deux égale trois.",
+      "word": "moins"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il en faut moins.",
+      "word": "moins"
+     }
+    ]
+   }
+  },
+  "LR-MATH-SYMBOL": {
+   "category": "maths",
+   "title": "symbole mathématique (+ = ×) dans le texte : écrire la lecture orale",
+   "status": "standard",
+   "sources": [
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Le tokeniseur de synthèse ne lit pas les symboles ; la lecture voulue (plus, égale…) doit être écrite dans la narration (norme audio : « Spell out the intended oral reading »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "2 + 2 = 4",
+      "word": "*",
+      "textIssue": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Deux plus deux égale quatre.",
+      "word": "*",
+      "textIssue": false
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-EST": {
+   "category": "homograph",
+   "title": "est : verbe [ɛ] (ou [e]) / nom (point cardinal) [ɛst]",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/est"
+   ],
+   "rationale": "TLFi : est (verbe être) [ɛ] ; est (point cardinal) [ɛst].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Le chat est noir.",
+      "word": "est",
+      "variants": [
+       "ɛ",
+       "e"
+      ]
+     },
+     {
+      "text": "Le soleil se lève à l’est.",
+      "word": "l’ est",
+      "variants": [
+       "lɛst"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Est-ce que tu viens ?",
+      "word": "Est-ce"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-TOUS": {
+   "category": "homograph",
+   "title": "tous : pronom [tus] / déterminant [tu]",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/tout"
+   ],
+   "rationale": "TLFi : tous pronom [tus] (« ils sont tous là ») ; adjectif/déterminant [tu] (« tous les amis »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Ils sont tous là.",
+      "word": "tous",
+      "variants": [
+       "tus"
+      ]
+     },
+     {
+      "text": "Tous les amis chantent.",
+      "word": "Tous",
+      "variants": [
+       "tu"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Tout le monde chante.",
+      "word": "Tout"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-FILS": {
+   "category": "homograph",
+   "title": "fils : enfant [fis] / fils à coudre [fil]",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/fils"
+   ],
+   "rationale": "TLFi : fils (enfant) [fis] ; fils pluriel de fil [fil]. Hors contexte clair : les deux, HUMAN-REVIEW.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Son fils joue.",
+      "word": "fils",
+      "variants": [
+       "fis"
+      ]
+     },
+     {
+      "text": "Les fils sont rouges.",
+      "word": "fils",
+      "variants": [
+       "fis",
+       "fil"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le fil est rouge.",
+      "word": "fil"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-OS": {
+   "category": "homograph",
+   "title": "os : singulier [ɔs], pluriel [o] ou [ɔs]",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/os"
+   ],
+   "rationale": "TLFi : os [ɔs], pluriel [o] (norme), [ɔs] (usage courant) : les deux sont acceptés au pluriel.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Le chien a un os.",
+      "word": "os",
+      "variants": [
+       "ɔs"
+      ]
+     },
+     {
+      "text": "Le chien a deux os.",
+      "word": "os",
+      "variants": [
+       "o",
+       "ɔs"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chien a une balle.",
+      "word": "balle"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-SENS": {
+   "category": "homograph",
+   "title": "sens : nom [sɑ̃s] / verbe sentir [sɑ̃]",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/sens"
+   ],
+   "rationale": "TLFi : sens (nom) [sɑ̃s] ; (je, tu) sens [sɑ̃].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Tu sens la fleur.",
+      "word": "sens",
+      "variants": [
+       "sɑ̃"
+      ]
+     },
+     {
+      "text": "Regarde dans le bon sens.",
+      "word": "sens",
+      "variants": [
+       "sɑ̃s"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Oka sent la fleur.",
+      "word": "sent"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-AS": {
+   "category": "homograph",
+   "title": "as : verbe avoir [a] / nom [ɑs]",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/as"
+   ],
+   "rationale": "TLFi : as (nom) [ɑs] ; tu as [a].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Tu as une balle.",
+      "word": "as",
+      "variants": [
+       "a"
+      ]
+     },
+     {
+      "text": "C’est un as.",
+      "word": "as",
+      "variants": [
+       "ɑs",
+       "as"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il a une balle.",
+      "word": "a"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-ENT": {
+   "category": "homograph",
+   "title": "couvent, président… : verbe (-ent muet) / nom ([ɑ̃])",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/couvent",
+    "https://www.cnrtl.fr/definition/président"
+   ],
+   "rationale": "TLFi : couvent (nom) [kuvɑ̃] ; (elles) couvent [kuv]. Le sujet pluriel décide.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les poules couvent leurs œufs.",
+      "word": "couvent",
+      "variants": [
+       "kuv"
+      ]
+     },
+     {
+      "text": "Le couvent est grand.",
+      "word": "couvent",
+      "variants": [
+       "kuvɑ̃"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les poules mangent.",
+      "word": "mangent"
+     }
+    ]
+   }
+  },
+  "LR-HOMOGRAPH-EN-FAIT": {
+   "category": "homograph",
+   "title": "en fait : [fɛt] (usage) ou [fɛ]",
+   "status": "variation",
+   "sources": [
+    "https://www.cnrtl.fr/definition/fait"
+   ],
+   "rationale": "TLFi : fait [fɛ] ; dans « en fait », le t est souvent prononcé [fɛt].",
+   "examples": {
+    "positive": [
+     {
+      "text": "En fait, Oka dort.",
+      "word": "fait",
+      "variants": [
+       "fɛt",
+       "fɛ"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il en fait deux.",
+      "word": "fait"
+     }
+    ]
+   }
+  },
+  "LR-LEX-EXCEPTION": {
+   "category": "exceptions",
+   "title": "mots à prononciation exceptionnelle (monsieur, femme, second, oignon, album, août, œufs, aiguille…)",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/",
+    "config/lingref/lexicon.json exceptions"
+   ],
+   "rationale": "Prononciation fixée par le dictionnaire (TLFi/CNRTL, OQLF pour août), non déductible de l'orthographe. Chaque entrée cite sa source.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Bonjour monsieur.",
+      "word": "monsieur",
+      "variants": [
+       "məsjø",
+       "msjø"
+      ]
+     },
+     {
+      "text": "La femme chante.",
+      "word": "femme",
+      "variants": [
+       "fam"
+      ]
+     },
+     {
+      "text": "C’est le second.",
+      "word": "second",
+      "variants": [
+       "səɡɔ̃",
+       "sɡɔ̃"
+      ]
+     },
+     {
+      "text": "Il y a des œufs.",
+      "word": "œufs",
+      "variants": [
+       "ø"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "La fleur chante.",
+      "word": "fleur"
+     }
+    ]
+   }
+  },
+  "LR-LEX-CULTURAL": {
+   "category": "cultural",
+   "title": "vocabulaire culturel du corpus (okapi, manguier, tam-tam, pirogue, marmite, natte…)",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/",
+    "config/lingref/lexicon.json cultural"
+   ],
+   "rationale": "Mots de l'environnement des enfants de RDC présents dans la narration ; tous ont une prononciation de dictionnaire.",
+   "examples": {
+    "positive": [
+     {
+      "text": "L’okapi mange.",
+      "word": "l’ okapi",
+      "variants": [
+       "lokapi"
+      ]
+     },
+     {
+      "text": "Le tam-tam sonne.",
+      "word": "tam-tam",
+      "variants": [
+       "tamtam"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat mange.",
+      "word": "chat"
+     }
+    ]
+   }
+  },
+  "LR-PROPER-NAME": {
+   "category": "names",
+   "title": "prénoms des personnages : prononciation voulue non consignée (HUMAN-REVIEW)",
+   "status": "human-review",
+   "sources": [
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Norme audio : « Log intended pronunciations for proper/local names ». Aucune décision du propriétaire ne fixe Oka, Sara, Nino, Malia, Moïse, Lisa : la lecture de synthèse est enregistrée, jamais jugée fautive, et chaque occurrence est listée pour écoute.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Oka chante avec Malia.",
+      "word": "Malia",
+      "human": true
+     },
+     {
+      "text": "Bonjour, Oka !",
+      "word": "Oka",
+      "human": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat chante.",
+      "word": "chat"
+     }
+    ]
+   }
+  },
+  "LR-ONOMATOPOEIA": {
+   "category": "names",
+   "title": "onomatopées et graphies allongées (tchic, tuuut, ding, boum, bêê) : HUMAN-REVIEW",
+   "status": "human-review",
+   "sources": [
+    "owner decision OWN-2026-12-08-07C-AUDIO (config/lexicon.json imitations)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "La graphie code un bruit, pas un mot du dictionnaire ; l'acceptabilité se décide à l'écoute. Les imitations d'animaux restent des imitations par la voix (décision 07-C).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Écoute : « tchic, tuuut ».",
+      "word": "tuuut",
+      "human": true
+     },
+     {
+      "text": "Le chat fait miaou.",
+      "word": "miaou",
+      "human": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat dort.",
+      "word": "dort"
+     }
+    ]
+   }
+  },
+  "LR-LETTER-NAME": {
+   "category": "letters",
+   "title": "nom de lettre (« la lettre R » [ɛʁ]) : jamais le phonème",
+   "status": "standard",
+   "sources": [
+    "owner decision OWN-2026-12-08-PHONEME-NOT-LETTER (config/lexicon.json)",
+    "https://www.cnrtl.fr/definition/e"
+   ],
+   "rationale": "Une lettre nommée se dit avec son nom (TLFi) ; e : [ə] ou [ø].",
+   "examples": {
+    "positive": [
+     {
+      "text": "Touche la lettre R.",
+      "word": "R",
+      "variants": [
+       "ɛʁ"
+      ]
+     },
+     {
+      "text": "Touche la lettre E.",
+      "word": "E",
+      "variants": [
+       "ə",
+       "ø"
+      ]
+     },
+     {
+      "text": "Montre les chats un par un. A-t-il son poisson ?",
+      "word": "A-t-il",
+      "needsVoice": true,
+      "conflict": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il a une balle.",
+      "word": "a"
+     }
+    ]
+   }
+  },
+  "LR-MARKUP-IPA": {
+   "category": "letters",
+   "title": "phonèmes imposés par l'auteur ({ipa:…|mot})",
+   "status": "standard",
+   "sources": [
+    "config/pronunciation-rules.json MARKUP-IPA"
+   ],
+   "rationale": "Choix d'auteur relu : la forme imposée est la forme attendue.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Le {ipa:ʃˈa|chat} dort.",
+      "word": "chat",
+      "markup": true,
+      "variants": [
+       "ʃa"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat dort.",
+      "word": "chat"
+     }
+    ]
+   }
+  },
+  "LR-PHONEME-SLOT": {
+   "category": "letters",
+   "title": "phonème annoncé (« le son sss », « le son « s » ») : son tenu enregistré, jamais le nom de la lettre",
+   "status": "standard",
+   "sources": [
+    "owner decision OWN-2026-12-08-PHONEME-NOT-LETTER (config/lexicon.json)"
+   ],
+   "rationale": "Un phonème enseigné est un son tenu ([sː]) fourni par un enregistrement (ou placeholder d'évaluation), jamais « ès ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Quel nom commence par le son « sss » ?",
+      "word": "sss",
+      "kind": "sustained_sound_slot"
+     },
+     {
+      "text": "Le son « m », comme maman.",
+      "word": "m",
+      "kind": "sustained_sound_slot"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Touche la lettre « s ».",
+      "word": "s"
+     }
+    ]
+   }
+  },
+  "LR-REAL-SOUND-SLOT": {
+   "category": "letters",
+   "title": "son réel ({son:…}) : enregistrement sous licence, jamais synthétisé",
+   "status": "standard",
+   "sources": [
+    "owner decision OWN-2026-12-08-07C-AUDIO (config/lexicon.json imitations)"
+   ],
+   "rationale": "Décision 07-C : la reconnaissance d'animaux utilise de vrais enregistrements.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Écoute {son:animal.chat} !",
+      "word": "*",
+      "markup": true,
+      "kind": "real_sound_slot"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat fait miaou.",
+      "word": "miaou"
+     }
+    ]
+   }
+  },
+  "LR-SOUND-VOWEL": {
+   "category": "letters",
+   "title": "voyelle annoncée comme son (« le son « a » ») : la voyelle",
+   "status": "standard",
+   "sources": [
+    "owner decision OWN-2026-12-08-PHONEME-NOT-LETTER (config/lexicon.json)"
+   ],
+   "rationale": "Une voyelle citée comme son se dit comme le phonème, jamais comme un nom de lettre différent (u = [y]).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Écoute le son « a ».",
+      "word": "a",
+      "variants": [
+       "a"
+      ]
+     },
+     {
+      "text": "Écoute le son « u ».",
+      "word": "u",
+      "variants": [
+       "y"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il a une balle.",
+      "word": "a"
+     }
+    ]
+   }
+  },
+  "LR-SYLLABLE-ORAL": {
+   "category": "letters",
+   "title": "syllabes d'un mot dites une à une : syllabes ORALES (cho-co-la, pas « lat »)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8361457/syllabe",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/24496/la-prononciation/prononciation-de-certaines-lettres/prononciation-du-e-muet",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "La syllabe est une unité de la prononciation : la suite des syllabes dites redonne le mot oral ; une lettre muette du mot (t de chocolat) reste muette dans la dernière syllabe. Norme audio : « isolated consonants without epenthetic schwa ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Écoute : cho, co, lat. Trois tapes : le mot chocolat a trois syllabes.",
+      "word": "lat"
+     },
+     {
+      "text": "Écoute : « ci, tron », deux claps.",
+      "word": "tron"
+     },
+     {
+      "text": "Oui : « to, mate », deux claps.",
+      "word": "to",
+      "needsVoice": true,
+      "conflict": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Oui, non, peut-être.",
+      "word": "non"
+     },
+     {
+      "text": "Pour finir, on enchaîne : marcher, taper, puis tout le monde se repose.",
+      "word": "on"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-DETERMINER": {
+   "category": "liaison",
+   "title": "liaison obligatoire déterminant + nom/adjectif",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : liaison obligatoire dans le groupe du nom, entre le déterminant et le nom ou l'adjectif (« les amis », « aucun intervenant »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les enfants jouent.",
+      "word": "Les",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Il y a deux images.",
+      "word": "deux",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Voici un ami.",
+      "word": "un",
+      "liaison": "obligatory"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les chats jouent.",
+      "word": "Les"
+     },
+     {
+      "text": "Les bananes sont toutes ensemble.",
+      "word": "toutes"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-ADJECTIVE": {
+   "category": "liaison",
+   "title": "liaison obligatoire adjectif antéposé + nom",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : « son premier enfant », « de bons amis », « le gros arbre ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Voici un petit arbre.",
+      "word": "petit",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Ce sont de bons amis.",
+      "word": "bons",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Range les nouveaux animaux.",
+      "word": "nouveaux",
+      "liaison": "obligatory"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il est petit et rond.",
+      "word": "petit"
+     },
+     {
+      "text": "Trois autres arrivent.",
+      "word": "autres"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-PRONOUN": {
+   "category": "liaison",
+   "title": "liaison obligatoire pronom + verbe / pronom + pronom",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : entre un pronom personnel et le verbe (« nous avons », « on apercevait », « ils ont ») et entre deux pronoms (« nous en prendrons »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Ils ont faim.",
+      "word": "Ils",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Nous avons une balle.",
+      "word": "Nous",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "On imite le chat.",
+      "word": "On",
+      "liaison": "obligatory"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Ils chantent.",
+      "word": "Ils"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-PREPOSITION": {
+   "category": "liaison",
+   "title": "liaison obligatoire après une préposition d'une syllabe (dans, chez, sans, sous, en)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : « dans une heure », « sans objectif », « chez eux », « sous une table ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Oka joue dans un jardin.",
+      "word": "dans",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Le chat dort sous un arbre.",
+      "word": "sous",
+      "liaison": "obligatory"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Oka joue dans le jardin.",
+      "word": "dans"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-ADVERB": {
+   "category": "liaison",
+   "title": "liaison obligatoire après « très »",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : liaison obligatoire après un adverbe d'une syllabe qui modifie le mot suivant (« très honnête »). Seul « très » modifie toujours le mot suivant ; bien, moins, tout : facultative ici (LR-LIAISON-OPTIONAL-ADVERB) car leur portée n'est pas déterminable sans analyse syntaxique.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il est très heureux.",
+      "word": "très",
+      "liaison": "obligatory"
+     },
+     {
+      "text": "C’est très important.",
+      "word": "très",
+      "liaison": "obligatory"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il est très content.",
+      "word": "très"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-LOCUTION": {
+   "category": "liaison",
+   "title": "liaison obligatoire dans les locutions (petit à petit, tout à coup, de temps en temps, les uns)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : « petit à petit », « tout à coup », « de haut en bas ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il avance petit à petit.",
+      "word": "petit",
+      "occurrence": 1,
+      "liaison": "obligatory"
+     },
+     {
+      "text": "Tout à coup, il pleut.",
+      "word": "Tout",
+      "liaison": "obligatory"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le petit chat dort.",
+      "word": "petit"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OBLIG-INVERSION": {
+   "category": "liaison",
+   "title": "inversion verbe-pronom (est-il, sont-ils, fait-on) : [t] obligatoire",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/22513/la-prononciation/prononciation-de-certaines-lettres/emploi-du-t-euphonique"
+   ],
+   "rationale": "OQLF : liaison obligatoire entre le verbe et le pronom (« Peut-on y aller ? ») ; le t s'entend.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Où est-il ?",
+      "word": "est-il"
+     },
+     {
+      "text": "Que fait-on maintenant ?",
+      "word": "fait-on"
+     },
+     {
+      "text": "Que fait-on avant de manger ?",
+      "word": "fait-on",
+      "needsVoice": true
+     },
+     {
+      "text": "Que sent-il dans son ventre ?",
+      "word": "sent-il"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Où va-t-il ?",
+      "word": "va-t-il"
+     }
+    ]
+   }
+  },
+  "LR-T-EUPHONIQUE": {
+   "category": "liaison",
+   "title": "t euphonique (a-t-il, va-t-elle) : [t] prononcé",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/22513/la-prononciation/prononciation-de-certaines-lettres/emploi-du-t-euphonique"
+   ],
+   "rationale": "OQLF : le t euphonique est exigé quand le verbe finit par e ou a ; il se prononce.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Où va-t-il ?",
+      "word": "va-t-il"
+     },
+     {
+      "text": "Combien y a-t-il de pommes ?",
+      "word": "a-t-il"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Où est-il ?",
+      "word": "est-il"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-ET": {
+   "category": "liaison",
+   "title": "liaison interdite après « et »",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+   ],
+   "rationale": "OQLF : « un garçon et une fille », « économiser et investir ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Un chat et un chien.",
+      "word": "et",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Un chat ou un chien.",
+      "word": "ou"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-PUNCT": {
+   "category": "liaison",
+   "title": "liaison interdite après une ponctuation",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+   ],
+   "rationale": "OQLF : « Hommes, femmes, enfants, tous appréciaient ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les chats, une poule et un chien.",
+      "word": "chats",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les chats et une poule.",
+      "word": "Les"
+     },
+     {
+      "text": "Oka dit « à toi, puis à moi ».",
+      "word": "dit"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-SINGULAR": {
+   "category": "liaison",
+   "title": "liaison interdite après un nom (ou adjectif) singulier",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+   ],
+   "rationale": "OQLF : « Le chat était sorti », « un repas infect », « le poulet et le homard ». Devant « et », un mot singulier ne se lie pas (OQLF : « le poulet et le homard »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Le chat a faim.",
+      "word": "chat",
+      "liaison": "forbidden"
+     },
+     {
+      "text": "Un repas immense arrive.",
+      "word": "repas",
+      "liaison": "forbidden"
+     },
+     {
+      "text": "L’ananas a des feuilles.",
+      "word": "L’ananas",
+      "liaison": "forbidden"
+     },
+     {
+      "text": "Regarde en haut et en bas.",
+      "word": "haut",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les chats ont faim.",
+      "word": "chats"
+     },
+     {
+      "text": "On le met avant de dormir.",
+      "word": "met"
+     },
+     {
+      "text": "Les feuilles tombent et volent.",
+      "word": "tombent"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-H-ASPIRE": {
+   "category": "liaison",
+   "title": "liaison interdite devant h aspiré",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/22203/la-prononciation/prononciation-de-certaines-lettres/la-prononciation-du-h-aspire"
+   ],
+   "rationale": "OQLF : « les hublots », « Ses paroles m'ont heurté ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les haricots sont verts.",
+      "word": "Les",
+      "liaison": "forbidden"
+     },
+     {
+      "text": "Le hibou est en haut.",
+      "word": "en",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les hommes chantent.",
+      "word": "Les"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-NUMERAL": {
+   "category": "liaison",
+   "title": "liaison interdite devant onze, huit (numéraux)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+   ],
+   "rationale": "OQLF : « avait onze ans », « les onzième et douzième étages ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les huit enfants chantent.",
+      "word": "Les",
+      "liaison": "forbidden"
+     },
+     {
+      "text": "Les onze enfants chantent.",
+      "word": "Les",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les deux enfants chantent.",
+      "word": "Les"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-YW": {
+   "category": "liaison",
+   "title": "liaison interdite devant certains mots en [j] ou [w] (oui, yaourt, ouistiti)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+   ],
+   "rationale": "OQLF : « un yacht », « ces yogourts », « des ouï-dire ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les yaourts sont frais.",
+      "word": "Les",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Les yeux sont bleus.",
+      "word": "Les"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-TU-VERB": {
+   "category": "liaison",
+   "title": "liaison interdite après un verbe à la 2e personne en -s",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites",
+    "Phase 01 owner ui.tuto.3"
+   ],
+   "rationale": "OQLF : « tu aimes aller au cinéma ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Tu sais utiliser la souris.",
+      "word": "sais",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il sait utiliser la souris.",
+      "word": "sait"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-PREP": {
+   "category": "liaison",
+   "title": "liaison interdite après vers, hors, selon, à travers",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
+   ],
+   "rationale": "OQLF : pas de liaison après hors et vers ; jamais après selon et à travers.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il va vers un arbre.",
+      "word": "vers",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il va dans un arbre.",
+      "word": "dans"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-PLURAL": {
+   "category": "liaison",
+   "title": "liaison facultative après un nom pluriel",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : « des histoires effrayantes », « Mes amis étaient » : facultative ; le projet ne la fait pas (clarté), les deux sont acceptés.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les enfants arrivent.",
+      "word": "enfants",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat arrive.",
+      "word": "chat"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-ETRE": {
+   "category": "liaison",
+   "title": "liaison facultative après être (est, c'est, sont, était)",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : facultative après certains verbes courants, surtout être (« Jocelyn était heureux »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "C’est un chat.",
+      "word": "c’ est",
+      "liaison": "optional"
+     },
+     {
+      "text": "Ils sont ici.",
+      "word": "sont",
+      "liaison": "optional"
+     },
+     {
+      "text": "Tu as entendu le chat.",
+      "word": "as",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "C’est le chat.",
+      "word": "c’ est"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-VERB": {
+   "category": "liaison",
+   "title": "liaison facultative après un verbe conjugué",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : facultative après les auxiliaires et certains verbes courants.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il fait un gâteau.",
+      "word": "fait",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il fait le gâteau.",
+      "word": "fait"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-INFINITIVE": {
+   "category": "liaison",
+   "title": "liaison facultative après un infinitif en -er",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : « J'aurais préféré souper ailleurs ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il faut aller à la maison.",
+      "word": "aller",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il faut aller le voir.",
+      "word": "aller"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-CONJ": {
+   "category": "liaison",
+   "title": "liaison facultative après quand, mais, dont, soit",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : « Quand il est arrivé », « mais elle avait ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Quand il pleut, Oka rentre.",
+      "word": "Quand",
+      "liaison": "optional"
+     },
+     {
+      "text": "Il pleut, mais il fait chaud.",
+      "word": "mais",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Quand le chat dort, Oka rentre.",
+      "word": "Quand"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-ADVERB": {
+   "category": "liaison",
+   "title": "liaison facultative après pas, jamais, toujours, trop, beaucoup, bien, moins, tout",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : « trop important » ; « pas encore » : facultative.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Pas encore.",
+      "word": "Pas",
+      "liaison": "optional"
+     },
+     {
+      "text": "C’est trop important.",
+      "word": "trop",
+      "liaison": "optional"
+     },
+     {
+      "text": "Écoute bien avant de répondre.",
+      "word": "bien",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Pas maintenant.",
+      "word": "Pas"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-PREPOSITION": {
+   "category": "liaison",
+   "title": "liaison facultative après une préposition de plusieurs syllabes (après, avant, depuis, pendant)",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "OQLF : « après avoir déposé », « devant elle ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il joue après un repas.",
+      "word": "après",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il joue après le repas.",
+      "word": "après"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-LOCUTION": {
+   "category": "liaison",
+   "title": "liaison facultative dans pas à pas, mot à mot, nez à nez",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "Locutions dont la lecture varie ; les deux réalisations sont acceptées.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il avance pas à pas.",
+      "word": "pas",
+      "occurrence": 1,
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il avance petit à petit.",
+      "word": "petit",
+      "occurrence": 1
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-OPTIONAL-PROPER-NAME": {
+   "category": "liaison",
+   "title": "liaison facultative devant un prénom (hors déterminant)",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-plus"
+   ],
+   "rationale": "OQLF : pas de liaison avec plus devant un nom propre ; ailleurs l'usage varie (« chez Oka ») : les deux sont acceptées.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il va chez Oka.",
+      "word": "chez",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il va chez eux.",
+      "word": "chez"
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-UNCLASSIFIED": {
+   "category": "liaison",
+   "title": "consonne de liaison possible, contexte non classé : facultative",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+   ],
+   "rationale": "Quand le contexte n'est classé par aucune règle, la liaison est traitée comme facultative : les deux réalisations sont acceptées (jamais une faute automatique).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les filles mangent ensemble.",
+      "word": "mangent",
+      "liaison": "optional"
+     },
+     {
+      "text": "Oka dit « à toi, puis à moi ».",
+      "word": "dit",
+      "liaison": "optional"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il mange ensemble.",
+      "word": "mange"
+     }
+    ]
+   }
+  },
+  "LR-SCHWA-OPTIONAL": {
+   "category": "schwa",
+   "title": "e muet facultatif (chute possible si elle ne crée pas trois consonnes)",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/24496/la-prononciation/prononciation-de-certaines-lettres/prononciation-du-e-muet"
+   ],
+   "rationale": "OQLF : le e muet n'est généralement pas prononcé en finale ou après voyelle ; il est prononcé pour éviter trois consonnes, quand il est accentué ou en registre soutenu. La chute est une VARIANTE, jamais une faute.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Merci monsieur.",
+      "word": "monsieur",
+      "variants": [
+       "məsjø",
+       "msjø"
+      ]
+     }
+    ],
+    "negative": [
+     {
+      "text": "La femme chante.",
+      "word": "femme"
+     }
+    ]
+   }
+  },
+  "LR-SCHWA-KEPT": {
+   "category": "schwa",
+   "title": "e muet maintenu (trois consonnes, accentué, que interrogatif)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/24496/la-prononciation/prononciation-de-certaines-lettres/prononciation-du-e-muet"
+   ],
+   "rationale": "OQLF : « Prenez votre temps », « Tiens-le bien ! », « Que veux-tu ? ».",
+   "examples": {
+    "positive": [
+     {
+      "text": "Redis-le.",
+      "word": "Redis-le",
+      "needsVoice": true
+     },
+     {
+      "text": "Bonjour monsieur.",
+      "word": "monsieur",
+      "needsVoice": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "La femme chante.",
+      "word": "femme"
+     }
+    ]
+   }
+  },
+  "LR-SCHWA-EPENTHETIC": {
+   "category": "schwa",
+   "title": "e muet ajouté possible après groupe consonne + liquide devant consonne (arbre vert)",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/24496/la-prononciation/prononciation-de-certaines-lettres/prononciation-du-e-muet"
+   ],
+   "rationale": "OQLF : un e peut apparaître entre deux mots sans être écrit (« un film d'horreur ») : variante acceptée.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Un arbre vert.",
+      "word": "arbre",
+      "needsVoice": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Un arbre est là.",
+      "word": "arbre",
+      "needsVoice": true
+     }
+    ]
+   }
+  },
+  "LR-SILENT-FINAL": {
+   "category": "silent",
+   "title": "lettres finales muettes (s, x, t, d, p, -er, e)",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/24496/la-prononciation/prononciation-de-certaines-lettres/prononciation-du-e-muet"
+   ],
+   "rationale": "Les consonnes finales d'écriture ne se prononcent généralement pas (hors liaison) ; e final muet (OQLF). Notes d'information : la justesse ne consiste pas à prononcer toutes les lettres.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Les petits chats.",
+      "word": "chats",
+      "needsVoice": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le sac.",
+      "word": "sac",
+      "needsVoice": true
+     }
+    ]
+   }
+  },
+  "LR-H-INITIAL": {
+   "category": "silent",
+   "title": "h initial : muet (élision, liaison) ou aspiré (ni l'un ni l'autre)",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/22203/la-prononciation/prononciation-de-certaines-lettres/la-prononciation-du-h-aspire",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23078/la-prononciation/prononciation-de-certaines-lettres/mots-commencant-par-un-h-muet"
+   ],
+   "rationale": "OQLF : aucun h ne se prononce ; le h aspiré bloque élision et liaison.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Le hibou dort.",
+      "word": "hibou",
+      "needsVoice": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat dort.",
+      "word": "chat",
+      "needsVoice": true
+     }
+    ]
+   }
+  },
+  "LR-SILENT-ENT-VERB": {
+   "category": "silent",
+   "title": "désinence -ent des verbes (3e pers. pluriel) muette",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/-ent",
+    "https://www.cnrtl.fr/definition/couvent"
+   ],
+   "rationale": "La terminaison -ent du présent (« ils chantent ») ne se prononce pas.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Ils chantent.",
+      "word": "chantent"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le vent souffle.",
+      "word": "vent"
+     },
+     {
+      "text": "Qui sent avec son nez ?",
+      "word": "sent"
+     }
+    ]
+   }
+  },
+  "LR-ELISION": {
+   "category": "elision",
+   "title": "élision écrite (l', d', qu', n'…) : un seul groupe phonique",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/21737/lorthographe/elision-et-apostrophe/elision-obligatoire"
+   ],
+   "rationale": "OQLF : élision obligatoire de le, la, de, je, me, te, se, ne, que, ce… devant voyelle ou h muet.",
+   "examples": {
+    "positive": [
+     {
+      "text": "L’enfant joue.",
+      "word": "L’ enfant",
+      "elision": "l'"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat joue.",
+      "word": "Le"
+     }
+    ]
+   }
+  },
+  "LR-ELISION-REQUIRED": {
+   "category": "elision",
+   "title": "élision obligatoire non écrite (« le enfant ») : défaut du texte",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/21737/lorthographe/elision-et-apostrophe/elision-obligatoire"
+   ],
+   "rationale": "OQLF : élision obligatoire devant voyelle ou h muet.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Regarde le enfant.",
+      "word": "le",
+      "textIssue": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Regarde le hibou.",
+      "word": "le",
+      "textIssue": false
+     },
+     {
+      "text": "Compte de un à dix.",
+      "word": "de",
+      "textIssue": false
+     },
+     {
+      "text": "Regarde le E.",
+      "word": "le",
+      "textIssue": false
+     }
+    ]
+   }
+  },
+  "LR-ELISION-FORBIDDEN": {
+   "category": "elision",
+   "title": "élision interdite devant h aspiré, huit, onze, oui",
+   "status": "standard",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/21745/lorthographe/elision-et-apostrophe/elision-interdite"
+   ],
+   "rationale": "OQLF : pas d'élision devant h aspiré, huit, onze, oui… (« le huit », « le hibou »).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Regarde le hibou.",
+      "word": "le"
+     },
+     {
+      "text": "Regarde l’hibou.",
+      "word": "l’ hibou",
+      "textIssue": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Regarde l’enfant.",
+      "word": "l’ enfant"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-SENTENCE": {
+   "category": "pause",
+   "title": "pause de fin de phrase (. ? !) : requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Une phrase se termine par une pause audible (politique de pause par niveau).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Oka chante. Il danse.",
+      "word": "chante",
+      "pause": "sentence"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Oka chante et danse.",
+      "word": "chante"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-COLON": {
+   "category": "pause",
+   "title": "pause après les deux-points de consigne : requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Consigne + deux-points : pause (politique 07-D).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Écoute : le chat.",
+      "word": "Écoute",
+      "pause": "colon"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Écoute le chat.",
+      "word": "Écoute"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-SEMICOLON": {
+   "category": "pause",
+   "title": "pause au point-virgule : requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Point-virgule : pause moyenne.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il pleut ; Oka rentre.",
+      "word": "pleut",
+      "pause": "semicolon"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il pleut, Oka rentre.",
+      "word": "pleut",
+      "pause": "comma"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-QUOTE": {
+   "category": "pause",
+   "title": "pause autour d'un mot cité court (« … ») ou d'un enregistrement",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Le mot cité est détaché (politique 07-D : quote ≤ 3 mots ; créneau d'enregistrement isolé).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Dis « chat » doucement.",
+      "word": "Dis",
+      "pause": "quote"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Dis chat doucement.",
+      "word": "Dis"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-ENUMERATION": {
+   "category": "pause",
+   "title": "pause entre les éléments d'une énumération : requise ; pas de pause avant « et » final",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Liste d'éléments courts : pause à chaque virgule (owner 07-B ; 07-D : « X et Y » final = deux éléments sans pause à et).",
+   "examples": {
+    "positive": [
+     {
+      "text": "On revoit quatre lettres : M, L, S et R.",
+      "word": "M",
+      "pause": "enumeration"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il pleut, et le jardin a soif.",
+      "word": "pleut",
+      "pause": "comma"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-COUNTING": {
+   "category": "pause",
+   "title": "pause entre les nombres d'un comptage : requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Comptage « un, deux, trois » : pause à chaque virgule.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Un, deux, trois.",
+      "word": "Un",
+      "pause": "counting"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Un chat dort.",
+      "word": "Un"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-ELLIPSIS": {
+   "category": "pause",
+   "title": "pause de suspension (…) : requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Points de suspension : pause.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il compte… et il trouve.",
+      "word": "compte",
+      "pause": "ellipsis"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il compte et il trouve.",
+      "word": "compte"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-MICRO": {
+   "category": "pause",
+   "title": "micro-pause recommandée (après « Où » initial, après un nom de lettre) : non requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Owner 07-A U07/U18/U19 : toute petite pause ; recommandée, non exigée.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Où est le chat ?",
+      "word": "Où",
+      "pause": "micro"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Le chat est où ?",
+      "word": "chat"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-EXPLICIT": {
+   "category": "pause",
+   "title": "pause explicite de la narration ({pause:ms}) : requise",
+   "status": "standard",
+   "sources": [
+    "config/pronunciation-rules.json MARKUP-PAUSE",
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)"
+   ],
+   "rationale": "Pause imposée par l'auteur dans la balise de narration.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Écoute {pause:300} le chat.",
+      "word": "Écoute",
+      "markup": true,
+      "pause": "explicit"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Écoute le chat.",
+      "word": "Écoute"
+     }
+    ]
+   }
+  },
+  "LR-PAUSE-COMMA": {
+   "category": "pause",
+   "title": "virgule ordinaire : pause courte possible, non requise",
+   "status": "standard",
+   "sources": [
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "rationale": "Les virgules ordinaires ne sont pas découpées (owner 07-A : « rythme peu naturel ») : la pause propre du modèle suffit.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Il pleut, et le jardin a soif.",
+      "word": "pleut",
+      "pause": "comma"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il pleut et le jardin a soif.",
+      "word": "pleut"
+     }
+    ]
+   }
+  },
+  "LR-RHYTHM-GRADE": {
+   "category": "pause",
+   "title": "rythme selon le niveau (PS lent et clair, MS enchaîné court, GS phrasé naturel)",
+   "status": "standard",
+   "sources": [
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)",
+    "tools/audio-prep/config/pauses.json (owner 07-A U07/U18/U19; pause policy 07-D)"
+   ],
+   "rationale": "Norme audio : « Prefer slower clear PS prompts, short connected sequences for MS and natural purposeful phrasing for GS » ; pauses planifiées par niveau (config/pauses.json).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Oka chante.",
+      "word": "*"
+     }
+    ],
+    "negative": []
+   }
+  },
+  "LR-FOREIGN-PHONE": {
+   "category": "exceptions",
+   "title": "phones étrangers dans la demande de synthèse (espeak a lu le mot en anglais : « coud » [kaʊd], « pull » [pʊl], « ding » [dɪŋ])",
+   "status": "standard",
+   "sources": [
+    "https://www.cnrtl.fr/definition/coudre",
+    "https://www.cnrtl.fr/definition/pull",
+    "tools/audio-prep/teka_audio/lingref/phones.py INVENTORY"
+   ],
+   "rationale": "Un texte français se lit avec les phonèmes du français ; un symbole hors de l'inventaire français (ɪ ʊ ʌ æ…) signale que le phonétiseur a appliqué des règles anglaises. Toujours un défaut de la demande (la forme française attendue est donnée quand une règle la connaît).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Elle coud un bouton.",
+      "word": "coud",
+      "needsVoice": true
+     },
+     {
+      "text": "Mets ton pull.",
+      "word": "pull",
+      "needsVoice": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Elle coupe un bouton.",
+      "word": "coupe",
+      "needsVoice": true
+     }
+    ]
+   }
+  },
+  "LR-HIATUS-GLIDE": {
+   "category": "silent",
+   "title": "glide de transition [j] après [i] devant voyelle (« outil‿aide » [utijɛd]) : accepté",
+   "status": "variation",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/la-prononciation/phenomenes-phonetiques"
+   ],
+   "rationale": "Entre [i] final et une voyelle initiale, un [j] de transition s'entend naturellement (hiatus) ; ce n'est pas une consonne finale prononcée.",
+   "examples": {
+    "positive": [
+     {
+      "text": "Un outil aide à faire un travail.",
+      "word": "outil",
+      "needsVoice": true
+     }
+    ],
+    "negative": [
+     {
+      "text": "Un outil pour jardiner.",
+      "word": "outil",
+      "needsVoice": true
+     }
+    ]
+   }
+  },
+  "LR-LIAISON-FORBIDDEN-NUMBER-NAME": {
+   "category": "liaison",
+   "title": "pas de liaison après un nom de nombre devant « et » / « ou » (« trois et quatre », « deux ou trois »)",
+   "status": "standard (by analogy; French listener to confirm)",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciation/prononciation-des-nombres/prononciation-de-six-et-dix",
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+   ],
+   "rationale": "Un nombre employé comme nom ou pronom (comptage « un, deux, trois et quatre ») n'est pas un déterminant : l'OQLF donne pour six/dix pronoms ou noms la forme sans consonne de liaison ([sis], [dis]) ; par analogie, deux/trois/vingt devant « et »/« ou » se disent sans [z]/[t]. Pas de liaison non plus après « et » (OQLF).",
+   "examples": {
+    "positive": [
+     {
+      "text": "Un, deux, trois et quatre.",
+      "word": "trois",
+      "liaison": "forbidden"
+     },
+     {
+      "text": "Prends deux ou trois billes.",
+      "word": "deux",
+      "liaison": "forbidden"
+     }
+    ],
+    "negative": [
+     {
+      "text": "Il y a trois amis.",
+      "word": "trois"
+     }
+    ]
+   }
+  }
+ }
+}
