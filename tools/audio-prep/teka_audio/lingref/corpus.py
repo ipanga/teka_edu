@@ -97,7 +97,8 @@ def run(content, out, ev, rules_only=False):
                 conflicts.append(dict(c, mediaId=t["mediaId"], grade=t["grade"], text=t["text"], file=t["file"],
                                       in07dSet=rec["in07dSet"], in07d1Candidates=rec["in07d1Candidates"]))
             for hr in ex["humanReview"]:
-                human[(hr["rule_id"], hr["surface"].lower())].append(t["mediaId"])
+                form = hr["surface"].lower().replace("’", "'").split("'")[-1]
+                human[(hr["rule_id"], form)].append(t["mediaId"])
             for ti in ex["textIssues"]:
                 issues.append(dict(ti, mediaId=t["mediaId"], text=t["text"]))
     by_cat = Counter()

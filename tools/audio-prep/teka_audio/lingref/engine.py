@@ -965,7 +965,7 @@ def build(text, grade, markup=None, planner=None, policy=PAUSES):
                                   "synthesis_rule": w.synth_rule,
                                   "source_url": RULES[rid]["sources"][0] if rid in RULES else None})
         # inversion check
-        if inv is not None and inv.check and w.requested is not None:
+        if inv is not None and inv.check and w.requested is not None and not P.foreign(w.requested):
             pr = last_part(w.norm)
             pp_ = pron_phones(pr)
             rq = w.requested[:-1] if w.requested and w.requested[-1] in LIAISON_CONS and lcls != "none" and \
