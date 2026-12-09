@@ -471,9 +471,10 @@ export type ReleaseInputs = {
   baselineEdition?: 2;
   /**
    * Phase 07-D, every build that is not a first release: the release manifests (sha256) it was checked against, the
-   * installed-but-unpublished media manifests and the new lesson keys the operator declared. Absent on first releases.
+   * installed-but-unpublished releases (release-manifest digests) and the new lesson keys the operator declared.
+   * Absent on first releases.
    */
-  history?: { releaseManifests: string[]; unpublishedMediaManifests: string[]; newKeys: string[] };
+  history?: { releaseManifests: string[]; unpublishedReleases: string[]; newKeys: string[] };
 };
 
 export type BuilderProvenance = { commit: string; dirty: boolean };
@@ -702,8 +703,8 @@ export type BuildMonthOptions = {
   baselineEdition?: BaselineEdition;
   /** Phase 07-D: release manifests of every package installed in the prior store (required unless first release). */
   releases?: readonly ReleaseHistoryEntry[];
-  /** Phase 07-D: media-manifest digests of installed packages that were never published (explicit, recorded). */
-  unpublishedMediaManifests?: readonly string[];
+  /** Phase 07-D: release-manifest digests of installed packages that were never published (explicit, recorded). */
+  unpublishedReleases?: readonly string[];
   /** Phase 07-D: lesson keys of the month that are new (absent from the ledger) on purpose (explicit, recorded). */
   newKeys?: readonly string[];
 };
@@ -807,42 +808,71 @@ export function releaseManifestFrom(bytes: Buffer): ReleaseHistoryEntry {
 }
 
 /**
- * Phase 07-D (TD-31, stale ledger): a build that is not a first release must be given the release manifests of the
- * packages already installed in the release store (--release-manifest), and the ledger must contain every edition
- * they appended, with the same pin. The release store is append-only, so it is the anchor: every release-schema
- * manifest among the prior manifests must belong to one of the given release manifests (or be declared, by its
- * digest, as installed but never published). A ledger older than the newest release (e.g. a pre-edition-2 September
- * ledger once the edition-2 package is in the store) is therefore refused, and so is an incomplete set of release
- * manifests. Returns null when consistent, else the refusal code and detail (keys, versions and digest prefixes only).
+ * Phase 07-D (TD-31, stale ledger; review MINOR-6/8): a build that is not a first release is anchored on the release
+ * manifests of the packages installed in the release store. `install` copies each package's release-manifest.json into
+ * the store as `release-<sha256>.json` (immutable); `--prior-store` reads them all (releasesOfStore), and
+ * `--release-manifest` adds manifests of packages installed before that (legacy stores). Releases are keyed by their
+ * OWN digest, never by the media-manifest digest: two text-only corrections that share one media manifest are two
+ * releases, both required. The ledger must contain every edition of every release that is not declared unpublished
+ * (by its release-manifest digest), with the same pin; every release-schema media manifest of the prior set must belong
+ * to at least one release. Returns null when consistent, else the refusal code and detail (keys, versions and digest
+ * prefixes only).
  */
 export function releaseHistoryIssues(o: {
   ledger: readonly LedgerEntry[];
   prior: readonly PriorManifest[];
   releases: readonly ReleaseHistoryEntry[];
-  unpublishedMediaManifests: readonly string[];
+  unpublishedReleases: readonly string[];
 }): { code: string; detail: string } | null {
-  if (o.releases.length === 0) return { code: "release_history_required", detail: "--release-manifest <abs release-manifest.json> of every package installed in the release store" };
+  if (o.releases.length === 0) return { code: "release_history_required", detail: "no release manifest in the prior store (release-<sha256>.json) nor --release-manifest" };
   const priorSha = new Set(o.prior.map((p) => p.sha256));
   const foreign = o.releases.filter((r) => !priorSha.has(r.mediaManifestSha256)).map((r) => `${r.sha256.slice(0, 12)}:media_${r.mediaManifestSha256.slice(0, 12)}_not_in_prior`);
   if (foreign.length > 0) return { code: "release_manifest_unknown", detail: foreign.slice(0, 8).join(" ") };
+  const known = new Set(o.releases.map((r) => r.sha256));
+  const badDecl = o.unpublishedReleases.filter((d) => !known.has(d)).map((d) => d.slice(0, 12));
+  if (badDecl.length > 0) return { code: "release_unpublished_invalid", detail: `${badDecl.slice(0, 8).join(" ")}: not the digest of a release manifest of this history` };
   const covered = new Set(o.releases.map((r) => r.mediaManifestSha256));
-  const releasePrior = new Set(o.prior.filter((p) => p.release).map((p) => p.sha256));
-  const badDecl = o.unpublishedMediaManifests.filter((d) => !/^[0-9a-f]{64}$/.test(d) || !releasePrior.has(d) || covered.has(d)).map((d) => d.slice(0, 12));
-  if (badDecl.length > 0) return { code: "release_unpublished_invalid", detail: `${badDecl.slice(0, 8).join(" ")}: not an uncovered release manifest of the prior store` };
-  const declared = new Set(o.unpublishedMediaManifests);
-  const missing = [...releasePrior].filter((d) => !covered.has(d) && !declared.has(d)).sort();
-  if (missing.length > 0) return { code: "release_manifest_missing", detail: missing.slice(0, 8).map((d) => `media_${d.slice(0, 12)}`).join(" ") };
+  const missing = o.prior.filter((p) => p.release && !covered.has(p.sha256)).map((p) => p.sha256).sort();
+  if (missing.length > 0) return { code: "release_manifest_missing", detail: [...new Set(missing)].slice(0, 8).map((d) => `media_${d.slice(0, 12)}`).join(" ") };
+  const declared = new Set(o.unpublishedReleases);
   const pins = new Map<string, string>(o.ledger.map((p) => [`${p.lessonKey}@${p.versionNo}`, p.contentPin]));
   const stale: string[] = [];
-  for (const r of o.releases)
+  for (const r of o.releases) {
+    if (declared.has(r.sha256)) continue;
     for (const l of r.lessons) {
       const k = `${l.lessonKey}@${l.versionNo}`;
       const have = pins.get(k);
       if (have === undefined) stale.push(`${k}:missing`);
       else if (have !== l.contentPin) stale.push(`${k}:pin_differs`);
     }
+  }
   if (stale.length > 0) return { code: "ledger_stale", detail: [...new Set(stale)].sort().slice(0, 12).join(" ") };
   return null;
+}
+
+/** Store file name of an installed release manifest (a plain root file: the media backup keeps it as a root file). */
+export const releaseFileName = (sha: string) => `release-${sha}.json`;
+const RELEASE_FILE = /^release-([0-9a-f]{64})\.json$/;
+
+/** Every installed release manifest of a store; each file name must be the digest of its bytes. */
+export function releasesOfStore(store: string): ReleaseHistoryEntry[] {
+  const out: ReleaseHistoryEntry[] = [];
+  for (const name of readdirSync(store).sort()) {
+    if (!name.startsWith("release-")) continue;
+    const m = RELEASE_FILE.exec(name);
+    if (!m || !lstatSync(path.join(store, name)).isFile()) refuse("prior_store_invalid", name.slice(0, 24));
+    const r = releaseManifestFrom(readFileSync(path.join(store, name)));
+    if (r.sha256 !== m![1]) refuse("prior_store_invalid", `${name.slice(0, 20)}: digest differs from its name`);
+    out.push(r);
+  }
+  return out;
+}
+
+/** Distinct releases by release-manifest digest (a store entry and a --release-manifest may name the same one). */
+export function uniqueReleases(rs: readonly ReleaseHistoryEntry[]): ReleaseHistoryEntry[] {
+  const m = new Map<string, ReleaseHistoryEntry>();
+  for (const r of rs) if (!m.has(r.sha256)) m.set(r.sha256, r);
+  return [...m.values()].sort((a, b) => (a.sha256 < b.sha256 ? -1 : 1));
 }
 
 /**
@@ -896,13 +926,13 @@ export async function buildMonth(o: BuildMonthOptions) {
       if (missing.length > 0) refuse("baseline_ledger_missing", missing.join(" "));
     }
   }
-  const releases = o.releases ?? [];
-  const unpublished = o.unpublishedMediaManifests ?? [];
+  const releases = uniqueReleases(o.releases ?? []);
+  const unpublished = o.unpublishedReleases ?? [];
   const newKeys = o.newKeys ?? [];
-  if (o.firstRelease && (releases.length > 0 || unpublished.length > 0 || newKeys.length > 0)) refuse("first_release_conflict", "--release-manifest / --unpublished-media-manifest / --new-key with --first-release");
+  if (o.firstRelease && (releases.length > 0 || unpublished.length > 0 || newKeys.length > 0)) refuse("first_release_conflict", "--release-manifest / --unpublished-release / --new-key with --first-release");
   // Phase 07-D (TD-31): the ledger must be at least as new as every release installed in the store.
   if (!o.firstRelease) {
-    const hi = releaseHistoryIssues({ ledger: o.ledger, prior: o.prior, releases, unpublishedMediaManifests: unpublished });
+    const hi = releaseHistoryIssues({ ledger: o.ledger, prior: o.prior, releases, unpublishedReleases: unpublished });
     if (hi) refuse(hi.code, hi.detail);
   }
   // Flag: edition 2 as the correction of edition 1. Default: the edition the ledger already holds (MAJOR-1).
@@ -973,7 +1003,7 @@ export async function buildMonth(o: BuildMonthOptions) {
     ...(baselineFlag ? { baselineEdition: 2 as const } : {}),
     ...(o.firstRelease
       ? {}
-      : { history: { releaseManifests: [...new Set(releases.map((r) => r.sha256))].sort(), unpublishedMediaManifests: [...new Set(unpublished)].sort(), newKeys: [...new Set(newKeys)].sort() } }),
+      : { history: { releaseManifests: [...new Set(releases.map((r) => r.sha256))].sort(), unpublishedReleases: [...new Set(unpublished)].sort(), newKeys: [...new Set(newKeys)].sort() } }),
   };
   const written = await writePackage(o.out, assembled, inputs, o.ledger);
   return { ...written, editions: assembled.editions.length, corrections: assembled.editions.filter((e) => e.supersedes).length, unchanged: assembled.unchanged.length, assets: assembled.media.length };

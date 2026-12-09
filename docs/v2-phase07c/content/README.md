@@ -41,8 +41,10 @@ transform to the version-1 sources; they are not recovered originals. They repro
 The canonical published JSON exported from the DB is in `baseline-edition-2/`. The pins are in
 `scripts/v2/september.ts` (`SEPTEMBER_BASELINE_EDITION_2`).
 
-**Builder.** `cli.ts build --month september --baseline-edition 2 --ledger … --prior-manifest …` builds the edition-2
-correction package: each baseline becomes version 2 superseding version 1, `resume_allowed`. It refuses:
+**Builder.** `cli.ts build --month september --baseline-edition 2 --ledger <pins.json> --prior-store <release store>`
+(Phase 07-D syntax: the store holds the September package and its `release-<sha256>.json`, written by `install`; a
+September package installed before Phase 07-D adds `--release-manifest <its release-manifest.json>`; see
+`docs/v2-phase07b/ops/PACKAGE-BUILDER.md` §0c) builds the edition-2 correction package: each baseline becomes version 2 superseding version 1, `resume_allowed`. It refuses:
 
 - another month (usage);
 - `--first-release`;
