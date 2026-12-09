@@ -99,3 +99,16 @@ export async function attemptProgress(childId: string, editionId: string): Promi
     return r.rows[0] ?? null;
   });
 }
+
+/** TEKA-V2-P07D.1 (TD-32): the 0031 not-assessed side rows of the latest run of (child, edition), by activity index. */
+export async function notAssessedRows(childId: string, editionId: string): Promise<{ activity_index: number; activity_key: string; reason: string }[]> {
+  return withClone(async (c) => {
+    const r = await c.query<{ activity_index: number; activity_key: string; reason: string }>(
+      `select n.activity_index, n.activity_key, n.reason from teka_v2_pilot.attempt_not_assessed n
+        where n.attempt_id = (select a.id from teka_v2_pilot.lesson_attempt a where a.child_id = $1::uuid and a.edition_id = $2::uuid order by a.started_at desc limit 1)
+        order by n.activity_index`,
+      [childId, editionId],
+    );
+    return r.rows;
+  });
+}

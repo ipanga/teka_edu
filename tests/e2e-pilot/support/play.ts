@@ -58,10 +58,31 @@ async function writeOk(page: Page, control: Locator): Promise<any> {
   return res.json();
 }
 
+/**
+ * TEKA-V2-P07D.1 (owner order §3): an audio-dependent activity opens its answers only once its instruction clip has
+ * played to its end. Waits for that (web-first polling), tapping « Écouter la consigne » when the player asks for it
+ * (reload, refused autoplay). A visual or guided activity is never locked: returns at once.
+ */
+export async function waitForAnswers(page: Page): Promise<void> {
+  const locked = page.locator(".step--choice [data-answers-locked]");
+  const listen = page.getByRole("button", { name: "Écouter la consigne" });
+  await expect
+    .poll(
+      async () => {
+        if ((await locked.count()) === 0) return true;
+        if (await listen.isVisible()) await listen.click();
+        return false;
+      },
+      { message: "the instruction is heard and the answers open", timeout: 60_000, intervals: [250, 500, 1_000] },
+    )
+    .toBe(true);
+}
+
 /** Gives the correct answer of one practice activity; returns the write's response. */
 export async function answer(page: Page, a: Activity): Promise<Response> {
   const stage = page.locator(".step--choice");
   await stage.waitFor();
+  await waitForAnswers(page);
   const button = (name: string) => stage.getByRole("button", { name: named(name) });
   const withText = (sel: string, text: string) => stage.locator(sel).filter({ has: page.getByText(text, { exact: true }) });
   const p = a.params;
@@ -148,7 +169,11 @@ export async function playTodayFromGarden(page: Page, childId: string): Promise<
  * A run left on a corrected (superseded) version: the first answer is refused, the child sees the friendly message,
  * « Retour au jardin » goes back, and the garden then plays the corrected version from its start.
  */
-export async function correctedRunPath(page: Page, childId: string, oldVersionId: string): Promise<void> {
+/**
+ * `publish` (TEKA-V2-P07D.1, TD-37 reseed): called once the player is open in practice on `oldVersionId`, BEFORE the
+ * answer: it publishes the correction while the child is playing, so the answer must be refused.
+ */
+export async function correctedRunPath(page: Page, childId: string, oldVersionId: string, publish?: () => Promise<unknown>): Promise<void> {
   const base = `/api/v2/pilot/children/${childId}`;
   const old = (await apiGet(page, `${base}?lessonVersionId=${oldVersionId}`)).body.session;
   await page.goto(`/app/pilote/${childId}`);
@@ -158,6 +183,10 @@ export async function correctedRunPath(page: Page, childId: string, oldVersionId
     const res = await write(page, ctl);
     if (!res.ok()) break;
     snap = (await res.json()).outcome.snapshot;
+  }
+  if (publish) {
+    expect(snap.stage, "the player is in practice when the correction is published").toBe("practice");
+    await publish();
   }
   if (snap.stage === "practice") {
     const res = await answer(page, old.lesson.content.activities[snap.activityIndex]);

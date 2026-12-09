@@ -39,11 +39,22 @@
  * No answer content is stored (only its digest): progress and summary carry no score, no mastery.
  *
  * TEKA-V2-P07D not-assessed rule: a "skip" transition (reason audio_unavailable: the instruction's sound could not be
- * played on the child's device) passes a judged activity WITHOUT a result. The server cannot observe the device, so it
- * never upgrades anything on that claim: it only accepts the skip where applyPilotTransition allows it (practice of a
- * judged activity, never a solved one), stores no lastResult, lists the activity key in progress.notAssessed and
+ * heard on the child's device) passes an activity WITHOUT a result. The server cannot observe the device, so it never
+ * upgrades anything on that claim: it only accepts the skip where applyPilotTransition allows it (practice of an
+ * AUDIO-DEPENDENT activity, ../../../components/v2/pilot/assessment.ts, never a solved one), stores no lastResult and
  * leaves it out of the summary's activitiesCompleted (activitiesNotAssessed counts it). An answer is still judged only
  * from the stored lesson with checkPilotAnswer; the player never sends one while the sound is unavailable.
+ *
+ * TEKA-V2-P07D.1 storage (TD-32, migration 0031): progress keeps EXACTLY the 07-C document shape, which the 07-C reader
+ * parses strictly ({ schema, run, snapshot { sequence, activityIndex, stage, lastResult, transition } }): a skip is
+ * written there as the stage move it causes (transition "advance", lastResult null) and the fact « not assessed » goes to
+ * the side table teka_v2_pilot.attempt_not_assessed (one row per activity, bound by its guard to the attempt revision and
+ * sequence written in the same transaction). The reader merges the two: an activity is not assessed when it has a side
+ * row, and the shown transition is "skip" when a side row carries the snapshot's sequence. Runs written by 07-D itself
+ * (progress.notAssessed / transition "skip", the "legacy 07-D shape") stay readable and keep that shape until they end
+ * (they are never rewritten; scripts/v2/rollback-preflight.ts counts them). The reader ignores unknown progress keys and
+ * maps an unknown transition name to null (forward compatibility: a later version that stores more is still readable
+ * here; such a version must keep its own facts outside progress, as 0031 does).
  */
 import { sql } from "drizzle-orm";
 import { z } from "zod";
@@ -421,10 +432,14 @@ type AttemptRow = {
   started_at: string | Date;
   finished_at: string | Date | null;
   last_mutation_sha256: string;
+  /** TEKA-V2-P07D.1 (0031): this run's side rows (activity key, index, run sequence of the skip), by activity index. */
+  not_assessed: unknown;
 };
 
 const attemptCols = sql`a.id::text as id, a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.assignment_date::text as assignment_date, a.slot, a.revision, a.state,
-  a.cursor, a.progress, a.summary, a.started_at, a.finished_at, a.last_mutation_sha256`;
+  a.cursor, a.progress, a.summary, a.started_at, a.finished_at, a.last_mutation_sha256,
+  (select coalesce(jsonb_agg(jsonb_build_object('k', n.activity_key, 'i', n.activity_index, 's', n.sequence) order by n.activity_index), '[]'::jsonb)
+     from teka_v2_pilot.attempt_not_assessed n where n.attempt_id = a.id) as not_assessed`;
 
 /** This child's attempts (explicit household + child; FORCE RLS filters as well), newest first. */
 async function attemptsOf(tx: ContextTx, scope: Scope, filter: { editionId?: string; enrollmentId?: string } = {}): Promise<AttemptRow[]> {
@@ -440,36 +455,61 @@ async function attemptsOf(tx: ContextTx, scope: Scope, filter: { editionId?: str
 
 /* ------------------------------------------------------------------ progress / summary */
 
-const storedSnapshot = z.strictObject({
+// TEKA-V2-P07D.1 forward compatibility: unknown keys are ignored (z.object strips them) and an unknown transition name reads
+// as null; the values the player needs (sequence, index, stage, result) stay strictly validated.
+const storedSnapshot = z.object({
   sequence: z.number().int().min(0),
   activityIndex: z.number().int().min(0),
   stage: z.enum(PILOT_STAGES),
   lastResult: z.enum(PILOT_RESULTS).nullable(),
-  transition: z.enum(PILOT_TRANSITION_TYPES).nullable(),
+  transition: z.union([z.enum(PILOT_TRANSITION_TYPES), z.string().min(1).max(64).transform(() => null)]).nullable(),
 });
 
-const storedProgress = z.strictObject({
+const storedProgress = z.object({
   schema: z.literal(PROGRESS_SCHEMA),
   /** 1 for the first run of this (enrollment, edition), n + 1 for the replay successor of completed run n. */
   run: z.number().int().min(1).max(1000),
   snapshot: storedSnapshot,
-  /** TEKA-V2-P07D: activity keys passed without a result (audio unavailable), in order. Absent: none. */
+  /** Legacy 07-D shape only (never written since 07-D.1): activity keys passed without a result, in order. */
   notAssessed: z.array(z.string().min(1).max(32)).max(32).optional(),
 });
-type StoredProgress = z.output<typeof storedProgress>;
+
+const sideRows = z.array(z.object({ k: z.string().min(1).max(32), i: z.number().int().min(0).max(31), s: z.number().int().min(1) })).max(32);
+
+/** A run's progress as the player needs it: the 07-C document merged with the 0031 side rows (or a legacy 07-D document). */
+type StoredProgress = {
+  run: number;
+  snapshot: z.output<typeof storedSnapshot>;
+  /** Activity keys passed without a result, in activity order. */
+  notAssessed: string[];
+  /** Written by 07-D (progress.notAssessed / transition "skip"): kept in that shape until the run ends. */
+  legacy: boolean;
+};
 
 function progressOf(a: AttemptRow): StoredProgress {
   const p = storedProgress.safeParse(a.progress);
   if (!p.success) throw new Error("a stored pilot attempt has an unreadable progress document");
-  return p.data;
+  const side = sideRows.safeParse(a.not_assessed ?? []);
+  if (!side.success) throw new Error("a stored pilot attempt has unreadable not-assessed records");
+  const legacy = p.data.notAssessed !== undefined || p.data.snapshot.transition === "skip";
+  const keys = [...(p.data.notAssessed ?? [])];
+  for (const r of side.data) if (!keys.includes(r.k)) keys.push(r.k);
+  const skipNow = side.data.some((r) => r.s === p.data.snapshot.sequence);
+  return { run: p.data.run, snapshot: skipNow ? { ...p.data.snapshot, transition: "skip" } : p.data.snapshot, notAssessed: keys, legacy };
 }
 
-function progressDoc(run: number, s: PilotRunSnapshot, notAssessed: readonly string[] = []): StoredProgress {
+/**
+ * The stored progress document of a snapshot. Always the 07-C shape (a skip is written as the move it causes:
+ * "advance"), except for a run already in the legacy 07-D shape, which keeps it (07-D.1 never converts a stored run).
+ */
+function progressDoc(run: number, s: PilotRunSnapshot, legacy: boolean): Record<string, unknown> {
+  const notAssessed = s.notAssessed ?? [];
+  const transition = !legacy && s.transition === "skip" ? "advance" : s.transition;
   return {
     schema: PROGRESS_SCHEMA,
     run,
-    snapshot: { sequence: s.sequence, activityIndex: s.activityIndex, stage: s.stage, lastResult: s.lastResult, transition: s.transition },
-    ...(notAssessed.length > 0 ? { notAssessed: [...notAssessed] } : {}),
+    snapshot: { sequence: s.sequence, activityIndex: s.activityIndex, stage: s.stage, lastResult: s.lastResult, transition },
+    ...(legacy && notAssessed.length > 0 ? { notAssessed: [...notAssessed] } : {}),
   };
 }
 
@@ -499,7 +539,7 @@ function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLe
 function snapshotOf(a: AttemptRow, lesson: Pick<PilotPlayerLesson, "lessonId" | "version">): PilotRunSnapshot {
   const p = progressOf(a);
   if (p.snapshot.activityIndex !== a.cursor) throw new Error("a stored pilot attempt's cursor and snapshot disagree");
-  const skipped = p.notAssessed ?? [];
+  const skipped = p.notAssessed;
   return { key: a.id, lessonId: lesson.lessonId, lessonVersion: lesson.version, revision: a.revision, ...p.snapshot, ...(skipped.length > 0 ? { notAssessed: [...skipped] } : {}) };
 }
 
@@ -507,11 +547,12 @@ function snapshotOf(a: AttemptRow, lesson: Pick<PilotPlayerLesson, "lessonId" | 
  * TEKA-V2-P07D (review MAJOR-1): the wire fields of a run with activities passed without a result. `unassessed`: it
  * reached the end and no judged activity was answered (same rule as library.ts COUNTED_DONE).
  */
-function assessmentOf(p: StoredProgress, lesson: PilotLesson): { notAssessed?: number; unassessed?: true } {
-  const skipped = p.notAssessed?.length ?? 0;
+function assessmentOf(p: StoredProgress, lesson: PilotLesson): { notAssessed?: number; assessed?: number; unassessed?: true } {
+  const skipped = p.notAssessed.length;
   if (skipped === 0) return {};
   const judged = lesson.activities.slice(0, p.snapshot.activityIndex).filter((x) => x.kind !== "guided_practice").length;
-  return { notAssessed: skipped, ...(p.snapshot.stage === "complete" && judged - skipped <= 0 ? { unassessed: true as const } : {}) };
+  const assessed = Math.max(judged - skipped, 0);
+  return { notAssessed: skipped, assessed, ...(p.snapshot.stage === "complete" && assessed === 0 ? { unassessed: true as const } : {}) };
 }
 
 function historyEntry(a: AttemptRow, lesson: PilotLesson): PilotHistoryEntryWire {
@@ -815,7 +856,7 @@ async function savepoint<T>(tx: ContextTx, write: (sp: ContextTx) => Promise<T>)
 async function endAsIs(tx: ContextTx, ws: WriteScope, a: AttemptRow, lesson: PilotLesson | null): Promise<boolean> {
   const p = progressOf(a);
   const sha = await digestOf(tx, { op: "end", attempt: a.id, revision: a.revision });
-  const skipped = p.notAssessed?.length ?? 0;
+  const skipped = p.notAssessed.length;
   const summary = lesson
     ? summaryDoc("ended", p.run, lesson, a.cursor, skipped)
     : { schema: SUMMARY_SCHEMA, outcome: "ended", run: p.run, replay: p.run > 1, activitiesCompleted: Math.max(a.cursor - skipped, 0), ...(skipped > 0 ? { activitiesNotAssessed: skipped } : {}) };
@@ -880,7 +921,7 @@ async function endOtherRuns(tx: ContextTx, ws: WriteScope, plan: Plan): Promise<
 
 /** Inserts run `run` of the plan's edition, keyed by `startKey` (the guard requires last_mutation_key = start_key). */
 async function insertRun(tx: ContextTx, ws: WriteScope, plan: Plan, run: number, startKey: string, startSha: string) {
-  const progress = progressDoc(run, initialPilotSnapshot("pending", plan.lesson));
+  const progress = progressDoc(run, initialPilotSnapshot("pending", plan.lesson), false);
   return savepoint(tx, (sp) =>
     sp.execute<{ id: string }>(sql`
       insert into teka_v2_pilot.lesson_attempt
@@ -1061,16 +1102,24 @@ export async function pilotTransition(tx: ContextTx, actor: Identity, childId: s
   // (applyPilotTransition carries the stored list forward and appends the skipped activity's key.)
   const notAssessed = next.notAssessed ?? [];
   const summary = complete ? summaryDoc("completed", p.run, lesson.content, next.activityIndex, notAssessed.length) : null;
-  const upd = await savepoint(tx, (sp) =>
-    sp.execute<{ revision: number }>(sql`
+  const skip = next.transition === "skip" ? lesson.content.activities[current.activityIndex] : undefined;
+  const upd = await savepoint(tx, async (sp) => {
+    const u = await sp.execute<{ revision: number }>(sql`
       update teka_v2_pilot.lesson_attempt
          set revision = ${next.revision}, state = ${complete ? "completed" : "in_progress"}, cursor = ${next.activityIndex},
-             progress = ${JSON.stringify(progressDoc(p.run, next, notAssessed))}::jsonb, summary = ${summary === null ? null : JSON.stringify(summary)}::jsonb,
+             progress = ${JSON.stringify(progressDoc(p.run, next, p.legacy))}::jsonb, summary = ${summary === null ? null : JSON.stringify(summary)}::jsonb,
              last_mutation_key = ${keyOf("t", next.revision, sha)}, last_mutation_sha256 = ${sha}, last_updated_by_user_id = ${ws.userId}::uuid
        where id = ${locked.id}::uuid and household_id = ${ws.householdId}::uuid and child_id = ${ws.childId}::uuid
          and revision = ${current.revision} and state = 'in_progress'
-      returning revision`),
-  );
+      returning revision`);
+    // TEKA-V2-P07D.1 (0031): the not-assessed fact of a skip, outside progress (the 07-C shape), same transaction.
+    if (skip && !p.legacy && u.rows.length === 1) {
+      await sp.execute(sql`
+        insert into teka_v2_pilot.attempt_not_assessed (attempt_id, household_id, child_id, activity_index, activity_key, sequence, revision, reason, recorded_by_user_id)
+        values (${locked.id}::uuid, ${ws.householdId}::uuid, ${ws.childId}::uuid, ${current.activityIndex}, ${skip.key}, ${next.sequence}, ${next.revision}, 'audio_unavailable', ${ws.userId}::uuid)`);
+    }
+    return u;
+  });
   if (upd.ok) {
     if (upd.value.rows.length !== 1 || upd.value.rows[0]!.revision !== next.revision) throw new Error("the pilot attempt compare-and-set did not hold under the row lock");
     return { kind: "ok", status: 200, body: { outcome: { status: "applied", snapshot: next } } };

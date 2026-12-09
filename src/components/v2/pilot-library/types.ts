@@ -21,6 +21,8 @@ export interface LibraryEntry {
   doneEarlier?: boolean;
   /** TEKA-V2-P07D: completed with N activities passed without a result (« dont N non évaluée(s) »). Absent: none. */
   notAssessed?: number;
+  /** TEKA-V2-P07D.1: with notAssessed, the judged activities answered in that completion (reported separately). */
+  assessed?: number;
   cover: { src: string; widthPx: number; heightPx: number } | null;
   intro: { src: string; transcriptFr: string } | null;
   /** null when this adult may not run activities for the child (read only). */

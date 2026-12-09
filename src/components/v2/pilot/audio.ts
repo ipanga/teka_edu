@@ -32,6 +32,12 @@ export interface PilotAudioState {
   status: PilotAudioStatus;
   /** Present (1..maxRetries) while an automatic reload of this clip is pending or loading. */
   retry?: number;
+  /**
+   * TEKA-V2-P07D.1: the clip that has just played TO ITS END (the media `ended` event), on the idle state that follows it;
+   * cleared by the next play / stop. A stop, a pause, an error or a cancelled clip never sets it. The player uses it to
+   * know that an audio-dependent instruction was really heard (assessment.ts).
+   */
+  ended?: string;
 }
 
 /** The subset of HTMLAudioElement the controller uses. */
@@ -123,8 +129,8 @@ export function createPilotAudioController(
   let retryTimer: unknown = null;
 
   const set = (next: PilotAudioState) => {
-    if (next.clipId === state.clipId && next.status === state.status && next.retry === state.retry) return;
-    state = next.status === "idle" && next.clipId === null ? IDLE : next;
+    if (next.clipId === state.clipId && next.status === state.status && next.retry === state.retry && next.ended === state.ended) return;
+    state = next.status === "idle" && next.clipId === null && next.ended === undefined ? IDLE : next;
     for (const l of listeners) l();
   };
 
@@ -241,8 +247,10 @@ export function createPilotAudioController(
   };
   const onEnded = () => {
     if (state.clipId === null) return;
+    const clipId = state.clipId;
+    const heard = state.status === "playing";
     disarm();
-    set(IDLE);
+    set(heard ? { clipId: null, status: "idle", ended: clipId } : IDLE);
   };
   const onError = () => {
     // An error of an element without a source (after stop) is not a clip error.

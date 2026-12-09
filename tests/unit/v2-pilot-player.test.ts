@@ -216,15 +216,24 @@ describe("reference transitions", () => {
     // A solved activity was already answered: it cannot be skipped.
     const solved = step(practice, { type: "answer", activityKey: "ecoute-chat", answer: { kind: "listen_and_choose", choiceKey: "chat" } });
     expect(applyPilotTransition(LESSON, solved, req(solved, skip("ecoute-chat"))).status).toBe("conflict");
-    // Skipping the last activity completes the run.
+    // TEKA-V2-P07D.1: only an AUDIO-DEPENDENT activity can be skipped; the compare activity (MAT.NUM) is visual.
     const last = atCompare();
-    expect(step(last, skip("plus-de-balles"))).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null });
+    expect(applyPilotTransition(LESSON, last, req(last, skip("plus-de-balles"))).status).toBe("conflict");
+    // Skipping the last activity completes the run (same lesson with an audio-dependent objective on the last activity).
+    const listening: PilotPlayerLesson = {
+      ...LESSON,
+      content: { ...CONTENT, activities: CONTENT.activities.map((a) => (a.key === "plus-de-balles" ? { ...a, objectiveId: "LAN.VOC.PS.02" } : a)) },
+    };
+    const skipOut = applyPilotTransition(listening, last, req(last, skip("plus-de-balles")));
+    if (skipOut.status !== "applied") throw new Error("expected applied");
+    expect(skipOut.snapshot).toMatchObject({ stage: "complete", activityIndex: 3, lastResult: null });
     // 07-D review MINOR-2: the snapshot itself lists the skipped keys and carries them through later transitions, so the
     // « non évaluée » marks survive a reload or a resume.
     expect(next.notAssessed).toEqual(["ecoute-chat"]);
     const later = step(next, { type: "start", activityKey: LESSON.content.activities[1]!.key });
     expect(later.notAssessed).toEqual(["ecoute-chat"]);
-    expect(step({ ...last, notAssessed: ["ecoute-chat"] }, skip("plus-de-balles")).notAssessed).toEqual(["ecoute-chat", "plus-de-balles"]);
+    const both = applyPilotTransition(listening, { ...last, notAssessed: ["ecoute-chat"] }, req(last, skip("plus-de-balles")));
+    expect(both.status === "applied" ? both.snapshot.notAssessed : null).toEqual(["ecoute-chat", "plus-de-balles"]);
     expect(practice.notAssessed).toBeUndefined();
   });
 
@@ -423,7 +432,8 @@ describe("single-channel audio controller", () => {
     await p;
     expect(audio.getState()).toEqual({ clipId: "prompt:a", status: "playing" });
     el.emit("ended");
-    expect(audio.getState()).toEqual({ clipId: null, status: "idle" });
+    // TEKA-V2-P07D.1: the idle state after a clip played to its end names that clip (heard).
+    expect(audio.getState()).toEqual({ clipId: null, status: "idle", ended: "prompt:a" });
   });
 
   it("a new clip cancels the previous one; the old clip's late failure is ignored", async () => {

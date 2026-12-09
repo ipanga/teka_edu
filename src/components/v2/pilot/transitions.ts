@@ -10,14 +10,16 @@
  *   practice  answer(a) retry       practice(a), lastResult "retry"
  *   practice  answer(a) invalid     practice(a), lastResult "invalid"
  *   solved    advance(a)            intro(a+1), or complete when a was the last activity
- *   practice  skip(a) [judged kind]  intro(a+1) / complete, lastResult null: NOT assessed (TEKA-V2-P07D)
+ *   practice  skip(a) [audio-dep.]   intro(a+1) / complete, lastResult null: NOT assessed (TEKA-V2-P07D, 07-D.1)
  *   anything else                   conflict (the current snapshot, unchanged)
  *
  * skip: the instruction's sound could not be played (reason "audio_unavailable"), so the activity is passed without
- * any judgement; the server stores it as not assessed. Only a judged kind in practice may be skipped (guided_practice
- * is never judged and is acknowledged with its own « J'ai fini »; a solved activity was already answered).
+ * any judgement; the server stores it as not assessed. Only an AUDIO-DEPENDENT activity (assessment.ts) in practice may
+ * be skipped (07-D.1: a visual activity is assessable without sound, so it is never passed without a result;
+ * guided_practice is never judged and is acknowledged with its own « J'ai fini »; a solved activity was already answered).
  */
 import { checkPilotAnswer, type PilotLesson } from "@/shared/contracts/v2/pilot";
+import { pilotAssessmentClass } from "./assessment";
 import { isSnapshotCoherent, isSnapshotForLesson } from "./snapshot";
 import type { PilotPlayerLesson, PilotRunSnapshot, PilotTransitionOutcome, PilotTransitionRequest } from "./types";
 
@@ -82,7 +84,7 @@ export function applyPilotTransition(
         : next({ activityIndex: index, stage: "intro", lastResult: null });
     }
     case "skip": {
-      if (current.stage !== "practice" || activity.kind === "guided_practice" || t.reason !== "audio_unavailable") return conflict;
+      if (current.stage !== "practice" || pilotAssessmentClass(activity) !== "audio_dependent" || t.reason !== "audio_unavailable") return conflict;
       const index = current.activityIndex + 1;
       const done = index >= lesson.activities.length;
       const out = next({ activityIndex: done ? lesson.activities.length : index, stage: done ? "complete" : "intro", lastResult: null });

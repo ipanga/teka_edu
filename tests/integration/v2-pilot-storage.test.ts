@@ -304,11 +304,12 @@ describe("migration: 0024 -> 0025 (additive, isolated), rollback evidence", () =
 describe("registry: src/server/db/schema/v2-pilot.ts is the SQL of 0025", () => {
   const fkAction: Record<string, string> = { r: "restrict", c: "cascade", a: "no action", n: "set null", d: "set default" };
 
-  it("the same 6 tables, in schema teka_v2_pilot", async () => {
+  // 0031 (TEKA-V2-P07D.1, TD-32): attempt_not_assessed, the side record of activities passed without a result.
+  it("the same 7 tables, in schema teka_v2_pilot", async () => {
     const declared = V2_PILOT_TABLES.map((x) => getTableConfig(x)).map((c) => `${c.schema}.${c.name}`);
     const actual = (await q<{ n: string }>(mig, "select 'teka_v2_pilot.' || c.relname as n from pg_class c where c.relnamespace = 'teka_v2_pilot'::regnamespace and c.relkind = 'r'")).map((r) => r.n);
     expect(sorted(declared)).toEqual(sorted(actual));
-    expect(actual).toHaveLength(6);
+    expect(actual).toHaveLength(7);
   });
 
   it("columns (order, type, NOT NULL, default presence), keys, foreign keys (columns, target, delete action), checks and indexes", async () => {
@@ -357,7 +358,7 @@ describe("registry: src/server/db/schema/v2-pilot.ts is the SQL of 0025", () => 
 });
 
 describe("ACL and row-security catalog", () => {
-  it("definers are the five trigger functions (four of 0025, one of 0027, no EXECUTE for anyone) and the 0028 boolean edition_resumable (EXECUTE for the runtime); the runtime executes the three predicates and that flag only; nothing for PUBLIC / editor / authz", async () => {
+  it("definers are the five trigger functions (four of 0025, one of 0027, no EXECUTE for anyone) and the 0028 boolean edition_resumable (EXECUTE for the runtime), the 0031 preflight counter (migrator only); the runtime executes the three predicates and that flag only; nothing for PUBLIC / editor / authz", async () => {
     expect(
       await q(
         mig,
@@ -373,6 +374,8 @@ describe("ACL and row-security catalog", () => {
       // 0028 (TEKA-V2-P07B1, TD-3): one boolean per edition, the attempt guard's resume rule; edition_event stays staff-only.
       { n: "edition_resumable", sd: true, trg: false, app: true },
       { n: "family_open", sd: false, trg: false, app: true },
+      // 0031 (TEKA-V2-P07D.1): counts only, for the rollback preflight; EXECUTE for its owner (the migrator) only.
+      { n: "rollback_compat_counts", sd: true, trg: false, app: false },
       { n: "staff_actor", sd: false, trg: false, app: true },
       { n: "staff_roles", sd: false, trg: false, app: true },
     ]);
@@ -393,6 +396,7 @@ describe("ACL and row-security catalog", () => {
       ),
     ).toEqual([
       { t: "attempt_event", p: "INSERT" },
+      { t: "attempt_not_assessed", p: "INSERT" },
       { t: "edition_event", p: "INSERT" },
       { t: "lesson_attempt", p: "INSERT" },
       { t: "lesson_attempt", p: "UPDATE" },
@@ -405,6 +409,7 @@ describe("ACL and row-security catalog", () => {
       await q(mig, "select c.relname::text as t, c.relrowsecurity as r, c.relforcerowsecurity as f, has_table_privilege('teka_app', c.oid, 'SELECT') as s from pg_class c where c.relnamespace = 'teka_v2_pilot'::regnamespace and c.relkind = 'r' order by 1"),
     ).toEqual([
       { t: "attempt_event", r: true, f: true, s: true },
+      { t: "attempt_not_assessed", r: true, f: true, s: true },
       { t: "edition_event", r: true, f: false, s: true },
       { t: "lesson_attempt", r: true, f: true, s: true },
       { t: "lesson_edition", r: true, f: false, s: true },

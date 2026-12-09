@@ -19,6 +19,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { sql } from "drizzle-orm";
 import pg from "pg";
+import { z } from "zod";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as hhChildrenRoute from "@/app/api/v1/households/[householdId]/children/route";
 import * as householdsRoute from "@/app/api/v1/households/route";
@@ -282,6 +283,69 @@ async function attemptRow(id: string): Promise<Record<string, unknown>> {
   );
   return r.rows[0] as Record<string, unknown>;
 }
+
+/** TEKA-V2-P07D.1: the 0031 not-assessed side rows of one attempt (ground truth). */
+async function sideRows(id: string): Promise<{ activity_index: number; activity_key: string; sequence: number; revision: number; reason: string }[]> {
+  const r = await fixtureExec(
+    t,
+    "select activity_index, activity_key, sequence, revision, reason from teka_v2_pilot.attempt_not_assessed where attempt_id = $1 order by activity_index",
+    [id],
+  );
+  return r.rows as { activity_index: number; activity_key: string; sequence: number; revision: number; reason: string }[];
+}
+
+/**
+ * TEKA-V2-P07D.1: runs `fn` as teka_app in one transaction carrying `a`'s request context (always rolled back); returns
+ * the query result, or the driver error (with its SQLSTATE `code`) when the statement is refused.
+ */
+async function asAppCtx(a: Adult, _cid: string, fn: (c: pg.Client) => Promise<unknown>): Promise<unknown> {
+  const c = new pg.Client({ connectionString: t.appUrl });
+  await c.connect();
+  try {
+    await c.query("begin");
+    await c.query("select set_config('teka.session_id', $1, true), set_config('teka.user_id', $2, true), set_config('teka.ctx_xact', pg_current_xact_id()::text, true)", [
+      a.actor.sessionId,
+      a.actor.userId,
+    ]);
+    return await fn(c);
+  } catch (e) {
+    return { code: (e as { code?: string }).code };
+  } finally {
+    await c.query("rollback").catch(() => undefined);
+    await c.end();
+  }
+}
+
+/** TEKA-V2-P07D.1: the 0031 rollback counter, as the preflight reads it (migrator, READ ONLY transaction). */
+async function compatCounts(): Promise<{ runs: number; unreadableBy07c: Record<string, number>; runsWithNotAssessedRecords: number; notAssessedRecords: number; completedNothingAssessed: number }> {
+  const c = new pg.Client({ connectionString: t.migratorUrl });
+  await c.connect();
+  try {
+    await c.query("begin transaction isolation level repeatable read read only");
+    const r = await c.query("select teka_v2_pilot.rollback_compat_counts() as c");
+    return (r.rows[0] as { c: never }).c;
+  } finally {
+    await c.query("rollback").catch(() => undefined);
+    await c.end();
+  }
+}
+
+/**
+ * The 07-C reader's EXACT stored-progress schema (v2-phase07c-candidate 20be153, src/server/v2/pilot/family.ts
+ * storedProgress / storedSnapshot, enums from its pilot-transport.ts / pilot.ts), copied verbatim: what an application
+ * rollback to 07-C must still parse (TD-32).
+ */
+const strict07c = z.strictObject({
+  schema: z.literal("teka-v2-pilot-progress/1"),
+  run: z.number().int().min(1).max(1000),
+  snapshot: z.strictObject({
+    sequence: z.number().int().min(0),
+    activityIndex: z.number().int().min(0),
+    stage: z.enum(["intro", "practice", "solved", "complete"]),
+    lastResult: z.enum(["correct", "retry", "invalid"]).nullable(),
+    transition: z.enum(["start", "answer", "advance"]).nullable(),
+  }),
+});
 
 async function openSnap(a: Adult, cid: string, lessonVersionId: string): Promise<Snap> {
   const r = await open(a, cid, lessonVersionId);
@@ -700,12 +764,19 @@ describe("open, transitions, idempotency and concurrency", () => {
     expect((await openSnap(ownerA, cid, edMain)).notAssessed).toEqual([k0]);
     const id = s2.snapshot.key;
     const row = await attemptRow(id);
-    expect(row.progress).toMatchObject({ notAssessed: [k0], snapshot: { lastResult: null, transition: "skip", activityIndex: 1 } });
+    // TEKA-V2-P07D.1 (TD-32): progress keeps the exact 07-C shape ("skip" stored as "advance", no notAssessed key); the
+    // fact lives in one 0031 side row tied to that revision. The 07-C strict reader accepts the stored document.
+    expect(row.progress).toEqual({ schema: "teka-v2-pilot-progress/1", run: 1, snapshot: { sequence: s2.snapshot.sequence, activityIndex: 1, stage: "intro", lastResult: null, transition: "advance" } });
+    expect(strict07c.safeParse(row.progress).success).toBe(true);
+    expect(await sideRows(id)).toEqual([{ activity_index: 0, activity_key: k0, sequence: s2.snapshot.sequence, revision: s2.snapshot.revision, reason: "audio_unavailable" }]);
     expect(row.cursor).toBe(1);
     // An identical resend is answered as-is (nothing written twice).
     const resend = await api.post(ownerA, cid, transition(s1, skip(k0)));
     expect(resend.status).toBe(200);
     expect((await attemptRow(id)).revision).toBe(s2.snapshot.revision);
+    expect(await sideRows(id)).toHaveLength(1);
+    // Side rows are immutable (even for the superuser fixture handle: the guard trigger runs).
+    await expect(fixtureExec(t, "update teka_v2_pilot.attempt_not_assessed set reason = reason where attempt_id = $1", [id])).rejects.toThrow(/immutable/);
     // A solved activity was already answered: it cannot be skipped afterwards.
     let s = (await step(ownerA, cid, s2.snapshot, { type: "start", activityKey: k1 })).snapshot;
     s = (await step(ownerA, cid, s, choose(k1, right1))).snapshot;
@@ -719,10 +790,14 @@ describe("open, transitions, idempotency and concurrency", () => {
     const [final] = await attempts(cid);
     expect(final).toMatchObject({ state: "completed", cursor: 3 });
     expect(final!.summary).toEqual({ schema: "teka-v2-pilot-summary/1", outcome: "completed", run: 1, replay: false, activityCount: 3, activitiesCompleted: 1, activitiesNotAssessed: 2, activitiesAssessed: 1, objectiveIds: [OBJECTIVE] });
-    expect((await attemptRow(id)).progress).toMatchObject({ notAssessed: [k0, k2] });
-    // 07-D review MAJOR-1: one activity was assessed, so the plan and the history show « Terminée » with the count.
+    const finalRow = await attemptRow(id);
+    expect(finalRow.progress).not.toHaveProperty("notAssessed");
+    expect(strict07c.safeParse(finalRow.progress).success).toBe(true);
+    expect((await sideRows(id)).map((r) => [r.activity_index, r.activity_key])).toEqual([[0, k0], [2, k2]]);
+    // 07-D review MAJOR-1: one activity was assessed, so the plan and the history show « Terminée » with the counts
+    // (07-D.1: assessed and not assessed, separately).
     const v = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${edMain}`)));
-    expect(v.plans[0]!.run).toEqual({ key: id, stage: "complete", activityIndex: 3, notAssessed: 2 });
+    expect(v.plans[0]!.run).toEqual({ key: id, stage: "complete", activityIndex: 3, notAssessed: 2, assessed: 1 });
     expect(v.session?.history[0]).toMatchObject({ stage: "complete", notAssessed: 2 });
     expect(v.session?.history[0]?.unassessed).toBeUndefined();
   });
@@ -738,8 +813,82 @@ describe("open, transitions, idempotency and concurrency", () => {
     const [row] = await attempts(cid);
     expect(row!.summary).toMatchObject({ activitiesCompleted: 0, activitiesNotAssessed: 3, activitiesAssessed: 0 });
     const v = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${edMain}`)));
-    expect(v.plans[0]!.run).toEqual({ key: s.key, stage: "complete", activityIndex: 3, notAssessed: 3, unassessed: true });
+    expect(v.plans[0]!.run).toEqual({ key: s.key, stage: "complete", activityIndex: 3, notAssessed: 3, assessed: 0, unassessed: true });
     expect(v.session?.history[0]).toMatchObject({ stage: "complete", notAssessed: 3, unassessed: true });
+  });
+
+  it("TD-32 (07-D.1): a run stored in the LEGACY 07-D shape stays readable, continues in that shape, and is counted unreadable-by-07-C; side rows are guarded", async () => {
+    const cid = await pilotChild("Lino");
+    let s = await openSnap(ownerA, cid, edMain);
+    const [k0] = PLAY[0]!;
+    const [k1, right1] = PLAY[1]!;
+    const [k2] = PLAY[2]!;
+    s = (await step(ownerA, cid, s, { type: "start", activityKey: k0 })).snapshot;
+    s = (await step(ownerA, cid, s, { type: "skip", activityKey: k0, reason: "audio_unavailable" })).snapshot;
+    const id = s.key;
+    // LABELLED FIXTURE (disposable DB, superuser, triggers off for this one statement): turn this run into the exact row
+    // the 07-D application writes (progress.notAssessed + transition "skip", no side row). The REAL 07-D rows are
+    // produced by the 07-D build in the app-rollback demonstration (docs/v2-phase07d1/player/ROLLBACK.md).
+    await fixtureExec(
+      t,
+      `begin; set local session_replication_role = replica;
+       delete from teka_v2_pilot.attempt_not_assessed where attempt_id = '${id}'::uuid;
+       update teka_v2_pilot.lesson_attempt set progress = jsonb_set(progress || jsonb_build_object('notAssessed', jsonb_build_array('${k0}')), '{snapshot,transition}', '"skip"') where id = '${id}'::uuid;
+       commit;`,
+    );
+    expect(strict07c.safeParse((await attemptRow(id)).progress).success).toBe(false);
+    // The 07-D.1 reader: same snapshot as 07-D produced (skip, notAssessed), never rewritten on read.
+    const reopened = await openSnap(ownerA, cid, edMain);
+    expect(reopened).toMatchObject({ key: id, transition: "skip", notAssessed: [k0] });
+    // The counter sees it (migrator, read only, counts only).
+    expect((await compatCounts()).unreadableBy07c).toEqual({ in_progress: 1, completed: 0, ended: 0 });
+    // Continuing keeps the legacy shape (no mixed sources): the next skip goes into progress, not into a side row.
+    s = (await step(ownerA, cid, reopened, { type: "start", activityKey: k1 })).snapshot;
+    s = (await step(ownerA, cid, s, choose(k1, right1))).snapshot;
+    s = (await step(ownerA, cid, s, { type: "advance", activityKey: k1 })).snapshot;
+    s = (await step(ownerA, cid, s, { type: "start", activityKey: k2 })).snapshot;
+    s = (await step(ownerA, cid, s, { type: "skip", activityKey: k2, reason: "audio_unavailable" })).snapshot;
+    expect(s).toMatchObject({ stage: "complete", notAssessed: [k0, k2] });
+    expect((await attemptRow(id)).progress).toMatchObject({ notAssessed: [k0, k2] });
+    expect(await sideRows(id)).toEqual([]);
+    const [row] = await attempts(cid);
+    expect(row!.summary).toMatchObject({ activitiesNotAssessed: 2, activitiesAssessed: 1 });
+    const v = pilotChildViewWire.parse(await body(await api.view(ownerA, cid, `?lessonVersionId=${edMain}`)));
+    expect(v.plans[0]!.run).toMatchObject({ notAssessed: 2, assessed: 1 });
+    expect((await compatCounts()).unreadableBy07c).toMatchObject({ completed: 1 });
+  });
+
+  it("TD-32 (07-D.1): the 0031 side table refuses a row not tied to a skip of that revision and any update; the migrator reads nothing outside the counter; teka_app cannot run the counter", async () => {
+    const cid = await pilotChild("Sacha");
+    let s = await openSnap(ownerA, cid, edMain);
+    const [k0, right0] = PLAY[0]!;
+    s = (await step(ownerA, cid, s, { type: "start", activityKey: k0 })).snapshot;
+    const id = s.key;
+    // As teka_app with the owner's request context, through the real write path's role: a row not tied to a skip of
+    // this revision is refused (the run is at "start", not at a skip "advance").
+    const forge = await asAppCtx(ownerA, cid, async (c) =>
+      c.query(
+        `insert into teka_v2_pilot.attempt_not_assessed (attempt_id, household_id, child_id, activity_index, activity_key, sequence, revision, reason, recorded_by_user_id)
+         select id, household_id, child_id, 0, $2, $3, revision, 'audio_unavailable', $4 from teka_v2_pilot.lesson_attempt where id = $1::uuid`,
+        [id, k0, s.sequence, ownerA.actor.userId],
+      ),
+    );
+    expect(forge).toMatchObject({ code: "23514" });
+    s = (await step(ownerA, cid, s, choose(k0, right0))).snapshot;
+    const s2 = (await step(ownerA, cid, s, { type: "advance", activityKey: k0 })).snapshot;
+    expect(s2.notAssessed).toBeUndefined();
+    expect(await sideRows(id)).toEqual([]);
+    // The migrator, outside the counter, sees no attempt and no side row (FORCE RLS; the compat policy is gated).
+    const seen = await asMigrator(async (c) => {
+      const a = await c.query("select count(*)::int as n from teka_v2_pilot.lesson_attempt");
+      const b = await c.query("select count(*)::int as n from teka_v2_pilot.attempt_not_assessed");
+      await c.query("select set_config('teka_v2_pilot.compat_reading', 'forged', true)");
+      const d = await c.query("select count(*)::int as n from teka_v2_pilot.lesson_attempt");
+      return [(a.rows[0] as { n: number }).n, (b.rows[0] as { n: number }).n, (d.rows[0] as { n: number }).n];
+    });
+    expect(seen).toEqual([0, 0, 0]);
+    // teka_app cannot call the counter.
+    expect(await asAppCtx(ownerA, cid, (c) => c.query("select teka_v2_pilot.rollback_compat_counts()"))).toMatchObject({ code: "42501" });
   });
 
   it("never trusts the client: stale or ahead revision / sequence, wrong activity, invalid answer", async () => {
