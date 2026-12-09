@@ -60,7 +60,7 @@
   // ---------- audio: fetched once from this server as a blob (reliable seeking without HTTP range support)
   function stopAll(except) { Object.keys(audios).forEach(function (k) { if (audios[k].a !== except) { audios[k].stopAt = null; audios[k].a.pause(); } }); }
   function audioFor(f) {
-    if (!audios[f.sha256]) { var a = new Audio(); a.preload = "auto"; audios[f.sha256] = { a: a, stopAt: null, ready: null, sha256: f.sha256, src: f.src }; }
+    if (!audios[f.sha256]) { var a = new Audio(); a.preload = "none"; /* ~3000 players: never preload (WebKit page process limits) */ audios[f.sha256] = { a: a, stopAt: null, ready: null, sha256: f.sha256, src: f.src }; }
     return audios[f.sha256];
   }
   function ready(rec) {   // lazy: the file is fetched on the first play only

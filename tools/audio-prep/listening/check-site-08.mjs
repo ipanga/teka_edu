@@ -42,7 +42,7 @@ for (const [label, vp] of [["phone-390", { width: 390, height: 844 }], ["desktop
     if (p.startsWith("index")) { await page.locator("input[name=filter][value=all]").check(); await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true))); }
     const o = await overflow(page);
     check(`no horizontal overflow ${label} ${p}`, o.scrollWidth <= o.innerWidth && o.bodyScrollWidth <= o.innerWidth && o.widest.length === 0, o);
-    await page.screenshot({ path: `${args.out}/${tag}-${label}-${p}.png`, fullPage: p === "controle.html" });
+    await page.screenshot({ path: `${args.out}/${tag}-${label}-${p}.png`, fullPage: false });  // viewport only: the real control page (~3000 cards) exceeds full-page capture limits
   }
   await ctx.close();
 }
@@ -121,7 +121,7 @@ check("filters month / class / activity kind / category / status (each value + o
 async function passage(item, file, kind) {
   const x = file.findings.find((y) => y.time);
   const before = await page.evaluate(() => window.__controle08.passages.length);
-  await page.locator(`.qa-card[data-id="${item.id}"] ${kind === "original" ? ".findings" : `.qa-file--corrige[data-sha="${file.sha256}"] .findings`} button`, { hasText: "Écouter le passage" }).first().click();
+  await page.locator(`.qa-card[data-id="${item.id}"] ${kind === "original" ? ".findings" : `.qa-file--corrige[data-sha="${file.sha256}"] .findings`} button`, { hasText: "Écouter le passage" }).first().click({ timeout: 15000 });
   await page.waitForFunction((n) => window.__controle08.passages.length > n && window.__controle08.passages[n].pausedAt !== null, before, { timeout: 30000 });
   const log = await page.evaluate((n) => window.__controle08.passages[n], before);
   const start = Math.max(0, x.time[0] - 0.3), stop = x.time[1] + 0.3;
@@ -131,7 +131,10 @@ const itP = anomalies.find((i) => i.findings.some((x) => x.time) && !i.corrected
 const p1 = await passage(itP, itP, "original");
 check("« Écouter le passage » (original): seeks to start−0,3 s and pauses at end+0,3 s", p1.ok, p1);
 const itC = anomalies.find((i) => i.corrected.some((c) => c.findings.some((x) => x.time)));
-if (itC) { const p2 = await passage(itC, itC.corrected.find((c) => c.findings.some((x) => x.time)), "corrige"); check("« Écouter le passage » (corrected candidate)", p2.ok, p2); }
+if (itC) {
+  const p2 = await passage(itC, itC.corrected.find((c) => c.findings.some((x) => x.time)), "corrige").catch((e) => ({ ok: false, error: String(e).slice(0, 300), id: itC.id }));
+  check("« Écouter le passage » (corrected candidate)", p2.ok, p2);
+}
 
 // decision + comment persist after reload (keyed by sha256)
 const tSha = itP.sha256;
@@ -195,7 +198,9 @@ const a11y = await page.evaluate(() => {
   return { unlabeled, nameless, nonNative, lang: document.documentElement.lang };
 });
 check("form controls labelled, buttons named, native controls, lang=fr", a11y.unlabeled.length === 0 && a11y.nameless === 0 && a11y.nonNative === 0 && a11y.lang === "fr", a11y);
-await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+// start keyboard navigation from the top of the document (a blurred element keeps WebKit's sequential-focus point)
+await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0);
+  const t = document.createElement("span"); t.tabIndex = -1; t.id = "__kb_start"; document.body.prepend(t); t.focus(); });
 let reached = false;
 for (let i = 0; i < 80 && !reached; i++) { await page.keyboard.press("Tab"); reached = await page.evaluate(() => document.activeElement && document.activeElement.id === "f-category"); }
 check("keyboard: Tab reaches the filters", reached);

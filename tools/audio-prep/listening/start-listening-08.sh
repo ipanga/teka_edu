@@ -14,7 +14,7 @@ SITE="${TEKA_SITE08_DIR:-$E/site}"
 case "$SITE" in "$E"/*) ;; *) echo "dossier refusé (doit être sous $E) : $SITE"; exit 2;; esac
 [ -f "$SITE/controle.html" ] && [ -f "$SITE/data-08.js" ] || { echo "site 08 absent : $SITE (construire avec build_site_08.py)"; exit 1; }
 mkdir -p "$E/logs"
-if [ -f "$E/logs/server-$PORT.pid" ] && ps -p "$(cat "$E/logs/server-$PORT.pid")" -o command= 2>/dev/null | grep -q "http.server $PORT .*phase08/audioqa/site"; then
+if [ -f "$E/logs/server-$PORT.pid" ] && ps -p "$(cat "$E/logs/server-$PORT.pid")" -o command= 2>/dev/null | grep -Eq "(http.server|serve_range.py) $PORT .*phase08/audioqa/site"; then
   if ps -p "$(cat "$E/logs/server-$PORT.pid")" -o command= | grep -q -- "--directory $SITE\$"; then echo "déjà en marche : http://127.0.0.1:$PORT/controle.html"; exit 0; fi
   kill "$(cat "$E/logs/server-$PORT.pid")"; sleep 1   # our own server, other 08 directory
 fi
@@ -23,7 +23,8 @@ for prev in phase07d1 phase07d; do
   if [ -f "$F" ]; then P=$(cat "$F"); ps -p "$P" -o command= 2>/dev/null | grep -q "http.server $PORT .*$prev/audio/site" && kill "$P" && sleep 1; fi
 done
 if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then echo "port $PORT occupé par un autre processus : rien changé"; exit 1; fi
-nohup python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$SITE" > "$E/logs/server-$PORT.log" 2>&1 &
+# range-capable server (Safari/WebKit needs HTTP Range to seek inside WAV candidates)
+nohup python3 "$(cd "$(dirname "$0")" && pwd)/serve_range.py" "$PORT" --bind 127.0.0.1 --directory "$SITE" > "$E/logs/server-$PORT.log" 2>&1 &
 echo $! > "$E/logs/server-$PORT.pid"; sleep 1
 curl -fsS "http://127.0.0.1:$PORT/data-08.js" 2>/dev/null | grep -q -m1 AUDIOQA_08 \
   && echo "prêt : http://127.0.0.1:$PORT/controle.html  (arrêt : kill \$(cat $E/logs/server-$PORT.pid))" \
