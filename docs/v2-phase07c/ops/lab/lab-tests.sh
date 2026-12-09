@@ -88,6 +88,8 @@ systemctl daemon-reload; systemctl start lab-stub.service; sleep 1
 
 # ------------------------------------------------------------------ static checks
 U_ALL="teka-v2-media-backup.service teka-v2-media-backup.timer teka-v2-media-offsite.service teka-v2-media-offsite-check.service teka-v2-media-offsite-check.timer teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service"
+# Phase 07-D.1: the privileged lab must never touch the Docker VM's binfmt_misc (it removed the Rosetta amd64 handler in r8-r10).
+step lab_binfmt_units_masked_and_inactive 0 bash -c "for u in systemd-binfmt.service proc-sys-fs-binfmt_misc.automount proc-sys-fs-binfmt_misc.mount; do [ \"\$(systemctl is-enabled \$u 2>/dev/null)\" = masked ] && ! systemctl is-active --quiet \$u || { echo \"\$u not masked/inactive\"; exit 1; }; done; echo binfmt units masked and inactive"
 step systemd_analyze_verify 0 bash -c "cd /etc/systemd/system && systemd-analyze verify $U_ALL"
 step env_file_names_profile_and_lock_check 0 bash -c "[ \"\$(grep -c -- '--aws-profile ovh-media' /etc/teka-edu-ops/media-offsite.env)\" = 2 ] && grep -q -- '--expect-object-lock' /etc/teka-edu-ops/media-offsite.env && grep -qx '\[ovh-media\]' /etc/teka-edu-ops/media-offsite-aws-credentials"
 for u in teka-v2-media-backup.service teka-v2-media-offsite.service teka-v2-media-offsite-check.service teka-v2-media-heartbeat@teka-v2-media-backup.service teka-v2-media-alert@teka-v2-media-backup.service; do
