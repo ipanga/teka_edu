@@ -82,8 +82,31 @@ class Decisions(unittest.TestCase):
         ev.update(kw)
         return ev
 
-    def test_clean_passes(self):
-        self.assertEqual(decide.decide(self.base_ev(), self.T)["status"], "AUTO_PASS")
+    def test_clean_non_risk_word_passes(self):
+        ev = self.base_ev(expect=exp_of([("chat", "ʃa", None)]), asr={"refWords": ["chat"]})
+        ev["phoneDiff"] = compare.phone_diff(ev["expect"], ["ʃ", "a"])
+        self.assertEqual(decide.decide(ev, self.T)["status"], "AUTO_PASS")
+
+    def test_clean_number_goes_to_humans(self):
+        d = decide.decide(self.base_ev(), self.T)   # « cinq » heard correctly: still an unreliable category
+        self.assertEqual(d["status"], "HUMAN_REVIEW_REQUIRED")
+        self.assertIn("unreliable_category", {f["category"] for f in d["findings"]})
+
+    def test_oral_vowel_substitution_is_critical(self):
+        self.assertEqual(decide.op_class({"op": "sub", "expected": "ø", "observed": "ə"}), "critical")
+        self.assertEqual(decide.op_class({"op": "sub", "expected": "e", "observed": "ɛ"}), "minor")
+        self.assertEqual(decide.op_class({"op": "sub", "expected": "ɛ̃", "observed": "a"}), "critical")
+
+    def test_downgrade_config_refused(self):
+        import copy, json, tempfile
+        t = json.loads(decide.CONFIG.read_text(encoding="utf-8")) if hasattr(decide.CONFIG, "read_text") else None
+        if t is None:
+            self.skipTest("config path")
+        t["phones"]["recognizerConfusions"] = [["ɛ̃", "a"]]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(t, f)
+        with self.assertRaises(ValueError):
+            decide.load_thresholds(f.name)
 
     def test_phone_drop_goes_to_review_not_pass(self):
         ev = self.base_ev()

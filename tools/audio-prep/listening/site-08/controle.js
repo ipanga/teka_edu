@@ -58,18 +58,26 @@
   function catLabel(c) { return CATEGORY_LABEL[c] || (c.indexOf("word_") === 0 ? "Mot : " + c.slice(5) : c); }
 
   // ---------- audio: fetched once from this server as a blob (reliable seeking without HTTP range support)
-  function stopAll(except) { Object.keys(audios).forEach(function (k) { if (audios[k].a !== except) { audios[k].stopAt = null; audios[k].a.pause(); } }); }
+  function stopAll(except) { Object.keys(audios).forEach(function (k) { if (audios[k].a && audios[k].a !== except) { audios[k].stopAt = null; audios[k].a.pause(); } }); }
   function audioFor(f) {
-    if (!audios[f.sha256]) { var a = new Audio(); a.preload = "none"; /* ~3000 players: never preload (WebKit page process limits) */ audios[f.sha256] = { a: a, stopAt: null, ready: null, sha256: f.sha256, src: f.src }; }
+    // the <audio> element is created on first use only (~4000 players: WebKit page process limits)
+    if (!audios[f.sha256]) audios[f.sha256] = { a: null, hooks: [], stopAt: null, ready: null, sha256: f.sha256, src: f.src };
     return audios[f.sha256];
   }
+  function media(rec) {
+    if (!rec.a) { rec.a = new Audio(); rec.a.preload = "none"; rec.hooks.forEach(function (h) { h(rec.a); }); }
+    return rec.a;
+  }
   function ready(rec) {   // lazy: the file is fetched on the first play only
+    media(rec);
     if (!rec.ready) {
       rec.ready = fetch(rec.src).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); }).then(function (b) {
         return new Promise(function (res, rej) {
           rec.a.addEventListener("loadedmetadata", function () { res(rec.a); }, { once: true });
           rec.a.addEventListener("error", function () { rej(new Error("audio illisible")); }, { once: true });
+          rec.a.preload = "auto";   // WebKit never fires loadedmetadata with preload="none"; elements exist only once played
           rec.a.src = URL.createObjectURL(b);
+          rec.a.load();
         });
       });
       rec.ready.catch(function () { rec.ready = null; });
@@ -79,6 +87,7 @@
   setInterval(function () {   // stops a passage at its end (+0,3 s)
     Object.keys(audios).forEach(function (k) {
       var rec = audios[k], a = rec.a;
+      if (!a) return;
       if (rec.stopAt !== null && !a.paused && a.currentTime >= rec.stopAt) {
         a.pause();
         var P = window.__controle08.passages, last = P[P.length - 1];
@@ -105,8 +114,10 @@
       }).catch(function (e) { failMsg(play, e); });
     });
     var rec = audioFor(f);
-    rec.a.addEventListener("play", function () { if (rec.stopAt === null) { play.textContent = "❚❚ Pause"; play.setAttribute("aria-pressed", "true"); } });
-    rec.a.addEventListener("pause", function () { play.textContent = "▶ Écouter tout"; play.setAttribute("aria-pressed", "false"); });
+    rec.hooks.push(function (a) {
+      a.addEventListener("play", function () { if (rec.stopAt === null) { play.textContent = "❚❚ Pause"; play.setAttribute("aria-pressed", "true"); } });
+      a.addEventListener("pause", function () { play.textContent = "▶ Écouter tout"; play.setAttribute("aria-pressed", "false"); });
+    });
     wrap.appendChild(play);
     return wrap;
   }

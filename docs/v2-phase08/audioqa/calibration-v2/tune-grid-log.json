@@ -1,0 +1,1111 @@
+{
+ "at": "2026-12-09T20:24:56.896430Z",
+ "gitHead": "2708226eb7dcf77180b1af433e98f4c0b452641b",
+ "split": "calibration (split v2)",
+ "splitSha256": "d5636530e39494c77f5f0892b0be9b3341a9adef496f0ae53fdbb6c7e81b0697",
+ "baseThresholdsSha256": "1b73b99b99e333c737a28bc5dc7f7207b6bce1322faa3411d4dcdd6acc9aa6b1",
+ "grid": {
+  "words.unconfirmedSeverity": [
+   "review",
+   "info"
+  ],
+  "phones.reviewMinWords": [
+   1,
+   2
+  ],
+  "words.confirmPhones": [
+   1,
+   2
+  ],
+  "clicks.maxSilentFramesWithJump": [
+   0,
+   3
+  ],
+  "phones.failCriticalWords": [
+   3,
+   4,
+   6
+  ]
+ },
+ "nRows": 403,
+ "chosen": {
+  "params": {
+   "words.unconfirmedSeverity": "review",
+   "phones.reviewMinWords": 1,
+   "words.confirmPhones": 2,
+   "clicks.maxSilentFramesWithJump": 0,
+   "phones.failCriticalWords": 6
+  },
+  "recall": 0.9646,
+  "pronRecall": 0.9831,
+  "goodFlagged": 0.8526,
+  "goodAutoFail": 0.0064,
+  "counts": {
+   "neg": 226,
+   "negF": 218,
+   "pron": 118,
+   "pronF": 116,
+   "pos": 156,
+   "posF": 133,
+   "posFail": 1
+  }
+ },
+ "all": [
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9646,
+   "pronRecall": 0.9831,
+   "goodFlagged": 0.8526,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 218,
+    "pron": 118,
+    "pronF": 116,
+    "pos": 156,
+    "posF": 133,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 1,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9602,
+   "pronRecall": 0.9746,
+   "goodFlagged": 0.8397,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 217,
+    "pron": 118,
+    "pronF": 115,
+    "pos": 156,
+    "posF": 131,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7179,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 112,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7179,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 112,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7179,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 112,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7179,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 112,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7179,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 112,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7179,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 112,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7244,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 113,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7244,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 113,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7244,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 113,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7244,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 113,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7244,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 113,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "review",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9336,
+   "pronRecall": 0.9492,
+   "goodFlagged": 0.7244,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 211,
+    "pron": 118,
+    "pronF": 112,
+    "pos": 156,
+    "posF": 113,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9204,
+   "pronRecall": 0.9322,
+   "goodFlagged": 0.6987,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 208,
+    "pron": 118,
+    "pronF": 110,
+    "pos": 156,
+    "posF": 109,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9204,
+   "pronRecall": 0.9322,
+   "goodFlagged": 0.6987,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 208,
+    "pron": 118,
+    "pronF": 110,
+    "pos": 156,
+    "posF": 109,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9204,
+   "pronRecall": 0.9322,
+   "goodFlagged": 0.6987,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 208,
+    "pron": 118,
+    "pronF": 110,
+    "pos": 156,
+    "posF": 109,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.9204,
+   "pronRecall": 0.9322,
+   "goodFlagged": 0.7051,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 208,
+    "pron": 118,
+    "pronF": 110,
+    "pos": 156,
+    "posF": 110,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.9204,
+   "pronRecall": 0.9322,
+   "goodFlagged": 0.7051,
+   "goodAutoFail": 0.0897,
+   "counts": {
+    "neg": 226,
+    "negF": 208,
+    "pron": 118,
+    "pronF": 110,
+    "pos": 156,
+    "posF": 110,
+    "posFail": 14
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 1,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.9204,
+   "pronRecall": 0.9322,
+   "goodFlagged": 0.7051,
+   "goodAutoFail": 0.1282,
+   "counts": {
+    "neg": 226,
+    "negF": 208,
+    "pron": 118,
+    "pronF": 110,
+    "pos": 156,
+    "posF": 110,
+    "posFail": 20
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.885,
+   "pronRecall": 0.8644,
+   "goodFlagged": 0.6923,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 200,
+    "pron": 118,
+    "pronF": 102,
+    "pos": 156,
+    "posF": 108,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.885,
+   "pronRecall": 0.8644,
+   "goodFlagged": 0.6923,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 200,
+    "pron": 118,
+    "pronF": 102,
+    "pos": 156,
+    "posF": 108,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 0,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.885,
+   "pronRecall": 0.8644,
+   "goodFlagged": 0.6923,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 200,
+    "pron": 118,
+    "pronF": 102,
+    "pos": 156,
+    "posF": 108,
+    "posFail": 12
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 6
+   },
+   "recall": 0.8805,
+   "pronRecall": 0.8559,
+   "goodFlagged": 0.6795,
+   "goodAutoFail": 0.0064,
+   "counts": {
+    "neg": 226,
+    "negF": 199,
+    "pron": 118,
+    "pronF": 101,
+    "pos": 156,
+    "posF": 106,
+    "posFail": 1
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 4
+   },
+   "recall": 0.8805,
+   "pronRecall": 0.8559,
+   "goodFlagged": 0.6795,
+   "goodAutoFail": 0.0321,
+   "counts": {
+    "neg": 226,
+    "negF": 199,
+    "pron": 118,
+    "pronF": 101,
+    "pos": 156,
+    "posF": 106,
+    "posFail": 5
+   }
+  },
+  {
+   "params": {
+    "words.unconfirmedSeverity": "info",
+    "phones.reviewMinWords": 2,
+    "words.confirmPhones": 2,
+    "clicks.maxSilentFramesWithJump": 3,
+    "phones.failCriticalWords": 3
+   },
+   "recall": 0.8805,
+   "pronRecall": 0.8559,
+   "goodFlagged": 0.6795,
+   "goodAutoFail": 0.0769,
+   "counts": {
+    "neg": 226,
+    "negF": 199,
+    "pron": 118,
+    "pronF": 101,
+    "pos": 156,
+    "posF": 106,
+    "posFail": 12
+   }
+  }
+ ]
+}

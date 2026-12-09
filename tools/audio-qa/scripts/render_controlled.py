@@ -108,6 +108,87 @@ def corrupt(plan, kind, rng):
     return None, "no eligible token for " + kind
 
 
+NUM_IPA = {"un": "œ̃", "deux": "dø", "trois": "tʁwa", "quatre": "katʁ", "cinq": "sɛ̃k", "six": "sis", "sept": "sɛt",
+           "huit": "ɥit", "neuf": "nœf", "dix": "dis"}
+NUM_SWAP = {"deux": "trois", "trois": "quatre", "quatre": "cinq", "cinq": "six", "six": "sept", "sept": "huit",
+            "huit": "neuf", "neuf": "dix", "dix": "deux"}
+ORAL_SUB = {"ø": "ə", "i": "e", "u": "y", "y": "u", "a": "ɔ", "e": "i", "o": "u", "ɛ": "a", "ɔ": "a", "œ": "o"}
+TARGETED = {"wrong_number", "oral_vowel", "plus_swap", "drop_oblig_liaison"}
+CRITICAL |= TARGETED
+
+
+def locate(plan, surface):
+    """(segment, token index) of the first word displayed as `surface` (1 word = 1 phonemizer token required)."""
+    for si, seg in enumerate(plan["segments"]):
+        if seg["type"] != "speech":
+            continue
+        toks = seg["phonemes"].split(" ")
+        ws = seg.get("words") or []
+        for wi, w in enumerate(ws):
+            if (w.get("display") or "").lower() == surface.lower():
+                if len(ws) == len(toks):
+                    return si, wi, toks
+                bare = lambda t: "".join(c for c in t if c not in MARKS + PUNCT)
+                for ti, t in enumerate(toks):
+                    if bare(t) == bare(w.get("final") or ""):
+                        return si, ti, toks
+    return None
+
+
+def corrupt_target(plan, kind, tgt):
+    p = json.loads(json.dumps(plan))
+    loc = locate(p, tgt["surface"])
+    if not loc:
+        return None, "target word not found as a single token: " + tgt["surface"]
+    si, ti, toks = loc
+    tok = toks[ti]
+    u = units(tok)
+    ph = [k for k, (x, isp) in enumerate(u) if isp]
+    tail = "".join(c for c in tok if c in PUNCT)
+    sl = tgt["surface"].lower()
+    if kind == "wrong_number":
+        other = NUM_SWAP.get(sl)
+        if not other:
+            return None, "not a swappable number"
+        set_token(p, si, ti, "ˈ" + NUM_IPA[other] + tail)
+        new = "ˈ" + NUM_IPA[other] + tail
+    elif kind == "oral_vowel":
+        ks = [k for k in ph if u[k][0] in ORAL_SUB]
+        if not ks:
+            return None, "no oral vowel"
+        k = ks[-1]
+        new = join(u[:k] + [(ORAL_SUB[u[k][0]], True)] + u[k + 1:])
+        set_token(p, si, ti, new)
+    elif kind == "plus_swap":
+        if not ph:
+            return None, "empty"
+        if u[ph[-1]][0] == "s":
+            new = join(u[:ph[-1]] + u[ph[-1] + 1:])
+        else:
+            new = join(u[:ph[-1] + 1] + [("s", True)] + u[ph[-1] + 1:])
+        set_token(p, si, ti, new)
+    elif kind == "drop_oblig_liaison":
+        c = tgt.get("consonant")
+        if ph and u[ph[-1]][0] == c:
+            new = join(u[:ph[-1]] + u[ph[-1] + 1:])
+            set_token(p, si, ti, new)
+        elif ti + 1 < len(toks):
+            u2 = units(toks[ti + 1])
+            ph2 = [k for k, (x, isp) in enumerate(u2) if isp]
+            if ph2 and u2[ph2[0]][0] == c and len(ph2) > 1:
+                new = join(u2[:ph2[0]] + u2[ph2[0] + 1:])
+                set_token(p, si, ti + 1, new)
+                tok = toks[ti + 1]
+            else:
+                return None, "obligatory liaison not realised in the plan"
+        else:
+            return None, "obligatory liaison not realised in the plan"
+    else:
+        raise ValueError(kind)
+    p["planSha256"] = plan_digest(p)
+    return p, {"segment": si, "token": ti, "target": tgt, "before": tok, "after": new}
+
+
 def drop_pause(plan, rng):
     p = json.loads(json.dumps(plan))
     idx = [k for k, s in enumerate(p["segments"]) if s["type"] == "pause" and s["kind"] in
@@ -205,6 +286,13 @@ def main():
                 if p2:
                     data, _ = render(p2, prov, prof, "calibration:" + cid, git)
                     emit(cid, s, kind, "negative_controlled", data, p2, det, exp)
+            elif kind in TARGETED:
+                p2, det = corrupt_target(plan, kind, s["target"])
+                if p2:
+                    data, _ = render(p2, prov, prof, "calibration:" + cid, git)
+                    emit(cid, s, kind, "negative_controlled", data, p2, det, exp)
+                else:
+                    print(cid, "SKIPPED", det, flush=True)
             else:
                 p2, det = corrupt(plan, kind, rng)
                 if p2:

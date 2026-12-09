@@ -1,0 +1,4 @@
+POST-HOC (not a held-out evaluation): number-word surfaces added to the unreliable list after heldout-once.json; thresholds 4fcc2744bde2069f
+calibration {"recall": 0.969, "falseAcceptance": 0.031, "falseRejection": 0.006, "positivesFlagged": 0.872, "humanShare": 0.705, "autoFailPrecision": 0.989}
+heldout {"recall": 0.979, "falseAcceptance": 0.021, "falseRejection": 0.033, "positivesFlagged": 0.887, "humanShare": 0.731, "autoFailPrecision": 0.931}
+owner all splits {"recall": [7, 7, [0.59, 1.0]], "falseAcceptance": [0, 7, [0.0, 0.41]], "falseRejection": [1, 38, [0.001, 0.138]], "positivesToHuman": [35, 38, [0.786, 0.983]], "positivesAutoPass": [2, 38, [0.006, 0.177]]} {'human_accepted': {'HUMAN_REVIEW_REQUIRED': 35, 'AUTO_PASS': 2, 'AUTO_FAIL': 1}, 'human_rejected': {'HUMAN_REVIEW_REQUIRED': 6, 'AUTO_FAIL': 1}}

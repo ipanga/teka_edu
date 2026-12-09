@@ -1,103 +1,147 @@
-# Phase 08 AUDIO-QA: calibration (2026-12-09)
+# Phase 08 AUDIO-QA: calibration (v2, 2026-12-09, after the fresh-context review)
 
-This document reports automated-check calibration only. AUTO_PASS is never human approval. Human, educator, rights and
-production-eligibility statuses stay separate and open.
+This document reports automated-check calibration only. **AUTO_PASS is never human approval.** Listening, educator,
+rights and production-eligibility decisions stay separate and open. This is a self-evaluation by the developing agent,
+corrected after a fresh-context review; it is not an independent verification.
 
-## Material (evidence root `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/audioqa/calibration`)
+Evidence lives in `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/audioqa/calibration`. Records are
+committed in `docs/v2-phase08/audioqa/calibration-v2/`:
+- `tune-grid-log.json`
+- `heldout-once.json`
+- `calibration-split-report.json`
+- `posthoc-after-number-surfaces.txt`
 
-| Set | Source | Calibration | Held-out |
+## 1. What changed after the review
+1. **Unreliable categories always go to a person.** Any narration whose expectation contains one of the categories
+   below gets HUMAN_REVIEW_REQUIRED with the finding `unreliable_category` (« catégorie non fiable »). The list is
+   explicit in `tools/audio-qa/config/thresholds.json` → `unreliable`. A category leaves the list only if its
+   reliability is shown on real labelled cases. That has not been done for any of them.
+
+   | Category | Trigger (lingref expectation) |
+   |---|---|
+   | `plus` | any `LR-PLUS-*` rule ([ply]/[plys]/[plyz]) |
+   | `number` | `LR-NUM-*`, `LR-LIAISON-FORBIDDEN-NUMBER-NAME`/`-NUMERAL`, number-word surfaces deux…dix, onze…seize, vingt, trente, cent, mille, zéro, and any digit. « un/une » are **not** matched (mostly articles), so a numeric « un » is not routed by this rule |
+   | `liaison_obligatory` | `LR-LIAISON-OBLIG-*`, `LR-T-EUPHONIQUE`, or `liaison_after = obligatory` |
+   | `liaison_forbidden` | `LR-LIAISON-FORBIDDEN-*` except `-PUNCT` (a pause makes a liaison implausible) |
+
+   AUTO_PASS never certifies the following. They apply to every file, and every result carries `notCertified`:
+   - speech rate within ±35 %;
+   - vowel length;
+   - prosody, intonation and naturalness;
+   - imperative-clitic micro-pauses.
+2. **Silent downgrades removed.** None of these may produce AUTO_PASS any more:
+   - Oral-vowel substitutions are critical, except lingref's equivalences (e/ɛ, o/ɔ, ø/œ, ɛ̃/œ̃, a/ɑ). For example « deux » [ø]→[ə] is critical; ø/ə and y/w are no longer equivalent.
+   - Data-derived recogniser confusions (ɛ̃→a, œ̃→ɑ̃, e→ɛ, u→o) are no longer used. They are recorded for information only, and a config that contains them is refused.
+   - Forced-alignment presence no longer overrides a missing phone. It was the cause of the v1 held-out miss K:C149.
+3. **Split v2 is by normalised text.**
+   - v1 leaked 6 texts across splits.
+   - All 826 items (owner labels, clean renders, corruptions, risk set) are grouped by normalised text, shuffled with seed 20261213, and assigned greedily: 412 calibration / 414 held-out.
+   - `calibration/split-v2.json`, sha256 `d5636530e39494c7…`.
+4. **Targeted injections**, NOT FOR PRODUCTION, rendered through the real Piper voice-B pipeline
+   (`scripts/make_risk_spec.py`, seed 20261212; `controlled-risk/`). 96 new texts, each rendered clean plus one of:
+   - `wrong_number` (24): « cinq » → « six »;
+   - `oral_vowel` (22): « deux » [də], « chat » [ʃɔ];
+   - `plus_swap` (24): [ply] ↔ [plys];
+   - `drop_oblig_liaison` (22): « les‿enfants » → « les enfants ».
+
+   4 were skipped (target not a single token, or liaison not realised in the plan).
+5. **Tuning and held-out are now recorded.**
+   - `scripts/tune_grid.py` ran on the v2 calibration split only. Its log is committed.
+   - Chosen settings: unconfirmed word findings → review, reviewMinWords 1, confirmPhones 2, clicks 0, failCriticalWords 6.
+   - Ranges were re-derived from the 22 human-accepted narrations of the v2 calibration split.
+   - `scripts/heldout_once.py` writes its record before printing and refuses a second run. It ran once at commit 5355a07 (tools clean).
+   - **One change after the held-out run (disclosed):** number-word surfaces were added to the `number` category, because lingref gives « deux/trois/quatre » no LR-NUM rule. Its effect was measured post hoc (`posthoc-after-number-surfaces.txt`). It is not a held-out evaluation.
+
+## 2. Honesty about v1 (superseded)
+- **"Held-out evaluated once" cannot be proven for v1.** The record is only filesystem times, and the split hashes were committed later (3a75f61). The split also leaked texts.
+- **v1 figures, for comparison only:**
+
+  | Metric | v1 calibration | v1 held-out |
+  |---|---|---|
+  | Recall | 0.957 | 0.895 |
+  | False acceptance | 0.043 | 0.105 |
+  | False rejection | 0.019 | 0.048 |
+  | Human share | 0.571 | 0.526 |
+  | AUTO_FAIL precision | 0.949 | 0.940 |
+
+  On the v1 held-out, the owner labels gave false rejection 3/20 and false acceptance 1/4. The owner-rejected B-NEG-07b (« Il n'y en a plus », [plys] heard) was AUTO_PASS.
+- **v1 batch:** 1758 AUTO_PASS; 648 of them contained a « plus », number or liaison word.
+
+## 3. v2 results
+Labels are reported **separately**:
+- 38 real owner decisions on narration (accepted) plus 7 owner rejections, all splits. This n is tiny.
+- Synthetic injections, which are proxies. "Good" synthetic files are unlistened clean renders assumed good.
+- The 6 clean renders whose request lingref judges wrong (`clean_request_conflict`) are excluded, because relabelling them would be circular.
+
+Brackets are exact 95 % Clopper-Pearson intervals.
+
+| | v2 calibration | v2 held-out (once) | held-out post hoc (+number words) |
 |---|---|---|---|
-| human_accepted narration | owner listening exports (07-B … 07-D.1) | 18 | 20 |
-| human_rejected narration | owner listening exports | 3 | 4 |
-| positive_clean | current pipeline, 180 stratified texts PS/MS/GS (`make_calibration_spec.py`, seed 20261209) | 90 | 89 |
-| negative_controlled | the same texts rendered through the real Piper pipeline with one injected defect (`render_controlled.py`) | 178 | 171 |
-| negative_old_rule | all pronunciation rules disabled; re-labelled per rule: `variant_old_rule` (legitimate variant, excluded from metrics) vs error | 5 (+18 variant) | 6 (+18 variant) |
-| phoneme / real_sound | separate human track (§8), not counted in the metrics | 13 | 5 |
+| Recall, all negatives | 0.965 | **0.979** | 0.979 |
+| False acceptance | 0.035 | **0.021** | 0.021 |
+| False rejection (good → AUTO_FAIL) | 0.006 | **0.033** | 0.033 |
+| Good files sent to humans or failed | 0.853 | 0.881 | 0.887 |
+| Share HUMAN_REVIEW_REQUIRED | 0.692 | 0.728 | 0.731 |
+| AUTO_FAIL precision | 0.989 | 0.931 | 0.931 |
 
-- **Split.** The split was fixed **before any tuning**. Controlled material was split by text group (seed 20261210, 90/90 texts). Human exports were split by item (seed 20261210).
-- **Labelling exclusions.** Five clean renders whose synthesis *request* lingref judges wrong (`request_ok=false`) were re-labelled `clean_request_conflict` and are not counted as positives.
+- **Synthetic, held-out:**
+  - recall 225/230 [0.95, 0.993];
+  - false acceptance 5/230;
+  - false rejection 4/135 [0.008, 0.074].
+- **Owner labels, held-out:** rejected files flagged 3/3; accepted files AUTO_FAILed 1/16.
+- **Owner labels, all splits, current config:**
+  - rejected files flagged 7/7 [0.59, 1.0];
+  - accepted files AUTO_FAILed 1/38 [0.001, 0.138];
+  - accepted files AUTO_PASS 2/38;
+  - accepted files sent to humans 35/38.
+  - These figures say almost nothing statistically: n is tiny.
+- **Held-out misses (5):**
+  - C018 rate_fast and rate_slow;
+  - C103 old_rules and rate_slow;
+  - C107 drop_pause.
+  - All are in categories documented as not reliable.
 
-SHA-256 prefixes of the split inputs:
-- `controlled/split.json`: b036616fafba6ba4
-- `human/split.json`: 6cf682d8998eda93
-- `controlled/labels.jsonl`: 59fb7e296e32c4ec
-- `human/labels.jsonl`: 8e400ad86e3f13bf
-- `work/items.jsonl`: 2dcedd53b030e8fb
-- final `tools/audio-qa/config/thresholds.json`: 2fd9cb6fd1fa3123 before the separate-track change below
+### Per injected kind (both splits)
+- **final** = flagged with the routing on.
+- **acoustic** = flagged with the unreliable routing switched off. This is inflated: 85 % of good files also get some finding.
+- **on target** = a finding on the corrupted word itself. This is the honest measure of detection.
 
-## Procedure
-1. **Raw model evidence**, computed once and cached by (audio sha, model revisions, pipeline version):
-   - whisper large-v3-turbo-q5_0 words;
-   - WavLM phone recognition, with the CTC emissions stored as `.npy`.
-2. **Ranges derived from the 18 human-accepted calibration narrations** (`calibrate.py derive --write`):
-   - LUFS −21.9…−17.7 (fail at ±4 LU);
-   - true peak review −1.5 / fail −0.3 dBTP;
-   - minimum tail 155 ms and minimum lead 75 ms;
-   - internal gaps review >825 ms, fail >1210 ms;
-   - rate in ms per expected phone: PS 84–201, MS 71–117, GS 68–136.
-   - Recogniser confusions are substitutions seen at least 3× on accepted or clean files: e→ɛ, u→o, œ̃→ɑ̃, ɛ̃→a.
-3. **Decision parameters tuned by grid search on the calibration split only.** Criterion: maximise recall (overall and on pronunciation kinds) first, then minimise the share of good files flagged. Chosen values:
-   - unconfirmed word differences → review;
-   - one non-trivial phone word → review;
-   - two phones needed to confirm a critical word error;
-   - more than 3 clicks in silence → review;
-   - 4 or more mispronounced words → AUTO_FAIL;
-   - forced-alignment presence score ≥ 0.5 means the phone is present.
-4. **Held-out evaluated once** with the frozen configuration: `calibration/heldout-eval.txt` and `heldout-metrics.json`.
-5. **Separate-track change after the evaluation (disclosed).** The phoneme and real-sound track was reduced to the brief's "integrity + loudness only". Before the change, narration edge and pause ranges were AUTO_FAILing accepted real sounds. This changes no narration metric.
+| Kind | n | final | acoustic [95 % CI] | on target | AUTO_FAIL |
+|---|---|---|---|---|---|
+| wrong_number | 24 | 24 | 24 [0.858, 1] | **24/24** | 24 |
+| oral_vowel | 22 | 22 | 22 [0.846, 1] | **19/22** | 0 |
+| drop_oblig_liaison | 22 | 22 | 18 [0.597, 0.948] | **17/22** | 1 |
+| plus_swap | 24 | 24 | 23 | **7/24 (not reliable)** | 1 |
+| truncate / drop_word / repeat_word / clip / silence_gap | 27–28 each | all | all | n/a | mostly |
+| nasal_to_oral / sub_consonant / drop_consonant / drop_final_consonant | 26–28 each | all | 26–27 | n/a | few |
+| add_liaison | 23 | 22 | 21 | n/a | 3 |
+| drop_pause | 26 | 24 | 23 | n/a | 0 |
+| rate_fast | 27 | 25 | 23 | n/a | 0 |
+| rate_slow | 27 | 21 | 17 [0.424, 0.806] | n/a | 1 |
+| old_rules | 11 | 9 | 7 | n/a | 0 |
+| owner_rejected | 7 | 7 | 6 | n/a | 1 |
 
-## Results (narration; a "flag" means any status other than AUTO_PASS)
+**Conclusion.** The automatic check is good at structural defects and at a whole wrong number word. It is not
+demonstrated reliable on these:
+- « plus » [ply]/[plys] (7/24 on target);
+- liaisons (17/22 on target; lower bound 0.6);
+- oral vowels;
+- number forms;
+- rate, pauses and prosody.
 
-| Metric | Calibration | Held-out |
-|---|---|---|
-| Recall (defective files flagged) | 0.957 | **0.895** |
-| False acceptance (defective → AUTO_PASS) | 0.043 | **0.105** |
-| Precision of flags | 0.693 | 0.659 |
-| False rejection (good → AUTO_FAIL) | 0.019 | 0.058 |
-| Good files sent to a human | 0.598 | 0.625 |
-| Files to human review (all) | 0.561 | 0.513 |
-| AUTO_FAIL precision | 0.951 | 0.932 |
+The categories with an expectation trigger stay routed to humans. The rest are never certified by AUTO_PASS.
 
-Per injected defect kind, as calibration flagged / n (auto-fail) → held-out flagged / n (auto-fail):
+- **Resources (M2 Pro):**
+  - calibration raw pass: 638 files in 417 s;
+  - full batch: 4447 files in 6761 s;
+  - peak resident memory about 0.84–0.87 GB;
+  - **peak memory footprint 4.7 GB (calibration) and 5.0 GB (batch)**, as reported by `/usr/bin/time -l`;
+  - re-deciding everything from cached evidence takes minutes, with no model loaded.
 
-| Kind | Calibration | Held-out | Reliability |
-|---|---|---|---|
-| truncate | 18/18 (18) | 10/10 (10) | reliable, auto-fail |
-| clip | 12/12 (12) | 15/15 (15) | reliable, auto-fail |
-| drop_word | 14/14 (14) | 14/14 (13) | reliable, auto-fail |
-| repeat_word | 15/15 (14) | 13/13 (13) | reliable, auto-fail |
-| silence_gap | 12/12 (7) | 15/15 (14) | reliable |
-| nasal_to_oral | 13/13 (2) | 13/13 (2) | detected, mostly routed to review |
-| sub_consonant | 18/18 (2) | 9/9 (2) | detected, mostly routed to review |
-| drop_consonant | 12/13 (1) | 14/14 (3) | detected, mostly routed to review |
-| drop_final_consonant | 18/18 (1) | 9/10 (1) | detected, mostly routed to review (« plus » [ply]/[plys] missed once) |
-| add_liaison | 10/11 (3) | 11/12 (2) | mostly detected; 1 miss per split |
-| drop_pause | 14/15 (1) | 10/11 (1) | mostly detected |
-| old-rule errors | 3/5 | 4/6 | **not reliable** (imperative-clitic hyphen pause, subtle) |
-| rate_fast ×0.68–0.87 | 7/9 | **12/18** | **not reliable** |
-| rate_slow ×1.6–2.0 | 9/10 | **10/17** | **not reliable** |
-| human_rejected (owner) | 3/3 | 3/4 | the held-out miss is B-NEG-07b « le "s" n'est pas muet » (vowel and prosody nuance) |
-
-- **Timing.** Calibration raw pass: 638 files in 417 s wall time on the M2 Pro, peak RSS 834 MB; mean 0.46 s analysis plus 0.20 s ASR per file.
-- **Decisions.** Recomputed from stored evidence in seconds, with no model loaded.
-
-## What goes to humans and what is not reliable
-- **Always HUMAN_REVIEW_REQUIRED, never auto-failed:**
-  - lingref human-review forms (names Oka/Sara/Nino/Malia…, onomatopoeia, spelled syllables) — finding `human_form`;
-  - imitations;
-  - sustained-sound and phoneme slots;
-  - every isolated phoneme and real sound (separate track: integrity and loudness indications only).
-- **Not reliable automatically; a human must listen:**
-  - speech rate within about ±35 %;
-  - imperative-clitic micro-pauses;
-  - vowel length, prosody, intonation and naturalness;
-  - the « plus » [ply]/[plys] contrast when the recogniser hears [ply] (the owner's B-NEG case was not detectable at phone level);
-  - liaison presence on a single phone;
-  - e/ɛ, o/ɔ, ø/œ and ɛ̃/œ̃ (by design these are equivalences, not errors).
-- **Main cost.** About 60 % of good files are still flagged for review (recogniser noise on short words and names). The configuration chooses extra reviews over missed defects, as the brief requires.
-- **No independent check.** This calibration is a self-evaluation by the developing agent, not an independent review. Synthetic negatives are imperfect proxies for real defects.
-
-## Changes after the held-out evaluation (disclosed; re-measured, not re-tuned)
-- An extra word is now confirmed only by INSERTED phones, and is routed to a human when the text holds a lingref
-  human-review form or a spelled sound (coordinator rule: human forms are never auto-failed). Calibration
-  metrics unchanged; held-out false rejection 0.058 → 0.048, recall unchanged (0.895).
+## 4. AUTO_PASS listening sample
+Strata are grade × (audio-dependent or not) × (optional liaison or optional schwa present or not); 12 strata, seed 20261214.
+- Each stratum gets up to 29 files: 326 files in total (one stratum has only 10 AUTO_PASS files).
+- If a person hears 0 defects in n = 29 files of a stratum, that stratum's defect rate **among AUTO_PASS files** is ≤ 10 % with 95 % confidence (one-sided, 1 − 0.05^(1/n)).
+- Larger samples tighten the bound: n = 59 gives ≤ 5 %, n = 299 gives ≤ 1 %.
+- This measures the defect rate among AUTO_PASS files. It is **not** the false-acceptance rate of the check.
+- The listening results are pending: they are a human gate.

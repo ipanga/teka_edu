@@ -27,11 +27,47 @@ NEG = {"human_rejected", "negative_controlled", "negative_old_rule"}
 POS = {"human_accepted", "positive_clean"}
 
 
+SPLIT_V2_SEED = 20261213
+
+
+def _ntext(t):
+    import re
+    return re.sub(r"[^\w]+", " ", (t or "").lower()).strip()
+
+
+def split_v2(items, path):
+    """Split BY NORMALISED TEXT (review 2026-12-09: v1 leaked 6 texts across splits). Every item sharing a text
+    (owner label, clean, corruptions, risk set) lands in the same split; items without text are their own group.
+    Groups shuffled with random.Random(20261213), then assigned greedily to the smaller split. Written once."""
+    import random
+    from hashlib import sha256 as _sha
+    if os.path.isfile(path):
+        return json.load(open(path))
+    groups = {}
+    for it in items:
+        groups.setdefault(_ntext(it["canonicalText"]) or ("id:" + it["id"]), []).append(it["id"])
+    keys = sorted(groups)
+    random.Random(SPLIT_V2_SEED).shuffle(keys)
+    n = {"calibration": 0, "heldout": 0}
+    assign = {}
+    for k in keys:
+        sp = "calibration" if n["calibration"] <= n["heldout"] else "heldout"
+        n[sp] += len(groups[k])
+        for i in groups[k]:
+            assign[i] = sp
+    body = json.dumps(assign, sort_keys=True)
+    rec = {"version": 2, "seed": SPLIT_V2_SEED, "method": "normalised-text groups, shuffled, greedy balance",
+           "itemsSha256": _sha("\n".join(sorted(assign)).encode()).hexdigest(), "counts": n, "assign": assign,
+           "supersedes": "calibration/controlled/split.json + human/split.json (v1, leaked texts)"}
+    rec["splitSha256"] = _sha(body.encode()).hexdigest()
+    with open(path, "w") as f:
+        json.dump(rec, f, indent=1)
+    return rec
+
+
 def prepare(work):
     os.makedirs(work, exist_ok=True)
     items, seen = [], set()
-    csplit = json.load(open(EV + "/calibration/controlled/split.json"))
-    cal_groups = set(csplit["calibration"])
     for l in open(EV + "/calibration/human/labels.jsonl", encoding="utf-8"):
         r = json.loads(l)
         if (r["sha256"], r["label"]) in seen:
@@ -39,14 +75,23 @@ def prepare(work):
         seen.add((r["sha256"], r["label"]))
         items.append({"id": "H:" + r["sampleId"], "sha256": r["sha256"], "file": r["file"],
                       "canonicalText": r["text"] or "", "grade": r["grade"] or "GS", "track": r["track"],
-                      "label": r["label"], "kind": "human", "split": r["split"], "comment": r["comment"],
-                      "decision": r["decision"]})
-    for l in open(EV + "/calibration/controlled/labels.jsonl", encoding="utf-8"):
-        r = json.loads(l)
-        items.append({"id": "K:" + r["id"], "sha256": r["sha256"], "file": EV + "/calibration/controlled/" + r["file"],
-                      "canonicalText": r["text"], "grade": r["grade"], "track": "narration", "label": r["label"],
-                      "kind": r["kind"], "critical": r["critical"], "detail": r["detail"],
-                      "split": "calibration" if r["group"] in cal_groups else "heldout"})
+                      "label": r["label"], "kind": "human", "splitV1": r["split"], "comment": r["comment"],
+                      "decision": r["decision"], "origin": "owner"})
+    csplit = json.load(open(EV + "/calibration/controlled/split.json"))
+    for sub in ("controlled", "controlled-risk"):
+        lp = EV + "/calibration/%s/labels.jsonl" % sub
+        if not os.path.isfile(lp):
+            continue
+        for l in open(lp, encoding="utf-8"):
+            r = json.loads(l)
+            items.append({"id": "K:" + r["id"], "sha256": r["sha256"], "file": EV + "/calibration/%s/" % sub + r["file"],
+                          "canonicalText": r["text"], "grade": r["grade"], "track": "narration", "label": r["label"],
+                          "kind": r["kind"], "critical": r["critical"], "detail": r["detail"], "origin": "synthetic",
+                          "splitV1": ("calibration" if r["group"] in csplit["calibration"] else "heldout")
+                          if sub == "controlled" else None})
+    sp = split_v2(items, EV + "/calibration/split-v2.json")
+    for it in items:
+        it["split"] = sp["assign"][it["id"]]
     with open(os.path.join(work, "items.jsonl"), "w", encoding="utf-8") as f:
         for it in items:
             f.write(json.dumps(it, ensure_ascii=False) + "\n")
@@ -54,7 +99,8 @@ def prepare(work):
     with open(os.path.join(work, "expect-in.jsonl"), "w", encoding="utf-8") as f:
         for t, g in sorted(texts):
             f.write(json.dumps({"key": expect_key(t, g), "text": t, "grade": g}, ensure_ascii=False) + "\n")
-    print(len(items), "items;", len(texts), "texts;", Counter((i["split"], i["label"]) for i in items))
+    print(len(items), "items;", len(texts), "texts; split v2", sp["splitSha256"][:16], sp["counts"],
+          Counter((i["split"], i["label"]) for i in items))
 
 
 EXPECT_FILE = "expect-out-lingref.jsonl"  # expect-out-planner.jsonl = the pre-lingref adapter (comparison)
@@ -118,10 +164,8 @@ def derive(work, write=False):
         if der["maxGapMs"]:
             T2["pauses"]["maxGapReviewMs"] = int(der["maxGapMs"] * 1.5)
             T2["pauses"]["maxGapFailMs"] = int(der["maxGapMs"] * 2.2)
-        # recogniser confusions: SUBSTITUTIONS seen >= 3 times on accepted/clean calibration files (never deletions or
-        # insertions: those carry the critical errors: missing final consonant, added liaison)
-        T2["phones"]["recognizerConfusions"] = sorted([list(k) for k, v in conf.items() if v >= 3])
-        T2["derivedFrom"]["confusionCounts"] = {"%s>%s" % k: v for k, v in conf.most_common() if v >= 3}
+        # recogniser confusion counts are recorded for information ONLY (never used to downgrade an edit)
+        T2["derivedFrom"]["confusionCountsInfoOnly"] = {"%s>%s" % k: v for k, v in conf.most_common() if v >= 3}
         for g, (lo, hi, n) in der["rateMsPerPhone"].items():
             T2["rate"]["msPerPhone"][g] = [round(lo * 0.88, 1), round(hi * 1.12, 1)]
         Path(D.CONFIG).write_text(json.dumps(T2, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
