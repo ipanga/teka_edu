@@ -1,0 +1,589 @@
+{
+ "schema": "teka-v2-lingref-lexicon/1",
+ "version": "teka-lingref-lexicon/2026.12.09-p08.1",
+ "changelog": [
+  {
+   "version": "teka-lingref-lexicon/2026.12.09-p08.1",
+   "change": "Created (Phase 08 linguistic stream): reference pronunciations for exceptions, culturally relevant vocabulary found in the September 2026 - January 2027 narration, proper names (HUMAN-REVIEW), onomatopoeia, letter-name variants. Reference data only: nothing here changes what the synthesis requests (that is config/lexicon.json + config/pronunciation-rules.json)."
+  }
+ ],
+ "note": "Each entry lists ALL acceptable pronunciations (IPA, inventory of teka_audio/lingref/phones.py; stress and length omitted). The audio-QA stream must accept any of them. 'humanReview': true means the engine does not know the intended pronunciation: never treat a deviation as an error, ask a French-fluent reviewer / the owner.",
+ "exceptions": {
+  "monsieur": {
+   "ipa": [
+    "məsjø",
+    "msjø"
+   ],
+   "source": "https://www.cnrtl.fr/definition/monsieur",
+   "why": "« on » se lit [ə] ; le r final est muet. [msjø] : chute du e muet en parole courante."
+  },
+  "messieurs": {
+   "ipa": [
+    "mesjø"
+   ],
+   "source": "https://www.cnrtl.fr/definition/monsieur",
+   "why": "pluriel de monsieur : [mesjø], r et s muets."
+  },
+  "femme": {
+   "ipa": [
+    "fam"
+   ],
+   "source": "https://www.cnrtl.fr/definition/femme",
+   "why": "« emm » se lit [am]."
+  },
+  "femmes": {
+   "ipa": [
+    "fam"
+   ],
+   "source": "https://www.cnrtl.fr/definition/femme",
+   "why": "« emm » se lit [am] ; s muet."
+  },
+  "second": {
+   "ipa": [
+    "səɡɔ̃",
+    "sɡɔ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/second",
+   "why": "« c » se lit [ɡ] dans second et ses dérivés."
+  },
+  "seconde": {
+   "ipa": [
+    "səɡɔ̃d",
+    "sɡɔ̃d"
+   ],
+   "source": "https://www.cnrtl.fr/definition/second",
+   "why": "« c » se lit [ɡ]."
+  },
+  "secondes": {
+   "ipa": [
+    "səɡɔ̃d",
+    "sɡɔ̃d"
+   ],
+   "source": "https://www.cnrtl.fr/definition/second",
+   "why": "« c » se lit [ɡ]."
+  },
+  "oignon": {
+   "ipa": [
+    "ɔɲɔ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/oignon",
+   "why": "« oi » se lit [ɔ] (orthographe rectifiée : ognon) ; jamais [wa]."
+  },
+  "oignons": {
+   "ipa": [
+    "ɔɲɔ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/oignon",
+   "why": "« oi » se lit [ɔ] ; jamais [wa]."
+  },
+  "album": {
+   "ipa": [
+    "albɔm"
+   ],
+   "source": "https://www.cnrtl.fr/definition/album",
+   "why": "« um » final se lit [ɔm]."
+  },
+  "août": {
+   "ipa": [
+    "u",
+    "ut"
+   ],
+   "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22394/la-prononciation/prononciation-de-mots-particuliers/prononciation-de-aout-et-de-ses-derives",
+   "why": "OQLF : le t final est facultatif, le a initial ne se prononce pas."
+  },
+  "œuf": {
+   "ipa": [
+    "œf"
+   ],
+   "source": "https://www.cnrtl.fr/definition/oeuf",
+   "why": "singulier : f prononcé."
+  },
+  "œufs": {
+   "ipa": [
+    "ø"
+   ],
+   "source": "https://www.cnrtl.fr/definition/oeuf",
+   "why": "pluriel : [ø], f et s muets (norme ; [œf] au pluriel est un usage critiqué)."
+  },
+  "bœuf": {
+   "ipa": [
+    "bœf"
+   ],
+   "source": "https://www.cnrtl.fr/definition/boeuf",
+   "why": "singulier : f prononcé."
+  },
+  "bœufs": {
+   "ipa": [
+    "bø"
+   ],
+   "source": "https://www.cnrtl.fr/definition/boeuf",
+   "why": "pluriel : [bø]."
+  },
+  "eu": {
+   "ipa": [
+    "y"
+   ],
+   "source": "https://www.cnrtl.fr/definition/avoir",
+   "why": "participe passé de avoir : [y]."
+  },
+  "aiguille": {
+   "ipa": [
+    "eɡɥij"
+   ],
+   "source": "https://www.cnrtl.fr/definition/aiguille",
+   "why": "TLFi : [eɡɥij] (gu + i = [ɡɥi] dans aiguille) ; une lecture [eɡyij] en trois syllabes (diérèse) ou [eɡij] s'écarte de la norme."
+  },
+  "aiguilles": {
+   "ipa": [
+    "eɡɥij"
+   ],
+   "source": "https://www.cnrtl.fr/definition/aiguille",
+   "why": "voir aiguille."
+  },
+  "cuillère": {
+   "ipa": [
+    "kɥijɛʁ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/cuillère",
+   "why": "TLFi : [kɥijɛʁ] (« cui » = [kɥi], deux syllabes)."
+  },
+  "cuillères": {
+   "ipa": [
+    "kɥijɛʁ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/cuillère",
+   "why": "voir cuillère."
+  },
+  "cuillerée": {
+   "ipa": [
+    "kɥijʁe",
+    "kɥijəʁe"
+   ],
+   "source": "https://www.cnrtl.fr/definition/cuillerée",
+   "why": "« cui » = [kɥi]."
+  },
+  "ananas": {
+   "ipa": [
+    "anana",
+    "ananas"
+   ],
+   "source": "https://www.cnrtl.fr/definition/ananas",
+   "why": "TLFi : [anana] ou [ananas] : les deux sont corrects."
+  },
+  "persil": {
+   "ipa": [
+    "pɛʁsi",
+    "pɛʁsil"
+   ],
+   "source": "https://www.cnrtl.fr/definition/persil",
+   "why": "TLFi : [pɛʁsi], [-il] (restitution récente du l)."
+  },
+  "estomac": {
+   "ipa": [
+    "ɛstɔma"
+   ],
+   "source": "https://www.cnrtl.fr/definition/estomac",
+   "why": "c final muet."
+  },
+  "outil": {
+   "ipa": [
+    "uti"
+   ],
+   "source": "https://www.cnrtl.fr/definition/outil",
+   "why": "l final muet."
+  },
+  "outils": {
+   "ipa": [
+    "uti"
+   ],
+   "source": "https://www.cnrtl.fr/definition/outil",
+   "why": "l et s finaux muets."
+  },
+  "gentil": {
+   "ipa": [
+    "ʒɑ̃ti"
+   ],
+   "source": "https://www.cnrtl.fr/definition/gentil",
+   "why": "l final muet."
+  },
+  "gentiment": {
+   "ipa": [
+    "ʒɑ̃timɑ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/gentiment",
+   "why": "« gentiment » [ʒɑ̃timɑ̃]."
+  },
+  "pull": {
+   "ipa": [
+    "pyl"
+   ],
+   "source": "https://www.cnrtl.fr/definition/pull",
+   "why": "« u » se lit [y]."
+  },
+  "parasol": {
+   "ipa": [
+    "paʁasɔl"
+   ],
+   "source": "https://www.cnrtl.fr/definition/parasol",
+   "why": "s entre voyelles prononcé [s] (composé para + sol)."
+  },
+  "sept": {
+   "ipa": [
+    "sɛt"
+   ],
+   "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23136/la-prononciation/prononciation-des-nombres/prononciation-de-sept-et-neuf",
+   "why": "p muet, t toujours prononcé."
+  },
+  "septième": {
+   "ipa": [
+    "sɛtjɛm"
+   ],
+   "source": "https://www.cnrtl.fr/definition/septième",
+   "why": "p muet."
+  },
+  "faisons": {
+   "ipa": [
+    "fəzɔ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/faire",
+   "why": "« ai » de faisons, faisant se lit [ə]."
+  },
+  "faisant": {
+   "ipa": [
+    "fəzɑ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/faire",
+   "why": "« ai » se lit [ə]."
+  },
+  "faisait": {
+   "ipa": [
+    "fəzɛ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/faire",
+   "why": "« ai » se lit [ə]."
+  },
+  "maïs": {
+   "ipa": [
+    "mais"
+   ],
+   "source": "https://www.cnrtl.fr/definition/maïs",
+   "why": "tréma : deux syllabes, s final prononcé."
+  },
+  "poignée": {
+   "ipa": [
+    "pwaɲe"
+   ],
+   "source": "https://www.cnrtl.fr/definition/poignée",
+   "why": "« oi » = [wa]."
+  },
+  "aigu": {
+   "ipa": [
+    "eɡy"
+   ],
+   "source": "https://www.cnrtl.fr/definition/aigu",
+   "why": "« gu » final = [ɡy]."
+  },
+  "doigt": {
+   "ipa": [
+    "dwa"
+   ],
+   "source": "https://www.cnrtl.fr/definition/doigt",
+   "why": "g et t muets."
+  },
+  "doigts": {
+   "ipa": [
+    "dwa"
+   ],
+   "source": "https://www.cnrtl.fr/definition/doigt",
+   "why": "g, t et s muets."
+  },
+  "yeux": {
+   "ipa": [
+    "jø"
+   ],
+   "source": "https://www.cnrtl.fr/definition/oeil",
+   "why": "pluriel de œil."
+  },
+  "gens": {
+   "ipa": [
+    "ʒɑ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/gens",
+   "why": "s final muet."
+  },
+  "anse": {
+   "ipa": [
+    "ɑ̃s"
+   ],
+   "source": "https://www.cnrtl.fr/definition/anse",
+   "why": "[ɑ̃s]."
+  },
+  "chut": {
+   "ipa": [
+    "ʃyt"
+   ],
+   "source": "https://www.cnrtl.fr/definition/chut",
+   "why": "t final prononcé (décision propriétaire 07-A U25)."
+  },
+  "zéro": {
+   "ipa": [
+    "zeʁo"
+   ],
+   "source": "https://www.cnrtl.fr/definition/zéro",
+   "why": "[zeʁo]."
+  },
+  "sœur": {
+   "ipa": [
+    "sœʁ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/soeur",
+   "why": "[sœʁ]."
+  },
+  "cylindre": {
+   "ipa": [
+    "silɛ̃dʁ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/cylindre",
+   "why": "« cy » = [si], « in » = [ɛ̃]."
+  },
+  "dessus": {
+   "ipa": [
+    "dəsy",
+    "dsy"
+   ],
+   "source": "https://www.cnrtl.fr/definition/dessus",
+   "why": "« e » de dessus = [ə] (pas [e]), s final muet."
+  },
+  "dessous": {
+   "ipa": [
+    "dəsu",
+    "dsu"
+   ],
+   "source": "https://www.cnrtl.fr/definition/dessous",
+   "why": "« e » = [ə], s final muet."
+  },
+  "coud": {
+   "ipa": [
+    "ku"
+   ],
+   "source": "https://www.cnrtl.fr/definition/coudre",
+   "why": "(il) coud [ku] : d final muet ; jamais une lecture anglaise."
+  },
+  "recoud": {
+   "ipa": [
+    "ʁəku",
+    "ʁku"
+   ],
+   "source": "https://www.cnrtl.fr/definition/recoudre",
+   "why": "(il) recoud [ʁəku]."
+  },
+  "coud-on": {
+   "ipa": [
+    "kutɔ̃"
+   ],
+   "source": "https://www.cnrtl.fr/definition/coudre",
+   "why": "inversion : d final lié en [t] devant on (coud-on [kutɔ̃])."
+  },
+  "ding": {
+   "ipa": [
+    "diŋ",
+    "dinɡ"
+   ],
+   "source": "https://fr.wiktionary.org/wiki/ding",
+   "why": "onomatopée : [diŋ] (Wiktionnaire) ; [dinɡ] s'entend ; jamais la voyelle anglaise [ɪ]."
+  }
+ },
+ "cultural": {
+  "_note": "Vocabulary of the narration that is culturally relevant for DRC children (foods, objects, animals, music). All are standard French words with dictionary pronunciations; none is uncertain. Lingala/Swahili/Tshiluba/Kikongo words (pagne, mbote...) occur in other content fields but NOT in the narration texts of September 2026 - January 2027 (checked 2026-12-09).",
+  "okapi": {
+   "ipa": [
+    "okapi"
+   ],
+   "source": "https://www.cnrtl.fr/definition/okapi",
+   "why": "animal emblème de la RDC ; [okapi]."
+  },
+  "manguier": {
+   "ipa": [
+    "mɑ̃ɡje"
+   ],
+   "source": "https://www.cnrtl.fr/definition/manguier",
+   "why": "« gu » = [ɡ]."
+  },
+  "manguiers": {
+   "ipa": [
+    "mɑ̃ɡje"
+   ],
+   "source": "https://www.cnrtl.fr/definition/manguier",
+   "why": "« gu » = [ɡ]."
+  },
+  "mangue": {
+   "ipa": [
+    "mɑ̃ɡ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/mangue",
+   "why": "[mɑ̃ɡ] ; jamais [mɑ̃k] (owner 07-A U04)."
+  },
+  "mangues": {
+   "ipa": [
+    "mɑ̃ɡ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/mangue",
+   "why": "[mɑ̃ɡ] ; jamais [mɑ̃k] (owner 07-A U04)."
+  },
+  "tam-tam": {
+   "ipa": [
+    "tamtam"
+   ],
+   "source": "https://www.cnrtl.fr/definition/tam-tam",
+   "why": "« am » = [am] (pas de voyelle nasale)."
+  },
+  "tam-tams": {
+   "ipa": [
+    "tamtam"
+   ],
+   "source": "https://www.cnrtl.fr/definition/tam-tam",
+   "why": "« am » = [am]."
+  },
+  "maracas": {
+   "ipa": [
+    "maʁakas",
+    "maʁaka"
+   ],
+   "source": "https://www.larousse.fr/dictionnaires/francais/maracas/49317",
+   "why": "s final généralement prononcé ; [maʁaka] entendu : variation, HUMAN-REVIEW non requis."
+  },
+  "pirogue": {
+   "ipa": [
+    "piʁɔɡ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/pirogue",
+   "why": "« gue » = [ɡ]."
+  },
+  "pirogues": {
+   "ipa": [
+    "piʁɔɡ"
+   ],
+   "source": "https://www.cnrtl.fr/definition/pirogue",
+   "why": "« gue » = [ɡ]."
+  },
+  "marmite": {
+   "ipa": [
+    "maʁmit"
+   ],
+   "source": "https://www.cnrtl.fr/definition/marmite",
+   "why": "[maʁmit]."
+  },
+  "natte": {
+   "ipa": [
+    "nat"
+   ],
+   "source": "https://www.cnrtl.fr/definition/natte",
+   "why": "[nat]."
+  },
+  "nattes": {
+   "ipa": [
+    "nat"
+   ],
+   "source": "https://www.cnrtl.fr/definition/natte",
+   "why": "[nat]."
+  },
+  "bouillie": {
+   "ipa": [
+    "buji"
+   ],
+   "source": "https://www.cnrtl.fr/definition/bouillie",
+   "why": "« ill » = [j]."
+  }
+ },
+ "properNames": {
+  "_note": "Character names in the narration. Their intended pronunciation is NOT recorded in any owner decision (searched docs/ 2026-12-09). The engine accepts the listed readings, records the synthesis request, and lists every occurrence as a HUMAN-REVIEW item (quality standard: « Log intended pronunciations for proper/local names »).",
+  "oka": {
+   "ipa": [
+    "oka"
+   ],
+   "humanReview": true,
+   "why": "mascotte (Le jardin d'Oka) ; lecture française [oka] supposée, accent final ; prononciation voulue non consignée."
+  },
+  "sara": {
+   "ipa": [
+    "saʁa"
+   ],
+   "humanReview": true,
+   "why": "prénom ; [saʁa] supposé."
+  },
+  "nino": {
+   "ipa": [
+    "nino"
+   ],
+   "humanReview": true,
+   "why": "prénom ; [nino] supposé. Utilisé aussi comme mot-étiquette (« Nino » commence par la lettre N)."
+  },
+  "malia": {
+   "ipa": [
+    "malja",
+    "malia"
+   ],
+   "humanReview": true,
+   "why": "prénom ; [malja] (synérèse) ou [malia] (diérèse) : les deux s'entendent ; choix non consigné."
+  },
+  "moïse": {
+   "ipa": [
+    "mɔiz",
+    "moiz"
+   ],
+   "humanReview": true,
+   "why": "prénom biblique, tréma : [mɔiz] en deux syllabes ; jamais [mwaz]."
+  },
+  "lisa": {
+   "ipa": [
+    "liza"
+   ],
+   "humanReview": true,
+   "why": "prénom ; [liza] (s intervocalique = [z]) supposé ; [lisa] s'entend aussi pour ce prénom."
+  }
+ },
+ "onomatopoeia": {
+  "_note": "Onomatopoeia and elongated spellings: the written form encodes a sound, not a dictionary word. The synthesis reading is recorded; acceptability is a listening decision (HUMAN-REVIEW), except where an owner decision exists (miaou, cot-cot ... are voice imitations: config/lexicon.json imitations).",
+  "words": [
+   "tchic",
+   "tuuut",
+   "tuut",
+   "tuiit",
+   "ding",
+   "boum",
+   "clap",
+   "claps",
+   "miam",
+   "bêê",
+   "mêê",
+   "ouaf",
+   "coucou",
+   "chut",
+   "oh",
+   "hop",
+   "cui-cui",
+   "cot-cot",
+   "miaou",
+   "piou-piou",
+   "piou",
+   "cui",
+   "cocorico",
+   "meuh"
+  ]
+ },
+ "letterNameVariants": {
+  "_note": "Acceptable names of letters (TLFi entries of each letter; the e is [ə] and also [ø] in many speakers; a/ɑ is a neutralisable pair).",
+  "source": "https://www.cnrtl.fr/definition/e",
+  "extra": {
+   "e": [
+    "ø"
+   ],
+   "w": [
+    "dubləve"
+   ],
+   "y": [
+    "iɡʁɛk"
+   ]
+  }
+ }
+}
