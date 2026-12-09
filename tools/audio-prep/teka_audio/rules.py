@@ -22,6 +22,8 @@ OQLF_PLUS = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23066/la-prononciation/
 OQLF_CINQ = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23135/la-prononciation/prononciation-des-nombres/prononciation-de-cinq"
 OQLF_SIXDIX = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciation/prononciation-des-nombres/prononciation-de-six-et-dix"
 OQLF_EXCLUDED = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
+TLFI_PLUS = "https://www.cnrtl.fr/definition/plus"
+LAROUSSE_PLUS = "https://www.larousse.fr/dictionnaires/francais/plus/61811"
 OQLF_OPTIONAL = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
 
 LEXICON = json.loads((Path(__file__).resolve().parent.parent / "config" / "lexicon.json").read_text(encoding="utf-8"))
@@ -139,6 +141,22 @@ def _ply(ctx, i):
     return PLY_GROUP_FINAL if ctx.next_onset(i) == "pause" else "ply"
 
 
+def _liaison_blocked_proper_noun(ctx, i):
+    """True if the next word is a proper noun (capitalised, not sentence-initial): OQLF « plus André » [ply], no liaison."""
+    j = ctx.next_index(i)
+    if j is None or ctx.gap_has_break(i, j):
+        return False
+    t = ctx.tokens[j].text
+    return t[:1].isupper() and len(t) > 1 and ctx.tokens[j].sentence == ctx.tokens[i].sentence
+
+
+def plus_proper_noun(ctx, i):
+    if ctx.w(i) == "plus" and ctx.next_onset(i) == "vowel" and _liaison_blocked_proper_noun(ctx, i):
+        return Decision("", "phonemes", "ply", "« plus » devant un nom propre : pas de liaison, [ply] (OQLF « Elle ne "
+                        "voit plus André »)")
+    return None
+
+
 def _is_num(w):
     return w is not None and (is_number_word(w) or w.isdigit())
 
@@ -155,13 +173,29 @@ def plus_negation(ctx, i):
     return None
 
 
-def plus_fixed_ply(ctx, i):
+def plus_non_ni(ctx, i):
+    """« non plus », « ni plus ni moins », second « plus » of « de plus en plus »: [ply] (OQLF, no variation listed)."""
+    if ctx.w(i) != "plus":
+        return None
+    p = ctx.prev_word(i)
+    if p in ("non", "ni") or (p == "en" and ctx.w(ctx.prev_index(ctx.prev_index(i))) == "plus"):
+        return Decision("", "phonemes", _ply(ctx, i), "locution non plus / ni plus ni moins / de plus en plus (2e) : "
+                        "[ply] (OQLF) ; plyː en fin de groupe (pas de [s] parasite)")
+    return None
+
+
+def plus_locution_variation(ctx, i):
+    """« en plus », « de plus », « au plus », « sans plus »: OQLF allows [ply] (« on peut aussi »); TLFi records
+    variation ([plys] at a pause, Martinet-Walter: « sans plus » [plys] for the majority). Project choice: [ply]
+    (07-B forms kept), flagged as legitimate variation for the French-fluent reviewer; an author can force [plys]
+    with the narration markup {ipa:plˈys|plus}."""
     if ctx.w(i) != "plus":
         return None
     p, n = ctx.prev_word(i), ctx.next_word(i)
-    if p in ("en", "non", "au", "sans", "ni") or (p == "de" and n != "en"):
-        return Decision("", "phonemes", _ply(ctx, i), "expression figée (en plus, non plus, de plus, au plus…) : [ply]"
-                        " ; plyː en fin de groupe (pas de [s] parasite)")
+    if p in ("en", "au", "sans") or (p == "de" and n != "en"):
+        return Decision("", "phonemes", _ply(ctx, i), "locution (en plus, de plus, au plus, sans plus) : [ply] admis par "
+                        "l'OQLF, [plys] aussi en usage (TLFi) : variation légitime, choix du projet [ply] ; plyː en fin "
+                        "de groupe (pas de [s] parasite)")
     return None
 
 
@@ -363,15 +397,18 @@ RULES = [
     Rule("LEX-WORD", "Correction lexicale d'un mot mal phonétisé par espeak-ng", ["config/lexicon.json"], lexicon_word),
     Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
          imperative_clitic),
+    Rule("PLUS-PROPER-NOUN", "plus devant un nom propre : [ply]", [OQLF_PLUS], plus_proper_noun),
     Rule("PLUS-NEG", "plus dans ne… plus", [OQLF_PLUS], plus_negation),
-    Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS], plus_addition),
-    Rule("PLUS-FIXED", "expressions figées en [ply]", [OQLF_PLUS], plus_fixed_ply),
+    Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS, LAROUSSE_PLUS], plus_addition),
+    Rule("PLUS-NON-NI", "non plus, ni plus ni moins, de plus en plus (2e) : [ply]", [OQLF_PLUS], plus_non_ni),
+    Rule("PLUS-LOCUTION-VAR", "en plus, de plus, au plus, sans plus : [ply] (variation légitime)",
+         [OQLF_PLUS, TLFI_PLUS], plus_locution_variation),
     Rule("PLUS-LE-DE", "le plus de (quantité)", ["owner 07-A U07/U15; Phase 01 gs01.q1/q4", OQLF_PLUS], plus_le_plus_de),
     Rule("PLUS-DE-QUANTITY", "plus de (quantité, sans négation) : [plys]",
          ["owner 07-B.1 export 2026-12-08 (I-PS-POS-OQLF)", OQLF_PLUS], plus_de_quantity),
     Rule("PLUS-QUE", "plus que (comparaison)", ["owner 07-A U17", OQLF_PLUS], plus_que),
     Rule("PLUS-OU-MOINS", "plus ou moins", [OQLF_PLUS], plus_ou_moins),
-    Rule("PLUS-PAUSE", "plus devant une pause", [OQLF_PLUS], plus_before_pause),
+    Rule("PLUS-PAUSE", "plus devant une pause", [OQLF_PLUS, LAROUSSE_PLUS], plus_before_pause),
     Rule("PLUS-V", "plus devant voyelle", [OQLF_PLUS], plus_before_vowel),
     Rule("PLUS-C", "plus devant consonne", [OQLF_PLUS], plus_before_consonant),
     Rule("NUM-CINQ-SIX-DIX-HUIT", "cinq, six, dix, huit selon le contexte", [OQLF_CINQ, OQLF_SIXDIX, "owner 07-A U12/U16"],
