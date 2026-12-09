@@ -55,6 +55,17 @@ type Eligible = { row: EditionRow; lesson: PilotPlayerLesson; domain: LibraryDom
 const COUNTED_DONE = sql`(a.state = 'completed' and not (coalesce((a.summary->>'activitiesNotAssessed')::int, 0) > 0 and coalesce((a.summary->>'activitiesAssessed')::int, 1) = 0))`;
 /** Activities not assessed in the best counted completion (0 when one counted run had none). */
 const NOT_ASSESSED = sql`coalesce(min(coalesce((a.summary->>'activitiesNotAssessed')::int, 0)) filter (where ${COUNTED_DONE}), 0)::int`;
+/**
+ * TEKA-V2-P07D.1 (owner order §3): the ASSESSED activities of that same best counted completion (the one with the fewest
+ * not assessed, then the most assessed), so the two counts are always reported separately and from one run.
+ */
+const ASSESSED = sql`coalesce((array_agg(coalesce((a.summary->>'activitiesAssessed')::int, 0) order by coalesce((a.summary->>'activitiesNotAssessed')::int, 0), coalesce((a.summary->>'activitiesAssessed')::int, 0) desc) filter (where ${COUNTED_DONE}))[1], 0)::int`;
+/**
+ * Activities passed without a result in an in-progress run: the 0031 side rows (07-D.1) or, for a run still in the legacy
+ * 07-D shape, progress.notAssessed.
+ */
+const IN_PROGRESS_SKIPPED = sql`((case when jsonb_typeof(a.progress->'notAssessed') = 'array' then jsonb_array_length(a.progress->'notAssessed') else 0 end)
+  + (select count(*)::int from teka_v2_pilot.attempt_not_assessed n where n.attempt_id = a.id))`;
 
 type Scope = { childId: string; householdId: string; enrollmentId: string; editions: Eligible[]; vacation: (date: string) => boolean; expanded: ExpandedCalendar; startDate: string | null };
 
@@ -169,12 +180,14 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
   // One query for this child's history of all listed editions.
   // TEKA-V2-P07C (owner decision 6): the status is the CURRENT enrollment's (class); a completion recorded in an
   // earlier enrollment is the separate, uncounted marker doneEarlier (same rule as the calendar and the progress page).
-  const h = await tx.execute<{ edition_id: string; completed: boolean; started: boolean; done_earlier: boolean; not_assessed: number }>(sql`
+  const h = await tx.execute<{ edition_id: string; completed: boolean; started: boolean; done_earlier: boolean; not_assessed: number; assessed: number }>(sql`
     select a.edition_id::text as edition_id,
            bool_or(${COUNTED_DONE} and a.enrollment_id = ${scope.enrollmentId}::uuid) as completed,
            bool_or(a.enrollment_id = ${scope.enrollmentId}::uuid) as started,
            bool_or(${COUNTED_DONE} and a.enrollment_id <> ${scope.enrollmentId}::uuid) as done_earlier,
-           coalesce(min(coalesce((a.summary->>'activitiesNotAssessed')::int, 0)) filter (where ${COUNTED_DONE} and a.enrollment_id = ${scope.enrollmentId}::uuid), 0)::int as not_assessed
+           coalesce(min(coalesce((a.summary->>'activitiesNotAssessed')::int, 0)) filter (where ${COUNTED_DONE} and a.enrollment_id = ${scope.enrollmentId}::uuid), 0)::int as not_assessed,
+           coalesce((array_agg(coalesce((a.summary->>'activitiesAssessed')::int, 0) order by coalesce((a.summary->>'activitiesNotAssessed')::int, 0), coalesce((a.summary->>'activitiesAssessed')::int, 0) desc)
+             filter (where ${COUNTED_DONE} and a.enrollment_id = ${scope.enrollmentId}::uuid))[1], 0)::int as assessed
       from teka_v2_pilot.lesson_attempt a
      where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
        and a.edition_id in (${sql.join(
@@ -218,7 +231,7 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
       domain,
       status: run?.completed ? "completed" : run?.started ? "in-progress" : "new",
       doneEarlier: run?.completed !== true && run?.done_earlier === true,
-      ...(run?.completed && run.not_assessed > 0 ? { notAssessed: run.not_assessed } : {}),
+      ...(run?.completed && run.not_assessed > 0 ? { notAssessed: run.not_assessed, assessed: run.assessed } : {}),
       cover: cover ? { src: cover.src, widthPx: cover.widthPx, heightPx: cover.heightPx } : null,
       intro: media.audio[mediaRefKey(first.introAudio)] ?? null,
       play: canPlay ? { lesson, media } : null,
@@ -252,19 +265,19 @@ export type PilotCalendarDay = {
    * `status` is the CURRENT enrollment's (class). TEKA-V2-P07C (owner decision 6): `doneEarlier` marks a lesson completed
    * in an earlier enrollment only; it is shown neutrally (« fait dans une classe précédente ») and never counts as done.
    */
-  lessons: { lessonVersionId: string; titleFr: string; domain: LibraryDomainCode; status: "new" | "in-progress" | "completed"; doneEarlier: boolean; notAssessed: number }[];
+  lessons: { lessonVersionId: string; titleFr: string; domain: LibraryDomainCode; status: "new" | "in-progress" | "completed"; doneEarlier: boolean; notAssessed: number; assessed: number }[];
 };
 export type PilotCalendarView = { enabled: boolean; gradeCode: "PS" | "MS" | "GS" | null; today: string; days: PilotCalendarDay[] };
 
-type RunRow = { edition_id: string; runs: number; completed: boolean; started: boolean; best_done: number; not_assessed: number; activity_count: number; last_at: string | null; first_done_at: string | null };
+type RunRow = { edition_id: string; runs: number; completed: boolean; started: boolean; best_done: number; not_assessed: number; assessed: number; activity_count: number; last_at: string | null; first_done_at: string | null };
 
 async function runsOf(tx: ContextTx, scope: Scope, currentEnrollmentOnly = false): Promise<Map<string, RunRow>> {
   if (scope.editions.length === 0) return new Map();
   const h = await tx.execute<RunRow>(sql`
-    select a.edition_id::text as edition_id, count(*)::int as runs, bool_or(${COUNTED_DONE}) as completed, ${NOT_ASSESSED} as not_assessed,
+    select a.edition_id::text as edition_id, count(*)::int as runs, bool_or(${COUNTED_DONE}) as completed, ${NOT_ASSESSED} as not_assessed, ${ASSESSED} as assessed,
            bool_or(a.enrollment_id = ${scope.enrollmentId}::uuid) as started,
            -- TEKA-V2-P07D: activities passed without a result (audio unavailable) are not « done ».
-           coalesce(max((a.summary->>'activitiesCompleted')::int), max(case when a.state = 'in_progress' then greatest(a.cursor - (case when jsonb_typeof(a.progress->'notAssessed') = 'array' then jsonb_array_length(a.progress->'notAssessed') else 0 end), 0) end), 0)::int as best_done,
+           coalesce(max((a.summary->>'activitiesCompleted')::int), max(case when a.state = 'in_progress' then greatest(a.cursor - ${IN_PROGRESS_SKIPPED}, 0) end), 0)::int as best_done,
            max(e.activity_count)::int as activity_count,
            max(a.updated_at)::text as last_at,
            min(a.finished_at) filter (where ${COUNTED_DONE})::text as first_done_at
@@ -304,7 +317,8 @@ export async function pilotCalendarView(tx: ContextTx, actor: Identity, childId:
     const list = byDate.get(row.assignment_date) ?? [];
     const status = statusOf(runs.get(row.id));
     const notAssessed = status === "completed" ? (runs.get(row.id)?.not_assessed ?? 0) : 0;
-    list.push({ lessonVersionId: row.id, titleFr: lesson.content.titleFr, domain, status, doneEarlier: status !== "completed" && ever.get(row.id)?.completed === true, notAssessed });
+    const assessed = notAssessed > 0 ? (runs.get(row.id)?.assessed ?? 0) : 0;
+    list.push({ lessonVersionId: row.id, titleFr: lesson.content.titleFr, domain, status, doneEarlier: status !== "completed" && ever.get(row.id)?.completed === true, notAssessed, assessed });
     byDate.set(row.assignment_date, list);
   }
   const days: PilotCalendarDay[] = scope.expanded.days.map((d) => {
@@ -344,8 +358,10 @@ export type PilotProgressLesson = {
    * neutral marker « fait dans une classe précédente ».
    */
   doneEarlier: boolean;
-  /** TEKA-V2-P07D: in the counted completion, activities passed without a result (« dont N non évaluée(s) »); 0 otherwise. */
+  /** TEKA-V2-P07D: in the counted completion, activities passed without a result; 0 otherwise. */
   notAssessed: number;
+  /** TEKA-V2-P07D.1: judged activities answered in that same completion (shown with notAssessed when it is > 0). */
+  assessed: number;
   /** Times the lesson was opened (each « Recommencer » is a new opening). */
   runs: number;
   activitiesDone: number;
@@ -363,6 +379,8 @@ export type PilotHistoryLesson = {
   status: "started" | "completed";
   /** TEKA-V2-P07D: activities passed without a result in the counted completion; 0 otherwise. */
   notAssessed: number;
+  /** TEKA-V2-P07D.1: judged activities answered in that same completion. */
+  assessed: number;
   runs: number;
   activitiesDone: number;
   activityCount: number | null;
@@ -424,6 +442,7 @@ export async function pilotEnrollmentHistory(tx: ContextTx, householdId: string,
     runs: number;
     completed: boolean;
     not_assessed: number;
+    assessed: number;
     best_done: number;
     summary_count: number | null;
     last_at: string | Date | null;
@@ -433,8 +452,8 @@ export async function pilotEnrollmentHistory(tx: ContextTx, householdId: string,
     lesson_key: string | null;
   }>(sql`
     select a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.assignment_date::text as assignment_date,
-           count(*)::int as runs, bool_or(${COUNTED_DONE}) as completed, ${NOT_ASSESSED} as not_assessed,
-           coalesce(max((a.summary->>'activitiesCompleted')::int), max(greatest(a.cursor - (case when jsonb_typeof(a.progress->'notAssessed') = 'array' then jsonb_array_length(a.progress->'notAssessed') else 0 end), 0)), 0)::int as best_done,
+           count(*)::int as runs, bool_or(${COUNTED_DONE}) as completed, ${NOT_ASSESSED} as not_assessed, ${ASSESSED} as assessed,
+           coalesce(max((a.summary->>'activitiesCompleted')::int), max(greatest(a.cursor - ${IN_PROGRESS_SKIPPED}, 0)), 0)::int as best_done,
            max((a.summary->>'activityCount')::int) as summary_count,
            max(a.updated_at) as last_at,
            (array_agg(e.content))[1] as content, max(e.activity_count)::int as activity_count,
@@ -461,6 +480,7 @@ export async function pilotEnrollmentHistory(tx: ContextTx, householdId: string,
       titleFr: valid ? valid.titleFr : null,
       status: r.completed ? "completed" : "started",
       notAssessed: r.completed ? r.not_assessed : 0,
+      assessed: r.completed && r.not_assessed > 0 ? r.assessed : 0,
       runs: r.runs,
       activitiesDone: count === null ? r.best_done : Math.min(r.best_done, count),
       activityCount: count,
@@ -513,6 +533,7 @@ export async function pilotProgressView(tx: ContextTx, actor: Identity, childId:
       status,
       doneEarlier: status !== "completed" && ever.get(row.id)?.completed === true,
       notAssessed: status === "completed" ? (r?.not_assessed ?? 0) : 0,
+      assessed: status === "completed" && (r?.not_assessed ?? 0) > 0 ? (r?.assessed ?? 0) : 0,
       runs: r?.runs ?? 0,
       activitiesDone: Math.min(r?.best_done ?? 0, row.activity_count),
       activityCount: row.activity_count,

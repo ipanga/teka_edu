@@ -5,7 +5,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
 import { SiblingSwitch } from "@/components/v2/family/SiblingSwitch";
-import { GRADE_LABEL_FR, notAssessedFr, pilotDayFr } from "@/components/v2/pilot-family/copy";
+import { assessmentFr, GRADE_LABEL_FR, pilotDayFr } from "@/components/v2/pilot-family/copy";
 import { LIBRARY_DOMAINS } from "@/components/v2/pilot-library/domains";
 import { DONE_EARLIER_FR } from "@/components/v2/pilot-library/earlier";
 import { canUseV2 } from "@/server/v2/feature";
@@ -153,7 +153,7 @@ export default async function V2ProgressPage({ searchParams }: { searchParams: P
                           ) : null}
                           {l.status !== "new" ? (
                             <span className="v2-status">
-                              {l.activitiesDone} / {l.activityCount} activités{l.notAssessed > 0 ? ` (${notAssessedFr(l.notAssessed)})` : ""}
+                              {l.activitiesDone} / {l.activityCount} activités{l.notAssessed > 0 ? ` (${assessmentFr(l.assessed, l.notAssessed)})` : ""}
                               {l.runs > 1 ? ` · joué ${l.runs} fois` : ""}
                             </span>
                           ) : null}
@@ -204,7 +204,7 @@ function EnrollmentHistory({ name, history }: { name: string; history: PilotHist
                     <span className={`v2-status is-${l.status === "completed" ? "completed" : "in-progress"}`}>{l.status === "completed" ? "terminé" : "commencé, non terminé"}</span>
                     <span className="v2-status">
                       {l.activityCount === null ? plural(l.activitiesDone, "activité", "activités") : `${l.activitiesDone} / ${l.activityCount} activités`}
-                      {l.notAssessed > 0 ? ` (${notAssessedFr(l.notAssessed)})` : ""}
+                      {l.notAssessed > 0 ? ` (${assessmentFr(l.assessed, l.notAssessed)})` : ""}
                       {l.runs > 1 ? ` · joué ${l.runs} fois` : ""}
                     </span>
                   </li>

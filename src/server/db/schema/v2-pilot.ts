@@ -274,6 +274,46 @@ export const v2PilotAttemptEvent = tekaV2Pilot.table(
   ],
 );
 
+/** TEKA-V2-P07D.1 (migration 0031): the only reason an activity is passed without a result. */
+export const V2_PILOT_NOT_ASSESSED_REASONS = ["audio_unavailable"] as const;
+
+/**
+ * TEKA-V2-P07D.1 (migration 0031, TD-32): an activity of a run passed WITHOUT a result (« Passer sans évaluer »), one row
+ * per skipped activity, written in the same transaction as the attempt update it belongs to (revision, sequence). A side
+ * record so that lesson_attempt.progress keeps the exact 07-C shape (the 07-C reader parses it strictly). Insert-only,
+ * household zone (FORCE RLS), deleted only with its attempt (child deletion cascade).
+ */
+export const v2PilotAttemptNotAssessed = tekaV2Pilot.table(
+  "attempt_not_assessed",
+  {
+    attemptId: uuid("attempt_id").notNull(),
+    householdId: uuid("household_id").notNull(),
+    childId: uuid("child_id").notNull(),
+    activityIndex: smallint("activity_index").notNull(),
+    activityKey: text("activity_key").notNull(),
+    sequence: integer("sequence").notNull(),
+    revision: integer("revision").notNull(),
+    reason: text("reason", { enum: V2_PILOT_NOT_ASSESSED_REASONS }).notNull(),
+    recordedByUserId: uuid("recorded_by_user_id").notNull(),
+    recordedAt: ts("recorded_at").notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: "attempt_not_assessed_pkey", columns: [t.attemptId, t.activityIndex] }),
+    foreignKey({
+      name: "attempt_not_assessed_attempt_fk",
+      columns: [t.attemptId, t.householdId, t.childId],
+      foreignColumns: [v2PilotLessonAttempt.id, v2PilotLessonAttempt.householdId, v2PilotLessonAttempt.childId],
+    }).onDelete("cascade"),
+    unique("attempt_not_assessed_revision_key").on(t.attemptId, t.revision),
+    check("attempt_not_assessed_index_check", sql`${t.activityIndex} between 0 and 31`),
+    check("attempt_not_assessed_key_format", sql`${t.activityKey} ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and length(${t.activityKey}) <= 32`),
+    check("attempt_not_assessed_sequence_check", sql`${t.sequence} between 1 and 100000`),
+    check("attempt_not_assessed_revision_check", sql`${t.revision} between 2 and 100000`),
+    check("attempt_not_assessed_reason_check", sql`${t.reason} in ('audio_unavailable')`),
+    index("attempt_not_assessed_household_child_idx").on(t.householdId, t.childId),
+  ],
+);
+
 /** Every teka_v2_pilot table, in creation order (the SQL / Drizzle parity test walks this list). */
 export const V2_PILOT_TABLES = [
   v2PilotRuntimeToggle,
@@ -282,4 +322,5 @@ export const V2_PILOT_TABLES = [
   v2PilotVisibleEdition,
   v2PilotLessonAttempt,
   v2PilotAttemptEvent,
+  v2PilotAttemptNotAssessed,
 ] as const;

@@ -171,10 +171,12 @@ describe("the reviewed journal", () => {
       [29, "0029_v2_security_admin", 1797300000000],
       // V2 Phase 07-C: the forward 0030 (local Superadmin console; prepared, not applied to production).
       [30, "0030_v2_superadmin_console", 1797400000000],
+      // V2 Phase 07-D.1: the forward 0031 (not-assessed side table, rollback preflight counter; prepared, not applied to production).
+      [31, "0031_v2_not_assessed", 1797500000000],
     ]);
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     // Every general upgrade / atomicity block below uses ALL, so it now applies the reviewed 0024 and 0025 too.
-    expect(ALL).toBe(31);
+    expect(ALL).toBe(32);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

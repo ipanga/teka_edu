@@ -218,6 +218,13 @@
       "when": 1797400000000,
       "tag": "0030_v2_superadmin_console",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797500000000,
+      "tag": "0031_v2_not_assessed",
+      "breakpoints": true
     }
   ]
 }

@@ -38,7 +38,7 @@ import {
   type PilotSessionWire,
 } from "@/shared/contracts/v2/pilot-transport";
 import "@/components/v2/pilot-phase01/phase01.css";
-import { FAMILY_COPY as C, GRADE_LABEL_FR, notAssessedFr, pilotDayFr, pilotInstantFr } from "./copy";
+import { assessmentFr, FAMILY_COPY as C, GRADE_LABEL_FR, pilotDayFr, pilotInstantFr } from "./copy";
 import { Brand, Mascot, OriginalIcon } from "./original";
 import f from "./pilot-family.module.css";
 // Global on purpose (a CSS module cannot reach the shell): every rule is keyed on a pilot attribute.
@@ -646,16 +646,16 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
  * TEKA-V2-P07D (review MAJOR-1): a finished run is « Terminée » (with « dont N non évaluée(s) » when activities were
  * passed without a result), except when nothing could be assessed: it is then not done and is offered again.
  */
-function finishedFr(run: { notAssessed?: number; unassessed?: true }): string {
-  return run.unassessed ? C.runUnassessed : run.notAssessed ? `${C.runComplete}, ${notAssessedFr(run.notAssessed)}` : C.runComplete;
+function finishedFr(run: { notAssessed?: number; assessed?: number; unassessed?: true }): string {
+  return run.unassessed ? C.runUnassessed : run.notAssessed ? `${C.runComplete} : ${assessmentFr(run.assessed ?? 0, run.notAssessed)}` : C.runComplete;
 }
 
 /** The same fields from a run snapshot (server rule: family.ts assessmentOf). */
-function snapshotAssessment(skipped: readonly string[] | undefined, activities: readonly { kind: string }[], index: number): { notAssessed?: number; unassessed?: true } {
+function snapshotAssessment(skipped: readonly string[] | undefined, activities: readonly { kind: string }[], index: number): { notAssessed?: number; assessed?: number; unassessed?: true } {
   const n = skipped?.length ?? 0;
   if (n === 0) return {};
-  const judged = activities.slice(0, index).filter((a) => a.kind !== "guided_practice").length;
-  return { notAssessed: n, ...(judged - n <= 0 ? { unassessed: true as const } : {}) };
+  const assessed = Math.max(activities.slice(0, index).filter((a) => a.kind !== "guided_practice").length - n, 0);
+  return { notAssessed: n, assessed, ...(assessed === 0 ? { unassessed: true as const } : {}) };
 }
 
 function runStatus(plan: PilotPlanWire): string {

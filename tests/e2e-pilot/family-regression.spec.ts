@@ -20,6 +20,7 @@ import { FAMILY_COPY as C, GRADE_LABEL_FR, pilotDayFr } from "../../src/componen
 import { eligibleDates, expandCalendar, isVacationLearningDay } from "../../src/server/v2/planning/calendar";
 import { calendarConfig } from "../../src/shared/contracts/v2/calendar";
 import { PILOT_FIXTURE_CALENDAR_PROFILE_ID } from "../../src/shared/contracts/v2/pilot-transport";
+import { cloneDbUrl, publishCorrection } from "./support/clone-db";
 import { context as familyContext, signIn as familySignIn } from "./support/family-env";
 import { apiGet, apiSend, correctedRunPath, playTodayFromGarden, playToEnd, type ServedLesson } from "./support/play";
 
@@ -36,8 +37,6 @@ const DAY = process.env.TEKA_QA_DAY!;
 const PASSWORD = FX.password;
 /** Last day with published visible editions (318 = 3 x 106 days, 2026-09-01 -> 2027-01-29). */
 const CONTENT_HORIZON = "2027-01-29";
-/** Published corrections (closed resume policy): the MS lessons of these days have a v2 (docs/v2-phase07b/QA-QC.md). */
-const CORRECTED: Record<string, Grade> = { "2027-01-07": "MS", "2027-01-20": "MS" };
 const kid = (g: Grade) => FX.children.find((k) => k.grade === g)!;
 
 const CAL = expandCalendar(calendarConfig.parse(JSON.parse(readFileSync("content/v2/foundations/calendar-drc-2026-2027.json", "utf8"))));
@@ -217,16 +216,21 @@ test.describe(`family regression on fixture day ${DAY}`, () => {
     await ctx.close();
   });
 
+  // TEKA-V2-P07D.1 (TD-37): this 07-B.1 test used to depend on corrections published in the owner-preview database
+  // (CORRECTED days) AND on an unfinished run on their v1 in the clone: that precondition never held, so it skipped on
+  // every fixture day. Reseeded on the disposable clone (support/clone-db.ts publishCorrection, as the 07-D
+  // family-resume-corrected spec does) for ANY offered day: the child is IN the player, in practice, when a closed
+  // correction is published; the answer is refused (409), the child sees only the friendly message, goes back to the
+  // garden and plays the corrected version. Same four assertions as before (message, no adult wording, back to the
+  // garden, the corrected version and a different edition played); see docs/v2-phase07d1/player/README.md § TD-37.
   test("corrected lesson: a run on the superseded version gets the friendly message, back to the garden, v2 starts", async ({ browser }) => {
-    const grade = CORRECTED[DAY];
-    test.skip(!grade, `no published correction on ${DAY} (corrected days: ${Object.keys(CORRECTED).join(", ")})`);
+    test.skip(cloneDbUrl() === null, "TEKA_QA_DB_URL is not set (run-e2e.sh sets it to the disposable clone)");
+    test.skip(!OFFERED.includes(DAY), `${DAY} has no lesson`);
     const { ctx, page } = await context(browser, V2, await ownerState(browser));
-    const k = kid(grade!);
-    const view = (await apiGet(page, `/api/v2/pilot/children/${k.id}`)).body;
-    const plan = view.plans[0];
-    const s = (await apiGet(page, `/api/v2/pilot/children/${k.id}?lessonVersionId=${plan.lessonVersionId}`)).body.session;
-    test.skip(plan.run === null || s.lesson.version > 1, "precondition absent in this clone: no unfinished run on the superseded v1");
-    await correctedRunPath(page, k.id, plan.lessonVersionId);
+    const k = kid("PS");
+    const plan = (await apiGet(page, `/api/v2/pilot/children/${k.id}`)).body.plans[0];
+    expect(plan, `a PS lesson on ${DAY}`).toBeTruthy();
+    await correctedRunPath(page, k.id, plan.lessonVersionId, () => publishCorrection(plan.lessonVersionId, "closed", " (corrigé)"));
     const r = await playTodayFromGarden(page, k.id);
     expect(r.version, "the corrected version is played").toBeGreaterThan(1);
     expect(r.lessonVersionId).not.toBe(plan.lessonVersionId);

@@ -396,18 +396,23 @@ describe("activities passed without a result (TEKA-V2-P07D review MAJOR-1)", () 
     expect(byId.get(edMain)).toMatchObject({ status: "in-progress", doneEarlier: false });
     expect(byId.get(edMain)!.notAssessed).toBeUndefined();
     expect(byId.get(edMain)!.play).not.toBeNull();
-    expect(byId.get(edOther)).toMatchObject({ status: "completed", notAssessed: 1 });
+    expect(byId.get(edOther)).toMatchObject({ status: "completed", notAssessed: 1, assessed: count - 1 }); // 07-D.1: separate counts
 
     const prog = await progress(cid);
     const pMain = prog.lessons.find((l) => l.lessonVersionId === edMain);
     const pOther = prog.lessons.find((l) => l.lessonVersionId === edOther);
     expect(pMain).toMatchObject({ status: "in-progress", notAssessed: 0, activitiesDone: 0 });
-    expect(pOther).toMatchObject({ status: "completed", notAssessed: 1, activitiesDone: count - 1 });
+    expect(pOther).toMatchObject({ status: "completed", notAssessed: 1, assessed: count - 1, activitiesDone: count - 1 });
 
     const cal = await calendar(cid);
     const lessons = cal.days.flatMap((d) => d.lessons);
     expect(lessons.find((l) => l.lessonVersionId === edMain)).toMatchObject({ status: "in-progress", notAssessed: 0 });
-    expect(lessons.find((l) => l.lessonVersionId === edOther)).toMatchObject({ status: "completed", notAssessed: 1 });
+    expect(lessons.find((l) => l.lessonVersionId === edOther)).toMatchObject({ status: "completed", notAssessed: 1, assessed: count - 1 });
+    // 07-D.1 (TD-32): the skips are stored as 0031 side rows; progress keeps the 07-C shape.
+    const side = await fixtureExec(t, "select count(*)::int as n from teka_v2_pilot.attempt_not_assessed where child_id = $1", [cid]);
+    expect((side.rows[0] as { n: number }).n).toBe(count + 1);
+    const legacy = await fixtureExec(t, "select count(*)::int as n from teka_v2_pilot.lesson_attempt where child_id = $1 and (progress ? 'notAssessed' or progress->'snapshot'->>'transition' = 'skip')", [cid]);
+    expect((legacy.rows[0] as { n: number }).n).toBe(0);
 
     // Played again with an answer: the lesson then counts as usual (a counted completion without skips wins).
     const done = await fixtureExec(t, "select id::text as id from teka_v2_pilot.lesson_attempt where child_id = $1 and edition_id = $2", [cid, edMain]);

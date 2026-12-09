@@ -107,9 +107,23 @@ async function write(page, control, allowRefusal = false) {
   return res.json();
 }
 
+// TEKA-V2-P07D.1 (owner order §3): an audio-dependent activity opens its answers only once its instruction has been
+// heard to its end; tap « Écouter la consigne » when the player asks for it. Visual / guided activities return at once.
+async function waitForAnswers(page) {
+  const locked = page.locator(".step--choice [data-answers-locked]");
+  const listen = page.getByRole("button", { name: "Écouter la consigne" });
+  const deadline = Date.now() + 60_000;
+  while ((await locked.count()) > 0) {
+    check(Date.now() < deadline, "the instruction was never heard (answers stayed locked)");
+    if (await listen.isVisible()) await listen.click();
+    await page.waitForTimeout(250);
+  }
+}
+
 async function answer(page, activity, allowRefusal = false) {
   const stage = page.locator(".step--choice");
   await stage.waitFor();
+  await waitForAnswers(page);
   const button = (name) => stage.getByRole("button", { name: named(name) });
   const withText = (selector, text) => stage.locator(selector).filter({ has: page.getByText(text, { exact: true }) });
   const p = activity.params;

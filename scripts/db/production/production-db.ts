@@ -98,6 +98,10 @@ export type TargetFacts = {
    * "hash_mismatch" (a row with another hash) or "unreadable" (journal table present but not readable by this session).
    */
   superadminJournal: "absent" | "reviewed" | "hash_mismatch" | "unreadable";
+  /** Migration journal fact for 0031 (V2_NOT_ASSESSED_MIGRATION), same meaning as superadminJournal (Phase 07-D.1, TD-32). */
+  notAssessedJournal: "absent" | "reviewed" | "hash_mismatch" | "unreadable";
+  /** Whether teka_v2_pilot.attempt_not_assessed (the only object of 0031 a catalog read can tie to the journal) exists. */
+  notAssessedTable: boolean;
 };
 
 /** Read-only facts about the connected target. pg_control_system() may be revoked on a hardened cluster: handled. */
@@ -130,14 +134,16 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
   const journal = await c.query<{ present: boolean; readable: boolean }>(`
     select pg_catalog.to_regclass('drizzle.__drizzle_migrations') is not null as present,
            coalesce(pg_catalog.has_table_privilege(pg_catalog.to_regclass('drizzle.__drizzle_migrations'), 'SELECT'), false) as readable`);
-  let superadminJournal: TargetFacts["superadminJournal"] = "absent";
-  if (journal.rows[0]?.present) {
-    if (!journal.rows[0].readable) superadminJournal = "unreadable";
-    else {
-      const rows = await c.query<{ hash: string }>(`select hash from drizzle.__drizzle_migrations where created_at = ${V2_SUPERADMIN_MIGRATION.createdAt}`);
-      if (rows.rows.length) superadminJournal = rows.rows.every((r) => r.hash === V2_SUPERADMIN_MIGRATION.hash) ? "reviewed" : "hash_mismatch";
-    }
-  }
+  const journalFact = async (m: { createdAt: number; hash: string }): Promise<TargetFacts["superadminJournal"]> => {
+    if (!journal.rows[0]?.present) return "absent";
+    if (!journal.rows[0].readable) return "unreadable";
+    const rows = await c.query<{ hash: string }>(`select hash from drizzle.__drizzle_migrations where created_at = ${m.createdAt}`);
+    if (!rows.rows.length) return "absent";
+    return rows.rows.every((r) => r.hash === m.hash) ? "reviewed" : "hash_mismatch";
+  };
+  const superadminJournal = await journalFact(V2_SUPERADMIN_MIGRATION);
+  const notAssessedJournal = await journalFact(V2_NOT_ASSESSED_MIGRATION);
+  const notAssessed = await c.query<{ present: boolean }>("select pg_catalog.to_regclass('teka_v2_pilot.attempt_not_assessed') is not null as present");
   const roles = await c.query<TargetFacts["roles"][number]>(`
     select rolname as name, rolcanlogin as login, rolsuper as superuser, rolcreaterole as createrole, rolcreatedb as createdb,
            rolreplication as replication, rolbypassrls as bypassrls, rolinherit as inherit, rolconnlimit as connlimit
@@ -164,6 +170,8 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
     memberships: members.rows,
     publicConnect: b.public_connect,
     superadminJournal,
+    notAssessedJournal,
+    notAssessedTable: notAssessed.rows[0]?.present === true,
   };
 }
 
@@ -181,6 +189,14 @@ export const V2_SUPERADMIN_SCHEMA = "teka_superadmin";
 export const V2_SUPERADMIN_MIGRATION = {
   createdAt: 1797400000000,
   hash: "af1283d7fc9dce24091208af3da4f2198a8db7a19b4ae92241c418f59f07c0e1",
+} as const;
+/**
+ * Journal identity of 0031_v2_not_assessed (Phase 07-D.1, TD-32): a table in teka_v2_pilot (no new schema, so the
+ * reviewed schema sets are unchanged). The table must exist iff the journal records the reviewed 0031.
+ */
+export const V2_NOT_ASSESSED_MIGRATION = {
+  createdAt: 1797500000000,
+  hash: "d436cf7c8a191477db9af71436e95079370920cd4de88ad662c57f4abe86034d",
 } as const;
 /**
  * The reviewed V2 schema sets, sorted: post-0026..0029, and post-0030 (Phase 07-D: before this, a database at the 0030 head
@@ -211,6 +227,12 @@ export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | 
   const superadminPresent = f.extraSchemas.includes(V2_SUPERADMIN_SCHEMA);
   if (superadminPresent && f.superadminJournal !== "reviewed") issues.push("teka_superadmin is present but the journal does not record the reviewed 0030");
   if (!superadminPresent && f.superadminJournal === "reviewed") issues.push("the journal records 0030 but teka_superadmin is absent");
+  // 0031 (Phase 07-D.1): attempt_not_assessed present iff the journal records the reviewed 0031; never without 0030.
+  if (f.notAssessedJournal === "unreadable" && f.superadminJournal !== "unreadable") issues.push("migration journal is not readable");
+  if (f.notAssessedJournal === "hash_mismatch") issues.push("migration journal records 0031 with an unreviewed hash");
+  if (f.notAssessedTable && f.notAssessedJournal !== "reviewed") issues.push("teka_v2_pilot.attempt_not_assessed is present but the journal does not record the reviewed 0031");
+  if (!f.notAssessedTable && f.notAssessedJournal === "reviewed") issues.push("the journal records 0031 but teka_v2_pilot.attempt_not_assessed is absent");
+  if (f.notAssessedJournal === "reviewed" && f.superadminJournal !== "reviewed") issues.push("the journal records 0031 without the reviewed 0030");
   if (schemas === "v1") {
     if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
   } else {

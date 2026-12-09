@@ -20,9 +20,11 @@ export interface PilotCompletionProps {
   art?: ReactNode;
   /** TEKA-V2-P07D: activities passed without a result in this session (the instruction's sound could not be played). */
   notAssessed?: readonly string[];
+  /** TEKA-V2-P07D.1: judged activities answered in this run (shown next to the not-assessed count when there is one). */
+  assessedCount?: number;
 }
 
-export function PilotCompletion({ lesson, actions, art, notAssessed = [] }: PilotCompletionProps) {
+export function PilotCompletion({ lesson, actions, art, notAssessed = [], assessedCount = 0 }: PilotCompletionProps) {
   const headingId = useId();
   const okaClass = useOkaClass("cheer");
   return (
@@ -55,6 +57,13 @@ export function PilotCompletion({ lesson, actions, art, notAssessed = [] }: Pilo
                 </li>
               ))}
             </ol>
+            {notAssessed.length > 0 ? (
+              // TEKA-V2-P07D.1 (owner order §3): assessed and not assessed, reported separately; nothing assessed = to redo.
+              <p data-assessment-counts="">
+                {COPY.completeAssessed(assessedCount, notAssessed.length)}
+                {assessedCount === 0 ? ` ${COPY.completeNothingAssessed}` : null}
+              </p>
+            ) : null}
             <p className="muted">{COPY.completeNote}</p>
           </details>
         </div>

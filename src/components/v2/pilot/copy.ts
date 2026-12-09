@@ -29,7 +29,16 @@ export const COPY = {
   // The not-assessed rule: without the instruction's sound the answers are not judged.
   notAssessedNote: "Sans le son de la consigne, la réponse ne serait pas évaluée. Réessayez le son, ou passez cette activité : elle ne sera pas évaluée.",
   skipNotAssessed: "Passer sans évaluer",
-  notAssessedMark: "non évaluée : le son n’a pas pu être joué",
+  notAssessedMark: "non évaluée : le son n’a pas pu être entendu",
+  // TEKA-V2-P07D.1 (owner order §3): an audio-dependent activity is assessed only once its instruction has been heard.
+  listenFirst: "Écoute d’abord la consigne : les réponses s’ouvrent après.",
+  listenInstruction: "Écouter la consigne",
+  notAssessedNoteMuted: "Sans le son de la consigne, la réponse ne serait pas évaluée. Remettez le son, ou passez cette activité : elle ne sera pas évaluée.",
+  soundMutedListening: "Le son est coupé. Ce jeu se joue en écoutant : la réponse ne sera pas évaluée sans le son.",
+  visualAdultNote: "Lisez la consigne à l’enfant : sa réponse sera évaluée normalement.",
+  completeAssessed: (assessed: number, notAssessed: number) =>
+    `Activités évaluées : ${assessed}. Activités non évaluées (son non entendu) : ${notAssessed}.`,
+  completeNothingAssessed: "Aucune activité n’a pu être évaluée : ce jeu reste à refaire.",
 
   // Game bar, pause and sound panel (Phase 01 composition).
   pauseTitle: "Pause",

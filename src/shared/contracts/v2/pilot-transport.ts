@@ -254,6 +254,8 @@ export type PilotEnrollmentOfferWire = z.output<typeof pilotEnrollmentOfferWire>
  */
 const pilotAssessmentFields = {
   notAssessed: z.number().int().min(1).max(PILOT_MAX_ACTIVITIES).optional(),
+  /** TEKA-V2-P07D.1: with notAssessed, the judged activities that were answered (reported separately). */
+  assessed: z.number().int().min(0).max(PILOT_MAX_ACTIVITIES).optional(),
   unassessed: z.literal(true).optional(),
 };
 

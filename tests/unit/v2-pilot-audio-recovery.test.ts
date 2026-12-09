@@ -111,7 +111,8 @@ describe("audio recovery (TD-29)", () => {
     await flush();
     expect(audio.getState()).toEqual({ clipId: "prompt:a", status: "playing" });
     el.emit("ended");
-    expect(audio.getState()).toEqual({ clipId: null, status: "idle" });
+    // TEKA-V2-P07D.1: the idle state after a clip played to its end names that clip (heard).
+    expect(audio.getState()).toEqual({ clipId: null, status: "idle", ended: "prompt:a" });
     expect(clock.pending()).toBe(0);
   });
 
