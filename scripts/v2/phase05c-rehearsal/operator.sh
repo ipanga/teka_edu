@@ -440,8 +440,9 @@ b2_wrong_tag() { # a migrate pinned to an earlier tag than the tree's journal en
 b2_wrong_tag_later() { # a pin to a LATER (non-existent) tag than the tree's journal end is refused too
   b2_refused b2_migrate_later_tag 'refused: target_mismatch' prodops migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" --expect-final-tag 9999_not_in_this_tree
 }
-# The owner-reviewed escape hatch: with the applied 0026 digest changed, --accept-changed-applied must list EXACTLY that tag. A wrong
-# list is refused; the exact list is accepted (nothing pending: applied 0). The original digest is put back afterwards (always).
+# The owner-reviewed escape hatch: with the digest of the most recent NON-pinned applied row changed (0029 at a 0031 head),
+# --accept-changed-applied must list EXACTLY that tag. A wrong list is refused (digest_mismatch naming that tag); the exact list
+# is accepted (nothing pending: applied 0). The original digest is put back afterwards (always).
 # Phase 07-D.1: journal rows the production DB tools PIN by identity (scripts/db/production/production-db.ts): created_at ->
 # the target issue a changed hash raises. A changed pinned row is refused by the TARGET check (before any digest
 # comparison) and can never be accepted by --accept-changed-applied. A later pinned migration adds its line here.
@@ -451,6 +452,16 @@ declare -A B2_PINNED=(
 )
 # Extra issue when a pinned row is changed while a LATER pinned migration is recorded on top of it (0031 needs the reviewed 0030).
 declare -A B2_PINNED_ABOVE=( [1797400000000]="the journal records 0031 without the reviewed 0030" )
+# b2_digest_rx TAG: the migrator's full refusal line for exactly one changed applied row TAG.
+b2_digest_rx() { printf '^\\[production-db\\] refused: digest_mismatch: applied file\\(s\\) changed since they were applied: %s; review the change, then list exactly these tags in --accept-changed-applied; nothing was changed$' "$1"; }
+# b2_tag_at CREATED_AT: the tag of that journal entry in this tree.
+b2_tag_at() { python3 -I -c 'import json,sys;print([e["tag"] for e in json.load(open(sys.argv[1]))["entries"] if e["when"] == int(sys.argv[2])][0])' "$REPO/src/server/db/migrations/meta/_journal.json" "$1"; }
+# b2_back_of_unpinned: how many rows back (1 = head) the most recent NON-pinned applied row is.
+b2_back_of_unpinned() {
+  python3 -I -c 'import json,sys
+e=json.load(open(sys.argv[1]))["entries"]; pins={int(x) for x in sys.argv[2].split()}
+print([len(e) - k for k in range(len(e) - 1, 0, -1) if e[k]["when"] not in pins][0])' "$REPO/src/server/db/migrations/meta/_journal.json" "$(printf '%s ' "${!B2_PINNED[@]}")"
+}
 b2_head_created_at() { rbsql -c "select max(created_at) from drizzle.__drizzle_migrations"; }
 b2_accept_changed() {
   local id orig rc=0 out bk; bk=$(cat "$RUN/backups/b2/db.dump.age.sha256")
@@ -466,7 +477,7 @@ print(e[i]["when"], e[i]["tag"], e[i - 1]["tag"])' "$REPO/src/server/db/migratio
   echo "changed applied row: $tag (created_at $at); wrong accept list: $wrong"
   rb_journal "$RUN/opwork/j.accept.orig"
   rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
-  { b2_refused b2_accept_wrong_list 'refused: digest_mismatch' prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$wrong" &&
+  { b2_refused b2_accept_wrong_list "$(b2_digest_rx "$tag")" prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$wrong" &&
     out=$(prodops_migrate --backup-sha256="$bk" "--accept-changed-applied=$tag" 2>&1) &&
     printf '%s\n' "$out" >"$RUN/evidence/b2_accept_exact_list.txt" &&
     printf '%s\n' "$out" | grep -q "accepted by --accept-changed-applied: $tag" &&
@@ -478,8 +489,8 @@ print(e[i]["when"], e[i]["tag"], e[i - 1]["tag"])' "$REPO/src/server/db/migratio
 }
 # b2_tamper INDEX NAME: replace the recorded digest of one applied migration (journal row by application order, 1-based from the end), run
 # the pinned migrate, expect digest_mismatch, then put the digest back (always) and require the journal to be identical to before.
-b2_tamper() {
-  local back=$1 name=$2 id orig at rx rc=0
+b2_tamper() { # b2_tamper BACK NAME [extra migrate args...]
+  local back=$1 name=$2 id orig at rx rc=0; shift 2
   id=$(rbsql -c "select id from drizzle.__drizzle_migrations order by id desc offset $((back - 1)) limit 1")
   orig=$(rbsql -c "select hash from drizzle.__drizzle_migrations where id = $id")
   at=$(rbsql -c "select created_at from drizzle.__drizzle_migrations where id = $id")
@@ -493,11 +504,12 @@ b2_tamper() {
     [ -n "${B2_PINNED_ABOVE[$at]:-}" ] && [ "$(b2_head_created_at)" != "$at" ] && msg="$msg; ${B2_PINNED_ABOVE[$at]}"
     rx="^\\[production-db\\] refused: target_refused: $(printf '%s' "$msg" | sed 's/[.[\*^$()+?{|]/\\&/g')\$"
   else
-    rx='^\[production-db\] refused: digest_mismatch: applied file\(s\) changed since they were applied: [0-9]{4}_[a-z0-9_]+; '
+    rx=$(b2_digest_rx "$(b2_tag_at "$at")")
   fi
   rb_journal "$RUN/opwork/j.$name.orig"
   rbsql -c "update drizzle.__drizzle_migrations set hash = repeat('0', 64) where id = $id" >/dev/null
-  b2_refused "$name" "$rx" prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" || rc=$?
+  echo "changed row: $(b2_tag_at "$at") (back $back); extra args: $*"
+  b2_refused "$name" "$rx" prodops_migrate --backup-sha256="$(cat "$RUN/backups/b2/db.dump.age.sha256")" "$@" || rc=$?
   rbsql -c "update drizzle.__drizzle_migrations set hash = '$orig' where id = $id" >/dev/null
   rb_journal "$RUN/opwork/j.$name.restored"
   $EV list-equal "$RUN/opwork/j.$name.orig" "$RUN/opwork/j.$name.restored" || { echo "journal not restored"; return 1; }
@@ -712,7 +724,17 @@ b2_refuses_with_rows() {
   $EV fp-equal "$ev-before.json" "$ev-after.json" && $EV list-equal "$ev-j-before.json" "$ev-j-after.json"
 }
 b2_seeded_cleanup() { rbpg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -c "drop database if exists $B2_SEEDED_DB" </dev/null && echo "$B2_SEEDED_DB dropped"; }
-b2_prior_prodops() { dk image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$TEKA_RH_PRIOR_OPERATOR_IMAGE" || return 1; OPERATOR_IMAGE=$TEKA_RH_PRIOR_OPERATOR_IMAGE; OPERATOR_ID=""; prodops "$@"; }
+# b2_prior_prodops ARGS: prodops with the PREVIOUS release's operator image. Its revision label must differ from the candidate
+# operator image's, and equal TEKA_RH_PRIOR_OPERATOR_REVISION when pinned (review MINOR-4: never the candidate's own tools).
+b2_prior_prodops() {
+  local prev cand
+  prev=$(dk image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$TEKA_RH_PRIOR_OPERATOR_IMAGE") || return 1
+  cand=$(dk image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$OPERATOR_IMAGE") || return 1
+  echo "prior operator image $TEKA_RH_PRIOR_OPERATOR_IMAGE revision $prev; candidate $OPERATOR_IMAGE revision $cand"
+  [[ "$prev" =~ ^[0-9a-f]{40}$ ]] && [ "$prev" != "$cand" ] || { echo "prior image revision missing or equal to the candidate's"; return 1; }
+  [ -z "${TEKA_RH_PRIOR_OPERATOR_REVISION:-}" ] || [ "$prev" = "$TEKA_RH_PRIOR_OPERATOR_REVISION" ] || { echo "prior revision is not the pinned $TEKA_RH_PRIOR_OPERATOR_REVISION"; return 1; }
+  OPERATOR_IMAGE=$TEKA_RH_PRIOR_OPERATOR_IMAGE; OPERATOR_ID=""; prodops "$@"
+}
 b2_stages() {
   V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   # Phase 06: the step name no longer says 0026; the database is at TEKA_RB_EXPECT_FINAL_TAG (checked by b2_db_head_is_expected_tag).
@@ -741,6 +763,11 @@ b2_stages() {
   step b2_accept_changed_applied_exact_only b2_accept_changed
   step b2_changed_applied_digest_refused b2_tamper 2 b2_tamper_applied
   step b2_changed_head_digest_refused b2_tamper 1 b2_tamper_head
+  # Phase 07-D.1 (review MINOR-3): the digest_mismatch branch on the most recent NON-pinned row (0029 at a 0031 head), full line
+  # with its tag; and a PINNED changed row (0030 at a 0031 head) is refused by the target check even when listed in
+  # --accept-changed-applied (a pinned row can never be accepted).
+  step b2_changed_unpinned_applied_digest_refused b2_tamper "$(b2_back_of_unpinned)" b2_tamper_unpinned
+  step b2_accept_changed_pinned_row_refused b2_tamper 2 b2_accept_pinned "--accept-changed-applied=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["entries"][-2]["tag"])' "$REPO/src/server/db/migrations/meta/_journal.json")"
   step b2_journal_after_tools b2_on_prod rb_journal "$RUN/evidence/b2-j-tools.json"
   step b2_journal_unchanged_by_tools $EV list-equal "$RUN/evidence/b2-j-before.json" "$RUN/evidence/b2-j-tools.json"
   step b2_fingerprint_after_tools b2_on_prod rb_fingerprint "$RUN/evidence/b2-fp-tools.json"
