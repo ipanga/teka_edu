@@ -58,3 +58,17 @@ checkpoint (SIWIS and Hi-Fi TTS recordings CC BY 4.0; checkpoint grant and perfo
 `TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md`, `docs/v2-phase06/RIGHTS-EVIDENCE.md`); real sounds = per file (CC0, public
 domain, CC BY / CC BY-SA with attribution and share-alike), gate G4 open. Controlled calibration renders made by this
 stream are labelled NOT FOR PRODUCTION and live only in `…/phase08/audioqa/calibration/controlled/`.
+
+## Phase 08.2 identity record (2026-12-10)
+
+No commit pins the models or the Python environment. They were re-hashed for Phase 08.2: see
+`docs/v2-phase08.2/MODEL-IDENTITIES.json`, which lists every file under `whisper/` and `wavlm-fr-phoneme/`.
+
+| Item | Identity |
+|---|---|
+| `ggml-large-v3-turbo-q5_0.bin` | sha256 394221709cd5ad1f… (unchanged from the row above) |
+| `model.safetensors` | sha256 120295ef557635e3… (unchanged) |
+| venv `pip freeze` | sha256 8378121019b51b7f… (Python 3.13.9, 30 packages) |
+| `whisper-cli` binary | sha256 f7fd7383fc273ff5… |
+
+A change to any of these invalidates the Phase 08 / 08.2 measurements and calibrations.

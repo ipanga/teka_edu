@@ -1,0 +1,462 @@
+{
+ "evaluation": "plusverify/1-posthoc-pluscontext-ad97c57",
+ "kind": "POST-HOC check (current code after ad97c57); the original plusverify/1 record stays the held-out result",
+ "original": "docs/v2-phase08.2/plusverify/heldout-once.json",
+ "configSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "originalConfigSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "splitSha256": "e8e25df0a8afd5ac4536ab60f3c7d857049ee2704dff8e8e7e700dd59f4df514",
+ "textSetSha256": "0f5f1198aecaf96297e1fba3e424faa6ead88cbd0fa52d6e73590db6e1ddb57c",
+ "rowsOriginal": 55,
+ "rowsNow": 55,
+ "onlyInOriginal": [],
+ "onlyNow": [],
+ "differences": [],
+ "metricsNow": {
+  "real": {
+   "n": 31,
+   "wrong": 8,
+   "right": 22,
+   "sensitivity": [
+    8,
+    8,
+    [
+     0.631,
+     1.0
+    ]
+   ],
+   "falseAcceptance": [
+    0,
+    8,
+    [
+     0.0,
+     0.369
+    ]
+   ],
+   "wrongRouted": [
+    0,
+    8
+   ],
+   "falseRejection": [
+    1,
+    22,
+    [
+     0.001,
+     0.228
+    ]
+   ],
+   "rightAutoPass": [
+    16,
+    22,
+    [
+     0.498,
+     0.893
+    ]
+   ],
+   "rightRouted": [
+    5,
+    22
+   ],
+   "decidedAccuracy3": [
+    18,
+    19,
+    [
+     0.74,
+     0.999
+    ]
+   ],
+   "uncertainShare": [
+    5,
+    31
+   ],
+   "confusion": {
+    "not-ply -> plys": 2,
+    "not-plys -> ply": 5,
+    "ply -> UNCERTAIN": 2,
+    "ply -> ply": 9,
+    "plys -> UNCERTAIN": 3,
+    "plys -> ply": 1,
+    "plys -> plys": 9
+   },
+   "uncertainReasons": [
+    [
+     "short voiced sibilant ",
+     2
+    ],
+    [
+     "next word starts with a fricative ",
+     2
+    ],
+    [
+     "frication 30 ms between the [ply] and [s] limits",
+     1
+    ]
+   ],
+   "byContext": {
+    "consonant": {
+     "FAIL": 6,
+     "UNCERTAIN": 3,
+     "PASS": 16
+    },
+    "fricative": {
+     "UNCERTAIN": 1
+    },
+    "pause": {
+     "FAIL": 2,
+     "PASS": 1
+    },
+    "sibilant": {
+     "UNCERTAIN": 1
+    },
+    "vowel": {
+     "FAIL": 1
+    }
+   },
+   "unstatedAccepted": {
+    "plys -> plys": 1
+   }
+  },
+  "synthetic": {
+   "n": 24,
+   "wrong": 12,
+   "right": 12,
+   "sensitivity": [
+    10,
+    12,
+    [
+     0.516,
+     0.979
+    ]
+   ],
+   "falseAcceptance": [
+    2,
+    12,
+    [
+     0.021,
+     0.484
+    ]
+   ],
+   "wrongRouted": [
+    0,
+    12
+   ],
+   "falseRejection": [
+    0,
+    12,
+    [
+     0.0,
+     0.265
+    ]
+   ],
+   "rightAutoPass": [
+    12,
+    12,
+    [
+     0.735,
+     1.0
+    ]
+   ],
+   "rightRouted": [
+    0,
+    12
+   ],
+   "decidedAccuracy3": [
+    22,
+    24,
+    [
+     0.73,
+     0.99
+    ]
+   ],
+   "uncertainShare": [
+    0,
+    24
+   ],
+   "confusion": {
+    "ply -> ply": 10,
+    "ply -> plys": 2,
+    "plys -> plys": 12
+   },
+   "uncertainReasons": [],
+   "byContext": {
+    "consonant": {
+     "PASS": 9,
+     "FAIL": 9
+    },
+    "pause": {
+     "PASS": 5,
+     "FAIL": 1
+    }
+   },
+   "unstatedAccepted": {}
+  }
+ },
+ "metricsOriginal": {
+  "real": {
+   "n": 31,
+   "wrong": 8,
+   "right": 22,
+   "sensitivity": [
+    8,
+    8,
+    [
+     0.631,
+     1.0
+    ]
+   ],
+   "falseAcceptance": [
+    0,
+    8,
+    [
+     0.0,
+     0.369
+    ]
+   ],
+   "wrongRouted": [
+    0,
+    8
+   ],
+   "falseRejection": [
+    1,
+    22,
+    [
+     0.001,
+     0.228
+    ]
+   ],
+   "rightAutoPass": [
+    16,
+    22,
+    [
+     0.498,
+     0.893
+    ]
+   ],
+   "rightRouted": [
+    5,
+    22
+   ],
+   "decidedAccuracy3": [
+    18,
+    19,
+    [
+     0.74,
+     0.999
+    ]
+   ],
+   "uncertainShare": [
+    5,
+    31
+   ],
+   "confusion": {
+    "not-ply -> plys": 2,
+    "not-plys -> ply": 5,
+    "ply -> UNCERTAIN": 2,
+    "ply -> ply": 9,
+    "plys -> UNCERTAIN": 3,
+    "plys -> ply": 1,
+    "plys -> plys": 9
+   },
+   "uncertainReasons": [
+    [
+     "short voiced sibilant ",
+     2
+    ],
+    [
+     "next word starts with a fricative ",
+     2
+    ],
+    [
+     "frication 30 ms between the [ply] and [s] limits",
+     1
+    ]
+   ],
+   "byContext": {
+    "consonant": {
+     "FAIL": 6,
+     "UNCERTAIN": 3,
+     "PASS": 16
+    },
+    "fricative": {
+     "UNCERTAIN": 1
+    },
+    "pause": {
+     "FAIL": 2,
+     "PASS": 1
+    },
+    "sibilant": {
+     "UNCERTAIN": 1
+    },
+    "vowel": {
+     "FAIL": 1
+    }
+   },
+   "unstatedAccepted": {
+    "plys -> plys": 1
+   }
+  },
+  "synthetic": {
+   "n": 24,
+   "wrong": 12,
+   "right": 12,
+   "sensitivity": [
+    10,
+    12,
+    [
+     0.516,
+     0.979
+    ]
+   ],
+   "falseAcceptance": [
+    2,
+    12,
+    [
+     0.021,
+     0.484
+    ]
+   ],
+   "wrongRouted": [
+    0,
+    12
+   ],
+   "falseRejection": [
+    0,
+    12,
+    [
+     0.0,
+     0.265
+    ]
+   ],
+   "rightAutoPass": [
+    12,
+    12,
+    [
+     0.735,
+     1.0
+    ]
+   ],
+   "rightRouted": [
+    0,
+    12
+   ],
+   "decidedAccuracy3": [
+    22,
+    24,
+    [
+     0.73,
+     0.99
+    ]
+   ],
+   "uncertainShare": [
+    0,
+    24
+   ],
+   "confusion": {
+    "ply -> ply": 10,
+    "ply -> plys": 2,
+    "plys -> plys": 12
+   },
+   "uncertainReasons": [],
+   "byContext": {
+    "consonant": {
+     "PASS": 9,
+     "FAIL": 9
+    },
+    "pause": {
+     "PASS": 5,
+     "FAIL": 1
+    }
+   },
+   "unstatedAccepted": {}
+  }
+ },
+ "at": "2026-12-10T08:40:50.830334Z",
+ "gitHead": "bea3a186c6474999a616ef59f1dc321a2c2a62df",
+ "toolsDirty": false,
+ "differencesFirstComparison": [
+  {
+   "sha256": "056f7f0542a41125c8256b9348d69b86ba8243d461fd0150da53f766164ad760",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "3d975f4e47319a181d894b0d3e2aeee85bcbee01c3533ee1483e44cb3aa80664",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "426476a3407aaee3dfa9cb99f01d2a7d671dc02ca63be9fba5d81a06497cfb21",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "PASS",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "5b5b4f1b4eb9f3dace9dfa80e4a61652061531cb6c73217034e3c43075ac1d0a",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "6938f58b86f0143346f1247f978eb4af6cbb03e3b47dec816e69269cb2319116",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "PASS",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "6b8c9a009385e07729e1555f682bbba220866a274862044f34e0a96c24254a9a",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "71b6e0e7b7ec7bc57ace22d9f4c04c0c46f534e7a006a79aa65e353a4d244c50",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "9553f2b922af83c61b64d3fdfe0712f025148cdef632c8ce7de35ffaebc4e618",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "9cc69be5575a674a754c4c5607111dec076d63e5f50d330c771db0cbba11cf5c",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "ae41d36296c4513a85ff5f2132a0e9ef3a0b78aa534b7f332053a0c252577568",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "bd34510ea224cf4c1272ccefa995076ec223f2a756971ce37bc26e21a3392aa4",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  },
+  {
+   "sha256": "f1939572ef79a5aedc1f1159ce584531b4d8217b980d3b8717d0626b494bb3ab",
+   "ordinal": 0,
+   "field": "verdict",
+   "original": "FAIL",
+   "now": "UNCERTAIN"
+  }
+ ],
+ "comparisonNote": "First comparison (differencesFirstComparison, 12 'verdict' rows) compared rows before metrics() re-stated the synthetic swap verdicts in place, while the original record stored them after; recomputed on the same rows after metrics(): this is a correction of the comparison, not a new evaluation (code order fixed in plus_verify.posthoc)."
+}

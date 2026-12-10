@@ -301,6 +301,36 @@ Midply probe (99 renders): frication inside the aligned [y] is caught.
 - plyː and plˌy: 66/66 decided [ply].
 - Record: `docs/v2-phase08.2/crosscheck/midply-plus-check.json`.
 
+## 9c. Post-hoc check after the pluscontext change (ad97c57)
+
+`pluscontext.py` changed after the plusverify/1 held-out run: clause boundaries are now taken from the lingref pauses.
+The owner-label held-out was re-run with the current code, after a fast-forward to fea37c7:
+- the evaluation is recorded under its own ledger key, `plusverify/1-posthoc-pluscontext-ad97c57`, marked post-hoc;
+- the original plusverify/1 record stays the held-out result;
+- the rebuilt `cases.jsonl` is byte-identical to the previous one.
+
+| Check | Result |
+|---|---|
+| Rows | 55 / 55 |
+| Fields compared | heard, notHeard, tier, expected, decided, verdict |
+| Differences | **0** |
+| Metrics | byte-equal to the original |
+
+Record: `docs/v2-phase08.2/plusverify/heldout-posthoc-pluscontext.json`.
+
+The first comparison listed 12 « verdict » differences, all on synthetic swap rows. They were an artefact: `metrics()`
+re-states those verdicts in place, and the original record was saved after that step. The comparison was recomputed on the
+same rows, and the code order is fixed. The first list is kept in the record.
+
+## 9d. Model identities (no commit pins them)
+
+The models and the Python environment live outside Git, in `/Users/Apple/Documents/AppDev/Flutter/teka_audio_qa_models`.
+Their identity is recorded in `docs/v2-phase08.2/MODEL-IDENTITIES.json`:
+- sha256 of every file under `whisper/` and `wavlm-fr-phoneme/`;
+- sha256 of the venv's `pip freeze`, plus the freeze itself.
+
+Any change to these invalidates every measurement and evaluation in this document.
+
 ## 10. Not verified
 
 - No human listening by any agent. Every result is a self-evaluation; no fresh-context reviewer has run.
@@ -309,4 +339,7 @@ Midply probe (99 renders): frication inside the aligned [y] is caught.
 - Expected forms in the batch are interim classes, not an owner-validated inventory.
 - The 16 proposed AUTO_PASS and 85 AUTO_FAIL were not applied.
 - The generalisation of §8 was not done.
+- Residual risk, not separable: [plyz] realised where [plys] is expected passes as [plys] outside vowel contexts (a voiced
+  sibilant is mapped to [plys] by rule). Only vowel contexts are human-routed. Held-out FA upper bounds: 37 % on owner
+  labels (0/8) and 32 % on the challenge (3/24). The proposed AUTO_PASS are not proof of safety.
 - The stable CLI (`tools/audio-qa/scripts/plus_check.sh`, commit aeb82d9) was smoke-tested on 6 challenge renders only.

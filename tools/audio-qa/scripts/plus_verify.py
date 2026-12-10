@@ -279,6 +279,7 @@ def posthoc(d, original, out):
         print("refused:", e)
         sys.exit(3)
     rows = rows_for(d, "heldout", C)
+    m_now = metrics(rows)  # metrics() re-states synthetic swap verdicts in place, as in the original record
     orig = json.load(open(original, encoding="utf-8"))
     key = lambda r: (r["sha256"], r["ordinal"])  # noqa: E731
     fields = ("heard", "notHeard", "tier", "expected", "decided", "verdict")
@@ -291,7 +292,7 @@ def posthoc(d, original, out):
            "originalConfigSha256": orig.get("configSha256"), "splitSha256": sp["splitSha256"], "textSetSha256": tsha,
            "rowsOriginal": len(o), "rowsNow": len(n), "onlyInOriginal": sorted(map(list, set(o) - set(n))),
            "onlyNow": sorted(map(list, set(n) - set(o))), "differences": diffs,
-           "metricsNow": metrics(rows), "metricsOriginal": orig.get("metrics")}
+           "metricsNow": m_now, "metricsOriginal": orig.get("metrics")}
     row = L.append(POSTHOC_EVALUATION, sp["splitSha256"], tsha, C["_sha256"], out, "post-hoc")
     rec.update({"at": row["at"], "gitHead": row["gitHead"], "toolsDirty": row["toolsDirty"]})
     Path(out).write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")

@@ -147,11 +147,10 @@ Basis (MEASURED):
 | Scenario | Items to listen | Audio time only (× 1.44 plays) | At the observed pace (51 s / item) | Kind |
 |---|---:|---:|---:|---|
 | Now (08.1 HRR) | 3,839 | 7.5 h | 54.4 h | MEASURED |
-| + « plus » verifier (16 → AUTO_PASS, proposed) | 3,823 | 7.5 h | 54.2 h | MEASURED on held-out; not applied |
+| + « plus » verifier (16 → AUTO_PASS, proposed) | 3,823 | 7.5 h | 54.2 h | batch count, not applied; NOT proof of safety (held-out FA upper bounds 37 % real, 0/8; 32 % challenge, 3/24) |
 | + final [s]/[z] probe | 3,823 | 7.5 h | 54.2 h | not deployed (0) |
 | + lever (a) alone | 3,823 | 7.5 h | 54.2 h | removes no listening by itself |
 | + (c) sampling ≤ 5 %, no defect found | 2,329 | 4.6 h | 33.0 h | PROJECTED |
-| + (c) sampling ≤ 3 %, no defect found | 2,864 | 5.6 h | 40.6 h | PROJECTED |
 | + (c) sampling ≤ 3 %, no defect found | 2,864 | 5.6 h | 40.6 h | PROJECTED |
 | + minimum defensible plan (§4: 7 coarse strata, n = 59), no defect found | 977 | 1.9 h | 13.8 h | PROJECTED |
 | + (c) with escalation in every stratum | 3,823 | 7.5 h | 54.2 h | PROJECTED worst case |
@@ -262,6 +261,11 @@ The 755 human-form items, by kind:
   these names, so the gap may be the model's.
 - Onomatopoeia (171) are expressive and pedagogical: no dictionary makes their rendering acceptable without a listener.
   They stay listened in full.
+
+Residual risk of the « plus » verifier, which is not separable: [plyz] realised where [plys] is expected. Outside
+vowel contexts the decision rule maps a voiced sibilant to [plys] by design, so a [z] in place of [s] passes as [plys].
+Before a vowel, every case is routed to humans (liaison). The 16 proposed AUTO_PASS therefore do not cover the [s]/[z]
+voicing of « plus ».
 
 ## 6. Not verified
 

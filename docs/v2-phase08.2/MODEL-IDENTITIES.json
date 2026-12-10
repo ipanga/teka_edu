@@ -1,0 +1,100 @@
+{
+ "root": "/Users/Apple/Documents/AppDev/Flutter/teka_audio_qa_models",
+ "files": {
+  "whisper/DELETED.txt": {
+   "sha256": "a2a99cf9ecce945cabb2ae9dfa25a11584f3f02ab7747a3e1f6335b6988460a1",
+   "bytes": 149
+  },
+  "whisper/SHA256SUMS": {
+   "sha256": "7f3b3b2b06cfa0dcdc271f7b212b6c915d6dbf9dee3788597f66c5d47e436229",
+   "bytes": 268
+  },
+  "whisper/ggml-large-v3-turbo-q5_0.bin": {
+   "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+   "bytes": 574041195
+  },
+  "whisper/hf-api-listing.txt": {
+   "sha256": "da53705d83e15709c4498a22aa77e0fbaf5995a88c2f39f4b4e2e97e51da05c2",
+   "bytes": 530
+  },
+  "wavlm-fr-phoneme/README.md": {
+   "sha256": "a8863d044532d2df60639052a1482690662ce2520fa4ac890002ce77125aa47e",
+   "bytes": 7300
+  },
+  "wavlm-fr-phoneme/SHA256SUMS": {
+   "sha256": "04f69e82989d76a76b28df79495f2e9f8dbe0b29a8843b6c8958b598bf37c273",
+   "bytes": 753
+  },
+  "wavlm-fr-phoneme/added_tokens.json": {
+   "sha256": "b653582269cb92a391e0d0ab52d75be517ad6d04e085329764669e99e89fb5eb",
+   "bytes": 30
+  },
+  "wavlm-fr-phoneme/config.json": {
+   "sha256": "2de13d6f0a3f16ccf07073922bb1654932a1ca083700df2b53e93c041503aa2c",
+   "bytes": 2476
+  },
+  "wavlm-fr-phoneme/hf-api-listing.txt": {
+   "sha256": "389b69616c2b7516a7fb7bce7c88d258d334fa38c0add054cbe1d91d18c74148",
+   "bytes": 241
+  },
+  "wavlm-fr-phoneme/model.safetensors": {
+   "sha256": "120295ef557635e3edaf413314d1d255fa96f05eb2cb90c5596c873d3bff4201",
+   "bytes": 1262032124
+  },
+  "wavlm-fr-phoneme/preprocessor_config.json": {
+   "sha256": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf",
+   "bytes": 214
+  },
+  "wavlm-fr-phoneme/special_tokens_map.json": {
+   "sha256": "f17f705b191ddb9aef0b42e40869d325d79b2a1e229e0d51d72698b5d3e4fc90",
+   "bytes": 96
+  },
+  "wavlm-fr-phoneme/tokenizer_config.json": {
+   "sha256": "aa860d82498fae4a4608870a9aeb7fe1ec3e9bf23db15a403400fbb2b304e053",
+   "bytes": 1092
+  },
+  "wavlm-fr-phoneme/vocab.json": {
+   "sha256": "ecda88507deaae755458395dee10c07ad85557ea84443039dae1e62d39d32c51",
+   "bytes": 431
+  }
+ },
+ "pipFreezeSha256": "8378121019b51b7f22152421eab03a299bfd4f41dbe05eee14744b6454cce90f",
+ "pipFreeze": [
+  "certifi==2026.11.20",
+  "cffi==2.1.1",
+  "charset-normalizer==3.5.3",
+  "filelock==4.4.1",
+  "fsspec==2026.9.0",
+  "hf-xet==1.8.2",
+  "huggingface_hub==0.36.2",
+  "idna==3.21",
+  "Jinja2==3.1.6",
+  "MarkupSafe==3.0.4",
+  "mpmath==1.3.0",
+  "networkx==3.7",
+  "numpy==2.3.5",
+  "packaging==26.4",
+  "praat-parselmouth==0.4.6",
+  "pycparser==3.12",
+  "PyYAML==6.0.4",
+  "regex==2026.12.8",
+  "requests==2.34.2",
+  "safetensors==0.8.0",
+  "setuptools==84.2.1",
+  "soundfile==0.13.1",
+  "sympy==1.14.0",
+  "tokenizers==0.22.2",
+  "torch==2.9.1",
+  "torchaudio==2.9.1",
+  "tqdm==4.70.1",
+  "transformers==4.57.3",
+  "typing_extensions==4.16.0",
+  "urllib3==2.8.0"
+ ],
+ "python": "Python 3.13.9",
+ "whisperCli": {
+  "path": "/opt/homebrew/Cellar/whisper.cpp/1.9.6/bin/whisper-cli",
+  "sha256": "f7fd7383fc273ff5654d57d17048eaaecf1079f8984009056253de77ca8e0fe4",
+  "version": "whisper.cpp version: 1.9.6"
+ }
+}
