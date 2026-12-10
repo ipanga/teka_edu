@@ -206,9 +206,50 @@ These classes are not an owner-validated inventory.
 A classifier fix after the held-out evaluation took clause boundaries from the lingref pauses (« un de plus. »,
 « le plus ? »). It is post hoc. It changed **no labelled case** (diff 0 files), only batch expectations.
 
+### 7b. Rerun on the speech per-occurrence policy (replaces the interim classes)
+
+Policy: teka-plus-policy/2026.12.10-p082.1 (policy file sha a37259b4…, inventory sha 9a50e9c1…). All 305 batch occurrences
+matched the inventory. Output: `…/verifier/plus-batch-policy/` and `docs/v2-phase08.2/plusverify/plus-batch-policy-summary.json`.
+
+Rules:
+- The most recent owner decision on a sha256 is the current one. Every decision is kept in the history; no
+  cross-export conflict exists among the 117 decided sha.
+- A current refusal sends the file to regeneration. It is never an owner question and never AUTO_PASS.
+- An owner question exists only where the current decision is « accepted », the file was requested with another form
+  than the policy, and the measurement does not PASS against the policy. That gives 4 sha = 5 COMPARE files.
+
+| Of the 3,839 HRR items | Policy run | Interim run |
+|---|---:|---:|
+| no « plus » | 3,606 | 3,606 |
+| other review findings remain | 116 | 115 |
+| → AUTO_FAIL: « plus » FAIL | 63 | 85 |
+| → AUTO_FAIL: owner refused this exact sha | 21 | — |
+| → AUTO_PASS (proposed) | 16 | 16 |
+| « plus » UNCERTAIN | 15 | 16 |
+| owner question | 1 | — |
+| liaison / [plyz] | 1 | 1 |
+
+Occurrences:
+- 79 × [ply] heard where [plys] is expected, 12 × [plys] where [ply] is expected.
+- 4 interim classes differed from the policy: « de plus en plus » ×2, « en plus petite », « le plus au poussin ».
+
+The regeneration list for speech is `…/verifier/plus-batch-policy/regen-delta.json`: 86 unique sha (60 « plus » FAIL +
+26 owner-refused). Owner-accepted files and owner questions are excluded.
+
 ## 8. Generalisation (tous, fils, sens, est, six/dix, liaisons, glides)
 
-None of this was attempted or measured. These words stay routed to humans as before. No claim is made.
+Only one probe was attempted: the presence of a final [s]/[z] (six, dix, obligatory [z] liaison), using the untuned
+« plus » detector on synthetic labels (`scripts/final_sz_probe.py`).
+
+| | Missing consonant detected | FA | FR | Uncertain |
+|---|---|---|---|---|
+| DEV, 24 renders | 9/12 | 1/12 | 0/12 | — |
+| HELD-OUT, once, ledger `finalsz/1`, 42 renders | 17/21 | 1/21 | 1/21 | 4/42 |
+
+It is not deployed, and no status moves. Details are in `MANUAL-REVIEW-REDUCTION.md` §2.
+
+The other categories were not attempted, and they stay routed to humans: tous, fils, sens, est, [n]/[t] liaisons, glides,
+and the other final consonants of numbers.
 
 ## 9. Review page
 
