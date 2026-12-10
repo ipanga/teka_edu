@@ -1,0 +1,30 @@
+{
+ "schema": "teka-v2-prosody-presets/1",
+ "version": "teka-prosody/2026.12.10-p082.1",
+ "status": "PROPOSAL for owner listening. Not applied to any lesson audio. If adopted, a preset is a documented voice-config change, applied only to regenerated items, with its id and version in provenance (settings.prosodyPreset).",
+ "principles": [
+  "More silence is not always better: the 07-A owner marked over-segmented speech « rythme peu naturel ».",
+  "Pauses are exact silences between separately synthesized chunks; ordinary commas keep the model's own short pause.",
+  "Loudness: one static gain to -20 LUFS integrated, true peak <= -1.5 dBTP (no compression, no clipping); 8/25 ms fades at chunk edges (no abrupt cuts).",
+  "Question intonation comes from the terminal « ? » kept on the chunk (the model's own contour); nothing is forced."
+ ],
+ "presets": {
+  "baseline": {
+   "description": "Current pipeline: config/pauses.json and profile siwis-07b-poc length scales (PS 1.28, MS 1.15, GS 1.10).",
+   "pauseScale": {"PS": 1.0, "MS": 1.0, "GS": 1.0},
+   "lengthScale": null
+  },
+  "calm": {
+   "description": "Instruction/example separation and target words more marked: colon, quote, enumeration and counting pauses x1.2; sentence pauses unchanged; length scales unchanged.",
+   "pauseScale": {"PS": 1.2, "MS": 1.2, "GS": 1.2},
+   "pauseKinds": ["colon", "quote", "enumeration", "counting"],
+   "lengthScale": null
+  },
+  "fluent": {
+   "description": "Fewer, shorter pauses for MS/GS (sentence, colon, enumeration x0.85) and GS slightly faster (1.08); PS unchanged.",
+   "pauseScale": {"PS": 1.0, "MS": 0.85, "GS": 0.85},
+   "pauseKinds": ["sentence", "colon", "enumeration", "counting", "semicolon"],
+   "lengthScale": {"PS": 1.28, "MS": 1.15, "GS": 1.08}
+  }
+ }
+}

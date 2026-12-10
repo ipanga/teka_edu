@@ -280,5 +280,23 @@ class ControlledSynthesisVoice(unittest.TestCase):
         self.assertFalse(base(word_final(p, "grand")).endswith("t"))
 
 
+class SpeechStateModel(unittest.TestCase):
+    def test_full_path_and_refusals(self):
+        from teka_audio.speech_state import StateError, advance
+        r = advance({}, "expectation_established", "speech")
+        with self.assertRaises(StateError):
+            advance(r, "audio_generated", "speech", "a" * 64)  # skipping intended_phonemes_verified
+        r = advance(r, "intended_phonemes_verified", "speech")
+        r = advance(r, "audio_generated", "speech", "a" * 64)
+        with self.assertRaises(StateError):
+            advance(r, "acoustic_pass", "speech", "a" * 64)  # only the verifier sets acoustic states
+        with self.assertRaises(StateError):
+            advance(r, "acoustic_pass", "verifier", "b" * 64)  # other bytes
+        r = advance(r, "acoustic_uncertain", "verifier", "a" * 64)
+        r = advance(r, "human_review_done", "owner-export-import", "a" * 64, decision="refuser")
+        with self.assertRaises(StateError):
+            advance(r, "production_approved", "owner", "a" * 64)  # refused bytes are never approved
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -617,7 +617,6 @@ RULES = [
                                                             "https://www.cnrtl.fr/definition/sentir"], homograph_sens),
     Rule("HOMOGRAPH-EST", "est point cardinal [ɛst]", ["https://www.cnrtl.fr/definition/est"], homograph_est),
     Rule("HOMOGRAPH-FILS", "fils (de laine) [fil]", ["https://www.cnrtl.fr/definition/fil"], homograph_fils),
-    Rule("LIAISON-BEFORE-ET", "pas de liaison devant « et »", [OQLF_EXCLUDED], liaison_before_et),
     Rule("LIAISON-TU-VERB", "liaison interdite après tu + verbe en -s", [OQLF_EXCLUDED, "Phase 01 ui.tuto.3"], liaison_tu_verb),
     Rule("LIAISON-OPTIONAL-OMIT", "liaison facultative omise", [OQLF_OPTIONAL, "owner 07-A U13: « Liaison à améliorer »"],
          liaison_optional_omitted),
@@ -625,6 +624,8 @@ RULES = [
          voiced_stop_hold),
     Rule("FRIC-HOLD-Z", "[z] final tenu devant voyelle", ["owner 07-B B-NEG-REAL", "evidence: phase07b1/audio/diagnostics"],
          final_fricative_hold),
+    # last: it must not pre-empt LIAISON-OPTIONAL-OMIT (same effect) nor FRIC-HOLD-Z (« chaise et » keeps zː)
+    Rule("LIAISON-BEFORE-ET", "pas de liaison devant « et »", [OQLF_EXCLUDED], liaison_before_et),
 ]
 RULES_BY_ID = {r.id: r for r in RULES}
 
