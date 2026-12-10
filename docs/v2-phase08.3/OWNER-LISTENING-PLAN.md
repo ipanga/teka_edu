@@ -178,8 +178,8 @@ defect heard on any file of its frame. On the preview draw it reports at best «
 
 Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), results in
 `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `818806061acbcc83` (2026-12-10, under the shared heavy lock):
-- **WebKit 27.2: 55/55 PASS** (revision 5 rerun, 2026-12-10), every audio file of the page hashed (2,178) plus the 42 speech-stream files;
-- **Chromium: 55/55 PASS**, 1 in 5 files hashed (436) plus the 42 speech-stream files.
+- **WebKit 27.2: 56/56 PASS** (revision 6 rerun, 2026-12-10), every audio file of the page hashed (2,178) plus the 42 speech-stream files;
+- **Chromium: 56/56 PASS**, 1 in 5 files hashed (436) plus the 42 speech-stream files.
 - New in revision 5 (review #5 N2, N3): unstamped own import stays unstamped; an older own export never overwrites a
   newer decision and the page says so. The build id is computed from the data, so it did not change with the script.
 - New in revision 4 (review #4 MINOR-3): no decision before a name and role; each decision stamped with listener +
