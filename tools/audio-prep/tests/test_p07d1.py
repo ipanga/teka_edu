@@ -44,7 +44,7 @@ class Versions(unittest.TestCase):
     def test_rules_version_bumped_and_changelog(self):
         # 07-D.1 introduced d1.1; later versions (p08.1: media-scoped LIAISON-FORBIDDEN-SCOPED) append to the changelog
         self.assertIn("teka-rules/2026.12.09-d1.1", [c["version"] for c in REG["changelog"]])
-        self.assertEqual(REG["version"], "teka-rules/2026.12.09-p08.1")
+        self.assertEqual(REG["version"], "teka-rules/2026.12.10-p082.1")
         self.assertEqual(REG["changelog"][-1]["version"], REG["version"])
         self.assertEqual(M.versions()["rulesVersion"], REG["version"])
 
@@ -77,7 +77,8 @@ class PlusContext(unittest.TestCase):
         self.assertEqual(plus_forms("Il en faut plus !"), [("PLUS-PAUSE", "plˈys")])
         self.assertEqual(plus_forms("Qui en a le plus ?"), [("PLUS-PAUSE", "plˈys")])
         self.assertEqual(plus_forms("Moi non plus."), [("PLUS-NON-NI", "plyː")])
-        self.assertEqual(plus_forms("Et en plus, il pleut."), [("PLUS-LOCUTION-VAR", "plyː")])
+        # p082.1: TEKA choice for the locution class changed [ply] -> [plys] (owner 08 export, « un citron en plus »)
+        self.assertEqual(plus_forms("Et en plus, il pleut."), [("PLUS-LOCUTION-VAR", "plˈys")])
 
     def test_plus_de_quantity_never_under_negation(self):
         self.assertEqual(plus_forms("Oka a plus d’amis."), [("PLUS-DE-QUANTITY", "plˈys")])

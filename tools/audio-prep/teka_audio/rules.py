@@ -210,18 +210,39 @@ def plus_non_ni(ctx, i):
     return None
 
 
+# Closed-class words that « plus » does NOT modify (« il y en a plus en bas », « il y a plus à faire »): before them
+# « plus » is the adverb of quantity (davantage) closing its group (p082.1, PLUS-DAVANTAGE-V).
+FUNCTION_NEXT = {"en", "à", "au", "aux", "avec", "dans", "sur", "sous", "chez", "pour", "par", "un", "une", "des",
+                 "le", "la", "les", "l'", "il", "elle", "ils", "elles", "on", "et", "ou", "ici", "là", "y", "du",
+                 "aujourd'hui", "encore", "ensemble", "après", "avant", "alors"}
+
+
+def plus_davantage_before_function_word(ctx, i):
+    """p082.1, owner 08 MS-0921-1-INTRO (« il y en a plus en bas » : « plys »): before a vowel-initial word that plus
+    does not modify (preposition, pronoun, determiner, conjunction), plus is davantage at the end of its group and is
+    accented: [plys] (OQLF « il y a plus »). PLUS-V wrote [plyz] (a liaison that only exists when plus modifies the
+    next adjective/adverb: « plus inspiré »). Negation is decided earlier by PLUS-NEG."""
+    if ctx.w(i) == "plus" and ctx.next_onset(i) == "vowel" and ctx.next_word(i) in FUNCTION_NEXT:
+        j = ctx.next_index(i)
+        if ctx.next_word(i) == "en" and ctx.next_word(j) == "plus":
+            return None  # first plus of « de plus en plus »: [plyz] (OQLF), left to PLUS-V
+        return Decision("", "phonemes", "plˈys", "« plus » (davantage) devant un mot qu'il ne modifie pas (« plus en "
+                        "bas ») : fin de groupe accentuée, [plys] (OQLF « il y a plus » ; propriétaire 08 MS-0921-1-INTRO)")
+    return None
+
+
 def plus_locution_variation(ctx, i):
     """« en plus », « de plus », « au plus », « sans plus »: OQLF allows [ply] (« on peut aussi »); TLFi records
-    variation ([plys] at a pause, Martinet-Walter: « sans plus » [plys] for the majority). Project choice: [ply]
-    (07-B forms kept), flagged as legitimate variation for the French-fluent reviewer; an author can force [plys]
-    with the narration markup {ipa:plˈys|plus}."""
+    variation ([plys] at a pause, Martinet-Walter: « sans plus » [plys] for the majority). Project choice until p08.1:
+    [ply]. p082.1: [plys] (owner 08 export, « un citron en plus » = plys), still flagged as legitimate variation for the
+    French-fluent reviewer (gate G5b); an author can force [ply] with {ipa:ply|plus}."""
     if ctx.w(i) != "plus":
         return None
     p, n = ctx.prev_word(i), ctx.next_word(i)
     if p in ("en", "au", "sans") or (p == "de" and n != "en"):
-        return Decision("", "phonemes", _ply(ctx, i), "locution (en plus, de plus, au plus, sans plus) : [ply] admis par "
-                        "l'OQLF, [plys] aussi en usage (TLFi) : variation légitime, choix du projet [ply] ; plyː en fin "
-                        "de groupe (pas de [s] parasite)")
+        return Decision("", "phonemes", "plˈys", "locution (en plus, de plus, au plus, sans plus) : variation légitime "
+                        "([ply] « on peut aussi », OQLF ; [plys] en usage, TLFi). Choix TEKA p082.1 : [plys] (propriétaire "
+                        "08 MS-0921-2-INTRO « un citron en plus » = plys ; évite la confusion avec la négation, TLFi/Robert)")
     return None
 
 
@@ -469,14 +490,16 @@ RULES = [
     Rule("PLUS-NEG", "plus dans ne… plus", [OQLF_PLUS], plus_negation),
     Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS, LAROUSSE_PLUS], plus_addition),
     Rule("PLUS-NON-NI", "non plus, ni plus ni moins, de plus en plus (2e) : [ply]", [OQLF_PLUS], plus_non_ni),
-    Rule("PLUS-LOCUTION-VAR", "en plus, de plus, au plus, sans plus : [ply] (variation légitime)",
-         [OQLF_PLUS, TLFI_PLUS], plus_locution_variation),
+    Rule("PLUS-LOCUTION-VAR", "en plus, de plus, au plus, sans plus : [plys] (variation légitime, choix TEKA p082.1)",
+         [OQLF_PLUS, TLFI_PLUS, "owner 08 export 2026-12-10 MS-0921-2-INTRO"], plus_locution_variation),
     Rule("PLUS-LE-DE", "le plus de (quantité)", ["owner 07-A U07/U15; Phase 01 gs01.q1/q4", OQLF_PLUS], plus_le_plus_de),
     Rule("PLUS-DE-QUANTITY", "plus de (quantité, sans négation) : [plys]",
          ["owner 07-B.1 export 2026-12-08 (I-PS-POS-OQLF)", OQLF_PLUS], plus_de_quantity),
     Rule("PLUS-QUE", "plus que (comparaison)", ["owner 07-A U17", OQLF_PLUS], plus_que),
     Rule("PLUS-OU-MOINS", "plus ou moins", [OQLF_PLUS], plus_ou_moins),
     Rule("PLUS-PAUSE", "plus devant une pause", [OQLF_PLUS, LAROUSSE_PLUS], plus_before_pause),
+    Rule("PLUS-DAVANTAGE-V", "plus (davantage) devant un mot non modifié commençant par une voyelle : [plys]",
+         [OQLF_PLUS, "owner 08 export 2026-12-10 MS-0921-1-INTRO"], plus_davantage_before_function_word),
     Rule("PLUS-V", "plus devant voyelle", [OQLF_PLUS], plus_before_vowel),
     Rule("PLUS-C", "plus devant consonne", [OQLF_PLUS], plus_before_consonant),
     Rule("NUM-CINQ-SIX-DIX-HUIT", "cinq, six, dix, huit selon le contexte", [OQLF_CINQ, OQLF_SIXDIX, "owner 07-A U12/U16"],
