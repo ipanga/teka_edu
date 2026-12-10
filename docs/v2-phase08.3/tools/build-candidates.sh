@@ -8,15 +8,16 @@
 set -u
 RUN=${1:?run dir}; [ ! -e "$RUN" ] || { echo "run dir exists" >&2; exit 2; }
 L=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/locks/heavy
-until mkdir $L 2>/dev/null; do sleep 60; done; trap 'rmdir $L' EXIT
+until mkdir $L 2>/dev/null; do sleep 60; done; echo "release-build $$ $(date -u +%FT%TZ)" > $L/owner
+trap 'rm -f $L/owner; rmdir $L' EXIT; trap 'exit 9' INT TERM
 mkdir -p "$RUN/logs" "$RUN/w"
 cd /Users/Apple/.codex/worktrees/teka-v2-p083-release/teka_edu
 export PATH=/Users/Apple/.nvm/versions/node/v24.23.0/bin:$PATH
 EV=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence
-BIND=$EV/phase082/speech/regen-combined-r3/bind
+BIND=${P083_BIND:-$EV/phase082/speech/regen-combined-r3/bind}   # r5: make-r5-candidates.py output (adopted versions preferred)
 PILOT_ADD=$EV/phase083/release/pilot-e3/media-add-september-pilot.json
 E3=docs/v2-phase08.3/pilot-edition/gs-les-coquillages-d-oka-edition-3.json
-REV=$(git rev-parse HEAD); { echo "$REV"; git status --short; } > "$RUN/head.txt"
+REV=$(git rev-parse HEAD); { echo "$REV"; echo "bind $BIND"; git status --short; } > "$RUN/head.txt"
 root() { case $1 in september) echo $EV/v2-september-2026/media-root;; october) echo $EV/v2-october-2026/media-root-v1;;
   november) echo $EV/v2-november-2026/media-root-v5;; december) echo $EV/phase07c/content/dec-media-root-r4;;
   january) echo $EV/v2-january-2027/media-root-v2;; esac; }
