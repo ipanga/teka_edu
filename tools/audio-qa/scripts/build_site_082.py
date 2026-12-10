@@ -255,7 +255,9 @@ def main(argv=None):
             return 3, None
         for c in sorted(cands, key=lambda c: (bucket(c)[0], -c.get("attempt", 1), c["ref"], c["sha256"])):
             b, why = bucket(c)
-            if b == 3 and c.get("attempt", 1) > 1:
+            if b == 3 and any(str(x).startswith("owner") for x in c.get("reason") or []):
+                why = "vous aviez demandé cette régénération (tous les candidats sont montrés)"
+            elif b == 3 and c.get("attempt", 1) > 1:
                 why = "nouvelle tentative après un échec (tout est montré)"
             elif b == 3:
                 rule = "/".join(c.get("reason") or ["?"])
