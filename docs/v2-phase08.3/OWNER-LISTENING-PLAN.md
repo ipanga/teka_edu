@@ -1,8 +1,12 @@
 # Phase 08.3: owner listening plan (workload scenarios + review page)
 
-Status: written by the review stream. **No agent listened to any audio.** Every « sample » figure assumes the sampling
-**PROPOSAL** of `RISK-BASED-AUDIO-ACCEPTANCE.md` is approved by the owner and a qualified French reviewer. Until then,
-only full listening counts as acceptance. A sample never proves that every recording is correct.
+Status: written by the review stream. **No agent listened to any audio.** Revision 2 (2026-12-10): independent review
+#2 fixes, classifier 1.2.0, freeze v2 rev 1, speech-stream adoption / references integrated. Every « sample » figure
+assumes the sampling **PROPOSAL** of `RISK-BASED-AUDIO-ACCEPTANCE.md` is approved by the owner and a qualified French
+reviewer. Until then, only full listening counts as acceptance. A sample never proves that every recording is correct.
+Sample **sizes** are fixed by the frozen plan; **which** files are drawn comes, for now, from a PREVIEW draw (public
+phrase « apercu-non-definitif »). The definitive draw happens only after the owner approves the plan and types the
+draw phrase; it will draw different files of the same sizes.
 
 Units:
 - One listening = one distinct file (sha256). A decision applies to those exact bytes only.
@@ -28,191 +32,163 @@ How to read these figures:
 
 ## 2. Scenario 1: smallest meaningful initial pilot
 
-Scope:
-- ≤ 5 households (coordinator assumption);
-- PS / MS / GS;
-- lessons of the first two school weeks of September, **2026-09-01 … 2026-09-11**.
-
-That is 27 lesson editions (9 per grade), with **373 distinct shipping files** (current, not superseded, plus 6 bound
-regenerated versions).
+Scope: ≤ 5 households (coordinator assumption); PS / MS / GS; lessons of **2026-09-01 … 2026-09-11**: 27 lesson
+editions (9 per grade), **373 distinct shipping files**.
 
 | Disposition (files) | C | D | B | A | total |
 |---|---:|---:|---:|---:|---:|
-| already accepted by the owner (exact bytes; not asked again) | 6 | 0 | 9 | 2 | 17 |
-| refused, no replacement bound → new version needed | 4 | | | | 4 |
-| full listening (C + D) | 11 | 6 | | | 17 |
+| already decided by the owner (exact bytes; not asked again) | 8 | 0 | 8 | 2 | 18 |
+| refused / « à regénérer », no bindable replacement → new version needed | 4 | | | | 4 |
+| full listening (C + D) | 10 | 6 | | | 16 |
 | pilot sample, stage 1 | | | 109 | 83 | 192 |
 | pilot sample, stage 2 (extra) | | | 28 | 24 | 52 |
 | not drawn | | | 51 | 40 | 91 |
 
 | Option | Files to listen | At 51 s | At 29 s | Audio only |
 |---|---:|---:|---:|---:|
-| **1a: every pilot file in full** | 352 | **5.0 h** | 2.8 h | 0.65 h |
-| 1b: C + D in full + pilot sample stage 1 (95 % per group) | 209 | **3.0 h** | 1.7 h | 0.38 h |
-| 1c: C + D in full + pilot sample stage 2 (95 % simultaneous) | 261 | 3.7 h | 2.1 h | 0.48 h |
+| **1a: every pilot file in full** | 351 | **5.0 h** | 2.8 h | 0.65 h |
+| 1b: C + D in full + pilot sample stage 1 (95 % per group) | 208 | **2.9 h** | 1.7 h | 0.39 h |
+| 1c: C + D in full + pilot sample stage 2 (95 % simultaneous) | 260 | 3.7 h | 2.1 h | 0.48 h |
 
-Plus, in every option:
-- 4 owner-requested COMPARE regenerations (2026-09-03 GS). Their candidates exist but are not bound, because that pilot
-  lesson is byte-pinned and needs an **owner-authorized new edition**. If authorized, add 4 listens (about 3 min). If
-  not, that lesson stays excluded.
+Plus, in every option, the 4 blocked files are the 2026-09-03 GS COMPARE clips the owner asked to regenerate. That
+pilot lesson is byte-pinned: binding any new version (including the adopted `COMPARE-1-POS@3`) needs an
+**owner-authorized new edition**. If authorized, add their listens; if not, that lesson stays excluded.
 
-**Recommendation for the pilot: option 1a.**
-- Sampling the small pilot groups saves only 143 files (about 2 h).
-- It leaves 91 + 52 pilot files that nobody heard.
-- With full listening, every file a pilot child hears has an individual human decision.
+Stage-1 familywise risk in the pilot (NOTE 1): nominal 1 − 0.95⁸ = 33.7 %; with the exact plans (3 groups are
+censuses) at most **19.7 %** that at least one pilot group is wrongly accepted. Stage 2 brings it under 5 %.
 
-The owner decides.
+**Recommendation for the pilot: option 1a.** Sampling the small pilot groups saves 143 files (about 2 h) and leaves
+91 + 52 pilot files that nobody heard. With full listening, every file a pilot child hears has an individual human
+decision. The owner decides.
 
 ## 3. Scenario 2: complete Sept 2026 – Jan 2027 candidate (318 editions)
 
-There are 4,427 distinct shipping files.
+There are 4,428 distinct shipping files.
 
 | Disposition (files) | C | D | B | A | total |
 |---|---:|---:|---:|---:|---:|
-| already accepted by the owner | 6 | 0 | 15 | 2 | 23 |
-| refused, no replacement bound → new version needed | 13 | | | | 13 |
-| full listening (C + D) | 294 | 527 | | | 821 |
-| sample stage 1 | | | 300 | 159 | 459 |
-| sample stage 2 (extra) | | | 180 | 106 | 286 |
-| not drawn (covered only by a group bound) | | | 1,729 | 1,096 | 2,825 |
+| already decided by the owner (incl. 37 adopted owner-accepted renders) | 43 | 0 | 14 | 2 | 59 |
+| refused / « à regénérer », no bindable replacement → new version needed | 7 | | | | 7 |
+| full listening (C + D) | 258 | 684 | | | 942 |
+| sample stage 1 | | | 298 | 156 | 454 |
+| sample stage 2 (extra) | | | 179 | 103 | 282 |
+| not drawn (covered only by a group bound) | | | 1,686 | 998 | 2,684 |
 
 | Option | Files to listen | At 51 s | At 29 s | Audio only |
 |---|---:|---:|---:|---:|
-| 2a: everything in full | 4,391 | **62.2 h** | 35.4 h | 8.5 h |
-| 2b: C + D in full + stage 1 (each group ≤ 5 % at 95 %, per group) | 1,280 | **18.1 h** | 10.3 h | 2.6 h |
-| 2c: C + D in full + stage 2 (all 10 groups ≤ 5 % together at 95 %) | 1,566 | **22.2 h** | 12.6 h | 3.2 h |
-| C + D alone (the non-negotiable part) | 821 | 11.6 h | 6.6 h | 1.8 h |
+| 2a: everything in full | 4,362 | **61.8 h** | 35.1 h | 8.4 h |
+| 2b: C + D in full + stage 1 (each group: with 95 % confidence at most ≈ 5 % defective, per group) | 1,396 | **19.8 h** | 11.2 h | 2.8 h |
+| 2c: C + D in full + stage 2 (all 10 groups together at 95 %) | 1,678 | **23.8 h** | 13.5 h | 3.4 h |
+| C + D alone (the non-negotiable part) | 942 | 13.3 h | 7.6 h | 2.0 h |
+
+Change against revision 1 (v1: C + D 821, 2b 1,280 / 18.1 h, 2c 1,566 / 22.2 h): D grew with review #2 MAJOR-1
+(every role of scored sound activities, every articulation clip); 36 more files are already decided thanks to the
+adoption of owner-accepted renders; 6 fewer files are blocked.
+
+Stage-1 familywise risk (NOTE 1): nominal 1 − 0.95¹⁰ = 40.1 %; with the exact plans at most **36.2 %** (B-SENS is a
+census) that at least one group is wrongly accepted. Option 2c (stage 2) brings it to ≤ 5 %.
 
 Additions to these figures (PROJECTED):
-- **+13 new versions** must be made and listened. These are refused files with no bound replacement, among them 7
-  originals refused inside the 08.2 comparison (MS 1014, GS 1023, 1102, 1105, 1117, PS 1211, GS 1231) and 2
-  September 08 refusals.
-- Any regeneration triggered by a « refuser » or « à regénérer » during listening adds one listen per new file.
-- **Escalation.** One systematic defect in a group sample sends the whole group, and any group sharing the cause, to
-  full listening or regeneration. The worst case is 2a (about 62 h).
-- The 17 lessons proposed for exclusion in 08.2 (16 `missing_asset`, plus 2026-09-03 GS) are **not** removed from these
-  counts.
-
-Owner decisions already taken: 23 files accepted, never asked again. The 46 comparison test renders of the 08.2 export
-are not production files and are not counted.
+- **+7 new versions** to make and listen (4 pilot COMPARE clips above; `MED2-P04-VOICE-PS-0915-A1-INTRO`,
+  `MED2-P04-VOICE-MS-0921-1-POS`, `MED2-NOV-V-GS-1102-2-RETRY`, refused with no bindable replacement).
+- Any « refuser », « à regénérer » or « incertain » during listening adds work: a new version, or a second qualified
+  listener for « incertain ».
+- **Escalation.** One defect in a group sample sends the whole group, and every group carrying the same cause, to full
+  listening or regeneration. Groups overlap (B-NUM carries 240 liaison mismatches and 96 name forms; B-LIA-OBL 164
+  mismatches and 86 names), so one liaison defect can escalate several groups. Worst case: 2a (≈ 62 h).
+- The 17 lessons proposed for exclusion in 08.2 are **not** removed from these counts.
 
 ## 4. Scenario 3: future monthly production (one month, per the monthly workflow)
 
-This is a PROJECTION. The classifier and the per-group c = 0 hypergeometric plan are applied to each existing month's
-current files, with a fresh frame each month, because a new month is new bytes.
+PROJECTION: classifier 1.2.0 and the per-group c = 0 plan applied to each existing month's current files, with a
+fresh frame each month (a new month is new bytes).
 
 | Month (as a model) | Files | C + D full | A + B frame | Stage 1 listens | At 51 s | Stage 2 listens | At 51 s | Full | At 51 s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| September | 953 | 80 | 873 | 390 | 5.5 h | 522 | 7.4 h | 953 | 13.5 h |
-| October | 952 | 194 | 758 | 504 | 7.1 h | 630 | 8.9 h | 952 | 13.5 h |
-| November | 885 | 209 | 676 | 512 | 7.3 h | 630 | 8.9 h | 885 | 12.5 h |
-| December | 900 | 214 | 686 | 526 | 7.5 h | 646 | 9.2 h | 900 | 12.8 h |
-| January | 792 | 161 | 631 | 458 | 6.5 h | 572 | 8.1 h | 792 | 11.2 h |
-| **mean** | 896 | 172 | 725 | **478** | **≈ 6.8 h** | 600 | ≈ 8.5 h | 896 | ≈ 12.7 h |
+| September | 953 | 81 | 872 | 390 | 5.5 h | 522 | 7.4 h | 953 | 13.5 h |
+| October | 952 | 261 | 691 | 553 | 7.8 h | 667 | 9.4 h | 952 | 13.5 h |
+| November | 885 | 252 | 633 | 540 | 7.7 h | 654 | 9.3 h | 885 | 12.5 h |
+| December | 900 | 241 | 659 | 542 | 7.7 h | 655 | 9.3 h | 900 | 12.8 h |
+| January | 792 | 190 | 602 | 483 | 6.8 h | 590 | 8.4 h | 792 | 11.2 h |
+| **mean** | 896 | 205 | 691 | **502** | **≈ 7.1 h** | 618 | ≈ 8.7 h | 896 | ≈ 12.7 h |
 
-Limits of this projection:
-- The per-month groups are small, so each needs roughly 30–60 draws. That is why one month costs a large share of a
-  full listen.
-- Every regeneration made during the month adds full listens.
-- The October–January rows include C items caused by past regenerations and owner refusals. A new month's C will
-  instead be its own verifier-flagged files plus its own regenerations.
+Limits: per-month groups are small (30–60 draws each), so one month costs a large share of a full listen; every
+regeneration adds full listens; the October–January C items include past regenerations and refusals.
 
 ## 5. The review page (08.3)
 
-Build:
-- `tools/audio-qa/scripts/build_site_083.py`;
-- sources in `tools/audio-prep/listening/site-083/`;
-- built into `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site`, build `a396223db3309619`.
-  It holds 2,010 audio files, 440 MB, each copied and re-hashed.
+Build: `tools/audio-qa/scripts/build_site_083.py` (sources `tools/audio-prep/listening/site-083/`) into
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site`, **build `54f9d604ff33c95a`**: 2,172
+audio files (472 MB), each copied and re-hashed; manifest `phase083/review/site.manifest.json`.
 
-Serve:
-- `tools/audio-prep/listening/start-listening-083.sh` (default port **4399**, refused if the port is busy; tests
-  `… 4421`).
-- The 08.2 server on 4399 was **not touched**. The coordinator must stop it before starting the 08.3 page on 4399.
+Serve: `tools/audio-prep/listening/start-listening-083.sh` (default port **4399**, refused if busy; tests `… 4421`).
+The coordinator must stop the 08.2 server on 4399 before starting the 08.3 page there. A test server of this build runs
+on 4421.
 
-Pages (French, child-free):
-- **ecoute.html**: the priority queue, in this order:
-  1. pilot C + D (27 rows, of which 17 to listen);
-  2. pilot sample stage 1 (192);
-  3. pilot sample stage 2 (52);
-  4. Sept–Jan C + D (813);
-  5. Sept–Jan stage 1 (425 not already in the pilot);
-  6. stage 2 (267);
-  7. decided files, for reference.
-- **comparaison.html**: each of the 217 regenerated versions next to the version it replaces, plus the five COMPARE
-  pairs from the speech stream.
-- **references.html**: the [plyː] validation set and the names reference listening.
+**The build key changed** (new population, frames and speech sections): export your decisions from any earlier 08.3
+build before switching, then import them; decisions are keyed by sha256, so they carry over exactly.
 
-Speech-stream inputs:
-- The builder reads `phase083/speech/compare5/compare5.json`, `plyy/plyy-samples.json` and `names/names-page.json` **if
-  present**.
-- Today none exists, so each section shows « En préparation ».
-- After the speech stream delivers, rebuild with the same command. The data hash changes, so the build key changes.
-- **Export decisions before the rebuild and re-import them** (decisions are keyed by sha256, so they carry over
-  exactly).
+Pages (French):
+- **ecoute.html**, the priority queue (1,935 rows): 1. pilot C + D (28); 2. pilot sample stage 1 (192); 3. pilot
+  stage 2 (52); 4. Sept–Jan C + D (964); 5. Sept–Jan stage 1 not already in the pilot (421); 6. stage 2 (262); 7.
+  decided files for reference (16). Sample rows carry the tag « tirage d’APERÇU (non définitif) » and every page shows
+  a PREVIEW banner until a definitive draw exists.
+- **comparaison.html**: each of the 224 regenerated or adopted versions next to the version it replaces; and the
+  **COMPARE section** from the speech stream (`compare5.json`): 6 new [plys] candidates of the 5 COMPARE media, each
+  next to the original the owner accepted ([ply]), with the policy, the requested form and the automatic verdict
+  (2 are AUTO_FAIL, shown anyway; nothing is hidden). COMPARE-1-PROMPT and COMPARE-3-PROMPT share text and bytes;
+  one decision covers both only if the owner says so.
+- **references.html**:
+  - **« plus » [plyː] validation set** (`plyy-samples.json`, 12 before/after pairs, negation contexts): the [plyː]
+    form has **never been heard by the owner**. The 3 owner-accepted « __plySEC » renders requested **[plˌy]
+    (secondary stress), not [plyː]**; the page states this and lists the owner's earlier « plus » decisions with their
+    real requested forms.
+  - **Recurring names** (`names-page.json`): one reference file per name (Oka, Sara, Nino, Malia, Moïse, Lisa), TEST
+    files, each decided on its exact sha256 (accepter = this pronunciation becomes the reference).
+- **Adopted owner-accepted renders** (37) are in the population as decided: shown read-only with « Déjà décidé », never
+  re-asked unless « Redemander ce fichier » is pressed.
 
-Features:
-- **Playback.** The short problematic passage (verifier / alignment timestamps, ±0.3 s; key P or 1–9), the full file
-  (Space), and the « before » version (B).
-- **Continuous playback** of pending files (L), auto-advancing at the end of each file.
-- **Keyboard decisions.** A Accepter, R Refuser, G À regénérer; N/J next pending, K previous. They are documented on the
-  page, and they never fire while typing a comment.
-- **Auto-advance** to the next pending file after a decision (can be switched off).
-- **Filters**: classe, mois, catégorie de risque, règle de prononciation / groupe, pilote / tout, montrer les décidés.
-- **Progress** is saved in localStorage, keyed by page build.
-- **Remaining estimates**: remaining files, time at 51 s and 29 s, and audio-only time, overall and for the pilot.
-- **Export**: schema `teka-v2-listening-083-decisions/1`, keyed by sha256, with build, population and frame hashes,
-  listener / role / device, category, group, sample stage, plays, and prior decisions.
-- **Import** of 08.3 exports and of every earlier schema (07-B … 08.2).
-- A previously decided sha256 is shown read-only with its decision. It is asked again only after an explicit
-  « Redemander ce fichier ».
+Features: passage playback (key P or 1–9, ±0.3 s), full play (Space), « before » version (B), continuous playback (L),
+keyboard decisions **A Accepter, R Refuser, G À regénérer, I Incertain** (new; counted as a defect in a sample until a
+second qualified listener resolves it), N/J next pending, K previous; auto-advance; filters (classe, mois, catégorie,
+règle / groupe, pilote / tout, décidés); progress in localStorage by build; remaining estimates at 51 s and 29 s plus
+audio-only time; export `teka-v2-listening-083-decisions/1` keyed by sha256 with build, population and frame hashes,
+`sampleDraw` / `samplePreview`, listener / role / device, category, group, sample stage, plays, prior decisions;
+import of 08.3 exports and every earlier schema (07-B … 08.2). Name decisions are in the same export, keyed by the
+name file's sha256 (the speech stream's own schema is `teka-v2-listening-083-names-decisions/1`; mapping is by sha256).
 
-Automated checks:
-- `tools/audio-prep/listening/check-site-083.mjs`, Playwright, results in
-  `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks/`.
-- **Chromium 41/41 PASS** (1 in 5 audio files hashed). **WebKit 41/41 PASS** (all 2,010 audio files hashed).
-- Covered:
-  - overflow at 390 px and 1280 px;
-  - banners;
-  - queue order and dedupe;
-  - decided files never re-asked;
-  - explicit re-ask;
-  - the 4 filters;
-  - keys A / R / G with auto-advance;
-  - passage seek and stop;
-  - full play;
-  - continuous play advancing;
-  - before / after (217 pairs) and key B;
-  - « en préparation » sections;
-  - persistence and exact remaining count;
-  - estimates;
-  - export schema and fields;
-  - 08.3 round-trip import;
-  - import of the 08.2 owner export;
-  - labels / names / lang;
-  - no console errors;
-  - no off-host request.
-- A fixture build with test speech files (`phase083/review/test-site-speechfixture`, served on 4422, **test only**; deleted after the run, manifest kept)
-  showed that the COMPARE / [plyː] / names sections render and hash correctly once the files exist.
-- These checks are functional only. They are not a listening check, an accessibility audit with assistive technology,
-  or a device test.
+Evaluating a listening session against a sample: `tools/audio-qa/scripts/acceptance_evaluate.py` (see
+`RISK-BASED-AUDIO-ACCEPTANCE.md` §3f). On the preview draw it reports at best « WOULD PASS (preview) ».
+
+Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), results in
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `54f9d604ff33c95a`:
+- **WebKit 27.2: 44/44 PASS**, every audio file of the queue hashed (2,159) plus the 42 speech-stream files;
+- **Chromium: 44/44 PASS**, 1 in 5 queue files hashed plus the 42 speech-stream files.
+- Covered: overflow at 390 / 1280 px; banners; PREVIEW banner and sample tags; queue order and dedupe; decided files
+  never re-asked; explicit re-ask (4 decision controls); 4 filters; keys A / R / G / **I** with auto-advance; passage
+  seek and stop; full play; continuous play; before / after (224 pairs) and key B; COMPARE section with originals;
+  [plyː] and names sections rendered and decidable; the [plˌy] vs [plyː] labelling; adopted bytes counted as decided;
+  persistence and exact remaining count; estimates; export schema and fields; 08.3 round-trip import; import of the 08.2
+  owner export; labels / names / lang; no console errors; no off-host request.
+- These checks are functional only: not a listening check, not an assistive-technology audit, not a device test.
 
 ## 6. Owner decisions needed
-1. Approve, amend or reject the **sampling proposal**: groups, p0 = 5 %, alpha = 5 %, c = 0, stage 1 versus stage 2,
-   the escalation rule, and the « accepted by sampling » wording. **Name the qualified French reviewer.**
+1. Approve, amend or reject the **sampling proposal** (groups, p0 = 5 %, alpha = 5 %, c = 0, stage 1 vs stage 2,
+   escalation, « accepted by sampling » wording); **name the qualified French reviewer**; at approval, **type the draw
+   phrase** that fixes the definitive sample.
 2. Choose the pilot option: **1a full (recommended, ≈ 5 h)** or 1b / 1c.
-3. Authorize, or not, a new edition of 2026-09-03 GS to bind the 4 COMPARE regenerations.
-4. Confirm the **D definition** with the educator. In particular, decide whether intro and prompt clips of scored
-   phonology / letter / sound activities and vocabulary prompts are all D.
-5. Decide what happens to the 7 originals refused inside the 08.2 comparison. They are a preference against those
-   bytes, and new versions are needed: from the speech stream's [plyː] renders, after listening.
+3. Authorize, or not, a new edition of 2026-09-03 GS (4 COMPARE clips to regenerate; adopted `COMPARE-1-POS@3`).
+4. Confirm the **D definition** with the educator (every role of scored sound activities, every articulation clip).
+5. COMPARE: for each of the 5 media, keep the accepted [ply] original or a new [plys] candidate.
+6. [plyː]: listen to the 12-pair validation set before any [plyː] form is used for production regeneration.
+7. Names: accept or refuse each reference pronunciation (6 files).
 
 ## 7. Not done / not verified
 - No listening by any agent. No owner decision was taken or inferred.
-- The speech-stream files (compare5, plyy, names) did not exist at build time. The sections are « en préparation ».
-- Group defect rates are unknown, so every sample-based hour figure assumes clean samples.
+- No definitive sample: only a preview draw exists.
+- Group defect rates are unknown; every sample-based hour figure assumes clean samples.
 - Owner pace comes from two sessions only (55 and 74 decisions).
-- Process issue (shared-machine etiquette breach): the first Chromium check ran although the heavy lock already
-  existed. The command's final `rmdir` probably removed that (then empty) lock directory. The lock was re-taken by the
-  speech stream at 14:37. The WebKit run then waited for the lock properly and released only its own lock.
-- No fresh-context reviewer has checked the page, the builder or the workload script.
+- Process issue, revision 1 (recorded, not repeated): the first Chromium check of revision 1 ran although the heavy
+  lock existed, and its final `rmdir` probably removed that (then empty) lock directory. Since then every heavy run of
+  this stream waits with `mkdir`, writes an owner file, and removes the lock only if the owner file is its own.
+- No fresh-context reviewer has checked the revision-2 page, builder, evaluator, classifier 1.2.0 or workload.

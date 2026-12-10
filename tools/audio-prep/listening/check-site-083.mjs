@@ -50,6 +50,10 @@ const D = await page.evaluate(() => window.ECOUTE_083);
 const banners = (await page.locator(".banner").allTextContents()).join(" ");
 check("banners: category not a verdict, sample never proves every file, plan = unapproved proposal, no agent listened",
   /n’est pas un verdict/.test(banners) && /ne prouve jamais/.test(banners) && /proposition non approuvée/.test(banners) && /Aucun agent n’a écouté/.test(banners));
+check("preview draw labelled: banner « Tirage d’APERÇU … PAS l’échantillon » and data flags it", D.samplePreview === true && /PERÇU/.test(D.sampleDraw ? "APERÇU" : "") && /Ce n’est PAS l’échantillon/.test(banners) && /PREVIEW/.test(D.sampleDraw), { draw: D.sampleDraw });
+const previewTags = await page.$$eval(".qa-card .tag--preview", (ts) => ts.map((t) => t.textContent));
+const sampleRows = await page.$$eval(".qa-card", (cs) => cs.length);
+check("sample cards tagged « tirage d’APERÇU (non définitif) »", previewTags.length > 0 && previewTags.every((t) => /APERÇU/.test(t)), { tagged: previewTags.length, cards: sampleRows });
 
 // audio served = declared sha256 (all files, or a deterministic 1-in-5 subset)
 const all = Object.values(D.files);
@@ -76,7 +80,7 @@ const dc = page.locator(`.qa-card[data-sha="${decCard}"]`);
 await dc.scrollIntoViewIfNeeded().catch(() => {});
 check("decided file shown with its decision and without decision controls", (await dc.count()) === 1 && /Déjà décidé/.test(await dc.textContent()) && (await dc.locator(`input[data-dsha="${decCard}"]`).count()) === 0);
 await dc.locator("button", { hasText: "Redemander ce fichier" }).click();
-check("« Redemander ce fichier » shows decision controls (explicit re-ask only)", (await page.locator(`.qa-card[data-sha="${decCard}"] input[data-dsha="${decCard}"]`).count()) === 3);
+check("« Redemander ce fichier » shows decision controls (explicit re-ask only)", (await page.locator(`.qa-card[data-sha="${decCard}"] input[data-dsha="${decCard}"]`).count()) === 4);
 await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: "load" });
 
 // filters
@@ -94,7 +98,7 @@ await page.selectOption("#f-rule", ""); await page.selectOption("#f-queue", "pil
 
 // keyboard help documented on the page
 const help = await page.locator("#keys").textContent();
-check("keyboard shortcuts documented (A, R, G, Espace, P, N, K, L)", ["Accepter", "Refuser", "À regénérer", "Espace", "Lecture continue"].every((w) => help.includes(w)));
+check("keyboard shortcuts documented (A, R, G, I, Espace, P, N, K, L)", ["Accepter", "Refuser", "À regénérer", "Incertain", "Espace", "Lecture continue"].every((w) => help.includes(w)));
 
 // keyboard decisions + auto-advance
 await page.keyboard.press("n");
@@ -108,6 +112,10 @@ const c3 = await page.evaluate(() => window.__ecoute083.api.current());
 await page.keyboard.press("g");
 const st = await page.evaluate(([a, b]) => { const s = JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]); return [s.files[a] && s.files[a].decision, s.files[b] && s.files[b].decision]; }, [c2, c3]);
 check("keys R and G record Refuser / À regénérer on successive files", st[0] === "refuser" && st[1] === "a_regenerer", st);
+const c4 = await page.evaluate(() => window.__ecoute083.api.current());
+await page.keyboard.press("i");
+const st4 = await page.evaluate((s) => { const x = JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]); return x.files[s] && x.files[s].decision; }, c4);
+check("key I records « incertain » (review #2 MINOR-2)", st4 === "incertain" && c4 !== c3, { st4 });
 const radios = await page.evaluate((s) => document.querySelector(`input[data-dsha="${s}"][value=accepter]`).checked, c1);
 check("keyboard decision reflected in the radio controls", radios);
 
@@ -149,8 +157,10 @@ await page.goto(new URL("comparaison.html", url).href, { waitUntil: "load" });
 const cmp = await page.evaluate(() => ({ pairs: window.ECOUTE_083.pairs.length, cards: document.querySelectorAll('.cards[data-sec="regen"] .qa-card').length,
   before: document.querySelectorAll('.cards[data-sec="regen"] .qa-file--original').length, after: document.querySelectorAll('.cards[data-sec="regen"] .qa-file--corrige').length,
   prep: [...document.querySelectorAll("[data-prep]")].map((e) => e.getAttribute("data-prep")) }));
-check("comparaison.html: every regenerated version next to the version it replaces", cmp.pairs > 0 && cmp.cards === cmp.pairs && cmp.before === cmp.pairs && cmp.after === cmp.pairs, cmp);
-check("comparaison.html: COMPARE pairs absent → honest « en préparation »", cmp.prep.includes("compare5"), cmp.prep);
+check("comparaison.html: every regenerated or adopted version next to the version it replaces", cmp.pairs > 0 && cmp.cards === cmp.pairs && cmp.before === cmp.pairs && cmp.after === cmp.pairs, cmp);
+const c5 = await page.evaluate(() => ({ rows: window.ECOUTE_083.speech.compare5.rows.length, status: window.ECOUTE_083.speech.compare5.status,
+  cards: document.querySelectorAll('.cards[data-sec="compare5"] .qa-card').length, before: document.querySelectorAll('.cards[data-sec="compare5"] .qa-file--original').length }));
+check("comparaison.html: COMPARE candidates shown next to the accepted original (speech stream files present, no « en préparation »)", c5.status === "prêt" && c5.rows > 0 && c5.cards === c5.rows && c5.before === c5.rows && !cmp.prep.length, { c5, prep: cmp.prep });
 const firstPair = D.pairs[0];
 await page.locator(`.qa-card[data-sha="${firstPair.sha256}"] h3`).click();
 const b0 = await page.evaluate(() => window.__ecoute083.plays.length);
@@ -161,7 +171,18 @@ check("key B plays the « before » version", bsha === firstPair.original);
 await page.keyboard.press("b");
 await page.goto(new URL("references.html", url).href, { waitUntil: "load" });
 const prep = await page.$$eval("[data-prep]", (es) => es.map((e) => e.getAttribute("data-prep")));
-check("references.html: [plyː] set and names absent → « en préparation »", prep.includes("plyy") && prep.includes("names"), prep);
+const rf = await page.evaluate(() => ({ plyy: document.querySelectorAll('.cards[data-sec="plyy"] .qa-card').length, names: document.querySelectorAll('.cards[data-sec="names"] .qa-card').length,
+  want: [window.ECOUTE_083.speech.plyy.rows.length, window.ECOUTE_083.speech.names.rows.length],
+  intro: document.querySelector("#s-plyy").textContent, nameInputs: document.querySelectorAll('.cards[data-sec="names"] input[value=incertain]').length }));
+check("references.html: [plyː] set and names rendered (no « en préparation »), names decidable per exact sha256", prep.length === 0 && rf.plyy === rf.want[0] && rf.names === rf.want[1] && rf.plyy > 0 && rf.names > 0 && rf.nameInputs === rf.names, { prep, plyy: rf.plyy, names: rf.names });
+check("references.html: [plyː] never heard by the owner; accepted « __plySEC » renders labelled [plˌy] (secondary stress), not [plyː]", /jamais entendu/.test(rf.intro) && /\[plˌy\] \(accent secondaire\), pas \[plyː\]/.test(rf.intro) && /plySEC : \[plˌy\]/.test(rf.intro));
+let sbad = 0, sn = 0;
+for (const r of await page.evaluate(() => Object.values(window.ECOUTE_083.speech).flatMap((s) => s.rows.flatMap((r) => [r].concat(r.original ? [r.original] : []))))) {
+  sn++; if (sha(await (await page.request.get(new URL(r.src, url).href)).body()) !== r.sha256) sbad++;
+}
+check(`speech-stream audio served = sha256 (${sn} files)`, sbad === 0 && sn > 0, { sn, sbad });
+const adoptedQ = D.queue.filter((q) => D.files[q.sha256].kind === "adopted");
+check("adopted owner-accepted bytes count as decided (never re-asked by default)", adoptedQ.length > 0 && adoptedQ.every((q) => D.files[q.sha256].preDecisions.some((d) => d.decision === "accepter")), { adopted: adoptedQ.length });
 
 // persistence + estimates
 await page.goto(new URL("ecoute.html", url).href, { waitUntil: "load" });
@@ -169,8 +190,8 @@ const kept = await page.evaluate((s) => document.querySelectorAll(`input[data-ds
 await page.check("#f-decided").catch(() => {});
 const prog = await page.locator("#progress").textContent();
 const m = prog.match(/décidés : (\d+) · reste : (\d+)/);
-const expectRest = new Set(D.queue.filter((q) => !D.files[q.sha256].preDecisions.length).map((q) => q.sha256)).size - 3;
-check("progress saved across reload and remaining files exact (3 decided by keyboard)", m && +m[1] === 3 && +m[2] === expectRest && kept, { prog: prog.slice(0, 200), expectRest });
+const expectRest = new Set(D.queue.filter((q) => !D.files[q.sha256].preDecisions.length).map((q) => q.sha256)).size - 4;
+check("progress saved across reload and remaining files exact (4 decided by keyboard)", m && +m[1] === 4 && +m[2] === expectRest && kept, { prog: prog.slice(0, 200), expectRest });
 check("remaining-time estimate shown at 51 s and 29 s per decision + audio-only time", /51 s par décision/.test(prog) && /29 s/.test(prog) && /son seul/.test(prog));
 
 // export (schema, listener/role/device, by sha256)

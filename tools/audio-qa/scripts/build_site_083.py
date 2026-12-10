@@ -176,7 +176,9 @@ def main(argv=None):
     queue.sort(key=lambda q: (q["priority"], {"D": 0, "C": 1, "B": 2, "A": 3}[files[q["sha256"]]["category"]],
                               files[q["sha256"]]["date"], files[q["sha256"]]["ref"]))
     pairs = [{"sha256": q["sha256"], "original": files[q["sha256"]]["original"],
-              "why": "Version régénérée (%s) à la place de la version actuelle" % files[q["sha256"]]["ref"]}
+              "why": ("Version adoptée (%s) : octets que vous avez acceptés, à la place de la version actuelle"
+                      if files[q["sha256"]]["kind"] == "adopted" else
+                      "Version régénérée (%s) à la place de la version actuelle") % files[q["sha256"]]["ref"]}
              for q in queue if files[q["sha256"]]["original"]]
 
     def pre(sha):

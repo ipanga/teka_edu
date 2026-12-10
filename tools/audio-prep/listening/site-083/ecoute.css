@@ -16,3 +16,4 @@
 kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; background: #fff; font-family: inherit; }
 .empty-sec { font-style: italic; }
 .more { margin: 1rem 0; }
+.tag--preview { background: #fff3c4; font-weight: 600; } .note { font-size: .95em; color: #4a4a4a; } .sec-notice { font-style: italic; }

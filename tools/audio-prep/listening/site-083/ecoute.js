@@ -13,18 +13,25 @@
     "teka-v2-listening-07d1-decisions/1": "07-D.1", "teka-v2-listening-07d-decisions/1": "07-D",
     "teka-v2-listening-07c-decisions/1": "07-C", "teka-v2-listening-07b1-decisions/1": "07-B.1",
     "teka-v2-listening-07b-decisions/1": "07-B" };
-  var DECISIONS = [["accepter", "Accepter", "a"], ["refuser", "Refuser", "r"], ["a_regenerer", "À regénérer", "g"]];
-  var PRE_LABEL = { correct: "Correct", a_corriger: "À corriger", accepter: "Accepté", refuser: "Refusé", a_regenerer: "À regénérer", preferred: "Préféré" };
+  var DECISIONS = [["accepter", "Accepter", "a"], ["refuser", "Refuser", "r"], ["a_regenerer", "À regénérer", "g"], ["incertain", "Incertain", "i"]];
+  var PRE_LABEL = { incertain: "Incertain", correct: "Correct", a_corriger: "À corriger", accepter: "Accepté", refuser: "Refusé", a_regenerer: "À regénérer", preferred: "Préféré" };
   var MONTH = { september: "septembre", october: "octobre", november: "novembre", december: "décembre", january: "janvier" };
   var PAD = 0.3, CHUNK = 40, PLAYS = 1.44;
   var FILES = {};
   Object.keys(D.files).forEach(function (k) { FILES[k] = D.files[k]; });
   Object.keys(D.speech || {}).forEach(function (k) {
     (D.speech[k].rows || []).forEach(function (r) {
-      if (!FILES[r.sha256]) FILES[r.sha256] = { sha256: r.sha256, src: r.src, ref: r.ref, refs: [r.ref], kind: "parole", text: r.text, grade: r.grade || "", month: "", date: "", category: "", group: "", reasons: [], spans: [], plus: [], preDecisions: r.preDecisions || [], durationS: null };
+      if (!FILES[r.sha256]) FILES[r.sha256] = { sha256: r.sha256, src: r.src, ref: r.ref, refs: [r.ref], kind: "parole", qaStatus: r.autoStatus || null, text: r.text, grade: r.grade || "", month: "", date: "", category: "", group: "", reasons: [], spans: [], plus: [], preDecisions: r.preDecisions || [], durationS: null };
       if (r.original && !FILES[r.original.sha256]) FILES[r.original.sha256] = { sha256: r.original.sha256, src: r.original.src, ref: r.original.ref, refs: [r.original.ref], kind: "original", text: r.original.text, grade: r.grade || "", month: "", date: "", category: "", group: "", reasons: [], spans: [], plus: [], preDecisions: r.original.preDecisions || [], durationS: null };
     });
   });
+  if (D.samplePreview) {
+    var top = document.querySelector("header.top");
+    var bn = document.createElement("p");
+    bn.className = "banner banner--warn"; bn.id = "preview-banner";
+    bn.textContent = "Tirage d’APERÇU : les fichiers « échantillon » de cette page viennent d’un tirage public non définitif (phrase « apercu-non-definitif »). Ce n’est PAS l’échantillon : il ne compte jamais pour l’acceptation. Le tirage définitif n’aura lieu qu’après votre accord sur le plan, avec une phrase que vous seul choisirez.";
+    if (top) top.insertBefore(bn, top.firstChild);
+  }
   var state = load();
   var audios = {};
   var uid = 0, rows = [], shown = 0, current = null, continuous = false;
@@ -197,14 +204,17 @@
     if (f.group && D.groupLabels[f.group]) tags.appendChild(el("span", { class: "tag", text: f.group + " : " + D.groupLabels[f.group] }));
     if (f.month) tags.appendChild(el("span", { class: "tag", text: MONTH[f.month] || f.month }));
     if (f.kind === "regen_bound") tags.appendChild(el("span", { class: "tag", text: "version régénérée (jamais écoutée)" }));
+    if (f.kind === "adopted") tags.appendChild(el("span", { class: "tag", text: "version adoptée : octets acceptés par vous, identiques" }));
+    if (row.stage || row.pilotStage) tags.appendChild(el("span", { class: "tag tag--preview", "data-preview": D.samplePreview ? "1" : "0", text: D.samplePreview ? "tirage d’APERÇU (non définitif)" : "tirage définitif" }));
     art.appendChild(tags);
     if (f.date || f.lesson) art.appendChild(where(f));
     if (f.reasons && f.reasons.length) art.appendChild(el("p", { class: "reasons", text: "Raisons (classement " + (D.classifier || "") + ") : " + f.reasons.join(" · ") }));
+    if (row.note) art.appendChild(el("p", { class: "note", text: row.note }));
     art.appendChild(el("p", { class: "text" }, ["Texte attendu : ", el("q", { text: f.text || "" })]));
     var orig = row.original || f.original;
     var cmp = el("div", { class: "qa-cmp" + (orig ? " qa-cmp--two" : "") });
-    if (orig && FILES[orig]) cmp.appendChild(fileBlock(FILES[orig], "Avant (version remplacée)", false));
-    cmp.appendChild(fileBlock(f, orig ? "Après (à juger)" : "Fichier à juger", true));
+    if (orig && FILES[orig]) cmp.appendChild(fileBlock(FILES[orig], row.beforeLabel || "Avant (version remplacée)", false));
+    cmp.appendChild(fileBlock(f, row.afterLabel || (orig ? "Après (à juger)" : "Fichier à juger"), true));
     art.appendChild(cmp);
     art.addEventListener("focusin", function () { setCurrent(art, false); });
     art.addEventListener("click", function () { setCurrent(art, false); });
@@ -251,16 +261,17 @@
       return 0;
     });
   }
+  function sp(r) { return { sha256: r.sha256, original: r.original ? r.original.sha256 : null, why: r.why, note: r.note, beforeLabel: r.beforeLabel, afterLabel: r.afterLabel }; }
   function pageRows() {
     if (PAGE === "ecoute") return [{ key: "file", title: "File d’écoute", intro: "Fichiers dans l’ordre de priorité, selon les filtres.", rows: filtered() }];
     if (PAGE === "comparaison") {
       var c5 = D.speech.compare5 || { status: "en préparation", rows: [] };
-      return [{ key: "compare5", title: "Les cinq paires COMPARE", intro: "Préparées par le flux « parole » (« plus » dans les leçons COMPARE).", status: c5.status, rows: c5.rows.map(function (r) { return { sha256: r.sha256, original: r.original ? r.original.sha256 : null, why: r.why || "Paire COMPARE" }; }) },
+      return [{ key: "compare5", title: "Les cinq paires COMPARE", intro: "Vous aviez accepté l’original, où « plus » est dit [ply] ; la règle TEKA demande [plys]. Pour chaque nouvelle version : accepter = la garder pour ce média ; refuser = garder l’original. Une décision ne vaut que pour ces octets.", status: c5.status, notice: c5.notice, rows: c5.rows.map(sp) },
         { key: "regen", title: "Versions régénérées liées aux leçons", intro: "Chaque version régénérée à côté de la version qu’elle remplacerait. Aucune n’a été écoutée.", rows: D.pairs }];
     }
     var p = D.speech.plyy || { status: "en préparation", rows: [] }, nm = D.speech.names || { status: "en préparation", rows: [] };
-    return [{ key: "plyy", title: "« plus » [plyː] : jeu de validation", intro: "Le s doit être muet et la voyelle naturelle. Jugez chaque fichier.", status: p.status, rows: p.rows.map(function (r) { return { sha256: r.sha256, original: r.original ? r.original.sha256 : null, why: r.why }; }) },
-      { key: "names", title: "Prénoms récurrents : écoute de référence", intro: "Une prononciation de référence par prénom ; l’acceptation ne vaut que pour ces octets.", status: nm.status, rows: nm.rows.map(function (r) { return { sha256: r.sha256, original: r.original ? r.original.sha256 : null, why: r.why }; }) }];
+    return [{ key: "plyy", title: "« plus » [plyː] : jeu de validation, jamais entendu par vous", intro: "Forme [plyː] (voyelle allongée) : vous ne l’avez jamais entendue. Les trois rendus « __plySEC » que vous avez acceptés demandaient [plˌy] (accent secondaire), pas [plyː] : ce sont deux formes différentes. Le s doit être muet et la voyelle naturelle.", status: p.status, notice: p.notice, rows: p.rows.map(sp) },
+      { key: "names", title: "Prénoms récurrents : écoute de référence", intro: "Une prononciation de référence par prénom ; l’acceptation ne vaut que pour ces octets exacts (sha256).", status: nm.status, notice: nm.notice, rows: nm.rows.map(sp) }];
   }
   function render() {
     var main = document.getElementById("sections"), toc = document.getElementById("toc");
@@ -269,6 +280,7 @@
     pageRows().forEach(function (s) {
       var secEl = el("section", { id: "s-" + s.key, "aria-labelledby": "t-" + s.key }, [
         el("h2", { id: "t-" + s.key, class: "section-title", text: s.title + " (" + s.rows.length + ")" }), el("p", { class: "sec-intro", text: s.intro })]);
+      if (s.notice) secEl.appendChild(el("p", { class: "status sec-notice", text: s.notice }));
       if (s.status === "en préparation") secEl.appendChild(el("p", { class: "status empty-sec", "data-prep": s.key, text: "En préparation : ce jeu de fichiers n’est pas encore arrivé. Rien n’est à écouter ici pour l’instant." }));
       else if (!s.rows.length) secEl.appendChild(el("p", { class: "status empty-sec", text: "Aucune fiche pour ces filtres." }));
       s.rows.forEach(function (r) { rows.push(r); });
@@ -360,7 +372,7 @@
     if (k === "n" || k === "j") { e.preventDefault(); goNextPending(current ? current.getAttribute("data-sha") : null); return; }
     if (k === "k") { e.preventDefault(); goPrev(); return; }
     if (k === "l") { e.preventDefault(); setContinuous(!continuous); return; }
-    if (!current) { if (["a", "r", "g", " ", "p", "b"].indexOf(k) >= 0 || /^[1-9]$/.test(k)) { var c0 = goNextPending(null); if (!c0) return; } else return; }
+    if (!current) { if (["a", "r", "g", "i", " ", "p", "b"].indexOf(k) >= 0 || /^[1-9]$/.test(k)) { var c0 = goNextPending(null); if (!c0) return; } else return; }
     var f = currentFile();
     var d = DECISIONS.filter(function (x) { return x[2] === k; })[0];
     if (d) { e.preventDefault(); decide(f.sha256, d[0], true); return; }
@@ -403,6 +415,7 @@
         preDecisions: pres(sha), askedAgain: !!st.askedAgain };
     });
     var out = { schema: SCHEMA, page: PAGE, pageBuild: D.build, populationSha256: D.populationSha256, framesSha256: D.framesSha256,
+      sampleDraw: D.sampleDraw, samplePreview: !!D.samplePreview,
       classifier: D.classifier, exportedAt: new Date().toISOString(), listener: state.listener, role: state.role, device: state.device,
       notice: "Décisions d’écoute humaines, par fichier (sha256). Ne s’appliquent à aucun autre fichier. Ni validation pédagogique ni autorisation de publication. Les catégories de risque et statuts automatiques ne sont pas des décisions humaines ; le plan par échantillons est une proposition non approuvée.",
       files: files };
