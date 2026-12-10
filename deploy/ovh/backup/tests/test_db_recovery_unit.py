@@ -194,12 +194,17 @@ class TestStaticSafety(unittest.TestCase):
         are identical at v2-phase07d1-candidate (79bbfdf) and v2-phase08.1-candidate (ddd2baf)."""
         have = migration_tree_digests(os.path.join(REPO, "src", "server", "db", "migrations"))
         self.assertEqual(frozen_migration_problems(have), [])
-        # Cross-check with Git when the frozen commit is available: only the allowlisted paths differ from it.
+        # Git cross-check: only the allowlisted paths differ from the frozen commit. It must run, unless the checkout is
+        # declared shallow (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1, set by the CI job); then it is reported as skipped,
+        # never silently passed. The allowlist above does not depend on Git and always runs.
         r = subprocess.run(["git", "-C", REPO, "diff", "--name-only", FROZEN_COMMIT, "--", "src/server/db/migrations"],
                            capture_output=True, text=True)
-        if r.returncode == 0:
-            changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
-            self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST))
+        if r.returncode != 0:
+            if os.environ.get("TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE") == "1":
+                self.skipTest("Git cross-check skipped: shallow clone declared (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1); allowlist checked")
+            self.fail("frozen commit %s not reachable; set TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1 only for a declared shallow clone" % FROZEN_COMMIT[:12])
+        changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
+        self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST))
 
     def test_frozen_migrations_allowlist_refuses_other_changes(self):
         """The allowlist check itself, on a copy: a tampered V2 file, an unlisted extra migration, a changed frozen
