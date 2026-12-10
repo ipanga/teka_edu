@@ -34,12 +34,15 @@ Input: one ``facts`` dict per item (built by ``scripts/risk_population.py`` from
     regen                None | {decision: AUTO_PASS|FOCUSED_REVIEW|FAIL, plus_verdicts: [..], intended_verified: bool|None}
 """
 
-VERSION = "teka-risk-classifier/1.2.0 (p083, 2026-12-10)"
+VERSION = "teka-risk-classifier/1.3.0 (p083, 2026-12-10)"
 # 1.1.0 (independent review #2): MAJOR-1 every role of a scored LAN.PHON / LAN.LET / ART.SND activity and every
 #        LAN.ARTIC clip is D; MINOR-1 conflicting automatic « plus » evidence (LR-PLUS phone_added / phone_substituted
 #        finding while the verifier says PASS) is C.
 # 1.2.0 (same day, before any definitive draw): one category per file (unify_shared_bytes): identical bytes used in a
 #        D slot and in ordinary slots were in D-FULL and in an A/B frame at the same time (4 files, found on rebuild).
+# 1.3.0 (independent review #4 MINOR-1, coordinator decision): « plus » all-PASS files are no longer sampled. The cause
+#        is known: 17 pre-freeze owner refusals of the same form (v1 [ply] mid-sentence). B.plus_pass is kept as a
+#        cause code and the file gets C.plus:known_cause (full listening, C-FULL); the B-PLUS group stays empty.
 
 CATEGORY_ORDER = ("D", "C", "B", "A")
 CATEGORY_LABEL = {
@@ -203,6 +206,8 @@ def reasons_of(facts):
         r.add("A.auto_pass")
     if not fnd:
         r.add("A.no_finding")
+    if "B.plus_pass" in r:
+        r.add("C.plus:known_cause")   # 1.3.0: known « plus » cause, 17 pre-freeze owner refusals of the same form
     if oc in OWNER_POSITIVE:
         r.add("info.owner:" + oc)
     return sorted(r, key=lambda x: ("DCBAi".index(x[0]), x))

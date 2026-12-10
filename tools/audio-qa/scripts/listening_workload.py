@@ -138,7 +138,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rv = Path(a.review)
     items = [json.loads(l) for l in open(rv / "population" / "population.jsonl", encoding="utf-8")]
-    man = json.load(open(rv / "sampling-v2" / "sample-preview.json", encoding="utf-8"))
+    man = json.load(open(rv / "sampling-v3" / "sample-preview.json", encoding="utf-8"))
     paces = [pace(p) for p in (a.export or EXPORTS)]
     spd = sorted({51.0, 29.0})
     plays = 1.44

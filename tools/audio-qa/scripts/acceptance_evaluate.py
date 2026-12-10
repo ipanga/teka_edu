@@ -2,8 +2,9 @@
 """Evaluate an acceptance-sampling draw against listening decisions (deterministic; per listener; c = 0; escalation).
 Version 2 (independent review #3: MAJOR-A, MAJOR-B, MINOR-B).
 
-    python3 tools/audio-qa/scripts/acceptance_evaluate.py --manifest <EV>/phase083/review/sampling-v2/sample-definitive.json \
-        --export <teka-ecoute-083-….json> [--export …] [--ledger <decisions-ledger.json>] [--adjudication <adj.json>] \
+    python3 tools/audio-qa/scripts/acceptance_evaluate.py --manifest <EV>/phase083/review/sampling-v3/sample-definitive.json \
+        --export <teka-ecoute-083-….json> [--export …] (--ledger <decisions-ledger.json> | --no-ledger) \
+        [--adjudication <adj.json> … --qualified-reviewer "<name>" [--owner-may-adjudicate]] \
         [--frame-set sept-jan] [--stage 1] [--qualified-role francophone] [--require-qualified-accept] \
         [--cause <sha256>=B.liaison_obligatory,B.number] [--out result.json]
 
@@ -49,15 +50,38 @@ def check_freeze_commit(man, record_path):
     return None
 
 
-def check_registry(man):
+def registry_draws():
     rel = str(REGISTRY.relative_to(ROOT))
     show = git("show", "HEAD:" + rel)
-    if show.returncode:
+    return (json.loads(show.stdout).get("draws", []) if show.returncode == 0 else None), rel
+
+
+def check_registry(man, manifest_bytes, content_digest):
+    """Review #3 MINOR-A, review #4 MINOR-4/5: the definitive manifest must have exactly one committed registry entry
+    for its frame content, with matching seed, phraseSha256 and manifestSha256, unchanged since the commit that first
+    added it; the working-tree registry must equal HEAD."""
+    draws, rel = registry_draws()
+    if draws is None:
         return "no committed definitive-draw registry"
-    reg = json.loads(show.stdout)
-    hits = [e for e in reg.get("draws", []) if e.get("framesSha256") == man.get("framesSha256")]
-    if len(hits) != 1 or hits[0].get("seed") != man.get("seed"):
-        return "definitive draw not (uniquely) recorded in the committed registry for these frames and seed"
+    if git("diff", "--quiet", "HEAD", "--", rel).returncode:
+        return "definitive-draw registry differs from HEAD (working tree modified)"
+    hits = [e for e in draws if e.get("framesContentDigest") == content_digest]
+    if len(hits) != 1:
+        return "%d registry entries for this frame content (exactly 1 required)" % len(hits)
+    e = hits[0]
+    if e.get("seed") != man.get("seed"):
+        return "registry seed differs from the manifest seed"
+    if e.get("phraseSha256") != h((man.get("phrase") or "").encode()):
+        return "registry phraseSha256 differs from the manifest phrase"
+    if e.get("manifestSha256") != h(manifest_bytes):
+        return "registry manifestSha256 differs from the manifest bytes"
+    first = git("log", "--all", "--reverse", "--format=%H", "-S", content_digest, "--", rel).stdout.split()
+    if not first:
+        return "no commit adds the registry entry"
+    then = git("show", first[0] + ":" + rel)
+    orig = [x for x in json.loads(then.stdout).get("draws", []) if x.get("framesContentDigest") == content_digest] if then.returncode == 0 else []
+    if orig != [e]:
+        return "registry entry changed since the commit that first added it (%s)" % first[0][:12]
     return None
 
 
@@ -65,18 +89,24 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--export", action="append", required=True)
-    ap.add_argument("--ledger", action="append", default=[], help="owner decisions ledger(s); non-accepts count as defects")
+    lg = ap.add_mutually_exclusive_group(required=True)
+    lg.add_argument("--ledger", action="append", help="owner decisions ledger(s) (review #4 MINOR-6: required, or --no-ledger)")
+    lg.add_argument("--no-ledger", action="store_true", help="evaluate without any ledger (stated in the result)")
     ap.add_argument("--adjudication", action="append", default=[])
     ap.add_argument("--frame-set", default="sept-jan")
     ap.add_argument("--stage", type=int, default=1, choices=[1, 2])
     ap.add_argument("--qualified-role", action="append", help="role(s) allowed to adjudicate (default: francophone)")
+    ap.add_argument("--qualified-reviewer", action="append", default=[],
+                    help="exact name(s) of the qualified reviewer(s); an adjudication by anyone else is ignored")
+    ap.add_argument("--owner-may-adjudicate", action="store_true",
+                    help="explicitly allow role « owner » to adjudicate (refused by default)")
     ap.add_argument("--require-qualified-accept", action="store_true",
                     help="an acceptance counts only if a qualified role gave it")
     ap.add_argument("--cause", action="append", default=[])
     ap.add_argument("--skip-git-checks", action="store_true", help="tests only: result is marked UNVERIFIED")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    qroles = tuple(a.qualified_role or S.DEFAULT_QUALIFIED_ROLES)
+    qroles = tuple(r for r in (a.qualified_role or S.DEFAULT_QUALIFIED_ROLES) if r != "owner" or a.owner_may_adjudicate)
     mb = Path(a.manifest).read_bytes()
     man = json.loads(mb)
     rec = json.load(open(man["freezeRecord"], encoding="utf-8"))
@@ -86,6 +116,8 @@ def main(argv=None):
     popf = Path(rec["framesFile"]).parent.parent / "population" / "population.jsonl"
     if h(popf.read_bytes()) != rec["populationSha256"] or man.get("populationSha256") != rec["populationSha256"]:
         raise SystemExit("REFUSED: population changed since the freeze, or the manifest names another population")
+    if rec.get("schema") != "teka-p083-acceptance-freeze/3":
+        raise SystemExit("REFUSED: freeze record is not v3")
     frames_all = json.loads(fb)
     bad = S.verify_manifest(man, frames_all, rec["framesSha256"], rec["plans"])
     if not a.skip_git_checks:
@@ -93,7 +125,7 @@ def main(argv=None):
         if e:
             bad.append(e)
         if man.get("mode") == "definitive":
-            e = check_registry(man)
+            e = check_registry(man, mb, S.frames_content_digest(frames_all))
             if e:
                 bad.append(e)
     if bad:
@@ -113,20 +145,35 @@ def main(argv=None):
         records += S.records_from_export(e, h(b))
         meta.append({"exportSha256": h(b), "listener": e.get("listener"), "role": e.get("role"),
                      "device": e.get("device"), "pageBuild": e.get("pageBuild"), "exportedAt": e.get("exportedAt")})
-    for p in a.ledger:
-        records += S.ledger_new_defects_only(S.records_from_ledger(json.load(open(p, encoding="utf-8"))), reasons)
-    adj, rejected = {}, []
+    known = set((rec.get("ledgerAtFreeze") or {}).get("imports") or [])
+    frame_shas = {x for b in frames_all["frameSets"].values() for v in b["groups"].values() for x in v}
+    ledgers, dropped = [], []
+    for p in (a.ledger or []):
+        lb = Path(p).read_bytes()
+        kept, dr = S.ledger_split(S.records_from_ledger(json.loads(lb)), known, frame_shas)
+        records += kept
+        dropped += dr
+        ledgers.append({"path": str(Path(p).resolve()), "sha256": h(lb), "kept": len(kept), "droppedKnownAtFreeze": len(dr)})
+    heard = {r["sha256"] for r in records}
+    adj_docs, adj_files = [], []
     for p in a.adjudication:
-        ok, rj = S.adjudications_valid(json.load(open(p, encoding="utf-8")), qroles)
-        adj.update(ok)
-        rejected += rj
+        b = Path(p).read_bytes()
+        adj_docs.append(json.loads(b))
+        adj_files.append({"path": str(Path(p).resolve()), "sha256": h(b)})
+    adj, rejected = S.adjudications_merge(adj_docs, heard, set(a.qualified_reviewer), qroles, a.owner_may_adjudicate)
     status = S.file_status(records, adj, qroles, a.require_qualified_accept)
     causes = {}
     for c in a.cause:
         sha, codes = c.split("=", 1)
         causes[sha] = [x for x in codes.split(",") if x]
     r = S.evaluate(man, a.frame_set, a.stage, status, reasons, frames, causes)
-    r.update({"exports": meta, "ledgers": a.ledger, "adjudicationsRejected": rejected, "qualifiedRoles": list(qroles),
+    draws, _ = registry_draws()
+    r.update({"exports": meta, "ledgers": ledgers if not a.no_ledger else "NONE (--no-ledger)",
+              "ledgerRecordsDroppedKnownAtFreeze": [{"sha256": d["sha256"], "decision": d["decision"], "source": d["source"]} for d in dropped],
+              "adjudicationFiles": adj_files, "qualifiedReviewers": a.qualified_reviewer,
+              "ownerMayAdjudicate": a.owner_may_adjudicate,
+              "definitiveDrawsInRegistry": draws or [],
+              "adjudicationsRejected": rejected, "qualifiedRoles": list(qroles),
               "requireQualifiedAccept": a.require_qualified_accept, "manifestSha256": h(mb),
               "gitChecks": "SKIPPED (test run: UNVERIFIED)" if a.skip_git_checks else "passed"})
     print("%s, stage %d, %s%s" % (a.frame_set, a.stage, r["drawKind"],
@@ -137,8 +184,19 @@ def main(argv=None):
             v["undecided"], v["status"]))
     for g, why in r["escalations"].items():
         print("  ESCALATE %s: %s" % (g, "; ".join(why[:4]) + (" …" if len(why) > 4 else "")))
-    if rejected:
-        print("  %d adjudication record(s) ignored (role not qualified or incomplete)" % len(rejected))
+    print("  ledger: %s" % ("NONE (--no-ledger)" if a.no_ledger else "; ".join("%s sha256 %s (kept %d, dropped %d known at freeze)" % (
+        l["path"], l["sha256"][:16], l["kept"], l["droppedKnownAtFreeze"]) for l in ledgers)))
+    if dropped:
+        print("  dropped %d ledger record(s) known at the freeze (imports %s):" % (len(dropped), sorted(known)))
+        for d in dropped:
+            print("    %s %s (%s)" % (d["sha256"], d["decision"], d["source"]))
+    print("  definitive draws in the committed registry: %d%s" % (len(draws or []), "".join(
+        "\n    %s frames-content %s seed %s… drawn %s" % (e.get("manifest"), str(e.get("framesContentDigest"))[:16],
+                                                          str(e.get("seed"))[:12], e.get("drawnAt")) for e in (draws or []))))
+    for f in adj_files:
+        print("  adjudication file %s sha256 %s" % (f["path"], f["sha256"]))
+    for x in rejected:
+        print("  adjudication ignored: %s %s (%s)" % (x.get("sha256"), x.get("decision"), x["rejectedBecause"]))
     if a.out:
         Path(a.out).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

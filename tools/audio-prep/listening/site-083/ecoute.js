@@ -336,9 +336,15 @@
     var cs = cards(), i = cs.indexOf(current);
     if (i > 0) setCurrent(cs[i - 1], true);
   }
+  function ownDecisions() { return Object.keys(state.files).filter(function (k) { return state.files[k].decision; }).length; }
   function decide(sha, value, fromKey) {
     if (!askable(sha)) return;
-    var s = fs(sha); s.decision = value; s.updatedAt = new Date().toISOString(); save();
+    // review #4 MINOR-3: every decision is stamped with the listener and role at the moment it is made
+    if (!state.listener || !state.role) {
+      document.getElementById("import-status").textContent = "Indiquez d’abord votre nom et votre rôle : chaque décision porte le nom et le rôle de la personne qui l’a prise.";
+      return;
+    }
+    var s = fs(sha); s.decision = value; s.updatedAt = new Date().toISOString(); s.by = { listener: state.listener, role: state.role }; save();
     document.querySelectorAll('input[data-dsha="' + sha + '"]').forEach(function (o) { o.checked = o.value === value; });
     document.querySelectorAll('.qa-card[data-sha="' + sha + '"]').forEach(function (c) { c.classList.remove("pending"); });
     if (state.autoAdvance && PAGE === "ecoute") {
@@ -411,7 +417,7 @@
       var f = FILES[sha], st = fs(sha), q = list[sha];
       return { sha256: sha, ref: f.ref, refs: f.refs, kind: f.kind, category: f.category, group: f.group, autoStatus: f.qaStatus || null,
         priority: q.priority || null, sampleStage: q.stage || null, pilotSampleStage: q.pilotStage || null,
-        decision: st.decision, comment: st.comment, plays: st.plays, passagePlays: st.passagePlays, updatedAt: st.updatedAt,
+        decision: st.decision, decidedBy: st.decision ? (st.by || null) : null, comment: st.comment, plays: st.plays, passagePlays: st.passagePlays, updatedAt: st.updatedAt,
         preDecisions: pres(sha), askedAgain: !!st.askedAgain,
         // decisions imported from OTHER listeners / earlier pages: exported apart, with their original attribution
         importedDecisions: (state.imported[sha] || []).map(function (x) { return { listener: x.listener || "?", role: x.role || "", decision: x.decision, comment: x.comment || "", at: x.at || null, source: x.source || x.from || "?" }; }) };
@@ -440,7 +446,10 @@
       if (d.schema === SCHEMA) {
         // review #3 MAJOR-B: an export by ANOTHER listener (name or role differ) is never re-attributed to the current
         // listener: it is kept apart with its original listener / role and exported apart (importedDecisions).
-        var own = !state.listener || (state.listener === (d.listener || "") && (state.role || "") === (d.role || ""));
+        var own;
+        if (state.listener) own = state.listener === (d.listener || "") && (state.role || "") === (d.role || "");
+        else if (ownDecisions()) own = false;
+        else own = window.confirm("Cet export a été fait par « " + (d.listener || "?") + " » (rôle « " + (d.role || "?") + " »). Est-ce vous ?\n\nOK = c’est moi (vos décisions sont restaurées) ; Annuler = quelqu’un d’autre (ses décisions restent à son nom, à part).");
         if (own && !state.listener) { state.listener = d.listener || ""; state.role = d.role || ""; state.device = d.device || "";
           ["listener", "role", "device"].forEach(function (k) { var n = document.getElementById(k); if (n) n.value = state[k]; }); }
         var src = "08.3 " + (d.pageBuild || "?") + " " + (d.exportedAt || "?");
@@ -448,7 +457,8 @@
           if (!FILES[f.sha256]) { ignored++; return; }
           (f.importedDecisions || []).forEach(function (x) { if (x.decision) keepImported(f.sha256, { from: "import (" + (x.listener || "?") + ", " + (x.role || "?") + ")", listener: x.listener || "?", role: x.role || "", decision: x.decision, comment: x.comment || "", at: x.at || null, source: x.source || "?" }); });
           if (!(f.decision || f.comment)) return;
-          if (own) { var st = fs(f.sha256); st.decision = f.decision; st.comment = f.comment || ""; st.updatedAt = f.updatedAt; st.askedAgain = !!f.askedAgain; applied++; }
+          if (own) { var st = fs(f.sha256); st.decision = f.decision; st.comment = f.comment || ""; st.updatedAt = f.updatedAt; st.askedAgain = !!f.askedAgain;
+            st.by = f.decidedBy || (f.decision ? { listener: d.listener || "", role: d.role || "" } : null); applied++; }
           else if (f.decision) keepImported(f.sha256, { from: "import 08.3 (" + (d.listener || "?") + ", " + (d.role || "?") + ")", listener: d.listener || "?", role: d.role || "", decision: f.decision, comment: f.comment || "", at: f.updatedAt || null, source: src });
         });
       } else if (OLDER[d.schema]) {
@@ -472,7 +482,14 @@
   ["listener", "role", "device"].forEach(function (k) {
     var n = document.getElementById(k);
     n.value = state[k] || "";
-    ["input", "change"].forEach(function (ev) { n.addEventListener(ev, function () { state[k] = n.value; save(); }); });
+    ["input", "change"].forEach(function (ev) { n.addEventListener(ev, function () {
+      // review #4 MINOR-3: once decisions exist under a name and role, that identity cannot be changed on this page
+      if ((k === "listener" || k === "role") && state[k] && ownDecisions() && n.value !== state[k]) {
+        n.value = state[k];
+        document.getElementById("import-status").textContent = "Changement refusé : " + ownDecisions() + " décision(s) ont déjà été prises sous le nom « " + state.listener + " » (rôle « " + state.role + " »). Exportez-les ; une autre personne utilise une page vide.";
+        return;
+      }
+      state[k] = n.value; save(); }); });
   });
   ["f-queue", "f-grade", "f-month", "f-cat", "f-rule", "f-decided"].forEach(function (id) {
     var n = document.getElementById(id);

@@ -12,11 +12,11 @@ v1 (freeze.json, seed derived from the frames only) is superseded and kept for t
 
     # 1. freeze: frames (unique sha256 per A/B group) + plan + versions, written BEFORE any draw
     python3 tools/audio-qa/scripts/acceptance_sample.py freeze --population <EV>/phase083/review/population \
-        --out <EV>/phase083/review/sampling-v2 --record docs/v2-phase08.3/sampling/freeze-v2.json
-    git add docs/v2-phase08.3/sampling/freeze-v2.json && git commit …       # frames on record before any draw
+        --out <EV>/phase083/review/sampling-v3 --record docs/v2-phase08.3/sampling/freeze-v3.json
+    git add docs/v2-phase08.3/sampling/freeze-v3.json && git commit …       # frames on record before any draw
     # 2. draw: refuses unless the freeze record is committed unchanged in HEAD and the frames still hash the same
-    python3 tools/audio-qa/scripts/acceptance_sample.py draw --record docs/v2-phase08.3/sampling/freeze-v2.json \
-        --out <EV>/phase083/review/sampling-v2 --mode preview
+    python3 tools/audio-qa/scripts/acceptance_sample.py draw --record docs/v2-phase08.3/sampling/freeze-v3.json \
+        --out <EV>/phase083/review/sampling-v3 --mode preview
     python3 tools/audio-qa/scripts/acceptance_sample.py draw --record … --out … --mode definitive --owner-phrase "<phrase>"
 
 STATUS: PROPOSAL, NOT APPROVED. Nothing here accepts any recording. The plan applies only after the technical checks and
@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = ROOT / "docs" / "v2-phase08.3" / "sampling" / "definitive-draws.json"
 EV_LESSONS = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/readiness/lessons-318.json")
 sys.path.insert(0, str(ROOT / "tools" / "audio-qa"))
+from teka_audio_qa import sample_eval as SE  # noqa: E402
 from teka_audio_qa import acceptance as A, risk  # noqa: E402
 
 PLAN = {"p0": 0.05, "alpha": 0.05, "c": 0, "familyAlpha": 0.05, "multiplicity": "sidak"}
@@ -159,15 +160,22 @@ def freeze(a):
         plans[k] = {"groups": sizes, "k": kk, "perGroupAlpha": PLAN["alpha"], "simultaneousPerGroupAlpha": a_sim,
                     "n1Total": sum(v["n1"] for v in sizes.values()), "n2Total": sum(v["n2"] for v in sizes.values()),
                     "frameTotal": sum(v["N"] for v in sizes.values())}
-    rec = {"schema": "teka-p083-acceptance-freeze/2", "status": STATUS,
-           "supersedes": {"record": "docs/v2-phase08.3/sampling/freeze.json (v1)",
-                          "reason": "independent review #2: classifier 1.1.0 (MAJOR-1, MINOR-1) and the speech-stream adoption "
-                                    "change the population; the v1 seed was derivable from the frames alone (MINOR-3); v1 "
-                                    "recorded no voice / lexicon / rules / adapter versions (NOTE 3)"},
+    inputs = json.load(open(pop / "inputs.json", encoding="utf-8"))
+    lp = Path(inputs["ledger"])
+    led = json.load(open(lp, encoding="utf-8"))
+    rec = {"schema": "teka-p083-acceptance-freeze/3", "status": STATUS,
+           "supersedes": {"record": "docs/v2-phase08.3/sampling/freeze-v2.json (v2 rev 1)",
+                          "reason": "independent review #4 MINOR-1 (coordinator decision): classifier 1.3.0 sends the "
+                                    "« plus » all-PASS files (B-PLUS) to full listening; the ledger rule now matches the "
+                                    "ledger import ids recorded here; registry keyed on frame content (MINOR-5)"},
+           "ledgerAtFreeze": {"path": str(lp), "sha256": h(lp.read_bytes()), "schema": led.get("schema"),
+                              "imports": [i.get("id") for i in led.get("imports", [])],
+                              "exportsAtFreeze": inputs.get("exports", [])},
+           "framesContentDigest": SE.frames_content_digest(body),
            "frozenAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "classifier": risk.VERSION, "populationSha256": h(pbytes), "framesFile": str(out / "frames.json"),
            "framesSha256": fsha,
-           "seedDerivation": 'sha256("teka-p083-acceptance/2|" + framesSha256 + "|" + ownerPhrase)',
+           "seedDerivation": 'sha256("teka-p083-acceptance/2|" + framesSha256 + "|" + ownerPhrase)  (seed prefix unchanged since v2)',
            "ownerPhrase": "NOT YET GIVEN: typed by the owner when approving the plan, after this freeze; a definitive draw is refused without it",
            "previewPhrase": PREVIEW_PHRASE,
            "versions": versions_record(),
@@ -203,9 +211,10 @@ def committed(path):
     return True, commit
 
 
-def registry_blocks(frames_sha):
-    """MINOR-A (review #3): one definitive draw per freeze, whatever --out is. The registry must be committed unchanged
-    and must never (in HEAD or in any earlier commit) have recorded a draw for these frames."""
+def registry_blocks(content_digest):
+    """MINOR-A (review #3), MINOR-5 (review #4): one definitive draw per frame CONTENT, whatever --out or the freeze
+    record is. The registry must be committed unchanged and must never (in HEAD or in any earlier commit) have recorded
+    a draw for the same frame content digest."""
     rel = str(REGISTRY.relative_to(ROOT))
     g = lambda *x: subprocess.run(["git", "-C", str(ROOT)] + list(x), capture_output=True, text=True)
     if REGISTRY.exists():
@@ -213,10 +222,10 @@ def registry_blocks(frames_sha):
             return "definitive-draw registry exists but is not committed"
         if g("diff", "--quiet", "HEAD", "--", rel).returncode:
             return "definitive-draw registry differs from HEAD"
-        if any(e.get("framesSha256") == frames_sha for e in json.load(open(REGISTRY, encoding="utf-8")).get("draws", [])):
-            return "a definitive draw for these frames is already recorded in " + rel
-    if g("log", "--all", "--format=%H", "-S", frames_sha, "--", rel).stdout.strip():
-        return "a definitive draw for these frames was recorded in the registry history (git log -S)"
+        if any(e.get("framesContentDigest") == content_digest for e in json.load(open(REGISTRY, encoding="utf-8")).get("draws", [])):
+            return "a definitive draw for this frame content is already recorded in " + rel
+    if g("log", "--all", "--format=%H", "-S", content_digest, "--", rel).stdout.strip():
+        return "a definitive draw for this frame content was recorded in the registry history (git log -S)"
     return None
 
 
@@ -235,8 +244,8 @@ def order_key(seed, fs, g, sha):
 
 def draw(a):
     rec = json.load(open(a.record, encoding="utf-8"))
-    if rec.get("schema") != "teka-p083-acceptance-freeze/2":
-        raise SystemExit("REFUSED: freeze record is not v2 (v1 is superseded)")
+    if rec.get("schema") != "teka-p083-acceptance-freeze/3":
+        raise SystemExit("REFUSED: freeze record is not v3 (v1 and v2 are superseded)")
     if a.mode == "definitive":
         if not a.owner_phrase or len(a.owner_phrase.strip()) < 8 or a.owner_phrase.strip() == PREVIEW_PHRASE:
             raise SystemExit("REFUSED: a definitive draw needs the owner phrase (>= 8 characters, not the preview phrase)")
@@ -246,7 +255,7 @@ def draw(a):
             raise SystemExit("REFUSED: --allow-uncommitted is for preview/test draws only, never a definitive draw")
         if target.exists():
             raise SystemExit("REFUSED: a definitive draw already exists (no re-roll): " + str(target))
-        why = registry_blocks(rec["framesSha256"])
+        why = registry_blocks(rec["framesContentDigest"])
         if why:
             raise SystemExit("REFUSED: " + why)
     else:
@@ -301,7 +310,7 @@ def draw(a):
     b = json.dumps(out, ensure_ascii=False, indent=1).encode()
     target.write_bytes(b)
     if a.mode == "definitive":
-        registry_add({"framesSha256": rec["framesSha256"], "freezeRecord": str(Path(a.record)), "freezeCommit": info,
+        registry_add({"framesContentDigest": rec["framesContentDigest"], "framesSha256": rec["framesSha256"], "freezeRecord": str(Path(a.record)), "freezeCommit": info,
                       "seed": seed, "phraseSha256": h(phrase.encode()), "manifest": str(target.resolve()),
                       "manifestSha256": h(b), "drawnAt": out["drawnAt"]})
         print("definitive draw recorded in %s: COMMIT IT NOW (git add + commit)" % REGISTRY)

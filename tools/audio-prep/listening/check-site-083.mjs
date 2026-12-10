@@ -100,13 +100,25 @@ await page.selectOption("#f-rule", ""); await page.selectOption("#f-queue", "pil
 const help = await page.locator("#keys").textContent();
 check("keyboard shortcuts documented (A, R, G, I, Espace, P, N, K, L)", ["Accepter", "Refuser", "À regénérer", "Incertain", "Espace", "Lecture continue"].every((w) => help.includes(w)));
 
-// keyboard decisions + auto-advance
+// review #4 MINOR-3: no decision without a name and role; then every decision is stamped
 await page.keyboard.press("n");
+const c0 = await page.evaluate(() => window.__ecoute083.api.current());
+await page.keyboard.press("a");
+const unstamped = await page.evaluate((s) => { const e = Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-")); const x = e ? JSON.parse(e[1]) : { files: {} }; return !!(x.files[s] && x.files[s].decision); }, c0);
+check("no decision is recorded before a name and a role are given", !unstamped && /Indiquez d’abord votre nom/.test(await page.locator("#import-status").textContent()));
+await page.fill("#listener", "Test automatique"); await page.selectOption("#role", "autre"); await page.selectOption("#device", "casque");
+await page.keyboard.press("k").catch(() => {});
+// keyboard decisions + auto-advance
+await page.locator(`.qa-card[data-sha="${c0}"] h3`).click();
 const c1 = await page.evaluate(() => window.__ecoute083.api.current());
 await page.keyboard.press("a");
 const c2 = await page.evaluate(() => window.__ecoute083.api.current());
 const st1 = await page.evaluate((s) => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).files[s], c1);
 check("key A accepts the current file and auto-advances to the next pending file", st1 && st1.decision === "accepter" && c2 && c2 !== c1, { c1: c1.slice(0, 12), c2: c2 && c2.slice(0, 12) });
+check("decision stamped with listener + role when made", st1 && st1.by && st1.by.listener === "Test automatique" && st1.by.role === "autre", st1 && st1.by);
+await page.fill("#listener", "Quelqu’un d’autre");
+const lk = await page.evaluate(() => ({ v: document.getElementById("listener").value, st: JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).listener }));
+check("identity change refused once own decisions exist", lk.v === "Test automatique" && lk.st === "Test automatique" && /Changement refusé/.test(await page.locator("#import-status").textContent()), lk);
 await page.keyboard.press("r");
 const c3 = await page.evaluate(() => window.__ecoute083.api.current());
 await page.keyboard.press("g");
@@ -205,10 +217,13 @@ check("export: schema teka-v2-listening-083-decisions/1, versioned build, listen
   ex.schema === "teka-v2-listening-083-decisions/1" && ex.pageBuild === D.build && ex.listener === "Test automatique" && ex.role === "autre" && ex.device === "casque" && er && er.decision === "accepter" && ex.files.length >= D.queue.length, { n: ex.files.length });
 // import: 083 export round trip + 08.2 owner export
 await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: "load" });
+let asked = null;
+page.once("dialog", (d) => { asked = d.message(); d.accept(); });
 await page.setInputFiles("#import-json", await dl.path());
 await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
 const back = await page.evaluate((s) => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).files[s].decision, c1);
-check("import of an 08.3 export restores the decisions", back === "accepter");
+check("fresh page importing an export asks « c’est moi / quelqu’un d’autre »; « c’est moi » restores own decisions", back === "accepter" && /Est-ce vous/.test(asked || ""), { asked: asked && asked.slice(0, 80) });
+check("export: each decision carries decidedBy (listener + role at decision time)", er && er.decidedBy && er.decidedBy.listener === "Test automatique" && er.decidedBy.role === "autre");
 // review #3 MAJOR-B: another listener importing that export keeps the original attribution and exports it apart
 {
   const ctx2 = await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
@@ -226,6 +241,22 @@ check("import of an 08.3 export restores the decisions", back === "accepter");
     { r2: r2 && { decision: r2.decision, imported: r2.importedDecisions } });
   await p2.evaluate(() => localStorage.clear());
   await ctx2.close();
+  // order 2: fresh page imports first, answers « quelqu’un d’autre », then the new listener types a name
+  const ctx3 = await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
+  const p3 = await ctx3.newPage(); watch(p3);
+  await p3.goto(new URL("ecoute.html", url).href, { waitUntil: "load" });
+  p3.once("dialog", (d) => d.dismiss());
+  await p3.setInputFiles("#import-json", await dl.path());
+  await p3.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
+  await p3.fill("#listener", "Relecteur C"); await p3.selectOption("#role", "francophone");
+  const [dl3] = await Promise.all([p3.waitForEvent("download"), p3.click("#export-json")]);
+  const ex3 = JSON.parse(fs.readFileSync(await dl3.path(), "utf8"));
+  const r3 = ex3.files.find((x) => x.sha256 === c1);
+  check("foreign import BEFORE naming (« quelqu’un d’autre »): not adopted, not re-attributed when a name is typed",
+    ex3.listener === "Relecteur C" && r3 && !r3.decision && !r3.decidedBy && r3.importedDecisions.length === 1 && r3.importedDecisions[0].listener === "Test automatique",
+    { r3: r3 && { decision: r3.decision, imported: r3.importedDecisions } });
+  await p3.evaluate(() => localStorage.clear());
+  await ctx3.close();
 }
 if (args.import082) {
   await page.setInputFiles("#import-json", args.import082);

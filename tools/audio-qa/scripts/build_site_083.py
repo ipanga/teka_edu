@@ -109,7 +109,7 @@ def main(argv=None):
 
     popb = (rv / "population" / "population.jsonl").read_bytes()
     items = [json.loads(l) for l in popb.decode().splitlines()]
-    man = json.load(open(rv / "sampling-v2" / "sample-preview.json", encoding="utf-8"))
+    man = json.load(open(rv / "sampling-v3" / "sample-preview.json", encoding="utf-8"))
     wl = json.load(open(rv / "workload" / "workload.json", encoding="utf-8"))
     by_sha = {}
     for it in items:

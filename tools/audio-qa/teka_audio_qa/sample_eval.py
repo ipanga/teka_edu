@@ -19,6 +19,7 @@ Version 2 (independent review #3, MAJOR-A, MAJOR-B, MINOR-B). Rules (proposal of
   * A PREVIEW draw is never an acceptance: « WOULD PASS (preview) » at best.
 """
 import hashlib
+import json
 
 ACCEPT = {"accepter", "correct"}
 NOT_CAUSES = {"A.auto_pass", "A.no_finding"}
@@ -38,8 +39,12 @@ def records_from_export(e, export_sha):
         if "sha256" not in f:
             continue
         if f.get("decision") is not None:
-            out.append({"sha256": f["sha256"], "decision": f["decision"], "listener": e.get("listener") or "",
-                        "role": e.get("role") or "", "source": "export:" + export_sha, "at": f.get("updatedAt")})
+            # review #4 MINOR-3: the page stamps listener + role on each decision when it is made; that stamp wins
+            by = f.get("decidedBy") or {}
+            out.append({"sha256": f["sha256"], "decision": f["decision"],
+                        "listener": by.get("listener") if by else (e.get("listener") or ""),
+                        "role": by.get("role") if by else (e.get("role") or ""),
+                        "stamped": bool(by), "source": "export:" + export_sha, "at": f.get("updatedAt")})
         for imp in f.get("importedDecisions", []) or []:
             if imp.get("decision") is not None:
                 out.append({"sha256": f["sha256"], "decision": imp["decision"], "listener": imp.get("listener") or "",
@@ -54,26 +59,49 @@ def records_from_ledger(ledger):
             for x in ledger.get("decisions", []) if x.get("sha256") and x.get("decision") is not None]
 
 
-def ledger_new_defects_only(records, reasons_by_sha):
-    """Ledger non-accepts already known at the freeze were classified (they made the file C: reason C.owner:<decision>)
-    and are not new defects; drop only those. Every other ledger record counts, dated or not (a non-accept on a frame
-    file, or on a file not yet classified C by it, is a defect heard after the freeze)."""
-    return [r for r in records
-            if r["decision"] in ACCEPT or ("C.owner:" + str(r["decision"])) not in reasons_by_sha.get(r["sha256"], [])]
-
-
-def adjudications_valid(adj, qualified_roles=DEFAULT_QUALIFIED_ROLES):
-    """sha -> adjudicated decision, only from qualified reviewers; the others are returned as rejected."""
-    ok, rejected = {}, []
-    for a in (adj or {}).get("adjudications", []):
-        if a.get("role") in qualified_roles and a.get("reviewer") and a.get("decision") and a.get("sha256"):
-            if a["sha256"] in ok and ok[a["sha256"]] != a["decision"]:
-                ok[a["sha256"]] = "conflicting-adjudications"
-            else:
-                ok.setdefault(a["sha256"], a["decision"])
+def ledger_split(records, known_imports, frame_shas):
+    """Review #4 MINOR-1: a ledger record is « known at the freeze » only if its import id is one of the imports recorded
+    in the freeze record (``ledgerAtFreeze.imports``) AND it is not on a frame file (frames exclude owner-decided bytes,
+    so a known decision on a frame file would be a contradiction and is kept). Returns (kept, dropped); every dropped
+    record must be printed by the caller."""
+    kept, dropped = [], []
+    for r in records:
+        imp = r["source"].split(":", 1)[1] if r["source"].startswith("ledger:") else None
+        if imp in known_imports and r["sha256"] not in frame_shas:
+            dropped.append(r)
         else:
-            rejected.append(a)
-    return ok, rejected
+            kept.append(r)
+    return kept, dropped
+
+
+def adjudications_merge(docs, heard_shas, reviewers, qualified_roles=DEFAULT_QUALIFIED_ROLES, owner_may=False):
+    """Review #4 MINOR-2. All adjudication files are merged FIRST; any conflict on a sha256 is a defect. A record counts
+    only if: its reviewer is one of ``reviewers`` (--qualified-reviewer, exact name); its role is qualified; the role
+    « owner » only with ``owner_may`` (--owner-may-adjudicate); the file was heard (>= 1 listening record).
+    Returns (sha -> decision, rejected records with the reason)."""
+    roles = set(qualified_roles) - ({"owner"} if not owner_may else set())
+    if owner_may:
+        roles.add("owner")
+    seen, rejected = {}, []
+    for d in docs:
+        for a in d.get("adjudications", []):
+            why = None
+            if not (a.get("sha256") and a.get("decision")):
+                why = "incomplete"
+            elif a.get("reviewer") not in reviewers:
+                why = "reviewer not named with --qualified-reviewer"
+            elif a.get("role") not in roles:
+                why = "role not qualified" + (" (owner needs --owner-may-adjudicate)" if a.get("role") == "owner" else "")
+            elif a["sha256"] not in heard_shas:
+                why = "no listening record for this file"
+            if why:
+                rejected.append(dict(a, rejectedBecause=why))
+                continue
+            seen.setdefault(a["sha256"], set()).add(a["decision"])
+    out = {}
+    for sha, ds in seen.items():
+        out[sha] = next(iter(ds)) if len(ds) == 1 else "conflicting-adjudications"
+    return out, rejected
 
 
 def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROLES, require_qualified_accept=False):
@@ -92,7 +120,10 @@ def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROL
         elif non:
             out[sha] = {"status": "defect", "why": "non-accept by %d record(s): %s" % (
                 sum(1 for r in rs if r["decision"] not in ACCEPT), ", ".join(non)), "records": len(rs)}
-        elif acc and (not require_qualified_accept or any(r["role"] in qualified_roles for r in acc)):
+        elif acc and (not require_qualified_accept
+                      or any(r["role"] in qualified_roles and r.get("stamped") for r in acc)):
+            # qualified acceptance needs a decision STAMPED with a qualified role when it was made (review #4
+            # MINOR-3 / N3b, N3c): export-level names, imported claims and ledger rows never qualify
             out[sha] = {"status": "accepted", "why": "accepted by %d record(s), no other decision" % len(acc),
                         "records": len(rs)}
         else:
@@ -102,6 +133,13 @@ def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROL
         if sha not in out:
             out[sha] = {"status": "accepted" if d in ACCEPT else "defect", "why": "adjudicated: %s" % d, "records": 0}
     return out
+
+
+def frames_content_digest(frames):
+    """Review #4 MINOR-5: digest of the frame CONTENT only (frame set -> group -> sorted member sha256), independent of
+    the record's other fields, so an identical frame re-frozen under a new record keeps the same key."""
+    body = {fs: {g: sorted(v) for g, v in sorted(b["groups"].items())} for fs, b in sorted(frames["frameSets"].items())}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def order_key(seed, fs, g, sha):
