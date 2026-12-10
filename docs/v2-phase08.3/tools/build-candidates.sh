@@ -27,14 +27,18 @@ for m in $MONTHS; do
   adds="$BIND/$m/media-add.json"; [ $m = september ] && adds="$adds $PILOT_ADD"
   python3 -I docs/v2-phase08.3/tools/append-media-root-linked.py "$(root $m)" "$W/root-$m" $adds > "$RUN/logs/root-$m.json" || { echo "root $m failed" > "$RUN/exit"; exit 3; }
 done
-idx=$(mktemp "$W/index.XXXXXX"); rm -f "$idx"; GIT_INDEX_FILE=$idx git read-tree "$REV"; n=0
-for m in $MONTHS; do for f in $(cd "$BIND/$m" && find content -name "*.json"); do
-  blob=$(git hash-object -w "$BIND/$m/$f"); GIT_INDEX_FILE=$idx git update-index --add --cacheinfo 100644,"$blob","$f"; n=$((n+1)); done; done
-blob=$(git hash-object -w "$E3"); GIT_INDEX_FILE=$idx git update-index --add --cacheinfo 100644,"$blob",content/v2/pilot/gs-les-coquillages-d-oka-edition-3.json; n=$((n+1))
-tree=$(GIT_INDEX_FILE=$idx git write-tree); rm -f "$idx"
-C=$(git commit-tree "$tree" -p "$REV" -m "p083 release DRY RUN ONLY (never merge, never push): $n lesson files (r3 binding + 09-03 GS edition 3), built_unapproved")
-git update-ref refs/p083release/candidates "$C"
-printf 'base %s\nC %s\nfiles %s\n' "$REV" "$C" "$n" > "$RUN/commits.txt"; git diff --stat "$REV" "$C" > "$RUN/diff-C.txt"
+# Two local dry-run commit objects (never on the branch): C1 = REV + the edition-3 baseline source only (the builder's
+# --baseline-edition 3 package may carry nothing else); C2 = C1 + the month lesson files.
+mkc() { local parent=$1 msg=$2; shift 2; local idx; idx=$(mktemp "$W/index.XXXXXX"); rm -f "$idx"
+  GIT_INDEX_FILE=$idx git read-tree "$parent"
+  while [ $# -gt 0 ]; do local blob; blob=$(git hash-object -w "$1"); GIT_INDEX_FILE=$idx git update-index --add --cacheinfo 100644,"$blob","$2"; shift 2; done
+  local tree; tree=$(GIT_INDEX_FILE=$idx git write-tree); rm -f "$idx"; git commit-tree "$tree" -p "$parent" -m "$msg"; }
+C1=$(mkc "$REV" "p083 release DRY RUN ONLY (never merge, never push): 09-03 GS edition 3, built_unapproved" "$E3" content/v2/pilot/gs-les-coquillages-d-oka-edition-3.json)
+args=(); n=0
+for m in $MONTHS; do for f in $(cd "$BIND/$m" && find content -name "*.json"); do args+=("$BIND/$m/$f" "$f"); n=$((n+1)); done; done
+C=$(mkc "$C1" "p083 release DRY RUN ONLY (never merge, never push): $n lesson files (r5 sources), built_unapproved" "${args[@]}")
+git update-ref refs/p083release/candidates-e3 "$C1"; git update-ref refs/p083release/candidates "$C"
+printf 'base %s\nC1 %s\nC %s\nfiles %s (+1 edition-3 source in C1)\n' "$REV" "$C1" "$C" "$n" > "$RUN/commits.txt"; git diff --stat "$REV" "$C" > "$RUN/diff-C.txt"
 B() { ../node_modules/.bin/tsx scripts/v2/package-builder/cli.ts "$@"; }
 st() { local n=$1 want=$2 code=$3; shift 3; "$@" > "$RUN/logs/$n.out" 2> "$RUN/logs/$n.err"; local rc=$?
   local got=$(python3 -I -c 'import json,sys
@@ -59,8 +63,8 @@ done
 L=$L0
 # 09-03 GS edition 3 (explicit declaration; refused without the candidate media; then accepted)
 K=pilot.gs.les-coquillages-d-oka
-st cand-e3-refused-without-candidate-media 1 ANY B build --month september --rev $C --media-root $(root september) --out $W/x-e3-1 --ledger $L --prior-store $S --baseline-edition 3 --baseline-key $K
-st cand-e3-build 0 - B build --month september --rev $C --media-root $W/root-september --out $W/cand-e3 --ledger $L --prior-store $S --baseline-edition 3 --baseline-key $K
+st cand-e3-refused-without-candidate-media 1 ANY B build --month september --rev $C1 --media-root $(root september) --out $W/x-e3-1 --ledger $L --prior-store $S --baseline-edition 3 --baseline-key $K
+st cand-e3-build 0 - B build --month september --rev $C1 --media-root $W/root-september --out $W/cand-e3 --ledger $L --prior-store $S --baseline-edition 3 --baseline-key $K
 st cand-e3-verify 0 - B verify --package $W/cand-e3 --ledger $L
 st cand-e3-install 0 - B install --package $W/cand-e3 --store $S
 st cand-e3-ledger 0 - B ledger --package $W/cand-e3 --ledger $L --out $W/ledger-cand-e3.json
