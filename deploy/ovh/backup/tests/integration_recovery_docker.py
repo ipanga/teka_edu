@@ -701,6 +701,12 @@ def main(argv):
         check("HOLD lane: the same backup restores only into the closed quarantine (class 'closed', removed afterwards)",
               r.returncode == 0 and (hev.get("restored") or {}).get("purpose_class") == "closed" and (hev.get("cleanup") or {}).get("container_removed") is True,
               hev.get("refused") or hev.get("problems"))
+        if v2:  # Phase 09-A: the restore drill's copy starts with V2 disabled (the source had every family switch ON)
+            hv2 = hev.get("v2") or {}
+            check("restore drill (HOLD lane): copy restored with V2 switches ON, then every V2 switch OFF before judgement; canonical gate closed",
+                  r.returncode == 0 and (hv2.get("restored") or {}).get("switches_on", 0) > 0 and (hv2.get("after") or {}).get("switches_on") == 0
+                  and (hv2.get("after") or {}).get("toggle_rows") == 3 and (hv2.get("after") or {}).get("canonical_db") is False
+                  and (hv2.get("after") or {}).get("admitted_households") == 2, hv2)
 
         # ------------------------------------------------------------------ privacy (T11)
         blob = b"".join(OUTPUTS) + open(os.path.join(root, "state", "receipts.jsonl"), "rb").read()

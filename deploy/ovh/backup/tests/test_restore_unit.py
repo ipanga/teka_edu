@@ -110,6 +110,7 @@ class GuardTests(unittest.TestCase):
 
     def test_seal_judgement(self):
         r = rr.Rehearsal(self.opts(**{"target-db": "teka_restore_check_x"}), self.env)
+        r.ev["v2"] = {"after": {"v2_schemas": 0, "switch_columns": 0, "switches_on": 0, "toggle_rows": 0}}
         ok = {"database": "teka_restore_check_x", "system_identifier": "999", "purpose_class": "closed", "purpose_rows": 1,
               "migrations": 24, "purpose_row": {"purpose": "canonical_production", "database_name": "teka_production",
                                                 "system_identifier": SYSID}}
@@ -123,6 +124,68 @@ class GuardTests(unittest.TestCase):
             bad = dict(ok, **change)
             with self.subTest(needle):
                 self.assertTrue(any(needle in p for p in r.judge(bad)), r.judge(bad))
+
+
+class V2DisabledAfterRestoreTests(unittest.TestCase):
+    """Phase 09-A: a restored copy never starts with V2 on."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        enc = os.path.join(self.tmp, "x.age")
+        open(enc, "wb").close()
+        idf = os.path.join(self.tmp, "id.txt")
+        open(idf, "w").close()
+        self.r = rr.Rehearsal({"encrypted": enc, "key": KEY, "expected-sha256": "0" * 64, "expected-system-identifier": SYSID,
+                               "identity": idf, "target-db": "teka_restore_check_x"}, {"HOME": self.tmp, "PATH": os.environ.get("PATH", "")})
+        self.ident = {"database": "teka_restore_check_x", "system_identifier": "999", "purpose_class": "closed", "purpose_rows": 1,
+                      "migrations": 32, "purpose_row": {"purpose": "canonical_production", "database_name": "teka_production",
+                                                        "system_identifier": SYSID}}
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_byte_identical_to_the_broker(self):
+        import sys
+        sys.path.insert(0, os.path.join(HERE, ".."))
+        import teka_db_recovery as broker
+        self.assertEqual(rr.V2_SWITCHES_OFF_SQL, broker.V2_RECONCILE_SQL)
+        self.assertEqual(rr.V2_INVARIANT_SQL, broker.V2_INVARIANT_DO)
+
+    def test_off_sql_only_updates_the_three_switch_singletons_to_false(self):
+        upd = re.findall(r"UPDATE\s+(\S+)\s+SET\s+([^;]+);", rr.V2_SWITCHES_OFF_SQL)
+        self.assertEqual(sorted(t for t, _ in upd), ["teka_v2.runtime_toggle", "teka_v2_pilot.runtime_toggle", "teka_v2_release.runtime_toggle"])
+        for _, sets in upd:
+            for a in sets.split(","):
+                col, val = [x.strip() for x in a.split("=", 1)]
+                self.assertIn(val, ("false", "pg_catalog.now()"), a)
+        for f in ("DELETE ", "INSERT ", "TRUNCATE", "ALTER ", "DROP ", "GRANT ", "REVOKE ", "database_purpose"):
+            self.assertNotIn(f, rr.V2_SWITCHES_OFF_SQL + rr.V2_INVARIANT_SQL)
+
+    def test_state_query_is_read_only(self):
+        self.assertIn("BEGIN TRANSACTION READ ONLY", rr.V2_STATE_SQL)
+        for f in SourcePolicyTests.FORBIDDEN:
+            self.assertNotIn(f, rr.V2_STATE_SQL.upper(), f)
+
+    def judge(self, after):
+        self.r.ev["v2"] = {"restored": {}, "after": after}
+        return self.r.judge(self.ident)
+
+    def test_judgement(self):
+        off = {"v2_schemas": 3, "switch_columns": 8, "switches_on": 0, "toggle_rows": 3, "admitted_households": 2, "canonical_db": False}
+        self.assertEqual(self.judge(off), [])
+        self.assertEqual(self.judge({"v2_schemas": 0, "switch_columns": 0, "switches_on": 0, "toggle_rows": 0}), [])  # V1 backup
+        for change in (dict(switches_on=1), dict(toggle_rows=2), dict(canonical_db=True), dict(canonical_db=None)):
+            with self.subTest(change):
+                self.assertTrue(any("V2 disabled" in p for p in self.judge(dict(off, **change))))
+        self.assertTrue(any("unreviewed V2 schema set" in p for p in self.judge(dict(off, v2_schemas=1))))
+        self.r.ev.pop("v2", None)
+        self.assertTrue(any("not established" in p for p in self.r.judge(self.ident)))
+
+    def test_switch_off_runs_before_the_judgement_in_one_transaction(self):
+        with open(os.path.join(HERE, "..", "teka_restore_rehearsal.py")) as fh:
+            src = fh.read()
+        self.assertLess(src.index("self.restore(zst)\n            self.v2_disable()"), src.index("problems = self.judge(ident)"))
+        self.assertIn('"\\\\set ON_ERROR_STOP on\\nBEGIN;\\n" + V2_SWITCHES_OFF_SQL + V2_INVARIANT_SQL + "\\nCOMMIT;\\n"', src)
 
 
 class SourcePolicyTests(unittest.TestCase):

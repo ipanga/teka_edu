@@ -19,6 +19,11 @@ PREPARED, NOT AUTHORISED for real backups until the owner approves. Same isolati
   MUST read `closed`; anything else is a FAIL. The tool never re-seals, never UPDATEs/DELETEs the seal, never disables
   a trigger, never renames a database, never touches production, and has no "adopt as live" mode: adoption is a
   separate, later, reviewed owner operation (README §6).
+- V2 (Phase 09-A): a restored copy never opens with V2 on. Right after the restore, the broker's fixed V2 switches-off
+  part (teka-recovery-reconcile/3 V2 part + its invariant, byte-identical copies, asserted by the tests) turns every V2
+  runtime switch off in the DISPOSABLE copy; the result is a FAIL unless the copy then holds zero V2 switch on (or no
+  V2 schema at all: a V1 backup). The evidence records how many switches were on as restored and after. Re-enabling is
+  only the signed operator path on a reauthorized environment. Nothing else is changed.
 - Plain dumps are scanned: CREATE DATABASE, \\connect and every psql meta-command other than \\restrict/\\unrestrict
   are refused. Output is codes, counts, digests and the (non-secret) seal binding; never a row of any table.
 
@@ -116,6 +121,68 @@ SETUP_SQL = "\n".join(
     [r"\set ON_ERROR_STOP on"]
     + [f"CREATE ROLE {r} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;" for r in ROLES]
 ) + "\n"
+
+
+# Byte-identical copies of teka_db_recovery.V2_RECONCILE_SQL and teka_db_recovery.V2_INVARIANT_DO (asserted by the
+# tests): the ONLY statements of this tool that change data, and only the three V2 runtime-switch singletons of the
+# disposable restored copy (Phase 09-A: a restored environment starts with V2 disabled until reauthorized).
+V2_SWITCHES_OFF_SQL = "-- teka-recovery-reconcile/3 V2 part (fixed; no parameter; reviewed with the broker)\nDO $teka_v2$\nDECLARE s text[];\nBEGIN\n  SELECT coalesce(pg_catalog.array_agg(n.nspname::text ORDER BY n.nspname::text), '{}') INTO s FROM pg_catalog.pg_namespace n\n   WHERE n.nspname IN ('teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release');\n  IF s = '{}'::text[] THEN\n    RETURN;\n  END IF;\n  IF s <> ARRAY['teka_v2', 'teka_v2_pilot', 'teka_v2_release'] AND s <> ARRAY['teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release'] THEN\n    RAISE EXCEPTION USING ERRCODE = 'TR031', MESSAGE = 'teka_recovery:TR031';\n  END IF;\n  UPDATE teka_v2.runtime_toggle SET published_read = false, staff_draft_read = false, family_enrollment_write = false, updated_at = pg_catalog.now();\n  UPDATE teka_v2_pilot.runtime_toggle SET staff_editorial = false, family_read = false, family_progress = false, updated_at = pg_catalog.now();\n  UPDATE teka_v2_release.runtime_toggle SET family_read = false, family_progress = false;\nEND\n$teka_v2$;\n"
+V2_INVARIANT_SQL = r"""DO $teka_v2inv$
+DECLARE r record; v boolean; cols text;
+BEGIN
+  FOR r IN SELECT x.s, x.want FROM (VALUES ('teka_v2', 'family_enrollment_write:boolean,id:smallint,published_read:boolean,staff_draft_read:boolean,updated_at:timestamp with time zone'), ('teka_v2_pilot', 'family_progress:boolean,family_read:boolean,id:smallint,staff_editorial:boolean,updated_at:timestamp with time zone'), ('teka_v2_release', 'family_progress:boolean,family_read:boolean,id:smallint')) AS x(s, want) WHERE pg_catalog.to_regnamespace(x.s) IS NOT NULL LOOP
+    IF pg_catalog.to_regclass(pg_catalog.quote_ident(r.s) || '.runtime_toggle') IS NULL THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR053', MESSAGE = 'teka_recovery:TR053';
+    END IF;
+    SELECT pg_catalog.string_agg(a.attname::text || ':' || pg_catalog.format_type(a.atttypid, a.atttypmod), ',' ORDER BY a.attname::text) INTO cols
+      FROM pg_catalog.pg_attribute a WHERE a.attrelid = pg_catalog.to_regclass(pg_catalog.quote_ident(r.s) || '.runtime_toggle')
+       AND a.attnum > 0 AND NOT a.attisdropped;
+    IF cols IS DISTINCT FROM r.want THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR053', MESSAGE = 'teka_recovery:TR053';
+    END IF;
+  END LOOP;
+  FOR r IN SELECT n.nspname::text AS s, c.relname::text AS t, a.attname::text AS col FROM pg_catalog.pg_attribute a
+             JOIN pg_catalog.pg_class c ON c.oid = a.attrelid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+            WHERE c.relname = 'runtime_toggle' AND n.nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release')
+              AND a.attnum > 0 AND NOT a.attisdropped AND a.atttypid = 'pg_catalog.bool'::pg_catalog.regtype LOOP
+    EXECUTE pg_catalog.format('SELECT pg_catalog.bool_or(%I) FROM %I.%I', r.col, r.s, r.t) INTO v;
+    IF v IS DISTINCT FROM false THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR052', MESSAGE = 'teka_recovery:TR052';
+    END IF;
+  END LOOP;
+END
+$teka_v2inv$;"""
+# Read-only V2 switch state of the restored copy: the V2 schema count, and when the three switch tables exist, the
+# number of switches on (every boolean column, like the invariant), the singleton rows, the canonical gate and the
+# admitted households. Counts only.
+V2_STATE_SQL = r"""\set ON_ERROR_STOP on
+\pset format unaligned
+\pset tuples_only on
+\pset pager off
+BEGIN TRANSACTION READ ONLY;
+SELECT pg_catalog.count(*) AS v2_schemas FROM pg_catalog.pg_namespace WHERE nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release') \gset
+SELECT (:v2_schemas = 3 AND pg_catalog.to_regclass('teka_v2.runtime_toggle') IS NOT NULL
+        AND pg_catalog.to_regclass('teka_v2_pilot.runtime_toggle') IS NOT NULL
+        AND pg_catalog.to_regclass('teka_v2_release.runtime_toggle') IS NOT NULL) AS has_switches \gset
+\if :has_switches
+SELECT pg_catalog.count(*) AS bool_cols FROM pg_catalog.pg_attribute a JOIN pg_catalog.pg_class c ON c.oid = a.attrelid
+  JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+ WHERE c.relname = 'runtime_toggle' AND n.nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release')
+   AND a.attnum > 0 AND NOT a.attisdropped AND a.atttypid = 'pg_catalog.bool'::pg_catalog.regtype \gset
+SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'switch_columns', :bool_cols,
+  'switches_on', (SELECT pg_catalog.count(*) FROM (
+      SELECT (pg_catalog.jsonb_each_text(pg_catalog.to_jsonb(t))).value AS v FROM teka_v2.runtime_toggle t
+      UNION ALL SELECT (pg_catalog.jsonb_each_text(pg_catalog.to_jsonb(t))).value FROM teka_v2_pilot.runtime_toggle t
+      UNION ALL SELECT (pg_catalog.jsonb_each_text(pg_catalog.to_jsonb(t))).value FROM teka_v2_release.runtime_toggle t) x WHERE x.v = 'true'),
+  'toggle_rows', (SELECT pg_catalog.count(*) FROM teka_v2.runtime_toggle) + (SELECT pg_catalog.count(*) FROM teka_v2_pilot.runtime_toggle)
+                 + (SELECT pg_catalog.count(*) FROM teka_v2_release.runtime_toggle),
+  'admitted_households', (SELECT pg_catalog.count(*) FROM teka_v2_release.pilot_household h WHERE h.revoked_at IS NULL),
+  'canonical_db', teka_v2_release.canonical_db());
+\else
+SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'switch_columns', 0, 'switches_on', 0, 'toggle_rows', 0);
+\endif
+COMMIT;
+"""
 
 
 class Refused(Exception):
@@ -406,8 +473,37 @@ class Rehearsal:
         self.ev["restored"] = ident
         return ident
 
+    def v2_state(self) -> Dict[str, object]:
+        out = self.psql(self.target, "", stdin_text=V2_STATE_SQL)
+        lines = [l for l in out.splitlines() if l.startswith("{")]
+        if len(lines) != 1:
+            raise Refused("V2 switch state query on the restored copy returned an unexpected shape")
+        return json.loads(lines[0])
+
+    def v2_disable(self) -> None:
+        """Phase 09-A: every V2 runtime switch of the DISPOSABLE restored copy off (fixed broker SQL + invariant, one
+        transaction). A V1 backup (no V2 schema) is left as it is; any other V2 schema set fails closed (TR031)."""
+        before = self.v2_state()
+        self.ev["v2"] = {"restored": before}
+        if before.get("v2_schemas") == 0:
+            self.ev["v2"]["after"] = before
+            return
+        t0 = time.monotonic()
+        self.psql(self.target, "", stdin_text="\\set ON_ERROR_STOP on\nBEGIN;\n" + V2_SWITCHES_OFF_SQL + V2_INVARIANT_SQL + "\nCOMMIT;\n")
+        self.ev["v2"]["switch_off_seconds"] = round(time.monotonic() - t0, 2)
+        self.ev["v2"]["after"] = self.v2_state()
+
     def judge(self, ident: Dict[str, object]) -> List[str]:
         problems: List[str] = []
+        v2 = self.ev.get("v2") if isinstance(self.ev.get("v2"), dict) else None
+        after = (v2 or {}).get("after") if v2 else None
+        if not isinstance(after, dict):
+            problems.append("V2 switch state of the restored copy was not established")
+        elif after.get("v2_schemas") not in (0, 3):
+            problems.append("restored copy holds an unreviewed V2 schema set")
+        elif after.get("v2_schemas") == 3 and (after.get("switches_on") != 0 or after.get("toggle_rows") != 3
+                                                or after.get("canonical_db") is not False):
+            problems.append("restored copy does not start with V2 disabled (a V2 switch is on, a switch row is missing, or the canonical gate is open)")
         row = ident.get("purpose_row") or {}
         if ident.get("database") != self.target:
             problems.append("restored database name unexpected")
@@ -459,6 +555,7 @@ class Rehearsal:
             self.start_server()
             self.prepare()
             self.restore(zst)
+            self.v2_disable()
             ident = self.inspect_restored()
             problems = self.judge(ident)
             self.ev["problems"] = problems
