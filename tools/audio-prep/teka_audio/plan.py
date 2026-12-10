@@ -413,6 +413,12 @@ class Planner:
                     continue
                 if d.kind == "phonemes":
                     final = d.phonemes
+                elif d.kind == "ensure":
+                    # p082.1: assert-and-fix: espeak's in-context form is kept when it already has the expected
+                    # phonemes (no request change), replaced otherwise
+                    if base(ctxph) == base(d.phonemes):
+                        continue
+                    final = d.phonemes
                 elif d.kind == "drop_liaison":
                     std = base(self.standalone(gtext[n]))
                     b = base(ctxph)

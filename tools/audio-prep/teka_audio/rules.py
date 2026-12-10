@@ -24,6 +24,7 @@ OQLF_SIXDIX = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciatio
 OQLF_EXCLUDED = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
 TLFI_PLUS = "https://www.cnrtl.fr/definition/plus"
 LAROUSSE_PLUS = "https://www.larousse.fr/dictionnaires/francais/plus/61811"
+OQLF_OBLIG = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
 OQLF_OPTIONAL = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
 
 LIAISON_SCOPE_DOC = json.loads((Path(__file__).resolve().parent.parent / "config" / "liaison-forbidden-scope.json")
@@ -501,6 +502,84 @@ def final_fricative_hold(ctx, i):
                     "(« phrase avant » entendu « frav… », propriétaire 07-B B-NEG-REAL)")
 
 
+# ---------------- p082.1: inversion, homographs, liaison before « et » ----------------
+INV_PRON = {"il": "il", "ils": "il", "elle": "ɛl", "elles": "ɛl", "on": "ɔ̃"}
+
+
+def t_inversion(ctx, i):
+    """Verb ending in -t/-d + subject pronoun (« court-elle », « sert-il », « vient-il »): the junction [t] is
+    obligatory (OQLF liaisons obligatoires: inversion). espeak-ng drops it (« court-elle » kuʁɛl; lingref
+    LR-LIAISON-OBLIG-INVERSION, 10 suspected defects). Written « -t- » forms are already right and are not touched."""
+    w = ctx.w(i)
+    if not w or ctx.std is None or w.count("-") != 1:
+        return None
+    verb, pron = w.split("-")
+    if pron not in INV_PRON or not verb.endswith(("t", "d")) or len(verb) < 2:
+        return None
+    vstd = ctx.std(verb).strip()
+    vb = "".join(c for c in vstd if c not in "ˈˌː-")
+    if vb.endswith("t"):
+        return None  # the verb itself ends with a pronounced [t]: espeak's chaining is already right
+    want = vstd + "t" + INV_PRON[pron]
+    return Decision("", "ensure", want, "inversion verbe-pronom : [t] de liaison obligatoire (« court-elle » "
+                    "[kuʁtɛl]) ; espeak-ng l'omettait")
+
+
+def homograph_tous(ctx, i):
+    """« tous » determiner [tu] before a determiner (« tous les ») ; pronoun [tus] at a pause (« ils sont tous. »)."""
+    if ctx.w(i) != "tous":
+        return None
+    n = ctx.next_word(i)
+    if n in ("les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "ceux", "celles"):
+        return Decision("", "ensure", "tu", "« tous » déterminant devant déterminant : [tu] (CNRTL tout)")
+    if ctx.next_onset(i) == "pause":
+        return Decision("", "ensure", "tˈus", "« tous » pronom en fin de groupe : [tus] (CNRTL tout)")
+    return None  # other contexts: espeak-ng output kept; lingref LR-HOMOGRAPH-TOUS checks it
+
+
+def homograph_sens(ctx, i):
+    """« sens » noun [sɑ̃s] after a determiner/adjective (« le sens », « deux sens », « l'autre sens ») ; verb [sɑ̃]
+    after « je » / « tu » (« tu sens les fleurs »)."""
+    if ctx.w(i) != "sens":
+        return None
+    p = ctx.prev_word(i)
+    if p in ("je", "tu"):
+        return Decision("", "ensure", "sˈɑ̃", "« sens » verbe sentir (je/tu sens) : [sɑ̃] (CNRTL sentir)")
+    if p in ("le", "les", "un", "des", "ce", "ces", "mon", "ton", "son", "nos", "vos", "leur", "leurs", "bon", "même",
+             "quel", "quels", "deux", "trois", "cinq", "autre", "l'autre", "de", "du", "cinq") or _is_num(p):
+        return Decision("", "ensure", "sˈɑ̃s", "« sens » nom : [sɑ̃s] (CNRTL sens)")
+    return None
+
+
+def homograph_est(ctx, i):
+    """« l'est » / « à l'est » (cardinal point) [ɛst]; the verb « est » [ɛ] is espeak's default."""
+    if ctx.w(i) == "l'est" or (ctx.w(i) == "est" and ctx.prev_word(i) in ("l'", "nord", "sud")):
+        return Decision("", "ensure", "ˈɛst", "« est » point cardinal : [ɛst] (CNRTL est)")
+    return None
+
+
+def homograph_fils(ctx, i):
+    """« fils » (son) [fis] after a possessive/determiner + « de » context is ambiguous with « fils » (threads) [fil]:
+    only « fils de laine / de fer / de couleur » are decided ([fil]); everything else goes to human review."""
+    if ctx.w(i) != "fils":
+        return None
+    j = ctx.next_index(i)
+    if ctx.next_word(i) in ("de", "d'") and j is not None and ctx.next_word(j) in ("laine", "fer", "couleur", "coton",
+                                                                                 "pêche", "soie"):
+        return Decision("", "ensure", "fˈil", "« fils » (de laine, de fer…) = pluriel de fil : [fil] (CNRTL fil)")
+    return None
+
+
+def liaison_before_et(ctx, i):
+    """No liaison before « et ». The left word is a singular noun/adjective/adverb or a number name (OQLF excluded
+    contexts) or a plural noun/adjective/verb (optional liaison, not made in TEKA narration: LIAISON-OPTIONAL-OMIT).
+    espeak-ng realised « grand‿et » ɡʁˈɑ̃t e, « deux‿et » dˈøz e, « un‿et » œ̃n e. p08.1 fixed only 35 pinned
+    boundaries (LIAISON-FORBIDDEN-SCOPED); p082.1 makes it a context rule for every boundary before « et »."""
+    if ctx.next_word(i) == "et" and ctx.next_onset(i) == "vowel":
+        return Decision("", "drop_liaison", None, "pas de liaison devant « et » (OQLF, liaisons interdites)")
+    return None
+
+
 RULES = [
     Rule("LIAISON-FORBIDDEN-SCOPED", "liaison interdite réalisée par espeak-ng, limitée aux médias listés",
          [OQLF_EXCLUDED, "config/liaison-forbidden-scope.json", "phase08 audio-QA correction loop"],
@@ -531,6 +610,14 @@ RULES = [
     Rule("OU-FINAL-VOWEL", "-oues / -ouent : [u] final (espeak-ng donnait [w])",
          ["https://www.cnrtl.fr/definition/jouer", "https://www.cnrtl.fr/definition/roue",
           "evidence: phase07d1/audio/checks/liaison-probe.txt"], ou_final_vowel),
+    Rule("T-INVERSION", "inversion verbe-pronom : [t] de liaison obligatoire",
+         [OQLF_OBLIG, "evidence: phase08/linguistic/suspected-defects.json"], t_inversion),
+    Rule("HOMOGRAPH-TOUS", "tous déterminant [tu] / pronom [tus]", ["https://www.cnrtl.fr/definition/tout"], homograph_tous),
+    Rule("HOMOGRAPH-SENS", "sens nom [sɑ̃s] / verbe [sɑ̃]", ["https://www.cnrtl.fr/definition/sens",
+                                                            "https://www.cnrtl.fr/definition/sentir"], homograph_sens),
+    Rule("HOMOGRAPH-EST", "est point cardinal [ɛst]", ["https://www.cnrtl.fr/definition/est"], homograph_est),
+    Rule("HOMOGRAPH-FILS", "fils (de laine) [fil]", ["https://www.cnrtl.fr/definition/fil"], homograph_fils),
+    Rule("LIAISON-BEFORE-ET", "pas de liaison devant « et »", [OQLF_EXCLUDED], liaison_before_et),
     Rule("LIAISON-TU-VERB", "liaison interdite après tu + verbe en -s", [OQLF_EXCLUDED, "Phase 01 ui.tuto.3"], liaison_tu_verb),
     Rule("LIAISON-OPTIONAL-OMIT", "liaison facultative omise", [OQLF_OPTIONAL, "owner 07-A U13: « Liaison à améliorer »"],
          liaison_optional_omitted),

@@ -105,5 +105,7 @@ class PiperProvider(TTSProvider):
         meta = {"phonemeIds": len(ids), "seed": self._seed, "outOfDistribution": ood, "ids": ids,
                 "idsSha256": ids_digest(ids), "idUnitOwner": owner}
         if getattr(self, "_aligned", False) and len(res) > 1:
-            meta["samplesPerId"] = [int(x) for x in np.asarray(res[1]).reshape(-1)]
+            # w_ceil is in frames; piper multiplies by hop_length to get samples per id (voice.py phoneme_ids_to_audio)
+            hop = json.loads(self.config_path.read_text(encoding="utf-8")).get("hop_length", 256)
+            meta["samplesPerId"] = [int(x) * int(hop) for x in np.asarray(res[1]).reshape(-1)]
         return audio, self.cfg.sample_rate, meta

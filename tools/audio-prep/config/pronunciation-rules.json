@@ -20,7 +20,7 @@
   },
   {
    "version": "teka-rules/2026.12.10-p082.1",
-   "change": "Phase 08.2 « plus » (owner 08 export of 2026-12-10, 20 « plus » comments): new PLUS-DAVANTAGE-V ([plys] before a vowel-initial word plus does not modify: « il y en a plus en bas », was [plyz]); PLUS-LOCUTION-VAR project choice [ply] -> [plys] (« un citron en plus », owner); context classes and the policy per class in config/plus-policy.json (classifier teka_audio/plusctx.py); explicit per-occurrence owner statements in config/plus-owner-statements.json (regression fixtures). Lexicon/inversion/homograph additions of p082.1 are listed in their own registry entries. Request diff over every corpus text: docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md. PLUS-NEG / PLUS-DE-QUANTITY: « ne… pas … plus » is not the negation « ne… plus » (helper negation_is_ne_plus: the nearest of « pas » / « ne » decides): « n'a pas forcément le plus de coquillages » is now [plys] (PLUS-LE-DE), was [ply]. PLUS-LOCUTION-VAR applies only when « plus » closes its group (pause, or a word it cannot modify follows: helper locution_closes_group): « de plus grands sauts », « au plus long » are comparatives, [ply] by PLUS-C."
+   "change": "Phase 08.2 « plus » (owner 08 export of 2026-12-10, 20 « plus » comments): new PLUS-DAVANTAGE-V ([plys] before a vowel-initial word plus does not modify: « il y en a plus en bas », was [plyz]); PLUS-LOCUTION-VAR project choice [ply] -> [plys] (« un citron en plus », owner); context classes and the policy per class in config/plus-policy.json (classifier teka_audio/plusctx.py); explicit per-occurrence owner statements in config/plus-owner-statements.json (regression fixtures). Lexicon/inversion/homograph additions of p082.1 are listed in their own registry entries. Request diff over every corpus text: docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md. PLUS-NEG / PLUS-DE-QUANTITY: « ne… pas … plus » is not the negation « ne… plus » (helper negation_is_ne_plus: the nearest of « pas » / « ne » decides): « n'a pas forcément le plus de coquillages » is now [plys] (PLUS-LE-DE), was [ply]. PLUS-LOCUTION-VAR applies only when « plus » closes its group (pause, or a word it cannot modify follows: helper locution_closes_group): « de plus grands sauts », « au plus long » are comparatives, [ply] by PLUS-C. New assert-and-fix rules (decision kind « ensure »: espeak-ng's form kept when already right, so no request changes where it was right): T-INVERSION, HOMOGRAPH-TOUS, HOMOGRAPH-SENS, HOMOGRAPH-EST, HOMOGRAPH-FILS. New LIAISON-BEFORE-ET (no liaison before « et », every text; the scoped p08.1 rule kept). Lexicon teka-lexicon/2026.12.10-p082.1: ding, pull, coud, coud-on (espeak-ng English vowels)."
   }
  ],
  "principles": [
@@ -671,6 +671,139 @@
      "needsVoice": true,
      "mediaRef": "MED2-P04-VOICE-MS-0910-1-POS@3",
      "expect": "ɡʁˈɑ̃"
+    }
+   ]
+  },
+  "T-INVERSION": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "verb + [t] + pronoun",
+   "justification": "Inversion verb-pronoun with a verb ending in -t/-d (« court-elle », « sert-il », « vient-il », « part-elle »): obligatory liaison [t] (OQLF obligatory liaisons, verb + subject pronoun). espeak-ng dropped it (lingref LR-LIAISON-OBLIG-INVERSION: 10 suspected defects). Kind « ensure »: espeak's output is kept when it already has the [t].",
+   "citations": [
+    "OQLF-LIAISON-REQUIRED",
+    "evidence: phase08/linguistic/suspected-defects.json"
+   ],
+   "examples": [
+    {
+     "text": "Où court-elle ?",
+     "word": "court-elle",
+     "expect": "kˈuʁtɛl",
+     "needsVoice": true
+    },
+    {
+     "text": "À quoi sert-il ?",
+     "word": "sert-il",
+     "expectRule": "T-INVERSION",
+     "needsVoice": true
+    }
+   ]
+  },
+  "HOMOGRAPH-TOUS": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[tu] determiner / [tus] pronoun at a pause",
+   "justification": "TLFi: tous pronoun [tus] (« ils sont tous là »), adjective/determiner [tu] (« tous les amis »). Decided only before a determiner ([tu]) and at a pause ([tus]); other contexts keep espeak-ng (lingref LR-HOMOGRAPH-TOUS checks them; ambiguous forms go to human review).",
+   "citations": [
+    "https://www.cnrtl.fr/definition/tout"
+   ],
+   "examples": [
+    {
+     "text": "Range tous les bols.",
+     "word": "tous",
+     "expect": "tu"
+    },
+    {
+     "text": "Ils sont-ils tous pareils, ou pas tous ?",
+     "word": "tous",
+     "occurrence": 2,
+     "expect": "tˈus"
+    }
+   ]
+  },
+  "HOMOGRAPH-SENS": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[sɑ̃s] noun / [sɑ̃] verb",
+   "justification": "TLFi: sens (noun) [sɑ̃s]; (je, tu) sens, verb sentir, [sɑ̃]. Decided after je/tu (verb) and after a determiner, number or « autre » (noun).",
+   "citations": [
+    "https://www.cnrtl.fr/definition/sens",
+    "https://www.cnrtl.fr/definition/sentir"
+   ],
+   "examples": [
+    {
+     "text": "Tu sens les fleurs ?",
+     "word": "sens",
+     "expect": "sˈɑ̃"
+    },
+    {
+     "text": "Lis dans le bon sens.",
+     "word": "sens",
+     "expect": "sˈɑ̃s"
+    },
+    {
+     "text": "Il y a deux sens.",
+     "word": "sens",
+     "expect": "sˈɑ̃s"
+    }
+   ]
+  },
+  "HOMOGRAPH-EST": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[ɛst] cardinal point",
+   "justification": "TLFi: est (verb être) [ɛ]; est (cardinal point) [ɛst]. Only « l'est », « nord-est »… are decided; the verb is espeak's default.",
+   "citations": [
+    "https://www.cnrtl.fr/definition/est"
+   ],
+   "examples": [
+    {
+     "text": "Le soleil se lève à l’est.",
+     "word": "est",
+     "expect": "ˈɛst"
+    },
+    {
+     "text": "Oka est là.",
+     "word": "est",
+     "expectRule": null
+    }
+   ]
+  },
+  "HOMOGRAPH-FILS": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[fil] in « fils de laine/fer… »",
+   "justification": "TLFi: fils (child) [fis]; fils, plural of fil, [fil]. Only « fils de laine / de fer / de couleur / de coton / de soie / de pêche » are decided ([fil]); every other occurrence is human review (no corpus occurrence in Sep-Jan).",
+   "citations": [
+    "https://www.cnrtl.fr/definition/fils",
+    "https://www.cnrtl.fr/definition/fil"
+   ],
+   "examples": [
+    {
+     "text": "Oka tresse des fils de laine.",
+     "word": "fils",
+     "expect": "fˈil"
+    }
+   ]
+  },
+  "LIAISON-BEFORE-ET": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1; generalises the p08.1 scoped rule)",
+   "forms": "no liaison before « et »",
+   "justification": "Before « et » the left word is a singular noun/adjective/adverb or a number name (OQLF excluded liaisons: « grand et rond », « deux et trois », « un et un »), or a plural noun/adjective/verb (optional liaison, not made: LIAISON-OPTIONAL-OMIT). espeak-ng realised ɡʁˈɑ̃t e, dˈøz e, œ̃n e. LIAISON-FORBIDDEN-SCOPED (p08.1, 35 pinned boundaries) is kept and runs first; this rule covers the same boundary type in every text. Request diff: AUDIO-CORRECTION-REPORT.md.",
+   "citations": [
+    "OQLF-LIAISON-EXCLUDED",
+    "OQLF-LIAISON-OPTIONAL"
+   ],
+   "examples": [
+    {
+     "text": "Le ballon est grand et rond.",
+     "word": "grand",
+     "expectRule": "LIAISON-BEFORE-ET"
+    },
+    {
+     "text": "Deux et trois, ça fait cinq.",
+     "word": "Deux",
+     "expectRule": "LIAISON-BEFORE-ET"
     }
    ]
   },

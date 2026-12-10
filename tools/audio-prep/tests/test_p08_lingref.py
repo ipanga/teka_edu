@@ -58,7 +58,7 @@ class Registry(unittest.TestCase):
         v = E.versions()
         # p08.1 synthesis registry: LIAISON-FORBIDDEN-SCOPED (audio-QA, media-scoped; request diff recorded)
         self.assertEqual(v["synthesisRules"], "teka-rules/2026.12.10-p082.1")
-        self.assertEqual(v["synthesisLexicon"], "teka-lexicon/2026.12.09-d1")
+        self.assertEqual(v["synthesisLexicon"], "teka-lexicon/2026.12.10-p082.1")
 
     def test_every_rule_documented_and_sourced(self):
         for rid, r in REG["rules"].items():
