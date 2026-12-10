@@ -52,7 +52,8 @@ For every package:
 - a rebuild says `nothing_to_publish`.
 
 The candidate media roots are append-only. Base files are hard-linked, and new versions are refused when they are on
-the TD-52 or historical lists.
+the TD-52 or historical lists. Since review #6 MINOR-4, every file of a derived linked root is made read-only, and
+through the shared inode so is the evidence original.
 
 An earlier run failed because the edition-3 build cannot share a commit with other September corrections
 (`baseline_edition_mismatch`, which is correct behaviour). That run, `EV/t4-build/run-3/`, is kept. So are runs 1 and
@@ -93,6 +94,26 @@ Results, run-4 (`EV/t4-play/run-4/`, exit=0 at 2026-12-10T15:06:04Z; Chromium; a
   | after play | 420 | 318 | 522 | 878 | 9041 |
 
   Publication added 97 editions and 97 supersessions. It did not delete or change any attempt.
+- **Why `in_progress` stays at 24 after publication (review #6 NOTE-2), worked out from the code and the run-4
+  aggregates.** The DB is dropped and the snapshots have counts only, so no individual attempt was examined.
+  - Publication never writes `lesson_attempt`. The closed resume policy is stored on the `superseded` edition_event
+    (`resume_policy = 'closed'`) and is enforced **lazily** by the 0025 `attempt_guard`.
+  - A later change to an in-progress attempt on a superseded closed edition is refused
+    (`teka_v2_pilot_edition_closed`). The only accepted change is ending it as-is (`'ended'`, cursor and progress
+    unchanged).
+  - `family.ts` does that ending in two places: `endAsIs` on a refused write, and `endOtherRuns` when a new run starts
+    on the route's visible edition.
+  - So the 24 open attempts stay `in_progress` until a family touches the route again. That is the designed behaviour,
+    not a gap.
+  - After play, `attemptsByState` went from completed 647 / in_progress 24 / ended 0 to 856 / 21 / 1:
+    - +207 new runs, all completed;
+    - +2 earlier runs completed: the 2 « resumed+replayed » paths, both on editions that are still visible (09-03 PS v2
+      and 10-14 GS v1, neither corrected);
+    - 1 earlier run ended as-is;
+    - 24 − 2 − 1 = 21.
+  - The ended run fits `endOtherRuns`: a fixture child had an open run on an edition that this batch superseded, and
+    starting the corrected edition ended it. Which attempt it was cannot be confirmed from the kept evidence.
+  - The « corrected-path » (refused answer, then the « nouvelle version » message) did not occur in run-4.
 - 2026-09-03 GS history:
   - v1 (b760e427…): published + superseded, 23 attempts / 236 events, kept;
   - v2 (a2103e64…): published + superseded, 30 attempts / 294 events, kept;
@@ -157,7 +178,8 @@ Rerun in 08.3 on this branch:
 | Check | Result |
 |---|---|
 | Reconciliation tests | 14 OK |
-| Status-builder tests | 4 OK |
+| Status-builder tests | 5 OK (with the review #6 owner-export test) |
+| Historical scanner tests | 3 OK |
 | Builder vitest, all 8 files reaching `assemblePackage` | 78/78 after the review #6 fixture fix (`EV/t-fix6/`). The earlier "50/50" covered only 4 files, and `v2-p082-media-store-install` was failing at suite level |
 | Backup `run_all.py` | 139 OK, plus the network suites in the lab chain |
 | `test_db_recovery_unit` | 64 OK (with and without the shallow declaration) |
@@ -185,6 +207,12 @@ pinned image `sha256:0e2646ab…` is a local build that is absent and cannot be 
 | m4 | R10: `replacesSha256` must equal the pinned sha256, else the whole run is refused | `655a5a2` |
 | N2 | The shallow-clone opt-out is honoured only when `git rev-parse --is-shallow-repository` says true; test added | `6d45b62` |
 | m5 | True counts: 230 recordings, 235 versions, 225 bound media = 217 files (LESSON-RECONCILIATION §2) | |
+| #6 MAJOR-1 | media-store-install fixture passes empty guard lists; builder vitest 78/78 across all 8 files that reach `assemblePackage` (the earlier "50/50" covered 4 files) | `0cf888d` |
+| #6 MINOR-1 | historical scan includes media-root/local-art/audio-ws JSON records: 82 refs, 68 used, 67 pinned at the lessons-318 sha; 40 vs 53 reconciled (LESSON-RECONCILIATION §3); hermeticity limit documented | `e78d22b` |
+| #6 MINOR-2 | R9 docstring matches `bad_pins()` (input-disagreement refs stay includable because the builder pins by sha256) | `e78d22b` |
+| #6 MINOR-3 | adoption rows checked against the owner export file (sha256 `0823dbc0…`, « accepter » on the exact sha256), fail closed; test | `e78d22b` |
+| #6 MINOR-4 | derived hard-linked roots made read-only | `e78d22b` |
+| #6 MINOR-5, NOTE-2, NOTE-3 | task 4 points to play run-4; `in_progress` 24 explained (§3); "33 tables classified (static)" | this commit and `0cf888d` |
 
 ## 8. Not done, or open
 
@@ -200,9 +228,8 @@ pinned image `sha256:0e2646ab…` is a local build that is absent and cannot be 
   | 09-03 GS edition 3: replace, not ready (3 listenings pending) | 1 |
 
   « Built and played » is a technical check only.
-- The reviewer's count of historical refs (40) and mine (53 refs / 39 used by content) are not reconciled: the scan roots differ.
 - The 2 TD-52-blocked accepted replacements (PS-0915-A1-INTRO@2, MS-0921-1-POS@3) need re-registration under a fresh version.
 - Monitoring queries are text only: label names are unverified, and they need an owner-authorized read-only session.
 - R50 / G6 is not before 2026-12-12T15:40Z. Production steps are all owner-only.
-- **Not an independent review.** A fresh-context review of `655a5a2..HEAD` is needed: guards, R10, adoption reader,
-  routing fixes, the publisher with step-up, and the backup coverage check.
+- **Not an independent review.** Independent review #6 covered `ffee084..2c7cebb`. The review #6 fixes
+  (`0cf888d..HEAD`) have only been self-checked so far.
