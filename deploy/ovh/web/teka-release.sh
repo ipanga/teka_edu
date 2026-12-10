@@ -338,17 +338,22 @@ offline_signer_ok() { # the protected signer: trusted, pinned, and the bytes on 
 #   subsequent-ovh-production  the recorded current release is EXACTLY replaces_release / replaces_image
 # A record can therefore never be replayed onto another state: after a deploy (current changes) or a rollback to
 # another release, it no longer matches. Rollback itself is never gated by this (application only, no approval).
+# The signed expected_final_tag (review MINOR-1) is required in the subsequent scope ("none" allowed only in the first).
+final_tag_ok() { [[ "$1" =~ ^[0-9]{4}_[a-z0-9_]{1,64}$ ]]; }
 scope_gate() { # outputs-file
-  local f=$1 scope rr ri
+  local f=$1 scope rr ri tag
   scope=$(kv_get "$f" release_scope) || die "verifier output lacks the release scope"
   rr=$(kv_get "$f" replaces_release) || die "verifier output lacks replaces_release"
   ri=$(kv_get "$f" replaces_image) || die "verifier output lacks replaces_image"
+  tag=$(kv_get "$f" expected_final_tag) || die "verifier output lacks expected_final_tag"
   case "$scope" in
     first-ovh-production)
+      [ "$tag" = none ] || final_tag_ok "$tag" || die "expected final migration tag invalid"
       [ "$rr" = none ] && [ "$ri" = none ] || die "a first-release approval names a replaced release (ambiguous scope)"
       [ ! -e "$STATE/current" ] || die "the offline approval route is for the FIRST OVHcloud release only (a Teka release is already current): a later release needs a subsequent-ovh-production approval naming the current release" ;;
     subsequent-ovh-production)
       is_sha "$rr" && is_image_id "$ri" || die "subsequent-release approval: replaced release or image invalid"
+      final_tag_ok "$tag" || die "a subsequent-release approval must sign the expected final migration tag"
       [ -f "$STATE/current" ] || die "a subsequent-release approval needs a recorded current Teka release (none is recorded)"
       [ "$(kv_get "$STATE/current" MODE || true)" = teka ] || die "current record invalid"
       [ "$(kv_get "$STATE/current" RELEASE || true)" = "$rr" ] \
@@ -403,7 +408,8 @@ offline_outputs_ok() { # outputs-dir sha record-sha256 operation: the verifier's
 }
 github_outputs_ok() { # outputs-file: a GitHub-mode verification must not carry any offline-kind statement
   local k
-  for k in approval_kind offline_approval_sha256 approval_id approval_expires_utc web_operation; do
+  for k in approval_kind offline_approval_sha256 approval_id approval_expires_utc web_operation \
+           release_scope replaces_release replaces_image expected_final_tag; do
     ! kv_has "$1" "$k" || die "verifier output carries offline-approval key $k in $GITHUB_KIND mode (no fall-through)"
   done
 }
@@ -699,7 +705,8 @@ case "$CMD" in
         # offline-only keys (scope_gate has already required them to be present and valid)
         evidence+=("RELEASE_SCOPE=$(kv_get "$outs/outputs" release_scope)"
                    "REPLACES_RELEASE=$(kv_get "$outs/outputs" replaces_release)"
-                   "REPLACES_IMAGE=$(kv_get "$outs/outputs" replaces_image)")
+                   "REPLACES_IMAGE=$(kv_get "$outs/outputs" replaces_image)"
+                   "EXPECTED_FINAL_TAG=$(kv_get "$outs/outputs" expected_final_tag)")
         # tag identity pre-check for BOTH images before the approval is consumed (a clash refuses without burning it)
         for name in web migrator; do
           if [ "$name" = web ]; then title=$WEB_TITLE; else title=$MIGRATOR_TITLE; fi
@@ -830,6 +837,14 @@ case "$CMD" in
         || die "offline approval verification failed at deploy (see the REFUSED line above); nothing changed"
       offline_outputs_ok "$outs" "$sha" "$approval" deploy
       scope_gate "$outs/outputs"
+      # the signed final migration tag recorded at load (evidence predating it: "none") is the one verified again now
+      if kv_has "$STATE/approved/$sha.env" EXPECTED_FINAL_TAG; then
+        ev_tag=$(kv_get "$STATE/approved/$sha.env" EXPECTED_FINAL_TAG) || die "evidence EXPECTED_FINAL_TAG invalid"
+      else
+        ev_tag=none
+      fi
+      [ "$(kv_get "$outs/outputs" expected_final_tag)" = "$ev_tag" ] \
+        || die "the approval's expected final migration tag differs from the one recorded at load"
       web_cfg=$(kv_get "$outs/outputs" web_config_digest || true); web_man=$(kv_get "$outs/outputs" web_manifest_digest || true)
       [ "$id" = "$web_cfg" ] || [ "$id" = "$web_man" ] || die "image $id is not the web image the approval names"
       [ "$DRY_RUN" = 1 ] || consume "$approval" deploy "$sha"

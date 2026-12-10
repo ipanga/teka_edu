@@ -62,7 +62,8 @@ def cmd_write(bundle, sha, zip_path, signers, pin, scope, replaces_release, repl
         web_archive_sha256=facts["web"]["archive_sha256"], web_image_id=facts["web"]["config_digest"],
         migrator_archive_sha256=facts["migrator"]["archive_sha256"],
         migrator_image_id=facts["migrator"]["config_digest"], ruleset_id=str(T.APPROVED_RULESET_ID),
-        release_scope=scope, replaces_release=replaces_release, replaces_image=replaces_image, out=None)
+        release_scope=scope, replaces_release=replaces_release, replaces_image=replaces_image,
+        expected_final_tag="0031_v2_not_assessed" if replaces_release else None, out=None)
     import time
     api = TOA.FakeApi(routes_for(sha, digest, replaces_release))
     try:

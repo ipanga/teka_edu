@@ -207,7 +207,8 @@ class OfflineBase(unittest.TestCase):
             web_archive_sha256=self.facts["web"]["archive_sha256"], web_image_id=self.facts["web"]["config_digest"],
             migrator_archive_sha256=self.facts["migrator"]["archive_sha256"],
             migrator_image_id=self.facts["migrator"]["config_digest"], ruleset_id=str(T.APPROVED_RULESET_ID),
-            release_scope="first-ovh-production", replaces_release=None, replaces_image=None, out=None)
+            release_scope="first-ovh-production", replaces_release=None, replaces_image=None, expected_final_tag=None,
+            out=None)
         values.update(over)
         return types.SimpleNamespace(**values)
 
@@ -698,6 +699,9 @@ PREV_IMAGE = "sha256:" + "f" * 64    # its web image ID as WEB `status` reports 
 SUBSEQUENT = "subsequent-ovh-production"
 
 
+TAG = "0031_v2_not_assessed"
+
+
 class SubsequentScopeTest(OfflineBase):
     """R45 (Phase 08.2): a later release by the signed route, bound to the exact release it replaces."""
 
@@ -719,7 +723,7 @@ class SubsequentScopeTest(OfflineBase):
     def write_sub(self, edit=None, **over):
         self.clear()
         values = dict(release_scope=SUBSEQUENT, replaces_release=PREV, replaces_image=PREV_IMAGE,
-                      statement=self.statement())
+                      statement=self.statement(), expected_final_tag=TAG)
         values.update(over)
         api = self.api(edit if edit is not None else self.lineage())
         return T.write_offline_approval(api, self.args(**values), now=self.now - 60)
@@ -737,13 +741,28 @@ class SubsequentScopeTest(OfflineBase):
         for op in ("load", "deploy"):
             result = self.verify(record_sha, operation=op)
             self.assertTrue(result["approved"])
-            self.assertEqual((result["release_scope"], result["replaces_release"], result["replaces_image"]),
-                             (SUBSEQUENT, PREV, PREV_IMAGE))
+            self.assertEqual((result["release_scope"], result["replaces_release"], result["replaces_image"],
+                              result["expected_final_tag"]), (SUBSEQUENT, PREV, PREV_IMAGE, TAG))
+        self.assertEqual(record["expected_final_tag"], TAG)
 
     def test_first_scope_outputs_the_none_sentinel(self):
         result = self.verify(self.approve())
-        self.assertEqual((result["release_scope"], result["replaces_release"], result["replaces_image"]),
-                         ("first-ovh-production", "none", "none"))
+        self.assertEqual((result["release_scope"], result["replaces_release"], result["replaces_image"],
+                          result["expected_final_tag"]), ("first-ovh-production", "none", "none", "none"))
+
+    def test_first_scope_may_bind_a_final_tag(self):
+        self.clear()
+        written = self.write(expected_final_tag=TAG)
+        sign(self.owner, written["offline_approval"])
+        self.assertEqual(self.record()["expected_final_tag"], TAG)
+        self.assertEqual(self.verify(written["offline_approval_sha256"])["expected_final_tag"], TAG)
+
+    def test_lineage_response_that_is_not_an_object_is_refused(self):
+        for body in ([], "ahead", None, 3):
+            with self.subTest(repr(body)):
+                def edit(table, body=body):
+                    table["/repos/%s/compare/%s...%s" % (R, PREV, SHA)] = body
+                self.assertIn("not an object", self.refused(self.write_sub, edit))
 
     def test_validity_is_still_at_most_24_hours(self):
         self.assertIn("24 h", self.refused(self.write_sub, valid_hours="25"))
@@ -765,6 +784,10 @@ class SubsequentScopeTest(OfflineBase):
             "statement lacks the replaced release": ({"statement": "OK %s" % SHA[:12]}, "replaces"),
             "replaced image is the new web image": ({"replaces_image": web["config_digest"]}, "being approved"),
             "replaced image is the new web manifest": ({"replaces_image": web["manifest_digest"]}, "being approved"),
+            "subsequent without a final tag": ({"expected_final_tag": None}, "--expected-final-tag"),
+            "final tag malformed": ({"expected_final_tag": "0031"}, "expected-final-tag"),
+            "final tag with a path": ({"expected_final_tag": "0031_x/../y"}, "expected-final-tag"),
+            "final tag uppercase": ({"expected_final_tag": "0031_V2"}, "expected-final-tag"),
         }
         for label, (over, message) in cases.items():
             with self.subTest(label):
@@ -804,6 +827,10 @@ class SubsequentScopeTest(OfflineBase):
                 web_image_id=self.facts["web"]["config_digest"]),
             "statement lacks the replaced release": lambda r: r.update(statement="OK %s" % SHA[:12]),
             "unknown scope": lambda r: r.update(release_scope="subsequent"),
+            "subsequent without a final tag": lambda r: r.pop("expected_final_tag"),
+            "final tag malformed": lambda r: r.update(expected_final_tag="31_v2"),
+            "final tag not text": lambda r: r.update(expected_final_tag=31),
+            "final tag with newline": lambda r: r.update(expected_final_tag="0031_v2\n"),
         }
         for label, edit in cases.items():
             with self.subTest(label):
@@ -831,7 +858,8 @@ class SubsequentScopeTest(OfflineBase):
              "--migrator-archive-sha256", self.facts["migrator"]["archive_sha256"],
              "--migrator-image-id", self.facts["migrator"]["config_digest"],
              "--ruleset-id", str(T.APPROVED_RULESET_ID), "--release-scope", SUBSEQUENT,
-             "--replaces-release", PREV, "--replaces-image", PREV_IMAGE], api=self.api(self.lineage()))
+             "--replaces-release", PREV, "--replaces-image", PREV_IMAGE, "--expected-final-tag", TAG],
+            api=self.api(self.lineage()))
         self.assertEqual(code, 0, err)
         written = json.loads(out)
         self.assertEqual((written["release_scope"], written["replaces_release"]), (SUBSEQUENT, PREV))
@@ -840,8 +868,8 @@ class SubsequentScopeTest(OfflineBase):
         code, _o, err = fixtures.run_tool(PositiveTest.cli(self, written["offline_approval_sha256"], outputs))
         self.assertEqual(code, 0, err)
         values = dict(line.split("=", 1) for line in read_text(outputs).splitlines())
-        self.assertEqual((values["release_scope"], values["replaces_release"], values["replaces_image"]),
-                         (SUBSEQUENT, PREV, PREV_IMAGE))
+        self.assertEqual((values["release_scope"], values["replaces_release"], values["replaces_image"],
+                          values["expected_final_tag"]), (SUBSEQUENT, PREV, PREV_IMAGE, TAG))
         # the CLI without --release-scope is a usage error (never defaulted to either scope)
         self.clear()
         parser = T.build_parser()

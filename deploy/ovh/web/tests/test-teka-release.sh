@@ -428,6 +428,7 @@ release_scope=first-ovh-production
 release_sha=$1
 replaces_image=none
 replaces_release=none
+expected_final_tag=none
 web_archive_sha256=$(h 8 64)
 web_config_digest=$2
 web_manifest_digest=$3
@@ -435,10 +436,11 @@ web_operation=load
 OFFLINE
   rm -f "$F/verifier.exit" "$F/verifier.exit.load" "$F/verifier.exit.deploy"
 }
-osub() { # sha web_id web_man mig_id mig_man record-hash replaced-release replaced-image [scope]: a subsequent-scope record
+osub() { # sha web_id web_man mig_id mig_man record-hash replaced-release replaced-image [scope] [final tag]: a subsequent-scope record
   ooutputs "$1" "$2" "$3" "$4" "$5" true false "$6"
   sed -i -e "s/^release_scope=.*/release_scope=${9:-subsequent-ovh-production}/" -e "s/^replaces_release=.*/replaces_release=$7/" \
-    -e "s/^replaces_image=.*/replaces_image=$8/" "$F/verifier.offline.outputs"
+    -e "s/^replaces_image=.*/replaces_image=$8/" -e "s/^expected_final_tag=.*/expected_final_tag=${10:-0031_v2_not_assessed}/" \
+    "$F/verifier.offline.outputs"
 }
 oo_for() { cp "$F/verifier.offline.outputs" "$F/verifier.offline.outputs.$1"; } # pin the current outputs to record $1
 oload() { rel load "$IN/$1" "$1" "--offline-approval-sha256=${2:-$OFFH}" ${3:-}; }
@@ -554,6 +556,11 @@ ok "evidence: replaces A" [ "$(kv "$R/releases/approved/$SHA_B.env" REPLACES_REL
 ok "evidence: replaces A's image" [ "$(kv "$R/releases/approved/$SHA_B.env" REPLACES_IMAGE)" = "$WEB_A" ]
 ok "evidence of A untouched" [ "$(kv "$R/releases/approved/$SHA_A.env" RELEASE_SCOPE)" = first-ovh-production ]
 ok "audit names the scope" grep -q "release_scope=subsequent-ovh-production replaces=$SHA_A" "$R/releases/audit.log"
+ok "evidence: signed final migration tag" [ "$(kv "$R/releases/approved/$SHA_B.env" EXPECTED_FINAL_TAG)" = 0031_v2_not_assessed ]
+ok "evidence of A: no final tag signed (none)" [ "$(kv "$R/releases/approved/$SHA_A.env" EXPECTED_FINAL_TAG)" = none ]
+cp "$F/verifier.offline.outputs.$OFFH2" /tmp/oo.keep; sed -i 's/^expected_final_tag=.*/expected_final_tag=0030_v2_player/' "$F/verifier.offline.outputs.$OFFH2"
+odeployb; ok "deploy-time final tag differing from the loaded evidence refused" [ "$RC" = 1 ]; ok "tag differs message" has "differs from the one recorded at load"
+ok "tag refusal: deploy not consumed" [ ! -e "$C/$OFFH2.deploy" ]; cp /tmp/oo.keep "$F/verifier.offline.outputs.$OFFH2"
 odeployb --dry-run; ok "subsequent dry-run deploy ok" [ "$RC" = 0 ]; ok "dry run: no deploy marker" [ ! -e "$C/$OFFH2.deploy" ]
 odeployb; ok "subsequent deploy of B ok" [ "$RC" = 0 ]; ok "B runs" ctr_is "$WEB_B"; ok "current = B" cur_is "$SHA_B" "$WEB_B"
 ok "deploy re-verified the deploy operation" grep -q -- "--offline-approval-sha256 $OFFH2 .*--web-operation deploy" "$F/python.log"
@@ -602,6 +609,12 @@ osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WE
 oload "$SHA_B" "$OFFH2"; ok "unknown scope refused" [ "$RC" = 1 ]; ok "unknown message" has "unknown release scope"
 osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; sed -i '/^release_scope=/d' "$F/verifier.offline.outputs"; oo_for "$OFFH2"
 oload "$SHA_B" "$OFFH2"; ok "output without a scope refused" [ "$RC" = 1 ]; ok "missing-scope message" has "lacks the release scope"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A" subsequent-ovh-production none; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "subsequent record without a signed final tag refused" [ "$RC" = 1 ]; ok "final-tag message" has "expected final migration tag"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A" subsequent-ovh-production '0031_x;rm'; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "malformed final tag refused" [ "$RC" = 1 ]
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; sed -i '/^expected_final_tag=/d' "$F/verifier.offline.outputs"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "output without a final tag refused" [ "$RC" = 1 ]; ok "missing-tag message" has "lacks expected_final_tag"
 ok "no refusal loaded an image" no_load; ok "no refusal consumed" [ ! -e "$C/$OFFH2.load" ]; ok "A still runs" ctr_is "$WEB_A"
 end_scenario r45-refusals
 
@@ -751,6 +764,12 @@ reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
 echo "approval_kind=owner_offline_signed" >> "$F/verifier.outputs"
 load_ok "$SHA_A"; ok "GitHub mode: output with an offline kind refused" [ "$RC" = 1 ]; ok "fall-through message" has "no fall-through"
 ok "nothing loaded" no_load
+for k in release_scope replaces_release replaces_image expected_final_tag; do
+  reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+  echo "$k=none" >> "$F/verifier.outputs"
+  load_ok "$SHA_A"; ok "GitHub mode: output with the offline scope key $k refused" [ "$RC" = 1 ]; ok "$k: fall-through message" has "offline-approval key $k"
+  ok "$k: nothing loaded" no_load
+done
 reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
 echo "approval_record_sha256=$APPROVAL" >> "$F/verifier.offline.outputs"
 oload "$SHA_A"; ok "signed mode: output also naming a GitHub record refused" [ "$RC" = 1 ]
@@ -1125,6 +1144,29 @@ mkdir "$R/releases/.lock"; mig -- verify; ok "refused while a web release operat
 mkdir "$R/releases/.dbops-lock"; mig -- verify; ok "refused while another database operation runs" [ "$RC" = 1 ]; rmdir "$R/releases/.dbops-lock"
 ok "no refused attempt launched a container" [ "$(runs)" = "$n" ]
 end_scenario b1-migrator
+
+scenario "R45 MINOR-1 dbops: migrate must use exactly the final migration tag the owner signed"
+dbops_setup
+EV=$R/releases/approved/$SHA_A.env
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag 0099_anything; ok "evidence without a signed tag: run.ts's own check only" [ "$RC" = 0 ]
+echo "EXPECTED_FINAL_TAG=0031_v2_not_assessed" >> "$EV"; n=$(runs)
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag 0030_v2_player; ok "another tag than the signed one refused" [ "$RC" = 1 ]; ok "tag message" has "differs from the tag the owner signed"
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag=0030_v2_player; ok "= form with another tag refused" [ "$RC" = 1 ]
+mig -- migrate --backup-sha256="$(h 1 64)"; ok "migrate without a tag refused" [ "$RC" = 1 ]; ok "exactly-one message" has "exactly one --expect-final-tag"
+mig -- migrate --expect-final-tag 0031_v2_not_assessed --expect-final-tag 0030_v2_player; ok "two tags refused" [ "$RC" = 1 ]
+mig --dry-run -- migrate --expect-final-tag 0030_v2_player; ok "dry run refuses a wrong tag too" [ "$RC" = 1 ]
+ok "no refusal launched a container" [ "$(runs)" = "$n" ]
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag 0031_v2_not_assessed; ok "the signed tag runs" [ "$RC" = 0 ]; ok "one launch" [ "$(runs)" = $((n + 1)) ]
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag=0031_v2_not_assessed; ok "the signed tag (= form) runs" [ "$RC" = 0 ]
+mig -- verify; ok "other run.ts commands are unaffected" [ "$RC" = 0 ]
+ok "dbops lock released after the refusals" [ ! -d "$R/releases/.dbops-lock" ]
+sed -i 's/^EXPECTED_FINAL_TAG=.*/EXPECTED_FINAL_TAG=..\/x/' "$EV"; n=$(runs)
+mig -- migrate --expect-final-tag ../x; ok "invalid evidence tag refused" [ "$RC" = 1 ]
+sed -i '/^EXPECTED_FINAL_TAG=/d' "$EV"; echo "RELEASE_SCOPE=subsequent-ovh-production" >> "$EV"
+mig -- verify; ok "subsequent evidence without a signed tag refused" [ "$RC" = 1 ]; ok "lacks message" has "lacks the signed EXPECTED_FINAL_TAG"
+ok "no invalid-evidence run launched" [ "$(runs)" = "$n" ]
+sed -i '/^RELEASE_SCOPE=/d' "$EV"
+end_scenario r45-final-tag-dbops
 
 scenario "B1 dbops: the V2 operator gets only a verified input directory and the validated media store"
 dbops_setup
