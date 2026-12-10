@@ -95,16 +95,28 @@ class R50Tests(unittest.TestCase):
         rc, res = self.run_cli("verify-record", out, "--input-dir", self.inp)
         self.assertEqual(rc, 1)
         self.assertIn("test_mode_record_never_acceptable", res["problems"])
-        # the same record as if made on the real clock: acceptable, until an input changes
+        # an edited verdict or statistic is refused (the record must equal its recomputation)
+        for edit in (lambda r: r.update(verdictProposal="PARTIAL"), lambda r: r["queries"]["Q1"]["series"][0].update(samples=1)):
+            bad = json.loads(json.dumps(dict(rec, testMode=False)))
+            edit(bad)
+            self.assertIn("record_differs_from_recomputation", r50.verify_record(bad, self.inp, r50.parse_utc("2026-12-20T00:00:00Z")))
+        self.assertIn("captured_in_the_future", r50.verify_record(dict(rec, testMode=False), self.inp, r50.parse_utc("2026-12-12T15:00:00Z")))
+        self.assertIn("required_input_missing:Q1", r50.verify_record(dict(rec, testMode=False, inputs={}), self.inp, r50.parse_utc("2026-12-20T00:00:00Z")))
+        # LIMITATION (recorded): a test record with testMode flipped equals a real capture at that instant; provenance
+        # of the inputs is the owner's export session, not this check. The same record as if made on the real clock:
+        # acceptable, until an input changes
         rec["testMode"] = False
         p2 = os.path.join(self.d, "rec2.json")
         with open(p2, "w") as fh:
             json.dump(rec, fh)
-        self.assertEqual(self.run_cli("verify-record", p2, "--input-dir", self.inp)[0], 0)
+        later = r50.parse_utc("2026-12-20T00:00:00Z")
+        self.assertEqual(r50.verify_record(self.load(p2), self.inp, later), [])
+        rc, res = self.run_cli("verify-record", p2, "--input-dir", self.inp)  # real clock today: still in the future?
+        if dt.datetime.now(dt.timezone.utc) < r50.NOT_BEFORE:
+            self.assertIn("captured_in_the_future", res["problems"])
         with open(os.path.join(self.inp, "Q1.json"), "a") as fh:
             fh.write(" ")
-        rc, res = self.run_cli("verify-record", p2, "--input-dir", self.inp)
-        self.assertIn("input_changed_or_missing:Q1", res["problems"])
+        self.assertIn("input_changed_or_missing:Q1", r50.verify_record(self.load(p2), self.inp, later))
 
     def test_partial_history_is_recorded_not_extrapolated(self):
         now = "2026-12-13T00:00:00Z"

@@ -106,6 +106,7 @@ class MediaCoverageTest(unittest.TestCase):
             self.assertEqual(cov.main(["--repo", REPO, "--required-media", self.req(["not-a-digest"])]), 2)
             self.assertEqual(cov.main(["--repo", REPO, "--emit-required-media", os.path.join(self.d, "o.txt")]), 2)
             self.assertEqual(cov.main(["--repo", REPO, "--media-snapshot", os.path.join(self.d, "missing.json")]), 2)
+            self.assertEqual(cov.main(["--repo", REPO, "--media-snapshot", self.snap([self.a], [self.a])]), 2)  # no required source
 
     def test_db_sql_is_read_only(self):
         self.assertIn("default_transaction_read_only = on", cov.DB_SQL)

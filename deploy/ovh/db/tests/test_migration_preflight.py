@@ -12,7 +12,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 
 
 def opts(**kw):
-    return argparse.Namespace(**dict({"expect_applied": None, "expect_final_tag": None, "expect_purpose": None}, **kw))
+    return argparse.Namespace(**dict({"expect_applied": None, "expect_final_tag": None, "expect_purpose": None, "allow_empty": False}, **kw))
 
 
 def state(n, tree, **kw):
@@ -54,6 +54,13 @@ class PreflightTests(unittest.TestCase):
             s["locks"][k] = 1
             self.assertTrue(pf.judge(s, t, opts())["blockers"], k)
 
+    def test_empty_journal_and_same_file_compare(self):
+        self.assertIn("target_has_no_migration_journal", pf.judge(state(0, self.tree), self.tree, opts())["blockers"])
+        self.assertNotIn("target_has_no_migration_journal", pf.judge(state(0, self.tree), self.tree, opts(allow_empty=True))["blockers"])
+        s = {"journal": [], "schemas": [], "database": "x", "capturedAt": "2026-01-01T00:00:00Z",
+             "v1": {"schemaDigest": "d", "functions": {}, "rowCounts": {}, "rowDigests": {}}}
+        self.assertIn("before_is_not_earlier_than_after", pf.compare({"state": s}, {"state": s})["problems"])
+
     def test_v1_touch_scan(self):
         sql = ("CREATE TABLE teka_v2.x (id int);\n--> statement-breakpoint\nALTER TABLE public.household ADD COLUMN y int;\n"
                "GRANT USAGE ON SCHEMA teka_v2 TO teka_app;\nUPDATE auth_user SET name = 'x';\nCREATE FUNCTION teka_v2.f() RETURNS int "
@@ -72,17 +79,20 @@ class PreflightTests(unittest.TestCase):
         self.assertTrue(all(h.upper().startswith(("GRANT ", "REVOKE ")) for h in flagged["0029_v2_security_admin"]))
 
     def test_compare(self):
-        base = {"journal": [{"hash": "a", "when": 1}], "schemas": ["public"],
-                "v1": {"schemaDigest": "d", "functions": {"f()": "x acl:1", "g()": "y acl:1"}, "rowCounts": {"public.t": 3}}}
-        after = {"journal": [{"hash": "a", "when": 1}, {"hash": "b", "when": 2}], "schemas": ["public", "teka_v2"],
-                 "v1": {"schemaDigest": "d", "functions": {"f()": "x acl:2", "g()": "y acl:1", "h()": "z acl:1"}, "rowCounts": {"public.t": 3}}}
+        base = {"journal": [{"hash": "a", "when": 1}], "schemas": ["public"], "database": "x", "capturedAt": "2026-01-01T00:00:00Z",
+                "v1": {"schemaDigest": "d", "functions": {"f()": "x acl:1", "g()": "y acl:1"}, "rowCounts": {"public.t": 3}, "rowDigests": {"public.t": "m"}}}
+        after = {"journal": [{"hash": "a", "when": 1}, {"hash": "b", "when": 2}], "schemas": ["public", "teka_v2"], "database": "x",
+                 "capturedAt": "2026-01-01T00:01:00Z",
+                 "v1": {"schemaDigest": "d", "functions": {"f()": "x acl:2", "g()": "y acl:1", "h()": "z acl:1"}, "rowCounts": {"public.t": 3},
+                        "rowDigests": {"public.t": "m"}}}
         r = pf.compare({"state": base}, {"state": after})
         self.assertFalse(r["v1Unchanged"])
         self.assertEqual(r["publicFunctionsAdded"], ["h()"])
         r = pf.compare({"state": base}, {"state": after}, accept_acl=("f()",))
         self.assertTrue(r["v1Unchanged"], r)
         for mut in (lambda v: v.update(schemaDigest="e"), lambda v: v["functions"].update({"g()": "w acl:1"}),
-                    lambda v: v["functions"].pop("g()"), lambda v: v["rowCounts"].update({"public.t": 4})):
+                    lambda v: v["functions"].pop("g()"), lambda v: v["rowCounts"].update({"public.t": 4}),
+                    lambda v: v["rowDigests"].update({"public.t": "n"})):
             import copy
             a2 = copy.deepcopy(after)
             mut(a2["v1"])

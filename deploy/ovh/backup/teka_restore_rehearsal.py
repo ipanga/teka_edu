@@ -161,6 +161,7 @@ V2_STATE_SQL = r"""\set ON_ERROR_STOP on
 \pset pager off
 BEGIN TRANSACTION READ ONLY;
 SELECT pg_catalog.count(*) AS v2_schemas FROM pg_catalog.pg_namespace WHERE nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release') \gset
+SELECT pg_catalog.count(*) AS superadmin FROM pg_catalog.pg_namespace WHERE nspname = 'teka_superadmin' \gset
 SELECT (:v2_schemas = 3 AND pg_catalog.to_regclass('teka_v2.runtime_toggle') IS NOT NULL
         AND pg_catalog.to_regclass('teka_v2_pilot.runtime_toggle') IS NOT NULL
         AND pg_catalog.to_regclass('teka_v2_release.runtime_toggle') IS NOT NULL) AS has_switches \gset
@@ -169,7 +170,7 @@ SELECT pg_catalog.count(*) AS bool_cols FROM pg_catalog.pg_attribute a JOIN pg_c
   JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
  WHERE c.relname = 'runtime_toggle' AND n.nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release')
    AND a.attnum > 0 AND NOT a.attisdropped AND a.atttypid = 'pg_catalog.bool'::pg_catalog.regtype \gset
-SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'switch_columns', :bool_cols,
+SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'superadmin', :superadmin, 'switch_columns', :bool_cols,
   'switches_on', (SELECT pg_catalog.count(*) FROM (
       SELECT (pg_catalog.jsonb_each_text(pg_catalog.to_jsonb(t))).value AS v FROM teka_v2.runtime_toggle t
       UNION ALL SELECT (pg_catalog.jsonb_each_text(pg_catalog.to_jsonb(t))).value FROM teka_v2_pilot.runtime_toggle t
@@ -179,7 +180,7 @@ SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'switch_columns',
   'admitted_households', (SELECT pg_catalog.count(*) FROM teka_v2_release.pilot_household h WHERE h.revoked_at IS NULL),
   'canonical_db', teka_v2_release.canonical_db());
 \else
-SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'switch_columns', 0, 'switches_on', 0, 'toggle_rows', 0);
+SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'superadmin', :superadmin, 'switch_columns', 0, 'switches_on', 0, 'toggle_rows', 0);
 \endif
 COMMIT;
 """
@@ -485,7 +486,7 @@ class Rehearsal:
         transaction). A V1 backup (no V2 schema) is left as it is; any other V2 schema set fails closed (TR031)."""
         before = self.v2_state()
         self.ev["v2"] = {"restored": before}
-        if before.get("v2_schemas") == 0:
+        if before.get("v2_schemas") == 0 and not before.get("superadmin"):
             self.ev["v2"]["after"] = before
             return
         t0 = time.monotonic()
@@ -499,7 +500,7 @@ class Rehearsal:
         after = (v2 or {}).get("after") if v2 else None
         if not isinstance(after, dict):
             problems.append("V2 switch state of the restored copy was not established")
-        elif after.get("v2_schemas") not in (0, 3):
+        elif after.get("v2_schemas") not in (0, 3) or (after.get("v2_schemas") == 0 and after.get("superadmin")):
             problems.append("restored copy holds an unreviewed V2 schema set")
         elif after.get("v2_schemas") == 3 and (after.get("switches_on") != 0 or after.get("toggle_rows") != 3
                                                 or after.get("canonical_db") is not False):

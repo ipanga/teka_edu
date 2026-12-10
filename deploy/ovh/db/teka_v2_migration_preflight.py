@@ -20,7 +20,8 @@ Checks (one JSON document; exit 0 = no blocker, 1 = a blocker is listed, 2 = usa
             (counts only, never a query text or a user name), the longest open transaction age.
   sizes     database size, per-schema relation sizes (bytes).
   v1        a fingerprint of the V1 schema (public + drizzle): a digest of every column, constraint, index, trigger,
-            policy and RLS flag, a per-function digest of public functions (body, config, security definer,
+            policy, RLS flag, relation owner/ACL, column ACL, view definition and enum value, an md5 of every public
+            table's rows (text form, ordered), a per-function digest of public functions (body, config, security definer,
             volatility, owner, ACL) and the exact row count of each public table. `--compare` of two runs (before /
             after the migration) proves the V1 tables, rows and existing functions unchanged; public functions ADDED
             by a migration are listed (additive), a changed or removed one is a problem, and a privilege-only change
@@ -108,11 +109,23 @@ SELECT pg_catalog.json_build_object(
            FROM pg_catalog.pg_policies p WHERE p.schemaname IN ('public', 'drizzle')
          UNION ALL SELECT pg_catalog.format('rls %s.%s %s %s', n.nspname, r.relname, r.relrowsecurity, r.relforcerowsecurity)
            FROM pg_catalog.pg_class r JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
-          WHERE n.nspname IN ('public', 'drizzle') AND r.relkind IN ('r', 'p')) x),
+          WHERE n.nspname IN ('public', 'drizzle') AND r.relkind IN ('r', 'p')
+         UNION ALL SELECT pg_catalog.format('rel %s.%s %s %s %s', n.nspname, r.relname, r.relkind, pg_catalog.pg_get_userbyid(r.relowner), coalesce(r.relacl::text, ''))
+           FROM pg_catalog.pg_class r JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
+          WHERE n.nspname IN ('public', 'drizzle') AND r.relkind IN ('r', 'p', 'v', 'm', 'S')
+         UNION ALL SELECT pg_catalog.format('colacl %s.%s.%s %s', n.nspname, r.relname, a.attname, a.attacl::text)
+           FROM pg_catalog.pg_attribute a JOIN pg_catalog.pg_class r ON r.oid = a.attrelid JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
+          WHERE n.nspname IN ('public', 'drizzle') AND a.attacl IS NOT NULL AND NOT a.attisdropped
+         UNION ALL SELECT pg_catalog.format('view %s.%s %s', v.schemaname, v.viewname, pg_catalog.md5(v.definition))
+           FROM pg_catalog.pg_views v WHERE v.schemaname IN ('public', 'drizzle')
+         UNION ALL SELECT pg_catalog.format('enum %s.%s %s %s', n.nspname, t.typname, e.enumsortorder, e.enumlabel)
+           FROM pg_catalog.pg_enum e JOIN pg_catalog.pg_type t ON t.oid = e.enumtypid JOIN pg_catalog.pg_namespace n ON n.oid = t.typnamespace
+          WHERE n.nspname IN ('public', 'drizzle')) x),
      'publicTables', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_tables WHERE schemaname = 'public'),
      'functions', (SELECT coalesce(pg_catalog.json_object_agg(p.oid::regprocedure::text,
                            pg_catalog.md5(p.prosrc || '|' || coalesce(pg_catalog.array_to_string(p.proconfig, ','), '') || '|' || p.prosecdef::text
-                                          || '|' || p.provolatile::text || '|' || pg_catalog.pg_get_userbyid(p.proowner)::text)
+                                          || '|' || p.provolatile::text || '|' || pg_catalog.pg_get_userbyid(p.proowner)::text
+                                          || '|' || p.prorettype::regtype::text || '|' || p.proisstrict::text || '|' || p.proparallel::text || '|' || p.prolang::text)
                            || ' acl:' || pg_catalog.md5(coalesce(p.proacl::text, '')) ORDER BY p.oid::regprocedure::text), '{}')
                     FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public')),
   'capturedAt', pg_catalog.to_char(pg_catalog.clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'));
@@ -198,14 +211,18 @@ def capture(dbname):
     for t in tables:
         if not re.match(r"^[a-z_][a-z0-9_]*\Z", t):
             raise RuntimeError("table_name_shape")
-    counts = {}
+    counts, digests = {}, {}
     if tables:
-        script = COUNTS_PREFIX + "".join("SELECT 'public.%s', pg_catalog.count(*) FROM public.\"%s\";\n" % (t, t) for t in tables) + "COMMIT;\n"
+        script = COUNTS_PREFIX + "".join(
+            "SELECT 'public.%s', pg_catalog.count(*), pg_catalog.md5(coalesce(pg_catalog.string_agg(x::text, E'\\n' ORDER BY x::text), '')) FROM public.\"%s\" x;\n"
+            % (t, t) for t in tables) + "COMMIT;\n"
         for l in psql(dbname, script, timeout=600).splitlines():
-            if "|" in l:
-                k, v = l.split("|", 1)
+            if l.count("|") == 2:
+                k, v, d = l.split("|")
                 counts[k] = int(v)
+                digests[k] = d
     state["v1"]["rowCounts"] = counts
+    state["v1"]["rowDigests"] = digests  # md5 of every row's text form, per table: content, not only counts
     return state
 
 
@@ -222,6 +239,8 @@ def judge(state, tree, opts):
     whens = [tree[i]["when"] for i in range(min(n, len(tree))) if applied[i].get("when") != tree[i]["when"]]
     if whens:
         warnings.append("applied_when_differs:%d" % len(whens))
+    if n == 0 and not getattr(opts, "allow_empty", False):
+        blockers.append("target_has_no_migration_journal")
     head = tree[n - 1]["tag"] if 0 < n <= len(tree) else None
     pending = [c for c in tree[n:]] if n <= len(tree) else []
     if opts.expect_applied and head != opts.expect_applied:
@@ -269,6 +288,17 @@ def compare(before, after, accept_acl=()):
     diff = sorted(t for t in set(rb) | set(ra) if rb.get(t) != ra.get(t))
     if diff:
         problems.append("v1_row_counts_changed:" + ",".join(diff))
+    db_, da_ = b["v1"].get("rowDigests"), a["v1"].get("rowDigests")
+    if db_ is None or da_ is None:
+        problems.append("row_digests_missing")
+    else:
+        cd = sorted(t for t in set(db_) | set(da_) if db_.get(t) != da_.get(t))
+        if cd:
+            problems.append("v1_row_content_changed:" + ",".join(cd))
+    if b.get("database") != a.get("database"):
+        problems.append("different_databases")
+    if not (b.get("capturedAt", "") < a.get("capturedAt", "")):
+        problems.append("before_is_not_earlier_than_after")
     jb, ja = b.get("journal") or [], a.get("journal") or []
     if ja[:len(jb)] != jb:
         problems.append("journal_prefix_changed")
@@ -286,6 +316,7 @@ def main(argv=None):
     ap.add_argument("--expect-final-tag")
     ap.add_argument("--expect-purpose")
     ap.add_argument("--out")
+    ap.add_argument("--allow-empty", action="store_true", help="a target without any migration journal (a fresh database)")
     ap.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"))
     ap.add_argument("--accept-privilege-change", action="append", default=[],
                     help="a public function whose privileges (only) a reviewed migration changes, e.g. 'teka_ctx_user()' (0029)")
@@ -299,8 +330,10 @@ def main(argv=None):
         return 2
     try:
         tree = chain(a.repo)
+        if not tree:
+            raise ValueError("empty_journal")
         state = capture(a.dbname)
-    except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
+    except (RuntimeError, ValueError, OSError, KeyError, IndexError, subprocess.TimeoutExpired) as e:
         print(json.dumps({"schema": SCHEMA, "error": str(e) if isinstance(e, (RuntimeError, ValueError)) else type(e).__name__}))
         return 2
     res = {"schema": SCHEMA, "state": state, "result": judge(state, tree, a)}

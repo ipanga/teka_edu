@@ -99,7 +99,9 @@ def db_read(dbname):
     for line in r.stdout.splitlines():
         if line.startswith("T "):
             tables.append(line[2:].strip())
-        elif line.startswith("M ") and HEX64.match(line[2:].strip()):
+        elif line.startswith("M "):
+            if not HEX64.match(line[2:].strip()):
+                raise RuntimeError("db_media_digest_shape")
             media.append(line[2:].strip())
     return tables, media
 
@@ -107,7 +109,9 @@ def db_read(dbname):
 def media_gaps(required, snapshot_path):
     with open(snapshot_path, encoding="utf-8") as fh:
         snap = json.load(fh)
-    dirs = {d.get("digest") for d in snap.get("manifestDirs", [])}
+    if not isinstance(snap, dict) or not isinstance(snap.get("manifestDirs"), list) or not all(isinstance(d, dict) for d in snap["manifestDirs"]):
+        raise ValueError("media_snapshot_shape")
+    dirs = {d.get("digest") for d in snap["manifestDirs"]}
     gaps = {"required_media_not_in_snapshot": sorted(set(required) - dirs),
             "required_media_not_pinned_by_snapshot": sorted(set(required) - set(snap.get("requiredDigests") or []))}
     info = {"mediaSnapshot": os.path.basename(snapshot_path), "mediaSnapshotDirs": len(dirs), "requiredMedia": len(set(required)),
@@ -170,6 +174,9 @@ def main(argv=None):
         if val and not os.path.isfile(val):
             print(json.dumps({"error": "%s_not_found" % opt}))
             return 2
+    if a.media_snapshot and not (a.db or a.required_media):
+        print(json.dumps({"error": "media_snapshot_needs_db_or_required_media"}))
+        return 2
     if a.emit_required_media and not a.db:
         print(json.dumps({"error": "emit_requires_db"}))
         return 2

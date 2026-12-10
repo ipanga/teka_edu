@@ -178,6 +178,7 @@ class V2DisabledAfterRestoreTests(unittest.TestCase):
             with self.subTest(change):
                 self.assertTrue(any("V2 disabled" in p for p in self.judge(dict(off, **change))))
         self.assertTrue(any("unreviewed V2 schema set" in p for p in self.judge(dict(off, v2_schemas=1))))
+        self.assertTrue(any("unreviewed V2 schema set" in p for p in self.judge({"v2_schemas": 0, "superadmin": 1, "switches_on": 0, "toggle_rows": 0})))
         self.r.ev.pop("v2", None)
         self.assertTrue(any("not established" in p for p in self.r.judge(self.ident)))
 

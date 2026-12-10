@@ -39,6 +39,8 @@ class ComposeProtection(unittest.TestCase):
             y = "\n".join(code_lines(read(f)))
             self.assertIsNone(NEIGHBOURS.search(y), f)
             self.assertNotRegex(y, r"(?m)^volumes:", f)  # no named (top-level) volume anywhere
+            self.assertNotRegex(y, r"network_mode|privileged|pid: host|ipc: host", f)
+            self.assertGreaterEqual(len(re.findall(r"(?m)^  ([a-z0-9-]+):\n    external: true", y)), 1 if "networks:" in y else 0, f)
             for m in re.finditer(r"(?m)^  ([a-z0-9-]+):\n    external: true", y):
                 self.assertIn(m.group(1), ("edge", "teka-prod-db-egress"), (f, m.group(1)))
         v2 = read("compose.v2-release.yaml")
@@ -53,12 +55,12 @@ class ComposeProtection(unittest.TestCase):
 
 
 class ScriptProtection(unittest.TestCase):
-    TOOLS = ("web/teka-release.sh", "web/teka-dbops.sh", "backup/teka-db-snapshot-job.sh", "rehearsal/rehearse.sh")
+    TOOLS = ("web/teka-release.sh", "web/teka-dbops.sh", "backup/teka-db-snapshot-job.sh")  # rehearsal/rehearse.sh: local rig, not a production tool
     DESTRUCTIVE = re.compile(r"\b(system\s+prune|volume\s+(rm|prune)|network\s+(rm|prune)|image\s+(rm|prune)|rmi\b|compose\b[^\n]*\s(down|rm)\b|"
                              r"DROP\s+DATABASE|ALTER\s+SYSTEM|systemctl\s+(stop|disable|restart)\s+(?!teka))", re.I)
 
     def test_release_and_db_tools_never_name_a_neighbour_or_a_destructive_verb(self):
-        for f in self.TOOLS[:3]:
+        for f in self.TOOLS:
             code = "\n".join(code_lines(read(f)))
             self.assertIsNone(NEIGHBOURS.search(code), f)
             m = self.DESTRUCTIVE.search(code)

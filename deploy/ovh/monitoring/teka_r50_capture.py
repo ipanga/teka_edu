@@ -215,8 +215,12 @@ def capture(input_dir, now, test_mode):
     return rec
 
 
-def verify_record(rec, input_dir):
+def verify_record(rec, input_dir, real_now=None):
+    """The record must be EXACTLY what `capture` computes from the same inputs at the recorded instant (so no field can
+    be edited), every required query must be present, and the instant must not be in the future. Provenance of the
+    inputs (the owner's export session) is outside this check."""
     problems = []
+    real_now = real_now or dt.datetime.now(dt.timezone.utc)
     if rec.get("schema") != SCHEMA:
         problems.append("schema")
     if rec.get("testMode") is not False:
@@ -232,10 +236,26 @@ def verify_record(rec, input_dir):
         problems.append("window_shorter_than_14_days")
     if rec.get("extrapolated") is not False:
         problems.append("extrapolated")
+    if cap > real_now:
+        problems.append("captured_in_the_future")
+    for q in PROMQL:
+        if q["required"] and q["id"] not in (rec.get("inputs") or {}):
+            problems.append("required_input_missing:%s" % q["id"])
     for k, v in (rec.get("inputs") or {}).items():
-        p = os.path.join(input_dir, v.get("file", ""))
+        f = v.get("file", "") if isinstance(v, dict) else ""
+        if not f or os.path.basename(f) != f:
+            problems.append("input_file_name:%s" % k)
+            continue
+        p = os.path.join(input_dir, f)
         if not os.path.isfile(p) or sha256_file(p) != v.get("sha256"):
             problems.append("input_changed_or_missing:%s" % k)
+    if not problems and cap >= NOT_BEFORE:
+        try:
+            again = capture(input_dir, cap, False)
+        except (Refused, OSError, ValueError, KeyError) as e:
+            return problems + ["recompute_failed:%s" % type(e).__name__]
+        if json.loads(json.dumps(again, sort_keys=True)) != json.loads(json.dumps(rec, sort_keys=True)):
+            problems.append("record_differs_from_recomputation")
     return problems
 
 
