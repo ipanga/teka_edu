@@ -12,7 +12,10 @@ BK = os.path.dirname(HERE)
 sys.path.insert(0, BK)
 import teka_db_recovery as b  # noqa: E402
 
-FENCED_PLAN_SHA = "8684b43f3d3fdad050af68ce78cf688f145ae29ed606777e822cf224dfe7387a"  # unchanged since 2c308db
+# The V1 part (teka-recovery-reconcile/2) is pinned UNCHANGED since 2c308db; Phase 08.2 (R61) appends the V2 part
+# (a no-op on a V1 database) and the whole fenced plan becomes teka-recovery-reconcile/3.
+FENCED_PLAN_V1_SHA = "8684b43f3d3fdad050af68ce78cf688f145ae29ed606777e822cf224dfe7387a"
+FENCED_PLAN_SHA = "7349cfe414f9a29ee1ffbd2b34869e92bf69e7d445627c727958dd2d415dbdf4"
 H = "ab" * 32
 
 
@@ -41,6 +44,9 @@ class TestPlans(unittest.TestCase):
         self.assertEqual(b.plan_sha256(), FENCED_PLAN_SHA)
         self.assertEqual(b.plan_sha256(b.PLAN_ID), FENCED_PLAN_SHA)
         self.assertEqual(b.PLAN_SQL[b.PLAN_ID], b.RECONCILE_SQL)
+        self.assertEqual(b.sha256_bytes(b.RECONCILE_SQL_V1.encode("utf-8")), FENCED_PLAN_V1_SHA)
+        self.assertEqual(b.RECONCILE_SQL, b.RECONCILE_SQL_V1 + b.V2_RECONCILE_SQL)
+        self.assertEqual(b.PLAN_ID, "teka-recovery-reconcile/3")
         self.assertEqual(b.TARGET_STATEMENT, "I authorise one adoption of this fenced recovery point into this empty target.")
 
     def test_lost_plan_is_reconcile_plus_fixed_reset(self):

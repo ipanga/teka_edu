@@ -489,22 +489,30 @@ class TestArchiveInventory(unittest.TestCase):
         with self.assertRaises(b.Refused):
             b.select_archive_data(toc(*(self.good() + ["17; 0 1 TABLE DATA other x teka_migrator"])), self.T, self.S)
 
-    def test_v2_schema_data_is_refused_not_dropped(self):
-        """R61 characterization (Phase 08.2): the broker's data and content scope is public + drizzle only (TOC_DATA,
-        INVENTORY_SQL, COLUMNS_SQL, _NS). pg_dump writes a TABLE DATA entry for every table, empty or not, so an
-        archive of any database at 0024+ carries teka_v2 / teka_v2_pilot / teka_v2_release / teka_superadmin entries.
-        They are REFUSED (fail-closed): V2 learner data is never silently left out of an adopted database, but the
-        FENCED / LOST-SOURCE adoption cannot complete for a V2 database until the scope is extended and reviewed."""
-        for schema in ("teka_v2", "teka_v2_pilot", "teka_v2_release", "teka_superadmin"):
+    def test_v2_archive_entries_against_v1_and_v2_references(self):
+        """R61 (Phase 08.2): the data scope now includes the reviewed V2 schemas. A V1 reference still refuses every V2
+        entry (it is not in the reference inventory: V1 archives keep every refusal); a V2 reference accepts exactly its
+        V2 entries; a schema outside the reviewed scope stays refused by the native TOC filter."""
+        for schema in b.V2_SCHEMAS:
             with self.subTest(schema):
                 with self.assertRaises(b.Refused) as c:
-                    b.select_archive_data(toc(*(self.good() + ["18; 0 16500 TABLE DATA %s child_grade_enrollment teka_migrator" % schema])),
-                                          self.T, self.S)
-                self.assertEqual(c.exception.code, "archive_data_entry_refused")
-                with self.assertRaises(b.Refused):
+                    b.select_archive_data(toc(*(self.good() + ["18; 0 16500 TABLE DATA %s t teka_migrator" % schema])), self.T, self.S)
+                self.assertEqual(c.exception.code, "archive_table_data_not_in_reference")
+                with self.assertRaises(b.Refused) as c:
                     b.select_archive_data(toc(*(self.good() + ["19; 0 0 SEQUENCE SET %s s_id_seq teka_migrator" % schema])), self.T, self.S)
-        self.assertIn("IN ('public', 'drizzle')", b.INVENTORY_SQL)
-        self.assertIn("(public|drizzle)", b.TOC_DATA.pattern)
+                self.assertEqual(c.exception.code, "archive_sequence_not_in_reference")
+        v2 = ["18; 0 16500 TABLE DATA teka_v2_pilot lesson_attempt teka_migrator", "19; 0 0 SEQUENCE SET teka_v2 s_id_seq teka_migrator"]
+        self.assertEqual(b.select_archive_data(toc(*(self.good() + v2)), self.T + ["teka_v2_pilot.lesson_attempt"], self.S + ["teka_v2.s_id_seq"]),
+                         self.good() + v2)
+        for bad in ("18; 0 16500 TABLE DATA teka_v3 x teka_migrator", "18; 0 16500 TABLE DATA teka_v2x x teka_migrator",
+                    "18; 0 16500 TABLE DATA Teka_v2 x teka_migrator"):
+            with self.assertRaises(b.Refused) as c:
+                b.select_archive_data(toc(*(self.good() + [bad])), self.T, self.S)
+            self.assertEqual(c.exception.code, "archive_data_entry_refused", bad)
+        for name in ("teka_v2.x", "teka_superadmin.x", "public.x"):
+            self.assertTrue(b.QUALIFIED.match(name), name)
+        for name in ("teka_v3.x", "teka_v2x.x", "pg_catalog.x", "teka_v2.X"):
+            self.assertFalse(b.QUALIFIED.match(name), name)
 
     def test_owner_runs(self):
         e = [(1, "FUNCTION public f() teka_migrator", "teka_migrator"), (2, "FUNCTION public g() teka_authz", "teka_authz"),
@@ -553,7 +561,12 @@ class TestAdoptScript(unittest.TestCase):
         self.assertLess(pos("INSERT INTO public.database_purpose"), pos("\\copy \"public\".\"child_profile\""))
         self.assertLess(pos("\\copy \"public\".\"child_profile\""), pos("$teka_m$"))
         self.assertLess(pos("$teka_m$"), pos("teka-recovery-reconcile/2"))
-        self.assertLess(pos("teka-recovery-reconcile/2"), pos("$teka_inv$"))
+        self.assertLess(pos("teka-recovery-reconcile/2"), pos("teka-recovery-reconcile/3 V2 part"))
+        self.assertLess(pos("teka-recovery-reconcile/3 V2 part"), pos("$teka_inv$"))
+        self.assertNotIn("$teka_v2inv$", s)  # a V1 inventory: no V2 invariant (the V2 part is a no-op there)
+        self.assertLess(pos("$teka_v2g$"), pos("SET ROLE teka_authz;"))
+        self.assertLess(pos("REVOKE CREATE ON SCHEMA public"), pos("$teka_v2r$"))
+        self.assertLess(pos("$teka_v2r$"), pos("$teka_final$"))
         self.assertLess(pos("$teka_inv$"), pos("-- trusted post"))  # invariants proven before ENABLE RLS exists
         self.assertLess(pos("-- trusted post"), pos("-- trusted acl"))
         self.assertLess(pos("-- trusted acl"), pos("REVOKE CREATE ON SCHEMA public"))
@@ -593,6 +606,116 @@ class TestAdoptScript(unittest.TestCase):
         self.assertNotIn("TR099", prod)
         self.assertNotIn("pg_sleep", prod)
         self.assertEqual(b.Env({"TEKA_DBREC_TEST_INJECT": "fail:10"}.copy() if False else {}).injection(), ("", -1, 0))
+
+
+class TestV2Scope(unittest.TestCase):
+    """R61 (Phase 08.2): V2 tables are adopted, classified exhaustively, and the V2 switches are always turned off."""
+    MIG = os.path.join(REPO, "src", "server", "db", "migrations")
+    FULL = tuple(sorted(b.V2_KEPT_TABLES + b.V2_TOGGLE_TABLES))
+
+    def v2_tables_from_migrations(self):
+        out = set()
+        for name in sorted(os.listdir(self.MIG)):
+            if re.match(r"^00(2[4-9]|3[01])_.*\.sql$", name):
+                for m in re.finditer(r'CREATE TABLE (?:IF NOT EXISTS )?"?([a-z_0-9]+)"?\."?([a-z_0-9]+)"?', rd(os.path.join(self.MIG, name))):
+                    out.add("%s.%s" % m.groups())
+        return out
+
+    def test_classification_is_exactly_the_v2_migrations(self):
+        self.assertEqual(set(self.FULL), self.v2_tables_from_migrations())
+        self.assertEqual(len(self.FULL), len(set(self.FULL)))
+        self.assertFalse(set(b.V2_KEPT_TABLES) & set(b.V2_TOGGLE_TABLES))
+
+    def test_switches_off_names_every_reviewed_boolean_switch(self):
+        """Every boolean column of the three runtime_toggle tables (as created by 0024-0026) is set false by the plan.
+        A later added switch is caught at run time by V2_INVARIANT_DO (TR052), never left on."""
+        for t in b.V2_TOGGLE_TABLES:
+            schema = t.split(".")[0]
+            body = None
+            for name in sorted(os.listdir(self.MIG)):
+                m = re.search(r"CREATE TABLE %s\.runtime_toggle \((.*?)\n\);" % schema, rd(os.path.join(self.MIG, name)), re.S) if name.endswith(".sql") else None
+                if m:
+                    body = m.group(1)
+            self.assertIsNotNone(body, t)
+            cols = re.findall(r"^\s+([a-z_]+) boolean ", body, re.M)
+            self.assertTrue(cols, t)
+            upd = re.search(r"UPDATE %s SET ([^;]*);" % re.escape(t), b.V2_RECONCILE_SQL).group(1)
+            self.assertEqual(sorted(re.findall(r"([a-z_]+) = false", upd)), sorted(cols), t)
+        self.assertIn("TR052", b.V2_INVARIANT_DO)
+        self.assertIn("atttypid = 'pg_catalog.bool'::pg_catalog.regtype", b.V2_INVARIANT_DO)
+
+    def test_scope_sets_and_fail_closed(self):
+        v1 = ["public.child_profile", "drizzle.__drizzle_migrations"]
+        self.assertEqual(b.v2_scope(v1), ())
+        no_sa = [t for t in self.FULL if not t.startswith("teka_superadmin.")]
+        self.assertEqual(b.v2_scope(v1 + no_sa), ("teka_v2", "teka_v2_pilot", "teka_v2_release"))
+        self.assertEqual(b.v2_scope(v1 + list(self.FULL)), b.V2_SCHEMA_SETS[2])
+        cases = {
+            "v2_schema_set_unreviewed": v1 + [t for t in self.FULL if not t.startswith("teka_v2_release.")],
+            "v2_table_unclassified": v1 + list(self.FULL) + ["teka_v2_pilot.session_token"],
+        }
+        for code, tables in cases.items():
+            with self.assertRaises(b.Refused) as c:
+                b.v2_scope(tables)
+            self.assertEqual(c.exception.code, code)
+        with self.assertRaises(b.Refused) as c:
+            b.v2_scope(v1 + [t for t in self.FULL if t != "teka_v2.runtime_toggle"])
+        self.assertEqual((c.exception.code, c.exception.detail), ("v2_table_unclassified", "runtime_toggle_missing"))
+
+    def test_plan_part_is_conditional_and_refuses_unreviewed_sets(self):
+        sql = b.V2_RECONCILE_SQL
+        self.assertIn("IF s = '{}'::text[] THEN\n    RETURN;", sql)
+        self.assertIn("ERRCODE = 'TR031'", sql)
+        for t in b.V2_TOGGLE_TABLES:
+            self.assertIn("UPDATE %s SET" % t, sql)
+        self.assertEqual(len(re.findall(r"^\s*(UPDATE|DELETE|INSERT|TRUNCATE)\b", sql, re.M)), 3)  # only the three switch rows
+        self.assertTrue(b.PLAN_SQL[b.PLAN_ID_LOST].startswith(b.RECONCILE_SQL_V1 + b.V2_RECONCILE_SQL))
+
+    def test_definer_grants_are_scoped_and_revoked(self):
+        self.assertIn("GRANT USAGE, CREATE ON SCHEMA %I TO teka_authz, teka_editor", b.V2_DEFINER_GRANT_DO)
+        self.assertIn("REVOKE USAGE, CREATE ON SCHEMA %I FROM teka_authz, teka_editor", b.V2_DEFINER_REVOKE_DO)
+        for d in (b.V2_DEFINER_GRANT_DO, b.V2_DEFINER_REVOKE_DO):
+            self.assertIn("('teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release')", d)
+            self.assertNotIn("public", d)
+
+
+class TestAdoptScriptV2(TestAdoptScript):
+    def setUp(self):
+        super().setUp()
+        inv = self.bundle["inventory"]
+        tables = sorted(inv["tables"] + list(TestV2Scope.FULL))
+        inv["tables"] = tables
+        inv["copy_columns"] = {t: ["id"] for t in tables}
+        self.bundle["expected"]["tables"] = {t: [1, "a" * 64] for t in tables}
+        self.bundle["data"] = {t: {"file": "data/%03d.bin" % i} for i, t in enumerate(tables)}
+
+    def test_v2_order(self):
+        s = self.script()
+        pos = lambda needle: s.index(needle)  # noqa: E731
+        self.assertLess(pos("INSERT INTO public.database_purpose"), pos('\\copy "teka_v2_pilot"."lesson_attempt"'))
+        self.assertLess(pos('\\copy "teka_v2_pilot"."lesson_attempt"'), pos("$teka_m$"))
+        self.assertLess(pos("teka-recovery-reconcile/3 V2 part"), pos("$teka_v2inv$"))
+        self.assertLess(pos("$teka_v2inv$"), pos("$teka_inv$"))
+        self.assertLess(pos("$teka_v2inv$"), pos("-- trusted post"))
+        self.assertIn('DO $teka_m$ DECLARE n bigint; h text; BEGIN SELECT pg_catalog.count(*)::bigint', s)
+        self.assertIn('FROM "teka_v2_release"."runtime_toggle" x', s)  # content of the switches is proven BEFORE the plan
+
+    def test_v2_unclassified_or_partial_refused(self):
+        for extra, code in ((["teka_v2.unknown_table"], "v2_table_unclassified"),):
+            t = sorted(self.bundle["inventory"]["tables"] + extra)
+            self.bundle["inventory"]["tables"] = t
+            self.bundle["inventory"]["copy_columns"] = {x: ["id"] for x in t}
+            self.bundle["expected"]["tables"] = {x: [1, "a" * 64] for x in t}
+            self.bundle["data"] = {x: {"file": "data/%03d.bin" % i} for i, x in enumerate(t)}
+            with self.assertRaises(b.Refused) as c:
+                self.script()
+            self.assertEqual(c.exception.code, code)
+
+    def test_order_and_single_transaction(self):
+        s = self.script()
+        self.assertIn("$teka_v2inv$", s)
+        self.assertEqual(s.count("\nBEGIN TRANSACTION"), 1)
+        self.assertEqual(s.count("COMMIT;"), 1)
 
 
 class TestEnvAndPrivacy(unittest.TestCase):
