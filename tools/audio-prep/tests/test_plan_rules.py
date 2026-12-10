@@ -65,7 +65,8 @@ class PlusRules(unittest.TestCase):
         self.assertEqual(word_final(self.plan("C’est le plus petit nombre."), "plus"), "ply")
 
     def test_fixed_expressions(self):
-        self.assertEqual(word_final(self.plan("Il en veut en plus."), "plus"), "plyː")  # group-final (07-B.1)
+        # p082.1: locution « en plus » closing its group = TEKA choice [plys] (owner 08 MS-0921-2-INTRO; plus-policy.json)
+        self.assertEqual(word_final(self.plan("Il en veut en plus."), "plus"), "plˈys")
         self.assertEqual(word_final(self.plan("Il est plus ou moins content."), "plus"), "plyz")
 
     def test_quantity_rule_can_be_disabled(self):

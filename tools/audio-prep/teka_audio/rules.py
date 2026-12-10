@@ -24,6 +24,7 @@ OQLF_SIXDIX = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciatio
 OQLF_EXCLUDED = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23552/la-prononciation/liaisons/contextes-de-liaisons-interdites"
 TLFI_PLUS = "https://www.cnrtl.fr/definition/plus"
 LAROUSSE_PLUS = "https://www.larousse.fr/dictionnaires/francais/plus/61811"
+OQLF_OBLIG = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires"
 OQLF_OPTIONAL = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
 
 LIAISON_SCOPE_DOC = json.loads((Path(__file__).resolve().parent.parent / "config" / "liaison-forbidden-scope.json")
@@ -187,11 +188,24 @@ def plus_pas_comparative(ctx, i):
                     "ce n'est pas la négation « ne… plus »")
 
 
+def negation_is_ne_plus(before):
+    """True if the clause before « plus » holds « ne »/« n' » whose negative particle is « plus » itself.
+
+    p082.1: « n'a pas forcément le plus de coquillages » : the negation is « ne… pas »; « le plus de » is the
+    superlative of quantity, not « ne… plus » (clause_before lists words nearest first)."""
+    for w in before:
+        if w == "pas":
+            return False
+        if w in ("ne", "n'"):
+            return True
+    return False
+
+
 def plus_negation(ctx, i):
     if ctx.w(i) != "plus":
         return None
     before = ctx.clause_before(i)
-    if "ne" in before or "n'" in before:
+    if negation_is_ne_plus(before):
         on = ctx.next_onset(i)
         return Decision("", "phonemes", "plyz" if on == "vowel" else _ply(ctx, i),
                         "négation ne… plus : [ply], [plyz] devant voyelle ; en fin de groupe écrit plyː (la synthèse "
@@ -210,18 +224,50 @@ def plus_non_ni(ctx, i):
     return None
 
 
+# Closed-class words that « plus » does NOT modify (« il y en a plus en bas », « il y a plus à faire »): before them
+# « plus » is the adverb of quantity (davantage) closing its group (p082.1, PLUS-DAVANTAGE-V).
+FUNCTION_NEXT = {"en", "à", "au", "aux", "avec", "dans", "sur", "sous", "chez", "pour", "par", "un", "une", "des",
+                 "le", "la", "les", "l'", "il", "elle", "ils", "elles", "on", "et", "ou", "ici", "là", "y", "du",
+                 "aujourd'hui", "encore", "ensemble", "après", "avant", "alors"}
+
+
+def locution_closes_group(ctx, i):
+    """« en plus », « de plus », « au plus » are locutions only when « plus » does not modify the next word: a pause,
+    or a word it cannot modify (preposition, pronoun, determiner, que, de) follows. « une de plus. », « un citron en
+    plus en a », « une de plus que six » are locutions; « fait de plus grands sauts », « du plus court au plus long »
+    are comparatives/superlatives of an adjective."""
+    n = ctx.next_word(i)
+    return ctx.next_onset(i) == "pause" or n in FUNCTION_NEXT or n in ("que", "qu'", "de", "d'")
+
+
+def plus_davantage_before_function_word(ctx, i):
+    """p082.1, owner 08 MS-0921-1-INTRO (« il y en a plus en bas » : « plys »): before a vowel-initial word that plus
+    does not modify (preposition, pronoun, determiner, conjunction), plus is davantage at the end of its group and is
+    accented: [plys] (OQLF « il y a plus »). PLUS-V wrote [plyz] (a liaison that only exists when plus modifies the
+    next adjective/adverb: « plus inspiré »). Negation is decided earlier by PLUS-NEG."""
+    if ctx.w(i) == "plus" and ctx.next_onset(i) == "vowel" and ctx.next_word(i) in FUNCTION_NEXT:
+        j = ctx.next_index(i)
+        if ctx.next_word(i) == "en" and ctx.next_word(j) == "plus":
+            return None  # first plus of « de plus en plus »: [plyz] (OQLF), left to PLUS-V
+        return Decision("", "phonemes", "plˈys", "« plus » (davantage) devant un mot qu'il ne modifie pas (« plus en "
+                        "bas ») : fin de groupe accentuée, [plys] (OQLF « il y a plus » ; propriétaire 08 MS-0921-1-INTRO)")
+    return None
+
+
 def plus_locution_variation(ctx, i):
     """« en plus », « de plus », « au plus », « sans plus »: OQLF allows [ply] (« on peut aussi »); TLFi records
-    variation ([plys] at a pause, Martinet-Walter: « sans plus » [plys] for the majority). Project choice: [ply]
-    (07-B forms kept), flagged as legitimate variation for the French-fluent reviewer; an author can force [plys]
-    with the narration markup {ipa:plˈys|plus}."""
+    variation ([plys] at a pause, Martinet-Walter: « sans plus » [plys] for the majority). Project choice until p08.1:
+    [ply]. p082.1: [plys] (owner 08 export, « un citron en plus » = plys), still flagged as legitimate variation for the
+    French-fluent reviewer (gate G5b); an author can force [ply] with {ipa:ply|plus}."""
     if ctx.w(i) != "plus":
         return None
     p, n = ctx.prev_word(i), ctx.next_word(i)
+    if not locution_closes_group(ctx, i):
+        return None  # p082.1: « de plus grands sauts », « au plus long » : comparative before an adjective (PLUS-C/V)
     if p in ("en", "au", "sans") or (p == "de" and n != "en"):
-        return Decision("", "phonemes", _ply(ctx, i), "locution (en plus, de plus, au plus, sans plus) : [ply] admis par "
-                        "l'OQLF, [plys] aussi en usage (TLFi) : variation légitime, choix du projet [ply] ; plyː en fin "
-                        "de groupe (pas de [s] parasite)")
+        return Decision("", "phonemes", "plˈys", "locution (en plus, de plus, au plus, sans plus) : variation légitime "
+                        "([ply] « on peut aussi », OQLF ; [plys] en usage, TLFi). Choix TEKA p082.1 : [plys] (propriétaire "
+                        "08 MS-0921-2-INTRO « un citron en plus » = plys ; évite la confusion avec la négation, TLFi/Robert)")
     return None
 
 
@@ -247,7 +293,7 @@ def plus_de_quantity(ctx, i):
     if ctx.w(i) != "plus" or ctx.next_word(i) not in ("de", "d'"):
         return None
     before = ctx.clause_before(i)
-    if "ne" in before or "n'" in before:
+    if negation_is_ne_plus(before):
         return None  # 07-D.1: never under negation (the owner decision was given for an affirmative sentence)
     return Decision("", "phonemes", "plˈys",
                     "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys], décision du "
@@ -456,6 +502,84 @@ def final_fricative_hold(ctx, i):
                     "(« phrase avant » entendu « frav… », propriétaire 07-B B-NEG-REAL)")
 
 
+# ---------------- p082.1: inversion, homographs, liaison before « et » ----------------
+INV_PRON = {"il": "il", "ils": "il", "elle": "ɛl", "elles": "ɛl", "on": "ɔ̃"}
+
+
+def t_inversion(ctx, i):
+    """Verb ending in -t/-d + subject pronoun (« court-elle », « sert-il », « vient-il »): the junction [t] is
+    obligatory (OQLF liaisons obligatoires: inversion). espeak-ng drops it (« court-elle » kuʁɛl; lingref
+    LR-LIAISON-OBLIG-INVERSION, 10 suspected defects). Written « -t- » forms are already right and are not touched."""
+    w = ctx.w(i)
+    if not w or ctx.std is None or w.count("-") != 1:
+        return None
+    verb, pron = w.split("-")
+    if pron not in INV_PRON or not verb.endswith(("t", "d")) or len(verb) < 2:
+        return None
+    vstd = ctx.std(verb).strip()
+    vb = "".join(c for c in vstd if c not in "ˈˌː-")
+    if vb.endswith("t"):
+        return None  # the verb itself ends with a pronounced [t]: espeak's chaining is already right
+    want = vstd + "t" + INV_PRON[pron]
+    return Decision("", "ensure", want, "inversion verbe-pronom : [t] de liaison obligatoire (« court-elle » "
+                    "[kuʁtɛl]) ; espeak-ng l'omettait")
+
+
+def homograph_tous(ctx, i):
+    """« tous » determiner [tu] before a determiner (« tous les ») ; pronoun [tus] at a pause (« ils sont tous. »)."""
+    if ctx.w(i) != "tous":
+        return None
+    n = ctx.next_word(i)
+    if n in ("les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "ceux", "celles"):
+        return Decision("", "ensure", "tu", "« tous » déterminant devant déterminant : [tu] (CNRTL tout)")
+    if ctx.next_onset(i) == "pause":
+        return Decision("", "ensure", "tˈus", "« tous » pronom en fin de groupe : [tus] (CNRTL tout)")
+    return None  # other contexts: espeak-ng output kept; lingref LR-HOMOGRAPH-TOUS checks it
+
+
+def homograph_sens(ctx, i):
+    """« sens » noun [sɑ̃s] after a determiner/adjective (« le sens », « deux sens », « l'autre sens ») ; verb [sɑ̃]
+    after « je » / « tu » (« tu sens les fleurs »)."""
+    if ctx.w(i) != "sens":
+        return None
+    p = ctx.prev_word(i)
+    if p in ("je", "tu"):
+        return Decision("", "ensure", "sˈɑ̃", "« sens » verbe sentir (je/tu sens) : [sɑ̃] (CNRTL sentir)")
+    if p in ("le", "les", "un", "des", "ce", "ces", "mon", "ton", "son", "nos", "vos", "leur", "leurs", "bon", "même",
+             "quel", "quels", "deux", "trois", "cinq", "autre", "l'autre", "de", "du", "cinq") or _is_num(p):
+        return Decision("", "ensure", "sˈɑ̃s", "« sens » nom : [sɑ̃s] (CNRTL sens)")
+    return None
+
+
+def homograph_est(ctx, i):
+    """« l'est » / « à l'est » (cardinal point) [ɛst]; the verb « est » [ɛ] is espeak's default."""
+    if ctx.w(i) == "l'est" or (ctx.w(i) == "est" and ctx.prev_word(i) in ("l'", "nord", "sud")):
+        return Decision("", "ensure", "ˈɛst", "« est » point cardinal : [ɛst] (CNRTL est)")
+    return None
+
+
+def homograph_fils(ctx, i):
+    """« fils » (son) [fis] after a possessive/determiner + « de » context is ambiguous with « fils » (threads) [fil]:
+    only « fils de laine / de fer / de couleur » are decided ([fil]); everything else goes to human review."""
+    if ctx.w(i) != "fils":
+        return None
+    j = ctx.next_index(i)
+    if ctx.next_word(i) in ("de", "d'") and j is not None and ctx.next_word(j) in ("laine", "fer", "couleur", "coton",
+                                                                                 "pêche", "soie"):
+        return Decision("", "ensure", "fˈil", "« fils » (de laine, de fer…) = pluriel de fil : [fil] (CNRTL fil)")
+    return None
+
+
+def liaison_before_et(ctx, i):
+    """No liaison before « et ». The left word is a singular noun/adjective/adverb or a number name (OQLF excluded
+    contexts) or a plural noun/adjective/verb (optional liaison, not made in TEKA narration: LIAISON-OPTIONAL-OMIT).
+    espeak-ng realised « grand‿et » ɡʁˈɑ̃t e, « deux‿et » dˈøz e, « un‿et » œ̃n e. p08.1 fixed only 35 pinned
+    boundaries (LIAISON-FORBIDDEN-SCOPED); p082.1 makes it a context rule for every boundary before « et »."""
+    if ctx.next_word(i) == "et" and ctx.next_onset(i) == "vowel":
+        return Decision("", "drop_liaison", None, "pas de liaison devant « et » (OQLF, liaisons interdites)")
+    return None
+
+
 RULES = [
     Rule("LIAISON-FORBIDDEN-SCOPED", "liaison interdite réalisée par espeak-ng, limitée aux médias listés",
          [OQLF_EXCLUDED, "config/liaison-forbidden-scope.json", "phase08 audio-QA correction loop"],
@@ -469,14 +593,16 @@ RULES = [
     Rule("PLUS-NEG", "plus dans ne… plus", [OQLF_PLUS], plus_negation),
     Rule("PLUS-ADD", "plus = addition", [OQLF_PLUS, LAROUSSE_PLUS], plus_addition),
     Rule("PLUS-NON-NI", "non plus, ni plus ni moins, de plus en plus (2e) : [ply]", [OQLF_PLUS], plus_non_ni),
-    Rule("PLUS-LOCUTION-VAR", "en plus, de plus, au plus, sans plus : [ply] (variation légitime)",
-         [OQLF_PLUS, TLFI_PLUS], plus_locution_variation),
+    Rule("PLUS-LOCUTION-VAR", "en plus, de plus, au plus, sans plus : [plys] (variation légitime, choix TEKA p082.1)",
+         [OQLF_PLUS, TLFI_PLUS, "owner 08 export 2026-12-10 MS-0921-2-INTRO"], plus_locution_variation),
     Rule("PLUS-LE-DE", "le plus de (quantité)", ["owner 07-A U07/U15; Phase 01 gs01.q1/q4", OQLF_PLUS], plus_le_plus_de),
     Rule("PLUS-DE-QUANTITY", "plus de (quantité, sans négation) : [plys]",
          ["owner 07-B.1 export 2026-12-08 (I-PS-POS-OQLF)", OQLF_PLUS], plus_de_quantity),
     Rule("PLUS-QUE", "plus que (comparaison)", ["owner 07-A U17", OQLF_PLUS], plus_que),
     Rule("PLUS-OU-MOINS", "plus ou moins", [OQLF_PLUS], plus_ou_moins),
     Rule("PLUS-PAUSE", "plus devant une pause", [OQLF_PLUS, LAROUSSE_PLUS], plus_before_pause),
+    Rule("PLUS-DAVANTAGE-V", "plus (davantage) devant un mot non modifié commençant par une voyelle : [plys]",
+         [OQLF_PLUS, "owner 08 export 2026-12-10 MS-0921-1-INTRO"], plus_davantage_before_function_word),
     Rule("PLUS-V", "plus devant voyelle", [OQLF_PLUS], plus_before_vowel),
     Rule("PLUS-C", "plus devant consonne", [OQLF_PLUS], plus_before_consonant),
     Rule("NUM-CINQ-SIX-DIX-HUIT", "cinq, six, dix, huit selon le contexte", [OQLF_CINQ, OQLF_SIXDIX, "owner 07-A U12/U16"],
@@ -484,6 +610,13 @@ RULES = [
     Rule("OU-FINAL-VOWEL", "-oues / -ouent : [u] final (espeak-ng donnait [w])",
          ["https://www.cnrtl.fr/definition/jouer", "https://www.cnrtl.fr/definition/roue",
           "evidence: phase07d1/audio/checks/liaison-probe.txt"], ou_final_vowel),
+    Rule("T-INVERSION", "inversion verbe-pronom : [t] de liaison obligatoire",
+         [OQLF_OBLIG, "evidence: phase08/linguistic/suspected-defects.json"], t_inversion),
+    Rule("HOMOGRAPH-TOUS", "tous déterminant [tu] / pronom [tus]", ["https://www.cnrtl.fr/definition/tout"], homograph_tous),
+    Rule("HOMOGRAPH-SENS", "sens nom [sɑ̃s] / verbe [sɑ̃]", ["https://www.cnrtl.fr/definition/sens",
+                                                            "https://www.cnrtl.fr/definition/sentir"], homograph_sens),
+    Rule("HOMOGRAPH-EST", "est point cardinal [ɛst]", ["https://www.cnrtl.fr/definition/est"], homograph_est),
+    Rule("HOMOGRAPH-FILS", "fils (de laine) [fil]", ["https://www.cnrtl.fr/definition/fil"], homograph_fils),
     Rule("LIAISON-TU-VERB", "liaison interdite après tu + verbe en -s", [OQLF_EXCLUDED, "Phase 01 ui.tuto.3"], liaison_tu_verb),
     Rule("LIAISON-OPTIONAL-OMIT", "liaison facultative omise", [OQLF_OPTIONAL, "owner 07-A U13: « Liaison à améliorer »"],
          liaison_optional_omitted),
@@ -491,6 +624,8 @@ RULES = [
          voiced_stop_hold),
     Rule("FRIC-HOLD-Z", "[z] final tenu devant voyelle", ["owner 07-B B-NEG-REAL", "evidence: phase07b1/audio/diagnostics"],
          final_fricative_hold),
+    # last: it must not pre-empt LIAISON-OPTIONAL-OMIT (same effect) nor FRIC-HOLD-Z (« chaise et » keeps zː)
+    Rule("LIAISON-BEFORE-ET", "pas de liaison devant « et »", [OQLF_EXCLUDED], liaison_before_et),
 ]
 RULES_BY_ID = {r.id: r for r in RULES}
 

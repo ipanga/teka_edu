@@ -1,11 +1,27 @@
 {
  "schema": "teka-v2-pronunciation-rules/1",
- "version": "teka-rules/2026.12.09-p08.1",
+ "version": "teka-rules/2026.12.10-p082.1",
  "changelog": [
-  {"version": "teka-rules/2026.12.08-c1", "change": "07-C rule set (PLUS-FIXED, PLUS-DE-QUANTITY owner decision, numbers, liaisons, holds)."},
-  {"version": "teka-rules/2026.12.09-d1", "change": "Registry created (justification + citations + executable examples per rule). PLUS-FIXED split into PLUS-NON-NI (OQLF, no variation) and PLUS-LOCUTION-VAR (legitimate variation, project choice [ply]); new PLUS-PROPER-NOUN (no liaison before a proper noun); enumerations: a final « X et Y » counts as two items; narration markup rules LETTER-NAME, PHONEME-SLOT, REAL-SOUND-SLOT, VOICE-IMITATION, MARKUP-IPA, MARKUP-PAUSE."},
-  {"version": "teka-rules/2026.12.09-d1.1", "change": "07-D.1 context re-check. New PLUS-PAS-COMPARATIVE (« ne… pas plus » is the comparative, not « ne… plus »: « il n'en faut pas plus. » was plyː, now [plys]; [ply]/[plyz] before consonant/vowel). PLUS-DE-QUANTITY never fires under negation (explicit guard). NUM-CINQ-SIX-DIX-HUIT: six/dix before mille/million(s)/milliard(s) = [si]/[di] (was [sis]/[dis]); « cent » left as is (OQLF: usage hesitates). New OU-FINAL-VOWEL (espeak-ng gave « jouent » ʒw, « roues » ʁˈw: now ʒˈu, ʁˈu, no liaison). ORDINAL-DIGITS (« 1er », « 2e » read « premier », « deuxième »; were « un e », « deux e »). PHONEME-SLOT: a single quoted s or m after « le son » is the phoneme slot (was read as the letter name [ɛs]); markup {phoneme:s|s} keeps the displayed spelling. PAUSE-POLICY: a parallel list of noun groups after a verb without a colon (« Je vois un chat, un chien et une poule ») counts as an enumeration. Re-check: none of these changes alters the synthesis request of any of the 70 screens of the 07-D set (signatures compared, 0 differences): nothing re-rendered."},
-  {"version": "teka-rules/2026.12.09-p08.1", "change": "Phase 08 audio-QA. New LIAISON-FORBIDDEN-SCOPED: drops a forbidden liaison espeak-ng realised (« grand et » ɡʁˈɑ̃t e, « haut et/a », « un et », « trois et », « deux et », « bien et », « quand et où ») ONLY at the 35 boundaries pinned by media id in config/liaison-forbidden-scope.json (lingref suspected defects, acoustically flagged). The rule context carries the source media id (synthesis planner only; lingref unaffected). Re-check over all 4665 corpus narration texts: synthesis requests differ for exactly the 35 listed media ids and no other; inside the protected sets only listed defects change: 1 of the 07-D set (MED2-DEC-V-GS-1230-1-RETRY « en haut et ») and 1 of the 07-D.1 candidates (MED2-P04-VOICE-MS-0910-1-PROMPT « grand et »). Evidence phase08/audioqa/liaison-forbidden/request-diff.json."}
+  {
+   "version": "teka-rules/2026.12.08-c1",
+   "change": "07-C rule set (PLUS-FIXED, PLUS-DE-QUANTITY owner decision, numbers, liaisons, holds)."
+  },
+  {
+   "version": "teka-rules/2026.12.09-d1",
+   "change": "Registry created (justification + citations + executable examples per rule). PLUS-FIXED split into PLUS-NON-NI (OQLF, no variation) and PLUS-LOCUTION-VAR (legitimate variation, project choice [ply]); new PLUS-PROPER-NOUN (no liaison before a proper noun); enumerations: a final « X et Y » counts as two items; narration markup rules LETTER-NAME, PHONEME-SLOT, REAL-SOUND-SLOT, VOICE-IMITATION, MARKUP-IPA, MARKUP-PAUSE."
+  },
+  {
+   "version": "teka-rules/2026.12.09-d1.1",
+   "change": "07-D.1 context re-check. New PLUS-PAS-COMPARATIVE (« ne… pas plus » is the comparative, not « ne… plus »: « il n'en faut pas plus. » was plyː, now [plys]; [ply]/[plyz] before consonant/vowel). PLUS-DE-QUANTITY never fires under negation (explicit guard). NUM-CINQ-SIX-DIX-HUIT: six/dix before mille/million(s)/milliard(s) = [si]/[di] (was [sis]/[dis]); « cent » left as is (OQLF: usage hesitates). New OU-FINAL-VOWEL (espeak-ng gave « jouent » ʒw, « roues » ʁˈw: now ʒˈu, ʁˈu, no liaison). ORDINAL-DIGITS (« 1er », « 2e » read « premier », « deuxième »; were « un e », « deux e »). PHONEME-SLOT: a single quoted s or m after « le son » is the phoneme slot (was read as the letter name [ɛs]); markup {phoneme:s|s} keeps the displayed spelling. PAUSE-POLICY: a parallel list of noun groups after a verb without a colon (« Je vois un chat, un chien et une poule ») counts as an enumeration. Re-check: none of these changes alters the synthesis request of any of the 70 screens of the 07-D set (signatures compared, 0 differences): nothing re-rendered."
+  },
+  {
+   "version": "teka-rules/2026.12.09-p08.1",
+   "change": "Phase 08 audio-QA. New LIAISON-FORBIDDEN-SCOPED: drops a forbidden liaison espeak-ng realised (« grand et » ɡʁˈɑ̃t e, « haut et/a », « un et », « trois et », « deux et », « bien et », « quand et où ») ONLY at the 35 boundaries pinned by media id in config/liaison-forbidden-scope.json (lingref suspected defects, acoustically flagged). The rule context carries the source media id (synthesis planner only; lingref unaffected). Re-check over all 4665 corpus narration texts: synthesis requests differ for exactly the 35 listed media ids and no other; inside the protected sets only listed defects change: 1 of the 07-D set (MED2-DEC-V-GS-1230-1-RETRY « en haut et ») and 1 of the 07-D.1 candidates (MED2-P04-VOICE-MS-0910-1-PROMPT « grand et »). Evidence phase08/audioqa/liaison-forbidden/request-diff.json."
+  },
+  {
+   "version": "teka-rules/2026.12.10-p082.1",
+   "change": "Phase 08.2 « plus » (owner 08 export of 2026-12-10, 20 « plus » comments): new PLUS-DAVANTAGE-V ([plys] before a vowel-initial word plus does not modify: « il y en a plus en bas », was [plyz]); PLUS-LOCUTION-VAR project choice [ply] -> [plys] (« un citron en plus », owner); context classes and the policy per class in config/plus-policy.json (classifier teka_audio/plusctx.py); explicit per-occurrence owner statements in config/plus-owner-statements.json (regression fixtures). Lexicon/inversion/homograph additions of p082.1 are listed in their own registry entries. Request diff over every corpus text: docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md. PLUS-NEG / PLUS-DE-QUANTITY: « ne… pas … plus » is not the negation « ne… plus » (helper negation_is_ne_plus: the nearest of « pas » / « ne » decides): « n'a pas forcément le plus de coquillages » is now [plys] (PLUS-LE-DE), was [ply]. PLUS-LOCUTION-VAR applies only when « plus » closes its group (pause, or a word it cannot modify follows: helper locution_closes_group): « de plus grands sauts », « au plus long » are comparatives, [ply] by PLUS-C. New assert-and-fix rules (decision kind « ensure »: espeak-ng's form kept when already right, so no request changes where it was right): T-INVERSION, HOMOGRAPH-TOUS, HOMOGRAPH-SENS, HOMOGRAPH-EST, HOMOGRAPH-FILS. New LIAISON-BEFORE-ET (no liaison before « et », every text; the scoped p08.1 rule kept). Lexicon teka-lexicon/2026.12.10-p082.1: ding, pull, coud, coud-on (espeak-ng English vowels)."
+  }
  ],
  "principles": [
   "No universal substitution: every rule looks at the word's context (owner decision OWN-2026-12-08-PLUS-NOT-GENERAL).",
@@ -29,167 +45,1042 @@
   "TLFI-ROUE": "https://www.cnrtl.fr/definition/roue"
  },
  "rules": {
-  "LEX-WORD": {"layer": "rules.py", "status": "lexicon", "forms": "per config/lexicon.json entry",
+  "LEX-WORD": {
+   "layer": "rules.py",
+   "status": "lexicon",
+   "forms": "per config/lexicon.json entry",
    "justification": "Whole-word fixes where espeak-ng mis-phonemizes a word (« chut » loses its [t]).",
-   "citations": ["config/lexicon.json", "https://www.cnrtl.fr/definition/chut", "owner 07-A U25"],
-   "examples": [{"text": "« ch » fait « chut ».", "word": "chut", "expect": "ʃˈyt"}]},
-  "IMPERATIVE-CLITIC": {"layer": "rules.py", "status": "project (owner 07-A)", "forms": "verb + stressed pronoun",
+   "citations": [
+    "config/lexicon.json",
+    "https://www.cnrtl.fr/definition/chut",
+    "owner 07-A U25"
+   ],
+   "examples": [
+    {
+     "text": "« ch » fait « chut ».",
+     "word": "chut",
+     "expect": "ʃˈyt"
+    }
+   ]
+  },
+  "IMPERATIVE-CLITIC": {
+   "layer": "rules.py",
+   "status": "project (owner 07-A)",
+   "forms": "verb + stressed pronoun",
    "justification": "Imperative + object pronoun (« Range-la ») : the pronoun is stressed and detached; espeak-ng glued it as an unstressed clitic (owner 07-A U11/U20 « rythme peu naturel »).",
-   "citations": ["owner 07-A U11/U20"], "examples": [{"text": "Range-la sous le bon chiffre.", "word": "Range-la", "expect": "ʁˈɑ̃ʒ lˈa", "needsVoice": true}]},
-  "PLUS-PROPER-NOUN": {"layer": "rules.py", "status": "standard", "forms": "[ply]",
+   "citations": [
+    "owner 07-A U11/U20"
+   ],
+   "examples": [
+    {
+     "text": "Range-la sous le bon chiffre.",
+     "word": "Range-la",
+     "expect": "ʁˈɑ̃ʒ lˈa",
+     "needsVoice": true
+    }
+   ]
+  },
+  "PLUS-PROPER-NOUN": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[ply]",
    "justification": "No liaison before a proper noun: « Elle ne voit plus André » [plyɑ̃dʁe] (OQLF). Larousse: the liaison rule does not apply before a proper noun.",
-   "citations": ["OQLF-PLUS", "LAROUSSE-PLUS"], "examples": [{"text": "Il n’y a plus Oka dans le jardin.", "word": "plus", "expect": "ply"}]},
-  "PLUS-PAS-COMPARATIVE": {"layer": "rules.py", "status": "standard (07-D.1)", "forms": "[plys] before a pause; [plyz] before a vowel; [ply] before a consonant",
+   "citations": [
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Il n’y a plus Oka dans le jardin.",
+     "word": "plus",
+     "expect": "ply"
+    }
+   ]
+  },
+  "PLUS-PAS-COMPARATIVE": {
+   "layer": "rules.py",
+   "status": "standard (07-D.1)",
+   "forms": "[plys] before a pause; [plyz] before a vowel; [ply] before a consonant",
    "justification": "In « ne… pas plus » / « pas plus » the negation is « pas »; « plus » means davantage (comparative), it is NOT the negation « ne… plus » (OQLF: [ply] « lorsque plus fait partie de la locution de négation ne… plus »). Davantage: [plys] before a pause or stressed (« économiser plus » [plys]), [ply] before a consonant (« plus souvent »), [plyz] before a vowel (« plus inspiré ») (OQLF). « pas plus de » keeps [ply]: the owner's [plys] for « plus de » was given for an affirmative sentence and is not generalised. Library sentences concerned: « Il en faut trois, pas plus. », « pas plus, pas moins », « ils ne sont pas plus nombreux ».",
-   "citations": ["OQLF-PLUS"],
-   "examples": [{"text": "Il n’en faut pas plus.", "word": "plus", "expect": "plˈys"},
-                {"text": "Il en faut trois, pas plus.", "word": "plus", "expect": "plˈys"},
-                {"text": "Il faut trouver autant : pas plus, pas moins.", "word": "plus", "expect": "plˈys"},
-                {"text": "Ils ne sont pas plus nombreux.", "word": "plus", "expect": "ply"},
-                {"text": "Ils ne sont pas plus amusants.", "word": "plus", "expect": "plyz"},
-                {"text": "Il n’y a pas plus de bananes ici.", "word": "plus", "expect": "ply"}]},
-  "PLUS-NEG": {"layer": "rules.py", "status": "standard", "forms": "[ply]; [plyz] before a vowel; plyː group-final (synthesis fix)",
+   "citations": [
+    "OQLF-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Il n’en faut pas plus.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il en faut trois, pas plus.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il faut trouver autant : pas plus, pas moins.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Ils ne sont pas plus nombreux.",
+     "word": "plus",
+     "expect": "ply"
+    },
+    {
+     "text": "Ils ne sont pas plus amusants.",
+     "word": "plus",
+     "expect": "plyz"
+    },
+    {
+     "text": "Il n’y a pas plus de bananes ici.",
+     "word": "plus",
+     "expect": "ply"
+    }
+   ]
+  },
+  "PLUS-NEG": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[ply]; [plyz] before a vowel; plyː group-final (synthesis fix)",
    "justification": "Negation « ne… plus »: [ply] (OQLF, Larousse); before a vowel the liaison [plyz] (OQLF « Awa n'est plus à la maison »). Group-final « plus » is written plyː because the voice added a parasitic [s] (owner 07-B B-NEG, measured 07-B.1).",
-   "citations": ["OQLF-PLUS", "LAROUSSE-PLUS", "owner 07-B B-NEG"],
-   "examples": [{"text": "Il n’y a plus de bananes.", "word": "plus", "expect": "ply"},
-                {"text": "Il n’y en a plus.", "word": "plus", "expect": "plyː"},
-                {"text": "Awa n’est plus à la maison.", "word": "plus", "expect": "plyz"},
-                {"text": "Il ne pleut plus, et le jardin a encore soif.", "word": "plus", "expect": "plyː"}]},
-  "PLUS-ADD": {"layer": "rules.py", "status": "standard", "forms": "[plys]",
+   "citations": [
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS",
+    "owner 07-B B-NEG"
+   ],
+   "examples": [
+    {
+     "text": "Il n’y a plus de bananes.",
+     "word": "plus",
+     "expect": "ply"
+    },
+    {
+     "text": "Il n’y en a plus.",
+     "word": "plus",
+     "expect": "plyː"
+    },
+    {
+     "text": "Awa n’est plus à la maison.",
+     "word": "plus",
+     "expect": "plyz"
+    },
+    {
+     "text": "Il ne pleut plus, et le jardin a encore soif.",
+     "word": "plus",
+     "expect": "plyː"
+    },
+    {
+     "text": "Il n’a jamais plus de place.",
+     "word": "plus",
+     "expect": "ply"
+    }
+   ]
+  },
+  "PLUS-ADD": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[plys]",
    "justification": "Addition sign: final s sounded (« Deux plus deux égalent quatre » [døplysdø], OQLF; « 2 plus [s] 2 égale 4 », Larousse).",
-   "citations": ["OQLF-PLUS", "LAROUSSE-PLUS"], "examples": [{"text": "Deux plus trois, ça fait cinq.", "word": "plus", "expect": "plˈys"},
-                                                         {"text": "2 plus 2, ça fait 4.", "word": "plus", "expect": "plˈys"}]},
-  "PLUS-NON-NI": {"layer": "rules.py", "status": "standard", "forms": "[ply]",
+   "citations": [
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Deux plus trois, ça fait cinq.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "2 plus 2, ça fait 4.",
+     "word": "plus",
+     "expect": "plˈys"
+    }
+   ]
+  },
+  "PLUS-NON-NI": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[ply]",
    "justification": "« non plus », « ni plus ni moins » and the second « plus » of « de plus en plus » are [ply] (OQLF, no variation given; Larousse: « non plus » [ply]).",
-   "citations": ["OQLF-PLUS", "LAROUSSE-PLUS"],
-   "examples": [{"text": "Moi non plus, je ne sais pas.", "word": "plus", "expect": "plyː"},
-                {"text": "Il a de plus en plus faim.", "word": "plus", "occurrence": 2, "expect": "ply"}]},
-  "PLUS-LOCUTION-VAR": {"layer": "rules.py", "status": "variation (project choice [ply])", "forms": "[ply] / plyː group-final; [plys] also in use",
-   "justification": "OQLF: « on peut aussi » say [ply] in « au plus, de plus, en plus, sans plus… »; TLFi records hesitation ([plys] at a pause; Martinet-Walter: « sans plus » [plys] for a majority; Warnant accepts both for « de plus »). Project choice: [ply] (unchanged 07-B forms), flagged as legitimate variation; an author may force [plys] with {ipa:plˈys|plus}.",
-   "citations": ["OQLF-PLUS", "TLFI-PLUS"],
-   "examples": [{"text": "Et en plus, il pleut.", "word": "plus", "expect": "plyː"},
-                {"text": "Il en veut en plus.", "word": "plus", "expect": "plyː"},
-                {"text": "Il a deux billes de plus que moi.", "word": "plus", "expect": "ply"}]},
-  "PLUS-LE-DE": {"layer": "rules.py", "status": "owner decision", "forms": "[plys]",
+   "citations": [
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Moi non plus, je ne sais pas.",
+     "word": "plus",
+     "expect": "plyː"
+    },
+    {
+     "text": "Il a de plus en plus faim.",
+     "word": "plus",
+     "occurrence": 2,
+     "expect": "ply"
+    }
+   ]
+  },
+  "PLUS-LOCUTION-VAR": {
+   "layer": "rules.py",
+   "status": "variation (TEKA choice [plys] since p082.1; was [ply])",
+   "forms": "[plys]; [ply] also correct (OQLF « on peut aussi »)",
+   "justification": "OQLF: « on peut aussi » say [ply] in « au plus, de plus, en plus, sans plus… »; TLFi records hesitation ([plys] at a pause; Martinet-Walter: « sans plus » [plys] for a majority; Warnier accepts both for « de plus »; Robert: [plys] spreads for davantage to avoid confusion with the negation). Project choice until p08.1: [ply]. p082.1: [plys], after the owner's 08 listening decision (MS-0921-2-INTRO « un citron en plus en a davantage » : « plus » se prononce « plys »). Still legitimate variation (gate G5b reviewer may revisit); an author may force [ply] with {ipa:ply|plus}.",
+   "citations": [
+    "OQLF-PLUS",
+    "TLFI-PLUS",
+    "owner 08 export 2026-12-10 (teka-controle-08-2c0955fa8f60c0b5, sha256 a62edbfb…ab32)"
+   ],
+   "examples": [
+    {
+     "text": "Et en plus, il pleut.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il en veut en plus.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Le groupe qui a un citron en plus en a davantage.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il a deux billes de plus que moi.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Maintenant, Oka fait de plus grands sauts.",
+     "word": "plus",
+     "expect": "ply",
+     "expectRule": "PLUS-C"
+    },
+    {
+     "text": "Oui : du plus court au plus long.",
+     "word": "plus",
+     "occurrence": 2,
+     "expect": "ply",
+     "expectRule": "PLUS-C"
+    }
+   ]
+  },
+  "PLUS-LE-DE": {
+   "layer": "rules.py",
+   "status": "owner decision",
+   "forms": "[plys]",
    "justification": "« le plus de » (superlative of quantity): [plys] requested by the owner (07-A U07/U15, Phase 01 gs01.q1/q4); OQLF admits [ply] for « plus de » and records [plys] in stressed position (« C'est Martin qui a travaillé le plus »); Larousse: « le plus [s] ».",
-   "citations": ["owner 07-A U07/U15", "OQLF-PLUS", "LAROUSSE-PLUS"],
-   "examples": [{"text": "Touche le groupe où il y a le plus de cailloux.", "word": "plus", "expect": "plˈys"},
-                {"text": "Où y a-t-il le plus de bananes ?", "word": "plus", "expect": "plˈys"}]},
-  "PLUS-DE-QUANTITY": {"layer": "rules.py", "status": "owner decision (accepted 2026-12-09 on I-PS-POS-OQLF-07c)", "forms": "[plys]",
+   "citations": [
+    "owner 07-A U07/U15",
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Touche le groupe où il y a le plus de cailloux.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Où y a-t-il le plus de bananes ?",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages.",
+     "word": "plus",
+     "occurrence": 2,
+     "expect": "plˈys"
+    }
+   ]
+  },
+  "PLUS-DE-QUANTITY": {
+   "layer": "rules.py",
+   "status": "owner decision (accepted 2026-12-09 on I-PS-POS-OQLF-07c)",
+   "forms": "[plys]",
    "justification": "Affirmative quantity « plus de » without negation (« il y a plus de bananes »): owner « Le son exact de « plus de » c'est [plys] » (07-B.1) and acceptance of I-PS-POS-OQLF-07c (07-C export). OQLF lists « plus de » among locutions where [ply] is also possible: both are legitimate; the owner chose [plys]. Never applied under negation.",
-   "citations": ["owner 07-B.1 I-PS-POS-OQLF", "owner 07-C export 2026-12-09", "OQLF-PLUS"],
-   "examples": [{"text": "Oui, ici il y a plus de bananes, même serrées.", "word": "plus", "expect": "plˈys"},
-                {"text": "Les trois prennent plus de place.", "word": "plus", "expect": "plˈys"},
-                {"text": "Il ne veut plus de pain.", "word": "plus", "expect": "ply", "expectRule": "PLUS-NEG"}]},
-  "PLUS-QUE": {"layer": "rules.py", "status": "owner decision (variation)", "forms": "[plys]",
+   "citations": [
+    "owner 07-B.1 I-PS-POS-OQLF",
+    "owner 07-C export 2026-12-09",
+    "OQLF-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Oui, ici il y a plus de bananes, même serrées.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Les trois prennent plus de place.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il ne veut plus de pain.",
+     "word": "plus",
+     "expect": "ply",
+     "expectRule": "PLUS-NEG"
+    }
+   ]
+  },
+  "PLUS-QUE": {
+   "layer": "rules.py",
+   "status": "owner decision (variation)",
+   "forms": "[plys]",
    "justification": "Comparison « plus que »: owner 07-A U17 asked for [plys]; OQLF: « parfois » [plys] in « plus que »; Larousse « il a reçu plus [s] que moi »; TLFi (Larousse de la langue française) [plys] before « que ».",
-   "citations": ["owner 07-A U17", "OQLF-PLUS", "LAROUSSE-PLUS", "TLFI-PLUS"],
-   "examples": [{"text": "Neuf, c’est plus que huit et plus que six.", "word": "plus", "expect": "plˈys"}]},
-  "PLUS-OU-MOINS": {"layer": "rules.py", "status": "standard", "forms": "[plyz]",
-   "justification": "« plus ou moins » [plyzumwɛ̃] (OQLF).", "citations": ["OQLF-PLUS"],
-   "examples": [{"text": "Il est plus ou moins content.", "word": "plus", "expect": "plyz"}]},
-  "PLUS-PAUSE": {"layer": "rules.py", "status": "standard", "forms": "[plys]",
+   "citations": [
+    "owner 07-A U17",
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS",
+    "TLFI-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Neuf, c’est plus que huit et plus que six.",
+     "word": "plus",
+     "expect": "plˈys"
+    }
+   ]
+  },
+  "PLUS-OU-MOINS": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[plyz]",
+   "justification": "« plus ou moins » [plyzumwɛ̃] (OQLF).",
+   "citations": [
+    "OQLF-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Il est plus ou moins content.",
+     "word": "plus",
+     "expect": "plyz"
+    }
+   ]
+  },
+  "PLUS-PAUSE": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[plys]",
    "justification": "« plus » = davantage before a pause or stressed: [plys] (OQLF « économiser plus » [plys]; Larousse « j'en veux plus [s] »).",
-   "citations": ["OQLF-PLUS", "LAROUSSE-PLUS"], "examples": [{"text": "En haut, il y en a plus.", "word": "plus", "expect": "plˈys"}]},
-  "PLUS-V": {"layer": "rules.py", "status": "standard", "forms": "[plyz]",
+   "citations": [
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "En haut, il y en a plus.",
+     "word": "plus",
+     "expect": "plˈys"
+    }
+   ]
+  },
+  "PLUS-DAVANTAGE-V": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1)",
+   "forms": "[plys]",
+   "justification": "« plus » = davantage before a vowel-initial word it does not modify (preposition, pronoun, determiner, conjunction: « il y en a plus en bas », « il y a plus à faire »): the adverb closes its group and is accented, [plys] (OQLF « il y a plus » [plys]; davantage in accented position). PLUS-V (liaison [plyz]) applies only when plus modifies the next adjective/adverb. The owner refused [plyz]/[ply] here (08 export MS-0921-1-INTRO « plys »). Not applied under negation (PLUS-NEG first) nor to the first plus of « de plus en plus » ([plyz]).",
+   "citations": [
+    "OQLF-PLUS",
+    "owner 08 export 2026-12-10 (teka-controle-08-2c0955fa8f60c0b5, sha256 a62edbfb…ab32)"
+   ],
+   "examples": [
+    {
+     "text": "En bas, il en reste un tout seul : il y en a plus en bas.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il y a plus à faire.",
+     "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Il est plus amusant.",
+     "word": "plus",
+     "expect": "plyz",
+     "expectRule": "PLUS-V"
+    },
+    {
+     "text": "Il a de plus en plus faim.",
+     "word": "plus",
+     "occurrence": 1,
+     "expect": "plyz",
+     "expectRule": "PLUS-V"
+    },
+    {
+     "text": "Il n’est plus à la maison.",
+     "word": "plus",
+     "expect": "plyz",
+     "expectRule": "PLUS-NEG"
+    }
+   ]
+  },
+  "PLUS-V": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[plyz]",
    "justification": "Before a vowel or mute h (davantage, comparative): required liaison [plyz] (OQLF « plus inspiré »; « de plus en plus » first « plus » [plyz], OQLF required-liaison list).",
-   "citations": ["OQLF-PLUS", "OQLF-LIAISON-REQUIRED"],
-   "examples": [{"text": "Il est plus amusant.", "word": "plus", "expect": "plyz"},
-                {"text": "Il a de plus en plus faim.", "word": "plus", "occurrence": 1, "expect": "plyz"}]},
-  "PLUS-C": {"layer": "rules.py", "status": "standard", "forms": "[ply]",
-   "justification": "Before a consonant or aspirated h: [ply] (OQLF « plus souvent »; Larousse).", "citations": ["OQLF-PLUS", "LAROUSSE-PLUS"],
-   "examples": [{"text": "Le moins, c’est le plus petit nombre.", "word": "plus", "expect": "ply"},
-                {"text": "Il est plus haut.", "word": "plus", "expect": "ply"}]},
-  "NUM-CINQ-SIX-DIX-HUIT": {"layer": "rules.py", "status": "standard + owner choice for cinq", "forms": "six/dix [sis]/[siz]/[si]; huit [ɥit]/[ɥi]; cinq [sɛ̃k] (held before a consonant)",
+   "citations": [
+    "OQLF-PLUS",
+    "OQLF-LIAISON-REQUIRED"
+   ],
+   "examples": [
+    {
+     "text": "Il est plus amusant.",
+     "word": "plus",
+     "expect": "plyz"
+    },
+    {
+     "text": "Il a de plus en plus faim.",
+     "word": "plus",
+     "occurrence": 1,
+     "expect": "plyz"
+    }
+   ]
+  },
+  "PLUS-C": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "[ply]",
+   "justification": "Before a consonant or aspirated h: [ply] (OQLF « plus souvent »; Larousse).",
+   "citations": [
+    "OQLF-PLUS",
+    "LAROUSSE-PLUS"
+   ],
+   "examples": [
+    {
+     "text": "Le moins, c’est le plus petit nombre.",
+     "word": "plus",
+     "expect": "ply"
+    },
+    {
+     "text": "Il est plus haut.",
+     "word": "plus",
+     "expect": "ply"
+    }
+   ]
+  },
+  "NUM-CINQ-SIX-DIX-HUIT": {
+   "layer": "rules.py",
+   "status": "standard + owner choice for cinq",
+   "forms": "six/dix [sis]/[siz]/[si]; huit [ɥit]/[ɥi]; cinq [sɛ̃k] (held before a consonant)",
    "justification": "six, dix: [si]/[di] before a consonant, [siz]/[diz] before a vowel, [sis]/[dis] as pronoun, noun or group-final (OQLF). cinq: final consonant pronounced « la plupart du temps »; before a consonant [sɛ̃k] and [sɛ̃] are both possible (OQLF); the owner asked for an audible [k] (07-A U12/U16, 07-B A-U12).",
-   "citations": ["OQLF-SIX-DIX", "OQLF-CINQ", "owner 07-A U12/U16"],
-   "examples": [{"text": "Il y a six pommes.", "word": "six", "expect": "sˈi"}, {"text": "Il y a six oranges.", "word": "six", "expect": "sˈiz"},
-                {"text": "Il y en a six.", "word": "six", "expect": "sˈis"}, {"text": "Bravo : six pommes, comme sur le modèle.", "word": "six", "expect": "sˈi"},
-                {"text": "Oui : cinq mangues dans le panier.", "word": "cinq", "expect": "sˈɛ̃kː"}, {"text": "J’en ai compté cinq.", "word": "cinq", "expect": "sˈɛ̃k"},
-                {"text": "Neuf, c’est plus que huit et plus que six.", "word": "huit", "expect": "yˈit"},
-                {"text": "Le chiffre 5 se dit « cinq ».", "word": "5", "expect": "sˈɛ̃kː"},
-                {"text": "Il y a six mille étoiles.", "word": "six", "expect": "sˈi", "note": "07-D.1: before mille/million(s) [si] (OQLF « Vingt-six mille billets » [vẽtsimil])"},
-                {"text": "Il y a dix millions de grains.", "word": "dix", "expect": "dˈi"},
-                {"text": "Il y a six cents grains.", "word": "six", "expect": "sˈis", "note": "cent: OQLF « l'usage hésite » [si]/[sis]; unchanged"},
-                {"text": "Le 6 décembre, il pleut.", "word": "6", "expect": "sˈi", "note": "date before a consonant month: [si] (OQLF; [sis] also possible)"},
-                {"text": "Le 6 avril, il pleut.", "word": "6", "expect": "sˈiz"},
-                {"text": "Regarde la page 6.", "word": "6", "expect": "sˈis", "note": "postposed number (OQLF « page 6 » [paʒsis])"},
-                {"text": "Il y a six hiboux.", "word": "six", "expect": "sˈi", "note": "h aspiré (OQLF « six haricots » [siaʁiko])"},
-                {"text": "Six hommes arrivent.", "word": "Six", "expect": "sˈiz"},
-                {"text": "Dix, onze, douze.", "word": "Dix", "expect": "dˈis"},
-                {"text": "On compte jusqu’à dix et on recommence.", "word": "dix", "expect": "dˈis"},
-                {"text": "Il y a six enfants et dix adultes.", "word": "dix", "expect": "dˈiz"}]},
-  "OU-FINAL-VOWEL": {"layer": "rules.py", "status": "synthesis fix (07-D.1)", "forms": "final [u] as in the singular",
+   "citations": [
+    "OQLF-SIX-DIX",
+    "OQLF-CINQ",
+    "owner 07-A U12/U16"
+   ],
+   "examples": [
+    {
+     "text": "Il y a six pommes.",
+     "word": "six",
+     "expect": "sˈi"
+    },
+    {
+     "text": "Il y a six oranges.",
+     "word": "six",
+     "expect": "sˈiz"
+    },
+    {
+     "text": "Il y en a six.",
+     "word": "six",
+     "expect": "sˈis"
+    },
+    {
+     "text": "Bravo : six pommes, comme sur le modèle.",
+     "word": "six",
+     "expect": "sˈi"
+    },
+    {
+     "text": "Oui : cinq mangues dans le panier.",
+     "word": "cinq",
+     "expect": "sˈɛ̃kː"
+    },
+    {
+     "text": "J’en ai compté cinq.",
+     "word": "cinq",
+     "expect": "sˈɛ̃k"
+    },
+    {
+     "text": "Neuf, c’est plus que huit et plus que six.",
+     "word": "huit",
+     "expect": "yˈit"
+    },
+    {
+     "text": "Le chiffre 5 se dit « cinq ».",
+     "word": "5",
+     "expect": "sˈɛ̃kː"
+    },
+    {
+     "text": "Il y a six mille étoiles.",
+     "word": "six",
+     "expect": "sˈi",
+     "note": "07-D.1: before mille/million(s) [si] (OQLF « Vingt-six mille billets » [vẽtsimil])"
+    },
+    {
+     "text": "Il y a dix millions de grains.",
+     "word": "dix",
+     "expect": "dˈi"
+    },
+    {
+     "text": "Il y a six cents grains.",
+     "word": "six",
+     "expect": "sˈis",
+     "note": "cent: OQLF « l'usage hésite » [si]/[sis]; unchanged"
+    },
+    {
+     "text": "Le 6 décembre, il pleut.",
+     "word": "6",
+     "expect": "sˈi",
+     "note": "date before a consonant month: [si] (OQLF; [sis] also possible)"
+    },
+    {
+     "text": "Le 6 avril, il pleut.",
+     "word": "6",
+     "expect": "sˈiz"
+    },
+    {
+     "text": "Regarde la page 6.",
+     "word": "6",
+     "expect": "sˈis",
+     "note": "postposed number (OQLF « page 6 » [paʒsis])"
+    },
+    {
+     "text": "Il y a six hiboux.",
+     "word": "six",
+     "expect": "sˈi",
+     "note": "h aspiré (OQLF « six haricots » [siaʁiko])"
+    },
+    {
+     "text": "Six hommes arrivent.",
+     "word": "Six",
+     "expect": "sˈiz"
+    },
+    {
+     "text": "Dix, onze, douze.",
+     "word": "Dix",
+     "expect": "dˈis"
+    },
+    {
+     "text": "On compte jusqu’à dix et on recommence.",
+     "word": "dix",
+     "expect": "dˈis"
+    },
+    {
+     "text": "Il y a six enfants et dix adultes.",
+     "word": "dix",
+     "expect": "dˈiz"
+    }
+   ]
+  },
+  "OU-FINAL-VOWEL": {
+   "layer": "rules.py",
+   "status": "synthesis fix (07-D.1)",
+   "forms": "final [u] as in the singular",
    "justification": "espeak-ng (as bundled with the voice) phonemizes words in -oues / -ouent with a final glide [w] and no vowel (« jouent » ʒw, « roues » ʁˈw, « joues » ʒw) and makes a liaison « jouent ensemble » ʒwt; the singular is right (« joue » ʒˈu). TLFi: (il) joue [ʒu], roue [ʀu]; plural -s and verbal -ent are silent, so the plural sounds like the singular. No liaison after the plural verb (optional liaison, LIAISON-OPTIONAL-OMIT policy). Library sentences concerned: « les enfants jouent ensemble », « Nino et Sara jouent au ballon », « roues », « joues ».",
-   "citations": ["TLFI-JOUER", "TLFI-ROUE", "evidence: phase07d1/audio/checks/liaison-probe.txt"],
-   "examples": [{"text": "Les enfants jouent ensemble.", "word": "jouent", "expect": "ʒˈu", "needsVoice": true},
-                {"text": "Les roues tournent.", "word": "roues", "expect": "ʁˈu", "needsVoice": true},
-                {"text": "Tu joues avec moi.", "word": "joues", "expect": "ʒˈu", "needsVoice": true}]},
-  "ORDINAL-DIGITS": {"layer": "text.py tokenizer + numbers.py", "status": "standard (07-D.1)", "forms": "« 1er » premier, « 1re » première, « 2e » deuxième …",
+   "citations": [
+    "TLFI-JOUER",
+    "TLFI-ROUE",
+    "evidence: phase07d1/audio/checks/liaison-probe.txt"
+   ],
+   "examples": [
+    {
+     "text": "Les enfants jouent ensemble.",
+     "word": "jouent",
+     "expect": "ʒˈu",
+     "needsVoice": true
+    },
+    {
+     "text": "Les roues tournent.",
+     "word": "roues",
+     "expect": "ʁˈu",
+     "needsVoice": true
+    },
+    {
+     "text": "Tu joues avec moi.",
+     "word": "joues",
+     "expect": "ʒˈu",
+     "needsVoice": true
+    }
+   ]
+  },
+  "ORDINAL-DIGITS": {
+   "layer": "text.py tokenizer + numbers.py",
+   "status": "standard (07-D.1)",
+   "forms": "« 1er » premier, « 1re » première, « 2e » deuxième …",
    "justification": "Ordinal digits were split into a number and a word (« le 1er janvier » read « un e… », « la 2e case » « deux e »: liaison-probe.txt). They are now one number token read as the ordinal (cinq → cinquième, neuf → neuvième, final e dropped: quatrième, onzième). « 1e » is refused (write 1er or 1re).",
-   "citations": ["evidence: phase07d1/audio/checks/liaison-probe.txt"],
-   "examples": [{"text": "Le 1er janvier.", "spokenAs": {"1er": "premier"}}, {"text": "La 2e case.", "spokenAs": {"2e": "deuxième"}},
-                {"text": "La 1re fois.", "spokenAs": {"1re": "première"}}, {"text": "Le 5e jour.", "spokenAs": {"5e": "cinquième"}},
-                {"text": "Le 9e jour.", "spokenAs": {"9e": "neuvième"}}, {"text": "Le 21e jour.", "spokenAs": {"21e": "vingt et unième"}}]},
-  "LIAISON-FORBIDDEN-SCOPED": {"layer": "rules.py", "status": "standard, scoped per media id", "forms": "no liaison", "justification": "Excluded liaison after a singular noun/adjective, a number name or interrogative « quand » (OQLF); espeak-ng realised it. Pinned per media id so that no other synthesis request changes.", "citations": ["OQLF-LIAISON-EXCLUDED", "config/liaison-forbidden-scope.json"], "examples": [{"text": "Oui, ce ballon est grand et rond.", "word": "grand", "grade": "MS", "needsVoice": true, "mediaRef": "MED2-P04-VOICE-MS-0910-1-POS@3", "expect": "ɡʁˈɑ̃"}]},
-  "LIAISON-TU-VERB": {"layer": "rules.py", "status": "standard", "forms": "no liaison",
+   "citations": [
+    "evidence: phase07d1/audio/checks/liaison-probe.txt"
+   ],
+   "examples": [
+    {
+     "text": "Le 1er janvier.",
+     "spokenAs": {
+      "1er": "premier"
+     }
+    },
+    {
+     "text": "La 2e case.",
+     "spokenAs": {
+      "2e": "deuxième"
+     }
+    },
+    {
+     "text": "La 1re fois.",
+     "spokenAs": {
+      "1re": "première"
+     }
+    },
+    {
+     "text": "Le 5e jour.",
+     "spokenAs": {
+      "5e": "cinquième"
+     }
+    },
+    {
+     "text": "Le 9e jour.",
+     "spokenAs": {
+      "9e": "neuvième"
+     }
+    },
+    {
+     "text": "Le 21e jour.",
+     "spokenAs": {
+      "21e": "vingt et unième"
+     }
+    }
+   ]
+  },
+  "LIAISON-FORBIDDEN-SCOPED": {
+   "layer": "rules.py",
+   "status": "standard, scoped per media id",
+   "forms": "no liaison",
+   "justification": "Excluded liaison after a singular noun/adjective, a number name or interrogative « quand » (OQLF); espeak-ng realised it. Pinned per media id so that no other synthesis request changes.",
+   "citations": [
+    "OQLF-LIAISON-EXCLUDED",
+    "config/liaison-forbidden-scope.json"
+   ],
+   "examples": [
+    {
+     "text": "Oui, ce ballon est grand et rond.",
+     "word": "grand",
+     "grade": "MS",
+     "needsVoice": true,
+     "mediaRef": "MED2-P04-VOICE-MS-0910-1-POS@3",
+     "expect": "ɡʁˈɑ̃"
+    }
+   ]
+  },
+  "T-INVERSION": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "verb + [t] + pronoun",
+   "justification": "Inversion verb-pronoun with a verb ending in -t/-d (« court-elle », « sert-il », « vient-il », « part-elle »): obligatory liaison [t] (OQLF obligatory liaisons, verb + subject pronoun). espeak-ng dropped it (lingref LR-LIAISON-OBLIG-INVERSION: 10 suspected defects). Kind « ensure »: espeak's output is kept when it already has the [t].",
+   "citations": [
+    "OQLF-LIAISON-REQUIRED",
+    "evidence: phase08/linguistic/suspected-defects.json"
+   ],
+   "examples": [
+    {
+     "text": "Où court-elle ?",
+     "word": "court-elle",
+     "expect": "kˈuʁtɛl",
+     "needsVoice": true
+    },
+    {
+     "text": "À quoi sert-il ?",
+     "word": "sert-il",
+     "expectRule": "T-INVERSION",
+     "needsVoice": true
+    }
+   ]
+  },
+  "HOMOGRAPH-TOUS": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[tu] determiner / [tus] pronoun at a pause",
+   "justification": "TLFi: tous pronoun [tus] (« ils sont tous là »), adjective/determiner [tu] (« tous les amis »). Decided only before a determiner ([tu]) and at a pause ([tus]); other contexts keep espeak-ng (lingref LR-HOMOGRAPH-TOUS checks them; ambiguous forms go to human review).",
+   "citations": [
+    "https://www.cnrtl.fr/definition/tout"
+   ],
+   "examples": [
+    {
+     "text": "Range tous les bols.",
+     "word": "tous",
+     "expect": "tu"
+    },
+    {
+     "text": "Ils sont-ils tous pareils, ou pas tous ?",
+     "word": "tous",
+     "occurrence": 2,
+     "expect": "tˈus"
+    }
+   ]
+  },
+  "HOMOGRAPH-SENS": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[sɑ̃s] noun / [sɑ̃] verb",
+   "justification": "TLFi: sens (noun) [sɑ̃s]; (je, tu) sens, verb sentir, [sɑ̃]. Decided after je/tu (verb) and after a determiner, number or « autre » (noun).",
+   "citations": [
+    "https://www.cnrtl.fr/definition/sens",
+    "https://www.cnrtl.fr/definition/sentir"
+   ],
+   "examples": [
+    {
+     "text": "Tu sens les fleurs ?",
+     "word": "sens",
+     "expect": "sˈɑ̃"
+    },
+    {
+     "text": "Lis dans le bon sens.",
+     "word": "sens",
+     "expect": "sˈɑ̃s"
+    },
+    {
+     "text": "Il y a deux sens.",
+     "word": "sens",
+     "expect": "sˈɑ̃s"
+    }
+   ]
+  },
+  "HOMOGRAPH-EST": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[ɛst] cardinal point",
+   "justification": "TLFi: est (verb être) [ɛ]; est (cardinal point) [ɛst]. Only « l'est », « nord-est »… are decided; the verb is espeak's default.",
+   "citations": [
+    "https://www.cnrtl.fr/definition/est"
+   ],
+   "examples": [
+    {
+     "text": "Le soleil se lève à l’est.",
+     "word": "est",
+     "expect": "ˈɛst"
+    },
+    {
+     "text": "Oka est là.",
+     "word": "est",
+     "expectRule": null
+    }
+   ]
+  },
+  "HOMOGRAPH-FILS": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1, assert-and-fix)",
+   "forms": "[fil] in « fils de laine/fer… »",
+   "justification": "TLFi: fils (child) [fis]; fils, plural of fil, [fil]. Only « fils de laine / de fer / de couleur / de coton / de soie / de pêche » are decided ([fil]); every other occurrence is human review (no corpus occurrence in Sep-Jan).",
+   "citations": [
+    "https://www.cnrtl.fr/definition/fils",
+    "https://www.cnrtl.fr/definition/fil"
+   ],
+   "examples": [
+    {
+     "text": "Oka tresse des fils de laine.",
+     "word": "fils",
+     "expect": "fˈil"
+    }
+   ]
+  },
+  "LIAISON-BEFORE-ET": {
+   "layer": "rules.py",
+   "status": "standard (new in p082.1; generalises the p08.1 scoped rule)",
+   "forms": "no liaison before « et »",
+   "justification": "Before « et » the left word is a singular noun/adjective/adverb or a number name (OQLF excluded liaisons: « grand et rond », « deux et trois », « un et un »), or a plural noun/adjective/verb (optional liaison, not made: LIAISON-OPTIONAL-OMIT). espeak-ng realised ɡʁˈɑ̃t e, dˈøz e, œ̃n e. LIAISON-FORBIDDEN-SCOPED (p08.1, 35 pinned boundaries) is kept and runs first; this rule covers the same boundary type in every text. Request diff: AUDIO-CORRECTION-REPORT.md.",
+   "citations": [
+    "OQLF-LIAISON-EXCLUDED",
+    "OQLF-LIAISON-OPTIONAL"
+   ],
+   "examples": [
+    {
+     "text": "Le ballon est grand et rond.",
+     "word": "grand",
+     "expectRule": "LIAISON-BEFORE-ET"
+    },
+    {
+     "text": "Deux et trois, ça fait cinq.",
+     "word": "Deux",
+     "expectRule": "LIAISON-BEFORE-ET"
+    }
+   ]
+  },
+  "LIAISON-TU-VERB": {
+   "layer": "rules.py",
+   "status": "standard",
+   "forms": "no liaison",
    "justification": "Excluded liaison after a 2nd-person singular verb ending in -s (« tu aimes aller », OQLF); Phase 01 ui.tuto.3.",
-   "citations": ["OQLF-LIAISON-EXCLUDED", "Phase 01 ui.tuto.3"], "examples": [{"text": "Tu sais utiliser la souris.", "word": "sais", "expectRule": "LIAISON-TU-VERB"}]},
-  "LIAISON-OPTIONAL-OMIT": {"layer": "rules.py", "status": "project choice (optional liaison)", "forms": "no liaison",
+   "citations": [
+    "OQLF-LIAISON-EXCLUDED",
+    "Phase 01 ui.tuto.3"
+   ],
+   "examples": [
+    {
+     "text": "Tu sais utiliser la souris.",
+     "word": "sais",
+     "expectRule": "LIAISON-TU-VERB"
+    }
+   ]
+  },
+  "LIAISON-OPTIONAL-OMIT": {
+   "layer": "rules.py",
+   "status": "project choice (optional liaison)",
+   "forms": "no liaison",
    "justification": "Optional liaisons after plural nouns and verbs are not made (clear speech for young learners); a liaison after a singular noun is excluded (OQLF). Required liaisons (determiner + noun, pronoun + verb, monosyllabic prepositions/adverbs) are kept by espeak-ng.",
-   "citations": ["OQLF-LIAISON-OPTIONAL", "OQLF-LIAISON-EXCLUDED", "OQLF-LIAISON-REQUIRED", "owner 07-A U13"],
-   "examples": [{"text": "Oka coupe les mots en morceaux.", "word": "mots", "expectRule": "LIAISON-OPTIONAL-OMIT"}]},
-  "STOP-HOLD": {"layer": "rules.py", "status": "synthesis fix", "forms": "ɡː before a voiceless consonant",
+   "citations": [
+    "OQLF-LIAISON-OPTIONAL",
+    "OQLF-LIAISON-EXCLUDED",
+    "OQLF-LIAISON-REQUIRED",
+    "owner 07-A U13"
+   ],
+   "examples": [
+    {
+     "text": "Oka coupe les mots en morceaux.",
+     "word": "mots",
+     "expectRule": "LIAISON-OPTIONAL-OMIT"
+    }
+   ]
+  },
+  "STOP-HOLD": {
+   "layer": "rules.py",
+   "status": "synthesis fix",
+   "forms": "ɡː before a voiceless consonant",
    "justification": "The voice devoiced final /ɡ/ (« mangues » heard « manques », owner 07-A U04); holding it restores voicing.",
-   "citations": ["owner 07-A U04"], "examples": [{"text": "Les mangues sont propres.", "word": "mangues", "expectRule": "STOP-HOLD"}]},
-  "FRIC-HOLD-Z": {"layer": "rules.py", "status": "synthesis fix", "forms": "zː before a vowel",
+   "citations": [
+    "owner 07-A U04"
+   ],
+   "examples": [
+    {
+     "text": "Les mangues sont propres.",
+     "word": "mangues",
+     "expectRule": "STOP-HOLD"
+    }
+   ]
+  },
+  "FRIC-HOLD-Z": {
+   "layer": "rules.py",
+   "status": "synthesis fix",
+   "forms": "zː before a vowel",
    "justification": "The voice swallowed a word-final [z] before a vowel (« phrase avant » heard « frav… », owner 07-B B-NEG-REAL).",
-   "citations": ["owner 07-B B-NEG-REAL"], "examples": [{"text": "Écoute la phrase avant de choisir.", "word": "phrase", "expectRule": "FRIC-HOLD-Z", "needsVoice": true}]},
-  "LETTER-NAME": {"layer": "markup {lettre:}", "status": "owner decision", "forms": "letter name from config/lexicon.json letterNames",
+   "citations": [
+    "owner 07-B B-NEG-REAL"
+   ],
+   "examples": [
+    {
+     "text": "Écoute la phrase avant de choisir.",
+     "word": "phrase",
+     "expectRule": "FRIC-HOLD-Z",
+     "needsVoice": true
+    }
+   ]
+  },
+  "LETTER-NAME": {
+   "layer": "markup {lettre:}",
+   "status": "owner decision",
+   "forms": "letter name from config/lexicon.json letterNames",
    "justification": "A letter taught by name is said as its French name; it is never the phoneme (owner PHONEME-NOT-LETTER). A short micro pause follows a letter name (owner 07-A U18/U19).",
-   "citations": ["OWN-2026-12-08-PHONEME-NOT-LETTER", "owner 07-A U18/U19"],
-   "examples": [{"markup": "Touche la lettre {lettre:R} en capitale.", "word": "R", "expect": "ˈɛʁ"},
-                {"text": "On revoit quatre lettres : M, L, S et R.", "word": "S", "expect": "ˈɛs"},
-                {"text": "Regarde : voici le l minuscule.", "word": "l", "expect": "ˈɛl"}]},
-  "PHONEME-SLOT": {"layer": "markup {phoneme:}", "status": "owner decision", "forms": "recording slot (sustained phoneme)",
+   "citations": [
+    "OWN-2026-12-08-PHONEME-NOT-LETTER",
+    "owner 07-A U18/U19"
+   ],
+   "examples": [
+    {
+     "markup": "Touche la lettre {lettre:R} en capitale.",
+     "word": "R",
+     "expect": "ˈɛʁ"
+    },
+    {
+     "text": "On revoit quatre lettres : M, L, S et R.",
+     "word": "S",
+     "expect": "ˈɛs"
+    },
+    {
+     "text": "Regarde : voici le l minuscule.",
+     "word": "l",
+     "expect": "ˈɛl"
+    }
+   ]
+  },
+  "PHONEME-SLOT": {
+   "layer": "markup {phoneme:}",
+   "status": "owner decision",
+   "forms": "recording slot (sustained phoneme)",
    "justification": "« le son sss » is a sustained [s], never « ès-ès-ès »; « ch » = [ʃ]. The voice cannot hold it, so it is a recording slot; a synthetic DSP stand-in is a local evaluation placeholder only.",
-   "citations": ["OWN-2026-12-08-PHONEME-NOT-LETTER", "OWN-2026-12-08-07C-AUDIO"],
-   "examples": [{"text": "Quel nom commence par le son « sss » ?", "slot": "phoneme.s.sustained"},
-                {"text": "« ch » fait « chut ».", "slot": "phoneme.ch.sustained"},
-                {"text": "Quel nom commence par le son « s » ?", "slot": "phoneme.s.sustained", "note": "07-D.1: was read as the letter name [ɛs]"},
-                {"text": "Le mot commence par le son « m », comme « maman ».", "slot": "phoneme.m.sustained"}]},
-  "REAL-SOUND-SLOT": {"layer": "markup {son:}", "status": "owner decision", "forms": "licensed real recording",
+   "citations": [
+    "OWN-2026-12-08-PHONEME-NOT-LETTER",
+    "OWN-2026-12-08-07C-AUDIO"
+   ],
+   "examples": [
+    {
+     "text": "Quel nom commence par le son « sss » ?",
+     "slot": "phoneme.s.sustained"
+    },
+    {
+     "text": "« ch » fait « chut ».",
+     "slot": "phoneme.ch.sustained"
+    },
+    {
+     "text": "Quel nom commence par le son « s » ?",
+     "slot": "phoneme.s.sustained",
+     "note": "07-D.1: was read as the letter name [ɛs]"
+    },
+    {
+     "text": "Le mot commence par le son « m », comme « maman ».",
+     "slot": "phoneme.m.sustained"
+    }
+   ]
+  },
+  "REAL-SOUND-SLOT": {
+   "layer": "markup {son:}",
+   "status": "owner decision",
+   "forms": "licensed real recording",
    "justification": "Animal recognition uses genuine recordings (CC0/public domain preferred) with provenance and licence; never synthesized.",
-   "citations": ["OWN-2026-12-08-07C-AUDIO"], "examples": [{"markup": "Écoute : {son:animal.chat} Qui fait ce bruit ?", "slot": "animal.chat"}]},
-  "VOICE-IMITATION": {"layer": "markup {imitation:}", "status": "owner decision", "forms": "spoken by the voice, labelled imitation",
+   "citations": [
+    "OWN-2026-12-08-07C-AUDIO"
+   ],
+   "examples": [
+    {
+     "markup": "Écoute : {son:animal.chat} Qui fait ce bruit ?",
+     "slot": "animal.chat"
+    }
+   ]
+  },
+  "VOICE-IMITATION": {
+   "layer": "markup {imitation:}",
+   "status": "owner decision",
+   "forms": "spoken by the voice, labelled imitation",
    "justification": "Narrator imitations (« miaou », « cot-cot ») stay voice imitations and are labelled as such; they are distinct from real recordings in markup, metadata and on the page.",
-   "citations": ["OWN-2026-12-08-07C-AUDIO", "config/lexicon.json imitations"],
-   "examples": [{"text": "Il dit : « miaou, miaou ! ».", "imitation": "miaou"}]},
-  "MARKUP-IPA": {"layer": "markup {ipa:}", "status": "author override (reviewed)", "forms": "as written",
+   "citations": [
+    "OWN-2026-12-08-07C-AUDIO",
+    "config/lexicon.json imitations"
+   ],
+   "examples": [
+    {
+     "text": "Il dit : « miaou, miaou ! ».",
+     "imitation": "miaou"
+    }
+   ]
+  },
+  "MARKUP-IPA": {
+   "layer": "markup {ipa:}",
+   "status": "author override (reviewed)",
+   "forms": "as written",
    "justification": "Explicit per-word override for a reviewed exception (e.g. choosing [plys] inside a variation locution).",
-   "citations": ["TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (separate reviewed authoring field)"],
-   "examples": [{"markup": "Et en {ipa:plˈys|plus}, il pleut.", "word": "plus", "expect": "plˈys"}]},
-  "MARKUP-PAUSE": {"layer": "markup {pause:}", "status": "author override (reviewed)", "forms": "explicit silence",
+   "citations": [
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (separate reviewed authoring field)"
+   ],
+   "examples": [
+    {
+     "markup": "Et en {ipa:plˈys|plus}, il pleut.",
+     "word": "plus",
+     "expect": "plˈys"
+    }
+   ]
+  },
+  "MARKUP-PAUSE": {
+   "layer": "markup {pause:}",
+   "status": "author override (reviewed)",
+   "forms": "explicit silence",
    "justification": "Pause where punctuation alone gives none or too short a break (two-item minimal pairs « natte, patte »).",
-   "citations": ["TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (pacing and pauses)"],
-   "examples": [{"markup": "Écoute : natte,{pause:450} patte.", "pause": 450}]},
-  "PAUSE-POLICY": {"layer": "plan (config/pauses.json)", "status": "project policy", "forms": "per-grade pauses",
+   "citations": [
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (pacing and pauses)"
+   ],
+   "examples": [
+    {
+     "markup": "Écoute : natte,{pause:450} patte.",
+     "pause": 450
+    }
+   ]
+  },
+  "PAUSE-POLICY": {
+   "layer": "plan (config/pauses.json)",
+   "status": "project policy",
+   "forms": "per-grade pauses",
    "justification": "Pauses after sentence, colon, semicolon, around short quoted words, between enumeration and counting items, after ellipsis; PS slower than MS than GS; ordinary commas are not split (owner 07-A « rythme peu naturel »).",
-   "citations": ["config/pauses.json", "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (pacing and pauses)"],
-   "examples": [{"text": "Dis chaque nom : les sandales, la chemise, le pantalon.", "pauseKinds": ["colon", "enumeration", "enumeration"]},
-                {"text": "On revoit quatre lettres : M, L, S et R.", "pauseKinds": ["colon", "enumeration", "enumeration", "micro"]},
-                {"text": "Sur la bande, il y a sept cases.", "pauseKinds": []},
-                {"text": "Je vois un chat, un chien, une poule et un coq.", "pauseKinds": ["enumeration", "enumeration"], "note": "07-D.1 parallel noun groups after a verb"},
-                {"text": "Oka a trois pommes, deux poires et une banane.", "pauseKinds": ["enumeration"]},
-                {"text": "Quand il pleut, Oka court, saute et rit.", "pauseKinds": []},
-                {"text": "Il pleut, et le jardin a soif.", "pauseKinds": []},
-                {"text": "Un, deux, trois et quatre.", "pauseKinds": ["counting", "counting"]},
-                {"text": "Il y a des pommes et des bananes.", "pauseKinds": []}]},
-  "HIATUS-NASAL-JOIN": {"layer": "plan", "status": "synthesis fix", "forms": "nasal vowel + h aspiré joined without liaison",
+   "citations": [
+    "config/pauses.json",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (pacing and pauses)"
+   ],
+   "examples": [
+    {
+     "text": "Dis chaque nom : les sandales, la chemise, le pantalon.",
+     "pauseKinds": [
+      "colon",
+      "enumeration",
+      "enumeration"
+     ]
+    },
+    {
+     "text": "On revoit quatre lettres : M, L, S et R.",
+     "pauseKinds": [
+      "colon",
+      "enumeration",
+      "enumeration",
+      "micro"
+     ]
+    },
+    {
+     "text": "Sur la bande, il y a sept cases.",
+     "pauseKinds": []
+    },
+    {
+     "text": "Je vois un chat, un chien, une poule et un coq.",
+     "pauseKinds": [
+      "enumeration",
+      "enumeration"
+     ],
+     "note": "07-D.1 parallel noun groups after a verb"
+    },
+    {
+     "text": "Oka a trois pommes, deux poires et une banane.",
+     "pauseKinds": [
+      "enumeration"
+     ]
+    },
+    {
+     "text": "Quand il pleut, Oka court, saute et rit.",
+     "pauseKinds": []
+    },
+    {
+     "text": "Il pleut, et le jardin a soif.",
+     "pauseKinds": []
+    },
+    {
+     "text": "Un, deux, trois et quatre.",
+     "pauseKinds": [
+      "counting",
+      "counting"
+     ]
+    },
+    {
+     "text": "Il y a des pommes et des bananes.",
+     "pauseKinds": []
+    }
+   ]
+  },
+  "HIATUS-NASAL-JOIN": {
+   "layer": "plan",
+   "status": "synthesis fix",
+   "forms": "nasal vowel + h aspiré joined without liaison",
    "justification": "« en haut » was stretched to ~700 ms at PS pace (owner 07-B I-PS-INTRO); no liaison before h aspiré (OQLF).",
-   "citations": ["owner 07-B I-PS-INTRO", "OQLF-LIAISON-EXCLUDED"], "examples": []},
-  "ELISION": {"layer": "text.py tokenizer + espeak-ng", "status": "standard", "forms": "l’, d’, qu’, n’, jusqu’… as written",
+   "citations": [
+    "owner 07-B I-PS-INTRO",
+    "OQLF-LIAISON-EXCLUDED"
+   ],
+   "examples": []
+  },
+  "ELISION": {
+   "layer": "text.py tokenizer + espeak-ng",
+   "status": "standard",
+   "forms": "l’, d’, qu’, n’, jusqu’… as written",
    "justification": "Elision follows the written apostrophe; no elision before aspirated h, huit, onze, oui (OQLF); the tokenizer keeps the elided form attached to the next word (one prosodic word).",
-   "citations": ["OQLF-ELISION-REQUIRED", "OQLF-ELISION-EXCLUDED"], "examples": []}
+   "citations": [
+    "OQLF-ELISION-REQUIRED",
+    "OQLF-ELISION-EXCLUDED"
+   ],
+   "examples": []
+  }
  }
 }

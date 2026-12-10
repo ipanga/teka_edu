@@ -18,4 +18,4 @@ Layers (each one reviewable on its own):
 Automated checks never replace human listening.
 """
 
-PIPELINE_VERSION = "teka-audio-prep/0.8.0-d"
+PIPELINE_VERSION = "teka-audio-prep/0.8.2-a"  # 08.2: controlled phoneme ids asserted and recorded

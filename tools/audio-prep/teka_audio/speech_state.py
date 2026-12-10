@@ -1,0 +1,78 @@
+"""TEKA French Speech Engine: per-occurrence state model and verifier interface (Phase 08.2).
+
+Layers (docs/v2-phase08.2/FRENCH-SPEECH-ARCHITECTURE.md): original text -> normalized spoken text -> grammatical /
+semantic context -> expected phoneme sequence -> prosody / pause instructions -> voice parameters -> generated audio ->
+independent acoustic verification (verifier stream) -> human review -> production approval.
+The displayed lesson text never changes.
+
+States of one pronunciation occurrence (e.g. one « plus » of one media file), in order:
+
+  expectation_established     context class + policy form + source recorded (plusctx / rules / policy file)
+  intended_phonemes_verified  the plan requests the expected phonemes AND the exact phoneme ids fed to the model encode
+                              them (phonctl: ids asserted equal to an independent encoding; no discarded decision)
+  audio_generated             bytes exist (sha256), provenance complete, id spans + alignment recorded
+  acoustic_pass | acoustic_uncertain | acoustic_fail
+                              set ONLY by the independent verifier (claude/v2-p082-verifier), from the audio
+  human_review_done           a listening decision exists for that exact sha256 (ledger); set only from an owner export
+  production_approved         owner approval for release; never set by an agent
+
+Rules enforced here: no state can be skipped; acoustic_* can only follow audio_generated; human_review_done can only
+follow an acoustic state; production_approved only follows human_review_done with decision « accepter » on the same
+sha256. A state change on different bytes starts again at audio_generated (nothing transfers between files).
+"""
+
+ORDER = ["expectation_established", "intended_phonemes_verified", "audio_generated", "acoustic", "human_review_done",
+         "production_approved"]
+ACOUSTIC = {"acoustic_pass", "acoustic_uncertain", "acoustic_fail"}
+SETTERS = {"expectation_established": "speech", "intended_phonemes_verified": "speech", "audio_generated": "speech",
+           "acoustic": "verifier", "human_review_done": "owner-export-import", "production_approved": "owner"}
+
+VERIFIER_INTERFACE = {
+    "schema": "teka-v2-speech-verifier-io/1",
+    "request (speech -> verifier)": {
+        "sha256": "audio bytes (WAV PCM 16-bit mono 22,050 Hz)",
+        "occurrences": [{"word": "plus", "offset": "char offset in the displayed text", "contextClass": "plusctx class",
+                         "expectedForm": "policy form (ply|plys|plyz)", "requestedPhonemes": "string fed to the voice",
+                         "idSpan": "[first, last] index in the segment ids", "timeMsApprox": "[start, end] from piper "
+                         "per-id sample counts (alignment), file time", "labelUncertain": "bool + reasons"}]},
+    "response (verifier -> speech)": {
+        "sha256": "same bytes", "occurrence": "offset",
+        "state": "acoustic_pass | acoustic_uncertain | acoustic_fail",
+        "measured": "free-form evidence (frication ms, voicing, model scores)", "verifierVersion": "string"},
+}
+
+
+class StateError(ValueError):
+    pass
+
+
+def _rank(state):
+    return ORDER.index("acoustic") if state in ACOUSTIC else ORDER.index(state)
+
+
+def advance(record, new_state, actor, sha256=None, decision=None):
+    """Return a new record (dict) with new_state appended. Refuses skips, wrong actors and transfers between files."""
+    hist = list(record.get("history", []))
+    cur = hist[-1]["state"] if hist else None
+    want = _rank(new_state)
+    have = -1 if cur is None else _rank(cur)
+    expected_actor = SETTERS["acoustic" if new_state in ACOUSTIC else new_state]
+    if actor != expected_actor:
+        raise StateError("%s can only be set by %s, not %s" % (new_state, expected_actor, actor))
+    if want != have + 1 and not (new_state in ACOUSTIC and cur in ACOUSTIC):
+        raise StateError("cannot go from %s to %s" % (cur, new_state))
+    if want >= ORDER.index("audio_generated"):
+        if not sha256:
+            raise StateError("%s needs the sha256 of the bytes" % new_state)
+        if record.get("sha256") and record["sha256"] != sha256 and new_state != "audio_generated":
+            raise StateError("state of %s cannot be set from other bytes %s" % (record["sha256"], sha256))
+    if new_state == "production_approved" and record.get("decision") != "accepter":
+        raise StateError("production approval needs an owner « accepter » on these exact bytes")
+    out = dict(record)
+    if new_state == "audio_generated":
+        out["sha256"] = sha256
+    if new_state == "human_review_done":
+        out["decision"] = decision
+    hist.append({"state": new_state, "actor": actor, "sha256": sha256})
+    out["history"] = hist
+    return out

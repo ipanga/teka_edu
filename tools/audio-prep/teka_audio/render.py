@@ -8,6 +8,7 @@ import numpy as np
 
 from . import PIPELINE_VERSION
 from .audio import metrics, normalize, silence, trim_fade, wav_bytes
+from .phonctl import verify_segment_decisions
 
 PROVENANCE_SCHEMA = "teka-v2-audio-provenance/1"
 PROVENANCE_REQUIRED = ["schema", "assetKey", "pipelineVersion", "gitCommit", "input", "plan", "engine", "settings",
@@ -26,6 +27,10 @@ def _versions():
 
 class NeedsRecording(RuntimeError):
     pass
+
+
+class DiscardedOverride(RuntimeError):
+    """A rule decision or explicit override of the plan is not present in the phoneme string sent to the voice."""
 
 
 def phoneme_count(ph):
@@ -50,9 +55,14 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
     timeline = []
     for k, seg in enumerate(plan["segments"]):
         if seg["type"] == "speech":
+            ver = verify_segment_decisions(seg)
+            if ver["discarded"]:
+                raise DiscardedOverride("segment %d: word decisions not in the encoded phonemes: %s" % (k, ver["discarded"]))
             raw, rate, meta = provider.synthesize(seg["phonemes"], settings)
             y = trim_fade(raw, rate, trim["thresholdDb"], trim["leadMarginMs"], trim["tailMarginMs"],
                           trim["fadeInMs"], trim["fadeOutMs"])
+            act = np.where(np.abs(raw) > 10 ** (trim["thresholdDb"] / 20))[0]
+            cut = max(0, int(act[0]) - round(rate * trim["leadMarginMs"] / 1000)) if act.size else 0
             n_ph = phoneme_count(seg["phonemes"])
             pre_fade = y[-round(rate * (trim["fadeOutMs"] + 20) / 1000):-round(rate * trim["fadeOutMs"] / 1000)]
             end_db = float(20 * np.log10(np.sqrt(np.mean(pre_fade ** 2)) + 1e-9)) if len(pre_fade) else None
@@ -60,7 +70,12 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
                              "durationMs": round(len(y) * 1000 / rate), "rawDurationMs": round(len(raw) * 1000 / rate),
                              "phonemes": n_ph, "msPerPhoneme": round(len(y) * 1000 / rate / max(n_ph, 1), 1),
                              "endRmsDb": round(end_db, 1) if end_db is not None else None,
-                             "outOfDistribution": meta.get("outOfDistribution", [])})
+                             "outOfDistribution": meta.get("outOfDistribution", []),
+                             # 08.2 controlled synthesis: the exact ids fed to the ONNX model (asserted equal to an
+                             # independent encoding), decisions checked, optional per-id sample counts (alignment)
+                             **({"phonemeIds": meta["ids"], "phonemeIdsSha256": meta["idsSha256"],
+                                 "decisionsChecked": ver["checked"], "trimCutSamples": cut} if "ids" in meta else {}),
+                             **({"samplesPerId": meta["samplesPerId"]} if "samplesPerId" in meta else {})})
             parts.append(y)
             pos += len(y)
         elif seg["type"] == "pause":

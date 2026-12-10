@@ -1,6 +1,6 @@
 {
  "schema": "teka-v2-lingref-rules/1",
- "version": "teka-lingref-rules/2026.12.09-p08.2",
+ "version": "teka-lingref-rules/2026.12.10-p082.1",
  "changelog": [
   {
    "version": "teka-lingref-rules/2026.12.09-p08.1",
@@ -9,6 +9,10 @@
   {
    "version": "teka-lingref-rules/2026.12.09-p08.2",
    "change": "Audio-QA re-review 2026-12-09 (c): (1) no liaison variant when the word already ends with the liaison consonant sound (« choses avec » gave [ʃozz]; now [ʃoz] only); (2) no [ʁ] liaison variant after an -er infinitive (« avancer un » [avɑ̃seʁ] was accepted; formal usage, never in child narration). Rule hits and liaison classes unchanged; tests test_p08_lingref.LingrefP082."
+  },
+  {
+   "version": "teka-lingref-rules/2026.12.10-p082.1",
+   "change": "Phase 08.2 (fresh review of 08.1 round 2, item 1): the « no [ʁ] liaison variant after an -er verb form » exclusion is decided at engine level (engine._no_liaison_variant, from the word form and its pronounced core), no longer only for the label LR-LIAISON-OPTIONAL-INFINITIVE: « avancer un », labelled LR-LIAISON-UNCLASSIFIED by the corpus, no longer accepts [avɑ̃seʁ]. The obligatory prenominal adjective class (« premier enfant ») keeps its [ʁ]. Rule hits and liaison classes unchanged."
   }
  ],
  "principles": [
@@ -2701,12 +2705,20 @@
      {
       "text": "Elle coud un bouton.",
       "word": "coud",
-      "needsVoice": true
+      "needsVoice": true,
+      "disabledSynthesisRules": [
+       "LEX-WORD"
+      ],
+      "note": "lexicon teka-lexicon/2026.12.10-p082.1 fixes this word; LEX-WORD disabled to show the raw espeak-ng request the rule catches"
      },
      {
       "text": "Mets ton pull.",
       "word": "pull",
-      "needsVoice": true
+      "needsVoice": true,
+      "disabledSynthesisRules": [
+       "LEX-WORD"
+      ],
+      "note": "lexicon teka-lexicon/2026.12.10-p082.1 fixes this word; LEX-WORD disabled to show the raw espeak-ng request the rule catches"
      }
     ],
     "negative": [
@@ -2714,6 +2726,12 @@
       "text": "Elle coupe un bouton.",
       "word": "coupe",
       "needsVoice": true
+     },
+     {
+      "text": "Mets ton pull.",
+      "word": "pull",
+      "needsVoice": true,
+      "note": "with the p082.1 lexicon the request is [pyl]: no foreign phone"
      }
     ]
    }

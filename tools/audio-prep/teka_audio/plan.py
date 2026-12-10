@@ -68,9 +68,14 @@ def _generic_slot(sid, ann):
 
 
 class Planner:
-    def __init__(self, provider, policy=PAUSES, disabled_rules=()):
+    def __init__(self, provider, policy=PAUSES, disabled_rules=(), antihiss_ply=False):
         self.p = provider
         self.disabled = tuple(disabled_rules)
+        # p082.2 (selective regeneration only): every [ply] request written plyː. Measured: the siwis voice adds
+        # 60-265 ms of [s]-like frication to a bare [ply] phrase-finally and, in some contexts, mid-phrase (« le plus
+        # petit »: 60-70 ms inside the aligned [y], 3/3 seeds); plyː: 0 in 33 mid-phrase + 18 phrase-final renders,
+        # /y/ +12 ms median mid-phrase (evidence phase082/speech/midply). Off by default: no request change elsewhere.
+        self.antihiss_ply = antihiss_ply
         self.policy = policy
         self._std = {}
         self._pair = {}
@@ -210,6 +215,8 @@ class Planner:
                 "lead_ms": g["lead"], "tail_ms": g["tail"], "segments": merged, "rulesApplied": rules_applied,
                 "warnings": warnings, "disabledRules": list(self.disabled),
                 "needsRecording": [s["soundId"] for s in merged if s["type"] == "recording_slot"]}
+        if self.antihiss_ply:  # only then: default plans (and their digests) are unchanged
+            plan["antihissPly"] = True
         plan["planSha256"] = plan_digest(plan)
         return plan
 
@@ -413,6 +420,12 @@ class Planner:
                     continue
                 if d.kind == "phonemes":
                     final = d.phonemes
+                elif d.kind == "ensure":
+                    # p082.1: assert-and-fix: espeak's in-context form is kept when it already has the expected
+                    # phonemes (no request change), replaced otherwise
+                    if base(ctxph) == base(d.phonemes):
+                        continue
+                    final = d.phonemes
                 elif d.kind == "drop_liaison":
                     std = base(self.standalone(gtext[n]))
                     b = base(ctxph)
@@ -437,6 +450,13 @@ class Planner:
                 applied.append({"rule": d.rule, "word": toks[i].text, "offset": toks[i].start, "espeak": ctxph,
                                 "final": final, "changed": base(final) != base(ctxph) or final != ctxph,
                                 "note": d.note, "sources": d.sources})
+            if self.antihiss_ply and len(g) == 1 and toks[g[0]].text.lower() == "plus" and base(final) == "ply" \
+                    and "ː" not in final:
+                applied.append({"rule": "PLUS-ANTIHISS-REGEN", "word": toks[g[0]].text, "offset": toks[g[0]].start,
+                                "espeak": ctxph, "final": "plyː", "changed": True,
+                                "note": "selective regeneration: [ply] written plyː (anti-[s] form, same phonemes)",
+                                "sources": ["evidence: phase082/speech/midply", "evidence: phase07b1/audio/diagnostics"]})
+                final, rule, note = "plyː", rule or "PLUS-ANTIHISS-REGEN", note or "anti-[s] form"
             words.append({"display": " ".join(toks[i].text for i in g), "spoken": gtext[n], "espeak": ctxph,
                           "final": final, "rule": rule, "note": note, "offset": toks[g[0]].start})
         # rebuild the phoneme string, keeping internal commas

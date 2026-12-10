@@ -715,14 +715,23 @@ def pron_phones(p):
 
 
 # ---- schwa / silent letters
-def _no_liaison_variant(lrule, c, core):
+def _no_liaison_variant(lrule, c, core, surface=None):
     """p08.2 (re-review 2026-12-09 c): no '+consonant' variant when
     * the word already ENDS with that consonant sound (« choses avec » ʃoz: enchaînement, not a second [z]; was ʃozz);
     * optional [ʁ] liaison after an -er infinitive (« avancer un » [avɑ̃seʁ]): OQLF lists it as optional but it is a
-      formal/archaic usage never used in child narration, so an inserted [ʁ] must not be accepted as correct."""
+      formal/archaic usage never used in child narration, so an inserted [ʁ] must not be accepted as correct.
+    p08.2.1 (fresh review of 08.1 round 2): the [ʁ] exclusion is decided at ENGINE level, not by the label: any -er
+    verb form whose pronounced core ends in [e] (« avancer un », labelled LR-LIAISON-UNCLASSIFIED by the corpus, or
+    LR-LIAISON-OPTIONAL-INFINITIVE) gets no [ʁ] liaison variant. Only the obligatory prenominal adjective class keeps it
+    (« premier enfant », « dernier été »: LR-LIAISON-OBLIG-ADJECTIVE)."""
     if core and core[-1] == c:
         return True
-    return lrule == "LR-LIAISON-OPTIONAL-INFINITIVE" and c == "ʁ"
+    if c != "ʁ" or lrule == "LR-LIAISON-OBLIG-ADJECTIVE":
+        return False
+    if lrule == "LR-LIAISON-OPTIONAL-INFINITIVE":
+        return True
+    return bool(surface) and surface.replace("’", "'").lower().split("'")[-1].endswith("er") and \
+        bool(core) and core[-1] == "e"
 
 
 def schwa_variants(ph, prev_last=None, next_first=None, clitic=False, stressed=False, initial_ok=True):
@@ -909,13 +918,13 @@ def build(text, grade, markup=None, planner=None, policy=PAUSES):
         elif main is not None:
             variants = _ipa_list(main.variants)
             if main.liaison is None and lcls in ("obligatory", "optional") and lcons and \
-                    not _no_liaison_variant(lrule, lcons, variants[0] if variants else None):
+                    not _no_liaison_variant(lrule, lcons, variants[0] if variants else None, w.norm):
                 withc = [v + [lcons] for v in variants]
                 variants = withc if lcls == "obligatory" else variants + withc
         elif req_core is not None:
             variants = [req_core]
             c = lcons or req_lc
-            if lcls in ("obligatory", "optional") and c and not _no_liaison_variant(lrule, c, req_core):
+            if lcls in ("obligatory", "optional") and c and not _no_liaison_variant(lrule, c, req_core, w.norm):
                 withc = [req_core + [c]]
                 if req_core and req_core[-1] in ("ɔ̃", "ɛ̃", "ɑ̃", "œ̃") and c == "n":
                     den = {"ɔ̃": "ɔ", "ɛ̃": "ɛ", "ɑ̃": "ɑ̃", "œ̃": "œ̃"}[req_core[-1]]

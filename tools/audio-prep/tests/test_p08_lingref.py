@@ -28,7 +28,8 @@ def find_word(ex_, word, occurrence=1):
 
 
 def run_example(e, voice):
-    ctx = {"planner": planner() if voice else None}
+    # disabledSynthesisRules: show the raw espeak-ng request the rule exists to catch (word now fixed by the lexicon)
+    ctx = {"planner": planner(tuple(e.get("disabledSynthesisRules", ()))) if voice else None}
     text = e["text"]
     if e.get("markup"):
         ctx["markup"] = text
@@ -52,13 +53,13 @@ def rule_seen(rid, ex_, e):
 
 class Registry(unittest.TestCase):
     def test_versions(self):
-        self.assertEqual(REG["version"], "teka-lingref-rules/2026.12.09-p08.2")
+        self.assertEqual(REG["version"], "teka-lingref-rules/2026.12.10-p082.1")
         self.assertEqual(L.LEX["version"], "teka-lingref-lexicon/2026.12.09-p08.1")
         self.assertEqual(REG["changelog"][-1]["version"], REG["version"])
         v = E.versions()
         # p08.1 synthesis registry: LIAISON-FORBIDDEN-SCOPED (audio-QA, media-scoped; request diff recorded)
-        self.assertEqual(v["synthesisRules"], "teka-rules/2026.12.09-p08.1")
-        self.assertEqual(v["synthesisLexicon"], "teka-lexicon/2026.12.09-d1")
+        self.assertEqual(v["synthesisRules"], "teka-rules/2026.12.10-p082.1")
+        self.assertEqual(v["synthesisLexicon"], "teka-lexicon/2026.12.10-p082.1")
 
     def test_every_rule_documented_and_sourced(self):
         for rid, r in REG["rules"].items():
