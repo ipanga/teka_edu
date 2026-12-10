@@ -11,6 +11,10 @@ draw phrase; it will draw different files of the same sizes.
 
 Units:
 - One listening = one distinct file (sha256). A decision applies to those exact bytes only.
+- **Correction (Phase 09-A, review #8):** a decision counts as listening (« heard », « already decided ») only with
+  recorded playback of those bytes (`plays + passagePlays > 0`; 09-A pages: coverage ≥ 95 %). The 1,861 « accepter »
+  rows of the 2026-12-10T22:16 export without playback are unplayed decisions: kept, never counted. Pilot figures with
+  this rule: `docs/v2-phase09a/PILOT-MANIFEST.md`.
 - Regenerated files are **never** assumed reviewed: every one is in the « full » column.
 
 Counts are MEASURED, from `phase083/review/workload/workload.json`. Hours are PROJECTED.
