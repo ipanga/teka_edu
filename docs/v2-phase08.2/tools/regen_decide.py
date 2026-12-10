@@ -18,7 +18,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-LIAISON_RULES = {"LIAISON-BEFORE-ET", "LIAISON-FORBIDDEN-SCOPED", "T-INVERSION"}
+LIAISON_RULES = {"LIAISON-BEFORE-ET", "LIAISON-FORBIDDEN-SCOPED", "LIAISON-OPTIONAL-MADE-SCOPED", "T-INVERSION"}
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/audio-prep"))
 from teka_audio import speech_state as SS  # noqa: E402
 

@@ -60,7 +60,11 @@ def main(wt, ev, out):
                                                                loop="p082-selective:" + evd.name))
     for mid, cs in sorted(by.items()):
         if len({c["loop"] for c in cs}) > 1:
-            sys.exit("media %s regenerated in two runs: refusing to choose" % mid)
+            # p082.3: a later run with a NEW request may follow a run whose attempts all FAILED; there is nothing to
+            # choose when at most one run has a non-FAIL candidate. Two runs with non-FAIL candidates: refused.
+            live = {c["loop"] for c in cs if c["status"] != "FAIL"}
+            if len(live) > 1:
+                sys.exit("media %s has non-FAIL candidates in two runs: refusing to choose" % mid)
         ok = sorted([c for c in cs if c["status"] != "FAIL" and states_ok(c) is None], key=lambda c: c["attempt"])
         for c in cs:
             why = states_ok(c)
