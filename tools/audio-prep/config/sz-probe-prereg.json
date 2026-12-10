@@ -1,0 +1,29 @@
+{
+ "schema": "teka-v2-sz-probe-prereg/1",
+ "version": "sz-probe/2026.12.10-p083.1",
+ "registeredBefore": "any render or measurement of this probe (commit containing this file precedes the run; see docs/v2-phase08.3/drafts/SPEECH-STREAM.md)",
+ "purpose": "Bounded probe (time-box ~2 h compute): can /s/ vs /z/ be told apart acoustically in siwis renders? Lexical labels only.",
+ "carrier": "Je dis {w} maintenant.",
+ "grades": ["PS", "MS", "GS"],
+ "seedBases": [0, 1000],
+ "pairs": [
+  {"id": "P01", "s": "poisson", "z": "poison", "split": "dev"},
+  {"id": "P02", "s": "coussin", "z": "cousin", "split": "dev"},
+  {"id": "P03", "s": "dessert", "z": "désert", "split": "dev"},
+  {"id": "P04", "s": "casser", "z": "caser", "split": "dev"},
+  {"id": "P05", "s": "basse", "z": "base", "split": "dev"},
+  {"id": "P06", "s": "douce", "z": "douze", "split": "dev"},
+  {"id": "P07", "s": "russe", "z": "ruse", "split": "heldout"},
+  {"id": "P08", "s": "vaisseau", "z": "oiseau", "split": "heldout"},
+  {"id": "P09", "s": "tasse", "z": "vase", "split": "heldout"},
+  {"id": "P10", "s": "sel", "z": "zèle", "split": "heldout"},
+  {"id": "P11", "s": "sapin", "z": "zéro", "split": "heldout"},
+  {"id": "P12", "s": "laisser", "z": "lézard", "split": "heldout"}
+ ],
+ "exclusion": "a render is excluded (and listed) when its target word does not contain exactly one s/z phoneme id equal to its lexical label",
+ "features": {"primary": "voicingRatio: share of 10-ms frames in the aligned sibilant span whose normalized autocorrelation peak at 70-400 Hz lags is >= 0.5", "secondary": ["lfRatioDb: 10 log10(E 50-500 Hz / E 2-10 kHz)", "durationMs"]},
+ "rule": "voicingRatio >= T -> /z/, else /s/; T fitted on dev only (max balanced accuracy, midpoint of ties); held-out evaluated once with T frozen (sz-heldout-once.json refuses a second run)",
+ "criterion": {"maxUpperBound": 0.10, "text": "reliable iff on held-out both error rates (s->z, z->s) have exact 95 % Clopper-Pearson upper bounds <= 10 %"},
+ "ifNotReliable": "conclude « stays human-routed » (TD-43) and stop; no retuning, no further features",
+ "outOfScope": ["« plus » [plys]/[plyz] transfer (forced-request labels)", "real owner labels", "other voices", "changes to the « plus » verifier"]
+}
