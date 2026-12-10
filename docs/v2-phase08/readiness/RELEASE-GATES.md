@@ -116,7 +116,7 @@ production action and closed no human gate. AI reviews are not human approval, a
 
 | ID | Gate | Source | Status | Evidence / reason | Next action (who) |
 |---|---|---|---|---|---|
-| R45 | Release mode: a new web image can be deployed after the first release | `docs/v2-phase05c/PRODUCTION-RUNBOOK.md:218-220`; `deploy/ovh/RUNBOOK.md:170-178` | **NOT MET (blocker); proposal written** | `docs/v2-phase08/readiness/RELEASE-MODE-PROPOSAL.md` (commit `f718ccb`): `first_release_gate` (`deploy/ovh/web/teka-release.sh:335-337`) refuses load and deploy whenever `releases/current` exists; `github_environment` dispatch requires the classic `.protected` flag (`deploy/ovh/web/teka_release.py:1836`), false on the ruleset-only branch. `rollback` is not gated. Recommended: a signed `subsequent-ovh-production` scope bound to the current release (≈60–90 lines + tests, not implemented) | Owner decides the option and a dated P1 amendment; then implementation + fresh review (Claude Code); owner-only key/VPS/GitHub steps |
+| R45 | Release mode: a new web image can be deployed after the first release | `docs/v2-phase05c/PRODUCTION-RUNBOOK.md:218-220`; `deploy/ovh/RUNBOOK.md` §6b | **MET (local, Phase 08.2) / installation and use PENDING-OWNER-AUTHORIZATION** | Commit `cf5757b` (branch `claude/v2-p082-readiness`): signed `release_scope` (`first-ovh-production` / `subsequent-ovh-production`), the subsequent record binds `replaces` {release_sha, web_image_id, ahead_by} and strict descent (GitHub compare), 24 h validity, single use; `scope_gate` re-checked under the lock at load and deploy against `releases/current`; rollback ungated, one level. Python 90 tests OK, shell suite 891/0, end-to-end rehearsal 38 PASS / 0 FAIL (first → subsequent → rollback preflight → rollback; stale, tampered, replayed, expired refused): `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/r45/`. Not verified: a real WEB host, the real GitHub API (faked), installation. Proposal §4b `expected_final_tag` binding NOT implemented. No fresh-context review yet | Fresh-context review (Claude Code); owner dated P1 amendment; owner-only installation on WEB and key use |
 | R46 | RC built by the release workflow from the reviewed commit; digest recorded [07-C ops G3] | 07-C ops | PENDING-OWNER-AUTHORIZATION | Needs a push and CI, which are not authorized. Local image IDs are not release artifacts | Owner authorizes the push and the `release-candidate` / `release-approval` runs |
 | R47 | Pre-migration encrypted DB snapshot; media byte check; post-publication media backup | 07-C ops steps 1, 2, 7; QAQC Q9 | PENDING-OWNER-AUTHORIZATION | Only local r9 | Owner runs them at the stage |
 | R48 | Off-site backup observed on real OVH S3 (TD-25) | 07-D.1 DEBT TD-25 | NOT MET | Lab only: `EV/phase07d1/release/systemd-lab-r11-binfmt-2fa882d` (105/105) | Owner makes the OVH decisions (`docs/v2-phase07c/ops/README.md:361-381`), then the first real drill |
@@ -125,6 +125,7 @@ production action and closed no human gate. AI reviews are not human approval, a
 | R51 | Shared-host capacity review: FootRDC priority, never a donor; Teka 0.75 vCPU / 512 MiB; SportRDC 1.00→0.85 CPU-only only if G6 shows it necessary and safe | DECISIONS 2026-12-06; `docs/v2-phase07d/CAPACITY-NOTE.md:21-25` | PENDING-TIME, then PENDING-OWNER-AUTHORIZATION | SportRDC lifetime 54 oom / 17 oom_kill; "no change now" | Evaluate after R50. Any change needs its own authorization |
 | R52 | Load with writes: p95 ≤ 1,000 ms, 0 5xx, cgroup ≤ 85 % | rollout G5; `docs/v2-phase05c/CAPACITY-DECISION.md` | MET (local) with a caveat | Sustained run met. Read-only home/library p95 reached 1,103 / 2,389 ms at 10 children | Owner accepts for ≤ 5 households, or a targeted fix (Claude Code) |
 | R53 | Alerts deliver; Teka 5xx and latency observable; named watcher and stopper; window dates [rollout G7–G9] | `docs/v2-phase05b/rollout.md` | PENDING-OWNER-AUTHORIZATION | No Grafana or Better Stack access authorized (Phase 08 forbids changes) | Owner names the watcher and authorizes a read-only alert check |
+| R61 | Backup and DB-recovery tooling accepts the V2 schema (Phase 08.2, new) | `deploy/ovh/backup/tests/run_all.py`; `deploy/ovh/backup/teka_db_recovery.py` | **NOT MET** | `run_all.py` fails 1/133: `test_frozen_migrations_unchanged_by_this_branch` pins `src/server/db/migrations` to `46b9e7d`, and V2 adds 0024–0031 + snapshots + `_journal.json`; CI job `release-ops-tests` would fail on any V2 candidate (blocks R46). The recovery broker (OWNER_ROLE, PRE_SEAL_TABLES, reconcile limited to `public`) is not reviewed or rehearsed for the `teka_v2*` schemas: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/backup/` | Claude Code: decide the pin update with a reviewed rationale, extend and rehearse the broker for 0024–0031; fresh review; owner restore drill (R49) |
 
 ### F. Calendar, enrollment, release and activation rules
 
@@ -138,17 +139,17 @@ production action and closed no human gate. AI reviews are not human approval, a
 | R59 | Package publication via the signed operator; one edition approval per canonical edition (0026 `publication_guard`) | `scripts/operator/v2-release.ts`; 0026 | PENDING-OWNER-AUTHORIZATION | No real key has ever been used | Owner signs `calendar`, `publish`, `invite` and `activate` envelopes |
 | R60 | Activation via `switches read-only`, then `on`; `off` always available without an envelope | `scripts/v2/release-lib.ts:631-688` | MET (local) / production PENDING-OWNER-AUTHORIZATION | r9 operator/B2; integration "refuses off -> on" (refreshed) | Owner |
 
-## Counts (60 gates)
+## Counts (61 gates; updated Phase 08.2, 2026-12-10: R45 and R61 only, other rows unchanged)
 
 | Status | Count | Gates |
 |---|---|---|
-| MET (local) | 18 | R01, R02, R06, R07, R11, R12, R13, R15, R16, R17, R19, R20, R21, R22, R43, R52, R55, R60 |
-| NOT MET | 11 | R03, R04, R05, R09, R10, R24, R30, R44, **R45**, R48, R49 |
+| MET (local) | 19 | R01, R02, R06, R07, R11, R12, R13, R15, R16, R17, R19, R20, R21, R22, R43, **R45**, R52, R55, R60 |
+| NOT MET | 11 | R03, R04, R05, R09, R10, R24, R30, R44, R48, R49, **R61** |
 | PENDING-HUMAN | 22 | R08, R14, R18, R23, R25–R29, R31–R37, R39–R42, R54, R56 |
 | PENDING-TIME | 2 | R50, R51 |
 | PENDING-OWNER-AUTHORIZATION | 7 | R38, R46, R47, R53, R57, R58, R59 |
 
-R17, R20 and R60 are counted as MET for their local part. Their production use is still pending: the signing key,
+R17, R20, R45 and R60 are counted as MET for their local part. Their production use is still pending: the signing key,
 the dispositions and the switches. Every MET gate is local evidence, not production evidence.
 
 ## Pilot activation finding (R16)
