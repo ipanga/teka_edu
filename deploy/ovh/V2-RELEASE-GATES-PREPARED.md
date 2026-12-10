@@ -1,0 +1,148 @@
+# V2 operational release gates: prepared procedures (Phase 08.3, release stream, task 7)
+
+**PREPARED, NOT AUTHORIZED.**
+- Nothing in this file has been run against the OVH hosts. Every step marked OWNER needs the owner's separate,
+  explicit authorization for that specific action (`docs/DEVELOPMENT_WORKFLOW.md` §0.5).
+- V1 stays unchanged and V2 stays disabled.
+- No signing key, deployment, migration, monitoring change or capacity change is part of this phase.
+
+This file collects in one place:
+- the order of the owner steps;
+- the commands that already exist, with their reviewed sources;
+- what Phase 08.3 added: the V2 backup coverage check, the lab results and these query texts.
+
+The authoritative texts stay:
+- `deploy/ovh/RUNBOOK.md` (release, §6 / §6b, rollback §7);
+- `deploy/ovh/backup/README.md` (off-site backup inclusion);
+- `deploy/ovh/backup/RECOVERY_RUNBOOK.md` (recovery, §7a V2);
+- `docs/v2-phase08/readiness/ROLLOUT-PLAN.md` (pilot steps and stop lines).
+
+## 1. R45: the signed, upgradeable release mode
+
+State: MET locally in Phase 08.2 (`cf5757b`, `34bb448`, `04413e7`, `ae2c785`). It is not installed, and no key has
+been used. The OWNER steps, in order; each one is its own authorization:
+
+1. **P1 amendment.** The owner dates and signs the amendment that allows `subsequent-ovh-production`.
+2. **Read-only re-check** (`deploy/ovh/RUNBOOK.md` §10) on WEB:
+   - `releases/current` (RELEASE, IMAGE, MODE=teka);
+   - free space;
+   - the exact V1 image digest.
+3. **Install the release tooling** at the reviewed commit on WEB:
+   - same owner and mode;
+   - `teka_release.py` self-test;
+   - no deployment yet.
+4. **Write the approval record offline** on the owner's machine:
+   - `--release-scope subsequent-ovh-production`, with `replaces` = the current {release_sha, web_image_id, ahead_by}
+     and the signed `expected_final_tag`;
+   - 24 h validity, single use.
+
+   The key never leaves the owner's machine.
+5. **`load`, then `deploy`** under `releases/.lock` (RUNBOOK §6/§6b). The `scope_gate` re-checks the record against
+   `releases/current` at both steps. `migrate` refuses unless `--expect-final-tag` equals the signed tag.
+6. **Verify:**
+   - `teka-release.sh status`;
+   - private readiness `200 ready <sha>`;
+   - Better Stack `/api/health` green (read-only view).
+
+## 2. OVH off-site backup that includes the V2 schemas
+
+The nightly DB-VPS script `ovh-db-backup.sh` (02:00 UTC) takes a **whole-database** `pg_dump -Fc` of `teka_production`
+once Teka's single array entry is added. The tool is `deploy/ovh/backup/teka_backup_include.py`: `plan` → `preflight` →
+`apply --confirm=include:<sha12>`. All V2 schemas are then in the dump, because nothing is excluded.
+
+**New in 08.3: a coverage check against drift.** `deploy/ovh/backup/teka_v2_backup_coverage.py` is read-only and
+reads files only. It runs:
+
+| Check | What it proves | Today |
+|---|---|---|
+| static | every table created by migrations 0024+ is classified by the recovery broker (`V2_KEPT_TABLES` + `V2_TOGGLE_TABLES`); no classified table is stale; every new schema is in `V2_SCHEMAS` | 33/33 covered at `dccc0dd` |
+| `--toc <pg_restore -l output>` | every classified V2 table has exactly one `TABLE DATA` entry in the archive; no unclassified V2 table data | to be run on the owner's own listing |
+
+It is wired into `deploy/ovh/backup/tests/run_all.py` (5 tests, `test_v2_backup_coverage.py`).
+
+OWNER use after the first nightly run that includes Teka:
+- take a `pg_restore -l` listing of that archive, on the DB VPS or on the restore-drill host, with no data leaving it;
+- run `teka_v2_backup_coverage.py --toc <listing>`. Expected result: `covered: true`.
+
+## 3. Restore drill plan (R49, OWNER)
+
+1. Pick the archive of night N from the off-site copy (its receipt and sha256 come from `teka_backup_receipt.py`).
+2. On a **disposable** cluster, never `teka_production`:
+   `teka_restore_rehearsal.py` → new database `teka_restore_check_<date>`. It is expected to read `closed`, because
+   the purpose seal binds the database name and cluster. Do not re-seal.
+3. Run the V2 coverage check on the archive listing (§2), then compare row counts between the archive and the source
+   at the snapshot point (`teka_db_recovery.py snapshot-identity` digests).
+4. Record the timing and the result in a receipt. Drop the disposable cluster.
+5. Promotion to production is never part of the drill (`deploy/ovh/PRODUCTION_PURPOSE.md` §4).
+
+Lab evidence on the V2 tree (Phase 08.3, local Docker, fictional data), at
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/release/t6-labs/`:
+
+| Lab | Result |
+|---|---|
+| LOST-SOURCE | **52/52** (`lost_source.log`) |
+| Total loss, run 1 | **109/110**. The one failed check is « docker state identical to the baseline »: something else on this shared machine changed Docker state during the run. Kept as evidence |
+| Total loss, run 2 | **110/110** (`total_loss-run2.log`). Docker state before and after was recorded and is identical |
+| Backup suites | `run_all.py --with-network-suites` OK |
+
+**Caveat: substitute node image.** Both labs ran with a substitute node image: `--node-image
+teka-p06c-rh-tools:e044179d6007` (node v24.22.3). The pinned image `sha256:0e2646ab…` is absent locally and was not
+pulled. The labs print `pinned`/`substituted`; the option was added in commit `57d9db2`.
+
+## 4. Rollback, signing, monitoring, emergency stop
+
+- **Emergency stop (V2 only, no restart, no envelope):**
+  - all V2: the `v2-operator … switches --state off … --execute` path;
+  - one household: `revoke` (ROLLOUT-PLAN step 7.1).
+  - The canonical DB order off → read-only → on is enforced and tested (`tests/integration/v2-release.test.ts`,
+    « activateProduction »).
+- **Overlay off:** `v2-disable --confirm=v2-disable`.
+- **Application rollback:** `teka-release.sh … rollback --confirm=rollback [--dry-run]`.
+  - Application-only, one level. The database stays forward: 0024–0031 are additive and V1 reads no V2 data (R10 MET locally, with a caveat).
+- **Database:** never automatic. A restore goes only into a NEW database (§3).
+- **TD-49 is kept as it is:** after any recovery, the broker turns every V2 runtime switch off (plan
+  `teka-recovery-reconcile/3`). Re-enabling goes through the signed operator path. This remains a design choice that
+  the owner confirms.
+- **Signing:** the release approval (§1) and the V2 operator envelopes for `on` use owner-held keys only. No agent
+  holds or uses a signing key.
+
+## 5. Monitoring queries (text only)
+
+**« to be validated read-only by owner-authorized session »**
+
+These are query texts, not changes. Label names (`job`, `container`, `service_name`) are assumptions: the Alloy
+pipeline configuration was not read in this phase. Adjust them to the existing labels in a read-only Grafana Explore
+session. Nothing may be saved as a dashboard or alert without a separate authorization.
+
+LogQL (Loki, if Alloy ships the Teka container logs):
+
+```
+# 5xx on V2 routes, per 5 minutes
+sum by (route) (count_over_time({container=~"teka.*"} |= "/api/v2/" | json | status >= 500 [5m]))
+# media delivery errors (approved media must never 4xx/5xx)
+sum (count_over_time({container=~"teka.*"} |~ "/api/v2/pilot/(media|library-media)/" | json | status >= 400 [5m]))
+# progress write refusals (409 replay / guard)
+sum (count_over_time({container=~"teka.*"} |~ "/api/v2/pilot/.*/(attempt|progress)" | json | status = 409 [15m]))
+```
+
+PromQL (cAdvisor/node metrics, if scraped by Alloy):
+
+```
+# Teka cgroup memory against the 435 MiB stop line (85 % of 512 MiB)
+max_over_time(container_memory_working_set_bytes{name=~"teka.*"}[5m]) / 1024 / 1024
+# oom kills on the shared host (any > 0 is a stop line; FootRDC and SportRDC included)
+increase(container_oom_events_total[1h])
+# p95 latency, only if an HTTP histogram exists (none is known for Teka; otherwise use Better Stack response times)
+histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=~"teka.*"}[5m])))
+```
+
+Read-only SQL (as a read-only role, against `teka_production`, by the owner):
+
+```sql
+select count(*) filter (where finished_at is null) open_runs, count(*) filter (where finished_at is not null) finished,
+       max(updated_at) last_write from teka_v2_pilot.lesson_attempt;
+select count(*) from teka_v2_pilot.attempt_not_assessed;
+select count(*) filter (where revoked_at is null) admitted from teka_v2_release.pilot_household;   -- must be <= 5
+```
+
+**Time-bound gate:** the 14-day capture R50 / G6 cannot start before **2026-12-12T15:40Z** and is never extrapolated.
