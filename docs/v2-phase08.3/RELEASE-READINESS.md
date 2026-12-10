@@ -77,7 +77,38 @@ Publication:
 - **one fresh step-up proof per publication** (0029). The fixture editor gets a new TOTP slot each time, and the
   fixture DB's rate-limit rows are cleared before each step-up by the existing QA helper.
 
-PLAY_RESULTS_PLACEHOLDER
+Results, run-4 (`EV/t4-play/run-4/`, exit=0 at 2026-12-10T15:06:04Z; Chromium; app build 83cae6a; DB
+`teka_test_p083rel_play`, dropped at the end):
+
+- Publication receipts (`receipts/<month>-plan.json`, `<month>-publish.json`): every outcome `ok`, mode
+  `correct-publish`, resumePolicy `closed`, humanMediaApproval `none`. Rows: September 19 (09-03 GS edition 3 + 18),
+  October 19, November 22, December 21, January 16, total **97/97 `corrected`**. For each row the new versionNo is
+  also the visible versionNo.
+- SQL snapshots (`sql/before.json`, `after-publication.json`, `after-play.json`):
+
+  | Snapshot | Editions | Visible | Edition events | Attempts | Attempt events |
+  |---|---|---|---|---|---|
+  | before | 323 | 318 | 328 (5 superseded) | 671 | 6969 |
+  | after publication | 420 | 318 | 522 (102 superseded) | 671 | 6969 |
+  | after play | 420 | 318 | 522 | 878 | 9041 |
+
+  Publication added 97 editions and 97 supersessions. It did not delete or change any attempt.
+- 2026-09-03 GS history:
+  - v1 (b760e427…): published + superseded, 23 attempts / 236 events, kept;
+  - v2 (a2103e64…): published + superseded, 30 attempts / 294 events, kept;
+  - v3 (7f2a366d…, edition 3): published; after play, 1 attempt / 10 events.
+- Play (`summary.json`, `ledger.tsv`):
+  - 69 dates, **207/207 editions passed**, 0 failed, 0 not run;
+  - paths: fresh 205, resumed+replayed 2;
+  - 616 activities played.
+- All **97 corrected lessons** were played at exactly the published corrected version (97/97 version match), for
+  290 activities. Every ledger row reports media assets all OK and 0 failed page requests.
+- Run-3 (`EV/t4-play/run-3/`) published the same 97 editions with the same SQL figures. Because of a date-list bug,
+  it played only 2026-09-03 (3/3 passed). Run-4 fixes the bug (d5b4c1a) and replaces run-3 as the play evidence.
+- Limits:
+  - automated Chromium play on a disposable fixture DB;
+  - no WebKit or Firefox on these bytes, no device, no listening;
+  - "passed" does not mean audio quality or pedagogy.
 
 ## 4. teka_release test counts: 70 vs 92 (measured)
 
