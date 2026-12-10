@@ -1,0 +1,220 @@
+{
+ "schema": "teka-p083-acceptance-freeze/2",
+ "status": "PROPOSAL — NOT APPROVED (owner + qualified French reviewer approval required; nothing is accepted by this file)",
+ "supersedes": {
+  "record": "docs/v2-phase08.3/sampling/freeze.json (v1)",
+  "reason": "independent review #2: classifier 1.1.0 (MAJOR-1, MINOR-1) and the speech-stream adoption change the population; the v1 seed was derivable from the frames alone (MINOR-3); v1 recorded no voice / lexicon / rules / adapter versions (NOTE 3)"
+ },
+ "frozenAt": "2026-12-10T12:53:12+00:00",
+ "classifier": "teka-risk-classifier/1.1.0 (p083, 2026-12-10)",
+ "populationSha256": "682c4a0ba0106da609b1d1b2ea6a2c5a92d5a41ed2b52cf206d2fa3bb817a50a",
+ "framesFile": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/sampling-v2/frames.json",
+ "framesSha256": "894459379acfd18667fa686676263de04bf3eb328ff8e7e91b0a33a39d3ab5c2",
+ "seedDerivation": "sha256(\"teka-p083-acceptance/2|\" + framesSha256 + \"|\" + ownerPhrase)",
+ "ownerPhrase": "NOT YET GIVEN: typed by the owner when approving the plan, after this freeze; a definitive draw is refused without it",
+ "previewPhrase": "apercu-non-definitif",
+ "versions": {
+  "configs": {
+   "voice-profiles.json": {
+    "sha256": "12386b58e0c79e95974da473181a83be41e4150e11b4f033e01e8fe5ecc3c99d",
+    "version": "teka-v2-voice-profiles/1"
+   },
+   "lexicon.json": {
+    "sha256": "cf7c847c9deff19c4a3445d7b03f4fbb65401f280df313a25d2c002658045779",
+    "version": "teka-lexicon/2026.12.10-p082.1"
+   },
+   "pronunciation-rules.json": {
+    "sha256": "3a5192735294acdcd10c89df558902c2fd87465f823e7a934a7cb02a87ee38ad",
+    "version": "teka-rules/2026.12.10-p082.3"
+   },
+   "plus-policy.json": {
+    "sha256": "a37259b4485fe432eecc1f469f5db30010b2c8410eef01bdb4ae7861a9060ed2",
+    "version": "teka-plus-policy/2026.12.10-p082.1"
+   },
+   "liaison-forbidden-scope.json": {
+    "sha256": "8acd1236529103ea4ad50c35486b374dc27644007fce611330409f25584ba952",
+    "version": "2026.12.09-p08.1"
+   },
+   "liaison-optional-made-scope.json": {
+    "sha256": "e3e4d45900ae689f3cf510970ba71f4b514d7aa6f969dbfc0345a8bb0cff3c2c",
+    "version": "2026.12.10-p082.3"
+   },
+   "pauses.json": {
+    "sha256": "7a18b3d20ee3438534efa518cfd0456b3b335e3f88155593f9244cf8ed873222",
+    "version": "teka-v2-audio-pause-policy/1"
+   },
+   "prosody-presets.json": {
+    "sha256": "e45a8965dd2662da8cebe6fe64e8ad6c75f194b0eadc6893c61478ab42e76b68",
+    "version": "teka-prosody/2026.12.10-p082.1"
+   },
+   "real-sounds.json": {
+    "sha256": "f7c61a8b6aa26861c4bde304701d18cc91b12e0382c64b71dfb76eb794014d8d",
+    "version": "teka-v2-real-sound-references/2"
+   },
+   "plus-owner-statements.json": {
+    "sha256": "96affee5a0cb51e96e1bb6b3632b31331904cba8fe90663e0e5751b3326ee818",
+    "version": "teka-v2-plus-owner-statements/1"
+   }
+  },
+  "repoHead": "3f76e41901848bc7815bb72396e2974b5bb9a9ff",
+  "adapterTree": {
+   "path": "tools/audio-prep/teka_audio",
+   "gitTree": "9ebf637e36a156c178ae642d5be1038b692e491d"
+  },
+  "qaTree": {
+   "path": "tools/audio-qa/teka_audio_qa",
+   "gitTree": "561c8481a12bc7ff6e34a9676a20332855d1abbf"
+  },
+  "voiceOfPopulation": {
+   "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb": 4710
+  },
+  "note": "configs / adapter = this branch at freeze time; the population files were rendered earlier by the versions recorded in their own evidence. A frame is void if the files, the voice or these versions change."
+ },
+ "ordering": "ascending sha256(seed + '|' + frameSet + '|' + group + '|' + sha256)",
+ "plan": {
+  "p0": 0.05,
+  "alpha": 0.05,
+  "c": 0,
+  "familyAlpha": 0.05,
+  "multiplicity": "sidak"
+ },
+ "plans": {
+  "sept-jan": {
+   "groups": {
+    "A-CLEAN": {
+     "N": 648,
+     "n1": 55,
+     "n2": 94,
+     "D0": 33
+    },
+    "A-RECOG": {
+     "N": 409,
+     "n1": 54,
+     "n2": 89,
+     "D0": 21
+    },
+    "A-SIGNAL": {
+     "N": 202,
+     "n1": 47,
+     "n2": 76,
+     "D0": 11
+    },
+    "B-LIA-FORB": {
+     "N": 244,
+     "n1": 49,
+     "n2": 80,
+     "D0": 13
+    },
+    "B-LIA-MIS": {
+     "N": 183,
+     "n1": 47,
+     "n2": 74,
+     "D0": 10
+    },
+    "B-LIA-OBL": {
+     "N": 647,
+     "n1": 55,
+     "n2": 94,
+     "D0": 33
+    },
+    "B-NAME": {
+     "N": 179,
+     "n1": 50,
+     "n2": 78,
+     "D0": 9
+    },
+    "B-NUM": {
+     "N": 837,
+     "n1": 57,
+     "n2": 97,
+     "D0": 42
+    },
+    "B-PLUS": {
+     "N": 71,
+     "n1": 37,
+     "n2": 51,
+     "D0": 4
+    },
+    "B-SENS": {
+     "N": 4,
+     "n1": 4,
+     "n2": 4,
+     "D0": 1
+    }
+   },
+   "k": 10,
+   "perGroupAlpha": 0.05,
+   "simultaneousPerGroupAlpha": 0.005116196891823743,
+   "n1Total": 455,
+   "n2Total": 737,
+   "frameTotal": 3424
+  },
+  "pilot-0901-0911": {
+   "groups": {
+    "A-CLEAN": {
+     "N": 87,
+     "n1": 39,
+     "n2": 55,
+     "D0": 5
+    },
+    "A-RECOG": {
+     "N": 43,
+     "n1": 27,
+     "n2": 35,
+     "D0": 3
+    },
+    "A-SIGNAL": {
+     "N": 17,
+     "n1": 17,
+     "n2": 17,
+     "D0": 1
+    },
+    "B-LIA-FORB": {
+     "N": 20,
+     "n1": 16,
+     "n2": 18,
+     "D0": 2
+    },
+    "B-LIA-MIS": {
+     "N": 14,
+     "n1": 14,
+     "n2": 14,
+     "D0": 1
+    },
+    "B-LIA-OBL": {
+     "N": 80,
+     "n1": 36,
+     "n2": 50,
+     "D0": 5
+    },
+    "B-NAME": {
+     "N": 9,
+     "n1": 9,
+     "n2": 9,
+     "D0": 1
+    },
+    "B-NUM": {
+     "N": 65,
+     "n1": 34,
+     "n2": 46,
+     "D0": 4
+    }
+   },
+   "k": 8,
+   "perGroupAlpha": 0.05,
+   "simultaneousPerGroupAlpha": 0.006391150954545011,
+   "n1Total": 192,
+   "n2Total": 244,
+   "frameTotal": 335
+  }
+ },
+ "rules": [
+  "population and frames frozen before any draw; the definitive seed needs the owner phrase given after the freeze",
+  "a PREVIEW draw (public phrase) is never the sample and never counts for acceptance",
+  "no file is excluded from a frame because it is difficult; owner-decided bytes are listed apart",
+  "every sampled file is listened in full by a qualified francophone; failures and « unsure » kept",
+  "c = 0: any defect stops acceptance of the group; a systematic defect escalates the whole group and every group sharing its cause to full listening / regeneration",
+  "any change of voice, lexicon, rules, policy, adapter or file bytes voids the frame: re-freeze",
+  "accepted-by-sampling is a group state, never an individual listening approval, never production"
+ ]
+}
