@@ -187,11 +187,24 @@ def plus_pas_comparative(ctx, i):
                     "ce n'est pas la négation « ne… plus »")
 
 
+def negation_is_ne_plus(before):
+    """True if the clause before « plus » holds « ne »/« n' » whose negative particle is « plus » itself.
+
+    p082.1: « n'a pas forcément le plus de coquillages » : the negation is « ne… pas »; « le plus de » is the
+    superlative of quantity, not « ne… plus » (clause_before lists words nearest first)."""
+    for w in before:
+        if w == "pas":
+            return False
+        if w in ("ne", "n'"):
+            return True
+    return False
+
+
 def plus_negation(ctx, i):
     if ctx.w(i) != "plus":
         return None
     before = ctx.clause_before(i)
-    if "ne" in before or "n'" in before:
+    if negation_is_ne_plus(before):
         on = ctx.next_onset(i)
         return Decision("", "phonemes", "plyz" if on == "vowel" else _ply(ctx, i),
                         "négation ne… plus : [ply], [plyz] devant voyelle ; en fin de groupe écrit plyː (la synthèse "
@@ -217,6 +230,15 @@ FUNCTION_NEXT = {"en", "à", "au", "aux", "avec", "dans", "sur", "sous", "chez",
                  "aujourd'hui", "encore", "ensemble", "après", "avant", "alors"}
 
 
+def locution_closes_group(ctx, i):
+    """« en plus », « de plus », « au plus » are locutions only when « plus » does not modify the next word: a pause,
+    or a word it cannot modify (preposition, pronoun, determiner, que, de) follows. « une de plus. », « un citron en
+    plus en a », « une de plus que six » are locutions; « fait de plus grands sauts », « du plus court au plus long »
+    are comparatives/superlatives of an adjective."""
+    n = ctx.next_word(i)
+    return ctx.next_onset(i) == "pause" or n in FUNCTION_NEXT or n in ("que", "qu'", "de", "d'")
+
+
 def plus_davantage_before_function_word(ctx, i):
     """p082.1, owner 08 MS-0921-1-INTRO (« il y en a plus en bas » : « plys »): before a vowel-initial word that plus
     does not modify (preposition, pronoun, determiner, conjunction), plus is davantage at the end of its group and is
@@ -239,6 +261,8 @@ def plus_locution_variation(ctx, i):
     if ctx.w(i) != "plus":
         return None
     p, n = ctx.prev_word(i), ctx.next_word(i)
+    if not locution_closes_group(ctx, i):
+        return None  # p082.1: « de plus grands sauts », « au plus long » : comparative before an adjective (PLUS-C/V)
     if p in ("en", "au", "sans") or (p == "de" and n != "en"):
         return Decision("", "phonemes", "plˈys", "locution (en plus, de plus, au plus, sans plus) : variation légitime "
                         "([ply] « on peut aussi », OQLF ; [plys] en usage, TLFi). Choix TEKA p082.1 : [plys] (propriétaire "
@@ -268,7 +292,7 @@ def plus_de_quantity(ctx, i):
     if ctx.w(i) != "plus" or ctx.next_word(i) not in ("de", "d'"):
         return None
     before = ctx.clause_before(i)
-    if "ne" in before or "n'" in before:
+    if negation_is_ne_plus(before):
         return None  # 07-D.1: never under negation (the owner decision was given for an affirmative sentence)
     return Decision("", "phonemes", "plˈys",
                     "« plus de » de quantité sans négation (« il y a plus de bananes ») : [plys], décision du "

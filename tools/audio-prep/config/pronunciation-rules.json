@@ -20,7 +20,7 @@
   },
   {
    "version": "teka-rules/2026.12.10-p082.1",
-   "change": "Phase 08.2 « plus » (owner 08 export of 2026-12-10, 20 « plus » comments): new PLUS-DAVANTAGE-V ([plys] before a vowel-initial word plus does not modify: « il y en a plus en bas », was [plyz]); PLUS-LOCUTION-VAR project choice [ply] -> [plys] (« un citron en plus », owner); context classes and the policy per class in config/plus-policy.json (classifier teka_audio/plusctx.py); explicit per-occurrence owner statements in config/plus-owner-statements.json (regression fixtures). Lexicon/inversion/homograph additions of p082.1 are listed in their own registry entries. Request diff over every corpus text: docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md."
+   "change": "Phase 08.2 « plus » (owner 08 export of 2026-12-10, 20 « plus » comments): new PLUS-DAVANTAGE-V ([plys] before a vowel-initial word plus does not modify: « il y en a plus en bas », was [plyz]); PLUS-LOCUTION-VAR project choice [ply] -> [plys] (« un citron en plus », owner); context classes and the policy per class in config/plus-policy.json (classifier teka_audio/plusctx.py); explicit per-occurrence owner statements in config/plus-owner-statements.json (regression fixtures). Lexicon/inversion/homograph additions of p082.1 are listed in their own registry entries. Request diff over every corpus text: docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md. PLUS-NEG / PLUS-DE-QUANTITY: « ne… pas … plus » is not the negation « ne… plus » (helper negation_is_ne_plus: the nearest of « pas » / « ne » decides): « n'a pas forcément le plus de coquillages » is now [plys] (PLUS-LE-DE), was [ply]. PLUS-LOCUTION-VAR applies only when « plus » closes its group (pause, or a word it cannot modify follows: helper locution_closes_group): « de plus grands sauts », « au plus long » are comparatives, [ply] by PLUS-C."
   }
  ],
  "principles": [
@@ -168,6 +168,11 @@
      "text": "Il ne pleut plus, et le jardin a encore soif.",
      "word": "plus",
      "expect": "plyː"
+    },
+    {
+     "text": "Il n’a jamais plus de place.",
+     "word": "plus",
+     "expect": "ply"
     }
    ]
   },
@@ -246,6 +251,19 @@
      "text": "Il a deux billes de plus que moi.",
      "word": "plus",
      "expect": "plˈys"
+    },
+    {
+     "text": "Maintenant, Oka fait de plus grands sauts.",
+     "word": "plus",
+     "expect": "ply",
+     "expectRule": "PLUS-C"
+    },
+    {
+     "text": "Oui : du plus court au plus long.",
+     "word": "plus",
+     "occurrence": 2,
+     "expect": "ply",
+     "expectRule": "PLUS-C"
     }
    ]
   },
@@ -268,6 +286,12 @@
     {
      "text": "Où y a-t-il le plus de bananes ?",
      "word": "plus",
+     "expect": "plˈys"
+    },
+    {
+     "text": "Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages.",
+     "word": "plus",
+     "occurrence": 2,
      "expect": "plˈys"
     }
    ]

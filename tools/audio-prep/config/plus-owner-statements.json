@@ -1,0 +1,601 @@
+{
+ "schema": "teka-v2-plus-owner-statements/1",
+ "source": "docs/v2-phase08.2/audio/decisions-ledger.json import 08-2026-12-10 (owner export sha256 a62edbfbd07e7ad9ecdb7f4589c7ebe206a52a8b31bb584d5e25bf1bf478ab32)",
+ "rule": "Owner statements are authoritative for THEIR sentence. They are regression fixtures: the p082 plan for that text must request the stated form at every « plus » occurrence the comment covers. When a statement differs from the norm/policy it is flagged (never silently overruled). An acceptance is of that exact file only; it is NOT a pronunciation statement (the requested phonemes of the accepted file are recorded beside it, but what the audio realised is unknown without the verifier).",
+ "statements": [
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-1-POS@1:original",
+   "sha256": "887a829e0a5b5b53de3e35045a130601eb1055f377a77ecfd637c4609994092a",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context le mot \"plus\" doit se prononcer \"plys\"",
+   "text": "Oui ! Ce groupe a six coquillages, et l’autre en a trois. Même serrés, six, c’est plus que trois.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY@1:original",
+   "sha256": "22e1c2d02c1cd57eba2b4c8cf8d8f9446d54c0ca0716d2e8d40a4e9e3dfa060a",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context \"plus\" se prononce \"ply\"",
+   "text": "Pas encore. On cherche le moins de coquillages, pas le groupe qui paraît le plus petit. Compte chaque groupe.",
+   "plusOccurrences": 1,
+   "statedForm": "ply",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO@1:original",
+   "sha256": "6afeef48f08176fb50992d50203954bb8df3f3bfad3f11335e5ed7e483779dc3",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" dans toutes les 2 occurences",
+   "text": "Dernier tour : on cherche le plus de coquillages. Rappelle-toi un exemple : cinq coquillages serrés, c’est plus que trois coquillages écartés. Compte toujours, même quand les coquillages sont serrés.",
+   "plusOccurrences": 2,
+   "statedForm": "plys",
+   "appliesTo": "all occurrences"
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-3-POS@1:original",
+   "sha256": "c8261e17f8a6e4524e417a59922806452ff827f3f0a675d2bf9405b62215706c",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" dans toutes les 2 occurences",
+   "text": "Oui ! Ce groupe a huit coquillages tout serrés : huit, c’est plus que six et plus que quatre.",
+   "plusOccurrences": 2,
+   "statedForm": "plys",
+   "appliesTo": "all occurrences"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0908-A3-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0908-A3-INTRO",
+   "where": "MED2-P04-VOICE-GS-0908-A3-INTRO@1:original",
+   "sha256": "629c779f11709752e15da6c49171a6862bd67f7cc6e50842bd354b47ee77dd42",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\"",
+   "text": "Encore un exemple : une pelle sert à creuser la terre. C’est un outil. Maintenant, il y a plus d’images à ranger.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-PS-0911-A1-INTRO",
+   "where": "MED2-P04-VOICE-PS-0911-A1-INTRO@1:original",
+   "sha256": "6dcdb3e446cdc6448081898757891f6bd57521004df14d01df4531a2424922fc",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"ply\"",
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi.",
+   "plusOccurrences": 1,
+   "statedForm": "ply",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A1-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A1-INTRO",
+   "where": "MED2-P04-VOICE-GS-0914-A1-INTRO@1:original",
+   "sha256": "06a0a8619416ff4de61d2fa79cc73381041336c069399d2270fee19e375bfadb",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\"",
+   "text": "Un exemple : deux cailloux écartés et quatre cailloux serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent peu de place.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A1-POS@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A1-POS",
+   "where": "MED2-P04-VOICE-GS-0914-A1-POS@1:original",
+   "sha256": "50f4768c12327a98a7753aa879807f7e1aae855ead61cd9c13cc0ef481968355",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\"",
+   "text": "Oui : ce groupe a sept cailloux. C’est plus que trois et que cinq.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A1-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A1-PROMPT",
+   "where": "MED2-P04-VOICE-GS-0914-A1-PROMPT@1:original",
+   "sha256": "95058aa6edab70ab64e1bdc7fa4ae65b273e0b42d7c50ee5e04dc491122e6a10",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Touche le groupe où il y a le plus de cailloux.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A2-POS@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A2-POS",
+   "where": "MED2-P04-VOICE-GS-0914-A2-POS@1:original",
+   "sha256": "f84e6328320af7d7b8858ed488ef372f9a058930d1e13e76fd45833f29ed9ad2",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Oui : neuf cailloux. C’est plus que huit et que six.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A2-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A2-PROMPT",
+   "where": "MED2-P04-VOICE-GS-0914-A2-PROMPT@1:original",
+   "sha256": "4bf093a7a76d0cc3a13d436fd41fc5fdd79acb366d24416077a81a74286db699",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\"",
+   "text": "Encore une fois, touche le groupe qui a le plus de cailloux.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A1-POS@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A1-POS",
+   "where": "MED2-P04-VOICE-PS-0915-A1-POS@1:original",
+   "sha256": "6a965a719ee61aaa021e30f060a34405374f18a84f92cf4e44c179bc5dad33cd",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Oui, ici il y a plus de bananes.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A1-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A1-PROMPT",
+   "where": "MED2-P04-VOICE-PS-0915-A1-PROMPT@1:original",
+   "sha256": "adf22824d4f0746fdcb39219f177e60b1ae734934217063f0fe6a74d202a9bf2",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Touche le groupe où il y a le plus de bananes.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A2-POS@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A2-POS",
+   "where": "MED2-P04-VOICE-PS-0915-A2-POS@1:original",
+   "sha256": "0e89e4875dd24e7b830bc863aad95e7f19d3f0dd1d3bdd3d8eeb77eec87463e0",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Voilà le groupe qui a le plus de bananes.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A2-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A2-PROMPT",
+   "where": "MED2-P04-VOICE-PS-0915-A2-PROMPT@1:original",
+   "sha256": "0a7577e8c4905831ea4a3f2150a86b8fc4ea4a4e8f5b6921e356e7887332c52f",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Où y a-t-il le plus de bananes ?",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A3-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A3-PROMPT",
+   "where": "MED2-P04-VOICE-PS-0915-A3-PROMPT@1:original",
+   "sha256": "86d8182e8d3098f87e5e57f9c478f58ac91538dfeff5e6ce9b0ab214cdbe1334",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Montre où il y a le plus de bananes.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-INTRO",
+   "where": "MED2-P04-VOICE-MS-0921-1-INTRO@1:original",
+   "sha256": "bfddba5627d22125c39179555d39c8c37bb1b8ea9f2737ab14944760254b87a5",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Exemple avec des citrons : j’en mets un en haut avec un en bas, deux par deux. En bas, il en reste un tout seul : il y en a plus en bas.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-PROMPT",
+   "where": "MED2-P04-VOICE-MS-0921-1-PROMPT@1:original",
+   "sha256": "d34d15e991fc929de4b76ab55c5a3f8aeeaf48bacf0643182b629f080be5dad2",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Touche le groupe où il y a le plus de pommes.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO",
+   "where": "MED2-P04-VOICE-MS-0921-2-INTRO@1:corrige#2",
+   "sha256": "4f670d8830afeebcc077a469c1ff1539f12005f2cc321f311baa0dd006e68e01",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Rappelle-toi les citrons : on les met deux par deux. Le groupe qui a un citron en plus en a davantage. Voici des mangues.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-2-POS@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-2-POS",
+   "where": "MED2-P04-VOICE-MS-0921-2-POS@1:original",
+   "sha256": "6fe287c1215f15af368c91f7a858768f67ed7ce6449bb241bc644ea9278246e3",
+   "decision": "a_regenerer",
+   "comment": "Dans ce context :\"plus\" se prononce \"plys\" ",
+   "text": "Bravo : quatre mangues serrées, c’est le plus.",
+   "plusOccurrences": 1,
+   "statedForm": "plys",
+   "appliesTo": "the only occurrence"
+  }
+ ],
+ "acceptedFilesWithPlus": [
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO@1:original",
+   "sha256": "1a03be9163dc0282253cffb20def79f55c418021997a139462002796d893e204",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Oka ramasse des coquillages. Écoute comment je compare. Regarde deux coquillages bien écartés et quatre coquillages tout serrés. Les écartés prennent plus de place, mais je compte : un, deux. Puis un, deux, trois, quatre. Quatre, c’est plus que deux.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-1-PROMPT@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-PROMPT",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-1-PROMPT@1:original",
+   "sha256": "c09840b301eeaa8b37962f9241d9295836c0cbb41c82057fce86ac902721dce5",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Touche le groupe qui a le plus de coquillages.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY@1:original",
+   "sha256": "f42edd9c1f9edd620d0317626eb86eb3fab8353021604fd386be758acef66b5b",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Pas encore. Des coquillages écartés prennent plus de place, mais ils ne sont pas forcément plus nombreux. Compte chaque groupe.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP@1:original",
+   "sha256": "c88cf096d58f2ba52965dcc5a0862920dcbe8330f35d345c9a1e711680191d6b",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Compte chaque groupe, un coquillage à la fois. Le groupe qui a le moins, c’est celui où tu t’arrêtes le plus vite.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO@1:original",
+   "sha256": "23c6c674f38fadb7d2273730da321de548899ea03c4db5b8298b8c306f2ab248",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Maintenant, on cherche le groupe qui a le moins de coquillages. Un exemple : trois coquillages écartés et sept coquillages serrés. Je compte : trois, c’est moins que sept. Le moins, c’est le plus petit nombre.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP@1:original",
+   "sha256": "ccec307caf454ac9179eb05aa867a219ef10b51472b4464c42b54349c59c89ff",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Compte les coquillages de chaque groupe, un par un. Le plus grand nombre gagne, même si les coquillages sont tout serrés.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-3-PROMPT@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-PROMPT",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-3-PROMPT@1:original",
+   "sha256": "c09840b301eeaa8b37962f9241d9295836c0cbb41c82057fce86ac902721dce5",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Touche le groupe qui a le plus de coquillages.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY@1:original",
+   "sha256": "844e6a5d1c7fa74a4c564a122ac4dcceda6a4854f9658ee1a546b4ad57857436",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages. Compte chaque groupe.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0910-A2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0910-A2-INTRO",
+   "where": "MED2-P04-VOICE-GS-0910-A2-INTRO@1:original",
+   "sha256": "c89d10ecad8aeaa6b274fd1270803040a5a57df16c0997d8a5c85496cf37c8c6",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Écoute : « Il s’est bien installé sur le tabouret, et il ne bouge plus. » Ici, « installé » veut dire placé là pour rester.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A1-RETRY@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A1-RETRY",
+   "where": "MED2-P04-VOICE-GS-0914-A1-RETRY@1:original",
+   "sha256": "ecb08a9d8c4936d6e50b3d3c3e3aed553bb631bfbe7e16466eb99a86e51768eb",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Pas encore. Compte chaque groupe, puis cherche le plus grand nombre.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A2-INTRO",
+   "where": "MED2-P04-VOICE-GS-0914-A2-INTRO@1:original",
+   "sha256": "32d2dd759a3da41fa2f14832cddd880eea779ac6ab9e2b8207b2c08e78912936",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Dans l’exemple, les quatre cailloux serrés sont plus nombreux que les deux écartés. Pour le savoir, je compte.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A3-HELP@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A3-HELP",
+   "where": "MED2-P04-VOICE-GS-0914-A3-HELP@1:original",
+   "sha256": "57058fda7123d61cb434b08511f1dd3709efe590cb32346006f68b64d5dba12f",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A1-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO",
+   "where": "MED2-P04-VOICE-PS-0915-A1-INTRO@1:corrige#2",
+   "sha256": "8dc57e0f89a661c0794c6ef39cffe53d5b6b673c23446aa477f26051360c4e78",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Regarde comment je fais. Je mets une tasse du haut avec une tasse du bas. En haut, il reste des tasses. En haut, il y en a plus.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A3-POS@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A3-POS",
+   "where": "MED2-P04-VOICE-PS-0915-A3-POS@1:original",
+   "sha256": "849bcd051b3259c8852e6175e68e50b1379b2ecdccfc5c870876ec7190c86729",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Oui, les bananes serrées sont plus nombreuses.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-POS@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "where": "MED2-P04-VOICE-MS-0921-1-POS@1:corrige#2",
+   "sha256": "e62a49d3d24f9c6bbaec1fb64bfa3d5844aa34bc0095b51695c371b65042d17e",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-POS@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "where": "MED2-P04-VOICE-MS-0921-1-POS@1:corrige#1",
+   "sha256": "8bb2d7e2d76e5d915a6bfbe34a0141da1edcf673eb20b7ee01875fae501476a8",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-POS@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "where": "MED2-P04-VOICE-MS-0921-1-POS@1:corrige#2",
+   "sha256": "026fb4aa15340148d129e5cf464b25609eea39542b47a46de457cca569bd3f57",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-2-HELP@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-2-HELP",
+   "where": "MED2-P04-VOICE-MS-0921-2-HELP@1:original",
+   "sha256": "b4f7ff7155c8a00b0d9ae26434d016bd5c6b21006b09b020bc5995f9bcbd2ec2",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Des mangues serrées peuvent être plus nombreuses. Montre-les du doigt en comptant.",
+   "plusOccurrences": 1
+  }
+ ],
+ "otherDecisions": [
+  {
+   "itemId": "MED2-P04-VOICE-GS-0901-A2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0901-A2-INTRO",
+   "where": "MED2-P04-VOICE-GS-0901-A2-INTRO@1:original",
+   "sha256": "77610391adda5294b1ed1fec866214f04b65f6b4aa6b6a1117654dcee43c7841",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Voici un autre mot d’action : cet enfant court. Écoute bien le verbe de la phrase suivante avant de choisir.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0901-A3-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0901-A3-INTRO",
+   "where": "MED2-P04-VOICE-GS-0901-A3-INTRO@1:original",
+   "sha256": "a4a13413ae2a1ab5d66d0c2b28a31ea5e652d0ca25a9a51aa4b4ab5b662bc5e7",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Dernier mot d’Oka. Pour comprendre, écoute toute la phrase, puis regarde chaque image jusqu’au bout.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0902-A2-RETRY@1",
+   "mediaId": "MED2-P04-VOICE-GS-0902-A2-RETRY",
+   "where": "MED2-P04-VOICE-GS-0902-A2-RETRY@1:original",
+   "sha256": "73f23ab0a773f39e8014fb2e4710cd83681446348864b27148e03b5b04d43b14",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Pas encore. Compare la lumière de chaque image et essaie encore.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-2-POS@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-POS",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-2-POS@1:original",
+   "sha256": "5cb0a54cc4abf0dc8c72414e1c0e76051e6a756a47d0e3d95d8e168c863f7dc8",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Bravo ! Ce groupe n’a que deux coquillages : c’est moins que cinq et moins que huit.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-PILOT-VOICE-GS-COMPARE-2-PROMPT@1",
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-PROMPT",
+   "where": "MED2-PILOT-VOICE-GS-COMPARE-2-PROMPT@1:original",
+   "sha256": "050d7ea700b2f94f562b2dd6818466c048d5b18d0504c0bb3bfacb4b75bc7854",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Touche le groupe qui a le moins de coquillages.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0904-A3-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0904-A3-INTRO",
+   "where": "MED2-P04-VOICE-GS-0904-A3-INTRO@1:original",
+   "sha256": "d3e2217cad335cece3e6acac2e8027891c43dee8efe136a0c51f83e6f6e9c89d",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Retour sur la rivière. Écoute toute la phrase avant de toucher : l’ordre des mots est important.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0904-A3-RETRY@1",
+   "mediaId": "MED2-P04-VOICE-GS-0904-A3-RETRY",
+   "where": "MED2-P04-VOICE-GS-0904-A3-RETRY@1:original",
+   "sha256": "89e102fd912305932762d9017ce52102b59f9cc8fcf629379d04ff79a136859a",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Pas encore. Écoute le début de la phrase, puis regarde qui est derrière.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0907-A2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-PS-0907-A2-INTRO",
+   "where": "MED2-P04-VOICE-PS-0907-A2-INTRO@1:original",
+   "sha256": "bdba35da09b0e668e63bfa724eac979b39efab57539eab960413c049ffd76e4f",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Une nouvelle consigne arrive. Écoute toute la phrase, puis regarde ce qu’Oka fait avec la tasse.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0908-A3-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-GS-0908-A3-PROMPT",
+   "where": "MED2-P04-VOICE-GS-0908-A3-PROMPT@1:original",
+   "sha256": "bb09ecbb95838278d93f170a5fca18d26296a098a972c45ca031d06204006c4d",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Range les six images dans leur famille.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0914-A3-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-GS-0914-A3-INTRO",
+   "where": "MED2-P04-VOICE-GS-0914-A3-INTRO@1:original",
+   "sha256": "696fc4743ecb9687ad1a6a45704fe9247831b325288f37bca19c2762a9865269",
+   "decision": "accepter",
+   "comment": "",
+   "text": "Maintenant, on cherche le moins. Dans l’exemple, deux cailloux, c’est moins que quatre, même s’ils sont écartés.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A1-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO",
+   "where": "MED2-P04-VOICE-PS-0915-A1-INTRO@1:original",
+   "sha256": "99939992bb5845418c941fa18082602b40a2c3d37e77117a65fe632b8cd76ae7",
+   "decision": "refuser",
+   "comment": "",
+   "text": "Regarde comment je fais. Je mets une tasse du haut avec une tasse du bas. En haut, il reste des tasses. En haut, il y en a plus.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-PS-0915-A1-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO",
+   "where": "MED2-P04-VOICE-PS-0915-A1-INTRO@1:corrige#1",
+   "sha256": "588730f87aa62a5d669c7e89cbd29a21277e070d05935afef710c97fdced0933",
+   "decision": "refuser",
+   "comment": "",
+   "text": "Regarde comment je fais. Je mets une tasse du haut avec une tasse du bas. En haut, il reste des tasses. En haut, il y en a plus.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-GS-0918-A3-PROMPT@1",
+   "mediaId": "MED2-P04-VOICE-GS-0918-A3-PROMPT",
+   "where": "MED2-P04-VOICE-GS-0918-A3-PROMPT@1:original",
+   "sha256": "06cea85282e4aab153659469e04ac812038462d6dc8f1f3ceee44bc9b90e8bae",
+   "decision": "a_regenerer",
+   "comment": "",
+   "text": "Range les six images : le jardinage, la couture ou la cuisine.",
+   "plusOccurrences": 0
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-POS@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "where": "MED2-P04-VOICE-MS-0921-1-POS@1:original",
+   "sha256": "ec6bccecefda8956d9ac8fd85dc853e423f2fc6725932964311e3baf6bc0424d",
+   "decision": "refuser",
+   "comment": "",
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-1-POS@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-1-POS",
+   "where": "MED2-P04-VOICE-MS-0921-1-POS@1:corrige#1",
+   "sha256": "5fa9f4de8c8a9a41db38ed8dbf640d1745a7839a5e0f9638203cf58fb5e0e403",
+   "decision": "refuser",
+   "comment": "",
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+   "plusOccurrences": 2
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO",
+   "where": "MED2-P04-VOICE-MS-0921-2-INTRO@1:original",
+   "sha256": "d1bae1efc8c86509fe86c54788df42ad1bb65e9561b5304d0b9efe00fd174020",
+   "decision": "refuser",
+   "comment": "",
+   "text": "Rappelle-toi les citrons : on les met deux par deux. Le groupe qui a un citron en plus en a davantage. Voici des mangues.",
+   "plusOccurrences": 1
+  },
+  {
+   "itemId": "MED2-P04-VOICE-MS-0921-2-INTRO@1",
+   "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO",
+   "where": "MED2-P04-VOICE-MS-0921-2-INTRO@1:corrige#1",
+   "sha256": "668ccd8110452a1278079b6dc0c287389918e21d0ccbeba8ce8280583bd78407",
+   "decision": "refuser",
+   "comment": "",
+   "text": "Rappelle-toi les citrons : on les met deux par deux. Le groupe qui a un citron en plus en a davantage. Voici des mangues.",
+   "plusOccurrences": 1
+  }
+ ]
+}

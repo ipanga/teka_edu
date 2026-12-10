@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from .numbers import is_number_word
-from .rules import FUNCTION_NEXT, Context  # noqa: F401 (FUNCTION_NEXT re-exported)
+from .rules import FUNCTION_NEXT, Context, locution_closes_group, negation_is_ne_plus  # noqa: F401 (FUNCTION_NEXT re-exported)
 from .text import NUMBER, PUNCT, WORD, normalize_word, tokenize
 
 POLICY = json.loads((Path(__file__).resolve().parent.parent / "config" / "plus-policy.json").read_text(encoding="utf-8"))
@@ -27,7 +27,7 @@ def classify(ctx, i):
     p, n = ctx.prev_word(i), ctx.next_word(i)
     onset = ctx.next_onset(i)
     before = ctx.clause_before(i)
-    neg = "ne" in before or "n'" in before
+    neg = negation_is_ne_plus(before)
     j = ctx.next_index(i)
     final = onset == "pause"
     sentence_final = final and (j is None or any(ctx.tokens[k].kind == PUNCT and ctx.tokens[k].text in (".", "!", "?", "…")
@@ -57,7 +57,7 @@ def classify(ctx, i):
         c = "superlative_quantity_de" if p in ("le", "la", "les") else "quantity_de"
     elif n in ("que", "qu'"):
         c = "comparison_que"
-    elif p in LOCUTION_PREV and not (p == "de" and n == "en"):
+    elif p in LOCUTION_PREV and not (p == "de" and n == "en") and locution_closes_group(ctx, i):
         c = "locution"
     elif final:
         c = "superlative_final" if p in ("le", "la", "les") else "davantage_final"
