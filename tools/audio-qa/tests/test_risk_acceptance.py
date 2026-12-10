@@ -1,0 +1,587 @@
+"""Phase 08.3 pure tests: risk classifier + acceptance statistics (known values).
+Run: python3 -m unittest discover -s tests -t .   (from tools/audio-qa)"""
+import json
+import sys
+import unittest
+from fractions import Fraction
+from math import comb
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from teka_audio_qa import acceptance as A, risk  # noqa: E402
+
+
+def facts(**kw):
+    f = {"kind": "current", "superseded_by_regen": False, "regen_failed_all": False, "registry_category": "instruction",
+         "registry_flags": [], "sound_sensitive": False, "objective": "MAT.CARD.GS.01", "activity_kind": "listen_and_choose",
+         "role": "intro", "qa_status": "AUTO_PASS", "findings": [], "plus": None, "owner_current": None, "regen": None}
+    f.update(kw)
+    return f
+
+
+def F(cat, sev="review", reason="", subcats=(), codes=()):
+    return {"category": cat, "severity": sev, "reason": reason, "subcats": list(subcats), "codes": list(codes)}
+
+
+class Classifier(unittest.TestCase):
+    def test_clean_is_A(self):
+        c = risk.classify(facts())
+        self.assertEqual((c["category"], c["group"]), ("A", "A-CLEAN"))
+        self.assertIn("A.auto_pass", c["reasons"])
+
+    def test_recogniser_and_signal(self):
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=[F("phone_missing"), F("rate")]))
+        self.assertEqual((c["category"], c["group"]), ("A", "A-RECOG"))
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=[F("pause_missing")]))
+        self.assertEqual(c["group"], "A-SIGNAL")
+
+    def test_number_liaison_name(self):
+        f = [F("unreliable_category", subcats=["number", "liaison_obligatory"])]
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f))
+        self.assertEqual((c["category"], c["group"]), ("B", "B-NUM"))
+        self.assertIn("B.liaison_obligatory", c["reasons"])
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED",
+                                findings=[F("human_form", "human", "forme à valider", codes=["LR-PROPER-NAME"])]))
+        self.assertEqual((c["category"], c["group"]), ("B", "B-NAME"))
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=[F("phone_missing", codes=["LR-NUM-SIX-DIX"])]))
+        self.assertEqual(c["group"], "B-NUM")
+
+    def test_name_phone_gap_is_C(self):
+        f = [F("human_form", "human", "forme à valider", codes=["LR-PROPER-NAME"]),
+             F("human_form", "human", "écart phonémique sur une forme à valider à l'écoute")]
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f))
+        self.assertEqual(c["category"], "C")
+        self.assertIn("B.name", c["reasons"])            # lower-category reasons are kept
+
+    def test_plus(self):
+        f = [F("unreliable_category", subcats=["plus"])]
+        ok = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f,
+                                 plus={"acoustic": "PASS", "owner_question": False, "liaison_context": False}))
+        self.assertEqual(ok["group"], "C-FULL")                # 1.3.0: known « plus » cause -> full listening
+        self.assertIn("C.plus:known_cause", ok["reasons"])
+        self.assertIn("B.plus_pass", ok["reasons"])
+        for pl in ({"acoustic": "FAIL", "owner_question": False, "liaison_context": False},
+                   {"acoustic": "UNCERTAIN", "owner_question": False, "liaison_context": False},
+                   {"acoustic": "PASS", "owner_question": False, "liaison_context": True},
+                   {"acoustic": "PASS", "owner_question": True, "liaison_context": False}):
+            self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f, plus=pl))["category"], "C")
+        # « plus » routed but never verified: never B
+        self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f))["category"], "C")
+
+    def test_plus_conflicting_evidence_is_C(self):
+        # MINOR-1: 08.1 aligner inserted a consonant on « plus » (LR-PLUS-*) while the verifier says PASS -> C
+        f = [F("unreliable_category", subcats=["plus"]), F("phone_added", reason="(mot sensible : LR-PLUS-PAUSE)", codes=["LR-PLUS-PAUSE"])]
+        pl = {"acoustic": "PASS", "owner_question": False, "liaison_context": False}
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f, plus=pl))
+        self.assertEqual(c["category"], "C")
+        self.assertIn("C.plus:conflicting_evidence", c["reasons"])
+        f2 = [F("unreliable_category", subcats=["plus"]), F("phone_substituted", codes=["LR-PLUS-LOCUTION-VARIATION"])]
+        self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f2, plus=pl))["category"], "C")
+        # a phone_missing on « plus » with PASS is not a conflict of that kind (verifier measures the consonant)
+        f3 = [F("unreliable_category", subcats=["plus"]), F("phone_missing", codes=["LR-PLUS-PAUSE"])]
+        self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f3, plus=pl))["group"], "C-FULL")
+
+    def test_C_sources(self):
+        self.assertEqual(risk.classify(facts(kind="regen_bound", regen={"decision": "AUTO_PASS"}))["category"], "C")
+        self.assertEqual(risk.classify(facts(superseded_by_regen=True))["category"], "C")
+        self.assertEqual(risk.classify(facts(superseded_by_adopted=True))["category"], "C")
+        c = risk.classify(facts(kind="adopted", owner_current="accepter", qa_status=None))
+        self.assertEqual(c["category"], "C")
+        self.assertIn("C.adopted_owner_accepted_render", c["reasons"])
+        self.assertEqual(risk.classify(facts(owner_current="refuser"))["category"], "C")
+        self.assertEqual(risk.classify(facts(owner_current="a_regenerer"))["category"], "C")
+        self.assertEqual(risk.classify(facts(qa_status="AUTO_FAIL"))["category"], "C")
+        self.assertEqual(risk.classify(facts(findings=[F("phones_many", "critical")]))["category"], "C")
+        c = risk.classify(facts(owner_current="accepter"))
+        self.assertEqual(c["category"], "A")
+        self.assertIn("info.owner:accepter", c["reasons"])
+
+    def test_D_sources_and_precedence(self):
+        self.assertEqual(risk.classify(facts(registry_category="letter_name"))["category"], "D")
+        self.assertEqual(risk.classify(facts(registry_flags=["needs_sound_asset"]))["category"], "D")
+        self.assertEqual(risk.classify(facts(sound_sensitive=True))["category"], "D")
+        self.assertEqual(risk.classify(facts(findings=[F("imitation", "human")]))["category"], "D")
+        self.assertEqual(risk.classify(facts(findings=[F("human_form", "human", codes=["LR-ONOMATOPOEIA"])]))["category"], "D")
+        self.assertEqual(risk.classify(facts(findings=[F("unreliable_category", subcats=["letter_name"])]))["category"], "D")
+        self.assertEqual(risk.classify(facts(objective="LAN.PHON.GS.02", role="prompt"))["category"], "D")
+        # 1.1.0 (MAJOR-1): every role of a scored phonology / letter / sound activity is D
+        for role in ("intro", "prompt", "help", "retry", "positive"):
+            c = risk.classify(facts(objective="LAN.PHON.GS.02", role=role, qa_status="HUMAN_REVIEW_REQUIRED",
+                                    findings=[F("unreliable_category", subcats=["number"])]))
+            self.assertEqual(c["category"], "D", role)
+            self.assertIn("D.scored_sound_id:LAN.PHON:" + role, c["reasons"])
+        self.assertEqual(risk.classify(facts(objective="ART.SND.MS.01", role="retry", activity_kind="sort_by_group"))["category"], "D")
+        self.assertEqual(risk.classify(facts(objective="LAN.LET.GS.03", role="help"))["category"], "D")
+        # every LAN.ARTIC clip is D, whatever the activity kind (minimal-pair prompts in guided practice)
+        for kind in ("guided_practice", "listen_and_choose"):
+            c = risk.classify(facts(objective="LAN.ARTIC.GS.01", role="prompt", activity_kind=kind,
+                                    qa_status="HUMAN_REVIEW_REQUIRED", findings=[F("phone_missing")]))
+            self.assertEqual((c["category"], c["group"]), ("D", "D-FULL"))
+            self.assertIn("D.articulation:prompt", c["reasons"])
+        self.assertEqual(risk.classify(facts(objective="LAN.PHON.GS.02", activity_kind="guided_practice", role="prompt"))["category"], "A")
+        c = risk.classify(facts(kind="regen_bound", registry_category="syllable", regen={"decision": "FOCUSED_REVIEW"}))
+        self.assertEqual(c["category"], "D")                 # D wins over C, C reason kept
+        self.assertIn("C.regenerated", c["reasons"])
+
+    def test_exactly_one_category_and_deterministic(self):
+        f = facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=[F("liaison"), F("click")])
+        a, b = risk.classify(f), risk.classify(dict(f))
+        self.assertEqual(a, b)
+        self.assertIn(a["category"], risk.CATEGORY_ORDER)
+        self.assertEqual(a["group"], "B-LIA-MIS")
+
+
+POP = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/population/population.jsonl")
+
+
+@unittest.skipUnless(POP.is_file(), "evidence population not present")
+class CitedExamples(unittest.TestCase):
+    """Independent review #2 examples, on the rebuilt population (classifier 1.1.0)."""
+    @classmethod
+    def setUpClass(cls):
+        import json
+        cls.p = {}
+        for line in open(POP, encoding="utf-8"):
+            it = json.loads(line)
+            cls.p[it["key"]] = it
+
+    def test_population_is_current_classifier(self):
+        self.assertTrue(all(i["classifier"] == risk.VERSION for i in self.p.values()))
+
+    def test_major1_examples_are_D(self):
+        for k in ("MED2-OCT-V-GS-1022-1-RETRY@1", "MED2-OCT-V-GS-1022-2-HELP@1", "MED2-OCT-V-GS-1022-2-POS@1",
+                  "MED2-OCT-V-GS-1022-2-RETRY@1", "MED2-OCT-V-GS-1016-1-PROMPT@1", "MED2-OCT-V-GS-1022-3-PROMPT@1",
+                  "MED2-DEC-V-GS-1215-3-PROMPT@1"):
+            self.assertIn(k, self.p)
+            self.assertEqual(self.p[k]["category"], "D", k)
+
+    def test_minor1_examples_are_C(self):
+        for k in ("MED2-OCT-V-PS-1009-3-INTRO@1", "MED2-JAN-V-GS-0112-1-PROMPT@1"):
+            self.assertEqual(self.p[k]["category"], "C", k)
+            self.assertIn("C.plus:conflicting_evidence", self.p[k]["reasons"])
+        self.assertEqual(self.p["MED2-P04-VOICE-GS-0910-A2-INTRO@1"]["category"], "C")   # owner-accepted, still C (conflict)
+
+
+class Stats(unittest.TestCase):
+    def test_zero_failure_known_values(self):
+        self.assertEqual(A.zero_failure_n(0.05, 0.05), 59)    # classic « rule of 59 »
+        self.assertEqual(A.zero_failure_n(0.03, 0.05), 99)
+        self.assertEqual(A.zero_failure_n(0.01, 0.05), 299)
+        self.assertEqual(A.zero_failure_n(0.05, 0.01), 90)
+        self.assertEqual(A.zero_failure_n(0.10, 0.05), 29)
+
+    def test_binomial_c_plans(self):
+        self.assertEqual(A.binomial_n(0.05, 0.05, c=0), 59)
+        self.assertEqual(A.binomial_n(0.05, 0.05, c=1), 93)    # P(X<=1|93,.05)=0.0487; n=92 gives 0.0505
+        self.assertEqual(A.binomial_n(0.05, 0.05, c=2), 124)
+        p = Fraction(1, 20)
+        self.assertLessEqual(A.binom_cdf(1, 93, p), Fraction(1, 20))
+        self.assertGreater(A.binom_cdf(1, 92, p), Fraction(1, 20))
+
+    def test_hypergeometric(self):
+        # direct product formula for P(X=0) = C(N-D, n) / C(N, n)
+        N, D = 100, 6
+        n = A.hypergeometric_n(N, 0.05, 0.05)
+        self.assertEqual(A.defects_exceeding(N, 0.05), 6)
+        self.assertLessEqual(Fraction(comb(N - D, n), comb(N, n)), Fraction(1, 20))
+        self.assertGreater(Fraction(comb(N - D, n - 1), comb(N, n - 1)), Fraction(1, 20))
+        self.assertEqual(n, 39)
+        # finite-population plans are never larger than the binomial plan, and converge to it for large N
+        self.assertLessEqual(A.hypergeometric_n(500, 0.05, 0.05), 59)
+        self.assertIn(A.hypergeometric_n(200000, 0.05, 0.05), (58, 59))
+        # tiny groups: census
+        self.assertEqual(A.hypergeometric_n(10, 0.05, 0.05), 10)
+        self.assertEqual(A.hypergeometric_n(1, 0.05, 0.05), 1)
+        # cdf sums to one
+        self.assertEqual(A.hyper_cdf(10, 50, 10, 20), 1)
+
+    def test_clopper_pearson(self):
+        self.assertAlmostEqual(A.clopper_pearson_upper(0, 59, 0.05), 1 - 0.05 ** (1 / 59), places=12)
+        self.assertAlmostEqual(A.clopper_pearson_upper(0, 10, 0.05), 0.258866, places=5)
+        # two-sided 95 % CI for 2/20 is [0.01235, 0.31698]: its upper end is the one-sided 97.5 % bound
+        self.assertAlmostEqual(A.clopper_pearson_upper(2, 20, 0.025), 0.316984, places=5)
+        # 1/100, one-sided 95 %: 0.04656
+        self.assertAlmostEqual(A.clopper_pearson_upper(1, 100, 0.05), 0.046559, places=5)
+
+    def test_hypergeometric_upper(self):
+        # with 0 defects in 39 of 100: D <= 5 at 95 % (consistent with the plan above)
+        d, rate = A.hypergeometric_upper(0, 39, 100, 0.05)
+        self.assertEqual(d, 5)
+        self.assertAlmostEqual(rate, 0.05)
+        # census: no uncertainty
+        self.assertEqual(A.hypergeometric_upper(0, 30, 30, 0.05)[0], 0)
+
+    def test_multiplicity(self):
+        self.assertAlmostEqual(A.sidak_alpha(0.05, 10), 0.0051162, places=7)
+        self.assertAlmostEqual(A.bonferroni_alpha(0.05, 10), 0.005)
+        self.assertAlmostEqual(A.family_risk_sidak(0.05, 10), 0.4012631, places=7)
+        self.assertAlmostEqual(A.family_risk_sidak(A.sidak_alpha(0.05, 7), 7), 0.05, places=12)
+
+    def test_allocate(self):
+        al = A.allocate({"a": 50, "b": 30, "c": 20}, 10)
+        self.assertEqual(al, {"a": 5, "b": 3, "c": 2})
+        al = A.allocate({"a": 1, "b": 1, "c": 98}, 3)
+        self.assertEqual(sum(al.values()), 3)
+        self.assertEqual(A.allocate({"a": 2, "b": 3}, 9), {"a": 2, "b": 3})
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class Evaluator(unittest.TestCase):
+    """Evaluator v2 (review #2 MINOR-2; review #3 MAJOR-A, MAJOR-B, MINOR-B). Synthetic data only; the reviewer's
+    adversarial scenarios T0b, T4, T8, T9, T10, T12 are reproduced by name."""
+    frames = {"sept-jan": {"B-NUM": ["n1", "n2", "n3", "n4"], "B-LIA-OBL": ["l1", "l2", "l3"], "A-CLEAN": ["c1", "c2"]},
+              "pilot": {"B-NUM": ["n4", "n1"]}}
+    reasons = {"n1": ["B.number"], "n2": ["B.number", "B.liaison_obligatory"], "n3": ["B.number"], "n4": ["B.number"],
+               "l1": ["B.liaison_obligatory"], "l2": ["B.liaison_obligatory"], "l3": ["B.liaison_obligatory", "B.number"],
+               "c1": ["A.auto_pass"], "c2": ["A.no_finding"], "d1": ["D.articulation:retry", "B.liaison_obligatory"]}
+    plans = {"sept-jan": {"groups": {"B-NUM": {"n1": 2, "n2": 3}, "B-LIA-OBL": {"n1": 2, "n2": 2}, "A-CLEAN": {"n1": 1, "n2": 1}}},
+             "pilot": {"groups": {"B-NUM": {"n1": 1, "n2": 1}}}}
+    FSHA = "f" * 64
+
+    def manifest(self, mode="definitive", phrase="phrase du proprietaire"):
+        from teka_audio_qa import sample_eval as S
+        if mode == "preview":
+            phrase = S.PREVIEW_PHRASE
+        seed = S.seed_of(self.FSHA, phrase)
+        fr = {"frameSets": {fs: {"groups": g} for fs, g in self.frames.items()}}
+        drawn = S.redraw(fr, self.plans, seed)
+        m = {"mode": mode, "drawKind": "DEFINITIVE" if mode == "definitive" else "PREVIEW — NOT THE SAMPLE",
+             "phrase": phrase, "seed": seed, "framesSha256": self.FSHA, "frameSets": {}}
+        for fs, gs in drawn.items():
+            m["frameSets"][fs] = {"groups": {g: {"n1": self.plans[fs]["groups"][g]["n1"], "n2": self.plans[fs]["groups"][g]["n2"],
+                                                 "sample": [{"rank": r, "stage": st, "sha256": sh} for r, st, sh in rows]}
+                                             for g, rows in gs.items()}}
+        return m, fr
+
+    def drawn(self, m, fs="sept-jan", g="B-NUM", stage=1):
+        return [r["sha256"] for r in m["frameSets"][fs]["groups"][g]["sample"] if r["stage"] <= stage]
+
+    def export(self, rows, listener="Owner", role="owner", stamp=True):
+        if stamp:
+            rows = [dict(r, decidedBy={"listener": listener, "role": role}) if r.get("decision") is not None and "decidedBy" not in r else r
+                    for r in rows]
+        return {"schema": "teka-v2-listening-083-decisions/1", "listener": listener, "role": role, "files": rows}
+
+    def row(self, sha, d, t="2026-12-11T10:00:00Z"):
+        r = {"sha256": sha, "decision": d}
+        if t is not None:
+            r["updatedAt"] = t
+        return r
+
+    def all_drawn_accepted(self, m, stage=1):
+        return [self.row(s, "accepter") for fs in ("sept-jan", "pilot") for g in m["frameSets"][fs]["groups"]
+                for s in self.drawn(m, fs, g, stage)]
+
+    def ev(self, m, exports, stage=1, adj=None, fs="sept-jan", require_q=False, ledger=None, owner_may=False):
+        from teka_audio_qa import sample_eval as S
+        recs = []
+        for i, e in enumerate(exports):
+            recs += S.records_from_export(e, "x%d" % i)
+        if ledger:
+            recs += S.records_from_ledger(ledger)
+        heard = {r["sha256"] for r in recs}
+        ok = S.adjudications_merge(adj if isinstance(adj, list) else [adj], heard, {"R2", "Owner"},
+                                   S.DEFAULT_QUALIFIED_ROLES, owner_may)[0] if adj else {}
+        st = S.file_status(recs, ok, S.DEFAULT_QUALIFIED_ROLES, require_q)
+        return S.evaluate(m, fs, stage, st, self.reasons, self.frames[fs])
+
+    def test_baseline_all_drawn_accepted_passes(self):
+        m, _ = self.manifest()
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m))])
+        self.assertEqual(r["acceptedGroups"], ["A-CLEAN", "B-LIA-OBL", "B-NUM"])
+        self.assertEqual(r["escalations"], {})
+
+    def test_T0b_relabelled_preview_is_refused(self):
+        from teka_audio_qa import sample_eval as S
+        m, fr = self.manifest("preview")
+        self.assertEqual(S.verify_manifest(m, fr, self.FSHA, self.plans), [])
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m))])
+        self.assertEqual(r["acceptedGroups"], [])                     # preview never accepts
+        m["mode"] = "definitive"                                       # T0b: relabel the preview as definitive
+        bad = S.verify_manifest(m, fr, self.FSHA, self.plans)
+        self.assertTrue(any("preview phrase" in b for b in bad), bad)
+        m["drawKind"] = "DEFINITIVE"
+        self.assertTrue(S.verify_manifest(m, fr, self.FSHA, self.plans))
+
+    def test_T10_tampered_row_is_refused(self):
+        from teka_audio_qa import sample_eval as S
+        m, fr = self.manifest()
+        self.assertEqual(S.verify_manifest(m, fr, self.FSHA, self.plans), [])
+        undrawn = [s for s in self.frames["sept-jan"]["B-NUM"] if s not in self.drawn(m, stage=2)][0]
+        m["frameSets"]["sept-jan"]["groups"]["B-NUM"]["sample"][0]["sha256"] = undrawn
+        self.assertTrue(any("drawn rows differ" in b for b in S.verify_manifest(m, fr, self.FSHA, self.plans)))
+        m2, _ = self.manifest()
+        m2["frameSets"]["sept-jan"]["groups"]["B-NUM"]["n1"] = 1
+        self.assertTrue(any("n1/n2" in b for b in S.verify_manifest(m2, fr, self.FSHA, self.plans)))
+
+    def test_T4_reviewer_refusal_not_overridden_by_later_owner_accept(self):
+        m, _ = self.manifest()
+        x = self.drawn(m)[0]
+        exs = [self.export([self.row(x, "refuser", "2026-12-11T09:00:00Z")], "Relecteur", "francophone"),
+               self.export(self.all_drawn_accepted(m))]
+        r = self.ev(m, exs)
+        self.assertNotIn("B-NUM", r["acceptedGroups"])
+        self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("FAIL"))
+        # only an explicit adjudication by a qualified reviewer lifts it; an owner « adjudication » is ignored
+        r = self.ev(m, exs, adj={"adjudications": [{"sha256": x, "decision": "accepter", "reviewer": "Owner", "role": "owner"}]})
+        self.assertNotIn("B-NUM", r["acceptedGroups"])
+        r = self.ev(m, exs, adj={"adjudications": [{"sha256": x, "decision": "accepter", "reviewer": "R2", "role": "francophone",
+                                                    "reason": "second listening"}]})
+        self.assertIn("B-NUM", r["acceptedGroups"])
+
+    def test_T8_tie_goes_to_defect_in_either_order(self):
+        m, _ = self.manifest()
+        x = self.drawn(m)[0]
+        a = self.export([self.row(x, "refuser")], "A", "owner")
+        b = self.export(self.all_drawn_accepted(m), "B", "owner")
+        for order in ([a, b], [b, a]):
+            self.assertNotIn("B-NUM", self.ev(m, order)["acceptedGroups"])
+
+    def test_T9_refusal_without_updatedAt_counts(self):
+        m, _ = self.manifest()
+        x = self.drawn(m)[0]
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m)), self.export([self.row(x, "refuser", None)])])
+        self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("FAIL"))
+
+    def test_T12_defect_on_undrawn_frame_file_blocks_group(self):
+        m, _ = self.manifest()
+        undrawn = [s for s in self.frames["sept-jan"]["B-NUM"] if s not in self.drawn(m, stage=2)]
+        self.assertTrue(undrawn)
+        x = undrawn[0]                                       # e.g. drawn in the pilot set, heard there, refused
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m) + [self.row(x, "refuser")])])
+        self.assertNotIn("B-NUM", r["acceptedGroups"])
+        self.assertEqual(r["groups"]["B-NUM"]["defectsHeardElsewhereInFrame"], [x])
+        self.assertIn("B-NUM", r["escalations"])
+        self.assertIn("B-LIA-OBL", r["escalations"])          # l3 carries B.number
+
+    def test_defect_from_CD_listening_or_ledger_escalates_by_cause(self):
+        m, _ = self.manifest()
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m) + [self.row("d1", "a_regenerer")])])
+        self.assertEqual(sorted(r["escalations"]), ["B-LIA-OBL", "B-NUM"])   # d1 is D, carries B.liaison_obligatory
+        self.assertEqual(r["acceptedGroups"], ["A-CLEAN"])
+        led = {"decisions": [{"sha256": "c2", "decision": "refuser", "import": "later"}]}
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m))], ledger=led)
+        self.assertNotIn("A-CLEAN", r["acceptedGroups"])
+
+    def test_L2_ledger_rule_matches_freeze_import_ids(self):
+        from teka_audio_qa import sample_eval as S
+        led = {"decisions": [{"sha256": "k", "decision": "refuser", "import": "08-2026-12-10"},
+                             {"sha256": "k", "decision": "refuser", "import": "post-freeze"},       # L2: same sha + string
+                             {"sha256": "n4", "decision": "refuser", "import": "08-2026-12-10"}]}   # known import, frame file
+        kept, dropped = S.ledger_split(S.records_from_ledger(led), {"08-2026-12-10"}, {"n4"})
+        self.assertEqual([(r["sha256"], r["source"]) for r in kept], [("k", "ledger:post-freeze"), ("n4", "ledger:08-2026-12-10")])
+        self.assertEqual([(r["sha256"], r["source"]) for r in dropped], [("k", "ledger:08-2026-12-10")])
+
+    def test_N1c_N1e_N2b_N2c_adjudication_binding(self):
+        from teka_audio_qa import sample_eval as S
+        m, _ = self.manifest()
+        x = self.drawn(m)[0]
+        exs = [self.export([self.row(x, "refuser")], "Relecteur", "francophone"), self.export(self.all_drawn_accepted(m))]
+        # N1c: self-declared francophone, not the named qualified reviewer -> ignored
+        r = self.ev(m, exs, adj={"adjudications": [{"sha256": x, "decision": "accepter", "reviewer": "Quelqu'un", "role": "francophone"}]})
+        self.assertNotIn("B-NUM", r["acceptedGroups"])
+        # N1e: owner adjudicates own refusal away: refused unless --owner-may-adjudicate
+        oa = {"adjudications": [{"sha256": x, "decision": "accepter", "reviewer": "Owner", "role": "owner"}]}
+        self.assertNotIn("B-NUM", self.ev(m, exs, adj=oa)["acceptedGroups"])
+        self.assertIn("B-NUM", self.ev(m, exs, adj=oa, owner_may=True)["acceptedGroups"])
+        # N2b: adjudication on a drawn file nobody listened to -> ignored, file stays undecided
+        y = self.drawn(m)[1]
+        rows = [r for r in self.all_drawn_accepted(m) if r["sha256"] != y]
+        r = self.ev(m, [self.export(rows)], adj={"adjudications": [{"sha256": y, "decision": "accepter", "reviewer": "R2", "role": "francophone"}]})
+        self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("NOT ACCEPTED"))
+        heard = {"z"}
+        ok, rej = S.adjudications_merge([{"adjudications": [{"sha256": y, "decision": "accepter", "reviewer": "R2", "role": "francophone"}]}],
+                                        heard, {"R2"})
+        self.assertEqual(ok, {}); self.assertIn("no listening record", rej[0]["rejectedBecause"])
+        # N2c: two files, refuser then accepter, by the named reviewer -> conflict -> defect
+        two = [{"adjudications": [{"sha256": x, "decision": "refuser", "reviewer": "R2", "role": "francophone"}]},
+               {"adjudications": [{"sha256": x, "decision": "accepter", "reviewer": "R2", "role": "francophone"}]}]
+        for order in (two, list(reversed(two))):
+            r = self.ev(m, exs, adj=order)
+            self.assertNotIn("B-NUM", r["acceptedGroups"])
+
+    def test_N3c_stamped_attribution_and_imported_claims(self):
+        m, _ = self.manifest()
+        rows = [dict(r, decidedBy={"listener": "Owner", "role": "owner"}) for r in self.all_drawn_accepted(m)]
+        # N3c: page renamed to a francophone at export time; the decisions were stamped owner when made
+        r = self.ev(m, [self.export(rows, "Rev B", "francophone")], require_q=True)
+        self.assertEqual(r["acceptedGroups"], [])
+        # N3b: accepts only as importedDecisions claiming francophone never qualify
+        imp = [{"sha256": x["sha256"], "decision": None,
+                "importedDecisions": [{"listener": "X", "role": "francophone", "decision": "accepter", "source": "s"}]}
+               for x in self.all_drawn_accepted(m)]
+        self.assertEqual(self.ev(m, [self.export(imp, "Owner", "owner", stamp=False)], require_q=True)["acceptedGroups"], [])
+
+    def test_null_incertain_unknown_and_qualified_accept(self):
+        m, _ = self.manifest()
+        d = self.drawn(m)
+        base = [x for x in self.all_drawn_accepted(m) if x["sha256"] != d[0]]
+        r = self.ev(m, [self.export(base + [self.row(d[0], None)])])
+        self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("NOT ACCEPTED"))
+        self.assertNotIn("B-NUM", r["escalations"])               # undecided: blocks, does not escalate
+        for dec in ("incertain", "Accepter", "a_corriger"):
+            r = self.ev(m, [self.export(base + [self.row(d[0], dec)])])
+            self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("FAIL"), dec)
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m))], require_q=True)
+        self.assertEqual(r["acceptedGroups"], [])                  # owner-only acceptances, qualified role required
+        r = self.ev(m, [self.export(self.all_drawn_accepted(m), "R", "francophone")], require_q=True)
+        self.assertEqual(len(r["acceptedGroups"]), 3)
+
+    def test_imported_decisions_keep_their_listener(self):
+        from teka_audio_qa import sample_eval as S
+        e = self.export([{"sha256": "n1", "decision": None,
+                          "importedDecisions": [{"listener": "A", "role": "owner", "decision": "refuser", "source": "s"}]}],
+                        "B", "francophone")
+        recs = S.records_from_export(e, "x")
+        self.assertEqual([(r["listener"], r["role"], r["decision"]) for r in recs], [("A", "owner", "refuser")])
+
+    def test_order_independence(self):
+        from teka_audio_qa import sample_eval as S
+        recs = [{"sha256": "s", "decision": d, "listener": l, "role": "owner", "source": l, "at": t}
+                for d, l, t in (("accepter", "a", "2"), ("refuser", "b", "1"), ("accepter", "c", None))]
+        self.assertEqual(S.file_status(recs)["s"]["status"], S.file_status(list(reversed(recs)))["s"]["status"])
+        self.assertEqual(S.file_status(recs)["s"]["status"], "defect")
+
+
+class SharedBytes(unittest.TestCase):
+    def test_one_category_per_sha(self):
+        its = [{"key": "X-POS@1", "sha256": "s", "category": "A", "group": "A-CLEAN", "reasons": ["A.auto_pass"]},
+               {"key": "Y-POS@1", "sha256": "s", "category": "D", "group": "D-FULL", "reasons": ["D.articulation:positive"]},
+               {"key": "Z@1", "sha256": "t", "category": "B", "group": "B-NUM", "reasons": ["B.number"]}]
+        self.assertEqual(risk.unify_shared_bytes(its), 1)
+        self.assertEqual((its[0]["category"], its[0]["group"]), ("D", "D-FULL"))
+        self.assertEqual(its[0]["reasons"][0], "D.same_bytes_as:Y-POS@1")
+        self.assertEqual(its[2]["category"], "B")
+
+    def test_population_has_no_sha_in_two_categories(self):
+        p = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/population/counts.json")
+        if not p.is_file():
+            self.skipTest("population absent")
+        self.assertEqual(json.load(open(p))["sha256InSeveralCategories"], 0)
+
+
+class RealDrawAndCli(unittest.TestCase):
+    """Review #3 scenarios on the real frozen frames / preview draw (skipped when the evidence is absent)."""
+    EV = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/sampling-v3")
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def setUp(self):
+        if not (self.EV / "sample-preview.json").is_file():
+            self.skipTest("preview draw absent")
+
+    def run_cli(self, *args):
+        import subprocess
+        return subprocess.run([sys.executable] + list(args), capture_output=True, text=True, cwd=str(self.ROOT))
+
+    def test_preview_manifest_recomputes_and_T0b_T10_refused(self):
+        from teka_audio_qa import sample_eval as S
+        man = json.loads((self.EV / "sample-preview.json").read_text())
+        rec = json.loads(Path(man["freezeRecord"]).read_text())
+        fr = json.loads(Path(rec["framesFile"]).read_text())
+        self.assertEqual(S.verify_manifest(man, fr, rec["framesSha256"], rec["plans"]), [])
+        t0b = json.loads(json.dumps(man)); t0b["mode"] = "definitive"; t0b["drawKind"] = "DEFINITIVE"
+        self.assertTrue(S.verify_manifest(t0b, fr, rec["framesSha256"], rec["plans"]))
+        t10 = json.loads(json.dumps(man))
+        g = t10["frameSets"]["sept-jan"]["groups"]["B-NUM"]
+        drawn = {r["sha256"] for r in g["sample"]}
+        g["sample"][0]["sha256"] = [s for s in fr["frameSets"]["sept-jan"]["groups"]["B-NUM"] if s not in drawn][0]
+        self.assertTrue(S.verify_manifest(t10, fr, rec["framesSha256"], rec["plans"]))
+
+    def test_cli_refuses_tampered_manifest_and_definitive_allow_uncommitted(self):
+        import tempfile
+        man = json.loads((self.EV / "sample-preview.json").read_text())
+        man["mode"] = "definitive"; man["drawKind"] = "DEFINITIVE"
+        with tempfile.TemporaryDirectory() as d:
+            mp, ep = Path(d) / "m.json", Path(d) / "e.json"
+            mp.write_text(json.dumps(man)); ep.write_text(json.dumps({"schema": "teka-v2-listening-083-decisions/1", "files": []}))
+            r = self.run_cli("tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", str(mp), "--export", str(ep), "--no-ledger")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("REFUSED", r.stderr)
+            r = self.run_cli("tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", str(self.EV / "sample-preview.json"),
+                             "--export", str(ep), "--no-ledger")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("NOT ACCEPTED", r.stdout)
+            r = self.run_cli("tools/audio-qa/scripts/acceptance_sample.py", "draw", "--record", "docs/v2-phase08.3/sampling/freeze-v3.json",
+                             "--out", d, "--mode", "definitive", "--owner-phrase", "une phrase assez longue", "--allow-uncommitted")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("--allow-uncommitted", r.stderr)
+            self.assertFalse((Path(d) / "sample-definitive.json").exists())
+
+
+class Registry(unittest.TestCase):
+    """Review #4 R5 (committed registry entry rewritten) and R6 (re-roll via a new freeze of identical frame content).
+    git is replaced by a fake: no repository is touched."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def load(self, name):
+        import importlib.util
+        sp = importlib.util.spec_from_file_location(name, self.ROOT / "tools/audio-qa/scripts" / (name + ".py"))
+        mod = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(mod)
+        return mod
+
+    class R:
+        def __init__(self, code=0, out=""):
+            self.returncode, self.stdout = code, out
+
+    def test_R6_identical_frame_content_blocks_new_definitive_draw(self):
+        import tempfile
+        from teka_audio_qa import sample_eval as S
+        A_ = self.load("acceptance_sample")
+        f1 = {"schema": "x", "note": "one", "frameSets": {"fs": {"groups": {"G": ["b", "a"]}, "ownerDecidedExcluded": {}}}}
+        f2 = {"schema": "y", "note": "re-frozen, other bytes", "frameSets": {"fs": {"groups": {"G": ["a", "b"]}, "ownerDecidedExcluded": {"q": 1}}}}
+        d = S.frames_content_digest(f1)
+        self.assertEqual(d, S.frames_content_digest(f2))                       # same content, different record
+        self.assertNotEqual(d, S.frames_content_digest({"frameSets": {"fs": {"groups": {"G": ["a", "c"]}}}}))
+        with tempfile.TemporaryDirectory(dir=str(self.ROOT)) as t:
+            A_.REGISTRY = Path(t) / "definitive-draws.json"
+            A_.REGISTRY.write_text(json.dumps({"draws": [{"framesContentDigest": d}]}))
+            from unittest import mock
+            with mock.patch.object(A_.subprocess, "run", lambda *a, **k: self.R(0, "")):    # tracked, clean, no history
+                self.assertIn("already recorded", A_.registry_blocks(d))
+            A_.REGISTRY.write_text(json.dumps({"draws": []}))                   # entry removed: history still blocks
+            with mock.patch.object(A_.subprocess, "run", lambda args, **k: self.R(0, "abc123" if "-S" in args else "")):
+                self.assertIn("history", A_.registry_blocks(d))
+
+    def test_R5_rewritten_registry_entry_is_refused(self):
+        from teka_audio_qa import sample_eval as S
+        E_ = self.load("acceptance_evaluate")
+        mb = b'{"m": 1}'
+        man = {"seed": "s1", "phrase": "phrase du proprietaire"}
+        entry = {"framesContentDigest": "D", "seed": "s1", "phraseSha256": E_.h(man["phrase"].encode()),
+                 "manifestSha256": E_.h(mb)}
+        state = {"head": [entry], "first": [entry]}
+
+        def fake(*a):
+            if a[0] == "show":
+                return self.R(0, json.dumps({"draws": state["head" if a[1].startswith("HEAD:") else "first"]}))
+            if a[0] == "diff":
+                return self.R(0)
+            if a[0] == "log":
+                return self.R(0, "c0ffee\n")
+            return self.R(0)
+        E_.git = fake
+        self.assertIsNone(E_.check_registry(man, mb, "D"))
+        # R5: the entry's seed rewritten to a re-rolled phrase and committed
+        state["head"] = [dict(entry, seed="s2")]
+        self.assertIsNotNone(E_.check_registry(dict(man, seed="s2"), mb, "D"))
+        state["head"] = [dict(entry, phraseSha256="x")]
+        self.assertIn("phraseSha256", E_.check_registry(man, mb, "D"))
+        state["head"] = [entry]
+        self.assertIn("manifestSha256", E_.check_registry(man, b"other", "D"))
+        state["head"] = [dict(entry, drawnAt="later")]                         # any other change since first commit
+        self.assertIn("changed since", E_.check_registry(man, mb, "D"))
+
+
+class EvaluatorCliLedger(unittest.TestCase):
+    """Review #4 MINOR-6: the evaluator refuses to run without --ledger or an explicit --no-ledger."""
+    def test_ledger_flag_required(self):
+        import subprocess
+        root = Path(__file__).resolve().parents[3]
+        r = subprocess.run([sys.executable, "tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", "x", "--export", "y"],
+                           capture_output=True, text=True, cwd=str(root))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--ledger", r.stderr)

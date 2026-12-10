@@ -1,0 +1,19 @@
+/* Phase 08.3 listening page; loaded after the unchanged 08.2 style sheets. */
+.filters { border: 2px solid #d9c9b4; border-radius: 14px; padding: .4rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; min-width: 0; }
+.filters label { display: flex; flex-direction: column; font-weight: 600; font-size: .92rem; min-width: 0; }
+.filters label.choice { flex-direction: row; align-items: center; gap: .4rem; }
+.filters select { max-width: 100%; }
+.qa-card.current { outline: 4px solid var(--focus); outline-offset: 3px; }
+.qa-card.pending .qa-id::after { content: " · en attente"; font-weight: 400; color: var(--ink-soft); }
+.reasons { font-size: .85rem; color: var(--ink-soft); overflow-wrap: anywhere; margin: .2rem 0; }
+.tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: .2rem 0; }
+.tag { border: 2px solid var(--line); border-radius: 999px; padding: 0 .55rem; font-size: .85rem; font-weight: 700; }
+.tag--D { background: #fbeee6; } .tag--C { background: var(--sun-soft); } .tag--B { background: #eaf1fb; } .tag--A { background: #eef7ee; }
+.spans { list-style: none; padding: 0; margin: .3rem 0; display: grid; gap: .3rem; }
+.spans li { background: #f3f6fb; border-radius: 12px; padding: .3rem .6rem; overflow-wrap: anywhere; }
+.keys { margin: .5rem 0; } .keys dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: .3rem 0; }
+.keys dt { font-weight: 700; } .keys dd { margin: 0; }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; background: #fff; font-family: inherit; }
+.empty-sec { font-style: italic; }
+.more { margin: 1rem 0; }
+.tag--preview { background: #fff3c4; font-weight: 600; } .note { font-size: .95em; color: #4a4a4a; } .sec-notice { font-style: italic; }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : comparaison avant / après 08.3</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="controle.css">
+<link rel="stylesheet" href="verification.css">
+<link rel="stylesheet" href="ecoute.css">
+</head>
+<body data-page="comparaison">
+<a class="skip" href="#sections">Aller aux fiches</a>
+<header class="top">
+  <p class="banner banner--warn">Écoute par niveau de risque : une catégorie (A, B, C, D) n’est pas un verdict, un
+    AUTO_PASS n’est jamais une validation humaine, et un échantillon ne prouve jamais que chaque enregistrement est
+    correct. Aucun agent n’a écouté ces fichiers.</p>
+  <p class="banner">Le plan par échantillons est une <strong>proposition non approuvée</strong> : il ne s’applique
+    qu’avec votre accord et celui d’une personne francophone qualifiée. Page locale : rien n’est publié ni envoyé.</p>
+  <h1>Voix d’Oka : comparaison avant / après (08.3)</h1>
+  <p class="lead">Chaque version régénérée est présentée à côté de la version qu’elle remplacerait. Seule la nouvelle version est à juger ; la version « avant » est jouable pour comparer. Les cinq paires COMPARE préparées par le flux « parole » apparaissent ici dès qu’elles sont prêtes.</p>
+  <p class="lead" id="notice"></p>
+  <nav class="nav" aria-label="Pages">
+    <a href="ecoute.html">File d’écoute 08.3</a>
+    <a href="comparaison.html" aria-current="page">Comparaison avant / après</a>
+    <a href="references.html">Références : [plyː] et prénoms</a>
+  </nav>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+    <label>Rôle <select id="role">
+      <option value="">— choisir —</option><option value="owner">Owner</option>
+      <option value="francophone">Francophone qualifié·e</option><option value="enseignant">Enseignant·e</option>
+      <option value="autre">Autre</option></select></label>
+    <label>Écoute avec <select id="device">
+      <option value="">— choisir —</option><option value="casque">Casque</option>
+      <option value="portable">Haut-parleurs d’ordinateur portable</option><option value="telephone">Téléphone</option>
+      <option value="autre">Autre</option></select></label>
+  </div>
+
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="next-pending" class="btn">Aller au prochain fichier en attente (N)</button>
+    <button type="button" id="continuous" class="btn btn--quiet" aria-pressed="false">▶ Lecture continue des fichiers en attente (L)</button>
+    <label class="choice"><input type="checkbox" id="auto-advance" checked> Passer au suivant après une décision</label>
+  </div>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter mes décisions (JSON)</button>
+    <label class="btn btn--quiet file-btn">Importer des décisions (JSON, 07-B à 08.3)
+      <input type="file" id="import-json" accept="application/json,.json"></label>
+    <button type="button" id="reset" class="btn btn--quiet">Effacer mes réponses</button>
+  </div>
+  <p class="status" id="import-status" role="status" aria-live="polite"></p>
+  <details class="keys" id="keys"><summary>Raccourcis clavier</summary>
+    <p>Ils agissent sur la fiche en cours (encadrée), jamais pendant la saisie d’un commentaire.</p>
+    <dl>
+      <dt><kbd>A</kbd></dt><dd>Accepter</dd>
+      <dt><kbd>R</kbd></dt><dd>Refuser</dd>
+      <dt><kbd>G</kbd></dt><dd>À regénérer</dd>
+      <dt><kbd>I</kbd></dt><dd>Incertain (compté comme un défaut dans un échantillon)</dd>
+      <dt><kbd>Espace</kbd></dt><dd>Écouter tout / pause</dd>
+      <dt><kbd>P</kbd></dt><dd>Écouter le premier passage signalé (<kbd>1</kbd> à <kbd>9</kbd> : passage n°)</dd>
+      <dt><kbd>B</kbd></dt><dd>Écouter la version « avant » (comparaison)</dd>
+      <dt><kbd>N</kbd> ou <kbd>J</kbd></dt><dd>Fichier en attente suivant</dd>
+      <dt><kbd>K</kbd></dt><dd>Fiche précédente</dd>
+      <dt><kbd>L</kbd></dt><dd>Lecture continue : marche / arrêt</dd>
+    </dl>
+  </details>
+  <nav class="nav" id="toc" aria-label="Sections"></nav>
+</header>
+<main id="sections" tabindex="-1"></main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span> · population
+  <span id="pop-sha" class="sha"></span> · tirage <span id="frames-sha" class="sha"></span>.</p></footer>
+<script src="data-083.js"></script>
+<script src="ecoute.js"></script>
+</body>
+</html>
