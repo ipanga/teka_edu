@@ -29,7 +29,7 @@ tree=$(GIT_INDEX_FILE=$idx git write-tree); rm -f "$idx"
 C=$(git commit-tree "$tree" -p "$REV" -m "p082 speech DRY RUN ONLY (never merge, never push): $n lesson files bind regenerated narration candidates (built_unapproved)")
 git update-ref refs/p082speech/dryrun-candidates "$C"
 printf 'base %s\nC %s\nfiles %s\n' "$REV" "$C" "$n" > "$RUN/commits.txt"; git diff --stat "$REV" "$C" > "$RUN/diff-C.txt"
-B() { node_modules/.bin/tsx scripts/v2/package-builder/cli.ts "$@"; }
+B() { ../node_modules/.bin/tsx scripts/v2/package-builder/cli.ts "$@"; }
 st() { local n=$1 want=$2 code=$3; shift 3; "$@" > "$RUN/logs/$n.out" 2> "$RUN/logs/$n.err"; local rc=$?
   local got=$(python3 -I -c 'import json,sys
 try: print(json.loads(open(sys.argv[1]).read().strip().splitlines()[-1])["code"])
