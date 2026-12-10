@@ -167,8 +167,9 @@ test("pilot journey on the canonical rig: account, children, programme day, play
     await page.locator("label.choice", { hasText: LEVEL[g] }).click();
     await page.getByRole("button", { name: "Créer le profil" }).click();
     await expect(page.getByRole("heading", { name: `Profil de ${name} créé` })).toBeVisible({ timeout: 20_000 });
-    const href = await page.getByRole("link", { name: "Voir le profil" }).getAttribute("href");
-    kids[g] = href!.match(/\/app\/enfants\/([0-9a-f-]{36})/)![1]!;
+    // V2 household: the success card offers « Jouer avec <prénom> » (the class was recorded) instead of the profile link.
+    const href = await page.getByRole("link", { name: `Jouer avec ${name}` }).getAttribute("href");
+    kids[g] = href!.match(/\/app\/pilote\/([0-9a-f-]{36})/)![1]!;
   }
   const expected = await admin<{ grade: Grade; date: string; key: string; version: number; id: string; title: string }>(
     `select v.grade_code as grade, v.assignment_date::text as date, e.lesson_key as key, e.version_no as version, e.id::text as id, e.content->>'titleFr' as title
@@ -189,7 +190,7 @@ test("pilot journey on the canonical rig: account, children, programme day, play
 
   /* 4. garden: programme wording, French text, axe, keyboard */
   await page.goto(`${BASE}/app/pilote/${kids.PS}`);
-  await expect(page.getByText(/Programme pilote, jour 1 sur 9 : leçon du mardi 1 septembre/)).toBeVisible();
+  await expect(page.getByText(/Programme pilote, jour 1 sur 9 : leçon du mardi 1(er)? septembre/)).toBeVisible();
   const lang = await page.evaluate(() => document.documentElement.lang);
   soft(lang === "fr", `html lang ${lang}`);
   const french: string[] = [...(await frenchCheck(page, "garden"))];
