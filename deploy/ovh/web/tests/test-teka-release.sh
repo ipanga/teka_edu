@@ -581,11 +581,17 @@ osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WE
 oload "$SHA_B" "$OFFH2"; ok "subsequent record with no current release refused" [ "$RC" = 1 ]
 ok "no-current message" has "needs a recorded current Teka release"; ok "nothing loaded" no_load; ok "not consumed" [ ! -e "$C/$OFFH2.load" ]
 ok "refusal audited" grep -q "load refused release=$SHA_B offline_approval_sha256=$OFFH2: release scope" "$R/releases/audit.log"
+ok "scope refusal: message names rejected/" has "bundle and approval moved to rejected/"
+ok "scope refusal: bundle copy moved to rejected/" bash -c "ls $R/releases/rejected | grep -qx '$SHA_B\.[0-9TZ.]*' && [ ! -e $R/releases/bundles/$SHA_B ]"
+ok "scope refusal: approval copy moved to rejected/" bash -c "ls $R/releases/rejected | grep -qx 'approval-$OFFH2\.[0-9TZ.]*' && [ ! -e $R/releases/approvals/$OFFH2 ]"
+nrej=$(ls "$R/releases/rejected" | wc -l)
 oload "$SHA_B" "$OFFH2" --dry-run; ok "dry run agrees" [ "$RC" = 1 ]
+ok "dry run moved nothing" [ "$(ls "$R/releases/rejected" | wc -l)" = "$nrej" ]
 obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A"; odeploy; ok "A deployed" [ "$RC" = 0 ]
 : > "$F/calls.log"
 osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_C" "$WEB_A"; oo_for "$OFFH2"
 oload "$SHA_B" "$OFFH2"; ok "record replacing another release refused" [ "$RC" = 1 ]; ok "stale message" has "stale or replayed"
+ok "stale refusal: copies moved to rejected/ again" bash -c "[ ! -e $R/releases/bundles/$SHA_B ] && [ ! -e $R/releases/approvals/$OFFH2 ] && [ \$(ls $R/releases/rejected | grep -c 'approval-$OFFH2') -ge 2 ]"
 osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$LEGACY_ID"; oo_for "$OFFH2"
 oload "$SHA_B" "$OFFH2"; ok "record replacing another image refused" [ "$RC" = 1 ]; ok "image message" has "replaces image"
 osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" none none; oo_for "$OFFH2"

@@ -675,7 +675,7 @@ case "$CMD" in
         fi
         if ! offline_verify "$vdir" "$adir" "$sha" "$approval" load "$outs"; then
           if [ "$DRY_RUN" = 0 ]; then
-            stamp=$(date -u +%Y%m%dT%H%M%SZ)
+            stamp=$(date -u +%Y%m%dT%H%M%SZ).$$  # pid: two refusals in one second never nest one copy inside the other
             mv "$adir" "$STATE/rejected/approval-$approval.$stamp"
             mv "$vdir" "$STATE/rejected/$sha.$stamp"
             audit "load refused release=$sha offline_approval_sha256=$approval: verification failed"
@@ -684,8 +684,14 @@ case "$CMD" in
         fi
         offline_outputs_ok "$outs" "$sha" "$approval" load
         if ! (scope_gate "$outs/outputs"); then
-          [ "$DRY_RUN" = 1 ] || audit "load refused release=$sha offline_approval_sha256=$approval: release scope does not match the recorded current release"
-          die "the approval's release scope does not match this host's recorded state (see the REFUSED line above); nothing was loaded or consumed"
+          if [ "$DRY_RUN" = 0 ]; then
+            # same handling as a verification failure: the copies leave bundles/ and approvals/ for rejected/
+            stamp=$(date -u +%Y%m%dT%H%M%SZ).$$  # pid: two refusals in one second never nest one copy inside the other
+            mv "$adir" "$STATE/rejected/approval-$approval.$stamp"
+            mv "$vdir" "$STATE/rejected/$sha.$stamp"
+            audit "load refused release=$sha offline_approval_sha256=$approval: release scope does not match the recorded current release"
+          fi
+          die "the approval's release scope does not match this host's recorded state (see the REFUSED line above); bundle and approval moved to rejected/; nothing was loaded or consumed"
         fi
         o() { kv_get "$outs/outputs" "$1" || die "verifier output lacks $1"; }
         evidence=("RELEASE=$sha" "APPROVAL_KIND=$OFFLINE_KIND" "OFFLINE_APPROVAL_SHA256=$approval"
