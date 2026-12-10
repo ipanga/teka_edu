@@ -21,7 +21,15 @@ production gates stay open, and a new blocker was found (R61).
 | `c111f98`, `6a1c017` | R61: reviewed migrations allowlist; V2 characterization of the recovery broker |
 | `48b2326`, `49c3bdf` | Gate recount, R61 findings, R03 count reconciled |
 | `e418a1e`, `d3eb6c0` | R61: broker V2 scope, recovery lab V2 + rollback-0031 |
-| (this commit) | Lab label fix, R61 MET (local) |
+| `e4d326a` | Lab label fix, R61 MET (local) |
+| `6a9f2a9` | Review MINOR-5: most cautious automated status wins across files, in any order |
+| `8934a20` | Review MINOR-3/4: lost-source plan `teka-recovery-lost-reset/2` pinned; retired plan ids refused; TR053 switch-table shape |
+| `bda587b` | Review NOTE: migrations guard fails when 46b9e7d is unreachable unless a shallow clone is declared (CI declares it) |
+| `04413e7` | Review MINOR-2: scope refusal at load moves bundle and approval copies to `rejected/` |
+| `34bb448` | Review MINOR-1 + NOTEs: signed `expected_final_tag`; lineage non-object refused; GitHub mode refuses offline scope keys |
+| `aa9e492` | Review NOTE: package-builder refuses a symlink inside a store entry |
+| `ae2c785` | RUNBOOK §6b: first scope after rollback to legacy; final tag |
+| (this commit) | Gates and this document after the fresh-context review fixes |
 
 ## 1. R45: signed, upgradeable release mode
 
@@ -58,8 +66,25 @@ What was not verified, and what remains open:
 - the real WEB host and the real GitHub compare API (both are faked);
 - installation on the host.
 
-The installation, the P1 amendment and any key use stay owner-authorized steps. The proposal's §4b
-`expected_final_tag` binding is **not implemented**.
+The installation, the P1 amendment and any key use stay owner-authorized steps.
+
+**After the fresh-context review (`ddd2baf..e4d326a`: no BLOCKER, no MAJOR).**
+- `34bb448`: the proposal's §4b `expected_final_tag` is now a signed field (required in the subsequent scope,
+  optional in the first). `load` records it as `EXPECTED_FINAL_TAG`; `deploy` re-checks it against the re-verified
+  record; `teka-dbops.sh migrator … -- migrate` refuses unless exactly one operator-typed `--expect-final-tag` equals
+  it (subsequent evidence without it is refused). Also: a non-object GitHub compare response is refused (no
+  AttributeError); a GitHub-mode verifier output carrying `release_scope`, `replaces_*` or `expected_final_tag` is
+  refused.
+- `04413e7`: a scope refusal at load moves `releases/bundles/<sha>` and `releases/approvals/<hash>` to `rejected/`
+  (unique stamp with the PID), like a verification failure; the message says so.
+- `ae2c785`: RUNBOOK §6b states that after a rollback to legacy a first-scope record is valid again, with a fresh
+  owner signature.
+
+| Check (after the fixes) | Result | Receipt |
+|---|---|---|
+| `test_offline_approval` / `test_teka_release` / `test_workflows` / `test_v2_tooling` / `test_offline_qa` | 37 / 92 / 19 / 40 / 22 OK | `EV/r45/py-34bb448/` |
+| Shell scenarios | 937 passed / 0 failed (896 at `04413e7`) | `EV/r45/sh-34bb448/`, `EV/r45/sh-04413e7/` |
+| End-to-end rehearsal | 38 PASS / 0 FAIL | `EV/r45/rehearsal-34bb448/` |
 
 ## 2. Drift review since 07-D.1 (`79bbfdf`)
 
@@ -119,7 +144,16 @@ Media versioning:
   - Offline suites 146 OK (`EV/backup/unit-offline-d3eb6c0/`). Two-cluster lab with fictional V2 learner rows and
     switches ON at the source: normal 168/168 PASS; `--rollback-0031` 169/169 PASS (current tree refused, bundle from
     the reviewed 0030 tree) (`EV/backup/recovery-lab-d3eb6c0-*.log`).
-  - Not run: the LOST-SOURCE and total-loss labs on the V2 tree. R61 is MET locally; a fresh-context review is pending.
+  - After the fresh-context review (no BLOCKER/MAJOR), `8934a20`: lost-source plan id `teka-recovery-lost-reset/2`
+    (sha256 pinned in `test_lost_source_unit.py`); retired ids refused with their own codes (documented in
+    `RECOVERY_RUNBOOK.md` §7a "Plan ids, /2 → /3 transition"; no real generation of a retired plan exists); TR053
+    refuses a V2 switch table whose columns differ from the reviewed name:type list. `bda587b`: the migrations guard
+    fails if 46b9e7d is unreachable unless a shallow clone is declared (CI sets the flag; its allowlist part still runs).
+  - Reruns at `ae2c785`: offline suites 148 OK (`EV/backup/unit-offline-ae2c785/`); lab normal 168/168 and
+    `--rollback-0031` 169/169 PASS (`EV/backup/recovery-lab-ae2c785-*.log`, `SHA256SUMS-ae2c785`); unit 1842 passed
+    and tsc 0 (`EV/drift/unit-ae2c785.log`, `tsc-ae2c785.log`).
+  - Not run: the LOST-SOURCE and total-loss labs on the V2 tree (lost-source lab image not present locally, not
+    pulled). R61 is MET locally; the review fixes are self-checked only.
 - **G6 procedure gap.** In `docs/v2-phase06/G6-CAPTURE-PROCEDURE.md`, Q5 and Q6 refer to queries "as on
   2026-12-06", and the container name filters are placeholders. The 2026-12-06 evidence does not record those
   queries or filters verbatim.
@@ -139,7 +173,10 @@ Owner items:
 ## 4. Sep 2026–Jan 2027 reconciliation scaffold
 
 Tool: `scripts/v2/release-candidate/reconcile_candidate.py`.
-- Tests: 7 OK (`EV/reconciliation/tests-187ad18/`).
+- Tests: 7 OK (`EV/reconciliation/tests-187ad18/`); after review MINOR-5 (`6a9f2a9`) the most cautious automated
+  status wins across all status files in any argument order (AUTO_FAIL > HUMAN_REVIEW_REQUIRED > UNVERIFIED >
+  AUTO_PASS; a newer automated run never clears an AUTO_FAIL): 7 OK (`EV/reconciliation/tests-6a9f2a9/`), baseline
+  rerun unchanged at 252 / 36 / 30 (`EV/reconciliation/baseline-6a9f2a9/`).
 - Rules R1–R8 are written in the module docstring.
 - Output is a proposal only.
 - An unresolved defective or suspected recording is never included, and a human `include` cannot override this.
