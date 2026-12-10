@@ -1,4 +1,4 @@
-# Pronunciation rules, Phase 08.2 (teka-rules/2026.12.10-p082.1)
+# Pronunciation rules, Phase 08.2 (teka-rules/2026.12.10-p082.1 → p082.3)
 
 Status: DRAFT (speech stream, self-review only). The synthesis rule registry is
 `tools/audio-prep/config/pronunciation-rules.json`. It is checked by tests:
@@ -88,7 +88,7 @@ Sources fetched on 2026-12-10:
 |---|---|---|
 | tous, fils, est, sens | HOMOGRAPH-* (synthesis) + lingref LR-HOMOGRAPH-* (reference) | new synthesis rules; ambiguous « fils » goes to human review |
 | numbers, ordinals, maths | NUM-CINQ-SIX-DIX-HUIT, ORDINAL-DIGITS, PLUS-ADD; lingref LR-NUM-*, LR-MATH-* | unchanged; PLUS-ADD in the challenge set |
-| liaisons: obligatory / optional / forbidden | T-INVERSION (obligatory), LIAISON-OPTIONAL-OMIT, LIAISON-TU-VERB, LIAISON-FORBIDDEN-SCOPED (kept), LIAISON-BEFORE-ET (new) | 2 lingref obligatory-adjective items (« nouveaux », « dernières ») not changed: they need a liaison **added**, which an « ensure » rule can do only with a verified form; left to human review |
+| liaisons: obligatory / optional / forbidden | T-INVERSION (obligatory), LIAISON-OPTIONAL-OMIT, LIAISON-TU-VERB, LIAISON-FORBIDDEN-SCOPED (kept), LIAISON-BEFORE-ET (new), LIAISON-OPTIONAL-MADE-SCOPED (p082.3, one media) | 2 lingref obligatory-adjective items (« nouveaux », « dernières ») not changed: they need a liaison **added**, which an « ensure » rule can do only with a verified form; left to human review |
 | glides, final consonants | OU-FINAL-VOWEL, STOP-HOLD, FRIC-HOLD-Z, NUM cinq [k] held | unchanged |
 | letter names vs phonemes | `{lettre:S}` → [ɛs] (LETTER-NAME, micro pause); `{phoneme:s}` → recording slot. Letter « S » is never a sustained /s/ | unchanged; registry examples |
 | nasals | espeak-ng + lingref expectations; HIATUS-NASAL-JOIN | unchanged |
@@ -100,3 +100,27 @@ Sources fetched on 2026-12-10:
 
 See AUDIO-CORRECTION-REPORT.md §3. The diff runs over all 4,726 batch items. Requests change only for items carrying
 an intended correction, and for **0** items of the 07-D set and **0** of the 07-D.1 candidates.
+
+## 5. p082.3: LIAISON-OPTIONAL-MADE-SCOPED (coordinator decision 2026-12-10)
+
+- **Rule.** The optional liaison « mais‿ils » [mɛzil] (OQLF optional contexts) is **made**. It applies only at the
+  boundaries pinned by media id in `tools/audio-prep/config/liaison-optional-made-scope.json`. Today that is one
+  boundary: MED2-NOV-V-MS-1103-2-INTRO, « mais » → « ils », consonant [z].
+- **Default unchanged.** Everywhere else the TEKA default LIAISON-OPTIONAL-OMIT applies.
+- **Why.** With the omitted form « mɛ il » (hiatus), the voice swallowed « ils » on both p082.2 seeds
+  (`phase082/speech/regen` @2/@3, AUTO_FAIL word_missing).
+- **Mechanism.** Decision kind `make_liaison`:
+  - espeak-ng's in-context liaison consonant is kept when present, and added when absent;
+  - any other in-context form is refused, with an error.
+  - The rule is placed before LIAISON-OPTIONAL-OMIT so that it takes precedence there.
+- **Routing.** It counts as a liaison rule, so a candidate it touches goes to focused human review (regen_decide.py).
+- **Registry and tests.**
+  - `pronunciation-rules.json` is now `teka-rules/2026.12.10-p082.3`, with a changelog entry and an example that needs
+    the voice.
+  - `tests/test_p082.py` ScopedOptionalLiaison: the listed media gives mɛz, another media gives mɛ, and the scope file is
+    pinned.
+- **Request diff over all 4,726 batch texts** (p082.2 → p082.3), in `phase082/speech/request-diff/`:
+  - files: `summary-p082c-vs-p082d.json`, `exit-p082d.txt`, `head-p082d.txt` = 4d9d63a;
+  - **exactly 1** request changed: MED2-NOV-V-MS-1103-2-INTRO@1, signature −LIAISON-OPTIONAL-OMIT
+    +LIAISON-OPTIONAL-MADE-SCOPED;
+  - **0** in the 07-D set and **0** in the 07-D.1 candidates; 0 errors.

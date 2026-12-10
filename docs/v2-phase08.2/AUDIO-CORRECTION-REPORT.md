@@ -240,7 +240,7 @@ Input: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readine
 | A | 0924-2-RETRY, 1012-2-RETRY, 1124-1-RETRY, 1208-3-HELP (« case » → capre / caisse / qu / cale), 0928-2-INTRO (mangues → manques), 1126-1-INTRO (« phrase » missing, aide → fraide), 1006-1-HELP (letter « I » → est), 1103-3-INTRO (phones_many: [ɔ̃]→[ɑ̃] ×3, [ø]→[ə]) | general QA AUTO_FAIL; Phase 08 never attempted a correction | **model/render artifact of the original file**: the p08.1 and p082.2 requests are identical for all 8 (`request-diff/dump-p081` vs `dump-p082c`), and the fresh renders transcribe exactly (below). Only 1006 and 1103-3 also changed request ([ply] → plyː, anti-[s] planner, regenerated items only) | regenerated (attempt 1), no rule change |
 | B | 1203-1-POS, 1203-3-HELP, 1203-3-POS, 1215-3-HELP, 1230-3-POS | ASR on the {phoneme:s/ʃ/m} **recording slot** (DSP stand-in: « cess-cess », « mémème »), plus ASR homophones (commence → commencent) and « Pomme a aussi » → « a » merged | the request is a recording slot (owner PHONEME-NOT-LETTER): a sustained sound that must be a human recording; Phase 08 skipped them for the same reason (« needs a recording slot (human track) ») | **not regenerated**: no TTS or DSP stand-in may fill a slot in a candidate. Waiting for the recorded phonemes (human gate) |
 | C | PILOT GS COMPARE-1-POS, 2-RETRY, 3-INTRO, 3-POS | owner « à régénérer » (« plus ») | candidates already exist: `@2`, FOCUSED_REVIEW, in `speech/regen/` | **not re-rendered**. They were never bound because the only lesson files are the byte-pinned 2026-09-03 pilot baselines (`scripts/v2/september.ts` SEPTEMBER_BASELINE / _EDITION_2 `sourceSha256`). Binding needs an owner-authorized new baseline edition. bind-regen.py now gives that reason (61b970b) instead of « not referenced » |
-| D | NOV-V-MS-1103-2-INTRO | Phase 08 HRR; p082 attempts 1 and 2 both AUTO_FAIL, « ils » missing in « mais ils ne sont » | request: LIAISON-OPTIONAL-OMIT writes « mɛ il » (hiatus [ɛ.i]); the voice swallowed [il] on both seeds | **not regenerated**: the 2-attempt budget is used. Proposal for the owner: optional liaison « mɛz il » here, or a micro-pause (a rule change that needs a decision). It stays escalated |
+| D | NOV-V-MS-1103-2-INTRO | Phase 08 HRR; p082 attempts 1 and 2 both AUTO_FAIL, « ils » missing in « mais ils ne sont » | request: LIAISON-OPTIONAL-OMIT writes « mɛ il » (hiatus [ɛ.i]); the voice swallowed [il] on both seeds | first left escalated (2 attempts used up). **Then, by coordinator decision, the request was fixed**: rules p082.3, LIAISON-OPTIONAL-MADE-SCOPED, « mais‿ils » [mɛzil] made for this media id only (PRONUNCIATION-RULES §5). The request diff over 4,726 texts shows exactly this 1 change (0 in 07-D / 07-D.1). This is a new request, so a new attempt series: `speech/regen-1103-2/` gives @4, QA HUMAN_REVIEW_REQUIRED → FOCUSED_REVIEW. The ASR transcript is exact (« mais ils ne sont » present); « plus » verdicts are UNCERTAIN + PASS. No attempt 2 was needed |
 
 Regeneration (group A), `speech/regen-unresolved/`:
 - Plan: `selective-plan.json`, input `unresolved-autofail.json` (8 items, keyed by media id; none owner-accepted).
@@ -252,7 +252,17 @@ Regeneration (group A), `speech/regen-unresolved/`:
   0 FAIL, so no attempt 2. Every ASR transcript now matches the text word for word. The remaining review findings are
   liaison / phone flags for human listening.
 
-Combined binding (regen + regen-delta + regen-unresolved):
+**Current binding (r3, after p082.3):**
+- `speech/regen-combined-r3/bind/binding.json` combines regen, regen-delta, regen-unresolved and regen-1103-2.
+- **225 bound** (2 AUTO_PASS, 223 FOCUSED_REVIEW) across 93 lessons.
+- 5 refused: JAN 0118-1-RETRY (FAIL on every attempt) and the 4 pilot-baseline COMPARE items.
+- bind-regen.py (56d1bde) accepts a later run for a media id when every candidate of the earlier run FAILED. It still
+  refuses when two runs both have non-FAIL candidates.
+- Builder dry run at 56d1bde (clean tree): `regen-combined-r3/builder-run/exit` fails=0 steps=54. The disposable store
+  was deleted.
+- r2 (below) is superseded but kept.
+
+Combined binding r2 (regen + regen-delta + regen-unresolved), superseded by r3:
 - `speech/regen-combined-r2/bind/binding.json`: 230 originals with candidates; **224 bound** (2 AUTO_PASS,
   222 FOCUSED_REVIEW); 93 lessons (Sep 18, Oct 18, Nov 21, Dec 20, Jan 16).
 - 6 refused: 2 FAIL on every attempt (1103-2-INTRO, JAN 0118-1-RETRY) and 4 pilot-baseline COMPARE.
@@ -320,3 +330,4 @@ Combined binding (regen + regen-delta + regen-unresolved):
 | request diff rerun (p082.2) | `speech/request-diff/exit-p082c.txt`, `summary-p082c.json` | 146 / 0 / 0 |
 | corpus alignment check | `speech/checks/alignment-check.json` | 0 unplaced, 0 discarded |
 | unresolved 8 (A) + combined r2 bind + builder | `speech/regen-unresolved/pipeline-exit.txt`, `speech/regen-combined-r2/builder-run/exit` | 8 renders, 1 AUTO_PASS / 7 FOCUSED_REVIEW / 0 FAIL; 224 bound; 54/54 PASS |
+| p082.3 request diff + 1103-2-INTRO + combined r3 bind + builder | `speech/request-diff/exit-p082d.txt`, `speech/regen-1103-2/pipeline-exit.txt`, `speech/regen-combined-r3/builder-run/exit` | 1 request changed (0 in 07-D / 07-D.1); @4 FOCUSED_REVIEW; 225 bound; 54/54 PASS |
