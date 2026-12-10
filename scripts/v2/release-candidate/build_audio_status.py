@@ -84,12 +84,19 @@ def binding_rows(b, label, pin):
 def adoption_rows(doc, label, pin):
     """Accepted shapes (refused otherwise, with the expected fields named):
     {schema: <contains "adoption">, adopted|adoptions|files: [{sha256, newRef, replacesRef|originalRef|itemRef|testRef}]}
+    or the speech stream's teka-v2-p083-adoption/1: rows[{ref, candidateSha256, adoptedVersion|null, ownerDecision}]
     testRef is the 08.2 comparison name « <id>-at-<v>__<variant> » (replaced ref <id>@<v>)."""
     need(isinstance(doc, dict) and "adoption" in str(doc.get("schema", "")), "%s: not an adoption document" % label)
-    items = next((doc[k] for k in ("adopted", "adoptions", "files") if isinstance(doc.get(k), list)), None)
-    need(items is not None, "%s: expected a list under adopted|adoptions|files" % label)
+    items = next((doc[k] for k in ("adopted", "adoptions", "files", "rows") if isinstance(doc.get(k), list)), None)
+    need(items is not None, "%s: expected a list under adopted|adoptions|files|rows" % label)
     rows = []
     for e in items:
+        if doc.get("schema") == "teka-v2-p083-adoption/1":
+            # speech stream form: rows[{ref (replaced), candidateSha256, adoptedVersion|null, ownerDecision}]
+            if not e.get("adoptedVersion"):
+                continue  # not adopted (refused, undecided or a condition failed): never a replacement
+            need(e.get("ownerDecision") == "accepter", "%s: %s adopted without an owner acceptance" % (label, e.get("adoptedVersion")))
+            e = {"sha256": e.get("candidateSha256"), "newRef": e.get("adoptedVersion"), "replacesRef": e.get("ref")}
         sha, new = e.get("sha256"), e.get("newRef")
         old = e.get("replacesRef") or e.get("originalRef") or e.get("itemRef")
         if old is None and isinstance(e.get("testRef"), str) and "-at-" in e["testRef"]:
