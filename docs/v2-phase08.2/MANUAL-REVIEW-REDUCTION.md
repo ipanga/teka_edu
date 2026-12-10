@@ -152,6 +152,8 @@ Basis (MEASURED):
 | + lever (a) alone | 3,823 | 7.5 h | 54.2 h | removes no listening by itself |
 | + (c) sampling ≤ 5 %, no defect found | 2,329 | 4.6 h | 33.0 h | PROJECTED |
 | + (c) sampling ≤ 3 %, no defect found | 2,864 | 5.6 h | 40.6 h | PROJECTED |
+| + (c) sampling ≤ 3 %, no defect found | 2,864 | 5.6 h | 40.6 h | PROJECTED |
+| + minimum defensible plan (§4: 7 coarse strata, n = 59), no defect found | 977 | 1.9 h | 13.8 h | PROJECTED |
 | + (c) with escalation in every stratum | 3,823 | 7.5 h | 54.2 h | PROJECTED worst case |
 
 The 63 « plus » FAIL and 21 owner-refused items go to regeneration. They do not leave the queue: each regenerated
@@ -165,7 +167,103 @@ candidate must be listened to (or sampled under (c)).
 - HRR items carry on average 2.35 reasons each (9,037 reasons / 3,839 items). A per-word verifier frees them only in
   combination: an item leaves human review only when every one of its reasons is covered.
 
-## 4. Not verified
+## 4. « Minimum defensible listening » variant (PROPOSAL; the owner decides)
+
+Here the strata are defined by **risk mechanism**, not by grade × finding. In each stratum the files share one generation
+mechanism and one failure mode: same voice, same adapter rule class, and, where marked, a request verified by lever (a).
+Grade is not a mechanism, and splitting by it only multiplies samples.
+
+The whole 3,839 stays the denominator. Every file has exactly one place in the table: its primary reason, taken after the
+« plus » batch decisions (policy run). Source: `…/verifier/coarse-strata.json`.
+
+| Stratum | Items | Listened | Why it is homogeneous, or why it is listened in full |
+|---|---:|---:|---|
+| F0 regeneration (« plus » FAIL, or the owner refused the exact file) | 84 | 84 (candidates) | known defect; each regenerated candidate is listened |
+| F1 « plus » acoustic PASS, plus-only (proposed AUTO_PASS) | 16 | 16 | small; first application of a new verifier |
+| F2 « plus » UNCERTAIN / owner question / [plyz] | 17 | 17 | undecided by design |
+| F3 sensitive sounds (letter names, isolated sounds, imitations) | 220 | 220 | pedagogical judgement; never sampled |
+| F4 other human forms (onomatopoeia; names with a phone gap) | 227 | 227 | expressive / unknown forms (§5) |
+| S1 numbers / ordinals, request verified | 852 | 59 | one rule family (number pronunciation + final consonants); defect = realisation of a verified request |
+| S2 obligatory / normative liaison, request verified | 640 | 59 | one mechanism: liaison consonant requested by the adapter |
+| S3 forbidden liaison, request verified | 262 | 59 | one mechanism: no consonant requested |
+| S4 phone mismatch at a liaison | 279 | 59 | recogniser doubt at a liaison junction |
+| S5 recurring character names (Oka, Sara, Nino, Malia, Moïse), dictionary-verified, no phone gap | 433 | 59 | the same 5 forms with an owner-approved pronunciation (§5) |
+| S6 ordinary narration with phone / word-level / glide findings only | 529 | 59 | no risky category; recogniser doubt only |
+| S7 prosody / signal only (pause, rate, click, loudness) | 280 | 59 | measured signal properties, no lexical risk |
+| **total** | **3,839** | **977** (13.8 h at 51 s) | 2,862 accepted by sampling if no defect is found |
+
+How the sample is drawn: 59 files per S stratum, zero defects allowed. With 95 % confidence the stratum defect rate is then
+≤ 5 %. Within a stratum the 59 draws are allocated in proportion to its sub-forms (for example each number, each liaison
+word), with a recorded seed. This guards against hidden heterogeneity, which is argued from the mechanism, not proven.
+
+**What the owner or a qualified reviewer must approve before use:**
+1. The plan itself: strata, n, seed procedure, the « accepted by sampling » state and its wording.
+2. That lever (a) is in place for S1–S3 and S5. The speech adapter must verify the phoneme IDs fed for every file of
+   these strata (`intendedPhonemesVerified = true`). Files without that proof drop to full listening.
+3. The S5 name dictionary: the pronunciation of each recurring name, approved once by listening to a few renders.
+4. The listening of every sample, by a qualified francophone, and the reviewer's identity in the export.
+
+**What a defect found in a sample triggers:**
+1. The whole stratum goes to listening.
+2. The rule or lexicon behind the defect is fixed (adapter, policy, dictionary).
+3. Every affected file is regenerated and re-checked (full QA + targeted verifiers).
+4. A fresh sample of 59 is drawn from the regenerated stratum, with a new recorded seed.
+
+Any change of voice, lexicon, rules, policy or adapter voids earlier acceptances.
+
+Files accepted by sampling keep `humanReview = "not reviewed"`. They are never an individual approval, and never
+`productionApproved`.
+
+Caution: the same measured caution as in §2(c) applies. Real defect rates are unknown. If they are high, the plan
+escalates to full listening (54 h).
+
+## 5. What « human form » means, and what rule or dictionary work could remove
+
+« human form » (`human_form`, 755 items with it, 665 as primary reason) is raised when lingref marks a word whose expected
+pronunciation the toolchain cannot vouch for: a proper name (`LR-PROPER-NAME`), an onomatopoeia (`LR-ONOMATOPOEIA`) or a
+spelled / oral syllable (`LR-SYLLABLE-ORAL`). A second reason, « écart phonémique sur une forme à valider » (325
+findings), is added when the phone model also hears something different on that word.
+
+Most frequent forms in the HRR findings (occurrences):
+
+| Form | Code | Occurrences |
+|---|---|---:|
+| Oka | LR-PROPER-NAME | 398 |
+| Sara | LR-PROPER-NAME | 101 |
+| ding | LR-ONOMATOPOEIA | 60 |
+| boum | LR-ONOMATOPOEIA | 56 |
+| Nino | LR-PROPER-NAME | 54 |
+| Malia | LR-PROPER-NAME | 49 |
+| tchic | LR-ONOMATOPOEIA | 33 |
+| claps | LR-ONOMATOPOEIA | 23 |
+| clap | LR-ONOMATOPOEIA | 14 |
+| cot-cot | LR-ONOMATOPOEIA | 14 |
+| cui-cui / ouaf / miaou | LR-ONOMATOPOEIA | 11 each |
+| bêê | LR-ONOMATOPOEIA | 10 |
+| Moïse | LR-PROPER-NAME | 5 |
+
+The 755 human-form items, by kind:
+
+| Kind | Items |
+|---|---:|
+| recurring character names only, no phone gap | 451 |
+| recurring character names only, with a phone gap | 112 |
+| onomatopoeia only | 171 (103 with a phone gap) |
+| mixed / syllables / other names | 21 |
+
+**What can be removed by rules or a dictionary, not by listening:**
+- The 5 recurring names are a closed set. An owner-approved pronunciation entry per name in the speech lexicon (Oka
+  /oka/, …), verified by lever (a), turns them into ordinary words. The checker can then stop raising `human_form` for
+  them when the request is verified.
+- This is a rule change, so it must be evaluated on dev data first.
+- It does not remove listening by itself. Only 54 items have human form as their only routing reason, and the others
+  carry other reasons. Its effect is to move 433 items from « always listen » (F4) to the sampled stratum S5.
+- The 112 name items with a phone gap stay in full listening until the gap is explained. The phone model does not know
+  these names, so the gap may be the model's.
+- Onomatopoeia (171) are expressive and pedagogical: no dictionary makes their rendering acceptable without a listener.
+  They stay listened in full.
+
+## 6. Not verified
 
 - No listening by any agent.
 - Synthetic labels only for the final [s]/[z] probe.

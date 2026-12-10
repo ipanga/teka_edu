@@ -103,7 +103,7 @@ def main(argv=None):
     ap.add_argument("--reproduce", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--challenge")
-    ap.add_argument("--regen", help="speech regen decisions-aN.jsonl (QA + « plus » verdicts per candidate)")
+    ap.add_argument("--regen", action="append", default=[], help="speech regen decisions-aN.jsonl (QA + « plus » verdicts per candidate)")
     ap.add_argument("--crosscheck", help="verifier cross-check json (sha256 -> agreement), optional")
     a = ap.parse_args(argv)
     final = Path(a.out).resolve()
@@ -241,8 +241,7 @@ def main(argv=None):
         for sha, m in meta.items():
             if m["kind"] == "original":
                 ref2sha.setdefault(m["ref"], sha)
-        cands = [json.loads(l) for l in open(a.regen, encoding="utf-8")]
-        rdir = Path(a.regen).parent
+        cands = [dict(json.loads(l), _dir=str(Path(rf).parent)) for rf in a.regen for l in open(rf, encoding="utf-8")]
         seen_rule = set()
 
         def bucket(c):
@@ -254,9 +253,11 @@ def main(argv=None):
             if any(o["context"]["kind"] == "vowel" or "plyz" in o["expected"] for o in occ):
                 return 2, "« plus » devant voyelle (liaison : toujours écoute humaine)"
             return 3, None
-        for c in sorted(cands, key=lambda c: (bucket(c)[0], c["ref"], c["sha256"])):
+        for c in sorted(cands, key=lambda c: (bucket(c)[0], -c.get("attempt", 1), c["ref"], c["sha256"])):
             b, why = bucket(c)
-            if b == 3:
+            if b == 3 and c.get("attempt", 1) > 1:
+                why = "nouvelle tentative après un échec (tout est montré)"
+            elif b == 3:
                 rule = "/".join(c.get("reason") or ["?"])
                 if rule in seen_rule or not c.get("plusOccurrences"):
                     continue
@@ -267,7 +268,7 @@ def main(argv=None):
                 continue
             placed.add(c["sha256"])
             regen_rows.append({"sha256": c["sha256"], "original": before, "why": "Régénération %d : %s" % (c["attempt"], why),
-                               "cand": c, "file": str(rdir / c["file"])})
+                               "cand": c, "file": str(Path(c["_dir"]) / c["file"])})
         sections["regen"] = []
     copied = {}
     files = {}

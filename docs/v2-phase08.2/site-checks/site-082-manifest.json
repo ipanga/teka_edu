@@ -1,5 +1,5 @@
 {
- "build": "986f9d9bf12f197d",
+ "build": "f0931b15118104bf",
  "files08": 4478,
  "files08Identical": 4478,
  "added": [
@@ -9,6 +9,7 @@
   "qa-audio-082/026fb4aa15340148d129e5cf464b25609eea39542b47a46de457cca569bd3f57.wav",
   "qa-audio-082/033e4d7524435f54e50b94b583c8d057f40d83d6b8b09fc4c12e6285ba0457dd.wav",
   "qa-audio-082/03bc345b4f0a04b0a3006c6b966bf6099d6220be363c98118cc3814cea391247.wav",
+  "qa-audio-082/04d2dce31b6f1bad1729b550d3de20a3d61fd9a733634c601b25c36e0de8336e.wav",
   "qa-audio-082/05ba9c34e11cbb4d3a0acf60740f3958d560485c2976d337b7dc6e88a35d869a.wav",
   "qa-audio-082/06a0a8619416ff4de61d2fa79cc73381041336c069399d2270fee19e375bfadb.wav",
   "qa-audio-082/06cea85282e4aab153659469e04ac812038462d6dc8f1f3ceee44bc9b90e8bae.wav",
@@ -59,6 +60,7 @@
   "qa-audio-082/3cce5b38244504390ace7d0d9dc63c88e60a7644b7667f0fd9e8fde4bcff0147.wav",
   "qa-audio-082/3e45e722727986d29454732afb45d16199cfe394a4fd3360903bfbd4546587de.wav",
   "qa-audio-082/40fbe1547c1432d8cf552d13bd6df3aedf5dea7eb5675fc0fa26e55b86ad5e37.wav",
+  "qa-audio-082/415525ca288aef204af5c58c7d47d28d69d87fbfb9b8fc598e1813bece5fd19c.wav",
   "qa-audio-082/428d69e3e78041cafaf08ea5ce8515faee63d7e8a360745fe7a6f9c9fccbdf03.wav",
   "qa-audio-082/444b0b69db36c6478c2b2805bc0016a5a3b318e49127e1a30e1cf6461aed89f1.wav",
   "qa-audio-082/45c555e9eb03a48abac42220563be24a1f0b03fbbd54db97edbdbdb9bb9adff9.wav",
@@ -123,6 +125,7 @@
   "qa-audio-082/7a6c275e9a224ed37989c5b6e944694558786f1c2c3ea5befee016576d4027c5.wav",
   "qa-audio-082/7beab8f01b165b3c25eb69491eb007d0f37922482e2eee335bd0b402bd04b0e9.wav",
   "qa-audio-082/7ca05e4e28bafc6d6567ad06ad33547c55a5827d82d9cf11f9bb64fe0e43c12e.wav",
+  "qa-audio-082/7d8b05181c2864f859cf460b08f52fe1216a73579d776ced91663a50a0d6e3ef.wav",
   "qa-audio-082/7d8deaed1a5b218fb39dee1411c60cfc24b6d0641916701c7e972e9279c44788.wav",
   "qa-audio-082/7fe99c13115f2f267290310b1e73c2077184b9d28f7b7ce29d5975677717bc43.wav",
   "qa-audio-082/809c27c0e0069a9050a0a5b9afd166f192404d372fc8713ca9101f8e904eba43.wav",
@@ -224,6 +227,7 @@
   "qa-audio-082/ec6bccecefda8956d9ac8fd85dc853e423f2fc6725932964311e3baf6bc0424d.wav",
   "qa-audio-082/ec96ebe0caf9e46c3b41eb7b4e93c6c098cca8ce63dda5b75825174abbf812c4.wav",
   "qa-audio-082/edad9b48fa6696561d75db1da96057b07e165b758e58e8762252d4b58922894c.wav",
+  "qa-audio-082/ee6dcb5a4b116d3dc43a1aecf037d422d5f54041b34c25b40cdf76f937e5e958.wav",
   "qa-audio-082/ee7e9ed60ef144889d59913c3e66110fd5301a00d6842e630c34505688f83cda.wav",
   "qa-audio-082/eeb3025f8f141469c2bbcbbf11b514a616a1a1576f955ca72a4463b5f44391f4.wav",
   "qa-audio-082/ef2add719c44ff3e5e3a4da8ec88bd1e307de9bf71c2c5f203e5f29cdfbe4396.wav",
@@ -862,15 +866,25 @@
    "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-owner-preview/media-store/02d1ef6cc3ef9ada7b6cc03d5763cd8984b0dd39c272e631d0ecba4ae1750a24/8a370fda8a5392d839162b9a572f43e3d0168c4778d6d4646b39bf380ae50879.wav",
    "bytes": 197956
   },
-  "qa-audio-082/70ff21700578d7d89458d5437809ccee49d553b7c0fa07700e563f204523a08a.wav": {
-   "sha256": "70ff21700578d7d89458d5437809ccee49d553b7c0fa07700e563f204523a08a",
-   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/70ff21700578d7d89458d5437809ccee49d553b7c0fa07700e563f204523a08a.wav",
-   "bytes": 240122
+  "qa-audio-082/ee6dcb5a4b116d3dc43a1aecf037d422d5f54041b34c25b40cdf76f937e5e958.wav": {
+   "sha256": "ee6dcb5a4b116d3dc43a1aecf037d422d5f54041b34c25b40cdf76f937e5e958",
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/ee6dcb5a4b116d3dc43a1aecf037d422d5f54041b34c25b40cdf76f937e5e958.wav",
+   "bytes": 247432
   },
   "qa-audio-082/663391ad468c9b2fd0126e5dcc0b56b68958a2b1597077a1485ee751bb8f9510.wav": {
    "sha256": "663391ad468c9b2fd0126e5dcc0b56b68958a2b1597077a1485ee751bb8f9510",
    "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-owner-preview/media-store/11ecd2922d8a78fce80a47ea029e717c21df1d02716cb1a8915cdd45089034b1/663391ad468c9b2fd0126e5dcc0b56b68958a2b1597077a1485ee751bb8f9510.wav",
    "bytes": 455250
+  },
+  "qa-audio-082/7d8b05181c2864f859cf460b08f52fe1216a73579d776ced91663a50a0d6e3ef.wav": {
+   "sha256": "7d8b05181c2864f859cf460b08f52fe1216a73579d776ced91663a50a0d6e3ef",
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/7d8b05181c2864f859cf460b08f52fe1216a73579d776ced91663a50a0d6e3ef.wav",
+   "bytes": 539910
+  },
+  "qa-audio-082/70ff21700578d7d89458d5437809ccee49d553b7c0fa07700e563f204523a08a.wav": {
+   "sha256": "70ff21700578d7d89458d5437809ccee49d553b7c0fa07700e563f204523a08a",
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/70ff21700578d7d89458d5437809ccee49d553b7c0fa07700e563f204523a08a.wav",
+   "bytes": 240122
   },
   "qa-audio-082/65a7a5febe502f6f5e4b58268cc18b636af14f331b5fb71449cc75aa299d4e09.wav": {
    "sha256": "65a7a5febe502f6f5e4b58268cc18b636af14f331b5fb71449cc75aa299d4e09",
@@ -896,6 +910,11 @@
    "sha256": "4af47e6e19bc982d7afe36fda9f1101b46cf4cb200eb1b47ed7f23c928ec7949",
    "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/4af47e6e19bc982d7afe36fda9f1101b46cf4cb200eb1b47ed7f23c928ec7949.wav",
    "bytes": 302610
+  },
+  "qa-audio-082/415525ca288aef204af5c58c7d47d28d69d87fbfb9b8fc598e1813bece5fd19c.wav": {
+   "sha256": "415525ca288aef204af5c58c7d47d28d69d87fbfb9b8fc598e1813bece5fd19c",
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/415525ca288aef204af5c58c7d47d28d69d87fbfb9b8fc598e1813bece5fd19c.wav",
+   "bytes": 457608
   },
   "qa-audio-082/375b7bcd424413c1074c2c4bba589dc43b2249b1371f2d37eb191d74a2faad15.wav": {
    "sha256": "375b7bcd424413c1074c2c4bba589dc43b2249b1371f2d37eb191d74a2faad15",
@@ -1066,6 +1085,11 @@
    "sha256": "27574bda5a08300c1c84650464c56375cc9836d9937305493579657054db897b",
    "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/27574bda5a08300c1c84650464c56375cc9836d9937305493579657054db897b.wav",
    "bytes": 356930
+  },
+  "qa-audio-082/04d2dce31b6f1bad1729b550d3de20a3d61fd9a733634c601b25c36e0de8336e.wav": {
+   "sha256": "04d2dce31b6f1bad1729b550d3de20a3d61fd9a733634c601b25c36e0de8336e",
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/regen/audio/04d2dce31b6f1bad1729b550d3de20a3d61fd9a733634c601b25c36e0de8336e.wav",
+   "bytes": 309004
   },
   "qa-audio-082/eabc970cf8ee98065cad6f67bfd1717c47a382dc349804461a40ade5fb8f3934.wav": {
    "sha256": "eabc970cf8ee98065cad6f67bfd1717c47a382dc349804461a40ade5fb8f3934",
@@ -1443,9 +1467,9 @@
   "deja_refuses": 23,
   "sons_sensibles": 9,
   "auto_pass": 24,
-  "regen": 36
+  "regen": 40
  },
- "filesShown": 237,
+ "filesShown": 241,
  "withPriorDecision": 35,
  "failSamplePlan": {
   "plys→ply|consonant": {

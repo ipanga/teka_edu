@@ -2,7 +2,7 @@
  "url": "http://127.0.0.1:4399/",
  "engine": "chromium",
  "browser": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
- "startedAt": "2026-12-10T08:31:37.423Z",
+ "startedAt": "2026-12-10T08:33:29.821Z",
  "checks": [
   {
    "name": "no horizontal overflow phone-390 verification.html",
@@ -56,15 +56,15 @@
    "name": "one card per section row",
    "ok": true,
    "detail": {
-    "nCards": 157,
-    "rows": 157
+    "nCards": 161,
+    "rows": 161
    }
   },
   {
    "name": "every served qa-audio-082 file matches its sha256",
    "ok": true,
    "detail": {
-    "files": 179,
+    "files": 183,
     "bad": 0
    }
   },
@@ -88,16 +88,16 @@
    "name": "one passage button per timed « plus » occurrence",
    "ok": true,
    "detail": {
-    "nPassage": 208,
-    "expPassage": 208
+    "nPassage": 214,
+    "expPassage": 214
    }
   },
   {
    "name": "lesson location + preview app link on every card",
    "ok": true,
    "detail": {
-    "nLinks": 157,
-    "nCards": 157
+    "nLinks": 161,
+    "nCards": 161
    }
   },
   {
@@ -108,8 +108,8 @@
      "sha256": "0df8dedeb263814cc81797f3b48f02aef63040f5809590e7c64ed4577535816c",
      "start": 2.12,
      "stop": 2.9899999999999998,
-     "seekedTo": 2.126127,
-     "pausedAt": 2.999743
+     "seekedTo": 2.12,
+     "pausedAt": 3.004122
     },
     "start": 2.12,
     "stop": 2.9899999999999998
@@ -127,8 +127,8 @@
    "name": "export: schema teka-v2-listening-082-decisions/1, one row per shown file, decision by sha256, prior decisions included",
    "ok": true,
    "detail": {
-    "n": 179,
-    "shown": 179
+    "n": 183,
+    "shown": 183
    }
   },
   {
@@ -165,6 +165,6 @@
  ],
  "notice": "Contrôle fonctionnel automatique de la page ; aucune écoute, aucune validation humaine.",
  "browserVersion": "158.0.8127.108",
- "finishedAt": "2026-12-10T08:31:42.680Z",
+ "finishedAt": "2026-12-10T08:33:36.302Z",
  "passed": true
 }

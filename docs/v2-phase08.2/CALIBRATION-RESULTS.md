@@ -267,6 +267,40 @@ Checks with `tools/audio-prep/listening/check-site-082.mjs`:
 - WebKit 19/19 and Brave 19/19 (`docs/v2-phase08.2/site-checks/`);
 - functional only, no listening.
 
+## 9b. Verifier version used by the speech stream, and the pinned copy
+
+Regeneration attempt 1 ran `plus_check.sh` from the **live** verifier worktree, at fe671da; speech recorded
+`verifierCommit fe671da…`. Attempt 2 was recorded at bd23d5b.
+
+The verifier runtime files are byte-identical at aeb82d9, fe671da, bd23d5b and 2b960dd. The command
+
+    git diff --stat aeb82d9 fe671da -- tools/audio-qa/teka_audio_qa tools/audio-qa/config \
+      tools/audio-qa/scripts/{plus_check.sh,plus_challenge.py,plus_verify.py,run-toolbox.sh,expect_batch.py}
+
+prints nothing, and the same holds from fe671da to HEAD. The commits in between changed only `build_site_082.py`,
+`final_sz_probe.py`, `plus_batch.py` and documentation.
+
+Pinned read-only copy for attempt 2, the delta and later runs:
+- Location: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/verifier/pinned-aeb82d9/`.
+- Made with `git archive aeb82d9 tools/audio-qa tools/audio-prep content/v2`. `run-toolbox.sh` mounts
+  tools/audio-prep and content/v2, so both are included.
+- Integrity: `SHA256SUMS` (557 files; sha of the list 61c2c800…) and `PINNED.txt`. The folder is `chmod -R a-w`.
+- Smoke test: on 6 challenge renders the pinned copy gives decisions identical to the live worktree (exit 0).
+- Without `.git`, the receipt's `head=` field is empty; `PINNED.txt` and `SHA256SUMS` are the provenance.
+- Not inside the copy: the models (`/Users/Apple/Documents/AppDev/Flutter/teka_audio_qa_models`) and the docker image
+  `teka-audio-prep:07b`.
+
+Independent cross-check of attempt 1, using my commit ea38698 and recomputing from raw audio:
+- Sample: random 20 % (seed 20261218) plus COMPARE-2-RETRY, 42 renders.
+- Full QA status: 42/42 agree.
+- « plus »: 24/24 renders agree (30 occurrences). Record: `docs/v2-phase08.2/crosscheck/regen-a1-crosscheck.json`.
+
+Midply probe (99 renders): frication inside the aligned [y] is caught.
+- COMPARE-2-RETRY with bare ply: 3/3 FAIL, 70–80 ms of frication. The speech DSP, which starts at the end of [y],
+  reported 0 ms.
+- plyː and plˌy: 66/66 decided [ply].
+- Record: `docs/v2-phase08.2/crosscheck/midply-plus-check.json`.
+
 ## 10. Not verified
 
 - No human listening by any agent. Every result is a self-evaluation; no fresh-context reviewer has run.
