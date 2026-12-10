@@ -212,7 +212,9 @@ Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), 
    ratios) stay sampled. Approve in writing with the qualified reviewer, or send them to full listening too
    (Sept–Jan stage-1 option 20.3 h → 44.7 h by group; pilot 2.9 h → 4.2 h), which needs a new freeze.
 9. At plan approval, optionally pre-register the sha256 of the draw phrase (`acceptance_sample.py preregister`);
-   the definitive draw commits its own registry entry before revealing the sample.
+   the definitive draw commits its own registry entry before revealing the sample. **Write down the « ANCRE DE TIRAGE »
+   it prints (draw commit + manifest sha256 + phrase sha256) outside the repository, before anyone listens**: the
+   definitive evaluation requires it (review #7 M1).
 
 ## 7. Not done / not verified
 - No listening by any agent. No owner decision was taken or inferred.

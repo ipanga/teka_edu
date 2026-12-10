@@ -235,8 +235,17 @@ check("export: each decision carries decidedBy (listener + role at decision time
   await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
   const kept = await page.evaluate(([k, s]) => JSON.parse(localStorage.getItem(k)).files[s].decision, [KEY, c1]);
   check("own re-import keeps the newer local decision and says so (review #5 N3)", kept === "refuser" && /plus récente/.test(await page.locator("#import-status").textContent()), { kept });
+  // review #7 N-e: equal timestamps keep the local decision too
+  await page.evaluate(([k, s, t]) => { const x = JSON.parse(localStorage.getItem(k)); x.files[s].decision = "incertain"; x.files[s].updatedAt = t; localStorage.setItem(k, JSON.stringify(x)); }, [KEY, c1, er.updatedAt]);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { document.getElementById("import-status").textContent = ""; });
+  await page.setInputFiles("#import-json", await dl.path());
+  await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
+  const keptEq = await page.evaluate(([k, s]) => JSON.parse(localStorage.getItem(k)).files[s].decision, [KEY, c1]);
+  check("own re-import with an EQUAL timestamp keeps the local decision and says so (review #7 N-e)", keptEq === "incertain" && /de même date/.test(await page.locator("#import-status").textContent()), { keptEq });
   // review #5 N2: an own export without per-decision stamps (pre-revision-4) is restored UNSTAMPED, never stamped by the page
-  const old = JSON.parse(JSON.stringify(ex)); old.files.forEach((f) => { delete f.decidedBy; delete f.stampedAtDecision; });
+  // review #7 m1: decidedBy present but stampedAtDecision missing (pre-revision-5 export) -> restored unstamped
+  const old = JSON.parse(JSON.stringify(ex)); old.files.forEach((f) => { delete f.stampedAtDecision; });
   const op = (await dl.path()) + ".pre-rev4.json"; fs.writeFileSync(op, JSON.stringify(old));
   await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: "load" });
   page.once("dialog", (d) => d.accept());

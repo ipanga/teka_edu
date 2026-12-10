@@ -250,6 +250,90 @@ def order_key(seed, fs, g, sha):
     return h(("%s|%s|%s|%s" % (seed, fs, g, sha)).encode())
 
 
+def load_frames_pop(rec):
+    """frames.json and population.jsonl as frozen; a missing or changed file is REFUSED cleanly (review #7 m2)."""
+    fp = Path(rec["framesFile"])
+    popf = fp.parent.parent / "population" / "population.jsonl"
+    if not fp.is_file() or not popf.is_file():
+        raise SystemExit("REFUSED: frozen frames or population file missing (%s)" % fp)
+    fbytes = fp.read_bytes()
+    if h(fbytes) != rec["framesSha256"]:
+        raise SystemExit("REFUSED: frames.json changed since the freeze")
+    if h(popf.read_bytes()) != rec["populationSha256"]:
+        raise SystemExit("REFUSED: population.jsonl changed since the freeze (populationSha256)")
+    pop = {}
+    for line in open(popf, encoding="utf-8"):
+        it = json.loads(line)
+        pop.setdefault(it["sha256"], []).append(it)
+    return fbytes, json.loads(fbytes), pop
+
+
+def rebuild_manifest(a):
+    """Review #7 N-f: if the draw stopped after committing its registry entry but before writing the manifest,
+    regenerate the manifest from the committed entry (seed, freeze commit, date). The phrase must hash to the entry's
+    phraseSha256 and give its seed; the rebuilt bytes must hash to manifestSha256; otherwise nothing is written."""
+    rec = json.load(open(a.record, encoding="utf-8"))
+    dg = rec["framesContentDigest"]
+    why = DR.clean_state(ROOT)
+    if why:
+        raise SystemExit("REFUSED: " + why)
+    es = [e for e in DR.load(ROOT)["draws"] if e.get("drawKey") == "drawn:" + dg]
+    if len(es) != 1:
+        raise SystemExit("REFUSED: %d committed draw entries for this frame content (exactly 1 required)" % len(es))
+    e = es[0]
+    phrase = (a.owner_phrase or "").strip()
+    if h(phrase.encode()) != e.get("phraseSha256"):
+        raise SystemExit("REFUSED: the phrase does not hash to the entry's phraseSha256")
+    seed = h((SEED_PREFIX + rec["framesSha256"] + "|" + phrase).encode())
+    if seed != e.get("seed") or rec["framesSha256"] != e.get("framesSha256"):
+        raise SystemExit("REFUSED: seed or frames sha256 differ from the registry entry")
+    _, frames, pop = load_frames_pop(rec)
+    b = json.dumps(build_manifest(a.record, rec, "definitive", phrase, e["seed"], e["freezeCommit"], e["drawnAt"], frames, pop),
+                   ensure_ascii=False, indent=1).encode()
+    if h(b) != e.get("manifestSha256"):
+        raise SystemExit("REFUSED: rebuilt manifest sha256 %s differs from the registry entry" % h(b)[:16])
+    target = Path(a.out) / "sample-definitive.json"
+    if target.exists() and target.read_bytes() != b:
+        raise SystemExit("REFUSED: a different sample-definitive.json exists: " + str(target))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(b)
+    print("rebuilt %s (sha256 %s, matches the registry entry)" % (target, h(b)))
+
+
+def build_manifest(a_record, rec, mode, phrase, seed, freeze_commit, drawn_at, frames, pop):
+    """Deterministic: the same inputs give the same bytes (used by draw and rebuild-manifest, review #7 N-f)."""
+    kind = "DEFINITIVE" if mode == "definitive" else "PREVIEW — NOT THE SAMPLE (public phrase; never counts for acceptance)"
+    out = {"schema": "teka-p083-acceptance-sample/2", "drawKind": kind, "mode": mode, "status": STATUS,
+           "freezeRecord": repo_rel(a_record), "phrase": phrase,
+           "freezeCommit": freeze_commit, "framesSha256": rec["framesSha256"],
+           "seed": seed, "populationSha256": rec["populationSha256"], "plan": rec["plan"], "drawnAt": drawn_at,
+           "frameSets": {}}
+    for fs, body in frames["frameSets"].items():
+        plans = rec["plans"][fs]
+        gs = {}
+        for g, shas in body["groups"].items():
+            p = plans["groups"][g]
+            ordered = sorted(shas, key=lambda s: order_key(seed, fs, g, s))[:p["n2"]]
+            rows = []
+            for i, s in enumerate(ordered, 1):
+                its = pop[s]
+                rows.append({"rank": i, "stage": 1 if i <= p["n1"] else 2, "sha256": s,
+                             "keys": sorted(x["key"] for x in its), "grade": sorted({x["grade"] for x in its}),
+                             "month": sorted({x["month"] for x in its})})
+            n1, n2, N = p["n1"], p["n2"], p["N"]
+            gs[g] = {"label": risk.GROUP_LABEL.get(g, g), "N": N, "n1": n1, "n2": n2, "D0": p["D0"],
+                     "census": n2 >= N,
+                     "ifZeroDefectsStage1": {"hypergeometricUpperDefects": A.hypergeometric_upper(0, n1, N, rec["plan"]["alpha"])[0],
+                                             "clopperPearsonUpper": round(A.clopper_pearson_upper(0, n1, rec["plan"]["alpha"]), 4)},
+                     "ifZeroDefectsStage2": {"hypergeometricUpperDefects": A.hypergeometric_upper(0, n2, N, plans["simultaneousPerGroupAlpha"])[0],
+                                             "alpha": plans["simultaneousPerGroupAlpha"]},
+                     "sample": rows}
+        out["frameSets"][fs] = {"k": plans["k"], "n1Total": plans["n1Total"], "n2Total": plans["n2Total"],
+                                "frameTotal": plans["frameTotal"], "perGroupAlpha": plans["perGroupAlpha"],
+                                "simultaneousPerGroupAlpha": plans["simultaneousPerGroupAlpha"], "groups": gs}
+    return out
+
+
 def draw(a):
     rec = json.load(open(a.record, encoding="utf-8"))
     if rec.get("schema") != "teka-p083-acceptance-freeze/3":
@@ -275,47 +359,10 @@ def draw(a):
     ok, info = committed(a.record)
     if not ok and not a.allow_uncommitted:
         raise SystemExit("REFUSED: " + info + " (commit the freeze record before drawing)")
-    fbytes = Path(rec["framesFile"]).read_bytes()
-    if h(fbytes) != rec["framesSha256"]:
-        raise SystemExit("REFUSED: frames.json changed since the freeze")
     seed = h((SEED_PREFIX + rec["framesSha256"] + "|" + phrase).encode())
-    frames = json.loads(fbytes)
-    popf = Path(rec["framesFile"]).parent.parent / "population" / "population.jsonl"
-    if h(popf.read_bytes()) != rec["populationSha256"]:
-        raise SystemExit("REFUSED: population.jsonl changed since the freeze (populationSha256)")
-    pop = {}
-    for line in open(popf, encoding="utf-8"):
-        it = json.loads(line)
-        pop.setdefault(it["sha256"], []).append(it)
-    kind = "DEFINITIVE" if a.mode == "definitive" else "PREVIEW — NOT THE SAMPLE (public phrase; never counts for acceptance)"
-    out = {"schema": "teka-p083-acceptance-sample/2", "drawKind": kind, "mode": a.mode, "status": STATUS,
-           "freezeRecord": repo_rel(a.record), "phrase": phrase,
-           "freezeCommit": info if ok else "UNCOMMITTED (test run only)", "framesSha256": rec["framesSha256"],
-           "seed": seed, "populationSha256": rec["populationSha256"], "plan": rec["plan"], "drawnAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "frameSets": {}}
-    for fs, body in frames["frameSets"].items():
-        plans = rec["plans"][fs]
-        gs = {}
-        for g, shas in body["groups"].items():
-            p = plans["groups"][g]
-            ordered = sorted(shas, key=lambda s: order_key(seed, fs, g, s))[:p["n2"]]
-            rows = []
-            for i, s in enumerate(ordered, 1):
-                its = pop[s]
-                rows.append({"rank": i, "stage": 1 if i <= p["n1"] else 2, "sha256": s,
-                             "keys": sorted(x["key"] for x in its), "grade": sorted({x["grade"] for x in its}),
-                             "month": sorted({x["month"] for x in its})})
-            n1, n2, N = p["n1"], p["n2"], p["N"]
-            gs[g] = {"label": risk.GROUP_LABEL.get(g, g), "N": N, "n1": n1, "n2": n2, "D0": p["D0"],
-                     "census": n2 >= N,
-                     "ifZeroDefectsStage1": {"hypergeometricUpperDefects": A.hypergeometric_upper(0, n1, N, rec["plan"]["alpha"])[0],
-                                             "clopperPearsonUpper": round(A.clopper_pearson_upper(0, n1, rec["plan"]["alpha"]), 4)},
-                     "ifZeroDefectsStage2": {"hypergeometricUpperDefects": A.hypergeometric_upper(0, n2, N, plans["simultaneousPerGroupAlpha"])[0],
-                                             "alpha": plans["simultaneousPerGroupAlpha"]},
-                     "sample": rows}
-        out["frameSets"][fs] = {"k": plans["k"], "n1Total": plans["n1Total"], "n2Total": plans["n2Total"],
-                                "frameTotal": plans["frameTotal"], "perGroupAlpha": plans["perGroupAlpha"],
-                                "simultaneousPerGroupAlpha": plans["simultaneousPerGroupAlpha"], "groups": gs}
+    fbytes, frames, pop = load_frames_pop(rec)
+    out = build_manifest(a.record, rec, a.mode, phrase, seed, info if ok else "UNCOMMITTED (test run only)",
+                         datetime.now(timezone.utc).isoformat(timespec="seconds"), frames, pop)
     o = Path(a.out)
     o.mkdir(parents=True, exist_ok=True)
     b = json.dumps(out, ensure_ascii=False, indent=1).encode()
@@ -328,6 +375,9 @@ def draw(a):
             "phrasePreregistered": bool(pre), "manifest": str(target.resolve()), "manifestSha256": h(b),
             "drawnAt": out["drawnAt"]}, "p083 sampling: definitive draw for frame content " + dg[:16])
         print("definitive draw committed in %s (%s)" % (DR.REL, c[:12]))
+        # review #7 M1: the owner records this anchor OUTSIDE the repository before anyone listens
+        print("ANCRE DE TIRAGE (à noter hors du dépôt, sur papier ou dans le commentaire d'approbation) : "
+              "%s:%s  phrase-sha256 %s" % (c, h(b), h(phrase.encode())))
     target.write_bytes(b)
     sums = o / "SHA256SUMS"
     lines = [l for l in (sums.read_text().splitlines() if sums.exists() else []) if not l.endswith((" frames.json", " " + target.name))]
@@ -350,11 +400,15 @@ def main(argv=None):
     d.add_argument("--allow-uncommitted", action="store_true", help="tests only; the manifest is then marked UNCOMMITTED")
     d.add_argument("--mode", choices=["preview", "definitive"], required=True)
     d.add_argument("--owner-phrase", help="definitive draw only: the phrase the owner typed when approving the plan")
+    rb = sp.add_parser("rebuild-manifest")
+    rb.add_argument("--record", required=True)
+    rb.add_argument("--out", required=True)
+    rb.add_argument("--owner-phrase", required=True)
     r = sp.add_parser("preregister")
     r.add_argument("--record", required=True)
     r.add_argument("--preregister-phrase-sha", required=True, help="sha256 hex of the owner phrase, committed before the draw")
     a = ap.parse_args(argv)
-    {"freeze": freeze, "draw": draw, "preregister": preregister}[a.cmd](a)
+    {"freeze": freeze, "draw": draw, "preregister": preregister, "rebuild-manifest": rebuild_manifest}[a.cmd](a)
 
 
 if __name__ == "__main__":

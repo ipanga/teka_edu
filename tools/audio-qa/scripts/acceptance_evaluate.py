@@ -72,7 +72,21 @@ def registry_draws():
     return (json.loads(show.stdout).get("draws", []) if show.returncode == 0 else None), DR.REL
 
 
-def check_registry(man, manifest_bytes, content_digest):
+def check_anchor(anchor, first, manifest_bytes):
+    """Review #7 M1: the owner-held anchor « <draw commit>:<manifest sha256> », recorded outside the repository before
+    listening, must name the commit that first added the draw entry and the manifest bytes being evaluated. A local
+    repository cannot prove that no re-roll happened by history rewriting or in another clone; the anchor can."""
+    if not anchor or ":" not in anchor:
+        return "a definitive evaluation needs --draw-anchor <draw commit>:<manifest sha256> (the owner's anchor)"
+    c, m = anchor.strip().split(":", 1)
+    if len(c) < 12 or not first.startswith(c.lower()):
+        return "draw anchor commit %s is not the commit that first added the registry entry (%s)" % (c[:12], first[:12])
+    if m.lower() != h(manifest_bytes):
+        return "draw anchor manifest sha256 differs from the manifest bytes"
+    return None
+
+
+def check_registry(man, manifest_bytes, content_digest, anchor=None):
     """Review #3 MINOR-A, review #4 MINOR-4/5, review #5 MINOR-R5-1: exactly one committed draw entry for the frame
     content, matching seed / phraseSha256 / manifestSha256, unchanged since the commit that first added it, registry
     clean; and if a phrase was pre-registered (first committed pre-registration, history included), the phrase hashes
@@ -104,24 +118,38 @@ def check_registry(man, manifest_bytes, content_digest):
     orig = [x for x in (DR.at_commit(ROOT, first) or {}).get("draws", []) if x.get("drawKey") == key]
     if orig != [e]:
         return "registry entry changed since the commit that first added it (%s)" % first[:12]
+    return check_anchor(anchor, first, manifest_bytes)
+
+
+LEDGER_REL = "docs/v2-phase08.3/audio/decisions-ledger.json"
+
+
+def _from_history(top, rel, sha):
+    for c in subprocess.run(["git", "-C", str(top), "log", "--all", "--format=%H", "--", rel], capture_output=True, text=True).stdout.split():
+        b = subprocess.run(["git", "-C", str(top), "show", c + ":" + rel], capture_output=True).stdout
+        if b and h(b) == sha:
+            return b
     return None
 
 
 def freeze_ledger_bytes(info):
-    """Review #5 MINOR-R5-2: the bytes of the ledger as it was at the freeze (sha256 recorded in freeze v3), from the
-    file itself if unchanged, else from the git history of that file. None if not found."""
-    lp = Path(info["path"])
-    if lp.exists() and h(lp.read_bytes()) == info["sha256"]:
+    """Review #5 MINOR-R5-2, review #7 m2: the ledger bytes as they were at the freeze (sha256 recorded in freeze v3).
+    Looked up, in order: the recorded path (file, then its git history); the repo-relative ledger of THIS repository
+    (file, then its git history). None if nothing matches the recorded sha256."""
+    sha = info.get("sha256")
+    lp = Path(info.get("path") or "/nonexistent")
+    if lp.is_file() and h(lp.read_bytes()) == sha:
         return lp.read_bytes()
-    top = subprocess.run(["git", "-C", str(lp.parent), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
-    if not top:
-        return None
-    rel = str(lp.resolve().relative_to(Path(top).resolve()))
-    for c in subprocess.run(["git", "-C", top, "log", "--all", "--format=%H", "--", rel], capture_output=True, text=True).stdout.split():
-        b = subprocess.run(["git", "-C", top, "show", c + ":" + rel], capture_output=True).stdout
-        if b and h(b) == info["sha256"]:
-            return b
-    return None
+    if lp.parent.is_dir():
+        top = subprocess.run(["git", "-C", str(lp.parent), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+        if top:
+            b = _from_history(top, str(lp.resolve().relative_to(Path(top).resolve())), sha)
+            if b:
+                return b
+    local = ROOT / LEDGER_REL
+    if local.is_file() and h(local.read_bytes()) == sha:
+        return local.read_bytes()
+    return _from_history(ROOT, LEDGER_REL, sha)
 
 
 def main(argv=None):
@@ -142,6 +170,8 @@ def main(argv=None):
     ap.add_argument("--require-qualified-accept", action="store_true",
                     help="an acceptance counts only if a qualified role gave it")
     ap.add_argument("--cause", action="append", default=[])
+    ap.add_argument("--draw-anchor", help="definitive evaluation: the owner's anchor <draw commit>:<manifest sha256>, "
+                                          "recorded outside the repository before listening (required)")
     ap.add_argument("--skip-git-checks", action="store_true", help="tests only: result is marked UNVERIFIED")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
@@ -152,10 +182,14 @@ def main(argv=None):
     if rq is None or not rq.exists():
         raise SystemExit("REFUSED: manifest freezeRecord %r does not resolve inside this repository" % (man.get("freezeRecord"),))
     rec = json.load(open(rq, encoding="utf-8"))
+    if not Path(rec["framesFile"]).is_file():
+        raise SystemExit("REFUSED: frozen frames file missing: %s" % rec["framesFile"])
     fb = Path(rec["framesFile"]).read_bytes()
     if h(fb) != rec["framesSha256"]:
         raise SystemExit("REFUSED: frames changed since the freeze")
     popf = Path(rec["framesFile"]).parent.parent / "population" / "population.jsonl"
+    if not popf.is_file():
+        raise SystemExit("REFUSED: frozen population file missing: %s" % popf)
     if h(popf.read_bytes()) != rec["populationSha256"] or man.get("populationSha256") != rec["populationSha256"]:
         raise SystemExit("REFUSED: population changed since the freeze, or the manifest names another population")
     if rec.get("schema") != "teka-p083-acceptance-freeze/3":
@@ -167,7 +201,7 @@ def main(argv=None):
         if e:
             bad.append(e)
         if man.get("mode") == "definitive":
-            e = check_registry(man, mb, S.frames_content_digest(frames_all))
+            e = check_registry(man, mb, S.frames_content_digest(frames_all), a.draw_anchor)
             if e:
                 bad.append(e)
     if bad:

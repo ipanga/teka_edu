@@ -40,8 +40,8 @@ def records_from_export(e, export_sha):
             continue
         if f.get("decision") is not None:
             # review #4 MINOR-3: the page stamps listener + role on each decision when it is made; that stamp wins
-            # review #5 N2: a decision imported without a stamp stays unstamped (stampedAtDecision false)
-            by = (f.get("decidedBy") or {}) if f.get("stampedAtDecision", True) is not False else {}
+            # review #5 N2, review #7 m1: stamped only if stampedAtDecision is exactly true (missing -> unstamped)
+            by = (f.get("decidedBy") or {}) if f.get("stampedAtDecision") is True else {}
             out.append({"sha256": f["sha256"], "decision": f["decision"],
                         "listener": by.get("listener") if by else (e.get("listener") or ""),
                         "role": by.get("role") if by else (e.get("role") or ""),

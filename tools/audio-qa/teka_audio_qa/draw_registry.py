@@ -56,11 +56,12 @@ def clean_state(root):
 
 
 def history_has(root, key):
-    return bool(git(root, "log", "--all", "--format=%H", "-S", key, "--", REL).stdout.strip())
+    # --reflog (review #7 M1): also commits made unreachable by reset / amend / branch deletion, until reflog expiry
+    return bool(git(root, "log", "--all", "--reflog", "--format=%H", "-S", key, "--", REL).stdout.strip())
 
 
 def first_commit_with(root, key):
-    c = git(root, "log", "--all", "--reverse", "--format=%H", "-S", key, "--", REL).stdout.split()
+    c = git(root, "log", "--all", "--reflog", "--reverse", "--format=%H", "-S", key, "--", REL).stdout.split()
     return c[0] if c else None
 
 

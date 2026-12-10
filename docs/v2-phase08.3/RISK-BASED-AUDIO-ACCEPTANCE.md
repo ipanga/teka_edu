@@ -10,6 +10,9 @@ Revision 4 (2026-12-10): applies independent review #4 (`phase083/review-indepen
 NOTES 1–3). Classifier 1.3.0 sends B-PLUS to full listening; **freeze v3** (new population, frames and preview draw);
 ledger rule by freeze-time import ids; merged, named adjudication; per-decision listener stamp on the page; registry
 keyed on frame content.
+Revision 6 (2026-12-10): applies independent review #7 (`phase083/review-independent-7/FINDINGS.md`: M1, m1, m2, N-e,
+N-f): reflog search, owner-held draw anchor required for a definitive evaluation, strict decision stamps, ledger
+lookup by sha256 in this repository, manifest rebuild. Freeze v3, population, frames and preview draw unchanged.
 Revision 5 (2026-12-10): applies independent review #5 (`phase083/review-independent-5/FINDINGS.md`: MINOR-R5-1…3,
 N1…N4) and the coordinator's portability fix. The draw script commits its own registry entry before the manifest exists
 and supports a pre-registered phrase hash; the ledger rule matches freeze-time records one for one; qualified
@@ -65,7 +68,7 @@ MEASURED = computed now from files and exports. PROJECTED = depends on future li
 
 Code: `tools/audio-qa/teka_audio_qa/risk.py`, version `teka-risk-classifier/1.3.0 (p083, 2026-12-10)`.
 - Pure and deterministic; reads no audio.
-- Tests: `tools/audio-qa/tests/test_risk_acceptance.py` (49 tests; all pass on this machine; the evidence-dependent ones are skipped when the evidence folder is absent). **Exact command** (system Python 3.9;
+- Tests: `tools/audio-qa/tests/test_risk_acceptance.py` (53 tests; all pass on this machine; the evidence-dependent ones are skipped when the evidence folder is absent). **Exact command** (system Python 3.9;
   run from `tools/audio-qa`):
 
   ```
@@ -295,9 +298,21 @@ draw). It also refuses if the registry is untracked, deleted, modified or has st
 `drawn:<digest>`, frame content digest, frames sha256, repo-relative freeze record and commit, seed, phrase sha256,
 manifest and its sha256, date) and **commits the registry file alone** (`git commit -- <registry>`) **before** it
 writes the manifest. If that commit fails, the file is restored and nothing is drawn. Deleting the registry and
-re-drawing is therefore refused: the earlier draw stays in the history (unit-tested in a throw-away repository: the
-delete-without-commit and the delete-and-commit cases are both refused). The re-draw refusal holds from the moment
-the entry is committed, which the script itself does.
+re-drawing in the same repository is refused while the earlier draw commit is reachable or still in the reflog
+(`git log --all --reflog -S`, review #7 M1; unit-tested: delete without commit, delete and commit, `reset --hard`).
+It is **not** refused after history rewriting once the reflog has expired, nor in a separate clone.
+
+**Draw anchor (review #7 M1).** The definitive draw prints an « ANCRE DE TIRAGE »: the draw commit id, the manifest
+sha256 and the phrase sha256. The owner records it **outside the repository, before anyone listens** (on paper, or in
+the plan-approval comment of the owner export). A definitive evaluation **requires**
+`--draw-anchor <draw commit>:<manifest sha256>` and refuses unless the commit is the one that first added the registry
+entry and the sha256 is that of the manifest evaluated (unit-tested: a re-roll after `reset --hard`, reflog expiry and
+gc is caught by the first draw's anchor).
+
+**Recovery (review #7 N-f).** If the draw stops after committing its entry but before writing the manifest,
+`acceptance_sample.py rebuild-manifest --record … --out … --owner-phrase "<phrase>"` regenerates it from the committed
+entry (seed, freeze commit, date); it refuses if the phrase, seed, frames or rebuilt manifest sha256 differ from the
+entry.
 
 **Pre-registered phrase hash (recommended).** Before the draw, the owner can fix the phrase without revealing it:
 
@@ -395,11 +410,14 @@ Superseded (kept for the record, never to be used):
      - `--require-qualified-accept` requires that an acceptance be a decision **stamped** when it was made, with a
        qualified role **and** a listener named exactly by `--qualified-reviewer` (review #5 MINOR-R5-3; the evaluator
        refuses `--require-qualified-accept` without `--qualified-reviewer`). Imported claims, export headers, ledger
-       rows and decisions restored from an unstamped export (`stampedAtDecision: false`, review #5 N2) never qualify.
+       rows and decisions restored from an unstamped export never qualify: a decision is stamped only if
+       `stampedAtDecision` is exactly `true` (missing counts as unstamped, review #5 N2, review #7 m1).
   3. **Ledger** (review #4 MINOR-1, MINOR-6).
      - `--ledger <path>`, or an explicit `--no-ledger`, is required. The ledger sha256 is recorded.
-     - Review #5 MINOR-R5-2: the freeze-time ledger is the file whose sha256 is `ledgerAtFreeze.sha256` (read from the
-       file if unchanged, otherwise from the git history of that file; if it cannot be found, the evaluator refuses).
+     - Review #5 MINOR-R5-2, review #7 m2: the freeze-time ledger is the file whose sha256 is `ledgerAtFreeze.sha256`,
+       looked up in order: the recorded path (file, then its git history), then this repository's
+       `docs/v2-phase08.3/audio/decisions-ledger.json` (file, then its git history). If none matches, the evaluator
+       refuses. The frozen frames and population stay in the evidence folder; if missing, the evaluator refuses cleanly.
      - A ledger record is « known at the freeze » only if both hold:
        - the **same record** (identical content) is in the freeze-time ledger, matched one for one;
        - it is not on a frame file (frames exclude owner-decided bytes).
@@ -461,6 +479,11 @@ Inputs (sha256 in `counts.json → inputsSha256`): `lessons-318.json`; 08.2 `res
 `phase083/speech/adoption/adoption.json`; `phase083/speech/routing-fixes/routing-fixes.json`; the 2026-12-10 12:04
 owner export.
 
+## 4a. Limits of the draw controls (review #7 M1)
+
+A local git repository cannot prove the absence of a re-roll by history rewriting or in a separate clone. The control
+is the owner-held draw anchor, recorded outside the repository before listening, and required by the evaluator.
+
 ## 4b. Owner sign-off needed: the ledger rule is uneven across causes (review #5 N4)
 
 The « plus » cause went to full listening (1.3.0) because of its pre-freeze refusals (17 non-accepts vs 8 accepts).
@@ -497,6 +520,8 @@ Either change is a classifier / frame change: it needs a new freeze before any d
   be D (always full listening)? If yes, the classifier changes and the frames must be re-frozen before any
   definitive draw.
 - Vowel length, prosody and naturalness are not certified by any automatic check.
+- Review #7 checked revision 5; the revision-6 changes are self-reviewed and tested only.
+- Exports are not signed (review #7 N-c): a stamp says who the page was set to, not who listened.
 - Review #5 checked revision 4. The revision-5 changes (registry commit and pre-registration, ledger record matching,
   reviewer-bound acceptance, unstamped imports, newer-decision rule, relative paths) are self-reviewed and covered by
   unit and Playwright tests only; no fresh-context reviewer has checked them yet.

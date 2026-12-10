@@ -261,7 +261,7 @@ class Evaluator(unittest.TestCase):
 
     def export(self, rows, listener="Owner", role="owner", stamp=True):
         if stamp:
-            rows = [dict(r, decidedBy={"listener": listener, "role": role}) if r.get("decision") is not None and "decidedBy" not in r else r
+            rows = [dict(r, decidedBy={"listener": listener, "role": role}, stampedAtDecision=True) if r.get("decision") is not None and "decidedBy" not in r else r
                     for r in rows]
         return {"schema": "teka-v2-listening-083-decisions/1", "listener": listener, "role": role, "files": rows}
 
@@ -423,7 +423,7 @@ class Evaluator(unittest.TestCase):
 
     def test_N3c_stamped_attribution_and_imported_claims(self):
         m, _ = self.manifest()
-        rows = [dict(r, decidedBy={"listener": "Owner", "role": "owner"}) for r in self.all_drawn_accepted(m)]
+        rows = [dict(r, decidedBy={"listener": "Owner", "role": "owner"}, stampedAtDecision=True) for r in self.all_drawn_accepted(m)]
         # N3c: page renamed to a francophone at export time; the decisions were stamped owner when made
         r = self.ev(m, [self.export(rows, "Rev B", "francophone")], require_q=True)
         self.assertEqual(r["acceptedGroups"], [])
@@ -460,6 +460,11 @@ class Evaluator(unittest.TestCase):
         from teka_audio_qa import sample_eval as S
         m, _ = self.manifest()
         rows = [dict(r, decidedBy={"listener": "R", "role": "francophone"}, stampedAtDecision=False) for r in self.all_drawn_accepted(m)]
+        e = self.export(rows, "R", "francophone", stamp=False)
+        self.assertFalse(any(r["stamped"] for r in S.records_from_export(e, "x")))
+        self.assertEqual(self.ev(m, [e], require_q=True)["acceptedGroups"], [])
+        # review #7 m1: decidedBy present but stampedAtDecision MISSING (pre-revision-5 export) -> unstamped too
+        rows = [dict(r, decidedBy={"listener": "R", "role": "francophone"}) for r in self.all_drawn_accepted(m)]
         e = self.export(rows, "R", "francophone", stamp=False)
         self.assertFalse(any(r["stamped"] for r in S.records_from_export(e, "x")))
         self.assertEqual(self.ev(m, [e], require_q=True)["acceptedGroups"], [])
@@ -595,6 +600,58 @@ class Registry(unittest.TestCase):
         self.g("commit", "-q", "-m", "rewrite prereg")
         self.assertEqual(DR.preregistered(self.repo, E), "ab" * 32)                # first pre-registration binds
 
+    def test_M1_reflog_detects_reset_hard_reroll(self):
+        from teka_audio_qa import draw_registry as DR
+        D = "a" * 64
+        DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D}, "draw 1")
+        self.g("reset", "-q", "--hard", "HEAD~1")                                 # first draw made unreachable
+        self.assertFalse(DR.path(self.repo).exists())
+        self.assertIn("history", DR.draw_blocks(self.repo, D))                     # still found through the reflog
+
+    def test_M1_anchor_catches_reroll_after_history_rewrite(self):
+        from teka_audio_qa import draw_registry as DR
+        E_ = self.load("acceptance_evaluate")
+        E_.ROOT = self.repo
+        D = "b" * 64
+        man1, mb1 = {"seed": "s1", "phrase": "premiere phrase"}, b'{"m": 1}'
+        c1 = DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D, "seed": "s1", "phraseSha256": E_.h(man1["phrase"].encode()),
+                                                  "manifestSha256": E_.h(mb1)}, "draw 1")
+        anchor = "%s:%s" % (c1, E_.h(mb1))                                        # the owner notes this on paper
+        self.assertIsNone(E_.check_registry(man1, mb1, D, anchor))
+        self.assertIn("--draw-anchor", E_.check_registry(man1, mb1, D, None))     # definitive needs the anchor
+        # re-roll: reset --hard, expire the reflog, prune, draw again with another phrase
+        self.g("reset", "-q", "--hard", "HEAD~1"); self.g("reflog", "expire", "--expire=now", "--all"); self.g("gc", "-q", "--prune=now")
+        self.assertIsNone(DR.draw_blocks(self.repo, D))                            # the repository alone cannot tell
+        man2, mb2 = {"seed": "s2", "phrase": "seconde phrase"}, b'{"m": 2}'
+        c2 = DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D, "seed": "s2", "phraseSha256": E_.h(man2["phrase"].encode()),
+                                                  "manifestSha256": E_.h(mb2)}, "draw 2")
+        self.assertIsNone(E_.check_registry(man2, mb2, D, "%s:%s" % (c2, E_.h(mb2))))
+        why = E_.check_registry(man2, mb2, D, anchor)                              # the owner's anchor from draw 1
+        self.assertIn("not the commit that first added", why)
+        self.assertIn("manifest sha256", E_.check_registry(man2, mb2, D, "%s:%s" % (c2, E_.h(mb1))))
+
+    def test_m2_freeze_ledger_found_by_sha_in_this_repo(self):
+        E_ = self.load("acceptance_evaluate")
+        E_.ROOT = self.repo
+        lp = self.repo / E_.LEDGER_REL
+        lp.parent.mkdir(parents=True)
+        old = b'{"decisions": [{"sha256": "k", "decision": "refuser", "import": "i1"}]}'
+        lp.write_bytes(old); self.g("add", E_.LEDGER_REL); self.g("commit", "-q", "-m", "ledger")
+        info = {"path": "/nonexistent/speech/worktree/" + E_.LEDGER_REL, "sha256": E_.h(old)}
+        self.assertEqual(E_.freeze_ledger_bytes(info), old)                        # repo-relative file
+        lp.write_bytes(old[:-1] + b', "x": 1}'); self.g("commit", "-q", "-am", "ledger grows")
+        self.assertEqual(E_.freeze_ledger_bytes(info), old)                        # its git history
+        self.assertIsNone(E_.freeze_ledger_bytes(dict(info, sha256="0" * 64)))     # nothing matches -> None (refused)
+
+    def test_Nf_rebuild_manifest_cli_refuses_without_entry(self):
+        import subprocess
+        r = subprocess.run([sys.executable, "tools/audio-qa/scripts/acceptance_sample.py", "rebuild-manifest", "--record",
+                            "docs/v2-phase08.3/sampling/freeze-v3.json", "--out", str(self.repo), "--owner-phrase", "x" * 10],
+                           capture_output=True, text=True, cwd=str(self.ROOT))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("REFUSED", r.stderr)
+        self.assertFalse((self.repo / "sample-definitive.json").exists())
+
     def test_R6_identical_frame_content_same_digest(self):
         from teka_audio_qa import sample_eval as S
         f1 = {"note": "one", "frameSets": {"fs": {"groups": {"G": ["b", "a"]}, "ownerDecidedExcluded": {}}}}
@@ -611,8 +668,8 @@ class Registry(unittest.TestCase):
         mb, man = b'{"m": 1}', {"seed": "s1", "phrase": "phrase du proprietaire"}
         entry = {"drawKey": "drawn:" + D, "seed": "s1", "phraseSha256": E_.h(man["phrase"].encode()), "manifestSha256": E_.h(mb)}
         DR.commit_entry(self.repo, "preregistrations", {"preregKey": "prereg:" + D, "phraseSha256": E_.h(man["phrase"].encode())}, "pre")
-        DR.commit_entry(self.repo, "draws", entry, "draw")
-        self.assertIsNone(E_.check_registry(man, mb, D))
+        c = DR.commit_entry(self.repo, "draws", entry, "draw")
+        self.assertIsNone(E_.check_registry(man, mb, D, "%s:%s" % (c, E_.h(mb))))
         # R5: entry rewritten to a re-rolled phrase P2 with a hand-made manifest, committed
         man2, mb2 = {"seed": "s2", "phrase": "autre phrase choisie"}, b'{"m": 2}'
         d = J.load(open(DR.path(self.repo)))
