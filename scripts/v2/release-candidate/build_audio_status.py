@@ -2,7 +2,8 @@
 """Phase 08.3: build the teka-v2-p082-audio-status/1 input of reconcile_candidate.py (automated statuses only).
 
     python3 -I build_audio_status.py --whatif <plus-batch-decisions.jsonl> --binding <binding.json> [--binding ...]
-        --lessons <lessons-318.json> [--adoption <adoption.json>] --out <new file>
+        --lessons <lessons-318.json> [--adoption <adoption.json> --owner-export <owner export.json>
+        [--owner-export-sha256 <sha256>]] --out <new file>
 
 The committed form of the coordinator's r4 one-off (phase082/readiness/reconciliation/p082-results-r4/build-status.py):
 with the same inputs it writes byte-identical output (proved in LESSON-RECONCILIATION.md). Rows:
@@ -13,7 +14,10 @@ with the same inputs it writes byte-identical output (proved in LESSON-RECONCILI
     replacesSha256: the replaced file's pinned sha256, status: AUTO_PASS | HUMAN_REVIEW_REQUIRED (FOCUSED_REVIEW)};
   * optional --adoption (speech stream, Phase 08.3: owner-accepted 08.2 comparison renders registered, byte-identical,
     as NEW release versions): {sha256, ref: replaced, newRef, replacesSha256, status: UNVERIFIED}. The human acceptance
-    itself is NOT taken from this file: the reconciliation reads it from the owner export, on the same sha256.
+    itself is NOT taken from this file: the reconciliation reads it from the owner export, on the same sha256. Review #6
+    MINOR-3: every adopted row is ALSO checked here against the owner export file itself, whose sha256 must equal the
+    pinned OWNER_EXPORT_SHA256 (or --owner-export-sha256): role owner, decision « accepter » on exactly the adopted
+    candidate sha256, and no « refuser » on it. A mismatch refuses the run (exit 2): fail closed.
 Nothing here is a human decision. Refuses (exit 2) on any inconsistency; never overwrites.
 """
 import argparse
@@ -24,6 +28,8 @@ import sys
 
 STATUS = {"FOCUSED_REVIEW": "HUMAN_REVIEW_REQUIRED", "AUTO_PASS": "AUTO_PASS"}
 BINDING_SCHEMAS = ("teka-p082-regen-binding/1", "teka-p083-pilot-binding/1")
+# The owner's 12:04 listening export of 2026-12-10 (phase083/owner-export/teka-verif-082-003c3bb8c3d1f432-...json).
+OWNER_EXPORT_SHA256 = "0823dbc067ff5cf11e9d7a833f82f7305148c6b81a7f9fa5d3d0429330c026ff"
 
 
 class Refused(Exception):
@@ -81,7 +87,24 @@ def binding_rows(b, label, pin):
     return rows
 
 
-def adoption_rows(doc, label, pin):
+def owner_acceptances(path, expected_sha256=OWNER_EXPORT_SHA256):
+    """sha256 -> True for every file the owner accepted in the export (and refused by nobody in it). Fail closed."""
+    raw = open(path, "rb").read()
+    digest = hashlib.sha256(raw).hexdigest()
+    need(digest == expected_sha256, "%s: owner export sha256 %s is not the pinned %s" % (path, digest, expected_sha256))
+    doc = json.loads(raw)
+    need(isinstance(doc, dict) and doc.get("schema") == "teka-v2-listening-082-decisions/1" and doc.get("role") == "owner"
+         and isinstance(doc.get("files"), list), "%s: not an owner teka-v2-listening-082-decisions/1 export" % path)
+    accepted, refused = set(), set()
+    for f in doc["files"]:
+        if f.get("decision") == "accepter":
+            accepted.add(f.get("sha256"))
+        elif f.get("decision") == "refuser":
+            refused.add(f.get("sha256"))
+    return accepted - refused
+
+
+def adoption_rows(doc, label, pin, accepted=None):
     """Accepted shapes (refused otherwise, with the expected fields named):
     {schema: <contains "adoption">, adopted|adoptions|files: [{sha256, newRef, replacesRef|originalRef|itemRef|testRef}]}
     or the speech stream's teka-v2-p083-adoption/1 (and --routing-fixes teka-v2-p083-routing-fixes/1: statusFixes
@@ -106,6 +129,8 @@ def adoption_rows(doc, label, pin):
         need(is_sha(sha) and is_ref(new) and is_ref(old),
              "%s: each adoption needs sha256, newRef (id@version) and replacesRef|originalRef|itemRef|testRef" % label)
         need(new.rsplit("@", 1)[0] == old.rsplit("@", 1)[0], "%s: %s does not replace %s" % (label, new, old))
+        need(accepted is not None and sha in accepted,
+             "%s: %s: the owner export does not accept sha256 %s" % (label, new, sha[:12]))
         need(old in pin, "%s: replaced %s is not pinned in --lessons" % (label, old))
         rows.append({"sha256": sha, "ref": old, "status": "UNVERIFIED", "replacesSha256": pin[old], "newRef": new,
                      "source": "speech p083 adoption (owner-accepted bytes registered as a new version): " + label})
@@ -119,6 +144,8 @@ def main(argv=None):
     p.add_argument("--lessons", required=True)
     p.add_argument("--adoption", action="append", default=[])
     p.add_argument("--routing-fixes", action="append", default=[])
+    p.add_argument("--owner-export")
+    p.add_argument("--owner-export-sha256", default=OWNER_EXPORT_SHA256)
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
     try:
@@ -129,8 +156,12 @@ def main(argv=None):
                   "source": "verifier plus-batch-policy whatIf (proposal)"} for r in rows]
         for path in a.binding:
             files += binding_rows(json.load(open(path)), path, pin)
+        accepted = None
+        if a.adoption:
+            need(a.owner_export is not None, "--adoption needs --owner-export (adoptions are checked against the owner export)")
+            accepted = owner_acceptances(a.owner_export, a.owner_export_sha256)
         for path in a.adoption:
-            files += adoption_rows(json.load(open(path)), path, pin)
+            files += adoption_rows(json.load(open(path)), path, pin, accepted)
         for path in a.routing_fixes:
             doc = json.load(open(path))
             need(doc.get("schema") == "teka-v2-p083-routing-fixes/1", "%s: not a routing-fixes document" % path)

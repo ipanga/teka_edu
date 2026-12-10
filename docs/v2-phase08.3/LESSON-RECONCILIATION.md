@@ -9,8 +9,11 @@ Evidence root: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083
 
 ## 1. Result
 
-Final run `EV/r5/run-4/`:
-- run on HEAD `26369bb`, clean tree;
+Final run `EV/r5/run-5/` (after review #6):
+- run on HEAD `e78d22b`, clean tree;
+- adds two inputs to run-4: the 82-ref historical list and the owner-export check of the adoption;
+- every count and every lesson disposition is identical to run-4 (`EV/r5/run-4/`, HEAD `26369bb`): 0 lesson diffs in
+  variants a and b;
 - driver `docs/v2-phase08.3/tools/run-reconciliation.sh`;
 - inputs hashed in `SHA256SUMS` and in each output's `inputs` block.
 
@@ -23,7 +26,8 @@ Final run `EV/r5/run-4/`:
 - The owner export of 12:04 is `phase083/owner-export/teka-verif-082-003c3bb8c3d1f432-2026-12-10T12-04-48-395Z.json`.
 - 230 = 223 include + 7 replacements that are ready.
 - The candidate-set guard checked all 230 and found 0 ambiguous refs.
-- The « b » output is `EV/r5/run-4/b/candidate-reconciliation.json` (sha256 `4e5cabc0…`).
+- The « b » output is `EV/r5/run-5/b/candidate-reconciliation.json` (sha256 `e6fc0ecc…`). The run-4 output (`4e5cabc0…`)
+  differs only in the inputs block and the ambiguous-ref bookkeeping.
 
 **Replacements that became ready because of human-accepted bytes.** There are **7 lessons**:
 
@@ -133,30 +137,99 @@ fail-closed:
 | Package builder (`scripts/v2/package-builder/lib.ts`) | the 110 TD-52 legacy refs are never usable | `legacy_ambiguous_ref` |
 | Package builder | a ref that names ≥ 2 sha256 across all historical manifests is usable only at its **reviewed sha256 pin**; another sha, or no pin, is refused | `historical_ambiguous_ref` |
 | Reconciliation (`reconcile_candidate.py`) R9 | a correction newRef that is ambiguous anywhere (legacy, historical, or in-run disagreement) is never a usable replacement | |
-| Reconciliation R9 | a lesson pin is excluded if it is a legacy ref, or a historical ref pinned to bytes other than the reviewed pin | |
+| Reconciliation R9 | a lesson pin is excluded if it is a legacy ref, or a historical ref pinned to bytes other than the reviewed pin (or with no pin) | `bad_pins` |
+| Reconciliation R9, input disagreement | a lesson pin whose ref is ambiguous **only** because two inputs disagree stays **includable** and is reported in `pinnedBySha256Only` (see the note below) | |
+| Status builder and r5 sources (review #6 MINOR-3) | each adopted row must be accepted (« accepter », not also refused) on its exact candidate sha256 in the owner export **file**. The export's sha256 must equal the pinned `0823dbc0…`; otherwise the run is refused | `owner_acceptances` |
 | Reconciliation, candidate-set check | the candidate set is re-checked; a violation exits 3 | `CandidateSetUnsafe` |
 | Reconciliation R10 (m4) | a correction whose `replacesSha256` differs from the lesson's pinned sha256 refuses the whole run (exit 2). Corrections are no longer matched by ref alone | |
 | Media-root append (`docs/v2-phase08.3/tools/append-media-root-linked.py`) | a new version that is on either list is refused (allocate a new version) | |
+| Media-root append (review #6 MINOR-4) | every file of the derived hard-linked root is made read-only (chmod a-w) before the root is renamed into place. The mode belongs to the shared inode, so the evidence originals become read-only too: that is intended. A tool that needs a writable copy must copy, not link | |
+
+**R9 and input disagreement (review #6 MINOR-2).** The R9 docstring now matches `bad_pins()`. A pin is rejected only
+for a TD-52 legacy ref, or a historical ref that is unpinned or pinned to other bytes. A ref that is ambiguous only
+because two inputs disagree (an export row of other bytes, a correction of another sha256) stays includable at the
+lesson's pinned sha256: 66 refs in 95 lessons (62 in the candidate set) in run-5 « b ».
+- This is safe **only because the package builder resolves and verifies every lesson media by sha256**: it refuses
+  other bytes, and it refuses legacy and unpinned historical refs itself. The ref name is never trusted alone.
+- A replacement never benefits from this rule: a replacement newRef must be unambiguous under all three sources.
 
 Lists, both regenerable and checkable with `--check`:
 - `scripts/v2/release-candidate/legacy-ambiguous-refs.json`: 110 refs, from `versions.py` load_legacy (`export_ambiguous_refs.py`).
-- `scripts/v2/release-candidate/historical-ambiguous-refs.json`:
-  - 53 refs from 38 manifests; 39 used by `content/v2` (25 audio, 14 illustration); 38 pinned.
-  - Built by `scan_historical_refs.py` through `docs/v2-phase08.3/tools/scan-historical.sh`.
-  - The pins are the single sha256 in the reviewed month roots, cross-checked against lessons-318.
-  - The unpinned ref (PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2, Phase 05-B only) is refused.
-  - The reviewer counted 40 refs (11 audio / 29 art) with other scan roots. This difference is **not reconciled**.
+- `scripts/v2/release-candidate/historical-ambiguous-refs.json` (regenerated after review #6 MINOR-1):
+  - **82 refs**, from 34 manifest.json files and **29 JSON record files** in media-root*, local-art* and audio-ws*
+    directories (`assets[]`, `records[]` or a bare list of {mediaId, version, sha256}; the audio-ws Python
+    environment is ignored).
+  - 68 refs are used by `content/v2` (27 audio, 41 illustration). 67 of them are pinned to the single sha256 of the
+    reviewed month roots, and each pin equals the lessons-318 pin (191 uses checked, 0 mismatch).
+  - The only used ref without a pin is PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2 (Phase 05-B only), which is refused
+    (`refusedUnpinned`).
+  - `withIsolatedEvaluationOnlyBytes` lists 26 refs with at least one sha256 seen only in `isolated_evaluation_only`
+    records. Two examples: MED2-JAN-V-GS-0114-1-INTRO@1 and MED2-JAN-V-PS-0128-1-INTRO@1 (`january-audio-phaseC2a.json`).
+  - The four refs named by review #6 are listed and pinned:
+    - JAN-V-GS-0114-1-INTRO@1 → `20eafb66…`;
+    - JAN-V-PS-0128-1-INTRO@1 → `bd203b73…`;
+    - NOV-ART-POS-BANANA-ON-TABLE@1 (3 sha256 across local-art) → `b21831bb…`;
+    - NOV-ART-POS-CUP-ON-TABLE@1 (3 sha256) → `3bf2d2b0…`.
+  - Effect on the candidates: no change. None of the 1,943 refs in the 96 r5 lesson files and the edition-3 source is
+    a listed ref outside the lessons-318 inventory. r5 run-5 has 0 lesson diffs against run-4. The builder vitest
+    gives 78/78 with the new list (`EV/t-fix6/vt-after-list82.log`).
+  - Tests: `tests/test_scan_historical_refs.py` (3).
+- **Hermeticity limit.** The list depends on the evidence tree that is scanned: `scan-historical.sh` reads the whole
+  evidence root, owner-preview, qa-p07b1 and `content`.
+  - New records written there (new pollution) change the scan. `--check` then exits 1, and
+    `run-reconciliation.sh` runs `--check` first under `set -e`.
+  - So the gate fails closed until a person regenerates the list and reviews the diff.
+  - It is not a hermetic, content-only list.
 
-In r5 « b »:
-- 37 historically ambiguous refs are kept **only because they are pinned by sha256**, in 89 lessons, 57 of them in
-  the candidate set. Each row reports them in `pinnedBySha256Only`.
+**40 vs 53, reconciled (review #6 MINOR-1).**
+- Review #1's 40 came from its `ver2.py`, rerun read-only here (`EV/t-fix6/rev1set.py`, output `rev1set.txt`): any
+  JSON object with mediaId/version/sha256 under content, scripts/v2, `EV/v2-*/**`, `phase07*/**/media*.json` and
+  `phase08/readiness/**`, then restricted to refs used by `content/v2`.
+- The old 53 came from manifest.json files only, over the evidence root, owner-preview and qa-p07b1, plus refs that
+  content does not use.
+- The new list is their union.
+
+| Category | Review #1 (40) | Old list (53) | Old, used by content | New list (82) | New, used | New, pinned |
+|---|---|---|---|---|---|---|
+| December audio (9) and art (2) | 11 | 11 | 11 | 11 | 11 | 11 |
+| January art 9 and audio 2 (record files: local-art, audio-ws) | 11 | 0 | 0 | 11 | 11 | 11 |
+| November art (local-art-v1..v7 re-renders) | 18 | 0 | 0 | 18 | 18 | 18 |
+| November audio, not used by content (always refused if ever used) | 0 | 14 | 0 | 14 | 0 | 0 |
+| Pilot placeholders (07-D.1 fixture pollution, roots outside review #1's) | 0 | 27 | 27 | 27 | 27 | 27 |
+| PILOT-VOICE-PS-ECOUTE-POMME-INTRO@2 (content/v2/phase05b only) | 0 | 1 | 1 | 1 | 1 | 0 (refused) |
+| **Total** | **40** (11 audio, 29 art) | **53** | **39** | **82** | **68** | **67** |
+
+- Review #1 did not have 28 refs: the 27 placeholders and POMME@2. In its roots each of them names one sha256
+  (checked: for example PILOT-ART-APPLE@1 has 1 there and 2 here); the second sha256 is in manifests outside those
+  roots, such as owner-preview, qa-p07b1 and 07-D.1 stores.
+- Review #1 also left out the 14 November audio refs. They are ambiguous in its roots too, but no content uses them.
+- The old list missed 29 refs (11 January + 18 November) whose second sha256 exists only in non-manifest JSON records.
+- Every one of the 40 is now in the list and pinned.
+
+In r5 « b » (run-5):
+- 66 ambiguous refs (historical or input disagreement) are kept **only because they are pinned by sha256**, in
+  95 lessons, 62 of them in the candidate set. Run-4 had 37 refs, 89 lessons and 57. Each row reports them in `pinnedBySha256Only`.
 - Example: MED2-DEC-V-GS-1221-3-INTRO@1 is pinned to `1b84519a…`. These are the same bytes as lessons-318, and the
   owner refused them in the 12:04 export, so that lesson is not ready for its own reason.
 
 Tests:
 - `scripts/v2/release-candidate/tests/test_reconcile_candidate.py`: 14 OK, including the M1 historical test and the m4 refusal.
-- `test_build_audio_status.py`: 4 OK.
-- `tests/unit/v2-p083-ambiguous-ref-guard.test.ts` together with package-builder, baseline-edition-n and baseline-edition2: 50/50 at commit `655a5a2`.
+- `test_build_audio_status.py`: 5 OK, including the review #6 MINOR-3 test of the owner export (no export, wrong
+  export sha256, sha256 not accepted, accepted and refused, refused, non-owner role: all refused).
+- `test_scan_historical_refs.py`: 3 OK.
+- `make-r5-candidates.py` with the owner-export check reproduces `EV/r5-candidates` byte for byte (all 96 lesson
+  files, media-add and binding). With the 07:12 export instead of the 12:04 one it refuses before writing anything.
+- Builder vitest: **78/78 in all 8 test files that reach `assemblePackage`**, run after review #6 (log:
+  `EV/t-fix6/vt-after.{log,json}`). Per file:
+  - ambiguous-ref-guard 7, package-builder 17, baseline-edition-n 9, baseline-edition2 17;
+  - ledger-history 9, release-inventory 13, package-durability 1, p082-media-store-install 5.
+- **Correction (review #6 MAJOR-1).** The earlier claim "50/50 at `655a5a2`" covered only the first 4 of those files.
+  - From `655a5a2` until the fix, `v2-p082-media-store-install.test.ts` failed at suite level and its 5 tests were
+    skipped. Its fixture uses fictional sha256 values against the committed guard lists.
+  - The fix passes empty guard lists in that fixture, as `v2-package-builder.test.ts` already does. The guards are
+    tested by the ambiguous-ref-guard file.
+  - The baseline before the fix is in `EV/t-fix6/vt-before.log`: 72 passed, 5 skipped, plus 1 environment failure
+    (`node_modules/.bin/tsx` was missing in the worktree).
 - r4 inputs reproduce r4 exactly: 228/73/17, 0 per-lesson differences. The status file is byte-identical (`EV/r5/repro-r4/`).
 
 ## 4. Candidate sources used by the build (tasks 2 + 4)
@@ -188,7 +261,7 @@ Tests:
 
 ```
 docs/v2-phase08.3/tools/run-reconciliation.sh <new out dir> [adoption.json] [routing-fixes.json]
-python3 -I docs/v2-phase08.3/tools/make-r5-candidates.py --bind <r3 bind> --adoption <adoption.json> --lessons <lessons-318> --out <new dir>
+python3 -I docs/v2-phase08.3/tools/make-r5-candidates.py --bind <r3 bind> --adoption <adoption.json> --lessons <lessons-318> --owner-export <owner export> --out <new dir>
 ```
 
 - The driver checks both ambiguity lists against their sources (`--check`) before it runs.

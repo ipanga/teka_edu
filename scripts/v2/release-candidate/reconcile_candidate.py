@@ -59,14 +59,22 @@ Rules (R1-R8; the reason codes in the output name them):
   R7 A human lesson decision `exclude` always applies; `replace` applies (ready only if R4/R5 allow); `include`
      applies only when R4 and R6 do not block.
   R8 Every other lesson is `include`, still pending the global human gates (G4, G5a, G5b, G5e-g, G9, G11).
-  R9 (Phase 08.3, TD-52) An id@version that names two byte sets (legacy collisions or any input disagreement) is
-     AMBIGUOUS and never enters a candidate: a lesson pinning one is never included (`replace` not ready when a
-     replacement exists, else `exclude`), and an accepted replacement counts only through a UNIQUE registered version
-     (newRef present and not ambiguous); otherwise the defect stays unresolved (`replace`, not ready). After the run the
-     candidate set (every pinned ref + every replacement ref) is re-checked and the run is REFUSED (exit 3) if one
-     ambiguous ref is left (defence in depth). A lesson pin is checked by sha256: a ref that is only historically
-     re-used (another manifest, an export row of other bytes) stays usable when the lesson pins the reviewed sha256;
-     a TD-52 legacy ref (--ambiguous-refs) is never usable, even pinned.
+  R9 (Phase 08.3, TD-52; wording corrected after review #6 MINOR-2) Three sources mark an id@version as ambiguous:
+     (a) --ambiguous-refs, the TD-52 legacy list (strict);
+     (b) --historical-refs, refs that name two or more sha256 across historical records, each with a reviewed pin;
+     (c) in-run input disagreement, where two inputs bind the same ref to different sha256.
+     A lesson PIN is unacceptable (bad_pins) only when:
+     - its ref is in (a), or
+     - its ref is in (b) and the lesson pins a sha256 other than the reviewed pin, or (b) gives no pin.
+     A lesson that pins such a ref is never included: `replace` (not ready) when a replacement exists, else `exclude`.
+     A pin whose ref is ambiguous only through (c) stays INCLUDABLE. The row records it as `pinnedBySha256Only`.
+     This is safe only because the package builder resolves and verifies every lesson media by its sha256 (it
+     refuses other bytes, and refuses (a) and unpinned (b) refs itself). The ref name is never trusted on its own.
+     A REPLACEMENT counts only through a UNIQUE registered version: newRef present and in none of (a), (b) or (c).
+     Otherwise the defect stays unresolved (`replace`, not ready).
+     After the run the candidate set is re-checked; the run is REFUSED (exit 3) if any of these remains:
+     - a pin that bad_pins rejects;
+     - a replacement ref that is ambiguous under (a), (b) or (c), or is not a well-formed id@version.
   R10 (review m4) A replacement row that names the sha256 it replaces (replacesSha256) must name the lesson's pinned
      sha256 for that ref; a mismatch refuses the whole run (exit 2): a correction is never matched by ref alone.
 The candidate set is include + replace(ready). Nothing in it is approved.

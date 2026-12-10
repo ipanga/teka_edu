@@ -26,7 +26,7 @@ common=(--lessons "$LESSONS" --audio-status "$RES" --listening "$OWN07" --listen
 rf=(); [ -z "$ROUTE" ] || rf=(--routing-fixes "$ROUTE")
 python3 -I "$RC/build_audio_status.py" --whatif "$WHATIF" --binding "$BIND" --lessons "$LESSONS" ${rf[@]+"${rf[@]}"} --out "$OUT/a/p083-audio-status.json" > "$OUT/a/status.out"
 python3 -I "$RC/reconcile_candidate.py" "${common[@]}" --audio-status "$OUT/a/p083-audio-status.json" --out "$OUT/a/candidate-reconciliation.json" --out-md "$OUT/a/candidate-reconciliation.md" > "$OUT/a/stdout.txt"
-extra=(); [ -z "$ADOPT" ] || extra=(--adoption "$ADOPT")
+extra=(); [ -z "$ADOPT" ] || extra=(--adoption "$ADOPT" --owner-export "$OWN12")
 python3 -I "$RC/build_audio_status.py" --whatif "$WHATIF" --binding "$BIND" --binding "$PILOT" --lessons "$LESSONS" ${extra[@]+"${extra[@]}"} ${rf[@]+"${rf[@]}"} --out "$OUT/b/p083-audio-status.json" > "$OUT/b/status.out"
 python3 -I "$RC/reconcile_candidate.py" "${common[@]}" --audio-status "$OUT/b/p083-audio-status.json" --out "$OUT/b/candidate-reconciliation.json" --out-md "$OUT/b/candidate-reconciliation.md" > "$OUT/b/stdout.txt"
 python3 -I "$W/docs/v2-phase08.3/tools/regen-inventory.py" --evidence "$E" --reconciliation "$OUT/b/candidate-reconciliation.json" --owner-export "$OWN12" --pilot-binding "$PILOT" ${ADOPT:+--adoption "$ADOPT"} --out "$OUT/regen-inventory.json" --out-md "$OUT/regen-inventory.md"
