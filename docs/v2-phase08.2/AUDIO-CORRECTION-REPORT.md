@@ -229,6 +229,37 @@ The review found no BLOCKER or MAJOR issue. Each fix below is a separate commit 
 Each decision now records two commits: the verifier commit that produced the evidence (fe671da / bd23d5b / ea38698)
 and the verifier tools at decision time (306cbe9).
 
+### 4c. The 18 « unresolved without candidate » recordings (p082-results-r2, coordinator 2026-12-10)
+
+Input: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/reconciliation/p082-results-r2/unresolved-without-candidate.json`
+(18 recordings). Each item's stored Phase 08 findings (`phase08/audioqa/batch/results.json`) and correction records
+(`phase08/audioqa/corrections/renders.jsonl`) were read first. Diagnosis:
+
+| Group | Items | Phase 08 cause (stored findings) | Where the cause is | Action here |
+|---|---|---|---|---|
+| A | 0924-2-RETRY, 1012-2-RETRY, 1124-1-RETRY, 1208-3-HELP (« case » → capre / caisse / qu / cale), 0928-2-INTRO (mangues → manques), 1126-1-INTRO (« phrase » missing, aide → fraide), 1006-1-HELP (letter « I » → est), 1103-3-INTRO (phones_many: [ɔ̃]→[ɑ̃] ×3, [ø]→[ə]) | general QA AUTO_FAIL; Phase 08 never attempted a correction | **model/render artifact of the original file**: the p08.1 and p082.2 requests are identical for all 8 (`request-diff/dump-p081` vs `dump-p082c`), and the fresh renders transcribe exactly (below). Only 1006 and 1103-3 also changed request ([ply] → plyː, anti-[s] planner, regenerated items only) | regenerated (attempt 1), no rule change |
+| B | 1203-1-POS, 1203-3-HELP, 1203-3-POS, 1215-3-HELP, 1230-3-POS | ASR on the {phoneme:s/ʃ/m} **recording slot** (DSP stand-in: « cess-cess », « mémème »), plus ASR homophones (commence → commencent) and « Pomme a aussi » → « a » merged | the request is a recording slot (owner PHONEME-NOT-LETTER): a sustained sound that must be a human recording; Phase 08 skipped them for the same reason (« needs a recording slot (human track) ») | **not regenerated**: no TTS or DSP stand-in may fill a slot in a candidate. Waiting for the recorded phonemes (human gate) |
+| C | PILOT GS COMPARE-1-POS, 2-RETRY, 3-INTRO, 3-POS | owner « à régénérer » (« plus ») | candidates already exist: `@2`, FOCUSED_REVIEW, in `speech/regen/` | **not re-rendered**. They were never bound because the only lesson files are the byte-pinned 2026-09-03 pilot baselines (`scripts/v2/september.ts` SEPTEMBER_BASELINE / _EDITION_2 `sourceSha256`). Binding needs an owner-authorized new baseline edition. bind-regen.py now gives that reason (61b970b) instead of « not referenced » |
+| D | NOV-V-MS-1103-2-INTRO | Phase 08 HRR; p082 attempts 1 and 2 both AUTO_FAIL, « ils » missing in « mais ils ne sont » | request: LIAISON-OPTIONAL-OMIT writes « mɛ il » (hiatus [ɛ.i]); the voice swallowed [il] on both seeds | **not regenerated**: the 2-attempt budget is used. Proposal for the owner: optional liaison « mɛz il » here, or a micro-pause (a rule change that needs a decision). It stays escalated |
+
+Regeneration (group A), `speech/regen-unresolved/`:
+- Plan: `selective-plan.json`, input `unresolved-autofail.json` (8 items, keyed by media id; none owner-accepted).
+- Attempt 1: 8 renders as new versions `@2`, with registries regen + regen-delta and their checkpoints skipped. The
+  historical-stores check passed (no byte set seen before). Run under the heavy lock, one render process.
+- Verification: pinned verifier copy `phase082/verifier/pinned-aeb82d9/` (commit aeb82d9, no `.git`). regen_decide.py
+  now records `pinned:aeb82d9…` from PINNED.txt.
+- Result: 1 AUTO_PASS (0924-2-RETRY@2) and 7 FOCUSED_REVIEW (QA HUMAN_REVIEW_REQUIRED; 1006 « plus » UNCERTAIN).
+  0 FAIL, so no attempt 2. Every ASR transcript now matches the text word for word. The remaining review findings are
+  liaison / phone flags for human listening.
+
+Combined binding (regen + regen-delta + regen-unresolved):
+- `speech/regen-combined-r2/bind/binding.json`: 230 originals with candidates; **224 bound** (2 AUTO_PASS,
+  222 FOCUSED_REVIEW); 93 lessons (Sep 18, Oct 18, Nov 21, Dec 20, Jan 16).
+- 6 refused: 2 FAIL on every attempt (1103-2-INTRO, JAN 0118-1-RETRY) and 4 pilot-baseline COMPARE.
+- Builder dry run at 61b970b (clean tree): `regen-combined-r2/builder-run/exit` fails=0 steps=54. The disposable store
+  was deleted; ledgers and manifests are in `kept/`.
+- The previous `regen-combined/` (216) is kept unchanged for comparison.
+
 ## 5. Versions: never one id@version for two byte sets (m5)
 
 - `teka_audio/versions.py` loads every known render (Phase 08 batch, `corrections/`, `liaison-forbidden/`). It found
@@ -288,3 +319,4 @@ and the verifier tools at decision time (306cbe9).
 | container tests | `speech/checks/checks/tests-p082-review-exit.txt` | 171 run, OK, 13 skipped (07-B.1 / 07-C packages and repo docs not mounted) |
 | request diff rerun (p082.2) | `speech/request-diff/exit-p082c.txt`, `summary-p082c.json` | 146 / 0 / 0 |
 | corpus alignment check | `speech/checks/alignment-check.json` | 0 unplaced, 0 discarded |
+| unresolved 8 (A) + combined r2 bind + builder | `speech/regen-unresolved/pipeline-exit.txt`, `speech/regen-combined-r2/builder-run/exit` | 8 renders, 1 AUTO_PASS / 7 FOCUSED_REVIEW / 0 FAIL; 224 bound; 54/54 PASS |
