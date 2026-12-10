@@ -195,6 +195,7 @@ def main(argv=None):
     if rec.get("schema") != "teka-p083-acceptance-freeze/3":
         raise SystemExit("REFUSED: freeze record is not v3")
     frames_all = json.loads(fb)
+    anchor_check = "not checked (preview draw or git checks skipped)"
     bad = S.verify_manifest(man, frames_all, rec["framesSha256"], rec["plans"])
     if not a.skip_git_checks:
         e = check_freeze_commit(man, man["freezeRecord"])
@@ -202,6 +203,7 @@ def main(argv=None):
             bad.append(e)
         if man.get("mode") == "definitive":
             e = check_registry(man, mb, S.frames_content_digest(frames_all), a.draw_anchor)
+            anchor_check = e or "passed"
             if e:
                 bad.append(e)
     if bad:
@@ -216,8 +218,8 @@ def main(argv=None):
     for p in a.export:
         b = Path(p).read_bytes()
         e = json.loads(b)
-        if e.get("schema") != "teka-v2-listening-083-decisions/1":
-            raise SystemExit("REFUSED: not an 08.3 export: %s" % e.get("schema"))
+        if e.get("schema") not in ("teka-v2-listening-083-decisions/1", "teka-v2-listening-09a-decisions/1"):
+            raise SystemExit("REFUSED: not an 08.3 / 09-A export: %s" % e.get("schema"))
         records += S.records_from_export(e, h(b))
         meta.append({"exportSha256": h(b), "listener": e.get("listener"), "role": e.get("role"),
                      "device": e.get("device"), "pageBuild": e.get("pageBuild"), "exportedAt": e.get("exportedAt")})
@@ -243,7 +245,9 @@ def main(argv=None):
         dropped += dr
         ledgers.append({"path": str(Path(p).resolve()), "sha256": h(lb), "freezeTimeSha256": lat.get("sha256"),
                         "sameAsFreeze": h(lb) == lat.get("sha256"), "kept": len(kept), "droppedKnownAtFreeze": len(dr)})
-    heard = {r["sha256"] for r in records}
+    # review #8 BLOCKER-1: « heard » means a decision record WITH recorded playback evidence
+    heard = {r["sha256"] for r in records if r.get("played")}
+    unplayed_accepts = sorted({r["sha256"] for r in records if r["decision"] in S.ACCEPT and not r.get("played")})
     adj_docs, adj_files = [], []
     for p in a.adjudication:
         b = Path(p).read_bytes()
@@ -270,6 +274,9 @@ def main(argv=None):
               "definitiveDrawsInRegistry": draws or [],
               "adjudicationsRejected": rejected, "qualifiedRoles": list(qroles),
               "requireQualifiedAccept": a.require_qualified_accept, "manifestSha256": h(mb),
+              "drawAnchor": {"given": a.draw_anchor, "check": anchor_check},
+              "unplayedAcceptances": {"count": len(unplayed_accepts), "rule": "not listening evidence; never counted",
+                                      "sha256": unplayed_accepts},
               "gitChecks": "SKIPPED (test run: UNVERIFIED)" if a.skip_git_checks else "passed"})
     print("%s, stage %d, %s%s" % (a.frame_set, a.stage, r["drawKind"],
                                   "  [UNVERIFIED: git checks skipped]" if a.skip_git_checks else ""))
@@ -279,6 +286,8 @@ def main(argv=None):
             v["undecided"], v["status"]))
     for g, why in r["escalations"].items():
         print("  ESCALATE %s: %s" % (g, "; ".join(why[:4]) + (" …" if len(why) > 4 else "")))
+    print("  draw anchor: %s (check: %s)" % (a.draw_anchor or "none", anchor_check))
+    print("  unplayed acceptances (not counted, review #8): %d" % len(unplayed_accepts))
     print("  ledger: %s" % ("NONE (--no-ledger)" if a.no_ledger else "; ".join("%s sha256 %s (kept %d, dropped %d known at freeze)" % (
         l["path"], l["sha256"][:16], l["kept"], l["droppedKnownAtFreeze"]) for l in ledgers)))
     if dropped:

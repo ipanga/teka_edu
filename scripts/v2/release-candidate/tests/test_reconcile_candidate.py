@@ -107,11 +107,11 @@ class RuleTest(Base):
         H = self.listening([
             {"itemId": "B@x@1", "sha256": h("B@x"), "where": "B@x@1:original", "decision": "refuser"},
             {"itemId": "C@x@1", "sha256": h("C@x"), "where": "C@x@1:original", "decision": "a_regenerer"},
-            {"itemId": "C@x@1", "sha256": h("C@x#1"), "where": "C@x@1:corrige#1", "decision": "accepter"},
-            {"itemId": "E@x@1", "sha256": h("E@x"), "where": "E@x@1:original", "decision": "accepter"},
+            {"itemId": "C@x@1", "sha256": h("C@x#1"), "where": "C@x@1:corrige#1", "decision": "accepter", "plays": 1},
+            {"itemId": "E@x@1", "sha256": h("E@x"), "where": "E@x@1:original", "decision": "accepter", "plays": 1},
             {"itemId": "F@x@1", "sha256": h("F@x"), "where": "F@x@1:original", "decision": "a_regenerer"},
             {"itemId": "F@x@1", "sha256": h("F@x#1"), "where": "F@x@1:corrige#1", "decision": None},
-            {"itemId": "G@x@1", "sha256": h("G@x"), "where": "G@x@1:original", "decision": "accepter"},
+            {"itemId": "G@x@1", "sha256": h("G@x"), "where": "G@x@1:original", "decision": "accepter", "plays": 1},
             {"itemId": "G2@x@1", "sha256": h("G@x"), "where": "G2@x@1:original", "decision": "refuser"},
         ])
         code, doc = self.run_tool(L, [A], [H])
@@ -162,7 +162,7 @@ class RuleTest(Base):
         code, doc = self.run_tool(L, [S])
         r = self.row(doc, "2026-09-01")
         self.assertEqual((r["disposition"], r["ready"]), ("replace", False))  # candidate exists, nobody accepted it
-        H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x#2"), "where": "A@x@1:corrige#1", "decision": "accepter"}])
+        H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x#2"), "where": "A@x@1:corrige#1", "decision": "accepter", "plays": 1}])
         code, doc = self.run_tool(L, [S], [H], out="out2")
         r = self.row(doc, "2026-09-01")
         self.assertEqual((r["disposition"], r["ready"]), ("replace", True))
@@ -203,7 +203,7 @@ class AmbiguousRefTest(Base):
         R = self.results([{"id": "A@x@1", "sha256": h("A@x"), "status": "AUTO_FAIL", "corrected": [
             {"ref": "A@x@1", "newRef": "A@x@2", "sha256": h("A@x#a1"), "status": "AUTO_FAIL"},
             {"ref": "A@x@1", "newRef": "A@x@2", "sha256": h("A@x#a2"), "status": "AUTO_PASS"}]}])
-        H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x#a2"), "where": "A@x@1:corrige#2", "decision": "accepter"}])
+        H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x#a2"), "where": "A@x@1:corrige#2", "decision": "accepter", "plays": 1}])
         code, doc = self.run_tool(L, [R], [H])
         self.assertEqual(code, 0)
         r = self.row(doc, "2026-09-01")
@@ -245,7 +245,7 @@ class AmbiguousRefTest(Base):
         S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
             {"sha256": h("C@x"), "ref": "C@x@1", "status": "AUTO_FAIL"},
             {"sha256": h("c1"), "ref": "C@x@1", "newRef": "C@x@2", "status": "AUTO_PASS", "replacesSha256": h("C@x")}]})
-        H = self.listening([{"itemId": "C@x@1", "sha256": h("c1"), "where": "C@x@1:corrige#1", "decision": "accepter"}])
+        H = self.listening([{"itemId": "C@x@1", "sha256": h("c1"), "where": "C@x@1:corrige#1", "decision": "accepter", "plays": 1}])
         code, doc = self.run_tool(L, [S], [H], out="hist", historical=[Hs])
         self.assertEqual(code, 0)
         self.assertEqual(self.row(doc, "2026-09-01")["disposition"], "include")       # pinned to the reviewed sha
@@ -263,7 +263,7 @@ class AmbiguousRefTest(Base):
     def test_unregistered_listening_candidate_is_not_ready(self):
         L = self.lessons([lesson("2026-09-01", "PS", ["A@x"])])
         H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x"), "where": "A@x@1:original", "decision": "refuser"},
-                            {"itemId": "A@x@1", "sha256": h("A@x#1"), "where": "A@x@1:corrige#1", "decision": "accepter"}])
+                            {"itemId": "A@x@1", "sha256": h("A@x#1"), "where": "A@x@1:corrige#1", "decision": "accepter", "plays": 1}])
         code, doc = self.run_tool(L, [], [H])
         r = self.row(doc, "2026-09-01")
         self.assertEqual((r["disposition"], r["ready"]), ("replace", False))
@@ -285,7 +285,7 @@ class Listening082Test(Base):
         L = self.lessons([lesson("2026-09-01", "PS", ["A@x"]), lesson("2026-09-02", "PS", ["B@x"])])
         X = self.file({"schema": RC.LISTENING_082_SCHEMA, "role": "owner", "exportedAt": "2026-12-10T12:04:48Z", "files": [
             {"sha256": h("A@x"), "ref": "A@x@1", "kind": "original", "decision": "refuser"},
-            {"sha256": h("A@x-test"), "ref": "A@x-at-1__plySEC", "kind": "candidat", "decision": "accepter"},
+            {"sha256": h("A@x-test"), "ref": "A@x-at-1__plySEC", "kind": "candidat", "decision": "accepter", "plays": 1},
             {"sha256": h("B@x"), "ref": "B@x@1", "kind": "original", "decision": None}]})
         code, doc = self.run_tool(L, [], [X])
         self.assertEqual(code, 0)
@@ -301,8 +301,21 @@ class Listening082Test(Base):
         a = self.row(doc, "2026-09-01")
         self.assertEqual((a["disposition"], a["ready"], a["testRendersNotRegistered"]), ("replace", True, 0))
         bad = self.file({"schema": RC.LISTENING_082_SCHEMA, "role": "owner", "files": [
-            {"sha256": h("x"), "ref": "no-version", "kind": "candidat", "decision": "accepter"}]})
+            {"sha256": h("x"), "ref": "no-version", "kind": "candidat", "decision": "accepter", "plays": 1}]})
         self.assertEqual(self.run_tool(L, [], [bad], out="bad")[0], 2)
+
+    def test_unplayed_acceptance_is_not_an_acceptance_review8_major2(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"])])
+        X = self.file({"schema": RC.LISTENING_082_SCHEMA, "role": "owner", "files": [
+            {"sha256": h("A@x"), "ref": "A@x@1", "kind": "original", "decision": "refuser"},
+            {"sha256": h("A@x-test"), "ref": "A@x-at-1__plys", "kind": "candidat", "decision": "accepter", "plays": 0, "passagePlays": 0}]})
+        S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
+            {"sha256": h("A@x-test"), "ref": "A@x@1", "newRef": "A@x@5", "status": "UNVERIFIED", "replacesSha256": h("A@x")}]})
+        code, doc = self.run_tool(L, [S], [X], out="unplayed")
+        self.assertEqual(code, 0)
+        a = self.row(doc, "2026-09-01")
+        self.assertFalse(a["ready"])           # the adopted bytes were accepted without playback: pending, not ready
+        self.assertIn("candidat:unplayed_accept", [i for i in doc["inputs"] if i.get("role") == "listening"][0]["humanDecisions"])
 
 
 class RefusalTest(Base):
