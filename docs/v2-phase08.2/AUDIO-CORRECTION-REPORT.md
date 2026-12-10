@@ -195,6 +195,40 @@ worktree):
   - A first run failed 48/54 with `builder_dirty` (an untracked `node_modules` link inside the worktree). It was fixed
     by resolving modules from outside the worktree and rerun.
 
+### 4b. Fresh-context review of 75c3ef1 (coordinator, 2026-12-10): fixes
+
+The review found no BLOCKER or MAJOR issue. Each fix below is a separate commit with tests.
+
+1. **« pas plus de / que »** now follow the quantity / comparison classes, [plys] (rules `teka-rules/2026.12.10-p082.2`).
+   - 0 corpus occurrences: requests of p082b vs p082c are identical over the 4,726 texts.
+   - So no regeneration was needed.
+2. **Discarded-override check and occurrence spans** compare whole tokens. A substring search had let a requested
+   « ply » pass on « plys ».
+   - The corpus check places every word.
+   - The regenerated « plus » spans were all exact tokens, so the recorded spans stand.
+3. **Request-diff provenance.**
+   - Script: `docs/v2-phase08.2/tools/request-diff.sh`, which is the exact `run.sh`.
+   - Comparison: `tools/compare_dumps.py`.
+   - Rerun at 1644363: 4,726 items, 0 errors, **146** changed, **0** in the 07-D set, **0** in the 07-D.1 candidates
+     (`speech/request-diff/summary-p082c.json`).
+4. **Historical-store check.** `assert_new_file` reads `tools/audio-prep/config/historical-stores.json`.
+   - The config lists 20 roots: the month library media roots, the 07-C / 07-D.1 media roots, the Phase 08 readiness
+     builds store, the 07-B…07-D narration stores and the Phase 08 correction stores. They hold 5,650 files.
+   - A missing root or an unknown layout stops the render (fail closed).
+   - Tested: every batch file is covered.
+   - Post-hoc check: 0 of the 218 regenerated files exist in any historical root.
+5. **Speech-state model wired.** See FRENCH-SPEECH-ARCHITECTURE.md §3.
+   - The three decision runs were re-decided from cached evidence (no new audio).
+   - The earlier files were kept as `*-v1-superseded`.
+   - The decisions are identical: 0 state problems. « plus » occurrence states: 113 acoustic_pass, 25 acoustic_uncertain.
+   - Bind and builder dry run rerun at 74ea9e4: **216 bound, 86 lessons, 54/54 PASS**.
+   - A first rerun hit `builder_dirty`, because a source edit was uncommitted while it ran. It was rerun on the clean
+     tree.
+6. **`acoustics.py`** (probe only) asserts its IDs and refuses unknown symbols.
+
+Each decision now records two commits: the verifier commit that produced the evidence (fe671da / bd23d5b / ea38698)
+and the verifier tools at decision time (306cbe9).
+
 ## 5. Versions: never one id@version for two byte sets (m5)
 
 - `teka_audio/versions.py` loads every known render (Phase 08 batch, `corrections/`, `liaison-forbidden/`). It found
@@ -251,4 +285,6 @@ worktree):
 | delta | `speech/regen-delta/pipeline-exit.txt` | exit 0; 10 renders |
 | combined bind + builder dry run | `speech/regen-combined/builder-run/exit` | 54/54 PASS |
 | prosody samples | `speech/prosody/prosody-samples.json` | 12 files (4 per preset), not applied |
-| container tests | `speech/checks/checks/tests-p082-final2-exit.txt` | see the final handback |
+| container tests | `speech/checks/checks/tests-p082-review-exit.txt` | 171 run, OK, 13 skipped (07-B.1 / 07-C packages and repo docs not mounted) |
+| request diff rerun (p082.2) | `speech/request-diff/exit-p082c.txt`, `summary-p082c.json` | 146 / 0 / 0 |
+| corpus alignment check | `speech/checks/alignment-check.json` | 0 unplaced, 0 discarded |
