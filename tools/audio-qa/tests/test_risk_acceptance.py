@@ -497,11 +497,11 @@ class RealDrawAndCli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             mp, ep = Path(d) / "m.json", Path(d) / "e.json"
             mp.write_text(json.dumps(man)); ep.write_text(json.dumps({"schema": "teka-v2-listening-083-decisions/1", "files": []}))
-            r = self.run_cli("tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", str(mp), "--export", str(ep))
+            r = self.run_cli("tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", str(mp), "--export", str(ep), "--no-ledger")
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("REFUSED", r.stderr)
             r = self.run_cli("tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", str(self.EV / "sample-preview.json"),
-                             "--export", str(ep))
+                             "--export", str(ep), "--no-ledger")
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("NOT ACCEPTED", r.stdout)
             r = self.run_cli("tools/audio-qa/scripts/acceptance_sample.py", "draw", "--record", "docs/v2-phase08.3/sampling/freeze-v3.json",
@@ -574,3 +574,14 @@ class Registry(unittest.TestCase):
         self.assertIn("manifestSha256", E_.check_registry(man, b"other", "D"))
         state["head"] = [dict(entry, drawnAt="later")]                         # any other change since first commit
         self.assertIn("changed since", E_.check_registry(man, mb, "D"))
+
+
+class EvaluatorCliLedger(unittest.TestCase):
+    """Review #4 MINOR-6: the evaluator refuses to run without --ledger or an explicit --no-ledger."""
+    def test_ledger_flag_required(self):
+        import subprocess
+        root = Path(__file__).resolve().parents[3]
+        r = subprocess.run([sys.executable, "tools/audio-qa/scripts/acceptance_evaluate.py", "--manifest", "x", "--export", "y"],
+                           capture_output=True, text=True, cwd=str(root))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--ledger", r.stderr)
