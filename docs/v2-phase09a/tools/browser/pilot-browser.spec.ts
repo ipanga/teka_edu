@@ -145,6 +145,7 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   /* 1. registration, confirmation, sign-in, household */
   const email = `p09a.${project}.${Date.now().toString(36)}@exemple.test`;
   await page.goto(`${BASE}/inscription`);
+  await page.waitForLoadState("networkidle"); // forms are filled once hydrated (BiDi Firefox types before hydration otherwise)
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
@@ -154,10 +155,12 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   await page.goto(await mailLink(request, email));
   await expect(page.getByRole("heading", { name: "Adresse confirmée" })).toBeVisible();
   await page.goto(`${BASE}/connexion`);
+  await page.waitForLoadState("networkidle"); // forms are filled once hydrated (BiDi Firefox types before hydration otherwise)
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Se connecter" }).click();
   await expect(page).toHaveURL(/\/bienvenue$/);
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Nom du foyer (facultatif)").fill(`Foyer FICTIF ${project}`);
   await page.getByRole("button", { name: "Créer mon foyer" }).click();
   await expect(page.getByRole("heading", { name: "Votre foyer est prêt" })).toBeVisible();
@@ -172,6 +175,7 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   const kids: Record<Grade, string> = { PS: "", MS: "", GS: "" };
   for (const [g, name] of [["PS", "Ama"], ["MS", "Bilo"], ["GS", "Cimi"]] as const) {
     await page.goto(`${BASE}/app/enfants/ajouter`);
+    await page.waitForLoadState("networkidle");
     await page.getByLabel("Prénom d’usage ou surnom").fill(name);
     await page.locator("label.choice", { hasText: LEVEL[g] }).click();
     await page.getByRole("button", { name: "Créer le profil" }).click();
