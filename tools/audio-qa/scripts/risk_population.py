@@ -308,6 +308,7 @@ def main(argv=None):
                       "supersededBy": None if ad["bindable"] else "NOT BINDABLE (byte-pinned pilot lesson; new edition needed)",
                       "plus": [], "spans": [], "ownerHistory": oh, "ownerCurrent": facts["owner_current"], **c})
 
+    raised = risk.unify_shared_bytes(items)   # 1.2.0: one category per sha256
     # files: verify bytes + durations (per unique sha)
     dur, bad = {}, []
     for it in items:
@@ -336,6 +337,7 @@ def main(argv=None):
         for it in items:
             f.write(json.dumps(it, ensure_ascii=False, sort_keys=True) + "\n")
     counts = summarize(items)
+    counts["itemsRaisedBySharedBytes"] = raised
     counts.update({"classifier": risk.VERSION, "inputsSha256": in_sha, "outOfPopulation": len(oop),
                    "hashVerified": not a.no_hash})
     json.dump(counts, open(out / "counts.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

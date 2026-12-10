@@ -1,5 +1,6 @@
 """Phase 08.3 pure tests: risk classifier + acceptance statistics (known values).
 Run: python3 -m unittest discover -s tests -t .   (from tools/audio-qa)"""
+import json
 import sys
 import unittest
 from fractions import Fraction
@@ -289,3 +290,20 @@ class Evaluator(unittest.TestCase):
         d = S.latest_decisions(ex)
         self.assertEqual(d["x"][0], "refuser")
         self.assertIsNone(d["y"][0])
+
+
+class SharedBytes(unittest.TestCase):
+    def test_one_category_per_sha(self):
+        its = [{"key": "X-POS@1", "sha256": "s", "category": "A", "group": "A-CLEAN", "reasons": ["A.auto_pass"]},
+               {"key": "Y-POS@1", "sha256": "s", "category": "D", "group": "D-FULL", "reasons": ["D.articulation:positive"]},
+               {"key": "Z@1", "sha256": "t", "category": "B", "group": "B-NUM", "reasons": ["B.number"]}]
+        self.assertEqual(risk.unify_shared_bytes(its), 1)
+        self.assertEqual((its[0]["category"], its[0]["group"]), ("D", "D-FULL"))
+        self.assertEqual(its[0]["reasons"][0], "D.same_bytes_as:Y-POS@1")
+        self.assertEqual(its[2]["category"], "B")
+
+    def test_population_has_no_sha_in_two_categories(self):
+        p = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/population/counts.json")
+        if not p.is_file():
+            self.skipTest("population absent")
+        self.assertEqual(json.load(open(p))["sha256InSeveralCategories"], 0)

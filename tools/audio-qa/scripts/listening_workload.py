@@ -138,16 +138,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rv = Path(a.review)
     items = [json.loads(l) for l in open(rv / "population" / "population.jsonl", encoding="utf-8")]
-    man = json.load(open(rv / "sampling" / "sample-manifest.json", encoding="utf-8"))
+    man = json.load(open(rv / "sampling-v2" / "sample-preview.json", encoding="utf-8"))
     paces = [pace(p) for p in (a.export or EXPORTS)]
     spd = sorted({51.0, 29.0})
     plays = 1.44
     full, ship = dispositions(items, man["frameSets"]["sept-jan"]["groups"])
     pil, pship = dispositions(items, man["frameSets"]["pilot-0901-0911"]["groups"], PILOT)
     superseded = [i for i in items if i.get("supersededBy")]
-    out = {"schema": "teka-p083-listening-workload/1",
+    out = {"schema": "teka-p083-listening-workload/2", "sampleDraw": man.get("drawKind"),
            "notice": "Counts MEASURED from the frozen population; hours PROJECTED from measured owner pace. No agent "
-                     "listened. Sampling is a proposal, not approved.",
+                     "listened. Sampling is a proposal, not approved. Sample sizes are fixed by the frozen plan; which files are drawn comes from the PREVIEW draw until the owner phrase is given.",
            "ownerPace": paces, "secondsPerDecisionUsed": spd, "playsPerFileUsed": plays,
            "superseded": {"items": len(superseded), "uniqueSha256": len({i['sha256'] for i in superseded})},
            "scenario1_pilot": dict(tally(pil, spd, plays), window=PILOT, lessons=len({i["lessonKey"] for i in pship}),

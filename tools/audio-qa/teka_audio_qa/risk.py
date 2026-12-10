@@ -34,10 +34,12 @@ Input: one ``facts`` dict per item (built by ``scripts/risk_population.py`` from
     regen                None | {decision: AUTO_PASS|FOCUSED_REVIEW|FAIL, plus_verdicts: [..], intended_verified: bool|None}
 """
 
-VERSION = "teka-risk-classifier/1.1.0 (p083, 2026-12-10)"
+VERSION = "teka-risk-classifier/1.2.0 (p083, 2026-12-10)"
 # 1.1.0 (independent review #2): MAJOR-1 every role of a scored LAN.PHON / LAN.LET / ART.SND activity and every
 #        LAN.ARTIC clip is D; MINOR-1 conflicting automatic « plus » evidence (LR-PLUS phone_added / phone_substituted
 #        finding while the verifier says PASS) is C.
+# 1.2.0 (same day, before any definitive draw): one category per file (unify_shared_bytes): identical bytes used in a
+#        D slot and in ordinary slots were in D-FULL and in an A/B frame at the same time (4 files, found on rebuild).
 
 CATEGORY_ORDER = ("D", "C", "B", "A")
 CATEGORY_LABEL = {
@@ -229,3 +231,23 @@ def classify(facts):
     reasons = reasons_of(facts)
     cat = category_of(reasons)
     return {"category": cat, "group": group_of(cat, reasons), "reasons": reasons, "classifier": VERSION}
+
+
+def unify_shared_bytes(items):
+    """1.2.0: one category per file. The same bytes (sha256) can serve several slots (a generic « Bravo ! » used in an
+    articulation activity and in an ordinary one). Every slot of a file takes the highest category among its slots, so
+    a file that must be listened in full (C/D) is never also put in an A/B sampling frame. Adds the reason
+    ``<cat>.same_bytes_as:<key>``. Mutates and returns the number of items raised."""
+    order = {"D": 0, "C": 1, "B": 2, "A": 3}
+    by = {}
+    for it in items:
+        by.setdefault(it["sha256"], []).append(it)
+    raised = 0
+    for its in by.values():
+        top = min(its, key=lambda i: (order[i["category"]], i["key"]))
+        for it in its:
+            if order[it["category"]] > order[top["category"]]:
+                it["category"], it["group"] = top["category"], top["group"]
+                it["reasons"] = ["%s.same_bytes_as:%s" % (top["category"], top["key"])] + it["reasons"]
+                raised += 1
+    return raised

@@ -109,7 +109,7 @@ def main(argv=None):
 
     popb = (rv / "population" / "population.jsonl").read_bytes()
     items = [json.loads(l) for l in popb.decode().splitlines()]
-    man = json.load(open(rv / "sampling" / "sample-manifest.json", encoding="utf-8"))
+    man = json.load(open(rv / "sampling-v2" / "sample-preview.json", encoding="utf-8"))
     wl = json.load(open(rv / "workload" / "workload.json", encoding="utf-8"))
     by_sha = {}
     for it in items:
@@ -131,8 +131,10 @@ def main(argv=None):
                 "objective": it["objective"], "category": it["category"], "group": it["group"],
                 "reasons": it["reasons"], "spans": it["spans"], "plus": it["plus"], "durationS": it["durationS"],
                 "qaStatus": it["qaStatus"], "preDecisions": it["ownerHistory"],
-                "supersededBy": it.get("supersededBy"), "original": it.get("replacesSha256"),
+                "supersededBy": it.get("supersededBy"), "original": it.get("replacesSha256"), "renderId": it.get("renderId"),
                 "pilot": PILOT[0] <= it["date"] <= PILOT[1]}
+    SW = ("échantillon d’APERÇU (tirage non définitif, ne compte pas pour l’acceptation)"
+          if man.get("mode") != "definitive" else "échantillon définitif")
     rank = {"D": 0, "C": 1, "B": 2, "A": 3}
     ship = [i for i in items if not i.get("supersededBy")]
     for it in sorted(ship, key=lambda i: (rank[i["category"]], i["date"], i["key"])):
@@ -149,17 +151,20 @@ def main(argv=None):
         if pilot and full:
             pr, why = 1, "Pilote : écoute complète (catégorie %s)" % it["category"]
         elif pilot and st_p == 1:
-            pr, why = 2, "Pilote : échantillon, étape 1 (%s)" % it["group"]
+            pr, why = 2, "Pilote : %s, étape 1 (%s)" % (SW, it["group"])
         elif pilot and st_p == 2:
-            pr, why = 3, "Pilote : échantillon, étape 2 (%s)" % it["group"]
+            pr, why = 3, "Pilote : %s, étape 2 (%s)" % (SW, it["group"])
         elif full:
             pr, why = 4, "Septembre–janvier : écoute complète (catégorie %s)" % it["category"]
         elif st_a == 1:
-            pr, why = 5, "Septembre–janvier : échantillon, étape 1 (%s)" % it["group"]
+            pr, why = 5, "Septembre–janvier : %s, étape 1 (%s)" % (SW, it["group"])
         elif st_a == 2:
-            pr, why = 6, "Septembre–janvier : échantillon, étape 2 (%s)" % it["group"]
+            pr, why = 6, "Septembre–janvier : %s, étape 2 (%s)" % (SW, it["group"])
         else:
             pr, why = 7, "Déjà décidé par vous (affiché pour mémoire)"
+        if it["kind"] == "adopted":
+            why = ("Version adoptée : octets que vous avez acceptés, repris à l’identique (rendu %s)%s"
+                   % (it.get("renderId"), " ; demande [plˌy] (accent secondaire), pas [plyː]" if str(it.get("renderId", "")).endswith("__plySEC") else ""))
         if oc and oc not in POS:
             why = "Vous avez refusé ces octets : une nouvelle version est nécessaire (lecture seule)"
         files[s] = file_entry(s, it)
@@ -174,37 +179,94 @@ def main(argv=None):
               "why": "Version régénérée (%s) à la place de la version actuelle" % files[q["sha256"]]["ref"]}
              for q in queue if files[q["sha256"]]["original"]]
 
+    def pre(sha):
+        return (by_sha.get(sha) or [{}])[0].get("ownerHistory", [])
+
+    def ent(sha, fp, text, ref, grade, why, note="", original=None, before_label=None, after_label=None, extra=None):
+        if not sha or not fp:
+            die("ligne parole sans sha256/fichier : " + str(ref))
+        e = {"sha256": sha, "src": audio.put(fp, sha), "text": text or "", "ref": ref or sha[:12], "grade": grade or "",
+             "why": why or "", "note": note or "", "preDecisions": pre(sha)}
+        if before_label:
+            e["beforeLabel"] = before_label
+        if after_label:
+            e["afterLabel"] = after_label
+        if original:
+            osha, ofile, oref, otext, opre = original
+            e["original"] = {"sha256": osha, "src": audio.put(ofile, osha), "text": otext or e["text"], "ref": oref or osha[:12],
+                             "preDecisions": pre(osha) + (opre or [])}
+        e.update(extra or {})
+        return e
+
+    def form(x):
+        return "[" + x + "]" if x else "?"
+
+    def adapt_compare5(d, root):
+        rows = []
+        for r in d["rows"]:
+            o = r["original"]
+            pol = ", ".join("%s → %s" % (p["contextClass"], form(p["policyForm"])) for p in r.get("policy", []))
+            for c in r["candidates"]:
+                verd = ", ".join("%s %s" % (form(p.get("decided")), p.get("verdict")) for p in c.get("plus", []))
+                rows.append(ent(c["sha256"], c["file"], r["text"], c["ref"], r["grade"],
+                                "COMPARE : %s (rôle %s). %s" % (r["ref"], r["role"], r.get("question", "")),
+                                "Règle : %s. Demandé : %s. Mesure automatique du nouveau fichier : %s ; statut %s %s. "
+                                "Vous aviez accepté l’original (%s)." % (
+                                    pol, ", ".join(form(p.get("requested")) for p in c.get("plus", [])), verd or "aucune",
+                                    c.get("qaStatus"), "(" + ", ".join(c.get("critical") or []) + ")" if c.get("critical") else "",
+                                    "[ply]"),
+                                original=(o["sha256"], o["file"], r["ref"], r["text"], []),
+                                before_label="Original accepté par vous ([ply])", after_label="Nouvelle version demandée [plys] (à juger)",
+                                extra={"choices": r.get("choices"), "autoStatus": c.get("qaStatus")}))
+        return rows, d.get("notice", "") + (" " + d["sameBytes"] if d.get("sameBytes") else "")
+
+    def adapt_plyy(d, root):
+        rows = []
+        for r in d["samples"]:
+            bf, af = r["before"], r["after"]
+            rows.append(ent(af["sha256"], af["file"], r["text"], af["ref"], r["grade"],
+                            "« plus » de négation (%s, %s). %s" % (r["contextClass"], r["context"], d.get("question", "")),
+                            "Après : demandé %s, mesure automatique %s (%s). Avant : demandé %s, mesuré %s (%s). "
+                            "La forme [plyː] n’a jamais été entendue par vous." % (
+                                form(af.get("request")), form((af.get("verifier") or {}).get("decided")),
+                                (af.get("verifier") or {}).get("verdict"), form(bf.get("request")),
+                                form((bf.get("verifier") or {}).get("decided")), (bf.get("verifier") or {}).get("verdict")),
+                            original=(bf["sha256"], bf["file"], r["ref"], r["text"], bf.get("ownerDecisions")),
+                            before_label="Avant : demandé %s" % form(bf.get("request")),
+                            after_label="Après : demandé %s (jamais entendu par vous, à juger)" % form(af.get("request")),
+                            extra={"autoStatus": af.get("qaStatus")}))
+        ev = "; ".join("%s : %s → %s" % (e["renderId"].rsplit("__", 1)[-1], form(e["forcedForm"]), e["decision"])
+                       for e in d.get("existingHumanEvidence", []))
+        return rows, d.get("warning", "") + " Vos décisions déjà données sur des rendus « plus » : " + ev + "."
+
+    def adapt_names(d, root):
+        rows = []
+        for r in d["files"]:
+            rows.append(ent(r["sha256"], str(root / r["src"]), r["text"], "Prénom « %s »" % r["name"], r["grade"],
+                            r.get("question", ""),
+                            "Prononciation demandée [%s] ; %d occurrence(s) dans %d fichier(s). Fichier de TEST : la "
+                            "décision ne vaut que pour ces octets (sha256)." % (r.get("ipa"), r.get("occurrences", 0), r.get("items", 0)),
+                            after_label="Prénom « %s » (à juger)" % r["name"],
+                            extra={"name": r["name"], "exportSchemaSpeech": d.get("exportSchema")}))
+        return rows, d.get("notice", "")
+
+    ADAPT = {"compare5": adapt_compare5, "plyy": adapt_plyy, "names": adapt_names}
     speech = {}
     for key, rel in SPEECH.items():
         path = Path(a.speech_root) / rel
-        got = speech_rows(path)
-        if got is None:
+        if not path.is_file():
             speech[key] = {"status": "en préparation", "path": str(path), "rows": []}
             continue
-        rows, meta = got
-        out_rows = []
-        for r in rows:
-            sha, fp = r.get("sha256"), r.get("file")
-            if not sha or not fp:
-                die("ligne sans sha256/file dans " + str(path))
-            ent = {"sha256": sha, "src": audio.put(fp, sha), "text": r.get("text", ""), "ref": r.get("ref") or r.get("label") or sha[:12],
-                   "grade": r.get("grade", ""), "why": r.get("why") or r.get("label") or "",
-                   "preDecisions": (by_sha.get(sha) or [{}])[0].get("ownerHistory", [])}
-            o = r.get("original") if isinstance(r.get("original"), dict) else None
-            osha = (o or {}).get("sha256") or r.get("originalSha256")
-            ofile = (o or {}).get("file") or r.get("originalFile")
-            if osha and ofile:
-                ent["original"] = {"sha256": osha, "src": audio.put(ofile, osha), "text": (o or {}).get("text", ent["text"]),
-                                   "ref": (o or {}).get("ref", osha[:12]),
-                                   "preDecisions": (by_sha.get(osha) or [{}])[0].get("ownerHistory", [])}
-            out_rows.append(ent)
-        speech[key] = {"status": "prêt", "path": str(path), "sha256": h(path.read_bytes()), "rows": out_rows,
-                       "notice": meta.get("notice", "")}
+        d = json.load(open(path, encoding="utf-8"))
+        out_rows, notice = ADAPT[key](d, path.parent)
+        speech[key] = {"status": "prêt", "path": str(path), "sha256": h(path.read_bytes()), "schema": d.get("schema"),
+                       "rows": out_rows, "notice": notice}
 
     s1 = wl["scenario1_pilot"]
     s2 = wl["scenario2_septjan"]
     data = {"schema": "teka-audioqa-083-site/1", "populationSha256": h(popb), "framesSha256": man["framesSha256"],
             "seed": man["seed"], "classifier": risk.VERSION, "sampleStatus": man["status"],
+            "sampleDraw": man.get("drawKind"), "samplePreview": man.get("mode") != "definitive",
             "notice": "Résultats automatiques uniquement. Aucun agent n’a écouté ces fichiers. Une catégorie de risque "
                       "n’est pas un verdict ; un échantillon ne prouve jamais que chaque enregistrement est correct. "
                       "Le plan par échantillons est une PROPOSITION, non approuvée.",
