@@ -2,7 +2,7 @@
 """LOCAL DRY RUN ONLY (Phase 08.2 speech): bind the selectively regenerated narration (new versions) into candidate
 lesson editions. Adapted from docs/v2-phase08/audioqa/tools/bind-candidates.py (same lesson-file edit and checks).
 
-    python3 -I bind-regen.py <worktree> <regen evidence dir> <out dir (new)>
+    python3 -I bind-regen.py <worktree> <regen dir>[,<regen dir>...] <out dir (new)>
 
 Status of every bound file: built_unapproved. The worktree is only read.
 """
@@ -20,20 +20,24 @@ def load(p):
 
 
 def main(wt, ev, out):
-    wt, ev, out = Path(wt), Path(ev), Path(out)
+    evs = [Path(x) for x in ev.split(",")]
+    wt, out = Path(wt), Path(out)
     if out.exists():
         sys.exit("out exists")
     # Phase 08.2: regenerated items (decisions-a1/a2.jsonl, regen_decide.py). Eligible: AUTO_PASS or FOCUSED_REVIEW
     # (FAIL never bound). Per media id: the first non-FAIL attempt (each attempt has its own version).
     bound, refused = {}, []
     by = defaultdict(list)
-    for a in (1, 2):
-        p = ev / ("decisions-a%d.jsonl" % a)
-        if p.exists():
-            for e in load(p):
-                by[e["ref"].rsplit("@", 1)[0]].append(dict(e, renderFile=str(ev / e["file"]), status=e["decision"],
-                                                           loop="p082-selective"))
+    for evd in evs:  # several regeneration dirs (main run + delta); each item appears in exactly one
+        for a in (1, 2):
+            p = evd / ("decisions-a%d.jsonl" % a)
+            if p.exists():
+                for e in load(p):
+                    by[e["ref"].rsplit("@", 1)[0]].append(dict(e, renderFile=str(evd / e["file"]), status=e["decision"],
+                                                               loop="p082-selective:" + evd.name))
     for mid, cs in sorted(by.items()):
+        if len({c["loop"] for c in cs}) > 1:
+            sys.exit("media %s regenerated in two runs: refusing to choose" % mid)
         ok = sorted([c for c in cs if c["status"] != "FAIL"], key=lambda c: c["attempt"])
         if ok:
             bound[mid] = ok[0]
