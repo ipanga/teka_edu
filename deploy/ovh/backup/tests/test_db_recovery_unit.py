@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline unit tests of teka_db_recovery.py (no Docker, no database, no network). Real ssh-keygen for signatures."""
+import hashlib
 import json
 import os
 import re
@@ -26,6 +27,63 @@ def wr(path, data):
 
 
 BROKER_SRC = rd(os.path.join(BK, "teka_db_recovery.py"))
+
+# R61 (Phase 08.2): reviewed allowlist replacing the bare 46b9e7d pin. See test_frozen_migrations_unchanged_by_this_branch.
+FROZEN_COMMIT = "46b9e7d658ce1d95723aea5e09be4308e3840384"
+FROZEN_46B9E7D_COUNT = 48  # every file under src/server/db/migrations at 46b9e7d except meta/_journal.json
+FROZEN_46B9E7D_DIGEST = "d49719f238ab7abde9f1237f861e6e4b13d9a6143707b358e75e0fc0fe1d9a79"  # sha256 of sorted "<sha256> <path>\n"
+FROZEN_46B9E7D_JOURNAL_ENTRIES = 24
+FROZEN_46B9E7D_JOURNAL_DIGEST = "5a6a4d8c57b6006db21321179ef334e6c5aba0952a8e8b0535e7e1426036283e"  # compact sorted JSON of entries[:24]
+FROZEN_V2_ALLOWLIST = {
+    "0024_v2_foundations.sql": "ed142241b7a12394480858e7ad027fcef33b7d608d4045b2b6d253a83708e00e",
+    "0025_v2_pilot.sql": "76d5bdb2a2afc65c758778f637071670d4e365deb6137f30ccc406e01058eeb0",
+    "0026_v2_release.sql": "cfd6a59128d79508d48f7f3c8c60bacdb9824c7fd79bbd38c55e16d05526d147",
+    "0027_v2_calendar_learning_days.sql": "234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab",
+    "0028_v2_resume_and_history.sql": "3d778a768ba19e01b9bbee36a555dc1165b8ed26b22bb922d16b80c820bd44e9",
+    "0029_v2_security_admin.sql": "4866d740ad9db9378c3d87839bd03917f16d9b6a35f05f4e07b4bee62576bb7d",
+    "0030_v2_superadmin_console.sql": "af1283d7fc9dce24091208af3da4f2198a8db7a19b4ae92241c418f59f07c0e1",
+    "0031_v2_not_assessed.sql": "d436cf7c8a191477db9af71436e95079370920cd4de88ad662c57f4abe86034d",
+    "meta/0024_snapshot.json": "077e03a7e69289e86a9d4084cbf7a723585329989ccf7e3c87814bc16d2527a5",
+    "meta/0025_snapshot.json": "825310d716ca5b471c979f810c46e443a15b6f8f00ea39a5b63430ccc2787f00",
+    "meta/0026_snapshot.json": "93b7b22049e14cbea6914e1c4af8baa6021e5d8f6124769e6109ccfb4e845f20",
+    "meta/0027_snapshot.json": "f6b52f3a34e9c7a91c0502be2ddeb3bdd6d7f6ffa30b756c820a6779f8078403",
+    "meta/0028_snapshot.json": "811e304d1322ba5f227467818d8bd3655c44069c9107255bdf6b78763e62d36a",
+    "meta/0029_snapshot.json": "a0039c25fbbe41d9d8e38ce6e13c5e2b19788e6d0e9842f3334e53306aa47c64",
+    "meta/0030_snapshot.json": "f9bf39fd5d1f7ff9062dd2c592d822e508ea90266aa8464887e91018c53e58d7",
+    "meta/0031_snapshot.json": "5dd1933d43b2444fe234274aeba4fee879cc67db66f51a6b89fb020c2f9bb96f",
+    "meta/_journal.json": "9a90af6bcb5952bcb6e4840fcd2f16f5a7535ca8ebf6cc3f6415b5528b6116f3",
+}
+
+
+def migration_tree_digests(mig):
+    have = {}
+    for root, _dirs, files in os.walk(mig):
+        for name in files:
+            path = os.path.join(root, name)
+            have[os.path.relpath(path, mig).replace(os.sep, "/")] = hashlib.sha256(rd(path, "rb")).hexdigest()
+    have["@journal"] = rd(os.path.join(mig, "meta", "_journal.json")) if "meta/_journal.json" in have else ""
+    return have
+
+
+def frozen_migration_problems(have):
+    problems = []
+    frozen = {k: v for k, v in have.items() if k not in FROZEN_V2_ALLOWLIST and k != "@journal"}
+    lines = "".join("%s %s\n" % (frozen[k], k) for k in sorted(frozen))
+    if len(frozen) != FROZEN_46B9E7D_COUNT or hashlib.sha256(lines.encode()).hexdigest() != FROZEN_46B9E7D_DIGEST:
+        problems.append("frozen_set_changed")
+    for rel, sha in sorted(FROZEN_V2_ALLOWLIST.items()):
+        if have.get(rel) != sha:
+            problems.append("v2_changed:" + rel)
+    try:
+        entries = json.loads(have["@journal"])["entries"]
+    except (ValueError, KeyError, TypeError):
+        return problems + ["journal_unreadable"]
+    prefix = json.dumps(entries[:FROZEN_46B9E7D_JOURNAL_ENTRIES], sort_keys=True, separators=(",", ":"))
+    if hashlib.sha256(prefix.encode()).hexdigest() != FROZEN_46B9E7D_JOURNAL_DIGEST:
+        problems.append("journal_prefix_changed")
+    if [e.get("tag") for e in entries[FROZEN_46B9E7D_JOURNAL_ENTRIES:]] != sorted(k[:-4] for k in FROZEN_V2_ALLOWLIST if k.endswith(".sql")):
+        problems.append("journal_v2_tags_changed")
+    return problems
 
 
 def toc(*entries):
@@ -127,10 +185,61 @@ class TestStaticSafety(unittest.TestCase):
         self.assertEqual(b.RESET_TTL_SECONDS, 1800)
 
     def test_frozen_migrations_unchanged_by_this_branch(self):
-        r = subprocess.run(["git", "-C", REPO, "diff", "--name-only", "46b9e7d658ce1d95723aea5e09be4308e3840384", "--", "src/server/db/migrations"],
+        """The broker (d3ac6c4) builds its trusted reference from the exact migrations and claims "no new migration".
+        Introduced as `git diff 46b9e7d -- src/server/db/migrations` must be empty. Phase 08.2 (R61) replaces the pin
+        with an explicit, reviewed allowlist: the 46b9e7d set byte-for-byte (48 files, 0000-0023 + snapshots), the
+        46b9e7d journal entries unchanged as a prefix, and ONLY the reviewed V2 migrations 0024-0031 (+ snapshots and
+        the journal) pinned by sha256. Any other change, addition or removal still fails. The 0030 / 0031 pins equal
+        V2_SUPERADMIN_MIGRATION / V2_NOT_ASSESSED_MIGRATION in scripts/db/production/production-db.ts; all 17 pins
+        are identical at v2-phase07d1-candidate (79bbfdf) and v2-phase08.1-candidate (ddd2baf)."""
+        have = migration_tree_digests(os.path.join(REPO, "src", "server", "db", "migrations"))
+        self.assertEqual(frozen_migration_problems(have), [])
+        # Cross-check with Git when the frozen commit is available: only the allowlisted paths differ from it.
+        r = subprocess.run(["git", "-C", REPO, "diff", "--name-only", FROZEN_COMMIT, "--", "src/server/db/migrations"],
                            capture_output=True, text=True)
         if r.returncode == 0:
-            self.assertEqual(r.stdout.strip(), "")
+            changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
+            self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST))
+
+    def test_frozen_migrations_allowlist_refuses_other_changes(self):
+        """The allowlist check itself, on a copy: a tampered V2 file, an unlisted extra migration, a changed frozen
+        file, a removed V2 file and a rewritten 46b9e7d journal entry are each refused."""
+        mig = os.path.join(REPO, "src", "server", "db", "migrations")
+        self.assertEqual(len(FROZEN_V2_ALLOWLIST), 17)
+        prod = rd(os.path.join(REPO, "scripts", "db", "production", "production-db.ts"))
+        for tag in ("0030_v2_superadmin_console.sql", "0031_v2_not_assessed.sql"):
+            self.assertIn('hash: "%s"' % FROZEN_V2_ALLOWLIST[tag], prod)
+        d = tempfile.mkdtemp(prefix="teka-dbrec-mig.")
+        try:
+            def fresh():
+                t = os.path.join(d, "m")
+                shutil.rmtree(t, ignore_errors=True)
+                shutil.copytree(mig, t)
+                return t
+            self.assertEqual(frozen_migration_problems(migration_tree_digests(fresh())), [])
+            t = fresh()
+            with open(os.path.join(t, "0031_v2_not_assessed.sql"), "a") as fh:
+                fh.write("\n-- x\n")
+            self.assertIn("v2_changed:0031_v2_not_assessed.sql", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            wr(os.path.join(t, "0032_extra.sql"), "SELECT 1;\n")
+            self.assertIn("frozen_set_changed", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            with open(os.path.join(t, "0023_production_purpose.sql"), "a") as fh:
+                fh.write(" ")
+            self.assertIn("frozen_set_changed", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            os.remove(os.path.join(t, "0027_v2_calendar_learning_days.sql"))
+            self.assertIn("v2_changed:0027_v2_calendar_learning_days.sql", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            j = json.loads(rd(os.path.join(t, "meta", "_journal.json")))
+            j["entries"][3]["when"] += 1
+            wr(os.path.join(t, "meta", "_journal.json"), json.dumps(j, indent=2))
+            probs = frozen_migration_problems(migration_tree_digests(t))
+            self.assertIn("journal_prefix_changed", probs)
+            self.assertIn("v2_changed:meta/_journal.json", probs)
+        finally:
+            shutil.rmtree(d)
 
 
 class TestRecords(unittest.TestCase):
