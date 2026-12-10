@@ -56,11 +56,13 @@ class Base(unittest.TestCase):
         return self.file({"schema": RC.LISTENING_SCHEMA, "role": role, "exportedAt": "2026-12-10T00:00:00Z",
                           "files": rows})
 
-    def run_tool(self, lessons, audio=(), listening=(), decisions=(), out="out", ambiguous=()):
+    def run_tool(self, lessons, audio=(), listening=(), decisions=(), out="out", ambiguous=(), historical=()):
         argv = ["--lessons", lessons, "--generated-at", "2026-12-10", "--out", os.path.join(self.tmp, out + ".json"),
                 "--out-md", os.path.join(self.tmp, out + ".md")]
         for x in ambiguous:
             argv += ["--ambiguous-refs", x]
+        for x in historical:
+            argv += ["--historical-refs", x]
         for a in audio:
             argv += ["--audio-status", a]
         for li in listening:
@@ -226,11 +228,37 @@ class AmbiguousRefTest(Base):
         self.assertFalse(self.row(doc, "2026-09-01")["inCandidateSet"])
         self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "include")
         self.assertEqual(doc["ambiguousRefs"]["candidateSetCheck"]["ambiguousInCandidateSet"], 0)
-        # Two inputs that disagree on the bytes of one ref make it ambiguous too (no list needed).
+        # Two inputs that disagree on the bytes of one ref make it ambiguous (review M1): a lesson keeps it only because
+        # it pins the sha256 (reported), and it can never serve as a replacement version (next test).
         S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
             {"sha256": h("B@x-other-bytes"), "ref": "B@x@1", "status": "AUTO_PASS"}]})
         code, doc = self.run_tool(L, [S], [], out="disagree")
-        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "exclude")
+        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "include")
+        self.assertEqual(self.row(doc, "2026-09-02")["pinnedBySha256Only"], ["B@x@1"])
+
+    def test_historical_refs_review_m1(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"]), lesson("2026-09-02", "PS", ["B@x"]), lesson("2026-09-03", "PS", ["C@x"])])
+        Hs = self.file({"schema": RC.AMBIGUOUS_SCHEMA, "scope": "historical-manifests",
+                        "refs": {"A@x@1": [h("A@x"), h("A-old")], "B@x@1": [h("B@x"), h("B-old")], "C@x@2": [h("c1"), h("c2")]},
+                        "pins": {"A@x@1": h("A@x"), "B@x@1": h("B-old")}})
+        # C@x@2 is a historically re-used ref offered as a replacement: never usable, even accepted
+        S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
+            {"sha256": h("C@x"), "ref": "C@x@1", "status": "AUTO_FAIL"},
+            {"sha256": h("c1"), "ref": "C@x@1", "newRef": "C@x@2", "status": "AUTO_PASS", "replacesSha256": h("C@x")}]})
+        H = self.listening([{"itemId": "C@x@1", "sha256": h("c1"), "where": "C@x@1:corrige#1", "decision": "accepter"}])
+        code, doc = self.run_tool(L, [S], [H], out="hist", historical=[Hs])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.row(doc, "2026-09-01")["disposition"], "include")       # pinned to the reviewed sha
+        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "exclude")       # pinned to other bytes than the pin
+        c = self.row(doc, "2026-09-03")
+        self.assertEqual((c["disposition"], c["ready"]), ("replace", False))
+        self.assertEqual(c["audioNeedingAttention"][0]["state"], "accepted_replacement_unusable")
+
+    def test_replacement_for_other_bytes_refuses_the_run_review_m4(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"])])
+        S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
+            {"sha256": h("A@x#2"), "ref": "A@x@1", "newRef": "A@x@2", "status": "AUTO_PASS", "replacesSha256": h("not-the-pin")}]})
+        self.assertEqual(self.run_tool(L, [S], out="m4")[0], 2)
 
     def test_unregistered_listening_candidate_is_not_ready(self):
         L = self.lessons([lesson("2026-09-01", "PS", ["A@x"])])

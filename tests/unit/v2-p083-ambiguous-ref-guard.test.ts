@@ -21,6 +21,9 @@ import {
   type AssembleInput,
   BuildRefused,
   calendarFacts,
+  HISTORICAL_REFS_FILE,
+  historicalRefs,
+  parseHistoricalRefs,
   LEGACY_AMBIGUOUS_REFS_FILE,
   legacyAmbiguousRefs,
   loadSourceMedia,
@@ -79,6 +82,7 @@ const input = (over: Partial<AssembleInput> = {}): AssembleInput => ({
   calendar,
   ledger: [],
   prior: [],
+  historicalRefs: { listed: new Set<string>(), pins: new Map<string, string>() }, // fictional bytes: tested separately below
   ...over,
 });
 
@@ -156,5 +160,30 @@ describe("TD-52 legacy ambiguous id@version guard", () => {
     };
     walk(path.join(ROOT, "content/v2"));
     expect(hits).toEqual([]);
+  });
+
+  it("review M1: a historically re-used ref is accepted only at its reviewed sha256 pin", async () => {
+    const first = mediaRefKey(pilotMediaUses(LESSON)[0]!.ref);
+    const pinned = pilotMediaUses(LESSON)[0]!.ref.sha256;
+    const none = { listed: new Set<string>(), pins: new Map<string, string>() };
+    // listed and pinned to the same bytes: accepted
+    expect((await assemblePackage(input({ ambiguousRefs: new Set(), historicalRefs: { listed: new Set([first]), pins: new Map([[first, pinned]]) } }))).editions).toHaveLength(1);
+    // listed, pinned to OTHER bytes: refused, though the root binds the ref consistently
+    const other = await refusal(assemblePackage(input({ ambiguousRefs: new Set(), historicalRefs: { listed: new Set([first]), pins: new Map([[first, "f".repeat(64)]]) } })));
+    expect(other.code).toBe("historical_ambiguous_ref");
+    // listed without any pin: refused
+    expect((await refusal(assemblePackage(input({ ambiguousRefs: new Set(), historicalRefs: { listed: new Set([first]), pins: new Map() } })))).code).toBe("historical_ambiguous_ref");
+    expect((await assemblePackage(input({ ambiguousRefs: new Set(), historicalRefs: none }))).editions).toHaveLength(1);
+  });
+
+  it("review M1: the committed historical list is valid, pins every listed content ref it can, and pins MED2-DEC-V-GS-1221-3-INTRO@1", () => {
+    const doc = JSON.parse(readFileSync(HISTORICAL_REFS_FILE, "utf8")) as { refs: Record<string, string[]>; pins: Record<string, string>; usedByContent: string[] };
+    const h = historicalRefs();
+    expect(h.listed.size).toBe(Object.keys(doc.refs).length);
+    for (const [ref, sha] of Object.entries(doc.pins)) expect(doc.refs[ref]).toContain(sha);
+    expect(doc.refs["MED2-DEC-V-GS-1221-3-INTRO@1"]!.length).toBeGreaterThan(1);
+    expect(h.pins.get("MED2-DEC-V-GS-1221-3-INTRO@1")).toMatch(/^[0-9a-f]{64}$/);
+    expect(() => parseHistoricalRefs(JSON.stringify({ schema: "teka-v2-ambiguous-refs/1", refs: { "A@1": ["a".repeat(64), "b".repeat(64)] }, pins: { "B@1": "a".repeat(64) } }))).toThrow(BuildRefused);
+    expect(() => parseHistoricalRefs(JSON.stringify({ schema: "teka-v2-ambiguous-refs/1", refs: {} }))).toThrow(BuildRefused);
   });
 });
