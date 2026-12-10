@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools" / "audio-qa"))
 from teka_audio_qa import sample_eval as S  # noqa: E402
+from teka_audio_qa import draw_registry as DR  # noqa: E402
 
 REGISTRY = ROOT / "docs" / "v2-phase08.3" / "sampling" / "definitive-draws.json"
 
@@ -39,8 +40,24 @@ def git(*a):
     return subprocess.run(["git", "-C", str(ROOT)] + list(a), capture_output=True, text=True)
 
 
+def repo_path(p):
+    """Review #5 item 6: repo paths in manifests are repo-relative; resolve them against ROOT. Any path error -> None."""
+    try:
+        q = Path(p)
+        q = (ROOT / q) if not q.is_absolute() else q
+        q.resolve().relative_to(ROOT.resolve())
+        return q
+    except (TypeError, ValueError, OSError):
+        return None
+
+
 def check_freeze_commit(man, record_path):
-    rel = str(Path(record_path).resolve().relative_to(ROOT))
+    q = repo_path(record_path)
+    if q is None:
+        return "freeze record path %r is not inside this repository" % (record_path,)
+    rel = str(q.resolve().relative_to(ROOT.resolve()))
+    if git("ls-files", "--error-unmatch", rel).returncode:
+        return "freeze record not tracked by git"
     if git("diff", "--quiet", "HEAD", "--", rel).returncode:
         return "freeze record differs from HEAD"
     last = git("log", "-1", "--format=%H", "--", rel).stdout.strip()
@@ -51,37 +68,59 @@ def check_freeze_commit(man, record_path):
 
 
 def registry_draws():
-    rel = str(REGISTRY.relative_to(ROOT))
-    show = git("show", "HEAD:" + rel)
-    return (json.loads(show.stdout).get("draws", []) if show.returncode == 0 else None), rel
+    show = git("show", "HEAD:" + DR.REL)
+    return (json.loads(show.stdout).get("draws", []) if show.returncode == 0 else None), DR.REL
 
 
 def check_registry(man, manifest_bytes, content_digest):
-    """Review #3 MINOR-A, review #4 MINOR-4/5: the definitive manifest must have exactly one committed registry entry
-    for its frame content, with matching seed, phraseSha256 and manifestSha256, unchanged since the commit that first
-    added it; the working-tree registry must equal HEAD."""
+    """Review #3 MINOR-A, review #4 MINOR-4/5, review #5 MINOR-R5-1: exactly one committed draw entry for the frame
+    content, matching seed / phraseSha256 / manifestSha256, unchanged since the commit that first added it, registry
+    clean; and if a phrase was pre-registered (first committed pre-registration, history included), the phrase hashes
+    to it."""
     draws, rel = registry_draws()
     if draws is None:
         return "no committed definitive-draw registry"
-    if git("diff", "--quiet", "HEAD", "--", rel).returncode:
-        return "definitive-draw registry differs from HEAD (working tree modified)"
-    hits = [e for e in draws if e.get("framesContentDigest") == content_digest]
+    why = DR.clean_state(ROOT)
+    if why:
+        return why
+    key = "drawn:" + content_digest
+    hits = [e for e in draws if e.get("drawKey") == key]
     if len(hits) != 1:
-        return "%d registry entries for this frame content (exactly 1 required)" % len(hits)
+        return "%d registry draw entries for this frame content (exactly 1 required)" % len(hits)
     e = hits[0]
     if e.get("seed") != man.get("seed"):
         return "registry seed differs from the manifest seed"
-    if e.get("phraseSha256") != h((man.get("phrase") or "").encode()):
+    ph = h((man.get("phrase") or "").encode())
+    if e.get("phraseSha256") != ph:
         return "registry phraseSha256 differs from the manifest phrase"
+    pre = DR.preregistered(ROOT, content_digest)
+    if pre and pre != ph:
+        return "manifest phrase does not hash to the pre-registered phrase sha256"
     if e.get("manifestSha256") != h(manifest_bytes):
         return "registry manifestSha256 differs from the manifest bytes"
-    first = git("log", "--all", "--reverse", "--format=%H", "-S", content_digest, "--", rel).stdout.split()
+    first = DR.first_commit_with(ROOT, key)
     if not first:
         return "no commit adds the registry entry"
-    then = git("show", first[0] + ":" + rel)
-    orig = [x for x in json.loads(then.stdout).get("draws", []) if x.get("framesContentDigest") == content_digest] if then.returncode == 0 else []
+    orig = [x for x in (DR.at_commit(ROOT, first) or {}).get("draws", []) if x.get("drawKey") == key]
     if orig != [e]:
-        return "registry entry changed since the commit that first added it (%s)" % first[0][:12]
+        return "registry entry changed since the commit that first added it (%s)" % first[:12]
+    return None
+
+
+def freeze_ledger_bytes(info):
+    """Review #5 MINOR-R5-2: the bytes of the ledger as it was at the freeze (sha256 recorded in freeze v3), from the
+    file itself if unchanged, else from the git history of that file. None if not found."""
+    lp = Path(info["path"])
+    if lp.exists() and h(lp.read_bytes()) == info["sha256"]:
+        return lp.read_bytes()
+    top = subprocess.run(["git", "-C", str(lp.parent), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+    if not top:
+        return None
+    rel = str(lp.resolve().relative_to(Path(top).resolve()))
+    for c in subprocess.run(["git", "-C", top, "log", "--all", "--format=%H", "--", rel], capture_output=True, text=True).stdout.split():
+        b = subprocess.run(["git", "-C", top, "show", c + ":" + rel], capture_output=True).stdout
+        if b and h(b) == info["sha256"]:
+            return b
     return None
 
 
@@ -109,7 +148,10 @@ def main(argv=None):
     qroles = tuple(r for r in (a.qualified_role or S.DEFAULT_QUALIFIED_ROLES) if r != "owner" or a.owner_may_adjudicate)
     mb = Path(a.manifest).read_bytes()
     man = json.loads(mb)
-    rec = json.load(open(man["freezeRecord"], encoding="utf-8"))
+    rq = repo_path(man.get("freezeRecord"))
+    if rq is None or not rq.exists():
+        raise SystemExit("REFUSED: manifest freezeRecord %r does not resolve inside this repository" % (man.get("freezeRecord"),))
+    rec = json.load(open(rq, encoding="utf-8"))
     fb = Path(rec["framesFile"]).read_bytes()
     if h(fb) != rec["framesSha256"]:
         raise SystemExit("REFUSED: frames changed since the freeze")
@@ -145,15 +187,28 @@ def main(argv=None):
         records += S.records_from_export(e, h(b))
         meta.append({"exportSha256": h(b), "listener": e.get("listener"), "role": e.get("role"),
                      "device": e.get("device"), "pageBuild": e.get("pageBuild"), "exportedAt": e.get("exportedAt")})
-    known = set((rec.get("ledgerAtFreeze") or {}).get("imports") or [])
+    if a.require_qualified_accept and not a.qualified_reviewer:
+        raise SystemExit("REFUSED: --require-qualified-accept needs --qualified-reviewer <exact name>")
+    lat = rec.get("ledgerAtFreeze") or {}
+    known = set(lat.get("imports") or [])
     frame_shas = {x for b in frames_all["frameSets"].values() for v in b["groups"].values() for x in v}
     ledgers, dropped = [], []
+    if a.ledger:
+        fb0 = freeze_ledger_bytes(lat) if lat.get("sha256") else None
+        if fb0 is None:
+            raise SystemExit("REFUSED: the freeze-time ledger (sha256 %s) cannot be found (file or git history)" % lat.get("sha256"))
+        frz = S.records_from_ledger(json.loads(fb0))
+        frz_droppable = sum(1 for r in frz if r["sha256"] not in frame_shas)
     for p in (a.ledger or []):
         lb = Path(p).read_bytes()
-        kept, dr = S.ledger_split(S.records_from_ledger(json.loads(lb)), known, frame_shas)
+        kept, dr = S.ledger_split(S.records_from_ledger(json.loads(lb)), frz, frame_shas)
+        if h(lb) != lat.get("sha256") and len(dr) != frz_droppable:
+            raise SystemExit("REFUSED: ledger %s (sha256 %s) differs from the freeze-time ledger and does not contain every "
+                             "freeze-time record unchanged (%d of %d matched)" % (p, h(lb)[:16], len(dr), frz_droppable))
         records += kept
         dropped += dr
-        ledgers.append({"path": str(Path(p).resolve()), "sha256": h(lb), "kept": len(kept), "droppedKnownAtFreeze": len(dr)})
+        ledgers.append({"path": str(Path(p).resolve()), "sha256": h(lb), "freezeTimeSha256": lat.get("sha256"),
+                        "sameAsFreeze": h(lb) == lat.get("sha256"), "kept": len(kept), "droppedKnownAtFreeze": len(dr)})
     heard = {r["sha256"] for r in records}
     adj_docs, adj_files = [], []
     for p in a.adjudication:
@@ -161,12 +216,18 @@ def main(argv=None):
         adj_docs.append(json.loads(b))
         adj_files.append({"path": str(Path(p).resolve()), "sha256": h(b)})
     adj, rejected = S.adjudications_merge(adj_docs, heard, set(a.qualified_reviewer), qroles, a.owner_may_adjudicate)
-    status = S.file_status(records, adj, qroles, a.require_qualified_accept)
+    status = S.file_status(records, adj, qroles, a.require_qualified_accept, set(a.qualified_reviewer))
     causes = {}
     for c in a.cause:
         sha, codes = c.split("=", 1)
         causes[sha] = [x for x in codes.split(",") if x]
     r = S.evaluate(man, a.frame_set, a.stage, status, reasons, frames, causes)
+    if a.skip_git_checks:
+        # review #5 N1: without git checks nothing is accepted, whatever the listening says
+        for v in r["groups"].values():
+            v["statusIfVerified"] = v["status"]
+            v["status"] = "UNVERIFIED (git checks skipped)"
+        r["acceptedGroups"] = []
     draws, _ = registry_draws()
     r.update({"exports": meta, "ledgers": ledgers if not a.no_ledger else "NONE (--no-ledger)",
               "ledgerRecordsDroppedKnownAtFreeze": [{"sha256": d["sha256"], "decision": d["decision"], "source": d["source"]} for d in dropped],
@@ -187,7 +248,8 @@ def main(argv=None):
     print("  ledger: %s" % ("NONE (--no-ledger)" if a.no_ledger else "; ".join("%s sha256 %s (kept %d, dropped %d known at freeze)" % (
         l["path"], l["sha256"][:16], l["kept"], l["droppedKnownAtFreeze"]) for l in ledgers)))
     if dropped:
-        print("  dropped %d ledger record(s) known at the freeze (imports %s):" % (len(dropped), sorted(known)))
+        print("  dropped %d ledger record(s) identical to freeze-time records (ledger %s…, imports %s):" % (
+            len(dropped), str(lat.get("sha256"))[:16], sorted(known)))
         for d in dropped:
             print("    %s %s (%s)" % (d["sha256"], d["decision"], d["source"]))
     print("  definitive draws in the committed registry: %d%s" % (len(draws or []), "".join(

@@ -225,6 +225,33 @@ await page.waitForFunction(() => /Import :/.test(document.getElementById("import
 const back = await page.evaluate((s) => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).files[s].decision, c1);
 check("fresh page importing an export asks « c’est moi / quelqu’un d’autre »; « c’est moi » restores own decisions", back === "accepter" && /Est-ce vous/.test(asked || ""), { asked: asked && asked.slice(0, 80) });
 check("export: each decision carries decidedBy (listener + role at decision time)", er && er.decidedBy && er.decidedBy.listener === "Test automatique" && er.decidedBy.role === "autre");
+// review #5 N3: re-importing an OLDER own export never overwrites a newer local decision; a notice is shown
+{
+  const KEY = await page.evaluate(() => Object.keys(localStorage).find((k) => k.startsWith("teka-ecoute-083-")));
+  await page.evaluate(([k, s]) => { const x = JSON.parse(localStorage.getItem(k)); x.files[s].decision = "refuser"; x.files[s].updatedAt = "2099-01-01T00:00:00.000Z"; localStorage.setItem(k, JSON.stringify(x)); }, [KEY, c1]);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { document.getElementById("import-status").textContent = ""; });
+  await page.setInputFiles("#import-json", await dl.path());
+  await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
+  const kept = await page.evaluate(([k, s]) => JSON.parse(localStorage.getItem(k)).files[s].decision, [KEY, c1]);
+  check("own re-import keeps the newer local decision and says so (review #5 N3)", kept === "refuser" && /plus récente/.test(await page.locator("#import-status").textContent()), { kept });
+  // review #5 N2: an own export without per-decision stamps (pre-revision-4) is restored UNSTAMPED, never stamped by the page
+  const old = JSON.parse(JSON.stringify(ex)); old.files.forEach((f) => { delete f.decidedBy; delete f.stampedAtDecision; });
+  const op = (await dl.path()) + ".pre-rev4.json"; fs.writeFileSync(op, JSON.stringify(old));
+  await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: "load" });
+  page.once("dialog", (d) => d.accept());
+  await page.setInputFiles("#import-json", op);
+  await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
+  const [dl4] = await Promise.all([page.waitForEvent("download"), page.click("#export-json")]);
+  const r4 = JSON.parse(fs.readFileSync(await dl4.path(), "utf8")).files.find((x) => x.sha256 === c1);
+  check("unstamped own import stays unstamped: decidedBy null, stampedAtDecision false (review #5 N2)", r4 && r4.decision === "accepter" && r4.decidedBy === null && r4.stampedAtDecision === false, r4 && { d: r4.decision, by: r4.decidedBy, s: r4.stampedAtDecision });
+  check("stamped export carries stampedAtDecision true", er && er.stampedAtDecision === true);
+  // restore the stamped state for the checks below
+  await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: "load" });
+  page.once("dialog", (d) => d.accept());
+  await page.setInputFiles("#import-json", await dl.path());
+  await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
+}
 // review #3 MAJOR-B: another listener importing that export keeps the original attribution and exports it apart
 {
   const ctx2 = await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });

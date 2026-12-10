@@ -17,6 +17,9 @@ v1 (freeze.json, seed derived from the frames only) is superseded and kept for t
     # 2. draw: refuses unless the freeze record is committed unchanged in HEAD and the frames still hash the same
     python3 tools/audio-qa/scripts/acceptance_sample.py draw --record docs/v2-phase08.3/sampling/freeze-v3.json \
         --out <EV>/phase083/review/sampling-v3 --mode preview
+    # 3. (recommended) the owner pre-registers the phrase hash; the script commits it (registry file only)
+    python3 tools/audio-qa/scripts/acceptance_sample.py preregister --record … --preregister-phrase-sha <sha256 hex>
+    # 4. definitive draw: commits its registry entry (registry file only) BEFORE writing the manifest (review #5 R5-1)
     python3 tools/audio-qa/scripts/acceptance_sample.py draw --record … --out … --mode definitive --owner-phrase "<phrase>"
 
 STATUS: PROPOSAL, NOT APPROVED. Nothing here accepts any recording. The plan applies only after the technical checks and
@@ -48,6 +51,7 @@ REGISTRY = ROOT / "docs" / "v2-phase08.3" / "sampling" / "definitive-draws.json"
 EV_LESSONS = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/readiness/lessons-318.json")
 sys.path.insert(0, str(ROOT / "tools" / "audio-qa"))
 from teka_audio_qa import sample_eval as SE  # noqa: E402
+from teka_audio_qa import draw_registry as DR  # noqa: E402
 from teka_audio_qa import acceptance as A, risk  # noqa: E402
 
 PLAN = {"p0": 0.05, "alpha": 0.05, "c": 0, "familyAlpha": 0.05, "multiplicity": "sidak"}
@@ -211,31 +215,35 @@ def committed(path):
     return True, commit
 
 
-def registry_blocks(content_digest):
-    """MINOR-A (review #3), MINOR-5 (review #4): one definitive draw per frame CONTENT, whatever --out or the freeze
-    record is. The registry must be committed unchanged and must never (in HEAD or in any earlier commit) have recorded
-    a draw for the same frame content digest."""
-    rel = str(REGISTRY.relative_to(ROOT))
-    g = lambda *x: subprocess.run(["git", "-C", str(ROOT)] + list(x), capture_output=True, text=True)
-    if REGISTRY.exists():
-        if g("ls-files", "--error-unmatch", rel).returncode:
-            return "definitive-draw registry exists but is not committed"
-        if g("diff", "--quiet", "HEAD", "--", rel).returncode:
-            return "definitive-draw registry differs from HEAD"
-        if any(e.get("framesContentDigest") == content_digest for e in json.load(open(REGISTRY, encoding="utf-8")).get("draws", [])):
-            return "a definitive draw for this frame content is already recorded in " + rel
-    if g("log", "--all", "--format=%H", "-S", content_digest, "--", rel).stdout.strip():
-        return "a definitive draw for this frame content was recorded in the registry history (git log -S)"
-    return None
+def repo_rel(p):
+    """Review #5 item 6: repo paths are stored repo-relative (portable across worktrees)."""
+    try:
+        return str(Path(p).resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        raise SystemExit("REFUSED: %s is not inside this repository (%s)" % (p, ROOT))
 
 
-def registry_add(entry):
-    reg = json.load(open(REGISTRY, encoding="utf-8")) if REGISTRY.exists() else {
-        "schema": "teka-p083-definitive-draws/1",
-        "rule": "one definitive draw per frozen frame set; a second one is refused (acceptance_sample.py draw); "
-                "commit this file immediately after the draw", "draws": []}
-    reg["draws"].append(entry)
-    REGISTRY.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+def preregister(a):
+    rec = json.load(open(a.record, encoding="utf-8"))
+    if rec.get("schema") != "teka-p083-acceptance-freeze/3":
+        raise SystemExit("REFUSED: freeze record is not v3")
+    ok, info = committed(a.record)
+    if not ok:
+        raise SystemExit("REFUSED: " + info)
+    hx = (a.preregister_phrase_sha or "").strip().lower()
+    if len(hx) != 64 or any(c not in "0123456789abcdef" for c in hx) or hx == h(PREVIEW_PHRASE.encode()):
+        raise SystemExit("REFUSED: --preregister-phrase-sha must be the 64-hex sha256 of the owner phrase (not the preview phrase)")
+    dg = rec["framesContentDigest"]
+    if DR.preregistered(ROOT, dg):
+        raise SystemExit("REFUSED: a phrase is already pre-registered for this frame content (history included)")
+    why = DR.draw_blocks(ROOT, dg)
+    if why:
+        raise SystemExit("REFUSED: " + why)
+    c = DR.commit_entry(ROOT, "preregistrations", {
+        "preregKey": "prereg:" + dg, "framesContentDigest": dg, "phraseSha256": hx,
+        "freezeRecord": repo_rel(a.record), "freezeCommit": info, "registeredAt": DR.now()},
+        "p083 sampling: pre-register the owner phrase sha256 for frame content " + dg[:16])
+    print("phrase sha256 pre-registered and committed (%s); the definitive draw must use a phrase hashing to it" % c[:12])
 
 
 def order_key(seed, fs, g, sha):
@@ -255,9 +263,12 @@ def draw(a):
             raise SystemExit("REFUSED: --allow-uncommitted is for preview/test draws only, never a definitive draw")
         if target.exists():
             raise SystemExit("REFUSED: a definitive draw already exists (no re-roll): " + str(target))
-        why = registry_blocks(rec["framesContentDigest"])
+        why = DR.draw_blocks(ROOT, rec["framesContentDigest"])
         if why:
             raise SystemExit("REFUSED: " + why)
+        pre = DR.preregistered(ROOT, rec["framesContentDigest"])
+        if pre and h(phrase.encode()) != pre:
+            raise SystemExit("REFUSED: the phrase does not hash to the pre-registered phrase sha256")
     else:
         phrase = PREVIEW_PHRASE
         target = Path(a.out) / "sample-preview.json"
@@ -278,7 +289,7 @@ def draw(a):
         pop.setdefault(it["sha256"], []).append(it)
     kind = "DEFINITIVE" if a.mode == "definitive" else "PREVIEW — NOT THE SAMPLE (public phrase; never counts for acceptance)"
     out = {"schema": "teka-p083-acceptance-sample/2", "drawKind": kind, "mode": a.mode, "status": STATUS,
-           "freezeRecord": str(Path(a.record).resolve()), "phrase": phrase,
+           "freezeRecord": repo_rel(a.record), "phrase": phrase,
            "freezeCommit": info if ok else "UNCOMMITTED (test run only)", "framesSha256": rec["framesSha256"],
            "seed": seed, "populationSha256": rec["populationSha256"], "plan": rec["plan"], "drawnAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "frameSets": {}}
@@ -308,12 +319,16 @@ def draw(a):
     o = Path(a.out)
     o.mkdir(parents=True, exist_ok=True)
     b = json.dumps(out, ensure_ascii=False, indent=1).encode()
-    target.write_bytes(b)
     if a.mode == "definitive":
-        registry_add({"framesContentDigest": rec["framesContentDigest"], "framesSha256": rec["framesSha256"], "freezeRecord": str(Path(a.record)), "freezeCommit": info,
-                      "seed": seed, "phraseSha256": h(phrase.encode()), "manifest": str(target.resolve()),
-                      "manifestSha256": h(b), "drawnAt": out["drawnAt"]})
-        print("definitive draw recorded in %s: COMMIT IT NOW (git add + commit)" % REGISTRY)
+        # review #5 MINOR-R5-1: the registry entry is COMMITTED (registry file only) before the manifest is written
+        dg = rec["framesContentDigest"]
+        c = DR.commit_entry(ROOT, "draws", {
+            "drawKey": "drawn:" + dg, "framesContentDigest": dg, "framesSha256": rec["framesSha256"],
+            "freezeRecord": repo_rel(a.record), "freezeCommit": info, "seed": seed, "phraseSha256": h(phrase.encode()),
+            "phrasePreregistered": bool(pre), "manifest": str(target.resolve()), "manifestSha256": h(b),
+            "drawnAt": out["drawnAt"]}, "p083 sampling: definitive draw for frame content " + dg[:16])
+        print("definitive draw committed in %s (%s)" % (DR.REL, c[:12]))
+    target.write_bytes(b)
     sums = o / "SHA256SUMS"
     lines = [l for l in (sums.read_text().splitlines() if sums.exists() else []) if not l.endswith((" frames.json", " " + target.name))]
     lines += ["%s  frames.json" % h(fbytes), "%s  %s" % (h(b), target.name)]
@@ -335,8 +350,11 @@ def main(argv=None):
     d.add_argument("--allow-uncommitted", action="store_true", help="tests only; the manifest is then marked UNCOMMITTED")
     d.add_argument("--mode", choices=["preview", "definitive"], required=True)
     d.add_argument("--owner-phrase", help="definitive draw only: the phrase the owner typed when approving the plan")
+    r = sp.add_parser("preregister")
+    r.add_argument("--record", required=True)
+    r.add_argument("--preregister-phrase-sha", required=True, help="sha256 hex of the owner phrase, committed before the draw")
     a = ap.parse_args(argv)
-    (freeze if a.cmd == "freeze" else draw)(a)
+    {"freeze": freeze, "draw": draw, "preregister": preregister}[a.cmd](a)
 
 
 if __name__ == "__main__":
