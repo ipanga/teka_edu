@@ -95,7 +95,14 @@ snap > "$OUT/sql/after-publication.json" || finish 3 "after snapshot"
 $PSQL -c "select coalesce(json_agg(x order by x.date, x.grade), '[]') from (
     select v.assignment_date::text as date, v.grade_code as grade, e.id::text as edition_id, e.lesson_key, e.version_no, e.activity_count
       from teka_v2_pilot.visible_edition v join teka_v2_pilot.lesson_edition e on e.id = v.edition_id
-     where v.assignment_date in ($(cat "$OUT"/list-*.tsv | python3 -c "import sys;print(','.join(sorted({\"'%s'\" % l.split('\t')[0].split('/')[-2] if 'pilot' not in l else \"'2026-09-03'\" for l in sys.stdin if l.strip()})))"))) x" > "$OUT/expected.json" || finish 3 "expected"
+     where v.assignment_date in ($(cat "$OUT"/list-*.tsv | python3 -c "
+import sys
+d = set()
+for l in sys.stdin:
+    rel = l.split(chr(9))[0].strip()
+    if rel:
+        d.add('2026-09-03' if rel.startswith('content/v2/pilot/') else rel.split('/')[-2])
+print(','.join(chr(39) + x + chr(39) for x in sorted(d)))"))) x" > "$OUT/expected.json" || finish 3 "expected"
 fx="$Q/private/fx.json"; first=1; pass=0; fail=0
 for d in $(python3 -c "import json,sys;print(' '.join(sorted({e['date'] for e in json.load(open(sys.argv[1]))})))" "$OUT/expected.json"); do
   "$I" stop $PORT >/dev/null 2>&1
