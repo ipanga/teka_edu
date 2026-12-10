@@ -63,5 +63,55 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(cov.main(["--repo", REPO, "--toc", os.path.join(self.d, "absent")]), 2)
 
 
+class MediaCoverageTest(unittest.TestCase):
+    """Phase 09-A: approved media manifests must be backed-up and pinned directories of a media snapshot."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="teka-p09a-cov-")
+        self.a, self.b, self.c = "a" * 64, "b" * 64, "c" * 64
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def snap(self, dirs, required):
+        import json
+        p = os.path.join(self.d, "snap.json")
+        with open(p, "w") as f:
+            json.dump({"schema": "x", "encryption": "age", "db": {"sha256": "0" * 64}, "requiredDigests": required,
+                       "manifestDirs": [{"digest": x} for x in dirs]}, f)
+        return p
+
+    def req(self, digests):
+        p = os.path.join(self.d, "req.txt")
+        with open(p, "w") as f:
+            f.write("".join(x + "\n" for x in digests))
+        return p
+
+    def test_covered_and_gaps(self):
+        r = cov.check(REPO, media_snapshot=self.snap([self.a, self.b], [self.a, self.b]), required_media=[self.a, self.b])
+        self.assertTrue(r["covered"], r)
+        r = cov.check(REPO, media_snapshot=self.snap([self.a], [self.a]), required_media=[self.a, self.b])
+        self.assertEqual(r["gaps"]["required_media_not_in_snapshot"], [self.b])
+        self.assertEqual(r["gaps"]["required_media_not_pinned_by_snapshot"], [self.b])
+        r = cov.check(REPO, media_snapshot=self.snap([self.a, self.b], [self.a]), required_media=[self.a, self.b])
+        self.assertEqual(list(r["gaps"]), ["required_media_not_pinned_by_snapshot"])
+
+    def test_cli(self):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cov.main(["--repo", REPO, "--required-media", self.req([self.a, self.c]),
+                                       "--media-snapshot", self.snap([self.a], [self.a])]), 1)
+            self.assertEqual(cov.main(["--repo", REPO, "--required-media", self.req(["not-a-digest"])]), 2)
+            self.assertEqual(cov.main(["--repo", REPO, "--emit-required-media", os.path.join(self.d, "o.txt")]), 2)
+            self.assertEqual(cov.main(["--repo", REPO, "--media-snapshot", os.path.join(self.d, "missing.json")]), 2)
+
+    def test_db_sql_is_read_only(self):
+        self.assertIn("default_transaction_read_only = on", cov.DB_SQL)
+        for f in ("INSERT ", "UPDATE ", "DELETE ", "ALTER ", "DROP ", "CREATE ", "GRANT ", "TRUNCATE"):
+            self.assertNotIn(f, cov.DB_SQL.upper(), f)
+
+
 if __name__ == "__main__":
     unittest.main()
