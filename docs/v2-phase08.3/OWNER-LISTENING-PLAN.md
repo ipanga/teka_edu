@@ -121,8 +121,8 @@ regeneration adds full listens; the October–January C items include past regen
 ## 5. The review page (08.3)
 
 Build: `tools/audio-qa/scripts/build_site_083.py` (sources `tools/audio-prep/listening/site-083/`) into
-`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site`, **build `620df056d1501864`**: 2,172
-audio files (472 MB), each copied and re-hashed; manifest `phase083/review/site.manifest.json`.
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site`, **build `818806061acbcc83`**: 2,191
+audio files (476 MB), each copied and re-hashed; manifest `phase083/review/site.manifest.json`.
 
 Serve: `tools/audio-prep/listening/start-listening-083.sh` (default port **4399**, refused if busy; tests `… 4421`).
 The coordinator must stop the 08.2 server on 4399 before starting the 08.3 page there. A test server of this build runs
@@ -175,9 +175,13 @@ defect heard on any file of its frame. On the preview draw it reports at best «
 « Incertain » is resolved only by an adjudication record from a qualified reviewer (by default role « francophone »).
 
 Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), results in
-`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `620df056d1501864`:
-- **WebKit 27.2: 46/46 PASS**, every audio file of the queue hashed (2,159) plus the 42 speech-stream files;
-- **Chromium: 46/46 PASS**, 1 in 5 queue files hashed plus the 42 speech-stream files.
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `818806061acbcc83` (2026-12-10, under the shared heavy lock):
+- **WebKit 27.2: 52/52 PASS**, every audio file of the page hashed (2,178) plus the 42 speech-stream files;
+- **Chromium: 52/52 PASS**, 1 in 5 files hashed (436) plus the 42 speech-stream files.
+- New in revision 4 (review #4 MINOR-3): no decision before a name and role; each decision stamped with listener +
+  role; identity change refused once own decisions exist; export carries `decidedBy`; both import orders (« c'est
+  moi » on a fresh page restores own decisions; « quelqu'un d'autre » before naming keeps them apart and does not
+  re-attribute them when a name is typed).
 - Covered: overflow at 390 / 1280 px; banners; PREVIEW banner and sample tags; queue order and dedupe; decided files
   never re-asked; explicit re-ask (4 decision controls); 4 filters; keys A / R / G / **I** with auto-advance; passage
   seek and stop; full play; continuous play; before / after (224 pairs) and key B; COMPARE section with originals;
