@@ -1,0 +1,1356 @@
+{
+ "evaluation": "plusverify/1",
+ "kind": "held-out, first evaluation",
+ "configSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "splitSha256": "e8e25df0a8afd5ac4536ab60f3c7d857049ee2704dff8e8e7e700dd59f4df514",
+ "textSetSha256": "0f5f1198aecaf96297e1fba3e424faa6ead88cbd0fa52d6e73590db6e1ddb57c",
+ "metrics": {
+  "real": {
+   "n": 31,
+   "wrong": 8,
+   "right": 22,
+   "sensitivity": [
+    8,
+    8,
+    [
+     0.631,
+     1.0
+    ]
+   ],
+   "falseAcceptance": [
+    0,
+    8,
+    [
+     0.0,
+     0.369
+    ]
+   ],
+   "wrongRouted": [
+    0,
+    8
+   ],
+   "falseRejection": [
+    1,
+    22,
+    [
+     0.001,
+     0.228
+    ]
+   ],
+   "rightAutoPass": [
+    16,
+    22,
+    [
+     0.498,
+     0.893
+    ]
+   ],
+   "rightRouted": [
+    5,
+    22
+   ],
+   "decidedAccuracy3": [
+    18,
+    19,
+    [
+     0.74,
+     0.999
+    ]
+   ],
+   "uncertainShare": [
+    5,
+    31
+   ],
+   "confusion": {
+    "not-ply -> plys": 2,
+    "not-plys -> ply": 5,
+    "ply -> UNCERTAIN": 2,
+    "ply -> ply": 9,
+    "plys -> UNCERTAIN": 3,
+    "plys -> ply": 1,
+    "plys -> plys": 9
+   },
+   "uncertainReasons": [
+    [
+     "short voiced sibilant ",
+     2
+    ],
+    [
+     "next word starts with a fricative ",
+     2
+    ],
+    [
+     "frication 30 ms between the [ply] and [s] limits",
+     1
+    ]
+   ],
+   "byContext": {
+    "consonant": {
+     "FAIL": 6,
+     "UNCERTAIN": 3,
+     "PASS": 16
+    },
+    "fricative": {
+     "UNCERTAIN": 1
+    },
+    "pause": {
+     "FAIL": 2,
+     "PASS": 1
+    },
+    "sibilant": {
+     "UNCERTAIN": 1
+    },
+    "vowel": {
+     "FAIL": 1
+    }
+   },
+   "unstatedAccepted": {
+    "plys -> plys": 1
+   }
+  },
+  "synthetic": {
+   "n": 24,
+   "wrong": 12,
+   "right": 12,
+   "sensitivity": [
+    10,
+    12,
+    [
+     0.516,
+     0.979
+    ]
+   ],
+   "falseAcceptance": [
+    2,
+    12,
+    [
+     0.021,
+     0.484
+    ]
+   ],
+   "wrongRouted": [
+    0,
+    12
+   ],
+   "falseRejection": [
+    0,
+    12,
+    [
+     0.0,
+     0.265
+    ]
+   ],
+   "rightAutoPass": [
+    12,
+    12,
+    [
+     0.735,
+     1.0
+    ]
+   ],
+   "rightRouted": [
+    0,
+    12
+   ],
+   "decidedAccuracy3": [
+    22,
+    24,
+    [
+     0.73,
+     0.99
+    ]
+   ],
+   "uncertainShare": [
+    0,
+    24
+   ],
+   "confusion": {
+    "ply -> ply": 10,
+    "ply -> plys": 2,
+    "plys -> plys": 12
+   },
+   "uncertainReasons": [],
+   "byContext": {
+    "consonant": {
+     "PASS": 9,
+     "FAIL": 9
+    },
+    "pause": {
+     "PASS": 5,
+     "FAIL": 1
+    }
+   },
+   "unstatedAccepted": {}
+  }
+ },
+ "rows": [
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-1-POS@1",
+   "sha256": "887a829e0a5b5b53de3e35045a130601eb1055f377a77ecfd637c4609994092a",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": null,
+   "notHeard": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui ! Ce groupe a six coquillages, et l’autre en a trois. Même serrés, six, c’est plus que trois."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY@1",
+   "sha256": "f42edd9c1f9edd620d0317626eb86eb3fab8353021604fd386be758acef66b5b",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "modelBest": "ply",
+   "fricS": 0.07,
+   "voiceBar": 0.5,
+   "reasons": [
+    "short voiced sibilant (70 ms) before a consonant: perceptually ambiguous"
+   ],
+   "synthKind": null,
+   "text": "Pas encore. Des coquillages écartés prennent plus de place, mais ils ne sont pas forcément plus nombreux. Compte chaque groupe."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY@1",
+   "sha256": "f42edd9c1f9edd620d0317626eb86eb3fab8353021604fd386be758acef66b5b",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 1,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Pas encore. Des coquillages écartés prennent plus de place, mais ils ne sont pas forcément plus nombreux. Compte chaque groupe."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP@1",
+   "sha256": "c88cf096d58f2ba52965dcc5a0862920dcbe8330f35d345c9a1e711680191d6b",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "fricative",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [
+    "next word starts with a fricative (v): final consonant not separable"
+   ],
+   "synthKind": null,
+   "text": "Compte chaque groupe, un coquillage à la fois. Le groupe qui a le moins, c’est celui où tu t’arrêtes le plus vite."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO@1",
+   "sha256": "23c6c674f38fadb7d2273730da321de548899ea03c4db5b8298b8c306f2ab248",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Maintenant, on cherche le groupe qui a le moins de coquillages. Un exemple : trois coquillages écartés et sept coquillages serrés. Je compte : trois, c’est moins que sept. Le moins, c’est le plus petit nombre."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY@1",
+   "sha256": "22e1c2d02c1cd57eba2b4c8cf8d8f9446d54c0ca0716d2e8d40a4e9e3dfa060a",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": null,
+   "notHeard": "ply",
+   "expected": [
+    "ply"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.085,
+   "voiceBar": 0.235,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Pas encore. On cherche le moins de coquillages, pas le groupe qui paraît le plus petit. Compte chaque groupe."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP@1",
+   "sha256": "ccec307caf454ac9179eb05aa867a219ef10b51472b4464c42b54349c59c89ff",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Compte les coquillages de chaque groupe, un par un. Le plus grand nombre gagne, même si les coquillages sont tout serrés."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY@1",
+   "sha256": "844e6a5d1c7fa74a4c564a122ac4dcceda6a4854f9658ee1a546b4ad57857436",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages. Compte chaque groupe."
+  },
+  {
+   "case": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY@1",
+   "sha256": "844e6a5d1c7fa74a4c564a122ac4dcceda6a4854f9658ee1a546b4ad57857436",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 1,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "modelBest": "ply",
+   "fricS": 0.03,
+   "voiceBar": 1.0,
+   "reasons": [
+    "frication 30 ms between the [ply] and [s] limits"
+   ],
+   "synthKind": null,
+   "text": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages. Compte chaque groupe."
+  },
+  {
+   "case": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "sha256": "6dcdb3e446cdc6448081898757891f6bd57521004df14d01df4531a2424922fc",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": null,
+   "notHeard": "ply",
+   "expected": [
+    "ply"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "plyz",
+   "fricS": 0.12,
+   "voiceBar": 0.042,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A1-PROMPT@1",
+   "sha256": "95058aa6edab70ab64e1bdc7fa4ae65b273e0b42d7c50ee5e04dc491122e6a10",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": null,
+   "notHeard": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Touche le groupe où il y a le plus de cailloux."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A1-RETRY@1",
+   "sha256": "ecb08a9d8c4936d6e50b3d3c3e3aed553bb631bfbe7e16466eb99a86e51768eb",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Pas encore. Compte chaque groupe, puis cherche le plus grand nombre."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A2-INTRO@1",
+   "sha256": "32d2dd759a3da41fa2f14832cddd880eea779ac6ab9e2b8207b2c08e78912936",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Dans l’exemple, les quatre cailloux serrés sont plus nombreux que les deux écartés. Pour le savoir, je compte."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A2-POS@1",
+   "sha256": "f84e6328320af7d7b8858ed488ef372f9a058930d1e13e76fd45833f29ed9ad2",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": null,
+   "notHeard": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.005,
+   "voiceBar": 0.0,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : neuf cailloux. C’est plus que huit et que six."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A3-HELP@1",
+   "sha256": "57058fda7123d61cb434b08511f1dd3709efe590cb32346006f68b64d5dba12f",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-POS@2#a2",
+   "sha256": "e62a49d3d24f9c6bbaec1fb64bfa3d5844aa34bc0095b51695c371b65042d17e",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.115,
+   "voiceBar": 0.043,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-POS@2#a2",
+   "sha256": "e62a49d3d24f9c6bbaec1fb64bfa3d5844aa34bc0095b51695c371b65042d17e",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 1,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.15,
+   "voiceBar": 0.033,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-POS@3#a1",
+   "sha256": "8bb2d7e2d76e5d915a6bfbe34a0141da1edcf673eb20b7ee01875fae501476a8",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.125,
+   "voiceBar": 0.04,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-POS@3#a1",
+   "sha256": "8bb2d7e2d76e5d915a6bfbe34a0141da1edcf673eb20b7ee01875fae501476a8",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 1,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.145,
+   "voiceBar": 0.034,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-POS@3#a2",
+   "sha256": "026fb4aa15340148d129e5cf464b25609eea39542b47a46de457cca569bd3f57",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.135,
+   "voiceBar": 0.074,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-POS@3#a2",
+   "sha256": "026fb4aa15340148d129e5cf464b25609eea39542b47a46de457cca569bd3f57",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 1,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.125,
+   "voiceBar": 0.04,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : trois pommes, c’est plus que deux et plus qu’une."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-1-PROMPT@1",
+   "sha256": "d34d15e991fc929de4b76ab55c5a3f8aeeaf48bacf0643182b629f080be5dad2",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": null,
+   "notHeard": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Touche le groupe où il y a le plus de pommes."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-HELP@1",
+   "sha256": "b4f7ff7155c8a00b0d9ae26434d016bd5c6b21006b09b020bc5995f9bcbd2ec2",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Des mangues serrées peuvent être plus nombreuses. Montre-les du doigt en comptant."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-INTRO@2#a2",
+   "sha256": "4f670d8830afeebcc077a469c1ff1539f12005f2cc321f311baa0dd006e68e01",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "vowel",
+   "heard": null,
+   "notHeard": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "plyz",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Rappelle-toi les citrons : on les met deux par deux. Le groupe qui a un citron en plus en a davantage. Voici des mangues."
+  },
+  {
+   "case": "H:A-U15-07b",
+   "sha256": "bad9f4b62af111cbe4ad50837b31c3fe342a2d0937fedae92a55a3239c041483",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "modelBest": "ply",
+   "fricS": 0.045,
+   "voiceBar": 1.0,
+   "reasons": [
+    "short voiced sibilant (45 ms) before a consonant: perceptually ambiguous"
+   ],
+   "synthKind": null,
+   "text": "Touche le groupe où il y a le plus de cailloux."
+  },
+  {
+   "case": "H:A-U17-07b",
+   "sha256": "679f55866551cbfe254151a31940bfa799e0213bf3924ea633e67008a1fb92f7",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.125,
+   "voiceBar": 0.04,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Oui : dix fanions. C’est plus que six et que huit."
+  },
+  {
+   "case": "H:A-U19-orig",
+   "sha256": "c2dee7f041b27ade952454bf006da44f74ec20c2606debef84879c5c1988ffe9",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "sibilant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "modelBest": "ply",
+   "fricS": 0.01,
+   "voiceBar": 1.0,
+   "reasons": [
+    "next word starts with a fricative (s): final consonant not separable"
+   ],
+   "synthKind": null,
+   "text": "Le I en capitale est la lettre la plus simple : un seul trait, tout droit, debout."
+  },
+  {
+   "case": "H:B-ADD-07b",
+   "sha256": "acfb9d5918c4cad49e7a3e1c9bccf6d6bad9a8c9beef158444c61a2590da00aa",
+   "labelSource": "real",
+   "tier": "accepted-unstated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.085,
+   "voiceBar": 0.118,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Deux plus trois, ça fait cinq."
+  },
+  {
+   "case": "H:B-NEG-07b",
+   "sha256": "b666baeae6d512c4766a5f2629b08cd2cda15f6e5b7b6d49f4ac65e76111a5e2",
+   "labelSource": "real",
+   "tier": "rejected-explicit",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "plys",
+   "notHeard": "ply",
+   "expected": [
+    "ply"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.245,
+   "voiceBar": 0.041,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Il n’y en a plus."
+  },
+  {
+   "case": "H:B-SUP-ADJ-07b",
+   "sha256": "a63cc74e6926b4fdd9cea89ef474ebb2fbc8a7d5831c08aab2b99fafe81ac314",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir."
+  },
+  {
+   "case": "H:B-NEG-07b1",
+   "sha256": "fcb42c3ef88c3940e2c845a549a3844ff090036976d2ac5353e0498773bfc8a8",
+   "labelSource": "real",
+   "tier": "accepted-stated",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": null,
+   "text": "Il n’y en a plus."
+  },
+  {
+   "case": "K:R048:clean",
+   "sha256": "cc2c5bc4e3fbe40fb70a897f6df6b8e01fb847c2b999afc05ab4a24e82d0db3e",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Les lettres aussi ont une forme minuscule, plus petite. Écoute bien : on demande la capitale ou la minuscule ?"
+  },
+  {
+   "case": "K:R048:plus_swap",
+   "sha256": "9cc69be5575a674a754c4c5607111dec076d63e5f50d330c771db0cbba11cf5c",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.08,
+   "voiceBar": 0.125,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Les lettres aussi ont une forme minuscule, plus petite. Écoute bien : on demande la capitale ou la minuscule ?"
+  },
+  {
+   "case": "K:R051:clean",
+   "sha256": "301dabc6d84cbc07b27e9640a55cc1eedd72a1be3e7b24ba31bc02d084d4bdae",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Des mangues serrées peuvent être plus nombreuses. Montre-les du doigt en comptant."
+  },
+  {
+   "case": "K:R051:plus_swap",
+   "sha256": "bd34510ea224cf4c1272ccefa995076ec223f2a756971ce37bc26e21a3392aa4",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.115,
+   "voiceBar": 0.043,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Des mangues serrées peuvent être plus nombreuses. Montre-les du doigt en comptant."
+  },
+  {
+   "case": "K:R052:clean",
+   "sha256": "2e2197eb2b7e01c957dd47d4b30a59e822d7ef200cf780cba286eb692c7fc2db",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Une lettre peut s’écrire de deux façons. Regarde : voici la lettre M en capitale. En minuscule, elle s’écrit plus petite, avec des bosses. Aujourd’hui, on cherche les lettres A et O."
+  },
+  {
+   "case": "K:R052:plus_swap",
+   "sha256": "f1939572ef79a5aedc1f1159ce584531b4d8217b980d3b8717d0626b494bb3ab",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.075,
+   "voiceBar": 0.2,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Une lettre peut s’écrire de deux façons. Regarde : voici la lettre M en capitale. En minuscule, elle s’écrit plus petite, avec des bosses. Aujourd’hui, on cherche les lettres A et O."
+  },
+  {
+   "case": "K:R054:clean",
+   "sha256": "3d815c0ee50c7bc9f4b78facc389b11663fc187d670a3be6f554ef6eb85e6f0b",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "On peut ranger des rubans : d’abord le plus court, puis un plus long, et enfin le plus long de tous."
+  },
+  {
+   "case": "K:R054:plus_swap",
+   "sha256": "056f7f0542a41125c8256b9348d69b86ba8243d461fd0150da53f766164ad760",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.1,
+   "voiceBar": 0.1,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "On peut ranger des rubans : d’abord le plus court, puis un plus long, et enfin le plus long de tous."
+  },
+  {
+   "case": "K:R056:clean",
+   "sha256": "5e212097307e33614d4b5ef62b8d300fa2faf65a38c92326481e8977ff99dfd4",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Le moins, c’est le plus petit nombre. Compte les fanions de chaque groupe avant de choisir."
+  },
+  {
+   "case": "K:R056:plus_swap",
+   "sha256": "ae41d36296c4513a85ff5f2132a0e9ef3a0b78aa534b7f332053a0c252577568",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.08,
+   "voiceBar": 0.188,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Le moins, c’est le plus petit nombre. Compte les fanions de chaque groupe avant de choisir."
+  },
+  {
+   "case": "K:R057:clean",
+   "sha256": "df4b44ae023d68425c94f100b1f9239de7249cc05fb188981abb1ec817866058",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Oui : du plus court au plus long, les rubans vont de plus en plus loin."
+  },
+  {
+   "case": "K:R057:plus_swap",
+   "sha256": "9553f2b922af83c61b64d3fdfe0712f025148cdef632c8ce7de35ffaebc4e618",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "plys",
+   "fricS": 0.125,
+   "voiceBar": 0.04,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Oui : du plus court au plus long, les rubans vont de plus en plus loin."
+  },
+  {
+   "case": "K:R058:clean",
+   "sha256": "5e878c8e2af15dcf4cbe413e494fb7dd1642732feb63d49ca253ade6411622b7",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.255,
+   "voiceBar": 0.02,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Regarde : un citron d’en haut avec un citron d’en bas. En bas, il reste un citron. C’est en bas qu’il y en a le plus."
+  },
+  {
+   "case": "K:R058:plus_swap",
+   "sha256": "6938f58b86f0143346f1247f978eb4af6cbb03e3b47dec816e69269cb2319116",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.255,
+   "voiceBar": 0.02,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Regarde : un citron d’en haut avec un citron d’en bas. En bas, il reste un citron. C’est en bas qu’il y en a le plus."
+  },
+  {
+   "case": "K:R059:clean",
+   "sha256": "9018a20f2c8a79511d71d9a74904fc0a73e9b8a372a33adb44f6e7b1b27ea8c2",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Compte les perles du premier bol. Pour une de plus, mets la même chose, puis encore une perle."
+  },
+  {
+   "case": "K:R059:plus_swap",
+   "sha256": "3d975f4e47319a181d894b0d3e2aeee85bcbee01c3533ee1483e44cb3aa80664",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.175,
+   "voiceBar": 0.029,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Compte les perles du premier bol. Pour une de plus, mets la même chose, puis encore une perle."
+  },
+  {
+   "case": "K:R062:clean",
+   "sha256": "129c21947ebe4bd373c27c74a134ddd3749c5a49d767ba3cf03a5493394e682d",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.12,
+   "voiceBar": 0.042,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Oui : neuf cailloux. C’est plus que huit et que six."
+  },
+  {
+   "case": "K:R062:plus_swap",
+   "sha256": "71b6e0e7b7ec7bc57ace22d9f4c04c0c46f534e7a006a79aa65e353a4d244c50",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": null,
+   "decided": "ply",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.005,
+   "voiceBar": 0.0,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Oui : neuf cailloux. C’est plus que huit et que six."
+  },
+  {
+   "case": "K:R064:clean",
+   "sha256": "75f6ceff178ec27139dad3a3d43f036f4b57584913f835f2ab028d677f8951b2",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.255,
+   "voiceBar": 0.02,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Oui : ici, il y a quatre poissons, même s’ils sont serrés. C’est le plus."
+  },
+  {
+   "case": "K:R064:plus_swap",
+   "sha256": "426476a3407aaee3dfa9cb99f01d2a7d671dc02ca63be9fba5d81a06497cfb21",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "pause",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.07,
+   "voiceBar": 0.0,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Oui : ici, il y a quatre poissons, même s’ils sont serrés. C’est le plus."
+  },
+  {
+   "case": "K:R068:clean",
+   "sha256": "8c2e214f9c76fa94ebc9c6acaf2a05daeeaf6294896d55edb4090eea6e99a1ac",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Oui : le ruban jaune couvre six cases, et l’orange quatre. Le jaune est plus long, même s’il s’arrête avant."
+  },
+  {
+   "case": "K:R068:plus_swap",
+   "sha256": "6b8c9a009385e07729e1555f682bbba220866a274862044f34e0a96c24254a9a",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "plys",
+   "fricS": 0.13,
+   "voiceBar": 0.077,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Oui : le ruban jaune couvre six cases, et l’orange quatre. Le jaune est plus long, même s’il s’arrête avant."
+  },
+  {
+   "case": "K:R070:clean",
+   "sha256": "e6a5e4b438ad702869319dcacd8dd5a89aea526757c115c8897c826f5cb56b4d",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "ply",
+   "notHeard": null,
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "modelBest": "ply",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "reasons": [],
+   "synthKind": "clean",
+   "text": "Regarde : en haut, deux citrons écartés ; en bas, trois citrons serrés. Les citrons serrés prennent moins de place, et pourtant ils sont plus nombreux. On compte toujours."
+  },
+  {
+   "case": "K:R070:plus_swap",
+   "sha256": "5b5b4f1b4eb9f3dace9dfa80e4a61652061531cb6c73217034e3c43075ac1d0a",
+   "labelSource": "synthetic",
+   "tier": "synthetic-requested",
+   "ordinal": 0,
+   "context": "consonant",
+   "heard": "plys",
+   "notHeard": null,
+   "expected": null,
+   "decided": "plys",
+   "verdict": "FAIL",
+   "modelBest": "ply",
+   "fricS": 0.115,
+   "voiceBar": 0.13,
+   "reasons": [
+    "no established expectation"
+   ],
+   "synthKind": "plus_swap",
+   "text": "Regarde : en haut, deux citrons écartés ; en bas, trois citrons serrés. Les citrons serrés prennent moins de place, et pourtant ils sont plus nombreux. On compte toujours."
+  }
+ ],
+ "at": "2026-12-10T07:53:04.111530Z",
+ "gitHead": "34fb136511737e71cfdd472afcb6105fbf6f836b",
+ "toolsDirty": false
+}

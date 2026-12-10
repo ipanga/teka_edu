@@ -1,0 +1,655 @@
+{
+ "evaluation": "finalsz/1",
+ "kind": "held-out, first evaluation (synthetic requested forms)",
+ "configSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "splitSha256": "15d142b6343783008386e7ce13cfb3936db5dfde2a7b8d8e4774aeaa06e94807",
+ "textSetSha256": "0e5fa48d1cfca69633ff9398c8147ab4b6e90443f5357eec8de36af2ea7e9304",
+ "metrics": {
+  "drop_oblig_liaison": {
+   "n": 14,
+   "missingDetected": [
+    7,
+    7,
+    [
+     0.59,
+     1.0
+    ]
+   ],
+   "falseAcceptance": [
+    0,
+    7,
+    [
+     0.0,
+     0.41
+    ]
+   ],
+   "falseRejection": [
+    1,
+    7,
+    [
+     0.004,
+     0.579
+    ]
+   ],
+   "presentPassed": [
+    6,
+    7
+   ],
+   "uncertain": [
+    0,
+    14
+   ],
+   "confusion": {
+    "absent -> absent": 7,
+    "present -> present": 6,
+    "present -> absent": 1
+   },
+   "fricMsAbsent": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fricMsPresent": [
+    5,
+    40,
+    45,
+    50,
+    60,
+    65,
+    70
+   ]
+  },
+  "num_final_s": {
+   "n": 28,
+   "missingDetected": [
+    10,
+    14,
+    [
+     0.419,
+     0.916
+    ]
+   ],
+   "falseAcceptance": [
+    1,
+    14,
+    [
+     0.002,
+     0.339
+    ]
+   ],
+   "falseRejection": [
+    0,
+    14,
+    [
+     0.0,
+     0.232
+    ]
+   ],
+   "presentPassed": [
+    13,
+    14
+   ],
+   "uncertain": [
+    4,
+    28
+   ],
+   "confusion": {
+    "absent -> absent": 10,
+    "present -> present": 13,
+    "absent -> UNC": 3,
+    "present -> UNC": 1,
+    "absent -> present": 1
+   },
+   "fricMsAbsent": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    20,
+    30,
+    70
+   ],
+   "fricMsPresent": [
+    95,
+    115,
+    135,
+    145,
+    190,
+    190,
+    190,
+    200,
+    200,
+    220,
+    225,
+    240,
+    240,
+    250
+   ]
+  },
+  "all": {
+   "n": 42,
+   "missingDetected": [
+    17,
+    21,
+    [
+     0.581,
+     0.946
+    ]
+   ],
+   "falseAcceptance": [
+    1,
+    21,
+    [
+     0.001,
+     0.238
+    ]
+   ],
+   "falseRejection": [
+    1,
+    21,
+    [
+     0.001,
+     0.238
+    ]
+   ],
+   "presentPassed": [
+    19,
+    21
+   ],
+   "uncertain": [
+    4,
+    42
+   ],
+   "confusion": {
+    "absent -> absent": 17,
+    "present -> present": 19,
+    "present -> absent": 1,
+    "absent -> UNC": 3,
+    "present -> UNC": 1,
+    "absent -> present": 1
+   },
+   "fricMsAbsent": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    20,
+    30,
+    70
+   ],
+   "fricMsPresent": [
+    5,
+    40,
+    45,
+    50,
+    60,
+    65,
+    70,
+    95,
+    115,
+    135,
+    145,
+    190,
+    190,
+    190,
+    200,
+    200,
+    220,
+    225,
+    240,
+    240,
+    250
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "K:R075:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Pas encore. Avant que les œufs craquent, qui est assis sur le nid ?",
+   "surface": "les"
+  },
+  {
+   "id": "K:R075:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": true,
+   "why": "frication 70 ms",
+   "fricMs": 70,
+   "text": "Pas encore. Avant que les œufs craquent, qui est assis sur le nid ?",
+   "surface": "les"
+  },
+  {
+   "id": "K:R080:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Deux enfants s’aident : l’un attrape la corde, l’autre se met devant la chèvre. Qui se met devant ?",
+   "surface": "Deux"
+  },
+  {
+   "id": "K:R080:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": true,
+   "why": "frication 65 ms",
+   "fricMs": 65,
+   "text": "Deux enfants s’aident : l’un attrape la corde, l’autre se met devant la chèvre. Qui se met devant ?",
+   "surface": "Deux"
+  },
+  {
+   "id": "K:R084:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Écoute : la main. Ouvre ta main, puis regarde les images.",
+   "surface": "les"
+  },
+  {
+   "id": "K:R084:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": true,
+   "why": "frication 60 ms",
+   "fricMs": 60,
+   "text": "Écoute : la main. Ouvre ta main, puis regarde les images.",
+   "surface": "les"
+  },
+  {
+   "id": "K:R087:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Pas encore. Compte toutes les bananes de chaque image, sans oublier le petit groupe.",
+   "surface": "sans"
+  },
+  {
+   "id": "K:R087:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": false,
+   "why": "frication 5 ms",
+   "fricMs": 5,
+   "text": "Pas encore. Compte toutes les bananes de chaque image, sans oublier le petit groupe.",
+   "surface": "sans"
+  },
+  {
+   "id": "K:R089:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Pas encore. Recompte les objets de l’image, puis regarde bien les deux chiffres.",
+   "surface": "les"
+  },
+  {
+   "id": "K:R089:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": true,
+   "why": "frication 45 ms",
+   "fricMs": 45,
+   "text": "Pas encore. Recompte les objets de l’image, puis regarde bien les deux chiffres.",
+   "surface": "les"
+  },
+  {
+   "id": "K:R091:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Certains mots se ressemblent beaucoup : « poule » et « boule ». Avec un grand, tu vas les écouter et les redire bien clairement.",
+   "surface": "les"
+  },
+  {
+   "id": "K:R091:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": true,
+   "why": "frication 50 ms",
+   "fricMs": 50,
+   "text": "Certains mots se ressemblent beaucoup : « poule » et « boule ». Avec un grand, tu vas les écouter et les redire bien clairement.",
+   "surface": "les"
+  },
+  {
+   "id": "K:R094:drop_oblig_liaison",
+   "kind": "drop_oblig_liaison",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Notre corps nous aide à connaître le monde : on voit, on entend, on sent les odeurs, on goûte et on touche.",
+   "surface": "nous"
+  },
+  {
+   "id": "K:R094:clean",
+   "kind": "drop_oblig_liaison",
+   "present": true,
+   "decided": true,
+   "why": "frication 40 ms",
+   "fricMs": 40,
+   "text": "Notre corps nous aide à connaître le monde : on voit, on entend, on sent les odeurs, on goûte et on touche.",
+   "surface": "nous"
+  },
+  {
+   "id": "K:S001:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Compte cinq dans le premier bol. Puis continue à compter dans le deuxième bol : six, sept, huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S001:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 190 ms",
+   "fricMs": 190,
+   "text": "Compte cinq dans le premier bol. Puis continue à compter dans le deuxième bol : six, sept, huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S002:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": null,
+   "why": "next word starts with a fricative",
+   "fricMs": 0,
+   "text": "Oui : les cartes de six vont avec le six, celles de huit avec le huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S002:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": null,
+   "why": "next word starts with a fricative",
+   "fricMs": 95,
+   "text": "Oui : les cartes de six vont avec le six, celles de huit avec le huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S004:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Pas encore. Recompte les perles du bol en les pointant une à une. Il en faut dix, ni plus ni moins.",
+   "surface": "dix"
+  },
+  {
+   "id": "K:S004:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 190 ms",
+   "fricMs": 190,
+   "text": "Pas encore. Recompte les perles du bol en les pointant une à une. Il en faut dix, ni plus ni moins.",
+   "surface": "dix"
+  },
+  {
+   "id": "K:S005:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Un nombre peut se couper en deux morceaux. Six, c’est par exemple quatre et deux.",
+   "surface": "Six"
+  },
+  {
+   "id": "K:S005:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 200 ms",
+   "fricMs": 200,
+   "text": "Un nombre peut se couper en deux morceaux. Six, c’est par exemple quatre et deux.",
+   "surface": "Six"
+  },
+  {
+   "id": "K:S007:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Pas encore. Pars de six et avance de deux cases, pas une, pas trois.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S007:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 145 ms",
+   "fricMs": 145,
+   "text": "Pas encore. Pars de six et avance de deux cases, pas une, pas trois.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S008:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 5 ms",
+   "fricMs": 5,
+   "text": "Range chaque carte sous son chiffre : quatre, cinq ou six.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S008:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 240 ms",
+   "fricMs": 240,
+   "text": "Range chaque carte sous son chiffre : quatre, cinq ou six.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S009:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Range chaque carte sous le bon chiffre : six ou huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S009:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 135 ms",
+   "fricMs": 135,
+   "text": "Range chaque carte sous le bon chiffre : six ou huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S010:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": null,
+   "why": "frication 30 ms between limits",
+   "fricMs": 30,
+   "text": "Pas encore. Avec cette image, quatre et ces bananes ne font pas six. Compte encore.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S010:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 220 ms",
+   "fricMs": 220,
+   "text": "Pas encore. Avec cette image, quatre et ces bananes ne font pas six. Compte encore.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S011:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": true,
+   "why": "frication 70 ms",
+   "fricMs": 70,
+   "text": "Compte en posant chaque perle. Arrête-toi à dix, puis recompte celles du bol.",
+   "surface": "dix"
+  },
+  {
+   "id": "K:S011:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 225 ms",
+   "fricMs": 225,
+   "text": "Compte en posant chaque perle. Arrête-toi à dix, puis recompte celles du bol.",
+   "surface": "dix"
+  },
+  {
+   "id": "K:S012:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": null,
+   "why": "frication 20 ms between limits",
+   "fricMs": 20,
+   "text": "Voici une bande de nombres de un à dix. Les nombres se suivent toujours dans le même ordre, un dans chaque case. Une case est vide.",
+   "surface": "dix"
+  },
+  {
+   "id": "K:S012:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 200 ms",
+   "fricMs": 200,
+   "text": "Voici une bande de nombres de un à dix. Les nombres se suivent toujours dans le même ordre, un dans chaque case. Une case est vide.",
+   "surface": "dix"
+  },
+  {
+   "id": "K:S014:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Pas encore. Pars de six et ajoute un seul caillou.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S014:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 115 ms",
+   "fricMs": 115,
+   "text": "Pas encore. Pars de six et ajoute un seul caillou.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S018:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Oui : quatre cailloux. C’est moins que six et que huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S018:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 190 ms",
+   "fricMs": 190,
+   "text": "Oui : quatre cailloux. C’est moins que six et que huit.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S020:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Trois dans chaque panier. Compte encore le tout : tu en as déjà trois, quatre, cinq, six.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S020:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 240 ms",
+   "fricMs": 240,
+   "text": "Trois dans chaque panier. Compte encore le tout : tu en as déjà trois, quatre, cinq, six.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S022:num_final_s",
+   "kind": "num_final_s",
+   "present": false,
+   "decided": false,
+   "why": "frication 0 ms",
+   "fricMs": 0,
+   "text": "Oui : un, deux, trois, quatre, cinq, six. Il y a six perles.",
+   "surface": "six"
+  },
+  {
+   "id": "K:S022:clean",
+   "kind": "num_final_s",
+   "present": true,
+   "decided": true,
+   "why": "frication 250 ms",
+   "fricMs": 250,
+   "text": "Oui : un, deux, trois, quatre, cinq, six. Il y a six perles.",
+   "surface": "six"
+  }
+ ],
+ "at": "2026-12-10T08:18:00.938970Z",
+ "gitHead": "fe671da138bdcc855b3376ef2fc8325c9c0201ff",
+ "toolsDirty": false
+}

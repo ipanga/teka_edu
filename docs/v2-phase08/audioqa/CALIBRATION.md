@@ -182,7 +182,14 @@ deleted.
 - **Routing.** Ordinals, counting « un/une », letter names, « quand/tout » liaisons (table §1).
 - **lingref p08.2** (linguistic artifacts reported by the reviewer, fixed with tests):
   - « choses avec » no longer accepts [ʃozz];
-  - « avancer un » no longer accepts [avɑ̃seʁ] (an inserted [ʁ] was accepted as correct).
+  - « avancer un » no longer accepts [avɑ̃seʁ] **in lingref's engine for LR-LIAISON-OPTIONAL-INFINITIVE only**.
+    **Correction (Phase 08.2 review M1):** this claim was wrong as stated. The corpus tags most such words
+    LR-LIAISON-UNCLASSIFIED, where lingref still lists the [ʁ] form, and the QA adapter (`expect._lr_variants`)
+    also re-appended the optional liaison consonant. 217 batch expectations (14 AUTO_PASS, 203 HUMAN_REVIEW_REQUIRED)
+    still accepted [ʁ] after an -er word (e.g. MED2-P04-VOICE-MS-0925-3-HELP@1 « avancer un »). Fixed in the adapter in
+    Phase 08.2 (an -er word other than premier/dernier/léger/entier/fier never accepts an optional [ʁ]); re-deciding
+    the batch moved no status (839 / 3839 / 48 unchanged: none of those recordings realised the [ʁ]). See
+    `docs/v2-phase08.2/CALIBRATION-RESULTS.md` § Review fixes.
   - Liaison classes are unchanged.
 - **Risk set 2** (`scripts/make_risk2_spec.py`, seed 20261215): new texts used neither in calibration nor in risk
   set 1, rendered NOT FOR PRODUCTION into `controlled-risk2/`. Split label `unseen-risk2`; never used for tuning.
@@ -198,6 +205,17 @@ deleted.
 |---|---|---|---|---|
 | risk set 1, 96 new texts (closest to held-out) | 92/92 [0.961, 1] | 0/92 [0, 0.039] | 4/96 [0.011, 0.103] | 5/96 |
 | risk set 2, new texts (unseen) | 63/63 [0.943, 1] | 0/63 [0, 0.057] | 1/71 [0, 0.076] | 5/71 |
+
+**Read with the table (Phase 08.2 review note).** Risk set 2's 63/63 is **carried by routing**: its injected words
+(glides, forbidden liaisons, number finals) fall in categories that are always sent to a person, so the recall says
+the files are routed, not that the acoustic check detects the defect (on-target detection is in the next table:
+num_final_s does not separate good from bad). Risk set 1 was generated and measured in round 1, BEFORE the round-2
+routing changes; its per-kind results (plus_swap 7/24, drop_oblig_liaison 17/22) were known when round 2 was written
+and were used to justify keeping « plus », numbers and liaisons routed. The round-2 additions themselves (ordinals,
+counting un/une, letter names, quand/tout) are documented as answers to the re-review items (a)–(g), not to risk
+set 1 misses, but this cannot be proven; risk set 1's round-2 figures are therefore **seen material**, not a
+held-out estimate. The sentence in the « Read first » box above that both risk sets « drove no rule or threshold
+change » is withdrawn for risk set 1.
 | owner labels, all splits | 7/7 [0.59, 1] | 0/7 | 1/38 [0.001, 0.138] | 1/38 |
 | other synthetic (seen) | 350/360 [0.95, 0.987] | 10/360 | 1/173 | 28/173 |
 

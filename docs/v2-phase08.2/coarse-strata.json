@@ -1,0 +1,14 @@
+{
+ "S2 obligatory / normative liaison (verified request)": 640,
+ "S5 recurring character names, dictionary-verified, no phone gap": 433,
+ "S3 forbidden liaison (verified request)": 262,
+ "F0 regeneration (« plus » FAIL / owner refused): candidate listened in full": 84,
+ "F2 « plus » UNCERTAIN / owner question / [plyz]: full": 17,
+ "S1 numbers / ordinals (verified request)": 852,
+ "S6 normal narration, phone/word-level/glide findings only": 529,
+ "S4 phone mismatch at a liaison": 279,
+ "F4 other human forms (onomatopoeia, names with a phone gap): full": 227,
+ "F1 « plus » acoustic PASS, plus-only (proposed AUTO_PASS): sampled with S6": 16,
+ "S7 prosody / signal only (pause, rate, click, loudness)": 280,
+ "F3 sensitive sounds: full": 220
+}

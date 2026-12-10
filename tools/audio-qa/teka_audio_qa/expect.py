@@ -57,12 +57,32 @@ def from_plan(plan, versions, grade):
     return exp
 
 
+# Preposed adjectives whose [ʁ] liaison is current usage (« premier‿enfant »); any other -er word is a verb form.
+ER_LIAISON_OK = {"premier", "dernier", "léger", "entier", "fier"}
+
+
+def _er_verb(w):
+    s = (w.get("surface") or w.get("spoken") or "").lower().replace("’", "'").split("'")[-1]
+    s = "".join(c for c in s if c.isalpha())
+    return len(s) > 3 and s.endswith("er") and s not in ER_LIAISON_OK
+
+
 def _lr_variants(w):
     """lingref word -> IPA strings: each acceptable variant, with the liaison consonant appended when the liaison
-    after the word is obligatory (always) or optional (both forms); forbidden/none: never appended."""
+    after the word is obligatory (always) or optional (both forms); forbidden/none: never appended.
+    Phase 08.2 review M1: an optional [ʁ] after an -er verb form (« avancer un », « chercher une ») is never appended,
+    whatever lingref rule tagged it (LR-LIAISON-OPTIONAL-INFINITIVE or LR-LIAISON-UNCLASSIFIED): the liaison is not
+    used in child narration, so an inserted [ʁ] must surface as a finding instead of matching an accepted variant."""
     out = []
     cons = w.get("liaison_consonant")
-    for v in w.get("variants") or [w.get("requested") or []]:
+    vs = [list(v) for v in (w.get("variants") or [w.get("requested") or []])]
+    if cons == "ʁ" and w.get("liaison_after") == "optional" and _er_verb(w):
+        cons = None
+        # lingref itself lists the liaison form among its variants (LR-LIAISON-UNCLASSIFIED: « avancer » [avɑ̃se] and
+        # [avɑ̃seʁ]): drop every variant that is another variant + [ʁ]
+        plain = {"".join(v) for v in vs}
+        vs = [v for v in vs if not (v and v[-1] == "ʁ" and "".join(v[:-1]) in plain)] or vs
+    for v in vs:
         base = "".join(v)
         forms = [base]
         if cons and not base.endswith(cons):

@@ -1,0 +1,63 @@
+{
+ "policy": {
+  "inventory": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/plus-inventory/plus-inventory.jsonl",
+  "inventorySha256": "9a50e9c147c3404641841f0cecdab1f32339a414c2ad5558db44fb59a87361a1",
+  "policyFile": "/Users/Apple/.codex/worktrees/teka-v2-p082-speech/teka_edu/tools/audio-prep/config/plus-policy.json",
+  "policySha256": "a37259b4485fe432eecc1f469f5db30010b2c8410eef01bdb4ae7861a9060ed2",
+  "policyVersion": "teka-plus-policy/2026.12.10-p082.1"
+ },
+ "differences": [
+  {
+   "sha256": "a66582744624e50aeff01265db11dba049021b930b82e88a08fbee02e2c47dfa",
+   "text": "Redis les deux morceaux de plus en plus vite, sans t’arrêter entre eux. Quel nom d’image entends-tu ?",
+   "ordinal": 1,
+   "interim": [
+    "plys"
+   ],
+   "interimWhy": "en plus",
+   "policy": [
+    "ply"
+   ],
+   "policyRule": "PLUS-NON-NI"
+  },
+  {
+   "sha256": "54cea3b7203feabb1bec78a93405a8e638c8225a1bb0c7516df511b6fd377c37",
+   "text": "Le S en capitale ressemble à un serpent. En minuscule, il garde la même forme, en plus petit. Mais pour d’autres lettres, la minuscule a une forme différente.",
+   "ordinal": 0,
+   "interim": [
+    "plys"
+   ],
+   "interimWhy": "en plus",
+   "policy": [
+    "ply"
+   ],
+   "policyRule": "PLUS-C"
+  },
+  {
+   "sha256": "edad9b48fa6696561d75db1da96057b07e165b758e58e8762252d4b58922894c",
+   "text": "Oui : du plus court au plus long, les rubans vont de plus en plus loin.",
+   "ordinal": 3,
+   "interim": [
+    "plys"
+   ],
+   "interimWhy": "en plus",
+   "policy": [
+    "ply"
+   ],
+   "policyRule": "PLUS-NON-NI"
+  },
+  {
+   "sha256": "6e50e13a799f218c7b382a3631488aa71539bea402ea4ce6d9a6225c1d0aaa87",
+   "text": "Regarde chaque animal. Lequel ressemble le plus au poussin ?",
+   "ordinal": 0,
+   "interim": [
+    "plyz"
+   ],
+   "interimWhy": "degré devant voyelle (liaison, pas de décision écrite)",
+   "policy": [
+    "plys"
+   ],
+   "policyRule": "PLUS-DAVANTAGE-V"
+  }
+ ]
+}

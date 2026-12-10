@@ -27,12 +27,24 @@ def load_thresholds(path=CONFIG):
     for k in ("recognizerConfusions", "alignKeepScore"):
         if t.get("phones", {}).get(k):
             raise ValueError("phones.%s is no longer allowed (silent downgrade, review 2026-12-09)" % k)
-    # re-review 2026-12-09: these settings re-introduce downgrades (an anomaly reported as info -> AUTO_PASS)
-    if t.get("phones", {}).get("reviewMinWords", 1) > 1:
-        raise ValueError("phones.reviewMinWords > 1 is not allowed (single-word anomalies must be reviewed)")
-    if t.get("words", {}).get("unconfirmedSeverity", "review") == "info":
-        raise ValueError("words.unconfirmedSeverity = info is not allowed (unconfirmed word anomalies must be reviewed)")
+    # re-review 2026-12-09 / Phase 08.2 m1: ALLOWLISTS (a denylist let « minor », « INFO », « none » through):
+    # these settings may only keep a finding at review or higher.
+    if t.get("phones", {}).get("reviewMinWords", 1) != 1:
+        raise ValueError("phones.reviewMinWords must be exactly 1 (single-word anomalies must be reviewed)")
+    if t.get("words", {}).get("unconfirmedSeverity", "review") not in UNCONFIRMED_ALLOWED:
+        raise ValueError("words.unconfirmedSeverity must be one of %s" % sorted(UNCONFIRMED_ALLOWED))
+    # Phase 08.2 m2: the hiatus-word list is a downgrade list; it is fixed in code and may not be extended by config.
+    hw = t.get("glides", {}).get("hiatusWords")
+    if hw is not None and set(hw) - HIATUS_WORDS:
+        raise ValueError("glides.hiatusWords may not be extended without a versioned rule in decide.py")
     return t
+
+
+UNCONFIRMED_ALLOWED = {"review", "human", "critical"}
+# Phase 08.2 m2: words where lingref allows the form with and without the hiatus glide. The exemption applies only to
+# the [j] of « qui », « y » (after or before [i]); « voici » [vwasi] keeps its [w]: a lost [w] is a finding.
+HIATUS_WORDS = {"qui", "y", "voici"}
+HIATUS_WORD_GLIDE = {"qui": {"j"}, "y": {"j"}, "voici": {"j"}}
 
 
 def F(cat, sev, reason, t=None, expected=None, observed=None, **meas):
@@ -43,10 +55,11 @@ def F(cat, sev, reason, t=None, expected=None, observed=None, **meas):
 HIATUS_AFTER = {"j": "i", "w": "u"}
 
 
-def op_class(op, prev_expected=None):
+def op_class(op, prev_expected=None, next_expected=None):
     """Phone edit -> 'critical' | 'glide' | 'minor'. A glide lost or added (« fille » [fi], « moi » [ma], « oui » [i])
     is a 'glide' edit, reported for review (re-review 2026-12-09); only the documented hiatus glide, [j] inserted after
-    [i] / [w] after [u] before a vowel (« il y a » [ilija]), stays minor."""
+    [i] / [w] after [u] BEFORE A VOWEL (« il y a » [ilija]), stays minor (Phase 08.2 m3: the next expected phone must
+    be a vowel; unknown next phone = not a hiatus)."""
     e, o = op["expected"], op["observed"]
     if op["op"] == "match":
         return None
@@ -55,7 +68,7 @@ def op_class(op, prev_expected=None):
         if p == "ə":
             return "minor"
         if p in P.GLIDES:
-            if op["op"] == "ins" and prev_expected == HIATUS_AFTER.get(p):
+            if op["op"] == "ins" and prev_expected == HIATUS_AFTER.get(p) and next_expected in P.VOWELS:
                 return "minor"
             return "glide"
         return "critical"
@@ -74,8 +87,15 @@ def phone_words(ev):
     alignment posterior is kept as evidence only: it never downgrades an edit (review 2026-12-09)."""
     out = {}
     prev = None
-    for op in ev.get("phoneDiff", {}).get("ops", []):
-        c = op_class(op, prev)
+    ops = ev.get("phoneDiff", {}).get("ops", [])
+    nxt = [None] * len(ops)  # next EXPECTED phone after each op (for the hiatus-glide check, m3)
+    n = None
+    for k in range(len(ops) - 1, -1, -1):
+        nxt[k] = n
+        if ops[k].get("expected"):
+            n = ops[k]["expected"]
+    for k, op in enumerate(ops):
+        c = op_class(op, prev, nxt[k])
         if op.get("expected"):
             prev = op["expected"]
         if c and op["word"] is not None:
@@ -236,17 +256,21 @@ def decide(ev, T):
                     t=_rec_time(ev, v["critical"]) or _time_of_word(ev, wi), expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
                     observed=[[o["op"], o["expected"], o["observed"]] for o in v["critical"]],
                     sensitive=sensitive, requestOk=w.get("requestOk", True)))
-    hiatus = set(T.get("glides", {}).get("hiatusWords", []))
+    hiatus = set(T.get("glides", {}).get("hiatusWords", [])) & HIATUS_WORDS
     for wi, v in sorted(pw.items()):
         if not v.get("glide") or wi in confirmed_words:
             continue
         w = words[wi] if wi < len(words) else {"spoken": "?", "variants": []}
-        if _norm(w.get("display") or w.get("spoken")) in hiatus:
+        nw = _norm(w.get("display") or w.get("spoken"))
+        # Phase 08.2 m2: phone-level exemption only (the hiatus [j] of « qui », « y », « voici »); any other glide edit
+        # on these words (« voici » without its [w]) is still a finding.
+        ops = [o for o in v["glide"] if not (nw in hiatus and (o["expected"] or o["observed"]) in HIATUS_WORD_GLIDE[nw])]
+        if not ops:
             continue
         sev = "human" if (w.get("humanReview") or w.get("imitation")) else "review"
-        fs.append(F("glide", sev, "semi-voyelle [j]/[w] perdue ou ajoutée", t=_rec_time(ev, v["glide"]) or _time_of_word(ev, wi),
+        fs.append(F("glide", sev, "semi-voyelle [j]/[w] perdue ou ajoutée", t=_rec_time(ev, ops) or _time_of_word(ev, wi),
                     expected="%s /%s/" % (w["spoken"], "|".join(w["variants"])),
-                    observed=[[o["op"], o["expected"], o["observed"]] for o in v["glide"]]))
+                    observed=[[o["op"], o["expected"], o["observed"]] for o in ops]))
     if n_crit_words >= T["phones"]["failCriticalWords"]:
         fs.append(F("phones_many", "critical", "nombreux écarts phonémiques (%d mots)" % n_crit_words, observed=n_crit_words))
     # ---------------- rate + pauses (ranges derived from accepted references)

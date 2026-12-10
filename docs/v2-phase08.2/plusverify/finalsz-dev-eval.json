@@ -1,0 +1,184 @@
+{
+ "drop_oblig_liaison": {
+  "n": 10,
+  "missingDetected": [
+   4,
+   5,
+   [
+    0.284,
+    0.995
+   ]
+  ],
+  "falseAcceptance": [
+   0,
+   5,
+   [
+    0.0,
+    0.522
+   ]
+  ],
+  "falseRejection": [
+   0,
+   5,
+   [
+    0.0,
+    0.522
+   ]
+  ],
+  "presentPassed": [
+   5,
+   5
+  ],
+  "uncertain": [
+   1,
+   10
+  ],
+  "confusion": {
+   "absent -> absent": 4,
+   "present -> present": 5,
+   "absent -> UNC": 1
+  },
+  "fricMsAbsent": [
+   0,
+   0,
+   0,
+   0,
+   10
+  ],
+  "fricMsPresent": [
+   40,
+   40,
+   50,
+   55,
+   55
+  ]
+ },
+ "num_final_s": {
+  "n": 14,
+  "missingDetected": [
+   5,
+   7,
+   [
+    0.29,
+    0.963
+   ]
+  ],
+  "falseAcceptance": [
+   1,
+   7,
+   [
+    0.004,
+    0.579
+   ]
+  ],
+  "falseRejection": [
+   0,
+   7,
+   [
+    0.0,
+    0.41
+   ]
+  ],
+  "presentPassed": [
+   7,
+   7
+  ],
+  "uncertain": [
+   1,
+   14
+  ],
+  "confusion": {
+   "absent -> absent": 5,
+   "present -> present": 7,
+   "absent -> UNC": 1,
+   "absent -> present": 1
+  },
+  "fricMsAbsent": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   10,
+   70
+  ],
+  "fricMsPresent": [
+   95,
+   105,
+   180,
+   190,
+   215,
+   220,
+   225
+  ]
+ },
+ "all": {
+  "n": 24,
+  "missingDetected": [
+   9,
+   12,
+   [
+    0.428,
+    0.945
+   ]
+  ],
+  "falseAcceptance": [
+   1,
+   12,
+   [
+    0.002,
+    0.385
+   ]
+  ],
+  "falseRejection": [
+   0,
+   12,
+   [
+    0.0,
+    0.265
+   ]
+  ],
+  "presentPassed": [
+   12,
+   12
+  ],
+  "uncertain": [
+   2,
+   24
+  ],
+  "confusion": {
+   "absent -> absent": 9,
+   "present -> present": 12,
+   "absent -> UNC": 2,
+   "absent -> present": 1
+  },
+  "fricMsAbsent": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   10,
+   10,
+   70
+  ],
+  "fricMsPresent": [
+   40,
+   40,
+   50,
+   55,
+   55,
+   95,
+   105,
+   180,
+   190,
+   215,
+   220,
+   225
+  ]
+ }
+}

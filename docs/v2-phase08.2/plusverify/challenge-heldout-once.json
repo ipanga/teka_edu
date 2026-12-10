@@ -1,0 +1,1681 @@
+{
+ "evaluation": "plusverify/1-challenge-p082",
+ "kind": "challenge held-out, first evaluation (synthetic, requested-form labels)",
+ "configSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "manifestSha256": "cb32becd6726a676699a9f6df84fb52987f9d48b795a84b20e6899375451f798",
+ "splitSha256": "404db30d2fd1dd0c20e76c41ffa88a6b779c27271af7572b0b22df7516306e45",
+ "textSetSha256": "17b64de141f807225c1c7c12e6f14071969ab49bab5b85312a37d367449228bc",
+ "metrics": {
+  "all": {
+   "n": 57,
+   "confusion3x3": {
+    "ply -> UNCERTAIN": 2,
+    "ply -> ply": 21,
+    "ply -> plys": 4,
+    "plys -> UNCERTAIN": 2,
+    "plys -> plys": 13,
+    "plyz -> UNCERTAIN": 4,
+    "plyz -> ply": 2,
+    "plyz -> plys": 8,
+    "plyz -> plyz": 1
+   },
+   "requestedExactConfusion": {
+    "ply -> UNCERTAIN": 2,
+    "ply -> ply": 15,
+    "ply -> plys": 4,
+    "plys -> UNCERTAIN": 2,
+    "plys -> plys": 13,
+    "plyz -> UNCERTAIN": 4,
+    "plyz -> ply": 2,
+    "plyz -> plys": 8,
+    "plyz -> plyz": 1,
+    "plyː -> ply": 6
+   },
+   "separation_ply_plys": {
+    "wrong": 24,
+    "right": 16,
+    "sensitivity": [
+     19,
+     24,
+     [
+      0.578,
+      0.929
+     ]
+    ],
+    "falseAcceptance": [
+     3,
+     24,
+     [
+      0.027,
+      0.324
+     ]
+    ],
+    "wrongRouted": [
+     2,
+     24
+    ],
+    "falseRejection": [
+     1,
+     16,
+     [
+      0.002,
+      0.302
+     ]
+    ],
+    "rightAutoPass": [
+     13,
+     16,
+     [
+      0.544,
+      0.96
+     ]
+    ],
+    "rightRouted": [
+     2,
+     16
+    ],
+    "uncertainShare": [
+     4,
+     40
+    ]
+   },
+   "plyz": {
+    "n": 15,
+    "decided": {
+     "UNCERTAIN": 4,
+     "plys": 8,
+     "ply": 2,
+     "plyz": 1
+    },
+    "verdict": {
+     "UNCERTAIN": 4,
+     "PASS": 8,
+     "FAIL": 3
+    }
+   },
+   "decidedAccuracy3": [
+    35,
+    49,
+    [
+     0.567,
+     0.834
+    ]
+   ],
+   "uncertainShare": [
+    8,
+    57
+   ],
+   "uncertainReasons": [
+    [
+     "next word starts with a fricative ",
+     3
+    ],
+    [
+     "frication 15 ms between the [ply] and [s] limits",
+     2
+    ],
+    [
+     "fricative voicing 56 % undecided between [s] and [z]",
+     1
+    ],
+    [
+     "short voiced sibilant ",
+     1
+    ],
+    [
+     "fricative voicing 50 % undecided between [s] and [z]",
+     1
+    ]
+   ],
+   "byContext": {
+    "consonant": {
+     "ply->ply": 5,
+     "plys->plys": 5,
+     "plyz->plys": 4,
+     "plyz->UNC": 1,
+     "plys->UNC": 1,
+     "plyz->ply": 1,
+     "ply->UNC": 1
+    },
+    "pause": {
+     "ply->plys": 4,
+     "plys->plys": 6,
+     "plyz->plys": 4,
+     "ply->ply": 14,
+     "plyz->UNC": 2
+    },
+    "sibilant": {
+     "ply->UNC": 1,
+     "plys->UNC": 1,
+     "plyz->UNC": 1
+    },
+    "vowel": {
+     "ply->ply": 2,
+     "plys->plys": 2,
+     "plyz->ply": 1,
+     "plyz->plyz": 1
+    }
+   }
+  },
+  "withoutLabelUncertain": {
+   "n": 49,
+   "confusion3x3": {
+    "ply -> UNCERTAIN": 1,
+    "ply -> ply": 18,
+    "plys -> UNCERTAIN": 2,
+    "plys -> plys": 13,
+    "plyz -> UNCERTAIN": 4,
+    "plyz -> ply": 2,
+    "plyz -> plys": 8,
+    "plyz -> plyz": 1
+   },
+   "requestedExactConfusion": {
+    "ply -> UNCERTAIN": 1,
+    "ply -> ply": 12,
+    "plys -> UNCERTAIN": 2,
+    "plys -> plys": 13,
+    "plyz -> UNCERTAIN": 4,
+    "plyz -> ply": 2,
+    "plyz -> plys": 8,
+    "plyz -> plyz": 1,
+    "plyː -> ply": 6
+   },
+   "separation_ply_plys": {
+    "wrong": 18,
+    "right": 14,
+    "sensitivity": [
+     16,
+     18,
+     [
+      0.653,
+      0.986
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     18,
+     [
+      0.0,
+      0.185
+     ]
+    ],
+    "wrongRouted": [
+     2,
+     18
+    ],
+    "falseRejection": [
+     0,
+     14,
+     [
+      0.0,
+      0.232
+     ]
+    ],
+    "rightAutoPass": [
+     13,
+     14,
+     [
+      0.661,
+      0.998
+     ]
+    ],
+    "rightRouted": [
+     1,
+     14
+    ],
+    "uncertainShare": [
+     3,
+     32
+    ]
+   },
+   "plyz": {
+    "n": 15,
+    "decided": {
+     "UNCERTAIN": 4,
+     "plys": 8,
+     "ply": 2,
+     "plyz": 1
+    },
+    "verdict": {
+     "UNCERTAIN": 4,
+     "PASS": 8,
+     "FAIL": 3
+    }
+   },
+   "decidedAccuracy3": [
+    32,
+    42,
+    [
+     0.605,
+     0.879
+    ]
+   ],
+   "uncertainShare": [
+    7,
+    49
+   ],
+   "uncertainReasons": [
+    [
+     "next word starts with a fricative ",
+     2
+    ],
+    [
+     "frication 15 ms between the [ply] and [s] limits",
+     2
+    ],
+    [
+     "fricative voicing 56 % undecided between [s] and [z]",
+     1
+    ],
+    [
+     "short voiced sibilant ",
+     1
+    ],
+    [
+     "fricative voicing 50 % undecided between [s] and [z]",
+     1
+    ]
+   ],
+   "byContext": {
+    "consonant": {
+     "ply->ply": 4,
+     "plys->plys": 5,
+     "plyz->plys": 4,
+     "plyz->UNC": 1,
+     "plys->UNC": 1,
+     "plyz->ply": 1,
+     "ply->UNC": 1
+    },
+    "pause": {
+     "plys->plys": 6,
+     "plyz->plys": 4,
+     "ply->ply": 12,
+     "plyz->UNC": 2
+    },
+    "sibilant": {
+     "plys->UNC": 1,
+     "plyz->UNC": 1
+    },
+    "vowel": {
+     "ply->ply": 2,
+     "plys->plys": 2,
+     "plyz->ply": 1,
+     "plyz->plyz": 1
+    }
+   }
+  },
+  "labelUncertainOnly": {
+   "n": 8,
+   "confusion3x3": {
+    "ply -> UNCERTAIN": 1,
+    "ply -> ply": 3,
+    "ply -> plys": 4
+   },
+   "requestedExactConfusion": {
+    "ply -> UNCERTAIN": 1,
+    "ply -> ply": 3,
+    "ply -> plys": 4
+   },
+   "separation_ply_plys": {
+    "wrong": 6,
+    "right": 2,
+    "sensitivity": [
+     3,
+     6,
+     [
+      0.118,
+      0.882
+     ]
+    ],
+    "falseAcceptance": [
+     3,
+     6,
+     [
+      0.118,
+      0.882
+     ]
+    ],
+    "wrongRouted": [
+     0,
+     6
+    ],
+    "falseRejection": [
+     1,
+     2,
+     [
+      0.013,
+      0.987
+     ]
+    ],
+    "rightAutoPass": [
+     0,
+     2,
+     [
+      0.0,
+      0.842
+     ]
+    ],
+    "rightRouted": [
+     1,
+     2
+    ],
+    "uncertainShare": [
+     1,
+     8
+    ]
+   },
+   "plyz": {
+    "n": 0,
+    "decided": {},
+    "verdict": {}
+   },
+   "decidedAccuracy3": [
+    3,
+    7,
+    [
+     0.099,
+     0.816
+    ]
+   ],
+   "uncertainShare": [
+    1,
+    8
+   ],
+   "uncertainReasons": [
+    [
+     "next word starts with a fricative ",
+     1
+    ]
+   ],
+   "byContext": {
+    "consonant": {
+     "ply->ply": 1
+    },
+    "pause": {
+     "ply->plys": 4,
+     "ply->ply": 2
+    },
+    "sibilant": {
+     "ply->UNC": 1
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "case": "MED2-NOV-V-GS-1117-2-INTRO-at-1__ply",
+   "textId": "MED2-NOV-V-GS-1117-2-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "ply"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": true,
+   "speechDspMs": 110,
+   "context": "sibilant",
+   "next": "sûr",
+   "contextClass": "comparative_consonant",
+   "fricS": 0.07,
+   "voiceBar": 0.071,
+   "modelBest": "ply",
+   "reasons": [
+    "next word starts with a fricative (s): final consonant not separable"
+   ],
+   "text": "Cette fois, on cherche le groupe qui en a le moins. Compter reste le plus sûr moyen."
+  },
+  {
+   "case": "MED2-NOV-V-GS-1117-2-INTRO-at-1__plys",
+   "textId": "MED2-NOV-V-GS-1117-2-INTRO@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "ply"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 110,
+   "context": "sibilant",
+   "next": "sûr",
+   "contextClass": "comparative_consonant",
+   "fricS": 0.07,
+   "voiceBar": 0.071,
+   "modelBest": "ply",
+   "reasons": [
+    "next word starts with a fricative (s): final consonant not separable"
+   ],
+   "text": "Cette fois, on cherche le groupe qui en a le moins. Compter reste le plus sûr moyen."
+  },
+  {
+   "case": "MED2-NOV-V-GS-1117-2-INTRO-at-1__plyz",
+   "textId": "MED2-NOV-V-GS-1117-2-INTRO@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "ply"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 140,
+   "context": "sibilant",
+   "next": "sûr",
+   "contextClass": "comparative_consonant",
+   "fricS": 0.095,
+   "voiceBar": 0.105,
+   "modelBest": "ply",
+   "reasons": [
+    "next word starts with a fricative (s): final consonant not separable"
+   ],
+   "text": "Cette fois, on cherche le groupe qui en a le moins. Compter reste le plus sûr moyen."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A1-INTRO-at-1__ply",
+   "textId": "MED2-P04-VOICE-GS-0914-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Un exemple : deux cailloux écartés et quatre cailloux serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent peu de place."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A1-INTRO-at-1__plys",
+   "textId": "MED2-P04-VOICE-GS-0914-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 110,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.125,
+   "voiceBar": 0.12,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Un exemple : deux cailloux écartés et quatre cailloux serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent peu de place."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A1-INTRO-at-1__plyz",
+   "textId": "MED2-P04-VOICE-GS-0914-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 80,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.09,
+   "voiceBar": 0.056,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Un exemple : deux cailloux écartés et quatre cailloux serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent peu de place."
+  },
+  {
+   "case": "MED2-JAN-V-PS-0127-1-HELP-at-1__ply",
+   "textId": "MED2-JAN-V-PS-0127-1-HELP@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 10,
+   "context": "vowel",
+   "next": "au",
+   "contextClass": "davantage_before_function_word",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Regarde chaque animal. Lequel ressemble le plus au poussin ?"
+  },
+  {
+   "case": "MED2-JAN-V-PS-0127-1-HELP-at-1__plys",
+   "textId": "MED2-JAN-V-PS-0127-1-HELP@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 100,
+   "context": "vowel",
+   "next": "au",
+   "contextClass": "davantage_before_function_word",
+   "fricS": 0.1,
+   "voiceBar": 0.05,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "Regarde chaque animal. Lequel ressemble le plus au poussin ?"
+  },
+  {
+   "case": "MED2-JAN-V-PS-0127-1-HELP-at-1__plyz",
+   "textId": "MED2-JAN-V-PS-0127-1-HELP@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "vowel",
+   "next": "au",
+   "contextClass": "davantage_before_function_word",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Regarde chaque animal. Lequel ressemble le plus au poussin ?"
+  },
+  {
+   "case": "MED2-OCT-V-PS-1002-3-INTRO-at-1__ply",
+   "textId": "MED2-OCT-V-PS-1002-3-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": true,
+   "speechDspMs": 170,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.18,
+   "voiceBar": 0.083,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus."
+  },
+  {
+   "case": "MED2-OCT-V-PS-1002-3-INTRO-at-1__plys",
+   "textId": "MED2-OCT-V-PS-1002-3-INTRO@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 240,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.25,
+   "voiceBar": 0.06,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus."
+  },
+  {
+   "case": "MED2-OCT-V-PS-1002-3-INTRO-at-1__plyz",
+   "textId": "MED2-OCT-V-PS-1002-3-INTRO@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 120,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.125,
+   "voiceBar": 0.24,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus."
+  },
+  {
+   "case": "MED2-OCT-V-PS-1002-3-INTRO-at-1__plyLONG",
+   "textId": "MED2-OCT-V-PS-1002-3-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "plyː",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus."
+  },
+  {
+   "case": "MED2-OCT-V-PS-1002-3-INTRO-at-1__plySEC",
+   "textId": "MED2-OCT-V-PS-1002-3-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus."
+  },
+  {
+   "case": "MED2-NOV-V-MS-1110-1-RETRY-at-1__ply",
+   "textId": "MED2-NOV-V-MS-1110-1-RETRY@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": true,
+   "speechDspMs": 120,
+   "context": "pause",
+   "next": "Compte",
+   "contextClass": "locution",
+   "fricS": 0.145,
+   "voiceBar": 0.069,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image."
+  },
+  {
+   "case": "MED2-NOV-V-MS-1110-1-RETRY-at-1__plys",
+   "textId": "MED2-NOV-V-MS-1110-1-RETRY@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 240,
+   "context": "pause",
+   "next": "Compte",
+   "contextClass": "locution",
+   "fricS": 0.255,
+   "voiceBar": 0.078,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image."
+  },
+  {
+   "case": "MED2-NOV-V-MS-1110-1-RETRY-at-1__plyz",
+   "textId": "MED2-NOV-V-MS-1110-1-RETRY@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 120,
+   "context": "pause",
+   "next": "Compte",
+   "contextClass": "locution",
+   "fricS": 0.135,
+   "voiceBar": 0.148,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image."
+  },
+  {
+   "case": "MED2-NOV-V-MS-1110-1-RETRY-at-1__plyLONG",
+   "textId": "MED2-NOV-V-MS-1110-1-RETRY@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "plyː",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "Compte",
+   "contextClass": "locution",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image."
+  },
+  {
+   "case": "MED2-NOV-V-MS-1110-1-RETRY-at-1__plySEC",
+   "textId": "MED2-NOV-V-MS-1110-1-RETRY@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "Compte",
+   "contextClass": "locution",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Pas encore. Il y avait quatre pommes, et une de plus. Compte les pommes de chaque image."
+  },
+  {
+   "case": "MED2-OCT-V-GS-1002-3-POS-at-1__ply",
+   "textId": "MED2-OCT-V-GS-1002-3-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+  },
+  {
+   "case": "MED2-OCT-V-GS-1002-3-POS-at-1__ply",
+   "textId": "MED2-OCT-V-GS-1002-3-POS@1",
+   "ordinal": 1,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": true,
+   "speechDspMs": 140,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+  },
+  {
+   "case": "MED2-OCT-V-GS-1002-3-POS-at-1__plys",
+   "textId": "MED2-OCT-V-GS-1002-3-POS@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 140,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.135,
+   "voiceBar": 0.0,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+  },
+  {
+   "case": "MED2-OCT-V-GS-1002-3-POS-at-1__plys",
+   "textId": "MED2-OCT-V-GS-1002-3-POS@1",
+   "ordinal": 1,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 160,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.11,
+   "voiceBar": 0.045,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+  },
+  {
+   "case": "MED2-OCT-V-GS-1002-3-POS-at-1__plyz",
+   "textId": "MED2-OCT-V-GS-1002-3-POS@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 130,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.12,
+   "voiceBar": 0.042,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+  },
+  {
+   "case": "MED2-OCT-V-GS-1002-3-POS-at-1__plyz",
+   "textId": "MED2-OCT-V-GS-1002-3-POS@1",
+   "ordinal": 1,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 140,
+   "context": "consonant",
+   "next": "que",
+   "contextClass": "comparison_que",
+   "fricS": 0.11,
+   "voiceBar": 0.045,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+  },
+  {
+   "case": "MED2-P04-VOICE-PS-0911-A1-INTRO-at-1__ply",
+   "textId": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "ply"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "labelUncertain": true,
+   "speechDspMs": 220,
+   "context": "pause",
+   "next": "Un",
+   "contextClass": "negation",
+   "fricS": 0.24,
+   "voiceBar": 0.062,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi."
+  },
+  {
+   "case": "MED2-P04-VOICE-PS-0911-A1-INTRO-at-1__plys",
+   "textId": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "ply"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 290,
+   "context": "pause",
+   "next": "Un",
+   "contextClass": "negation",
+   "fricS": 0.26,
+   "voiceBar": 0.019,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi."
+  },
+  {
+   "case": "MED2-P04-VOICE-PS-0911-A1-INTRO-at-1__plyz",
+   "textId": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "ply"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 90,
+   "context": "pause",
+   "next": "Un",
+   "contextClass": "negation",
+   "fricS": 0.095,
+   "voiceBar": 0.211,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi."
+  },
+  {
+   "case": "MED2-P04-VOICE-PS-0911-A1-INTRO-at-1__plyLONG",
+   "textId": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "plyː",
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "Un",
+   "contextClass": "negation",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi."
+  },
+  {
+   "case": "MED2-P04-VOICE-PS-0911-A1-INTRO-at-1__plySEC",
+   "textId": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "ply"
+   ],
+   "decided": "ply",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "Un",
+   "contextClass": "negation",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi."
+  },
+  {
+   "case": "MED2-OCT-V-MS-1023-1-POS-at-1__ply",
+   "textId": "MED2-OCT-V-MS-1023-1-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": true,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "comme",
+   "contextClass": "pas_plus_comparative",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : six graines, pas plus, comme sur le modèle."
+  },
+  {
+   "case": "MED2-OCT-V-MS-1023-1-POS-at-1__plys",
+   "textId": "MED2-OCT-V-MS-1023-1-POS@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 230,
+   "context": "pause",
+   "next": "comme",
+   "contextClass": "pas_plus_comparative",
+   "fricS": 0.25,
+   "voiceBar": 0.04,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : six graines, pas plus, comme sur le modèle."
+  },
+  {
+   "case": "MED2-OCT-V-MS-1023-1-POS-at-1__plyz",
+   "textId": "MED2-OCT-V-MS-1023-1-POS@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 70,
+   "context": "pause",
+   "next": "comme",
+   "contextClass": "pas_plus_comparative",
+   "fricS": 0.08,
+   "voiceBar": 0.812,
+   "modelBest": "ply",
+   "reasons": [
+    "long voiced sibilant before a consonant: counted as [plys]"
+   ],
+   "text": "Oui : six graines, pas plus, comme sur le modèle."
+  },
+  {
+   "case": "MED2-OCT-V-MS-1023-1-POS-at-1__plyLONG",
+   "textId": "MED2-OCT-V-MS-1023-1-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "plyː",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "comme",
+   "contextClass": "pas_plus_comparative",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : six graines, pas plus, comme sur le modèle."
+  },
+  {
+   "case": "MED2-OCT-V-MS-1023-1-POS-at-1__plySEC",
+   "textId": "MED2-OCT-V-MS-1023-1-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": "comme",
+   "contextClass": "pas_plus_comparative",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui : six graines, pas plus, comme sur le modèle."
+  },
+  {
+   "case": "MED2-NOV-V-PS-1124-3-POS-at-1__ply",
+   "textId": "MED2-NOV-V-PS-1124-3-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "consonant",
+   "next": "de",
+   "contextClass": "quantity_de",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui, ici il y a plus de coquillages."
+  },
+  {
+   "case": "MED2-NOV-V-PS-1124-3-POS-at-1__plys",
+   "textId": "MED2-NOV-V-PS-1124-3-POS@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 90,
+   "context": "consonant",
+   "next": "de",
+   "contextClass": "quantity_de",
+   "fricS": 0.06,
+   "voiceBar": 0.25,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Oui, ici il y a plus de coquillages."
+  },
+  {
+   "case": "MED2-NOV-V-PS-1124-3-POS-at-1__plyz",
+   "textId": "MED2-NOV-V-PS-1124-3-POS@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 10,
+   "context": "consonant",
+   "next": "de",
+   "contextClass": "quantity_de",
+   "fricS": 0.015,
+   "voiceBar": 1.0,
+   "modelBest": "ply",
+   "reasons": [
+    "frication 15 ms between the [ply] and [s] limits"
+   ],
+   "text": "Oui, ici il y a plus de coquillages."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-POS-at-1__ply",
+   "textId": "MED2-P04-VOICE-MS-0921-2-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": true,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "superlative_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Bravo : quatre mangues serrées, c’est le plus."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-POS-at-1__plys",
+   "textId": "MED2-P04-VOICE-MS-0921-2-POS@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 220,
+   "context": "pause",
+   "next": null,
+   "contextClass": "superlative_final",
+   "fricS": 0.23,
+   "voiceBar": 0.065,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Bravo : quatre mangues serrées, c’est le plus."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-POS-at-1__plyz",
+   "textId": "MED2-P04-VOICE-MS-0921-2-POS@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 70,
+   "context": "pause",
+   "next": null,
+   "contextClass": "superlative_final",
+   "fricS": 0.08,
+   "voiceBar": 0.562,
+   "modelBest": "plyz",
+   "reasons": [
+    "fricative voicing 56 % undecided between [s] and [z]"
+   ],
+   "text": "Bravo : quatre mangues serrées, c’est le plus."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-POS-at-1__plyLONG",
+   "textId": "MED2-P04-VOICE-MS-0921-2-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "plyː",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "superlative_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Bravo : quatre mangues serrées, c’est le plus."
+  },
+  {
+   "case": "MED2-P04-VOICE-MS-0921-2-POS-at-1__plySEC",
+   "textId": "MED2-P04-VOICE-MS-0921-2-POS@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "superlative_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Bravo : quatre mangues serrées, c’est le plus."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A2-PROMPT-at-1__ply",
+   "textId": "MED2-P04-VOICE-GS-0914-A2-PROMPT@1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "consonant",
+   "next": "de",
+   "contextClass": "superlative_quantity_de",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Encore une fois, touche le groupe qui a le plus de cailloux."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A2-PROMPT-at-1__plys",
+   "textId": "MED2-P04-VOICE-GS-0914-A2-PROMPT@1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 40,
+   "context": "consonant",
+   "next": "de",
+   "contextClass": "superlative_quantity_de",
+   "fricS": 0.07,
+   "voiceBar": 0.5,
+   "modelBest": "ply",
+   "reasons": [
+    "short voiced sibilant (70 ms) before a consonant: perceptually ambiguous"
+   ],
+   "text": "Encore une fois, touche le groupe qui a le plus de cailloux."
+  },
+  {
+   "case": "MED2-P04-VOICE-GS-0914-A2-PROMPT-at-1__plyz",
+   "textId": "MED2-P04-VOICE-GS-0914-A2-PROMPT@1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "consonant",
+   "next": "de",
+   "contextClass": "superlative_quantity_de",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Encore une fois, touche le groupe qui a le plus de cailloux."
+  },
+  {
+   "case": "C-ADD-1__ply",
+   "textId": "C-ADD-1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 20,
+   "context": "consonant",
+   "next": "trois",
+   "contextClass": "addition",
+   "fricS": 0.015,
+   "voiceBar": 0.0,
+   "modelBest": "ply",
+   "reasons": [
+    "frication 15 ms between the [ply] and [s] limits"
+   ],
+   "text": "Deux plus trois, ça fait cinq."
+  },
+  {
+   "case": "C-ADD-1__plys",
+   "textId": "C-ADD-1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 110,
+   "context": "consonant",
+   "next": "trois",
+   "contextClass": "addition",
+   "fricS": 0.085,
+   "voiceBar": 0.059,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Deux plus trois, ça fait cinq."
+  },
+  {
+   "case": "C-ADD-1__plyz",
+   "textId": "C-ADD-1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 90,
+   "context": "consonant",
+   "next": "trois",
+   "contextClass": "addition",
+   "fricS": 0.09,
+   "voiceBar": 0.111,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Deux plus trois, ça fait cinq."
+  },
+  {
+   "case": "C-LIAISON-3__ply",
+   "textId": "C-LIAISON-3",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plyz"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 50,
+   "context": "vowel",
+   "next": "amusant",
+   "contextClass": "comparative_liaison",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "C’est le plus amusant des jeux."
+  },
+  {
+   "case": "C-LIAISON-3__plys",
+   "textId": "C-LIAISON-3",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plyz"
+   ],
+   "decided": "plys",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 110,
+   "context": "vowel",
+   "next": "amusant",
+   "contextClass": "comparative_liaison",
+   "fricS": 0.105,
+   "voiceBar": 0.048,
+   "modelBest": "plys",
+   "reasons": [],
+   "text": "C’est le plus amusant des jeux."
+  },
+  {
+   "case": "C-LIAISON-3__plyz",
+   "textId": "C-LIAISON-3",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plyz"
+   ],
+   "decided": "plyz",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 30,
+   "context": "vowel",
+   "next": "amusant",
+   "contextClass": "comparative_liaison",
+   "fricS": 0.05,
+   "voiceBar": 1.0,
+   "modelBest": "plyz",
+   "reasons": [],
+   "text": "C’est le plus amusant des jeux."
+  },
+  {
+   "case": "C-FINAL-1__ply",
+   "textId": "C-FINAL-1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": true,
+   "speechDspMs": 200,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.205,
+   "voiceBar": 0.024,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Il en veut encore plus."
+  },
+  {
+   "case": "C-FINAL-1__plys",
+   "textId": "C-FINAL-1",
+   "ordinal": 0,
+   "heard": "plys",
+   "requestedExact": "plys",
+   "expected": [
+    "plys"
+   ],
+   "decided": "plys",
+   "verdict": "PASS",
+   "labelUncertain": false,
+   "speechDspMs": 260,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.26,
+   "voiceBar": 0.038,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Il en veut encore plus."
+  },
+  {
+   "case": "C-FINAL-1__plyz",
+   "textId": "C-FINAL-1",
+   "ordinal": 0,
+   "heard": "plyz",
+   "requestedExact": "plyz",
+   "expected": [
+    "plys"
+   ],
+   "decided": null,
+   "verdict": "UNCERTAIN",
+   "labelUncertain": false,
+   "speechDspMs": 80,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.09,
+   "voiceBar": 0.5,
+   "modelBest": "ply",
+   "reasons": [
+    "fricative voicing 50 % undecided between [s] and [z]"
+   ],
+   "text": "Il en veut encore plus."
+  },
+  {
+   "case": "C-FINAL-1__plyLONG",
+   "textId": "C-FINAL-1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "plyː",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Il en veut encore plus."
+  },
+  {
+   "case": "C-FINAL-1__plySEC",
+   "textId": "C-FINAL-1",
+   "ordinal": 0,
+   "heard": "ply",
+   "requestedExact": "ply",
+   "expected": [
+    "plys"
+   ],
+   "decided": "ply",
+   "verdict": "FAIL",
+   "labelUncertain": false,
+   "speechDspMs": 0,
+   "context": "pause",
+   "next": null,
+   "contextClass": "davantage_final",
+   "fricS": 0.0,
+   "voiceBar": null,
+   "modelBest": "ply",
+   "reasons": [],
+   "text": "Il en veut encore plus."
+  }
+ ],
+ "at": "2026-12-10T08:05:39.803756Z",
+ "gitHead": "1ac890865be1fc1cdf62d48fe01482e35b5360d7",
+ "toolsDirty": false
+}

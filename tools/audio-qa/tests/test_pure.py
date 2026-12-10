@@ -120,7 +120,10 @@ class Decisions(unittest.TestCase):
             self.assertIn("glide", {f["category"] for f in d["findings"]}, word)
 
     def test_hiatus_glide_insertion_stays_minor(self):
-        self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "i"), "minor")
+        self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "i", "a"), "minor")
+        # Phase 08.2 m3: not a hiatus unless a vowel follows
+        self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "i", "t"), "glide")
+        self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "i"), "glide")
         self.assertEqual(decide.op_class({"op": "ins", "expected": None, "observed": "j"}, "a"), "glide")
         self.assertEqual(decide.op_class({"op": "del", "expected": "j", "observed": None}, "i"), "glide")
 
@@ -134,6 +137,34 @@ class Decisions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 decide.load_thresholds(f.name)
         self.assertFalse(hasattr(decide, "set_confusions"))
+
+    def _cfg(self, sec, key, val):
+        import json, tempfile
+        t = json.loads(decide.CONFIG.read_text(encoding="utf-8"))
+        t.setdefault(sec, {})[key] = val
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(t, f)
+        return f.name
+
+    def test_allowlists_refuse_other_values(self):  # Phase 08.2 m1, m2
+        for val in ("minor", "INFO", "none", "Review", None):
+            with self.assertRaises(ValueError, msg=val):
+                decide.load_thresholds(self._cfg("words", "unconfirmedSeverity", val))
+        for val in (0, 2, 3):
+            with self.assertRaises(ValueError, msg=val):
+                decide.load_thresholds(self._cfg("phones", "reviewMinWords", val))
+        with self.assertRaises(ValueError):
+            decide.load_thresholds(self._cfg("glides", "hiatusWords", ["qui", "y", "voici", "moi"]))
+        for val in ("review", "human", "critical"):
+            decide.load_thresholds(self._cfg("words", "unconfirmedSeverity", val))
+
+    def test_voici_w_loss_is_a_finding(self):  # Phase 08.2 m2
+        d = self._one("voici", "vwasi", ["v", "a", "s", "i"])
+        self.assertIn("glide", {f["category"] for f in d["findings"]})
+        ev = self.base_ev(expect=exp_of([("voici", "vwasi", None), ("un", "œ̃", None)]),
+                          asr={"refWords": ["voici", "un"]}, expectedPhones=6)
+        ev["phoneDiff"] = compare.phone_diff(ev["expect"], ["v", "w", "a", "s", "i", "j", "œ̃"])
+        self.assertNotIn("glide", {f["category"] for f in decide.decide(ev, self.T)["findings"]})
 
     def test_routing_ordinals_counting_punct(self):  # re-review (a) (b) (c) (d)
         def cats(words):
@@ -195,6 +226,29 @@ class LingrefTests(unittest.TestCase):
         self.assertEqual([w["variants"] for w in e["words"]], [["siz"], ["mɛ", "mɛz"], ["bjɛ̃"]])
         self.assertEqual(e["ruleVersion"], "r")
 
+    def test_er_verb_never_accepts_r_liaison(self):  # Phase 08.2 M1 (adapter, no voice needed)
+        e = expect.from_lingref(_lr([
+            {"index": 0, "surface": "avancer", "variants": [["a", "v", "ɑ̃", "s", "e"]], "liaison_after": "optional",
+             "liaison_consonant": "ʁ", "rule_hits": ["LR-LIAISON-UNCLASSIFIED"]},
+            {"index": 1, "surface": "chercher", "variants": [["ʃ", "ɛ", "ʁ", "ʃ", "e"]], "liaison_after": "optional",
+             "liaison_consonant": "ʁ", "rule_hits": ["LR-LIAISON-OPTIONAL-INFINITIVE"]},
+            {"index": 2, "surface": "premier", "variants": [["p", "ʁ", "ə", "m", "j", "e"]], "liaison_after": "optional",
+             "liaison_consonant": "ʁ"},
+            {"index": 3, "surface": "un", "variants": [["œ̃"]]}]))
+        self.assertEqual(e["words"][0]["variants"], ["avɑ̃se"])
+        self.assertEqual(e["words"][1]["variants"], ["ʃɛʁʃe"])
+        self.assertEqual(e["words"][2]["variants"], ["pʁəmje", "pʁəmjeʁ"])
+        # lingref p08.2 lists the [ʁ] form itself among the variants (LR-LIAISON-UNCLASSIFIED): still refused
+        e = expect.from_lingref(_lr([
+            {"index": 0, "surface": "avancer", "variants": [["a", "v", "ɑ̃", "s", "e"], ["a", "v", "ɑ̃", "s", "e", "ʁ"]],
+             "liaison_after": "optional", "liaison_consonant": "ʁ", "rule_hits": ["LR-LIAISON-UNCLASSIFIED"]},
+            {"index": 1, "surface": "un", "variants": [["œ̃"]]}]))
+        self.assertEqual(e["words"][0]["variants"], ["avɑ̃se"])
+        # a lexical final [ʁ] is untouched (« hiver », « mer » are not -er verb forms with a latent ʁ variant pair)
+        e = expect.from_lingref(_lr([{"index": 0, "surface": "hiver", "variants": [["i", "v", "ɛ", "ʁ"]],
+                                      "liaison_after": "none"}]))
+        self.assertEqual(e["words"][0]["variants"], ["ivɛʁ"])
+
     def test_slot_and_pause_remap(self):
         e = expect.from_lingref(_lr([
             {"index": 0, "surface": "son", "variants": [["s", "ɔ̃"]]},
@@ -217,6 +271,41 @@ class LingrefTests(unittest.TestCase):
         d = decide.decide(ev, T)
         self.assertNotEqual(d["status"], "AUTO_FAIL")
         self.assertIn("human_form", {f["category"] for f in d["findings"]})
+
+
+class LedgerTests(unittest.TestCase):  # Phase 08.2 m4
+    def test_text_set_and_split_keys(self):
+        import tempfile
+        from teka_audio_qa import ledger as L
+        p = Path(tempfile.mkdtemp()) / "ledger.jsonl"
+        ts = L.text_set_sha(["Il n’y en a plus.", "Deux plus trois."])
+        self.assertEqual(ts, L.text_set_sha(["deux plus trois", "il n y en a plus"]))
+        L.check("e", "s1", ts, "t1", path=p)
+        rec = L.REPO / "tools/audio-qa/tests/__init__.py"
+        L.append("e", "s1", ts, "t1", rec, "held-out, first evaluation", path=p)
+        with self.assertRaises(L.Refused):          # same split
+            L.check("e", "s1", "other", "t1", path=p)
+        with self.assertRaises(L.Refused):          # regenerated split, same held-out texts
+            L.check("e", "s2", ts, "t2", path=p)
+        L.check("other-eval", "s1", ts, "t1", path=p)  # another evaluation has its own key
+        with self.assertRaises(L.Refused):          # posthoc with identical thresholds
+            L.check("e", "s1", ts, "t1", posthoc=True, path=p)
+        L.check("e", "s1", ts, "t2", posthoc=True, path=p)
+        with self.assertRaises(L.Refused):          # posthoc without any prior evaluation
+            L.check("e", "s9", "x", "t2", posthoc=True, path=p)
+        row = json.loads(p.read_text().splitlines()[0])
+        self.assertEqual(row["record"], "tools/audio-qa/tests/__init__.py")
+
+    def test_missing_ledger_known_to_git_is_refused(self):
+        from teka_audio_qa import ledger as L
+        self.assertTrue(L._in_git_history(L.LEDGER))  # the committed ledger is known to Git
+        orig = L._in_git_history
+        try:
+            L._in_git_history = lambda path: True    # a deleted ledger that Git still knows
+            with self.assertRaises(L.Refused):
+                L.load(L.LEDGER.with_name("does-not-exist.jsonl"))
+        finally:
+            L._in_git_history = orig
 
 
 if __name__ == "__main__":

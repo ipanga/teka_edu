@@ -1,0 +1,467 @@
+{
+ "all": {
+  "n": 150,
+  "confusion3x3": {
+   "ply -> UNCERTAIN": 4,
+   "ply -> ply": 56,
+   "ply -> plys": 6,
+   "plys -> UNCERTAIN": 6,
+   "plys -> plys": 36,
+   "plyz -> UNCERTAIN": 19,
+   "plyz -> ply": 3,
+   "plyz -> plys": 18,
+   "plyz -> plyz": 2
+  },
+  "requestedExactConfusion": {
+   "ply -> UNCERTAIN": 4,
+   "ply -> ply": 44,
+   "ply -> plys": 6,
+   "plys -> UNCERTAIN": 6,
+   "plys -> plys": 36,
+   "plyz -> UNCERTAIN": 19,
+   "plyz -> ply": 3,
+   "plyz -> plys": 18,
+   "plyz -> plyz": 2,
+   "plyː -> ply": 12
+  },
+  "separation_ply_plys": {
+   "wrong": 58,
+   "right": 42,
+   "sensitivity": [
+    51,
+    58,
+    [
+     0.767,
+     0.95
+    ]
+   ],
+   "falseAcceptance": [
+    5,
+    58,
+    [
+     0.029,
+     0.19
+    ]
+   ],
+   "wrongRouted": [
+    2,
+    58
+   ],
+   "falseRejection": [
+    1,
+    42,
+    [
+     0.001,
+     0.126
+    ]
+   ],
+   "rightAutoPass": [
+    34,
+    42,
+    [
+     0.659,
+     0.914
+    ]
+   ],
+   "rightRouted": [
+    7,
+    42
+   ],
+   "uncertainShare": [
+    9,
+    100
+   ]
+  },
+  "plyz": {
+   "n": 42,
+   "decided": {
+    "plys": 18,
+    "plyz": 2,
+    "UNCERTAIN": 19,
+    "ply": 3
+   },
+   "verdict": {
+    "FAIL": 11,
+    "PASS": 12,
+    "UNCERTAIN": 19
+   }
+  },
+  "decidedAccuracy3": [
+   94,
+   121,
+   [
+    0.692,
+    0.848
+   ]
+  ],
+  "uncertainShare": [
+   29,
+   150
+  ],
+  "uncertainReasons": [
+   [
+    "short voiced sibilant ",
+    8
+   ],
+   [
+    "frication 15 ms between the [ply] and [s] limits",
+    4
+   ],
+   [
+    "fricative voicing 53 % undecided between [s] and [z]",
+    3
+   ],
+   [
+    "next word starts with a fricative ",
+    3
+   ],
+   [
+    "frication 35 ms between the [ply] and [s] limits",
+    2
+   ],
+   [
+    "decision margin too small ",
+    2
+   ],
+   [
+    "fricative voicing 50 % undecided between [s] and [z]",
+    1
+   ],
+   [
+    "frication 20 ms between the [ply] and [s] limits",
+    1
+   ],
+   [
+    "frication 30 ms between the [ply] and [s] limits",
+    1
+   ],
+   [
+    "fricative voicing 41 % undecided between [s] and [z]",
+    1
+   ],
+   [
+    "fricative voicing 44 % undecided between [s] and [z]",
+    1
+   ],
+   [
+    "frication 25 ms between the [ply] and [s] limits",
+    1
+   ],
+   [
+    "fricative voicing 58 % undecided between [s] and [z]",
+    1
+   ]
+  ],
+  "byContext": {
+   "consonant": {
+    "ply->plys": 1,
+    "plys->plys": 16,
+    "plyz->plys": 9,
+    "ply->ply": 20,
+    "plys->UNC": 5,
+    "plyz->UNC": 10,
+    "plyz->ply": 2
+   },
+   "fricative": {
+    "ply->UNC": 1,
+    "plys->UNC": 1,
+    "plyz->UNC": 1
+   },
+   "pause": {
+    "ply->plys": 5,
+    "plys->plys": 12,
+    "plyz->plys": 7,
+    "ply->ply": 29,
+    "plyz->UNC": 5,
+    "ply->UNC": 2
+   },
+   "vowel": {
+    "ply->ply": 7,
+    "plys->plys": 8,
+    "plyz->plyz": 2,
+    "plyz->plys": 2,
+    "plyz->UNC": 3,
+    "ply->UNC": 1,
+    "plyz->ply": 1
+   }
+  }
+ },
+ "withoutLabelUncertain": {
+  "n": 136,
+  "confusion3x3": {
+   "ply -> UNCERTAIN": 1,
+   "ply -> ply": 51,
+   "plys -> UNCERTAIN": 6,
+   "plys -> plys": 36,
+   "plyz -> UNCERTAIN": 19,
+   "plyz -> ply": 3,
+   "plyz -> plys": 18,
+   "plyz -> plyz": 2
+  },
+  "requestedExactConfusion": {
+   "ply -> UNCERTAIN": 1,
+   "ply -> ply": 39,
+   "plys -> UNCERTAIN": 6,
+   "plys -> plys": 36,
+   "plyz -> UNCERTAIN": 19,
+   "plyz -> ply": 3,
+   "plyz -> plys": 18,
+   "plyz -> plyz": 2,
+   "plyː -> ply": 12
+  },
+  "separation_ply_plys": {
+   "wrong": 48,
+   "right": 38,
+   "sensitivity": [
+    47,
+    48,
+    [
+     0.889,
+     0.999
+    ]
+   ],
+   "falseAcceptance": [
+    0,
+    48,
+    [
+     0.0,
+     0.074
+    ]
+   ],
+   "wrongRouted": [
+    1,
+    48
+   ],
+   "falseRejection": [
+    0,
+    38,
+    [
+     0.0,
+     0.093
+    ]
+   ],
+   "rightAutoPass": [
+    33,
+    38,
+    [
+     0.719,
+     0.956
+    ]
+   ],
+   "rightRouted": [
+    5,
+    38
+   ],
+   "uncertainShare": [
+    6,
+    86
+   ]
+  },
+  "plyz": {
+   "n": 42,
+   "decided": {
+    "plys": 18,
+    "plyz": 2,
+    "UNCERTAIN": 19,
+    "ply": 3
+   },
+   "verdict": {
+    "FAIL": 11,
+    "PASS": 12,
+    "UNCERTAIN": 19
+   }
+  },
+  "decidedAccuracy3": [
+   89,
+   110,
+   [
+    0.723,
+    0.878
+   ]
+  ],
+  "uncertainShare": [
+   26,
+   136
+  ],
+  "uncertainReasons": [
+   [
+    "short voiced sibilant ",
+    8
+   ],
+   [
+    "frication 15 ms between the [ply] and [s] limits",
+    4
+   ],
+   [
+    "fricative voicing 53 % undecided between [s] and [z]",
+    3
+   ],
+   [
+    "frication 35 ms between the [ply] and [s] limits",
+    2
+   ],
+   [
+    "next word starts with a fricative ",
+    2
+   ],
+   [
+    "decision margin too small ",
+    2
+   ],
+   [
+    "fricative voicing 50 % undecided between [s] and [z]",
+    1
+   ],
+   [
+    "frication 20 ms between the [ply] and [s] limits",
+    1
+   ],
+   [
+    "fricative voicing 44 % undecided between [s] and [z]",
+    1
+   ],
+   [
+    "frication 25 ms between the [ply] and [s] limits",
+    1
+   ],
+   [
+    "fricative voicing 58 % undecided between [s] and [z]",
+    1
+   ]
+  ],
+  "byContext": {
+   "consonant": {
+    "plys->plys": 16,
+    "plyz->plys": 9,
+    "ply->ply": 20,
+    "plys->UNC": 5,
+    "plyz->UNC": 10,
+    "plyz->ply": 2
+   },
+   "fricative": {
+    "plys->UNC": 1,
+    "plyz->UNC": 1
+   },
+   "pause": {
+    "plys->plys": 12,
+    "plyz->plys": 7,
+    "ply->ply": 24,
+    "plyz->UNC": 5
+   },
+   "vowel": {
+    "ply->ply": 7,
+    "plys->plys": 8,
+    "plyz->plyz": 2,
+    "plyz->plys": 2,
+    "plyz->UNC": 3,
+    "ply->UNC": 1,
+    "plyz->ply": 1
+   }
+  }
+ },
+ "labelUncertainOnly": {
+  "n": 14,
+  "confusion3x3": {
+   "ply -> UNCERTAIN": 3,
+   "ply -> ply": 5,
+   "ply -> plys": 6
+  },
+  "requestedExactConfusion": {
+   "ply -> UNCERTAIN": 3,
+   "ply -> ply": 5,
+   "ply -> plys": 6
+  },
+  "separation_ply_plys": {
+   "wrong": 10,
+   "right": 4,
+   "sensitivity": [
+    4,
+    10,
+    [
+     0.122,
+     0.738
+    ]
+   ],
+   "falseAcceptance": [
+    5,
+    10,
+    [
+     0.187,
+     0.813
+    ]
+   ],
+   "wrongRouted": [
+    1,
+    10
+   ],
+   "falseRejection": [
+    1,
+    4,
+    [
+     0.006,
+     0.806
+    ]
+   ],
+   "rightAutoPass": [
+    1,
+    4,
+    [
+     0.006,
+     0.806
+    ]
+   ],
+   "rightRouted": [
+    2,
+    4
+   ],
+   "uncertainShare": [
+    3,
+    14
+   ]
+  },
+  "plyz": {
+   "n": 0,
+   "decided": {},
+   "verdict": {}
+  },
+  "decidedAccuracy3": [
+   5,
+   11,
+   [
+    0.167,
+    0.766
+   ]
+  ],
+  "uncertainShare": [
+   3,
+   14
+  ],
+  "uncertainReasons": [
+   [
+    "next word starts with a fricative ",
+    1
+   ],
+   [
+    "frication 30 ms between the [ply] and [s] limits",
+    1
+   ],
+   [
+    "fricative voicing 41 % undecided between [s] and [z]",
+    1
+   ]
+  ],
+  "byContext": {
+   "consonant": {
+    "ply->plys": 1
+   },
+   "fricative": {
+    "ply->UNC": 1
+   },
+   "pause": {
+    "ply->plys": 5,
+    "ply->ply": 5,
+    "ply->UNC": 2
+   }
+  }
+ }
+}
