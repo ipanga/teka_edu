@@ -163,8 +163,7 @@ def main(argv=None):
         else:
             pr, why = 7, "Déjà décidé par vous (affiché pour mémoire)"
         if it["kind"] == "adopted":
-            why = ("Version adoptée : octets que vous avez acceptés, repris à l’identique (rendu %s)%s"
-                   % (it.get("renderId"), " ; demande [plˌy] (accent secondaire), pas [plyː]" if str(it.get("renderId", "")).endswith("__plySEC") else ""))
+            why = "Version adoptée : octets que vous avez acceptés, repris à l’identique (rendu %s)" % it.get("renderId")
         if oc and oc not in POS:
             why = "Vous avez refusé ces octets : une nouvelle version est nécessaire (lecture seule)"
         files[s] = file_entry(s, it)
@@ -211,8 +210,9 @@ def main(argv=None):
             for c in r["candidates"]:
                 verd = ", ".join("%s %s" % (form(p.get("decided")), p.get("verdict")) for p in c.get("plus", []))
                 rows.append(ent(c["sha256"], c["file"], r["text"], c["ref"], r["grade"],
-                                "COMPARE : %s (rôle %s). %s" % (r["ref"], r["role"], r.get("question", "")),
-                                "Règle : %s. Demandé : %s. Mesure automatique du nouveau fichier : %s ; statut %s %s. "
+                                "COMPARE : %s (rôle %s). %s" % (r["ref"], r["role"], r.get("question", "").replace(
+                                    "la règle TEKA demande [plys]", "choix éditorial TEKA [plys] (les deux formes sont admises)")),
+                                "Choix éditorial : %s. Demandé : %s. Mesure automatique du nouveau fichier : %s ; statut %s %s. "
                                 "Vous aviez accepté l’original (%s)." % (
                                     pol, ", ".join(form(p.get("requested")) for p in c.get("plus", [])), verd or "aucune",
                                     c.get("qaStatus"), "(" + ", ".join(c.get("critical") or []) + ")" if c.get("critical") else "",

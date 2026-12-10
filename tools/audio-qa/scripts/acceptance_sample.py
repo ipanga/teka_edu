@@ -44,6 +44,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+REGISTRY = ROOT / "docs" / "v2-phase08.3" / "sampling" / "definitive-draws.json"
 EV_LESSONS = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/readiness/lessons-318.json")
 sys.path.insert(0, str(ROOT / "tools" / "audio-qa"))
 from teka_audio_qa import acceptance as A, risk  # noqa: E402
@@ -202,6 +203,32 @@ def committed(path):
     return True, commit
 
 
+def registry_blocks(frames_sha):
+    """MINOR-A (review #3): one definitive draw per freeze, whatever --out is. The registry must be committed unchanged
+    and must never (in HEAD or in any earlier commit) have recorded a draw for these frames."""
+    rel = str(REGISTRY.relative_to(ROOT))
+    g = lambda *x: subprocess.run(["git", "-C", str(ROOT)] + list(x), capture_output=True, text=True)
+    if REGISTRY.exists():
+        if g("ls-files", "--error-unmatch", rel).returncode:
+            return "definitive-draw registry exists but is not committed"
+        if g("diff", "--quiet", "HEAD", "--", rel).returncode:
+            return "definitive-draw registry differs from HEAD"
+        if any(e.get("framesSha256") == frames_sha for e in json.load(open(REGISTRY, encoding="utf-8")).get("draws", [])):
+            return "a definitive draw for these frames is already recorded in " + rel
+    if g("log", "--all", "--format=%H", "-S", frames_sha, "--", rel).stdout.strip():
+        return "a definitive draw for these frames was recorded in the registry history (git log -S)"
+    return None
+
+
+def registry_add(entry):
+    reg = json.load(open(REGISTRY, encoding="utf-8")) if REGISTRY.exists() else {
+        "schema": "teka-p083-definitive-draws/1",
+        "rule": "one definitive draw per frozen frame set; a second one is refused (acceptance_sample.py draw); "
+                "commit this file immediately after the draw", "draws": []}
+    reg["draws"].append(entry)
+    REGISTRY.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def order_key(seed, fs, g, sha):
     return h(("%s|%s|%s|%s" % (seed, fs, g, sha)).encode())
 
@@ -215,8 +242,13 @@ def draw(a):
             raise SystemExit("REFUSED: a definitive draw needs the owner phrase (>= 8 characters, not the preview phrase)")
         phrase = a.owner_phrase.strip()
         target = Path(a.out) / "sample-definitive.json"
+        if a.allow_uncommitted:
+            raise SystemExit("REFUSED: --allow-uncommitted is for preview/test draws only, never a definitive draw")
         if target.exists():
             raise SystemExit("REFUSED: a definitive draw already exists (no re-roll): " + str(target))
+        why = registry_blocks(rec["framesSha256"])
+        if why:
+            raise SystemExit("REFUSED: " + why)
     else:
         phrase = PREVIEW_PHRASE
         target = Path(a.out) / "sample-preview.json"
@@ -268,6 +300,11 @@ def draw(a):
     o.mkdir(parents=True, exist_ok=True)
     b = json.dumps(out, ensure_ascii=False, indent=1).encode()
     target.write_bytes(b)
+    if a.mode == "definitive":
+        registry_add({"framesSha256": rec["framesSha256"], "freezeRecord": str(Path(a.record)), "freezeCommit": info,
+                      "seed": seed, "phraseSha256": h(phrase.encode()), "manifest": str(target.resolve()),
+                      "manifestSha256": h(b), "drawnAt": out["drawnAt"]})
+        print("definitive draw recorded in %s: COMMIT IT NOW (git add + commit)" % REGISTRY)
     sums = o / "SHA256SUMS"
     lines = [l for l in (sums.read_text().splitlines() if sums.exists() else []) if not l.endswith((" frames.json", " " + target.name))]
     lines += ["%s  frames.json" % h(fbytes), "%s  %s" % (h(b), target.name)]

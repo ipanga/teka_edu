@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Phase 08.3: build the Sept 2026 – Jan 2027 audio population and classify every item into risk category A/B/C/D.
 
-    python3 tools/audio-qa/scripts/risk_population.py --out <EV>/phase083/review/population [--no-hash]
+    python3 tools/audio-qa/scripts/risk_population.py --out <EV>/phase083/review/population \
+        --ledger /Users/Apple/.codex/worktrees/teka-v2-p083-speech/teka_edu/docs/v2-phase08.3/audio/decisions-ledger.json [--no-hash]
 
 Population (nothing dropped):
   * every audio media referenced by the 318 lesson editions (``phase08/readiness/lessons-318.json``, 4,710 slots), at the
@@ -14,7 +15,8 @@ Items not referenced by any edition (08.1 ``candidate-07d1`` renders, unbound re
 ``out-of-population.json`` with the reason, never silently dropped.
 
 Facts come from: 08.1 re-decided QA results (findings, status), the 08.2 « plus » verifier policy run, the speech regen
-decision records + r3 binding, the owner decision ledger (07-A … 08) plus any later owner export given with --export
+decision records + r3 binding, the owner decision ledger given with --ledger (explicit, recorded in inputs.json; no fallback), plus the
+speech-stream adoption and routing fixes, plus any later owner export given with --export
 (default: the 2026-12-10 12:04 export), the lesson content (objective, activity kind) and the sound registry.
 Every audio file is re-hashed (sha256 must equal the declared one) unless --no-hash. Durations are read from the WAV
 header (stdlib ``wave``) or ffprobe for MP3. Output: population.jsonl, counts.json, out-of-population.json,
@@ -40,9 +42,7 @@ DEFAULTS = {
     "results": EV / "phase082/verifier/batch-redecide/results.json",
     "plus": EV / "phase082/verifier/plus-batch-policy/plus-batch-decisions.jsonl",
     "binding": EV / "phase082/speech/regen-combined-r3/bind/binding.json",
-    "ledger": (Path("/Users/Apple/.codex/worktrees/teka-v2-p083-speech/teka_edu/docs/v2-phase08.3/audio/decisions-ledger.json")
-               if Path("/Users/Apple/.codex/worktrees/teka-v2-p083-speech/teka_edu/docs/v2-phase08.3/audio/decisions-ledger.json").is_file()
-               else ROOT / "docs/v2-phase08.2/audio/decisions-ledger.json"),   # ledger /5 (speech stream) when present
+    # "ledger": given explicitly with --ledger (review #3 MINOR-D: no silent default, no fallback)
     "adoption": EV / "phase083/speech/adoption/adoption.json",
     "routingFixes": EV / "phase083/speech/routing-fixes/routing-fixes.json",
 }
@@ -157,7 +157,18 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--export", action="append", help="later owner export(s) (default: the 2026-12-10 12:04 export)")
     ap.add_argument("--no-hash", action="store_true")
+    ap.add_argument("--ledger", required=True,
+                    help="owner decisions ledger (explicit; recorded in inputs.json). 08.3: the speech worktree ledger /5")
     a = ap.parse_args(argv)
+    lp = Path(a.ledger).resolve()
+    if not lp.is_file():
+        raise SystemExit("REFUSED: ledger not found: %s (no fallback)" % lp)
+    led = json.load(open(lp, encoding="utf-8"))
+    DEFAULTS["ledger"] = lp
+    print("WARNING: owner decisions are read ONLY from ledger %s (schema %s, %d decision rows, imports %s) plus the "
+          "export(s); no other ledger is consulted. Check it is the latest ledger." % (
+              lp, led.get("schema"), len(led.get("decisions", [])), [i.get("id") for i in led.get("imports", [])][-2:]),
+          file=sys.stderr)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     exports = [Path(x) for x in a.export] if a.export else EXPORTS
