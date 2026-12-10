@@ -1,4 +1,5 @@
 {
+ "SUPERSEDED": "by docs/v2-phase08.3/sampling/freeze-v3.json (2026-12-10), before any definitive draw: independent review #4 MINOR-1, classifier 1.3.0 sends B-PLUS (« plus » all-PASS, known cause) to full listening; ledger rule now by freeze-time import ids; registry keyed on frame content. Only a preview draw was made from this record.",
  "revision": "v2 rev 1 (2026-12-10). Replaces v2 rev 0 (commit a7d7beb, frames 894459379acfd18667fa686676263de04bf3eb328ff8e7e91b0a33a39d3ab5c2) BEFORE any definitive draw: rev 0 used classifier 1.1.0, which left 4 files (158 slots) both in D-FULL and in A/B frames. Only a PREVIEW draw was made from rev 0; it is kept under phase083/review/superseded-v2-rev0/.",
  "schema": "teka-p083-acceptance-freeze/2",
  "status": "PROPOSAL — NOT APPROVED (owner + qualified French reviewer approval required; nothing is accepted by this file)",
