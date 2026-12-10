@@ -192,7 +192,7 @@ Automated checks:
   - labels / names / lang;
   - no console errors;
   - no off-host request.
-- A fixture build with test speech files (`phase083/review/test-site-speechfixture`, served on 4422, **test only**)
+- A fixture build with test speech files (`phase083/review/test-site-speechfixture`, served on 4422, **test only**; deleted after the run, manifest kept)
   showed that the COMPARE / [plyː] / names sections render and hash correctly once the files exist.
 - These checks are functional only. They are not a listening check, an accessibility audit with assistive technology,
   or a device test.
