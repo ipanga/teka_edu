@@ -14,6 +14,8 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
     { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1280, height: 800 } } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1280, height: 800 } } },
+    // Playwright's bundled Firefox (build 1555) exits at launch on this macOS (« Could not find profile folder »); the
+    // INSTALLED stock Firefox is driven over WebDriver BiDi instead (channel moz-firefox, /Applications/Firefox.app).
+    { name: "firefox", use: { ...devices["Desktop Firefox"], channel: "moz-firefox", viewport: { width: 1280, height: 800 } } },
   ],
 });
