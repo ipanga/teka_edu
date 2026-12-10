@@ -216,9 +216,51 @@ class VersionsAndImmutability(unittest.TestCase):
             with self.assertRaises(StoreError):
                 store.put(data, {"output": {"sha256": h}, "assetKey": "A", "createdAt": "2"})
             self.assertEqual((Path(d) / "audio" / (h + ".wav")).read_bytes(), b"tampered")
-            from teka_audio.selective import assert_new_file
+
+
+class HistoricalStoresFailClosed(unittest.TestCase):
+    """Fresh review 2026-12-10 item 4: every configured store is covered; an unknown / missing root fails closed."""
+
+    def make(self, d, roots):
+        cfg = Path(d) / "cfg.json"
+        cfg.write_text(json.dumps({"version": "t", "roots": roots}), encoding="utf-8")
+        return cfg
+
+    def test_each_layout_is_checked(self):
+        from teka_audio.selective import HistoricalIndex
+        with tempfile.TemporaryDirectory() as d:
+            ev = Path(d) / "ev"
+            (ev / "flat").mkdir(parents=True)
+            (ev / "st/audio").mkdir(parents=True)
+            (ev / "bs/pkg1").mkdir(parents=True)
+            a, b, c = "a" * 64, "b" * 64, "c" * 64
+            (ev / "flat" / (a + ".wav")).write_bytes(b"1")
+            (ev / "st/audio" / (b + ".wav")).write_bytes(b"2")
+            (ev / "bs/pkg1" / (c + ".wav")).write_bytes(b"3")
+            cfg = self.make(d, [{"path": "flat", "layout": "flat"}, {"path": "st", "layout": "store"},
+                                {"path": "bs", "layout": "builder-store"}])
+            idx = HistoricalIndex(ev, cfg)
+            for h in (a, b, c):
+                with self.assertRaises(StoreError):
+                    idx.check(h)
+            self.assertTrue(idx.check("d" * 64))
+
+    def test_missing_root_or_unknown_layout_fails_closed(self):
+        from teka_audio.selective import HistoricalIndex
+        with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(StoreError):
-                assert_new_file(h, [d])
+                HistoricalIndex(d, self.make(d, [{"path": "nope", "layout": "flat"}]))
+            (Path(d) / "x").mkdir()
+            with self.assertRaises(StoreError):
+                HistoricalIndex(d, self.make(d, [{"path": "x", "layout": "zip"}]))
+
+    @unittest.skipUnless((EV / "phase08/audioqa/batch/results.json").exists(), "evidence not available")
+    def test_real_config_covers_library_originals_and_candidates(self):
+        from teka_audio.selective import HistoricalIndex
+        idx = HistoricalIndex(EV)
+        items = json.loads((EV / "phase08/audioqa/batch/results.json").read_text(encoding="utf-8"))["items"]
+        missing = [it["id"] for it in items if it["sha256"] not in idx.shas]
+        self.assertEqual(missing, [], "library originals / 07-D.1 candidates not covered by any configured root")
 
 
 @unittest.skipUnless((EV / "phase082/owner-export").exists(), "owner export not available")
