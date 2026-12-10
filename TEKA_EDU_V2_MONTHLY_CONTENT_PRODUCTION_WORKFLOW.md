@@ -33,3 +33,31 @@ a package whose required art is missing is `WAITING_FOR_ILLUSTRATIONS`, not ship
 4. Review curriculum, phonology and audio, art and accessibility individually at the delivered version. Validate source coverage and approved assets, check playable dates for every grade, and test actual bytes/performance and language interactions on target devices. Record approvals per role and item risk. A changed hash returns the relevant asset to review. [QA criteria](TEKA_EDU_V2_QAQC_ACCEPTANCE_CRITERIA.md)
 5. Stage the exact immutable package. Exercise publish, unauthorized access, retirement, stale client, convergent retry, progress continuity and rollback with isolated fixtures. An authorized publisher atomically switches the eligible grade/date release pointer set. Existing sessions keep their pinned content. Rollback moves pointers to a compatible approved release, or makes the affected suggestions unavailable when unsafe. Preserve authorized history and audit every action. Withdraw an unsafe asset from new starts immediately and scope existing-session intervention under the release incident procedure.
 6. Record post-publication date and media checks, open issues by grade, coverage deltas, actual production/review time and effort to reuse next month. Amend future distributions through review and versioning. Keep revisions free of forced catch-up or compliance-based play rewards.
+
+## French narration: pronunciation control (proposed by Phase 08.2 speech stream; owner adoption pending)
+
+Applies to every narrated clip of a month package, before any listening session. Details:
+`docs/v2-phase08.2/FRENCH-SPEECH-ARCHITECTURE.md` and `docs/v2-phase08.2/PRONUNCIATION-RULES.md`.
+
+1. **Render only through the rule pipeline.** Month tools must call `teka_audio` (planner + versioned rules + lexicon +
+   adapter). Raw espeak-ng default phonemes per sentence are not allowed: this is how the 128 incorrect « plus »
+   requests of Sep–Jan were produced.
+2. **Occurrence inventory first.** Run the « plus » inventory (`teka_audio.plus_inventory`) and the lingref engine
+   (`teka_audio.lingref`) on the month's texts. Each occurrence must have a context class, an expected form and a rule
+   id. Ambiguous or new classes are resolved by the editor and a French-fluent reviewer **before** rendering. There is
+   never a global word replacement.
+3. **Request diff.** Every rule, lexicon or policy change ships with a request diff over all texts already produced
+   (`probe/request_dump.py` old vs new code). It must touch only the intended items, and approved sets need an explicit
+   listed defect.
+4. **Adapter guarantees.** Phoneme IDs fed to the voice are asserted, stored in provenance and hashed. An unknown
+   symbol, a dropped symbol or a discarded override stops the render.
+5. **Known model artefacts.** A phrase-final [ply] is written `plyː` (the siwis voice adds an [s] to a bare final [ply]).
+   New artefacts found by the verifier go into the rule registry with a test.
+6. **Verification order.** Automated acoustic verification (verifier stream) → human French listening → owner
+   decision. Each step is bound to the exact sha256. An acceptance never transfers to a regenerated file.
+7. **Corrections.** Only affected items are regenerated, as new versions (`id@n+1`, a unique version per attempt, ≤ 2
+   attempts). Identical requests are grouped. Historical files are never overwritten (`teka_audio.selective`,
+   `teka_audio.versions`).
+8. **Owner feedback becomes fixtures.** Each owner listening comment about a pronunciation is added to
+   `config/plus-owner-statements.json` (or the matching fixture file) and tested.
+   Owner inconsistencies are asked back as questions, not encoded as rules.
