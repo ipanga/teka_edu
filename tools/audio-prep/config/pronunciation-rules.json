@@ -1,6 +1,6 @@
 {
  "schema": "teka-v2-pronunciation-rules/1",
- "version": "teka-rules/2026.12.10-p082.1",
+ "version": "teka-rules/2026.12.10-p082.2",
  "changelog": [
   {
    "version": "teka-rules/2026.12.08-c1",
@@ -21,6 +21,10 @@
   {
    "version": "teka-rules/2026.12.10-p082.1",
    "change": "Phase 08.2 « plus » (owner 08 export of 2026-12-10, 20 « plus » comments): new PLUS-DAVANTAGE-V ([plys] before a vowel-initial word plus does not modify: « il y en a plus en bas », was [plyz]); PLUS-LOCUTION-VAR project choice [ply] -> [plys] (« un citron en plus », owner); context classes and the policy per class in config/plus-policy.json (classifier teka_audio/plusctx.py); explicit per-occurrence owner statements in config/plus-owner-statements.json (regression fixtures). Lexicon/inversion/homograph additions of p082.1 are listed in their own registry entries. Request diff over every corpus text: docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md. PLUS-NEG / PLUS-DE-QUANTITY: « ne… pas … plus » is not the negation « ne… plus » (helper negation_is_ne_plus: the nearest of « pas » / « ne » decides): « n'a pas forcément le plus de coquillages » is now [plys] (PLUS-LE-DE), was [ply]. PLUS-LOCUTION-VAR applies only when « plus » closes its group (pause, or a word it cannot modify follows: helper locution_closes_group): « de plus grands sauts », « au plus long » are comparatives, [ply] by PLUS-C. New assert-and-fix rules (decision kind « ensure »: espeak-ng's form kept when already right, so no request changes where it was right): T-INVERSION, HOMOGRAPH-TOUS, HOMOGRAPH-SENS, HOMOGRAPH-EST, HOMOGRAPH-FILS. New LIAISON-BEFORE-ET (no liaison before « et », every text; the scoped p08.1 rule kept). Lexicon teka-lexicon/2026.12.10-p082.1: ding, pull, coud, coud-on (espeak-ng English vowels)."
+  },
+  {
+   "version": "teka-rules/2026.12.10-p082.2",
+   "change": "Fresh-context review of 08.2 speech @75c3ef1: PLUS-PAS-COMPARATIVE: « pas plus de / d' / que / qu' » now follow the quantity / comparison classes ([plys], TEKA editorial choice, config/plus-policy.json), no longer [ply]. 0 corpus occurrences: the request diff over the 4,726 texts is unchanged (docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md)."
   }
  ],
  "principles": [
@@ -99,9 +103,9 @@
   },
   "PLUS-PAS-COMPARATIVE": {
    "layer": "rules.py",
-   "status": "standard (07-D.1)",
-   "forms": "[plys] before a pause; [plyz] before a vowel; [ply] before a consonant",
-   "justification": "In « ne… pas plus » / « pas plus » the negation is « pas »; « plus » means davantage (comparative), it is NOT the negation « ne… plus » (OQLF: [ply] « lorsque plus fait partie de la locution de négation ne… plus »). Davantage: [plys] before a pause or stressed (« économiser plus » [plys]), [ply] before a consonant (« plus souvent »), [plyz] before a vowel (« plus inspiré ») (OQLF). « pas plus de » keeps [ply]: the owner's [plys] for « plus de » was given for an affirmative sentence and is not generalised. Library sentences concerned: « Il en faut trois, pas plus. », « pas plus, pas moins », « ils ne sont pas plus nombreux ».",
+   "status": "standard (07-D.1; p082.2)",
+   "forms": "[plys] before a pause; [plyz] before a vowel; [ply] before a consonant; [plys] in « pas plus de / que » (quantity / comparison classes)",
+   "justification": "In « ne… pas plus » / « pas plus » the negation is « pas »; « plus » means davantage (comparative), it is NOT the negation « ne… plus » (OQLF: [ply] « lorsque plus fait partie de la locution de négation ne… plus »). Davantage: [plys] before a pause or stressed (« économiser plus » [plys]), [ply] before a consonant (« plus souvent »), [plyz] before a vowel (« plus inspiré ») (OQLF). Since p082.2, « pas plus de / que » follow the quantity / comparison classes ([plys], TEKA editorial choice; fresh review 2026-12-10). Library sentences concerned: « Il en faut trois, pas plus. », « pas plus, pas moins », « ils ne sont pas plus nombreux ».",
    "citations": [
     "OQLF-PLUS"
    ],
@@ -134,7 +138,18 @@
     {
      "text": "Il n’y a pas plus de bananes ici.",
      "word": "plus",
+     "expect": "plˈys",
+     "note": "p082.2: was ply (07-D.1); quantity class per fresh review"
+    },
+    {
+     "text": "Il n’est pas plus grand que toi.",
+     "word": "plus",
      "expect": "ply"
+    },
+    {
+     "text": "Ce n’est pas plus que trois.",
+     "word": "plus",
+     "expect": "plˈys"
     }
    ]
   },

@@ -44,7 +44,7 @@ class Versions(unittest.TestCase):
     def test_rules_version_bumped_and_changelog(self):
         # 07-D.1 introduced d1.1; later versions (p08.1: media-scoped LIAISON-FORBIDDEN-SCOPED) append to the changelog
         self.assertIn("teka-rules/2026.12.09-d1.1", [c["version"] for c in REG["changelog"]])
-        self.assertEqual(REG["version"], "teka-rules/2026.12.10-p082.1")
+        self.assertEqual(REG["version"], "teka-rules/2026.12.10-p082.2")
         self.assertEqual(REG["changelog"][-1]["version"], REG["version"])
         self.assertEqual(M.versions()["rulesVersion"], REG["version"])
 
@@ -55,7 +55,8 @@ class PlusContext(unittest.TestCase):
         self.assertEqual(plus_forms("Il en faut trois, pas plus."), [("PLUS-PAS-COMPARATIVE", "plˈys")])
         self.assertEqual(plus_forms("Ils ne sont pas plus nombreux."), [("PLUS-PAS-COMPARATIVE", "ply")])
         self.assertEqual(plus_forms("Ils ne sont pas plus amusants."), [("PLUS-PAS-COMPARATIVE", "plyz")])
-        self.assertEqual(plus_forms("Il n’y a pas plus de bananes ici."), [("PLUS-PAS-COMPARATIVE", "ply")])
+        # p082.2 (fresh review 2026-12-10): « pas plus de » follows the quantity class, TEKA choice [plys] (was ply)
+        self.assertEqual(plus_forms("Il n’y a pas plus de bananes ici."), [("PLUS-PAS-COMPARATIVE", "plˈys")])
 
     def test_ne_plus_negation_unchanged(self):
         self.assertEqual(plus_forms("Il n’y en a plus."), [("PLUS-NEG", "plyː")])

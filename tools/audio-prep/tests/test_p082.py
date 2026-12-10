@@ -83,7 +83,12 @@ class PlusContexts(unittest.TestCase):
                  ("Elle ne voit plus André.", "proper_noun", "ply"),
                  ("Maintenant, Oka fait de plus grands sauts.", "comparative_consonant", "ply"),
                  ("Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages.",
-                  "superlative_quantity_de", "plys")]
+                  "superlative_quantity_de", "plys"),
+                 # p082.2 (fresh review): « pas plus de / que » follow the quantity / comparison classes
+                 ("Il n’y a pas plus de pommes ici.", "quantity_de", "plys"),
+                 ("Ce n’est pas plus que trois.", "comparison_que", "plys"),
+                 ("Il n’est pas plus grand que toi.", "pas_plus_comparative", "ply"),
+                 ("Il en faut trois, pas plus.", "pas_plus_comparative", "plys")]
         for text, cls, form in cases:
             with self.subTest(text=text):
                 k, _, ctx = PC.occurrences(text)[-1]
@@ -123,6 +128,36 @@ class PhonemeIds(unittest.TestCase):
         self.assertEqual(len(verify_segment_decisions(seg)["discarded"]), 1)
         seg["phonemes"] = "il i a plˈys də bənˈan."
         self.assertEqual(verify_segment_decisions(seg), {"checked": 1, "discarded": []})
+
+    def test_requested_ply_not_satisfied_by_encoded_plys(self):
+        # fresh review 2026-12-10: the earlier substring search let a requested « ply » pass when « plys » was encoded
+        seg = {"phonemes": "a plys pa.", "words": [
+            {"display": "a", "final": "a", "rule": None, "offset": 0},
+            {"display": "plus", "final": "ply", "rule": "PLUS-C", "offset": 2},
+            {"display": "pas", "final": "pa", "rule": None, "offset": 7}]}
+        self.assertEqual(len(verify_segment_decisions(seg)["discarded"]), 1)
+        ids, _, owner = encode_ids(seg["phonemes"], DEFAULT_MAP)
+        sp = occurrence_id_spans(seg, owner, None, lambda w: w["display"] == "plus")
+        self.assertIsNone(sp[0]["idFirst"])  # never the span of a partial token / another word
+        seg["phonemes"] = "a ply pa."
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 1, "discarded": []})
+        ids, _, owner = encode_ids(seg["phonemes"], DEFAULT_MAP)
+        sp = occurrence_id_spans(seg, owner, None, lambda w: w["display"] == "plus")
+        self.assertEqual([ids[k] for k in range(sp[0]["idFirst"], sp[0]["idLast"] + 1)], [28, 0, 24, 0, 37])
+
+    def test_glued_hiatus_token_and_commas(self):
+        seg = {"phonemes": "ɑ̃ɑ̃bˈa, plˈys.", "words": [
+            {"display": "en", "final": "ɑ̃", "rule": None, "offset": 0},
+            {"display": "en haut", "final": "ɑ̃bˈa", "rule": "X", "offset": 3},
+            {"display": "plus", "final": "plˈys", "rule": "Y", "offset": 9}]}
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 2, "discarded": []})
+
+    def test_hyphenated_word_spans_two_tokens(self):
+        seg = {"phonemes": "ʁapˈɛl twˈa le plˈys.", "words": [
+            {"display": "Rappelle-toi", "final": "ʁapˈɛl twˈa", "rule": "X", "offset": 0},
+            {"display": "les", "final": "le", "rule": None, "offset": 13},
+            {"display": "plus", "final": "plˈys", "rule": "Y", "offset": 17}]}
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 2, "discarded": []})
 
     def test_occurrence_id_span(self):
         seg = {"phonemes": "a plˈys.", "words": [{"display": "a", "final": "a", "rule": None, "offset": 0},
@@ -181,9 +216,51 @@ class VersionsAndImmutability(unittest.TestCase):
             with self.assertRaises(StoreError):
                 store.put(data, {"output": {"sha256": h}, "assetKey": "A", "createdAt": "2"})
             self.assertEqual((Path(d) / "audio" / (h + ".wav")).read_bytes(), b"tampered")
-            from teka_audio.selective import assert_new_file
+
+
+class HistoricalStoresFailClosed(unittest.TestCase):
+    """Fresh review 2026-12-10 item 4: every configured store is covered; an unknown / missing root fails closed."""
+
+    def make(self, d, roots):
+        cfg = Path(d) / "cfg.json"
+        cfg.write_text(json.dumps({"version": "t", "roots": roots}), encoding="utf-8")
+        return cfg
+
+    def test_each_layout_is_checked(self):
+        from teka_audio.selective import HistoricalIndex
+        with tempfile.TemporaryDirectory() as d:
+            ev = Path(d) / "ev"
+            (ev / "flat").mkdir(parents=True)
+            (ev / "st/audio").mkdir(parents=True)
+            (ev / "bs/pkg1").mkdir(parents=True)
+            a, b, c = "a" * 64, "b" * 64, "c" * 64
+            (ev / "flat" / (a + ".wav")).write_bytes(b"1")
+            (ev / "st/audio" / (b + ".wav")).write_bytes(b"2")
+            (ev / "bs/pkg1" / (c + ".wav")).write_bytes(b"3")
+            cfg = self.make(d, [{"path": "flat", "layout": "flat"}, {"path": "st", "layout": "store"},
+                                {"path": "bs", "layout": "builder-store"}])
+            idx = HistoricalIndex(ev, cfg)
+            for h in (a, b, c):
+                with self.assertRaises(StoreError):
+                    idx.check(h)
+            self.assertTrue(idx.check("d" * 64))
+
+    def test_missing_root_or_unknown_layout_fails_closed(self):
+        from teka_audio.selective import HistoricalIndex
+        with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(StoreError):
-                assert_new_file(h, [d])
+                HistoricalIndex(d, self.make(d, [{"path": "nope", "layout": "flat"}]))
+            (Path(d) / "x").mkdir()
+            with self.assertRaises(StoreError):
+                HistoricalIndex(d, self.make(d, [{"path": "x", "layout": "zip"}]))
+
+    @unittest.skipUnless((EV / "phase08/audioqa/batch/results.json").exists(), "evidence not available")
+    def test_real_config_covers_library_originals_and_candidates(self):
+        from teka_audio.selective import HistoricalIndex
+        idx = HistoricalIndex(EV)
+        items = json.loads((EV / "phase08/audioqa/batch/results.json").read_text(encoding="utf-8"))["items"]
+        missing = [it["id"] for it in items if it["sha256"] not in idx.shas]
+        self.assertEqual(missing, [], "library originals / 07-D.1 candidates not covered by any configured root")
 
 
 @unittest.skipUnless((EV / "phase082/owner-export").exists(), "owner export not available")
@@ -314,6 +391,49 @@ class PlusGuards(unittest.TestCase):
         self.assertTrue(G(self.fake_plan("Il est plus petit.", "plyz"), "Il est plus petit."))
         self.assertEqual(G(self.fake_plan("Il est plus petit.", "ply"), "Il est plus petit."), [])
         self.assertEqual(G(self.fake_plan("Il est plus amusant.", "plyz"), "Il est plus amusant."), [])
+
+
+def _load_tool(name):
+    import importlib.util
+    path = Path(__file__).resolve().parents[3] / "docs/v2-phase08.2/tools" / name
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_").replace(".py", ""), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@unittest.skipUnless((Path(__file__).resolve().parents[3] / "docs/v2-phase08.2/tools").exists() if
+                     len(Path(__file__).resolve().parents) > 3 else False, "repo docs not mounted")
+class StateModelWired(unittest.TestCase):
+    """Fresh review 2026-12-10 item 5: real decision and binding records pass through teka_audio.speech_state."""
+    SHA = "e" * 64
+
+    def render(self, requested_ok=True):
+        return {"sha256": self.SHA, "renderProblems": False,
+                "occurrences": [{"occurrence": 1, "offset": 3, "policyForm": "plys", "requestEqualsPolicy": requested_ok}]}
+
+    def test_decide_builds_states_through_roles(self):
+        D = _load_tool("regen_decide.py")
+        recs, probs = D.occurrence_states(self.render(), {"occurrences": [{"ordinal": 0, "verdict": "PASS"}]})
+        self.assertEqual(recs[0]["state"], "acoustic_pass")
+        self.assertEqual([h["actor"] for h in recs[0]["history"]], ["speech", "speech", "speech", "verifier"])
+        recs, probs = D.occurrence_states(self.render(False), {"occurrences": [{"ordinal": 0, "verdict": "PASS"}]})
+        self.assertEqual(recs[0]["state"], "expectation_established")   # never reaches an acoustic state
+        self.assertTrue(probs)
+        recs, probs = D.occurrence_states(self.render(), None)          # no verifier output
+        self.assertEqual(recs[0]["state"], "audio_generated")
+
+    def test_binder_replays_and_refuses_tampering(self):
+        D = _load_tool("regen_decide.py")
+        B = _load_tool("bind-regen.py")
+        recs, _ = D.occurrence_states(self.render(), {"occurrences": [{"ordinal": 0, "verdict": "UNCERTAIN"}]})
+        c = {"sha256": self.SHA, "occurrenceStates": recs}
+        self.assertIsNone(B.states_ok(c))
+        bad = json.loads(json.dumps(recs))
+        bad[0]["history"][3]["actor"] = "speech"          # acoustic state self-declared by the speech stream
+        self.assertIn("verifier", B.states_ok({"sha256": self.SHA, "occurrenceStates": bad}))
+        self.assertIn("other bytes", B.states_ok({"sha256": "f" * 64, "occurrenceStates": recs}))
+        self.assertIsNotNone(B.states_ok({"sha256": self.SHA}))   # no records at all: refused
 
 
 if __name__ == "__main__":

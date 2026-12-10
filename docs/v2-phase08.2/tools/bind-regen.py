@@ -19,6 +19,29 @@ def load(p):
     return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/audio-prep"))
+from teka_audio import speech_state as SS  # noqa: E402
+
+
+def states_ok(c):
+    """Every « plus » occurrence record of the candidate is replayed through teka_audio.speech_state (refuses a
+    tampered, skipped or wrong-actor history) and must stand in an acoustic state for THESE bytes; never human-reviewed
+    or production-approved here (binding = built_unapproved). Returns None if fine, else the reason."""
+    for o in c.get("occurrenceStates", []):
+        try:
+            rec = SS.replay(o.get("history", []))
+        except SS.StateError as e:
+            return "occurrence %s: %s" % (o.get("occurrence"), e)
+        st = SS.current(rec)
+        if st not in ("acoustic_pass", "acoustic_uncertain"):
+            return "occurrence %s in state %s" % (o.get("occurrence"), st)
+        if rec.get("sha256") != c["sha256"]:
+            return "occurrence %s: state bound to other bytes" % o.get("occurrence")
+    if "occurrenceStates" not in c:
+        return "no speech-state records (decided before the state model was wired)"
+    return None
+
+
 def main(wt, ev, out):
     evs = [Path(x) for x in ev.split(",")]
     wt, out = Path(wt), Path(out)
@@ -38,7 +61,11 @@ def main(wt, ev, out):
     for mid, cs in sorted(by.items()):
         if len({c["loop"] for c in cs}) > 1:
             sys.exit("media %s regenerated in two runs: refusing to choose" % mid)
-        ok = sorted([c for c in cs if c["status"] != "FAIL"], key=lambda c: c["attempt"])
+        ok = sorted([c for c in cs if c["status"] != "FAIL" and states_ok(c) is None], key=lambda c: c["attempt"])
+        for c in cs:
+            why = states_ok(c)
+            if c["status"] != "FAIL" and why:
+                refused.append({"mediaId": mid, "candidate": c["newRef"], "reason": "speech-state model: " + why})
         if ok:
             bound[mid] = ok[0]
         else:

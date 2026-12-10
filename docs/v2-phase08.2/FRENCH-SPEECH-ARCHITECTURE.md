@@ -43,6 +43,16 @@ expectation_established -> intended_phonemes_verified -> audio_generated
   - owner: `production_approved`.
 - A state is bound to one sha256. New bytes start again at `audio_generated`.
 - Nothing transfers between files. An acceptance never applies to a regenerated file.
+- **Wired into real records** (fresh review, 2026-12-10). Tools call the entry point of their own role, so the actor is
+  fixed by the function and not passed by the caller:
+  - speech: `speech_expectation`, `speech_intended_verified`, `speech_generated`;
+  - verifier: `verifier_acoustic`;
+  - owner-export import: `owner_review_import`.
+  - Production approval has no tool entry point: it is a human gate.
+- `regen_decide.py` builds one record per « plus » occurrence: the speech steps from the render manifest, the acoustic
+  step from the verifier's `plus-decisions.jsonl`.
+- `bind-regen.py` replays every stored history with `replay()`. It refuses tampered, wrong-actor or other-bytes records
+  and binds only occurrences in an acoustic PASS or UNCERTAIN state.
 
 ## 4. Direct phoneme control in Piper (verified on the pinned env)
 
@@ -69,9 +79,17 @@ The adapter added in 08.2 (`phonctl.py`, `PiperProvider.synthesize`, `render.py`
    Any symbol outside the voice map is **refused** (`PhonemeControlError`). Piper would have dropped it silently.
 2. **Assertion.** Piper's own `phonemes_to_ids` output must equal the independent encoding, otherwise the render stops.
    This covers a dropped symbol or a changed cluster merge.
-3. **Decisions present.** Every rule decision or explicit override of the chunk must be found, in order, in the phoneme
-   string actually encoded. A discarded override raises `DiscardedOverride`. Examples: a decision skipped inside an
-   elided group, or a form lost in the mapping fallback.
+3. **Decisions present.** Every rule decision or explicit override of the chunk must equal, as **whole tokens** and in
+   order, the phoneme tokens actually encoded (`phonctl.align_words`).
+   - Hyphenated words span several tokens; a HIATUS-NASAL-JOIN token holds two words.
+   - It is never a substring search: until the fresh review of 2026-12-10, a requested « ply » passed when « plys » was
+     encoded.
+   - A discarded override raises `DiscardedOverride`. Examples: a decision skipped inside an elided group, or a form lost
+     in the mapping fallback.
+   - Occurrence ID spans use the same alignment.
+   - Corpus check (`probe/check_alignment.py`): 61,403 words in 13,071 chunks, 0 unplaced, 0 discarded, 295/295 « plus »
+     on their exact token.
+   - The probe module `acoustics.py` (07-B.1 diagnostics, not production) asserts its IDs the same way.
 4. **Recorded.** Each speech chunk's timeline entry in the provenance stores:
    - `phonemeIds` (the exact sequence fed to the model) and `phonemeIdsSha256`;
    - `decisionsChecked` and `trimCutSamples`;

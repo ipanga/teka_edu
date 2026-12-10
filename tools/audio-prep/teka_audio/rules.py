@@ -174,10 +174,16 @@ def plus_pas_comparative(ctx, i):
     (davantage), not the negation « ne… plus ». OQLF: davantage is [plys] before a pause or in stressed position
     (« économiser plus » [plys]), [ply] before a consonant (« plus souvent »), [plyz] before a vowel (« plus inspiré »).
     Before 07-D.1 PLUS-NEG caught « ils ne sont pas plus nombreux » (same [ply]) but also « il n'en faut pas plus. »,
-    which it wrote plyː (negation form) instead of [plys]. « pas plus de » keeps [ply] (davantage before a consonant):
-    the owner's [plys] for « plus de » (PLUS-DE-QUANTITY) was given for an affirmative sentence and is not generalised."""
+    which it wrote plyː (negation form) instead of [plys]. Since p082.2, « pas plus de / que » follow the quantity / comparison classes ([plys], TEKA editorial
+    choice; fresh review 2026-12-10)."""
     if ctx.w(i) != "plus" or ctx.prev_word(i) != "pas":
         return None
+    nxt = ctx.next_word(i)
+    if nxt in ("de", "d'", "que", "qu'"):
+        # p082.2 (fresh review): « pas plus de / que » follow the quantity / comparison classes ([plys], TEKA
+        # editorial choice, plus-policy.json); the negation is carried by « pas »
+        return Decision("", "phonemes", "plˈys", "« pas plus %s » : comparatif de quantité / comparaison, choix "
+                        "éditorial TEKA [plys] (comme « plus %s » affirmatif)" % (nxt, nxt))
     on = ctx.next_onset(i)
     if on == "pause":
         return Decision("", "phonemes", "plˈys", "« pas plus » en fin de groupe : comparatif (davantage) suivi d'une "

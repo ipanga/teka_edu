@@ -34,9 +34,8 @@ CORRECTED_RULES = {"PLUS-DAVANTAGE-V", "PLUS-LOCUTION-VAR", "PLUS-LE-DE", "PLUS-
                    "PLUS-NEG", "PLUS-NON-NI", "PLUS-ADD", "PLUS-PAS-COMPARATIVE", "PLUS-V", "PLUS-C", "PLUS-OU-MOINS",
                    "PLUS-PROPER-NOUN", "T-INVERSION", "HOMOGRAPH-TOUS", "HOMOGRAPH-SENS", "HOMOGRAPH-EST",
                    "HOMOGRAPH-FILS", "LIAISON-BEFORE-ET", "LIAISON-FORBIDDEN-SCOPED", "LEX-WORD"}
-HISTORICAL_STORES = ["/ev/phase08/audioqa/corrections/store", "/ev/phase08/audioqa/liaison-forbidden/store",
-                     "/ev/phase07d/audio/store", "/ev/phase07c/audio/store", "/ev/phase07b1/audio/store",
-                     "/ev/phase07b-audio/store"]
+HISTORICAL_CONFIG = Path(__file__).resolve().parent.parent / "config/historical-stores.json"
+LAYOUTS = ("flat", "store", "builder-store")
 MARKS = "ˈˌː-"
 
 
@@ -44,14 +43,53 @@ def base(ph):
     return "".join(c for c in (ph or "") if c not in MARKS and c not in ".,;:!?")
 
 
-def assert_new_file(sha, roots):
-    """Refuse a render whose bytes would land on a name that a historical (immutable) store already holds."""
-    for r in roots:
-        for sub in ("audio", ""):
-            p = Path(r) / sub / (sha + ".wav") if sub else Path(r) / (sha + ".wav")
-            if p.exists():
-                raise StoreError("%s already exists in historical store %s: never overwritten, never reused as new" % (sha, r))
-    return True
+class HistoricalIndex:
+    """sha256 set of every file in the configured historical roots (config/historical-stores.json). Fails closed: a
+    configured root that is missing / not a directory, or an unknown layout, raises StoreError."""
+
+    def __init__(self, ev="/ev", config=HISTORICAL_CONFIG):
+        cfg = json.loads(Path(config).read_text(encoding="utf-8"))
+        self.version = cfg["version"]
+        self.shas, self.roots = {}, []
+        for r in cfg["roots"]:
+            root = Path(ev) / r["path"]
+            if r["layout"] not in LAYOUTS:
+                raise StoreError("unknown layout %r for historical root %s" % (r["layout"], r["path"]))
+            if not root.is_dir():
+                raise StoreError("configured historical root %s is missing: refusing to render (fail closed)" % root)
+            if r["layout"] == "flat":
+                dirs = [root]
+            elif r["layout"] == "store":
+                dirs = [root / "audio"]
+            else:
+                dirs = [d for d in root.iterdir() if d.is_dir()]
+            n = 0
+            for d in dirs:
+                if not d.is_dir():
+                    raise StoreError("historical root %s has no %s" % (root, d.name))
+                for f in d.iterdir():
+                    stem = f.name.split(".")[0]
+                    if len(stem) == 64:
+                        self.shas.setdefault(stem, str(f))
+                        n += 1
+            self.roots.append({"path": r["path"], "files": n})
+
+    def check(self, sha):
+        if sha in self.shas:
+            raise StoreError("%s already exists in a historical store (%s): never overwritten, never reused as new"
+                             % (sha, self.shas[sha]))
+        return True
+
+
+_INDEX = {}
+
+
+def assert_new_file(sha, ev="/ev", config=HISTORICAL_CONFIG):
+    """Refuse a render whose bytes already exist in ANY configured historical store (see HistoricalIndex)."""
+    key = (str(ev), str(config))
+    if key not in _INDEX:
+        _INDEX[key] = HistoricalIndex(ev, config)
+    return _INDEX[key].check(sha)
 
 
 def request_key(plan, profile, preset=None):
@@ -347,7 +385,7 @@ def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None, regi
             raise RuntimeError("plus guard %s: %s" % (g["key"], bad))
         data, prov_doc = render(plan, prov, p, g["items"][0], "selective-p082-a%d" % attempt)
         sha = sha256(data).hexdigest()
-        assert_new_file(sha, HISTORICAL_STORES)
+        assert_new_file(sha, ev)
         store.put(data, prov_doc)
         (out / "audio" / (sha + ".wav")).write_bytes(data)
         occ, problems = plus_records(plan, prov_doc, data, prov, g["text"])

@@ -1,6 +1,10 @@
 """Acoustic measurements on Piper output with per-phoneme alignments (Phase 07-B.1 regression checks).
 
 Non-decisive signals: they show that a defect the owner heard is gone in N synthesized runs; listening decides.
+
+PROBE-ONLY, NOT PRODUCTION: nothing here renders lesson audio (lesson audio goes through render.py + the provider).
+Since 08.2 (fresh review 2026-12-10, note 6) the ids sent to the voice are nevertheless asserted like the provider
+does: unknown symbols are refused (piper would drop them silently) and piper's ids must equal phonctl.encode_ids.
 """
 import unicodedata
 
@@ -32,8 +36,12 @@ def run(phonemes, length_scale, noise=0.4, noise_w=0.28):
     """One synthesis with alignments -> (audio, rate, per-symbol [(symbol, start, end)])."""
     from piper import SynthesisConfig
     v = voice()
+    from .phonctl import PhonemeControlError, encode_ids
     phs = list(unicodedata.normalize("NFD", phonemes))
     ids = v.phonemes_to_ids(phs)
+    mine, _u, _o = encode_ids("".join(phs), v.config.phoneme_id_map)   # raises on an unknown symbol
+    if mine != ids:
+        raise PhonemeControlError("probe ids differ from the independent encoding: %r" % phonemes)
     a, sm = v.phoneme_ids_to_audio(ids, SynthesisConfig(length_scale=length_scale, noise_scale=noise,
                                                         noise_w_scale=noise_w), include_alignments=True)
     st = np.cumsum([0] + [int(x) for x in sm])
