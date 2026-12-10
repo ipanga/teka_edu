@@ -94,9 +94,20 @@ def main(wt, ev, out):
                         continue
                     edits[f][v["mediaId"]] = (k, int(c["newRef"].rsplit("@", 1)[1]), int(v["version"]))
                     found.add(v["mediaId"])
+    pilot_refs = defaultdict(list)   # 2026-09-03 baselines: byte-pinned in scripts/v2/september.ts, never edited here
+    for f in sorted((wt / "content/v2/pilot").glob("*.json")):
+        for mid in set(bound) - found:
+            if '"%s"' % mid in f.read_text(encoding="utf-8"):
+                pilot_refs[mid].append(str(f.relative_to(wt)))
     for mid in sorted(set(bound) - found):
         if not any(r["mediaId"] == mid for r in refused):
-            refused.append({"mediaId": mid, "candidate": bound[mid]["newRef"], "reason": "media id not referenced by any lesson file"})
+            if pilot_refs.get(mid):
+                refused.append({"mediaId": mid, "candidate": bound[mid]["newRef"], "status": bound[mid]["status"],
+                                "files": pilot_refs[mid], "reason": "referenced only by a byte-pinned 2026-09-03 pilot "
+                                "baseline (scripts/v2/september.ts SEPTEMBER_BASELINE / _EDITION_2 sourceSha256): binding "
+                                "needs an owner-authorized new baseline edition; not bound"})
+            else:
+                refused.append({"mediaId": mid, "candidate": bound[mid]["newRef"], "reason": "media id not referenced by any lesson file"})
     media = defaultdict(dict)
     lessons = []
     for f, ch in sorted(edits.items()):

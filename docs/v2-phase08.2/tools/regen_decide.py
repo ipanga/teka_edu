@@ -54,11 +54,19 @@ def main(qa, regen, attempt, check):
     qa, regen, check = Path(qa), Path(regen), Path(check)
     sys.path.insert(0, str(qa))
     from teka_audio_qa.evaluate import iter_decisions
-    head = subprocess.run(["git", "-C", str(qa), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "-C", str(qa), "status", "--porcelain", "--", "."], capture_output=True,
-                           text=True).stdout.strip()
+    pinned = qa.parent.parent / "PINNED.txt"   # read-only pinned copy (git archive, no .git): commit from PINNED.txt
+    if pinned.exists() and subprocess.run(["git", "-C", str(qa), "rev-parse", "HEAD"], capture_output=True).returncode:
+        line = [x for x in pinned.read_text().splitlines() if x.startswith("commit:")]
+        if not line:
+            raise SystemExit("PINNED.txt has no commit line")
+        head, dirty = "pinned:" + line[0].split()[1], ""
+    else:
+        head = subprocess.run(["git", "-C", str(qa), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(qa), "status", "--porcelain", "--", "."], capture_output=True,
+                               text=True).stdout.strip()
     ex = (check / "plus-check.exit").read_text()
-    evidence_commit = ex.split("head=")[1].split()[0] if "head=" in ex else "unknown"
+    eh = ex.split("head=")[1].split() if "head=" in ex else []
+    evidence_commit = eh[0] if eh and not eh[0].startswith("at=") else (head if head.startswith("pinned:") else "unknown")
     work = check / "work"
     qa_dec = {it["id"]: (it["sha256"], d) for it, ev, d in iter_decisions(str(work), str(work / "expect-out-lingref.jsonl"))}
     plus = {}
