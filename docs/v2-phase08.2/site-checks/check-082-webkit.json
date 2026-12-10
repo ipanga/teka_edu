@@ -2,7 +2,7 @@
  "url": "http://127.0.0.1:4399/",
  "engine": "webkit",
  "browser": "playwright webkit",
- "startedAt": "2026-12-10T08:12:18.963Z",
+ "startedAt": "2026-12-10T08:31:24.789Z",
  "checks": [
   {
    "name": "no horizontal overflow phone-390 verification.html",
@@ -56,15 +56,15 @@
    "name": "one card per section row",
    "ok": true,
    "detail": {
-    "nCards": 121,
-    "rows": 121
+    "nCards": 157,
+    "rows": 157
    }
   },
   {
    "name": "every served qa-audio-082 file matches its sha256",
    "ok": true,
    "detail": {
-    "files": 122,
+    "files": 179,
     "bad": 0
    }
   },
@@ -88,16 +88,16 @@
    "name": "one passage button per timed « plus » occurrence",
    "ok": true,
    "detail": {
-    "nPassage": 126,
-    "expPassage": 126
+    "nPassage": 208,
+    "expPassage": 208
    }
   },
   {
    "name": "lesson location + preview app link on every card",
    "ok": true,
    "detail": {
-    "nLinks": 121,
-    "nCards": 121
+    "nLinks": 157,
+    "nCards": 157
    }
   },
   {
@@ -108,8 +108,8 @@
      "sha256": "0df8dedeb263814cc81797f3b48f02aef63040f5809590e7c64ed4577535816c",
      "start": 2.12,
      "stop": 2.9899999999999998,
-     "seekedTo": 2.12,
-     "pausedAt": 3.010931066009671
+     "seekedTo": 2.1204937084158884,
+     "pausedAt": 3.0134806223420454
     },
     "start": 2.12,
     "stop": 2.9899999999999998
@@ -127,15 +127,15 @@
    "name": "export: schema teka-v2-listening-082-decisions/1, one row per shown file, decision by sha256, prior decisions included",
    "ok": true,
    "detail": {
-    "n": 122,
-    "shown": 122
+    "n": 179,
+    "shown": 179
    }
   },
   {
    "name": "import of the 08 owner export: applied only to identical sha256, known decisions not duplicated",
    "ok": true,
    "detail": {
-    "msg": "Import : 0 décision(s) appliquée(s) à des fichiers identiques ; 36 déjà connue(s) ; 4334 ignorée(s) car le fichier (SHA-256) n’est pas dans cette page."
+    "msg": "Import : 0 décision(s) appliquée(s) à des fichiers identiques ; 36 déjà connue(s) ; 4311 ignorée(s) car le fichier (SHA-256) n’est pas dans cette page."
    }
   },
   {
@@ -165,6 +165,6 @@
  ],
  "notice": "Contrôle fonctionnel automatique de la page ; aucune écoute, aucune validation humaine.",
  "browserVersion": "27.2",
- "finishedAt": "2026-12-10T08:12:25.263Z",
+ "finishedAt": "2026-12-10T08:31:37.231Z",
  "passed": true
 }

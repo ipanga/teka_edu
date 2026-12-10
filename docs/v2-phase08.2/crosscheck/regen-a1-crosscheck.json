@@ -1,0 +1,848 @@
+{
+ "commit": "ea38698",
+ "selection": "random 20 % (seed 20261218) + COMPARE-2-RETRY",
+ "qaStatus": {
+  "1e88cf501adcf01d82e84ca7c9cf1309a0212b1ddfe1ef674f6e3160de49372c": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "91d4a85a2bafeaad9a9fbc603784d72d1ef2c430b077cb4963d7243613719457": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "478b8b1b2bbd0f407e6c493e4bcf6244dbbaafb455c58f8f0c6c899b2ad85676": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "2db515e28b75224fc15b1ab1e4c7d626a570287ff95148c244fb455a0018dc43": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "7764b723f9ce9c6ea9d10156801f030c689b709f554fe00a5299169c0213a032": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "2f9bfa22ddfd1f1e3b33de7ea8ecbc04e3448b153e0594e552b61e8f2db7668f": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "c51964a21df184eea80e5b59dbc323d502568ab9192907a73742a835db999067": {
+   "mine": "AUTO_FAIL",
+   "speech": [
+    "AUTO_FAIL"
+   ]
+  },
+  "b5c5964dfadb9698d886ac6c6daa65611087f0c02aa668bb8bead1f90c46f161": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "271d136b683d34f566b7b78a09f6e13107ba6c742ce5f7eaf680bd29efd3066c": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "e7f3658f62580d76a890f16a669253275d53215b1cba358166a843cc04a7cbc8": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "f46e01a03b2172087686c4df87429af578d5e5b7c3264fc369d83bb90d8fc1cd": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "cbb4ced5703bb8c12a41ead5800d9f08230aadfbc7f5d168ebb3e5b1871a34e3": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "4a5a2ced27a63b6d32d64a03833c69af9af75971f2b9b7257ce8d718340ed4a6": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "846a26f3efa29fd18a5a1e8984e5d0e3e378ecab43d339c449f6ec1e60123975": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "683cd2ab54f796044f4a4d638a515afdb7622c011be982118aeb14933e8299c6": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "e5f5ba7b4e5533f87f1ebe23b74b1bc3a235839b990a7bf979a2bed75b2678f4": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "bca8224fe6e52f8c306bf8648dd3afb5a9c1b03782b709281a80ba3747c28a0b": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "c55c7ba1c082bd333dcb552d66e3781f11eff83fd0493dceda991f60f78bd328": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "71237b0ffb912c47e6f610a30f8b574a700e510b65d7feacbc9a36435e12c461": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "6e500d9126ec7e0fe3b17998677e07dd1fb1a6bdf82da73a5dc85512c700eaa9": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "d366b723b1f872f071de6c8f70ac7367bef72f8b03e41239ac10c1e9e474444a": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "07c1719e9cbfadef42110faae6fc9fe16123a0def97108d759a6bac5e65f020f": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "31cd1cbb08fa621cf6afebd281e59af9f1ce757a6e30d29c661c5fb3ea8435ce": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "d4eb76283f4c1e5db353958b01bcb455c573afeed63d9f2ebc6624c5d7885f86": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "3cce5b38244504390ace7d0d9dc63c88e60a7644b7667f0fd9e8fde4bcff0147": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "04c17959b6eb55a90d457ec71fb80d18ce546fd010c11a5c19ff9533ec22453d": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "6ccfd6a4eafc94657c26d8c16885abeaffde67419f46a5d7dfa735846de21b86": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "320ebd13ec30c40fb5fcb1b70ff9c5da29ab3b4da157b8ee1b47e9cea209016b": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "e562ac3b88c1c948197d65dd4afb266bc55fd33120d1465ea870b79dbf9dad6a": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "e5962b39ed4001fc302556d2fdd3235b46d05b4a24f3d03b7ae29b05400b1fd3": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "b3c87d024f892283f864c9aa95ed6b0c5a93695799e6d55a73433d80516f3a9e": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "b1d1084a85751a78635e02201763649539b93bd0b83b0ec28f78c27192ba7c5e": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "30dafd3eb16c292940929baeb7ec5fede3ab2d0d6f600357e94d18f12379bbfb": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "eea1820bad8eaa2ea9973d54e1f1737d1c684bef2ec70a0bfb0b461e4f96d313": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "9d01b83d363dffe1c1f2eda073f1f28014224ef051666ebd58b5de97e21cea3c": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "0ae2448c0fce9e1d69b98bf062044c2698321c4a4c6439ef9cf986065821662b": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "25d329116543ade71968896bb4a434713c3bd5d630fbb467aa263cc014a7e1be": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "0d40e3b598e593cfd8591a606ded387aca953cdaf0534f44133e3a103a231374": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "1d7a8558e85677aa7b373fb10aad1b772ea9c33498213139a22c272ea8e1e8b0": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "cb95f8f40e3ba9e7841a99be9963c03543b882e86c940ed73da1c75722731c01": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "5415e4af01559a8ce7f326bc3a25a42b605cec33dd833de3db39d555170fdbb3": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "f3b6d7fc5a26464f70127aa268c185af3be4248c35ebe84cb384c9512e943fbb": {
+   "mine": "HUMAN_REVIEW_REQUIRED",
+   "speech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  }
+ },
+ "plus": {
+  "1e88cf501adcf01d82e84ca7c9cf1309a0212b1ddfe1ef674f6e3160de49372c": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "ply",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "ply",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "91d4a85a2bafeaad9a9fbc603784d72d1ef2c430b077cb4963d7243613719457": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "478b8b1b2bbd0f407e6c493e4bcf6244dbbaafb455c58f8f0c6c899b2ad85676": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "2db515e28b75224fc15b1ab1e4c7d626a570287ff95148c244fb455a0018dc43": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "7764b723f9ce9c6ea9d10156801f030c689b709f554fe00a5299169c0213a032": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "2f9bfa22ddfd1f1e3b33de7ea8ecbc04e3448b153e0594e552b61e8f2db7668f": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "c51964a21df184eea80e5b59dbc323d502568ab9192907a73742a835db999067": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "AUTO_FAIL",
+   "qaStatusSpeech": [
+    "AUTO_FAIL"
+   ]
+  },
+  "271d136b683d34f566b7b78a09f6e13107ba6c742ce5f7eaf680bd29efd3066c": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "e7f3658f62580d76a890f16a669253275d53215b1cba358166a843cc04a7cbc8": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "f46e01a03b2172087686c4df87429af578d5e5b7c3264fc369d83bb90d8fc1cd": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "cbb4ced5703bb8c12a41ead5800d9f08230aadfbc7f5d168ebb3e5b1871a34e3": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "4a5a2ced27a63b6d32d64a03833c69af9af75971f2b9b7257ce8d718340ed4a6": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "846a26f3efa29fd18a5a1e8984e5d0e3e378ecab43d339c449f6ec1e60123975": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "683cd2ab54f796044f4a4d638a515afdb7622c011be982118aeb14933e8299c6": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "e5f5ba7b4e5533f87f1ebe23b74b1bc3a235839b990a7bf979a2bed75b2678f4": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     null,
+     "UNCERTAIN"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "bca8224fe6e52f8c306bf8648dd3afb5a9c1b03782b709281a80ba3747c28a0b": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "c55c7ba1c082bd333dcb552d66e3781f11eff83fd0493dceda991f60f78bd328": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "6e500d9126ec7e0fe3b17998677e07dd1fb1a6bdf82da73a5dc85512c700eaa9": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "ply",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "ply",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "d366b723b1f872f071de6c8f70ac7367bef72f8b03e41239ac10c1e9e474444a": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "07c1719e9cbfadef42110faae6fc9fe16123a0def97108d759a6bac5e65f020f": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "31cd1cbb08fa621cf6afebd281e59af9f1ce757a6e30d29c661c5fb3ea8435ce": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "d4eb76283f4c1e5db353958b01bcb455c573afeed63d9f2ebc6624c5d7885f86": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "3cce5b38244504390ace7d0d9dc63c88e60a7644b7667f0fd9e8fde4bcff0147": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "04c17959b6eb55a90d457ec71fb80d18ce546fd010c11a5c19ff9533ec22453d": {
+   "agree": true,
+   "mine": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "speech": [
+    [
+     0,
+     "plys",
+     "PASS"
+    ],
+    [
+     1,
+     "plys",
+     "PASS"
+    ]
+   ],
+   "commit": "ea38698",
+   "qaStatusMine": "HUMAN_REVIEW_REQUIRED",
+   "qaStatusSpeech": [
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  }
+ }
+}
