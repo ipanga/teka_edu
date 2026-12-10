@@ -359,6 +359,12 @@ class Evaluator(unittest.TestCase):
         r = self.ev(m, [self.export(self.all_drawn_accepted(m))], ledger=led)
         self.assertNotIn("A-CLEAN", r["acceptedGroups"])
 
+    def test_ledger_defects_known_at_freeze_are_not_new(self):
+        from teka_audio_qa import sample_eval as S
+        recs = [{"sha256": "k", "decision": "refuser"}, {"sha256": "n4", "decision": "refuser"}, {"sha256": "k", "decision": "accepter"}]
+        kept = S.ledger_new_defects_only(recs, {"k": ["C.owner:refuser", "B.number"], "n4": ["B.number"]})
+        self.assertEqual([(r["sha256"], r["decision"]) for r in kept], [("n4", "refuser"), ("k", "accepter")])
+
     def test_null_incertain_unknown_and_qualified_accept(self):
         m, _ = self.manifest()
         d = self.drawn(m)

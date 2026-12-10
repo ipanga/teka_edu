@@ -54,6 +54,14 @@ def records_from_ledger(ledger):
             for x in ledger.get("decisions", []) if x.get("sha256") and x.get("decision") is not None]
 
 
+def ledger_new_defects_only(records, reasons_by_sha):
+    """Ledger non-accepts already known at the freeze were classified (they made the file C: reason C.owner:<decision>)
+    and are not new defects; drop only those. Every other ledger record counts, dated or not (a non-accept on a frame
+    file, or on a file not yet classified C by it, is a defect heard after the freeze)."""
+    return [r for r in records
+            if r["decision"] in ACCEPT or ("C.owner:" + str(r["decision"])) not in reasons_by_sha.get(r["sha256"], [])]
+
+
 def adjudications_valid(adj, qualified_roles=DEFAULT_QUALIFIED_ROLES):
     """sha -> adjudicated decision, only from qualified reviewers; the others are returned as rejected."""
     ok, rejected = {}, []

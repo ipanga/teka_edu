@@ -135,7 +135,8 @@ Pages (French):
   a PREVIEW banner until a definitive draw exists.
 - **comparaison.html**: each of the 224 regenerated or adopted versions next to the version it replaces; and the
   **COMPARE section** from the speech stream (`compare5.json`): 6 new [plys] candidates of the 5 COMPARE media, each
-  next to the original the owner accepted ([ply]), with the policy, the requested form and the automatic verdict
+  next to the original the owner accepted ([ply]); worded as « choix éditorial TEKA [plys] (les deux formes sont
+  admises) », with the requested form and the automatic verdict
   (2 are AUTO_FAIL, shown anyway; nothing is hidden). COMPARE-1-PROMPT and COMPARE-3-PROMPT share text and bytes;
   one decision covers both only if the owner says so.
 - **references.html**:
@@ -154,11 +155,17 @@ second qualified listener resolves it), N/J next pending, K previous; auto-advan
 règle / groupe, pilote / tout, décidés); progress in localStorage by build; remaining estimates at 51 s and 29 s plus
 audio-only time; export `teka-v2-listening-083-decisions/1` keyed by sha256 with build, population and frame hashes,
 `sampleDraw` / `samplePreview`, listener / role / device, category, group, sample stage, plays, prior decisions;
-import of 08.3 exports and every earlier schema (07-B … 08.2). Name decisions are in the same export, keyed by the
+import of 08.3 exports and every earlier schema (07-B … 08.2). **Attribution (review #3 MAJOR-B):** an 08.3 export
+from another listener (different name or role) is never re-attributed: its decisions are kept with their original
+listener / role and exported apart in `files[].importedDecisions`; the export's own `decision` is only the current
+listener's. Restoring one's own export (same name and role, or an empty page) restores one's own decisions. Name decisions are in the same export, keyed by the
 name file's sha256 (the speech stream's own schema is `teka-v2-listening-083-names-decisions/1`; mapping is by sha256).
 
 Evaluating a listening session against a sample: `tools/audio-qa/scripts/acceptance_evaluate.py` (see
-`RISK-BASED-AUDIO-ACCEPTANCE.md` §3f). On the preview draw it reports at best « WOULD PASS (preview) ».
+`RISK-BASED-AUDIO-ACCEPTANCE.md` §3f): it redraws the sample and refuses a mismatching manifest, keeps every listener's
+decisions, treats any non-accept as a defect unless a qualified reviewer adjudicates it, and blocks a group on any
+defect heard on any file of its frame. On the preview draw it reports at best « WOULD PASS (preview) ».
+« Incertain » is resolved only by an adjudication record from a qualified reviewer (by default role « francophone »).
 
 Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), results in
 `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `54f9d604ff33c95a`:
@@ -174,11 +181,13 @@ Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), 
 
 ## 6. Owner decisions needed
 1. Approve, amend or reject the **sampling proposal** (groups, p0 = 5 %, alpha = 5 %, c = 0, stage 1 vs stage 2,
-   escalation, « accepted by sampling » wording); **name the qualified French reviewer**; at approval, **type the draw
-   phrase** that fixes the definitive sample.
+   escalation, « accepted by sampling » wording, who may adjudicate); **name the qualified French reviewer**; at
+   approval, **announce and record the draw phrase** (before anyone listens to A/B files), which then fixes the
+   definitive sample; one definitive draw per freeze.
 2. Choose the pilot option: **1a full (recommended, ≈ 5 h)** or 1b / 1c.
 3. Authorize, or not, a new edition of 2026-09-03 GS (4 COMPARE clips to regenerate; adopted `COMPARE-1-POS@3`).
-4. Confirm the **D definition** with the educator (every role of scored sound activities, every articulation clip).
+4. Confirm the **D definition** with the educator (every role of scored sound activities, every articulation clip),
+   and answer: should the 14 instruction slots of **unscored** ART.SND guided-practice activities also be D?
 5. COMPARE: for each of the 5 media, keep the accepted [ply] original or a new [plys] candidate.
 6. [plyː]: listen to the 12-pair validation set before any [plyː] form is used for production regeneration.
 7. Names: accept or refuse each reference pronunciation (6 files).

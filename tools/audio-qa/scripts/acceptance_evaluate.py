@@ -114,7 +114,7 @@ def main(argv=None):
         meta.append({"exportSha256": h(b), "listener": e.get("listener"), "role": e.get("role"),
                      "device": e.get("device"), "pageBuild": e.get("pageBuild"), "exportedAt": e.get("exportedAt")})
     for p in a.ledger:
-        records += S.records_from_ledger(json.load(open(p, encoding="utf-8")))
+        records += S.ledger_new_defects_only(S.records_from_ledger(json.load(open(p, encoding="utf-8"))), reasons)
     adj, rejected = {}, []
     for p in a.adjudication:
         ok, rj = S.adjudications_valid(json.load(open(p, encoding="utf-8")), qroles)

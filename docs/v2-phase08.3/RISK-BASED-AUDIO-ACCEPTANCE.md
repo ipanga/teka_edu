@@ -3,6 +3,9 @@
 Status: written by the review stream (developing agent). **Not independent. No agent listened to any audio.**
 Revision 2 (2026-12-10): applies independent review #2 (`phase083/review-independent-2/FINDINGS.md`: MAJOR-1,
 MINOR-1…5, NOTES 1, 2, 3, 5) and integrates the speech-stream outputs (adoption, routing fixes, ledger /5).
+Revision 3 (2026-12-10): applies independent review #3 (`phase083/review-independent-3/FINDINGS.md`: MAJOR-A, MAJOR-B,
+MINOR-A…D, NOTES 1, 4): evaluator v2, definitive-draw registry, explicit ledger. Population, frames and preview draw
+are unchanged (same sha256).
 - The classification routes files; it is not a verdict on any recording.
 - The sampling plan is a **PROPOSAL** for the owner **and** a qualified French reviewer. It is not approved, it is not
   applied, and it changes no file's state.
@@ -37,7 +40,10 @@ MEASURED = computed now from files and exports. PROJECTED = depends on future li
 - **Routing fixes (speech stream).** `MED2-P04-VOICE-MS-0924-2-RETRY@2` and `MED2-P04-VOICE-PS-0915-3-HELP@3` go from
   AUTO_PASS to FOCUSED_REVIEW (`routing-fixes.json`); both are C regardless.
 - **Owner decisions**: ledger `/5` of the speech worktree (07-A … 08, and the 08.2 comparison import) plus the
-  2026-12-10 12:04 export.
+  2026-12-10 12:04 export. The ledger is passed **explicitly** (`risk_population.py --ledger <path>`, required, recorded
+  in `inputs.json`); there is no default and no fallback, and the builder prints a warning naming the ledger, its
+  schema and its last imports (review #3 MINOR-D). Rebuilding with the explicit ledger gave a byte-identical
+  `population.jsonl` (`fe44f048…db28`).
 - A superseded version **stays in the population**. It ships only if its replacement is refused and it is then
   listened as a fallback.
 - **Out of population, listed, not dropped** (`out-of-population.json`, 21 rows): 16 08.1 `candidate-07d1` renders
@@ -50,7 +56,7 @@ MEASURED = computed now from files and exports. PROJECTED = depends on future li
 
 Code: `tools/audio-qa/teka_audio_qa/risk.py`, version `teka-risk-classifier/1.2.0 (p083, 2026-12-10)`.
 - Pure and deterministic; reads no audio.
-- Tests: `tools/audio-qa/tests/test_risk_acceptance.py` (28 tests; all pass). **Exact command** (system Python 3.9;
+- Tests: `tools/audio-qa/tests/test_risk_acceptance.py` (34 tests; all pass). **Exact command** (system Python 3.9;
   run from `tools/audio-qa`):
 
   ```
@@ -234,10 +240,20 @@ Freeze record `docs/v2-phase08.3/sampling/freeze-v2.json`, committed (4203d7c) *
   population file (4,664 + 46 slots, all `piper.fr_FR-siwis-medium.hifi92-ft.cf910fb`). Any change voids the frame.
 
 Seed (MINOR-3): `sha256("teka-p083-acceptance/2|" + framesSha256 + "|" + ownerPhrase)`. The owner phrase is typed by
-the owner when approving the plan, **after** the freeze, so nobody can know or choose the seed before then.
+the owner when approving the plan, **after** the freeze, so nobody else can know or choose the seed before then.
 `acceptance_sample.py draw --mode definitive` refuses: without a phrase; with a phrase shorter than 8 characters; with
-the preview phrase; if a definitive draw already exists (no re-roll); if the freeze record is not v2 or not committed
-unchanged in HEAD; if the frames or `population.jsonl` changed since the freeze (populationSha256 check, NOTE 2).
+the preview phrase; **with `--allow-uncommitted`**; if the freeze record is not v2 or not committed unchanged in HEAD;
+if the frames or `population.jsonl` changed since the freeze (populationSha256 check, NOTE 2); and **if a definitive
+draw for these frames is recorded in the registry** `docs/v2-phase08.3/sampling/definitive-draws.json` (HEAD, or any
+earlier commit found with `git log --all -S <framesSha256>`), whatever `--out` is (review #3 MINOR-A). The registry
+must be committed unchanged before a draw; the draw appends its entry (frames, freeze commit, seed, sha256 of the
+phrase, manifest sha256) and the operator commits it immediately.
+
+**Limit (review #3 MINOR-A):** the phrase holder can compute, before announcing a phrase, which files any candidate
+phrase would draw, and could pick a phrase that avoids a known-bad file. Mitigation: the owner **announces and records
+the phrase before the draw** (for example as the comment of the plan-approval row in the owner export, timestamped and
+imported into the ledger), the reviewer checks that the registry entry's phrase hash equals the recorded phrase, and
+the phrase is chosen before anyone has listened to any A/B file of the frames.
 
 **PREVIEW draw (not the sample).** `--mode preview` uses the public phrase « apercu-non-definitif » and writes
 `sample-preview.json` (sha256 `fb5a2fe3…0b4e`, seed `00d06b34…4169`), marked `drawKind = "PREVIEW — NOT THE SAMPLE"`.
@@ -259,24 +275,42 @@ Superseded (kept for the record, never to be used):
 - Decisions: accepter, refuser, à regénérer, **incertain** (key I, MINOR-2). For acceptance, a drawn file without a
   decision **or** with « incertain » counts as a defect.
 - No draw is skipped or replaced. A file that cannot be played is a failure of the plan.
-- **Evaluator** (MINOR-2): `tools/audio-qa/scripts/acceptance_evaluate.py` (logic in
-  `tools/audio-qa/teka_audio_qa/sample_eval.py`, unit-tested):
+- **Evaluator v2** (review #2 MINOR-2, review #3 MAJOR-A / MAJOR-B / MINOR-B): `tools/audio-qa/scripts/acceptance_evaluate.py`
+  (logic in `tools/audio-qa/teka_audio_qa/sample_eval.py`, unit-tested, including the reviewer's scenarios T0b, T4,
+  T8, T9, T10 and T12):
 
   ```
   python3 tools/audio-qa/scripts/acceptance_evaluate.py \
     --manifest <EV>/phase083/review/sampling-v2/sample-definitive.json \
-    --export <teka-ecoute-083-….json> [--export …] --frame-set sept-jan --stage 1 [--out result.json]
+    --export <teka-ecoute-083-….json> [--export …] \
+    --ledger /Users/Apple/.codex/worktrees/teka-v2-p083-speech/teka_edu/docs/v2-phase08.3/audio/decisions-ledger.json \
+    [--adjudication <adjudication.json>] [--qualified-role francophone] [--require-qualified-accept] \
+    --frame-set sept-jan --stage 1 [--out result.json]
   ```
 
-  It checks the frames and population hashes, evaluates **exactly the drawn files** of each group up to the requested
-  stage (decisions on other files never count), applies c = 0, counts null and « incertain » as defects, and prints
-  the escalations. A preview manifest gives at best « WOULD PASS (preview) ».
-- **Escalation.** A group with a heard defect goes entirely to full listening / regeneration, **and so does every
-  other group whose frame holds a file carrying a cause of that defect**. By default the causes are all the A./B.
-  routing reasons of the defective file (conservative); a qualified reviewer may narrow them per file
-  (`--cause <sha256>=B.liaison_obligatory`). An undecided drawn file blocks its own group but escalates nothing (no
-  defect has been heard). Then the rule is fixed, files are regenerated as new versions, and a fresh frame is frozen
-  with a new owner phrase.
+  1. **Redraw first.** It recomputes the draw from the frozen frames, plan and the manifest's phrase and refuses any
+     mismatch: mode vs phrase (a preview relabelled definitive is refused), drawKind, seed, every (rank, stage, sha256)
+     row, n1/n2, the freeze-record commit, and, for a definitive manifest, its unique entry in the committed registry.
+  2. **Per-listener decisions.** Every decision is a record (listener, role, source = export sha256, ledger import or
+     the original source of a decision imported into a page). Nothing is collapsed by « latest wins ». A file is
+     accepted only if someone accepted it **and nobody** gave refuser, à regénérer, à corriger, incertain or any other
+     value; order, ties and missing `updatedAt` cannot hide a non-accept. A non-accept is lifted only by an explicit
+     adjudication record (`teka-p083-adjudication/1`: sha256, decision, reviewer, role, reason, date) from a role listed
+     by `--qualified-role` (default `francophone`); records from other roles are ignored and reported.
+     `--require-qualified-accept` makes acceptance itself require a qualified role.
+     Ledger records (`--ledger`) count, dated or not, except a non-accept already known at the freeze: one that made
+     its file C (reason `C.owner:<decision>`). With the current ledger /5 this leaves no defect on any frame and no
+     escalation (checked on the preview draw).
+  3. **c = 0 on exactly the drawn files** of each group up to the requested stage; an undecided drawn file counts as a
+     defect (blocks its group, escalates nothing).
+  4. **Any heard defect anywhere blocks** (MAJOR-A): a heard defect on **any file of a group's frame**, drawn or not,
+     whatever its source (pilot draw, other frame set, C/D full listening, a ledger decision after the freeze) fails and
+     escalates that group.
+  5. **Escalation by cause**: for every heard defect in the population (C/D files included), every group whose frame
+     holds a file carrying one of its causes (all A./B. routing reasons by default; `--cause <sha256>=…` may narrow
+     them, by a qualified reviewer) is escalated and blocked. Then the rule is fixed, files are regenerated as new
+     versions, and a fresh frame is frozen with a new owner phrase.
+  6. A preview manifest gives at best « WOULD PASS (preview) ».
 - Any change of voice, lexicon, rules, policy, adapter or file bytes **voids** earlier frames and acceptances.
 - Files accepted by sampling keep `humanReview = "not reviewed"`; their state is « accepted by sampling (owner +
   reviewer decision, plan id, sample sha list) », never an individual approval and never `productionApproved`.
@@ -308,6 +342,11 @@ owner export.
 - Pooling across grade and batch inside a group is an assumption; groups are first-match routing groups.
 - The D definition (every role of scored LAN.PHON / LAN.LET / ART.SND activities, every LAN.ARTIC clip) follows
   review #2; an educator should still confirm it.
+- **Educator question (review #3 MINOR-C, no code change):** 14 instruction slots of **unscored** ART.SND
+  `guided_practice` activities stay A/B (e.g. `MED2-NOV-V-MS-1105-3-HELP@1`, `MED2-DEC-V-GS-1214-3-INTRO@1`,
+  `MED2-JAN-V-PS-0108-3-INTRO@1`, `MED2-JAN-V-PS-0125-3-HELP@1`). Should instructions of unscored sound activities also
+  be D (always full listening)? If yes, the classifier changes and the frames must be re-frozen before any
+  definitive draw.
 - Vowel length, prosody and naturalness are not certified by any automatic check.
 - The classifier 1.1.0 / 1.2.0 changes, the evaluator and the freeze v2 have not yet been checked by a fresh-context
   reviewer. That review is required before the plan is used.
