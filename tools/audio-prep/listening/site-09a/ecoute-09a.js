@@ -78,7 +78,8 @@
     a.addEventListener("seeked", function () { r.lastT = a.currentTime; });
     a.addEventListener("timeupdate", function () {
       var t = a.currentTime;
-      if (!a.paused && r.lastT !== null && t >= r.lastT && t - r.lastT <= 1.0) addRange(r, r.lastT, t);
+      // the final timeupdate at the end fires with paused = true: still credit the segment actually played up to it
+      if (r.lastT !== null && t >= r.lastT && t - r.lastT <= 1.0) addRange(r, r.lastT, t);
       r.lastT = a.paused ? null : t;
     });
     a.addEventListener("pause", function () { if (r.lastT !== null && a.currentTime >= r.lastT && a.currentTime - r.lastT <= 1.0) addRange(r, r.lastT, a.currentTime); r.lastT = null; save(); refreshMeters(r.sha256); });

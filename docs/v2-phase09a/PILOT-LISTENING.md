@@ -59,3 +59,11 @@ The automated checks verify page behaviour only; they never replace listening.
    `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/owner-export/`.
 6. Une relectrice ou un relecteur francophone qualifié choisit le rôle « Relecteur·rice » : ses décisions sont
    enregistrées à part et ne remplacent jamais les vôtres.
+
+## Automated check results (2026-12-10T23:08Z, build 55d4800eccd29e33)
+
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/audio/site-checks/final/`: Chromium 44/44 PASS,
+WebKit 44/44 PASS (`chromium-results.json`, `webkit-results.json`, logs, screenshots, exported JSON). Development runs
+dev1–dev3 are kept: dev1 found a real page bug (the last played segment before the end was not credited, so short files
+could stay below 95 %), fixed in `ecoute-09a.js`; dev2 exposed two check-script races, fixed in `check-site-09a.mjs`.
+These are functional checks only; no listening.

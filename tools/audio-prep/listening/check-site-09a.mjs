@@ -116,6 +116,8 @@ s = await st();
 check("continuous playback: after the end, moves to the next pending file and plays it", curAfter !== Z && (await page.evaluate(() => window.__ecoute09a.plays.slice(-1)[0])) === curAfter, { curAfter });
 check("continuous playback created no decision", !s.decisions[Z] && !s.decisions[curAfter]);
 await page.keyboard.press("l");
+await page.waitForFunction(() => [...document.querySelectorAll("[data-psha]")].every((b) => b.getAttribute("aria-pressed") === "false"), null, { timeout: 5000 });
+await sleep(500);
 
 // ---- persistence across restart (reload) and rebuild (unknown sha256 moved apart, never lost)
 await page.evaluate(() => { const k = window.__ecoute09a.api.key, v = JSON.parse(localStorage.getItem(k)); v.decisions["f".repeat(64)] = { owner: { decision: "accepter", listener: "Old", role: "owner", at: "2026-12-11T00:00:00Z", coverage: 1 } }; v.builds.push("ancienne-construction"); localStorage.setItem(k, JSON.stringify(v)); });
@@ -163,10 +165,10 @@ await p2.route(new RegExp(D.files[T].src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") 
 await p2.goto(new URL("pilote.html", url).href, { waitUntil: "load" });
 await p2.fill("#listener", "Testeur"); await p2.selectOption("#role", "owner");
 await p2.evaluate((t) => window.__ecoute09a.api.focus(t), T);
-await p2.keyboard.press(" ");
-await p2.waitForFunction((t) => window.__ecoute09a.hashChecks.some((h) => h.sha256 === t), T, { timeout: 10000 });
+await p2.click(`#sections .qa-card[data-sha="${T}"] [data-psha="${T}"]`);
+await p2.waitForFunction((t) => window.__ecoute09a.hashChecks.some((h) => h.sha256 === t) || document.querySelector(`.play-error[data-esha="${t}"]`).textContent, T, { timeout: 15000 });
 const hc = await p2.evaluate((t) => ({ h: window.__ecoute09a.hashChecks.filter((h) => h.sha256 === t), l: window.__ecoute09a.api.state().listen.owner[t], msg: document.querySelector(`.play-error[data-esha="${t}"]`).textContent }), T);
-check("tampered bytes refused: hash mismatch, no playback, no coverage", hc.h.every((x) => !x.ok) && !hc.l && /octets différents/.test(hc.msg), hc);
+check("tampered bytes refused: hash mismatch, no playback, no coverage", hc.h.length > 0 && hc.h.every((x) => !x.ok) && !hc.l && /octets différents/.test(hc.msg), hc);
 await ctx2.close();
 
 // ---- comparaison / references
