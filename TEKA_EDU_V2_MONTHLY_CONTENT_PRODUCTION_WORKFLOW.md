@@ -61,3 +61,16 @@ Applies to every narrated clip of a month package, before any listening session.
 8. **Owner feedback becomes fixtures.** Each owner listening comment about a pronunciation is added to
    `config/plus-owner-statements.json` (or the matching fixture file) and tested.
    Owner inconsistencies are asked back as questions, not encoded as rules.
+
+## Monthly audio acceptance (Phase 08.3 proposal; owner + qualified reviewer approval pending)
+
+Applies to each new month (February 2027 onward) once approved. Source: `docs/v2-phase08.3/RISK-BASED-AUDIO-ACCEPTANCE.md`, `OWNER-LISTENING-PLAN.md` §4.
+
+1. Generate with the TEKA speech engine (phoneme control, rule registry, « plus » policy); record request, phoneme ids and provenance for every file.
+2. Dedupe by sha256; reuse an earlier human decision only if bytes, text, role and request are unchanged (`speech_state.reuse_check`).
+3. Classify with the risk classifier (D sound-critical, C regenerated/refused/uncertain/known cause, B numbers/names/liaisons, A plain narration).
+4. Freeze the month's population and frames (new bytes ⇒ new freeze); the owner records the draw phrase and, after the draw, the draw anchor, before anyone listens to A/B files.
+5. Listen to C and D in full; listen to the stage-1 (or stage-2) sample of each A/B group on the 08.3 page; export; evaluate with `acceptance_evaluate.py` (`--ledger`, `--qualified-reviewer`, `--draw-anchor`).
+6. Any defect: the whole group (and every group of the same cause) goes to full listening or regeneration as new versions; never overwrite accepted audio.
+7. Expected cost per month ≈ 505 listens ≈ 7.2 h at 51 s (projection from Sept–Jan).
+8. Sampling acceptance is never a statement that every file is correct; files never heard are labelled « accepted by sampling ».
