@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LOST-SOURCE recovery lab, DR option B (local Docker only, two disposable OFFLINE PostgreSQL 17.11 clusters).
 
-  python3 -I integration_lost_source_docker.py --work <scratch dir> --node-modules <dir with drizzle-orm, pg, esbuild>
+  python3 -I integration_lost_source_docker.py --work <scratch dir> --node-modules <dir with drizzle-orm, pg, esbuild> [--node-image <local image>]
 
 Demonstrates, on synthetic data only, the owner's acceptance criterion of 2026-11-20: a restore after the COMPLETE
 loss of the source DB host, with safe handling of stale credentials, MFA changes, deleted accounts and revoked
@@ -177,7 +177,11 @@ def main(argv):
         ok1, e1 = bundle_ts(SEED_TS, os.path.join(d["seed"], "seed.cjs"))
         ok2, e2 = bundle_ts(WRITER_TS, os.path.join(d["seed"], "writer.cjs"))
         check("seed + Better Auth helper bundled with the repository esbuild", ok1 and ok2, e1 + e2)
-        node_image = sh(["docker", "image", "inspect", "--format", "{{.Id}}", NODE_IMAGE]).stdout.decode().strip()
+        # Phase 08.3 (TD-50): the pinned image is a local build no longer present; --node-image <ref> substitutes another
+        # LOCAL image (as integration_recovery_docker.py already allows). Its image id is printed with the result.
+        node_image = sh(["docker", "image", "inspect", "--format", "{{.Id}}", argv[argv.index("--node-image") + 1] if "--node-image" in argv else
+                         NODE_IMAGE]).stdout.decode().strip()
+        print(json.dumps({"nodeImageId": node_image, "pinned": NODE_IMAGE, "substituted": node_image != NODE_IMAGE}))
 
         def node(script, args, network=None, stdin_obj=None):
             a = ["docker", "run", "--rm", "-i", "--pull", "never", "--network", network or ("container:" + S.name), "-v", REPO + ":/w:ro",
