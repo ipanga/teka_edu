@@ -77,3 +77,29 @@ once (first month it appears). Sampling remains a proposal and is not applied.
 
 Categories C + D (higher risk) remaining: 1,004 files, 14.2 h at 51 s. Pilot: 351 files, 4.97 h at 51 s (see
 `PILOT-MANIFEST.md`).
+
+## 6. Independent review #9 fixes
+
+Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/review-independent-9/FINDINGS.md`.
+
+- MAJOR-1 (import trusted imported coverage): imported rows are tagged `imported` + `importSource` (file name, sha256 of
+  the file bytes); imported listening records are display-only; a new decision always needs in-page playback;
+  inconsistent rows are rejected in the page and again by the shared definition in every consumer (see below).
+- MAJOR-2 (listening not bound to the decision): each decision records `firstPlayAt`, `lastFullPlayEndedAt`,
+  `lastFullPlayCoverage`; the page requires a full play pass that ended while the card was current; quick successive
+  decisions are flagged `burstFlag`, exported, and never counted (`burst_flag` disposition in the pilot manifest).
+- MINOR-3: playback while muted or at volume 0 earns no coverage.
+- MINOR-4: rows attributed by `decidedBy.role`; role conflicts kept and exported.
+- MINOR-5: one shared definition `tools/audio-prep/teka_audio/playback.py` (in the audio-prep tree because only that tree
+  is mounted in the container); all consumers delegate to it; the pilot manifest computes owner and reviewer
+  dispositions separately (`disposition`, `reviewerDisposition`).
+- MINOR-6: owner URL `http://127.0.0.1:4399/pilote.html`; storage scope and export/import documented.
+- MINOR-7: the « plus » section text follows the real status: all 12 after-files are accepted with playback, so it is
+  information only.
+- NOTE-8: in-page full play required for the COMPARE-1-INTRO choice. NOTE-10: `lessonsReady` is 0 by construction while
+  the global human gates are open; stated in `totals.lessonsReadyRule`, plus `lessonsAudioReadyNoContentDefect`.
+  NOTE-11: a name change keeps the current card.
+- Effect on counts: none. Rebuilt pilot manifest sha256 `e067124b…` (was `eb6f9242…` only because of new fields):
+  27 / 373 / 22 heard / 256 unplayed / 95 pending / 0 blocked / 351 remaining, 0 dispositions changed.
+- Test fixture times in `test_risk_acceptance.py` moved from 2026-12-11 to 2026-12-01: the new future-timestamp rule
+  correctly rejected them (UTC clock still 2026-12-10).

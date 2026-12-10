@@ -35,7 +35,7 @@ def run(ev=PM.EV):
 
     def tally(fs):
         c = Counter(f["d"] for f in fs)
-        rem = [f for f in fs if f["d"] in ("pending_listening", "unplayed_decision")]
+        rem = [f for f in fs if f["d"] in ("pending_listening", "unplayed_decision", "burst_flag")]
         dur = sum(f["dur"] for f in rem)
         cd = [f for f in rem if f["cat"] in ("C", "D")]
         return {"distinctFiles": len(fs), "byDisposition": dict(c), "remaining": len(rem),

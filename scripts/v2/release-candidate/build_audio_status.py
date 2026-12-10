@@ -28,6 +28,20 @@ import json
 import os
 import sys
 
+
+def _load_shared_playback():
+    """THE shared « played » definition (tools/audio-prep/teka_audio/playback.py, review #9 MINOR-5)."""
+    import importlib.util as _u
+    from pathlib import Path as _P
+    _p = _P(__file__).resolve().parents[3] / "tools" / "audio-prep" / "teka_audio" / "playback.py"
+    _s = _u.spec_from_file_location("teka_shared_playback", _p)
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    return _m
+
+
+PB = _load_shared_playback()
+
 STATUS = {"FOCUSED_REVIEW": "HUMAN_REVIEW_REQUIRED", "AUTO_PASS": "AUTO_PASS"}
 BINDING_SCHEMAS = ("teka-p082-regen-binding/1", "teka-p083-pilot-binding/1")
 # The owner's 12:04 listening export of 2026-12-10 (phase083/owner-export/teka-verif-082-003c3bb8c3d1f432-...json).
@@ -89,9 +103,9 @@ def binding_rows(b, label, pin):
     return rows
 
 
-def played(f):
-    """Review #8 MAJOR-2: playback evidence of one export row (plays + passagePlays > 0). Fail closed."""
-    return int(f.get("plays") or 0) + int(f.get("passagePlays") or 0) > 0
+def played(f, exported_at=None):
+    """Playback evidence of one export row: THE shared definition (tools/audio-prep/teka_audio/playback.py)."""
+    return PB.played(f, exported_at)[0]
 
 
 def owner_acceptances(path, expected_sha256=OWNER_EXPORT_SHA256, with_unplayed=False):

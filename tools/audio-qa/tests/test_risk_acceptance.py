@@ -266,7 +266,7 @@ class Evaluator(unittest.TestCase):
                     for r in rows]
         return {"schema": "teka-v2-listening-083-decisions/1", "listener": listener, "role": role, "files": rows}
 
-    def row(self, sha, d, t="2026-12-11T10:00:00Z", plays=1):
+    def row(self, sha, d, t="2026-12-01T10:00:00Z", plays=1):
         r = {"sha256": sha, "decision": d, "plays": plays, "passagePlays": 0}
         if t is not None:
             r["updatedAt"] = t
@@ -322,7 +322,7 @@ class Evaluator(unittest.TestCase):
     def test_T4_reviewer_refusal_not_overridden_by_later_owner_accept(self):
         m, _ = self.manifest()
         x = self.drawn(m)[0]
-        exs = [self.export([self.row(x, "refuser", "2026-12-11T09:00:00Z")], "Relecteur", "francophone"),
+        exs = [self.export([self.row(x, "refuser", "2026-12-01T09:00:00Z")], "Relecteur", "francophone"),
                self.export(self.all_drawn_accepted(m))]
         r = self.ev(m, exs)
         self.assertNotIn("B-NUM", r["acceptedGroups"])
@@ -509,9 +509,37 @@ class UnplayedDecisions(unittest.TestCase):
 
     def test_09a_coverage_evidence(self):
         from teka_audio_qa import sample_eval as S
-        self.assertTrue(S.playback({"coverage": 0.97, "plays": 0})[0])
-        self.assertFalse(S.playback({"coverage": 0.5, "plays": 3})[0])     # 09-A rows: coverage decides, not the counter
-        self.assertTrue(S.playback({"coverage": 0.2, "listenedToEnd": True})[0])
+        ok = {"coverage": 0.97, "plays": 1, "updatedAt": "2026-12-01T10:00:05Z", "firstPlayAt": "2026-12-01T10:00:00Z",
+              "lastFullPlayEndedAt": "2026-12-01T10:00:03Z", "lastFullPlayCoverage": 0.98}
+        self.assertTrue(S.playback(ok)[0])
+        # review #9 MAJOR-1/-2: coverage alone, or listenedToEnd alone, is no longer enough
+        self.assertFalse(S.playback({"coverage": 0.97, "plays": 0})[0])                   # coverage without plays
+        self.assertFalse(S.playback({"coverage": 0.2, "listenedToEnd": True, "plays": 1})[0])  # no full play bound
+        self.assertFalse(S.playback(dict(ok, lastFullPlayCoverage=0.5))[0])
+        self.assertEqual(S.playback(dict(ok, burstFlag=True))[1]["why"], "burst_flag")
+        self.assertIn("full_play_after_decision", S.playback(dict(ok, lastFullPlayEndedAt="2026-12-01T10:00:09Z"))[1]["why"])
+        self.assertIn("decision_before_first_play", S.playback(dict(ok, firstPlayAt="2026-12-01T10:00:09Z"))[1]["why"])
+        self.assertIn("future_timestamp", S.playback(dict(ok, updatedAt="2099-01-01T00:00:00Z"))[1]["why"])
+        self.assertIn("after_export", S.playback(ok, "2026-11-30T00:00:00Z")[1]["why"])
+        self.assertIn("roleSlot_conflicts", S.playback(dict(ok, roleSlot="owner", decidedBy={"role": "francophone"}))[1]["why"])
+        self.assertIn("listenedS_inconsistent", S.playback(dict(ok, duration=10, listenedS=2))[1]["why"])
+        self.assertFalse(S.playback(dict(ok, updatedAt="2099-01-01T00:00:00Z", plays=5, passagePlays=5))[0])  # legacy too
+
+    def test_one_shared_played_definition(self):
+        """Review #9 MINOR-5: every consumer delegates to tools/audio-prep/teka_audio/playback.py."""
+        import importlib.util
+        from pathlib import Path
+        from teka_audio_qa import sample_eval as S
+        root = Path(__file__).resolve().parents[3]
+        shared = str(root / "tools/audio-prep/teka_audio/playback.py")
+        self.assertEqual(S.PB.__file__, shared)
+        for rel in ("scripts/v2/release-candidate/reconcile_candidate.py", "scripts/v2/release-candidate/build_audio_status.py"):
+            spec = importlib.util.spec_from_file_location("c_" + Path(rel).stem, root / rel)
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            self.assertEqual(m.PB.__file__, shared, rel)
+        for txt in ("tools/audio-prep/teka_audio/namerefs.py", "tools/audio-qa/scripts/pilot_manifest_09a.py"):
+            self.assertIn("playback", (root / txt).read_text(encoding="utf-8"), txt)
 
     def test_imported_decisions_need_evidence(self):
         from teka_audio_qa import sample_eval as S

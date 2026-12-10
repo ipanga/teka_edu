@@ -129,7 +129,7 @@ def build_data(man, audio, pop):
             f = next(x for x in man["files"] if x["sha256"] == a["sha256"])
             e = fentry(a["sha256"], f["file"], a["ref"], f["text"], f["durationS"])
             e["date"], e["grade"] = s["date"], s["grade"]
-            if e["disposition"] in ("pending_listening", "unplayed_decision"):
+            if e["disposition"] in ("pending_listening", "unplayed_decision", "burst_flag"):
                 alt_rows.append({"sha256": a["sha256"], "slot": s["slot"], "why": (
                     "Seulement si l’édition corrigée 07-D.1 (%s) est retenue pour %s %s : nouveau texte, jamais écouté" % (
                         ", ".join(s["alternative"]["defects"]), s["date"], s["grade"]))})
@@ -188,12 +188,20 @@ def build_data(man, audio, pop):
     for r in pl["samples"]:
         bf, af = r["before"], r["after"]
         fentry(bf["sha256"], bf["file"], r["ref"], r["text"])
-        fentry(af["sha256"], af["file"], af["ref"], r["text"])
-        ply_rows.append({"sha256": af["sha256"], "original": bf["sha256"],
-                         "why": "« plus » de négation (%s) : [plyː] demandé, mesure automatique %s %s. La forme [plyː] n’a "
-                                "jamais été entendue par vous." % (r["context"], (af.get("verifier") or {}).get("decided"),
-                                                                   (af.get("verifier") or {}).get("verdict")),
-                         "beforeLabel": "Avant : demandé [%s]" % bf.get("request"), "afterLabel": "Après : demandé [plyː] (à juger)"})
+        e = fentry(af["sha256"], af["file"], af["ref"], r["text"])
+        v = af.get("verifier") or {}
+        is_heard = e["disposition"] == "heard_accepted"
+        # review #9 MINOR-7: the text follows the real disposition of the after-file (never « jamais entendu » when the
+        # owner accepted these bytes with playback)
+        state = ("Déjà entendu et accepté par vous AVEC écoute (%s) : information, rien à décider." % e["reason"]) if is_heard else \
+            {"pending_listening": "Jamais présenté : à écouter.", "unplayed_decision": "Décision enregistrée sans écoute : à écouter.",
+             "blocked": "Bloqué : " + e["reason"] + ".", "burst_flag": "Décision signalée (trop rapide) : à réécouter."}.get(e["disposition"], e["disposition"])
+        ply_rows.append({"sha256": af["sha256"], "original": bf["sha256"], "readonly": is_heard,
+                         "why": "« plus » de négation (%s) : [plyː] demandé, mesure automatique %s %s. %s" % (
+                             r["context"], v.get("decided"), v.get("verdict"), state),
+                         "beforeLabel": "Avant : demandé [%s]" % bf.get("request"),
+                         "afterLabel": "Après : demandé [plyː]" + (" (accepté avec écoute)" if is_heard else " (à juger)")})
+    ply_heard = sum(1 for x in ply_rows if x["readonly"])
     rr = json.loads((EV / "phase09a/audio/reregister/reregistration.json").read_text(encoding="utf-8"))
     refused_status = [
         {"item": "PS-0915-A1-INTRO (2026-09-15 PS)", "status": "résolu : vos octets acceptés avec écoute réenregistrés en %s, liés au candidat" % rr["results"][0]["ref"]},
@@ -211,7 +219,7 @@ def build_data(man, audio, pop):
             r["name"], r["phonemes"], r["occurrences"], "Déjà accepté AVEC écoute." if e["disposition"] == "heard_accepted" else ""),
             "readonly": e["disposition"] == "heard_accepted"})
     for e in files.values():
-        e["askable"] = e["disposition"] in ("pending_listening", "unplayed_decision")
+        e["askable"] = e["disposition"] in ("pending_listening", "unplayed_decision", "burst_flag")
     pages = {
         "pilote": [
             {"key": "pilote", "title": "Pilote 1er–11 septembre : tous les fichiers à écouter", "rows": pilot_rows, "queue": True,
@@ -231,8 +239,11 @@ def build_data(man, audio, pop):
             {"key": "compare5", "title": "COMPARE5 : candidats [plys] des autres médias COMPARE", "rows": c5_rows, "queue": True,
              "intro": "Pour chaque média : l’original accepté avec écoute ([ply]) et le candidat [plys]. Vos « accepter » "
                       "précédents sur ces candidats ont été enregistrés sans écoute : ils sont à écouter."},
-            {"key": "plyy", "title": "« plus » [plyː] : 12 paires avant / après", "rows": ply_rows, "queue": True,
-             "intro": "Jeu de validation de la forme [plyː] (jamais entendue par vous) avant tout usage en production."},
+            {"key": "plyy", "title": "« plus » [plyː] : %d paires avant / après" % len(ply_rows), "rows": ply_rows, "queue": True,
+             "intro": ("Information : les %d fichiers « après » ont déjà été entendus et acceptés par vous AVEC écoute ; rien à "
+                       "décider ici (statut conservé). " % ply_heard if ply_heard == len(ply_rows) else
+                       "%d sur %d fichiers « après » déjà acceptés avec écoute ; les autres sont à écouter. " % (ply_heard, len(ply_rows)))
+                      + "La forme [plyː] reste soumise à la validation éducative et à celle d’un·e relecteur·rice qualifié·e."},
             {"key": "refuses", "title": "Fichiers refusés : où en est-on ?", "status": refused_status, "rows": []}],
         "references": [
             {"key": "names", "title": "Prénoms récurrents", "rows": name_rows, "queue": True,
@@ -279,7 +290,8 @@ def main(argv=None):
             "dwellMs": 1500, "files": files, "pages": pages, "choices": choices, "heardAccepted": heard,
             "pilotTotals": {"lessons": t["lessons"], "files": t["distinctFiles"], "heardAccepted": t["alreadyApproved_heardAccepted"],
                             "blocked": t["blocked"], "remaining": t["remainingToListen"], "unplayed": t["remainingUnplayedDecisions"]}}
-    build = h(json.dumps(data, ensure_ascii=False, sort_keys=True).encode())[:16]
+    # the build id covers the data AND the page code (a code-only change also gets a new build id)
+    build = h(json.dumps(data, ensure_ascii=False, sort_keys=True).encode() + b"".join((SRC / f).read_bytes() for f in PAGES))[:16]
     data["build"] = build
     (out / "data-09a.js").write_text("window.ECOUTE_09A = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
     for p in out.rglob("*"):

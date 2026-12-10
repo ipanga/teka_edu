@@ -45,5 +45,23 @@ class Refs(unittest.TestCase):
         self.assertEqual(list(M.audio_refs(doc)), ["X@2"])
 
 
+
+class Review9(unittest.TestCase):
+    def test_burst_flag_is_not_counted(self):
+        r = dict(row("accepter", 1), played=False, playedWhy="burst_flag")
+        self.assertEqual(M.disposition([r])[0], "burst_flag")
+
+    def test_roles_never_pooled(self):
+        rv = dict(row("accepter", 1), role="francophone", roleSlot="reviewer")
+        self.assertEqual(M.disposition([rv])[0], "pending_listening")
+        self.assertEqual(M.disposition([rv], "reviewer")[0], "heard_accepted")
+        ow = dict(row("refuser", 1), role="owner", roleSlot="owner")
+        self.assertEqual(M.disposition([rv, ow])[0], "blocked")
+        self.assertEqual(M.disposition([rv, ow], "reviewer")[0], "heard_accepted")
+
+    def test_shared_played_definition(self):
+        self.assertTrue(M.PB.__file__.endswith("tools/audio-prep/teka_audio/playback.py"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,8 @@ switch a name on. Approval never skips any other check: the contextual rules sti
 human / sampling routing of the audio are unchanged (an approved name only proves the INTENDED phonemes).
 """
 import json
+
+from . import playback as _PB
 from pathlib import Path
 import re
 
@@ -68,12 +70,9 @@ def approved(cfg):
     return out
 
 
-def played(d):
-    """Playback evidence of one decision row (fail-closed): 09-A coverage >= 0.95 / listenedToEnd, else
-    plays + passagePlays > 0."""
-    if d.get("coverage") is not None or d.get("listenedToEnd") is not None:
-        return bool(d.get("listenedToEnd")) or float(d.get("coverage") or 0) >= 0.95
-    return int(d.get("plays") or 0) + int(d.get("passagePlays") or 0) > 0
+def played(d, exported_at=None):
+    """Playback evidence of one decision row: THE shared definition (teka_audio/playback.py, review #9 MINOR-5)."""
+    return _PB.played(d, exported_at)[0]
 
 
 def apply_owner_decisions(cfg, decisions, import_id, export_sha, listener=None, role=None):
@@ -83,24 +82,29 @@ def apply_owner_decisions(cfg, decisions, import_id, export_sha, listener=None, 
     record); « refuser » / « a_regenerer » -> refused (never used). Other entries are unchanged."""
     if role != "owner":
         raise NameRefError("only an owner export can approve a name reference (role %r)" % role)
-    by = {d["sha256"]: d for d in decisions}
+    # review #9 MINOR-5: rows stamped with another role (a qualified reviewer in a 09-A export) never approve here
+    by = {d["sha256"]: d for d in decisions
+          if not d.get("decidedBy") or _PB.role_slot((d.get("decidedBy") or {}).get("role")) == "owner"}
     out = json.loads(json.dumps(cfg))
     for e in out["entries"]:
         d = by.get((e.get("referenceRender") or {}).get("sha256"))
         if not d or not d.get("decision"):
             continue
-        if d["decision"] == "accepter" and not played(d):
+        pok, pwhy, _ = _PB.played(d)
+        if d["decision"] == "accepter" and not pok:
             # review #8 NOTE-7: an acceptance without recorded playback is not listening evidence: the entry stays
             # pending and the owner intent is kept beside it
             e["unplayedDecision"] = {"decision": "accepter", "import": import_id, "exportSha256": export_sha,
-                                     "at": d.get("updatedAt"), "rule": "not listening evidence (no recorded playback)"}
+                                     "at": d.get("updatedAt"), "rule": "not listening evidence (" + pwhy + ")",
+                                     "provenance": {k: d.get(k) for k in ("imported", "importSource") if d.get(k) is not None}}
             validate_entry(e)
             continue
         if d["decision"] == "accepter":
             e["status"] = "approved"
             e["approval"] = {"decision": "accepter", "sha256": e["referenceRender"]["sha256"], "exportSha256": export_sha,
                              "import": import_id, "listener": listener, "role": role, "at": d.get("updatedAt"),
-                             "playback": {k: d.get(k) for k in ("plays", "passagePlays", "coverage", "listenedS", "listenedToEnd")
+                             "playback": {k: d.get(k) for k in ("plays", "passagePlays", "coverage", "listenedS", "listenedToEnd",
+                                                    "lastFullPlayEndedAt", "lastFullPlayCoverage", "imported", "importSource")
                                           if d.get(k) is not None}}
         else:
             e["status"] = "refused"

@@ -78,8 +78,14 @@ class NameReferenceGate(unittest.TestCase):
         out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter"}], "n", SHA_E, "V", "owner")
         self.assertEqual(NR.approved(out), {})               # no evidence field at all: fail-closed
         out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter", "coverage": 0.99}], "n", SHA_E, "V", "owner")
+        self.assertEqual(NR.approved(out), {})               # review #9: coverage without plays / full play is not evidence
+        row = {"sha256": SHA_A, "decision": "accepter", "coverage": 0.99, "plays": 1, "updatedAt": "2026-12-01T10:00:05Z",
+               "lastFullPlayEndedAt": "2026-12-01T10:00:03Z", "lastFullPlayCoverage": 0.99}
+        out = NR.apply_owner_decisions(cfg, [row], "n", SHA_E, "V", "owner")
         self.assertEqual(set(NR.approved(out)), {"oka"})
-        self.assertEqual(out["entries"][0]["approval"]["playback"], {"coverage": 0.99})
+        self.assertEqual(out["entries"][0]["approval"]["playback"]["lastFullPlayCoverage"], 0.99)
+        out = NR.apply_owner_decisions(cfg, [dict(row, decidedBy={"listener": "R", "role": "francophone"})], "n", SHA_E, "V", "owner")
+        self.assertEqual(NR.approved(out), {})               # a reviewer row never approves through the owner path
 
     def test_rule_registered_and_gated(self):
         from teka_audio import rules as R

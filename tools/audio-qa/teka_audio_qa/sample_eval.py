@@ -34,15 +34,24 @@ PREVIEW_PHRASE = "apercu-non-definitif"
 
 COVERAGE_MIN = 0.95
 
+def _load_shared_playback():
+    """THE shared « played » definition (tools/audio-prep/teka_audio/playback.py, review #9 MINOR-5)."""
+    import importlib.util as _u
+    from pathlib import Path as _P
+    _p = _P(__file__).resolve().parents[3] / "tools" / "audio-prep" / "teka_audio" / "playback.py"
+    _s = _u.spec_from_file_location("teka_shared_playback", _p)
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    return _m
 
-def playback(f):
-    """(played, evidence) for one decision row. Fail-closed: no evidence field -> not played."""
-    ev = {k: f.get(k) for k in ("plays", "passagePlays", "coverage", "listenedS", "listenedToEnd") if f.get(k) is not None}
-    if f.get("coverage") is not None or f.get("listenedToEnd") is not None:
-        played = bool(f.get("listenedToEnd")) or float(f.get("coverage") or 0) >= COVERAGE_MIN
-    else:
-        played = int(f.get("plays") or 0) + int(f.get("passagePlays") or 0) > 0
-    return played, ev
+
+PB = _load_shared_playback()
+
+
+def playback(f, exported_at=None):
+    """(played, evidence) for one decision row, by the shared definition. Evidence carries why + provenance."""
+    ok, why, ev = PB.played(f, exported_at)
+    return ok, dict(ev, why=why)
 
 
 def cause_codes(reasons):
@@ -59,14 +68,14 @@ def records_from_export(e, export_sha):
             # review #4 MINOR-3: the page stamps listener + role on each decision when it is made; that stamp wins
             # review #5 N2, review #7 m1: stamped only if stampedAtDecision is exactly true (missing -> unstamped)
             by = (f.get("decidedBy") or {}) if f.get("stampedAtDecision") is True else {}
-            played, pev = playback(f)
+            played, pev = playback(f, e.get("exportedAt"))
             out.append({"sha256": f["sha256"], "decision": f["decision"], "played": played, "playback": pev,
                         "listener": by.get("listener") if by else (e.get("listener") or ""),
                         "role": by.get("role") if by else (e.get("role") or ""),
                         "stamped": bool(by), "source": "export:" + export_sha, "at": f.get("updatedAt")})
         for imp in f.get("importedDecisions", []) or []:
             if imp.get("decision") is not None:
-                played, pev = playback(imp)
+                played, pev = playback(imp, e.get("exportedAt"))
                 out.append({"sha256": f["sha256"], "decision": imp["decision"], "played": played, "playback": pev,
                             "listener": imp.get("listener") or "",
                             "role": imp.get("role") or "", "source": "imported:" + str(imp.get("source") or "?"),

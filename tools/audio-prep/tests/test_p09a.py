@@ -45,3 +45,33 @@ class Rebind(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharedPlayback(unittest.TestCase):
+    """Review #9 MINOR-5: THE shared « played » definition."""
+
+    def setUp(self):
+        from teka_audio import playback as PB
+        self.PB = PB
+        self.ok = {"decision": "accepter", "plays": 1, "coverage": 0.99, "duration": 2.0, "listenedS": 1.98,
+                   "updatedAt": "2026-12-01T10:00:05Z", "firstPlayAt": "2026-12-01T10:00:00Z",
+                   "lastFullPlayEndedAt": "2026-12-01T10:00:03Z", "lastFullPlayCoverage": 0.99,
+                   "decidedBy": {"listener": "O", "role": "owner"}, "roleSlot": "owner"}
+
+    def test_full_play_bound_counts(self):
+        self.assertEqual(self.PB.played(self.ok)[:2], (True, "full_play_bound_to_decision"))
+
+    def test_rejections(self):
+        P = self.PB.played
+        self.assertEqual(P(dict(self.ok, burstFlag=True))[1], "burst_flag")
+        self.assertIn("coverage_without_plays", P(dict(self.ok, plays=0))[1])
+        self.assertIn("future_timestamp", P(dict(self.ok, updatedAt="2099-01-01T00:00:00Z"))[1])
+        self.assertIn("roleSlot_conflicts", P(dict(self.ok, roleSlot="reviewer"))[1])
+        self.assertFalse(P(dict(self.ok, lastFullPlayEndedAt=None, lastFullPlayCoverage=None))[0])
+
+    def test_legacy_and_roles(self):
+        self.assertTrue(self.PB.played({"decision": "accepter", "plays": 2})[0])
+        self.assertFalse(self.PB.played({"decision": "accepter"})[0])
+        self.assertEqual(self.PB.role_slot("owner"), "owner")
+        self.assertEqual(self.PB.role_slot("francophone"), "reviewer")
+        self.assertIsNone(self.PB.role_slot("autre"))

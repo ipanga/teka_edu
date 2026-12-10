@@ -26,6 +26,18 @@ import wave
 from collections import Counter, OrderedDict
 from pathlib import Path
 
+
+def _load_shared_playback():
+    """THE shared « played » definition (tools/audio-prep/teka_audio/playback.py, review #9 MINOR-5)."""
+    import importlib.util as _u
+    _p = Path(__file__).resolve().parents[3] / "tools" / "audio-prep" / "teka_audio" / "playback.py"
+    _s = _u.spec_from_file_location("teka_shared_playback", _p)
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    return _m
+
+
+PB = _load_shared_playback()
 ROOT = Path(__file__).resolve().parents[3]
 EV = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence")
 WINDOW = ("2026-09-01", "2026-09-11")
@@ -125,6 +137,7 @@ def load_decisions(ev, exports=EXPORTS):
             plays = int(f.get("plays") or 0)
             pplays = int(f.get("passagePlays") or 0)
             by = f.get("decidedBy") or {"listener": d.get("listener"), "role": d.get("role")}
+            pok, pwhy, pev = PB.played(f, d.get("exportedAt"))
             key = (f["sha256"], dec, f.get("updatedAt"), by.get("listener"), by.get("role"))
             if key in seen:      # the 08.3 pages share one state: comparaison/references rows repeat in the ecoute export
                 continue
@@ -133,7 +146,9 @@ def load_decisions(ev, exports=EXPORTS):
             by_sha.setdefault(f["sha256"], []).append({
                 "export": label, "exportFile": str(p), "exportSha256": sha, "ref": f.get("ref"),
                 "decision": dec, "at": f.get("updatedAt"), "plays": plays, "passagePlays": pplays,
-                "played": plays + pplays > 0, "listener": by.get("listener"), "role": by.get("role"),
+                "played": pok, "playedWhy": pwhy, "burstFlag": f.get("burstFlag") is True,
+                "provenance": {k: f.get(k) for k in ("imported", "importSource") if f.get(k) is not None},
+                "listener": by.get("listener"), "role": by.get("role"), "roleSlot": PB.role_slot(by.get("role")),
                 "comment": f.get("comment") or ""})
         meta.append({"label": label, "file": str(p), "sha256": sha, "schema": d.get("schema"),
                      "listener": d.get("listener"), "role": d.get("role"), "decisionRowsKept": n})
@@ -142,8 +157,11 @@ def load_decisions(ev, exports=EXPORTS):
     return by_sha, meta
 
 
-def disposition(rows):
-    """(disposition, reason) for one sha256 from its owner decision rows (time-ordered)."""
+def disposition(rows, role_slot="owner"):
+    """(disposition, reason) for one sha256 from the decision rows of ONE role slot (time-ordered). Review #9 MINOR-5:
+    owner and qualified-reviewer decisions are never pooled; rows without a recognised role are ignored here.
+    Played = the shared definition (tools/audio-prep/teka_audio/playback.py)."""
+    rows = [r for r in rows if r.get("roleSlot", PB.role_slot(r.get("role")) if r.get("role") else "owner") == role_slot]
     if not rows:
         return "pending_listening", "no owner decision on these bytes"
     last_played_pos = max((i for i, r in enumerate(rows) if r["played"] and r["decision"] in POS), default=-1)
@@ -156,6 +174,8 @@ def disposition(rows):
     if last_played_pos >= 0:
         r = rows[last_played_pos]
         return "heard_accepted", "owner « %s » with %d play(s) (%s)" % (r["decision"], r["plays"] + r["passagePlays"], r["export"])
+    if any(r["decision"] in POS and r.get("playedWhy") == "burst_flag" for r in rows):
+        return "burst_flag", "« accepter » flagged as a burst (decision faster than the file): needs human attention, not counted"
     if any(r["decision"] in POS for r in rows):
         return "unplayed_decision", "owner « accepter » recorded WITHOUT playback: not listening evidence (counts as pending)"
     return "pending_listening", "decision rows without a usable value"
@@ -234,7 +254,8 @@ def build(ev=EV, repo=ROOT, window=WINDOW):
                           "durationS": dur, "file": path, "fileExists": bool(path and Path(path).is_file()),
                           "category": p.get("category"), "group": p.get("group"), "role": p.get("role"),
                           "kind": "voice", "class": "tts_narration",
-                          "disposition": disp, "reason": why, "decisions": decisions.get(sha, [])}
+                          "disposition": disp, "reason": why, "decisions": decisions.get(sha, []),
+                          "reviewerDisposition": disposition(decisions.get(sha, []), "reviewer")[0]}
         if ref not in files[sha]["refs"]:
             files[sha]["refs"].append(ref)
         return files[sha]
@@ -360,7 +381,7 @@ def finish(files, slots, export_meta, ins, decisions, pop, window):
 
     def tally(fs):
         c = Counter(f["disposition"] for f in fs.values())
-        rem = [f for f in fs.values() if f["disposition"] in ("pending_listening", "unplayed_decision")]
+        rem = [f for f in fs.values() if f["disposition"] in ("pending_listening", "unplayed_decision", "burst_flag")]
         dur = sum(f["durationS"] or 0 for f in rem)
         return {"distinctFiles": len(fs), "byDisposition": dict(c),
                 "alreadyApproved_heardAccepted": c["heard_accepted"], "blocked": c["blocked"],
@@ -375,7 +396,11 @@ def finish(files, slots, export_meta, ins, decisions, pop, window):
     totals["lessons"] = len(slots)
     totals["lessonsByGrade"] = dict(Counter(s["grade"] for s in slots))
     totals["lessonsAudioReady"] = sum(s["audioReady"] for s in slots)
-    totals["lessonsReady"] = sum(s["status"] == "ready" for s in slots)
+    # review #9 NOTE-10: no slot can be « ready » while the global human gates are open; say so instead of a silent 0
+    totals["lessonsReady"] = 0
+    totals["lessonsReadyRule"] = ("0 by construction: educator, French listening, rights, supervised child tests and owner "
+                                  "acceptance are open for every lesson; lessonsAudioReady counts audio only")
+    totals["lessonsAudioReadyNoContentDefect"] = sum(s["status"] == "audio_ready_global_gates_open" for s in slots)
     totals["nonVoiceFiles"] = sum(1 for f in intended.values() if f["kind"] != "voice")
     diff = {"population083PilotDistinct": len(pship), "manifestDistinct": len(intended),
             "inPopulationNotInManifest": sorted(pship - set(intended)), "inManifestNotInPopulation": sorted(set(intended) - pship)}
