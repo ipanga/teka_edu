@@ -69,7 +69,7 @@ async function loadRows(args) {
   const rows = [];
   for (const line of readFileSync(args.list, "utf8").split("\n").filter((l) => l.trim())) {
     const [rel, lessonKey] = line.split("\t");
-    if (!/^content\/v2\/[a-z0-9/_.-]+\.json$/.test(rel) || !/^pilot\.[a-z0-9.-]+[A-Za-z0-9-]*$/.test(lessonKey ?? "")) refuse(`list:bad_line:${code(rel)}`);
+    if (!/^content\/v2\/[A-Za-z0-9/_.-]+\.json$/.test(rel) || !/^pilot\.[a-z0-9.-]+[A-Za-z0-9-]*$/.test(lessonKey ?? "")) refuse(`list:bad_line:${code(rel)}`);
     const text = readFileSync(path.join(args.tree, rel), "utf8");
     const doc = JSON.parse(text);
     const fx = doc.fixture && typeof doc.fixture === "object" ? doc.fixture : doc;
