@@ -48,11 +48,11 @@ def classify(ctx, i):
         c = "plus_ou_moins"
     elif p == "qui" and n == "est":
         c = "qui_plus_est"
-    elif neg:
-        c = "negation"
     elif onset == "vowel" and n is not None and j is not None and ctx.tokens[j].text[:1].isupper() and \
             ctx.tokens[j].sentence == ctx.tokens[i].sentence and len(ctx.tokens[j].text) > 1:
         c = "proper_noun"
+    elif neg:
+        c = "negation"
     elif n in ("de", "d'"):
         c = "superlative_quantity_de" if p in ("le", "la", "les") else "quantity_de"
     elif n in ("que", "qu'"):

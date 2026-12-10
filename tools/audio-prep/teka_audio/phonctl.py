@@ -138,7 +138,8 @@ def occurrence_id_spans(segment, id_owner_units, vowel_clusters=None, word_filte
             break
         if word_filter is None or word_filter(w):
             u0, u1 = spans[t][1], spans[t][2]
-            ks = [k for k, o in enumerate(id_owner_units) if o is not None and u0 <= o < u1]
+            us = units(segment["phonemes"], vowel_clusters)
+            ks = [k for k, o in enumerate(id_owner_units) if o is not None and u0 <= o < u1 and us[o] not in ".,;:!?"]
             out.append({"display": w["display"], "offset": w.get("offset"), "final": w["final"], "rule": w.get("rule"),
                         "idFirst": ks[0] if ks else None, "idLast": ks[-1] if ks else None})
         if clean(spans[t][0]).endswith(f):

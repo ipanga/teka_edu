@@ -1,0 +1,284 @@
+"""Phase 08.2: French speech control. Host-runnable tests (pure) + container tests (needs_voice).
+
+Host:      cd tools/audio-prep && python3 -m unittest tests.test_p082
+Container: tools/audio-prep/run-tests.sh <label>
+Owner regression fixtures come from the real Phase 08 owner export (config/plus-owner-statements.json).
+"""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from teka_audio import markup as M
+from teka_audio import plusctx as PC
+from teka_audio import rules as R
+from teka_audio.phonctl import (PhonemeControlError, encode_ids, occurrence_id_spans, units,
+                                verify_segment_decisions)
+from teka_audio.store import AppendOnlyStore, StoreError
+from teka_audio.versions import AmbiguousRef, VersionConflict, VersionRegistry
+from tests.helpers import IN_CONTAINER, needs_voice, planner, provider_and_profile
+
+CONFIG = Path(__file__).resolve().parent.parent / "config"
+STATEMENTS = json.loads((CONFIG / "plus-owner-statements.json").read_text(encoding="utf-8"))
+EV = Path("/ev") if Path("/ev/phase08").exists() else Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence")
+DEFAULT_MAP = {"^": [1], "_": [0], "$": [2], " ": [3], ",": [8], ".": [10], "p": [28], "l": [24], "y": [37], "s": [31],
+               "z": [38], "ˈ": [120], "ː": [122], "a": [14], "ɪ": [74]}
+
+
+def plus_words(text):
+    _, words, _ = M.analyse(M.auto_markup(text), "GS")
+    return [(w["rule"], w["phonemes"]) for w in words if w["display"].lower() == "plus"]
+
+
+def base(ph):
+    return "".join(c for c in (ph or "") if c not in "ˈˌː-")
+
+
+class OwnerPlusStatements(unittest.TestCase):
+    """Every owner « plus » statement of the 08 export is a regression fixture: the p082 rules request the stated form
+    at every occurrence it covers (pure rule layer, no voice)."""
+
+    def test_twenty_statements_imported(self):
+        self.assertEqual(len(STATEMENTS["statements"]), 20)
+        forms = sorted(s["statedForm"] for s in STATEMENTS["statements"])
+        self.assertEqual(forms.count("ply"), 2)
+        self.assertEqual(forms.count("plys"), 18)
+
+    def test_rules_request_the_owner_form(self):
+        for s in STATEMENTS["statements"]:
+            with self.subTest(item=s["where"]):
+                got = [base(ph) for _, ph in plus_words(s["text"])]
+                self.assertEqual(len(got), s["plusOccurrences"])
+                self.assertTrue(all(g == s["statedForm"] for g in got), (s["text"], got, s["statedForm"]))
+
+    def test_policy_agrees_with_owner(self):
+        for s in STATEMENTS["statements"]:
+            for k, n, ctx in PC.occurrences(s["text"]):
+                c = PC.classify(ctx, k)
+                with self.subTest(item=s["where"], occurrence=n):
+                    self.assertEqual(PC.expected(c["class"], c["features"]), s["statedForm"])
+
+    def test_no_comment_regeneration_is_not_a_plus_item(self):
+        other = {o["where"]: o for o in STATEMENTS["otherDecisions"]}
+        o = other["MED2-P04-VOICE-GS-0918-A3-PROMPT@1:original"]
+        self.assertEqual((o["decision"], o["comment"], o["plusOccurrences"]), ("a_regenerer", "", 0))
+
+
+class PlusContexts(unittest.TestCase):
+    def test_classes_and_forms(self):
+        cases = [("Deux plus trois, ça fait cinq.", "addition", "plys"),
+                 ("Oka ne bouge plus.", "negation", "ply"),
+                 ("Awa n’est plus à la maison.", "negation", "plyz"),
+                 ("Il y a plus de bananes.", "quantity_de", "plys"),
+                 ("Touche le groupe qui a le plus de coquillages.", "superlative_quantity_de", "plys"),
+                 ("Six, c’est plus que trois.", "comparison_que", "plys"),
+                 ("Le groupe qui a un citron en plus en a davantage.", "locution", "plys"),
+                 ("Il y en a plus en bas.", "davantage_before_function_word", "plys"),
+                 ("Bravo : quatre mangues serrées, c’est le plus.", "superlative_final", "plys"),
+                 ("Il en faut plus.", "davantage_final", "plys"),
+                 ("Le plus petit nombre.", "comparative_consonant", "ply"),
+                 ("C’est le plus amusant.", "comparative_liaison", "plyz"),
+                 ("Il est plus ou moins content.", "plus_ou_moins", "plyz"),
+                 ("Moi non plus.", "fixed_ply", "ply"),
+                 ("Elle ne voit plus André.", "proper_noun", "ply"),
+                 ("Maintenant, Oka fait de plus grands sauts.", "comparative_consonant", "ply"),
+                 ("Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages.",
+                  "superlative_quantity_de", "plys")]
+        for text, cls, form in cases:
+            with self.subTest(text=text):
+                k, _, ctx = PC.occurrences(text)[-1]
+                c = PC.classify(ctx, k)
+                self.assertEqual(c["class"], cls)
+                self.assertEqual(PC.expected(c["class"], c["features"]), form)
+                self.assertEqual(base(plus_words(text)[-1][1]), form)
+
+    def test_no_global_replacement(self):
+        # three forms in one text: the decision is per occurrence
+        got = [base(p) for _, p in plus_words("Il n’y en a plus, mais ici il y a plus de pommes, et c’est plus amusant.")]
+        self.assertEqual(got, ["ply", "plys", "plyz"])
+
+    def test_every_policy_rule_exists(self):
+        for cls, e in PC.POLICY["classes"].items():
+            if e["rule"]:
+                self.assertIn(e["rule"], R.RULES_BY_ID, cls)
+
+
+class PhonemeIds(unittest.TestCase):
+    def test_encoding_matches_piper_algorithm(self):
+        ids, us, owner = encode_ids("plˈys.", DEFAULT_MAP)
+        self.assertEqual(ids, [1, 0, 28, 0, 24, 0, 120, 0, 37, 0, 31, 0, 10, 0, 2])
+        self.assertEqual(us, ["p", "l", "ˈ", "y", "s", "."])
+        self.assertEqual([o for o in owner if o is not None], [0, 1, 2, 3, 4, 5])
+
+    def test_unknown_symbol_refused_not_dropped(self):
+        with self.assertRaises(PhonemeControlError):
+            encode_ids("plʤys", DEFAULT_MAP)
+
+    def test_vowel_cluster_merge(self):
+        self.assertEqual(units("aɪa", [["a", "ɪ"]]), ["aɪ", "a"])
+
+    def test_discarded_override_detected(self):
+        seg = {"phonemes": "il i a ply də bənˈan.", "words": [
+            {"display": "plus", "final": "plˈys", "rule": "PLUS-DE-QUANTITY", "offset": 9}]}
+        self.assertEqual(len(verify_segment_decisions(seg)["discarded"]), 1)
+        seg["phonemes"] = "il i a plˈys də bənˈan."
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 1, "discarded": []})
+
+    def test_occurrence_id_span(self):
+        seg = {"phonemes": "a plˈys.", "words": [{"display": "a", "final": "a", "rule": None, "offset": 0},
+                                                {"display": "plus", "final": "plˈys", "rule": "X", "offset": 2}]}
+        ids, _, owner = encode_ids(seg["phonemes"], DEFAULT_MAP)
+        sp = occurrence_id_spans(seg, owner, None, lambda w: w["display"] == "plus")
+        self.assertEqual([ids[k] for k in range(sp[0]["idFirst"], sp[0]["idLast"] + 1)], [28, 0, 24, 0, 120, 0, 37, 0, 31])
+
+
+class VersionsAndImmutability(unittest.TestCase):
+    """Review finding m5: one id@version names exactly one byte set."""
+
+    def test_each_attempt_gets_its_own_version(self):
+        reg = VersionRegistry()
+        reg.observe("MED2-X@1", "a" * 64, "original")
+        r1 = reg.allocate("MED2-X", "b" * 64, "attempt 1")
+        r2 = reg.allocate("MED2-X", "c" * 64, "attempt 2")
+        self.assertEqual((r1, r2), ("MED2-X@2", "MED2-X@3"))
+        self.assertEqual(reg.allocate("MED2-X", "b" * 64), "MED2-X@2")  # identical bytes: same version
+        with self.assertRaises(VersionConflict):
+            reg.bind_existing("MED2-X@2", "c" * 64)
+
+    def test_legacy_shared_version_is_ambiguous(self):
+        reg = VersionRegistry()
+        reg.observe("MED2-Y@2", "a" * 64, "phase08 a1")
+        reg.observe("MED2-Y@2", "b" * 64, "phase08 a2")
+        with self.assertRaises(AmbiguousRef):
+            reg.resolve("MED2-Y@2")
+        self.assertEqual(reg.allocate("MED2-Y", "c" * 64), "MED2-Y@3")
+
+    def test_tool_keyed_on_ref_gets_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as d:
+            reg = VersionRegistry(Path(d) / "versions.jsonl")
+            store = AppendOnlyStore(Path(d) / "store")
+            from hashlib import sha256
+            refs = {}
+            for k, data in enumerate((b"RIFF attempt one", b"RIFF attempt two")):
+                h = sha256(data).hexdigest()
+                store.put(data, {"output": {"sha256": h}, "assetKey": "MED2-Z", "createdAt": "t%d" % k})
+                refs[reg.allocate("MED2-Z", h, "attempt %d" % (k + 1))] = data
+            self.assertEqual(len(refs), 2)
+            reg2 = VersionRegistry(Path(d) / "versions.jsonl")  # reloaded from the append-only file
+            for ref, data in refs.items():
+                got = (Path(d) / "store/audio" / (reg2.resolve(ref) + ".wav")).read_bytes()
+                self.assertEqual(got, data)
+
+    def test_historical_file_cannot_be_silently_replaced(self):
+        with tempfile.TemporaryDirectory() as d:
+            from hashlib import sha256
+            store = AppendOnlyStore(d)
+            data = b"original bytes"
+            h = sha256(data).hexdigest()
+            store.put(data, {"output": {"sha256": h}, "assetKey": "A", "createdAt": "1"})
+            # the same name can only ever hold the same bytes; a tampered existing file is refused, never rewritten
+            (Path(d) / "audio" / (h + ".wav")).write_bytes(b"tampered")
+            with self.assertRaises(StoreError):
+                store.put(data, {"output": {"sha256": h}, "assetKey": "A", "createdAt": "2"})
+            self.assertEqual((Path(d) / "audio" / (h + ".wav")).read_bytes(), b"tampered")
+            from teka_audio.selective import assert_new_file
+            with self.assertRaises(StoreError):
+                assert_new_file(h, [d])
+
+
+@unittest.skipUnless((EV / "phase082/owner-export").exists(), "owner export not available")
+class Ledger08Import(unittest.TestCase):
+    def test_import_counts_and_hashes(self):
+        from teka_audio.ledger_p082 import build
+        repo = Path(__file__).resolve().parents[3]
+        if not (repo / "docs/v2-phase07d/audio/decisions-ledger.json").exists():
+            self.skipTest("repo docs not mounted")
+        led = build(repo, EV)
+        imp = led["imports"][-1]
+        self.assertEqual(imp["counts"], {"accepter": 28, "a_regenerer": 21, "refuser": 6})
+        self.assertEqual(imp["countsByUniqueFile"]["accepter"], 27)  # one file accepted twice (same bytes)
+        self.assertEqual(imp["hashMismatches"], [])
+        self.assertEqual(len(imp["ambiguousPageLabels"]), 2)
+        carried = [d for d in led["decisions"] if d["import"] != "08-2026-12-10"]
+        old = json.loads((repo / "docs/v2-phase07d/audio/decisions-ledger.json").read_text(encoding="utf-8"))
+        self.assertEqual(carried, old["decisions"])  # previous decisions preserved verbatim
+
+
+class FakeProvider:
+    """Voice-free phonemizer stub: word -> phonemes, no liaison (enough to exercise the lingref call sites)."""
+    LEX = {"marcher": "maʁʃˈe", "c'est": "sɛ", "avancer": "avɑ̃sˈe", "un": "œ̃", "pied": "pjˈe", "puis": "pɥˈi",
+           "l'autre": "lˈotʁ", "premier": "pʁəmjˈe", "enfant": "ɑ̃fˈɑ̃", "le": "lə", "arrive": "aʁˈiv"}
+
+    def phonemize(self, text):
+        import re
+        out = []
+        for tok in re.findall(r"[\w'’]+|[.,;:!?]", text.replace("’", "'").lower()):
+            out.append(self.LEX.get(tok, tok) if tok not in ".,;:!?" else tok)
+        return [" ".join(out)]
+
+
+class LingrefNoRVariantAfterErVerb(unittest.TestCase):
+    """Fresh review of 08.1 round 2, item 1: engine-level exclusion, label independent, no voice needed."""
+
+    def test_unclassified_label_gets_no_r_variant(self):
+        from teka_audio.lingref import engine as E
+        self.assertTrue(E._no_liaison_variant("LR-LIAISON-UNCLASSIFIED", "ʁ", ["a", "v", "ɑ̃", "s", "e"], "avancer"))
+        self.assertFalse(E._no_liaison_variant("LR-LIAISON-OBLIG-ADJECTIVE", "ʁ", ["p", "ʁ", "ə", "m", "j", "e"],
+                                               "premier"))
+
+    def test_corpus_sentence_with_stub_planner(self):
+        from teka_audio import lingref as L
+        from teka_audio.plan import Planner
+        ex = L.expect("Marcher, c’est avancer un pied, puis l’autre.", "MS", {"planner": Planner(FakeProvider())})
+        w = [x for x in ex["words"] if x["surface"] == "avancer"][0]
+        self.assertTrue(w["variants"])
+        self.assertFalse(any("".join(v).endswith("eʁ") for v in w["variants"]), w["variants"])
+
+
+@needs_voice
+class ControlledSynthesisVoice(unittest.TestCase):
+    def test_alignment_output_does_not_change_audio(self):
+        from teka_audio.profiles import load_profile, make_provider
+        from teka_audio.render import render
+        prof = load_profile("siwis-07b-poc")
+        a, b = make_provider(prof), make_provider(prof)
+        a.enable_alignments()
+        plan = planner().build_markup("t", M.auto_markup("Il y a plus de bananes."), "GS", None)
+        da, pa = render(plan, a, prof, "t", "test")
+        db, _ = render(plan, b, prof, "t", "test")
+        self.assertEqual(da, db)
+        sp = [t for t in pa["timeline"] if t["type"] == "speech"][0]
+        self.assertTrue(sp["samplesPerId"] and len(sp["samplesPerId"]) == len(sp["phonemeIds"]))
+
+    def test_forced_variants_reach_the_model(self):
+        prov, prof = provider_and_profile()
+        from teka_audio.render import render
+        for form in ("ply", "plˈys", "plyz"):
+            mk = "Il y a {ipa:%s|plus} de bananes." % form
+            plan = planner().build_markup("t", mk, "GS", None)
+            _, pv = render(plan, prov, prof, "t", "test")
+            ids = [t for t in pv["timeline"] if t["type"] == "speech"][0]["phonemeIds"]
+            want, _, _ = encode_ids(form, prov.cfg.phoneme_id_map, prov.cfg.vowel_clusters)
+            core = want[2:-1]  # without BOS/PAD and EOS
+            self.assertTrue(any(ids[k:k + len(core)] == core for k in range(len(ids))), form)
+
+    def test_liaison_and_sentence_end(self):
+        plan = planner().build_markup("t", M.auto_markup("C’est le plus amusant. Il y en a plus."), "GS", None)
+        segs = [s["phonemes"] for s in plan["segments"] if s["type"] == "speech"]
+        self.assertIn("plyz ", " | ".join(segs))      # liaison consonant stays on « plus », words stay separate
+        self.assertTrue(segs[-1].endswith("plˈys."))  # sentence-final: [plys] + terminal punctuation kept
+
+    def test_inversion_t_and_lexicon(self):
+        from tests.helpers import word_final
+        p = planner().build_markup("t", M.auto_markup("Où court-elle avec son pull ? Ding !"), "GS", None)
+        self.assertIn("tɛl", word_final(p, "court-elle"))
+        self.assertEqual(word_final(p, "pull"), "pˈyl")
+
+    def test_before_et_liaison_dropped(self):
+        from tests.helpers import word_final
+        p = planner().build_markup("t", M.auto_markup("Le ballon est grand et rond."), "MS", None)
+        self.assertFalse(base(word_final(p, "grand")).endswith("t"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -22,7 +22,7 @@ from pathlib import Path
 import random
 
 from . import plusctx as PC
-from .audio import wav_bytes  # noqa: F401 (kept for symmetry with render)
+from .audio import read_wav_bytes
 from .markup import auto_markup, strip
 from .phonctl import encode_ids, occurrence_id_spans
 from .plan import Planner
@@ -30,7 +30,7 @@ from .profiles import load_profile, make_provider
 from .render import render
 
 SEED = 20261210
-FORMS = {"ply": "ply", "plys": "plˈys", "plyz": "plyz", "plyː": "plyː"}
+FORMS = {"ply": "ply", "plys": "plˈys", "plyz": "plyz", "plyː": "plyː", "plˌy": "plˌy"}
 CONSTRUCTED = [
     ("C-ADD-1", "GS", "Deux plus trois, ça fait cinq."),
     ("C-ADD-2", "GS", "Un plus un égale deux."),
@@ -44,6 +44,47 @@ CONSTRUCTED = [
     ("C-NEG-V-1", "MS", "Oka n’est plus à la maison."),
 ]
 PER_CLASS = 4
+
+
+def post_vowel_sibilant_ms(y, rate, t_ms):
+    """Simple DSP measure (NOT the verifier): ms of 10-ms frames after the end of the vowel [y] of the occurrence,
+    within 300 ms, whose energy is mostly above 3.5 kHz (share > 0.6) and not silent (> -45 dB re file peak).
+    Same measure family as 07-B.1 plus-hiss.txt. Used only to flag a requested label as uncertain."""
+    import numpy as np
+    if t_ms is None:
+        return None
+    a = np.asarray(y, float)
+    pk = np.max(np.abs(a)) + 1e-12
+    start = int(t_ms * rate / 1000)
+    n, ms = int(rate * 0.01), 0
+    for k in range(30):
+        seg = a[start + k * n: start + (k + 1) * n]
+        if len(seg) < n:
+            break
+        if 20 * np.log10(np.sqrt(np.mean(seg ** 2)) / pk + 1e-12) < -45:
+            continue
+        sp = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))) ** 2
+        fq = np.fft.rfftfreq(len(seg), 1 / rate)
+        if sp[fq > 3500].sum() / (sp.sum() + 1e-20) > 0.6:
+            ms += 10
+    return ms
+
+
+def label_for(v, o, sib):
+    """How the label of an occurrence was established (never from the verifier)."""
+    lab = {"intendedForm": v.replace("ˌ", ""), "labelSource": "requested phonemes (forced via {ipa:}); NOT proof of "
+           "realization", "labelUncertain": False, "uncertainReasons": []}
+    if v == "ply" and o["features"]["beforePause"]:
+        lab["labelUncertain"] = True
+        lab["uncertainReasons"].append("phrase-final unstressed [ply] request: the voice adds 130-265 ms of [s]-like "
+                                       "frication (07-B.1 plus-hiss.txt; verifier risk set 1 R058/R064/R066)")
+    if sib is not None and v in ("ply", "plyː", "plˌy") and sib >= 60:
+        lab["labelUncertain"] = True
+        lab["uncertainReasons"].append("speech-stream DSP measure: %d ms of high-band frication after [y]" % sib)
+    if sib is not None and v == "plys" and sib < 30:
+        lab["labelUncertain"] = True
+        lab["uncertainReasons"].append("speech-stream DSP measure: only %d ms of high-band frication after [y]" % sib)
+    return lab
 
 
 def ipa_markup(text, offsets_forms):
@@ -97,6 +138,35 @@ def split(chosen):
     return chosen
 
 
+def final_ply_probe(pl, prov, prof):
+    """Root-cause probe (verifier request 2026-12-10): phrase-final [ply] in « C'est le plus. » with variants of the
+    phoneme string's ending, 6 seed bases x 3 grades; ids actually fed recorded; post-[y] frication measured."""
+    import copy
+    rows = []
+    variants = {"ply.": "{ipa:ply|plus}.", "plyː.": "{ipa:plyː|plus}.", "plˌy.": "{ipa:plˌy|plus}.",
+                "ply, (continuation)": "{ipa:ply|plus}, voilà.", "ply… (ellipsis split)": "{ipa:ply|plus}… voilà.",
+                "plys. (control)": "{ipa:plˈys|plus}.", "vy. (control « vu »)": "{ipa:vy|vu}."}
+    ymap = prov.cfg.phoneme_id_map["y"][0]
+    for name, tail in variants.items():
+        for grade in ("PS", "MS", "GS"):
+            res = []
+            for sb in range(6):
+                p = copy.deepcopy(prof)
+                p["seedBase"] = prof["seedBase"] + 1000 * sb
+                body = "C’est le " + tail if "vu" not in name else "Il a " + tail
+                plan = pl.build_markup("probe", body, grade, None)
+                data, pv = render(plan, prov, p, "probe", "probe-p082")
+                y16, rate = read_wav_bytes(data)
+                t = [x for x in pv["timeline"] if x["type"] == "speech"][0]
+                ids, spi = t["phonemeIds"], t["samplesPerId"]
+                ys = [k for k, x in enumerate(ids) if x == ymap]
+                k = ys[-1]
+                yend = t["startMs"] + (sum(spi[:k + 1]) - t["trimCutSamples"]) * 1000 / rate
+                res.append(post_vowel_sibilant_ms(y16, rate, yend))
+            rows.append({"variant": name, "grade": grade, "idsTail": ids[-8:], "postVowelSibilantMs": res})
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--inventory", default="/ev/phase082/speech/plus-inventory/plus-inventory.jsonl")
@@ -118,6 +188,7 @@ def main(argv=None):
     selfcheck = {"alignmentOutputChangesAudio": sha256(d_al).hexdigest() != sha256(d_pl).hexdigest(),
                  "sha256WithAlignment": sha256(d_al).hexdigest(), "sha256Plain": sha256(d_pl).hexdigest()}
     del plain
+    probe = final_ply_probe(pl, prov, prof)
     for c in chosen:
         occ = PC.occurrences(c["text"])
         info = []
@@ -128,10 +199,10 @@ def main(argv=None):
         c["occurrences"] = info
         variants = ["ply", "plys", "plyz"]
         if any(o["features"]["beforePause"] for o in info):
-            variants.append("plyː")
+            variants += ["plyː", "plˌy"]  # the two measured anti-[s] forms of a group-final [ply] (07-B.1)
         for v in variants:
             mk = ipa_markup(c["text"], [(o["offset"], FORMS[v]) for o in info])
-            rid = "%s__%s" % (c["textId"].replace("@", "-at-"), {"plyː": "plyLONG"}.get(v, v))
+            rid = "%s__%s" % (c["textId"].replace("@", "-at-"), {"plyː": "plyLONG", "plˌy": "plySEC"}.get(v, v))
             try:
                 plan = pl.build_markup(rid, mk, c["grade"], None)
                 data, prov_doc = render(plan, prov, prof, rid, "challenge-p082")
@@ -140,6 +211,8 @@ def main(argv=None):
                 continue
             d = sha256(data).hexdigest()
             (out / "audio" / (d + ".wav")).write_bytes(data)
+            y16, _r = read_wav_bytes(data)
+            ymap = prov.cfg.phoneme_id_map["y"][0]
             occ_out = []
             tl = {t["segment"]: t for t in prov_doc["timeline"]}
             rate = prov.cfg.sample_rate
@@ -160,11 +233,19 @@ def main(argv=None):
                         s0 = sum(spi[:sp["idFirst"]]) - t["trimCutSamples"]
                         s1 = sum(spi[:sp["idLast"] + 1]) - t["trimCutSamples"]
                         tm = [round(t["startMs"] + s0 * 1000 / rate), round(t["startMs"] + s1 * 1000 / rate)]
+                    yend = None
+                    if spi and sp["idFirst"] is not None:
+                        yk = [kk for kk in range(sp["idFirst"], sp["idLast"] + 1) if t["phonemeIds"][kk] == ymap]
+                        if yk:
+                            yend = t["startMs"] + (sum(spi[:yk[0] + 1]) - t["trimCutSamples"]) * 1000 / rate
+                    sib = post_vowel_sibilant_ms(y16, rate, yend)
                     occ_out.append({"occurrence": o["occurrence"] if o else None, "offset": sp["offset"],
                                     "contextClass": o["contextClass"] if o else None,
-                                    "intendedForm": v, "requestedPhonemes": sp["final"],
+                                    **label_for(v, o, sib), "forcedFormExact": v,
+                                    "postVowelSibilantMs": sib, "vowelEndMsApprox": round(yend) if yend else None,
+                                    "requestedPhonemes": sp["final"],
                                     "policyForm": o["policyForm"] if o else None,
-                                    "intendedEqualsPolicy": (v.rstrip("ː") == o["policyForm"]) if o else None,
+                                    "intendedEqualsPolicy": (v.replace("ː", "").replace("ˌ", "") == o["policyForm"]) if o else None,
                                     "segment": si, "idSpan": [sp["idFirst"], sp["idLast"]],
                                     "ids": t["phonemeIds"][sp["idFirst"]:sp["idLast"] + 1] if sp["idFirst"] is not None else None,
                                     "timeMsApprox": tm})
@@ -188,6 +269,14 @@ def main(argv=None):
            "texts": len(texts), "dev": sum(1 for s in texts.values() if s == "dev"),
            "heldout": sum(1 for s in texts.values() if s == "heldout"),
            "heldoutTextIds": sorted(t for t, s in texts.items() if s == "heldout"),
+           "labelMethod": "Every occurrence label is the REQUESTED (forced) phoneme string: not proof of realization. "
+                          "labelUncertain marks (a) phrase-final unstressed [ply] requests (known model artefact: an "
+                          "[s]-like frication is added; 07-B.1 measurement and verifier risk set 1), and (b) any "
+                          "occurrence whose speech-stream DSP measure (postVowelSibilantMs: 10-ms frames > 3.5 kHz "
+                          "share 0.6 within 300 ms after the aligned end of [y]) contradicts the requested form. The "
+                          "verifier is never used to relabel. Owner-stated forms (ownerStatedForms) are human "
+                          "statements about the ORIGINAL file of that text, not about these renders.",
+           "finalPlyProbe": probe,
            "renders": renders, "problems": problems}
     (out / "challenge-manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sums = "".join("%s  %s\n" % (r["sha256"], r["file"]) for r in renders)
