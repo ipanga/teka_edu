@@ -261,7 +261,7 @@ class Evaluator(unittest.TestCase):
 
     def export(self, rows, listener="Owner", role="owner", stamp=True):
         if stamp:
-            rows = [dict(r, decidedBy={"listener": listener, "role": role}) if r.get("decision") is not None and "decidedBy" not in r else r
+            rows = [dict(r, decidedBy={"listener": listener, "role": role}, stampedAtDecision=True) if r.get("decision") is not None and "decidedBy" not in r else r
                     for r in rows]
         return {"schema": "teka-v2-listening-083-decisions/1", "listener": listener, "role": role, "files": rows}
 
@@ -275,7 +275,8 @@ class Evaluator(unittest.TestCase):
         return [self.row(s, "accepter") for fs in ("sept-jan", "pilot") for g in m["frameSets"][fs]["groups"]
                 for s in self.drawn(m, fs, g, stage)]
 
-    def ev(self, m, exports, stage=1, adj=None, fs="sept-jan", require_q=False, ledger=None, owner_may=False):
+    def ev(self, m, exports, stage=1, adj=None, fs="sept-jan", require_q=False, ledger=None, owner_may=False,
+           reviewers=("R",)):
         from teka_audio_qa import sample_eval as S
         recs = []
         for i, e in enumerate(exports):
@@ -285,7 +286,7 @@ class Evaluator(unittest.TestCase):
         heard = {r["sha256"] for r in recs}
         ok = S.adjudications_merge(adj if isinstance(adj, list) else [adj], heard, {"R2", "Owner"},
                                    S.DEFAULT_QUALIFIED_ROLES, owner_may)[0] if adj else {}
-        st = S.file_status(recs, ok, S.DEFAULT_QUALIFIED_ROLES, require_q)
+        st = S.file_status(recs, ok, S.DEFAULT_QUALIFIED_ROLES, require_q, set(reviewers))
         return S.evaluate(m, fs, stage, st, self.reasons, self.frames[fs])
 
     def test_baseline_all_drawn_accepted_passes(self):
@@ -366,14 +367,31 @@ class Evaluator(unittest.TestCase):
         r = self.ev(m, [self.export(self.all_drawn_accepted(m))], ledger=led)
         self.assertNotIn("A-CLEAN", r["acceptedGroups"])
 
-    def test_L2_ledger_rule_matches_freeze_import_ids(self):
+    def test_L2_and_R5_2_ledger_rule_matches_freeze_time_records(self):
         from teka_audio_qa import sample_eval as S
-        led = {"decisions": [{"sha256": "k", "decision": "refuser", "import": "08-2026-12-10"},
-                             {"sha256": "k", "decision": "refuser", "import": "post-freeze"},       # L2: same sha + string
-                             {"sha256": "n4", "decision": "refuser", "import": "08-2026-12-10"}]}   # known import, frame file
-        kept, dropped = S.ledger_split(S.records_from_ledger(led), {"08-2026-12-10"}, {"n4"})
-        self.assertEqual([(r["sha256"], r["source"]) for r in kept], [("k", "ledger:post-freeze"), ("n4", "ledger:08-2026-12-10")])
+        frz = {"decisions": [{"sha256": "k", "decision": "refuser", "import": "08-2026-12-10"},
+                             {"sha256": "n4", "decision": "refuser", "import": "08-2026-12-10"}]}
+        now = {"decisions": frz["decisions"] + [
+            {"sha256": "k", "decision": "refuser", "import": "post-freeze"},       # L2: same sha + decision, new import
+            {"sha256": "k", "decision": "refuser", "import": "08-2026-12-10"},     # R5-2: appended under a freeze-time id
+            {"sha256": "k2", "decision": "refuser", "import": "08-2026-12-10", "comment": "new"}]}
+        kept, dropped = S.ledger_split(S.records_from_ledger(now), S.records_from_ledger(frz), {"n4"})
         self.assertEqual([(r["sha256"], r["source"]) for r in dropped], [("k", "ledger:08-2026-12-10")])
+        self.assertEqual(sorted((r["sha256"], r["source"]) for r in kept),
+                         [("k", "ledger:08-2026-12-10"), ("k", "ledger:post-freeze"), ("k2", "ledger:08-2026-12-10"),
+                          ("n4", "ledger:08-2026-12-10")])
+
+    def test_R5_2_appended_refuser_under_freeze_import_id_escalates(self):
+        from teka_audio_qa import sample_eval as S
+        m, _ = self.manifest()
+        x = self.drawn(m)[0]
+        frz = {"decisions": [{"sha256": "k", "decision": "refuser", "import": "08-2026-12-10"}]}
+        now = {"decisions": frz["decisions"] + [{"sha256": x, "decision": "refuser", "import": "08-2026-12-10"}]}
+        kept, dropped = S.ledger_split(S.records_from_ledger(now), S.records_from_ledger(frz), set())
+        recs = S.records_from_export(self.export(self.all_drawn_accepted(m)), "e") + kept
+        r = S.evaluate(m, "sept-jan", 1, S.file_status(recs), self.reasons, self.frames["sept-jan"])
+        self.assertNotIn("B-NUM", r["acceptedGroups"])
+        self.assertIn("B-NUM", r["escalations"])
 
     def test_N1c_N1e_N2b_N2c_adjudication_binding(self):
         from teka_audio_qa import sample_eval as S
@@ -405,7 +423,7 @@ class Evaluator(unittest.TestCase):
 
     def test_N3c_stamped_attribution_and_imported_claims(self):
         m, _ = self.manifest()
-        rows = [dict(r, decidedBy={"listener": "Owner", "role": "owner"}) for r in self.all_drawn_accepted(m)]
+        rows = [dict(r, decidedBy={"listener": "Owner", "role": "owner"}, stampedAtDecision=True) for r in self.all_drawn_accepted(m)]
         # N3c: page renamed to a francophone at export time; the decisions were stamped owner when made
         r = self.ev(m, [self.export(rows, "Rev B", "francophone")], require_q=True)
         self.assertEqual(r["acceptedGroups"], [])
@@ -429,6 +447,27 @@ class Evaluator(unittest.TestCase):
         self.assertEqual(r["acceptedGroups"], [])                  # owner-only acceptances, qualified role required
         r = self.ev(m, [self.export(self.all_drawn_accepted(m), "R", "francophone")], require_q=True)
         self.assertEqual(len(r["acceptedGroups"]), 3)
+
+    def test_R5_3_qualified_accept_needs_named_reviewer(self):
+        # review #5 MINOR-R5-3: a stamped francophone acceptance by someone not named --qualified-reviewer never qualifies
+        m, _ = self.manifest()
+        ex = [self.export(self.all_drawn_accepted(m), "Quelqu'un", "francophone")]
+        self.assertEqual(self.ev(m, ex, require_q=True, reviewers=("R",))["acceptedGroups"], [])
+        self.assertEqual(self.ev(m, ex, require_q=True, reviewers=())["acceptedGroups"], [])
+        self.assertEqual(len(self.ev(m, ex, require_q=True, reviewers=("Quelqu'un",))["acceptedGroups"]), 3)
+
+    def test_N2_unstamped_import_never_qualifies(self):
+        from teka_audio_qa import sample_eval as S
+        m, _ = self.manifest()
+        rows = [dict(r, decidedBy={"listener": "R", "role": "francophone"}, stampedAtDecision=False) for r in self.all_drawn_accepted(m)]
+        e = self.export(rows, "R", "francophone", stamp=False)
+        self.assertFalse(any(r["stamped"] for r in S.records_from_export(e, "x")))
+        self.assertEqual(self.ev(m, [e], require_q=True)["acceptedGroups"], [])
+        # review #7 m1: decidedBy present but stampedAtDecision MISSING (pre-revision-5 export) -> unstamped too
+        rows = [dict(r, decidedBy={"listener": "R", "role": "francophone"}) for r in self.all_drawn_accepted(m)]
+        e = self.export(rows, "R", "francophone", stamp=False)
+        self.assertFalse(any(r["stamped"] for r in S.records_from_export(e, "x")))
+        self.assertEqual(self.ev(m, [e], require_q=True)["acceptedGroups"], [])
 
     def test_imported_decisions_keep_their_listener(self):
         from teka_audio_qa import sample_eval as S
@@ -479,7 +518,7 @@ class RealDrawAndCli(unittest.TestCase):
     def test_preview_manifest_recomputes_and_T0b_T10_refused(self):
         from teka_audio_qa import sample_eval as S
         man = json.loads((self.EV / "sample-preview.json").read_text())
-        rec = json.loads(Path(man["freezeRecord"]).read_text())
+        rec = json.loads((Path(__file__).resolve().parents[3] / man["freezeRecord"]).read_text())
         fr = json.loads(Path(rec["framesFile"]).read_text())
         self.assertEqual(S.verify_manifest(man, fr, rec["framesSha256"], rec["plans"]), [])
         t0b = json.loads(json.dumps(man)); t0b["mode"] = "definitive"; t0b["drawKind"] = "DEFINITIVE"
@@ -512,8 +551,7 @@ class RealDrawAndCli(unittest.TestCase):
 
 
 class Registry(unittest.TestCase):
-    """Review #4 R5 (committed registry entry rewritten) and R6 (re-roll via a new freeze of identical frame content).
-    git is replaced by a fake: no repository is touched."""
+    """Review #4 R5/R6 and review #5 MINOR-R5-1, in a throw-away git repository (the project repository is not touched)."""
     ROOT = Path(__file__).resolve().parents[3]
 
     def load(self, name):
@@ -523,57 +561,123 @@ class Registry(unittest.TestCase):
         sp.loader.exec_module(mod)
         return mod
 
-    class R:
-        def __init__(self, code=0, out=""):
-            self.returncode, self.stdout = code, out
+    def setUp(self):
+        import subprocess, tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+        for c in (["init", "-q"], ["config", "user.name", "t"], ["config", "user.email", "t@example.invalid"],
+                  ["commit", "-q", "--allow-empty", "-m", "init"]):
+            subprocess.run(["git", "-C", str(self.repo)] + c, check=True, capture_output=True)
 
-    def test_R6_identical_frame_content_blocks_new_definitive_draw(self):
-        import tempfile
-        from teka_audio_qa import sample_eval as S
-        A_ = self.load("acceptance_sample")
-        f1 = {"schema": "x", "note": "one", "frameSets": {"fs": {"groups": {"G": ["b", "a"]}, "ownerDecidedExcluded": {}}}}
-        f2 = {"schema": "y", "note": "re-frozen, other bytes", "frameSets": {"fs": {"groups": {"G": ["a", "b"]}, "ownerDecidedExcluded": {"q": 1}}}}
-        d = S.frames_content_digest(f1)
-        self.assertEqual(d, S.frames_content_digest(f2))                       # same content, different record
-        self.assertNotEqual(d, S.frames_content_digest({"frameSets": {"fs": {"groups": {"G": ["a", "c"]}}}}))
-        with tempfile.TemporaryDirectory(dir=str(self.ROOT)) as t:
-            A_.REGISTRY = Path(t) / "definitive-draws.json"
-            A_.REGISTRY.write_text(json.dumps({"draws": [{"framesContentDigest": d}]}))
-            from unittest import mock
-            with mock.patch.object(A_.subprocess, "run", lambda *a, **k: self.R(0, "")):    # tracked, clean, no history
-                self.assertIn("already recorded", A_.registry_blocks(d))
-            A_.REGISTRY.write_text(json.dumps({"draws": []}))                   # entry removed: history still blocks
-            with mock.patch.object(A_.subprocess, "run", lambda args, **k: self.R(0, "abc123" if "-S" in args else "")):
-                self.assertIn("history", A_.registry_blocks(d))
+    def tearDown(self):
+        self.tmp.cleanup()
 
-    def test_R5_rewritten_registry_entry_is_refused(self):
-        from teka_audio_qa import sample_eval as S
+    def g(self, *a):
+        import subprocess
+        return subprocess.run(["git", "-C", str(self.repo)] + list(a), capture_output=True, text=True)
+
+    def test_R5_1_draw_entry_committed_and_delete_redraw_refused(self):
+        from teka_audio_qa import draw_registry as DR
+        D = "d" * 64
+        self.assertIsNone(DR.draw_blocks(self.repo, D))
+        DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D, "framesContentDigest": D}, "draw")
+        self.assertEqual(self.g("status", "--porcelain").stdout.strip(), "")       # committed by the call itself
+        self.assertIn("already recorded", DR.draw_blocks(self.repo, D))
+        DR.path(self.repo).unlink()                                                # delete, not committed
+        self.assertIn("deleted", DR.draw_blocks(self.repo, D))
+        self.g("rm", "-q", DR.REL); self.g("commit", "-q", "-m", "drop registry")  # delete and commit, then redraw
+        self.assertIn("history", DR.draw_blocks(self.repo, D))
+
+    def test_R5_1_staged_change_refused_and_preregistration_binding(self):
+        from teka_audio_qa import draw_registry as DR
+        E = "e" * 64
+        DR.commit_entry(self.repo, "preregistrations", {"preregKey": "prereg:" + E, "phraseSha256": "ab" * 32}, "pre")
+        self.assertEqual(DR.preregistered(self.repo, E), "ab" * 32)
+        p = DR.path(self.repo)
+        p.write_text(p.read_text().replace("ab" * 32, "cd" * 32)); self.g("add", DR.REL)
+        with self.assertRaises(SystemExit):                                         # staged edit of the registry
+            DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + E}, "draw")
+        self.g("commit", "-q", "-m", "rewrite prereg")
+        self.assertEqual(DR.preregistered(self.repo, E), "ab" * 32)                # first pre-registration binds
+
+    def test_M1_reflog_detects_reset_hard_reroll(self):
+        from teka_audio_qa import draw_registry as DR
+        D = "a" * 64
+        DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D}, "draw 1")
+        self.g("reset", "-q", "--hard", "HEAD~1")                                 # first draw made unreachable
+        self.assertFalse(DR.path(self.repo).exists())
+        self.assertIn("history", DR.draw_blocks(self.repo, D))                     # still found through the reflog
+
+    def test_M1_anchor_catches_reroll_after_history_rewrite(self):
+        from teka_audio_qa import draw_registry as DR
         E_ = self.load("acceptance_evaluate")
-        mb = b'{"m": 1}'
-        man = {"seed": "s1", "phrase": "phrase du proprietaire"}
-        entry = {"framesContentDigest": "D", "seed": "s1", "phraseSha256": E_.h(man["phrase"].encode()),
-                 "manifestSha256": E_.h(mb)}
-        state = {"head": [entry], "first": [entry]}
+        E_.ROOT = self.repo
+        D = "b" * 64
+        man1, mb1 = {"seed": "s1", "phrase": "premiere phrase"}, b'{"m": 1}'
+        c1 = DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D, "seed": "s1", "phraseSha256": E_.h(man1["phrase"].encode()),
+                                                  "manifestSha256": E_.h(mb1)}, "draw 1")
+        anchor = "%s:%s" % (c1, E_.h(mb1))                                        # the owner notes this on paper
+        self.assertIsNone(E_.check_registry(man1, mb1, D, anchor))
+        self.assertIn("--draw-anchor", E_.check_registry(man1, mb1, D, None))     # definitive needs the anchor
+        # re-roll: reset --hard, expire the reflog, prune, draw again with another phrase
+        self.g("reset", "-q", "--hard", "HEAD~1"); self.g("reflog", "expire", "--expire=now", "--all"); self.g("gc", "-q", "--prune=now")
+        self.assertIsNone(DR.draw_blocks(self.repo, D))                            # the repository alone cannot tell
+        man2, mb2 = {"seed": "s2", "phrase": "seconde phrase"}, b'{"m": 2}'
+        c2 = DR.commit_entry(self.repo, "draws", {"drawKey": "drawn:" + D, "seed": "s2", "phraseSha256": E_.h(man2["phrase"].encode()),
+                                                  "manifestSha256": E_.h(mb2)}, "draw 2")
+        self.assertIsNone(E_.check_registry(man2, mb2, D, "%s:%s" % (c2, E_.h(mb2))))
+        why = E_.check_registry(man2, mb2, D, anchor)                              # the owner's anchor from draw 1
+        self.assertIn("not the commit that first added", why)
+        self.assertIn("manifest sha256", E_.check_registry(man2, mb2, D, "%s:%s" % (c2, E_.h(mb1))))
 
-        def fake(*a):
-            if a[0] == "show":
-                return self.R(0, json.dumps({"draws": state["head" if a[1].startswith("HEAD:") else "first"]}))
-            if a[0] == "diff":
-                return self.R(0)
-            if a[0] == "log":
-                return self.R(0, "c0ffee\n")
-            return self.R(0)
-        E_.git = fake
-        self.assertIsNone(E_.check_registry(man, mb, "D"))
-        # R5: the entry's seed rewritten to a re-rolled phrase and committed
-        state["head"] = [dict(entry, seed="s2")]
-        self.assertIsNotNone(E_.check_registry(dict(man, seed="s2"), mb, "D"))
-        state["head"] = [dict(entry, phraseSha256="x")]
-        self.assertIn("phraseSha256", E_.check_registry(man, mb, "D"))
-        state["head"] = [entry]
-        self.assertIn("manifestSha256", E_.check_registry(man, b"other", "D"))
-        state["head"] = [dict(entry, drawnAt="later")]                         # any other change since first commit
-        self.assertIn("changed since", E_.check_registry(man, mb, "D"))
+    def test_m2_freeze_ledger_found_by_sha_in_this_repo(self):
+        E_ = self.load("acceptance_evaluate")
+        E_.ROOT = self.repo
+        lp = self.repo / E_.LEDGER_REL
+        lp.parent.mkdir(parents=True)
+        old = b'{"decisions": [{"sha256": "k", "decision": "refuser", "import": "i1"}]}'
+        lp.write_bytes(old); self.g("add", E_.LEDGER_REL); self.g("commit", "-q", "-m", "ledger")
+        info = {"path": "/nonexistent/speech/worktree/" + E_.LEDGER_REL, "sha256": E_.h(old)}
+        self.assertEqual(E_.freeze_ledger_bytes(info), old)                        # repo-relative file
+        lp.write_bytes(old[:-1] + b', "x": 1}'); self.g("commit", "-q", "-am", "ledger grows")
+        self.assertEqual(E_.freeze_ledger_bytes(info), old)                        # its git history
+        self.assertIsNone(E_.freeze_ledger_bytes(dict(info, sha256="0" * 64)))     # nothing matches -> None (refused)
+
+    def test_Nf_rebuild_manifest_cli_refuses_without_entry(self):
+        import subprocess
+        r = subprocess.run([sys.executable, "tools/audio-qa/scripts/acceptance_sample.py", "rebuild-manifest", "--record",
+                            "docs/v2-phase08.3/sampling/freeze-v3.json", "--out", str(self.repo), "--owner-phrase", "x" * 10],
+                           capture_output=True, text=True, cwd=str(self.ROOT))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("REFUSED", r.stderr)
+        self.assertFalse((self.repo / "sample-definitive.json").exists())
+
+    def test_R6_identical_frame_content_same_digest(self):
+        from teka_audio_qa import sample_eval as S
+        f1 = {"note": "one", "frameSets": {"fs": {"groups": {"G": ["b", "a"]}, "ownerDecidedExcluded": {}}}}
+        f2 = {"note": "re-frozen", "frameSets": {"fs": {"groups": {"G": ["a", "b"]}, "ownerDecidedExcluded": {"q": 1}}}}
+        self.assertEqual(S.frames_content_digest(f1), S.frames_content_digest(f2))
+        self.assertNotEqual(S.frames_content_digest(f1), S.frames_content_digest({"frameSets": {"fs": {"groups": {"G": ["a", "c"]}}}}))
+
+    def test_R5_rewritten_entry_and_preregistered_phrase_checked_by_evaluator(self):
+        import json as J
+        from teka_audio_qa import draw_registry as DR
+        E_ = self.load("acceptance_evaluate")
+        E_.ROOT = self.repo
+        D = "f" * 64
+        mb, man = b'{"m": 1}', {"seed": "s1", "phrase": "phrase du proprietaire"}
+        entry = {"drawKey": "drawn:" + D, "seed": "s1", "phraseSha256": E_.h(man["phrase"].encode()), "manifestSha256": E_.h(mb)}
+        DR.commit_entry(self.repo, "preregistrations", {"preregKey": "prereg:" + D, "phraseSha256": E_.h(man["phrase"].encode())}, "pre")
+        c = DR.commit_entry(self.repo, "draws", entry, "draw")
+        self.assertIsNone(E_.check_registry(man, mb, D, "%s:%s" % (c, E_.h(mb))))
+        # R5: entry rewritten to a re-rolled phrase P2 with a hand-made manifest, committed
+        man2, mb2 = {"seed": "s2", "phrase": "autre phrase choisie"}, b'{"m": 2}'
+        d = J.load(open(DR.path(self.repo)))
+        d["draws"] = [dict(entry, seed="s2", phraseSha256=E_.h(man2["phrase"].encode()), manifestSha256=E_.h(mb2))]
+        DR.path(self.repo).write_text(J.dumps(d)); self.g("commit", "-q", "-am", "rewrite")
+        why = E_.check_registry(man2, mb2, D)
+        self.assertIsNotNone(why)
+        self.assertRegex(why, "pre-registered|changed since")
 
 
 class EvaluatorCliLedger(unittest.TestCase):
@@ -585,3 +689,72 @@ class EvaluatorCliLedger(unittest.TestCase):
                            capture_output=True, text=True, cwd=str(root))
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("--ledger", r.stderr)
+
+
+class EvaluatorCliReview5(unittest.TestCase):
+    """Review #5 N1, MINOR-R5-2 (CLI), item 6 (portable freezeRecord) on the real preview manifest."""
+    ROOT = Path(__file__).resolve().parents[3]
+    EV = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/sampling-v3")
+
+    def setUp(self):
+        if not (self.EV / "sample-preview.json").is_file():
+            self.skipTest("evidence absent")
+
+    def cli(self, *a):
+        import subprocess
+        return subprocess.run([sys.executable, "tools/audio-qa/scripts/acceptance_evaluate.py"] + list(a),
+                              capture_output=True, text=True, cwd=str(self.ROOT))
+
+    def test_preview_manifest_freeze_record_is_repo_relative(self):
+        man = json.loads((self.EV / "sample-preview.json").read_text())
+        self.assertFalse(Path(man["freezeRecord"]).is_absolute())
+
+    def test_foreign_absolute_freeze_record_is_refused_cleanly(self):
+        import tempfile
+        man = json.loads((self.EV / "sample-preview.json").read_text())
+        man["freezeRecord"] = "/nonexistent/worktree/docs/v2-phase08.3/sampling/freeze-v3.json"
+        with tempfile.TemporaryDirectory() as d:
+            mp, ep = Path(d) / "m.json", Path(d) / "e.json"
+            mp.write_text(json.dumps(man)); ep.write_text(json.dumps({"schema": "teka-v2-listening-083-decisions/1", "files": []}))
+            r = self.cli("--manifest", str(mp), "--export", str(ep), "--no-ledger")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("REFUSED", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+
+    def test_N1_skip_git_checks_accepts_nothing(self):
+        import tempfile
+        man = json.loads((self.EV / "sample-preview.json").read_text())
+        rows = [{"sha256": x["sha256"], "decision": "accepter", "decidedBy": {"listener": "R", "role": "francophone"}}
+                for b in man["frameSets"]["sept-jan"]["groups"].values() for x in b["sample"]]
+        with tempfile.TemporaryDirectory() as d:
+            ep, out = Path(d) / "e.json", Path(d) / "r.json"
+            ep.write_text(json.dumps({"schema": "teka-v2-listening-083-decisions/1", "listener": "R", "role": "francophone", "files": rows}))
+            r = self.cli("--manifest", str(self.EV / "sample-preview.json"), "--export", str(ep), "--no-ledger",
+                         "--skip-git-checks", "--out", str(out))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            res = json.loads(out.read_text())
+            self.assertEqual(res["acceptedGroups"], [])
+            self.assertTrue(all(v["status"] == "UNVERIFIED (git checks skipped)" for v in res["groups"].values()))
+
+    def test_R5_2_ledger_with_altered_freeze_record_is_refused(self):
+        import tempfile
+        rec = json.loads((self.ROOT / "docs/v2-phase08.3/sampling/freeze-v3.json").read_text())
+        lp = Path(rec["ledgerAtFreeze"]["path"])
+        if not lp.is_file():
+            self.skipTest("ledger absent")
+        led = json.loads(lp.read_text())
+        with tempfile.TemporaryDirectory() as d:
+            ep = Path(d) / "e.json"
+            ep.write_text(json.dumps({"schema": "teka-v2-listening-083-decisions/1", "files": []}))
+            bad = json.loads(json.dumps(led))
+            i = next(j for j, x in enumerate(bad["decisions"]) if x.get("sha256") and x.get("decision") == "refuser")
+            bad["decisions"][i]["decision"] = "accepter"                        # a freeze-time refusal rewritten
+            (Path(d) / "l1.json").write_text(json.dumps(bad))
+            r = self.cli("--manifest", str(self.EV / "sample-preview.json"), "--export", str(ep), "--ledger", str(Path(d) / "l1.json"))
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("differs from the freeze-time ledger", r.stderr)
+            ok = json.loads(json.dumps(led)); ok["decisions"].append({"sha256": "0" * 64, "decision": "refuser", "import": rec["ledgerAtFreeze"]["imports"][-1]})
+            (Path(d) / "l2.json").write_text(json.dumps(ok))
+            r = self.cli("--manifest", str(self.EV / "sample-preview.json"), "--export", str(ep), "--ledger", str(Path(d) / "l2.json"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("kept 1,", r.stdout)

@@ -417,7 +417,7 @@
       var f = FILES[sha], st = fs(sha), q = list[sha];
       return { sha256: sha, ref: f.ref, refs: f.refs, kind: f.kind, category: f.category, group: f.group, autoStatus: f.qaStatus || null,
         priority: q.priority || null, sampleStage: q.stage || null, pilotSampleStage: q.pilotStage || null,
-        decision: st.decision, decidedBy: st.decision ? (st.by || null) : null, comment: st.comment, plays: st.plays, passagePlays: st.passagePlays, updatedAt: st.updatedAt,
+        decision: st.decision, decidedBy: st.decision ? (st.by || null) : null, stampedAtDecision: st.decision ? !!st.by : null, comment: st.comment, plays: st.plays, passagePlays: st.passagePlays, updatedAt: st.updatedAt,
         preDecisions: pres(sha), askedAgain: !!st.askedAgain,
         // decisions imported from OTHER listeners / earlier pages: exported apart, with their original attribution
         importedDecisions: (state.imported[sha] || []).map(function (x) { return { listener: x.listener || "?", role: x.role || "", decision: x.decision, comment: x.comment || "", at: x.at || null, source: x.source || x.from || "?" }; }) };
@@ -436,7 +436,7 @@
     r.onload = function () {
       var msg = document.getElementById("import-status"), d;
       try { d = JSON.parse(r.result); } catch (e) { msg.textContent = "Fichier illisible (JSON invalide)."; return; }
-      var applied = 0, ignored = 0, dup = 0, list = [];
+      var applied = 0, ignored = 0, dup = 0, keptNewer = 0, list = [];
       (d.items || []).forEach(function (it) { list = list.concat(it.samples || []); });
       list = list.concat(d.files || []);
       function keepImported(sha, x) {
@@ -457,8 +457,13 @@
           if (!FILES[f.sha256]) { ignored++; return; }
           (f.importedDecisions || []).forEach(function (x) { if (x.decision) keepImported(f.sha256, { from: "import (" + (x.listener || "?") + ", " + (x.role || "?") + ")", listener: x.listener || "?", role: x.role || "", decision: x.decision, comment: x.comment || "", at: x.at || null, source: x.source || "?" }); });
           if (!(f.decision || f.comment)) return;
-          if (own) { var st = fs(f.sha256); st.decision = f.decision; st.comment = f.comment || ""; st.updatedAt = f.updatedAt; st.askedAgain = !!f.askedAgain;
-            st.by = f.decidedBy || (f.decision ? { listener: d.listener || "", role: d.role || "" } : null); applied++; }
+          if (own) {
+            var st = fs(f.sha256);
+            // review #5 N3: never overwrite a newer local decision with an older export
+            if (st.decision && st.updatedAt && (!f.updatedAt || f.updatedAt <= st.updatedAt)) { keptNewer++; return; }   // review #7 N-e: equal -> keep local
+            st.decision = f.decision; st.comment = f.comment || ""; st.updatedAt = f.updatedAt; st.askedAgain = !!f.askedAgain;
+            // review #5 N2: a stamp is never synthesised; an unstamped decision stays unstamped
+            st.by = (f.decidedBy && f.stampedAtDecision === true) ? f.decidedBy : null; applied++; }   // review #7 m1
           else if (f.decision) keepImported(f.sha256, { from: "import 08.3 (" + (d.listener || "?") + ", " + (d.role || "?") + ")", listener: d.listener || "?", role: d.role || "", decision: f.decision, comment: f.comment || "", at: f.updatedAt || null, source: src });
         });
       } else if (OLDER[d.schema]) {
@@ -473,7 +478,8 @@
       } else { msg.textContent = "Schéma inconnu : " + d.schema + ". Rien n’a été importé."; return; }
       save();
       msg.textContent = "Import : " + applied + " décision(s) appliquée(s) à des fichiers identiques ; " + dup + " déjà connue(s) ; " +
-        ignored + " ignorée(s) car le fichier (SHA-256) n’est pas dans cette page.";
+        ignored + " ignorée(s) car le fichier (SHA-256) n’est pas dans cette page." +
+        (keptNewer ? " Attention : " + keptNewer + " décision(s) de cette page conservée(s), plus récente(s) ou de même date (l’export importé ne les remplace pas)." : "");
       stopAll(null); render();
     };
     r.readAsText(file);

@@ -10,6 +10,14 @@ Revision 4 (2026-12-10): applies independent review #4 (`phase083/review-indepen
 NOTES 1–3). Classifier 1.3.0 sends B-PLUS to full listening; **freeze v3** (new population, frames and preview draw);
 ledger rule by freeze-time import ids; merged, named adjudication; per-decision listener stamp on the page; registry
 keyed on frame content.
+Revision 6 (2026-12-10): applies independent review #7 (`phase083/review-independent-7/FINDINGS.md`: M1, m1, m2, N-e,
+N-f): reflog search, owner-held draw anchor required for a definitive evaluation, strict decision stamps, ledger
+lookup by sha256 in this repository, manifest rebuild. Freeze v3, population, frames and preview draw unchanged.
+Revision 5 (2026-12-10): applies independent review #5 (`phase083/review-independent-5/FINDINGS.md`: MINOR-R5-1…3,
+N1…N4) and the coordinator's portability fix. The draw script commits its own registry entry before the manifest exists
+and supports a pre-registered phrase hash; the ledger rule matches freeze-time records one for one; qualified
+acceptance is bound to the named reviewer; manifests store repo-relative paths. Population, frames and the drawn rows
+are unchanged; only the preview manifest bytes changed (relative `freezeRecord`).
 - The classification routes files; it is not a verdict on any recording.
 - The sampling plan is a **PROPOSAL** for the owner **and** a qualified French reviewer. It is not approved, it is not
   applied, and it changes no file's state.
@@ -60,7 +68,7 @@ MEASURED = computed now from files and exports. PROJECTED = depends on future li
 
 Code: `tools/audio-qa/teka_audio_qa/risk.py`, version `teka-risk-classifier/1.3.0 (p083, 2026-12-10)`.
 - Pure and deterministic; reads no audio.
-- Tests: `tools/audio-qa/tests/test_risk_acceptance.py` (40 tests; all pass on this machine; 2 are skipped when the evidence folder is absent). **Exact command** (system Python 3.9;
+- Tests: `tools/audio-qa/tests/test_risk_acceptance.py` (53 tests; all pass on this machine; the evidence-dependent ones are skipped when the evidence folder is absent). **Exact command** (system Python 3.9;
   run from `tools/audio-qa`):
 
   ```
@@ -282,11 +290,41 @@ the owner when approving the plan, **after** the freeze, so nobody else can know
 the preview phrase; **with `--allow-uncommitted`**; if the freeze record is not v3 or not committed unchanged in HEAD;
 if the frames or `population.jsonl` changed since the freeze (populationSha256 check, NOTE 2); and **if a definitive
 draw for the same frame content is recorded in the registry** `docs/v2-phase08.3/sampling/definitive-draws.json`
-(HEAD, or any earlier commit found with `git log --all -S <framesContentDigest>`), whatever `--out` or the freeze
-record is (review #3 MINOR-A; review #4 MINOR-5: a new freeze of identical frame content cannot re-roll the draw).
-The registry must be committed unchanged before a draw; the draw appends its entry (frame content digest, frames
-sha256, freeze record and commit, seed, sha256 of the phrase, manifest and its sha256, date) and the operator commits
-it immediately.
+(HEAD, or any earlier commit found with `git log --all -S drawn:<framesContentDigest>`), whatever `--out` or the
+freeze record is (review #3 MINOR-A; review #4 MINOR-5: a new freeze of identical frame content cannot re-roll the
+draw). It also refuses if the registry is untracked, deleted, modified or has staged changes.
+
+**The draw commits its own entry (review #5 MINOR-R5-1).** The definitive draw appends its entry (key
+`drawn:<digest>`, frame content digest, frames sha256, repo-relative freeze record and commit, seed, phrase sha256,
+manifest and its sha256, date) and **commits the registry file alone** (`git commit -- <registry>`) **before** it
+writes the manifest. If that commit fails, the file is restored and nothing is drawn. Deleting the registry and
+re-drawing in the same repository is refused while the earlier draw commit is reachable or still in the reflog
+(`git log --all --reflog -S`, review #7 M1; unit-tested: delete without commit, delete and commit, `reset --hard`).
+It is **not** refused after history rewriting once the reflog has expired, nor in a separate clone.
+
+**Draw anchor (review #7 M1).** The definitive draw prints an « ANCRE DE TIRAGE »: the draw commit id, the manifest
+sha256 and the phrase sha256. The owner records it **outside the repository, before anyone listens** (on paper, or in
+the plan-approval comment of the owner export). A definitive evaluation **requires**
+`--draw-anchor <draw commit>:<manifest sha256>` and refuses unless the commit is the one that first added the registry
+entry and the sha256 is that of the manifest evaluated (unit-tested: a re-roll after `reset --hard`, reflog expiry and
+gc is caught by the first draw's anchor).
+
+**Recovery (review #7 N-f).** If the draw stops after committing its entry but before writing the manifest,
+`acceptance_sample.py rebuild-manifest --record … --out … --owner-phrase "<phrase>"` regenerates it from the committed
+entry (seed, freeze commit, date); it refuses if the phrase, seed, frames or rebuilt manifest sha256 differ from the
+entry.
+
+**Pre-registered phrase hash (recommended).** Before the draw, the owner can fix the phrase without revealing it:
+
+```
+python3 tools/audio-qa/scripts/acceptance_sample.py preregister --record docs/v2-phase08.3/sampling/freeze-v3.json \
+  --preregister-phrase-sha <sha256 hex of the phrase>
+```
+
+The script commits a `preregistrations` entry (key `prereg:<digest>`, registry file only). One pre-registration per
+frame content; the **first** committed one binds, even if later edited or deleted (it is read back from the commit
+that first added it). The definitive draw then refuses a phrase that does not hash to it, and the evaluator checks
+the manifest phrase against it.
 
 **Limit (review #3 MINOR-A):** the phrase holder can compute, before announcing a phrase, which files any candidate
 phrase would draw, and could pick a phrase that avoids a known-bad file. Mitigation: the owner **announces and records
@@ -295,7 +333,7 @@ imported into the ledger), the reviewer checks that the registry entry's phrase 
 the phrase is chosen before anyone has listened to any A/B file of the frames.
 
 **PREVIEW draw (not the sample).** `--mode preview` uses the public phrase « apercu-non-definitif » and writes
-`sample-preview.json` (sha256 `5876e5f3868037b79265350a125aff16d65effa0fd34d4240800518987718b97`, seed
+`sample-preview.json` (sha256 `5f229a2c349a4913b6dccbb1dce0896d9209c6ce32497a95428f72130d4fce64`, seed
 `77046c35d9edad2d37482334bdafb3e9fd06af6290a76779c9617d94e4101bde`), marked `drawKind = "PREVIEW — NOT THE SAMPLE"`.
 It exists only so that the page works now. The page, the workload and every export label it as a preview. Anyone can
 recompute it, so it can never count for acceptance; the evaluator refuses to call a preview result a pass.
@@ -369,15 +407,25 @@ Superseded (kept for the record, never to be used):
        - the file has **at least one listening record**.
      - Every other adjudication record is ignored and printed with its reason. The sha256 of each adjudication file
        is recorded.
-     - `--require-qualified-accept` requires that an acceptance be a decision **stamped** with a qualified role when
-       it was made. Imported claims, export headers and ledger rows never qualify.
+     - `--require-qualified-accept` requires that an acceptance be a decision **stamped** when it was made, with a
+       qualified role **and** a listener named exactly by `--qualified-reviewer` (review #5 MINOR-R5-3; the evaluator
+       refuses `--require-qualified-accept` without `--qualified-reviewer`). Imported claims, export headers, ledger
+       rows and decisions restored from an unstamped export never qualify: a decision is stamped only if
+       `stampedAtDecision` is exactly `true` (missing counts as unstamped, review #5 N2, review #7 m1).
   3. **Ledger** (review #4 MINOR-1, MINOR-6).
      - `--ledger <path>`, or an explicit `--no-ledger`, is required. The ledger sha256 is recorded.
+     - Review #5 MINOR-R5-2, review #7 m2: the freeze-time ledger is the file whose sha256 is `ledgerAtFreeze.sha256`,
+       looked up in order: the recorded path (file, then its git history), then this repository's
+       `docs/v2-phase08.3/audio/decisions-ledger.json` (file, then its git history). If none matches, the evaluator
+       refuses. The frozen frames and population stay in the evidence folder; if missing, the evaluator refuses cleanly.
      - A ledger record is « known at the freeze » only if both hold:
-       - its **import id** is one of `ledgerAtFreeze.imports` in freeze v3;
+       - the **same record** (identical content) is in the freeze-time ledger, matched one for one;
        - it is not on a frame file (frames exclude owner-decided bytes).
      - Known records are dropped, and **every dropped record is printed** (sha256, decision, import).
-     - A record from any later import counts, even with the same sha256 and decision as a pre-freeze record (L2).
+     - Every other record counts: a later import, even with the same sha256 and decision as a pre-freeze record (L2),
+       and a record **appended under a freeze-time import id** (R5-2, unit- and CLI-tested: it escalates).
+     - If the ledger's sha256 differs from the freeze-time one, the evaluator refuses unless every freeze-time record
+       (off the frames) is still present unchanged, i.e. the ledger only grew.
      - With ledger /5: 218 records are dropped (95 non-accepts: 51 on C population files, 44 on bytes outside the
        population). Nothing escalates.
      - **Without the rule** (MEASURED on the v3 frames, preview draw): Sept–Jan 8 of 9 groups escalate (2,703 of 3,349
@@ -404,6 +452,10 @@ Superseded (kept for the record, never to be used):
          hiss is judged voice-wide.
        - A [plyː] form refusal maps to `B.plus_pass`. Those files are now C and listened to in full.
   7. A preview manifest gives at best « WOULD PASS (preview) ».
+  8. `--skip-git-checks` (tests only): every group reads « UNVERIFIED (git checks skipped) » and no group is accepted
+     (review #5 N1).
+  9. Repo paths in manifests and the registry are **repo-relative** and resolved against the repository; a path that
+     does not resolve inside it is REFUSED, never a traceback (coordinator fix, review #5).
 - Any change of voice, lexicon, rules, policy, adapter or file bytes **voids** earlier frames and acceptances.
 - Files accepted by sampling keep `humanReview = "not reviewed"`; their state is « accepted by sampling (owner +
   reviewer decision, plan id, sample sha list) », never an individual approval and never `productionApproved`.
@@ -427,6 +479,31 @@ Inputs (sha256 in `counts.json → inputsSha256`): `lessons-318.json`; 08.2 `res
 `phase083/speech/adoption/adoption.json`; `phase083/speech/routing-fixes/routing-fixes.json`; the 2026-12-10 12:04
 owner export.
 
+## 4a. Limits of the draw controls (review #7 M1)
+
+A local git repository cannot prove the absence of a re-roll by history rewriting or in a separate clone. The control
+is the owner-held draw anchor, recorded outside the repository before listening, and required by the evaluator.
+
+## 4b. Owner sign-off needed: the ledger rule is uneven across causes (review #5 N4)
+
+The « plus » cause went to full listening (1.3.0) because of its pre-freeze refusals (17 non-accepts vs 8 accepts).
+Other causes have **similar pre-freeze refusal ratios** but are still sampled: `B.number` 24 vs 8,
+`B.liaison_obligatory` 21 vs 3, `A.recogniser_doubt` 34 vs 13 (§2a). The ledger rule drops those pre-freeze refusals
+from the evaluation, so they do not escalate the sampled groups. **The owner and the qualified reviewer must either
+approve this treatment in writing, or send those causes to full listening too.** Impact (MEASURED counts, hours at
+51 s per file, v3 frames):
+
+| Option | Sept–Jan files | Sept–Jan hours | Pilot files | Pilot hours |
+|---|---:|---:|---:|---:|
+| as frozen: C + D full + stage 1 | 1,430 | 20.3 h | 208 | 2.9 h |
+| as frozen: C + D full + stage 2 | 1,686 | 23.9 h | 260 | 3.7 h |
+| groups B-NUM, B-LIA-OBL, A-RECOG in full, rest stage 1 | 3,157 | 44.7 h | 299 | 4.2 h |
+| same, rest stage 2 | 3,304 | 46.8 h | 317 | 4.5 h |
+| every frame file carrying any of the 3 causes in full, rest stage 1 (≈, plans not recomputed) | ≈ 3,464 | ≈ 49.1 h | ≈ 303 | ≈ 4.3 h |
+| everything in full | 4,362 | 61.8 h | 351 | 5.0 h |
+
+Either change is a classifier / frame change: it needs a new freeze before any definitive draw.
+
 ## 5. Not verified / limits
 - No agent listened. Every category comes from automatic results and metadata.
 - **Defect rates per group are unknown.** If real rates are high, c = 0 samples fail and escalation leads back to full
@@ -443,6 +520,8 @@ owner export.
   be D (always full listening)? If yes, the classifier changes and the frames must be re-frozen before any
   definitive draw.
 - Vowel length, prosody and naturalness are not certified by any automatic check.
-- Review #4 checked revision 3. The revision-4 changes (classifier 1.3.0, freeze v3, evaluator ledger /
-  adjudication / registry changes, page identity stamp) are self-reviewed and covered by unit and Playwright tests
-  only; no fresh-context reviewer has checked them yet.
+- Review #7 checked revision 5; the revision-6 changes are self-reviewed and tested only.
+- Exports are not signed (review #7 N-c): a stamp says who the page was set to, not who listened.
+- Review #5 checked revision 4. The revision-5 changes (registry commit and pre-registration, ledger record matching,
+  reviewer-bound acceptance, unstamped imports, newer-decision rule, relative paths) are self-reviewed and covered by
+  unit and Playwright tests only; no fresh-context reviewer has checked them yet.

@@ -40,7 +40,8 @@ def records_from_export(e, export_sha):
             continue
         if f.get("decision") is not None:
             # review #4 MINOR-3: the page stamps listener + role on each decision when it is made; that stamp wins
-            by = f.get("decidedBy") or {}
+            # review #5 N2, review #7 m1: stamped only if stampedAtDecision is exactly true (missing -> unstamped)
+            by = (f.get("decidedBy") or {}) if f.get("stampedAtDecision") is True else {}
             out.append({"sha256": f["sha256"], "decision": f["decision"],
                         "listener": by.get("listener") if by else (e.get("listener") or ""),
                         "role": by.get("role") if by else (e.get("role") or ""),
@@ -55,19 +56,24 @@ def records_from_export(e, export_sha):
 
 def records_from_ledger(ledger):
     return [{"sha256": x["sha256"], "decision": x["decision"], "listener": "owner (ledger)", "role": "owner",
-             "source": "ledger:" + str(x.get("import")), "at": x.get("updatedAt")}
+             "source": "ledger:" + str(x.get("import")), "at": x.get("updatedAt"),
+             "ledgerKey": json.dumps(x, sort_keys=True, ensure_ascii=False)}
             for x in ledger.get("decisions", []) if x.get("sha256") and x.get("decision") is not None]
 
 
-def ledger_split(records, known_imports, frame_shas):
-    """Review #4 MINOR-1: a ledger record is « known at the freeze » only if its import id is one of the imports recorded
-    in the freeze record (``ledgerAtFreeze.imports``) AND it is not on a frame file (frames exclude owner-decided bytes,
-    so a known decision on a frame file would be a contradiction and is kept). Returns (kept, dropped); every dropped
-    record must be printed by the caller."""
+def ledger_split(records, freeze_records, frame_shas):
+    """Review #4 MINOR-1, review #5 MINOR-R5-2: a ledger record is « known at the freeze » only if the SAME record (same
+    full content) is in the freeze-time ledger (``freeze_records``: records of the ledger whose sha256 is
+    ``ledgerAtFreeze.sha256``), matched one-for-one, AND it is not on a frame file. Anything else (a record appended
+    later, even under a freeze-time import id, or a duplicate) is kept. Returns (kept, dropped); every dropped record
+    must be printed by the caller."""
+    from collections import Counter
+    pool = Counter(r["ledgerKey"] for r in freeze_records)
     kept, dropped = [], []
     for r in records:
-        imp = r["source"].split(":", 1)[1] if r["source"].startswith("ledger:") else None
-        if imp in known_imports and r["sha256"] not in frame_shas:
+        k = r.get("ledgerKey")
+        if k is not None and pool[k] > 0 and r["sha256"] not in frame_shas:
+            pool[k] -= 1
             dropped.append(r)
         else:
             kept.append(r)
@@ -104,7 +110,8 @@ def adjudications_merge(docs, heard_shas, reviewers, qualified_roles=DEFAULT_QUA
     return out, rejected
 
 
-def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROLES, require_qualified_accept=False):
+def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROLES, require_qualified_accept=False,
+                qualified_reviewers=()):
     """sha -> {"status": accepted|defect|undecided, "why": …, "records": n}. Independent of record order."""
     by = {}
     for r in records:
@@ -121,7 +128,9 @@ def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROL
             out[sha] = {"status": "defect", "why": "non-accept by %d record(s): %s" % (
                 sum(1 for r in rs if r["decision"] not in ACCEPT), ", ".join(non)), "records": len(rs)}
         elif acc and (not require_qualified_accept
-                      or any(r["role"] in qualified_roles and r.get("stamped") for r in acc)):
+                      or any(r["role"] in qualified_roles and r.get("stamped") and r["listener"] in qualified_reviewers
+                             for r in acc)):
+            # review #5 MINOR-R5-3: and the stamped listener must be a --qualified-reviewer name (exact)
             # qualified acceptance needs a decision STAMPED with a qualified role when it was made (review #4
             # MINOR-3 / N3b, N3c): export-level names, imported claims and ledger rows never qualify
             out[sha] = {"status": "accepted", "why": "accepted by %d record(s), no other decision" % len(acc),

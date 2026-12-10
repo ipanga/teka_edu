@@ -164,7 +164,9 @@ listener / role and exported apart in `files[].importedDecisions`; the export's 
 listener's. Restoring one's own export (same name and role) restores one's own decisions; on a fresh page the import
 asks « c'est moi / quelqu'un d'autre ». Review #4 MINOR-3: every decision is stamped with the listener and role when it
 is made (`decidedBy` in the export); no decision is possible before a name and role are given; once the page holds its
-own decisions, the name and role cannot be changed there (another person uses an empty page). Name decisions are in the same export, keyed by the
+own decisions, the name and role cannot be changed there (another person uses an empty page). Review #5: an own export
+without per-decision stamps is restored unstamped (`stampedAtDecision: false`, never counted as qualified); re-importing
+an older own export never overwrites a newer decision on the page and the page says how many it kept. Name decisions are in the same export, keyed by the
 name file's sha256 (the speech stream's own schema is `teka-v2-listening-083-names-decisions/1`; mapping is by sha256).
 
 Evaluating a listening session against a sample: `tools/audio-qa/scripts/acceptance_evaluate.py` (see
@@ -176,8 +178,10 @@ defect heard on any file of its frame. On the preview draw it reports at best «
 
 Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), results in
 `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `818806061acbcc83` (2026-12-10, under the shared heavy lock):
-- **WebKit 27.2: 52/52 PASS**, every audio file of the page hashed (2,178) plus the 42 speech-stream files;
-- **Chromium: 52/52 PASS**, 1 in 5 files hashed (436) plus the 42 speech-stream files.
+- **WebKit 27.2: 56/56 PASS** (revision 6 rerun, 2026-12-10), every audio file of the page hashed (2,178) plus the 42 speech-stream files;
+- **Chromium: 56/56 PASS**, 1 in 5 files hashed (436) plus the 42 speech-stream files.
+- New in revision 5 (review #5 N2, N3): unstamped own import stays unstamped; an older own export never overwrites a
+  newer decision and the page says so. The build id is computed from the data, so it did not change with the script.
 - New in revision 4 (review #4 MINOR-3): no decision before a name and role; each decision stamped with listener +
   role; identity change refused once own decisions exist; export carries `decidedBy`; both import orders (« c'est
   moi » on a fresh page restores own decisions; « quelqu'un d'autre » before naming keeps them apart and does not
@@ -203,6 +207,14 @@ Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), 
 5. COMPARE: for each of the 5 media, keep the accepted [ply] original or a new [plys] candidate.
 6. [plyː]: listen to the 12-pair validation set before any [plyː] form is used for production regeneration.
 7. Names: accept or refuse each reference pronunciation (6 files).
+8. **Ledger rule across causes** (review #5 N4, `RISK-BASED-AUDIO-ACCEPTANCE.md` §4b): « plus » goes to full listening
+   because of its pre-freeze refusals, while B.number, B.liaison_obligatory and A.recogniser_doubt (similar refusal
+   ratios) stay sampled. Approve in writing with the qualified reviewer, or send them to full listening too
+   (Sept–Jan stage-1 option 20.3 h → 44.7 h by group; pilot 2.9 h → 4.2 h), which needs a new freeze.
+9. At plan approval, optionally pre-register the sha256 of the draw phrase (`acceptance_sample.py preregister`);
+   the definitive draw commits its own registry entry before revealing the sample. **Write down the « ANCRE DE TIRAGE »
+   it prints (draw commit + manifest sha256 + phrase sha256) outside the repository, before anyone listens**: the
+   definitive evaluation requires it (review #7 M1).
 
 ## 7. Not done / not verified
 - No listening by any agent. No owner decision was taken or inferred.
@@ -212,5 +224,5 @@ Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), 
 - Process issue, revision 1 (recorded, not repeated): the first Chromium check of revision 1 ran although the heavy
   lock existed, and its final `rmdir` probably removed that (then empty) lock directory. Since then every heavy run of
   this stream waits with `mkdir`, writes an owner file, and removes the lock only if the owner file is its own.
-- Review #4 checked revision 3. No fresh-context reviewer has checked the revision-4 changes (classifier 1.3.0,
-  freeze v3, evaluator, page identity stamp, workload).
+- Review #5 checked revision 4. No fresh-context reviewer has checked the revision-5 changes (registry commit and
+  pre-registration, ledger record matching, reviewer-bound acceptance, page import rules, relative paths).
