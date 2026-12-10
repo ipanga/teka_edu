@@ -1,7 +1,8 @@
 # Phase 08.3: owner listening plan (workload scenarios + review page)
 
 Status: written by the review stream. **No agent listened to any audio.** Revision 2 (2026-12-10): independent review
-#2 fixes, classifier 1.2.0, freeze v2 rev 1, speech-stream adoption / references integrated. Every « sample » figure
+#2 fixes, speech-stream adoption / references integrated. Revision 4 (2026-12-10): independent review #4 fixes,
+classifier 1.3.0 (« plus » all-PASS files listened in full), freeze v3, per-decision listener stamp. Every « sample » figure
 assumes the sampling **PROPOSAL** of `RISK-BASED-AUDIO-ACCEPTANCE.md` is approved by the owner and a qualified French
 reviewer. Until then, only full listening counts as acceptance. A sample never proves that every recording is correct.
 Sample **sizes** are fixed by the frozen plan; **which** files are drawn comes, for now, from a PREVIEW draw (public
@@ -37,7 +38,7 @@ editions (9 per grade), **373 distinct shipping files**.
 
 | Disposition (files) | C | D | B | A | total |
 |---|---:|---:|---:|---:|---:|
-| already decided by the owner (exact bytes; not asked again) | 8 | 0 | 8 | 2 | 18 |
+| already decided by the owner (exact bytes; not asked again) | 9 | 0 | 7 | 2 | 18 |
 | refused / « à regénérer », no bindable replacement → new version needed | 4 | | | | 4 |
 | full listening (C + D) | 10 | 6 | | | 16 |
 | pilot sample, stage 1 | | | 109 | 83 | 192 |
@@ -67,25 +68,27 @@ There are 4,428 distinct shipping files.
 
 | Disposition (files) | C | D | B | A | total |
 |---|---:|---:|---:|---:|---:|
-| already decided by the owner (incl. 37 adopted owner-accepted renders) | 43 | 0 | 14 | 2 | 59 |
+| already decided by the owner (incl. 37 adopted owner-accepted renders) | 49 | 0 | 8 | 2 | 59 |
 | refused / « à regénérer », no bindable replacement → new version needed | 7 | | | | 7 |
-| full listening (C + D) | 258 | 684 | | | 942 |
-| sample stage 1 | | | 298 | 156 | 454 |
-| sample stage 2 (extra) | | | 179 | 103 | 282 |
-| not drawn (covered only by a group bound) | | | 1,686 | 998 | 2,684 |
+| full listening (C + D) | 329 | 684 | | | 1,013 |
+| sample stage 1 | | | 261 | 156 | 417 |
+| sample stage 2 (extra) | | | 158 | 98 | 256 |
+| not drawn (covered only by a group bound) | | | 1,673 | 1,003 | 2,676 |
 
 | Option | Files to listen | At 51 s | At 29 s | Audio only |
 |---|---:|---:|---:|---:|
 | 2a: everything in full | 4,362 | **61.8 h** | 35.1 h | 8.4 h |
-| 2b: C + D in full + stage 1 (each group: with 95 % confidence at most ≈ 5 % defective, per group) | 1,396 | **19.8 h** | 11.2 h | 2.8 h |
-| 2c: C + D in full + stage 2 (all 10 groups together at 95 %) | 1,678 | **23.8 h** | 13.5 h | 3.4 h |
-| C + D alone (the non-negotiable part) | 942 | 13.3 h | 7.6 h | 2.0 h |
+| 2b: C + D in full + stage 1 (each group: with 95 % confidence at most ≈ 5 % defective, per group) | 1,430 | **20.3 h** | 11.5 h | 2.9 h |
+| 2c: C + D in full + stage 2 (all 9 groups together at 95 %) | 1,686 | **23.9 h** | 13.6 h | 3.4 h |
+| C + D alone (the non-negotiable part) | 1,013 | 14.4 h | 8.2 h | 2.1 h |
 
 Change against revision 1 (v1: C + D 821, 2b 1,280 / 18.1 h, 2c 1,566 / 22.2 h): D grew with review #2 MAJOR-1
 (every role of scored sound activities, every articulation clip); 36 more files are already decided thanks to the
-adoption of owner-accepted renders; 6 fewer files are blocked.
+adoption of owner-accepted renders; 6 fewer files are blocked. Change against revision 3 (C + D 942, 2b 1,396 /
+19.8 h, 2c 1,678 / 23.8 h): the 71 « plus » all-PASS files are now listened in full (review #4 MINOR-1): +71 full,
+−37 stage 1, −14 stage 2.
 
-Stage-1 familywise risk (NOTE 1): nominal 1 − 0.95¹⁰ = 40.1 %; with the exact plans at most **36.2 %** (B-SENS is a
+Stage-1 familywise risk (NOTE 1): nominal 1 − 0.95⁹ = 37.0 %; with the exact plans at most **33.0 %** (B-SENS is a
 census) that at least one group is wrongly accepted. Option 2c (stage 2) brings it to ≤ 5 %.
 
 Additions to these figures (PROJECTED):
@@ -100,17 +103,17 @@ Additions to these figures (PROJECTED):
 
 ## 4. Scenario 3: future monthly production (one month, per the monthly workflow)
 
-PROJECTION: classifier 1.2.0 and the per-group c = 0 plan applied to each existing month's current files, with a
+PROJECTION: classifier 1.3.0 and the per-group c = 0 plan applied to each existing month's current files, with a
 fresh frame each month (a new month is new bytes).
 
 | Month (as a model) | Files | C + D full | A + B frame | Stage 1 listens | At 51 s | Stage 2 listens | At 51 s | Full | At 51 s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| September | 953 | 81 | 872 | 390 | 5.5 h | 522 | 7.4 h | 953 | 13.5 h |
-| October | 952 | 261 | 691 | 553 | 7.8 h | 667 | 9.4 h | 952 | 13.5 h |
-| November | 885 | 252 | 633 | 540 | 7.7 h | 654 | 9.3 h | 885 | 12.5 h |
-| December | 900 | 241 | 659 | 542 | 7.7 h | 655 | 9.3 h | 900 | 12.8 h |
-| January | 792 | 190 | 602 | 483 | 6.8 h | 590 | 8.4 h | 792 | 11.2 h |
-| **mean** | 896 | 205 | 691 | **502** | **≈ 7.1 h** | 618 | ≈ 8.7 h | 896 | ≈ 12.7 h |
+| September | 953 | 90 | 863 | 390 | 5.5 h | 514 | 7.3 h | 953 | 13.5 h |
+| October | 952 | 270 | 682 | 553 | 7.8 h | 663 | 9.4 h | 952 | 13.5 h |
+| November | 885 | 262 | 623 | 540 | 7.7 h | 649 | 9.2 h | 885 | 12.5 h |
+| December | 900 | 250 | 650 | 542 | 7.7 h | 650 | 9.2 h | 900 | 12.8 h |
+| January | 792 | 230 | 562 | 498 | 7.1 h | 592 | 8.4 h | 792 | 11.2 h |
+| **mean** | 896 | 220 | 676 | **505** | **≈ 7.2 h** | 614 | ≈ 8.7 h | 896 | ≈ 12.7 h |
 
 Limits: per-month groups are small (30–60 draws each), so one month costs a large share of a full listen; every
 regeneration adds full listens; the October–January C items include past regenerations and refusals.
@@ -158,12 +161,16 @@ audio-only time; export `teka-v2-listening-083-decisions/1` keyed by sha256 with
 import of 08.3 exports and every earlier schema (07-B … 08.2). **Attribution (review #3 MAJOR-B):** an 08.3 export
 from another listener (different name or role) is never re-attributed: its decisions are kept with their original
 listener / role and exported apart in `files[].importedDecisions`; the export's own `decision` is only the current
-listener's. Restoring one's own export (same name and role, or an empty page) restores one's own decisions. Name decisions are in the same export, keyed by the
+listener's. Restoring one's own export (same name and role) restores one's own decisions; on a fresh page the import
+asks « c'est moi / quelqu'un d'autre ». Review #4 MINOR-3: every decision is stamped with the listener and role when it
+is made (`decidedBy` in the export); no decision is possible before a name and role are given; once the page holds its
+own decisions, the name and role cannot be changed there (another person uses an empty page). Name decisions are in the same export, keyed by the
 name file's sha256 (the speech stream's own schema is `teka-v2-listening-083-names-decisions/1`; mapping is by sha256).
 
 Evaluating a listening session against a sample: `tools/audio-qa/scripts/acceptance_evaluate.py` (see
 `RISK-BASED-AUDIO-ACCEPTANCE.md` §3f): it redraws the sample and refuses a mismatching manifest, keeps every listener's
-decisions, treats any non-accept as a defect unless a qualified reviewer adjudicates it, and blocks a group on any
+decisions, treats any non-accept (including « preferred ») as a defect unless the qualified reviewer named with
+`--qualified-reviewer` adjudicates it (conflicting adjudications are a defect), and blocks a group on any
 defect heard on any file of its frame. On the preview draw it reports at best « WOULD PASS (preview) ».
 « Incertain » is resolved only by an adjudication record from a qualified reviewer (by default role « francophone »).
 
@@ -201,4 +208,5 @@ Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), 
 - Process issue, revision 1 (recorded, not repeated): the first Chromium check of revision 1 ran although the heavy
   lock existed, and its final `rmdir` probably removed that (then empty) lock directory. Since then every heavy run of
   this stream waits with `mkdir`, writes an owner file, and removes the lock only if the owner file is its own.
-- No fresh-context reviewer has checked the revision-2 page, builder, evaluator, classifier 1.2.0 or workload.
+- Review #4 checked revision 3. No fresh-context reviewer has checked the revision-4 changes (classifier 1.3.0,
+  freeze v3, evaluator, page identity stamp, workload).
