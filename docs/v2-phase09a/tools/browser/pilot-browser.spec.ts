@@ -189,12 +189,19 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   note("real_clock_utc", new Date().toISOString());
 
   /* 4. garden: programme wording, French text, axe, keyboard */
+  // The programme line is in the parent zone (« Pour les parents »); the child home shows only the game.
   await page.goto(`${BASE}/app/pilote/${kids.PS}`);
+  await page.getByRole("button", { name: "Pour les parents" }).click();
   await expect(page.getByText(/Programme pilote, jour 1 sur 9 : leçon du mardi 1(er)? septembre/)).toBeVisible();
+  const french: string[] = [...(await frenchCheck(page, "parent-zone"))];
+  const axeFindings: string[] = [...(await axe(page, "parent-zone"))];
+  await shot(page, `${project}-parent-zone-desktop`);
+  await page.goto(`${BASE}/app/pilote/${kids.PS}`);
+  await page.locator("button.play-btn").waitFor();
   const lang = await page.evaluate(() => document.documentElement.lang);
   soft(lang === "fr", `html lang ${lang}`);
-  const french: string[] = [...(await frenchCheck(page, "garden"))];
-  const axeFindings: string[] = [...(await axe(page, "garden"))];
+  french.push(...(await frenchCheck(page, "garden")));
+  axeFindings.push(...(await axe(page, "garden")));
   await shot(page, `${project}-garden-desktop`);
   // Keyboard: the « play » control is reachable with Tab and named.
   let reached = false;
