@@ -8,6 +8,7 @@ import unittest
 from teka_audio import namerefs as NR
 from teka_audio import speech_state as SS
 from teka_audio.selective import render_reason
+from tests.helpers import needs_voice, planner
 
 APP = Path(__file__).resolve().parent.parent
 REPO = APP.parent.parent
@@ -72,6 +73,18 @@ class NameReferenceGate(unittest.TestCase):
         reg = json.loads((APP / "config/pronunciation-rules.json").read_text(encoding="utf-8"))
         self.assertEqual(reg["version"], "teka-rules/2026.12.10-p083.1")
         self.assertIn("NAME-REF", reg["rules"])
+
+
+class NameRefInactiveInPlanner(unittest.TestCase):
+    @needs_voice
+    def test_gated_examples_do_not_fire_while_pending(self):
+        from teka_audio import markup as M
+        reg = json.loads((APP / "config/pronunciation-rules.json").read_text(encoding="utf-8"))
+        exs = [ex for ex in reg["rules"]["NAME-REF"]["examples"] if ex.get("gatedExample")]
+        self.assertTrue(exs)
+        for ex in exs:
+            p = planner().build_markup("t", M.auto_markup(ex["text"]), ex.get("grade", "GS"), None)
+            self.assertNotIn("NAME-REF", [r["rule"] for r in p["rulesApplied"]])
 
 
 class ApprovalReuse(unittest.TestCase):

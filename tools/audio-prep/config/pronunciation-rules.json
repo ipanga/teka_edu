@@ -70,8 +70,9 @@
     {
      "text": "Bonjour, Oka !",
      "word": "Oka",
-     "needsVoice": true,
-     "note": "fires only once the Oka entry is owner-approved; all entries pending_owner at p083.1 (tests/test_p083.py)"
+     "gatedExample": true,
+     "expectRule": null,
+     "note": "fires only once the Oka entry is owner-approved; all entries pending_owner at p083.1 so it must NOT fire (tests/test_p083.py::NameRefInactiveInPlanner)"
     }
    ]
   },
