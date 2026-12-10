@@ -50,7 +50,7 @@ const D = await page.evaluate(() => window.ECOUTE_083);
 const banners = (await page.locator(".banner").allTextContents()).join(" ");
 check("banners: category not a verdict, sample never proves every file, plan = unapproved proposal, no agent listened",
   /n’est pas un verdict/.test(banners) && /ne prouve jamais/.test(banners) && /proposition non approuvée/.test(banners) && /Aucun agent n’a écouté/.test(banners));
-check("preview draw labelled: banner « Tirage d’APERÇU … PAS l’échantillon » and data flags it", D.samplePreview === true && /PERÇU/.test(D.sampleDraw ? "APERÇU" : "") && /Ce n’est PAS l’échantillon/.test(banners) && /PREVIEW/.test(D.sampleDraw), { draw: D.sampleDraw });
+check("preview draw labelled: banner « Tirage d’APERÇU … PAS l’échantillon » and data flags it", D.samplePreview === true && /Tirage d’APERÇU/.test(banners) && /Ce n’est PAS l’échantillon/.test(banners) && /PREVIEW/.test(D.sampleDraw), { draw: D.sampleDraw });
 const previewTags = await page.$$eval(".qa-card .tag--preview", (ts) => ts.map((t) => t.textContent));
 const sampleRows = await page.$$eval(".qa-card", (cs) => cs.length);
 check("sample cards tagged « tirage d’APERÇU (non définitif) »", previewTags.length > 0 && previewTags.every((t) => /APERÇU/.test(t)), { tagged: previewTags.length, cards: sampleRows });
@@ -160,6 +160,8 @@ const cmp = await page.evaluate(() => ({ pairs: window.ECOUTE_083.pairs.length, 
 check("comparaison.html: every regenerated or adopted version next to the version it replaces", cmp.pairs > 0 && cmp.cards === cmp.pairs && cmp.before === cmp.pairs && cmp.after === cmp.pairs, cmp);
 const c5 = await page.evaluate(() => ({ rows: window.ECOUTE_083.speech.compare5.rows.length, status: window.ECOUTE_083.speech.compare5.status,
   cards: document.querySelectorAll('.cards[data-sec="compare5"] .qa-card').length, before: document.querySelectorAll('.cards[data-sec="compare5"] .qa-file--original').length }));
+const cmpText = await page.locator('#s-compare5').textContent();
+check("comparaison.html: COMPARE worded as TEKA editorial choice [plys], both forms admitted (no « règle TEKA demande »)", /choix éditorial TEKA \[plys\] \(les deux formes sont admises\)/.test(cmpText) && !/règle TEKA demande/.test(cmpText));
 check("comparaison.html: COMPARE candidates shown next to the accepted original (speech stream files present, no « en préparation »)", c5.status === "prêt" && c5.rows > 0 && c5.cards === c5.rows && c5.before === c5.rows && !cmp.prep.length, { c5, prep: cmp.prep });
 const firstPair = D.pairs[0];
 await page.locator(`.qa-card[data-sha="${firstPair.sha256}"] h3`).click();
@@ -186,7 +188,7 @@ check("adopted owner-accepted bytes count as decided (never re-asked by default)
 
 // persistence + estimates
 await page.goto(new URL("ecoute.html", url).href, { waitUntil: "load" });
-const kept = await page.evaluate((s) => document.querySelectorAll(`input[data-dsha="${s}"]`).length === 0 || true, c1);
+const kept = await page.evaluate((s) => { const x = JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]); return !!(x.files[s] && x.files[s].decision === "accepter"); }, c1);
 await page.check("#f-decided").catch(() => {});
 const prog = await page.locator("#progress").textContent();
 const m = prog.match(/décidés : (\d+) · reste : (\d+)/);
@@ -207,6 +209,24 @@ await page.setInputFiles("#import-json", await dl.path());
 await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
 const back = await page.evaluate((s) => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).files[s].decision, c1);
 check("import of an 08.3 export restores the decisions", back === "accepter");
+// review #3 MAJOR-B: another listener importing that export keeps the original attribution and exports it apart
+{
+  const ctx2 = await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
+  const p2 = await ctx2.newPage(); watch(p2);
+  await p2.goto(new URL("ecoute.html", url).href, { waitUntil: "load" });
+  await p2.fill("#listener", "Relecteur B"); await p2.selectOption("#role", "francophone");
+  await p2.setInputFiles("#import-json", await dl.path());
+  await p2.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent));
+  const [dl2] = await Promise.all([p2.waitForEvent("download"), p2.click("#export-json")]);
+  const ex2 = JSON.parse(fs.readFileSync(await dl2.path(), "utf8"));
+  const r2 = ex2.files.find((x) => x.sha256 === c1);
+  check("foreign 08.3 import: not re-attributed (own decision empty, importedDecisions keeps listener/role)",
+    ex2.listener === "Relecteur B" && ex2.role === "francophone" && r2 && !r2.decision && r2.importedDecisions.length === 1 &&
+    r2.importedDecisions[0].listener === "Test automatique" && r2.importedDecisions[0].role === "autre" && r2.importedDecisions[0].decision === "accepter",
+    { r2: r2 && { decision: r2.decision, imported: r2.importedDecisions } });
+  await p2.evaluate(() => localStorage.clear());
+  await ctx2.close();
+}
 if (args.import082) {
   await page.setInputFiles("#import-json", args.import082);
   await page.waitForFunction(() => /Import :/.test(document.getElementById("import-status").textContent) && document.getElementById("import-status").textContent !== window.__last);

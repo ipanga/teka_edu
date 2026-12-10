@@ -266,7 +266,7 @@
     if (PAGE === "ecoute") return [{ key: "file", title: "File d’écoute", intro: "Fichiers dans l’ordre de priorité, selon les filtres.", rows: filtered() }];
     if (PAGE === "comparaison") {
       var c5 = D.speech.compare5 || { status: "en préparation", rows: [] };
-      return [{ key: "compare5", title: "Les cinq paires COMPARE", intro: "Vous aviez accepté l’original, où « plus » est dit [ply] ; la règle TEKA demande [plys]. Pour chaque nouvelle version : accepter = la garder pour ce média ; refuser = garder l’original. Une décision ne vaut que pour ces octets.", status: c5.status, notice: c5.notice, rows: c5.rows.map(sp) },
+      return [{ key: "compare5", title: "Les cinq paires COMPARE", intro: "Vous aviez accepté l’original, où « plus » est dit [ply] ; choix éditorial TEKA [plys] (les deux formes sont admises). Pour chaque nouvelle version : accepter = la garder pour ce média ; refuser = garder l’original. Une décision ne vaut que pour ces octets.", status: c5.status, notice: c5.notice, rows: c5.rows.map(sp) },
         { key: "regen", title: "Versions régénérées liées aux leçons", intro: "Chaque version régénérée à côté de la version qu’elle remplacerait. Aucune n’a été écoutée.", rows: D.pairs }];
     }
     var p = D.speech.plyy || { status: "en préparation", rows: [] }, nm = D.speech.names || { status: "en préparation", rows: [] };
@@ -412,7 +412,9 @@
       return { sha256: sha, ref: f.ref, refs: f.refs, kind: f.kind, category: f.category, group: f.group, autoStatus: f.qaStatus || null,
         priority: q.priority || null, sampleStage: q.stage || null, pilotSampleStage: q.pilotStage || null,
         decision: st.decision, comment: st.comment, plays: st.plays, passagePlays: st.passagePlays, updatedAt: st.updatedAt,
-        preDecisions: pres(sha), askedAgain: !!st.askedAgain };
+        preDecisions: pres(sha), askedAgain: !!st.askedAgain,
+        // decisions imported from OTHER listeners / earlier pages: exported apart, with their original attribution
+        importedDecisions: (state.imported[sha] || []).map(function (x) { return { listener: x.listener || "?", role: x.role || "", decision: x.decision, comment: x.comment || "", at: x.at || null, source: x.source || x.from || "?" }; }) };
     });
     var out = { schema: SCHEMA, page: PAGE, pageBuild: D.build, populationSha256: D.populationSha256, framesSha256: D.framesSha256,
       sampleDraw: D.sampleDraw, samplePreview: !!D.samplePreview,
@@ -431,11 +433,23 @@
       var applied = 0, ignored = 0, dup = 0, list = [];
       (d.items || []).forEach(function (it) { list = list.concat(it.samples || []); });
       list = list.concat(d.files || []);
+      function keepImported(sha, x) {
+        if (pres(sha).some(function (p) { return p.decision === x.decision && (p.at || null) === (x.at || null) && (p.listener || "") === (x.listener || ""); })) { dup++; return; }
+        (state.imported[sha] = state.imported[sha] || []).push(x); applied++;
+      }
       if (d.schema === SCHEMA) {
+        // review #3 MAJOR-B: an export by ANOTHER listener (name or role differ) is never re-attributed to the current
+        // listener: it is kept apart with its original listener / role and exported apart (importedDecisions).
+        var own = !state.listener || (state.listener === (d.listener || "") && (state.role || "") === (d.role || ""));
+        if (own && !state.listener) { state.listener = d.listener || ""; state.role = d.role || ""; state.device = d.device || "";
+          ["listener", "role", "device"].forEach(function (k) { var n = document.getElementById(k); if (n) n.value = state[k]; }); }
+        var src = "08.3 " + (d.pageBuild || "?") + " " + (d.exportedAt || "?");
         list.forEach(function (f) {
           if (!FILES[f.sha256]) { ignored++; return; }
+          (f.importedDecisions || []).forEach(function (x) { if (x.decision) keepImported(f.sha256, { from: "import (" + (x.listener || "?") + ", " + (x.role || "?") + ")", listener: x.listener || "?", role: x.role || "", decision: x.decision, comment: x.comment || "", at: x.at || null, source: x.source || "?" }); });
           if (!(f.decision || f.comment)) return;
-          var st = fs(f.sha256); st.decision = f.decision; st.comment = f.comment || ""; st.updatedAt = f.updatedAt; st.askedAgain = !!f.askedAgain; applied++;
+          if (own) { var st = fs(f.sha256); st.decision = f.decision; st.comment = f.comment || ""; st.updatedAt = f.updatedAt; st.askedAgain = !!f.askedAgain; applied++; }
+          else if (f.decision) keepImported(f.sha256, { from: "import 08.3 (" + (d.listener || "?") + ", " + (d.role || "?") + ")", listener: d.listener || "?", role: d.role || "", decision: f.decision, comment: f.comment || "", at: f.updatedAt || null, source: src });
         });
       } else if (OLDER[d.schema]) {
         var from = "import " + OLDER[d.schema] + " (" + (d.listener || "?") + ")";
@@ -443,7 +457,7 @@
           if (!FILES[f.sha256]) { ignored++; return; }
           if (!f.decision) return;
           if (pres(f.sha256).some(function (p) { return p.decision === f.decision && (p.at || null) === (f.updatedAt || null); })) { dup++; return; }
-          (state.imported[f.sha256] = state.imported[f.sha256] || []).push({ from: from, decision: f.decision, comment: f.comment || "", at: f.updatedAt || null });
+          (state.imported[f.sha256] = state.imported[f.sha256] || []).push({ from: from, listener: d.listener || "?", role: d.role || "", decision: f.decision, comment: f.comment || "", at: f.updatedAt || null, source: d.schema + " " + (d.exportedAt || "") });
           applied++;
         });
       } else { msg.textContent = "Schéma inconnu : " + d.schema + ". Rien n’a été importé."; return; }
