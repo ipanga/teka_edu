@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Phase 08.3: build the teka-v2-p082-audio-status/1 input of reconcile_candidate.py (automated statuses only).
+
+    python3 -I build_audio_status.py --whatif <plus-batch-decisions.jsonl> --binding <binding.json> [--binding ...]
+        --lessons <lessons-318.json> [--adoption <adoption.json>] --out <new file>
+
+The committed form of the coordinator's r4 one-off (phase082/readiness/reconciliation/p082-results-r4/build-status.py):
+with the same inputs it writes byte-identical output (proved in LESSON-RECONCILIATION.md). Rows:
+  * every verifier « plus » what-if row: {sha256, ref, status: whatIfStatus} (a proposal; the most cautious status wins
+    in the reconciliation);
+  * every bound regeneration candidate of every --binding (schema teka-p082-regen-binding/1, or
+    teka-p083-pilot-binding/1 for a new 2026-09-03 baseline edition): {sha256, ref: the REPLACED id@version, newRef,
+    replacesSha256: the replaced file's pinned sha256, status: AUTO_PASS | HUMAN_REVIEW_REQUIRED (FOCUSED_REVIEW)};
+  * optional --adoption (speech stream, Phase 08.3: owner-accepted 08.2 comparison renders registered, byte-identical,
+    as NEW release versions): {sha256, ref: replaced, newRef, replacesSha256, status: UNVERIFIED}. The human acceptance
+    itself is NOT taken from this file: the reconciliation reads it from the owner export, on the same sha256.
+Nothing here is a human decision. Refuses (exit 2) on any inconsistency; never overwrites.
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+
+STATUS = {"FOCUSED_REVIEW": "HUMAN_REVIEW_REQUIRED", "AUTO_PASS": "AUTO_PASS"}
+BINDING_SCHEMAS = ("teka-p082-regen-binding/1", "teka-p083-pilot-binding/1")
+
+
+class Refused(Exception):
+    pass
+
+
+def need(cond, msg):
+    if not cond:
+        raise Refused(msg)
+
+
+def is_sha(v):
+    return isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v)
+
+
+def is_ref(v):
+    return isinstance(v, str) and "@" in v and v.rsplit("@", 1)[1].isdigit() and bool(v.rsplit("@", 1)[0])
+
+
+def pins_of(lessons_doc):
+    pin = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "id" in o and "version" in o and "sha256" in o:
+                pin["%s@%s" % (o["id"], o["version"])] = o["sha256"]
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(lessons_doc)
+    return pin
+
+
+def binding_rows(b, label, pin):
+    need(isinstance(b, dict) and b.get("schema") in BINDING_SCHEMAS, "%s: binding schema not in %s" % (label, BINDING_SCHEMAS))
+    frm = {}
+    for les in b.get("lessons") or []:
+        for c in les.get("changes") or []:
+            need(frm.get(c["mediaId"], c["from"]) == c["from"], "%s: %s replaces two versions" % (label, c["mediaId"]))
+            frm[c["mediaId"]] = c["from"]
+    rows = []
+    for x in b.get("bindings") or []:
+        mid = x["mediaId"]
+        need(mid in frm, "%s: bound %s has no lesson change" % (label, mid))
+        need(x.get("status") in STATUS, "%s: %s status %r is never bound" % (label, mid, x.get("status")))
+        need(is_sha(x.get("sha256")) and is_ref(x.get("candidate")) and x["candidate"].rsplit("@", 1)[0] == mid,
+             "%s: %s candidate/sha256 malformed" % (label, mid))
+        o = "%s@%s" % (mid, frm[mid])
+        need(o in pin, "%s: replaced %s is not pinned in --lessons" % (label, o))
+        rows.append({"sha256": x["sha256"], "ref": o, "status": STATUS[x["status"]], "replacesSha256": pin[o],
+                     "newRef": x["candidate"],
+                     "source": "speech p082 regeneration candidate (built_unapproved): " + label})
+    return rows
+
+
+def adoption_rows(doc, label, pin):
+    """Accepted shapes (refused otherwise, with the expected fields named):
+    {schema: <contains "adoption">, adopted|adoptions|files: [{sha256, newRef, replacesRef|originalRef|itemRef|testRef}]}
+    testRef is the 08.2 comparison name « <id>-at-<v>__<variant> » (replaced ref <id>@<v>)."""
+    need(isinstance(doc, dict) and "adoption" in str(doc.get("schema", "")), "%s: not an adoption document" % label)
+    items = next((doc[k] for k in ("adopted", "adoptions", "files") if isinstance(doc.get(k), list)), None)
+    need(items is not None, "%s: expected a list under adopted|adoptions|files" % label)
+    rows = []
+    for e in items:
+        sha, new = e.get("sha256"), e.get("newRef")
+        old = e.get("replacesRef") or e.get("originalRef") or e.get("itemRef")
+        if old is None and isinstance(e.get("testRef"), str) and "-at-" in e["testRef"]:
+            mid, ver = e["testRef"].split("__", 1)[0].rsplit("-at-", 1)
+            old = "%s@%s" % (mid, ver)
+        need(is_sha(sha) and is_ref(new) and is_ref(old),
+             "%s: each adoption needs sha256, newRef (id@version) and replacesRef|originalRef|itemRef|testRef" % label)
+        need(new.rsplit("@", 1)[0] == old.rsplit("@", 1)[0], "%s: %s does not replace %s" % (label, new, old))
+        need(old in pin, "%s: replaced %s is not pinned in --lessons" % (label, old))
+        rows.append({"sha256": sha, "ref": old, "status": "UNVERIFIED", "replacesSha256": pin[old], "newRef": new,
+                     "source": "speech p083 adoption (owner-accepted bytes registered as a new version): " + label})
+    return rows
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--whatif", required=True)
+    p.add_argument("--binding", action="append", required=True)
+    p.add_argument("--lessons", required=True)
+    p.add_argument("--adoption", action="append", default=[])
+    p.add_argument("--out", required=True)
+    a = p.parse_args(argv)
+    try:
+        need(not os.path.exists(a.out), "output exists (never overwritten)")
+        rows = [json.loads(line) for line in open(a.whatif) if line.strip()]
+        pin = pins_of(json.load(open(a.lessons)))
+        files = [{"sha256": r["sha256"], "ref": r["ref"], "status": r["whatIfStatus"],
+                  "source": "verifier plus-batch-policy whatIf (proposal)"} for r in rows]
+        for path in a.binding:
+            files += binding_rows(json.load(open(path)), path, pin)
+        for path in a.adoption:
+            files += adoption_rows(json.load(open(path)), path, pin)
+        seen = {}
+        for f in files:
+            if "newRef" in f:
+                need(seen.setdefault(f["newRef"], f["sha256"]) == f["sha256"],
+                     "%s names two byte sets across the inputs (TD-52 shape)" % f["newRef"])
+        fd = os.open(a.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+        with os.fdopen(fd, "w") as handle:
+            json.dump({"schema": "teka-v2-p082-audio-status/1", "files": files}, handle, indent=1)
+    except Refused as e:
+        print("REFUSED: %s" % e, file=sys.stderr)
+        return 2
+    with open(a.out, "rb") as handle:
+        digest = hashlib.sha256(handle.read()).hexdigest()
+    print(json.dumps({"out": a.out, "files": len(files), "sha256": digest}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

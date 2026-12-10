@@ -56,9 +56,11 @@ class Base(unittest.TestCase):
         return self.file({"schema": RC.LISTENING_SCHEMA, "role": role, "exportedAt": "2026-12-10T00:00:00Z",
                           "files": rows})
 
-    def run_tool(self, lessons, audio=(), listening=(), decisions=(), out="out"):
+    def run_tool(self, lessons, audio=(), listening=(), decisions=(), out="out", ambiguous=()):
         argv = ["--lessons", lessons, "--generated-at", "2026-12-10", "--out", os.path.join(self.tmp, out + ".json"),
                 "--out-md", os.path.join(self.tmp, out + ".md")]
+        for x in ambiguous:
+            argv += ["--ambiguous-refs", x]
         for a in audio:
             argv += ["--audio-status", a]
         for li in listening:
@@ -97,6 +99,8 @@ class RuleTest(Base):
             {"id": "D@x@1", "sha256": h("D@x"), "status": "AUTO_FAIL", "corrected": []},
             {"id": "E@x@1", "sha256": h("E@x"), "status": "AUTO_FAIL", "corrected": []},
             {"id": "J@x@1", "sha256": h("J@x"), "status": "AUTO_FAIL", "corrected": []},
+            {"id": "C@x@1", "sha256": h("C@x"), "status": "HUMAN_REVIEW_REQUIRED",
+             "corrected": [{"ref": "C@x@1", "newRef": "C@x@2", "sha256": h("C@x#1"), "status": "AUTO_PASS"}]},
         ])
         H = self.listening([
             {"itemId": "B@x@1", "sha256": h("B@x"), "where": "B@x@1:original", "decision": "refuser"},
@@ -183,6 +187,94 @@ class RuleTest(Base):
                              ["AUTO_FAIL", "AUTO_FAIL", "HUMAN_REVIEW_REQUIRED"])
         strip = lambda d: [dict(r, reasons=r["reasons"]) for r in d["lessons"]]  # noqa: E731
         self.assertEqual(strip(docs[0]), strip(docs[1]))
+
+
+class AmbiguousRefTest(Base):
+    """Phase 08.3 R9 (TD-52): a legacy id@version naming two byte sets never enters a release candidate."""
+
+    def ambiguous(self, refs):
+        return self.file({"schema": RC.AMBIGUOUS_SCHEMA, "refs": refs})
+
+    def test_accepted_replacement_under_a_legacy_ambiguous_ref_does_not_resolve(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"])])
+        # Phase 08.1 shape: attempt 1 and attempt 2 both called A@x@2 (two byte sets), the owner accepted attempt 2.
+        R = self.results([{"id": "A@x@1", "sha256": h("A@x"), "status": "AUTO_FAIL", "corrected": [
+            {"ref": "A@x@1", "newRef": "A@x@2", "sha256": h("A@x#a1"), "status": "AUTO_FAIL"},
+            {"ref": "A@x@1", "newRef": "A@x@2", "sha256": h("A@x#a2"), "status": "AUTO_PASS"}]}])
+        H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x#a2"), "where": "A@x@1:corrige#2", "decision": "accepter"}])
+        code, doc = self.run_tool(L, [R], [H])
+        self.assertEqual(code, 0)
+        r = self.row(doc, "2026-09-01")
+        self.assertEqual((r["disposition"], r["ready"], r["inCandidateSet"]), ("replace", False, False), r["reasons"])
+        self.assertIn("ambiguous_or_unregistered_version", [x["code"] for x in r["reasons"]])
+        self.assertEqual(r["audioNeedingAttention"][0]["state"], "accepted_replacement_unusable")
+        self.assertIn("A@x@2", doc["ambiguousRefs"]["seenInLessonsOrCandidates"])
+        # The same accepted bytes registered again under a fresh unique version (speech adoption) do resolve it.
+        S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
+            {"sha256": h("A@x#a2"), "ref": "A@x@1", "newRef": "A@x@3", "status": "UNVERIFIED", "replacesSha256": h("A@x")}]})
+        code, doc = self.run_tool(L, [R, S], [H], out="adopted")
+        r = self.row(doc, "2026-09-01")
+        self.assertEqual((r["disposition"], r["ready"]), ("replace", True), r["reasons"])
+        self.assertEqual(r["replacementRefs"], ["A@x@3"])
+
+    def test_pinned_ambiguous_ref_is_never_included(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"]), lesson("2026-09-02", "PS", ["B@x"])])
+        X = self.ambiguous({"A@x@1": [h("A@x"), h("other")]})
+        code, doc = self.run_tool(L, [], [], ambiguous=[X])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.row(doc, "2026-09-01")["disposition"], "exclude")
+        self.assertFalse(self.row(doc, "2026-09-01")["inCandidateSet"])
+        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "include")
+        self.assertEqual(doc["ambiguousRefs"]["candidateSetCheck"]["ambiguousInCandidateSet"], 0)
+        # Two inputs that disagree on the bytes of one ref make it ambiguous too (no list needed).
+        S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
+            {"sha256": h("B@x-other-bytes"), "ref": "B@x@1", "status": "AUTO_PASS"}]})
+        code, doc = self.run_tool(L, [S], [], out="disagree")
+        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "exclude")
+
+    def test_unregistered_listening_candidate_is_not_ready(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"])])
+        H = self.listening([{"itemId": "A@x@1", "sha256": h("A@x"), "where": "A@x@1:original", "decision": "refuser"},
+                            {"itemId": "A@x@1", "sha256": h("A@x#1"), "where": "A@x@1:corrige#1", "decision": "accepter"}])
+        code, doc = self.run_tool(L, [], [H])
+        r = self.row(doc, "2026-09-01")
+        self.assertEqual((r["disposition"], r["ready"]), ("replace", False))
+
+    def test_candidate_set_check_refuses_an_ambiguous_ref(self):
+        rows = [{"date": "d", "grade": "PS", "inCandidateSet": True, "pinnedRefs": ["A@x@1=" + h("a")],
+                 "replacementRefs": [], "audioNeedingAttention": []}]
+        with self.assertRaises(RC.CandidateSetUnsafe):
+            RC.candidate_set_check(rows, frozenset(["A@x@1"]))
+        rows[0]["pinnedRefs"] = []
+        rows[0]["replacementRefs"] = ["A@x@2"]
+        with self.assertRaises(RC.CandidateSetUnsafe):
+            RC.candidate_set_check(rows, frozenset(["A@x@2"]))
+        self.assertEqual(RC.candidate_set_check(rows, frozenset())["ambiguousInCandidateSet"], 0)
+
+
+class Listening082Test(Base):
+    def test_comparison_export(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"]), lesson("2026-09-02", "PS", ["B@x"])])
+        X = self.file({"schema": RC.LISTENING_082_SCHEMA, "role": "owner", "exportedAt": "2026-12-10T12:04:48Z", "files": [
+            {"sha256": h("A@x"), "ref": "A@x@1", "kind": "original", "decision": "refuser"},
+            {"sha256": h("A@x-test"), "ref": "A@x-at-1__plySEC", "kind": "candidat", "decision": "accepter"},
+            {"sha256": h("B@x"), "ref": "B@x@1", "kind": "original", "decision": None}]})
+        code, doc = self.run_tool(L, [], [X])
+        self.assertEqual(code, 0)
+        a = self.row(doc, "2026-09-01")
+        # The refused original is a defect; the accepted TEST render is not a release version: reported, not a fix.
+        self.assertEqual(a["disposition"], "exclude")
+        self.assertEqual(a["testRendersNotRegistered"], 1)
+        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "include")
+        # Once the same bytes are registered (adoption), the human acceptance applies to them.
+        S = self.file({"schema": RC.GENERIC_STATUS_SCHEMA, "files": [
+            {"sha256": h("A@x-test"), "ref": "A@x@1", "newRef": "A@x@5", "status": "UNVERIFIED", "replacesSha256": h("A@x")}]})
+        code, doc = self.run_tool(L, [S], [X], out="adopted")
+        a = self.row(doc, "2026-09-01")
+        self.assertEqual((a["disposition"], a["ready"], a["testRendersNotRegistered"]), ("replace", True, 0))
+        bad = self.file({"schema": RC.LISTENING_082_SCHEMA, "role": "owner", "files": [
+            {"sha256": h("x"), "ref": "no-version", "kind": "candidat", "decision": "accepter"}]})
+        self.assertEqual(self.run_tool(L, [], [bad], out="bad")[0], 2)
 
 
 class RefusalTest(Base):
