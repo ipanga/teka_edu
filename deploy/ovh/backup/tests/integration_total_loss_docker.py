@@ -268,7 +268,7 @@ def main(argv):
 
         rc, out = node("seed.cjs", ["base"])
         check("P: REAL migrator (24), accepted curriculum, productionSeal -> canonical_production",
-              rc == 0 and out.get("migrated", {}).get("total") == 24 and out.get("class") == "canonical_production", out)
+              rc == 0 and out.get("migrated", {}).get("total") == len(broker.migration_chain(os.path.join(REPO, "src", "server", "db", "migrations"))) and out.get("class") == "canonical_production", out)
         # Fictional per-run passwords (never printed). The OLD ones are real Better Auth verifiers in the base backup.
         pw = {k: "lab-" + secrets.token_urlsafe(24) for k in ("p1_old", "p2_old", "carer_old", "p2_new", "carer_new", "p1_cancel", "p1_local", "p1_term")}
         hs = helper("hash", {"passwords": [pw["p1_old"], pw["p2_old"], pw["carer_old"]]}).get("hashes") or []

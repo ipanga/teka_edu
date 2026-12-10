@@ -197,7 +197,7 @@ def main(argv):
 
         rc, out = node("seed.cjs", ["base"])
         check("S: REAL migrator (24), accepted curriculum, productionSeal -> canonical_production",
-              rc == 0 and out.get("migrated", {}).get("total") == 24 and out.get("class") == "canonical_production", out)
+              rc == 0 and out.get("migrated", {}).get("total") == len(broker.migration_chain(os.path.join(REPO, "src", "server", "db", "migrations"))) and out.get("class") == "canonical_production", out)
         names = ("p1", "p2", "carer", "s1", "s2")
         pw = {k + "_old": "lab-" + secrets.token_urlsafe(24) for k in names}
         pw.update({"p1_new": "lab-" + secrets.token_urlsafe(24), "p1_reset": "lab-" + secrets.token_urlsafe(24)})
