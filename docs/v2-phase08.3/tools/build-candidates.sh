@@ -7,9 +7,9 @@
 # usage: build-candidates.sh <new run dir>   (nohup; receipt <run>/exit; takes the heavy lock)
 set -u
 RUN=${1:?run dir}; [ ! -e "$RUN" ] || { echo "run dir exists" >&2; exit 2; }
-L=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/locks/heavy
-until mkdir $L 2>/dev/null; do sleep 60; done; echo "release-build $$ $(date -u +%FT%TZ)" > $L/owner
-trap 'rm -f $L/owner; rmdir $L' EXIT; trap 'exit 9' INT TERM
+LOCK=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/locks/heavy
+until mkdir $LOCK 2>/dev/null; do sleep 60; done; echo "release-build $$ $(date -u +%FT%TZ)" > $LOCK/owner
+trap 'rm -f $LOCK/owner; rmdir $LOCK' EXIT; trap 'exit 9' INT TERM
 mkdir -p "$RUN/logs" "$RUN/w"
 cd /Users/Apple/.codex/worktrees/teka-v2-p083-release/teka_edu
 export PATH=/Users/Apple/.nvm/versions/node/v24.23.0/bin:$PATH
