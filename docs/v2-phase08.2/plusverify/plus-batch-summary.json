@@ -1,0 +1,86 @@
+{
+ "files": 249,
+ "library": 235,
+ "candidates": 14,
+ "occurrences": 305,
+ "acousticPlusByFile": {
+  "FAIL": 85,
+  "UNCERTAIN": 16,
+  "PASS": 148
+ },
+ "acousticPlusLibrary": {
+  "FAIL": 83,
+  "UNCERTAIN": 16,
+  "PASS": 136
+ },
+ "occurrenceVerdicts": {
+  "FAIL": 93,
+  "UNCERTAIN": 23,
+  "PASS": 189
+ },
+ "decidedForms": {
+  "ply": 222,
+  "None": 23,
+  "plys": 59,
+  "plyz": 1
+ },
+ "expectationSources": {
+  "owner-stated class": 301,
+  "lingref": 4
+ },
+ "uncertainReasons": [
+  [
+   "next word starts with a fricative ",
+   7
+  ],
+  [
+   "short voiced sibilant ",
+   4
+  ],
+  [
+   "decision margin too small ",
+   3
+  ],
+  [
+   "frication 10 ms between the [ply] and [s] limits",
+   3
+  ],
+  [
+   "frication 30 ms between the [ply] and [s] limits",
+   2
+  ],
+  [
+   "frication 20 ms between the [ply] and [s] limits",
+   2
+  ],
+  [
+   "fricative voicing 46 % undecided between [s] and [z]",
+   1
+  ],
+  [
+   "frication 35 ms between the [ply] and [s] limits",
+   1
+  ]
+ ],
+ "failByExpected": {
+  "ply heard, plys expected (owner-stated class)": 80,
+  "plys heard, ply expected (owner-stated class)": 12,
+  "ply heard, plyz expected (lingref)": 1
+ },
+ "generalQaStatus": {
+  "AUTO_FAIL": 11,
+  "HUMAN_REVIEW_REQUIRED": 238
+ },
+ "whatIfNotApplied": {
+  "AUTO_FAIL -> AUTO_FAIL (other critical finding)": 10,
+  "AUTO_FAIL -> AUTO_FAIL (plus FAIL)": 1,
+  "HUMAN_REVIEW_REQUIRED -> AUTO_FAIL (plus FAIL)": 84,
+  "HUMAN_REVIEW_REQUIRED -> AUTO_PASS (plus-only routing; every occurrence acoustically PASS; no liaison)": 16,
+  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (liaison / [plyz] context (never automated))": 1,
+  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (other review findings remain)": 122,
+  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (plus UNCERTAIN)": 15
+ },
+ "configSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "thresholdsSha256": "e75f22f9b679f69b942c25b292a4492bfd78136d20ea826233e97c3daeccf9d7",
+ "notice": "acoustic PASS is an automatic result for « plus » only; not a human approval, not production approval"
+}

@@ -1,0 +1,170 @@
+{
+ "url": "http://127.0.0.1:4399/",
+ "engine": "chromium",
+ "browser": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+ "startedAt": "2026-12-10T08:06:35.736Z",
+ "checks": [
+  {
+   "name": "no horizontal overflow phone-390 verification.html",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "widest": []
+   }
+  },
+  {
+   "name": "no horizontal overflow phone-390 comparaison.html",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "widest": []
+   }
+  },
+  {
+   "name": "no horizontal overflow desktop-1280 verification.html",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "widest": []
+   }
+  },
+  {
+   "name": "no horizontal overflow desktop-1280 comparaison.html",
+   "ok": true,
+   "detail": {
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "widest": []
+   }
+  },
+  {
+   "name": "08 site files served byte-identical (all page files + 5 % audio sample)",
+   "ok": true,
+   "detail": {
+    "files": 4478,
+    "diff": []
+   }
+  },
+  {
+   "name": "banner: PASS/AUTO_PASS never a human validation",
+   "ok": true
+  },
+  {
+   "name": "one card per section row",
+   "ok": true,
+   "detail": {
+    "nCards": 111,
+    "rows": 111
+   }
+  },
+  {
+   "name": "every served qa-audio-082 file matches its sha256",
+   "ok": true,
+   "detail": {
+    "files": 114,
+    "bad": 0
+   }
+  },
+  {
+   "name": "files already decided (same sha256): decision shown, never asked again",
+   "ok": true,
+   "detail": {
+    "pre": 33,
+    "preRadios": 0,
+    "preBoxes": 33
+   }
+  },
+  {
+   "name": "each file placed in one section only (dedupe by sha256)",
+   "ok": true,
+   "detail": {
+    "dupSecs": 0
+   }
+  },
+  {
+   "name": "one passage button per timed « plus » occurrence",
+   "ok": true,
+   "detail": {
+    "nPassage": 111,
+    "expPassage": 111
+   }
+  },
+  {
+   "name": "lesson location + preview app link on every card",
+   "ok": true,
+   "detail": {
+    "nLinks": 111,
+    "nCards": 111
+   }
+  },
+  {
+   "name": "« Écouter le passage »: seeks to start−0,3 s and pauses at end+0,3 s",
+   "ok": true,
+   "detail": {
+    "log": {
+     "sha256": "0df8dedeb263814cc81797f3b48f02aef63040f5809590e7c64ed4577535816c",
+     "start": 2.12,
+     "stop": 2.9899999999999998,
+     "seekedTo": 2.12,
+     "pausedAt": 2.999773
+    },
+    "start": 2.12,
+    "stop": 2.9899999999999998
+   }
+  },
+  {
+   "name": "decision and comment persist after reload",
+   "ok": true,
+   "detail": [
+    true,
+    "test automatique (à effacer)"
+   ]
+  },
+  {
+   "name": "export: schema teka-v2-listening-082-decisions/1, one row per shown file, decision by sha256, prior decisions included",
+   "ok": true,
+   "detail": {
+    "n": 114,
+    "shown": 114
+   }
+  },
+  {
+   "name": "import of the 08 owner export: applied only to identical sha256, known decisions not duplicated",
+   "ok": true,
+   "detail": {
+    "msg": "Import : 0 décision(s) appliquée(s) à des fichiers identiques ; 33 déjà connue(s) ; 4345 ignorée(s) car le fichier (SHA-256) n’est pas dans cette page."
+   }
+  },
+  {
+   "name": "comparaison.html: before/after pairs rendered",
+   "ok": true,
+   "detail": {
+    "rows": 46,
+    "cards": 46,
+    "before": 46,
+    "after": 46
+   }
+  },
+  {
+   "name": "no console / page errors",
+   "ok": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "no request leaves the local server",
+   "ok": true,
+   "detail": {
+    "offHost": []
+   }
+  }
+ ],
+ "notice": "Contrôle fonctionnel automatique de la page ; aucune écoute, aucune validation humaine.",
+ "browserVersion": "158.0.8127.108",
+ "finishedAt": "2026-12-10T08:06:40.476Z",
+ "passed": true
+}

@@ -28,6 +28,29 @@ EVALUATION = "plusverify/1-challenge-p082"
 FORM = {"ply": "ply", "plyː": "ply", "plˌy": "ply", "plˈy": "ply", "plys": "plys", "plˈys": "plys", "plyz": "plyz"}
 
 
+def prep(manifest, work):
+    """items.jsonl + expect-in.jsonl for a manifest in the teka-v2-plus-challenge/1 render schema (sha256 verified)."""
+    import hashlib
+    d = json.load(open(manifest, encoding="utf-8"))
+    os.makedirs(work, exist_ok=True)
+    ex = {}
+    with open(os.path.join(work, "items.jsonl"), "w", encoding="utf-8") as items:
+        for r in d["renders"]:
+            f = str(Path(manifest).parent / r["file"])
+            h = hashlib.sha256(open(f, "rb").read()).hexdigest()
+            if h != r["sha256"]:
+                raise SystemExit("REFUSED: sha256 mismatch %s" % f)
+            items.write(json.dumps({"id": r["renderId"], "sha256": h, "file": f, "canonicalText": r["text"],
+                                    "grade": r["grade"], "track": "narration", "split": r.get("split")},
+                                   ensure_ascii=False) + "\n")
+            k = expect_key(r["text"], r["grade"])
+            ex[k] = {"key": k, "text": r["text"], "grade": r["grade"]}
+    with open(os.path.join(work, "expect-in.jsonl"), "w", encoding="utf-8") as f:
+        for x in ex.values():
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    print("renders", len(d["renders"]), "texts", len(ex))
+
+
 def cases(manifest, work, out):
     from teka_audio_qa import asr
     d = json.load(open(manifest, encoding="utf-8"))
@@ -54,17 +77,17 @@ def cases(manifest, work, out):
                            "labelUncertain": bool(o.get("labelUncertain")), "uncertainReasons": o.get("uncertainReasons"),
                            "speechDspMs": o.get("postVowelSibilantMs"), "contextClass": o.get("contextClass")})
         rows.append({"sha256": r["sha256"], "file": str(Path(manifest).parent / r["file"]), "workDir": work,
-                     "evidence": evp, "expectFile": ef, "itemId": r["renderId"], "textId": r["textId"],
+                     "evidence": evp, "expectFile": ef, "itemId": r["renderId"], "textId": r.get("textId", r["renderId"]),
                      "text": r["text"], "grade": r["grade"], "plusCount": len(occ), "hasExpect": bool(exp),
-                     "labelSource": "synthetic", "split": r["split"], "pickClass": r["pickClass"],
-                     "occLabels": labels, "meta": {"synthKind": "challenge", "forcedForm": r["forcedForm"]},
+                     "labelSource": "synthetic", "split": r.get("split", "candidates"), "pickClass": r.get("pickClass"),
+                     "occLabels": labels, "meta": {"synthKind": "challenge", "forcedForm": r.get("forcedForm")},
                      "evidenceExists": os.path.isfile(os.path.join(work, evp))})
     with open(os.path.join(out, "cases.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     meta = {"manifest": manifest, "manifestSha256": sha256(mb).hexdigest(),
-            "heldoutTextIds": sorted(d["heldoutTextIds"]),
-            "splitSha256": sha256(json.dumps(sorted(d["heldoutTextIds"])).encode()).hexdigest()}
+            "heldoutTextIds": sorted(d.get("heldoutTextIds", [])),
+            "splitSha256": sha256(json.dumps(sorted(d.get("heldoutTextIds", []))).encode()).hexdigest()}
     json.dump(meta, open(os.path.join(out, "challenge-split.json"), "w"), indent=1)
     print("cases", len(rows), "occurrences", sum(len(r["occLabels"]) for r in rows), "evidence missing",
           sum(not r["evidenceExists"] for r in rows), "problems", bad)
@@ -177,10 +200,11 @@ def export(d, out):
                             "context": o["context"], "time": o.get("time"), "labelUncertain": lb["labelUncertain"]})
             f.write(json.dumps({"sha256": c["sha256"], "file": c["file"], "renderId": c["itemId"], "textId": c["textId"],
                                 "split": c["split"], "text": c["text"], "grade": c["grade"],
-                                "forcedForm": c["meta"]["forcedForm"], "occurrences": occ}, ensure_ascii=False) + "\n")
+                                "forcedForm": c["meta"].get("forcedForm"), "verifierVersion": PV.VERSION,
+                                "configSha256": C["_sha256"], "occurrences": occ}, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"cases": lambda: cases(a[1], a[2], a[3]), "eval": lambda: evaluate(a[1], a[2]),
+    {"prep": lambda: prep(a[1], a[2]), "cases": lambda: cases(a[1], a[2], a[3]), "eval": lambda: evaluate(a[1], a[2]),
      "heldout": lambda: heldout(a[1], a[2]), "export": lambda: export(a[1], a[2])}[a[0]]()

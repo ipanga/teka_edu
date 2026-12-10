@@ -90,10 +90,17 @@ def main(d, results, out, manifest=None):
         sev = {f["severity"] for f in others}
         base = "AUTO_FAIL" if "critical" in sev else "HUMAN_REVIEW_REQUIRED" if sev & {"review", "human"} else "AUTO_PASS"
         a = r["state"]["acousticPlus"]
+        # liaison is never automated: any occurrence before a vowel, or with [plyz] expected or decided, stays human
+        liaison = any(x["context"]["kind"] == "vowel" or "plyz" in (x["expected"] or []) or x["decided"] == "plyz"
+                      for x in r["occurrences"])
         new = "AUTO_FAIL" if (a == "FAIL" or base == "AUTO_FAIL") else \
-            "HUMAN_REVIEW_REQUIRED" if (a == "UNCERTAIN" or base == "HUMAN_REVIEW_REQUIRED") else "AUTO_PASS"
+            "HUMAN_REVIEW_REQUIRED" if (a == "UNCERTAIN" or base == "HUMAN_REVIEW_REQUIRED" or liaison) else "AUTO_PASS"
         r["whatIfStatus"] = new
-        whatif[(st, new)] += 1
+        r["whatIfWhy"] = ("plus FAIL" if a == "FAIL" else "other critical finding") if new == "AUTO_FAIL" else \
+            ("plus UNCERTAIN" if a == "UNCERTAIN" else "other review findings remain" if base == "HUMAN_REVIEW_REQUIRED"
+             else "liaison / [plyz] context (never automated)") if new == "HUMAN_REVIEW_REQUIRED" else \
+            "plus-only routing; every occurrence acoustically PASS; no liaison"
+        whatif[(st, new, r["whatIfWhy"])] += 1
     with open(os.path.join(out, "plus-batch-decisions.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -110,7 +117,7 @@ def main(d, results, out, manifest=None):
             "failByExpected": dict(Counter("%s heard, %s expected (%s)" % (x["decided"], "/".join(x["expected"]), x["expectationSource"].split(" (")[0])
                                            for r in rows for x in r["occurrences"] if x["verdict"] == "FAIL")),
             "generalQaStatus": dict(Counter(str(r["generalQaStatus"]) for r in rows)),
-            "whatIfNotApplied": {"%s -> %s" % k: v for k, v in sorted(whatif.items(), key=str)},
+            "whatIfNotApplied": {"%s -> %s (%s)" % k: v for k, v in sorted(whatif.items(), key=str)},
             "configSha256": C["_sha256"], "thresholdsSha256": T["_sha256"],
             "notice": "acoustic PASS is an automatic result for « plus » only; not a human approval, not production approval"}
     Path(out, "plus-batch-summary.json").write_text(json.dumps(summ, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
