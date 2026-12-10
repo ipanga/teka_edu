@@ -1,54 +1,55 @@
-"""Evaluate the HELD-OUT split exactly once with the frozen thresholds; refuses if a record already exists.
+"""Evaluate the HELD-OUT split exactly once with the frozen thresholds; refuses if the ledger already has it.
 
     venv/bin/python scripts/heldout_once.py <calibration-work> <record.json> [--posthoc]
 
-The record (UTC time, git HEAD, dirty flag, thresholds sha256, split sha256, metrics) is written BEFORE results are
-printed and is committed. The guard is a LEDGER (docs/v2-phase08/audioqa/calibration-v2/heldout-ledger.jsonl) keyed on
-split sha256 + thresholds sha256, not on the output path (re-review 2026-12-09 f): a split already evaluated refuses
-(exit 3); --posthoc allows ONE labelled post-hoc record per (split, thresholds) pair, never reported as held-out.
+The record (UTC time, git HEAD, dirty flag, thresholds sha256, split sha256, held-out text-set sha256, metrics) is
+written and the ledger row appended BEFORE results are printed; both are committed. The guard is the shared ledger
+(teka_audio_qa/ledger.py, evaluation "audioqa-checker"): keyed on split sha256 AND the normalised held-out text set
+(Phase 08.2 m4), refused if the ledger file is missing but known to Git. --posthoc allows ONE labelled post-hoc record
+per (split, thresholds) pair, never reported as held-out.
 """
-import datetime
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from teka_audio_qa import calibrate as C, decide as D, report as R  # noqa: E402
+from teka_audio_qa import calibrate as C, decide as D, ledger as L, report as R  # noqa: E402
+
+EVALUATION = L.LEGACY_EVALUATION
 
 
-LEDGER = Path(__file__).resolve().parents[3] / "docs/v2-phase08/audioqa/calibration-v2/heldout-ledger.jsonl"
+def heldout_text_sha(split_rec, items_path):
+    ids = {k for k, v in split_rec["assign"].items() if v == "heldout"}
+    texts = [json.loads(l).get("canonicalText") for l in open(items_path, encoding="utf-8")
+             if json.loads(l)["id"] in ids]
+    return L.text_set_sha(texts)
 
 
 def main(work, out, posthoc=False):
     T = D.load_thresholds()
-    split = json.load(open(C.EV + "/calibration/split-v2.json"))["splitSha256"]
-    led = [json.loads(l) for l in open(LEDGER, encoding="utf-8")] if LEDGER.exists() else []
-    same_split = [e for e in led if e["splitSha256"] == split]
-    if same_split and not posthoc:
-        print("refused: held-out split already evaluated (ledger)", same_split[0]["record"])
-        sys.exit(3)
-    if any(e["thresholdsSha256"] == T["_sha256"] for e in same_split) or os.path.exists(out):
-        print("refused: this (split, thresholds) pair or output already recorded")
+    sp = json.load(open(C.EV + "/calibration/split-v2.json"))
+    split = sp["splitSha256"]
+    text_sha = heldout_text_sha(sp, os.path.join(work, "items.jsonl"))
+    try:
+        if os.path.exists(out):
+            raise L.Refused("output already exists: %s" % out)
+        # legacy rows (before m4) carry no text-set hash; they all evaluated split v2, whose text set is computed here
+        L.check(EVALUATION, split, text_sha, T["_sha256"], posthoc,
+                legacy_text_sha=lambda e: text_sha if e["splitSha256"] == split else None)
+    except L.Refused as e:
+        print("refused:", e)
         sys.exit(3)
     rows = [r for r in C.load_rows(work, T=T) if r[0]["split"] == "heldout"]
-    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
-                          cwd=Path(__file__).resolve().parent).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], capture_output=True, text=True,
-                           cwd=Path(__file__).resolve().parents[1]).stdout.strip()
     m = C.metrics(rows, quiet=True)
-    rec = {"at": datetime.datetime.utcnow().isoformat() + "Z", "gitHead": head, "toolsDirty": bool(dirty),
-           "thresholdsSha256": T["_sha256"],
-           "splitSha256": json.load(open(C.EV + "/calibration/split-v2.json"))["splitSha256"],
+    kind = "posthoc (NOT a held-out result: split already seen)" if posthoc else "held-out, first evaluation"
+    rec = {"evaluation": EVALUATION, "thresholdsSha256": T["_sha256"], "splitSha256": split, "textSetSha256": text_sha,
            "metrics": {k: m[k] for k in ("n", "negatives", "positives", "recall", "falseAcceptance", "precision",
                                          "falseRejection", "positivesFlagged", "humanShare", "autoFailPrecision")},
-           "missed": m["missed"], "report": R.summary(rows, T)}
-    rec["kind"] = "posthoc (NOT a held-out result: split already seen)" if posthoc else "held-out, first evaluation"
-    with open(LEDGER, "a", encoding="utf-8") as fl:
-        fl.write(json.dumps({"at": rec["at"], "splitSha256": split, "thresholdsSha256": T["_sha256"],
-                             "gitHead": head, "toolsDirty": bool(dirty), "kind": rec["kind"],
-                             "record": os.path.relpath(out, LEDGER.parents[3])}) + "\n")
+           "missed": m["missed"], "report": R.summary(rows, T), "kind": kind}
+    Path(out).write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    row = L.append(EVALUATION, split, text_sha, T["_sha256"], out, kind)
+    rec.update({"at": row["at"], "gitHead": row["gitHead"], "toolsDirty": row["toolsDirty"]})
     Path(out).write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     print(json.dumps(rec["metrics"]))
 
