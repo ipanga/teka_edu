@@ -1,0 +1,157 @@
+{
+ "schema": "teka-p083-acceptance-freeze/1",
+ "status": "PROPOSAL — NOT APPROVED (owner + qualified French reviewer approval required; nothing is accepted by this file)",
+ "frozenAt": "2026-12-10T12:20:54+00:00",
+ "classifier": "teka-risk-classifier/1.0.0 (p083, 2026-12-10)",
+ "populationSha256": "b4cb7c7ae34ab6777faca4215fe054251d9b19063563e865c5688c4668d48d6e",
+ "framesFile": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/sampling/frames.json",
+ "framesSha256": "211cf4e9ea091d21e37e75d2da1cafa167219a0a26325a6830727527da1ae929",
+ "seedDerivation": "sha256(\"teka-p083-acceptance/1|\" + framesSha256)",
+ "seed": "94b6f03b3e5ac06003d46dcbb375542f41cacddb3b17cf9bb7981c3c03874a27",
+ "ordering": "ascending sha256(seed + '|' + frameSet + '|' + group + '|' + sha256)",
+ "plan": {
+  "p0": 0.05,
+  "alpha": 0.05,
+  "c": 0,
+  "familyAlpha": 0.05,
+  "multiplicity": "sidak"
+ },
+ "plans": {
+  "sept-jan": {
+   "groups": {
+    "A-CLEAN": {
+     "N": 684,
+     "n1": 55,
+     "n2": 94,
+     "D0": 35
+    },
+    "A-RECOG": {
+     "N": 443,
+     "n1": 53,
+     "n2": 89,
+     "D0": 23
+    },
+    "A-SIGNAL": {
+     "N": 234,
+     "n1": 51,
+     "n2": 82,
+     "D0": 12
+    },
+    "B-LIA-FORB": {
+     "N": 252,
+     "n1": 51,
+     "n2": 83,
+     "D0": 13
+    },
+    "B-LIA-MIS": {
+     "N": 188,
+     "n1": 48,
+     "n2": 76,
+     "D0": 10
+    },
+    "B-LIA-OBL": {
+     "N": 659,
+     "n1": 56,
+     "n2": 95,
+     "D0": 33
+    },
+    "B-NAME": {
+     "N": 180,
+     "n1": 46,
+     "n2": 72,
+     "D0": 10
+    },
+    "B-NUM": {
+     "N": 852,
+     "n1": 56,
+     "n2": 96,
+     "D0": 43
+    },
+    "B-PLUS": {
+     "N": 74,
+     "n1": 39,
+     "n2": 54,
+     "D0": 4
+    },
+    "B-SENS": {
+     "N": 4,
+     "n1": 4,
+     "n2": 4,
+     "D0": 1
+    }
+   },
+   "k": 10,
+   "perGroupAlpha": 0.05,
+   "simultaneousPerGroupAlpha": 0.005116196891823743,
+   "n1Total": 459,
+   "n2Total": 745,
+   "frameTotal": 3570
+  },
+  "pilot-0901-0911": {
+   "groups": {
+    "A-CLEAN": {
+     "N": 87,
+     "n1": 39,
+     "n2": 55,
+     "D0": 5
+    },
+    "A-RECOG": {
+     "N": 43,
+     "n1": 27,
+     "n2": 35,
+     "D0": 3
+    },
+    "A-SIGNAL": {
+     "N": 17,
+     "n1": 17,
+     "n2": 17,
+     "D0": 1
+    },
+    "B-LIA-FORB": {
+     "N": 20,
+     "n1": 16,
+     "n2": 18,
+     "D0": 2
+    },
+    "B-LIA-MIS": {
+     "N": 14,
+     "n1": 14,
+     "n2": 14,
+     "D0": 1
+    },
+    "B-LIA-OBL": {
+     "N": 80,
+     "n1": 36,
+     "n2": 50,
+     "D0": 5
+    },
+    "B-NAME": {
+     "N": 9,
+     "n1": 9,
+     "n2": 9,
+     "D0": 1
+    },
+    "B-NUM": {
+     "N": 65,
+     "n1": 34,
+     "n2": 46,
+     "D0": 4
+    }
+   },
+   "k": 8,
+   "perGroupAlpha": 0.05,
+   "simultaneousPerGroupAlpha": 0.006391150954545011,
+   "n1Total": 192,
+   "n2Total": 244,
+   "frameTotal": 335
+  }
+ },
+ "rules": [
+  "population and frames frozen before any draw; seed derived from the frame digest, recorded here",
+  "no file is excluded from a frame because it is difficult; owner-decided bytes are listed apart",
+  "every sampled file is listened in full by a qualified francophone; failures and « unsure » kept",
+  "c = 0: any defect stops acceptance of the group; a systematic defect escalates the whole group and every group sharing its cause to full listening / regeneration",
+  "any change of voice, lexicon, rules, policy, adapter or file bytes voids the frame: re-freeze",
+  "accepted-by-sampling is a group state, never an individual listening approval, never production"
+ ]
+}
