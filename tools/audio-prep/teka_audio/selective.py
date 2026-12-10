@@ -94,7 +94,15 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
     pl = Planner(make_provider(prof))
     over, set07d, cands = markup_overrides(content, ev)
     reg = load_legacy(VersionRegistry(), ev)   # in-memory: a dry run never persists an allocation
-    rows, groups, errors, questions = [], {}, [], []
+    cand = {}
+    for sub in ("corrections", "liaison-forbidden"):
+        f = Path(ev) / "phase08/audioqa" / sub / "renders.jsonl"
+        if f.exists():
+            for l in f.read_text(encoding="utf-8").splitlines():
+                if l.strip():
+                    x = json.loads(l)
+                    cand.setdefault(x["ref"], set()).update(x.get("reason") or [])
+    rows, groups, errors, questions, covered = [], {}, [], [], []
     for it in items:
         mid = it["id"].split("@")[0]
         mk = over.get(mid, (None,))[0]
@@ -114,6 +122,11 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
                               "question": "Fichier accepté par le propriétaire (ce fichier exact), mais sa demande de "
                                           "prononciation diffère des règles p082.1 : le garder, ou le régénérer ?"})
             continue
+        # a p08.1 correction candidate already exists for these exact rule changes: verify it first, do not re-render
+        if it["id"] in cand and ch and not owner_regen and all(
+                any(w["rule"] in r for r in cand[it["id"]]) for w in ch):
+            covered.append({"id": it["id"], "changedWords": ch, "p081CandidateReasons": sorted(cand[it["id"]])})
+            continue
         if only_owner and not owner_regen:
             continue
         if plan["needsRecording"]:
@@ -126,7 +139,9 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
         rows.append({"id": it["id"], "mediaId": mid, "sha256": it["sha256"], "text": it["text"], "grade": it["grade"],
                      "role": it["role"], "month": it["month"], "lessons": it.get("lessons"), "batchStatus": it["status"],
                      "ownerRegenerate": owner_regen, "ownerRefusedOriginal": it["id"] in refused_orig,
-                     "changedWords": ch, "requestKey": key, "in07dSet": mid in set07d, "in07d1Candidates": mid in cands,
+                     "changedWords": ch, "requestKey": key,
+                     "tier": "P0-plus" if any(w["rule"].startswith("PLUS-") for w in ch) or owner_regen else "P1-other",
+                     "p081Candidate": it["id"] in cand, "in07dSet": mid in set07d, "in07d1Candidates": mid in cands,
                      "plannedRef": reg.allocate(mid, "planned:" + key + ":a1"),
                      "note": "planned version only (dry run): the real version is allocated when the bytes exist"})
     by_rule = {}
@@ -139,6 +154,8 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
            "lessonsAffected": sorted({l for r in rows for l in (r["lessons"] or [])}),
            "in07dSet": sum(r["in07dSet"] for r in rows), "in07d1Candidates": sum(r["in07d1Candidates"] for r in rows),
            "legacyVersionCollisions": len(reg.legacy_collisions()),
+           "tiers": {t: sum(r["tier"] == t for r in rows) for t in ("P0-plus", "P1-other")},
+           "coveredByP081Candidate": covered,
            "ownerQuestions": questions, "errors": errors, "items": rows, "groups": list(groups.values())}
     (out / "selective-plan.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return doc
@@ -201,8 +218,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "plan":
         d = make_plan(a.out, only_owner=a.only_owner)
-        print("scanned %d affected %d groups %d ownerRegen %d byRule %s questions %d errors %d 07d %d 07d1 %d" % (
-            d["itemsScanned"], d["affectedItems"], d["requestGroups"], d["ownerRegenerate"], d["changedWordsByRule"],
+        print("scanned %d affected %d tiers %s covered %d groups %d ownerRegen %d byRule %s questions %d errors %d 07d %d 07d1 %d" % (
+            d["itemsScanned"], d["affectedItems"], d["tiers"], len(d["coveredByP081Candidate"]), d["requestGroups"], d["ownerRegenerate"], d["changedWordsByRule"],
             len(d["ownerQuestions"]), len(d["errors"]), d["in07dSet"], d["in07d1Candidates"]))
     else:
         print("rendered groups", render_plan(a.plan, a.out, max_n=a.max))
