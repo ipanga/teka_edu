@@ -261,7 +261,45 @@ def heldout(d, out):
     print(json.dumps(m, indent=1, ensure_ascii=False, default=str))
 
 
+POSTHOC_EVALUATION = "plusverify/1-posthoc-pluscontext-ad97c57"
+
+
+def posthoc(d, original, out):
+    """POST-HOC re-run of the plusverify/1 owner-label held-out with the CURRENT code (pluscontext changed after the
+    original run, commit ad97c57). Recorded under its own ledger key; never replaces the original record."""
+    C = PV.load_config()
+    sp = json.load(open(os.path.join(d, "plus-split-p082.json")))
+    texts = [c["text"] for c in load_cases(d) if c.get("split") == "heldout"]
+    tsha = L.text_set_sha(texts)
+    try:
+        if os.path.exists(out):
+            raise L.Refused("output exists")
+        L.check(POSTHOC_EVALUATION, sp["splitSha256"], tsha, C["_sha256"])
+    except L.Refused as e:
+        print("refused:", e)
+        sys.exit(3)
+    rows = rows_for(d, "heldout", C)
+    orig = json.load(open(original, encoding="utf-8"))
+    key = lambda r: (r["sha256"], r["ordinal"])  # noqa: E731
+    fields = ("heard", "notHeard", "tier", "expected", "decided", "verdict")
+    o = {key(r): r for r in orig["rows"]}
+    n = {key(r): r for r in rows}
+    diffs = [{"sha256": k[0], "ordinal": k[1], "field": f, "original": o[k].get(f), "now": n[k].get(f)}
+             for k in sorted(set(o) & set(n)) for f in fields if o[k].get(f) != n[k].get(f)]
+    rec = {"evaluation": POSTHOC_EVALUATION, "kind": "POST-HOC check (current code after ad97c57); the original "
+           "plusverify/1 record stays the held-out result", "original": original, "configSha256": C["_sha256"],
+           "originalConfigSha256": orig.get("configSha256"), "splitSha256": sp["splitSha256"], "textSetSha256": tsha,
+           "rowsOriginal": len(o), "rowsNow": len(n), "onlyInOriginal": sorted(map(list, set(o) - set(n))),
+           "onlyNow": sorted(map(list, set(n) - set(o))), "differences": diffs,
+           "metricsNow": metrics(rows), "metricsOriginal": orig.get("metrics")}
+    row = L.append(POSTHOC_EVALUATION, sp["splitSha256"], tsha, C["_sha256"], out, "post-hoc")
+    rec.update({"at": row["at"], "gitHead": row["gitHead"], "toolsDirty": row["toolsDirty"]})
+    Path(out).write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    print("rows", len(o), len(n), "differences", len(diffs), "onlyOriginal", len(rec["onlyInOriginal"]), "onlyNow",
+          len(rec["onlyNow"]))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     {"run": lambda: run(a[1]), "eval": lambda: evaluate(a[1], a[2]), "tune": lambda: tune(a[1], a[2]),
-     "heldout": lambda: heldout(a[1], a[2])}[a[0]]()
+     "heldout": lambda: heldout(a[1], a[2]), "posthoc": lambda: posthoc(a[1], a[2], a[3])}[a[0]]()
