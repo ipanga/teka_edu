@@ -83,7 +83,12 @@ class PlusContexts(unittest.TestCase):
                  ("Elle ne voit plus André.", "proper_noun", "ply"),
                  ("Maintenant, Oka fait de plus grands sauts.", "comparative_consonant", "ply"),
                  ("Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages.",
-                  "superlative_quantity_de", "plys")]
+                  "superlative_quantity_de", "plys"),
+                 # p082.2 (fresh review): « pas plus de / que » follow the quantity / comparison classes
+                 ("Il n’y a pas plus de pommes ici.", "quantity_de", "plys"),
+                 ("Ce n’est pas plus que trois.", "comparison_que", "plys"),
+                 ("Il n’est pas plus grand que toi.", "pas_plus_comparative", "ply"),
+                 ("Il en faut trois, pas plus.", "pas_plus_comparative", "plys")]
         for text, cls, form in cases:
             with self.subTest(text=text):
                 k, _, ctx = PC.occurrences(text)[-1]

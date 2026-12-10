@@ -38,6 +38,10 @@ def classify(ctx, i):
              "sentenceFinal": sentence_final}
     if _num(p) and _num(n):
         c = "addition"
+    elif p == "pas" and n in ("de", "d'"):
+        c = "quantity_de"        # review 2026-12-10: « pas plus de » = quantity class ([plys], TEKA editorial choice)
+    elif p == "pas" and n in ("que", "qu'"):
+        c = "comparison_que"     # « pas plus que » = comparison class ([plys], TEKA editorial choice)
     elif p == "pas":
         c = "pas_plus_comparative"
     elif p in ("non", "ni") or (p == "en" and pp == "plus"):
