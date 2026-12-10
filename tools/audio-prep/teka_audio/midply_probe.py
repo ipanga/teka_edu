@@ -6,7 +6,7 @@
 Texts: corpus occurrences of class comparative_consonant whose next word starts with a NON-fricative consonant (so
 high-band energy after [y] is not the next consonant), + COMPARE-2-RETRY. Forms ply / plyː / plˌy, 3 seed bases.
 Measures (speech-stream DSP, not the verifier): frication ms after the aligned end of [y] (same measure as the challenge
-set, window cut at the next word's first id), /y/ duration from the alignment (samples of the y id + its pad).
+set, window cut at the next word's first id), /y/ duration from the alignment (the y id through the word's last id, i.e. incl. ː, with pads).
 Keeps every file (owner preview). Writes <out>/midply.json and audio/<sha>.wav.
 """
 import copy
@@ -105,7 +105,7 @@ def main(out="/out", inv="/ev/phase082/speech/plus-inventory/plus-inventory.json
                             continue
                         yk = [kk for kk in range(sp["idFirst"], sp["idLast"] + 1) if t["phonemeIds"][kk] == ymap][0]
                         ms = lambda n: t["startMs"] + (sum(spi[:n]) - t["trimCutSamples"]) * 1000 / rate  # noqa: E731
-                        y0, y1 = ms(yk), ms(yk + 2)      # y id + its pad
+                        y0, y1 = ms(yk), ms(sp["idLast"] + 2)   # y id through the word's last id (incl. ː) + pad
                         nxt = ms(sp["idLast"] + 2)        # first id after the word (space) -> next word onset approx
                         nxt_end = ms(min(sp["idLast"] + 6, len(spi)))
                         res = {"yMs": round(y1 - y0), "fricAfterYMs": frication_ms(y16, rate, y1, max(y1, nxt_end)),

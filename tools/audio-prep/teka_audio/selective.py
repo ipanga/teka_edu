@@ -75,7 +75,10 @@ def changed_words(plan):
     return out
 
 
-def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
+def make_plan(out, ev="/ev", content="/content/v2", only_owner=False, acoustic_fail=None):
+    """acoustic_fail: optional JSON file {"source": ..., "items": [{"id": "<item@v>", "why": ...}]} of STORED files the
+    verifier found acoustically wrong against the policy although the request was right (e.g. an added [s]); they are
+    regenerated too (with the anti-[s] form), never when the owner accepted that file."""
     from .lingref.corpus import markup_overrides
     from .markup import auto_markup, strip, versions
     from .plan import Planner
@@ -101,8 +104,12 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
         for d in json.loads(led.read_text(encoding="utf-8"))["decisions"]:
             if d.get("decision") == "accepter":
                 accepted_any.setdefault(d["itemId"].split("@")[0], []).append(d.get("candidateRef") or d["itemId"])
+    afail = {}
+    if acoustic_fail:
+        af = json.loads(Path(acoustic_fail).read_text(encoding="utf-8"))
+        afail = {x["id"]: x.get("why") or af.get("source") for x in af["items"]}
     prof = load_profile("siwis-07b-poc")
-    pl = Planner(make_provider(prof))
+    pl = Planner(make_provider(prof), antihiss_ply=True)
     over, set07d, cands = markup_overrides(content, ev)
     reg = load_legacy(VersionRegistry(), ev)   # in-memory: a dry run never persists an allocation
     cand = {}
@@ -126,9 +133,10 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
             continue
         ch = changed_words(plan) if it["source"] == "library" else []
         owner_regen = it["id"] in regen
-        if not ch and not owner_regen:
+        acfail = afail.get(it["id"])
+        if not ch and not owner_regen and not acfail:
             continue
-        if it["id"] in accepted_orig and not owner_regen:
+        if it["id"] in accepted_orig and not owner_regen:  # accepted file: never regenerated, whatever the reason
             questions.append({"id": it["id"], "text": it["text"], "changedWords": ch,
                               "question": "Fichier accepté par le propriétaire (ce fichier exact), mais sa demande de "
                                           "prononciation diffère des règles p082.1 : le garder, ou le régénérer ?"})
@@ -160,7 +168,8 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
                      "role": it["role"], "month": it["month"], "lessons": it.get("lessons"), "batchStatus": it["status"],
                      "ownerRegenerate": owner_regen, "ownerRefusedOriginal": it["id"] in refused_orig,
                      "changedWords": ch, "requestKey": key,
-                     "tier": "P0-plus" if any(w["rule"].startswith("PLUS-") for w in ch) or owner_regen else "P1-other",
+                     "tier": "P0-plus" if any(w["rule"].startswith("PLUS-") for w in ch) or owner_regen or acfail
+                     else "P1-other", "verifierAcousticFail": acfail,
                      "p081Candidate": it["id"] in cand, "in07dSet": mid in set07d, "in07d1Candidates": mid in cands,
                      "plannedRef": reg.allocate(mid, "planned:" + key + ":a1"),
                      "note": "planned version only (dry run): the real version is allocated when the bytes exist"})
@@ -178,6 +187,7 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
            "in07dSet": sum(r["in07dSet"] for r in rows), "in07d1Candidates": sum(r["in07d1Candidates"] for r in rows),
            "legacyVersionCollisions": len(reg.legacy_collisions()),
            "tiers": {t: sum(r["tier"] == t for r in rows) for t in ("P0-plus", "P1-other")},
+           "verifierAcousticFail": sum(bool(r["verifierAcousticFail"]) for r in rows), "antihissPly": True,
            "coveredByP081Candidate": covered,
            "ownerQuestions": questions, "errors": errors, "items": rows, "groups": list(groups.values())}
     (out / "selective-plan.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -278,7 +288,7 @@ def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None):
         p["lengthScale"] = {k: round(v * 1.06, 4) for k, v in prof["lengthScale"].items()}
     prov = make_provider(prof)
     prov.enable_alignments()
-    pl = Planner(prov)
+    pl = Planner(prov, antihiss_ply=True)
     store = AppendOnlyStore(out / "store")
     reg = VersionRegistry(out / "versions.jsonl")
     load_legacy(reg, ev)
@@ -353,10 +363,11 @@ def main(argv=None):
     ap.add_argument("--max", type=int)
     ap.add_argument("--only-owner", action="store_true")
     ap.add_argument("--attempt", type=int, default=1)
+    ap.add_argument("--acoustic-fail")
     ap.add_argument("--only", help="file with one group key per line")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
-        d = make_plan(a.out, only_owner=a.only_owner)
+        d = make_plan(a.out, only_owner=a.only_owner, acoustic_fail=a.acoustic_fail)
         print("scanned %d affected %d tiers %s covered %d groups %d ownerRegen %d byRule %s questions %d errors %d 07d %d 07d1 %d" % (
             d["itemsScanned"], d["affectedItems"], d["tiers"], len(d["coveredByP081Candidate"]), d["requestGroups"], d["ownerRegenerate"], d["changedWordsByRule"],
             len(d["ownerQuestions"]), len(d["errors"]), d["in07dSet"], d["in07d1Candidates"]))
