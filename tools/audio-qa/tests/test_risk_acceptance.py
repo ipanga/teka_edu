@@ -224,3 +224,68 @@ class Stats(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Evaluator(unittest.TestCase):
+    """MINOR-2: deterministic c = 0 evaluation of exactly the drawn files, with escalation."""
+    def man(self, mode="definitive"):
+        def rows(shas, n1):
+            return [{"rank": i + 1, "stage": 1 if i < n1 else 2, "sha256": s} for i, s in enumerate(shas)]
+        return {"mode": mode, "drawKind": mode, "frameSets": {"fs": {"groups": {
+            "B-NUM": {"sample": rows(["n1", "n2", "n3"], 2)},
+            "B-LIA-OBL": {"sample": rows(["l1", "l2"], 2)},
+            "A-CLEAN": {"sample": rows(["c1"], 1)}}}}}
+
+    frames = {"B-NUM": ["n1", "n2", "n3", "n4"], "B-LIA-OBL": ["l1", "l2", "l3"], "A-CLEAN": ["c1", "c2"]}
+    reasons = {"n1": ["B.number"], "n2": ["B.number", "B.liaison_obligatory"], "n3": ["B.number"], "n4": ["B.number"],
+               "l1": ["B.liaison_obligatory"], "l2": ["B.liaison_obligatory"], "l3": ["B.liaison_obligatory", "B.number"],
+               "c1": ["A.auto_pass"], "c2": ["A.no_finding"]}
+
+    def run_eval(self, dec, stage=1, mode="definitive", causes=None):
+        from teka_audio_qa import sample_eval as S
+        return S.evaluate(self.man(mode), "fs", stage, dec, self.reasons, self.frames, causes)
+
+    def test_all_accepted_passes_only_drawn_files_count(self):
+        dec = {"n1": "accepter", "n2": "accepter", "l1": "accepter", "l2": "accepter", "c1": "accepter",
+               "n4": "refuser"}                                   # n4 not drawn: never counts
+        r = self.run_eval(dec)
+        self.assertEqual(r["acceptedGroups"], ["A-CLEAN", "B-LIA-OBL", "B-NUM"])
+        self.assertEqual(r["escalations"], {})
+        # stage 2 needs n3 too
+        r2 = self.run_eval(dec, stage=2)
+        self.assertNotIn("B-NUM", r2["acceptedGroups"])
+        self.assertEqual(r2["groups"]["B-NUM"]["undecided"], 1)
+
+    def test_null_and_incertain_are_defects(self):
+        r = self.run_eval({"n1": "accepter", "l1": "accepter", "l2": "accepter", "c1": "accepter"})   # n2 null
+        self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("NOT ACCEPTED"))
+        self.assertEqual(r["groups"]["B-NUM"]["defectsCounted"], 1)
+        self.assertEqual(r["escalations"], {})                    # unheard: blocks own group, escalates nothing
+        r = self.run_eval({"n1": "accepter", "n2": "incertain", "l1": "accepter", "l2": "accepter", "c1": "accepter"})
+        self.assertTrue(r["groups"]["B-NUM"]["status"].startswith("FAIL"))
+        self.assertIn("B-NUM", r["escalations"])
+
+    def test_escalation_to_groups_sharing_the_cause(self):
+        dec = {"n1": "refuser", "n2": "accepter", "l1": "accepter", "l2": "accepter", "c1": "accepter"}
+        r = self.run_eval(dec)
+        # n1's cause B.number is carried by l3 in B-LIA-OBL -> both escalate; A-CLEAN untouched
+        self.assertEqual(sorted(r["escalations"]), ["B-LIA-OBL", "B-NUM"])
+        self.assertNotIn("B-NUM", r["acceptedGroups"])
+        # a human-narrowed cause that no other group carries escalates the own group only
+        r = self.run_eval(dec, causes={"n1": ["B.sensitive_word"]})
+        self.assertEqual(sorted(r["escalations"]), ["B-NUM"])
+
+    def test_preview_never_accepts(self):
+        dec = {"n1": "accepter", "n2": "accepter", "l1": "accepter", "l2": "accepter", "c1": "accepter"}
+        r = self.run_eval(dec, mode="preview")
+        self.assertEqual(r["acceptedGroups"], [])
+        self.assertTrue(all(v["status"].startswith("WOULD PASS") for v in r["groups"].values()))
+
+    def test_latest_decision_wins(self):
+        from teka_audio_qa import sample_eval as S
+        ex = [{"files": [{"sha256": "x", "decision": "accepter", "updatedAt": "2026-12-10T10:00:00Z"}]},
+              {"files": [{"sha256": "x", "decision": "refuser", "updatedAt": "2026-12-10T11:00:00Z"},
+                         {"sha256": "y", "decision": None, "updatedAt": None}]}]
+        d = S.latest_decisions(ex)
+        self.assertEqual(d["x"][0], "refuser")
+        self.assertIsNone(d["y"][0])
