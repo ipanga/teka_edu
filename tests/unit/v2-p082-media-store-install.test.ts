@@ -18,6 +18,9 @@ import { assemblePackage, calendarFacts, loadSourceMedia, writePackage, type Rel
 
 const sha = (b: string | Buffer) => createHash("sha256").update(b).digest("hex");
 const ROOT = path.resolve(import.meta.dirname, "../..");
+// The fixture media carry fictional sha256 values: the committed TD-52 / historical guard lists (655a5a2) are about real
+// content and are exercised by v2-p083-ambiguous-ref-guard.test.ts, so this fixture passes empty lists explicitly.
+const NO_GUARD_LISTS = { ambiguousRefs: new Set<string>(), historicalRefs: { listed: new Set<string>(), pins: new Map<string, string>() } };
 const CLI = path.join(ROOT, "scripts/v2/package-builder/cli.ts");
 const TSX = path.join(ROOT, "node_modules/.bin/tsx");
 
@@ -104,7 +107,7 @@ beforeAll(async () => {
     const source = await loadSourceMedia(src);
     const candidates = ["2026-10-01", "2026-10-02"].map((date, i) => ({ slot: `${date}/PS`, date, grade: "PS", lessonId: `LSN2-PS-10${String(i + 1).padStart(2, "0")}`, content: l }));
     const dir = path.join(work, `pkg-${name}`);
-    await writePackage(dir, await assemblePackage({ month: "2026-10", keyPrefix: "pilot.october", candidates, source, calendar, ledger: [], prior: [] }), INPUTS, []);
+    await writePackage(dir, await assemblePackage({ month: "2026-10", keyPrefix: "pilot.october", candidates, source, calendar, ledger: [], prior: [], ...NO_GUARD_LISTS }), INPUTS, []);
     return dir;
   };
   pkgV1 = await build("v1", "");

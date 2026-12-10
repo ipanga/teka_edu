@@ -18,7 +18,7 @@ are open. This phase adds local evidence only.
 | 1 Reconciliation r5 | 223 include / 78 replace (7 ready) / 17 exclude; candidate set 230, 0 ambiguous refs; TD-52 + historical (M1) + R10 (m4) guards; rerunnable driver | `docs/v2-phase08.3/LESSON-RECONCILIATION.md` |
 | 2 2026-09-03 GS edition 3 | source: COMPARE-1-POS @3 adopted, owner-accepted; 3 × @2 unheard. Built by the package builder (explicit `--baseline-edition 3`) and published as a correction on a disposable clone, with edition 2 and its history kept (§3) | `docs/v2-phase08.3/pilot-edition/` |
 | 3 16 `missing_asset` lessons | affected activities and objectives, licensed candidates (metadata only, nothing downloaded), equivalent kinds, per-lesson options with calendar impact, material changes flagged | `docs/v2-phase08.3/MISSING-ASSETS.md` |
-| 4 Build and play the corrected lessons | see §2 and §3 | `EV/t4-build/run-4/`, `EV/t4-play/run-3/` |
+| 4 Build and play the corrected lessons | see §2 and §3 | `EV/t4-build/run-4/`, `EV/t4-play/run-4/` (run-3 is superseded: date-list bug) |
 | 5 teka_release 70 vs 92 | explained, measured (§4) | `EV/t5-test-counts/` |
 | 6 LOST-SOURCE and total-loss labs | 52/52; 110/110 (on the 2nd run) | `EV/t6-labs/` |
 | 7 Operational gates, prepared | R45 steps, off-site backup, restore drill, V2 backup coverage check (new script and tests), rollback, signing, emergency stop, TD-49 kept, monitoring query texts | `deploy/ovh/V2-RELEASE-GATES-PREPARED.md`, `deploy/ovh/backup/teka_v2_backup_coverage.py` |
@@ -158,7 +158,7 @@ Rerun in 08.3 on this branch:
 |---|---|
 | Reconciliation tests | 14 OK |
 | Status-builder tests | 4 OK |
-| Builder guard vitest | 50/50 at `655a5a2` |
+| Builder vitest, all 8 files reaching `assemblePackage` | 78/78 after the review #6 fixture fix (`EV/t-fix6/`). The earlier "50/50" covered only 4 files, and `v2-p082-media-store-install` was failing at suite level |
 | Backup `run_all.py` | 139 OK, plus the network suites in the lab chain |
 | `test_db_recovery_unit` | 64 OK (with and without the shallow declaration) |
 | Labs | §6 |

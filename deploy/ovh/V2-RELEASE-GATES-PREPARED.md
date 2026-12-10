@@ -55,7 +55,7 @@ reads files only. It runs:
 
 | Check | What it proves | Today |
 |---|---|---|
-| static | every table created by migrations 0024+ is classified by the recovery broker (`V2_KEPT_TABLES` + `V2_TOGGLE_TABLES`); no classified table is stale; every new schema is in `V2_SCHEMAS` | 33/33 covered at `dccc0dd` |
+| static | every table created by migrations 0024+ is classified by the recovery broker (`V2_KEPT_TABLES` + `V2_TOGGLE_TABLES`); no classified table is stale; every new schema is in `V2_SCHEMAS` | 33 tables in 0024–0031, all classified by the broker, at `dccc0dd`. This is a static check: a regex over the migration SQL. It is not a database check. `--toc` has never been run on a real archive. That V2 is off after a restore comes from the broker unit tests, not from a lab assertion (review #6 NOTE-3) |
 | `--toc <pg_restore -l output>` | every classified V2 table has exactly one `TABLE DATA` entry in the archive; no unclassified V2 table data | to be run on the owner's own listing |
 
 It is wired into `deploy/ovh/backup/tests/run_all.py` (5 tests, `test_v2_backup_coverage.py`).

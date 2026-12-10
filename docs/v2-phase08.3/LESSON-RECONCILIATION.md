@@ -156,7 +156,17 @@ In r5 « b »:
 Tests:
 - `scripts/v2/release-candidate/tests/test_reconcile_candidate.py`: 14 OK, including the M1 historical test and the m4 refusal.
 - `test_build_audio_status.py`: 4 OK.
-- `tests/unit/v2-p083-ambiguous-ref-guard.test.ts` together with package-builder, baseline-edition-n and baseline-edition2: 50/50 at commit `655a5a2`.
+- Builder vitest: **78/78 in all 8 test files that reach `assemblePackage`**, run after review #6 (log:
+  `EV/t-fix6/vt-after.{log,json}`). Per file:
+  - ambiguous-ref-guard 7, package-builder 17, baseline-edition-n 9, baseline-edition2 17;
+  - ledger-history 9, release-inventory 13, package-durability 1, p082-media-store-install 5.
+- **Correction (review #6 MAJOR-1).** The earlier claim "50/50 at `655a5a2`" covered only the first 4 of those files.
+  - From `655a5a2` until the fix, `v2-p082-media-store-install.test.ts` failed at suite level and its 5 tests were
+    skipped. Its fixture uses fictional sha256 values against the committed guard lists.
+  - The fix passes empty guard lists in that fixture, as `v2-package-builder.test.ts` already does. The guards are
+    tested by the ambiguous-ref-guard file.
+  - The baseline before the fix is in `EV/t-fix6/vt-before.log`: 72 passed, 5 skipped, plus 1 environment failure
+    (`node_modules/.bin/tsx` was missing in the worktree).
 - r4 inputs reproduce r4 exactly: 228/73/17, 0 per-lesson differences. The status file is byte-identical (`EV/r5/repro-r4/`).
 
 ## 4. Candidate sources used by the build (tasks 2 + 4)
