@@ -21,6 +21,22 @@ defects (`evidence:phase08/linguistic/suspected-defects.json`, 186 items).
 | LIAISON-BEFORE-ET (new, last in order) | drop a liaison consonant before « et » in every text (the p08.1 scoped rule is kept and runs first) | OQLF excluded/optional liaisons; lingref LR-LIAISON-FORBIDDEN-SINGULAR / -NUMBER-NAME | container test `test_before_et_liaison_dropped`; request diff |
 | LEX-WORD (lexicon teka-lexicon/2026.12.10-p082.1) | ding [diŋ], pull [pyl], coud [ku], coud-on [kutɔ̃]: espeak-ng used English vowels (ɪ ʊ aʊ) | lingref LR-FOREIGN-PHONE; TLFi pull, coudre | container test |
 
+**PLUS-ANTIHISS-REGEN (planner option `antihiss_ply`, regeneration only, OFF by default).**
+- **What it does.** In selectively regenerated items, every [ply] request is written `plyː`. The phonemes are the
+  same; only the vowel is lengthened.
+- **Why.** The siwis voice adds [s]-like frication to a bare [ply]:
+  - phrase-finally: 70–265 ms (07-B.1; verifier risk set 1; challenge probe);
+  - in some mid-phrase contexts: « le plus petit », 60–70 ms inside the aligned [y], 3 of 3 seeds.
+- **Measured** (`evidence:phase082/speech/midply/midply.json`, 99 renders, DSP only):
+  - `plyː`: 0 frication in 33 mid-phrase and all phrase-final renders; /y/ median 58 ms vs 46 ms for bare [ply];
+  - `plˌy`: also 0 frication, but /y/ shortened to 23 ms, so it was not chosen.
+- **Why not a global rule.** Making it global would change 125 stored items' requests, 1 of them in the 07-D set.
+  Each use is recorded per occurrence in the plan and the provenance.
+
+**Phrase-final words ending in a vowel.** No spurious sibilant tail was found on 163 phrase ends in the attempt-1
+renders (`probe/final_vowel_hiss.py`). Words whose expected form ends in a consonant are not checked, because
+« dix » phrase-final [dis] is correct.
+
 **Decision kind « ensure » (assert-and-fix).** espeak-ng's in-context form is kept when its phonemes already equal the
 expected ones, and replaced only when they differ. A correct request is therefore never rewritten. The request diff
 shows this: the HOMOGRAPH rules changed 0 requests in the corpus.
