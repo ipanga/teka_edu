@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : comparaison avant / après 08.2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="controle.css">
+<link rel="stylesheet" href="verification.css">
+</head>
+<body data-page="comparaison">
+<a class="skip" href="#sections">Aller aux fiches</a>
+<header class="top">
+  <p class="banner banner--warn">Vérification automatique ciblée : un « PASS » ou un AUTO_PASS n’est jamais une
+    validation humaine ni une autorisation de publication. Aucun agent n’a écouté ces fichiers.</p>
+  <p class="banner">Page de travail locale : aucun son n’est publié, aucune décision n’est envoyée.</p>
+  <h1>Voix d’Oka : comparaison avant / après (cas de test 08.2)</h1>
+  <p class="lead">Cette page ne vous demande que les fichiers utiles : les cas incertains, un échantillon des échecs
+    détectés pour confirmer l’outil, un exemple par prononciation validée, des tirages aléatoires de fichiers passés
+    automatiquement, et les candidats corrigés. Un fichier déjà jugé (même SHA-256) n’est jamais redemandé : votre
+    décision précédente est affichée.</p>
+  <p class="lead">Pour « plus », l’outil mesure la friction [s]/[z] après le [y] : <strong>[ply]</strong> (sans
+    consonne), <strong>[plys]</strong>, <strong>[plyz]</strong> (liaison). « Écouter le passage » joue seulement « plus »
+    et le mot suivant.</p>
+  <p class="lead" id="notice"></p>
+  <nav class="nav" aria-label="Pages">
+    <a href="verification.html">Vérification ciblée 08.2</a>
+    <a href="controle.html">Contrôle automatique 08</a><a href="index.html">Page d’écoute 07-D.1</a>
+  </nav>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+    <label>Rôle <select id="role">
+      <option value="">— choisir —</option><option value="owner">Owner</option>
+      <option value="francophone">Francophone qualifié·e</option><option value="enseignant">Enseignant·e</option>
+      <option value="autre">Autre</option></select></label>
+    <label>Écoute avec <select id="device">
+      <option value="">— choisir —</option><option value="casque">Casque</option>
+      <option value="portable">Haut-parleurs d’ordinateur portable</option><option value="telephone">Téléphone</option>
+      <option value="autre">Autre</option></select></label>
+  </div>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter mes décisions (JSON)</button>
+    <label class="btn btn--quiet file-btn">Importer des décisions (JSON, 07-B à 08.2)
+      <input type="file" id="import-json" accept="application/json,.json"></label>
+    <button type="button" id="reset" class="btn btn--quiet">Effacer mes réponses</button>
+  </div>
+  <p class="status" id="import-status" role="status" aria-live="polite"></p>
+  <nav class="nav" id="toc" aria-label="Sections"></nav>
+</header>
+<main id="sections"></main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span> · résultats
+  <span id="results-sha" class="sha"></span>.</p></footer>
+<script src="data-082.js"></script>
+<script src="verification.js"></script>
+</body>
+</html>

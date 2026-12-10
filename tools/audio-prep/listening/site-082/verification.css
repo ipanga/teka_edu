@@ -1,0 +1,13 @@
+/* Phase 08.2 focused review page. Loaded after the unchanged 07-D.1 style.css and 08 controle.css. */
+.sec-intro { margin: .2rem 0 .8rem; }
+.why { font-weight: 600; margin: .2rem 0; overflow-wrap: anywhere; }
+.plus-occ { list-style: none; padding: 0; margin: .3rem 0 .6rem; display: grid; gap: .4rem; }
+.plus-occ li { background: #f3f6fb; border-radius: 12px; padding: .4rem .7rem; min-width: 0; overflow-wrap: anywhere; }
+.verdict { border: 2px solid var(--line); border-radius: 999px; padding: 0 .5rem; font-size: .85rem; font-weight: 700; }
+.verdict--FAIL { background: #fbeee6; color: var(--terra); border-color: var(--terra); }
+.verdict--PASS { background: #eef7ee; border-style: dashed; }
+.verdict--UNCERTAIN { background: var(--sun-soft); }
+.state { font-size: .88rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.where { font-size: .92rem; overflow-wrap: anywhere; }
+.readonly { font-style: italic; }
+#toc a { white-space: normal; }
