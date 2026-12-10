@@ -103,6 +103,8 @@ def main(argv=None):
     ap.add_argument("--reproduce", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--challenge")
+    ap.add_argument("--regen", help="speech regen decisions-aN.jsonl (QA + « plus » verdicts per candidate)")
+    ap.add_argument("--crosscheck", help="verifier cross-check json (sha256 -> agreement), optional")
     a = ap.parse_args(argv)
     final = Path(a.out).resolve()
     if not str(final).startswith(str(EV / "phase082" / "verifier")):
@@ -232,6 +234,41 @@ def main(argv=None):
         ap_plan[k] = {"autoPass": len(set(st[k])), "sampled": len(pick)}
         for sha in pick:
             place("auto_pass", sha, "AUTO_PASS, tirage stratifié " + k)
+    # speech regeneration candidates: focused queue (FAIL, « plus » UNCERTAIN, liaison context, then one PASS per rule)
+    regen_rows = []
+    if a.regen:
+        ref2sha = {}
+        for sha, m in meta.items():
+            if m["kind"] == "original":
+                ref2sha.setdefault(m["ref"], sha)
+        cands = [json.loads(l) for l in open(a.regen, encoding="utf-8")]
+        rdir = Path(a.regen).parent
+        seen_rule = set()
+
+        def bucket(c):
+            occ = c.get("plusOccurrences") or []
+            if c.get("decision") == "FAIL" or c.get("qaStatus") == "AUTO_FAIL" or any(o["verdict"] == "FAIL" for o in occ):
+                return 0, "Échec automatique (QA %s, « plus » %s)" % (c.get("qaStatus"), "/".join(c.get("plusVerdicts") or []) or "—")
+            if any(o["verdict"] == "UNCERTAIN" for o in occ):
+                return 1, "« plus » incertain"
+            if any(o["context"]["kind"] == "vowel" or "plyz" in o["expected"] for o in occ):
+                return 2, "« plus » devant voyelle (liaison : toujours écoute humaine)"
+            return 3, None
+        for c in sorted(cands, key=lambda c: (bucket(c)[0], c["ref"], c["sha256"])):
+            b, why = bucket(c)
+            if b == 3:
+                rule = "/".join(c.get("reason") or ["?"])
+                if rule in seen_rule or not c.get("plusOccurrences"):
+                    continue
+                seen_rule.add(rule)
+                why = "Représentant PASS de la règle %s" % rule
+            before = ref2sha.get(c["ref"])
+            if not before or c["sha256"] in placed:
+                continue
+            placed.add(c["sha256"])
+            regen_rows.append({"sha256": c["sha256"], "original": before, "why": "Régénération %d : %s" % (c["attempt"], why),
+                               "cand": c, "file": str(rdir / c["file"])})
+        sections["regen"] = []
     copied = {}
     files = {}
     for sec, rows in sections.items():
@@ -251,6 +288,34 @@ def main(argv=None):
                                                              "productionApproved": False}}
     # challenge (speech stream, NOT for production): per text, the library original (before) next to the render whose
     # requested forms all equal the policy form (after). Verifier output is shown for information only.
+    xc = json.load(open(a.crosscheck, encoding="utf-8")) if a.crosscheck else {}
+    for row in regen_rows:
+        c = row.pop("cand")
+        fpath = row.pop("file")
+        o = row["original"]
+        if files.get(o) is None:
+            m = meta[o]
+            p = plus.get(o)
+            files[o] = {"sha256": o, "src": put_audio(out, m["file"], o, copied), "ref": m["ref"], "kind": "original",
+                        "text": m["text"], "grade": m["grade"], "date": m["date"], "month": m["month"], "role": m["role"],
+                        "lessons": m["lessons"], "activityKinds": m["activityKinds"], "autoStatus": m["status"],
+                        "preDecisions": pre.get(o, []), "plus": [occ_view(x) for x in p["occurrences"]] if p else [],
+                        "state": p["state"] if p else {"productionApproved": False}}
+        files[c["sha256"]] = {"sha256": c["sha256"], "src": put_audio(out, fpath, c["sha256"], copied),
+                              "ref": c.get("newRef"), "kind": "candidat", "text": c["text"], "grade": c["grade"],
+                              "date": meta[o]["date"], "month": meta[o]["month"], "role": c.get("role") or "",
+                              "lessons": c.get("lessons") or [], "activityKinds": meta[o]["activityKinds"],
+                              "autoStatus": c.get("qaStatus"), "preDecisions": pre.get(c["sha256"], []),
+                              "plus": [{"ordinal": x["ordinal"], "next": x["context"].get("next"), "context": x["context"]["kind"],
+                                        "expected": x["expected"], "expectationSource": "politique « plus » (speech)",
+                                        "decided": x["decided"], "verdict": x["verdict"], "confidence": x["confidence"],
+                                        "fricMs": x["fricMs"], "reasons": x["reasons"], "time": x["time"]}
+                                       for x in c.get("plusOccurrences") or []],
+                              "state": {"linguisticExpectation": ["speech policy"], "intendedPhonemesVerified":
+                                        c.get("requestEqualsPolicy"), "acousticPlus": "/".join(c.get("plusVerdicts") or []) or "—",
+                                        "humanReview": "not reviewed", "productionApproved": False,
+                                        "verifierCrossCheck": xc.get(c["sha256"])}}
+        sections["regen"].append(row)
     challenge, crows = [], []
     if a.challenge:
         by_text = {}

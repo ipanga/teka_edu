@@ -14,6 +14,7 @@
   var DECISIONS = [["accepter", "Accepter"], ["refuser", "Refuser"], ["a_regenerer", "À regénérer"]];
   var PRE_LABEL = { correct: "Correct", a_corriger: "À corriger", accepter: "Accepté", refuser: "Refusé", a_regenerer: "À regénérer" };
   var SECTIONS = [
+    ["regen", "Candidats régénérés : avant / après", "File ciblée des nouveaux fichiers : échecs automatiques, « plus » incertain, « plus » devant voyelle (liaison), puis un exemple PASS par règle. Chaque candidat reste à écouter : un PASS n’est pas une validation."],
     ["incoherences", "Décisions à confirmer", "Vous avez accepté ces fichiers, mais l’outil y mesure une forme de « plus » que vous avez refusée ailleurs. Votre décision précédente est affichée ; dites dans le commentaire laquelle des deux est la bonne (le fichier n’est pas redemandé)."],
     ["plus_incertain", "« plus » : cas incertains", "L’outil ne tranche pas (friction trop courte, [s]/[z] voisé court, mot suivant commençant par une fricative…)."],
     ["plus_echec", "« plus » : échecs détectés, échantillon de confirmation", "Tirage aléatoire (3 par type d’échec) pour vérifier que l’outil a raison quand il signale un échec."],
