@@ -40,7 +40,11 @@ DEFAULTS = {
     "results": EV / "phase082/verifier/batch-redecide/results.json",
     "plus": EV / "phase082/verifier/plus-batch-policy/plus-batch-decisions.jsonl",
     "binding": EV / "phase082/speech/regen-combined-r3/bind/binding.json",
-    "ledger": ROOT / "docs/v2-phase08.2/audio/decisions-ledger.json",
+    "ledger": (Path("/Users/Apple/.codex/worktrees/teka-v2-p083-speech/teka_edu/docs/v2-phase08.3/audio/decisions-ledger.json")
+               if Path("/Users/Apple/.codex/worktrees/teka-v2-p083-speech/teka_edu/docs/v2-phase08.3/audio/decisions-ledger.json").is_file()
+               else ROOT / "docs/v2-phase08.2/audio/decisions-ledger.json"),   # ledger /5 (speech stream) when present
+    "adoption": EV / "phase083/speech/adoption/adoption.json",
+    "routingFixes": EV / "phase083/speech/routing-fixes/routing-fixes.json",
 }
 REGEN_DECISIONS = ["phase082/speech/regen/decisions-a1.jsonl", "phase082/speech/regen/decisions-a2.jsonl",
                    "phase082/speech/regen-delta/decisions-a1.jsonl", "phase082/speech/regen-unresolved/decisions-a1.jsonl",
@@ -176,6 +180,18 @@ def main(argv=None):
             r["_path"] = str((EV / rel).parent / r["file"])
             regen_recs[(r["newRef"], r["sha256"])] = r
     owner = owner_decisions(DEFAULTS["ledger"], exports)
+    # 08.3 speech stream: owner-accepted test renders adopted byte-identical as new versions (decided bytes), and
+    # regen routing fixes (AUTO_PASS -> FOCUSED_REVIEW). A pinned pilot slot cannot take a new version without an
+    # owner-authorized new edition, so an adoption there does not supersede the current version.
+    adoption = json.load(open(DEFAULTS["adoption"], encoding="utf-8"))
+    pinned = {r["mediaId"] for r in json.load(open(DEFAULTS["binding"], encoding="utf-8"))["refused"] if "byte-pinned" in r.get("reason", "")}
+    adopted = {}
+    for r in adoption["rows"]:
+        if r.get("adoptedVersion"):
+            adopted[r["mediaId"]] = {"ref": r["adoptedVersion"], "sha256": r["candidateSha256"], "renderId": r["renderId"],
+                                     "file": str(DEFAULTS["adoption"].parent / "audio" / (r["candidateSha256"] + ".wav")),
+                                     "bindable": r["mediaId"] not in pinned, "antihissDeviation": r.get("antihissDeviation")}
+    fixes = {(f["newRef"], f["sha256"]): f for f in json.load(open(DEFAULTS["routingFixes"], encoding="utf-8"))["statusFixes"]}
     cidx = content_index(L)
 
     bound_by_media = {b["mediaId"]: b for b in bind["bindings"]}
@@ -195,7 +211,9 @@ def main(argv=None):
             fnd = [finding_view(f) for f in it["findings"]]
             pr = plus.get(it["sha256"])
             oh = owner.get(it["sha256"], [])
-            facts = {"kind": "current", "superseded_by_regen": m["id"] in bound_by_media,
+            ad = adopted.get(m["id"]) if (adopted.get(m["id"]) or {}).get("bindable") else None
+            facts = {"kind": "current", "superseded_by_regen": m["id"] in bound_by_media and not ad,
+                     "superseded_by_adopted": bool(ad),
                      "regen_failed_all": m["id"] in failed_media,
                      "registry_category": reg.get("category"),
                      "registry_flags": [x for x in (reg.get("flags") or "").split(",") if x],
@@ -209,7 +227,7 @@ def main(argv=None):
                           "lessonKey": les["lessonKey"], "lessonTitle": les.get("titleFr"), "role": it["role"],
                           "objective": facts["objective"], "activityKind": facts["activity_kind"], "text": it["text"],
                           "registry": reg.get("category"), "qaStatus": it["status"],
-                          "supersededBy": bound_by_media[m["id"]]["candidate"] if m["id"] in bound_by_media else None,
+                          "supersededBy": ad["ref"] if ad else (bound_by_media[m["id"]]["candidate"] if m["id"] in bound_by_media else None),
                           "plus": [{"verdict": o.get("verdict"), "decided": o.get("decided"), "expected": o.get("expected"),
                                     "time": o.get("time"), "next": (o.get("context") or {}).get("next")}
                                    for o in (pr or {}).get("occurrences", [])],
@@ -235,7 +253,11 @@ def main(argv=None):
                            for s in rec["occurrenceStates"])
         oh = owner.get(b["sha256"], [])
         src = next(x for x in res if x["id"] == base["key"])
+        fx = fixes.get((b["candidate"], b["sha256"]))
+        regen_decision = fx["to"] if fx else rec["decision"]
+        ad = adopted.get(b["mediaId"]) if (adopted.get(b["mediaId"]) or {}).get("bindable") else None
         facts = {"kind": "regen_bound", "superseded_by_regen": False, "regen_failed_all": False,
+                 "superseded_by_adopted": bool(ad),
                  "registry_category": base["registry"],
                  "registry_flags": [],
                  "sound_sensitive": bool(src.get("soundSensitive")), "objective": base["objective"],
@@ -243,7 +265,7 @@ def main(argv=None):
                  "findings": [{"category": "qa_critical", "severity": "critical", "reason": x, "subcats": [], "codes": []}
                               for x in rec.get("qaFindingsCritical") or []],
                  "plus": pl, "owner_current": oh[-1]["decision"] if oh else None,
-                 "regen": {"decision": rec["decision"], "plus_verdicts": verdicts, "intended_verified": intended}}
+                 "regen": {"decision": regen_decision, "plus_verdicts": verdicts, "intended_verified": intended}}
         lm = next(m for les in L for m in les["media"] if m["id"] == b["mediaId"] and m["kind"] == "audio")
         facts["registry_flags"] = [x for x in ((lm.get("registry") or {}).get("flags") or "").split(",") if x]
         c = risk.classify(facts)
@@ -255,11 +277,36 @@ def main(argv=None):
                       "lessonTitle": base["lessonTitle"], "role": base["role"], "objective": base["objective"],
                       "activityKind": base["activityKind"], "text": rec["text"], "textChanged": rec["text"] != base["text"],
                       "registry": base["registry"], "qaStatus": rec["qaStatus"], "replaces": base["key"],
-                      "replacesSha256": base["sha256"], "regenLoop": b["loop"], "regenDecision": rec["decision"],
+                      "replacesSha256": base["sha256"], "regenLoop": b["loop"], "regenDecision": regen_decision,
+                      "routingFix": fx["why"] if fx else None, "supersededBy": ad["ref"] if ad else None,
                       "regenReasons": rec.get("reason"),
                       "plus": [{"verdict": o["verdict"], "decided": o["decided"], "expected": o["expected"],
                                 "time": o.get("time"), "next": o["context"].get("next")} for o in occ],
                       "spans": spans_of([], occ), "ownerHistory": oh, "ownerCurrent": facts["owner_current"], **c})
+
+    for mid, ad in sorted(adopted.items()):
+        base = by_slot[mid]
+        oh = owner.get(ad["sha256"], [])
+        lm = next(m for les in L for m in les["media"] if m["id"] == mid and m["kind"] == "audio")
+        src = next(x for x in res if x["id"] == base["key"])
+        facts = {"kind": "adopted", "superseded_by_regen": False, "regen_failed_all": False,
+                 "registry_category": base["registry"],
+                 "registry_flags": [x for x in ((lm.get("registry") or {}).get("flags") or "").split(",") if x],
+                 "sound_sensitive": bool(src.get("soundSensitive")), "objective": base["objective"],
+                 "activity_kind": base["activityKind"], "role": base["role"], "qa_status": None, "findings": [],
+                 "plus": None, "owner_current": oh[-1]["decision"] if oh else None, "regen": None}
+        c = risk.classify(facts)
+        if "A.no_finding" in c["reasons"]:
+            c["reasons"].remove("A.no_finding")
+        items.append({"key": ad["ref"], "kind": "adopted", "mediaId": mid, "version": int(ad["ref"].split("@")[1]),
+                      "sha256": ad["sha256"], "file": ad["file"], "grade": base["grade"], "month": base["month"],
+                      "date": base["date"], "lessonKey": base["lessonKey"], "lessonTitle": base["lessonTitle"],
+                      "role": base["role"], "objective": base["objective"], "activityKind": base["activityKind"],
+                      "text": base["text"], "registry": base["registry"], "qaStatus": None, "replaces": base["key"],
+                      "replacesSha256": base["sha256"], "renderId": ad["renderId"], "adoptionBindable": ad["bindable"],
+                      "antihissDeviation": ad["antihissDeviation"],
+                      "supersededBy": None if ad["bindable"] else "NOT BINDABLE (byte-pinned pilot lesson; new edition needed)",
+                      "plus": [], "spans": [], "ownerHistory": oh, "ownerCurrent": facts["owner_current"], **c})
 
     # files: verify bytes + durations (per unique sha)
     dur, bad = {}, []
@@ -314,7 +361,7 @@ def summarize(items):
     for i in items:
         gm[i["month"]][i["grade"]][i["category"]] += 1
     c["byMonthGrade"] = {m: {g: dict(gm[m][g]) for g in sorted(gm[m])} for m in gm}
-    c["byKindCategory"] = {k: dict(Counter(i["category"] for i in items if i["kind"] == k)) for k in ("current", "regen_bound")}
+    c["byKindCategory"] = {k: dict(Counter(i["category"] for i in items if i["kind"] == k)) for k in ("current", "regen_bound", "adopted")}
     c["reasonCounts"] = dict(Counter(r for i in items for r in i["reasons"]).most_common())
     c["anyReasonByCategory"] = {k: dict(Counter(r for i in items if i["category"] == k for r in i["reasons"]
                                                 if r[0] in "ABCD").most_common()) for k in risk.CATEGORY_ORDER}

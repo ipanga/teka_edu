@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
-"""Phase 08.3 acceptance-sampling PROPOSAL: freeze the sampling frames, then draw (two separate steps).
+"""Phase 08.3 acceptance-sampling PROPOSAL: freeze the sampling frames, then draw (two separate steps). Version 2.
 
-    # 1. freeze: frames (unique sha256 per A/B group) + plan + seed, written BEFORE any draw
+v2 (independent review #2, MINOR-3 / NOTE 2 / NOTE 3): the seed is no longer derivable from the frames alone. A
+DEFINITIVE draw needs a value fixed AFTER the freeze: the owner phrase typed when the owner approves the plan;
+seed = sha256("teka-p083-acceptance/2|" + framesSha256 + "|" + ownerPhrase). Without the phrase the script refuses a
+definitive draw, and it never overwrites an existing definitive draw (no re-roll). A PREVIEW draw uses the public
+phrase « apercu-non-definitif »; it lets the page work now and is labelled PREVIEW everywhere: it is NOT the sample.
+The freeze records the voice / lexicon / rules / policy / adapter versions; the draw checks populationSha256.
+v1 (freeze.json, seed derived from the frames only) is superseded and kept for the record.
+
+
+    # 1. freeze: frames (unique sha256 per A/B group) + plan + versions, written BEFORE any draw
     python3 tools/audio-qa/scripts/acceptance_sample.py freeze --population <EV>/phase083/review/population \
-        --out <EV>/phase083/review/sampling --record docs/v2-phase08.3/sampling/freeze.json
-    git add docs/v2-phase08.3/sampling/freeze.json && git commit …          # the seed is now on record
+        --out <EV>/phase083/review/sampling-v2 --record docs/v2-phase08.3/sampling/freeze-v2.json
+    git add docs/v2-phase08.3/sampling/freeze-v2.json && git commit …       # frames on record before any draw
     # 2. draw: refuses unless the freeze record is committed unchanged in HEAD and the frames still hash the same
-    python3 tools/audio-qa/scripts/acceptance_sample.py draw --record docs/v2-phase08.3/sampling/freeze.json \
-        --out <EV>/phase083/review/sampling
+    python3 tools/audio-qa/scripts/acceptance_sample.py draw --record docs/v2-phase08.3/sampling/freeze-v2.json \
+        --out <EV>/phase083/review/sampling-v2 --mode preview
+    python3 tools/audio-qa/scripts/acceptance_sample.py draw --record … --out … --mode definitive --owner-phrase "<phrase>"
 
 STATUS: PROPOSAL, NOT APPROVED. Nothing here accepts any recording. The plan applies only after the technical checks and
 the calibration, and only if the owner and a qualified French reviewer approve it. A sample never proves that every
@@ -21,8 +31,8 @@ frame set restricts the same groups to the initial-pilot window (lessons dated 2
 Draw: each frame is ordered by sha256(seed | frame | group | sha256) ascending. The first n1 files are the per-group
 plan (hypergeometric, c = 0, p0, alpha per group); the first n2 >= n1 files are the simultaneous plan (Šidák-adjusted
 alpha over the k groups of the frame set). A prefix of a uniformly random order is a simple random sample, so both
-plans come from one ordering and stage 2 only extends stage 1. The seed is derived from the frame-set digest (nobody
-chooses it after seeing the files): seed = sha256("teka-p083-acceptance/1|" + framesSha256).
+plans come from one ordering and stage 2 only extends stage 1. The seed combines the frame-set digest with a value fixed
+after the freeze (the owner phrase), so nobody can choose or re-roll it after seeing the files (see v2 note above).
 """
 import argparse
 import hashlib
@@ -34,11 +44,48 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+EV_LESSONS = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/readiness/lessons-318.json")
 sys.path.insert(0, str(ROOT / "tools" / "audio-qa"))
 from teka_audio_qa import acceptance as A, risk  # noqa: E402
 
 PLAN = {"p0": 0.05, "alpha": 0.05, "c": 0, "familyAlpha": 0.05, "multiplicity": "sidak"}
 PILOT_WINDOW = ("2026-09-01", "2026-09-11")
+PREVIEW_PHRASE = "apercu-non-definitif"
+SEED_PREFIX = "teka-p083-acceptance/2|"
+CONFIGS = ["voice-profiles.json", "lexicon.json", "pronunciation-rules.json", "plus-policy.json",
+           "liaison-forbidden-scope.json", "liaison-optional-made-scope.json", "pauses.json", "prosody-presets.json",
+           "real-sounds.json", "plus-owner-statements.json"]
+
+
+def versions_record():
+    """Voice / lexicon / rules / policy / adapter identities at freeze time (NOTE 3). Any change voids the frame."""
+    cfg = ROOT / "tools" / "audio-prep" / "config"
+    out = {"configs": {}}
+    for n in CONFIGS:
+        p = cfg / n
+        if p.is_file():
+            b = p.read_bytes()
+            try:
+                j = json.loads(b)
+                ver = j.get("version") or j.get("schema") if isinstance(j, dict) else None
+            except Exception:
+                ver = None
+            out["configs"][n] = {"sha256": h(b), "version": ver}
+    git = lambda *a: subprocess.run(["git", "-C", str(ROOT)] + list(a), capture_output=True, text=True).stdout.strip()
+    out["repoHead"] = git("rev-parse", "HEAD")
+    out["adapterTree"] = {"path": "tools/audio-prep/teka_audio", "gitTree": git("rev-parse", "HEAD:tools/audio-prep/teka_audio")}
+    out["qaTree"] = {"path": "tools/audio-qa/teka_audio_qa", "gitTree": git("rev-parse", "HEAD:tools/audio-qa/teka_audio_qa")}
+    v = {}
+    for les in json.load(open(EV_LESSONS, encoding="utf-8"))["lessons"]:
+        for m in les["media"]:
+            if m["kind"] == "audio":
+                b = m.get("classBasis", "")
+                key = "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb" if "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb" in b else b[:60]
+                v[key] = v.get(key, 0) + 1
+    out["voiceOfPopulation"] = v
+    out["note"] = ("configs / adapter = this branch at freeze time; the population files were rendered earlier by the "
+                   "versions recorded in their own evidence. A frame is void if the files, the voice or these versions change.")
+    return out
 STATUS = "PROPOSAL — NOT APPROVED (owner + qualified French reviewer approval required; nothing is accepted by this file)"
 
 
@@ -97,7 +144,7 @@ def freeze(a):
         raise SystemExit("REFUSED: population.jsonl differs from its SHA256SUMS")
     items = [json.loads(l) for l in pbytes.decode().splitlines()]
     frames = {"sept-jan": build_frames(items), "pilot-0901-0911": build_frames(items, PILOT_WINDOW)}
-    body = {"schema": "teka-p083-acceptance-frames/1", "status": STATUS, "classifier": risk.VERSION,
+    body = {"schema": "teka-p083-acceptance-frames/2", "status": STATUS, "classifier": risk.VERSION,
             "populationSha256": h(pbytes), "pilotWindow": PILOT_WINDOW,
             "frameSets": {k: {"groups": v[0], "ownerDecidedExcluded": v[1]} for k, v in frames.items()}}
     fbytes = canon(body)
@@ -105,20 +152,28 @@ def freeze(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "frames.json").write_bytes(fbytes)
-    seed = h(("teka-p083-acceptance/1|" + fsha).encode())
     plans = {}
     for k, (fr, _) in frames.items():
         sizes, kk, a_sim = plan_sizes(fr, PLAN)
         plans[k] = {"groups": sizes, "k": kk, "perGroupAlpha": PLAN["alpha"], "simultaneousPerGroupAlpha": a_sim,
                     "n1Total": sum(v["n1"] for v in sizes.values()), "n2Total": sum(v["n2"] for v in sizes.values()),
                     "frameTotal": sum(v["N"] for v in sizes.values())}
-    rec = {"schema": "teka-p083-acceptance-freeze/1", "status": STATUS,
+    rec = {"schema": "teka-p083-acceptance-freeze/2", "status": STATUS,
+           "supersedes": {"record": "docs/v2-phase08.3/sampling/freeze.json (v1)",
+                          "reason": "independent review #2: classifier 1.1.0 (MAJOR-1, MINOR-1) and the speech-stream adoption "
+                                    "change the population; the v1 seed was derivable from the frames alone (MINOR-3); v1 "
+                                    "recorded no voice / lexicon / rules / adapter versions (NOTE 3)"},
            "frozenAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "classifier": risk.VERSION, "populationSha256": h(pbytes), "framesFile": str(out / "frames.json"),
-           "framesSha256": fsha, "seedDerivation": 'sha256("teka-p083-acceptance/1|" + framesSha256)', "seed": seed,
+           "framesSha256": fsha,
+           "seedDerivation": 'sha256("teka-p083-acceptance/2|" + framesSha256 + "|" + ownerPhrase)',
+           "ownerPhrase": "NOT YET GIVEN: typed by the owner when approving the plan, after this freeze; a definitive draw is refused without it",
+           "previewPhrase": PREVIEW_PHRASE,
+           "versions": versions_record(),
            "ordering": "ascending sha256(seed + '|' + frameSet + '|' + group + '|' + sha256)",
            "plan": PLAN, "plans": plans,
-           "rules": ["population and frames frozen before any draw; seed derived from the frame digest, recorded here",
+           "rules": ["population and frames frozen before any draw; the definitive seed needs the owner phrase given after the freeze",
+                     "a PREVIEW draw (public phrase) is never the sample and never counts for acceptance",
                      "no file is excluded from a frame because it is difficult; owner-decided bytes are listed apart",
                      "every sampled file is listened in full by a qualified francophone; failures and « unsure » kept",
                      "c = 0: any defect stops acceptance of the group; a systematic defect escalates the whole group and "
@@ -128,8 +183,8 @@ def freeze(a):
     rp = Path(a.record)
     rp.parent.mkdir(parents=True, exist_ok=True)
     rp.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("frozen: frames %s seed %s… sept-jan n1=%d n2=%d frame=%d; pilot n1=%d n2=%d frame=%d" % (
-        fsha[:16], seed[:16], plans["sept-jan"]["n1Total"], plans["sept-jan"]["n2Total"], plans["sept-jan"]["frameTotal"],
+    print("frozen: frames %s %s sept-jan n1=%d n2=%d frame=%d; pilot n1=%d n2=%d frame=%d" % (
+        fsha[:16], "(seed needs the owner phrase)", plans["sept-jan"]["n1Total"], plans["sept-jan"]["n2Total"], plans["sept-jan"]["frameTotal"],
         plans["pilot-0901-0911"]["n1Total"], plans["pilot-0901-0911"]["n2Total"], plans["pilot-0901-0911"]["frameTotal"]))
 
 
@@ -153,29 +208,45 @@ def order_key(seed, fs, g, sha):
 
 def draw(a):
     rec = json.load(open(a.record, encoding="utf-8"))
+    if rec.get("schema") != "teka-p083-acceptance-freeze/2":
+        raise SystemExit("REFUSED: freeze record is not v2 (v1 is superseded)")
+    if a.mode == "definitive":
+        if not a.owner_phrase or len(a.owner_phrase.strip()) < 8 or a.owner_phrase.strip() == PREVIEW_PHRASE:
+            raise SystemExit("REFUSED: a definitive draw needs the owner phrase (>= 8 characters, not the preview phrase)")
+        phrase = a.owner_phrase.strip()
+        target = Path(a.out) / "sample-definitive.json"
+        if target.exists():
+            raise SystemExit("REFUSED: a definitive draw already exists (no re-roll): " + str(target))
+    else:
+        phrase = PREVIEW_PHRASE
+        target = Path(a.out) / "sample-preview.json"
     ok, info = committed(a.record)
     if not ok and not a.allow_uncommitted:
         raise SystemExit("REFUSED: " + info + " (commit the freeze record before drawing)")
     fbytes = Path(rec["framesFile"]).read_bytes()
     if h(fbytes) != rec["framesSha256"]:
         raise SystemExit("REFUSED: frames.json changed since the freeze")
-    if h(("teka-p083-acceptance/1|" + rec["framesSha256"]).encode()) != rec["seed"]:
-        raise SystemExit("REFUSED: seed does not follow its recorded derivation")
+    seed = h((SEED_PREFIX + rec["framesSha256"] + "|" + phrase).encode())
     frames = json.loads(fbytes)
+    popf = Path(rec["framesFile"]).parent.parent / "population" / "population.jsonl"
+    if h(popf.read_bytes()) != rec["populationSha256"]:
+        raise SystemExit("REFUSED: population.jsonl changed since the freeze (populationSha256)")
     pop = {}
-    for line in open(Path(rec["framesFile"]).parent.parent / "population" / "population.jsonl", encoding="utf-8"):
+    for line in open(popf, encoding="utf-8"):
         it = json.loads(line)
         pop.setdefault(it["sha256"], []).append(it)
-    out = {"schema": "teka-p083-acceptance-sample/1", "status": STATUS, "freezeRecord": str(Path(a.record).resolve()),
+    kind = "DEFINITIVE" if a.mode == "definitive" else "PREVIEW — NOT THE SAMPLE (public phrase; never counts for acceptance)"
+    out = {"schema": "teka-p083-acceptance-sample/2", "drawKind": kind, "mode": a.mode, "status": STATUS,
+           "freezeRecord": str(Path(a.record).resolve()), "phrase": phrase,
            "freezeCommit": info if ok else "UNCOMMITTED (test run only)", "framesSha256": rec["framesSha256"],
-           "seed": rec["seed"], "plan": rec["plan"], "drawnAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "seed": seed, "populationSha256": rec["populationSha256"], "plan": rec["plan"], "drawnAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "frameSets": {}}
     for fs, body in frames["frameSets"].items():
         plans = rec["plans"][fs]
         gs = {}
         for g, shas in body["groups"].items():
             p = plans["groups"][g]
-            ordered = sorted(shas, key=lambda s: order_key(rec["seed"], fs, g, s))[:p["n2"]]
+            ordered = sorted(shas, key=lambda s: order_key(seed, fs, g, s))[:p["n2"]]
             rows = []
             for i, s in enumerate(ordered, 1):
                 its = pop[s]
@@ -196,8 +267,11 @@ def draw(a):
     o = Path(a.out)
     o.mkdir(parents=True, exist_ok=True)
     b = json.dumps(out, ensure_ascii=False, indent=1).encode()
-    (o / "sample-manifest.json").write_bytes(b)
-    (o / "SHA256SUMS").write_text("%s  frames.json\n%s  sample-manifest.json\n" % (h(fbytes), h(b)), encoding="utf-8")
+    target.write_bytes(b)
+    sums = o / "SHA256SUMS"
+    lines = [l for l in (sums.read_text().splitlines() if sums.exists() else []) if not l.endswith((" frames.json", " " + target.name))]
+    lines += ["%s  frames.json" % h(fbytes), "%s  %s" % (h(b), target.name)]
+    sums.write_text("\n".join(sorted(set(lines))) + "\n", encoding="utf-8")
     for fs, v in out["frameSets"].items():
         print("%s: k=%d stage1 %d, stage2 %d of %d frame files" % (fs, v["k"], v["n1Total"], v["n2Total"], v["frameTotal"]))
 
@@ -213,6 +287,8 @@ def main(argv=None):
     d.add_argument("--record", required=True)
     d.add_argument("--out", required=True)
     d.add_argument("--allow-uncommitted", action="store_true", help="tests only; the manifest is then marked UNCOMMITTED")
+    d.add_argument("--mode", choices=["preview", "definitive"], required=True)
+    d.add_argument("--owner-phrase", help="definitive draw only: the phrase the owner typed when approving the plan")
     a = ap.parse_args(argv)
     (freeze if a.cmd == "freeze" else draw)(a)
 

@@ -65,9 +65,26 @@ class Classifier(unittest.TestCase):
         # « plus » routed but never verified: never B
         self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f))["category"], "C")
 
+    def test_plus_conflicting_evidence_is_C(self):
+        # MINOR-1: 08.1 aligner inserted a consonant on « plus » (LR-PLUS-*) while the verifier says PASS -> C
+        f = [F("unreliable_category", subcats=["plus"]), F("phone_added", reason="(mot sensible : LR-PLUS-PAUSE)", codes=["LR-PLUS-PAUSE"])]
+        pl = {"acoustic": "PASS", "owner_question": False, "liaison_context": False}
+        c = risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f, plus=pl))
+        self.assertEqual(c["category"], "C")
+        self.assertIn("C.plus:conflicting_evidence", c["reasons"])
+        f2 = [F("unreliable_category", subcats=["plus"]), F("phone_substituted", codes=["LR-PLUS-LOCUTION-VARIATION"])]
+        self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f2, plus=pl))["category"], "C")
+        # a phone_missing on « plus » with PASS is not a conflict of that kind (verifier measures the consonant)
+        f3 = [F("unreliable_category", subcats=["plus"]), F("phone_missing", codes=["LR-PLUS-PAUSE"])]
+        self.assertEqual(risk.classify(facts(qa_status="HUMAN_REVIEW_REQUIRED", findings=f3, plus=pl))["group"], "B-PLUS")
+
     def test_C_sources(self):
         self.assertEqual(risk.classify(facts(kind="regen_bound", regen={"decision": "AUTO_PASS"}))["category"], "C")
         self.assertEqual(risk.classify(facts(superseded_by_regen=True))["category"], "C")
+        self.assertEqual(risk.classify(facts(superseded_by_adopted=True))["category"], "C")
+        c = risk.classify(facts(kind="adopted", owner_current="accepter", qa_status=None))
+        self.assertEqual(c["category"], "C")
+        self.assertIn("C.adopted_owner_accepted_render", c["reasons"])
         self.assertEqual(risk.classify(facts(owner_current="refuser"))["category"], "C")
         self.assertEqual(risk.classify(facts(owner_current="a_regenerer"))["category"], "C")
         self.assertEqual(risk.classify(facts(qa_status="AUTO_FAIL"))["category"], "C")
@@ -84,7 +101,20 @@ class Classifier(unittest.TestCase):
         self.assertEqual(risk.classify(facts(findings=[F("human_form", "human", codes=["LR-ONOMATOPOEIA"])]))["category"], "D")
         self.assertEqual(risk.classify(facts(findings=[F("unreliable_category", subcats=["letter_name"])]))["category"], "D")
         self.assertEqual(risk.classify(facts(objective="LAN.PHON.GS.02", role="prompt"))["category"], "D")
-        self.assertEqual(risk.classify(facts(objective="LAN.PHON.GS.02", role="positive"))["category"], "A")
+        # 1.1.0 (MAJOR-1): every role of a scored phonology / letter / sound activity is D
+        for role in ("intro", "prompt", "help", "retry", "positive"):
+            c = risk.classify(facts(objective="LAN.PHON.GS.02", role=role, qa_status="HUMAN_REVIEW_REQUIRED",
+                                    findings=[F("unreliable_category", subcats=["number"])]))
+            self.assertEqual(c["category"], "D", role)
+            self.assertIn("D.scored_sound_id:LAN.PHON:" + role, c["reasons"])
+        self.assertEqual(risk.classify(facts(objective="ART.SND.MS.01", role="retry", activity_kind="sort_by_group"))["category"], "D")
+        self.assertEqual(risk.classify(facts(objective="LAN.LET.GS.03", role="help"))["category"], "D")
+        # every LAN.ARTIC clip is D, whatever the activity kind (minimal-pair prompts in guided practice)
+        for kind in ("guided_practice", "listen_and_choose"):
+            c = risk.classify(facts(objective="LAN.ARTIC.GS.01", role="prompt", activity_kind=kind,
+                                    qa_status="HUMAN_REVIEW_REQUIRED", findings=[F("phone_missing")]))
+            self.assertEqual((c["category"], c["group"]), ("D", "D-FULL"))
+            self.assertIn("D.articulation:prompt", c["reasons"])
         self.assertEqual(risk.classify(facts(objective="LAN.PHON.GS.02", activity_kind="guided_practice", role="prompt"))["category"], "A")
         c = risk.classify(facts(kind="regen_bound", registry_category="syllable", regen={"decision": "FOCUSED_REVIEW"}))
         self.assertEqual(c["category"], "D")                 # D wins over C, C reason kept
@@ -96,6 +126,37 @@ class Classifier(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertIn(a["category"], risk.CATEGORY_ORDER)
         self.assertEqual(a["group"], "B-LIA-MIS")
+
+
+POP = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/population/population.jsonl")
+
+
+@unittest.skipUnless(POP.is_file(), "evidence population not present")
+class CitedExamples(unittest.TestCase):
+    """Independent review #2 examples, on the rebuilt population (classifier 1.1.0)."""
+    @classmethod
+    def setUpClass(cls):
+        import json
+        cls.p = {}
+        for line in open(POP, encoding="utf-8"):
+            it = json.loads(line)
+            cls.p[it["key"]] = it
+
+    def test_population_is_current_classifier(self):
+        self.assertTrue(all(i["classifier"] == risk.VERSION for i in self.p.values()))
+
+    def test_major1_examples_are_D(self):
+        for k in ("MED2-OCT-V-GS-1022-1-RETRY@1", "MED2-OCT-V-GS-1022-2-HELP@1", "MED2-OCT-V-GS-1022-2-POS@1",
+                  "MED2-OCT-V-GS-1022-2-RETRY@1", "MED2-OCT-V-GS-1016-1-PROMPT@1", "MED2-OCT-V-GS-1022-3-PROMPT@1",
+                  "MED2-DEC-V-GS-1215-3-PROMPT@1"):
+            self.assertIn(k, self.p)
+            self.assertEqual(self.p[k]["category"], "D", k)
+
+    def test_minor1_examples_are_C(self):
+        for k in ("MED2-OCT-V-PS-1009-3-INTRO@1", "MED2-JAN-V-GS-0112-1-PROMPT@1"):
+            self.assertEqual(self.p[k]["category"], "C", k)
+            self.assertIn("C.plus:conflicting_evidence", self.p[k]["reasons"])
+        self.assertEqual(self.p["MED2-P04-VOICE-GS-0910-A2-INTRO@1"]["category"], "C")   # owner-accepted, still C (conflict)
 
 
 class Stats(unittest.TestCase):

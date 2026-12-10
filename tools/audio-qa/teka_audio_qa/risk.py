@@ -17,6 +17,8 @@ reads audio and never decides acceptance: it only routes. A category is not a ve
 Input: one ``facts`` dict per item (built by ``scripts/risk_population.py`` from the 08.1/08.2 evidence):
 
     kind                 "current" (referenced by a lesson edition) | "regen_bound" (bound 08.2 regenerated version)
+                         | "adopted" (owner-accepted 08.2 test render adopted byte-identical as a new version, p083)
+    superseded_by_adopted bool: an adopted owner-accepted version replaces this version in its lesson slot
     superseded_by_regen  bool: a bound regenerated version replaces this current version in its lesson slot
     regen_failed_all     bool: every regeneration attempt of this slot failed (never bound)
     registry_category    str|None   (sound registry category of the lesson media)
@@ -32,7 +34,10 @@ Input: one ``facts`` dict per item (built by ``scripts/risk_population.py`` from
     regen                None | {decision: AUTO_PASS|FOCUSED_REVIEW|FAIL, plus_verdicts: [..], intended_verified: bool|None}
 """
 
-VERSION = "teka-risk-classifier/1.0.0 (p083, 2026-12-10)"
+VERSION = "teka-risk-classifier/1.1.0 (p083, 2026-12-10)"
+# 1.1.0 (independent review #2): MAJOR-1 every role of a scored LAN.PHON / LAN.LET / ART.SND activity and every
+#        LAN.ARTIC clip is D; MINOR-1 conflicting automatic « plus » evidence (LR-PLUS phone_added / phone_substituted
+#        finding while the verifier says PASS) is C.
 
 CATEGORY_ORDER = ("D", "C", "B", "A")
 CATEGORY_LABEL = {
@@ -51,7 +56,7 @@ D_SENSITIVE_CODES = {"LR-LETTER-NAME"}
 # scored sound identification: the child's scored answer depends on hearing a sound, a letter name or a phoneme
 SOUND_ID_OBJECTIVES = ("LAN.PHON.", "LAN.LET.", "ART.SND.")
 SCORED_KINDS = {"listen_and_choose", "sort_by_group", "order_sequence"}
-SOUND_ID_ROLES = {"intro", "prompt"}
+ARTIC_OBJECTIVES = ("LAN.ARTIC.",)          # articulation: model syllables / minimal pairs, any activity kind
 
 OWNER_NEGATIVE = {"refuser", "a_regenerer", "a_corriger"}
 OWNER_POSITIVE = {"accepter", "correct"}
@@ -109,9 +114,10 @@ def reasons_of(facts):
             if c in D_SENSITIVE_CODES:
                 r.add("D.sensitive_word:" + c)
     obj = facts.get("objective") or ""
-    if obj.startswith(SOUND_ID_OBJECTIVES) and facts.get("activity_kind") in SCORED_KINDS \
-            and facts.get("role") in SOUND_ID_ROLES:
-        r.add("D.scored_sound_id:" + obj.rsplit(".", 2)[0] + ":" + facts.get("role"))
+    if obj.startswith(SOUND_ID_OBJECTIVES) and facts.get("activity_kind") in SCORED_KINDS:
+        r.add("D.scored_sound_id:" + obj.rsplit(".", 2)[0] + ":" + (facts.get("role") or "?"))
+    if obj.startswith(ARTIC_OBJECTIVES):
+        r.add("D.articulation:" + (facts.get("role") or "?"))
     # ---- C signals
     if facts.get("kind") == "regen_bound":
         r.add("C.regenerated")
@@ -122,6 +128,10 @@ def reasons_of(facts):
             r.add("C.regen_request_not_verified")
     if facts.get("superseded_by_regen"):
         r.add("C.superseded_by_regen")
+    if facts.get("superseded_by_adopted"):
+        r.add("C.superseded_by_adopted")
+    if facts.get("kind") == "adopted":
+        r.add("C.adopted_owner_accepted_render")
     if facts.get("regen_failed_all"):
         r.add("C.regen_failed_all_attempts")
     oc = facts.get("owner_current")
@@ -175,6 +185,8 @@ def reasons_of(facts):
             elif c.startswith("LR-PLUS"):
                 if not pl:
                     r.add("C.plus:not_verified")
+                elif cat in ("phone_added", "phone_substituted") and pl.get("acoustic") == "PASS":
+                    r.add("C.plus:conflicting_evidence")
             else:
                 r.add("B.sensitive_word")
     if pl and pl.get("acoustic") == "PASS" and not pl.get("liaison_context") and not pl.get("owner_question"):
