@@ -198,7 +198,7 @@ Tests:
 
 ```
 docs/v2-phase08.3/tools/run-reconciliation.sh <new out dir> [adoption.json] [routing-fixes.json]
-python3 -I docs/v2-phase08.3/tools/make-r5-candidates.py --bind <r3 bind> --adoption <adoption.json> --lessons <lessons-318> --out <new dir>
+python3 -I docs/v2-phase08.3/tools/make-r5-candidates.py --bind <r3 bind> --adoption <adoption.json> --lessons <lessons-318> --owner-export <owner export> --out <new dir>
 ```
 
 - The driver checks both ambiguity lists against their sources (`--check`) before it runs.

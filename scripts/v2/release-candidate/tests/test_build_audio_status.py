@@ -22,11 +22,22 @@ class StatusTest(unittest.TestCase):
                 json.dump(doc, fh)
         return p
 
-    def build(self, binding, adoption=None, fixes=None):
+    def export(self, decisions):
+        """An owner export file (schema teka-v2-listening-082-decisions/1) and its sha256."""
+        p = self.f({"schema": "teka-v2-listening-082-decisions/1", "role": "owner",
+                    "files": [{"sha256": s, "decision": d} for s, d in decisions]})
+        return p, hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+    def build(self, binding, adoption=None, fixes=None, export="default", export_sha=None):
         lessons = self.f({"lessons": [{"media": [{"id": "A", "version": 1, "sha256": h("A1")}, {"id": "B", "version": 1, "sha256": h("B1")}]}]})
         argv = ["--whatif", self.f([], ".jsonl"), "--binding", self.f(binding), "--lessons", lessons, "--out", os.path.join(self.d, "out%d.json" % self.n)]
         if adoption:
             argv += ["--adoption", self.f(adoption)]
+            if export == "default":
+                export = self.export([(h("B3"), "accepter"), (h("B9"), "accepter")])
+            if export is not None:
+                path, digest = export
+                argv += ["--owner-export", path, "--owner-export-sha256", export_sha or digest]
         if fixes:
             argv += ["--routing-fixes", self.f(fixes)]
         code = B.main(argv)
@@ -63,6 +74,21 @@ class StatusTest(unittest.TestCase):
     def test_one_new_ref_two_byte_sets_refused(self):
         ad = {"schema": "teka-v2-p083-adoption/1", "rows": [{"ref": "B@1", "candidateSha256": h("B9"), "adoptedVersion": "B@2", "ownerDecision": "accepter"}]}
         self.assertEqual(self.build(self.BIND, adoption=ad)[0], 2)
+
+    def test_adoption_checked_against_the_owner_export_itself_review6_minor3(self):
+        ad = {"schema": "teka-v2-p083-adoption/1", "rows": [{"ref": "B@1", "candidateSha256": h("B3"), "adoptedVersion": "B@3", "ownerDecision": "accepter"}]}
+        self.assertEqual(self.build(self.BIND, adoption=ad)[0], 0)
+        # no owner export given: refused (the adoption file's ownerDecision alone is not trusted)
+        self.assertEqual(self.build(self.BIND, adoption=ad, export=None)[0], 2)
+        # an export that is not the pinned one (sha256 mismatch): refused
+        self.assertEqual(self.build(self.BIND, adoption=ad, export_sha="0" * 64)[0], 2)
+        # the export does not accept these exact bytes (other sha accepted, or this sha refused too): refused
+        self.assertEqual(self.build(self.BIND, adoption=ad, export=self.export([(h("B4"), "accepter")]))[0], 2)
+        self.assertEqual(self.build(self.BIND, adoption=ad, export=self.export([(h("B3"), "accepter"), (h("B3"), "refuser")]))[0], 2)
+        self.assertEqual(self.build(self.BIND, adoption=ad, export=self.export([(h("B3"), "refuser")]))[0], 2)
+        # a non-owner export: refused
+        p = self.f({"schema": "teka-v2-listening-082-decisions/1", "role": "educator", "files": [{"sha256": h("B3"), "decision": "accepter"}]})
+        self.assertEqual(self.build(self.BIND, adoption=ad, export=(p, hashlib.sha256(open(p, "rb").read()).hexdigest()))[0], 2)
 
 
 if __name__ == "__main__":

@@ -24,33 +24,69 @@ import sys
 SCHEMA = "teka-v2-ambiguous-refs/1"
 
 
-def scan(roots):
+RECORD_DIR = re.compile(r"^(media-root|local-art|audio-ws)[^/]*$")
+
+
+def record_file(dirpath, name):
+    """A JSON record file outside manifest.json (review #6 MINOR-1): any *.json directly inside a media-root*,
+    local-art* or audio-ws* directory (or its out/ subdirectory). The Python environment under audio-ws/py is ignored."""
+    if not name.endswith(".json") or name == "manifest.json":
+        return False
+    parts = dirpath.replace(os.sep, "/").split("/")
+    if "py" in parts or "node_modules" in parts:
+        return False
+    return bool(RECORD_DIR.match(parts[-1]) or (parts[-1] == "out" and len(parts) > 1 and RECORD_DIR.match(parts[-2])))
+
+
+def entries(doc):
+    if isinstance(doc, list):
+        return doc
+    if isinstance(doc, dict):
+        for key in ("assets", "records"):
+            if isinstance(doc.get(key), list):
+                return doc[key]
+    return None
+
+
+def scan(roots, records=True):
+    """ref -> sha256 -> {file digest}; ref -> kind; manifest digests; record-file digests; (ref, sha) -> eligibilities.
+
+    manifest.json files anywhere under the roots (assets[] or a bare list), plus, with records=True, JSON record files
+    in media-root*/local-art*/audio-ws* directories (assets[], records[] or a bare list of {mediaId, version, sha256})."""
     shas = collections.defaultdict(lambda: collections.defaultdict(set))
-    kinds, manifests = {}, []
+    kinds, manifests, record_files = {}, [], []
+    elig = collections.defaultdict(set)
     for root in roots:
         for dirpath, _dirs, files in os.walk(root):
-            if "manifest.json" not in files:
-                continue
-            p = os.path.join(dirpath, "manifest.json")
-            if os.path.getsize(p) > 20 * 1024 * 1024:
-                continue
-            try:
-                with open(p, "rb") as handle:
-                    raw = handle.read()
-                doc = json.loads(raw)
-            except (OSError, ValueError):
-                continue
-            assets = doc.get("assets") if isinstance(doc, dict) else (doc if isinstance(doc, list) else None)
-            if not isinstance(assets, list):
-                continue
-            digest = hashlib.sha256(raw).hexdigest()
-            manifests.append(digest)
-            for a in assets:
-                if isinstance(a, dict) and isinstance(a.get("mediaId"), str) and isinstance(a.get("version"), int) and isinstance(a.get("sha256"), str):
-                    ref = "%s@%d" % (a["mediaId"], a["version"])
-                    shas[ref][a["sha256"]].add(digest)
-                    kinds[ref] = a.get("kind")
-    return shas, kinds, sorted(set(manifests))
+            for name in files:
+                is_manifest = name == "manifest.json"
+                if not is_manifest and not (records and record_file(dirpath, name)):
+                    continue
+                p = os.path.join(dirpath, name)
+                if os.path.getsize(p) > 20 * 1024 * 1024:
+                    continue
+                try:
+                    with open(p, "rb") as handle:
+                        raw = handle.read()
+                    doc = json.loads(raw)
+                except (OSError, ValueError):
+                    continue
+                assets = entries(doc) if not is_manifest else (doc.get("assets") if isinstance(doc, dict) else (doc if isinstance(doc, list) else None))
+                if not isinstance(assets, list):
+                    continue
+                digest = hashlib.sha256(raw).hexdigest()
+                used = False
+                for a in assets:
+                    if isinstance(a, dict) and isinstance(a.get("mediaId"), str) and isinstance(a.get("version"), int) and isinstance(a.get("sha256"), str):
+                        ref = "%s@%d" % (a["mediaId"], a["version"])
+                        shas[ref][a["sha256"]].add(digest)
+                        if a.get("kind"):
+                            kinds[ref] = a.get("kind")
+                        elig[(ref, a["sha256"])].add(a.get("releaseEligibility") or ("manifest" if is_manifest else "unstated"))
+                        used = True
+                if used:
+                    (manifests if is_manifest else record_files).append(digest)
+    return shas, kinds, sorted(set(manifests)), sorted(set(record_files)), elig
 
 
 def content_refs(content):
@@ -67,7 +103,7 @@ def build_pins(used_amb, build_roots, lessons):
     """ref -> the ONE sha256 the reviewed build roots give it, cross-checked with the lessons-318 inventory pins."""
     if not build_roots:
         return {}
-    root_shas, _k, _m = scan(build_roots)
+    root_shas = scan(build_roots, records=False)[0]
     inv = collections.defaultdict(set)
     if lessons:
         with open(lessons) as handle:
@@ -89,20 +125,30 @@ def build_pins(used_amb, build_roots, lessons):
 
 
 def build(roots, content, build_roots=(), lessons=None):
-    shas, kinds, manifests = scan(roots)
+    shas, kinds, manifests, record_files, elig = scan(roots)
     amb = {r: s for r, s in shas.items() if len(s) > 1}
     used = content_refs(content)
-    pins = build_pins(sorted(r for r in amb if r in used), build_roots, lessons)
+    used_amb = sorted(r for r in amb if r in used)
+    pins = build_pins(used_amb, build_roots, lessons)
+    # refs with at least one sha256 seen ONLY in isolated_evaluation_only records (never release-eligible bytes)
+    isolated = sorted(r for r in amb if any(elig[(r, x)] == {"isolated_evaluation_only"} for x in amb[r]))
     return {"pins": pins,
             "pinsNote": "ref -> the sha256 accepted for it: the single sha of the reviewed month build roots (the Phase "
                         "08 readiness roots), equal to the lessons-318 inventory pin where present. The package builder "
                         "refuses an edition that pins a listed ref to any other sha (historical_ambiguous_ref).",
             "schema": SCHEMA, "scope": "historical-manifests",
-            "note": "Review M1 (Phase 08.3): refs naming two or more sha256 across historical manifests. Accepted only "
-                    "where pinned by sha256; never resolved by id@version alone.",
-            "manifestsScanned": len(manifests), "manifestSha256": manifests, "count": len(amb),
-            "usedByContent": sorted(r for r in amb if r in used),
-            "usedByContentByKind": dict(sorted(collections.Counter(kinds.get(r) or "unknown" for r in amb if r in used).items())),
+            "note": "Review M1 (Phase 08.3), extended by review #6 MINOR-1: refs naming two or more sha256 across "
+                    "historical manifest.json files AND media-root/local-art/audio-ws JSON records. Accepted only where "
+                    "pinned by sha256; never resolved by id@version alone. NOT HERMETIC: the list depends on the "
+                    "evidence tree scanned; --check fails (exit 1) when new records change it, so the build gate "
+                    "fails closed until the list is regenerated and reviewed.",
+            "manifestsScanned": len(manifests), "manifestSha256": manifests,
+            "recordFilesScanned": len(record_files), "recordFileSha256": record_files,
+            "count": len(amb),
+            "usedByContent": used_amb,
+            "usedByContentByKind": dict(sorted(collections.Counter(kinds.get(r) or "unknown" for r in used_amb).items())),
+            "refusedUnpinned": sorted(r for r in used_amb if r not in pins),
+            "withIsolatedEvaluationOnlyBytes": isolated,
             "refs": {r: sorted(amb[r]) for r in sorted(amb)}}
 
 
@@ -126,11 +172,13 @@ def main(argv=None):
         with os.fdopen(fd, "w") as handle:
             handle.write(text(doc))
         print(json.dumps({"out": a.out, "count": doc["count"], "usedByContent": len(doc["usedByContent"]),
-                          "byKind": doc["usedByContentByKind"], "manifests": doc["manifestsScanned"]}))
+                          "byKind": doc["usedByContentByKind"], "manifests": doc["manifestsScanned"],
+                          "recordFiles": doc["recordFilesScanned"], "pins": len(doc["pins"]),
+                          "refusedUnpinned": len(doc["refusedUnpinned"])}))
         return 0
     with open(a.check) as handle:
         old = json.load(handle)
-    same = old["refs"] == doc["refs"] and old["usedByContent"] == doc["usedByContent"] and old.get("pins") == doc["pins"]
+    same = all(old.get(k) == doc[k] for k in ("refs", "usedByContent", "pins", "refusedUnpinned", "withIsolatedEvaluationOnlyBytes"))
     print(json.dumps({"check": a.check, "identical": same, "count": doc["count"]}))
     return 0 if same else 1
 

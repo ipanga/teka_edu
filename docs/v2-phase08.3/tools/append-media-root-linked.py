@@ -10,6 +10,11 @@ Same append-only rules as docs/v2-phase07d1/content/tools/append-media-root.py (
 and every base file is re-hashed against its manifest; each added id@version must be ABSENT from the base and above
 every base version of that id; bytes must hash to the recorded sha256; base assets kept unchanged and in order, then
 the added entries (releaseEligibility isolated_evaluation_only). <new dir> must not exist. Nothing is published.
+
+Review #6 MINOR-4: a hard link shares its inode, so the derived root and the reviewed evidence are the SAME files.
+Before the root is renamed into place, every file in it, linked media and manifest alike, is made read-only (chmod
+a-w). The mode belongs to the inode, so the evidence originals become read-only too. That is intended: they are
+evidence, and no tool may rewrite them through either name. A tool that needs a writable copy must copy, never link.
 """
 import hashlib, json, os, shutil, sys
 from pathlib import Path
@@ -65,6 +70,8 @@ def main(base, out, *adds):
     doc = dict(man)
     doc["assets"] = assets + [e for e, _ in new]
     (tmp / "manifest.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for p in tmp.iterdir():  # MINOR-4: shared inodes are evidence -> read-only through every name
+        os.chmod(p, p.stat().st_mode & ~0o222)
     tmp.rename(out)
     print(json.dumps({"base": str(base), "baseManifestSha256": sha(base / "manifest.json"), "out": str(out),
                       "manifestSha256": sha(out / "manifest.json"), "added": len(new)}))

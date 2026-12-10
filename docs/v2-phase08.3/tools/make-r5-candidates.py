@@ -4,7 +4,11 @@ OWNER-ACCEPTED adopted version (speech stream adoption.json) moved to that versi
 bytes). Proposal/evidence only: output goes to a new directory outside the repository, never into content/.
 
     python3 -I make-r5-candidates.py --bind <r3 bind dir> --adoption <adoption.json> --lessons <lessons-318.json>
-        --out <new dir>
+        --owner-export <owner export.json> --out <new dir>
+
+Review #6 MINOR-3: the adoption file's ownerDecision is not trusted alone. Every adopted row must be accepted
+(« accepter », not also refused) on exactly its candidate sha256 in the owner export FILE. That file's sha256 must equal
+the pinned build_audio_status.OWNER_EXPORT_SHA256 (0823dbc0…). Any mismatch exits non-zero before anything is written.
 
 For each adopted row (adoptedVersion set; the 2026-09-03 pilot refs are left to the edition-3 source):
   * every lesson of lessons-318 that pins <mediaId>@<from> is taken from the r3 binding when it is bound there, else from
@@ -30,7 +34,7 @@ def sha(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    for k in ("--bind", "--adoption", "--lessons", "--out"):
+    for k in ("--bind", "--adoption", "--lessons", "--owner-export", "--out"):
         ap.add_argument(k, required=True)
     a = ap.parse_args()
     if os.path.exists(a.out):
@@ -40,9 +44,17 @@ def main():
     adir = os.path.dirname(os.path.abspath(a.adoption))
     lessons = json.load(open(a.lessons))["lessons"]
     rows = [r for r in adoption["rows"] if r.get("adoptedVersion") and not r["mediaId"].startswith("MED2-PILOT-")]
+    sys.path.insert(0, os.path.join(REPO, "scripts", "v2", "release-candidate"))
+    import build_audio_status as BAS
+    try:
+        accepted = BAS.owner_acceptances(a.owner_export)
+    except BAS.Refused as e:
+        sys.exit("REFUSED: %s" % e)
     for r in rows:
         if r.get("ownerDecision") != "accepter":
             sys.exit("adopted without owner acceptance: %s" % r["adoptedVersion"])
+        if r.get("candidateSha256") not in accepted:
+            sys.exit("REFUSED: the owner export does not accept %s (%s)" % (r["adoptedVersion"], str(r.get("candidateSha256"))[:12]))
     man = {m: {(x["mediaId"], x["version"]): x for x in json.load(open(os.path.join(p, "manifest.json")))["assets"]} for m, p in ROOTS.items()}
     files, adds, changes, binds = {}, {}, [], []
     # start from the r3 binding
