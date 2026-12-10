@@ -7,7 +7,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -164,6 +164,26 @@ describe("media store install (MH-2: append-only, never overwrite)", () => {
     expect(r.out.code).toBe("store_entry_conflict");
     expect(snapshot(store)).toEqual(before);
     expect(readdirSync(store).some((n) => n.startsWith(".partial-"))).toBe(false);
+  }, 60_000);
+
+  it("refuses (store_entry_conflict) an existing entry holding a symlink, even to identical bytes, and changes nothing", () => {
+    const store = path.join(work, "store-s");
+    mkdirSync(store);
+    const first = install(pkgV1, store);
+    const entry = path.join(store, String(first.out.mediaManifestSha256));
+    const audio = readdirSync(entry).find((n) => n.endsWith(".mp3"))!;
+    const outside = path.join(work, "outside-same-bytes.mp3");
+    writeFileSync(outside, readFileSync(path.join(entry, audio)));
+    chmodSync(entry, 0o755);
+    rmSync(path.join(entry, audio));
+    symlinkSync(outside, path.join(entry, audio));
+    chmodSync(entry, 0o555);
+    const before = snapshot(store);
+    const r = install(pkgV1, store);
+    expect(r.code).toBe(1);
+    expect(r.out.code).toBe("store_entry_conflict");
+    expect(snapshot(store)).toEqual(before);
+    expect(lstatSync(path.join(entry, audio)).isSymbolicLink()).toBe(true);
   }, 60_000);
 
   it("refuses an existing release-<sha256>.json with other bytes", () => {

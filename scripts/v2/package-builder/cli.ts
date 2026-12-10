@@ -233,6 +233,8 @@ async function install(argv: readonly string[]) {
   const same = () => {
     const have = readdirSync(entry).sort();
     if (have.join("\n") !== [...names].sort().join("\n")) return false;
+    // a symlink (or anything but a regular file) inside an entry is never accepted as "the same bytes" (review NOTE)
+    if (!have.every((n) => lstatSync(path.join(entry, n)).isFile())) throw new BuildRefused("store_entry_conflict", "an entry holds a symlink or a non-regular file");
     return names.every((n) => sha256(readFileSync(path.join(entry, n))) === sha256(readFileSync(path.join(dir, n))));
   };
   try {
