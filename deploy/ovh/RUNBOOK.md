@@ -321,8 +321,9 @@ below is authorised by this document: each needs the owner's own act and, for th
    **Later release (R45, Phase 08.2; kit change NOT installed on WEB, NOT authorized; needs the owner's dated P1
    amendment, `docs/v2-phase08/readiness/RELEASE-MODE-PROPOSAL.md`).** Same command with
    `--release-scope subsequent-ovh-production --replaces-release <sha of the current release> --replaces-image <its
-   image ID>`, both values read by the owner from WEB `status` ("recorded current: teka image=… release=…"), and a
-   statement naming the first 12 hex of **both** commits. `--release-scope` is required (never defaulted). The writer
+   image ID> --expected-final-tag <last migration of this release, e.g. 0031_v2_not_assessed>`, the first two read by
+   the owner from WEB `status` ("recorded current: teka image=… release=…"), and a statement naming the first 12 hex
+   of **both** commits. `--expected-final-tag` is required for this scope (optional for the first scope) and signed. `--release-scope` is required (never defaulted). The writer
    also requires GitHub's compare to say the new commit is strictly **ahead** of the replaced release (behind 0).
    It refuses unless all of the following hold:
    - The release branch head is **exactly that SHA** under the ruleset above.
@@ -367,6 +368,15 @@ recorded as current (first release only).
 - `subsequent-ovh-production`: refused unless `current` is exactly `replaces.release_sha` / `replaces.web_image_id`.
   A record therefore cannot be replayed onto another state (after a later deploy or a rollback it no longer matches),
   and it still lasts at most 24 h and is single-use per action.
+- **After a rollback to legacy** (no Teka release recorded as current any more), the only scope that matches the host
+  is `first-ovh-production` again. A first-scope record then becomes valid for a new release, but only as a **fresh
+  record with a fresh owner signature**: any earlier first-scope record is already consumed (single use) or expired.
+
+**Signed final migration tag (R45 review MINOR-1).** `expected_final_tag` is recorded at `load` in the evidence as
+`EXPECTED_FINAL_TAG` (`none` when the record has none) and checked again at `deploy` against the re-verified record.
+`teka-dbops.sh migrator <sha> … -- migrate …` then refuses, before any container starts, unless the operator-typed
+arguments carry exactly one `--expect-final-tag` equal to it; subsequent-scope evidence without it is refused. Other
+`run.ts` commands are unaffected; evidence without the key keeps `run.ts`'s own required `--expect-final-tag` check.
 `rollback` is unchanged and never gated by the scope (one level only: after a later release, the target is the
 release it replaced). If a record expires between `migrate` and `deploy`, the owner signs a fresh record for the same
 commit, dry-runs and repeats `load` (an already loaded commit is accepted again), re-runs `verify`, then `deploy`;
