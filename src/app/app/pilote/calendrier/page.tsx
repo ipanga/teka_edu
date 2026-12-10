@@ -86,7 +86,15 @@ export default async function V2CalendarPage({ searchParams }: { searchParams: P
         <h1>Calendrier</h1>
         {data ? (
           <p className="lede">
-            Aujourd’hui : <strong>{pilotDayFr(data.today)}</strong>
+            {data.programme ? (
+              <>
+                Programme pilote, jour {data.programme.pilotDay} sur {data.programme.pilotDays} : leçon du <strong>{pilotDayFr(data.today)}</strong>
+              </>
+            ) : (
+              <>
+                Aujourd’hui : <strong>{pilotDayFr(data.today)}</strong>
+              </>
+            )}
             {selected?.grade ? ` · ${selected.name}, ${GRADE_LABEL_FR[selected.grade]}` : ""}
           </p>
         ) : null}

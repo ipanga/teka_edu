@@ -323,8 +323,22 @@ export const pilotChildViewWire = z
     childId: z.string().regex(UUID_RE),
     /** False: the pilot is switched off in the database (toggles, catalog). Nothing else is meaningful then. */
     enabled: z.boolean(),
-    /** "calendar": the household's real DRC civil day (invited households); "fixture": the packaged test day. */
-    date: z.object({ day: isoCivilDate, source: z.enum(["fixture", "calendar"]) }),
+    /**
+     * "calendar": the household's real DRC civil day (invited households); "fixture": the packaged test day; "programme"
+     * (TEKA-V2-P09A, migration 0032): the lesson date of the household's pilot day N of M in the pilot programme window.
+     */
+    date: z.object({
+      day: isoCivilDate,
+      source: z.enum(["fixture", "calendar", "programme"]),
+      programme: z
+        .object({
+          pilotDay: z.number().int().min(1).max(366),
+          pilotDays: z.number().int().min(1).max(366),
+          firstLessonDate: isoCivilDate,
+          lastLessonDate: isoCivilDate,
+        })
+        .optional(),
+    }),
     /** canWrite: may open runs and send transitions (owner, record grant). canEnroll: may place the child (owner only). */
     access: z.object({ canWrite: z.boolean(), canEnroll: z.boolean() }),
     placement: pilotPlacementWire,

@@ -102,6 +102,10 @@ export type TargetFacts = {
   notAssessedJournal: "absent" | "reviewed" | "hash_mismatch" | "unreadable";
   /** Whether teka_v2_pilot.attempt_not_assessed (the only object of 0031 a catalog read can tie to the journal) exists. */
   notAssessedTable: boolean;
+  /** Migration journal fact for 0032 (V2_PILOT_PROGRAMME_MIGRATION), same meaning (Phase 09-A, pilot programme). */
+  pilotProgrammeJournal: "absent" | "reviewed" | "hash_mismatch" | "unreadable";
+  /** Whether teka_v2_release.pilot_programme (the only object of 0032) exists. */
+  pilotProgrammeTable: boolean;
 };
 
 /** Read-only facts about the connected target. pg_control_system() may be revoked on a hardened cluster: handled. */
@@ -144,6 +148,8 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
   const superadminJournal = await journalFact(V2_SUPERADMIN_MIGRATION);
   const notAssessedJournal = await journalFact(V2_NOT_ASSESSED_MIGRATION);
   const notAssessed = await c.query<{ present: boolean }>("select pg_catalog.to_regclass('teka_v2_pilot.attempt_not_assessed') is not null as present");
+  const pilotProgrammeJournal = await journalFact(V2_PILOT_PROGRAMME_MIGRATION);
+  const programme = await c.query<{ present: boolean }>("select pg_catalog.to_regclass('teka_v2_release.pilot_programme') is not null as present");
   const roles = await c.query<TargetFacts["roles"][number]>(`
     select rolname as name, rolcanlogin as login, rolsuper as superuser, rolcreaterole as createrole, rolcreatedb as createdb,
            rolreplication as replication, rolbypassrls as bypassrls, rolinherit as inherit, rolconnlimit as connlimit
@@ -172,6 +178,8 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
     superadminJournal,
     notAssessedJournal,
     notAssessedTable: notAssessed.rows[0]?.present === true,
+    pilotProgrammeJournal,
+    pilotProgrammeTable: programme.rows[0]?.present === true,
   };
 }
 
@@ -197,6 +205,14 @@ export const V2_SUPERADMIN_MIGRATION = {
 export const V2_NOT_ASSESSED_MIGRATION = {
   createdAt: 1797500000000,
   hash: "d436cf7c8a191477db9af71436e95079370920cd4de88ad662c57f4abe86034d",
+} as const;
+/**
+ * Journal identity of 0032_v2_pilot_programme (Phase 09-A): one table in teka_v2_release (no new schema, so the reviewed
+ * schema sets are unchanged). The table must exist iff the journal records the reviewed 0032.
+ */
+export const V2_PILOT_PROGRAMME_MIGRATION = {
+  createdAt: 1797600000000,
+  hash: "7bc5d0cc4d2469d596ef3171c87c6361ebc7d85b3af412fc18f3febba1931c23",
 } as const;
 /**
  * The reviewed V2 schema sets, sorted: post-0026..0029, and post-0030 (Phase 07-D: before this, a database at the 0030 head
@@ -233,6 +249,12 @@ export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | 
   if (f.notAssessedTable && f.notAssessedJournal !== "reviewed") issues.push("teka_v2_pilot.attempt_not_assessed is present but the journal does not record the reviewed 0031");
   if (!f.notAssessedTable && f.notAssessedJournal === "reviewed") issues.push("the journal records 0031 but teka_v2_pilot.attempt_not_assessed is absent");
   if (f.notAssessedJournal === "reviewed" && f.superadminJournal !== "reviewed") issues.push("the journal records 0031 without the reviewed 0030");
+  // 0032 (Phase 09-A): teka_v2_release.pilot_programme present iff the journal records the reviewed 0032; never without 0031.
+  if (f.pilotProgrammeJournal === "unreadable" && f.notAssessedJournal !== "unreadable") issues.push("migration journal is not readable");
+  if (f.pilotProgrammeJournal === "hash_mismatch") issues.push("migration journal records 0032 with an unreviewed hash");
+  if (f.pilotProgrammeTable && f.pilotProgrammeJournal !== "reviewed") issues.push("teka_v2_release.pilot_programme is present but the journal does not record the reviewed 0032");
+  if (!f.pilotProgrammeTable && f.pilotProgrammeJournal === "reviewed") issues.push("the journal records 0032 but teka_v2_release.pilot_programme is absent");
+  if (f.pilotProgrammeJournal === "reviewed" && f.notAssessedJournal !== "reviewed") issues.push("the journal records 0032 without the reviewed 0031");
   if (schemas === "v1") {
     if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
   } else {

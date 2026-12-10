@@ -58,7 +58,7 @@ const readyWith = (x: { schema_release: string | null; v2_objects: number | null
     v2Objects: x.v2_objects,
   });
 
-describe("R05: the production readiness probe requires the V2 migrations 0024-0031", () => {
+describe("R05: the production readiness probe requires the V2 migrations 0024-0032", () => {
   let t: TestDb;
   let folder: string;
   beforeAll(async () => {
@@ -70,10 +70,10 @@ describe("R05: the production readiness probe requires the V2 migrations 0024-00
     await t?.drop();
   });
 
-  it("the journal prefix ends at the legacy marker 0023 and 8 V2 migrations follow it", () => {
+  it("the journal prefix ends at the legacy marker 0023 and 9 V2 migrations follow it", () => {
     expect(V1_PREFIX).toBe(24);
     expect(journal.entries.length - V1_PREFIX).toBe(V2_REQUIRED_OBJECTS.length);
-    expect(V2_REQUIRED_OBJECTS.length).toBe(8);
+    expect(V2_REQUIRED_OBJECTS.length).toBe(9);
   });
 
   it("at 0023 (production's recorded head): legacy marker unchanged, 0 V2 objects, NOT ready for this build", async () => {
@@ -83,10 +83,10 @@ describe("R05: the production readiness probe requires the V2 migrations 0024-00
     expect(readyWith(x)).toBe(false);
   });
 
-  it("after migrate 0024-0031 (8 applied): every V2 object present, ready; the legacy marker still reads 0023", async () => {
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 8, total: 32 });
+  it("after migrate 0024-0032 (9 applied): every V2 object present, ready; the legacy marker still reads 0023", async () => {
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 9, total: 33 });
     const x = await probeAs(t.appUrl);
-    expect(x).toMatchObject({ schema_release: "0023_production_purpose", v2_objects: 8 });
+    expect(x).toMatchObject({ schema_release: "0023_production_purpose", v2_objects: 9 });
     expect(readyWith(x)).toBe(true);
   });
 
@@ -96,16 +96,16 @@ describe("R05: the production readiness probe requires the V2 migrations 0024-00
     try {
       await admin.query("alter table teka_v2_pilot.attempt_not_assessed rename to attempt_not_assessed_r05_away");
       const x = await probeAs(t.appUrl);
-      expect(x.v2_objects).toBe(7);
+      expect(x.v2_objects).toBe(8);
       expect(readyWith(x)).toBe(false);
       await admin.query("alter table teka_v2_pilot.attempt_not_assessed_r05_away rename to attempt_not_assessed");
-      expect((await probeAs(t.appUrl)).v2_objects).toBe(8);
+      expect((await probeAs(t.appUrl)).v2_objects).toBe(9);
       // Catalog only: a session without USAGE on any V2 schema still reads the same count (no permission error).
       await admin.query("begin");
       await admin.query("create role teka_test_r05_nousage nologin");
       await admin.query("set local role teka_test_r05_nousage");
       const r = await admin.query<{ v2_objects: number }>(`select ${V2_OBJECTS_SQL} as v2_objects`);
-      expect(r.rows[0]!.v2_objects).toBe(8);
+      expect(r.rows[0]!.v2_objects).toBe(9);
       await admin.query("rollback");
     } finally {
       await admin.end();

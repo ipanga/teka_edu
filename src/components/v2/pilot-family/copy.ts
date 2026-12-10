@@ -122,6 +122,8 @@ export const FAMILY_COPY = {
   childProfile: "Modifier le profil",
   fixtureDay: (day: string) => `Jour affiché : ${day}.`,
   schoolDay: (day: string) => `Aujourd’hui : ${day}`,
+  // TEKA-V2-P09A: pilot programme (lessons of a fixed window, whatever today's date).
+  programmeDay: (n: number, of: number, day: string) => `Programme pilote, jour ${n} sur ${of} : leçon du ${day}`,
   calendarLink: "Calendrier",
   progressLink: "Progression",
   libraryLink: "Bibliothèque",

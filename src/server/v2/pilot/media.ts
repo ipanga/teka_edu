@@ -68,7 +68,8 @@ import { normalizeUuid } from "../../services/ids";
 import { v2CatalogReadable } from "../application/lookup";
 import { canUseV2Foundations, canUseV2Release } from "../feature";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
-import { pilotClock } from "../release/clock";
+import { pilotClock, type PilotClock } from "../release/clock";
+import { programmeLessonDate } from "../release/programme";
 
 /* ------------------------------------------------------------------ constants */
 
@@ -764,8 +765,13 @@ async function childRoute(tx: ContextTx, scope: { householdId: string; childId: 
   return { calendarVersionId: e.calendar_profile_version_id, gradeCode: e.grade_code, startDate: e.start_date, config: parsed.data };
 }
 
-/** The request's day when the route's calendar makes it an eligible day on or after the start date (as family.ts). */
-function routeDay(route: MediaRoute, day: string | null): string | null {
+/**
+ * The request's day when the route's calendar makes it an eligible day on or after the start date (as family.ts);
+ * programme (TEKA-V2-P09A): the lesson date of the household's pilot day, exactly as family.ts pilotDayFor.
+ */
+function routeDay(route: MediaRoute, clock: PilotClock): string | null {
+  if (clock.mode === "canonical" && clock.programme) return programmeLessonDate(expandCalendar(route.config), clock.programme);
+  const day = clock.day;
   if (day === null) return null;
   if (route.startDate !== null && day < route.startDate) return null;
   const d = calendarDayOn(expandCalendar(route.config), day);
@@ -802,7 +808,7 @@ export async function pilotMediaGrant(tx: ContextTx, scope: { householdId: strin
   if (!route) return null;
 
   const rows: PilotMediaEditionRow[] = [];
-  const day = routeDay(route, clock.day);
+  const day = routeDay(route, clock);
   if (day) {
     const v = await tx.execute<PilotMediaEditionRow>(sql`
       select ${editionCols}

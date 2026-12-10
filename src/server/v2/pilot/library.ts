@@ -80,7 +80,9 @@ type Scope = { childId: string; householdId: string; enrollmentId: string; editi
 async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: string | null = null): Promise<Scope | null> {
   const { gradeCode, calendar, source } = view.placement;
   // The view is enabled only for an admitted request; its date is that request's server-decided day.
-  const canonical = view.date.source === "calendar";
+  // TEKA-V2-P09A: a programme day is canonical too (its day is the lesson date of the household's pilot day).
+  const canonical = view.date.source !== "fixture";
+  const programme = view.date.source === "programme" ? (view.date.programme ?? null) : null;
   const selected = view.date.day;
   if (!view.enabled || source !== "v2_enrollment" || gradeCode === null || calendar === null) return null;
 
@@ -103,10 +105,13 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: st
   // Canonical: every eligible day of the school year up to today, including before a late enrollment (optional
   // catch-up in the library; nothing is recorded or marked completed for it). Fixture: every eligible day of the calendar
   // version (no month list) from the start date.
-  const days = canonical
+  const days = programme
+    ? // Programme: only the window's days up to the pilot day's lesson date (never outside the window, never later).
+      eligibleDates(expanded).filter((day) => day >= programme.firstLessonDate && day <= selected && day <= programme.lastLessonDate)
+    : canonical
     ? eligibleDates(expanded).filter((day) => day <= selected)
     : eligibleDates(expanded).filter((day) => day <= selected && (route.start_date === null || day >= route.start_date));
-  const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [], vacation: (date) => isVacationLearningDay(expanded, date), expanded, startDate: route.start_date };
+  const scope: Scope = { childId: view.childId, householdId: route.household_id, enrollmentId: route.enrollment_id, editions: [], vacation: (date) => isVacationLearningDay(expanded, date), expanded, startDate: programme ? null : route.start_date };
 
   const columns = sql`e.id::text as id, e.lesson_key, e.version_no, e.grade_code, e.assignment_date::text as assignment_date, e.content, e.activity_count,
            (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok`;
@@ -267,7 +272,14 @@ export type PilotCalendarDay = {
    */
   lessons: { lessonVersionId: string; titleFr: string; domain: LibraryDomainCode; status: "new" | "in-progress" | "completed"; doneEarlier: boolean; notAssessed: number; assessed: number }[];
 };
-export type PilotCalendarView = { enabled: boolean; gradeCode: "PS" | "MS" | "GS" | null; today: string; days: PilotCalendarDay[] };
+export type PilotCalendarView = {
+  enabled: boolean;
+  gradeCode: "PS" | "MS" | "GS" | null;
+  today: string;
+  days: PilotCalendarDay[];
+  /** TEKA-V2-P09A: the pilot programme's day N of M when `today` is a programme lesson date (else absent). */
+  programme?: { pilotDay: number; pilotDays: number };
+};
 
 type RunRow = { edition_id: string; runs: number; completed: boolean; started: boolean; best_done: number; not_assessed: number; assessed: number; activity_count: number; last_at: string | null; first_done_at: string | null };
 
@@ -342,7 +354,8 @@ export async function pilotCalendarView(tx: ContextTx, actor: Identity, childId:
       lessons: d.date <= today ? (byDate.get(d.date) ?? []) : [],
     };
   });
-  return { enabled: true, gradeCode: view.placement.gradeCode, today, days };
+  const p = view.date.programme;
+  return { enabled: true, gradeCode: view.placement.gradeCode, today, days, ...(p ? { programme: { pilotDay: p.pilotDay, pilotDays: p.pilotDays } } : {}) };
 }
 
 export type PilotProgressLesson = {

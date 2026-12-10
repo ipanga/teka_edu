@@ -38,7 +38,7 @@ export type ReadinessFacts = {
 };
 
 /**
- * Phase 08 (gate R05): the V2 migrations 0024-0031 never change the LEGACY marker above, so the marker alone cannot see a
+ * Phase 08 (gate R05): the V2 migrations 0024-0032 never change the LEGACY marker above, so the marker alone cannot see a
  * database where they are missing. This build's code needs them (ROLLBACK.md: never run 07-D.1+ code on a database
  * without 0031), so a production readiness probe also requires ONE characteristic object of EACH of those migrations,
  * read from the catalog only (pg_class / pg_proc + pg_namespace: readable by any role, no USAGE needed, no table read).
@@ -56,6 +56,7 @@ export const V2_REQUIRED_OBJECTS = [
   { migration: "0029_v2_security_admin", kind: "function", schema: "teka_v2_pilot", name: "edition_event_step_up" },
   { migration: "0030_v2_superadmin_console", kind: "table", schema: "teka_superadmin", name: "media_review_event" },
   { migration: "0031_v2_not_assessed", kind: "table", schema: "teka_v2_pilot", name: "attempt_not_assessed" },
+  { migration: "0032_v2_pilot_programme", kind: "table", schema: "teka_v2_release", name: "pilot_programme" },
 ] as const;
 
 const SQL_IDENT = /^[a-z][a-z0-9_]{0,62}$/;

@@ -28,8 +28,9 @@ describe("migration 0023: the exact reviewed file, its journal entry and snapsho
 
   it("the journal appends exactly 0023 after 0022 (historical S3 pin; frozen since the 2026-11-21 release); its snapshot is 0022's schema with a new id chained to it", () => {
     const all = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    // V2 Phase 05-B appends 0026, V2 Phase 06 0027, V2 Phase 07-B.1 0028, V2 Phase 07-C 0029 and 0030, V2 Phase 07-D.1 0031; the historical prefix ends at 0025.
-    expect(all).toHaveLength(32);
+    // V2 Phase 05-B appends 0026, V2 Phase 06 0027, V2 Phase 07-B.1 0028, V2 Phase 07-C 0029 and 0030, V2 Phase 07-D.1 0031,
+    // V2 Phase 09-A 0032; the historical prefix ends at 0025.
+    expect(all).toHaveLength(33);
     const j = all.slice(0, 26);
     expect(j[25]!.tag).toBe("0025_v2_pilot");
     // V2 Phase 02 appends exactly ONE additive entry (0024, pinned in the block below), V2 Phase 03 exactly ONE more
@@ -81,7 +82,7 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     const j = journal();
     expect(Object.keys(j).sort()).toEqual(["dialect", "entries", "version"]);
     expect([j.version, j.dialect]).toEqual(["7", "postgresql"]);
-    expect(j.entries).toHaveLength(32);
+    expect(j.entries).toHaveLength(33);
     expect(j.entries[26]!.tag).toBe("0026_v2_release");
     expect(j.entries[26]!.when).toBeGreaterThan(j.entries[25]!.when);
     expect(j.entries[27]!.tag).toBe("0027_v2_calendar_learning_days");
@@ -92,6 +93,8 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     expect(j.entries[30]!.tag).toBe("0030_v2_superadmin_console");
     expect(j.entries[31]!.tag).toBe("0031_v2_not_assessed");
     expect(j.entries[31]!.when).toBeGreaterThan(j.entries[30]!.when);
+    expect(j.entries[32]!.tag).toBe("0032_v2_pilot_programme");
+    expect(j.entries[32]!.when).toBeGreaterThan(j.entries[31]!.when);
     expect(j.entries[29]!.when).toBeGreaterThan(j.entries[28]!.when);
     j.entries.forEach((e, i) => expect([i, Object.keys(e).sort(), e.idx, e.version, e.breakpoints]).toEqual([i, ["breakpoints", "idx", "tag", "version", "when"], i, "7", true]));
     const e = tail()!;
@@ -107,20 +110,24 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
     expect(j.entries.filter((x) => x.tag.startsWith("0025_"))).toHaveLength(1);
   });
 
-  it("the migration folder holds exactly the 32 journal SQL files and the 32 snapshots 0000-0031 (0024 chained to 0023, 0025 to 0024, 0026 to 0025, 0027 to 0026, 0028 to 0027, 0029 to 0028, 0030 to 0029, 0031 to 0030, all ids unique)", () => {
+  it("the migration folder holds exactly the 33 journal SQL files and the 33 snapshots 0000-0032 (0024 chained to 0023, 0025 to 0024, 0026 to 0025, 0027 to 0026, 0028 to 0027, 0029 to 0028, 0030 to 0029, 0031 to 0030, 0032 to 0031, all ids unique)", () => {
     const tags = journal().entries.map((e) => e.tag);
     const files = readdirSync(path.join(ROOT, M)).filter((f) => f.endsWith(".sql")).sort();
     expect(files).toEqual(tags.map((t) => `${t}.sql`).sort());
     const snaps = readdirSync(path.join(ROOT, M, "meta")).filter((f) => f.endsWith("_snapshot.json")).sort();
     // 0026_snapshot.json is required like every other entry's; this fails until it is added.
-    expect(snaps).toHaveLength(32);
+    expect(snaps).toHaveLength(33);
     expect(snaps).toEqual(tags.map((t) => `${t.slice(0, 4)}_snapshot.json`).sort());
     type Snap = { id: string; prevId: string; version: string; dialect: string; tables: Record<string, unknown> };
     const all = snaps.map((f) => JSON.parse(read(`${M}meta/${f}`)) as Snap);
     const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
     for (const s of all) expect([s.id, UUID.test(s.id), UUID.test(s.prevId), s.version, s.dialect]).toEqual([s.id, true, true, "7", "postgresql"]);
-    expect(new Set(all.map((s) => s.id)).size).toBe(32);
-    const [s23, s24, s25, s26, s27, s28, s29, s30, s31] = all.slice(23) as [Snap, Snap, Snap, Snap, Snap, Snap, Snap, Snap, Snap];
+    expect(new Set(all.map((s) => s.id)).size).toBe(33);
+    const [s23, s24, s25, s26, s27, s28, s29, s30, s31, s32] = all.slice(23) as [Snap, Snap, Snap, Snap, Snap, Snap, Snap, Snap, Snap, Snap];
+    // 0032 (TEKA-V2-P09A) adds exactly one table, teka_v2_release.pilot_programme (drizzle-kit generated), chained.
+    expect(s32.prevId).toBe(s31.id);
+    expect(Object.keys(s32.tables).sort()).toEqual([...Object.keys(s31.tables), "teka_v2_release.pilot_programme"].sort());
+    for (const [name, table] of Object.entries(s31.tables)) expect([name, s32.tables[name]]).toEqual([name, table]);
     // 0031 (TEKA-V2-P07D.1, TD-32) adds exactly one table, teka_v2_pilot.attempt_not_assessed (drizzle-kit generated), chained.
     expect(s31.prevId).toBe(s30.id);
     expect(Object.keys(s31.tables).sort()).toEqual([...Object.keys(s30.tables), "teka_v2_pilot.attempt_not_assessed"].sort());
@@ -279,7 +286,7 @@ describe("readiness: production facts and bounded probing", () => {
       { purposeClass: null },
       { schemaRelease: null },
       { schemaRelease: "0024_future" },
-      // Phase 08 R05: a database without every V2 migration object (0024-0031) is not ready for this build.
+      // Phase 08 R05: a database without every V2 migration object (0024-0032) is not ready for this build.
       { v2Objects: null },
       { v2Objects: 0 },
       { v2Objects: V2_REQUIRED_OBJECTS.length - 1 },
@@ -294,7 +301,8 @@ describe("readiness: production facts and bounded probing", () => {
     expect(V2_REQUIRED_OBJECTS.map((o) => o.migration)).toEqual(entries.slice(24).map((e) => e.tag));
     for (const o of V2_REQUIRED_OBJECTS) {
       const code = read(`${M}${o.migration}.sql`);
-      const rx = new RegExp(`\\bCREATE\\s+${o.kind === "table" ? "TABLE" : "FUNCTION"}\\s+"?${o.schema}"?\\."?${o.name}"?\\s*\\(`, "i");
+      // 0032 creates its table with IF NOT EXISTS (idempotent, shape-checked right after).
+      const rx = new RegExp(`\\bCREATE\\s+${o.kind === "table" ? "TABLE(?:\\s+IF\\s+NOT\\s+EXISTS)?" : "FUNCTION"}\\s+"?${o.schema}"?\\."?${o.name}"?\\s*\\(`, "i");
       expect([o.migration, rx.test(code)]).toEqual([o.migration, true]);
       // No earlier migration creates it: presence really means "this migration ran".
       for (const e of entries.slice(0, entries.findIndex((x) => x.tag === o.migration))) expect([e.tag, o.name, rx.test(read(`${M}${e.tag}.sql`))]).toEqual([e.tag, o.name, false]);
@@ -487,7 +495,8 @@ describe("the production operator command line (run-lib.ts)", () => {
     // owner-authorized release adopts them).
     // TEKA-V2-P07C appends 0030 (local Superadmin console; prepared only, production runbooks unchanged).
     // TEKA-V2-P07D.1 appends 0031 (not-assessed side table, TD-32; prepared only, production runbooks unchanged).
-    expect(last).toBe("0031_v2_not_assessed");
+    // TEKA-V2-P09A appends 0032 (pilot programme table; prepared only, production runbooks unchanged).
+    expect(last).toBe("0032_v2_pilot_programme");
     expect(read("scripts/db/production/run.ts")).toContain("planMigrationTarget(journal, await readApplied(client), cmd.expectFinalTag, cmd.acceptChangedApplied)");
   });
 

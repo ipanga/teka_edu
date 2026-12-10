@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONFIRM_VARIABLE, MIGRATOR_SECRET_FILE, V2_NOT_ASSESSED_MIGRATION, V2_SUPERADMIN_MIGRATION, ProductionDbError, readMigratorSettings, targetIssues, type TargetFacts } from "../../scripts/db/production/production-db";
+import { CONFIRM_VARIABLE, MIGRATOR_SECRET_FILE, V2_NOT_ASSESSED_MIGRATION, V2_PILOT_PROGRAMME_MIGRATION, V2_SUPERADMIN_MIGRATION, ProductionDbError, readMigratorSettings, targetIssues, type TargetFacts } from "../../scripts/db/production/production-db";
 
 const CA = readFileSync(new URL("../fixtures/production-pki/test-ca.pem", import.meta.url), "utf8");
 const PW = "Migrator-password-0123456789abcdef";
@@ -29,6 +29,8 @@ const good = (): TargetFacts => ({
   superadminJournal: "absent",
   notAssessedJournal: "absent",
   notAssessedTable: false,
+  pilotProgrammeJournal: "absent",
+  pilotProgrammeTable: false,
   roles: [
     { name: "teka_app", login: true, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: 12 },
     { name: "teka_authz", login: false, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: -1 },
@@ -233,6 +235,43 @@ describe("attempt_not_assessed tied to the 0031 journal row", () => {
     f.extraSchemas = ["teka_v2", "teka_v2_pilot", "teka_v2_release"];
     f.schemaDetails = f.schemaDetails.slice(0, 3);
     expect(targetIssues(f, null, "v2-final")).toContain("the journal records 0031 without the reviewed 0030");
+  });
+});
+
+// Phase 09-A: migration 0032 adds the table teka_v2_release.pilot_programme (no schema). Tied to the reviewed 0032 row.
+describe("pilot_programme tied to the 0032 journal row", () => {
+  const at0031 = (journal: TargetFacts["pilotProgrammeJournal"], table: boolean): TargetFacts => {
+    const names = ["teka_v2", "teka_v2_pilot", "teka_v2_release", "teka_superadmin"];
+    const f = good();
+    f.extraSchemas = [...names];
+    f.schemaDetails = names.map((name) => ({ name, owner: "teka_migrator", appCreate: false, publicCreate: false, publicUsage: false }));
+    f.superadminJournal = "reviewed";
+    f.notAssessedJournal = "reviewed";
+    f.notAssessedTable = true;
+    f.pilotProgrammeJournal = journal;
+    f.pilotProgrammeTable = table;
+    return f;
+  };
+  it("pins the journal identity to the reviewed 0032 SQL and _journal.json (after 0031)", () => {
+    const sql = readFileSync(new URL("../../src/server/db/migrations/0032_v2_pilot_programme.sql", import.meta.url));
+    expect(createHash("sha256").update(sql).digest("hex")).toBe(V2_PILOT_PROGRAMME_MIGRATION.hash);
+    const journal = JSON.parse(readFileSync(new URL("../../src/server/db/migrations/meta/_journal.json", import.meta.url), "utf8")) as { entries: { tag: string; when: number }[] };
+    expect(journal.entries.find((e) => e.tag === "0032_v2_pilot_programme")?.when).toBe(V2_PILOT_PROGRAMME_MIGRATION.createdAt);
+    expect(V2_PILOT_PROGRAMME_MIGRATION.createdAt).toBeGreaterThan(V2_NOT_ASSESSED_MIGRATION.createdAt);
+  });
+  it("accepts 0031 without the table and the reviewed 0032 with it", () => {
+    expect(targetIssues(at0031("absent", false), null, "v2-final")).toEqual([]);
+    expect(targetIssues(at0031("reviewed", true), null, "v2-final")).toEqual([]);
+  });
+  it("refuses a stray table, 0032 without its table, an unreviewed hash, an unreadable journal and 0032 without 0031", () => {
+    expect(targetIssues(at0031("absent", true), null, "v2-final")).toContain("teka_v2_release.pilot_programme is present but the journal does not record the reviewed 0032");
+    expect(targetIssues(at0031("reviewed", false), null, "v2-final")).toContain("the journal records 0032 but teka_v2_release.pilot_programme is absent");
+    expect(targetIssues(at0031("hash_mismatch", true), null, "v2-final")).toContain("migration journal records 0032 with an unreviewed hash");
+    expect(targetIssues(at0031("unreadable", false), null, "v2-final")).toContain("migration journal is not readable");
+    const f = at0031("reviewed", true);
+    f.notAssessedJournal = "absent";
+    f.notAssessedTable = false;
+    expect(targetIssues(f, null, "v2-final")).toContain("the journal records 0032 without the reviewed 0031");
   });
 });
 

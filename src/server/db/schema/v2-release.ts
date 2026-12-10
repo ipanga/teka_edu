@@ -4,7 +4,7 @@
  * reviewed SQL (src/server/db/migrations/0026_v2_release.sql).
  */
 import { sql } from "drizzle-orm";
-import { boolean, check, foreignKey, pgSchema, smallint, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, date, foreignKey, pgSchema, smallint, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { household } from "./household";
 import { v2PilotLessonEdition } from "./v2-pilot";
 
@@ -58,5 +58,29 @@ export const v2ReleaseEditionApproval = tekaV2Release.table(
   ],
 );
 
+/**
+ * TEKA-V2-P09A (migration 0032): the date-independent pilot programme (one row, id 1; no row = the real calendar).
+ * Operator-written (migrator); teka_app reads it. src/server/v2/release/programme.ts maps a household's pilot day to a
+ * lesson date of [first_lesson_date, last_lesson_date].
+ */
+export const v2ReleasePilotProgramme = tekaV2Release.table(
+  "pilot_programme",
+  {
+    id: smallint("id").primaryKey().default(1),
+    firstLessonDate: date("first_lesson_date", { mode: "string" }).notNull(),
+    lastLessonDate: date("last_lesson_date", { mode: "string" }).notNull(),
+    startsOn: date("starts_on", { mode: "string" }).notNull(),
+    recordedBy: text("recorded_by").notNull(),
+    reference: text("reference").notNull(),
+    recordedAt: ts("recorded_at").notNull().defaultNow(),
+  },
+  (t) => [
+    check("pilot_programme_singleton", sql`${t.id} = 1`),
+    check("pilot_programme_window_check", sql`${t.firstLessonDate} <= ${t.lastLessonDate} and ${t.lastLessonDate} - ${t.firstLessonDate} <= 62`),
+    check("pilot_programme_by_check", sql`char_length(btrim(${t.recordedBy})) between 1 and 120`),
+    check("pilot_programme_reference_check", sql`char_length(btrim(${t.reference})) between 1 and 300`),
+  ],
+);
+
 /** Every teka_v2_release table, in creation order. */
-export const V2_RELEASE_TABLES = [v2ReleaseRuntimeToggle, v2ReleasePilotHousehold, v2ReleaseEditionApproval] as const;
+export const V2_RELEASE_TABLES = [v2ReleaseRuntimeToggle, v2ReleasePilotHousehold, v2ReleaseEditionApproval, v2ReleasePilotProgramme] as const;
