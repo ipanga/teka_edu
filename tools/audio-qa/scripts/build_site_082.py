@@ -145,8 +145,21 @@ def main(argv=None):
         placed.add(sha)
         sections[sec].append({"sha256": sha, "why": why})
         return True
-    # 1. owner decisions the verifier contradicts (accepted, but a form the owner rejected elsewhere was measured)
+    ACC = ("accepter", "correct")
+
+    def current(sha):  # history kept; the most recent export's decision on this sha256 is the current one
+        return pre[sha][-1]["decision"] if pre.get(sha) else None
+    # 1. owner questions: the current owner decision is « accepted », but the file was requested with another form than
+    #    the speech policy (plus-batch ownerQuestion), or the verifier measures a form the owner rejected elsewhere
+    for sha, r in sorted(plus.items()):
+        q = [o for o in r["occurrences"] if o.get("ownerQuestion") and o["verdict"] != "PASS"]
+        if q and current(sha) in ACC:
+            place("incoherences", sha, "Question : vous avez accepté ce fichier ; la règle « plus » (%s) attend %s ; "
+                  "l’outil mesure %s" % (q[0]["expectationSource"], "/".join("[%s]" % f for f in q[0]["expected"]),
+                                         ", ".join("[%s]" % (o["decided"] or "?") for o in q)))
     for r in rep:
+        if current(r["sha256"]) not in ACC:
+            continue
         for o in r["plusVerifier"]:
             lb = o.get("label") or {}
             if lb.get("tier") == "accepted-stated" and o["verdict"] == "FAIL":
@@ -173,9 +186,9 @@ def main(argv=None):
     for sha, r in sorted(plus.items()):
         if r["state"]["acousticPlus"] == "PASS":
             for o in r["occurrences"]:
-                if o["expectationSource"].startswith("owner-stated"):
-                    reps["%s · [%s] · %s" % (o["expectationSource"].split("(")[1].rstrip(")"), o["decided"],
-                                             o["context"]["kind"])].append(sha)
+                if o["expectationSource"].startswith(("owner-stated", "speech policy")):
+                    rule = o["expectationSource"].split("(", 1)[1].split(";")[0].rstrip(")")
+                    reps["%s · [%s] · %s" % (rule, o["decided"], o["context"]["kind"])].append(sha)
     for k in sorted(reps):
         cands = [s for s in reps[k] if not pre.get(s) and s not in placed]
         if cands:
@@ -195,10 +208,10 @@ def main(argv=None):
                 placed.add(sha)
     # 7. previously rejected (read-only; decisions shown, never asked again)
     for sha, ds in sorted(pre.items()):
-        if sha in meta and any(d["decision"] in ("refuser", "a_regenerer", "a_corriger") for d in ds):
+        if sha in meta and current(sha) in ("refuser", "a_regenerer", "a_corriger"):
             if sha not in placed:
                 placed.add(sha)
-                sections["deja_refuses"].append({"sha256": sha, "why": "Déjà refusé ou à regénérer"})
+                sections["deja_refuses"].append({"sha256": sha, "why": "Décision actuelle : refusé ou à regénérer (va en regénération)"})
     # 8. pedagogically sensitive sounds (letter names, syllables, « le son … »): 3 per grade, not yet decided
     by_g = defaultdict(list)
     for sha, m in sorted(meta.items()):

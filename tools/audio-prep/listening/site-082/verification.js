@@ -123,8 +123,8 @@
     var p = pres(sha);
     if (!p.length) return null;
     var box = el("div", { class: "pre" });
-    p.forEach(function (x) {
-      box.appendChild(el("p", {}, [el("strong", { text: "Déjà décidé" }), " (" + x.from + ") : " +
+    p.forEach(function (x, i) {
+      box.appendChild(el("p", {}, [el("strong", { text: i === p.length - 1 ? "Déjà décidé (décision actuelle)" : "Déjà décidé (historique)" }), " (" + x.from + ") : " +
         (x.decision ? (PRE_LABEL[x.decision] || x.decision) : "pas de décision") + (x.comment ? " — « " + x.comment + " »" : "")]));
     });
     return box;

@@ -70,13 +70,15 @@
   "HUMAN_REVIEW_REQUIRED": 238
  },
  "whatIfNotApplied": {
-  "AUTO_FAIL -> AUTO_FAIL (other critical finding)": 11,
-  "HUMAN_REVIEW_REQUIRED -> AUTO_FAIL (plus FAIL)": 81,
+  "AUTO_FAIL -> AUTO_FAIL (other critical finding)": 9,
+  "AUTO_FAIL -> AUTO_FAIL (owner refused this exact file (regeneration))": 2,
+  "HUMAN_REVIEW_REQUIRED -> AUTO_FAIL (owner refused this exact file (regeneration))": 24,
+  "HUMAN_REVIEW_REQUIRED -> AUTO_FAIL (plus FAIL)": 60,
   "HUMAN_REVIEW_REQUIRED -> AUTO_PASS (plus-only routing; every occurrence acoustically PASS; no liaison)": 16,
   "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (liaison / [plyz] context (never automated))": 1,
-  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (other review findings remain)": 123,
+  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (other review findings remain)": 122,
   "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (owner question (accepted file disagrees with policy))": 1,
-  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (plus UNCERTAIN)": 16
+  "HUMAN_REVIEW_REQUIRED -> HUMAN_REVIEW_REQUIRED (plus UNCERTAIN)": 14
  },
  "policy": {
   "inventory": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/speech/plus-inventory/plus-inventory.jsonl",

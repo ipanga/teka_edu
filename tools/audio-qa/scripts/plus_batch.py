@@ -26,6 +26,19 @@ from teka_audio_qa import decide as D, plusverify as PV  # noqa: E402
 import plus_verify as RUN  # noqa: E402
 
 
+EXPORT_ORDER = ("owner-07:teka-ecoute-07b-", "owner-07:teka-ecoute-07b1-", "owner-07:teka-ecoute-07c-", "owner-08")
+ACCEPT = {"accepter", "correct"}
+
+
+def current_owner_decision(decisions):
+    """Every decision is kept in the history; the most recent export's decision on the same sha256 is the current one
+    (exports are ordered 07-B < 07-B.1 < 07-C < 08; within one export a sha256 has one decision)."""
+    def rank(d):
+        return max((i for i, p in enumerate(EXPORT_ORDER) if d["source"].startswith(p)), default=-1)
+    ds = [d for d in decisions or [] if d.get("decision")]
+    return max(ds, key=rank)["decision"] if ds else None
+
+
 def norm_text(t):
     return " ".join(t.replace("’", "'").split())
 
@@ -75,7 +88,8 @@ def main(d, results, out, manifest=None, policy=None):
                 else:
                     exp, src = [pr["policyForm"]], "speech policy (%s; %s)" % (pr["policyRule"], pr["policyStatus"])
                     # owner accepted this exact file although it was requested with another form than the policy
-                    ownerq = c["sha256"] in (pr.get("ownerAcceptedFile") or []) and \
+                    ownerq = current_owner_decision(c.get("decisions")) in ACCEPT and \
+                        c["sha256"] in (pr.get("ownerAcceptedFile") or []) and \
                         pr.get("libraryRequestBase") != pr["policyForm"] and pr.get("ownerAgreesWithPolicy") is not True
                     if sorted(interim) != sorted(exp):
                         differs.append({"sha256": c["sha256"], "text": c["text"], "ordinal": o["ordinal"],
@@ -104,6 +118,7 @@ def main(d, results, out, manifest=None, policy=None):
                                "audioGenerated": bool(c.get("shaVerified")),
                                "acousticPlus": ac,
                                "humanReview": [x["decision"] for x in c.get("decisions", [])] or "not reviewed",
+                               "ownerCurrentDecision": current_owner_decision(c.get("decisions")),
                                "productionApproved": False},
                      "generalQaStatus": st, "occurrences": ov})
     # what-if, information only: « plus » routing replaced by the verifier
@@ -122,6 +137,11 @@ def main(d, results, out, manifest=None, policy=None):
         sev = {f["severity"] for f in others}
         base = "AUTO_FAIL" if "critical" in sev else "HUMAN_REVIEW_REQUIRED" if sev & {"review", "human"} else "AUTO_PASS"
         a = r["state"]["acousticPlus"]
+        cur = r["state"]["ownerCurrentDecision"]
+        if cur and cur not in ACCEPT:  # owner refusal / regenerate is final for this sha: regeneration, never AUTO_PASS
+            r["whatIfStatus"], r["whatIfWhy"] = "AUTO_FAIL", "owner refused this exact file (regeneration)"
+            whatif[(st, r["whatIfStatus"], r["whatIfWhy"])] += 1
+            continue
         # owner-accepted files that disagree with the policy are owner questions: never auto-FAIL into regeneration
         if a == "FAIL" and any(x["ownerQuestion"] and x["verdict"] == "FAIL" for x in r["occurrences"]):
             a = "OWNER_QUESTION"
