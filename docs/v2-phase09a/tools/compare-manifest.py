@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 09-A app stream: compares the editions the browser rig made visible for 2026-09-01..11 with the audio
-stream's pilot manifest (intended lesson per slot). Per slot: lesson key, edition number, and the set of French text
-strings (titleFr / promptFr / labelFr / textFr ...) of the source file versus the published content.
+stream's pilot manifest (intended lesson per slot). Per slot: lesson key, edition number, and French text
+strings (titleFr / promptFr / labelFr / textFr ...) of the source file (every published French string must appear in the intended source file).
 usage: compare-manifest.py <visible-window.json> <pilot-manifest.json> <out.json>"""
 import json
 import sys
@@ -36,7 +36,9 @@ for s in manifest["slots"]:
         pub = fr_strings(v["content"], set())
         row.update(publishedKey=v["key"], publishedVersion=v["version"], publishedSha256=v["sha"],
                    frStringsSource=len(src), frStringsPublished=len(pub), frOnlyInSource=len(src - pub), frOnlyInPublished=len(pub - src))
-        same = v["key"] == s["lessonKey"] and v["version"] == i.get("edition") and src == pub
+        # Source files also carry authoring-only French text (adult notes, media descriptions): every published string
+        # must come from the intended source; the source may hold more.
+        same = v["key"] == s["lessonKey"] and v["version"] == i.get("edition") and not (pub - src)
         row["result"] = "match" if same else "differs"
         ok += same
     rows.append(row)
