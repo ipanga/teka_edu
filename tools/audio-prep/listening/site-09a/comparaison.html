@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : comparaisons et choix 09-A</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="controle.css">
+<link rel="stylesheet" href="verification.css">
+<link rel="stylesheet" href="ecoute-09a.css">
+</head>
+<body data-page="comparaison">
+<a class="skip" href="#sections">Aller aux fiches</a>
+<header class="top">
+  <p class="banner banner--warn">Écoute humaine complète, fichier par fichier : une décision n’est possible qu’après
+    l’écoute de ces octets exacts dans cette page (au moins 95 % de la durée). La fin de la lecture ne crée jamais de
+    décision. Aucun agent n’a écouté ces fichiers.</p>
+  <h1>Comparaisons avant / après et choix</h1>
+  <p class="lead">Édition 3 du 2026-09-03 GS, choix COMPARE, paires « plus » [plyː], état des fichiers refusés.</p>
+  <p class="lead" id="notice"></p>
+  <nav class="nav" aria-label="Pages">
+    <a href="pilote.html">File complète du pilote</a>
+    <a href="comparaison.html" aria-current="page">Comparaisons et choix</a>
+    <a href="references.html">Références : prénoms</a>
+  </nav>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+    <label>Rôle <select id="role">
+      <option value="">— choisir —</option><option value="owner">Propriétaire (owner)</option>
+      <option value="francophone">Relecteur·rice francophone qualifié·e</option></select></label>
+    <label>Écoute avec <select id="device">
+      <option value="">— choisir —</option><option value="casque">Casque</option>
+      <option value="portable">Haut-parleurs d’ordinateur portable</option><option value="telephone">Téléphone</option>
+      <option value="autre">Autre</option></select></label>
+  </div>
+  <p class="status">Les décisions du propriétaire et celles d’un·e relecteur·rice qualifié·e sont enregistrées
+    séparément, chacune à son nom : l’une ne remplace jamais l’autre.</p>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="next-pending" class="btn">Aller au prochain fichier en attente (N)</button>
+    <button type="button" id="continuous" class="btn btn--quiet" aria-pressed="false">▶ Lecture continue des fichiers en attente (L)</button>
+    <label class="choice"><input type="checkbox" id="auto-advance" checked> Passer au suivant après une décision</label>
+  </div>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter mes décisions (JSON)</button>
+    <label class="btn btn--quiet file-btn">Importer des décisions (JSON 09-A ou 08.3)
+      <input type="file" id="import-json" accept="application/json,.json"></label>
+  </div>
+  <p class="status" id="import-status" role="status" aria-live="polite"></p>
+  <details class="keys" id="keys"><summary>Raccourcis clavier</summary>
+    <p>Ils agissent sur la fiche en cours (encadrée). Une touche maintenue enfoncée ne répète rien.</p>
+    <dl>
+      <dt><kbd>Espace</kbd></dt><dd>Écouter tout / pause</dd>
+      <dt><kbd>A</kbd></dt><dd>Accepter (seulement après l’écoute complète)</dd>
+      <dt><kbd>R</kbd></dt><dd>Refuser</dd>
+      <dt><kbd>G</kbd></dt><dd>À regénérer</dd>
+      <dt><kbd>I</kbd></dt><dd>Incertain</dd>
+      <dt><kbd>P</kbd>, <kbd>1</kbd>–<kbd>9</kbd></dt><dd>Écouter un passage signalé</dd>
+      <dt><kbd>B</kbd></dt><dd>Écouter la version « avant » (comparaison)</dd>
+      <dt><kbd>N</kbd> ou <kbd>J</kbd></dt><dd>Fichier en attente suivant</dd>
+      <dt><kbd>K</kbd></dt><dd>Fiche précédente</dd>
+      <dt><kbd>L</kbd></dt><dd>Lecture continue : marche / arrêt</dd>
+    </dl>
+  </details>
+  <nav class="nav" id="toc" aria-label="Sections"></nav>
+</header>
+<main id="sections" tabindex="-1"></main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span> · manifeste pilote
+  <span id="man-sha" class="sha"></span>.</p></footer>
+<script src="data-09a.js"></script>
+<script src="ecoute-09a.js"></script>
+</body>
+</html>
