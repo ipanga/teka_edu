@@ -68,6 +68,20 @@ A programme table the runtime role cannot read closes the clock (fail closed). I
 pages fall back to V1 instead of failing. A database without 0032 has no programme. Non-pilot households and V1 are not
 affected.
 
+Closed programme state, decided (review 13):
+
+- Lesson content is closed entirely: no plan, library, calendar lesson, write, and no lesson media, including the
+  media of lessons the child already played (history rows stay in the database and become readable again when the
+  programme opens).
+- KEPT on purpose: the mouse tutorial clips (they carry no lesson content) and the class enrollment of a not yet
+  enrolled child of an admitted household (it only records the class, so the child is ready on day 1).
+- The child page shows the existing generic notice « Les jeux ne sont pas disponibles pour le moment. Rien n’est
+  proposé aujourd’hui. ». A specific notice « Le programme pilote commence le <date> » would need the start date in
+  the wire contract and a distinct reason (not started versus empty or future window); it is listed as an owner UX
+  point, not done.
+- « jour N sur M »: M counts the window dates up to today, so for a window that straddles today M grows day by day
+  (the September pilot window is entirely past, so M stays 9).
+
 Known behaviours (documented, not changed):
 
 - Moving `starts_on` later, or re-inviting a household (a new `invited_at`), moves the pilot day back. A run already

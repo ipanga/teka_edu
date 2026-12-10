@@ -614,6 +614,19 @@ describe("programme: no servable lesson date is CLOSED, never the real calendar 
     expect(v.plans.map((p) => p.lessonVersionId)).toEqual([ps.get(FIRST)]);
   });
 
+  it("review 13: a closed programme serves no media, not even for a lesson the child already played", async () => {
+    await setProgramme(TODAY);
+    const f = await admitted("v2p.closedmedia");
+    await playAll(f.a, f.cid, ps.get(FIRST)!);
+    expect((await api.media(f.a, f.cid, DIGEST)).status).toBe(200);
+    await setProgramme(shift(TODAY, 1)); // starts_on moved to tomorrow: not open
+    expect((await api.media(f.a, f.cid, DIGEST)).status).toBe(404);
+    expect((await view(f.a, f.cid, ps.get(FIRST))).session).toBeNull();
+    expect((await attempts(f.cid)).map((x) => x.state)).toEqual(["completed"]); // history kept
+    await setProgramme(TODAY);
+    expect((await api.media(f.a, f.cid, DIGEST)).status).toBe(200);
+  });
+
   it("m1: a window without any eligible date on the child's route is closed", async () => {
     const f = await admitted("v2p.empty");
     await setProgramme(TODAY, "2026-08-01", "2026-08-20"); // before the school year: no eligible date

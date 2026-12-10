@@ -45,6 +45,15 @@ async function sql<T = any>(url: string, text: string, params: unknown[] = []): 
 }
 const migrator = <T = any>(t: string, p: unknown[] = []) => sql<T>(process.env.RIG_MIGRATOR_URL!, t, p);
 const admin = <T = any>(t: string, p: unknown[] = []) => sql<T>(process.env.RIG_ADMIN_URL!, t, p);
+/** The operator's programme write (PILOT-ACCESS.md section 3): every column and the trace, never a partial update. */
+const setProgramme = (startsOn: string) =>
+  migrator(
+    `insert into teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference)
+     values (1, date '2026-09-01', date '2026-09-11', $1::date, 'FICTIF rig 09-A', 'FICTIF rig 09-A (local, disposable)')
+     on conflict (id) do update set first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date,
+       starts_on = excluded.starts_on, recorded_by = excluded.recorded_by, reference = excluded.reference, recorded_at = now()`,
+    [startsOn],
+  );
 
 async function mailLink(request: APIRequestContext, to: string): Promise<string> {
   let link: string | null = null;
@@ -341,7 +350,7 @@ test("pilot journey on the canonical rig: account, children, programme day, play
     if (back.getUTCDay() !== 0 && back.getUTCDay() !== 6) n++;
   }
   const startDay = back.toISOString().slice(0, 10);
-  await migrator("update teka_v2_release.pilot_programme set starts_on = $1::date", [startDay]);
+  await setProgramme(startDay);
   await migrator("update teka_v2_release.pilot_household set invited_at = ($1::date)::timestamp at time zone 'Africa/Kinshasa' where household_id = $2", [startDay, hid]);
   const later = (await apiGet(page, gsBase)).body;
   const want3 = expected.find((x) => x.grade === "GS" && x.date === "2026-09-03");
@@ -361,7 +370,7 @@ test("pilot journey on the canonical rig: account, children, programme day, play
     soft(day3.complete === "complete", "day 3: GS edition 3 run not complete");
   }
   note("later_day", day3);
-  await migrator("update teka_v2_release.pilot_programme set starts_on = $1::date", [kin]);
+  await setProgramme(kin);
   await migrator("update teka_v2_release.pilot_household set invited_at = now() where household_id = $1", [hid]);
 
   /* 10. viewports: phone 390x844, tablets 820x1180 and 1024x1366: no horizontal overflow, play control visible */

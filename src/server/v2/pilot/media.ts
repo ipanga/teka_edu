@@ -809,6 +809,9 @@ export async function pilotMediaGrant(tx: ContextTx, scope: { householdId: strin
 
   const rows: PilotMediaEditionRow[] = [];
   const day = routeDay(route, clock);
+  // TEKA-V2-P09A (review 13): a programme with no servable day (not started, empty or future window) is CLOSED, as the
+  // child view: no media at all, history included.
+  if (!day && clock.mode === "canonical" && clock.programme) return null;
   if (day) {
     const v = await tx.execute<PilotMediaEditionRow>(sql`
       select ${editionCols}
