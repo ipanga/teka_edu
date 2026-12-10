@@ -84,7 +84,8 @@ def binding_rows(b, label, pin):
 def adoption_rows(doc, label, pin):
     """Accepted shapes (refused otherwise, with the expected fields named):
     {schema: <contains "adoption">, adopted|adoptions|files: [{sha256, newRef, replacesRef|originalRef|itemRef|testRef}]}
-    or the speech stream's teka-v2-p083-adoption/1: rows[{ref, candidateSha256, adoptedVersion|null, ownerDecision}]
+    or the speech stream's teka-v2-p083-adoption/1 (and --routing-fixes teka-v2-p083-routing-fixes/1: statusFixes
+    AUTO_PASS -> FOCUSED_REVIEW applied to the bound row with the same newRef and sha256; never toward less caution): rows[{ref, candidateSha256, adoptedVersion|null, ownerDecision}]
     testRef is the 08.2 comparison name « <id>-at-<v>__<variant> » (replaced ref <id>@<v>)."""
     need(isinstance(doc, dict) and "adoption" in str(doc.get("schema", "")), "%s: not an adoption document" % label)
     items = next((doc[k] for k in ("adopted", "adoptions", "files", "rows") if isinstance(doc.get(k), list)), None)
@@ -117,6 +118,7 @@ def main(argv=None):
     p.add_argument("--binding", action="append", required=True)
     p.add_argument("--lessons", required=True)
     p.add_argument("--adoption", action="append", default=[])
+    p.add_argument("--routing-fixes", action="append", default=[])
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
     try:
@@ -129,6 +131,19 @@ def main(argv=None):
             files += binding_rows(json.load(open(path)), path, pin)
         for path in a.adoption:
             files += adoption_rows(json.load(open(path)), path, pin)
+        for path in a.routing_fixes:
+            doc = json.load(open(path))
+            need(doc.get("schema") == "teka-v2-p083-routing-fixes/1", "%s: not a routing-fixes document" % path)
+            for fx in doc.get("statusFixes") or []:
+                # only toward MORE caution (AUTO_PASS -> FOCUSED_REVIEW); the row must exist with the same newRef AND sha256
+                need(fx.get("from") == "AUTO_PASS" and fx.get("to") in STATUS and STATUS[fx["to"]] != "AUTO_PASS",
+                     "%s: %s is not a fix toward more caution" % (path, fx.get("newRef")))
+                hit = [f for f in files if f.get("newRef") == fx.get("newRef") and f["sha256"] == fx.get("sha256")]
+                need(len(hit) >= 1, "%s: %s@%s is in no binding row" % (path, fx.get("newRef"), str(fx.get("sha256"))[:12]))
+                for f in hit:
+                    need(f["status"] == "AUTO_PASS", "%s: %s is not AUTO_PASS in the binding" % (path, fx["newRef"]))
+                    f["status"] = STATUS[fx["to"]]
+                    f["source"] = f.get("source", "binding") + " + routing fix (speech stream)"
         seen = {}
         for f in files:
             if "newRef" in f:
