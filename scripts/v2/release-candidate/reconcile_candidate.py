@@ -18,6 +18,21 @@ Inputs (all read-only, every one hashed into the output):
   --listening FILE      repeatable. HUMAN listening decisions per file (schema teka-v2-listening-08-decisions/1:
                         files[{itemId, sha256, where, decision: accepter|refuser|a_regenerer|null}], header role).
                         A row whose `where` is not `:original` is a correction candidate of `itemId`.
+                        Phase 08.3: also teka-v2-listening-082-decisions/1 (the 08.2 comparison page: files[{sha256,
+                        ref, kind: original|candidat, decision}]). An `original` row is a decision on that stored file
+                        (a refusal inside an A/B comparison is still a human refusal of those bytes: R1, the cautious
+                        reading). A `candidat` row is a decision on a TEST render (ref « <id>-at-<v>__<variant> ») that
+                        no release manifest holds: it is reported, and it becomes a correction of <id>@<v> only when an
+                        --audio-status row registers the same sha256 under a release version (newRef), e.g. the
+                        speech stream's adoption of byte-identical renders (build_audio_status.py --adoption).
+  --ambiguous-refs FILE repeatable. TD-52 legacy id@version collisions (schema teka-v2-ambiguous-refs/1:
+                        {refs: {"<id>@<v>": [sha256, sha256, ...]}}), exported from tools/audio-prep
+                        teka_audio/versions.py (export_ambiguous_refs.py). Merged with the collisions found across the
+                        inputs themselves (any id@version seen with two sha256 is ambiguous).
+  --historical-refs FILE repeatable (review M1). Refs that name two or more sha256 across ALL historical manifests
+                        (scan_historical_refs.py; schema teka-v2-ambiguous-refs/1 with `pins` {ref: sha256}). Such a
+                        ref is never usable as a replacement version; a lesson may keep it only PINNED BY SHA256 to its
+                        reviewed pin (a pin to other bytes, or a listed ref without a pin, is R9).
   --decisions FILE      repeatable. HUMAN lesson-level decisions (schema teka-v2-p082-lesson-decisions/1:
                         {decidedBy: {role: owner|educator}, decisions[{date, grade, decision: include|replace|exclude,
                         reason}]}). None exists yet.
@@ -30,7 +45,7 @@ Rules (R1-R8; the reason codes in the output name them):
   R2 An automated AUTO_FAIL without any human decision is a SUSPECTED defect: unresolved until a human decides.
      AUTO_PASS is never a human acceptance (the narration still needs G5b listening).
   R3 A defective or suspected recording is RESOLVED only by a replacement file (a correction candidate of the same
-     item) that a human accepted and nobody refused. A human acceptance of the original resolves a suspected defect.
+     item) that a human accepted and nobody refused, registered under a unique release version (R9). A human acceptance of the original resolves a suspected defect.
   R4 A lesson with an unresolved defective or suspected recording is NEVER included: `replace` (not ready) when a
      correction candidate exists, else `exclude`. A human `include` decision cannot override this (it is reported).
   R5 A lesson whose defects are all resolved by accepted replacements is `replace` (a new edition must pin the
@@ -44,6 +59,16 @@ Rules (R1-R8; the reason codes in the output name them):
   R7 A human lesson decision `exclude` always applies; `replace` applies (ready only if R4/R5 allow); `include`
      applies only when R4 and R6 do not block.
   R8 Every other lesson is `include`, still pending the global human gates (G4, G5a, G5b, G5e-g, G9, G11).
+  R9 (Phase 08.3, TD-52) An id@version that names two byte sets (legacy collisions or any input disagreement) is
+     AMBIGUOUS and never enters a candidate: a lesson pinning one is never included (`replace` not ready when a
+     replacement exists, else `exclude`), and an accepted replacement counts only through a UNIQUE registered version
+     (newRef present and not ambiguous); otherwise the defect stays unresolved (`replace`, not ready). After the run the
+     candidate set (every pinned ref + every replacement ref) is re-checked and the run is REFUSED (exit 3) if one
+     ambiguous ref is left (defence in depth). A lesson pin is checked by sha256: a ref that is only historically
+     re-used (another manifest, an export row of other bytes) stays usable when the lesson pins the reviewed sha256;
+     a TD-52 legacy ref (--ambiguous-refs) is never usable, even pinned.
+  R10 (review m4) A replacement row that names the sha256 it replaces (replacesSha256) must name the lesson's pinned
+     sha256 for that ref; a mismatch refuses the whole run (exit 2): a correction is never matched by ref alone.
 The candidate set is include + replace(ready). Nothing in it is approved.
 """
 import argparse
@@ -58,6 +83,8 @@ LESSONS_SCHEMA = "teka-v2-p08-lessons-318-readiness/1"
 RESULTS_SCHEMA = "teka-audioqa-08-results/1"
 GENERIC_STATUS_SCHEMA = "teka-v2-p082-audio-status/1"
 LISTENING_SCHEMA = "teka-v2-listening-08-decisions/1"
+LISTENING_082_SCHEMA = "teka-v2-listening-082-decisions/1"
+AMBIGUOUS_SCHEMA = "teka-v2-ambiguous-refs/1"
 DECISIONS_SCHEMA = "teka-v2-p082-lesson-decisions/1"
 AUTO_STATUSES = ("AUTO_PASS", "AUTO_FAIL", "HUMAN_REVIEW_REQUIRED", "UNVERIFIED")
 HUMAN_DECISIONS = {"accepter": "accept", "refuser": "refuse", "a_regenerer": "regenerate"}
@@ -68,6 +95,33 @@ GLOBAL_GATES = "G4 rights, G5a educator, G5b listening, G5e/f/g child/device/own
 
 class Refused(Exception):
     pass
+
+
+class CandidateSetUnsafe(Exception):
+    pass
+
+
+def is_ref(v):
+    if not isinstance(v, str) or "@" not in v:
+        return False
+    mid, ver = v.rsplit("@", 1)
+    return bool(mid) and ver.isdigit()
+
+
+class RefMap(object):
+    """id@version -> {sha256}: every binding the inputs state. Two sha256 under one ref = ambiguous (R9, TD-52)."""
+
+    def __init__(self):
+        self.shas = collections.defaultdict(set)
+        self.where = collections.defaultdict(set)
+
+    def see(self, ref, sha, source):
+        if is_ref(ref) and is_sha(sha):
+            self.shas[ref].add(sha)
+            self.where[ref].add(source)
+
+    def ambiguous(self):
+        return {r for r, s in self.shas.items() if len(s) > 1}
 
 
 def need(cond, message):
@@ -91,7 +145,7 @@ def is_sha(v):
 # ------------------------------------------------------------------------------------------------ input readers
 
 
-def load_lessons(path, inputs):
+def load_lessons(path, inputs, refmap=None):
     doc, digest = read_json(path)
     need(isinstance(doc, dict) and (doc.get("header") or {}).get("schema") == LESSONS_SCHEMA,
          "--lessons: schema is not %s" % LESSONS_SCHEMA)
@@ -104,12 +158,14 @@ def load_lessons(path, inputs):
         seen.add(key)
         for m in les.get("media") or []:
             need(is_sha(m.get("sha256")), "--lessons: media without a sha256 in %s %s" % key)
+            if refmap is not None:
+                refmap.see("%s@%s" % (m.get("id"), m.get("version")), m["sha256"], os.path.basename(path))
     inputs.append({"role": "lessons", "file": os.path.basename(path), "sha256": digest, "schema": LESSONS_SCHEMA,
                    "lessons": len(lessons)})
     return lessons
 
 
-def load_audio_status(paths, inputs):
+def load_audio_status(paths, inputs, refmap=None):
     """sha256 -> {status, source}; ref -> [correction {sha256, newRef, status}]; disagreements."""
     seen, corrections = collections.defaultdict(set), collections.defaultdict(dict)
     caution = {"AUTO_FAIL": 3, "HUMAN_REVIEW_REQUIRED": 2, "UNVERIFIED": 1, "AUTO_PASS": 0}
@@ -127,8 +183,12 @@ def load_audio_status(paths, inputs):
             need(isinstance(items, list), "%s: no items" % name)
             for it in items:
                 put(it.get("sha256"), it.get("status"), name)
+                if refmap is not None:
+                    refmap.see(it.get("id"), it.get("sha256"), name)
                 for c in it.get("corrected") or []:
                     put(c.get("sha256"), c.get("status"), name)
+                    if refmap is not None:
+                        refmap.see(c.get("newRef"), c.get("sha256"), name)
                     corrections[it.get("id")][c["sha256"]] = {"sha256": c["sha256"], "newRef": c.get("newRef"),
                                                              "source": name}
             count = len(items)
@@ -137,6 +197,12 @@ def load_audio_status(paths, inputs):
             need(isinstance(files, list), "%s: no files" % name)
             for f in files:
                 put(f.get("sha256"), f.get("status"), name)
+                if refmap is not None:
+                    if f.get("replacesSha256") is None:
+                        refmap.see(f.get("ref"), f.get("sha256"), name)
+                    else:
+                        refmap.see(f.get("ref"), f.get("replacesSha256"), name)
+                        refmap.see(f.get("newRef"), f.get("sha256"), name)
                 if f.get("replacesSha256") is not None:
                     need(is_sha(f["replacesSha256"]) and isinstance(f.get("ref"), str),
                          "%s: a replacement needs replacesSha256 and the replaced ref" % name)
@@ -155,12 +221,53 @@ def load_audio_status(paths, inputs):
     return status, corrections, disagreements
 
 
-def load_listening(paths, inputs):
+def test_render_item(ref):
+    """« <id>-at-<v>__<variant> » (08.2 comparison page) -> "<id>@<v>", else None."""
+    if not isinstance(ref, str) or "-at-" not in ref:
+        return None
+    head = ref.split("__", 1)[0]
+    mid, ver = head.rsplit("-at-", 1)
+    return "%s@%s" % (mid, ver) if mid and ver.isdigit() else None
+
+
+def load_listening_082(doc, name, digest, inputs, decisions, test_renders, refmap):
+    need(doc.get("role") in HUMAN_ROLES, "%s: the decisions are not attributed to a human role" % name)
+    files = doc.get("files")
+    need(isinstance(files, list), "%s: no files" % name)
+    decided = collections.Counter()
+    for f in files:
+        sha, ref, kind = f.get("sha256"), f.get("ref"), f.get("kind")
+        need(is_sha(sha) and isinstance(ref, str) and kind in ("original", "candidat"),
+             "%s: row without sha256, ref or kind original|candidat" % name)
+        d = f.get("decision")
+        if d is not None:
+            need(d in HUMAN_DECISIONS, "%s: unknown decision %r" % (name, d))
+            decisions[sha].add(HUMAN_DECISIONS[d])
+            decided[(kind, HUMAN_DECISIONS[d])] += 1
+        if kind == "original":
+            need(is_ref(ref), "%s: an original row needs an id@version ref" % name)
+            if refmap is not None:
+                refmap.see(ref, sha, name)
+        else:
+            item = test_render_item(ref)
+            need(item is not None, "%s: a candidate row needs a « <id>-at-<v>__<variant> » ref" % name)
+            test_renders[item][sha] = {"sha256": sha, "testRef": ref, "decision": HUMAN_DECISIONS.get(d), "source": name}
+    inputs.append({"role": "listening", "file": name, "sha256": digest, "schema": LISTENING_082_SCHEMA,
+                   "rows": len(files), "humanDecisions": {"%s:%s" % k: v for k, v in sorted(decided.items())},
+                   "listenerRole": doc.get("role"), "exportedAt": doc.get("exportedAt")})
+
+
+def load_listening(paths, inputs, refmap=None, test_renders=None):
     """sha256 -> set of human decisions; itemId -> {correction sha256}; per-file counts."""
     decisions, corrections = collections.defaultdict(set), collections.defaultdict(dict)
+    if test_renders is None:
+        test_renders = collections.defaultdict(dict)
     for path in paths:
         doc, digest = read_json(path)
         name = os.path.basename(path)
+        if isinstance(doc, dict) and doc.get("schema") == LISTENING_082_SCHEMA:
+            load_listening_082(doc, name, digest, inputs, decisions, test_renders, refmap)
+            continue
         need(isinstance(doc, dict) and doc.get("schema") == LISTENING_SCHEMA, "%s: schema is not %s" % (name, LISTENING_SCHEMA))
         need(doc.get("role") in HUMAN_ROLES, "%s: the decisions are not attributed to a human role" % name)
         files = doc.get("files")
@@ -176,10 +283,47 @@ def load_listening(paths, inputs):
                 decided[HUMAN_DECISIONS[d]] += 1
             if not where.endswith(":original"):
                 corrections[item][sha] = {"sha256": sha, "newRef": None, "source": name, "where": where}
+            elif refmap is not None:
+                refmap.see(item, sha, name)
         inputs.append({"role": "listening", "file": name, "sha256": digest, "schema": LISTENING_SCHEMA,
                        "rows": len(files), "humanDecisions": dict(sorted(decided.items())),
                        "listenerRole": doc.get("role"), "exportedAt": doc.get("exportedAt")})
     return decisions, corrections
+
+
+def load_historical(path, inputs, refmap):
+    doc, digest = read_json(path)
+    name = os.path.basename(path)
+    need(isinstance(doc, dict) and doc.get("schema") == AMBIGUOUS_SCHEMA and doc.get("scope") == "historical-manifests"
+         and isinstance(doc.get("refs"), dict) and isinstance(doc.get("pins"), dict),
+         "%s: not a historical-manifests %s list with pins" % (name, AMBIGUOUS_SCHEMA))
+    for ref, shas in doc["refs"].items():
+        need(is_ref(ref) and isinstance(shas, list) and len(shas) >= 2 and all(is_sha(x) for x in shas), "%s: bad entry" % name)
+        for x in shas:
+            refmap.see(ref, x, name)
+    for ref, sha in doc["pins"].items():
+        need(ref in doc["refs"] and sha in doc["refs"][ref], "%s: pin %s is not one of its listed sha256" % (name, ref))
+    inputs.append({"role": "historical-refs", "file": name, "sha256": digest, "schema": AMBIGUOUS_SCHEMA,
+                   "rows": len(doc["refs"]), "pins": len(doc["pins"])})
+    return set(doc["refs"]), dict(doc["pins"])
+
+
+def load_ambiguous(paths, inputs, refmap):
+    strict = set()
+    for path in paths:
+        doc, digest = read_json(path)
+        name = os.path.basename(path)
+        need(isinstance(doc, dict) and doc.get("schema") == AMBIGUOUS_SCHEMA and isinstance(doc.get("refs"), dict),
+             "%s: schema is not %s" % (name, AMBIGUOUS_SCHEMA))
+        for ref, shas in doc["refs"].items():
+            need(is_ref(ref) and isinstance(shas, list) and len(shas) >= 2 and all(is_sha(x) for x in shas),
+                 "%s: an ambiguous ref needs id@version and at least two sha256" % name)
+            for x in shas:
+                refmap.see(ref, x, name)
+            strict.add(ref)
+        inputs.append({"role": "ambiguous-refs", "file": name, "sha256": digest, "schema": AMBIGUOUS_SCHEMA,
+                       "rows": len(doc["refs"])})
+    return strict
 
 
 def load_lesson_decisions(paths, inputs):
@@ -214,17 +358,41 @@ def human_state(decisions, sha):
     return next(iter(got))
 
 
-def audio_state(media, auto, human, corr_by_ref):
-    """One pinned audio file -> its state and the evidence (R1-R3)."""
+def ref_status(new_ref, ambiguous):
+    if not is_ref(new_ref):
+        return "unregistered"
+    return "ambiguous" if new_ref in ambiguous else "unique"
+
+
+def audio_state(media, auto, human, corr_by_ref, ambiguous=frozenset(), test_renders=None, pin_bad=frozenset()):
+    """One pinned audio file -> its state and the evidence (R1-R3, R9)."""
     sha, ref = media["sha256"], "%s@%s" % (media["id"], media["version"])
     h = human_state(human, sha)
     a = (auto.get(sha) or {}).get("status", "NOT_ANALYSED")
     cands = []
     for c in sorted(corr_by_ref.get(ref, {}).values(), key=lambda x: x["sha256"]):
+        need(c.get("replacesSha256") in (None, sha),
+             "R10: a replacement of %s names replacesSha256 %s but the lesson pins %s" % (ref, c.get("replacesSha256"), sha))
         cands.append({"sha256": c["sha256"], "newRef": c.get("newRef"), "human": human_state(human, c["sha256"]),
-                      "auto": (auto.get(c["sha256"]) or {}).get("status", "NOT_ANALYSED")})
-    accepted = [c for c in cands if c["human"] == "accept"]
+                      "auto": (auto.get(c["sha256"]) or {}).get("status", "NOT_ANALYSED"),
+                      "refStatus": ref_status(c.get("newRef"), ambiguous)})
+    all_accepted = [c for c in cands if c["human"] == "accept"]
+    accepted = [c for c in all_accepted if c["refStatus"] == "unique"]
     row = {"ref": ref, "sha256": sha, "human": h, "auto": a, "corrections": cands}
+    tests = sorted(((test_renders or {}).get(ref) or {}).values(), key=lambda x: x["sha256"])
+    registered = {c["sha256"] for c in cands}
+    unregistered_tests = [t for t in tests if t["sha256"] not in registered]
+    if unregistered_tests:
+        row["testRendersNotRegistered"] = unregistered_tests
+    if ref in pin_bad:
+        row["state"] = "replacement_needed_ambiguous_pin"
+        row["rule"] = "R9 (pinned id@version names two byte sets)"
+        return row
+    if all_accepted and not accepted and h not in ("accept",) and (h in ("refuse", "regenerate", "conflict") or a == "AUTO_FAIL"):
+        row["state"] = "accepted_replacement_unusable"
+        row["rule"] = "R9 (accepted replacement has no unique registered version: %s)" % ", ".join(
+            sorted({"%s=%s" % (c["newRef"], c["refStatus"]) for c in all_accepted}))
+        return row
     if h in ("refuse", "regenerate"):
         row["state"] = "defect_resolved_by_replacement" if accepted else "defect_unresolved"
         row["rule"] = "R1+R3" if accepted else "R1"
@@ -243,7 +411,24 @@ def audio_state(media, auto, human, corr_by_ref):
     return row
 
 
-def reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions):
+UNRESOLVED = ("defect_unresolved", "suspected_unresolved", "accepted_replacement_unusable", "replacement_needed_ambiguous_pin")
+
+
+def bad_pins(lessons, strict, hist_listed, hist_pins):
+    """Pinned refs never acceptable (R9): TD-52 legacy refs; historical refs pinned to other bytes than the reviewed pin."""
+    bad = set()
+    for les in lessons:
+        for m in les.get("media") or []:
+            ref = "%s@%s" % (m.get("id"), m.get("version"))
+            if ref in strict or (ref in hist_listed and hist_pins.get(ref) != m.get("sha256")):
+                bad.add(ref)
+    return frozenset(bad)
+
+
+def reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions, ambiguous=frozenset(), test_renders=None,
+              pin_bad=None):
+    if pin_bad is None:
+        pin_bad = ambiguous
     corr_by_ref = collections.defaultdict(dict)
     for src in (auto_corr, human_corr):
         for ref, cands in src.items():
@@ -252,8 +437,13 @@ def reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions):
                 corr_by_ref[ref][sha] = merged
     out = []
     for les in sorted(lessons, key=lambda x: (x["date"], x["grade"])):
-        audio = [audio_state(m, auto, human, corr_by_ref) for m in les.get("media") or [] if m.get("kind") == "audio"]
-        unresolved = [a for a in audio if a["state"] in ("defect_unresolved", "suspected_unresolved")]
+        audio = [audio_state(m, auto, human, corr_by_ref, ambiguous, test_renders, pin_bad) for m in les.get("media") or [] if m.get("kind") == "audio"]
+        pinned_ambiguous = sorted("%s@%s" % (m.get("id"), m.get("version")) for m in les.get("media") or []
+                                  if "%s@%s" % (m.get("id"), m.get("version")) in pin_bad)
+        pinned_by_sha = sorted("%s@%s" % (m.get("id"), m.get("version")) for m in les.get("media") or []
+                               if "%s@%s" % (m.get("id"), m.get("version")) in ambiguous
+                               and "%s@%s" % (m.get("id"), m.get("version")) not in pin_bad)
+        unresolved = [a for a in audio if a["state"] in UNRESOLVED]
         resolved = [a for a in audio if a["state"] == "defect_resolved_by_replacement"]
         lesson_blockers = [b for b in les.get("blockers") or [] if b.get("scope") == "lesson"]
         missing = [b for b in lesson_blockers if b.get("type") == "missing_asset"]
@@ -282,6 +472,14 @@ def reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions):
                                 "detail": "%d recording(s) defective or suspected with no correction candidate"
                                           % (len(unresolved) - len(with_cand)),
                                 "refs": [a["ref"] for a in unresolved if not a["corrections"]]})
+        r9 = [a for a in audio if a["state"] in ("accepted_replacement_unusable", "replacement_needed_ambiguous_pin")]
+        if r9 or pinned_ambiguous:
+            reasons.append({"rule": "R9", "code": "ambiguous_or_unregistered_version",
+                            "detail": "TD-52: an id@version naming two byte sets, or an accepted replacement without a "
+                                      "unique registered version, never enters a candidate",
+                            "refs": sorted({a["ref"] for a in r9} | set(pinned_ambiguous))})
+            if pinned_ambiguous and not unresolved:
+                disposition = "exclude"
         if missing:
             disposition = "exclude"
             reasons.append({"rule": "R6", "code": "missing_asset",
@@ -324,7 +522,11 @@ def reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions):
                                           "or a lesson blocker is never overridden (R4/R6)")})
         if disposition == "include":
             reasons.append({"rule": "R8", "code": "pending_global_gates", "detail": GLOBAL_GATES})
+        if pinned_ambiguous and disposition == "include":
+            disposition = "exclude"  # non-audio pin: never included (R9)
         counts = collections.Counter(a["state"] for a in audio)
+        replacement_refs = sorted({c["newRef"] for a in audio if a["state"] == "defect_resolved_by_replacement"
+                                   for c in a["corrections"] if c["human"] == "accept" and c["refStatus"] == "unique"})
         out.append({
             "date": les["date"], "grade": les["grade"], "lessonKey": les.get("lessonKey"),
             "edition": (les.get("edition") or {}).get("versionNo"),
@@ -335,11 +537,38 @@ def reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions):
             "audioCounts": dict(sorted(counts.items())),
             "audioNeedingAttention": [a for a in audio if a["state"] != "pending_listening"],
             "humanLessonDecision": human_dec,
+            "pinnedRefs": sorted("%s@%s=%s" % (m.get("id"), m.get("version"), m.get("sha256")) for m in les.get("media") or []),
+            "replacementRefs": replacement_refs,
+            "testRendersNotRegistered": sum(len(a.get("testRendersNotRegistered") or []) for a in audio),
+            "pinnedBySha256Only": pinned_by_sha,
         })
     return out
 
 
-def summary(rows, inputs, disagreements, generated_at, auto, human):
+def candidate_set_check(rows, ambiguous, pin_bad=None):
+    """R9 defence in depth: no ref of the candidate set (pins + replacements) may be ambiguous."""
+    if pin_bad is None:
+        pin_bad = ambiguous
+    bad = []
+    for r in rows:
+        if not r["inCandidateSet"]:
+            continue
+        for p in r["pinnedRefs"]:
+            ref = p.split("=", 1)[0]
+            keep = ref
+            if any(a["ref"] == ref and a["state"] == "defect_resolved_by_replacement" for a in r["audioNeedingAttention"]):
+                keep = None  # replaced in the new edition: its replacement is checked below
+            if keep in pin_bad:
+                bad.append("%s %s %s" % (r["date"], r["grade"], ref))
+        for ref in r["replacementRefs"]:
+            if ref in ambiguous or not is_ref(ref):
+                bad.append("%s %s %s" % (r["date"], r["grade"], ref))
+    if bad:
+        raise CandidateSetUnsafe("ambiguous or unregistered id@version in the candidate set: " + "; ".join(bad[:10]))
+    return {"checked": sum(1 for r in rows if r["inCandidateSet"]), "ambiguousInCandidateSet": 0}
+
+
+def summary(rows, inputs, disagreements, generated_at, auto, human, refmap=None, check=None):
     by = collections.Counter(r["disposition"] for r in rows)
     moves = collections.Counter((r["baseline081"], r["disposition"]) for r in rows)
     return {
@@ -356,6 +585,13 @@ def summary(rows, inputs, disagreements, generated_at, auto, human):
                        s for r in rows for s, n in r["audioCounts"].items() for _ in range(n)).items())),
                    "filesWithAutomatedStatus": len(auto), "filesWithHumanDecision": len(human)},
         "automatedStatusDisagreements": disagreements,
+        "ambiguousRefs": ({"count": len(refmap.ambiguous()),
+                           "seenInLessonsOrCandidates": sorted(
+                               r for r in refmap.ambiguous()
+                               if any(r == p.split("=", 1)[0] for x in rows for p in x["pinnedRefs"])
+                               or any(r == c.get("newRef") for x in rows for a in x["audioNeedingAttention"]
+                                      for c in a["corrections"])),
+                           "candidateSetCheck": check} if refmap is not None else None),
         "lessons": rows,
     }
 
@@ -380,6 +616,17 @@ def markdown(doc):
         rs = "; ".join("%s %s%s" % (x["rule"], x["code"], (" (" + ", ".join(x["refs"][:4]) + (" …" if len(x["refs"]) > 4 else "") + ")") if x.get("refs") else "") for x in r["reasons"])
         lines.append("| %s | %s | %s | %s | %s | %s |" % (r["date"], r["grade"], r["baseline081"], r["disposition"],
                                                          "" if r["ready"] is None else ("yes" if r["ready"] else "no"), rs))
+    amb = doc.get("ambiguousRefs")
+    if amb is not None:
+        lines += ["", "## R9 (TD-52) ambiguous id@version", "",
+                  "Ambiguous refs known to this run: %d. Seen in a lesson pin or a correction candidate: %d (%s)." % (
+                      amb["count"], len(amb["seenInLessonsOrCandidates"]),
+                      ", ".join(amb["seenInLessonsOrCandidates"][:12]) or "none"),
+                  "Candidate-set check: %d lessons checked, %d ambiguous ref in the candidate set." % (
+                      amb["candidateSetCheck"]["checked"], amb["candidateSetCheck"]["ambiguousInCandidateSet"])]
+    tests = sum(r.get("testRendersNotRegistered", 0) for r in doc["lessons"])
+    lines += ["", "Human decisions on 08.2 comparison TEST renders not registered as a release version (reported, never "
+              "a replacement until registered): %d." % tests]
     lines += ["", "## Rules", ""] + ["    " + x for x in doc["rules"]]
     return "\n".join(lines) + "\n"
 
@@ -396,6 +643,8 @@ def main(argv=None):
     p.add_argument("--audio-status", action="append", default=[])
     p.add_argument("--listening", action="append", default=[])
     p.add_argument("--decisions", action="append", default=[])
+    p.add_argument("--ambiguous-refs", action="append", default=[])
+    p.add_argument("--historical-refs", action="append", default=[])
     p.add_argument("--generated-at", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--out-md", required=True)
@@ -403,18 +652,30 @@ def main(argv=None):
     try:
         for out in (a.out, a.out_md):
             need(not os.path.exists(out), "output %s exists (never overwritten)" % out)
-        inputs = []
-        lessons = load_lessons(a.lessons, inputs)
-        auto, auto_corr, disagreements = load_audio_status(a.audio_status, inputs)
-        human, human_corr = load_listening(a.listening, inputs)
+        inputs, refmap, tests = [], RefMap(), collections.defaultdict(dict)
+        lessons = load_lessons(a.lessons, inputs, refmap)
+        auto, auto_corr, disagreements = load_audio_status(a.audio_status, inputs, refmap)
+        human, human_corr = load_listening(a.listening, inputs, refmap, tests)
         lesson_decisions = load_lesson_decisions(a.decisions, inputs)
-        rows = reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions)
-        doc = summary(rows, inputs, disagreements, a.generated_at, auto, human)
+        strict = load_ambiguous(a.ambiguous_refs, inputs, refmap)
+        hist_listed, hist_pins = set(), {}
+        for path in a.historical_refs:
+            hl, hp = load_historical(path, inputs, refmap)
+            hist_listed |= hl
+            hist_pins.update(hp)
+        ambiguous = frozenset(refmap.ambiguous())
+        pin_bad = bad_pins(lessons, strict, hist_listed, hist_pins)
+        rows = reconcile(lessons, auto, auto_corr, human, human_corr, lesson_decisions, ambiguous, tests, pin_bad)
+        check = candidate_set_check(rows, ambiguous, pin_bad)
+        doc = summary(rows, inputs, disagreements, a.generated_at, auto, human, refmap, check)
         write_new(a.out, (json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
         write_new(a.out_md, markdown(doc).encode("utf-8"))
     except Refused as error:
         print("REFUSED: %s" % error, file=sys.stderr)
         return 2
+    except CandidateSetUnsafe as error:
+        print("REFUSED (R9 candidate-set check): %s" % error, file=sys.stderr)
+        return 3
     print(json.dumps({"out": a.out, "counts": doc["counts"]["byDisposition"], "candidateSet": doc["counts"]["candidateSet"]}))
     return 0
 

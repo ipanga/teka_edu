@@ -2,7 +2,7 @@
 """Total-loss lab: Teka-only PG17 primary + OFF-HOST synchronous standby; the primary is annihilated, the standby is
 isolated, gated, promoted, and the UNCHANGED reviewed FENCED broker adopts it into a NEW cluster (distinct sysid).
 
-  python3 -I integration_total_loss_docker.py --work <scratch dir> --node-modules <dir with drizzle-orm, pg, esbuild>
+  python3 -I integration_total_loss_docker.py --work <scratch dir> --node-modules <dir with drizzle-orm, pg, esbuild> [--node-image <local image>]
 
 Local Docker only, synthetic data only, no real key / owner statement / infrastructure. Containers, the volumes and the
 internal network are labelled `teka.disposable=dbrec-tl` and removed at the end. Prints check names, codes, counts and
@@ -246,7 +246,11 @@ def main(argv):
         ok1, e1 = bundle_ts(SEED_TS, os.path.join(d["seed"], "seed.cjs"))
         ok2, e2 = bundle_ts(WRITER_TS, os.path.join(d["seed"], "writer.cjs"))
         check("seed + controlled writer bundled with the repository esbuild", ok1 and ok2, e1 + e2)
-        node_image = sh(["docker", "image", "inspect", "--format", "{{.Id}}", NODE_IMAGE]).stdout.decode().strip()
+        # Phase 08.3 (TD-50): the pinned image is a local build no longer present; --node-image <ref> substitutes another
+        # LOCAL image (as integration_recovery_docker.py already allows). Its image id is printed with the result.
+        node_image = sh(["docker", "image", "inspect", "--format", "{{.Id}}", argv[argv.index("--node-image") + 1] if "--node-image" in argv else
+                         NODE_IMAGE]).stdout.decode().strip()
+        print(json.dumps({"nodeImageId": node_image, "pinned": NODE_IMAGE, "substituted": node_image != NODE_IMAGE}))
 
         def node(script, args, extra_env=(), detach=False, network=None, stdin_obj=None):
             a = ["docker", "run", "--rm", "-i", "--pull", "never", "--network", network or ("container:" + P.name), "-v", REPO + ":/w:ro",

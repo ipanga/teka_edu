@@ -83,7 +83,10 @@ const LESSON = lesson();
 const candidates = (dates: string[] = ["2026-10-01", "2026-10-02"]) =>
   dates.map((date, i) => ({ slot: `${date}/PS`, date, grade: "PS", lessonId: `LSN2-PS-10${String(i + 1).padStart(2, "0")}`, content: LESSON }));
 
-const input = (over: Partial<AssembleInput> = {}): AssembleInput => ({ month: "2026-10", keyPrefix: "pilot.october", candidates: candidates(), source, calendar, ledger: [], prior: [], ...over });
+// Phase 08.3: fictional bytes never match the reviewed sha256 pins of historically re-used refs (review M1), so these
+// fixtures run with empty guard lists; the guards themselves are tested in v2-p083-ambiguous-ref-guard.test.ts.
+const NO_GUARD_LISTS = { ambiguousRefs: new Set<string>(), historicalRefs: { listed: new Set<string>(), pins: new Map<string, string>() } };
+const input = (over: Partial<AssembleInput> = {}): AssembleInput => ({ month: "2026-10", keyPrefix: "pilot.october", candidates: candidates(), source, calendar, ledger: [], prior: [], ...NO_GUARD_LISTS, ...over });
 const INPUTS: ReleaseInputs = {
   month: "2026-10",
   monthName: "october",

@@ -1,0 +1,71 @@
+{
+ "schema": "teka-p083-pilot-binding/1",
+ "status": "built_unapproved (local candidate edition; nothing published)",
+ "lessons": [
+  {
+   "file": "content/v2/pilot/gs-les-coquillages-d-oka-edition-3.json",
+   "lessonKey": "pilot.gs.les-coquillages-d-oka",
+   "edition": 3,
+   "changes": [
+    {
+     "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY",
+     "role": "retry",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO",
+     "role": "intro",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS",
+     "role": "positive",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  }
+ ],
+ "bindings": [
+  {
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS",
+   "candidate": "MED2-PILOT-VOICE-GS-COMPARE-1-POS@3",
+   "attempt": 1,
+   "loop": "p083-adoption (owner-accepted 08.2 comparison render, byte-identical)",
+   "status": "FOCUSED_REVIEW",
+   "sha256": "a4aaff22bf39d978cef38d547bfa6a120d724c0b296a54c2aacae9abfcee8972"
+  },
+  {
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY",
+   "candidate": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY@2",
+   "attempt": 1,
+   "loop": "p082-selective:regen",
+   "status": "FOCUSED_REVIEW",
+   "sha256": "1e88cf501adcf01d82e84ca7c9cf1309a0212b1ddfe1ef674f6e3160de49372c"
+  },
+  {
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO",
+   "candidate": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO@2",
+   "attempt": 1,
+   "loop": "p082-selective:regen",
+   "status": "FOCUSED_REVIEW",
+   "sha256": "01c46a7500f5966b94bbbfab1109d58f0925efab0701bbe0eaee8ee88387e8b1"
+  },
+  {
+   "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS",
+   "candidate": "MED2-PILOT-VOICE-GS-COMPARE-3-POS@2",
+   "attempt": 1,
+   "loop": "p082-selective:regen",
+   "status": "FOCUSED_REVIEW",
+   "sha256": "91d4a85a2bafeaad9a9fbc603784d72d1ef2c430b077cb4963d7243613719457"
+  }
+ ]
+}

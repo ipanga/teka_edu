@@ -353,7 +353,90 @@ export type AssembleInput = {
    * edition 2: an illustration-only change, published that way in the preview). Default: none.
    */
   resumeAllowed?: ReadonlySet<string>;
+  /**
+   * Phase 08.3 (TD-52): id@version refs that name two byte sets. Default: the committed list
+   * scripts/v2/release-candidate/legacy-ambiguous-refs.json (legacyAmbiguousRefs). An edition pinning one is refused.
+   */
+  ambiguousRefs?: ReadonlySet<string>;
+  /**
+   * Phase 08.3 (review M1): refs that name two or more sha256 across historical manifests, each with the ONE sha256 it
+   * may be pinned to (absent = refused). Default: scripts/v2/release-candidate/historical-ambiguous-refs.json.
+   */
+  historicalRefs?: HistoricalRefs;
 };
+
+export type HistoricalRefs = { listed: ReadonlySet<string>; pins: ReadonlyMap<string, string> };
+
+/**
+ * Phase 08.3 (TD-52): the legacy Phase 08.1 correction loops gave two byte sets the same id@version (110 refs;
+ * tools/audio-prep teka_audio/versions.py raises AmbiguousRef on them). The reviewed list is committed next to the
+ * reconciliation tool (export_ambiguous_refs.py --check proves it current); the builder refuses to put any of them in a
+ * package, whatever bytes the media root binds to it (`legacy_ambiguous_ref`). Fails closed on an invalid list.
+ */
+export const AMBIGUOUS_REFS_SCHEMA = "teka-v2-ambiguous-refs/1";
+export const LEGACY_AMBIGUOUS_REFS_FILE = path.resolve(import.meta.dirname, "../release-candidate/legacy-ambiguous-refs.json");
+let legacyAmbiguousCache: ReadonlySet<string> | null = null;
+export function parseAmbiguousRefs(text: string): ReadonlySet<string> {
+  let doc: { schema?: unknown; refs?: unknown };
+  try {
+    doc = JSON.parse(text) as { schema?: unknown; refs?: unknown };
+  } catch {
+    return refuse("ambiguous_list_invalid", "json");
+  }
+  if (doc?.schema !== AMBIGUOUS_REFS_SCHEMA || doc.refs === null || typeof doc.refs !== "object" || Array.isArray(doc.refs)) refuse("ambiguous_list_invalid", "schema");
+  const out = new Set<string>();
+  for (const [ref, shas] of Object.entries(doc.refs as Record<string, unknown>)) {
+    if (!/^[A-Za-z0-9._:-]{1,160}@[1-9][0-9]{0,5}$/.test(ref) || !Array.isArray(shas) || shas.length < 2 || !shas.every((x) => typeof x === "string" && /^[0-9a-f]{64}$/.test(x))) {
+      refuse("ambiguous_list_invalid", "entry");
+    }
+    out.add(ref);
+  }
+  return out;
+}
+/**
+ * Review M1: the builder pins every ref by sha256 from ONE media root (pinLesson / assemblePackage: the root entry must
+ * carry the pinned digest and the bytes must hash to it; media_rebind refuses a prior manifest of the store with other
+ * bytes). A root that is not in the store's history could still bind a historically re-used id@version to the other
+ * bytes: for a listed ref the pinned sha256 must be the reviewed pin (historical_ambiguous_ref otherwise).
+ */
+export const HISTORICAL_REFS_FILE = path.resolve(import.meta.dirname, "../release-candidate/historical-ambiguous-refs.json");
+let historicalCache: HistoricalRefs | null = null;
+export function parseHistoricalRefs(text: string): HistoricalRefs {
+  const listed = parseAmbiguousRefs(text);
+  const doc = JSON.parse(text) as { pins?: unknown };
+  if (doc.pins === null || typeof doc.pins !== "object" || Array.isArray(doc.pins)) return refuse("ambiguous_list_invalid", "pins");
+  const pins = new Map<string, string>();
+  for (const [ref, sha] of Object.entries(doc.pins as Record<string, unknown>)) {
+    if (!listed.has(ref) || typeof sha !== "string" || !/^[0-9a-f]{64}$/.test(sha)) refuse("ambiguous_list_invalid", "pin");
+    pins.set(ref, sha as string);
+  }
+  return { listed, pins };
+}
+export function historicalRefs(): HistoricalRefs {
+  if (!historicalCache) {
+    let text: string;
+    try {
+      text = readFileSync(HISTORICAL_REFS_FILE, "utf8");
+    } catch {
+      return refuse("ambiguous_list_invalid", "missing");
+    }
+    historicalCache = parseHistoricalRefs(text);
+  }
+  return historicalCache;
+}
+
+export function legacyAmbiguousRefs(): ReadonlySet<string> {
+  if (!legacyAmbiguousCache) {
+    let text: string;
+    try {
+      text = readFileSync(LEGACY_AMBIGUOUS_REFS_FILE, "utf8");
+    } catch {
+      return refuse("ambiguous_list_invalid", "missing");
+    }
+    legacyAmbiguousCache = parseAmbiguousRefs(text);
+  }
+  return legacyAmbiguousCache;
+}
 
 export type Assembled = {
   packageBytes: Buffer;
@@ -422,6 +505,16 @@ export async function assemblePackage(input: AssembleInput): Promise<Assembled> 
   const rawSource = JSON.parse(source.manifestBytes.toString("utf8")) as { assets: Record<string, unknown>[] };
   const byKey = new Map<string, Record<string, unknown>>(rawSource.assets.map((a) => [`${a.mediaId as string}@${a.version as number}`, a] as const));
   const used = new Map<string, Record<string, unknown>>();
+  const ambiguous = input.ambiguousRefs ?? legacyAmbiguousRefs();
+  const ambiguousUses = editions.flatMap((e) => pilotMediaUses(e.content).map((u) => mediaRefKey(u.ref)).filter((k) => ambiguous.has(k)).map((k) => `${e.lessonKey}:${k}`));
+  if (ambiguousUses.length > 0) refuse("legacy_ambiguous_ref", [...new Set(ambiguousUses)].slice(0, 12).join(" "));
+  const hist = input.historicalRefs ?? historicalRefs();
+  const histBad = editions.flatMap((e) =>
+    pilotMediaUses(e.content)
+      .filter((u) => hist.listed.has(mediaRefKey(u.ref)) && hist.pins.get(mediaRefKey(u.ref)) !== u.ref.sha256)
+      .map((u) => `${e.lessonKey}:${mediaRefKey(u.ref)}`),
+  );
+  if (histBad.length > 0) refuse("historical_ambiguous_ref", [...new Set(histBad)].slice(0, 12).join(" "));
   for (const e of editions) {
     for (const u of pilotMediaUses(e.content)) {
       const k = mediaRefKey(u.ref);
