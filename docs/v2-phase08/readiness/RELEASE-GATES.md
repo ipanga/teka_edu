@@ -160,9 +160,7 @@ Evidence root `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/r
 `4fc0fc7`, `ff8627d` and `2bb9d35` are ancestors of this branch; `src/server/db/migrations`, `src/server/health.ts`,
 `scripts/db/production` and `scripts/v2/phase05c-rehearsal` are unchanged since `ff8627d`.
 - R03, R10: `upgrade-909d586-r2.receipt` and `-r3.receipt` rc 0 (candidate `909d586`); `log.txt` verdict PASS, failed
-  [] and notExecutedOrBlocked []; `events.jsonl` 0 FAIL. PASS events: r2 73, r3 75, each including `setup` and
-  `prepare_src` (71 / 73 `up_*` checks). The rows' "72 / 74" counts use another tally; the 1-check difference was not
-  reconciled. Present: `up_migrate_0024_0031`, `up_journal_is_0023_plus_tree_0024_0031`, the four `up_refused_*`
+  [] and notExecutedOrBlocked []; `events.jsonl` 0 FAIL. The rows' 72 / 74 are right: they are the rig's own summary in `upgrade-909d586-r2.driver.log` / `-r3.driver.log` (72 / 74 distinct `PASS` lines, 0 FAIL / BLOCKED / NOT_EXECUTED) = every `up_*` check (71 / 73) plus `prepare_src`. `events.jsonl` has one more PASS event each (73 / 75), `setup`, which the summary does not list. Present: `up_migrate_0024_0031`, `up_journal_is_0023_plus_tree_0024_0031`, the four `up_refused_*`
   checks, `up_seed_v2_learner_rows`, `up_v1_pages_family_with_v2_rows`, `up_v1_no_public_row_lost`, `up_v1_logs_clean`.
   R10's caveat (rows seeded by the superuser, not by the V2 app) stands.
 - R05: `r05/` tsc 0, eslint 0, unit 0 (production-purpose 26/26); `integration-health/exit` 18 passed / 21 skipped;
