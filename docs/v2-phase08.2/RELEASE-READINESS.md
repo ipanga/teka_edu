@@ -1,4 +1,4 @@
-# Phase 08.2 release readiness (DRAFT, readiness stream, 2026-12-10)
+# Phase 08.2 release readiness (2026-12-10; readiness stream + coordinator §6)
 
 Branch `claude/v2-p082-readiness`, from `v2-phase08.1-candidate` (`ddd2baf`). Local work only: nothing was pushed,
 deployed, migrated in production, published or activated. No production signing key was used. No monitoring
@@ -217,3 +217,29 @@ the table recounted from every row (see "Phase 08.2 re-verification" in that fil
 | PENDING-OWNER-AUTHORIZATION | 7 |
 
 No human, rights, operational or production gate was closed.
+
+
+## 6. Reconciliation with the Phase 08.2 audio results (coordinator, 2026-12-10)
+
+Run r4 uses the same scaffold (`scripts/v2/release-candidate/reconcile_candidate.py`, unchanged) with these inputs:
+- `lessons-318.json`;
+- the 08.1 `results.json` (sha c3edafd9…);
+- the 2026-12-10 owner export (sha a62edbfb…);
+- a Phase 08.2 status file built by `p082-results-r4/build-status.py` from:
+  - the verifier's « plus » what-if (`phase082/verifier/plus-batch-policy/plus-batch-decisions.jsonl`; proposals only, and the most cautious status wins);
+  - the speech binding r3 (`phase082/speech/regen-combined-r3/bind/binding.json`: 225 candidates, each keyed on the replaced ref and sha).
+
+Evidence: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/reconciliation/p082-results-r4/`
+(with SHA256SUMS). Runs r1–r3 are kept. r1 is superseded because its correction rows used the candidate ref instead of the replaced ref. r2 and r3 predate the last regenerations.
+
+| | 08.1 | 08.2 baseline (08.1 + export) | **08.2 r4** |
+|---|---:|---:|---:|
+| include (pending the global human gates) | 291 | 252 | **228** |
+| replace (all **not ready**: candidates need listening and owner acceptance) | 11 | 36 | **73** |
+| exclude | 16 | 30 | **17** |
+
+- The 17 exclusions:
+  - 16 are `missing_asset` (no genuine sound for a scored item: animals, instrument, phonemes awaiting a human recording);
+  - 1 is 2026-09-03 GS. Its 4 owner-requested COMPARE regenerations exist (@2), but the lesson's sources are byte-pinned in `scripts/v2/september.ts`, so binding them needs an owner-authorized new edition.
+- Include fell from 291 to 228 because the « plus » what-if turned 63 stored files into suspected defects. No human has decided on them, so their lessons are now `replace` (not ready), with the regenerated candidates waiting for listening.
+- No lesson is `ready`. The candidate set (228) is a proposal and nothing in it is approved.

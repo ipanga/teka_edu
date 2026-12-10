@@ -2,7 +2,9 @@
 
 ## Canonical summary · Teka Edu V2 (maintained by Claude Code; last verified 2026-12-07, Phase 06-C)
 
-**Latest (2026-12-09, Phase 08):** automated French audio QA (TEKA Audio QA, local and free) and first production release readiness on `claude/v2-phase08-release` (local, tag `v2-phase08-candidate`). Readiness answer NO-GO pending human gates, R45 release mode, off-site/restore drills and the 14-day monitoring evidence. Owner guide `docs/v2-phase08/GUIDE-PROPRIETAIRE-08.md`; GO/NO-GO `docs/v2-phase08/readiness/GO-NO-GO.md`.
+**Latest (2026-12-10, Phase 08.2):** French pronunciation control (TEKA French Speech Engine: phoneme-level control in Piper, versioned rules p082.3, « plus » policy and acoustic verifier), selective regeneration as new versions, focused review pages on port 4399, and release readiness (R45 signed upgradeable mode, recovery broker V2) on `claude/v2-phase082` (local, tag `v2-phase08.2-candidate`). Readiness NO-GO: human gates, R45 installation, off-site/restore drills, monitoring after 2026-12-12 15:40 UTC, and an owner-approved listening plan (automatic reduction only 0.4 %). Owner guide `docs/v2-phase08.2/GUIDE-PROPRIETAIRE-08.2.md`.
+
+**Previous (2026-12-09, Phase 08):** automated French audio QA (TEKA Audio QA, local and free) and first production release readiness on `claude/v2-phase08-release` (local, tag `v2-phase08-candidate`). Readiness answer NO-GO pending human gates, R45 release mode, off-site/restore drills and the 14-day monitoring evidence. Owner guide `docs/v2-phase08/GUIDE-PROPRIETAIRE-08.md`; GO/NO-GO `docs/v2-phase08/readiness/GO-NO-GO.md`.
 
 **Previous (2026-12-09, Phase 07-D.1):** targeted corrections on `claude/v2-phase07d1-corrections` (local, tag `v2-phase07d1-candidate`), PASS WITH BLOCKERS, stopped at the owner gate: rollback-compatible not-assessed storage (migration 0031 + enforced preflight), audio-dependent assessment policy, narration rules d1.1, 16 September corrections as candidate editions, small-screen UI fixes. Owner guide `docs/v2-phase07d1/GUIDE-PROPRIETAIRE-07D1.md`. See `docs/v2-phase07d1/README.md`.
 
