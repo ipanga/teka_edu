@@ -15,7 +15,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import pg from "pg";
 import { COPY } from "../../../../src/components/v2/pilot/copy";
 import { answer, apiGet, playToEnd, waitForAnswers, type ServedLesson, type Snapshot } from "../../../../tests/e2e-pilot/support/play";
@@ -62,6 +62,16 @@ async function mailLink(request: APIRequestContext, to: string): Promise<string>
     )
     .toBe(true);
   return link!;
+}
+
+/**
+ * Types like a person (click, then key by key). The installed Firefox driven over WebDriver BiDi does not deliver the
+ * input events of locator.fill() to React (the fields stayed empty, measured 2026-12-10); typing works in every engine.
+ */
+async function typeInto(field: Locator, text: string): Promise<void> {
+  await field.click();
+  await field.pressSequentially(text);
+  await expect(field).toHaveValue(text);
 }
 
 /** Counts media playback in the page: every HTMLMediaElement that starts playing / reaches its end. */
@@ -146,8 +156,8 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   const email = `p09a.${project}.${Date.now().toString(36)}@exemple.test`;
   await page.goto(`${BASE}/inscription`);
   await page.waitForLoadState("networkidle"); // forms are filled once hydrated (BiDi Firefox types before hydration otherwise)
-  await page.getByLabel("Adresse e-mail").fill(email);
-  await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
+  await typeInto(page.getByLabel("Adresse e-mail"), email);
+  await typeInto(page.getByLabel("Mot de passe", { exact: true }), PASSWORD);
   await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
   await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await page.getByRole("button", { name: "Créer mon compte" }).click();
@@ -156,12 +166,12 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   await expect(page.getByRole("heading", { name: "Adresse confirmée" })).toBeVisible();
   await page.goto(`${BASE}/connexion`);
   await page.waitForLoadState("networkidle"); // forms are filled once hydrated (BiDi Firefox types before hydration otherwise)
-  await page.getByLabel("Adresse e-mail").fill(email);
-  await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
+  await typeInto(page.getByLabel("Adresse e-mail"), email);
+  await typeInto(page.getByLabel("Mot de passe", { exact: true }), PASSWORD);
   await page.getByRole("button", { name: "Se connecter" }).click();
   await expect(page).toHaveURL(/\/bienvenue$/);
   await page.waitForLoadState("networkidle");
-  await page.getByLabel("Nom du foyer (facultatif)").fill(`Foyer FICTIF ${project}`);
+  await typeInto(page.getByLabel("Nom du foyer (facultatif)"), `Foyer FICTIF ${project}`);
   await page.getByRole("button", { name: "Créer mon foyer" }).click();
   await expect(page.getByRole("heading", { name: "Votre foyer est prêt" })).toBeVisible();
   note("registration_signin_household", "ok");
@@ -176,7 +186,7 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   for (const [g, name] of [["PS", "Ama"], ["MS", "Bilo"], ["GS", "Cimi"]] as const) {
     await page.goto(`${BASE}/app/enfants/ajouter`);
     await page.waitForLoadState("networkidle");
-    await page.getByLabel("Prénom d’usage ou surnom").fill(name);
+    await typeInto(page.getByLabel("Prénom d’usage ou surnom"), name);
     await page.locator("label.choice", { hasText: LEVEL[g] }).click();
     await page.getByRole("button", { name: "Créer le profil" }).click();
     await expect(page.getByRole("heading", { name: `Profil de ${name} créé` })).toBeVisible({ timeout: 20_000 });
