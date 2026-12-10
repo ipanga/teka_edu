@@ -73,6 +73,54 @@ def advance(record, new_state, actor, sha256=None, decision=None):
         out["sha256"] = sha256
     if new_state == "human_review_done":
         out["decision"] = decision
-    hist.append({"state": new_state, "actor": actor, "sha256": sha256})
+    step = {"state": new_state, "actor": actor, "sha256": sha256}
+    if new_state == "human_review_done":
+        step["decision"] = decision
+    hist.append(step)
     out["history"] = hist
     return out
+
+
+# ---- role entry points (fresh review 2026-12-10, item 5) -------------------------------------------------------
+# Tools call the entry point of their own role; the actor is fixed by the function, never passed by the caller.
+# speech stream (render manifest):      speech_expectation / speech_intended_verified / speech_generated
+# verifier output (plus-decisions):     verifier_acoustic
+# owner export import (ledger):         owner_review_import
+# production approval has no entry point here: it is a human gate, never set by a tool.
+
+def speech_expectation(record):
+    return advance(record, "expectation_established", "speech")
+
+
+def speech_intended_verified(record):
+    return advance(record, "intended_phonemes_verified", "speech")
+
+
+def speech_generated(record, sha256):
+    return advance(record, "audio_generated", "speech", sha256)
+
+
+VERDICT_STATE = {"PASS": "acoustic_pass", "UNCERTAIN": "acoustic_uncertain", "FAIL": "acoustic_fail"}
+
+
+def verifier_acoustic(record, verdict, sha256):
+    """verdict = the verifier's PASS / UNCERTAIN / FAIL for this occurrence of these bytes."""
+    if verdict not in VERDICT_STATE:
+        raise StateError("unknown verifier verdict %r" % verdict)
+    return advance(record, VERDICT_STATE[verdict], "verifier", sha256)
+
+
+def owner_review_import(record, sha256, decision):
+    return advance(record, "human_review_done", "owner-export-import", sha256, decision)
+
+
+def replay(history):
+    """Re-validate a stored state history step by step (refuses a tampered / skipped / wrong-actor history)."""
+    rec = {}
+    for h in history:
+        rec = advance(rec, h["state"], h["actor"], h.get("sha256"), h.get("decision"))
+    return rec
+
+
+def current(record):
+    return record["history"][-1]["state"] if record.get("history") else None

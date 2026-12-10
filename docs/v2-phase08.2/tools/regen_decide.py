@@ -19,6 +19,35 @@ from collections import Counter
 from pathlib import Path
 
 LIAISON_RULES = {"LIAISON-BEFORE-ET", "LIAISON-FORBIDDEN-SCOPED", "T-INVERSION"}
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/audio-prep"))
+from teka_audio import speech_state as SS  # noqa: E402
+
+
+def occurrence_states(render, plus):
+    """Per « plus » occurrence: the speech-state record (teka_audio.speech_state), built only through the role entry
+    points: the speech steps from the render manifest, the acoustic step from the verifier's plus-decisions output.
+    Returns (records, problems). A step the model refuses leaves the record at its last valid state."""
+    by = {o["ordinal"]: o for o in (plus or {}).get("occurrences", [])}
+    recs, problems = [], []
+    for o in render["occurrences"]:
+        rec = {"occurrence": o["occurrence"], "offset": o["offset"]}
+        try:
+            if o.get("policyForm") is None:
+                raise SS.StateError("no expected form (policy) for this occurrence")
+            rec = SS.speech_expectation(rec)
+            if not o.get("requestEqualsPolicy") or render.get("renderProblems"):
+                raise SS.StateError("requested phonemes do not equal the expected form")
+            rec = SS.speech_intended_verified(rec)
+            rec = SS.speech_generated(rec, render["sha256"])
+            v = by.get((o["occurrence"] or 0) - 1)
+            if v is None:
+                raise SS.StateError("no verifier output for this occurrence")
+            rec = SS.verifier_acoustic(rec, v["verdict"], render["sha256"])
+        except SS.StateError as e:
+            problems.append("occurrence %s: %s" % (o["occurrence"], e))
+        rec["state"] = SS.current(rec)
+        recs.append(rec)
+    return recs, problems
 
 
 def main(qa, regen, attempt, check):
@@ -28,6 +57,8 @@ def main(qa, regen, attempt, check):
     head = subprocess.run(["git", "-C", str(qa), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "-C", str(qa), "status", "--porcelain", "--", "."], capture_output=True,
                            text=True).stdout.strip()
+    ex = (check / "plus-check.exit").read_text()
+    evidence_commit = ex.split("head=")[1].split()[0] if "head=" in ex else "unknown"
     work = check / "work"
     qa_dec = {it["id"]: (it["sha256"], d) for it, ev, d in iter_decisions(str(work), str(work / "expect-out-lingref.jsonl"))}
     plus = {}
@@ -36,14 +67,18 @@ def main(qa, regen, attempt, check):
         plus[r["sha256"]] = r
     man = json.load(open(regen / ("manifest-a%d.json" % attempt), encoding="utf-8"))
     by_sha = {}
+    bad_keys = {x["key"][:16] for x in man.get("problems", [])}  # render problems recorded by selective.py
     for r in man["renders"]:
+        r["renderProblems"] = r["textId"] in bad_keys
         sha, d = qa_dec.get(r["renderId"], (None, {"status": "UNVERIFIED", "findings": []}))
         assert sha in (None, r["sha256"]), "QA evidence for other bytes"
         p = plus.get(r["sha256"])
         pv = [o["verdict"] for o in (p or {}).get("occurrences", [])]
         nocc = len(r["occurrences"])
         forms = [o["intendedForm"] for o in r["occurrences"]]
+        states, sproblems = occurrence_states(r, p)
         by_sha[r["sha256"]] = {"qaStatus": d["status"], "qaFindings": d["findings"], "plusVerdicts": pv,
+                               "occurrenceStates": states, "stateProblems": sproblems,
                                "plusOccurrences": (p or {}).get("occurrences", []), "plusExpected": nocc,
                                "plusMissing": nocc and len(pv) != nocc, "forms": forms}
     rows = []
@@ -55,12 +90,15 @@ def main(qa, regen, attempt, check):
             reasons.append("QA " + b["qaStatus"])
         if "FAIL" in b["plusVerdicts"]:
             reasons.append("plus FAIL")
+        if any(x["state"] in (None, "expectation_established") for x in b["occurrenceStates"]):
+            reasons.append("state model: intended phonemes not verified")
         if reasons:
             final = "FAIL"
         else:
             if b["qaStatus"] == "HUMAN_REVIEW_REQUIRED":
                 reasons.append("QA HUMAN_REVIEW_REQUIRED")
-            if "UNCERTAIN" in b["plusVerdicts"] or b["plusMissing"]:
+            if "UNCERTAIN" in b["plusVerdicts"] or b["plusMissing"] or \
+                    any(x["state"] != "acoustic_pass" for x in b["occurrenceStates"]):
                 reasons.append("plus UNCERTAIN/missing")
             if any(f == "plyz" for f in b["forms"]):
                 reasons.append("[plyz] (liaison: human-routed)")
@@ -69,17 +107,22 @@ def main(qa, regen, attempt, check):
             final = "FOCUSED_REVIEW" if reasons else "AUTO_PASS"
         rows.append(dict(it, qaStatus=b["qaStatus"], qaFindingsCritical=[f for f in b["qaFindings"]
                                                                           if f.get("severity") == "critical"],
-                         plusVerdicts=b["plusVerdicts"], plusOccurrences=b["plusOccurrences"], decision=final,
+                         plusVerdicts=b["plusVerdicts"], plusOccurrences=b["plusOccurrences"],
+                         occurrenceStates=b["occurrenceStates"], stateProblems=b["stateProblems"], decision=final,
                          decisionReasons=reasons, humanApproval=False, verifierCommit=head + ("-dirty" if dirty else ""),
+                         verifierEvidenceCommit=evidence_commit,
                          decisionRule="regen_decide.py (coordinator routing 2026-12-10)"))
     with open(regen / ("decisions-a%d.jsonl" % attempt), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     summ = {"attempt": attempt, "items": len(rows), "renders": len(by_sha), "verifierCommit": head + ("-dirty" if dirty else ""),
+            "verifierEvidenceCommit": evidence_commit,
             "decision": dict(Counter(r["decision"] for r in rows)),
             "decisionByTier": {t: dict(Counter(r["decision"] for r in rows if r["tier"] == t)) for t in ("P0-plus", "P1-other")},
             "qaStatus": dict(Counter(b["qaStatus"] for b in by_sha.values())),
             "plusVerdicts": dict(Counter(v for b in by_sha.values() for v in b["plusVerdicts"])),
+            "occurrenceStates": dict(Counter(x["state"] for b in by_sha.values() for x in b["occurrenceStates"])),
+            "stateProblems": sum(len(b["stateProblems"]) for b in by_sha.values()),
             "note": "AUTO_PASS is an automated state, never a human approval; FOCUSED_REVIEW goes to the human queue."}
     json.dump(summ, open(regen / ("decisions-a%d-summary.json" % attempt), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(summ))

@@ -393,5 +393,48 @@ class PlusGuards(unittest.TestCase):
         self.assertEqual(G(self.fake_plan("Il est plus amusant.", "plyz"), "Il est plus amusant."), [])
 
 
+def _load_tool(name):
+    import importlib.util
+    path = Path(__file__).resolve().parents[3] / "docs/v2-phase08.2/tools" / name
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_").replace(".py", ""), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@unittest.skipUnless((Path(__file__).resolve().parents[3] / "docs/v2-phase08.2/tools").exists() if
+                     len(Path(__file__).resolve().parents) > 3 else False, "repo docs not mounted")
+class StateModelWired(unittest.TestCase):
+    """Fresh review 2026-12-10 item 5: real decision and binding records pass through teka_audio.speech_state."""
+    SHA = "e" * 64
+
+    def render(self, requested_ok=True):
+        return {"sha256": self.SHA, "renderProblems": False,
+                "occurrences": [{"occurrence": 1, "offset": 3, "policyForm": "plys", "requestEqualsPolicy": requested_ok}]}
+
+    def test_decide_builds_states_through_roles(self):
+        D = _load_tool("regen_decide.py")
+        recs, probs = D.occurrence_states(self.render(), {"occurrences": [{"ordinal": 0, "verdict": "PASS"}]})
+        self.assertEqual(recs[0]["state"], "acoustic_pass")
+        self.assertEqual([h["actor"] for h in recs[0]["history"]], ["speech", "speech", "speech", "verifier"])
+        recs, probs = D.occurrence_states(self.render(False), {"occurrences": [{"ordinal": 0, "verdict": "PASS"}]})
+        self.assertEqual(recs[0]["state"], "expectation_established")   # never reaches an acoustic state
+        self.assertTrue(probs)
+        recs, probs = D.occurrence_states(self.render(), None)          # no verifier output
+        self.assertEqual(recs[0]["state"], "audio_generated")
+
+    def test_binder_replays_and_refuses_tampering(self):
+        D = _load_tool("regen_decide.py")
+        B = _load_tool("bind-regen.py")
+        recs, _ = D.occurrence_states(self.render(), {"occurrences": [{"ordinal": 0, "verdict": "UNCERTAIN"}]})
+        c = {"sha256": self.SHA, "occurrenceStates": recs}
+        self.assertIsNone(B.states_ok(c))
+        bad = json.loads(json.dumps(recs))
+        bad[0]["history"][3]["actor"] = "speech"          # acoustic state self-declared by the speech stream
+        self.assertIn("verifier", B.states_ok({"sha256": self.SHA, "occurrenceStates": bad}))
+        self.assertIn("other bytes", B.states_ok({"sha256": "f" * 64, "occurrenceStates": recs}))
+        self.assertIsNotNone(B.states_ok({"sha256": self.SHA}))   # no records at all: refused
+
+
 if __name__ == "__main__":
     unittest.main()
