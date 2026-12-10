@@ -40,6 +40,19 @@ V1_RELEASE_COMMIT=17d3b785   # DR decision 2026-11-21: the V1 release live in pr
 V1_TAG=0023_production_purpose
 CAND_REF=${TEKA_RH_CANDIDATE_WEB_IMAGE:-}
 MIG="$REPO/src/server/db/migrations"
+# Phase 09-A: the V2 tail is DERIVED from this tree's journal (0024-0031, or 0024-0032 once the APP stream's 0032 is
+# merged): TREE_FINAL (last tag), TREE_TOTAL (journal entries), V2_N (entries after 0023), V2_LIST (their tags, comma-space).
+read -r TREE_FINAL TREE_TOTAL V2_N V2_LIST < <(python3 -I - "$MIG" <<'PY'
+import json, os, sys
+e = [x["tag"] for x in json.load(open(os.path.join(sys.argv[1], "meta", "_journal.json")))["entries"]]
+k = e.index("0023_production_purpose") + 1
+print(e[-1], len(e), len(e) - k, ",".join(e[k:]))
+PY
+)
+V2_LIST=${V2_LIST//,/, }
+# One characteristic readiness object per V2 migration (src/server/health.ts V2_REQUIRED_OBJECTS); 0032 adds its table.
+V2_OBJ_TABLES="('teka_v2','child_grade_enrollment'),('teka_v2_pilot','lesson_attempt'),('teka_v2_release','pilot_household'),('teka_superadmin','media_review_event'),('teka_v2_pilot','attempt_not_assessed')"
+case ",$V2_LIST," in *0032_v2_pilot_programme*) V2_OBJ_TABLES="$V2_OBJ_TABLES,('teka_v2_release','pilot_programme')";; esac
 
 # The 0000-0023 prefix of THIS tree's journal (files copied, journal truncated), compared byte for byte with the V1 release commit.
 up_v1_prefix() {
@@ -135,13 +148,13 @@ up_v2_rows() { # the seeded V2 learner relations are non-empty: enrollment, runs
 # Catalog facts from the database itself (superuser, catalog only): how many of the 8 characteristic V2 objects that
 # readiness counts (src/server/health.ts V2_REQUIRED_OBJECTS, one per migration 0024-0031) exist, and how many of the
 # V2 schemas (teka_v2, teka_v2_pilot, teka_v2_release, teka_superadmin) exist.
-UP_V2_OBJECTS_SQL="select (select count(*) from (values ('teka_v2','child_grade_enrollment'),('teka_v2_pilot','lesson_attempt'),('teka_v2_release','pilot_household'),('teka_superadmin','media_review_event'),('teka_v2_pilot','attempt_not_assessed')) t(s,n) join pg_namespace ns on ns.nspname=t.s join pg_class c on c.relnamespace=ns.oid and c.relname=t.n and c.relkind in ('r','p')) + (select count(*) from (values ('teka_v2_pilot','edition_learning_day'),('teka_v2_pilot','edition_resumable'),('teka_v2_pilot','edition_event_step_up')) t(s,n) where exists (select 1 from pg_proc p join pg_namespace ns on ns.oid=p.pronamespace where ns.nspname=t.s and p.proname=t.n))"
+UP_V2_OBJECTS_SQL="select (select count(*) from (values $V2_OBJ_TABLES) t(s,n) join pg_namespace ns on ns.nspname=t.s join pg_class c on c.relnamespace=ns.oid and c.relname=t.n and c.relkind in ('r','p')) + (select count(*) from (values ('teka_v2_pilot','edition_learning_day'),('teka_v2_pilot','edition_resumable'),('teka_v2_pilot','edition_event_step_up')) t(s,n) where exists (select 1 from pg_proc p join pg_namespace ns on ns.oid=p.pronamespace where ns.nspname=t.s and p.proname=t.n))"
 up_v2_absent() { # no V2 schema and none of the 8 readiness objects
   local o n; o=$(rbsql -c "$UP_V2_OBJECTS_SQL") || return 1
   n=$(rbsql -c "select count(*) from pg_namespace where nspname in ('teka_v2','teka_v2_pilot','teka_v2_release','teka_superadmin')") || return 1
-  echo "V2 readiness objects: $o of 8; V2 schemas: $n"; [ "$o" = 0 ] && [ "$n" = 0 ]
+  echo "V2 readiness objects: $o of $V2_N; V2 schemas: $n"; [ "$o" = 0 ] && [ "$n" = 0 ]
 }
-up_v2_complete() { local o; o=$(rbsql -c "$UP_V2_OBJECTS_SQL") || return 1; echo "V2 readiness objects: $o of 8"; [ "$o" = 8 ]; }
+up_v2_complete() { local o; o=$(rbsql -c "$UP_V2_OBJECTS_SQL") || return 1; echo "V2 readiness objects: $o of $V2_N"; [ "$o" = "$V2_N" ]; }
 # Readiness must be REFUSED (503, not ready) from inside the container: the candidate on a database without the V2 migrations.
 up_ready_refused() {
   local out rc=0
@@ -186,7 +199,7 @@ upgrade() {
   [ "$v1status" = EXACT_VERIFIED ] || { cat "$RUN/evidence/v1.json"; echo; die "exact V1 image not verified ($v1status): nothing was run"; }
   local V1_EXACT; V1_EXACT=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
   V1_ID=$V1_EXACT
-  [ "${TEKA_RB_EXPECT_FINAL_TAG:-}" = 0031_v2_not_assessed ] || die "set TEKA_RB_EXPECT_FINAL_TAG=0031_v2_not_assessed"
+  [ "${TEKA_RB_EXPECT_FINAL_TAG:-}" = "$TREE_FINAL" ] || die "set TEKA_RB_EXPECT_FINAL_TAG=$TREE_FINAL (this tree's last migration)"
   [ -n "$CAND_REF" ] || die "set TEKA_RH_CANDIDATE_WEB_IMAGE"
   local CAND; CAND=$(dk image inspect --format '{{.Id}}' "$CAND_REF") || die "candidate web image missing locally (no pull)"
   operator_id || die "operator image"
@@ -234,18 +247,18 @@ upgrade() {
 
   # ---- C. R03: the production migrate 0023 -> 0031 (V1 keeps serving)
   step up_backup_pre_migration up_backup
-  step up_refused_without_backup_reference expect_refused up_refused_without_backup_reference 'refused: usage' prodops migrate --expect-final-tag 0031_v2_not_assessed
-  step up_refused_fresh_on_used_db expect_refused up_refused_fresh_on_used_db 'refused: not_fresh' prodops migrate --fresh --expect-final-tag 0031_v2_not_assessed
-  step up_refused_earlier_final_tag expect_refused up_refused_earlier_final_tag 'refused: target_mismatch' prodops migrate --backup-sha256="$(backup_digest)" --expect-final-tag 0030_v2_superadmin_console
-  step up_refused_v1_tree_with_0031_tag expect_refused up_refused_v1_tree_with_0031_tag 'refused: target_mismatch' prodops_v1prefix migrate --backup-sha256="$(backup_digest)" --expect-final-tag 0031_v2_not_assessed
+  step up_refused_without_backup_reference expect_refused up_refused_without_backup_reference 'refused: usage' prodops migrate --expect-final-tag "$TREE_FINAL"
+  step up_refused_fresh_on_used_db expect_refused up_refused_fresh_on_used_db 'refused: not_fresh' prodops migrate --fresh --expect-final-tag "$TREE_FINAL"
+  step up_refused_earlier_final_tag expect_refused up_refused_earlier_final_tag 'refused: target_mismatch' prodops migrate --backup-sha256="$(backup_digest)" --expect-final-tag 0030_v2_superadmin_console  # an earlier tag than the tree's: refused
+  step up_refused_v1_tree_with_0031_tag expect_refused up_refused_v1_tree_with_0031_tag 'refused: target_mismatch' prodops_v1prefix migrate --backup-sha256="$(backup_digest)" --expect-final-tag "$TREE_FINAL"
   step up_journal_after_refusals rb_journal "$RUN/evidence/j-0023-c.json"
   step up_journal_unchanged_by_refusals $EV list-equal "$RUN/evidence/j-0023.json" "$RUN/evidence/j-0023-c.json"
   step up_v2_absent_after_refusals up_v2_absent
   step up_fingerprint_pre_migrate rb_fingerprint "$RUN/evidence/fp-pre-migrate.json"
-  step up_migrate_0024_0031 expect_out up_migrate_0024_0031 'migrate ok: applied 8, 32 recorded' prodops_migrate --backup-sha256="$(backup_digest)"
-  step up_migrate_pending_list grep -q 'target 0031_v2_not_assessed: 8 pending (0024_v2_foundations, 0025_v2_pilot, 0026_v2_release, 0027_v2_calendar_learning_days, 0028_v2_resume_and_history, 0029_v2_security_admin, 0030_v2_superadmin_console, 0031_v2_not_assessed)' "$RUN/evidence/up_migrate_0024_0031.txt"
-  step up_migrate_replay_noop expect_out up_migrate_replay_noop 'migrate ok: applied 0, 32 recorded' prodops_migrate --backup-sha256="$(backup_digest)"
-  step up_verify_at_0031 expect_out up_verify_at_0031 'verify ok: 32 migration' prodops verify
+  step up_migrate_0024_0031 expect_out up_migrate_0024_0031 "migrate ok: applied $V2_N, $TREE_TOTAL recorded" prodops_migrate --backup-sha256="$(backup_digest)"
+  step up_migrate_pending_list grep -qF "target $TREE_FINAL: $V2_N pending ($V2_LIST)" "$RUN/evidence/up_migrate_0024_0031.txt"
+  step up_migrate_replay_noop expect_out up_migrate_replay_noop "migrate ok: applied 0, $TREE_TOTAL recorded" prodops_migrate --backup-sha256="$(backup_digest)"
+  step up_verify_at_0031 expect_out up_verify_at_0031 "verify ok: $TREE_TOTAL migration" prodops verify
   step up_v2_objects_complete_at_0031 up_v2_complete
   step up_journal_0031 rb_journal "$RUN/evidence/j-0031.json"
   stagejson up_journal_is_0023_plus_tree_0024_0031 up_journal_append "$RUN/evidence/j-0023.json" "$RUN/evidence/j-0031.json"

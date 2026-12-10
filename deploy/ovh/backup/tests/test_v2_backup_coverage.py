@@ -1,6 +1,7 @@
 """Phase 08.3: teka_v2_backup_coverage.py (static migration/broker drift + pg_restore -l coverage)."""
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -57,6 +58,27 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(r["gaps"]["classified_without_table_data"], [allv2[0]])
         self.assertEqual(r["gaps"]["table_data_not_classified"], ["teka_v2.unknown"])
         self.assertEqual(r["gaps"]["table_data_duplicated"], [allv2[2]])
+
+    def test_table_classified_ahead_of_its_migration(self):
+        """pilot_programme (0032, APP stream) is classified ahead of the merge: expected only where 0032 is present."""
+        allv2 = sorted(set(broker.V2_KEPT_TABLES) | set(broker.V2_TOGGLE_TABLES))
+        without = [t for t in allv2 if t != "teka_v2_release.pilot_programme"]
+        has0032 = os.path.exists(os.path.join(self.mig, "0032_v2_pilot_programme.sql"))
+        if not has0032:
+            r = cov.check(self.d, self.toc(without))
+            self.assertTrue(r["covered"], r)
+            self.assertEqual(r["classifiedAheadOfTree"], ["teka_v2_release.pilot_programme"])
+            for rel in ("0032_v2_pilot_programme.sql", "meta/0032_snapshot.json", "meta/_journal.json"):
+                g = subprocess.run(["git", "-C", REPO, "show", "59bdd19:src/server/db/migrations/" + rel], capture_output=True)
+                if g.returncode != 0:
+                    self.skipTest("APP commit 59bdd19 not reachable: merged-tree part not run")
+                with open(os.path.join(self.mig, rel), "wb") as fh:
+                    fh.write(g.stdout)
+        r = cov.check(self.d)  # merged tree: the table is created by a migration and classified
+        self.assertTrue(r["covered"], r)
+        self.assertEqual(r["classifiedAheadOfTree"], [])
+        r = cov.check(self.d, self.toc(without))  # a dump of a 0032 database without its table data: a gap
+        self.assertIn("teka_v2_release.pilot_programme", r["gaps"]["classified_without_table_data"])
 
     def test_cli_exit_codes(self):
         self.assertEqual(cov.main(["--repo", REPO]), 0)

@@ -1,7 +1,7 @@
 # Phase 09-A: staged rollout, 1 → 3 → 5 households (PREPARED, NOT AUTHORIZED)
 
 Starts where `FIRST-RELEASE-PROCEDURE.md` stops (step 14). Each stage, and each switch inside it, is a **separate
-owner authorization**. The database refuses a sixth admitted household (0026 `pilot_household_guard`, advisory-locked;
+owner authorization**. The database refuses a sixth admitted household (0026 `pilot_household_guard` trigger, error constraint `pilot_household_limit`, advisory-locked;
 `MAX_HOUSEHOLDS = 5` in the operator). Pilot content: the published, fully approved lessons of 2026-09-01 … 09-11,
 PS/MS/GS. Rows are never deleted by any step below.
 
@@ -42,7 +42,7 @@ Observe **1–2 school weeks**. Exit: as stage 1, over all three households.
 ## Stage 3: up to 5 households (+2)
 
 Entry: stage 2 exit criteria met, authorization naming the two households. Steps: `invite` × 2; a sixth invitation is
-refused by the database (`household_limit`; rehearsed: 8 concurrent invitations → exactly 5). Observe **2–3 school
+refused by the database (constraint `pilot_household_limit`, reported by the operator as `household_limit`; rehearsed: 8 concurrent invitations → exactly 5). Observe **2–3 school
 weeks**, then the owner review of ROLLOUT-PLAN step 8. Any wider activation is a new phase.
 
 ## Monitoring during every stage (read-only; no dashboard, alert or allocation change)

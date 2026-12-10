@@ -166,6 +166,12 @@ SELECT (:v2_schemas = 3 AND pg_catalog.to_regclass('teka_v2.runtime_toggle') IS 
         AND pg_catalog.to_regclass('teka_v2_pilot.runtime_toggle') IS NOT NULL
         AND pg_catalog.to_regclass('teka_v2_release.runtime_toggle') IS NOT NULL) AS has_switches \gset
 \if :has_switches
+SELECT (pg_catalog.to_regclass('teka_v2_release.pilot_programme') IS NOT NULL) AS has_programme \gset
+\if :has_programme
+SELECT pg_catalog.count(*) AS programme_rows FROM teka_v2_release.pilot_programme \gset
+\else
+\set programme_rows 'null'
+\endif
 SELECT pg_catalog.count(*) AS bool_cols FROM pg_catalog.pg_attribute a JOIN pg_catalog.pg_class c ON c.oid = a.attrelid
   JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
  WHERE c.relname = 'runtime_toggle' AND n.nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release')
@@ -178,7 +184,10 @@ SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'superadmin', :su
   'toggle_rows', (SELECT pg_catalog.count(*) FROM teka_v2.runtime_toggle) + (SELECT pg_catalog.count(*) FROM teka_v2_pilot.runtime_toggle)
                  + (SELECT pg_catalog.count(*) FROM teka_v2_release.runtime_toggle),
   'admitted_households', (SELECT pg_catalog.count(*) FROM teka_v2_release.pilot_household h WHERE h.revoked_at IS NULL),
-  'canonical_db', teka_v2_release.canonical_db());
+  'canonical_db', teka_v2_release.canonical_db(),
+  'family_open_read', teka_v2_pilot.family_open(false),
+  'family_open_write', teka_v2_pilot.family_open(true),
+  'pilot_programme_rows', :programme_rows);
 \else
 SELECT pg_catalog.json_build_object('v2_schemas', :v2_schemas, 'superadmin', :superadmin, 'switch_columns', 0, 'switches_on', 0, 'toggle_rows', 0);
 \endif
@@ -503,6 +512,7 @@ class Rehearsal:
         elif after.get("v2_schemas") not in (0, 3) or (after.get("v2_schemas") == 0 and after.get("superadmin")):
             problems.append("restored copy holds an unreviewed V2 schema set")
         elif after.get("v2_schemas") == 3 and (after.get("switches_on") != 0 or after.get("toggle_rows") != 3
+                                                or after.get("family_open_read") is not False or after.get("family_open_write") is not False
                                                 or after.get("canonical_db") is not False):
             problems.append("restored copy does not start with V2 disabled (a V2 switch is on, a switch row is missing, or the canonical gate is open)")
         row = ident.get("purpose_row") or {}

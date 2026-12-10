@@ -2,7 +2,8 @@
 
 Nothing in this file has been run against an OVH host. Each step names the **owner authorization** it needs
 (`docs/DEVELOPMENT_WORKFLOW.md` §0.5): one authorization per tagged step, given explicitly for that action, naming the
-commit, image IDs, hosts and step. An authorization for one step never covers the next. The procedure **ends at the
+commit, image IDs, hosts and step. An authorization for one step never covers the next; every read-only session is
+its own named authorization too (AUTH-RO-1 … AUTH-RO-5), even when it changes nothing. The procedure **ends at the
 authorization gate of pilot stage 1**; activation is in `STAGED-ROLLOUT.md`.
 
 V1 stays the serving application until step 10, and V2 stays **disabled** after step 10: the V2 environment variables
@@ -27,14 +28,31 @@ tree (today `0031_v2_not_assessed`; if the APP stream's 0032 is merged, its tag;
 | Gate D (GitHub plan, protected `production` environment, workflows registered) or the offline route only | owner |
 | Final candidate tag, bundle and local regression (coordinator) | coordinator |
 
+## 0b. [AUTH-ROLE] Create the read-only preflight role (DB; one cluster role + grants; before any capture)
+
+`sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d teka_production -f provision-teka-preflight-role.sql`, then
+`\password teka_preflight` (interactive) and ONE `pg_hba` line (`local teka_production teka_preflight scram-sha-256`,
+reload). The role is LOGIN, NOSUPERUSER, **NOBYPASSRLS**, CONNECTION LIMIT 2, member of `pg_read_all_stats`, SELECT on the
+migration journal and the 30 reference tables only; it reads **no family, child, learning or auth row**. Rehearsed with a
+throw-away role on a local disposable database (`EV/preflight-r3/run.txt` R0). It must exist before step 1, because its
+grants change ACLs that the fingerprint covers. Removal after the release: a separate authorization (REVOKE, DROP ROLE,
+remove the HBA line).
+
+What it can and cannot see (the tool reports it in every run):
+- the catalogs (schema / security fingerprint), the storage and insert/update/delete counters of every table
+  (`pg_stat_all_tables` is not filtered by RLS), other roles' open transactions (`pg_read_all_stats`);
+- NOT the rows of the 29 RLS-forced or ungranted V1 tables: listed as `rowsNotVisible` and checked through the counters
+  only, never compared empty-to-empty. Without `pg_read_all_stats` the tool refuses (`session_stats_not_visible`).
+
 ## 1. [AUTH-RO-1] Read-only re-check session (W and DB)
 
-Purpose: facts only, no change. Run by the owner, or by an agent only inside an explicitly authorized read-only session.
+Purpose: facts only, no change. Run by the owner, or by an agent only inside this explicitly authorized session.
 - W: `sudo $T --root $ROOT status`; `cat $ROOT/releases/current` (RELEASE, IMAGE, MODE=teka); `df -h /`;
   `docker image inspect --format '{{.Id}}' <V1 image>`; `sha256sum $ROOT/kit-teka/*`.
-- DB: as a read-only role on `teka_production` (never `teka_migrator` for this):
-  `python3 -I teka_v2_migration_preflight.py --dbname teka_production --expect-applied 0023_production_purpose --expect-final-tag <tag> --expect-purpose canonical_production --out preflight-before.json`
-  Expected: `go: true`, `pending` = the V2 list (8 today), no blocker. `otherSessions` > 0 is normal (V1 pool).
+- DB, as `teka_preflight` (never `teka_migrator`, never a superuser):
+  `python3 -I teka_v2_migration_preflight.py --dbname "user=teka_preflight dbname=teka_production" --expect-applied 0023_production_purpose --expect-final-tag <tag> --expect-tree-digest <treeDigest of the reviewed release> --expect-purpose canonical_production`
+  Expected: `go: true`, `pending` = the V2 list with each file's sha256 (8 today), no blocker. `otherSessions` > 0 is
+  normal (V1 pool). This run is a GO check only; the BEFORE capture for the comparison is taken at step 8.
 - DB: the nightly includes Teka? If yes: `pg_restore -l <last archive> > toc.txt` on the DB host or the drill host, then
   `python3 -I teka_v2_backup_coverage.py --toc toc.txt` (expected `covered: true`; before the migration it lists no V2 table).
 - RUNBOOK §10 list (cloudflared, XFF, free memory, Better Stack URL …).
@@ -67,6 +85,12 @@ mandatory jobs, `release-candidate`, then `release-approval` (RUNBOOK §6 step 1
 `unpack` and verify on MAC, then `scp -r` to `W:/home/ubuntu/teka-incoming/<sha>`.
 Rehearsed locally with a TEST key: `EV/chain/r45/receipts.txt` (38/0).
 
+## 5b. [AUTH-BACKUP-SNAP] Install the 15-minute DB snapshot service and timer (DB; before step 6)
+
+`deploy/ovh/backup/systemd/` units and `teka-db-snapshot-job.sh` per `deploy/ovh/backup/README.md` (status there:
+PREPARED, NOT INSTALLED). Step 6 starts this service, so it must be installed and its first run verified first
+(`TEKA_SNAPSHOT_OK` + `teka_backup_receipt.py validate` → `RECEIPT VALID`).
+
 ## 6. [AUTH-SNAP] Pre-change protection (DB)
 
 - `systemctl start teka-db-snapshot.service` (never between 01:45 and 02:15 UTC). Record the `TEKA_SNAPSHOT_OK … key=…
@@ -81,22 +105,38 @@ Rehearsed locally with a TEST key: `EV/chain/r45/receipts.txt` (38/0).
 without `--dry-run`. The scope gate re-checks the record against `releases/current`.
 **Stop line:** exit ≠ 0 (a refused load moves the bundle to `rejected/`; nothing else changes).
 
-## 8. [AUTH-MIGRATE] Database migration (separate authorization; V1 keeps serving)
+## 8. [AUTH-MIGRATE] + [AUTH-RO-2] Database migration (separate authorizations; V1 keeps serving)
 
-1. `sudo $D --root $ROOT migrator <sha> --confirm=db-<12 hex of MIGRATOR_IMAGE_ID> -- verify` → head `0023_production_purpose`.
-2. `… -- migrate --backup-sha256=<ciphertext sha256 of step 6> --expect-final-tag <tag>` → `applied N` (8 today), `32` recorded
-   (33 with 0032). `migrate` refuses before any change if the tag differs from the signed `expected_final_tag`.
-3. `… -- verify` → head `<tag>`.
-4. [AUTH-RO-1 scope] `teka_v2_migration_preflight.py --dbname teka_production --expect-applied <tag> --out preflight-after.json`, then
+Window rules: no editorial, owner or curriculum operation between 8.1 and 8.5 (the reference tables must not be written);
+no DB server restart or statistics reset in between (the counters would not be comparable: the tool refuses).
+1. [AUTH-RO-2] BEFORE capture, right before `migrate`, as `teka_preflight`:
+   `teka_v2_migration_preflight.py --dbname "user=teka_preflight dbname=teka_production" --expect-applied 0023_production_purpose --expect-final-tag <tag> --expect-tree-digest <treeDigest> --expect-purpose canonical_production --out preflight-before.json` → `go: true`.
+2. [AUTH-MIGRATE] `sudo $D --root $ROOT migrator <sha> --confirm=db-<12 hex of MIGRATOR_IMAGE_ID> -- verify` → head `0023_production_purpose`.
+3. [AUTH-MIGRATE] `… -- migrate --backup-sha256=<ciphertext sha256 of step 6> --expect-final-tag <tag>` → `applied N` (8 today),
+   `32` recorded (33 with 0032). `migrate` refuses before any change if the tag differs from the signed `expected_final_tag`.
+4. [AUTH-MIGRATE] `… -- verify` → head `<tag>`.
+5. [AUTH-RO-2] AFTER capture as `teka_preflight` (`--expect-applied <tag> --out preflight-after.json`), then
    `teka_v2_migration_preflight.py --compare preflight-before.json preflight-after.json --accept-privilege-change 'teka_ctx_user()'`
-   → `v1Unchanged: true` (rehearsed: `EV/preflight/run.txt` E/E2).
+   → `v1Unchanged: true`.
+   - **Hard stop line (schema / security):** any V1 catalog item added, removed or changed (columns, constraints,
+     indexes, triggers incl. enabled state, rules, policies, RLS, owners/ACLs, schema ACLs, default privileges, Teka
+     role attributes and memberships, event triggers, database ACL), any public function changed or removed, any
+     privilege change other than the reviewed 0029 one. On 0024–0031 the rehearsal shows **no** catalog change.
+   - **Data (meaningful while V1 serves):** reference tables: no insert/update/delete, same storage, same content;
+     retained tables (V1 never deletes them): no delete, same storage, count not lower where readable; volatile
+     tables (sessions, rate limits, …): same storage (no truncate). Inserts and updates by V1 traffic are normal.
+   Rehearsed with simulated V1 traffic between the captures (`EV/preflight-r3/run.txt` E2, E3) and with the reviewer's
+   three weakening changes, default privileges, a retained-row delete, a reference update and a truncate (N1–N7: each refused).
 **Stop line:** any refusal, any other count, `v1Unchanged: false`. **Rollback:** none needed for a refused migrate (one
 transaction). After a successful migrate the database stays forward; V1 reads no V2 data (rehearsed: upgrade rig, V1
-on 0031 with V2 rows, `EV/chain/upgrade/`).
+on 0031 with V2 rows, `EV/chain/upgrade/`). A `v1Unchanged: false` after a successful migrate is investigated before
+step 10 (the V1 image keeps serving); the owner decides (restore into a new database, never in place).
 
-## 9. [AUTH-RO-1 scope] Backup coverage after the migration
+## 9. [AUTH-RO-3] Backup coverage after the migration (read-only session)
 
-- `python3 -I teka_v2_backup_coverage.py --db teka_production` (read-only role) → `covered: true`, `dbV2Tables: 33`.
+- `python3 -I teka_v2_backup_coverage.py --db "user=teka_preflight dbname=teka_production"` → `covered: true`, `dbV2Tables: 33`
+  (it reads catalog names and `edition_approval.media_manifest_sha256`; that needs SELECT on that one V2 table, granted in the same
+  [AUTH-RO-3] authorization, or run it as the owner's reviewed operator role).
 - After the next nightly / 15-minute snapshot: `--toc` on its listing → `covered: true`.
 
 ## 10. [AUTH-DEPLOY] Deploy the V2-capable web image with V2 OFF (dry run first)
@@ -106,17 +146,17 @@ The environment must not carry `TEKA_V2_RELEASE` / `TEKA_V2_RELEASE_CONFIRM` (th
 Exit codes: 0 deployed and verified; 1 refused, nothing changed; 3 failed and the previous application was restored and
 verified; 4 `ROLLBACK FAILED` (act manually with `status`; the rollback record is kept). Exits 3/4 never touch the DB.
 
-## 11. [AUTH-RO-1 scope] Smoke
+## 11. [AUTH-RO-4] Smoke (read-only session)
 
 `python3 -I deploy/ovh/network/verify_public_edge.py` (liveness 200 with the release, readiness not public, HSTS);
 Better Stack `/api/health` green; FootRDC, ActuRDC, SportRDC 200; `sudo $T --root $ROOT status` (V2 closed); the read-only
 SQL S3/S4 of `teka_r50_capture.py queries` (0 admitted households, every switch false); a V1 adult signs in and plays a V1
 day. **Stop line:** any failure → step R1 below.
 
-## 12. [AUTH-BACKUP-x] Backup installations (each its own authorization; may precede step 6)
+## 12. [AUTH-BACKUP-x] Remaining backup installations (each its own authorization)
 
 a. Teka inclusion in the nightly `ovh-db-backup.sh`: `teka_backup_include.py plan` → `preflight` → `apply --confirm=include:<sha12>`.
-b. The 15-minute snapshot timer (`deploy/ovh/backup/systemd/`).
+b. (The 15-minute snapshot timer is installed at step 5b, before step 6.)
 c. The V2 media backup timer and its off-site push (`scripts/v2/media-backup/`, `docs/v2-phase07b/ops/MEDIA-BACKUP.md` §4,
    bucket credentials created by the owner). Rehearsed locally: `EV/media/run.txt`.
 
@@ -125,7 +165,7 @@ c. The V2 media backup timer and its off-site push (`scripts/v2/media-backup/`, 
 Through the v2-operator entry (ROLLOUT-PLAN step 3d). Only lessons of 2026-09-01 … 09-11 whose human gates are all
 closed; each edition gets its exact `edition_approval`. Then:
 - media backup with `--required-digests` (from `teka_v2_backup_coverage.py --db teka_production --emit-required-media F`);
-- `teka_v2_backup_coverage.py --db teka_production --media-snapshot <snapshot>` → `covered: true`;
+- [AUTH-RO-5] `teka_v2_backup_coverage.py --db … --media-snapshot <snapshot>` → `covered: true`;
 - off-site push + `check --full --expect-object-lock`.
 **Stop line:** operator refusal, a package differing from the candidate, coverage not covered.
 

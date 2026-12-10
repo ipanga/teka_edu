@@ -47,7 +47,7 @@ possibly stale (all passwords cleared, all staff grants revoked, all caregiver m
   open-check-lost             TARGET, read-only: committed generation re-verified live + HBA closed + 24 h TTL
                               elapsed since the committed outcome. OPEN_READY or HOLD.
 
-V2 databases (0024-0031; Phase 08.2, gate R61; RECOVERY_RUNBOOK §7a): the data scope is public + drizzle + the
+V2 databases (0024-0031, and 0032 once merged; Phase 08.2, gate R61; RECOVERY_RUNBOOK §7a): the data scope is public + drizzle + the
 reviewed V2 schemas (DATA_SCHEMAS, V2_SCHEMA_SETS); every V2 table is classified (V2_KEPT_TABLES, V2_TOGGLE_TABLES) and
 anything else refuses; V2 content is in the signed manifest; the plan turns every V2 switch off (TR052 proves it). A
 V1 database is unaffected (no V2 table in its reference; the V2 plan part is a no-op).
@@ -224,7 +224,14 @@ V2_KEPT_TABLES = (
     "teka_v2_pilot.attempt_event", "teka_v2_pilot.attempt_not_assessed", "teka_v2_pilot.edition_event", "teka_v2_pilot.lesson_attempt",
     "teka_v2_pilot.lesson_edition", "teka_v2_pilot.visible_edition",
     "teka_v2_release.edition_approval", "teka_v2_release.pilot_household",
+    # Phase 09-A (APP stream, 0032_v2_pilot_programme, sha256 7bc5d0cc…1c23): the optional singleton pilot window. Kept
+    # exactly like the other release records; it enables nothing by itself (every gate, the switches first, still applies,
+    # and a recovered database opens with every switch off).
+    "teka_v2_release.pilot_programme",
 )
+# Tables that exist only from a later reviewed migration (classified ahead of the merge of that migration): a tool that
+# compares the classification with a tree or a database expects such a table only once its migration is present/applied.
+V2_TABLE_SINCE = {"teka_v2_release.pilot_programme": "0032_v2_pilot_programme"}
 # The V2 part runs only when V2 schemas exist (a V1 database: no-op) and refuses any unreviewed schema set (TR031). The
 # UPDATEs name the reviewed switch columns; the invariant V2_INVARIANT_DO then proves that EVERY boolean column of the
 # three singletons is false, so a switch added later without a broker review fails closed (TR052) instead of surviving.

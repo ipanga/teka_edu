@@ -118,6 +118,7 @@ def main(argv):
     tree = os.path.join(REPO, "src", "server", "db", "migrations")
     chain = broker.migration_chain(tree)
     v2 = len(chain) > 24
+    has_programme = False  # set at the source build when the tree has 0032 (pilot_programme)
     bundle_tree = os.path.abspath(argv[argv.index("--tree-0030") + 1]) if rollback_0031 else tree
     if rollback_0031:
         c30 = broker.migration_chain(bundle_tree)
@@ -201,6 +202,13 @@ def main(argv):
                   "UPDATE teka_v2_pilot.runtime_toggle SET family_read = true, family_progress = true; "
                   "UPDATE teka_v2_release.runtime_toggle SET family_read = true, family_progress = true; COMMIT;")
             check("source V2: every family switch ON at the source", S.q("teka_production", on) == "" and S.q("teka_production", V2_SWITCHES) == "true|true|true")
+            # Phase 09-A / 0032 (APP stream): when the tree has the pilot programme, the source also holds its singleton row.
+            has_programme = S.q("teka_production", "SELECT to_regclass('teka_v2_release.pilot_programme') IS NOT NULL") == "t"
+            if has_programme:
+                check("source V2: a pilot_programme row (0032) at the source",
+                      S.q("teka_production", "BEGIN; SET LOCAL session_replication_role = replica; INSERT INTO teka_v2_release.pilot_programme "
+                          "(id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference) VALUES (1, '2026-09-01', '2026-09-11', "
+                          "'2026-12-14', 'lab', 'fictional lab row'); COMMIT;") == "")
             check("source V2: attempts and events present",
                   S.q("teka_production", "SELECT (SELECT count(*) FROM teka_v2_pilot.lesson_attempt) || '|' || (SELECT count(*) FROM teka_v2_pilot.attempt_event) "
                       "|| '|' || (SELECT count(*) FROM teka_v2_release.pilot_household)") == "2|5|2")
@@ -521,7 +529,9 @@ def main(argv):
             sql = "SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM %s x" % t
             check("content preserved exactly: %s" % t, src_digest(sql) == q(sql) and not q(sql).startswith("ERROR"))
         if v2:
-            v2_tables = sorted(t for t in broker.V2_KEPT_TABLES if not (rollback_0031 and t == "teka_v2_pilot.attempt_not_assessed"))
+            tree_tags = {c[0] for c in broker.migration_chain(bundle_tree)}
+            v2_tables = sorted(t for t in broker.V2_KEPT_TABLES if not (rollback_0031 and t == "teka_v2_pilot.attempt_not_assessed")
+                               and broker.V2_TABLE_SINCE.get(t, "0000") in tree_tags | {"0000"})
             for t in v2_tables:
                 sql = "SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM %s x" % t
                 check("V2 content preserved exactly: %s" % t, src_digest(sql) == q(sql) and not q(sql).startswith("ERROR"))
@@ -707,6 +717,10 @@ def main(argv):
                   r.returncode == 0 and (hv2.get("restored") or {}).get("switches_on", 0) > 0 and (hv2.get("after") or {}).get("switches_on") == 0
                   and (hv2.get("after") or {}).get("toggle_rows") == 3 and (hv2.get("after") or {}).get("canonical_db") is False
                   and (hv2.get("after") or {}).get("admitted_households") == 2, hv2)
+            check("restore drill (HOLD lane): the family gates read closed on the copy (family_open read and write false), "
+                  "whatever the restored pilot_programme rows (0032)",
+                  (hv2.get("after") or {}).get("family_open_read") is False and (hv2.get("after") or {}).get("family_open_write") is False
+                  and (hv2.get("after") or {}).get("pilot_programme_rows") in ((1,) if has_programme else (None,)), hv2)
 
         # ------------------------------------------------------------------ privacy (T11)
         blob = b"".join(OUTPUTS) + open(os.path.join(root, "state", "receipts.jsonl"), "rb").read()

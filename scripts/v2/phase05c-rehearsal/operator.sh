@@ -449,9 +449,12 @@ b2_wrong_tag_later() { # a pin to a LATER (non-existent) tag than the tree's jou
 declare -A B2_PINNED=(
   [1797400000000]="migration journal records 0030 with an unreviewed hash; teka_superadmin is present but the journal does not record the reviewed 0030"
   [1797500000000]="migration journal records 0031 with an unreviewed hash; teka_v2_pilot.attempt_not_assessed is present but the journal does not record the reviewed 0031"
+  # Phase 09-A: 0032_v2_pilot_programme (APP stream, V2_PILOT_PROGRAMME_MIGRATION); used only when this tree records it.
+  [1797600000000]="migration journal records 0032 with an unreviewed hash; teka_v2_release.pilot_programme is present but the journal does not record the reviewed 0032"
 )
 # Extra issue when a pinned row is changed while a LATER pinned migration is recorded on top of it (0031 needs the reviewed 0030).
-declare -A B2_PINNED_ABOVE=( [1797400000000]="the journal records 0031 without the reviewed 0030" )
+declare -A B2_PINNED_ABOVE=( [1797400000000]="the journal records 0031 without the reviewed 0030"
+                              [1797500000000]="the journal records 0032 without the reviewed 0031" )
 # b2_digest_rx TAG: the migrator's full refusal line for exactly one changed applied row TAG.
 b2_digest_rx() { printf '^\\[production-db\\] refused: digest_mismatch: applied file\\(s\\) changed since they were applied: %s; review the change, then list exactly these tags in --accept-changed-applied; nothing was changed$' "$1"; }
 # b2_tag_at CREATED_AT: the tag of that journal entry in this tree.
@@ -611,14 +614,16 @@ b2_copy_down() {
       'policy0028', (select count(*) from pg_policies where schemaname = 'teka_v2_pilot' and policyname = 'lesson_edition_family_history'),
       'triggers0027', (select count(*) from pg_trigger where not tgisinternal and tgname in ('lesson_edition_learning_day', 'daily_assignment_learning_day')),
       'table0031', to_regclass('teka_v2_pilot.attempt_not_assessed') is not null,
-      'function0031', to_regprocedure('teka_v2_pilot.rollback_compat_counts()') is not null)")
+      'function0031', to_regprocedure('teka_v2_pilot.rollback_compat_counts()') is not null,
+      'table0032', to_regclass('teka_v2_release.pilot_programme') is not null)")
   echo "$r" >"$RUN/evidence/b2-down-$(basename "$1" .sql)-catalog.json"
   want=$(python3 -I -c 'import json,sys;e=json.load(open(sys.argv[1]))["entries"];k=int(sys.argv[2]);print(len(e)-k, e[-k-1]["when"], e[-k]["tag"][:4])' "$REPO/src/server/db/migrations/meta/_journal.json" "$2")
-  python3 -I - "$r" "$want" "$B2_RESTORE_DB" <<'PY2'
+  python3 -I - "$r" "$want" "$B2_RESTORE_DB" "$REPO/src/server/db/migrations/meta/_journal.json" <<'PY2'
 import json, sys
 r = json.loads(sys.argv[1]); n, head, removed = sys.argv[2].split(); db = sys.argv[3]; removed = int(removed)
 # Present iff the object's migration is still recorded (its number is below the removed one).
-want = {"table0031": removed > 31, "function0031": removed > 31, "schema0030": removed > 30, "policy0030": int(removed > 30), "trigger0029": int(removed > 29), "function0029": removed > 29,
+has0032 = any(e["tag"].startswith("0032_") for e in json.load(open(sys.argv[4]))["entries"])
+want = {"table0032": has0032 and removed > 32, "table0031": removed > 31, "function0031": removed > 31, "schema0030": removed > 30, "policy0030": int(removed > 30), "trigger0029": int(removed > 29), "function0029": removed > 29,
         "admin0029": 4 if removed > 29 else 0, "function0028": removed > 28, "policy0028": int(removed > 28), "triggers0027": 2 if removed > 27 else 0}
 bad = {k: [r[k], v] for k, v in want.items() if r[k] != v}
 ok = r["db"] == db and r["journal"] == int(n) and r["headCreatedAt"] == head and not bad

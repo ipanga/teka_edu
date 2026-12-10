@@ -9,19 +9,35 @@ what those files contain. It never fills a gap, never interpolates and never sca
   python3 -I teka_r50_capture.py queries                       # the catalog (PromQL / LogQL / SQL), JSON
   python3 -I teka_r50_capture.py validate-sql --dbname D       # every catalog SQL in ONE read-only transaction
   python3 -I teka_r50_capture.py validate-names --names FILE   # PromQL metric/label names vs a recorded name list
-  python3 -I teka_r50_capture.py capture --input-dir DIR --out RECORD.json
+  python3 -I teka_r50_capture.py capture --input-dir DIR --export-end 2026-12-13T08:00:00Z [--step 300] --out RECORD.json
   python3 -I teka_r50_capture.py verify-record RECORD.json --input-dir DIR
 
-TIME GUARD (hard): `capture` REFUSES (exit 3) before 2026-12-12T15:40:00Z, and `verify-record` refuses a record
-captured before that instant, a record whose window is shorter than 14 days, a test-mode record, or a record whose
-inputs no longer hash to what was recorded. The clock is the system UTC clock; a fake clock exists ONLY for tests
-(--fake-now with TEKA_R50_TEST=1) and every record made with it is stamped testMode=true and can never verify.
+EXPORT (owner, read-only Grafana / Prometheus session): one `query_range` per required query with start = END - 14 d,
+end = END, step = 300 s (14 d / 300 s + 1 = 4,033 points per series, under Prometheus' default limit of 11,000 points
+per series; a 60 s step would need 20,161 and is refused by Prometheus). END is the instant the owner chooses for the
+export; it is passed as --export-end and RECORDED: the window is [END - 14 d, END], never the capture wall clock.
 
-Record (one JSON): capturedAt, window [capturedAt - 14 d, capturedAt], each input file's sha256 and query text, and
-per series: labels, sample count, first/last sample, the largest gap, gaps > 5 min (listed), observed coverage seconds
-inside the window, max value, and for counters the sum of positive deltas OVER OBSERVED SAMPLES ONLY. Verdict
-proposal: COMPLETE only if every required series covers the whole window with no gap > 5 min; otherwise PARTIAL with
-the measured coverage. No agent closes G6: the owner reviews the record.
+TIME GUARD (hard): `capture` REFUSES (exit 3) before 2026-12-12T15:40:00Z on the system UTC clock, and refuses an
+--export-end before that instant or after the capture clock. `verify-record` refuses a record captured or ending
+before that instant, a window shorter than 14 days, an export end after the capture time, a capture time in the
+future, a `testMode: true` record, a missing required input, an input that no longer hashes to what was recorded, and
+any record that differs from its recomputation from the same inputs (so no field can be edited).
+LIMIT (stated, not hidden): a fake clock exists ONLY for tests (--fake-now with TEKA_R50_TEST=1) and stamps
+`testMode: true`, but that flag is a LABEL, not a protection: a test record whose flag is flipped to false verifies like
+a real capture of the same inputs once the real clock is past its capture time. A JSON record cannot prove who made it
+or from which session; the protection is the owner's own exports (their provenance) and the owner's review.
+
+GAP RESOLUTION: a `query_range` point exists at each step when a raw sample lies within Prometheus' 5-minute lookback.
+A missing point (spacing > 1.5 x step inside the window, or > 0.5 x step at either edge) is a gap. Scrape outages
+shorter than about step + 5 min (≈ 10 min at 300 s) can be invisible in a range export; the optional instant input
+Q1-count.json (`count_over_time(...[14d])` evaluated at END) records the raw sample count per container against the
+expected 20,160 at the recorded one-minute scrape interval, for the owner's review (it does not change the proposal).
+
+Record (one JSON): capturedAt, exportEnd, step, window [exportEnd - 14 d, exportEnd], each input file's sha256 and
+query text, and per series: labels, sample count, first/last sample, the largest spacing, gaps (listed), observed
+coverage seconds inside the window, max value, and for counters the sum of positive deltas OVER OBSERVED SAMPLES ONLY.
+Verdict proposal: COMPLETE only if every required series of every container covers the whole window with no gap;
+otherwise PARTIAL with the measured coverage. No agent closes G6: the owner reviews the record.
 """
 import argparse
 import datetime as dt
@@ -35,7 +51,9 @@ import sys
 SCHEMA = "teka-r50-capture/1"
 NOT_BEFORE = dt.datetime(2026, 12, 12, 15, 40, 0, tzinfo=dt.timezone.utc)
 WINDOW = dt.timedelta(days=14)
-MAX_GAP = 300  # seconds; one-minute scrape interval recorded on 2026-12-06
+DEFAULT_STEP = 300      # seconds: 4,033 points per series over 14 days
+MAX_POINTS = 11000      # Prometheus' default per-series point limit for query_range
+SCRAPE_SECONDS = 60     # one-minute scrape interval recorded on 2026-12-06
 # Exact container names recorded in the owner-observed Grafana sessions (docs/v2-phase05c/evidence/monitoring-observed.md;
 # docs/v2-phase05b/ops/monitoring.md). Teka keeps the container name tootiye-prod-web (RUNBOOK §8: replaced in place).
 CONTAINERS = {"teka": "tootiye-prod-web", "footrdc": "footrdc-prod-wp", "sportrdc": "sportrdc-prod-wp", "mariadb": "mariadb-wp"}
@@ -44,7 +62,7 @@ NAME_RE = "|".join(CONTAINERS.values())
 # Catalog. status: names-recorded = every metric and label value appears in the locally recorded name list;
 # unverified = the source (Loki / an HTTP histogram) was never observed: needs the owner-authorized read-only session.
 PROMQL = [
-    {"id": "Q1", "purpose": "coverage: one-minute samples per container over 14 d (~20 160)", "required": True, "kind": "gauge",
+    {"id": "Q1", "purpose": "coverage: range export at a 300 s step (4,033 points per container over 14 d); the instant form counts raw samples (~20,160 at 60 s)", "required": True, "kind": "gauge",
      "range": f'ovh_container_memory_working_set_bytes{{name=~"{NAME_RE}"}}',
      "instant": f'count_over_time(ovh_container_memory_working_set_bytes{{name=~"{NAME_RE}"}}[14d])'},
     {"id": "Q2", "purpose": "OOM kill events (any increase on any container is a stop line; FootRDC and SportRDC included)", "required": True,
@@ -118,7 +136,10 @@ def clock(fake_now=None, env=None):
     if fake_now is not None:
         if env.get("TEKA_R50_TEST") != "1":
             raise Refused("fake_clock_outside_test_mode")
-        return parse_utc(fake_now), True
+        try:
+            return parse_utc(fake_now), True
+        except ValueError:
+            raise Refused("fake_now_format: expected YYYY-MM-DDTHH:MM:SSZ")
     return dt.datetime.now(dt.timezone.utc), False
 
 
@@ -135,25 +156,32 @@ def sha256_file(p):
     return h.hexdigest()
 
 
-def series_stats(values, start, end, kind):
-    """values: [[unix_ts, "v"], ...] as returned. Statistics over OBSERVED samples inside [start, end] only."""
+def check_step(step):
+    if not (isinstance(step, int) and 60 <= step <= 300 and WINDOW.total_seconds() / step + 1 <= MAX_POINTS):
+        raise Refused("step_out_of_range: %r (needs 60..300 s and at most %d points per series over 14 d)" % (step, MAX_POINTS))
+
+
+def series_stats(values, start, end, kind, step):
+    """values: [[unix_ts, "v"], ...] as returned. Statistics over OBSERVED samples inside [start, end] only. A gap is a
+    missing range-query point: spacing > 1.5 x step inside, or > 0.5 x step at an edge."""
+    inner, edge = 1.5 * step, 0.5 * step
     pts = sorted((float(t), float(v)) for t, v in values if start <= float(t) <= end and v not in ("NaN", "+Inf", "-Inf"))
     out = {"samples": len(pts)}
     if not pts:
-        out.update(coveredSeconds=0, gaps=[{"from": utc(dt.datetime.fromtimestamp(start, dt.timezone.utc)),
-                                            "to": utc(dt.datetime.fromtimestamp(end, dt.timezone.utc)), "seconds": int(end - start)}])
+        out.update(coveredSeconds=0, gapCount=1, gaps=[{"from": utc(dt.datetime.fromtimestamp(start, dt.timezone.utc)),
+                                                        "to": utc(dt.datetime.fromtimestamp(end, dt.timezone.utc)), "seconds": int(end - start)}])
         return out
     gaps, covered = [], 0.0
-    edges = [(start, pts[0][0])] + [(pts[i][0], pts[i + 1][0]) for i in range(len(pts) - 1)] + [(pts[-1][0], end)]
-    for a, b in edges:
+    edges = [(start, pts[0][0], edge)] + [(pts[i][0], pts[i + 1][0], inner) for i in range(len(pts) - 1)] + [(pts[-1][0], end, edge)]
+    for a, b, lim in edges:
         d = b - a
-        if d > MAX_GAP:
+        if d > lim:
             gaps.append({"from": utc(dt.datetime.fromtimestamp(a, dt.timezone.utc)), "to": utc(dt.datetime.fromtimestamp(b, dt.timezone.utc)),
                          "seconds": int(d)})
         else:
             covered += d
     out.update(first=utc(dt.datetime.fromtimestamp(pts[0][0], dt.timezone.utc)), last=utc(dt.datetime.fromtimestamp(pts[-1][0], dt.timezone.utc)),
-               maxGapSeconds=int(max(b - a for a, b in edges)), coveredSeconds=int(covered), gaps=gaps[:50], gapCount=len(gaps),
+               maxSpacingSeconds=int(max(b - a for a, b, _ in edges)), coveredSeconds=int(covered), gaps=gaps[:50], gapCount=len(gaps),
                max=max(v for _, v in pts))
     if kind == "counter":  # positive deltas between consecutive observed samples; a decrease is a reset (counted as 0 + new value)
         inc, resets = 0.0, 0
@@ -176,11 +204,18 @@ def load_matrix(path):
     return data["result"]
 
 
-def capture(input_dir, now, test_mode):
+def capture(input_dir, now, test_mode, export_end, step=DEFAULT_STEP):
     time_guard(now)
-    start, end = (now - WINDOW).timestamp(), now.timestamp()
-    rec = {"schema": SCHEMA, "capturedAt": utc(now), "testMode": test_mode, "window": {"from": utc(now - WINDOW), "to": utc(now)},
-           "maxGapSeconds": MAX_GAP, "inputs": {}, "queries": {}, "notCaptured": [], "extrapolated": False}
+    check_step(step)
+    if export_end < NOT_BEFORE:
+        raise Refused("export_ends_before_%s: the 14-day window must end at or after the guard" % utc(NOT_BEFORE))
+    if export_end > now:
+        raise Refused("export_end_after_capture_time")
+    start, end = (export_end - WINDOW).timestamp(), export_end.timestamp()
+    rec = {"schema": SCHEMA, "capturedAt": utc(now), "exportEnd": utc(export_end), "step": step, "testMode": test_mode,
+           "window": {"from": utc(export_end - WINDOW), "to": utc(export_end)},
+           "gapRule": {"innerSeconds": 1.5 * step, "edgeSeconds": 0.5 * step}, "inputs": {}, "queries": {}, "notCaptured": [],
+           "extrapolated": False}
     complete = True
     for q in PROMQL:
         p = os.path.join(input_dir, q["id"] + ".json")
@@ -193,16 +228,29 @@ def capture(input_dir, now, test_mode):
         seen = set()
         for s in load_matrix(p):
             labels = s.get("metric") or {}
-            st = series_stats(s.get("values") or [], start, end, q["kind"])
+            st = series_stats(s.get("values") or [], start, end, q["kind"], step)
             out["series"].append({"labels": labels, **st})
             seen.add(labels.get("name"))
-            if q["required"] and (st.get("coveredSeconds", 0) < int(end - start) - MAX_GAP or st.get("gapCount", 1)):
+            if q["required"] and st.get("gapCount", 1):
                 complete = False
         missing = sorted(set(CONTAINERS.values()) - seen)
         out["containersMissing"] = missing
         if q["required"] and missing:
             complete = False
         rec["queries"][q["id"]] = out
+    p = os.path.join(input_dir, "Q1-count.json")
+    if os.path.isfile(p):
+        rec["inputs"]["Q1-count"] = {"file": "Q1-count.json", "sha256": sha256_file(p)}
+        with open(p, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        data = doc.get("data", doc)
+        if data.get("resultType") != "vector":
+            raise Refused("Q1-count_not_an_instant_vector")
+        expected = int(WINDOW.total_seconds() // SCRAPE_SECONDS)
+        rec["rawSamples"] = {"expectedPerContainer": expected, "evaluatedAt": "exportEnd (owner-declared)",
+                             "observed": {(r.get("metric") or {}).get("name", "?"): float(r["value"][1]) for r in data.get("result", [])}}
+    else:
+        rec["notCaptured"].append("Q1-count")
     for extra in ("betterstack-export.json", "sql-readonly.json"):
         p = os.path.join(input_dir, extra)
         if os.path.isfile(p):
@@ -210,8 +258,8 @@ def capture(input_dir, now, test_mode):
         else:
             rec["notCaptured"].append(extra)
     rec["verdictProposal"] = "COMPLETE" if complete else "PARTIAL"
-    rec["note"] = ("Proposal only: the owner reviews and closes G6. Coverage is what was observed; missing history is "
-                   "listed, never filled or extrapolated.")
+    rec["note"] = ("Proposal only: the owner reviews and closes G6. Coverage is what was observed at the recorded step; missing "
+                   "history is listed, never filled or extrapolated.")
     return rec
 
 
@@ -227,12 +275,17 @@ def verify_record(rec, input_dir, real_now=None):
         problems.append("test_mode_record_never_acceptable")
     try:
         cap = parse_utc(rec["capturedAt"])
+        xend = parse_utc(rec["exportEnd"])
         wf, wt = parse_utc(rec["window"]["from"]), parse_utc(rec["window"]["to"])
     except (KeyError, ValueError, TypeError):
         return ["malformed_times"]
     if cap < NOT_BEFORE:
         problems.append("captured_before_%s" % utc(NOT_BEFORE))
-    if wt != cap or wt - wf < WINDOW:
+    if xend < NOT_BEFORE:
+        problems.append("export_ends_before_%s" % utc(NOT_BEFORE))
+    if xend > cap:
+        problems.append("export_end_after_capture_time")
+    if wt != xend or wt - wf < WINDOW:
         problems.append("window_shorter_than_14_days")
     if rec.get("extrapolated") is not False:
         problems.append("extrapolated")
@@ -249,9 +302,9 @@ def verify_record(rec, input_dir, real_now=None):
         p = os.path.join(input_dir, f)
         if not os.path.isfile(p) or sha256_file(p) != v.get("sha256"):
             problems.append("input_changed_or_missing:%s" % k)
-    if not problems and cap >= NOT_BEFORE:
+    if not problems:
         try:
-            again = capture(input_dir, cap, False)
+            again = capture(input_dir, cap, False, xend, rec.get("step"))
         except (Refused, OSError, ValueError, KeyError) as e:
             return problems + ["recompute_failed:%s" % type(e).__name__]
         if json.loads(json.dumps(again, sort_keys=True)) != json.loads(json.dumps(rec, sort_keys=True)):
@@ -313,6 +366,8 @@ def main(argv=None, env=None):
     c = sub.add_parser("capture")
     c.add_argument("--input-dir", required=True)
     c.add_argument("--out", required=True)
+    c.add_argument("--export-end", required=True, help="the END of the owner's 14-day query_range export (UTC, ...Z)")
+    c.add_argument("--step", type=int, default=DEFAULT_STEP)
     c.add_argument("--fake-now")
     r = sub.add_parser("verify-record")
     r.add_argument("record")
@@ -336,11 +391,16 @@ def main(argv=None, env=None):
             return 0 if res["ok"] else 1
         if a.cmd == "capture":
             now, test = clock(a.fake_now, env)
-            rec = capture(a.input_dir, now, test)
+            time_guard(now)
+            try:
+                xend = parse_utc(a.export_end)
+            except ValueError:
+                raise Refused("export_end_format: expected YYYY-MM-DDTHH:MM:SSZ")
+            rec = capture(a.input_dir, now, test, xend, a.step)
             fd = os.open(a.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             with os.fdopen(fd, "w") as fh:
                 fh.write(json.dumps(rec, sort_keys=True, indent=1) + "\n")
-            print(json.dumps({"ok": True, "capturedAt": rec["capturedAt"], "testMode": rec["testMode"], "verdictProposal": rec["verdictProposal"],
+            print(json.dumps({"ok": True, "capturedAt": rec["capturedAt"], "exportEnd": rec["exportEnd"], "testMode": rec["testMode"], "verdictProposal": rec["verdictProposal"],
                               "notCaptured": rec["notCaptured"]}, sort_keys=True))
             return 0
         if a.cmd == "verify-record":

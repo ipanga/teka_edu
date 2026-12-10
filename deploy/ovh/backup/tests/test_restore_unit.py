@@ -171,10 +171,13 @@ class V2DisabledAfterRestoreTests(unittest.TestCase):
         return self.r.judge(self.ident)
 
     def test_judgement(self):
-        off = {"v2_schemas": 3, "switch_columns": 8, "switches_on": 0, "toggle_rows": 3, "admitted_households": 2, "canonical_db": False}
+        off = {"v2_schemas": 3, "switch_columns": 8, "switches_on": 0, "toggle_rows": 3, "admitted_households": 2, "canonical_db": False,
+               "family_open_read": False, "family_open_write": False, "pilot_programme_rows": 1}
         self.assertEqual(self.judge(off), [])
         self.assertEqual(self.judge({"v2_schemas": 0, "switch_columns": 0, "switches_on": 0, "toggle_rows": 0}), [])  # V1 backup
-        for change in (dict(switches_on=1), dict(toggle_rows=2), dict(canonical_db=True), dict(canonical_db=None)):
+        # 0032 (APP stream): a restored pilot_programme row is kept and enables nothing: the family gates must read closed
+        for change in (dict(switches_on=1), dict(toggle_rows=2), dict(canonical_db=True), dict(canonical_db=None),
+                       dict(family_open_read=True), dict(family_open_write=True), dict(family_open_read=None)):
             with self.subTest(change):
                 self.assertTrue(any("V2 disabled" in p for p in self.judge(dict(off, **change))))
         self.assertTrue(any("unreviewed V2 schema set" in p for p in self.judge(dict(off, v2_schemas=1))))

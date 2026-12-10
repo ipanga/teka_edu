@@ -81,6 +81,10 @@ SET LOCAL statement_timeout = '15s';
 SET LOCAL lock_timeout = '2s';
 SELECT 'T ' || n.nspname || '.' || c.relname FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
  WHERE c.relkind IN ('r', 'p') AND n.nspname IN ('teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release') ORDER BY 1;
+SELECT (pg_catalog.to_regclass('drizzle.__drizzle_migrations') IS NOT NULL) AS has_journal \gset
+\if :has_journal
+SELECT 'J ' || m.hash FROM drizzle.__drizzle_migrations m ORDER BY m.id;
+\endif
 SELECT (pg_catalog.to_regclass('teka_v2_release.edition_approval') IS NOT NULL) AS has_approval \gset
 \if :has_approval
 SELECT DISTINCT 'M ' || a.media_manifest_sha256 FROM teka_v2_release.edition_approval a ORDER BY 1;
@@ -95,15 +99,20 @@ def db_read(dbname):
                        env=dict(os.environ, PGAPPNAME="teka-v2-backup-coverage", PGOPTIONS="-c default_transaction_read_only=on"))
     if r.returncode != 0:
         raise RuntimeError("db_read_failed")  # stderr may name the connection: never printed
-    tables, media = [], []
+    tables, media, applied = [], [], []
     for line in r.stdout.splitlines():
+        if line.startswith("J "):
+            if not HEX64.match(line[2:].strip()):
+                raise RuntimeError("db_journal_hash_shape")
+            applied.append(line[2:].strip())
+            continue
         if line.startswith("T "):
             tables.append(line[2:].strip())
         elif line.startswith("M "):
             if not HEX64.match(line[2:].strip()):
                 raise RuntimeError("db_media_digest_shape")
             media.append(line[2:].strip())
-    return tables, media
+    return tables, media, applied
 
 
 def media_gaps(required, snapshot_path):
@@ -121,30 +130,39 @@ def media_gaps(required, snapshot_path):
 
 def check(repo, toc=None, db=None, media_snapshot=None, required_media=None, emit=None):
     classified = set(broker.V2_KEPT_TABLES) | set(broker.V2_TOGGLE_TABLES)
+    since = getattr(broker, "V2_TABLE_SINCE", {})
+    tree = broker.migration_chain(os.path.join(repo, "src", "server", "db", "migrations"))
+    tree_tags = {c[0] for c in tree}  # migration_chain: (tag, sha256, when, bytes)
+    # a table classified ahead of its migration is expected only where that migration is present (tree) / applied (db)
+    not_in_tree = {t for t, tag in since.items() if tag not in tree_tags}
     created, schemas, dropped = migration_tables(repo)
     v2_created = {t for t in created if t.split(".", 1)[0] in broker.V2_SCHEMAS or t.split(".", 1)[0] in schemas}
     gaps = {
         "created_not_classified": sorted(v2_created - classified - dropped),
-        "classified_not_created": sorted(classified - v2_created),
+        "classified_not_created": sorted(classified - v2_created - not_in_tree),
         "schema_not_in_broker": sorted(schemas - set(broker.V2_SCHEMAS)),
         "dropped_or_renamed_v2_tables": sorted(dropped & v2_created),
     }
     res = {"schema": "teka-v2-backup-coverage/1", "v2Schemas": sorted(broker.V2_SCHEMAS), "migrationTables": len(v2_created),
-           "classified": len(classified)}
+           "classified": len(classified), "classifiedAheadOfTree": sorted(not_in_tree)}
     if toc:
         listed = toc_tables(toc)
         v2_listed = [t for t in listed if t.split(".", 1)[0] in broker.V2_SCHEMAS]
-        gaps["classified_without_table_data"] = sorted(classified - set(v2_listed))
+        gaps["classified_without_table_data"] = sorted(classified - set(v2_listed) - not_in_tree)
         gaps["table_data_not_classified"] = sorted(set(v2_listed) - classified)
         gaps["table_data_duplicated"] = sorted({t for t in v2_listed if v2_listed.count(t) > 1})
         res["tocTableData"] = len(listed)
         res["tocV2TableData"] = len(v2_listed)
     required = list(required_media or [])
     if db:
-        live, media = db_read(db)
+        live, media, applied = db_read(db)
         v2_live = set(live)
+        hash_tag = {c[1]: c[0] for c in tree}
+        applied_tags = {hash_tag.get(h) for h in applied}
+        not_applied = {t for t, tag in since.items() if tag not in applied_tags}
         gaps["db_table_not_classified"] = sorted(v2_live - classified)
-        gaps["db_classified_table_missing"] = sorted(classified - v2_live)
+        gaps["db_classified_table_missing"] = sorted(classified - v2_live - not_applied)
+        res["dbClassifiedNotYetApplied"] = sorted(not_applied)
         res["dbV2Tables"] = len(v2_live)
         res["dbApprovedMediaManifests"] = len(media)
         required += media

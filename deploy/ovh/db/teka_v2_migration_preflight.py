@@ -19,17 +19,30 @@ Checks (one JSON document; exit 0 = no blocker, 1 = a blocker is listed, 2 = usa
   locks     ungranted locks, sessions idle in transaction, prepared transactions, other sessions on the database
             (counts only, never a query text or a user name), the longest open transaction age.
   sizes     database size, per-schema relation sizes (bytes).
-  v1        a fingerprint of the V1 schema (public + drizzle): a digest of every column, constraint, index, trigger,
-            policy, RLS flag, relation owner/ACL, column ACL, view definition and enum value, an md5 of every public
-            table's rows (text form, ordered), a per-function digest of public functions (body, config, security definer,
-            volatility, owner, ACL) and the exact row count of each public table. `--compare` of two runs (before /
-            after the migration) proves the V1 tables, rows and existing functions unchanged; public functions ADDED
-            by a migration are listed (additive), a changed or removed one is a problem, and a privilege-only change
-            is a problem unless named by --accept-privilege-change (0029 grants EXECUTE on teka_ctx_user() to
-            teka_migrator: the one reviewed case on the 0024-0031 path).
-  static    every pending migration is scanned for statements that change a V1 object (ALTER/DROP/TRUNCATE/
-            UPDATE/DELETE/INSERT on public.* or an unqualified table, CREATE TRIGGER/POLICY ON public.*). Listed as
-            `v1Touches` for review; reviewed exceptions are not blockers (warnings).
+  role      what this session can see: superuser / BYPASSRLS / pg_read_all_stats. Without pg_read_all_stats the
+            open transactions of other roles are hidden: a BLOCKER (the lock checks would read 0). Tables whose rows
+            this role cannot fully read (RLS, no SELECT) are listed and never compared empty-to-empty.
+  v1        (a) the catalog items of the V1 schema (public + drizzle), one md5 per item: columns, constraints, indexes,
+            triggers WITH their enabled state, rules, policies, RLS flags, relation owners/ACLs, column ACLs, views,
+            enum values, schema owner/ACL, default privileges, Teka role attributes and memberships, event triggers,
+            the database ACL; (b) a per-function digest of public functions (body, config, security definer,
+            volatility, owner, return type, strictness, parallel, language) + ACL; (c) per public table: storage
+            (relfilenode) and the cumulative insert/update/delete counters (pg_stat_all_tables, not filtered by RLS);
+            (d) where this role can read every row: the row count of `retained` tables and the content md5 of
+            `reference` tables (TABLE_CLASS). Every public table must be classified (else a blocker).
+  compare   `--compare BEFORE AFTER`: the schema/security part is the HARD stop line (any item added, removed or
+            changed is a problem unless named by --accept-change / --accept-privilege-change after review); the data
+            part is what is meaningful while V1 serves (see compare()). Both captures must come from the same server
+            run (no restart, no stats reset), so BEFORE is taken right before `migrate`, not days earlier.
+  tree      treeDigest = sha256 of the ordered `tag sha256` lines of the journal; --expect-tree-digest pins every
+            migration file, pending ones included, to the reviewed release.
+  static    every pending migration is scanned for statements that may change V1 objects or V1 security (writes / DDL
+            on public.*, rules, triggers, policies, GRANT/REVOKE on schema public/drizzle or the database, default
+            privileges, role memberships and attributes, event triggers), DO-block bodies included (dynamic SQL inside
+            EXECUTE strings is not parsed). Listed as `v1Touches` (warnings) for review.
+
+Production role: `teka_preflight` (deploy/ovh/db/provision-teka-preflight-role.sql, PREPARED-NOT-EXECUTED): LOGIN,
+NOBYPASSRLS, member of pg_read_all_stats, SELECT on the journal and the reference tables only (no family data).
 
 It runs ONE read-only transaction (statement_timeout 15 s, lock_timeout 2 s, default_transaction_read_only) through
 psql. It never prints the connection string, a row, a query text or a role name. It writes nothing to the database.
@@ -92,35 +105,70 @@ SELECT pg_catalog.json_build_object(
                          GROUP BY n.nspname) s)),
   'schemas', (SELECT coalesce(pg_catalog.json_agg(n.nspname::text ORDER BY n.nspname), '[]') FROM pg_catalog.pg_namespace n
                WHERE n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast') AND n.nspname NOT LIKE 'pg_temp%' AND n.nspname NOT LIKE 'pg_toast_temp%'),
+  'role', pg_catalog.json_build_object(
+     'superuser', (SELECT r.rolsuper FROM pg_catalog.pg_roles r WHERE r.rolname = current_user),
+     'bypassRls', (SELECT r.rolbypassrls FROM pg_catalog.pg_roles r WHERE r.rolname = current_user),
+     'readAllStats', pg_catalog.pg_has_role(current_user, 'pg_read_all_stats', 'USAGE')),
+  'stats', pg_catalog.json_build_object(
+     'postmasterStart', pg_catalog.to_char(pg_catalog.pg_postmaster_start_time() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
+     'statsReset', (SELECT coalesce(pg_catalog.to_char(d.stats_reset AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), '')
+                      FROM pg_catalog.pg_stat_database d WHERE d.datname = pg_catalog.current_database())),
+  'tables', (SELECT coalesce(pg_catalog.json_object_agg(r.relname, pg_catalog.json_build_object(
+                 'rls', r.relrowsecurity, 'force', r.relforcerowsecurity, 'filenode', r.relfilenode,
+                 'select', pg_catalog.has_table_privilege(r.oid, 'SELECT'),
+                 'ins', coalesce(st.n_tup_ins, 0), 'upd', coalesce(st.n_tup_upd, 0), 'del', coalesce(st.n_tup_del, 0)) ORDER BY r.relname), '{}')
+               FROM pg_catalog.pg_class r JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
+               LEFT JOIN pg_catalog.pg_stat_all_tables st ON st.relid = r.oid
+              WHERE n.nspname = 'public' AND r.relkind IN ('r', 'p')),
   'v1', pg_catalog.json_build_object(
-     'schemaDigest', (SELECT pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(coalesce(pg_catalog.string_agg(x.d, E'\n' ORDER BY x.d), ''), 'UTF8')), 'hex') FROM (
-         SELECT pg_catalog.format('col %s.%s.%s %s %s %s', c.table_schema, c.table_name, c.column_name, c.data_type, c.is_nullable, coalesce(c.column_default, '')) AS d
+     'items', (SELECT coalesce(pg_catalog.json_object_agg(x.k, pg_catalog.md5(x.d) ORDER BY x.k), '{}') FROM (
+         SELECT pg_catalog.format('col %s.%s.%s', c.table_schema, c.table_name, c.column_name) AS k,
+                pg_catalog.format('%s %s %s', c.data_type, c.is_nullable, coalesce(c.column_default, '')) AS d
            FROM information_schema.columns c WHERE c.table_schema IN ('public', 'drizzle')
-         UNION ALL SELECT pg_catalog.format('con %s.%s %s', n.nspname, r.relname, pg_catalog.pg_get_constraintdef(k.oid))
+         UNION ALL SELECT pg_catalog.format('con %s.%s.%s', n.nspname, r.relname, k.conname), pg_catalog.pg_get_constraintdef(k.oid)
            FROM pg_catalog.pg_constraint k JOIN pg_catalog.pg_class r ON r.oid = k.conrelid JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
           WHERE n.nspname IN ('public', 'drizzle')
-         UNION ALL SELECT pg_catalog.format('idx %s', pg_catalog.pg_get_indexdef(i.indexrelid))
-           FROM pg_catalog.pg_index i JOIN pg_catalog.pg_class r ON r.oid = i.indrelid JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
+         UNION ALL SELECT pg_catalog.format('idx %s.%s', n.nspname, ic.relname), pg_catalog.pg_get_indexdef(i.indexrelid)
+           FROM pg_catalog.pg_index i JOIN pg_catalog.pg_class ic ON ic.oid = i.indexrelid JOIN pg_catalog.pg_class r ON r.oid = i.indrelid
+           JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
           WHERE n.nspname IN ('public', 'drizzle')
-         UNION ALL SELECT pg_catalog.format('trg %s', pg_catalog.pg_get_triggerdef(t.oid))
+         UNION ALL SELECT pg_catalog.format('trg %s.%s.%s', n.nspname, r.relname, t.tgname), pg_catalog.pg_get_triggerdef(t.oid) || ' enabled=' || t.tgenabled::text
            FROM pg_catalog.pg_trigger t JOIN pg_catalog.pg_class r ON r.oid = t.tgrelid JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
           WHERE n.nspname IN ('public', 'drizzle') AND NOT t.tgisinternal
-         UNION ALL SELECT pg_catalog.format('pol %s.%s %s %s %s %s', p.schemaname, p.tablename, p.policyname, p.cmd, coalesce(p.qual, ''), coalesce(p.with_check, ''))
+         UNION ALL SELECT pg_catalog.format('pol %s.%s.%s', p.schemaname, p.tablename, p.policyname),
+                pg_catalog.format('%s %s %s %s %s', p.permissive, p.roles, p.cmd, coalesce(p.qual, ''), coalesce(p.with_check, ''))
            FROM pg_catalog.pg_policies p WHERE p.schemaname IN ('public', 'drizzle')
-         UNION ALL SELECT pg_catalog.format('rls %s.%s %s %s', n.nspname, r.relname, r.relrowsecurity, r.relforcerowsecurity)
+         UNION ALL SELECT pg_catalog.format('rule %s.%s.%s', ru.schemaname, ru.tablename, ru.rulename), ru.definition
+           FROM pg_catalog.pg_rules ru WHERE ru.schemaname IN ('public', 'drizzle')
+         UNION ALL SELECT pg_catalog.format('rel %s.%s', n.nspname, r.relname),
+                pg_catalog.format('%s %s %s rls=%s force=%s', r.relkind, pg_catalog.pg_get_userbyid(r.relowner), coalesce(r.relacl::text, ''), r.relrowsecurity, r.relforcerowsecurity)
            FROM pg_catalog.pg_class r JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
-          WHERE n.nspname IN ('public', 'drizzle') AND r.relkind IN ('r', 'p')
-         UNION ALL SELECT pg_catalog.format('rel %s.%s %s %s %s', n.nspname, r.relname, r.relkind, pg_catalog.pg_get_userbyid(r.relowner), coalesce(r.relacl::text, ''))
-           FROM pg_catalog.pg_class r JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
-          WHERE n.nspname IN ('public', 'drizzle') AND r.relkind IN ('r', 'p', 'v', 'm', 'S')
-         UNION ALL SELECT pg_catalog.format('colacl %s.%s.%s %s', n.nspname, r.relname, a.attname, a.attacl::text)
+          WHERE n.nspname IN ('public', 'drizzle') AND r.relkind IN ('r', 'p', 'v', 'm', 'S', 'f')
+         UNION ALL SELECT pg_catalog.format('colacl %s.%s.%s', n.nspname, r.relname, a.attname), a.attacl::text
            FROM pg_catalog.pg_attribute a JOIN pg_catalog.pg_class r ON r.oid = a.attrelid JOIN pg_catalog.pg_namespace n ON n.oid = r.relnamespace
           WHERE n.nspname IN ('public', 'drizzle') AND a.attacl IS NOT NULL AND NOT a.attisdropped
-         UNION ALL SELECT pg_catalog.format('view %s.%s %s', v.schemaname, v.viewname, pg_catalog.md5(v.definition))
+         UNION ALL SELECT pg_catalog.format('view %s.%s', v.schemaname, v.viewname), v.definition
            FROM pg_catalog.pg_views v WHERE v.schemaname IN ('public', 'drizzle')
-         UNION ALL SELECT pg_catalog.format('enum %s.%s %s %s', n.nspname, t.typname, e.enumsortorder, e.enumlabel)
+         UNION ALL SELECT pg_catalog.format('enum %s.%s.%s', n.nspname, t.typname, e.enumlabel), e.enumsortorder::text
            FROM pg_catalog.pg_enum e JOIN pg_catalog.pg_type t ON t.oid = e.enumtypid JOIN pg_catalog.pg_namespace n ON n.oid = t.typnamespace
-          WHERE n.nspname IN ('public', 'drizzle')) x),
+          WHERE n.nspname IN ('public', 'drizzle')
+         UNION ALL SELECT pg_catalog.format('nsp %s', n.nspname), pg_catalog.pg_get_userbyid(n.nspowner) || ' ' || coalesce(n.nspacl::text, '')
+           FROM pg_catalog.pg_namespace n WHERE n.nspname IN ('public', 'drizzle')
+         UNION ALL SELECT pg_catalog.format('defacl %s.%s.%s', pg_catalog.pg_get_userbyid(da.defaclrole), coalesce(n.nspname, '*'), da.defaclobjtype), da.defaclacl::text
+           FROM pg_catalog.pg_default_acl da LEFT JOIN pg_catalog.pg_namespace n ON n.oid = da.defaclnamespace
+         UNION ALL SELECT pg_catalog.format('member %s>%s', ro.rolname, me.rolname),
+                pg_catalog.format('admin=%s inherit=%s set=%s', am.admin_option, am.inherit_option, am.set_option)
+           FROM pg_catalog.pg_auth_members am JOIN pg_catalog.pg_roles ro ON ro.oid = am.roleid JOIN pg_catalog.pg_roles me ON me.oid = am.member
+          WHERE (ro.rolname LIKE 'teka\_%' OR me.rolname LIKE 'teka\_%') AND ro.rolname NOT LIKE 'teka\_test\_%' AND me.rolname NOT LIKE 'teka\_test\_%'
+         UNION ALL SELECT pg_catalog.format('roleattr %s', ro.rolname),
+                pg_catalog.format('super=%s bypassrls=%s createrole=%s createdb=%s replication=%s login=%s inherit=%s', ro.rolsuper, ro.rolbypassrls,
+                                  ro.rolcreaterole, ro.rolcreatedb, ro.rolreplication, ro.rolcanlogin, ro.rolinherit)
+           FROM pg_catalog.pg_roles ro WHERE ro.rolname LIKE 'teka\_%' AND ro.rolname NOT LIKE 'teka\_test\_%'
+         UNION ALL SELECT pg_catalog.format('evt %s', ev.evtname),
+                pg_catalog.format('%s %s %s %s', ev.evtevent, ev.evtenabled, ev.evtfoid::regproc, coalesce(ev.evttags::text, ''))
+           FROM pg_catalog.pg_event_trigger ev
+         UNION ALL SELECT 'db ' || d.datname, pg_catalog.pg_get_userbyid(d.datdba) || ' ' || coalesce(d.datacl::text, '')
+           FROM pg_catalog.pg_database d WHERE d.datname = pg_catalog.current_database()) x),
      'publicTables', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_tables WHERE schemaname = 'public'),
      'functions', (SELECT coalesce(pg_catalog.json_object_agg(p.oid::regprocedure::text,
                            pg_catalog.md5(p.prosrc || '|' || coalesce(pg_catalog.array_to_string(p.proconfig, ','), '') || '|' || p.prosecdef::text
@@ -142,19 +190,47 @@ BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SET LOCAL statement_timeout = '60s';
 SET LOCAL lock_timeout = '2s';
 """
-LIST_SQL = r"""\set ON_ERROR_STOP on
-\pset format unaligned
-\pset tuples_only on
-SET default_transaction_read_only = on;
-SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public' ORDER BY tablename;
-"""
+
+# Data class of every V1 (public) table, from the V1 code at 5956c47 (src/server: which statements write or delete it):
+#   reference  V1 never writes it while serving (curriculum, editorial, owner, seal): no insert/update/delete at all
+#              between the two captures, and identical content when this session can read it. Owner / editor operations
+#              are frozen during the migration window (FIRST-RELEASE-PROCEDURE step 8).
+#   retained   V1 inserts and updates while serving and never deletes (deleteUser is disabled; no DELETE in src): zero
+#              deletes, never truncated or rewritten, row count not lower.
+#   volatile   V1 deletes as normal operation (sessions, permits, challenges, rate limits, verifications, two-factor,
+#              expired idempotency records): never truncated or rewritten; no row assertion possible under traffic.
+# A public table missing from this map is a blocker (a new V1 table must be classified before a production run).
+TABLE_CLASS = {}
+for _cls, _names in (
+        ("reference", "academic_year calendar_day competency competency_prerequisite competency_shared_rule curriculum_revision "
+                      "database_purpose editorial_asset_descriptor editorial_finding editorial_finding_resolution editorial_media "
+                      "editorial_presentation editorial_publication_event editorial_qa_gate editorial_revision_asset "
+                      "editorial_workflow_event learning_test_clock lesson_activity lesson_activity_competency lesson_revision "
+                      "lesson_slot lesson_slot_tag monthly_package owner_decision owner_decision_attestation owner_visibility_change "
+                      "package_revision published_lesson shared_rule staff_guard"),
+        ("retained", "activity_event audit_event auth_account auth_email_verification_use auth_mfa_operator_authorization "
+                     "auth_mfa_state auth_security_state auth_step_up auth_user child_enrollment child_grant child_profile household "
+                     "household_invitation household_membership invitation_child_grant learning_session mail_outbox observation "
+                     "session_day_binding staff_role_grant"),
+        ("volatile", "auth_mfa_challenge auth_mfa_pending_factor auth_rate_limit auth_session auth_session_permit auth_two_factor "
+                     "auth_verification idempotency_record")):
+    for _n in _names.split():
+        TABLE_CLASS[_n] = _cls
 
 V1_WRITE = re.compile(
-    r"^\s*(?:ALTER\s+TABLE\s+(?:ONLY\s+)?(?:IF\s+EXISTS\s+)?|DROP\s+(?:TABLE|FUNCTION|TRIGGER|POLICY|INDEX|VIEW)\s+(?:IF\s+EXISTS\s+)?|"
+    r"(?:ALTER\s+TABLE\s+(?:ONLY\s+)?(?:IF\s+EXISTS\s+)?|DROP\s+(?:TABLE|FUNCTION|TRIGGER|POLICY|INDEX|VIEW|RULE)\s+(?:IF\s+EXISTS\s+)?(?:\S+\s+ON\s+)?|"
     r"TRUNCATE\s+(?:TABLE\s+)?|UPDATE\s+(?:ONLY\s+)?|DELETE\s+FROM\s+(?:ONLY\s+)?|INSERT\s+INTO\s+|"
-    r"CREATE\s+(?:OR\s+REPLACE\s+)?(?:TRIGGER|POLICY)\s+\S+\s+(?:.*?\s)?ON\s+|CREATE\s+OR\s+REPLACE\s+FUNCTION\s+|"
+    r"CREATE\s+(?:OR\s+REPLACE\s+)?(?:TRIGGER|POLICY)\s+\S+\s+(?:.*?\s)?ON\s+|CREATE\s+(?:OR\s+REPLACE\s+)?RULE\s+\S+\s+AS\s+ON\s+\w+\s+TO\s+|"
+    r"CREATE\s+OR\s+REPLACE\s+FUNCTION\s+|ALTER\s+(?:FUNCTION|VIEW|SEQUENCE|TYPE|POLICY\s+\S+\s+ON)\s+|"
     r"(?:GRANT|REVOKE)\s+.*?\s+ON\s+(?:TABLE\s+|FUNCTION\s+)?)"
     r"\"?([a-z_][a-z0-9_]*)\"?(?:\.\"?([a-z_][a-z0-9_]*)\"?)?", re.I | re.S)
+# Statements that change V1 security whatever object they name.
+V1_ALWAYS = re.compile(r"(?:ALTER\s+DEFAULT\s+PRIVILEGES|CREATE\s+(?:OR\s+REPLACE\s+)?EVENT\s+TRIGGER|ALTER\s+EVENT\s+TRIGGER|ALTER\s+ROLE|"
+                       r"ALTER\s+DATABASE|ALTER\s+SCHEMA\s+\"?(?:public|drizzle)\b|SECURITY\s+LABEL|ALTER\s+SYSTEM)", re.I)
+GRANT_SCHEMA = re.compile(r"(?:GRANT|REVOKE)\s+.*?\s+ON\s+(SCHEMA|DATABASE|ALL\s+\w+\s+IN\s+SCHEMA|SEQUENCE)\s+(.*?)\s+(?:TO|FROM)\s", re.I | re.S)
+GRANT_ROLE = re.compile(r"(?:GRANT|REVOKE)\s+(?:(?!\bON\b)[\s\S])*?\s(?:TO|FROM)\s", re.I)
+DO_BLOCK = re.compile(r"\bDO\s+(?:LANGUAGE\s+\w+\s+)?\$([a-z_0-9]*)\$([\s\S]*?)\$\1\$", re.I)
+PLPGSQL_LEAD = re.compile(r"^(?:\s*(?:BEGIN|DECLARE[\s\S]*?BEGIN|THEN|ELSE|ELSIF[\s\S]*?THEN|LOOP|END\s+IF|END\s+LOOP|EXCEPTION\s+WHEN[\s\S]*?THEN|IF[\s\S]*?THEN)\b)+", re.I)
 
 
 def chain(repo):
@@ -172,23 +248,47 @@ def chain(repo):
     return out
 
 
-def strip_sql(text):
-    text = re.sub(r"--[^\n]*", "", text)
-    return re.sub(r"\$([a-z_0-9]*)\$[\s\S]*?\$\1\$", "$$", text, flags=re.I)  # bodies of functions / DO blocks
+def _stmt_touch(stmt):
+    st = stmt.strip()
+    if not st:
+        return False
+    if V1_ALWAYS.match(st):
+        return True
+    m = GRANT_SCHEMA.match(st)
+    if m and re.match(r"^\s*(GRANT|REVOKE)\b", st, re.I):
+        kind = m.group(1).upper()
+        if kind == "DATABASE":
+            return True
+        names = [n.strip().strip('"').lower() for n in m.group(2).split(",")]
+        if kind == "SEQUENCE":  # an unqualified or public sequence
+            return any("." not in n or n.startswith("public.") for n in names)
+        # a schema-level privilege on public/drizzle (USAGE / CREATE / ALL … IN SCHEMA) changes V1 security
+        return any(n in ("public", "drizzle") for n in names)
+    if re.match(r"^\s*(GRANT|REVOKE)\b", st, re.I) and GRANT_ROLE.match(st):
+        return True  # GRANT role TO role / REVOKE role FROM role (no ON): a membership change
+    m = V1_WRITE.match(st)
+    if not m:
+        return False
+    schema = m.group(1) if m.group(2) else None
+    return schema is None or schema.lower() == "public"
 
 
 def v1_touches(text):
-    """Statements of one migration that name a public (V1) object or an unqualified one. Dollar-quoted bodies are not
-    scanned (they run later, under their own guards); the statement heads are."""
+    """Statements of one migration that may change a public (V1) object or V1 security: writes / DDL on public.* or an
+    unqualified table, rules, triggers, policies, schema / database privileges on public or drizzle, default privileges,
+    role memberships and attributes, event triggers. DO blocks run AT MIGRATION TIME: their bodies are scanned too
+    (statement heads, best effort; dynamic SQL in EXECUTE strings is not parsed). Function bodies run later, under their
+    own guards, and are not scanned."""
+    text = re.sub(r"--[^\n]*", "", text)
     hits = []
-    for stmt in strip_sql(text).split(";"):
-        m = V1_WRITE.match(stmt)
-        if not m:
-            continue
-        schema, name = (m.group(1), m.group(2)) if m.group(2) else (None, m.group(1))
-        if re.match(r"^\s*(GRANT|REVOKE)\b", stmt, re.I) and re.search(r"\sON\s+(SCHEMA|DATABASE|SEQUENCE|ALL\s+\w+\s+IN\s+SCHEMA)\s", stmt, re.I):
-            continue  # a privilege on a schema / database / sequence set: not a V1 table or function
-        if schema is None or schema.lower() == "public":
+    for m in DO_BLOCK.finditer(text):
+        for stmt in m.group(2).split(";"):
+            st = PLPGSQL_LEAD.sub("", stmt.strip())
+            if _stmt_touch(st):
+                hits.append("DO: " + re.sub(r"\s+", " ", st.strip())[:132])
+    heads = re.sub(r"\$([a-z_0-9]*)\$[\s\S]*?\$\1\$", "$$", text, flags=re.I)
+    for stmt in heads.split(";"):
+        if _stmt_touch(stmt):
             hits.append(re.sub(r"\s+", " ", stmt.strip())[:140])
     return hits
 
@@ -201,29 +301,49 @@ def psql(dbname, script, timeout=120):
     return r.stdout
 
 
+def visible(state, t):
+    """Can this session read every row of public.<t>? (SELECT privilege, and RLS does not filter it for this role.)"""
+    info = state["tables"].get(t) or {}
+    role = state.get("role") or {}
+    return bool(info.get("select")) and (bool(role.get("superuser")) or bool(role.get("bypassRls")) or not info.get("rls"))
+
+
 def capture(dbname):
     out = psql(dbname, STATE_SQL)
     lines = [l for l in out.splitlines() if l.startswith("{")]
     if len(lines) != 1:
         raise RuntimeError("state_shape")
     state = json.loads(lines[0])
-    tables = [l.strip() for l in psql(dbname, LIST_SQL).splitlines() if l.strip()]
-    for t in tables:
+    for t in state["tables"]:
         if not re.match(r"^[a-z_][a-z0-9_]*\Z", t):
             raise RuntimeError("table_name_shape")
-    counts, digests = {}, {}
-    if tables:
-        script = COUNTS_PREFIX + "".join(
-            "SELECT 'public.%s', pg_catalog.count(*), pg_catalog.md5(coalesce(pg_catalog.string_agg(x::text, E'\\n' ORDER BY x::text), '')) FROM public.\"%s\" x;\n"
-            % (t, t) for t in tables) + "COMMIT;\n"
-        for l in psql(dbname, script, timeout=600).splitlines():
+    state["v1"]["schemaDigest"] = hashlib.sha256("\n".join("%s %s" % kv for kv in sorted(state["v1"]["items"].items())).encode()).hexdigest()
+    counts, digests, hidden = {}, {}, []
+    stmts = []
+    for t in sorted(state["tables"]):
+        if not visible(state, t):
+            hidden.append(t)
+            continue
+        if TABLE_CLASS.get(t) == "reference":  # exact content: V1 never writes these while serving
+            stmts.append("SELECT 'public.%s', pg_catalog.count(*), pg_catalog.md5(coalesce(pg_catalog.string_agg(x::text, E'\\n' ORDER BY x::text), '')) FROM public.\"%s\" x;\n" % (t, t))
+        elif TABLE_CLASS.get(t) == "retained":  # under traffic: the count only (no content)
+            stmts.append("SELECT 'public.%s', pg_catalog.count(*), '' FROM public.\"%s\";\n" % (t, t))
+    if stmts:
+        for l in psql(dbname, COUNTS_PREFIX + "".join(stmts) + "COMMIT;\n", timeout=600).splitlines():
             if l.count("|") == 2:
                 k, v, d = l.split("|")
                 counts[k] = int(v)
-                digests[k] = d
-    state["v1"]["rowCounts"] = counts
-    state["v1"]["rowDigests"] = digests  # md5 of every row's text form, per table: content, not only counts
+                if d:
+                    digests[k] = d
+    state["v1"]["rowCounts"] = counts      # retained + reference tables this session can fully read
+    state["v1"]["rowDigests"] = digests    # reference tables only
+    state["v1"]["rowsNotVisible"] = hidden  # RLS-filtered or not granted: compared through the statistics counters only
     return state
+
+
+def tree_digest(tree):
+    """sha256 over the ordered 'tag sha256' lines of the release tree's journal: pins every pending migration file."""
+    return hashlib.sha256("".join("%s %s\n" % (c["tag"], c["hash"]) for c in tree).encode()).hexdigest()
 
 
 def judge(state, tree, opts):
@@ -247,8 +367,22 @@ def judge(state, tree, opts):
         blockers.append("applied_head_is_not_expected:%s" % head)
     if opts.expect_final_tag and tree[-1]["tag"] != opts.expect_final_tag:
         blockers.append("tree_final_tag_is_not_expected:%s" % tree[-1]["tag"])
+    td = tree_digest(tree)
+    if getattr(opts, "expect_tree_digest", None) and td != opts.expect_tree_digest:
+        blockers.append("tree_digest_is_not_expected")  # a pending (or applied) file differs from the reviewed release
+    elif not getattr(opts, "expect_tree_digest", None):
+        warnings.append("tree_not_pinned (pass --expect-tree-digest from the reviewed release)")
     if opts.expect_purpose and state.get("purposeClass") != opts.expect_purpose:
         blockers.append("purpose_class_is_not_expected:%s" % state.get("purposeClass"))
+    role = state.get("role") or {}
+    if not (role.get("superuser") or role.get("readAllStats")):
+        blockers.append("session_stats_not_visible (grant pg_read_all_stats: other roles' open transactions are hidden)")
+    unclassified = sorted(t for t in (state.get("tables") or {}) if t not in TABLE_CLASS)
+    if unclassified:
+        blockers.append("v1_table_not_classified:" + ",".join(unclassified))
+    hidden = sorted(t for t in (state.get("tables") or {}) if not visible(state, t))
+    if hidden:
+        warnings.append("rows_not_visible_to_this_role:%d (compared through statistics counters only)" % len(hidden))
     lk = state.get("locks") or {}
     for k in ("ungranted", "idleInTransaction", "preparedXacts"):
         if lk.get(k):
@@ -261,51 +395,88 @@ def judge(state, tree, opts):
     touches = {k: v for k, v in touches.items() if v}
     if touches:
         warnings.append("pending_migrations_name_v1_objects:" + ",".join(sorted(touches)))
-    return {"appliedCount": n, "appliedHead": head, "treeCount": len(tree), "treeFinalTag": tree[-1]["tag"],
-            "pending": [c["tag"] for c in pending], "v1Touches": touches, "blockers": blockers, "warnings": warnings}
+    return {"appliedCount": n, "appliedHead": head, "treeCount": len(tree), "treeFinalTag": tree[-1]["tag"], "treeDigest": td,
+            "pending": [{"tag": c["tag"], "sha256": c["hash"]} for c in pending], "v1Touches": touches, "blockers": blockers,
+            "warnings": warnings}
 
 
-def compare(before, after, accept_acl=()):
-    """V1 unchanged between two captures (before / after a migration): schema digest, function digest and every public
-    table's row count; the drizzle journal may only GROW by appending."""
+def compare(before, after, accept_acl=(), accept_items=()):
+    """Two captures around the migration, while V1 SERVES (FIRST-RELEASE-PROCEDURE step 8).
+    HARD (schema / security): every V1 catalog item (columns, constraints, indexes, triggers incl. enabled state, rules,
+    policies, RLS, owners and ACLs, schema ACLs, default privileges, Teka role attributes and memberships, event
+    triggers, database ACL) and every public function: identical; added public functions are listed (additive); a
+    privilege-only function change or a catalog item change is a problem unless named (--accept-privilege-change /
+    --accept-change, reviewed list).
+    DATA (meaningful under traffic, per TABLE_CLASS, from the statistics counters, which RLS does not filter):
+      reference  no insert / update / delete, same storage (no truncate / rewrite), same content where readable
+      retained   no delete, same storage, row count not lower where readable
+      volatile   same storage
+    The counters are only comparable if the server did not restart and the statistics were not reset in between."""
     b, a = before["state"], after["state"]
-    problems = []
-    if b["v1"]["schemaDigest"] != a["v1"]["schemaDigest"]:
-        problems.append("v1_schema_changed")
+    problems, data = [], {"checked": 0, "notVisible": []}
+    ib, ia = b["v1"].get("items"), a["v1"].get("items")
+    if ib is None or ia is None:
+        problems.append("catalog_items_missing")
+        ib, ia = ib or {}, ia or {}
+    item_changes = {"added": sorted(k for k in ia if k not in ib), "removed": sorted(k for k in ib if k not in ia),
+                    "changed": sorted(k for k in ib if k in ia and ib[k] != ia[k])}
+    unaccepted = sorted(k for v in item_changes.values() for k in v if k not in accept_items)
+    if unaccepted:
+        problems.append("v1_catalog_changed:" + ",".join(unaccepted[:40]) + (" …(+%d)" % (len(unaccepted) - 40) if len(unaccepted) > 40 else ""))
     fb, fa = b["v1"]["functions"], a["v1"]["functions"]
     changed = sorted(f for f in fb if f in fa and fb[f].split(" acl:")[0] != fa[f].split(" acl:")[0])
     acl = sorted(f for f in fb if f in fa and f not in changed and fb[f] != fa[f])
-    unaccepted = [f for f in acl if f not in accept_acl]
-    if unaccepted:
-        problems.append("v1_function_privileges_changed:" + ",".join(unaccepted))
+    unacc = [f for f in acl if f not in accept_acl]
+    if unacc:
+        problems.append("v1_function_privileges_changed:" + ",".join(unacc))
     removed = sorted(f for f in fb if f not in fa)
     added = sorted(f for f in fa if f not in fb)
     if changed:
         problems.append("v1_functions_changed:" + ",".join(changed))
     if removed:
         problems.append("v1_functions_removed:" + ",".join(removed))
-    rb, ra = b["v1"]["rowCounts"], a["v1"]["rowCounts"]
-    diff = sorted(t for t in set(rb) | set(ra) if rb.get(t) != ra.get(t))
-    if diff:
-        problems.append("v1_row_counts_changed:" + ",".join(diff))
-    db_, da_ = b["v1"].get("rowDigests"), a["v1"].get("rowDigests")
-    if db_ is None or da_ is None:
-        problems.append("row_digests_missing")
-    else:
-        cd = sorted(t for t in set(db_) | set(da_) if db_.get(t) != da_.get(t))
-        if cd:
-            problems.append("v1_row_content_changed:" + ",".join(cd))
     if b.get("database") != a.get("database"):
         problems.append("different_databases")
     if not (b.get("capturedAt", "") < a.get("capturedAt", "")):
         problems.append("before_is_not_earlier_than_after")
+    if (b.get("stats") or {}) != (a.get("stats") or {}) or not b.get("stats"):
+        problems.append("statistics_not_continuous (server restart or stats reset between the captures: data check impossible)")
+    tb, ta = b.get("tables") or {}, a.get("tables") or {}
+    for t in sorted(set(tb) | set(ta)):
+        cls = TABLE_CLASS.get(t)
+        if t not in tb or t not in ta:
+            problems.append("v1_table_%s:%s" % ("added" if t in ta else "removed", t))
+            continue
+        if cls is None:
+            problems.append("v1_table_not_classified:" + t)
+            continue
+        x, y = tb[t], ta[t]
+        data["checked"] += 1
+        if x["filenode"] != y["filenode"]:
+            problems.append("v1_table_rewritten_or_truncated:" + t)
+        if cls == "reference" and (y["ins"] - x["ins"] or y["upd"] - x["upd"] or y["del"] - x["del"]):
+            problems.append("v1_reference_table_written:%s(+%d ins,+%d upd,+%d del)" % (t, y["ins"] - x["ins"], y["upd"] - x["upd"], y["del"] - x["del"]))
+        if cls == "retained" and y["del"] - x["del"]:
+            problems.append("v1_retained_rows_deleted:%s(%d)" % (t, y["del"] - x["del"]))
+        k = "public." + t
+        vb, va = k in b["v1"].get("rowCounts", {}), k in a["v1"].get("rowCounts", {})
+        if vb != va:
+            problems.append("row_visibility_differs:" + t)
+        elif not vb:
+            data["notVisible"].append(t)
+        else:
+            if cls == "retained" and a["v1"]["rowCounts"][k] < b["v1"]["rowCounts"][k]:
+                problems.append("v1_retained_row_count_lower:" + t)
+            if cls == "reference" and b["v1"].get("rowDigests", {}).get(k) != a["v1"].get("rowDigests", {}).get(k):
+                problems.append("v1_reference_content_changed:" + t)
     jb, ja = b.get("journal") or [], a.get("journal") or []
     if ja[:len(jb)] != jb:
         problems.append("journal_prefix_changed")
-    return {"schema": SCHEMA + "#compare", "v1Unchanged": not problems, "journalAppended": len(ja) - len(jb),
-            "newSchemas": sorted(set(a["schemas"]) - set(b["schemas"])),
+    return {"schema": SCHEMA + "#compare/2", "v1Unchanged": not problems, "journalAppended": len(ja) - len(jb),
+            "newSchemas": sorted(set(a["schemas"]) - set(b["schemas"])), "catalogChanges": item_changes,
+            "acceptedCatalogChanges": sorted(k for v in item_changes.values() for k in v if k in accept_items),
             "publicFunctionsAdded": added, "publicFunctionPrivilegesChanged": acl, "acceptedPrivilegeChanges": sorted(set(acl) & set(accept_acl)),
-            "problems": problems}
+            "data": data, "problems": problems}
 
 
 def main(argv=None):
@@ -317,12 +488,18 @@ def main(argv=None):
     ap.add_argument("--expect-purpose")
     ap.add_argument("--out")
     ap.add_argument("--allow-empty", action="store_true", help="a target without any migration journal (a fresh database)")
+    ap.add_argument("--expect-tree-digest", help="treeDigest of the reviewed release tree (pins every migration file, pending ones included)")
     ap.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"))
+    ap.add_argument("--accept-change", action="append", default=[], help="a reviewed V1 catalog item key that the migration changes")
     ap.add_argument("--accept-privilege-change", action="append", default=[],
                     help="a public function whose privileges (only) a reviewed migration changes, e.g. 'teka_ctx_user()' (0029)")
     a = ap.parse_args(argv)
     if a.compare:
-        res = compare(*[json.load(open(p)) for p in a.compare], accept_acl=tuple(a.accept_privilege_change))
+        docs = []
+        for p in a.compare:
+            with open(p, encoding="utf-8") as fh:
+                docs.append(json.load(fh))
+        res = compare(*docs, accept_acl=tuple(a.accept_privilege_change), accept_items=tuple(a.accept_change))
         print(json.dumps(res, sort_keys=True))
         return 0 if res["v1Unchanged"] else 1
     if not a.dbname:
