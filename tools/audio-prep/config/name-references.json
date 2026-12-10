@@ -1,0 +1,698 @@
+{
+ "schema": "teka-v2-name-references/1",
+ "version": "teka-names/2026.12.10-p083.1",
+ "rule": "An entry is used by synthesis (rule NAME-REF) only when approved by an owner export decision « accepter » on the exact sha256 of its reference render (teka_audio.namerefs). pending_owner and refused entries are never used. Approval never skips contextual rules, acoustic QA or listening routing.",
+ "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+ "itemsScanned": 4726,
+ "entries": [
+  {
+   "form": "Oka",
+   "ipa": "oka",
+   "phonemes": "okˈa",
+   "piperIds": [
+    1,
+    0,
+    27,
+    0,
+    23,
+    0,
+    120,
+    0,
+    14,
+    0,
+    2
+   ],
+   "piperIdsNote": "BOS, PAD, (id, PAD) per symbol, EOS — voice phoneme_id_map of siwis-07b-poc",
+   "rationale": "Mascot (Le jardin d'Oka). French reading [oka], final stress as every French word; the current request is espeak-ng's in-context form. No owner decision recorded (lingref LR-PROPER-NAME).",
+   "lingref": "LR-PROPER-NAME (human-review)",
+   "corpus": {
+    "occurrences": 435,
+    "items": 398,
+    "grades": {
+     "GS": 107,
+     "PS": 157,
+     "MS": 171
+    },
+    "months": {
+     "september": 98,
+     "october": 117,
+     "november": 60,
+     "december": 140,
+     "january": 20
+    },
+    "roles": {
+     "intro": 239,
+     "prompt": 79,
+     "positive": 67,
+     "help": 28,
+     "retry": 22
+    },
+    "positions": {
+     "mid": 167,
+     "initial": 212,
+     "before-pause": 56
+    },
+    "elidedPrefixes": {
+     "d’": 61,
+     "qu’": 6
+    },
+    "requestedForms": {
+     "okˈa": 435
+    },
+    "examples": [
+     {
+      "id": "MED2-P04-VOICE-GS-0901-A3-INTRO@1",
+      "display": "d’ Oka",
+      "final": "dokˈa",
+      "sha256": "a4a13413ae2a1ab5d66d0c2b28a31ea5e652d0ca25a9a51aa4b4ab5b662bc5e7"
+     },
+     {
+      "id": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO@1",
+      "display": "Oka",
+      "final": "okˈa",
+      "sha256": "1a03be9163dc0282253cffb20def79f55c418021997a139462002796d893e204"
+     },
+     {
+      "id": "MED2-P04-VOICE-PS-0907-A2-INTRO@1",
+      "display": "qu’ Oka",
+      "final": "kokˈa",
+      "sha256": "bdba35da09b0e668e63bfa724eac979b39efab57539eab960413c049ffd76e4f"
+     },
+     {
+      "id": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+      "display": "Oka",
+      "final": "okˈa",
+      "sha256": "6dcdb3e446cdc6448081898757891f6bd57521004df14d01df4531a2424922fc"
+     },
+     {
+      "id": "MED2-P04-VOICE-PS-0911-A1-INTRO@1",
+      "display": "Oka",
+      "final": "okˈa",
+      "sha256": "6dcdb3e446cdc6448081898757891f6bd57521004df14d01df4531a2424922fc"
+     }
+    ]
+   },
+   "currentRenders": "stored library files: the in-context espeak-ng forms above (requestedForms); no TEKA rule applies to names today",
+   "referenceRender": {
+    "sha256": "54c10f346fd6e8eb5a6925be78d009f86ebd3abc7e87955431182babde22b2bc",
+    "file": "audio/54c10f346fd6e8eb5a6925be78d009f86ebd3abc7e87955431182babde22b2bc.wav",
+    "text": "Voici Oka. Oka joue au jardin.",
+    "grade": "MS",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "seed": 1357573,
+    "settings": {
+     "lengthScale": 1.15,
+     "noiseScale": 0.4,
+     "noiseWScale": 0.28
+    },
+    "requested": [
+     "vwasˌiʲ okˈa.",
+     "okˈa ʒˈu o ʒaʁdˈɛ̃."
+    ],
+    "durationMs": 2950,
+    "lufs": -20.0,
+    "notForProduction": true,
+    "speechSpans": [
+     {
+      "segment": 0,
+      "startMs": 120,
+      "durationMs": 977
+     },
+     {
+      "segment": 2,
+      "startMs": 1457,
+      "durationMs": 1233
+     }
+    ]
+   },
+   "status": "pending_owner",
+   "approval": null
+  },
+  {
+   "form": "Sara",
+   "ipa": "saʁa",
+   "phonemes": "saʁˈa",
+   "piperIds": [
+    1,
+    0,
+    31,
+    0,
+    14,
+    0,
+    94,
+    0,
+    120,
+    0,
+    14,
+    0,
+    2
+   ],
+   "piperIdsNote": "BOS, PAD, (id, PAD) per symbol, EOS — voice phoneme_id_map of siwis-07b-poc",
+   "rationale": "First name. French reading [saʁa] (uvular r); no owner decision recorded.",
+   "lingref": "LR-PROPER-NAME (human-review)",
+   "corpus": {
+    "occurrences": 109,
+    "items": 102,
+    "grades": {
+     "GS": 74,
+     "MS": 32,
+     "PS": 3
+    },
+    "months": {
+     "november": 48,
+     "january": 29,
+     "september": 4,
+     "october": 24,
+     "december": 4
+    },
+    "roles": {
+     "help": 10,
+     "intro": 42,
+     "prompt": 24,
+     "positive": 21,
+     "retry": 12
+    },
+    "positions": {
+     "initial": 51,
+     "before-pause": 14,
+     "mid": 44
+    },
+    "elidedPrefixes": {},
+    "requestedForms": {
+     "saʁˈa": 109
+    },
+    "examples": [
+     {
+      "id": "MED2-NOV-V-GS-1109-3-HELP@1",
+      "display": "Sara",
+      "final": "saʁˈa",
+      "sha256": "eff1ac23a5f8aa92ff4bf012b635de18bb388f64c6cd8fc7b594a131839f6848"
+     },
+     {
+      "id": "MED2-NOV-V-GS-1109-3-INTRO@1",
+      "display": "Sara",
+      "final": "saʁˈa",
+      "sha256": "7fe99c13115f2f267290310b1e73c2077184b9d28f7b7ce29d5975677717bc43"
+     },
+     {
+      "id": "MED2-NOV-V-GS-1109-3-PROMPT@1",
+      "display": "Sara",
+      "final": "saʁˈa",
+      "sha256": "98b3655f55ded6fe94694cf03490a3763a31f8548ee000a70ba1bf7c297b8102"
+     },
+     {
+      "id": "MED2-NOV-V-MS-1130-1-INTRO@1",
+      "display": "Sara",
+      "final": "saʁˈa",
+      "sha256": "90f8b117adc29570dfa73a84534a8a12cf4647b76d6b57570d6afbef51354221"
+     },
+     {
+      "id": "MED2-JAN-V-GS-0118-2-INTRO@1",
+      "display": "Sara",
+      "final": "saʁˈa",
+      "sha256": "9506254467cca6f1eff4b8ce02d96c4602f521b0d366ddd334e2d7c1148a903d"
+     }
+    ]
+   },
+   "currentRenders": "stored library files: the in-context espeak-ng forms above (requestedForms); no TEKA rule applies to names today",
+   "referenceRender": {
+    "sha256": "3f005ade171ef665095c254379d657f47c7316e8149ac22831e2a20912071072",
+    "file": "audio/3f005ade171ef665095c254379d657f47c7316e8149ac22831e2a20912071072.wav",
+    "text": "Voici Sara. Sara joue au jardin.",
+    "grade": "GS",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "seed": 6460087,
+    "settings": {
+     "lengthScale": 1.1,
+     "noiseScale": 0.4,
+     "noiseWScale": 0.28
+    },
+    "requested": [
+     "vwasˌi saʁˈa.",
+     "saʁˈa ʒˈu o ʒaʁdˈɛ̃."
+    ],
+    "durationMs": 2914,
+    "lufs": -20.0,
+    "notForProduction": true,
+    "speechSpans": [
+     {
+      "segment": 0,
+      "startMs": 120,
+      "durationMs": 1000
+     },
+     {
+      "segment": 2,
+      "startMs": 1440,
+      "durationMs": 1214
+     }
+    ]
+   },
+   "status": "pending_owner",
+   "approval": null
+  },
+  {
+   "form": "Nino",
+   "ipa": "nino",
+   "phonemes": "ninˈo",
+   "piperIds": [
+    1,
+    0,
+    26,
+    0,
+    21,
+    0,
+    26,
+    0,
+    120,
+    0,
+    27,
+    0,
+    2
+   ],
+   "piperIdsNote": "BOS, PAD, (id, PAD) per symbol, EOS — voice phoneme_id_map of siwis-07b-poc",
+   "rationale": "First name, also used as a label word (« Nino » commence par N). French reading [nino].",
+   "lingref": "LR-PROPER-NAME (human-review)",
+   "corpus": {
+    "occurrences": 64,
+    "items": 54,
+    "grades": {
+     "MS": 18,
+     "GS": 46
+    },
+    "months": {
+     "november": 33,
+     "october": 14,
+     "september": 4,
+     "december": 11,
+     "january": 2
+    },
+    "roles": {
+     "retry": 7,
+     "prompt": 12,
+     "positive": 12,
+     "help": 6,
+     "intro": 27
+    },
+    "positions": {
+     "mid": 21,
+     "initial": 32,
+     "before-pause": 11
+    },
+    "elidedPrefixes": {},
+    "requestedForms": {
+     "ninˈo": 64
+    },
+    "examples": [
+     {
+      "id": "MED2-NOV-V-MS-1104-3-RETRY@1",
+      "display": "Nino",
+      "final": "ninˈo",
+      "sha256": "0e60a524d8658b73c3f437a7c3564a23a0049fae354fcd7c248e0f3601eea675"
+     },
+     {
+      "id": "MED2-NOV-V-GS-1109-2-PROMPT@1",
+      "display": "Nino",
+      "final": "ninˈo",
+      "sha256": "41593a189cb801b95c00915e339231e4b42f8cb98a8a6bb46bc78df422cd9dcf"
+     },
+     {
+      "id": "MED2-NOV-V-GS-1109-2-PROMPT@1",
+      "display": "Nino",
+      "final": "ninˈo",
+      "sha256": "41593a189cb801b95c00915e339231e4b42f8cb98a8a6bb46bc78df422cd9dcf"
+     },
+     {
+      "id": "MED2-NOV-V-GS-1127-1-POS@1",
+      "display": "Nino",
+      "final": "ninˈo",
+      "sha256": "ff3e2ae8053364570846b2ee4e9fb01cb43cf443fecc29fac1a1767b9faae17f"
+     },
+     {
+      "id": "MED2-NOV-V-GS-1127-1-PROMPT@1",
+      "display": "Nino",
+      "final": "ninˈo",
+      "sha256": "22878625d237eebbf22f643e4b9d322c2fbd48b064d5a5aae229773256516ec7"
+     }
+    ]
+   },
+   "currentRenders": "stored library files: the in-context espeak-ng forms above (requestedForms); no TEKA rule applies to names today",
+   "referenceRender": {
+    "sha256": "6d9c70e6ab94b851e16d4e67f3c7d8bd20f214bc019ff43c0fe9cdf2d1491325",
+    "file": "audio/6d9c70e6ab94b851e16d4e67f3c7d8bd20f214bc019ff43c0fe9cdf2d1491325.wav",
+    "text": "Voici Nino. Nino joue au jardin.",
+    "grade": "GS",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "seed": 4324127,
+    "settings": {
+     "lengthScale": 1.1,
+     "noiseScale": 0.4,
+     "noiseWScale": 0.28
+    },
+    "requested": [
+     "vwasˌi ninˈo.",
+     "ninˈo ʒˈu o ʒaʁdˈɛ̃."
+    ],
+    "durationMs": 3034,
+    "lufs": -20.0,
+    "notForProduction": true,
+    "speechSpans": [
+     {
+      "segment": 0,
+      "startMs": 120,
+      "durationMs": 919
+     },
+     {
+      "segment": 2,
+      "startMs": 1359,
+      "durationMs": 1415
+     }
+    ]
+   },
+   "status": "pending_owner",
+   "approval": null
+  },
+  {
+   "form": "Malia",
+   "ipa": "malja",
+   "phonemes": "maljˈa",
+   "piperIds": [
+    1,
+    0,
+    25,
+    0,
+    14,
+    0,
+    24,
+    0,
+    22,
+    0,
+    120,
+    0,
+    14,
+    0,
+    2
+   ],
+   "piperIdsNote": "BOS, PAD, (id, PAD) per symbol, EOS — voice phoneme_id_map of siwis-07b-poc",
+   "rationale": "First name. [malja] (synaeresis) and [malia] (diaeresis) are both heard; the current request decides. The owner's choice is what this entry asks for.",
+   "lingref": "LR-PROPER-NAME (human-review)",
+   "corpus": {
+    "occurrences": 58,
+    "items": 52,
+    "grades": {
+     "MS": 21,
+     "GS": 20,
+     "PS": 17
+    },
+    "months": {
+     "december": 58
+    },
+    "roles": {
+     "prompt": 16,
+     "intro": 25,
+     "positive": 6,
+     "retry": 6,
+     "help": 5
+    },
+    "positions": {
+     "initial": 19,
+     "mid": 25,
+     "before-pause": 14
+    },
+    "elidedPrefixes": {},
+    "requestedForms": {
+     "maljˈa": 58
+    },
+    "examples": [
+     {
+      "id": "MED2-DEC-V-MS-1217-1-PROMPT@1",
+      "display": "Malia",
+      "final": "maljˈa",
+      "sha256": "0401ac7fd7caeb352414b9965c645d096150b8cab5250b6ade4cfa465eb5f9b9"
+     },
+     {
+      "id": "MED2-DEC-V-GS-1221-3-INTRO@1",
+      "display": "Malia",
+      "final": "maljˈa",
+      "sha256": "1b84519a878ae123140b04d108446f68f3533ac864e16f747ec3967f927afcbd"
+     },
+     {
+      "id": "MED2-DEC-V-MS-1222-3-INTRO@1",
+      "display": "Malia",
+      "final": "maljˈa",
+      "sha256": "84e8619f650ba7db90cf1a416063ed4309bcecfd5b9d1c9a875007c2be35f454"
+     },
+     {
+      "id": "MED2-DEC-V-GS-1221-1-PROMPT@1",
+      "display": "Malia",
+      "final": "maljˈa",
+      "sha256": "fe73ecaf87506a960204741e0af8c883e3c6d74e72225f8412f576e1d0d13282"
+     },
+     {
+      "id": "MED2-DEC-V-GS-1221-1-INTRO@1",
+      "display": "Malia",
+      "final": "maljˈa",
+      "sha256": "a2f3560777df5991635f5fd84d3bf39aa7dedff6e3c81afaa663f7f4c16a22f1"
+     }
+    ]
+   },
+   "currentRenders": "stored library files: the in-context espeak-ng forms above (requestedForms); no TEKA rule applies to names today",
+   "referenceRender": {
+    "sha256": "28146a150b94158247647d913a01ea4c79de4ae1f1f2bd6266f1e7ad7b2ba977",
+    "file": "audio/28146a150b94158247647d913a01ea4c79de4ae1f1f2bd6266f1e7ad7b2ba977.wav",
+    "text": "Voici Malia. Malia joue au jardin.",
+    "grade": "MS",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "seed": 3385213,
+    "settings": {
+     "lengthScale": 1.15,
+     "noiseScale": 0.4,
+     "noiseWScale": 0.28
+    },
+    "requested": [
+     "vwasˌi maljˈa.",
+     "maljˈa ʒˈu o ʒaʁdˈɛ̃."
+    ],
+    "durationMs": 3020,
+    "lufs": -20.0,
+    "notForProduction": true,
+    "speechSpans": [
+     {
+      "segment": 0,
+      "startMs": 120,
+      "durationMs": 1049
+     },
+     {
+      "segment": 2,
+      "startMs": 1529,
+      "durationMs": 1231
+     }
+    ]
+   },
+   "status": "pending_owner",
+   "approval": null
+  },
+  {
+   "form": "Moïse",
+   "ipa": "mɔiz",
+   "phonemes": "mɔˈiz",
+   "piperIds": [
+    1,
+    0,
+    25,
+    0,
+    54,
+    0,
+    120,
+    0,
+    21,
+    0,
+    38,
+    0,
+    2
+   ],
+   "piperIdsNote": "BOS, PAD, (id, PAD) per symbol, EOS — voice phoneme_id_map of siwis-07b-poc",
+   "rationale": "Biblical first name, diaeresis: two syllables [mɔiz], never [mwaz].",
+   "lingref": "LR-PROPER-NAME (human-review)",
+   "corpus": {
+    "occurrences": 6,
+    "items": 5,
+    "grades": {
+     "GS": 6
+    },
+    "months": {
+     "september": 6
+    },
+    "roles": {
+     "positive": 1,
+     "prompt": 3,
+     "retry": 2
+    },
+    "positions": {
+     "mid": 1,
+     "initial": 4,
+     "before-pause": 1
+    },
+    "elidedPrefixes": {},
+    "requestedForms": {
+     "mɔˈiz": 5,
+     "mɔˈizː": 1
+    },
+    "examples": [
+     {
+      "id": "MED2-P04-VOICE-GS-0910-A3-POS@1",
+      "display": "Moïse",
+      "final": "mɔˈizː",
+      "sha256": "73b1c30ced2aaba361f3a501918a68358ab4a8e4e48223056ca439217e137978"
+     },
+     {
+      "id": "MED2-P04-VOICE-GS-0910-A3-PROMPT@1",
+      "display": "Moïse",
+      "final": "mɔˈiz",
+      "sha256": "a9861d8c6b0bcfc823b41cb3828b686544c0f5ddb04751b0e9fd6c2952eebd79"
+     },
+     {
+      "id": "MED2-P04-VOICE-GS-0910-A3-PROMPT@1",
+      "display": "Moïse",
+      "final": "mɔˈiz",
+      "sha256": "a9861d8c6b0bcfc823b41cb3828b686544c0f5ddb04751b0e9fd6c2952eebd79"
+     },
+     {
+      "id": "MED2-P04-VOICE-GS-0910-A3-RETRY@1",
+      "display": "Moïse",
+      "final": "mɔˈiz",
+      "sha256": "f576ce155ec7ea914c38bfe05513dd9f926e78edee94110b2dd327ea81b8f310"
+     },
+     {
+      "id": "MED2-P04-VOICE-GS-0910-A3-PROMPT@3",
+      "display": "Moïse",
+      "final": "mɔˈiz",
+      "sha256": "fcde24bde9a0f66a5ea17e59361e0026f680e10dffc7daa92dcef0b23072a3ea"
+     }
+    ]
+   },
+   "currentRenders": "stored library files: the in-context espeak-ng forms above (requestedForms); no TEKA rule applies to names today",
+   "referenceRender": {
+    "sha256": "8668482c4069bd415f44a71e9980baa069e3fcf3837c72ced1445af8ae63ac9c",
+    "file": "audio/8668482c4069bd415f44a71e9980baa069e3fcf3837c72ced1445af8ae63ac9c.wav",
+    "text": "Voici Moïse. Moïse joue au jardin.",
+    "grade": "GS",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "seed": 7110586,
+    "settings": {
+     "lengthScale": 1.1,
+     "noiseScale": 0.4,
+     "noiseWScale": 0.28
+    },
+    "requested": [
+     "vwasˌi mɔˈiz.",
+     "mɔˈiz ʒˈu o ʒaʁdˈɛ̃."
+    ],
+    "durationMs": 3022,
+    "lufs": -20.0,
+    "notForProduction": true,
+    "speechSpans": [
+     {
+      "segment": 0,
+      "startMs": 120,
+      "durationMs": 1093
+     },
+     {
+      "segment": 2,
+      "startMs": 1533,
+      "durationMs": 1229
+     }
+    ]
+   },
+   "status": "pending_owner",
+   "approval": null
+  },
+  {
+   "form": "Lisa",
+   "ipa": "liza",
+   "phonemes": "lizˈa",
+   "piperIds": [
+    1,
+    0,
+    24,
+    0,
+    21,
+    0,
+    38,
+    0,
+    120,
+    0,
+    14,
+    0,
+    2
+   ],
+   "piperIdsNote": "BOS, PAD, (id, PAD) per symbol, EOS — voice phoneme_id_map of siwis-07b-poc",
+   "rationale": "First name; intervocalic s = [z]: [liza] ([lisa] is also heard for this name). One corpus occurrence only.",
+   "lingref": "LR-PROPER-NAME (human-review)",
+   "corpus": {
+    "occurrences": 1,
+    "items": 1,
+    "grades": {
+     "MS": 1
+    },
+    "months": {
+     "september": 1
+    },
+    "roles": {
+     "positive": 1
+    },
+    "positions": {
+     "mid": 1
+    },
+    "elidedPrefixes": {},
+    "requestedForms": {
+     "lizˈa": 1
+    },
+    "examples": [
+     {
+      "id": "MED2-P04-V-MS-0901-3-POS@1",
+      "display": "Lisa",
+      "final": "lizˈa",
+      "sha256": "81bd0e0781d25f471d8f8bcf6540f71f1325910005c11076822902df99670a98"
+     }
+    ]
+   },
+   "currentRenders": "stored library files: the in-context espeak-ng forms above (requestedForms); no TEKA rule applies to names today",
+   "referenceRender": {
+    "sha256": "6202c0ef834bfc123467c1d47dd90d11fcda2504b616ae381173563caf28814d",
+    "file": "audio/6202c0ef834bfc123467c1d47dd90d11fcda2504b616ae381173563caf28814d.wav",
+    "text": "Voici Lisa. Lisa joue au jardin.",
+    "grade": "MS",
+    "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb",
+    "seed": 783965,
+    "settings": {
+     "lengthScale": 1.15,
+     "noiseScale": 0.4,
+     "noiseWScale": 0.28
+    },
+    "requested": [
+     "vwasˌi lizˈa.",
+     "lizˈa ʒˈu o ʒaʁdˈɛ̃."
+    ],
+    "durationMs": 2943,
+    "lufs": -20.0,
+    "notForProduction": true,
+    "speechSpans": [
+     {
+      "segment": 0,
+      "startMs": 120,
+      "durationMs": 972
+     },
+     {
+      "segment": 2,
+      "startMs": 1452,
+      "durationMs": 1230
+     }
+    ]
+   },
+   "status": "pending_owner",
+   "approval": null
+  }
+ ],
+ "referenceRendersDir": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/speech/names",
+ "buildReceipt": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/speech/names/exit.txt"
+}

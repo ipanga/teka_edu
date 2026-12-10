@@ -415,6 +415,9 @@ class Planner:
                 d = decisions.get(i)
                 if d is None:
                     continue
+                if len(g) > 1 and d.rule == "NAME-REF" and base(ctxph).endswith(base(d.phonemes)):
+                    continue  # p083: « d'Oka » already carries the approved name phonemes (only NAME-REF, so other
+                    # rules' plans and digests are unchanged)
                 if len(g) > 1:
                     warnings.append("rule %s on %r skipped: word is part of an elided/multiword group" % (d.rule, toks[i].text))
                     continue

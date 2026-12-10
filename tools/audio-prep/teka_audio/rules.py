@@ -36,6 +36,8 @@ LIAISON_MADE = {(_e["mediaId"], _e["word"], _e["next"]): _e["consonant"] for _e 
 for _e in LIAISON_SCOPE_DOC["items"]:
     LIAISON_SCOPE.setdefault(_e["mediaId"], set()).add((_e["word"], _e["next"]))
 
+from . import namerefs as _NR  # noqa: E402
+NAME_REFS = _NR.approved(_NR.load())   # approved entries only; pending_owner / refused entries are never used
 LEXICON = json.loads((Path(__file__).resolve().parent.parent / "config" / "lexicon.json").read_text(encoding="utf-8"))
 
 # Words after which a following number is not a determiner (the number is a pronoun / number name: « six et quatre »).
@@ -467,6 +469,17 @@ def imperative_clitic(ctx, i):
                     "impératif + pronom complément : pronom détaché et accentué (owner 07-A U11/U20 : « rythme peu "
                     "naturel »)")
 
+def name_reference(ctx, i):
+    """p083: recurring-name reference (config/name-references.json). Fires ONLY for an owner-approved entry (approval =
+    owner export « accepter » on the entry's reference render sha256; teka_audio.namerefs). Kind « ensure »: espeak-ng's
+    in-context form is kept when its phonemes already equal the approved ones."""
+    e = NAME_REFS.get(ctx.w(i))
+    if e:
+        return Decision("", "ensure", e["phonemes"], "référence de prénom approuvée par le propriétaire (rendu %s…)"
+                        % e["approval"]["sha256"][:12])
+    return None
+
+
 def lexicon_word(ctx, i):
     e = LEXICON["entries"].get(ctx.w(i))
     if e:
@@ -608,6 +621,8 @@ RULES = [
     Rule("LIAISON-OPTIONAL-MADE-SCOPED", "liaison facultative réalisée, limitée aux médias listés",
          [OQLF_OPTIONAL, "config/liaison-optional-made-scope.json", "phase082/speech/regen (1103-2-INTRO)"],
          liaison_optional_made_scoped),
+    Rule("NAME-REF", "prénom récurrent : prononciation de référence approuvée par le propriétaire (sinon inactif)",
+         ["config/name-references.json", "OWN-owner-export (accepter on the reference render sha256)"], name_reference),
     Rule("LEX-WORD", "Correction lexicale d'un mot mal phonétisé par espeak-ng", ["config/lexicon.json"], lexicon_word),
     Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
          imperative_clitic),

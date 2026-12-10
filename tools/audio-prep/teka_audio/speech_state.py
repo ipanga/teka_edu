@@ -124,3 +124,47 @@ def replay(history):
 
 def current(record):
     return record["history"][-1]["state"] if record.get("history") else None
+
+
+# ---- p083: reuse of an approved file (bytes AND applicable context) ---------------------------------------------
+# Owner rule (08.3): approved audio is reused only when the BYTES and the applicable CONTEXT are unchanged. The context
+# of a use is (displayed text, role, synthesis request). The request is the planner output for that text under the
+# current pronunciation policy (speech phonemes + pause plan): when the policy version moved but the request for this
+# text did not change, the approval still describes this use; when the request changed, it does not.
+REUSE_CONTEXT_KEYS = ("text", "role", "requestSha256")
+
+
+def request_sha256(segments):
+    """Digest of a synthesis request: [(type, phonemes, ms, soundId)] of every plan segment, in order."""
+    import hashlib
+    import json
+    body = [[s.get("type"), s.get("phonemes"), s.get("ms"), s.get("soundId")] for s in segments]
+    return hashlib.sha256(json.dumps(body, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def reuse_check(approved, use):
+    """approved: {"sha256", "decision", "text", "role", "requestSha256", "policyVersion"} (the context in which the owner
+    accepted the file); use: same keys for the new use. Returns (ok, reasons). ok only when the decision is « accepter »,
+    the bytes are the same and every context key is equal."""
+    reasons = []
+    if approved.get("decision") != "accepter":
+        reasons.append("no owner « accepter » for these bytes")
+    if not approved.get("sha256") or approved.get("sha256") != use.get("sha256"):
+        reasons.append("different bytes")
+    for k in REUSE_CONTEXT_KEYS:
+        if approved.get(k) is None or use.get(k) is None:
+            reasons.append("context %s unknown" % k)
+        elif approved[k] != use[k]:
+            reasons.append("context %s changed" % k)
+    note = None
+    if approved.get("policyVersion") != use.get("policyVersion") and not reasons:
+        note = "policy version %s -> %s with an identical request for this text" % (approved.get("policyVersion"),
+                                                                                   use.get("policyVersion"))
+    return (not reasons), reasons + ([note] if note else [])
+
+
+def require_reusable(approved, use):
+    ok, why = reuse_check(approved, use)
+    if not ok:
+        raise StateError("approval not reusable: %s" % "; ".join(why))
+    return why

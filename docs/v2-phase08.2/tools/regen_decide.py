@@ -50,6 +50,22 @@ def occurrence_states(render, plus):
     return recs, problems
 
 
+def targeted(reason):
+    """p083 (review m3): AUTO_PASS needs a targeted verifier for the correction itself. Only « plus » rule changes have
+    one (the per-occurrence « plus » verifier); LEX-WORD, owner « à régénérer », unresolved QA failures and explicit
+    reasons have none, so they go to focused human review even when the general QA passes."""
+    return bool(reason) and all(r.startswith("PLUS-") for r in reason)
+
+
+def check_exit(receipt):
+    """p083 (review N4): the plus_check receipt must say exit=0; any other value (or none) stops the decision loudly
+    instead of silently routing partial evidence to FOCUSED_REVIEW."""
+    fields = dict(x.split("=", 1) for x in receipt.split() if "=" in x)
+    if fields.get("exit") != "0":
+        raise SystemExit("plus_check receipt is not exit=0 (%r): refusing to decide on partial evidence" % receipt.strip())
+    return True
+
+
 def main(qa, regen, attempt, check):
     qa, regen, check = Path(qa), Path(regen), Path(check)
     sys.path.insert(0, str(qa))
@@ -65,6 +81,7 @@ def main(qa, regen, attempt, check):
         dirty = subprocess.run(["git", "-C", str(qa), "status", "--porcelain", "--", "."], capture_output=True,
                                text=True).stdout.strip()
     ex = (check / "plus-check.exit").read_text()
+    check_exit(ex)
     eh = ex.split("head=")[1].split() if "head=" in ex else []
     evidence_commit = eh[0] if eh and not eh[0].startswith("at=") else (head if head.startswith("pinned:") else "unknown")
     work = check / "work"
@@ -112,6 +129,8 @@ def main(qa, regen, attempt, check):
                 reasons.append("[plyz] (liaison: human-routed)")
             if set(it["reason"]) & LIAISON_RULES:
                 reasons.append("liaison change: human-routed")
+            if not targeted(it["reason"]):
+                reasons.append("no targeted check for this correction (category C): human-routed")
             final = "FOCUSED_REVIEW" if reasons else "AUTO_PASS"
         rows.append(dict(it, qaStatus=b["qaStatus"], qaFindingsCritical=[f for f in b["qaFindings"]
                                                                           if f.get("severity") == "critical"],

@@ -42,7 +42,24 @@ def states_ok(c):
     return None
 
 
-def main(wt, ev, out):
+def owner_approval(c, approvals, role):
+    """p083: an owner « accepter » is attached to a bound candidate only through speech_state.reuse_check: same bytes
+    AND same context (text, role, request digest of the speech segments). Returns (approved?, reasons)."""
+    a = approvals.get(c["sha256"])
+    if a is None:
+        return False, ["no owner decision for these bytes"]
+    segs = c.get("segments")
+    use = {"sha256": c["sha256"], "text": c["text"], "role": role,
+           "requestSha256": SS.request_sha256([dict(s, type="speech") for s in segs]) if segs else None,
+           "policyVersion": (c.get("pronunciation") or {}).get("rulesVersion")}
+    return SS.reuse_check(a, use)
+
+
+def main(wt, ev, out, approvals_path=None):
+    approvals = {}
+    if approvals_path:   # [{sha256, decision, text, role, requestSha256, policyVersion}] (owner context per file)
+        for a in json.loads(Path(approvals_path).read_text(encoding="utf-8")):
+            approvals[a["sha256"]] = a
     evs = [Path(x) for x in ev.split(",")]
     wt, out = Path(wt), Path(out)
     if out.exists():
@@ -164,7 +181,9 @@ def main(wt, ev, out):
            "boundByLoop": dict(__import__("collections").Counter(bound[m]["loop"] for m in found)),
            "refused": refused, "lessonsAffected": len(lessons),
            "lessonsByMonth": dict(__import__("collections").Counter(l["month"] for l in lessons)), "lessons": lessons,
+           "ownerApprovalRule": "speech_state.reuse_check: same bytes AND same text, role, request",
            "bindings": [{"mediaId": m, "candidate": bound[m]["newRef"], "attempt": bound[m]["attempt"], "loop": bound[m]["loop"],
+                         "ownerApproval": dict(zip(("applies", "why"), owner_approval(bound[m], approvals, bound[m].get("role")))),
                          "status": bound[m]["status"], "sha256": bound[m]["sha256"]} for m in sorted(found)]}
     (out / "binding.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: rep[k] for k in ("originalsWithCandidates", "bound", "boundByStatus", "boundByLoop",
@@ -172,4 +191,4 @@ def main(wt, ev, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

@@ -234,6 +234,21 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False, acoustic_f
     return doc
 
 
+def render_reason(item):
+    """Why an item was regenerated (p083, review m3: the 8 unresolved Phase 08 AUTO_FAIL items were labelled « owner
+    a_regenerer »). Rules changed > owner « à régénérer » > verifier / QA failure > explicit plan reason."""
+    rules = sorted({w["rule"] for w in item.get("changedWords") or []})
+    if rules:
+        return rules
+    if item.get("ownerRegenerate"):
+        return ["owner a_regenerer"]
+    if item.get("verifierAcousticFail"):
+        return ["targeted failure: %s" % item["verifierAcousticFail"]]
+    if item.get("explicitReason"):
+        return ["explicit: %s" % item["explicitReason"]]
+    return ["unlabelled"]
+
+
 def plus_guard_violations(plan, text):
     """Coordinator conditions (2026-12-10): a phrase-final [ply] is always written plyː (never bare ply / plˈy); [plyz]
     is never requested before a consonant or a pause. Returns the violations (empty = OK)."""
@@ -410,8 +425,8 @@ def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None, regi
                 f.write(json.dumps({"ref": i, "newRef": ref, "attempt": attempt, "sha256": r["sha256"], "file": r["file"],
                                     "text": r["text"], "grade": r["grade"], "role": items[i]["role"],
                                     "lessons": items[i]["lessons"], "tier": r["tier"],
-                                    "reason": sorted({w["rule"] for w in items[i]["changedWords"]})
-                                    or ["owner a_regenerer"], "durationMs": r["durationMs"]}, ensure_ascii=False) + "\n")
+                                    "reason": render_reason(items[i]), "durationMs": r["durationMs"]},
+                                   ensure_ascii=False) + "\n")
     man = {"schema": "teka-v2-plus-challenge/1", "kind": "selective-regeneration", "attempt": attempt,
            "notForProduction": True, "warning": "built_unapproved candidates; requested phonemes are not proof of "
            "realization; acoustic PASS is never human approval", "heldoutTextIds": [],
