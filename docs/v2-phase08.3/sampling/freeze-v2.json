@@ -1,15 +1,16 @@
 {
+ "revision": "v2 rev 1 (2026-12-10). Replaces v2 rev 0 (commit a7d7beb, frames 894459379acfd18667fa686676263de04bf3eb328ff8e7e91b0a33a39d3ab5c2) BEFORE any definitive draw: rev 0 used classifier 1.1.0, which left 4 files (158 slots) both in D-FULL and in A/B frames. Only a PREVIEW draw was made from rev 0; it is kept under phase083/review/superseded-v2-rev0/.",
  "schema": "teka-p083-acceptance-freeze/2",
  "status": "PROPOSAL — NOT APPROVED (owner + qualified French reviewer approval required; nothing is accepted by this file)",
  "supersedes": {
   "record": "docs/v2-phase08.3/sampling/freeze.json (v1)",
   "reason": "independent review #2: classifier 1.1.0 (MAJOR-1, MINOR-1) and the speech-stream adoption change the population; the v1 seed was derivable from the frames alone (MINOR-3); v1 recorded no voice / lexicon / rules / adapter versions (NOTE 3)"
  },
- "frozenAt": "2026-12-10T12:53:12+00:00",
- "classifier": "teka-risk-classifier/1.1.0 (p083, 2026-12-10)",
- "populationSha256": "682c4a0ba0106da609b1d1b2ea6a2c5a92d5a41ed2b52cf206d2fa3bb817a50a",
+ "frozenAt": "2026-12-10T12:59:04+00:00",
+ "classifier": "teka-risk-classifier/1.2.0 (p083, 2026-12-10)",
+ "populationSha256": "fe44f04818c8ef46d58eac52caf1eda508557c365f69ab7b9803b0c3d8d1db28",
  "framesFile": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/sampling-v2/frames.json",
- "framesSha256": "894459379acfd18667fa686676263de04bf3eb328ff8e7e91b0a33a39d3ab5c2",
+ "framesSha256": "5c5b935c2bcb98ec1397bc501a29f7e46794b9606ca6fd944532ac40c89face3",
  "seedDerivation": "sha256(\"teka-p083-acceptance/2|\" + framesSha256 + \"|\" + ownerPhrase)",
  "ownerPhrase": "NOT YET GIVEN: typed by the owner when approving the plan, after this freeze; a definitive draw is refused without it",
  "previewPhrase": "apercu-non-definitif",
@@ -56,14 +57,14 @@
     "version": "teka-v2-plus-owner-statements/1"
    }
   },
-  "repoHead": "3f76e41901848bc7815bb72396e2974b5bb9a9ff",
+  "repoHead": "f0a126e4bf549948659e8a56c48664690093676d",
   "adapterTree": {
    "path": "tools/audio-prep/teka_audio",
    "gitTree": "9ebf637e36a156c178ae642d5be1038b692e491d"
   },
   "qaTree": {
    "path": "tools/audio-qa/teka_audio_qa",
-   "gitTree": "561c8481a12bc7ff6e34a9676a20332855d1abbf"
+   "gitTree": "eff6edb468ccd9270a24158785fd733c0c856884"
   },
   "voiceOfPopulation": {
    "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb": 4710
@@ -82,7 +83,7 @@
   "sept-jan": {
    "groups": {
     "A-CLEAN": {
-     "N": 648,
+     "N": 646,
      "n1": 55,
      "n2": 94,
      "D0": 33
@@ -106,9 +107,9 @@
      "D0": 13
     },
     "B-LIA-MIS": {
-     "N": 183,
-     "n1": 47,
-     "n2": 74,
+     "N": 181,
+     "n1": 46,
+     "n2": 73,
      "D0": 10
     },
     "B-LIA-OBL": {
@@ -145,9 +146,9 @@
    "k": 10,
    "perGroupAlpha": 0.05,
    "simultaneousPerGroupAlpha": 0.005116196891823743,
-   "n1Total": 455,
-   "n2Total": 737,
-   "frameTotal": 3424
+   "n1Total": 454,
+   "n2Total": 736,
+   "frameTotal": 3420
   },
   "pilot-0901-0911": {
    "groups": {
