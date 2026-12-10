@@ -118,7 +118,7 @@ regeneration adds full listens; the October–January C items include past regen
 ## 5. The review page (08.3)
 
 Build: `tools/audio-qa/scripts/build_site_083.py` (sources `tools/audio-prep/listening/site-083/`) into
-`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site`, **build `54f9d604ff33c95a`**: 2,172
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site`, **build `620df056d1501864`**: 2,172
 audio files (472 MB), each copied and re-hashed; manifest `phase083/review/site.manifest.json`.
 
 Serve: `tools/audio-prep/listening/start-listening-083.sh` (default port **4399**, refused if busy; tests `… 4421`).
@@ -168,14 +168,15 @@ defect heard on any file of its frame. On the preview draw it reports at best «
 « Incertain » is resolved only by an adjudication record from a qualified reviewer (by default role « francophone »).
 
 Automated checks: `tools/audio-prep/listening/check-site-083.mjs` (Playwright), results in
-`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `54f9d604ff33c95a`:
-- **WebKit 27.2: 44/44 PASS**, every audio file of the queue hashed (2,159) plus the 42 speech-stream files;
-- **Chromium: 44/44 PASS**, 1 in 5 queue files hashed plus the 42 speech-stream files.
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/review/site-checks-v2/`, on build `620df056d1501864`:
+- **WebKit 27.2: 46/46 PASS**, every audio file of the queue hashed (2,159) plus the 42 speech-stream files;
+- **Chromium: 46/46 PASS**, 1 in 5 queue files hashed plus the 42 speech-stream files.
 - Covered: overflow at 390 / 1280 px; banners; PREVIEW banner and sample tags; queue order and dedupe; decided files
   never re-asked; explicit re-ask (4 decision controls); 4 filters; keys A / R / G / **I** with auto-advance; passage
   seek and stop; full play; continuous play; before / after (224 pairs) and key B; COMPARE section with originals;
   [plyː] and names sections rendered and decidable; the [plˌy] vs [plyː] labelling; adopted bytes counted as decided;
-  persistence and exact remaining count; estimates; export schema and fields; 08.3 round-trip import; import of the 08.2
+  COMPARE worded as a TEKA editorial choice; a foreign 08.3 import keeps its listener / role and is exported apart
+  (`importedDecisions`); persistence and exact remaining count; estimates; export schema and fields; 08.3 round-trip import; import of the 08.2
   owner export; labels / names / lang; no console errors; no off-host request.
 - These checks are functional only: not a listening check, not an assistive-technology audit, not a device test.
 
