@@ -26,8 +26,25 @@ from teka_audio_qa import decide as D, plusverify as PV  # noqa: E402
 import plus_verify as RUN  # noqa: E402
 
 
-def main(d, results, out, manifest=None):
+def norm_text(t):
+    return " ".join(t.replace("’", "'").split())
+
+
+def load_policy(inv, policy_file):
+    """Speech-stream per-occurrence policy: (normalised text, grade, 0-based ordinal) -> inventory row."""
+    import hashlib
+    rows = [json.loads(l) for l in open(inv, encoding="utf-8")]
+    pol = json.load(open(policy_file, encoding="utf-8"))
+    meta = {"inventory": inv, "inventorySha256": hashlib.sha256(Path(inv).read_bytes()).hexdigest(),
+            "policyFile": policy_file, "policySha256": hashlib.sha256(Path(policy_file).read_bytes()).hexdigest(),
+            "policyVersion": pol.get("version") or pol.get("policyVersion") or pol.get("schema")}
+    return {(norm_text(r["text"]), r["grade"], r["occurrence"] - 1): r for r in rows}, meta
+
+
+def main(d, results, out, manifest=None, policy=None):
     os.makedirs(out, exist_ok=True)
+    pol, polmeta = load_policy(*policy) if policy else ({}, None)
+    differs = []
     C = PV.load_config()
     res = json.load(open(results, encoding="utf-8"))
     status = {}
@@ -49,7 +66,22 @@ def main(d, results, out, manifest=None):
         ov = []
         for o in occs:
             oc = cls.get(o["ordinal"], {}).get("ownerClass") or {}
-            if oc.get("stated"):
+            pr = pol.get((norm_text(c["text"]), c["grade"] or "GS", o["ordinal"]))
+            ownerq = False
+            if policy:
+                interim = oc["form"] if oc.get("stated") else (o.get("expected") or [])
+                if not pr:
+                    exp, src = [], "none (not in the speech policy inventory)"
+                else:
+                    exp, src = [pr["policyForm"]], "speech policy (%s; %s)" % (pr["policyRule"], pr["policyStatus"])
+                    # owner accepted this exact file although it was requested with another form than the policy
+                    ownerq = c["sha256"] in (pr.get("ownerAcceptedFile") or []) and \
+                        pr.get("libraryRequestBase") != pr["policyForm"] and pr.get("ownerAgreesWithPolicy") is not True
+                    if sorted(interim) != sorted(exp):
+                        differs.append({"sha256": c["sha256"], "text": c["text"], "ordinal": o["ordinal"],
+                                        "interim": interim, "interimWhy": oc.get("why"), "policy": exp,
+                                        "policyRule": pr["policyRule"]})
+            elif oc.get("stated"):
                 exp, src = oc["form"], "owner-stated class (%s)" % oc.get("why")
             elif o.get("expected"):
                 exp, src = o["expected"], "lingref (interim, not owner-validated)"
@@ -60,7 +92,7 @@ def main(d, results, out, manifest=None):
                        "decided": dec, "confidence": conf, "verdict": verdict, "reasons": reasons,
                        "fricMs": round(1000 * ((o.get("acoustic") or {}).get("fricS") or 0)),
                        "voiceBar": (o.get("acoustic") or {}).get("voiceBarFrac"), "time": o.get("time"),
-                       "ownerLabel": labs.get(o["ordinal"])})
+                       "ownerLabel": labs.get(o["ordinal"]), "ownerQuestion": ownerq})
         vs = [x["verdict"] for x in ov]
         ac = "FAIL" if "FAIL" in vs else "UNCERTAIN" if ("UNCERTAIN" in vs or not vs) else "PASS"
         st, fs, ref, kind = status.get(c["sha256"], (None, [], c["itemId"], "?"))
@@ -90,17 +122,24 @@ def main(d, results, out, manifest=None):
         sev = {f["severity"] for f in others}
         base = "AUTO_FAIL" if "critical" in sev else "HUMAN_REVIEW_REQUIRED" if sev & {"review", "human"} else "AUTO_PASS"
         a = r["state"]["acousticPlus"]
+        # owner-accepted files that disagree with the policy are owner questions: never auto-FAIL into regeneration
+        if a == "FAIL" and any(x["ownerQuestion"] and x["verdict"] == "FAIL" for x in r["occurrences"]):
+            a = "OWNER_QUESTION"
         # liaison is never automated: any occurrence before a vowel, or with [plyz] expected or decided, stays human
         liaison = any(x["context"]["kind"] == "vowel" or "plyz" in (x["expected"] or []) or x["decided"] == "plyz"
                       for x in r["occurrences"])
         new = "AUTO_FAIL" if (a == "FAIL" or base == "AUTO_FAIL") else \
-            "HUMAN_REVIEW_REQUIRED" if (a == "UNCERTAIN" or base == "HUMAN_REVIEW_REQUIRED" or liaison) else "AUTO_PASS"
+            "HUMAN_REVIEW_REQUIRED" if (a in ("UNCERTAIN", "OWNER_QUESTION") or base == "HUMAN_REVIEW_REQUIRED" or liaison) else "AUTO_PASS"
         r["whatIfStatus"] = new
         r["whatIfWhy"] = ("plus FAIL" if a == "FAIL" else "other critical finding") if new == "AUTO_FAIL" else \
-            ("plus UNCERTAIN" if a == "UNCERTAIN" else "other review findings remain" if base == "HUMAN_REVIEW_REQUIRED"
+            ("plus UNCERTAIN" if a == "UNCERTAIN" else "owner question (accepted file disagrees with policy)"
+             if a == "OWNER_QUESTION" else "other review findings remain" if base == "HUMAN_REVIEW_REQUIRED"
              else "liaison / [plyz] context (never automated)") if new == "HUMAN_REVIEW_REQUIRED" else \
             "plus-only routing; every occurrence acoustically PASS; no liaison"
         whatif[(st, new, r["whatIfWhy"])] += 1
+    if policy:
+        Path(out, "interim-vs-policy.json").write_text(json.dumps({"policy": polmeta, "differences": differs}, indent=1,
+                                                                  ensure_ascii=False) + "\n", encoding="utf-8")
     with open(os.path.join(out, "plus-batch-decisions.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -118,7 +157,7 @@ def main(d, results, out, manifest=None):
                                            for r in rows for x in r["occurrences"] if x["verdict"] == "FAIL")),
             "generalQaStatus": dict(Counter(str(r["generalQaStatus"]) for r in rows)),
             "whatIfNotApplied": {"%s -> %s (%s)" % k: v for k, v in sorted(whatif.items(), key=str)},
-            "configSha256": C["_sha256"], "thresholdsSha256": T["_sha256"],
+            "policy": polmeta, "interimDiffersFromPolicy": len(differs), "configSha256": C["_sha256"], "thresholdsSha256": T["_sha256"],
             "notice": "acoustic PASS is an automatic result for « plus » only; not a human approval, not production approval"}
     Path(out, "plus-batch-summary.json").write_text(json.dumps(summ, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summ, indent=1, ensure_ascii=False))
@@ -126,4 +165,5 @@ def main(d, results, out, manifest=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(a[0], a[1], a[2], a[a.index("--manifest") + 1] if "--manifest" in a else None)
+    main(a[0], a[1], a[2], a[a.index("--manifest") + 1] if "--manifest" in a else None,
+         (a[a.index("--policy") + 1], a[a.index("--policy") + 2]) if "--policy" in a else None)
