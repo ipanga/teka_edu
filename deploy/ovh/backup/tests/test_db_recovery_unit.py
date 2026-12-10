@@ -489,6 +489,23 @@ class TestArchiveInventory(unittest.TestCase):
         with self.assertRaises(b.Refused):
             b.select_archive_data(toc(*(self.good() + ["17; 0 1 TABLE DATA other x teka_migrator"])), self.T, self.S)
 
+    def test_v2_schema_data_is_refused_not_dropped(self):
+        """R61 characterization (Phase 08.2): the broker's data and content scope is public + drizzle only (TOC_DATA,
+        INVENTORY_SQL, COLUMNS_SQL, _NS). pg_dump writes a TABLE DATA entry for every table, empty or not, so an
+        archive of any database at 0024+ carries teka_v2 / teka_v2_pilot / teka_v2_release / teka_superadmin entries.
+        They are REFUSED (fail-closed): V2 learner data is never silently left out of an adopted database, but the
+        FENCED / LOST-SOURCE adoption cannot complete for a V2 database until the scope is extended and reviewed."""
+        for schema in ("teka_v2", "teka_v2_pilot", "teka_v2_release", "teka_superadmin"):
+            with self.subTest(schema):
+                with self.assertRaises(b.Refused) as c:
+                    b.select_archive_data(toc(*(self.good() + ["18; 0 16500 TABLE DATA %s child_grade_enrollment teka_migrator" % schema])),
+                                          self.T, self.S)
+                self.assertEqual(c.exception.code, "archive_data_entry_refused")
+                with self.assertRaises(b.Refused):
+                    b.select_archive_data(toc(*(self.good() + ["19; 0 0 SEQUENCE SET %s s_id_seq teka_migrator" % schema])), self.T, self.S)
+        self.assertIn("IN ('public', 'drizzle')", b.INVENTORY_SQL)
+        self.assertIn("(public|drizzle)", b.TOC_DATA.pattern)
+
     def test_owner_runs(self):
         e = [(1, "FUNCTION public f() teka_migrator", "teka_migrator"), (2, "FUNCTION public g() teka_authz", "teka_authz"),
              (3, "ACL public FUNCTION g() teka_authz", "teka_authz"), (4, "ACL - SCHEMA public pg_database_owner", "pg_database_owner"),
