@@ -15,7 +15,7 @@ import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import path from "node:path";
 import pg from "pg";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as hhChildrenRoute from "@/app/api/v1/households/[householdId]/children/route";
 import * as householdsRoute from "@/app/api/v1/households/route";
 import * as enrollmentRoute from "@/app/api/v2/foundation/children/[childId]/enrollment/route";
@@ -27,6 +27,7 @@ import { resetEnvCacheForTests } from "@/server/config/env";
 import { json } from "@/server/http/problem";
 import { withActor } from "@/server/http/route";
 import { learningAbort } from "@/server/learning/http";
+import { pilotEntry } from "@/server/v2/pilot/family";
 import { pilotCalendarView, pilotLibraryView, pilotProgressView } from "@/server/v2/pilot/library";
 import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_RELEASE_ELIGIBILITY, PILOT_MEDIA_RELEASE_ROOT_ENV, PILOT_MEDIA_RELEASE_SCHEMA } from "@/server/v2/pilot/media";
 import { weekdaysBetween } from "@/server/v2/release/programme";
@@ -179,7 +180,8 @@ const setProgramme = (startsOn: string, first = FIRST, last = LAST) =>
   operator(
     `insert into teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference)
      values (1, $1::date, $2::date, $3::date, 'FICTIF opérateur', 'FICTIF essai local 09-A')
-     on conflict (id) do update set first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date, starts_on = excluded.starts_on`,
+     on conflict (id) do update set first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date, starts_on = excluded.starts_on,
+       recorded_by = excluded.recorded_by, reference = excluded.reference, recorded_at = now()`,
     [first, last, startsOn],
   );
 const clearProgramme = () => operator("delete from teka_v2_release.pilot_programme");
@@ -584,5 +586,114 @@ describe("programme: existing data, history and progress survive", () => {
     expect(back.date).toMatchObject({ day: TODAY, source: "calendar" });
     expect((await attempts(f.cid)).length).toBe(2);
     expect((await progress(f.a, f.cid)).lessons.find((l) => l.lessonVersionId === psToday)).toMatchObject({ status: "completed" });
+  });
+});
+
+/* ------------------------------------------------------------------ independent review 11 (m1, m2, m3, m5, n4) */
+
+describe("programme: no servable lesson date is CLOSED, never the real calendar (review 11)", () => {
+  /** Closed for this child: no plan, no library, no calendar lesson, no media, no write, nothing recorded. */
+  async function expectClosed(f: Home & { cid: string }, editions: string[]): Promise<void> {
+    const v = await view(f.a, f.cid);
+    expect(v).toMatchObject({ enabled: false, plans: [], session: null, date: { day: TODAY, source: "programme" } });
+    expect(v.date.programme).toBeUndefined();
+    expect((await library(f.a, f.cid)).entries).toEqual([]);
+    expect((await calendar(f.a, f.cid)).days).toEqual([]);
+    expect((await api.media(f.a, f.cid, DIGEST)).status).toBe(404);
+    for (const id of editions) expect((await api.post(f.a, f.cid, { type: "open", lessonVersionId: id })).status).toBe(404);
+    expect(await attempts(f.cid)).toEqual([]);
+  }
+
+  it("m3: before starts_on (household zone) the programme is not open; on starts_on it is day 1", async () => {
+    const f = await admitted("v2p.notyet");
+    await setProgramme(shift(TODAY, 1));
+    await expectClosed(f, [ps.get(FIRST)!, psToday]);
+    await setProgramme(TODAY);
+    const v = await view(f.a, f.cid);
+    expect(v).toMatchObject({ enabled: true, date: { day: FIRST, programme: { pilotDay: 1 } } });
+    expect(v.plans.map((p) => p.lessonVersionId)).toEqual([ps.get(FIRST)]);
+  });
+
+  it("m1: a window without any eligible date on the child's route is closed", async () => {
+    const f = await admitted("v2p.empty");
+    await setProgramme(TODAY, "2026-08-01", "2026-08-20"); // before the school year: no eligible date
+    await expectClosed(f, [ps.get(FIRST)!, psToday]);
+  });
+
+  it("m5: a window after the household's real today is never served; a window straddling today stops at today", async () => {
+    const futureDay = shift(TODAY, 21);
+    expect(futureDay <= "2027-07-02", "the future edition stays inside the school year").toBe(true);
+    const psFuture = await approvedAndPublished(`fx-prog-ps-futur-${futureDay}`, futureDay, 1);
+    const f = await admitted("v2p.future");
+    await setProgramme("2026-09-01", shift(TODAY, 14), shift(TODAY, 28));
+    await expectClosed(f, [psFuture, psToday]);
+    await setProgramme("2026-09-01", TODAY, shift(TODAY, 28)); // pilot day far beyond: clamped to today, never later
+    const v = await view(f.a, f.cid);
+    expect(v.date).toMatchObject({ day: TODAY, source: "programme" });
+    expect(v.plans.map((p) => p.lessonVersionId)).toEqual([psToday]);
+    expect((await api.post(f.a, f.cid, { type: "open", lessonVersionId: psFuture })).status).toBe(404);
+    const listed = (await library(f.a, f.cid)).entries.map((e) => e.lessonVersionId);
+    expect(listed).toEqual([psToday]);
+    expect((await calendar(f.a, f.cid)).days.flatMap((d) => d.lessons.map((l) => l.lessonVersionId))).toEqual([psToday]);
+  });
+
+  it("n4: a programme table teka_app cannot read closes V2 for the household (no error)", async () => {
+    await setProgramme(TODAY);
+    const f = await admitted("v2p.unreadable");
+    await operator("revoke select on teka_v2_release.pilot_programme from teka_app");
+    try {
+      const r = await api.view(f.a, f.cid);
+      expect(r.status).toBe(200);
+      expect(pilotChildViewWire.parse(await body(r))).toMatchObject({ enabled: false, plans: [] });
+      expect(await asActor(f.a, async (_actor, tx) => (await pilotEntry(tx, f.hid)) !== null)).toBe(false);
+    } finally {
+      await operator("grant select on teka_v2_release.pilot_programme to teka_app");
+    }
+    expect((await view(f.a, f.cid)).enabled).toBe(true);
+  });
+
+  it("m2: without USAGE on teka_v2_release the clock is closed cleanly (V1 fallback), never an error", async () => {
+    await setProgramme(TODAY);
+    const f = await admitted("v2p.nousage");
+    await operator("revoke usage on schema teka_v2_release from teka_app");
+    try {
+      const r = await api.view(f.a, f.cid);
+      expect(r.status).toBe(200);
+      expect(pilotChildViewWire.parse(await body(r))).toMatchObject({ enabled: false, plans: [] });
+      // The family-mode decision (decideFamilyMode -> pilotEntry) answers "not admitted": the V1 pages render.
+      expect(await asActor(f.a, async (_actor, tx) => (await pilotEntry(tx, f.hid)) !== null)).toBe(false);
+    } finally {
+      await operator("grant usage on schema teka_v2_release to teka_app");
+    }
+    expect((await view(f.a, f.cid)).enabled).toBe(true);
+  });
+
+  it("n4: Monday-Friday pacing from a weekend start, on a fixed clock (Saturday, Sunday, Monday = day 1; Tuesday = day 2)", async () => {
+    const f = await admitted("v2p.weekend");
+    await operator("update teka_v2_release.pilot_household set invited_at = timestamptz '2026-09-01 00:00+01' where household_id = $1", [f.hid]);
+    let sat = shift(TODAY, 1);
+    while (new Date(`${sat}T00:00:00Z`).getUTCDay() !== 6) sat = shift(sat, 1);
+    await setProgramme(sat);
+    // Noon in Kinshasa (UTC+1) on each civil date; only Date is faked (timers stay real for the database driver).
+    const at = (d: string) => vi.setSystemTime(new Date(`${d}T11:00:00Z`));
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      at(shift(sat, -1)); // the Friday before: not open
+      expect(await view(f.a, f.cid)).toMatchObject({ enabled: false, plans: [] });
+      const seen: [string, number | undefined, string][] = [];
+      for (const d of [sat, shift(sat, 1), shift(sat, 2), shift(sat, 3)]) {
+        at(d);
+        const v = await view(f.a, f.cid);
+        seen.push([v.date.day, v.date.programme?.pilotDay, v.plans[0]?.lessonVersionId ?? ""]);
+      }
+      expect(seen).toEqual([
+        [WINDOW[0], 1, ps.get(WINDOW[0]!)],
+        [WINDOW[0], 1, ps.get(WINDOW[0]!)],
+        [WINDOW[0], 1, ps.get(WINDOW[0]!)],
+        [WINDOW[1], 2, ps.get(WINDOW[1]!)],
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

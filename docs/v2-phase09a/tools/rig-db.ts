@@ -59,7 +59,8 @@ const programme = (startsOn: string | null) =>
     await c.query(
       `insert into teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference)
        values (1, date '2026-09-01', date '2026-09-11', $1::date, 'FICTIF rig 09-A', 'FICTIF rig 09-A (local, disposable)')
-       on conflict (id) do update set starts_on = excluded.starts_on`,
+       on conflict (id) do update set first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date,
+         starts_on = excluded.starts_on, recorded_by = excluded.recorded_by, reference = excluded.reference, recorded_at = now()`,
       [startsOn],
     );
     return 1;

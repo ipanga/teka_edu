@@ -23,7 +23,7 @@ const CAL = expandCalendar(
     vacations: [],
   }),
 );
-const WINDOW = { firstLessonDate: "2026-09-01", lastLessonDate: "2026-09-11" };
+const WINDOW = { firstLessonDate: "2026-09-01", lastLessonDate: "2026-09-11", notAfter: "2026-12-11" };
 const SEPT = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11"];
 
 describe("weekdaysBetween", () => {
@@ -41,8 +41,9 @@ describe("weekdaysBetween", () => {
 
 describe("pilotDayNumber", () => {
   const row = { ...WINDOW, startsOn: "2026-12-14" };
-  it("starts at 1, never below; Saturday and Sunday keep Friday's day", () => {
-    expect(pilotDayNumber(row, "2026-12-10", "2026-12-11")).toBe(1); // before the start
+  it("is 0 (not open) before starts_on; then starts at 1; Saturday and Sunday keep Friday's day", () => {
+    expect(pilotDayNumber(row, "2026-12-10", "2026-12-11")).toBe(0); // before the start (review 11 m3)
+    expect(pilotDayNumber(row, "2026-12-10", "2026-12-13")).toBe(0); // the Sunday before
     expect(pilotDayNumber(row, "2026-12-10", "2026-12-14")).toBe(1);
     expect(pilotDayNumber(row, "2026-12-10", "2026-12-18")).toBe(5);
     expect(pilotDayNumber(row, "2026-12-10", "2026-12-19")).toBe(5);
@@ -51,7 +52,9 @@ describe("pilotDayNumber", () => {
   it("uses the later of the programme start and the invitation date", () => {
     expect(pilotDayNumber(row, "2026-12-21", "2026-12-21")).toBe(1);
     expect(pilotDayNumber(row, "2026-12-21", "2026-12-23")).toBe(3);
-    expect(pilotDayNumber({ ...row, startsOn: "2026-12-12" }, "2026-12-12", "2026-12-13")).toBe(1); // a weekend start
+    // A weekend start: Saturday, Sunday and Monday are day 1, Tuesday day 2.
+    const weekend = { ...row, startsOn: "2026-12-12" };
+    expect(["2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"].map((d) => pilotDayNumber(weekend, "2026-12-01", d))).toEqual([1, 1, 1, 2]);
   });
 });
 
@@ -65,7 +68,16 @@ describe("programmeLessonDate", () => {
   it("refuses an invalid day and an empty window", () => {
     expect(programmeLessonDate(CAL, { ...WINDOW, pilotDay: 0 })).toBeNull();
     expect(programmeLessonDate(CAL, { ...WINDOW, pilotDay: 1.5 })).toBeNull();
-    expect(programmeLessonDate(CAL, { firstLessonDate: "2026-09-05", lastLessonDate: "2026-09-06", pilotDay: 1 })).toBeNull(); // a weekend
-    expect(programmeLessonDate(CAL, { firstLessonDate: "2026-08-01", lastLessonDate: "2026-08-20", pilotDay: 1 })).toBeNull(); // outside the year
+    expect(programmeLessonDate(CAL, { firstLessonDate: "2026-09-05", lastLessonDate: "2026-09-06", notAfter: "2026-12-11", pilotDay: 1 })).toBeNull(); // a weekend
+    expect(programmeLessonDate(CAL, { firstLessonDate: "2026-08-01", lastLessonDate: "2026-08-20", notAfter: "2026-12-11", pilotDay: 1 })).toBeNull(); // outside the year
+  });
+  it("never serves a window date after the household's real today (review 11 m5)", () => {
+    const future = { firstLessonDate: "2027-01-04", lastLessonDate: "2027-01-15", notAfter: "2026-12-11" };
+    expect(programmeWindowDates(CAL, future)).toEqual([]);
+    expect(programmeLessonDate(CAL, { ...future, pilotDay: 5 })).toBeNull();
+    // A window straddling today: only the dates up to today, the day clamped to the last of them.
+    const straddle = { firstLessonDate: "2026-12-07", lastLessonDate: "2026-12-18", notAfter: "2026-12-09" };
+    expect(programmeWindowDates(CAL, straddle)).toEqual(["2026-12-07", "2026-12-08", "2026-12-09"]);
+    expect(programmeLessonDate(CAL, { ...straddle, pilotDay: 6 })).toBe("2026-12-09");
   });
 });

@@ -25,7 +25,7 @@ Migration `0032_v2_pilot_programme` adds an optional singleton row, `teka_v2_rel
 |---|---|
 | `id` | always 1 (`pilot_programme_singleton`) |
 | `first_lesson_date`, `last_lesson_date` | the approved window, e.g. 2026-09-01..2026-09-11 (at most 62 days apart) |
-| `starts_on` | the first real day of the pilot programme |
+| `starts_on` | the first real day of the pilot programme (household civil date); before it the programme is not open |
 | `recorded_by`, `reference`, `recorded_at` | operator trace (bounded text) |
 
 Grants: the migrator writes the row; `teka_app` has SELECT only. The REVOKE goes to PUBLIC.
@@ -34,10 +34,16 @@ Grants: the migrator writes the row; `teka_app` has SELECT only. The REVOKE goes
 
 When the row exists, the canonical clock also carries the household's pilot day:
 
-- N = the number of weekdays (Mon–Fri) from the later of `starts_on` and the household's invitation date
-  up to today, with a minimum of 1;
-- the lesson date is the N-th eligible calendar date inside the window, for the child's grade route, clamped to
-  `last_lesson_date` (with 9 eligible dates, day 10 onward stays on 2026-09-11).
+- start = the later of `starts_on` and the household's invitation date (both as civil dates in the household's zone);
+- before the start (today < start) the programme is **not open**: N = 0 and the child view is closed;
+- from the start, N = the number of weekdays (Mon–Fri) from the start up to today, with a minimum of 1. A weekend start
+  is day 1 on Saturday, Sunday and Monday, and day 2 on Tuesday;
+- the lesson date is the N-th eligible calendar date inside the window **and not after the household's real today**,
+  for the child's grade route, clamped to the last such date (with 9 eligible dates, day 10 onward stays on
+  2026-09-11). A window date later than today is never served, so the rule « never a future day » still holds;
+- when there is no lesson date (not started, a window with no eligible date on the route, a window entirely after
+  today) the child view is **closed** (`enabled: false`: no plan, library, calendar lesson, media or write). It never
+  falls back to the real calendar.
 
 That date replaces the real date in four places:
 
@@ -57,8 +63,22 @@ Unchanged gates:
 - the grade route of the enrollment;
 - the cap of five households (trigger).
 
-A programme table the runtime role cannot read closes the clock (fail closed). A database without 0032 has no
-programme. Non-pilot households and V1 are not affected.
+A programme table the runtime role cannot read closes the clock (fail closed). If the runtime role lacks USAGE on
+`teka_v2_release`, the clock is closed cleanly (the table lookup is only made once USAGE is known), so the family
+pages fall back to V1 instead of failing. A database without 0032 has no programme. Non-pilot households and V1 are not
+affected.
+
+Known behaviours (documented, not changed):
+
+- Moving `starts_on` later, or re-inviting a household (a new `invited_at`), moves the pilot day back. A run already
+  open on a later day is then no longer in the daily plan; it stays in the history and resumes when its day comes
+  back.
+- The calendar page counts « past / today / future » from the lesson date in programme mode. Real December dates after
+  the window are labelled « future » and show no lesson, including runs recorded there before the programme existed
+  (those runs stay in the database and reappear when the programme row is removed).
+- At midnight in the household's zone the day changes; a request crossing midnight can be refused (404) and the page
+  must be reloaded, as without a programme.
+- Changing a household's time zone after the invitation can shift its start by one civil day.
 
 Rejected alternatives:
 
@@ -68,17 +88,25 @@ Rejected alternatives:
 ## 3. Operator SQL (LOCAL rig example; production use needs explicit owner authorization)
 
 ```sql
--- as teka_migrator
+-- as teka_migrator. Recording or CHANGING the programme writes EVERY column, so the trace always matches the row:
 insert into teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference)
 values (1, date '2026-09-01', date '2026-09-11', date '<first pilot day>', '<operator>', '<owner decision reference>')
-on conflict (id) do update set starts_on = excluded.starts_on, reference = excluded.reference;
+on conflict (id) do update set first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date,
+  starts_on = excluded.starts_on, recorded_by = excluded.recorded_by, reference = excluded.reference, recorded_at = now();
 -- end of programme (back to calendar behaviour; history and progress are kept):
 delete from teka_v2_release.pilot_programme;
 ```
 
+Do not write a partial `update` of the row: it would leave `recorded_by`, `reference` or `recorded_at` describing an
+earlier decision.
+
 There is no signed operator CLI action for this row yet (open item; see section 6).
 
 ## 4. Migration and rollback
+
+Deploy order: migration 0032 must be applied **before** the application build that contains this change is started.
+The health check lists `teka_v2_release.pilot_programme` among the required V2 objects (`src/server/health.ts`), so a
+build started on a database still at 0031 reports V2 objects missing.
 
 - Files:
   - `src/server/db/migrations/0032_v2_pilot_programme.sql`, sha256 `7bc5d0cc4d2469d596ef3171c87c6361ebc7d85b3af412fc18f3febba1931c23`;

@@ -34,11 +34,15 @@ export async function pilotClock(
   if (canUseV2Foundations(env)) return { mode: "fixture", day: pilotFixtureDay(env), timeZone: null };
   if (!canUseV2Release(env)) return null;
   // Asked through the catalog first: a database without 0026 is closed, never an aborted transaction.
+  // to_regclass on a schema without USAGE raises (PG17), so it is only evaluated once USAGE is known (review 11 m2): a role
+  // without USAGE gets a clean closed clock (V1 family pages), never an error.
   const present = await tx.execute<{ ok: boolean; programme: "absent" | "readable" | "unreadable" }>(sql`
-    select coalesce((select has_schema_privilege(n.oid, 'USAGE') from pg_catalog.pg_namespace n where n.nspname = 'teka_v2_release'), false) as ok,
-           case when pg_catalog.to_regclass('teka_v2_release.pilot_programme') is null then 'absent'
+    select s.ok,
+           case when not s.ok then 'absent'
+                when pg_catalog.to_regclass('teka_v2_release.pilot_programme') is null then 'absent'
                 when pg_catalog.has_table_privilege(pg_catalog.to_regclass('teka_v2_release.pilot_programme'), 'SELECT') then 'readable'
-                else 'unreadable' end as programme`);
+                else 'unreadable' end as programme
+      from (select coalesce((select has_schema_privilege(n.oid, 'USAGE') from pg_catalog.pg_namespace n where n.nspname = 'teka_v2_release'), false) as ok) s`);
   if (present.rows[0]?.ok !== true) return null;
   const programmeTable = present.rows[0].programme;
   if (programmeTable === "unreadable") return null;
@@ -58,7 +62,7 @@ export async function pilotClock(
     if (row) {
       const invitedOn = civilDateInTimeZone(new Date(r.rows[0]!.invited_at).getTime(), timeZone);
       const pilotDay = pilotDayNumber({ firstLessonDate: row.first_lesson_date, lastLessonDate: row.last_lesson_date, startsOn: row.starts_on }, invitedOn, day);
-      programme = { pilotDay, firstLessonDate: row.first_lesson_date, lastLessonDate: row.last_lesson_date };
+      programme = { pilotDay, firstLessonDate: row.first_lesson_date, lastLessonDate: row.last_lesson_date, notAfter: day };
     }
   }
   return { mode: "canonical", day, timeZone, programme };

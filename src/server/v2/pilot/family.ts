@@ -777,6 +777,20 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   // Programme (TEKA-V2-P09A): the wire date is the route's lesson date, so the library, calendar and progress views (which
   // read view.date) apply the same day; the pilot day and window are reported for the parent's « jour N sur M ».
   const programme = clock?.mode === "canonical" ? clock.programme : null;
+  if (programme && route && !day) {
+    // Review 11 m1/m3/m5: a programme with no servable lesson date for this route (not started yet, empty window, window
+    // entirely after today) is CLOSED, never the real calendar: nothing to play, read in the library or record.
+    return {
+      ...base,
+      date: { day: configured, source: "programme" },
+      enabled: false,
+      access: { canWrite: false, canEnroll: false },
+      placement: placement.wire,
+      enrollmentOffer: null,
+      plans: [],
+      session: null,
+    };
+  }
   if (programme && route && day) {
     const days = programmeWindowDates(expandCalendar(route.config), programme).length;
     base.date = {
