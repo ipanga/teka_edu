@@ -125,7 +125,7 @@ production action and closed no human gate. AI reviews are not human approval, a
 | R51 | Shared-host capacity review: FootRDC priority, never a donor; Teka 0.75 vCPU / 512 MiB; SportRDC 1.00→0.85 CPU-only only if G6 shows it necessary and safe | DECISIONS 2026-12-06; `docs/v2-phase07d/CAPACITY-NOTE.md:21-25` | PENDING-TIME, then PENDING-OWNER-AUTHORIZATION | SportRDC lifetime 54 oom / 17 oom_kill; "no change now" | Evaluate after R50. Any change needs its own authorization |
 | R52 | Load with writes: p95 ≤ 1,000 ms, 0 5xx, cgroup ≤ 85 % | rollout G5; `docs/v2-phase05c/CAPACITY-DECISION.md` | MET (local) with a caveat | Sustained run met. Read-only home/library p95 reached 1,103 / 2,389 ms at 10 children | Owner accepts for ≤ 5 households, or a targeted fix (Claude Code) |
 | R53 | Alerts deliver; Teka 5xx and latency observable; named watcher and stopper; window dates [rollout G7–G9] | `docs/v2-phase05b/rollout.md` | PENDING-OWNER-AUTHORIZATION | No Grafana or Better Stack access authorized (Phase 08 forbids changes) | Owner names the watcher and authorizes a read-only alert check |
-| R61 | Backup and DB-recovery tooling accepts the V2 schema (Phase 08.2, new) | `deploy/ovh/backup/tests/run_all.py`; `deploy/ovh/backup/teka_db_recovery.py` | **NOT MET** | `run_all.py` fails 1/133: `test_frozen_migrations_unchanged_by_this_branch` pins `src/server/db/migrations` to `46b9e7d`, and V2 adds 0024–0031 + snapshots + `_journal.json`; CI job `release-ops-tests` would fail on any V2 candidate (blocks R46). The recovery broker (OWNER_ROLE, PRE_SEAL_TABLES, reconcile limited to `public`) is not reviewed or rehearsed for the `teka_v2*` schemas: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/backup/` | Claude Code: decide the pin update with a reviewed rationale, extend and rehearse the broker for 0024–0031; fresh review; owner restore drill (R49) |
+| R61 | Backup and DB-recovery tooling accepts the V2 schema (Phase 08.2, new) | `deploy/ovh/backup/tests/run_all.py`; `deploy/ovh/backup/teka_db_recovery.py` | **NOT MET** (CI part fixed locally) | (a) CI blocker FIXED locally (`c111f98`): the frozen-migrations guard (introduced `d3ac6c4`, the broker's "no new migration" claim) failed on every V2 tree (1/133). It now pins the 46b9e7d set byte-for-byte, the 46b9e7d journal entries as a prefix, and only 0024–0031 + snapshots + journal by sha256 (identical at 79bbfdf and ddd2baf; 0030/0031 = production-db.ts pins); tamper/extra/removed/frozen changes refused by test. `run_all.py --with-network-suites` 135 OK at `6a1c017` (`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/backup/unit-offline-6a1c017/`; failing baseline `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/backup/unit-offline/`). (b) Broker NOT V2-capable: its data/content scope is `public` + `drizzle` only (`TOC_DATA`, `INVENTORY_SQL`, `COLUMNS_SQL`, `_NS`). Any 0024+ archive carries TABLE DATA for `teka_v2*` / `teka_superadmin`, refused with `archive_data_entry_refused` (fail-closed; pinned by test `6a1c017`), so FENCED / LOST-SOURCE adoption cannot complete for a V2 database; V2 data is outside the signed content digest; the reconciliation plan has no V2 rule (e.g. `pilot_household`, release switches). Catalog digests already cover all non-system schemas (RLS, owners: `teka_migrator`, `teka_authz` are in OWNER_ROLE). After `rollback-0031.sql` (deletes the 0031 journal row) the bundle needs the matching 0030 tree, else `hold_release_journal_differs` (not rehearsed). Nightly dumps (`teka_backup_include.py`, snapshot job) are whole-database, so V2 schemas are in the backups. Recovery lab on the V2 tree: see `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase082/readiness/backup/recovery-4ecfd8e.progress` | Claude Code: extend the broker scope to the reviewed V2 schema sets with V2 reconciliation rules, re-run the two-cluster lab, fresh review; owner restore drill (R49) |
 
 ### F. Calendar, enrollment, release and activation rules
 
@@ -139,17 +139,40 @@ production action and closed no human gate. AI reviews are not human approval, a
 | R59 | Package publication via the signed operator; one edition approval per canonical edition (0026 `publication_guard`) | `scripts/operator/v2-release.ts`; 0026 | PENDING-OWNER-AUTHORIZATION | No real key has ever been used | Owner signs `calendar`, `publish`, `invite` and `activate` envelopes |
 | R60 | Activation via `switches read-only`, then `on`; `off` always available without an envelope | `scripts/v2/release-lib.ts:631-688` | MET (local) / production PENDING-OWNER-AUTHORIZATION | r9 operator/B2; integration "refuses off -> on" (refreshed) | Owner |
 
-## Counts (61 gates; updated Phase 08.2, 2026-12-10: R45 and R61 only, other rows unchanged)
+## Counts (61 gates; recounted Phase 08.2, 2026-12-10)
+
+The previous table still listed R03, R04, R05, R09 and R10 as NOT MET although their rows had been updated by the
+Phase 08 relfix (merged at `2bb9d35`). Phase 08.2 re-checked their evidence (see "Phase 08.2 re-verification" below)
+and recounted every row from its Status column.
 
 | Status | Count | Gates |
 |---|---|---|
-| MET (local) | 19 | R01, R02, R06, R07, R11, R12, R13, R15, R16, R17, R19, R20, R21, R22, R43, **R45**, R52, R55, R60 |
-| NOT MET | 11 | R03, R04, R05, R09, R10, R24, R30, R44, R48, R49, **R61** |
+| MET (local) | 23 | R01, R02, **R03**, **R04** (docs, fresh review pending), **R05**, R06, R07, **R10** (caveat), R11, R12, R13, R15, R16, R17, R19, R20, R21, R22, R43, **R45**, R52, R55, R60 |
+| NOT MET | 6 | R24, R30, R44, R48, R49, **R61** |
+| NOT APPLICABLE (recorded) | 1 | **R09** (V1 rollback needs no preflight) |
 | PENDING-HUMAN | 22 | R08, R14, R18, R23, R25–R29, R31–R37, R39–R42, R54, R56 |
 | PENDING-TIME | 2 | R50, R51 |
 | PENDING-OWNER-AUTHORIZATION | 7 | R38, R46, R47, R53, R57, R58, R59 |
 
-R17, R20, R45 and R60 are counted as MET for their local part. Their production use is still pending: the signing key,
+### Phase 08.2 re-verification of the relfix gates (2026-12-10, self-check, not independent)
+
+Evidence root `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase08/relfix`. Commits `909d586`, `29d8283`,
+`4fc0fc7`, `ff8627d` and `2bb9d35` are ancestors of this branch; `src/server/db/migrations`, `src/server/health.ts`,
+`scripts/db/production` and `scripts/v2/phase05c-rehearsal` are unchanged since `ff8627d`.
+- R03, R10: `upgrade-909d586-r2.receipt` and `-r3.receipt` rc 0 (candidate `909d586`); `log.txt` verdict PASS, failed
+  [] and notExecutedOrBlocked []; `events.jsonl` 0 FAIL. PASS events: r2 73, r3 75, each including `setup` and
+  `prepare_src` (71 / 73 `up_*` checks). The rows' "72 / 74" counts use another tally; the 1-check difference was not
+  reconciled. Present: `up_migrate_0024_0031`, `up_journal_is_0023_plus_tree_0024_0031`, the four `up_refused_*`
+  checks, `up_seed_v2_learner_rows`, `up_v1_pages_family_with_v2_rows`, `up_v1_no_public_row_lost`, `up_v1_logs_clean`.
+  R10's caveat (rows seeded by the superuser, not by the V2 app) stands.
+- R05: `r05/` tsc 0, eslint 0, unit 0 (production-purpose 26/26); `integration-health/exit` 18 passed / 21 skipped;
+  `lab-purpose/exit` 21 passed; candidate readiness 503 at 0023 and 200 at 0031 in r2/r3. Fresh review still pending.
+- R04, R06, R09: documentation rows; the 0031 final tag and the down chain 0031→0027 are present in
+  `docs/v2-phase07c/ops/README.md` (row R). The 0030 / 0031 hash pins in `scripts/db/production/production-db.ts`
+  equal the sha256 of the migration files (also pinned by the R61 allowlist test). R04's fresh-context review is
+  still pending.
+
+R03, R10, R17, R20, R45 and R60 are counted as MET for their local part. Their production use is still pending: the signing key,
 the dispositions and the switches. Every MET gate is local evidence, not production evidence.
 
 ## Pilot activation finding (R16)

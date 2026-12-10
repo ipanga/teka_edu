@@ -17,7 +17,9 @@ production gates stay open, and a new blocker was found (R61).
 | `cf5757b` | R45: signed `subsequent-ovh-production` release scope bound to the replaced release (local, not installed) |
 | `4ecfd8e` | MH-2 test: package-builder `install` is append-only |
 | `187ad18` | Sep–Jan reconciliation scaffold (`scripts/v2/release-candidate/`) |
-| (this commit) | This document; RELEASE-GATES R45 and R61 |
+| `564dfd1` | This document; RELEASE-GATES R45 and R61 |
+| `c111f98`, `6a1c017` | R61: reviewed migrations allowlist; V2 characterization of the recovery broker |
+| (this commit) | Gate recount, R61 findings |
 
 ## 1. R45: signed, upgradeable release mode
 
@@ -99,13 +101,25 @@ Media versioning:
 
 ## 3. Backup/restore and monitoring
 
-- **R61 (new, NOT MET).** `deploy/ovh/backup/tests/run_all.py` fails 1/133 (`EV/backup/unit-offline`, exit 1).
-  - `test_frozen_migrations_unchanged_by_this_branch` pins the migrations to `46b9e7d`.
-  - V2 adds 0024–0031, so the CI job `release-ops-tests` fails on every V2 candidate.
-  - The DB recovery broker has not been reviewed or rehearsed for the `teka_v2*` schemas.
-  - The test was not modified: changing a frozen pin needs a reviewed decision.
-  - A recovery-lab run (`integration_recovery_docker.py` on the V2 tree) is queued behind the heavy lock
-    (`EV/backup/recovery-4ecfd8e.progress`). Its result belongs to the coordinator report, not to this draft.
+- **R61 (new, NOT MET; CI part fixed locally).**
+  - The guard `test_frozen_migrations_unchanged_by_this_branch` was added with the recovery broker (`d3ac6c4`): the
+    broker builds its trusted reference from the exact migrations. It pinned the migrations to `46b9e7d`, so the
+    offline suite and CI `release-ops-tests` failed on every V2 tree (`EV/backup/unit-offline`, 1/133).
+  - `c111f98` keeps the guard and replaces the bare pin with a reviewed allowlist: the 46b9e7d set byte-for-byte
+    (48 files), the 46b9e7d journal entries as an unchanged prefix, and only 0024–0031 + snapshots + journal pinned
+    by sha256. The pins are identical at `79bbfdf` and `ddd2baf`; 0030 and 0031 equal the `production-db.ts` journal
+    pins. A second test refuses a tampered, extra or removed file and a rewritten journal entry.
+  - `run_all.py --with-network-suites`: 135 OK at `6a1c017` (`EV/backup/unit-offline-6a1c017/`).
+  - **The broker is not V2-capable.** Its data and content scope is `public` + `drizzle` only. Every 0024+ archive
+    has TABLE DATA entries for `teka_v2*` / `teka_superadmin`, which are refused (`archive_data_entry_refused`,
+    pinned by a characterization test in `6a1c017`). This is fail-closed: V2 data is never silently dropped, but a
+    V2 database cannot be adopted. V2 data is also outside the signed content digest, and the reconciliation plan
+    has no V2 rule.
+  - Catalog digests already cover every non-system schema (owners, RLS, ACLs); the V2 owners `teka_migrator` and
+    `teka_authz` are accepted. Nightly dumps are whole-database, so V2 schemas are in the backups.
+  - After `rollback-0031.sql` (it deletes the 0031 journal row), a bundle needs the matching 0030 tree; otherwise it
+    refuses with `hold_release_journal_differs`. Not rehearsed.
+  - Recovery lab on the V2 tree: `EV/backup/recovery-4ecfd8e.progress` (result reported separately).
 - **G6 procedure gap.** In `docs/v2-phase06/G6-CAPTURE-PROCEDURE.md`, Q5 and Q6 refer to queries "as on
   2026-12-06", and the container name filters are placeholders. The 2026-12-06 evidence does not record those
   queries or filters verbatim.
@@ -152,12 +166,15 @@ Baseline run: `EV/reconciliation/baseline-187ad18/candidate-reconciliation.{json
 
 ## 5. Gates
 
-`docs/v2-phase08/readiness/RELEASE-GATES.md` was updated for R45 and R61 only. Other rows were not re-verified.
+`docs/v2-phase08/readiness/RELEASE-GATES.md`: R45 and R61 updated; the counts table was stale (R03, R04, R05, R09
+and R10 had been updated by the Phase 08 relfix but were still counted NOT MET). Their evidence was re-checked and
+the table recounted from every row (see "Phase 08.2 re-verification" in that file).
 
 | Status | Count |
 |---|---|
-| MET (local) | 19 |
-| NOT MET | 11 |
+| MET (local) | 23 |
+| NOT MET | 6 (R24, R30, R44, R48, R49, R61) |
+| NOT APPLICABLE | 1 (R09) |
 | PENDING-HUMAN | 22 |
 | PENDING-TIME | 2 |
 | PENDING-OWNER-AUTHORIZATION | 7 |
