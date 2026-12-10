@@ -61,6 +61,11 @@ class Context(unittest.TestCase):
         self.assertEqual(self.cls(["le", "plus", "petit"], 1)["form"], ["ply"])
         self.assertFalse(self.cls(["plus", "amusant"], 0, "vowel")["stated"])
         self.assertFalse(self.cls(["deux", "plus", "trois"], 1)["stated"])
+        # lingref displays carry no punctuation: boundaries come from the pauses
+        e = {"words": [{"display": w, "spoken": w, "variants": ["x"]} for w in
+                       ["Il", "ne", "dort", "pas", "Il", "en", "arrive", "un", "de", "plus", "Touche"]],
+             "pauses": [{"afterWord": 3}, {"afterWord": 9}]}
+        self.assertEqual(pluscontext.classify(e, 9, "pause")["form"], ["plys"])  # not a negation, end of group
         # « ne … pas … plus nombreux » is a comparative, not a negation
         self.assertEqual(self.cls(["ne", "sont", "pas", "plus", "nombreux"], 3)["cls"], "A")
 

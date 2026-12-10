@@ -19,10 +19,13 @@ CLAUSE_END = set(".,;:!?…»«")
 
 
 def _tokens(exp):
+    """Words with a clause boundary after them. lingref displays carry no punctuation: the boundary comes from the
+    expectation's pauses (sentence, comma, colon, quote …), and from punctuation only when a display has it."""
     out = []
-    for w in exp["words"]:
+    breaks = {p.get("afterWord") for p in exp.get("pauses", [])}
+    for k, w in enumerate(exp["words"]):
         d = w.get("display") or w.get("spoken") or ""
-        out.append({"w": norm_word(d), "raw": d, "punctAfter": any(c in CLAUSE_END for c in d[-2:]),
+        out.append({"w": norm_word(d), "raw": d, "punctAfter": k in breaks or any(c in CLAUSE_END for c in d[-2:]),
                     "elidedN": d.lower().replace("’", "'").startswith("n'")})
     return out
 
