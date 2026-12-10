@@ -22,7 +22,8 @@ export PATH=/Users/Apple/.nvm/versions/node/v24.23.0/bin:$PATH
 export PLAYWRIGHT_BROWSERS_PATH=/Users/Apple/Documents/AppDev/Flutter/teka_edu-local-pg/playwright-browsers
 mkdir -p "$OUT"/{q/private,q/logs,days,receipts,sql} ; Q=$OUT/q
 log() { echo "$(date -u +%FT%TZ) $*" >> "$OUT/run.log"; }
-cleanup() { "$I" stop $PORT >/dev/null 2>&1; if [ "${KEEP:-0}" != 1 ]; then "$I" drop $DB >> "$OUT/run.log" 2>&1; rm -rf "$OUT/store" "$OUT/tree"; fi
+cleanup() { "$I" stop $PORT >/dev/null 2>&1; if [ "${KEEP:-0}" != 1 ]; then "$I" drop $DB >> "$OUT/run.log" 2>&1
+  for x in "$OUT/store" "$OUT/tree"; do [ -d "$x" ] && find "$x" -type d -exec chmod u+w {} + && rm -rf "$x"; done; fi
   rm -rf "$Q/private"; rmdir $L 2>/dev/null; }
 finish() { echo "exit=$1 at=$(date -u +%FT%TZ) $2" > "$OUT/exit"; cleanup; exit "$1"; }
 trap 'finish 9 interrupted' INT TERM
