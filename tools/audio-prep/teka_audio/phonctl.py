@@ -98,14 +98,15 @@ def _clean(s):
 
 
 def align_words(segment):
-    """Word-boundary-aware alignment of the plan's words to the space-separated phoneme tokens of the segment.
+    """Word-boundary-aware, POSITIONAL alignment of the plan's words to the space-separated phoneme tokens.
 
-    Returns [(word, token_indices or None, exact)] in word order. A word matches when consecutive tokens EQUAL its
-    final phonemes token by token (punctuation removed; stress and length marks kept; a hyphenated word such as
+    Returns [(word, token_indices or None, exact)] in word order. Words and tokens are consumed in lockstep: word n
+    must match AT the next unconsumed token t (p083, review m1: the earlier forward search let a ruled word match a
+    later token of the same form, e.g. « plys a ply »). A word matches when consecutive tokens EQUAL its final
+    phonemes token by token (punctuation removed; stress and length marks kept; a hyphenated word such as
     « Rappelle-toi » has two tokens), or when one HIATUS-NASAL-JOIN token equals the concatenation of this word and the
-    next one (both words get that token). No substring search: a requested « ply » never matches an encoded « plys »
-    (fresh review 2026-12-10, finding on the earlier substring check). A word not found as whole tokens (in order,
-    after the previous match) gets None."""
+    next one (both words get that token). No substring search. A word that does not match at its position gets None
+    and consumes as many tokens as its own form has (so later words stay in position)."""
     toks = [_clean(t) for t in segment["phonemes"].split()]
     toks = [t for t in toks if t]
     words = [w for w in segment.get("words", []) if _clean(w["final"])]
@@ -113,42 +114,48 @@ def align_words(segment):
     while n < len(words):
         f = [x for x in (_clean(y) for y in words[n]["final"].split()) if x]
         nxt = _clean(words[n + 1]["final"]) if n + 1 < len(words) else None
-        hit = None
-        for k in range(t, len(toks)):
-            if toks[k:k + len(f)] == f:
-                hit = ("one", list(range(k, k + len(f))))
-                break
-            if nxt is not None and len(f) == 1 and " " not in nxt and toks[k] == f[0] + nxt:
-                hit = ("two", [k])
-                break
-        if hit is None:
+        if toks[t:t + len(f)] == f:
+            out.append((words[n], list(range(t, t + len(f))), True))
+            t += len(f)
+        elif nxt is not None and len(f) == 1 and " " not in nxt and t < len(toks) and toks[t] == f[0] + nxt:
+            out.append((words[n], [t], True))
+            out.append((words[n + 1], [t], True))
+            t += 1
+            n += 1
+        else:
             out.append((words[n], None, False))
-            n += 1
-            continue
-        kind, ks = hit
-        out.append((words[n], ks, True))
-        if kind == "two":
-            out.append((words[n + 1], ks, True))
-            n += 1
-        t = ks[-1] + 1
+            t += len(f)
         n += 1
     return out
 
 
-def verify_segment_decisions(segment):
-    """Every word decision (rule or explicit override) must be present as its own whole token, in order.
+def leftover_tokens(segment):
+    """Phoneme tokens no word accounts for (count): must be 0 for a well-formed segment."""
+    toks = [t for t in (_clean(x) for x in segment["phonemes"].split()) if t]
+    used = set()
+    for _w, k, _e in align_words(segment):
+        used.update(k or [])
+    return [toks[k] for k in range(len(toks)) if k not in used]
 
-    Returns {"checked": n, "discarded": [...]}: a decision is discarded when no phoneme token equals its final form
-    (see align_words). Comparison is per word at token boundaries, never a substring search."""
-    checked, discarded = 0, []
+
+def verify_segment_decisions(segment):
+    """Every word decision (rule or explicit override) must be present as its own whole token, at its position.
+
+    Returns {"checked": n, "discarded": [...], "unplaced": [...]}: a decision is discarded when the token at its
+    position does not equal its final form (see align_words); « unplaced » lists unruled words that do not match at
+    their position and tokens no word accounts for (p083, review m1: refused like a discarded decision)."""
+    checked, discarded, unplaced = 0, [], []
     for w, k, exact in align_words(segment):
         if not w.get("rule"):
+            if k is None:
+                unplaced.append({"display": w["display"], "final": w["final"], "offset": w.get("offset")})
             continue
         checked += 1
         if k is None:
             discarded.append({"display": w["display"], "rule": w["rule"], "final": w["final"],
                               "offset": w.get("offset")})
-    return {"checked": checked, "discarded": discarded}
+    unplaced += [{"token": x} for x in leftover_tokens(segment)]
+    return {"checked": checked, "discarded": discarded, "unplaced": unplaced}
 
 
 def occurrence_id_spans(segment, id_owner_units, vowel_clusters=None, word_filter=None):

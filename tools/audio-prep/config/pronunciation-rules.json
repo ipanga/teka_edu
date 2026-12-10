@@ -1,6 +1,6 @@
 {
  "schema": "teka-v2-pronunciation-rules/1",
- "version": "teka-rules/2026.12.10-p082.3",
+ "version": "teka-rules/2026.12.10-p083.1",
  "changelog": [
   {
    "version": "teka-rules/2026.12.08-c1",
@@ -29,6 +29,10 @@
   {
    "version": "teka-rules/2026.12.10-p082.3",
    "change": "Phase 08.2 speech, coordinator decision 2026-12-10. New LIAISON-OPTIONAL-MADE-SCOPED: the optional liaison « mais‿ils » [mɛzil] (OQLF optional context) is MADE at the one boundary pinned by media id in config/liaison-optional-made-scope.json (MED2-NOV-V-MS-1103-2-INTRO); everywhere else LIAISON-OPTIONAL-OMIT still applies. Reason: with « mɛ il » (hiatus) the voice swallowed « ils » on both p082 seeds. Request diff over all 4,726 batch texts: exactly this one media changes, 0 in the 07-D set / 07-D.1 candidates (docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md §4c)."
+  },
+  {
+   "version": "teka-rules/2026.12.10-p083.1",
+   "change": "Phase 08.3 speech. New NAME-REF (gated): recurring character names (config/name-references.json, teka-names/2026.12.10-p083.1) are enforced (kind « ensure ») ONLY for an entry approved by an owner export « accepter » on the exact sha256 of its reference render; every entry is pending_owner at p083.1, so the rule fires nowhere. Request diff over all 4,726 batch texts p082.3 -> p083.1: 0 changed (docs/v2-phase08.3/drafts/SPEECH-STREAM.md). Plans record the new rules version, so plan digests and therefore future seeds change; no stored or candidate audio is affected."
   }
  ],
  "principles": [
@@ -53,6 +57,24 @@
   "TLFI-ROUE": "https://www.cnrtl.fr/definition/roue"
  },
  "rules": {
+  "NAME-REF": {
+   "layer": "rules.py",
+   "status": "gated (owner approval)",
+   "forms": "per approved entry of config/name-references.json",
+   "justification": "Recurring character names have no dictionary pronunciation; the owner approves one reference render per name (TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md: « Log intended pronunciations for proper/local names »). Only an approved entry is used; it proves the intended phonemes, it never skips QA or listening.",
+   "citations": [
+    "config/name-references.json",
+    "TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md (main checkout /Users/Apple/Documents/AppDev/Flutter/teka_edu)"
+   ],
+   "examples": [
+    {
+     "text": "Bonjour, Oka !",
+     "word": "Oka",
+     "needsVoice": true,
+     "note": "fires only once the Oka entry is owner-approved; all entries pending_owner at p083.1 (tests/test_p083.py)"
+    }
+   ]
+  },
   "LEX-WORD": {
    "layer": "rules.py",
    "status": "lexicon",

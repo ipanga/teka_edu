@@ -17,7 +17,7 @@ over, _, _ = markup_overrides("/content/v2", "/ev")
 res = {}
 for anti in (False, True):
     pl = Planner(prov, antihiss_ply=anti)
-    segs = words = unplaced = disc = plus = plus_unplaced = 0
+    segs = words = unplaced = disc = plus = plus_unplaced = left = 0
     bad = []
     for it in items:
         mid = it["id"].split("@")[0]
@@ -39,8 +39,10 @@ for anti in (False, True):
                 if w["display"].lower() == "plus":
                     plus += 1
                     plus_unplaced += k is None
-            disc += len(verify_segment_decisions(s)["discarded"])
+            v = verify_segment_decisions(s)
+            disc += len(v["discarded"])
+            left += sum(1 for x in v.get("unplaced", []) if "token" in x)   # p083: tokens no word accounts for
     res["antihiss" if anti else "default"] = {"segments": segs, "words": words, "unplaced": unplaced,
-                                              "discardedDecisions": disc, "plusWords": plus,
+                                              "discardedDecisions": disc, "leftoverTokens": left, "plusWords": plus,
                                               "plusUnplaced": plus_unplaced, "examples": bad}
 print(json.dumps(res, ensure_ascii=False, indent=1))

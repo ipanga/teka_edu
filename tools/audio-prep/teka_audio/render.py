@@ -56,8 +56,9 @@ def render(plan, provider, profile, asset_key, git_commit, preview_slots=False):
     for k, seg in enumerate(plan["segments"]):
         if seg["type"] == "speech":
             ver = verify_segment_decisions(seg)
-            if ver["discarded"]:
-                raise DiscardedOverride("segment %d: word decisions not in the encoded phonemes: %s" % (k, ver["discarded"]))
+            if ver["discarded"] or ver.get("unplaced"):
+                raise DiscardedOverride("segment %d: word decisions / words not at their position in the encoded "
+                                        "phonemes: %s %s" % (k, ver["discarded"], ver.get("unplaced")))
             raw, rate, meta = provider.synthesize(seg["phonemes"], settings)
             y = trim_fade(raw, rate, trim["thresholdDb"], trim["leadMarginMs"], trim["tailMarginMs"],
                           trim["fadeInMs"], trim["fadeOutMs"])

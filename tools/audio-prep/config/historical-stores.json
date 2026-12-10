@@ -1,27 +1,148 @@
 {
  "schema": "teka-v2-historical-stores/1",
- "version": "teka-historical-stores/2026.12.10-p082.2",
+ "version": "teka-historical-stores/2026.12.10-p083.1",
  "purpose": "Every immutable media location a NEW 08.2 render must never land on (teka_audio.selective.assert_new_file). Paths are relative to the evidence root (/ev in the toolbox). Layouts: flat = <root>/<sha>.<ext>; store = <root>/audio/<sha>.wav (AppendOnlyStore); builder-store = <root>/<package-sha>/<sha>.<ext>. A configured root that does not exist, or an unknown layout, fails closed (the render stops).",
  "roots": [
-  {"path": "v2-september-2026/media-root", "layout": "flat", "what": "September library originals"},
-  {"path": "v2-october-2026/media-root-v1", "layout": "flat", "what": "October library originals"},
-  {"path": "v2-november-2026/media-root-v1", "layout": "flat", "what": "November library originals"},
-  {"path": "v2-november-2026/media-root-v2", "layout": "flat", "what": "November library originals"},
-  {"path": "v2-november-2026/media-root-v3", "layout": "flat", "what": "November library originals"},
-  {"path": "v2-november-2026/media-root-v4", "layout": "flat", "what": "November library originals"},
-  {"path": "v2-november-2026/media-root-v5", "layout": "flat", "what": "November library originals"},
-  {"path": "v2-december-2026/media-root", "layout": "flat", "what": "December library originals"},
-  {"path": "v2-december-2026-r3/media-root", "layout": "flat", "what": "December r3 media root"},
-  {"path": "v2-january-2027/media-root-v1", "layout": "flat", "what": "January library originals"},
-  {"path": "v2-january-2027/media-root-v2", "layout": "flat", "what": "January library originals"},
-  {"path": "phase07c/content/dec-media-root-r4", "layout": "flat", "what": "07-C December media root r4"},
-  {"path": "phase07d1/content/media-root-candidates", "layout": "flat", "what": "07-D.1 candidate media root"},
-  {"path": "phase08/readiness/builds/store", "layout": "builder-store", "what": "Phase 08 readiness builds (installed packages)"},
-  {"path": "phase07b-audio/store", "layout": "store", "what": "07-B narration store"},
-  {"path": "phase07b1/audio/store", "layout": "store", "what": "07-B.1 narration store"},
-  {"path": "phase07c/audio/store", "layout": "store", "what": "07-C narration store"},
-  {"path": "phase07d/audio/store", "layout": "store", "what": "07-D narration store"},
-  {"path": "phase08/audioqa/corrections/store", "layout": "store", "what": "Phase 08 correction candidates"},
-  {"path": "phase08/audioqa/liaison-forbidden/store", "layout": "store", "what": "Phase 08.1 liaison-forbidden candidates"}
+  {
+   "path": "v2-september-2026/media-root",
+   "layout": "flat",
+   "what": "September library originals"
+  },
+  {
+   "path": "v2-october-2026/media-root-v1",
+   "layout": "flat",
+   "what": "October library originals"
+  },
+  {
+   "path": "v2-november-2026/media-root-v1",
+   "layout": "flat",
+   "what": "November library originals"
+  },
+  {
+   "path": "v2-november-2026/media-root-v2",
+   "layout": "flat",
+   "what": "November library originals"
+  },
+  {
+   "path": "v2-november-2026/media-root-v3",
+   "layout": "flat",
+   "what": "November library originals"
+  },
+  {
+   "path": "v2-november-2026/media-root-v4",
+   "layout": "flat",
+   "what": "November library originals"
+  },
+  {
+   "path": "v2-november-2026/media-root-v5",
+   "layout": "flat",
+   "what": "November library originals"
+  },
+  {
+   "path": "v2-december-2026/media-root",
+   "layout": "flat",
+   "what": "December library originals"
+  },
+  {
+   "path": "v2-december-2026-r3/media-root",
+   "layout": "flat",
+   "what": "December r3 media root"
+  },
+  {
+   "path": "v2-january-2027/media-root-v1",
+   "layout": "flat",
+   "what": "January library originals"
+  },
+  {
+   "path": "v2-january-2027/media-root-v2",
+   "layout": "flat",
+   "what": "January library originals"
+  },
+  {
+   "path": "phase07c/content/dec-media-root-r4",
+   "layout": "flat",
+   "what": "07-C December media root r4"
+  },
+  {
+   "path": "phase07d1/content/media-root-candidates",
+   "layout": "flat",
+   "what": "07-D.1 candidate media root"
+  },
+  {
+   "path": "phase08/readiness/builds/store",
+   "layout": "builder-store",
+   "what": "Phase 08 readiness builds (installed packages)"
+  },
+  {
+   "path": "phase07b-audio/store",
+   "layout": "store",
+   "what": "07-B narration store"
+  },
+  {
+   "path": "phase07b1/audio/store",
+   "layout": "store",
+   "what": "07-B.1 narration store"
+  },
+  {
+   "path": "phase07c/audio/store",
+   "layout": "store",
+   "what": "07-C narration store"
+  },
+  {
+   "path": "phase07d/audio/store",
+   "layout": "store",
+   "what": "07-D narration store"
+  },
+  {
+   "path": "phase08/audioqa/corrections/store",
+   "layout": "store",
+   "what": "Phase 08 correction candidates"
+  },
+  {
+   "path": "phase08/audioqa/liaison-forbidden/store",
+   "layout": "store",
+   "what": "Phase 08.1 liaison-forbidden candidates"
+  },
+  {
+   "path": "phase08/audioqa/liaison-forbidden/diag/store",
+   "layout": "store",
+   "what": "Phase 08.1 liaison-forbidden diagnostic renders"
+  },
+  {
+   "path": "phase082/speech/regen/store",
+   "layout": "store",
+   "what": "08.2 selective regeneration (attempts 1-2)"
+  },
+  {
+   "path": "phase082/speech/regen-delta/store",
+   "layout": "store",
+   "what": "08.2 selective regeneration delta"
+  },
+  {
+   "path": "phase082/speech/regen-unresolved/store",
+   "layout": "store",
+   "what": "08.2 unresolved AUTO_FAIL regeneration"
+  },
+  {
+   "path": "phase082/speech/regen-1103-2/store",
+   "layout": "store",
+   "what": "08.2 1103-2-INTRO p082.3 regeneration"
+  },
+  {
+   "path": "phase083/speech/regen-p083/store",
+   "layout": "store",
+   "what": "08.3 explicit regeneration (COMPARE5, 1102-2-RETRY)"
+  },
+  {
+   "path": "phase082/challenge/audio",
+   "layout": "flat",
+   "what": "08.2 « plus » challenge TEST renders (incl. owner-accepted comparison candidates)"
+  }
+ ],
+ "changelog": [
+  {
+   "version": "teka-historical-stores/2026.12.10-p083.1",
+   "change": "p083 (independent review m6): + phase08 liaison-forbidden/diag/store (12 files); + every 08.2 / 08.3 selective-regeneration store, so each regeneration loop refuses bytes already produced by another loop (cross-check). The 08.2 challenge set, comparison test renders and 08.3 name reference renders are test-only folders (flat, not stores) and are listed too: a production render must never land on test bytes."
+  }
  ]
 }
