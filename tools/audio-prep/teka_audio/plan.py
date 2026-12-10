@@ -433,6 +433,16 @@ class Planner:
                         final = ctxph[:-1] if ctxph[-1] == b[-1] else ctxph.replace(b[-1], "", 1)
                     else:
                         continue  # nothing to drop: rule not applicable here
+                elif d.kind == "make_liaison":
+                    # p082.3: keep espeak's liaison consonant when it is there; add it when it is not
+                    std = base(self.standalone(gtext[n]))
+                    b = base(ctxph)
+                    if b == std + d.phonemes:
+                        final = ctxph
+                    elif b == std:
+                        final = ctxph + d.phonemes
+                    else:
+                        raise ValueError("make_liaison: unexpected in-context form %r for %r" % (ctxph, gtext[n]))
                 elif d.kind == "hold_final":
                     nxt = base(pw[n + 1])[:1] if n + 1 < len(pw) else ""
                     if base(ctxph)[-1:] == "z" and nxt in VOWELS:

@@ -1,0 +1,17 @@
+{
+ "schema": "teka-liaison-optional-made-scope/1",
+ "version": "2026.12.10-p082.3",
+ "note": "Optional liaisons that ARE made, for these media ids ONLY (Phase 08.2 speech). Default policy stays LIAISON-OPTIONAL-OMIT; each entry pins one boundary (word followed by next) where omitting the liaison made the voice swallow the next word. Outside this list the rule never fires.",
+ "citations": [
+  "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciation/liaisons/contextes-de-liaisons-facultatives"
+ ],
+ "items": [
+  {
+   "mediaId": "MED2-NOV-V-MS-1103-2-INTRO",
+   "word": "mais",
+   "next": "ils",
+   "consonant": "z",
+   "source": "coordinator decision 2026-12-10: « mais‿ils » [mɛzil] is a standard optional liaison; phase082/speech/regen decisions-a1/a2: « ils » missing on both seeds with « mɛ il » (hiatus)"
+  }
+ ]
+}

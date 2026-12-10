@@ -1,6 +1,6 @@
 {
  "schema": "teka-v2-pronunciation-rules/1",
- "version": "teka-rules/2026.12.10-p082.2",
+ "version": "teka-rules/2026.12.10-p082.3",
  "changelog": [
   {
    "version": "teka-rules/2026.12.08-c1",
@@ -25,6 +25,10 @@
   {
    "version": "teka-rules/2026.12.10-p082.2",
    "change": "Fresh-context review of 08.2 speech @75c3ef1: PLUS-PAS-COMPARATIVE: « pas plus de / d' / que / qu' » now follow the quantity / comparison classes ([plys], TEKA editorial choice, config/plus-policy.json), no longer [ply]. 0 corpus occurrences: the request diff over the 4,726 texts is unchanged (docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md)."
+  },
+  {
+   "version": "teka-rules/2026.12.10-p082.3",
+   "change": "Phase 08.2 speech, coordinator decision 2026-12-10. New LIAISON-OPTIONAL-MADE-SCOPED: the optional liaison « mais‿ils » [mɛzil] (OQLF optional context) is MADE at the one boundary pinned by media id in config/liaison-optional-made-scope.json (MED2-NOV-V-MS-1103-2-INTRO); everywhere else LIAISON-OPTIONAL-OMIT still applies. Reason: with « mɛ il » (hiatus) the voice swallowed « ils » on both p082 seeds. Request diff over all 4,726 batch texts: exactly this one media changes, 0 in the 07-D set / 07-D.1 candidates (docs/v2-phase08.2/AUDIO-CORRECTION-REPORT.md §4c)."
   }
  ],
  "principles": [
@@ -686,6 +690,26 @@
      "needsVoice": true,
      "mediaRef": "MED2-P04-VOICE-MS-0910-1-POS@3",
      "expect": "ɡʁˈɑ̃"
+    }
+   ]
+  },
+  "LIAISON-OPTIONAL-MADE-SCOPED": {
+   "layer": "rules.py",
+   "status": "standard (optional liaison made), scoped per media id",
+   "forms": "liaison made: mɛz + vowel",
+   "justification": "« mais‿ils » is an optional liaison (OQLF). TEKA omits optional liaisons by default (LIAISON-OPTIONAL-OMIT); at the pinned boundary the omitted form « mɛ il » made the voice swallow « ils » on two seeds, so the liaison is made there only. Pinned per media id so that no other synthesis request changes.",
+   "citations": [
+    "OQLF-LIAISON-OPTIONAL",
+    "config/liaison-optional-made-scope.json"
+   ],
+   "examples": [
+    {
+     "text": "Écartés, ils prennent plus de place, mais ils ne sont pas plus nombreux.",
+     "word": "mais",
+     "grade": "MS",
+     "needsVoice": true,
+     "mediaRef": "MED2-NOV-V-MS-1103-2-INTRO@9",
+     "expect": "mɛz"
     }
    ]
   },

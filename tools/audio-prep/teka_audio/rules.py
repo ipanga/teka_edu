@@ -30,6 +30,9 @@ OQLF_OPTIONAL = "https://vitrinelinguistique.oqlf.gouv.qc.ca/23550/la-prononciat
 LIAISON_SCOPE_DOC = json.loads((Path(__file__).resolve().parent.parent / "config" / "liaison-forbidden-scope.json")
                                .read_text(encoding="utf-8"))
 LIAISON_SCOPE = {}
+LIAISON_MADE_DOC = json.loads((Path(__file__).resolve().parent.parent / "config" / "liaison-optional-made-scope.json")
+                              .read_text(encoding="utf-8"))
+LIAISON_MADE = {(_e["mediaId"], _e["word"], _e["next"]): _e["consonant"] for _e in LIAISON_MADE_DOC["items"]}
 for _e in LIAISON_SCOPE_DOC["items"]:
     LIAISON_SCOPE.setdefault(_e["mediaId"], set()).add((_e["word"], _e["next"]))
 
@@ -58,7 +61,7 @@ VOICED_STOPS = set("ɡ")
 @dataclass
 class Decision:
     rule: str
-    kind: str                 # phonemes | drop_liaison | hold_stop
+    kind: str                 # phonemes | ensure | drop_liaison | make_liaison | hold_final | hold_stop
     phonemes: str = None
     note: str = ""
     sources: list = field(default_factory=list)
@@ -410,6 +413,18 @@ def liaison_forbidden_scoped(ctx, i):
     return None
 
 
+def liaison_optional_made_scoped(ctx, i):
+    """p082.3: an optional liaison that IS made (« mais‿ils » [mɛzil], OQLF optional contexts), ONLY at the boundaries
+    pinned per media id in config/liaison-optional-made-scope.json. Default policy elsewhere: LIAISON-OPTIONAL-OMIT.
+    Reason: with the liaison omitted (« mɛ il », hiatus) the voice swallowed « ils » on two seeds (MED2-NOV-V-MS-1103-2-
+    INTRO, phase082/speech/regen attempts 1-2)."""
+    c = LIAISON_MADE.get((ctx.media, ctx.w(i), ctx.next_word(i)))
+    if c and ctx.next_onset(i) == "vowel":
+        return Decision("", "make_liaison", c, "liaison facultative réalisée (« mais‿ils »), portée limitée par média : "
+                        "sans elle la synthèse avalait le mot suivant")
+    return None
+
+
 def liaison_tu_verb(ctx, i):
     """Excluded liaison after a 2nd person singular verb ending in s (« tu sais | utiliser »). Phase 01 ui.tuto.3."""
     w = ctx.w(i)
@@ -590,6 +605,9 @@ RULES = [
     Rule("LIAISON-FORBIDDEN-SCOPED", "liaison interdite réalisée par espeak-ng, limitée aux médias listés",
          [OQLF_EXCLUDED, "config/liaison-forbidden-scope.json", "phase08 audio-QA correction loop"],
          liaison_forbidden_scoped),
+    Rule("LIAISON-OPTIONAL-MADE-SCOPED", "liaison facultative réalisée, limitée aux médias listés",
+         [OQLF_OPTIONAL, "config/liaison-optional-made-scope.json", "phase082/speech/regen (1103-2-INTRO)"],
+         liaison_optional_made_scoped),
     Rule("LEX-WORD", "Correction lexicale d'un mot mal phonétisé par espeak-ng", ["config/lexicon.json"], lexicon_word),
     Rule("IMPERATIVE-CLITIC", "impératif + pronom (Recolle-les)", ["owner 07-A U11/U20", "espeak-ng probe"],
          imperative_clitic),

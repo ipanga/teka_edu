@@ -33,7 +33,8 @@ from .store import StoreError
 CORRECTED_RULES = {"PLUS-DAVANTAGE-V", "PLUS-LOCUTION-VAR", "PLUS-LE-DE", "PLUS-DE-QUANTITY", "PLUS-QUE", "PLUS-PAUSE",
                    "PLUS-NEG", "PLUS-NON-NI", "PLUS-ADD", "PLUS-PAS-COMPARATIVE", "PLUS-V", "PLUS-C", "PLUS-OU-MOINS",
                    "PLUS-PROPER-NOUN", "T-INVERSION", "HOMOGRAPH-TOUS", "HOMOGRAPH-SENS", "HOMOGRAPH-EST",
-                   "HOMOGRAPH-FILS", "LIAISON-BEFORE-ET", "LIAISON-FORBIDDEN-SCOPED", "LEX-WORD"}
+                   "HOMOGRAPH-FILS", "LIAISON-BEFORE-ET", "LIAISON-FORBIDDEN-SCOPED", "LIAISON-OPTIONAL-MADE-SCOPED",
+                   "LEX-WORD"}
 HISTORICAL_CONFIG = Path(__file__).resolve().parent.parent / "config/historical-stores.json"
 LAYOUTS = ("flat", "store", "builder-store")
 MARKS = "ˈˌː-"

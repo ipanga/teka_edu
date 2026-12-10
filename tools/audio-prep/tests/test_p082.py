@@ -438,3 +438,21 @@ class StateModelWired(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScopedOptionalLiaison(unittest.TestCase):
+    """p082.3: « mais‿ils » made only for the pinned media id; LIAISON-OPTIONAL-OMIT everywhere else."""
+
+    @needs_voice
+    def test_made_only_for_listed_media(self):
+        from tests.helpers import word_final
+        mk = M.auto_markup("Écartés, ils prennent plus de place, mais ils ne sont pas plus nombreux.")
+        on = planner().build_markup("t", mk, "MS", {"mediaRef": "MED2-NOV-V-MS-1103-2-INTRO@9"})
+        off = planner().build_markup("t", mk, "MS", {"mediaRef": "MED2-OTHER@1"})
+        self.assertEqual(base(word_final(on, "mais")), "mɛz")
+        self.assertEqual(base(word_final(off, "mais")), "mɛ")
+        self.assertIn("LIAISON-OPTIONAL-MADE-SCOPED", [r["rule"] for r in on["rulesApplied"]])
+        self.assertNotIn("LIAISON-OPTIONAL-MADE-SCOPED", [r["rule"] for r in off["rulesApplied"]])
+
+    def test_scope_file_is_pinned(self):
+        self.assertEqual(R.LIAISON_MADE, {("MED2-NOV-V-MS-1103-2-INTRO", "mais", "ils"): "z"})
