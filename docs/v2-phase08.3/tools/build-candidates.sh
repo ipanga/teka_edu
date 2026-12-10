@@ -46,7 +46,7 @@ for m in $MONTHS; do
   lg=(); [ $first = 1 ] || lg=(--ledger $L0)
   st base-build-$m 0 - B build --month $m --rev $REV --media-root $(root $m) --out $W/base-$m --first-release
   st base-install-$m 0 - B install --package $W/base-$m --store $S
-  st base-ledger-$m 0 - B ledger --package $W/base-$m "${lg[@]}" --out $W/ledger-$m.json
+  st base-ledger-$m 0 - B ledger --package $W/base-$m ${lg[@]+"${lg[@]}"} --out $W/ledger-$m.json
   first=0; L0=$W/ledger-$m.json
   if [ $m = september ]; then
     st base-build-september-b2 0 - B build --month september --rev $REV --media-root $(root september) --out $W/base-september-b2 --ledger $L0 --prior-store $S --baseline-edition 2
