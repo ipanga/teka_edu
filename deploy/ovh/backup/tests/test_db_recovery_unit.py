@@ -90,6 +90,13 @@ def toc(*entries):
     return "\n".join([";", "; Archive created at 2026-11-19 10:00:00 UTC", ";"] + list(entries)) + "\n"
 
 
+
+
+def checkout_is_shallow(repo):
+    """True only when Git itself reports a shallow repository (review N2)."""
+    r = subprocess.run(["git", "-C", repo, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip() == "true"
+
 class TestStaticSafety(unittest.TestCase):
     """T10: no standing power, no bypass. The broker text never disables a guard or edits the seal."""
 
@@ -201,10 +208,18 @@ class TestStaticSafety(unittest.TestCase):
                            capture_output=True, text=True)
         if r.returncode != 0:
             if os.environ.get("TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE") == "1":
-                self.skipTest("Git cross-check skipped: shallow clone declared (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1); allowlist checked")
+                # Phase 08.3 (review N2): the declaration is honoured only when the checkout IS shallow.
+                self.assertTrue(checkout_is_shallow(REPO), "TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1 on a checkout that is not shallow")
+                self.skipTest("Git cross-check skipped: shallow clone declared (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1) and verified; allowlist checked")
             self.fail("frozen commit %s not reachable; set TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1 only for a declared shallow clone" % FROZEN_COMMIT[:12])
         changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
         self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST))
+
+    def test_shallow_declaration_is_verified(self):
+        """Review N2: checkout_is_shallow reads `git rev-parse --is-shallow-repository`; a full checkout is not shallow."""
+        r = subprocess.run(["git", "-C", REPO, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+        self.assertEqual(checkout_is_shallow(REPO), r.returncode == 0 and r.stdout.strip() == "true")
+        self.assertFalse(checkout_is_shallow(os.path.join(REPO, "no-such-dir-p083")))
 
     def test_frozen_migrations_allowlist_refuses_other_changes(self):
         """The allowlist check itself, on a copy: a tampered V2 file, an unlisted extra migration, a changed frozen
