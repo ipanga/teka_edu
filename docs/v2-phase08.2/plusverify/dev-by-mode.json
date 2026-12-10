@@ -1,0 +1,333 @@
+{
+ "split": "dev",
+ "configSha256": "ebfbbcff370b03c86e7b9f7dc77b8bd04b460450700439676489d43d92051110",
+ "modes": {
+  "acoustic": {
+   "real": {
+    "sensitivity": [
+     15,
+     17,
+     [
+      0.636,
+      0.985
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "rightAutoPass": [
+     9,
+     13,
+     [
+      0.386,
+      0.909
+     ]
+    ],
+    "decidedAccuracy3": [
+     11,
+     13,
+     [
+      0.546,
+      0.981
+     ]
+    ],
+    "uncertainShare": [
+     4,
+     31
+    ],
+    "confusion": {
+     "not-plys -> UNCERTAIN": 2,
+     "not-plys -> ply": 14,
+     "ply -> ply": 4,
+     "plys -> UNCERTAIN": 2,
+     "plys -> ply": 2,
+     "plys -> plys": 6,
+     "plyz -> plyz": 1
+    }
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "rightAutoPass": [
+     10,
+     12,
+     [
+      0.516,
+      0.979
+     ]
+    ],
+    "decidedAccuracy3": [
+     21,
+     22,
+     [
+      0.772,
+      0.999
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ],
+    "confusion": {
+     "ply -> ply": 11,
+     "ply -> plys": 1,
+     "plys -> UNCERTAIN": 2,
+     "plys -> plys": 10
+    }
+   }
+  },
+  "model": {
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     10,
+     13,
+     [
+      0.462,
+      0.95
+     ]
+    ],
+    "rightAutoPass": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "decidedAccuracy3": [
+     3,
+     14,
+     [
+      0.047,
+      0.508
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     31
+    ],
+    "confusion": {
+     "not-plys -> UNCERTAIN": 1,
+     "not-plys -> ply": 14,
+     "not-plys -> plyz": 1,
+     "ply -> ply": 2,
+     "ply -> plyz": 2,
+     "plys -> UNCERTAIN": 1,
+     "plys -> ply": 8,
+     "plys -> plyz": 1,
+     "plyz -> plyz": 1
+    }
+   },
+   "synthetic": {
+    "sensitivity": [
+     4,
+     12,
+     [
+      0.099,
+      0.651
+     ]
+    ],
+    "falseAcceptance": [
+     5,
+     12,
+     [
+      0.152,
+      0.723
+     ]
+    ],
+    "falseRejection": [
+     4,
+     12,
+     [
+      0.099,
+      0.651
+     ]
+    ],
+    "rightAutoPass": [
+     8,
+     12,
+     [
+      0.349,
+      0.901
+     ]
+    ],
+    "decidedAccuracy3": [
+     12,
+     21,
+     [
+      0.34,
+      0.782
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     24
+    ],
+    "confusion": {
+     "ply -> ply": 12,
+     "plys -> UNCERTAIN": 3,
+     "plys -> ply": 9
+    }
+   }
+  },
+  "both": {
+   "real": {
+    "sensitivity": [
+     14,
+     17,
+     [
+      0.566,
+      0.962
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "rightAutoPass": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "decidedAccuracy3": [
+     3,
+     5,
+     [
+      0.147,
+      0.947
+     ]
+    ],
+    "uncertainShare": [
+     12,
+     31
+    ],
+    "confusion": {
+     "not-plys -> UNCERTAIN": 2,
+     "not-plys -> ply": 14,
+     "ply -> UNCERTAIN": 2,
+     "ply -> ply": 2,
+     "plys -> UNCERTAIN": 8,
+     "plys -> ply": 2,
+     "plyz -> plyz": 1
+    }
+   },
+   "synthetic": {
+    "sensitivity": [
+     3,
+     12,
+     [
+      0.055,
+      0.572
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "rightAutoPass": [
+     8,
+     12,
+     [
+      0.349,
+      0.901
+     ]
+    ],
+    "decidedAccuracy3": [
+     11,
+     11,
+     [
+      0.715,
+      1.0
+     ]
+    ],
+    "uncertainShare": [
+     13,
+     24
+    ],
+    "confusion": {
+     "ply -> UNCERTAIN": 1,
+     "ply -> ply": 11,
+     "plys -> UNCERTAIN": 12
+    }
+   }
+  }
+ }
+}

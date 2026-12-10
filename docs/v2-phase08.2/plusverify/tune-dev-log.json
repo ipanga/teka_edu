@@ -1,0 +1,1302 @@
+{
+ "at": "2026-12-10T07:52:23.746653+00:00",
+ "split": "dev only",
+ "gitHead": "c395a313f605fc655e4aaff5426a68c524ddaed4",
+ "toolsDirty": true,
+ "baseConfigSha256": "dd8a84c0621bec98e0be9c2a334b5614f312970393c923f92c5faf403f527033",
+ "grid": {
+  "plyMaxFricS": [
+   0.01,
+   0.015,
+   0.02,
+   0.025
+  ],
+  "sMinFricS": [
+   0.025,
+   0.03,
+   0.04,
+   0.05
+  ],
+  "marginFullS": [
+   0.02
+  ],
+  "minConfidence": [
+   0.0,
+   0.25,
+   0.5
+  ],
+  "mode": [
+   "acoustic",
+   "both",
+   "model"
+  ]
+ },
+ "criterion": "real: min FA, min FR, max sensitivity, min uncertain; then synthetic: same order (tie-break only)",
+ "chosen": {
+  "params": {
+   "plyMaxFricS": 0.01,
+   "sMinFricS": 0.025,
+   "marginFullS": 0.02,
+   "minConfidence": 0.0,
+   "mode": "acoustic"
+  },
+  "key": [
+   0.0,
+   0.15384615384615385,
+   -0.9411764705882353,
+   0.0967741935483871,
+   0.08333333333333333,
+   0.0,
+   -0.9166666666666666,
+   0.08333333333333333
+  ],
+  "real": {
+   "sensitivity": [
+    16,
+    17,
+    [
+     0.713,
+     0.999
+    ]
+   ],
+   "falseAcceptance": [
+    0,
+    17,
+    [
+     0.0,
+     0.195
+    ]
+   ],
+   "falseRejection": [
+    2,
+    13,
+    [
+     0.019,
+     0.454
+    ]
+   ],
+   "uncertainShare": [
+    3,
+    31
+   ]
+  },
+  "synthetic": {
+   "sensitivity": [
+    11,
+    12,
+    [
+     0.615,
+     0.998
+    ]
+   ],
+   "falseAcceptance": [
+    1,
+    12,
+    [
+     0.002,
+     0.385
+    ]
+   ],
+   "falseRejection": [
+    0,
+    12,
+    [
+     0.0,
+     0.265
+    ]
+   ],
+   "uncertainShare": [
+    2,
+    24
+   ]
+  }
+ },
+ "top": [
+  {
+   "params": {
+    "plyMaxFricS": 0.01,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.01,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.25,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.01,
+    "sMinFricS": 0.03,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.01,
+    "sMinFricS": 0.03,
+    "marginFullS": 0.02,
+    "minConfidence": 0.25,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.01,
+    "sMinFricS": 0.04,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.015,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.015,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.25,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.015,
+    "sMinFricS": 0.03,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.015,
+    "sMinFricS": 0.03,
+    "marginFullS": 0.02,
+    "minConfidence": 0.25,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.015,
+    "sMinFricS": 0.04,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.02,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.02,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.25,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.02,
+    "sMinFricS": 0.025,
+    "marginFullS": 0.02,
+    "minConfidence": 0.5,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.02,
+    "sMinFricS": 0.03,
+    "marginFullS": 0.02,
+    "minConfidence": 0.0,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "params": {
+    "plyMaxFricS": 0.02,
+    "sMinFricS": 0.03,
+    "marginFullS": 0.02,
+    "minConfidence": 0.25,
+    "mode": "acoustic"
+   },
+   "key": [
+    0.0,
+    0.15384615384615385,
+    -0.9411764705882353,
+    0.0967741935483871,
+    0.08333333333333333,
+    0.0,
+    -0.9166666666666666,
+    0.08333333333333333
+   ],
+   "real": {
+    "sensitivity": [
+     16,
+     17,
+     [
+      0.713,
+      0.999
+     ]
+    ],
+    "falseAcceptance": [
+     0,
+     17,
+     [
+      0.0,
+      0.195
+     ]
+    ],
+    "falseRejection": [
+     2,
+     13,
+     [
+      0.019,
+      0.454
+     ]
+    ],
+    "uncertainShare": [
+     3,
+     31
+    ]
+   },
+   "synthetic": {
+    "sensitivity": [
+     11,
+     12,
+     [
+      0.615,
+      0.998
+     ]
+    ],
+    "falseAcceptance": [
+     1,
+     12,
+     [
+      0.002,
+      0.385
+     ]
+    ],
+    "falseRejection": [
+     0,
+     12,
+     [
+      0.0,
+      0.265
+     ]
+    ],
+    "uncertainShare": [
+     2,
+     24
+    ]
+   }
+  }
+ ],
+ "n": 144
+}

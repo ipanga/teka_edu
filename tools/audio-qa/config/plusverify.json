@@ -1,0 +1,29 @@
+{
+ "schema": "teka-audio-qa-plusverify/1",
+ "status": "acoustic block: fixed a priori (not tuned). decision block: set on the DEV split only (scripts/plus_verify.py tune, docs/v2-phase08.2/plusverify/tune-dev-log.json); among dev-equivalent settings the widest undecided band (plyMaxFricS 0.01 / sMinFricS 0.04) and a 5 ms minimum margin were taken (conservative tie-break)",
+ "acoustic": {
+  "hopS": 0.005,
+  "maxSearchS": 0.35,
+  "minSearchS": 0.12,
+  "nextOnsetGuardS": 0.03,
+  "onsetMaxS": 0.06,
+  "hbMin": 0.35,
+  "zcrMin": 0.2,
+  "fricDbBelowPeak": 30,
+  "voiceBarMin": 0.1
+ },
+ "decision": {
+  "mode": "acoustic",
+  "useModelVeto": false,
+  "vetoPosterior": 0.99,
+  "minPosterior": 0.9,
+  "uncertainBeforeFricative": true,
+  "plyMaxFricS": 0.01,
+  "sMinFricS": 0.04,
+  "sMaxVoiceBar": 0.4,
+  "zMinVoiceBar": 0.6,
+  "voicedShortMaxS": 0.08,
+  "marginFullS": 0.02,
+  "minConfidence": 0.25
+ }
+}
