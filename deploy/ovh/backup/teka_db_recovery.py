@@ -47,6 +47,11 @@ possibly stale (all passwords cleared, all staff grants revoked, all caregiver m
   open-check-lost             TARGET, read-only: committed generation re-verified live + HBA closed + 24 h TTL
                               elapsed since the committed outcome. OPEN_READY or HOLD.
 
+V2 databases (0024-0031; Phase 08.2, gate R61; RECOVERY_RUNBOOK §7a): the data scope is public + drizzle + the
+reviewed V2 schemas (DATA_SCHEMAS, V2_SCHEMA_SETS); every V2 table is classified (V2_KEPT_TABLES, V2_TOGGLE_TABLES) and
+anything else refuses; V2 content is in the signed manifest; the plan turns every V2 switch off (TR052 proves it). A
+V1 database is unaffected (no V2 table in its reference; the V2 plan part is a no-op).
+
 Exit: 0 PASS / ADOPTABLE / OPEN_READY | 2 usage | 3 refused, FAIL or HOLD.
 Test mode (disposable only): TEKA_DBREC_TEST_ROOT=<private dir holding .teka-dbrec-disposable>, never as root;
 state and config under that root; database runners MUST be `docker exec -i <teka-dbrec-* container>` of an
@@ -99,7 +104,7 @@ OUTCOME_RESULTS = COMMITTED_RESULTS + ("ROLLED_BACK", "NOT_STARTED", "AMBIGUOUS"
 CLOCK_SKEW_SECONDS = 5 * 60
 T_OPEN_MAX_AGE_SECONDS = 60 * 60
 RESOLVE_SECONDS = 90  # fixed budget, after the --max-seconds deadline, to kill / terminate / resolve read-only
-PLAN_ID = "teka-recovery-reconcile/2"
+PLAN_ID = "teka-recovery-reconcile/3"  # /3 (Phase 08.2, R61): /2 + the V2 part (V2_RECONCILE_SQL)
 INTERVAL_FENCED = "fenced_equal"
 TARGET_STATEMENT = "I authorise one adoption of this fenced recovery point into this empty target."
 # LOST-SOURCE lane (owner decision 2026-11-20, DR option B): the source DB host is gone, so it can neither be fenced
@@ -108,7 +113,10 @@ TARGET_STATEMENT = "I authorise one adoption of this fenced recovery point into 
 # Every write after the snapshot is LOST (RPO = the gap between the last good snapshot and the loss; never zero), and
 # which security changes it contained is unknowable, so the fixed reset plan below applies fail-safe to EVERY adult.
 INTERVAL_LOST = "snapshot_bound_lost_source"
-PLAN_ID_LOST = "teka-recovery-lost-reset/1"
+PLAN_ID_LOST = "teka-recovery-lost-reset/2"  # /2 (Phase 08.2, R61): reconcile/3 + the unchanged lost-reset/1 fragment
+# Plan ids of earlier broker versions. A record naming one is refused with its own code (never "malformed"): no real
+# generation of them exists (the broker was only ever lab-run), and their S2 is bound to the old broker file anyway.
+RETIRED_PLAN_IDS = ("teka-recovery-reconcile/2", "teka-recovery-lost-reset/1")
 TARGET_STATEMENT_LOST = ("I declare the source database host lost and authorise one adoption of this snapshot-bound recovery point "
                          "into this empty target, accepting that every write after it is lost.")
 SCHEMA_SNAPSHOT = "teka-db-snapshot-identity/1"
@@ -130,12 +138,21 @@ HEX64 = re.compile(r"^[0-9a-f]{64}\Z")
 HEX32 = re.compile(r"^[0-9a-f]{32}\Z")
 SYSID = re.compile(r"^[1-9][0-9]{0,19}\Z")
 IDENT = re.compile(r"^[a-z_][a-z0-9_]{0,62}\Z")
-QUALIFIED = re.compile(r"^(public|drizzle)\.[a-z_][a-z0-9_]{0,62}\Z")
+# Data / content scope (R61, Phase 08.2): public + drizzle (V1, 0000-0023) and the reviewed V2 schemas of 0024-0031.
+# Any other schema is outside the scope: its data entries are refused (TOC_DATA) and its catalog objects make the
+# source differ from the trusted reference (HOLD). V2_SCHEMA_SETS are the only V2 sets ever accepted (the same reviewed
+# sets as scripts/db/production/production-db.ts V2_REVIEWED_SCHEMA_SETS), plus "none" for a V1 database.
+V2_SCHEMAS = ("teka_superadmin", "teka_v2", "teka_v2_pilot", "teka_v2_release")
+DATA_SCHEMAS = ("public", "drizzle") + V2_SCHEMAS
+V2_SCHEMA_SETS = ((), ("teka_v2", "teka_v2_pilot", "teka_v2_release"), ("teka_superadmin", "teka_v2", "teka_v2_pilot", "teka_v2_release"))
+_SCHEMA_ALT = "|".join(DATA_SCHEMAS)
+_SCHEMAS_SQL = "(%s)" % ", ".join("'%s'" % n for n in DATA_SCHEMAS)
+QUALIFIED = re.compile(r"^(%s)\.[a-z_][a-z0-9_]{0,62}\Z" % _SCHEMA_ALT)
 INT = re.compile(r"^-?[0-9]{1,19}\Z")
 HOSTNAME = re.compile(r"^[a-z0-9][a-z0-9.-]{0,252}\Z")
 UTC_TS = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\Z")
 TOC_LINE = re.compile(r"^(\d+); (\d+) (\d+) (.+)\Z")
-TOC_DATA = re.compile(r"^(TABLE DATA|SEQUENCE SET) (public|drizzle) ([a-z_][a-z0-9_]{0,62}) ([a-z_][a-z0-9_]{0,62})\Z")
+TOC_DATA = re.compile(r"^(TABLE DATA|SEQUENCE SET) (%s) ([a-z_][a-z0-9_]{0,62}) ([a-z_][a-z0-9_]{0,62})\Z" % _SCHEMA_ALT)
 DATA_LIKE = re.compile(r"^(TABLE DATA|SEQUENCE SET|BLOB|BLOBS|BLOB DATA|LARGE OBJECT|LARGE OBJECTS|MATERIALIZED VIEW DATA) ")
 ALLOWED_SIGNERS_RE = re.compile(r'^teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1" '
                                 r'ssh-ed25519 ([A-Za-z0-9+/]{68})(?: [A-Za-z0-9@._-]{1,64})?\n?\Z')
@@ -169,7 +186,7 @@ RECONCILED_TABLES = EMPTIED_TABLES + ("public.household_invitation", "public.mai
 # status (abandoned_unknown if already uncertain, else abandoned_not_accepted), the sweep's own rule. The guard
 # triggers do not exist yet at this step, so completion time, lease and claim are set as they would set them; the
 # table's CHECK constraints (certainty, completion and lease pairing) are live and enforce the result.
-RECONCILE_SQL = """-- teka-recovery-reconcile/2 (fixed; no parameter; reviewed with the broker)
+RECONCILE_SQL_V1 = """-- teka-recovery-reconcile/2 (fixed; no parameter; reviewed with the broker)
 DO $teka_reconcile$
 BEGIN
   IF EXISTS (SELECT 1 FROM public.auth_mfa_operator_authorization) OR EXISTS (SELECT 1 FROM public.learning_test_clock) THEN
@@ -187,6 +204,106 @@ UPDATE public.household_invitation SET status = 'expired', retired_at = pg_catal
 UPDATE public.mail_outbox SET status = 'abandoned_unknown', uncertain = true, claim_token = NULL, lease_until = NULL, last_outcome = 'lease_expired', completed_at = pg_catalog.now() WHERE record_kind = 'outbox' AND status = 'claimed';
 UPDATE public.mail_outbox SET status = CASE WHEN uncertain THEN 'abandoned_unknown' ELSE 'abandoned_not_accepted' END, last_outcome = 'window_expired', completed_at = pg_catalog.now() WHERE record_kind = 'outbox' AND status = 'pending';
 """
+# V2 (0024-0031; Phase 08.2, R61). Every V2 table is classified here; build-bundle and adopt refuse a reference holding
+# any other table in a V2 schema (v2_table_unclassified) or any other V2 schema set (v2_schema_set_unreviewed).
+#   keep         : content (curriculum, editions, enrollments, attempts, events, approvals, the pilot allow-list,
+#                  review records) is restored exactly and proven equal to the signed point, like every V1 table.
+#   switches_off : the three runtime-toggle singletons. A recovered database opens with EVERY V2 switch off: the owner
+#                  re-enables V2 through the signed operator path (scripts/v2/release-lib.ts; `off` needs no envelope,
+#                  `on` does). Same principle as the sessions above: no bearer of the old state carries over.
+# Nothing else in V2 is a session, a token or an unfinished delivery (attempts resume by design; edition events and
+# approvals are append-only history), so nothing else is changed.
+V2_TOGGLE_TABLES = ("teka_v2.runtime_toggle", "teka_v2_pilot.runtime_toggle", "teka_v2_release.runtime_toggle")
+V2_KEPT_TABLES = (
+    "teka_superadmin.media_review_event",
+    "teka_v2.academic_year", "teka_v2.calendar_profile", "teka_v2.calendar_profile_version", "teka_v2.child_grade_enrollment",
+    "teka_v2.curriculum_release", "teka_v2.daily_assignment", "teka_v2.grade", "teka_v2.lesson", "teka_v2.lesson_media",
+    "teka_v2.lesson_version", "teka_v2.media_asset", "teka_v2.media_asset_version", "teka_v2.media_review", "teka_v2.objective",
+    "teka_v2.objective_prerequisite", "teka_v2.objective_version", "teka_v2.progression_step", "teka_v2.published_release",
+    "teka_v2.release_event", "teka_v2.source_edition", "teka_v2.source_reference",
+    "teka_v2_pilot.attempt_event", "teka_v2_pilot.attempt_not_assessed", "teka_v2_pilot.edition_event", "teka_v2_pilot.lesson_attempt",
+    "teka_v2_pilot.lesson_edition", "teka_v2_pilot.visible_edition",
+    "teka_v2_release.edition_approval", "teka_v2_release.pilot_household",
+)
+# The V2 part runs only when V2 schemas exist (a V1 database: no-op) and refuses any unreviewed schema set (TR031). The
+# UPDATEs name the reviewed switch columns; the invariant V2_INVARIANT_DO then proves that EVERY boolean column of the
+# three singletons is false, so a switch added later without a broker review fails closed (TR052) instead of surviving.
+V2_RECONCILE_SQL = """-- teka-recovery-reconcile/3 V2 part (fixed; no parameter; reviewed with the broker)
+DO $teka_v2$
+DECLARE s text[];
+BEGIN
+  SELECT coalesce(pg_catalog.array_agg(n.nspname::text ORDER BY n.nspname::text), '{}') INTO s FROM pg_catalog.pg_namespace n
+   WHERE n.nspname IN ('teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release');
+  IF s = '{}'::text[] THEN
+    RETURN;
+  END IF;
+  IF s <> ARRAY['teka_v2', 'teka_v2_pilot', 'teka_v2_release'] AND s <> ARRAY['teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release'] THEN
+    RAISE EXCEPTION USING ERRCODE = 'TR031', MESSAGE = 'teka_recovery:TR031';
+  END IF;
+  UPDATE teka_v2.runtime_toggle SET published_read = false, staff_draft_read = false, family_enrollment_write = false, updated_at = pg_catalog.now();
+  UPDATE teka_v2_pilot.runtime_toggle SET staff_editorial = false, family_read = false, family_progress = false, updated_at = pg_catalog.now();
+  UPDATE teka_v2_release.runtime_toggle SET family_read = false, family_progress = false;
+END
+$teka_v2$;
+"""
+# The reviewed shape (column name:type, sorted) of each V2 switch table (0024 / 0025 / 0026). TR053: a table whose
+# columns differ (a renamed, added, retyped or non-boolean switch) is refused, never guessed at.
+V2_TOGGLE_COLUMNS = (
+    ("teka_v2", "family_enrollment_write:boolean,id:smallint,published_read:boolean,staff_draft_read:boolean,updated_at:timestamp with time zone"),
+    ("teka_v2_pilot", "family_progress:boolean,family_read:boolean,id:smallint,staff_editorial:boolean,updated_at:timestamp with time zone"),
+    ("teka_v2_release", "family_progress:boolean,family_read:boolean,id:smallint"),
+)
+V2_INVARIANT_DO = """DO $teka_v2inv$
+DECLARE r record; v boolean; cols text;
+BEGIN
+  FOR r IN SELECT x.s, x.want FROM (VALUES @V2_TOGGLE_COLUMNS@) AS x(s, want) WHERE pg_catalog.to_regnamespace(x.s) IS NOT NULL LOOP
+    IF pg_catalog.to_regclass(pg_catalog.quote_ident(r.s) || '.runtime_toggle') IS NULL THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR053', MESSAGE = 'teka_recovery:TR053';
+    END IF;
+    SELECT pg_catalog.string_agg(a.attname::text || ':' || pg_catalog.format_type(a.atttypid, a.atttypmod), ',' ORDER BY a.attname::text) INTO cols
+      FROM pg_catalog.pg_attribute a WHERE a.attrelid = pg_catalog.to_regclass(pg_catalog.quote_ident(r.s) || '.runtime_toggle')
+       AND a.attnum > 0 AND NOT a.attisdropped;
+    IF cols IS DISTINCT FROM r.want THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR053', MESSAGE = 'teka_recovery:TR053';
+    END IF;
+  END LOOP;
+  FOR r IN SELECT n.nspname::text AS s, c.relname::text AS t, a.attname::text AS col FROM pg_catalog.pg_attribute a
+             JOIN pg_catalog.pg_class c ON c.oid = a.attrelid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+            WHERE c.relname = 'runtime_toggle' AND n.nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release')
+              AND a.attnum > 0 AND NOT a.attisdropped AND a.atttypid = 'pg_catalog.bool'::pg_catalog.regtype LOOP
+    EXECUTE pg_catalog.format('SELECT pg_catalog.bool_or(%I) FROM %I.%I', r.col, r.s, r.t) INTO v;
+    IF v IS DISTINCT FROM false THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR052', MESSAGE = 'teka_recovery:TR052';
+    END IF;
+  END LOOP;
+END
+$teka_v2inv$;""".replace("@V2_TOGGLE_COLUMNS@", ", ".join("('%s', '%s')" % x for x in V2_TOGGLE_COLUMNS))
+RECONCILE_SQL = RECONCILE_SQL_V1 + V2_RECONCILE_SQL
+# Replaying a reference segment owned by teka_authz / teka_editor needs USAGE + CREATE on the schema it creates in.
+# public: granted for the whole transaction and its CREATE revoked at the end (0019-0023 precedent). A V2 schema is
+# created BY the pre-data segments, so the grant is repeated (idempotent, only for V2 schemas that exist) before each
+# SET ROLE, and both privileges are revoked at the end (0030 grants then revokes them on teka_superadmin the same way;
+# no V2 schema grants anything to the two definer owners in the reviewed final state, which TR040 proves).
+V2_DEFINER_GRANT_DO = """DO $teka_v2g$
+DECLARE n text;
+BEGIN
+  FOR n IN SELECT x.nspname::text FROM pg_catalog.pg_namespace x WHERE x.nspname IN ('teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release') LOOP
+    EXECUTE pg_catalog.format('GRANT USAGE, CREATE ON SCHEMA %I TO teka_authz, teka_editor', n);
+  END LOOP;
+END
+$teka_v2g$;"""
+V2_DEFINER_REVOKE_DO = V2_DEFINER_GRANT_DO.replace("$teka_v2g$", "$teka_v2r$").replace("GRANT USAGE, CREATE ON SCHEMA %I TO", "REVOKE USAGE, CREATE ON SCHEMA %I FROM")
+
+
+def v2_scope(tables: Sequence[str]) -> Tuple[str, ...]:
+    """The V2 schema set of an inventory (a V1 inventory: ()). Refuses an unreviewed set or an unclassified V2 table."""
+    present = tuple(sorted({t.split(".", 1)[0] for t in tables} & set(V2_SCHEMAS)))
+    need(present in V2_SCHEMA_SETS, "v2_schema_set_unreviewed", ",".join(present))
+    unknown = sorted(t for t in tables if t.split(".", 1)[0] in V2_SCHEMAS and t not in V2_KEPT_TABLES and t not in V2_TOGGLE_TABLES)
+    need(not unknown, "v2_table_unclassified", ",".join(unknown)[:180])
+    if present:
+        need(set(V2_TOGGLE_TABLES) <= set(tables), "v2_table_unclassified", "runtime_toggle_missing")
+    return present
 
 # The fixed LOST-SOURCE reset teka-recovery-lost-reset/1, appended to RECONCILE_SQL for a snapshot_bound_lost_source
 # point only (same phase: before any trigger, policy or FK exists, after the content was proven equal to the signed
@@ -260,7 +377,7 @@ def _acl(expr: str, kind: str, owner: str) -> str:
 
 # The catalog sections. Each yields one text line per object; the section digest is sha256 over its sorted lines.
 # Fence knobs (rolcanlogin, rolconnlimit, datconnlimit) are deliberately NOT part of the digests.
-_NS = "(SELECT n.oid FROM pg_catalog.pg_namespace n WHERE n.nspname IN ('public', 'drizzle'))"
+_NS = "(SELECT n.oid FROM pg_catalog.pg_namespace n WHERE n.nspname IN %s)" % _SCHEMAS_SQL
 CATALOG_SECTIONS: List[Tuple[str, str]] = [
     ("schemas", "SELECT pg_catalog.concat_ws('|', n.nspname, pg_catalog.pg_get_userbyid(n.nspowner), %s) FROM pg_catalog.pg_namespace n "
                 "WHERE n.nspname NOT IN %s AND n.nspname !~ '^pg_(toast_)?temp_'" % (_acl("n.nspacl", "n", "n.nspowner"), SYSTEM_SCHEMAS_SQL)),
@@ -399,11 +516,11 @@ def sequence_select(qualified: str) -> str:
 
 
 INVENTORY_SQL = ("SELECT pg_catalog.concat_ws('|', c.relkind, n.nspname || '.' || c.relname) FROM pg_catalog.pg_class c "
-                 "JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname IN ('public', 'drizzle') AND c.relkind IN ('r', 'p', 'S') "
-                 "ORDER BY 1")
+                 "JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname IN %s AND c.relkind IN ('r', 'p', 'S') "
+                 "ORDER BY 1" % _SCHEMAS_SQL)
 COLUMNS_SQL = ("SELECT pg_catalog.concat_ws('|', n.nspname || '.' || c.relname, a.attname, (a.attgenerated <> '')::text) FROM pg_catalog.pg_attribute a "
                "JOIN pg_catalog.pg_class c ON c.oid = a.attrelid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace "
-               "WHERE n.nspname IN ('public', 'drizzle') AND c.relkind IN ('r', 'p') AND a.attnum > 0 AND NOT a.attisdropped ORDER BY n.nspname, c.relname, a.attnum")
+               "WHERE n.nspname IN %s AND c.relkind IN ('r', 'p') AND a.attnum > 0 AND NOT a.attisdropped ORDER BY n.nspname, c.relname, a.attnum" % _SCHEMAS_SQL)
 JOURNAL_SQL = ("SELECT coalesce(pg_catalog.string_agg(j.hash || ':' || j.created_at::text, ',' ORDER BY j.created_at, j.id), '') "
                "FROM drizzle.__drizzle_migrations j")
 FENCE_SQL = ("SELECT pg_catalog.json_build_object("
@@ -880,6 +997,7 @@ def check_target_record(t: Dict[str, object], now: dt.datetime) -> None:
     need(t["schema"] == SCHEMA_TARGET and t["kind"] == "target_authorization" and t["operation"] == "adopt", "target_shape")
     for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
         need(isinstance(t[k], str) and bool(HEX64.match(t[k])), "target_shape")  # type: ignore[arg-type]
+    need(t["plan_id"] not in RETIRED_PLAN_IDS, "authorization_of_retired_plan", str(t["plan_id"]))
     need((t["plan_id"], t["statement"]) in LANES.values(), "target_shape")
     tg = exact_keys(t["target"], ("hostname", "system_identifier", "database", "nonce"), "target_shape")
     need(isinstance(tg["hostname"], str) and bool(HOSTNAME.match(tg["hostname"])) and tg["database"] == DATABASE, "target_shape")  # type: ignore[arg-type]
@@ -1478,6 +1596,7 @@ def build_bundle_core(e: Env, opts: Dict[str, str], t0: float, point_sha: str, p
         ref_tables = sorted(rsnap["manifest"]["tables"])  # type: ignore[index]
         ref_seqs = sorted(rsnap["manifest"]["sequences"])  # type: ignore[index]
         need(sorted(fd_["manifest"]["tables"]) == ref_tables and sorted(fd_["manifest"]["sequences"]) == ref_seqs, "hold_inventory_differs")  # type: ignore[index]
+        v2_scope(ref_tables)
         release = lines_of(ref.psql(DATABASE).run("SELECT public.teka_schema_release();\n"))[0]
         need(bool(re.match(r"^[0-9]{4}_[a-z0-9_]{1,80}\Z", release)), "schema_release_shape")
         cols: Dict[str, List[str]] = {}
@@ -1580,6 +1699,7 @@ def trusted_segments_script(root: str, segs: List[Dict[str, object]]) -> str:
         role = s["role"]
         if role:
             need(role in ("teka_authz", "teka_editor"), "segment_role_unexpected")
+            parts.append(V2_DEFINER_GRANT_DO)
             parts.append("SET ROLE %s;" % role)
         parts.append(text.decode("utf-8"))
         parts.append("RESET ROLE;")
@@ -1842,6 +1962,7 @@ def adopt_script(bundle: Dict[str, object], work: str, stage: str, target_sysid:
     need(set(PRE_SEAL_TABLES) <= set(tables) and SEAL_TABLE in tables and set(RECONCILED_TABLES) <= set(tables) and set(MUST_BE_EMPTY) <= set(tables),
          "inventory_missing_required_tables")
     need(set(expected["tables"]) == set(tables) and set(expected["sequences"]) == set(sequences), "bundle_inventory_mismatch")  # type: ignore[arg-type]
+    v2 = v2_scope(tables)
     for k in ("catalog_digest", "globals_digest"):
         need(bool(HEX64.match(ref[k])), "bundle_shape")  # type: ignore[index]
     need(bool(re.match(r"^[0-9]{4}_[a-z0-9_]{1,80}\Z", ref["schema_release"])), "bundle_shape")  # type: ignore[index]
@@ -1945,6 +2066,8 @@ $teka_seal$;""" % (sql_literal(target_sysid), sql_literal(issued_at), tr("TR010"
     out.append(PLAN_SQL[plan_id])
     if plan_id == PLAN_ID_LOST:
         out.append("DO $teka_lost$ BEGIN IF NOT (%s) THEN %s END IF; END $teka_lost$;" % (LOST_INVARIANT_SQL, tr("TR051")))
+    if v2:
+        out.append(V2_INVARIANT_DO)
     # Post-reconcile invariants are proven HERE, before ENABLE RLS exists: afterwards the owner's reads of FORCE-RLS
     # tables fail closed (row_security = off from the trusted segments), and no later step writes any row.
     out.append("""DO $teka_inv$
@@ -1961,6 +2084,7 @@ $teka_inv$;""" % tr("TR050"))
     segments("acl")
     phase(80)
     out.append("REVOKE CREATE ON SCHEMA public FROM teka_authz, teka_editor;")
+    out.append(V2_DEFINER_REVOKE_DO)
     out.append("SET LOCAL search_path = pg_catalog;")
     out.append("""DO $teka_final$
 BEGIN
@@ -1968,16 +2092,16 @@ BEGIN
   IF (%s) <> %s THEN %s END IF;
   IF public.teka_schema_release() IS DISTINCT FROM %s THEN %s END IF;
   IF EXISTS (SELECT 1 FROM pg_catalog.pg_trigger t JOIN pg_catalog.pg_class c ON c.oid = t.tgrelid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-              WHERE n.nspname IN ('public', 'drizzle') AND NOT t.tgisinternal AND t.tgenabled <> 'O') THEN %s END IF;
-  IF pg_catalog.has_schema_privilege('teka_authz', 'public', 'CREATE') OR pg_catalog.has_schema_privilege('teka_editor', 'public', 'CREATE')
-     OR pg_catalog.has_schema_privilege('teka_app', 'public', 'CREATE') THEN %s END IF;
+              WHERE n.nspname IN %s AND NOT t.tgisinternal AND t.tgenabled <> 'O') THEN %s END IF;
+  IF EXISTS (SELECT 1 FROM pg_catalog.pg_namespace n, (VALUES ('teka_authz'), ('teka_editor'), ('teka_app')) AS r(role)
+              WHERE n.nspname IN %s AND pg_catalog.has_schema_privilege(r.role, n.oid, 'CREATE')) THEN %s END IF;
   IF EXISTS (SELECT 1 FROM pg_catalog.pg_roles r WHERE r.rolname = 'teka_app' AND (r.rolsuper OR r.rolbypassrls))
      OR EXISTS (SELECT 1 FROM pg_catalog.pg_auth_members m WHERE m.member = 'teka_app'::pg_catalog.regrole) THEN %s END IF;
   IF public.teka_database_purpose_class() IS DISTINCT FROM 'canonical_production' THEN %s END IF;
 END
 $teka_final$;""" % (overall_sql(CATALOG_SECTIONS), sql_literal(ref["catalog_digest"]), tr("TR040"),  # type: ignore[index]
                      overall_sql(GLOBALS_SECTIONS), sql_literal(ref["globals_digest"]), tr("TR041"),  # type: ignore[index]
-                     sql_literal(ref["schema_release"]), tr("TR042"), tr("TR043"), tr("TR044"), tr("TR045"), tr("TR011")))  # type: ignore[index]
+                     sql_literal(ref["schema_release"]), tr("TR042"), _SCHEMAS_SQL, tr("TR043"), _SCHEMAS_SQL, tr("TR044"), tr("TR045"), tr("TR011")))  # type: ignore[index]
     phase(90)
     out.append("COMMIT;")
     out.append("\\echo teka_phase:100")
@@ -2009,6 +2133,7 @@ def load_generation(e: Env, auth_sha: str) -> Tuple[Dict[str, object], str, Opti
     except Refused:
         raise Refused("generation_malformed")
     exact_keys(gen, GEN_KEYS, "generation_malformed")
+    need(gen.get("plan_id") not in RETIRED_PLAN_IDS, "generation_of_retired_plan", str(gen.get("plan_id")))
     need(gen["schema"] == SCHEMA_GENERATION and gen["authorization_sha256"] == auth_sha and gen["plan_id"] in PLAN_SQL, "generation_malformed")
     for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
         need(isinstance(gen[k], str) and bool(HEX64.match(gen[k])), "generation_malformed")  # type: ignore[arg-type]
@@ -2071,6 +2196,7 @@ def open_binding(outcome_sha: str) -> str:
 def check_target_shape(t: Dict[str, object]) -> None:
     exact_keys(t, TARGET_KEYS, "target_shape")
     need(t["schema"] == SCHEMA_TARGET and t["kind"] == "target_authorization" and t["operation"] == "adopt", "target_shape")
+    need(t["plan_id"] not in RETIRED_PLAN_IDS, "authorization_of_retired_plan", str(t["plan_id"]))
 
 
 def generation_binds(gen: Dict[str, object], auth_sha: str, auth: Dict[str, object], point_sha: str) -> None:
@@ -2326,8 +2452,13 @@ def verify_core(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_s
         problems.append("journal_differs")
     exp = bundle["expected"]["tables"]  # type: ignore[index]
     got = snap["manifest"]["tables"]  # type: ignore[index]
+    v2 = v2_scope(sorted(exp))
     for t in sorted(exp):
         if t == SEAL_TABLE or t in RECONCILED_TABLES:
+            continue
+        if t in V2_TOGGLE_TABLES:  # switched off by the fixed plan: same row count, invariant below instead
+            if got.get(t, [None])[0] != exp[t][0]:
+                problems.append("row_count_differs:" + t)
             continue
         if lost and t in LOST_RESET_TABLES:  # reset by the fixed plan: same row count, invariants below instead
             if got.get(t, [None])[0] != exp[t][0]:
@@ -2337,6 +2468,11 @@ def verify_core(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_s
             problems.append("content_differs:" + t)
     if lost and lines_of(adm.run(ro_wrap("SELECT (%s)::text;\n" % LOST_INVARIANT_SQL))) != ["true"]:
         problems.append("lost_reset_invariant_failed")
+    if v2:
+        try:
+            adm.run(ro_wrap(V2_INVARIANT_DO + "\n"))
+        except Refused:
+            problems.append("v2_switches_not_off")
     if snap["manifest"]["sequences"] != bundle["expected"]["sequences"]:  # type: ignore[index]
         problems.append("sequences_differ")
     for t in EMPTIED_TABLES:

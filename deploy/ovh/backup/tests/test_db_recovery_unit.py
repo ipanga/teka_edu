@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline unit tests of teka_db_recovery.py (no Docker, no database, no network). Real ssh-keygen for signatures."""
+import hashlib
 import json
 import os
 import re
@@ -26,6 +27,63 @@ def wr(path, data):
 
 
 BROKER_SRC = rd(os.path.join(BK, "teka_db_recovery.py"))
+
+# R61 (Phase 08.2): reviewed allowlist replacing the bare 46b9e7d pin. See test_frozen_migrations_unchanged_by_this_branch.
+FROZEN_COMMIT = "46b9e7d658ce1d95723aea5e09be4308e3840384"
+FROZEN_46B9E7D_COUNT = 48  # every file under src/server/db/migrations at 46b9e7d except meta/_journal.json
+FROZEN_46B9E7D_DIGEST = "d49719f238ab7abde9f1237f861e6e4b13d9a6143707b358e75e0fc0fe1d9a79"  # sha256 of sorted "<sha256> <path>\n"
+FROZEN_46B9E7D_JOURNAL_ENTRIES = 24
+FROZEN_46B9E7D_JOURNAL_DIGEST = "5a6a4d8c57b6006db21321179ef334e6c5aba0952a8e8b0535e7e1426036283e"  # compact sorted JSON of entries[:24]
+FROZEN_V2_ALLOWLIST = {
+    "0024_v2_foundations.sql": "ed142241b7a12394480858e7ad027fcef33b7d608d4045b2b6d253a83708e00e",
+    "0025_v2_pilot.sql": "76d5bdb2a2afc65c758778f637071670d4e365deb6137f30ccc406e01058eeb0",
+    "0026_v2_release.sql": "cfd6a59128d79508d48f7f3c8c60bacdb9824c7fd79bbd38c55e16d05526d147",
+    "0027_v2_calendar_learning_days.sql": "234eded089abcbc3331e6431fc95eb5c6053199c994d2ad96905a48a48b92fab",
+    "0028_v2_resume_and_history.sql": "3d778a768ba19e01b9bbee36a555dc1165b8ed26b22bb922d16b80c820bd44e9",
+    "0029_v2_security_admin.sql": "4866d740ad9db9378c3d87839bd03917f16d9b6a35f05f4e07b4bee62576bb7d",
+    "0030_v2_superadmin_console.sql": "af1283d7fc9dce24091208af3da4f2198a8db7a19b4ae92241c418f59f07c0e1",
+    "0031_v2_not_assessed.sql": "d436cf7c8a191477db9af71436e95079370920cd4de88ad662c57f4abe86034d",
+    "meta/0024_snapshot.json": "077e03a7e69289e86a9d4084cbf7a723585329989ccf7e3c87814bc16d2527a5",
+    "meta/0025_snapshot.json": "825310d716ca5b471c979f810c46e443a15b6f8f00ea39a5b63430ccc2787f00",
+    "meta/0026_snapshot.json": "93b7b22049e14cbea6914e1c4af8baa6021e5d8f6124769e6109ccfb4e845f20",
+    "meta/0027_snapshot.json": "f6b52f3a34e9c7a91c0502be2ddeb3bdd6d7f6ffa30b756c820a6779f8078403",
+    "meta/0028_snapshot.json": "811e304d1322ba5f227467818d8bd3655c44069c9107255bdf6b78763e62d36a",
+    "meta/0029_snapshot.json": "a0039c25fbbe41d9d8e38ce6e13c5e2b19788e6d0e9842f3334e53306aa47c64",
+    "meta/0030_snapshot.json": "f9bf39fd5d1f7ff9062dd2c592d822e508ea90266aa8464887e91018c53e58d7",
+    "meta/0031_snapshot.json": "5dd1933d43b2444fe234274aeba4fee879cc67db66f51a6b89fb020c2f9bb96f",
+    "meta/_journal.json": "9a90af6bcb5952bcb6e4840fcd2f16f5a7535ca8ebf6cc3f6415b5528b6116f3",
+}
+
+
+def migration_tree_digests(mig):
+    have = {}
+    for root, _dirs, files in os.walk(mig):
+        for name in files:
+            path = os.path.join(root, name)
+            have[os.path.relpath(path, mig).replace(os.sep, "/")] = hashlib.sha256(rd(path, "rb")).hexdigest()
+    have["@journal"] = rd(os.path.join(mig, "meta", "_journal.json")) if "meta/_journal.json" in have else ""
+    return have
+
+
+def frozen_migration_problems(have):
+    problems = []
+    frozen = {k: v for k, v in have.items() if k not in FROZEN_V2_ALLOWLIST and k != "@journal"}
+    lines = "".join("%s %s\n" % (frozen[k], k) for k in sorted(frozen))
+    if len(frozen) != FROZEN_46B9E7D_COUNT or hashlib.sha256(lines.encode()).hexdigest() != FROZEN_46B9E7D_DIGEST:
+        problems.append("frozen_set_changed")
+    for rel, sha in sorted(FROZEN_V2_ALLOWLIST.items()):
+        if have.get(rel) != sha:
+            problems.append("v2_changed:" + rel)
+    try:
+        entries = json.loads(have["@journal"])["entries"]
+    except (ValueError, KeyError, TypeError):
+        return problems + ["journal_unreadable"]
+    prefix = json.dumps(entries[:FROZEN_46B9E7D_JOURNAL_ENTRIES], sort_keys=True, separators=(",", ":"))
+    if hashlib.sha256(prefix.encode()).hexdigest() != FROZEN_46B9E7D_JOURNAL_DIGEST:
+        problems.append("journal_prefix_changed")
+    if [e.get("tag") for e in entries[FROZEN_46B9E7D_JOURNAL_ENTRIES:]] != sorted(k[:-4] for k in FROZEN_V2_ALLOWLIST if k.endswith(".sql")):
+        problems.append("journal_v2_tags_changed")
+    return problems
 
 
 def toc(*entries):
@@ -127,10 +185,66 @@ class TestStaticSafety(unittest.TestCase):
         self.assertEqual(b.RESET_TTL_SECONDS, 1800)
 
     def test_frozen_migrations_unchanged_by_this_branch(self):
-        r = subprocess.run(["git", "-C", REPO, "diff", "--name-only", "46b9e7d658ce1d95723aea5e09be4308e3840384", "--", "src/server/db/migrations"],
+        """The broker (d3ac6c4) builds its trusted reference from the exact migrations and claims "no new migration".
+        Introduced as `git diff 46b9e7d -- src/server/db/migrations` must be empty. Phase 08.2 (R61) replaces the pin
+        with an explicit, reviewed allowlist: the 46b9e7d set byte-for-byte (48 files, 0000-0023 + snapshots), the
+        46b9e7d journal entries unchanged as a prefix, and ONLY the reviewed V2 migrations 0024-0031 (+ snapshots and
+        the journal) pinned by sha256. Any other change, addition or removal still fails. The 0030 / 0031 pins equal
+        V2_SUPERADMIN_MIGRATION / V2_NOT_ASSESSED_MIGRATION in scripts/db/production/production-db.ts; all 17 pins
+        are identical at v2-phase07d1-candidate (79bbfdf) and v2-phase08.1-candidate (ddd2baf)."""
+        have = migration_tree_digests(os.path.join(REPO, "src", "server", "db", "migrations"))
+        self.assertEqual(frozen_migration_problems(have), [])
+        # Git cross-check: only the allowlisted paths differ from the frozen commit. It must run, unless the checkout is
+        # declared shallow (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1, set by the CI job); then it is reported as skipped,
+        # never silently passed. The allowlist above does not depend on Git and always runs.
+        r = subprocess.run(["git", "-C", REPO, "diff", "--name-only", FROZEN_COMMIT, "--", "src/server/db/migrations"],
                            capture_output=True, text=True)
-        if r.returncode == 0:
-            self.assertEqual(r.stdout.strip(), "")
+        if r.returncode != 0:
+            if os.environ.get("TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE") == "1":
+                self.skipTest("Git cross-check skipped: shallow clone declared (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1); allowlist checked")
+            self.fail("frozen commit %s not reachable; set TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1 only for a declared shallow clone" % FROZEN_COMMIT[:12])
+        changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
+        self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST))
+
+    def test_frozen_migrations_allowlist_refuses_other_changes(self):
+        """The allowlist check itself, on a copy: a tampered V2 file, an unlisted extra migration, a changed frozen
+        file, a removed V2 file and a rewritten 46b9e7d journal entry are each refused."""
+        mig = os.path.join(REPO, "src", "server", "db", "migrations")
+        self.assertEqual(len(FROZEN_V2_ALLOWLIST), 17)
+        prod = rd(os.path.join(REPO, "scripts", "db", "production", "production-db.ts"))
+        for tag in ("0030_v2_superadmin_console.sql", "0031_v2_not_assessed.sql"):
+            self.assertIn('hash: "%s"' % FROZEN_V2_ALLOWLIST[tag], prod)
+        d = tempfile.mkdtemp(prefix="teka-dbrec-mig.")
+        try:
+            def fresh():
+                t = os.path.join(d, "m")
+                shutil.rmtree(t, ignore_errors=True)
+                shutil.copytree(mig, t)
+                return t
+            self.assertEqual(frozen_migration_problems(migration_tree_digests(fresh())), [])
+            t = fresh()
+            with open(os.path.join(t, "0031_v2_not_assessed.sql"), "a") as fh:
+                fh.write("\n-- x\n")
+            self.assertIn("v2_changed:0031_v2_not_assessed.sql", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            wr(os.path.join(t, "0032_extra.sql"), "SELECT 1;\n")
+            self.assertIn("frozen_set_changed", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            with open(os.path.join(t, "0023_production_purpose.sql"), "a") as fh:
+                fh.write(" ")
+            self.assertIn("frozen_set_changed", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            os.remove(os.path.join(t, "0027_v2_calendar_learning_days.sql"))
+            self.assertIn("v2_changed:0027_v2_calendar_learning_days.sql", frozen_migration_problems(migration_tree_digests(t)))
+            t = fresh()
+            j = json.loads(rd(os.path.join(t, "meta", "_journal.json")))
+            j["entries"][3]["when"] += 1
+            wr(os.path.join(t, "meta", "_journal.json"), json.dumps(j, indent=2))
+            probs = frozen_migration_problems(migration_tree_digests(t))
+            self.assertIn("journal_prefix_changed", probs)
+            self.assertIn("v2_changed:meta/_journal.json", probs)
+        finally:
+            shutil.rmtree(d)
 
 
 class TestRecords(unittest.TestCase):
@@ -380,6 +494,31 @@ class TestArchiveInventory(unittest.TestCase):
         with self.assertRaises(b.Refused):
             b.select_archive_data(toc(*(self.good() + ["17; 0 1 TABLE DATA other x teka_migrator"])), self.T, self.S)
 
+    def test_v2_archive_entries_against_v1_and_v2_references(self):
+        """R61 (Phase 08.2): the data scope now includes the reviewed V2 schemas. A V1 reference still refuses every V2
+        entry (it is not in the reference inventory: V1 archives keep every refusal); a V2 reference accepts exactly its
+        V2 entries; a schema outside the reviewed scope stays refused by the native TOC filter."""
+        for schema in b.V2_SCHEMAS:
+            with self.subTest(schema):
+                with self.assertRaises(b.Refused) as c:
+                    b.select_archive_data(toc(*(self.good() + ["18; 0 16500 TABLE DATA %s t teka_migrator" % schema])), self.T, self.S)
+                self.assertEqual(c.exception.code, "archive_table_data_not_in_reference")
+                with self.assertRaises(b.Refused) as c:
+                    b.select_archive_data(toc(*(self.good() + ["19; 0 0 SEQUENCE SET %s s_id_seq teka_migrator" % schema])), self.T, self.S)
+                self.assertEqual(c.exception.code, "archive_sequence_not_in_reference")
+        v2 = ["18; 0 16500 TABLE DATA teka_v2_pilot lesson_attempt teka_migrator", "19; 0 0 SEQUENCE SET teka_v2 s_id_seq teka_migrator"]
+        self.assertEqual(b.select_archive_data(toc(*(self.good() + v2)), self.T + ["teka_v2_pilot.lesson_attempt"], self.S + ["teka_v2.s_id_seq"]),
+                         self.good() + v2)
+        for bad in ("18; 0 16500 TABLE DATA teka_v3 x teka_migrator", "18; 0 16500 TABLE DATA teka_v2x x teka_migrator",
+                    "18; 0 16500 TABLE DATA Teka_v2 x teka_migrator"):
+            with self.assertRaises(b.Refused) as c:
+                b.select_archive_data(toc(*(self.good() + [bad])), self.T, self.S)
+            self.assertEqual(c.exception.code, "archive_data_entry_refused", bad)
+        for name in ("teka_v2.x", "teka_superadmin.x", "public.x"):
+            self.assertTrue(b.QUALIFIED.match(name), name)
+        for name in ("teka_v3.x", "teka_v2x.x", "pg_catalog.x", "teka_v2.X"):
+            self.assertFalse(b.QUALIFIED.match(name), name)
+
     def test_owner_runs(self):
         e = [(1, "FUNCTION public f() teka_migrator", "teka_migrator"), (2, "FUNCTION public g() teka_authz", "teka_authz"),
              (3, "ACL public FUNCTION g() teka_authz", "teka_authz"), (4, "ACL - SCHEMA public pg_database_owner", "pg_database_owner"),
@@ -427,7 +566,12 @@ class TestAdoptScript(unittest.TestCase):
         self.assertLess(pos("INSERT INTO public.database_purpose"), pos("\\copy \"public\".\"child_profile\""))
         self.assertLess(pos("\\copy \"public\".\"child_profile\""), pos("$teka_m$"))
         self.assertLess(pos("$teka_m$"), pos("teka-recovery-reconcile/2"))
-        self.assertLess(pos("teka-recovery-reconcile/2"), pos("$teka_inv$"))
+        self.assertLess(pos("teka-recovery-reconcile/2"), pos("teka-recovery-reconcile/3 V2 part"))
+        self.assertLess(pos("teka-recovery-reconcile/3 V2 part"), pos("$teka_inv$"))
+        self.assertNotIn("$teka_v2inv$", s)  # a V1 inventory: no V2 invariant (the V2 part is a no-op there)
+        self.assertLess(pos("$teka_v2g$"), pos("SET ROLE teka_authz;"))
+        self.assertLess(pos("REVOKE CREATE ON SCHEMA public"), pos("$teka_v2r$"))
+        self.assertLess(pos("$teka_v2r$"), pos("$teka_final$"))
         self.assertLess(pos("$teka_inv$"), pos("-- trusted post"))  # invariants proven before ENABLE RLS exists
         self.assertLess(pos("-- trusted post"), pos("-- trusted acl"))
         self.assertLess(pos("-- trusted acl"), pos("REVOKE CREATE ON SCHEMA public"))
@@ -467,6 +611,134 @@ class TestAdoptScript(unittest.TestCase):
         self.assertNotIn("TR099", prod)
         self.assertNotIn("pg_sleep", prod)
         self.assertEqual(b.Env({"TEKA_DBREC_TEST_INJECT": "fail:10"}.copy() if False else {}).injection(), ("", -1, 0))
+
+
+class TestV2Scope(unittest.TestCase):
+    """R61 (Phase 08.2): V2 tables are adopted, classified exhaustively, and the V2 switches are always turned off."""
+    MIG = os.path.join(REPO, "src", "server", "db", "migrations")
+    FULL = tuple(sorted(b.V2_KEPT_TABLES + b.V2_TOGGLE_TABLES))
+
+    def v2_tables_from_migrations(self):
+        out = set()
+        for name in sorted(os.listdir(self.MIG)):
+            if re.match(r"^00(2[4-9]|3[01])_.*\.sql$", name):
+                for m in re.finditer(r'CREATE TABLE (?:IF NOT EXISTS )?"?([a-z_0-9]+)"?\."?([a-z_0-9]+)"?', rd(os.path.join(self.MIG, name))):
+                    out.add("%s.%s" % m.groups())
+        return out
+
+    def test_classification_is_exactly_the_v2_migrations(self):
+        self.assertEqual(set(self.FULL), self.v2_tables_from_migrations())
+        self.assertEqual(len(self.FULL), len(set(self.FULL)))
+        self.assertFalse(set(b.V2_KEPT_TABLES) & set(b.V2_TOGGLE_TABLES))
+
+    def test_switches_off_names_every_reviewed_boolean_switch(self):
+        """Every boolean column of the three runtime_toggle tables (as created by 0024-0026) is set false by the plan.
+        A later added switch is caught at run time by V2_INVARIANT_DO (TR052), never left on."""
+        for t in b.V2_TOGGLE_TABLES:
+            schema = t.split(".")[0]
+            body = None
+            for name in sorted(os.listdir(self.MIG)):
+                m = re.search(r"CREATE TABLE %s\.runtime_toggle \((.*?)\n\);" % schema, rd(os.path.join(self.MIG, name)), re.S) if name.endswith(".sql") else None
+                if m:
+                    body = m.group(1)
+            self.assertIsNotNone(body, t)
+            cols = re.findall(r"^\s+([a-z_]+) boolean ", body, re.M)
+            self.assertTrue(cols, t)
+            upd = re.search(r"UPDATE %s SET ([^;]*);" % re.escape(t), b.V2_RECONCILE_SQL).group(1)
+            self.assertEqual(sorted(re.findall(r"([a-z_]+) = false", upd)), sorted(cols), t)
+        self.assertIn("TR052", b.V2_INVARIANT_DO)
+        self.assertIn("atttypid = 'pg_catalog.bool'::pg_catalog.regtype", b.V2_INVARIANT_DO)
+
+    def test_switch_table_shape_is_the_reviewed_one(self):
+        """Review MINOR-4: TR053 refuses a switch table whose columns (name:type) differ from the reviewed shape, so a
+        renamed, retyped or non-boolean switch is never left on. The reviewed shapes equal the migrations."""
+        types = {"boolean": "boolean", "smallint": "smallint", "timestamp with time zone": "timestamp with time zone"}
+        for schema, want in b.V2_TOGGLE_COLUMNS:
+            body = None
+            for name in sorted(os.listdir(self.MIG)):
+                if name.endswith(".sql"):
+                    m = re.search(r"CREATE TABLE %s\.runtime_toggle \((.*?)\n\);" % schema, rd(os.path.join(self.MIG, name)), re.S)
+                    body = m.group(1) if m else body
+            cols = sorted("%s:%s" % (c, types[t]) for c, t in re.findall(r"^\s+([a-z_]+) (boolean|smallint|timestamp with time zone)\b", body, re.M))
+            self.assertEqual(",".join(cols), want, schema)
+        self.assertEqual(sorted(x[0] for x in b.V2_TOGGLE_COLUMNS), sorted(t.split(".")[0] for t in b.V2_TOGGLE_TABLES))
+        self.assertIn("ERRCODE = 'TR053'", b.V2_INVARIANT_DO)
+        self.assertNotIn("@V2_TOGGLE_COLUMNS@", b.V2_INVARIANT_DO)
+        self.assertLess(b.V2_INVARIANT_DO.index("TR053"), b.V2_INVARIANT_DO.index("TR052"))
+        self.assertIn("format_type(a.atttypid, a.atttypmod)", b.V2_INVARIANT_DO)
+
+    def test_scope_sets_and_fail_closed(self):
+        v1 = ["public.child_profile", "drizzle.__drizzle_migrations"]
+        self.assertEqual(b.v2_scope(v1), ())
+        no_sa = [t for t in self.FULL if not t.startswith("teka_superadmin.")]
+        self.assertEqual(b.v2_scope(v1 + no_sa), ("teka_v2", "teka_v2_pilot", "teka_v2_release"))
+        self.assertEqual(b.v2_scope(v1 + list(self.FULL)), b.V2_SCHEMA_SETS[2])
+        cases = {
+            "v2_schema_set_unreviewed": v1 + [t for t in self.FULL if not t.startswith("teka_v2_release.")],
+            "v2_table_unclassified": v1 + list(self.FULL) + ["teka_v2_pilot.session_token"],
+        }
+        for code, tables in cases.items():
+            with self.assertRaises(b.Refused) as c:
+                b.v2_scope(tables)
+            self.assertEqual(c.exception.code, code)
+        with self.assertRaises(b.Refused) as c:
+            b.v2_scope(v1 + [t for t in self.FULL if t != "teka_v2.runtime_toggle"])
+        self.assertEqual((c.exception.code, c.exception.detail), ("v2_table_unclassified", "runtime_toggle_missing"))
+
+    def test_plan_part_is_conditional_and_refuses_unreviewed_sets(self):
+        sql = b.V2_RECONCILE_SQL
+        self.assertIn("IF s = '{}'::text[] THEN\n    RETURN;", sql)
+        self.assertIn("ERRCODE = 'TR031'", sql)
+        for t in b.V2_TOGGLE_TABLES:
+            self.assertIn("UPDATE %s SET" % t, sql)
+        self.assertEqual(len(re.findall(r"^\s*(UPDATE|DELETE|INSERT|TRUNCATE)\b", sql, re.M)), 3)  # only the three switch rows
+        self.assertTrue(b.PLAN_SQL[b.PLAN_ID_LOST].startswith(b.RECONCILE_SQL_V1 + b.V2_RECONCILE_SQL))
+
+    def test_definer_grants_are_scoped_and_revoked(self):
+        self.assertIn("GRANT USAGE, CREATE ON SCHEMA %I TO teka_authz, teka_editor", b.V2_DEFINER_GRANT_DO)
+        self.assertIn("REVOKE USAGE, CREATE ON SCHEMA %I FROM teka_authz, teka_editor", b.V2_DEFINER_REVOKE_DO)
+        for d in (b.V2_DEFINER_GRANT_DO, b.V2_DEFINER_REVOKE_DO):
+            self.assertIn("('teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release')", d)
+            self.assertNotIn("public", d)
+
+
+class TestAdoptScriptV2(TestAdoptScript):
+    def setUp(self):
+        super().setUp()
+        inv = self.bundle["inventory"]
+        tables = sorted(inv["tables"] + list(TestV2Scope.FULL))
+        inv["tables"] = tables
+        inv["copy_columns"] = {t: ["id"] for t in tables}
+        self.bundle["expected"]["tables"] = {t: [1, "a" * 64] for t in tables}
+        self.bundle["data"] = {t: {"file": "data/%03d.bin" % i} for i, t in enumerate(tables)}
+
+    def test_v2_order(self):
+        s = self.script()
+        pos = lambda needle: s.index(needle)  # noqa: E731
+        self.assertLess(pos("INSERT INTO public.database_purpose"), pos('\\copy "teka_v2_pilot"."lesson_attempt"'))
+        self.assertLess(pos('\\copy "teka_v2_pilot"."lesson_attempt"'), pos("$teka_m$"))
+        self.assertLess(pos("teka-recovery-reconcile/3 V2 part"), pos("$teka_v2inv$"))
+        self.assertLess(pos("$teka_v2inv$"), pos("$teka_inv$"))
+        self.assertLess(pos("$teka_v2inv$"), pos("-- trusted post"))
+        self.assertIn('DO $teka_m$ DECLARE n bigint; h text; BEGIN SELECT pg_catalog.count(*)::bigint', s)
+        self.assertIn('FROM "teka_v2_release"."runtime_toggle" x', s)  # content of the switches is proven BEFORE the plan
+
+    def test_v2_unclassified_or_partial_refused(self):
+        for extra, code in ((["teka_v2.unknown_table"], "v2_table_unclassified"),):
+            t = sorted(self.bundle["inventory"]["tables"] + extra)
+            self.bundle["inventory"]["tables"] = t
+            self.bundle["inventory"]["copy_columns"] = {x: ["id"] for x in t}
+            self.bundle["expected"]["tables"] = {x: [1, "a" * 64] for x in t}
+            self.bundle["data"] = {x: {"file": "data/%03d.bin" % i} for i, x in enumerate(t)}
+            with self.assertRaises(b.Refused) as c:
+                self.script()
+            self.assertEqual(c.exception.code, code)
+
+    def test_order_and_single_transaction(self):
+        s = self.script()
+        self.assertIn("$teka_v2inv$", s)
+        self.assertEqual(s.count("\nBEGIN TRANSACTION"), 1)
+        self.assertEqual(s.count("COMMIT;"), 1)
 
 
 class TestEnvAndPrivacy(unittest.TestCase):
@@ -614,6 +886,25 @@ class TestGenerationsAndReceipts(unittest.TestCase):
             b.generation_binds(gen, self.auth_sha, dict(self.auth, target=dict(self.auth["target"], nonce="d" * 32)), "1" * 64)
         with self.assertRaises(b.Refused):
             b.generation_binds(gen, "b" * 64, self.auth, "1" * 64)
+
+    def test_retired_plan_ids_fail_closed_with_their_own_code(self):
+        """Review MINOR-3 (Phase 08.2): a generation or an S2 naming a pre-08.2 plan id is refused as retired; a retired
+        generation still counts as blocking for any new adoption (fail closed)."""
+        for retired in b.RETIRED_PLAN_IDS:
+            with self.subTest(retired):
+                shutil.rmtree(os.path.join(self.e.state_dir, "consumed"), ignore_errors=True)
+                os.makedirs(os.path.join(self.e.state_dir, "consumed"), 0o700)
+                self.make(plan_id=retired, plan_sha256="5" * 64)
+                with self.assertRaises(b.Refused) as c:
+                    b.load_generation(self.e, self.auth_sha)
+                self.assertEqual(c.exception.code, "generation_of_retired_plan")
+                self.assertEqual(b.other_generations(self.e, "b" * 64), [self.auth_sha[:12]])
+                for check in (lambda t: b.check_target_record(t, b.parse_utc("2026-11-19T10:30:00Z", "x")), b.check_target_shape):
+                    with self.assertRaises(b.Refused) as c:
+                        check(dict(self.auth, plan_id=retired))
+                    self.assertEqual(c.exception.code, "authorization_of_retired_plan")
+        self.assertNotIn(b.PLAN_ID, b.RETIRED_PLAN_IDS)
+        self.assertNotIn(b.PLAN_ID_LOST, b.RETIRED_PLAN_IDS)
 
     def test_outcome_must_belong_to_its_generation(self):
         g = self.make()

@@ -255,6 +255,7 @@ class QualityPolicy(unittest.TestCase):
         for needle in ("python3 -I deploy/ovh/web/tests/test_teka_release.py",
                        "python3 -I deploy/ovh/web/tests/test_workflows.py",
                        "python3 -I deploy/ovh/backup/tests/run_all.py", "--with-network-suites",
+                       'TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE: "1"',
                        "--network none --hostname vps-test", "/src/deploy/ovh/web/tests/test-teka-release.sh",
                        "bash -n"):
             self.assertIn(needle, ops)

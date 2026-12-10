@@ -317,7 +317,14 @@ below is authorised by this document: each needs the owner's own act and, for th
    (zip digest = GitHub's, safe extraction, full bundle verification, rehearsal refused).
 2. **Mac, write the record** with live read-only GitHub checks made with the owner's own token
    (`GH_TOKEN=$(gh auth token)`):
-   `python3 -I deploy/ovh/web/teka_release.py write-offline-approval <new dir> --sha <sha> --repo <owner>/<repo> --candidate-zip candidate.zip --artifact-id <id> --artifact-digest sha256:<digest> --candidate-run-id <run> --candidate-run-attempt <n> --quality-run-id <run> --quality-run-attempt <n> --target-hostname vps-fd370808 --web-operations load,deploy --valid-hours <1..24> --signer-fingerprint SHA256:<ssh-keygen -lf key.pub> --statement "J'approuve la mise en production de <first 12 hex>" --web-archive-sha256 <hex> --web-image-id sha256:<…> --migrator-archive-sha256 <hex> --migrator-image-id sha256:<…> --ruleset-id 27648102`.
+   `python3 -I deploy/ovh/web/teka_release.py write-offline-approval <new dir> --sha <sha> --repo <owner>/<repo> --candidate-zip candidate.zip --artifact-id <id> --artifact-digest sha256:<digest> --candidate-run-id <run> --candidate-run-attempt <n> --quality-run-id <run> --quality-run-attempt <n> --target-hostname vps-fd370808 --web-operations load,deploy --valid-hours <1..24> --signer-fingerprint SHA256:<ssh-keygen -lf key.pub> --statement "J'approuve la mise en production de <first 12 hex>" --web-archive-sha256 <hex> --web-image-id sha256:<…> --migrator-archive-sha256 <hex> --migrator-image-id sha256:<…> --ruleset-id 27648102 --release-scope first-ovh-production`.
+   **Later release (R45, Phase 08.2; kit change NOT installed on WEB, NOT authorized; needs the owner's dated P1
+   amendment, `docs/v2-phase08/readiness/RELEASE-MODE-PROPOSAL.md`).** Same command with
+   `--release-scope subsequent-ovh-production --replaces-release <sha of the current release> --replaces-image <its
+   image ID> --expected-final-tag <last migration of this release, e.g. 0031_v2_not_assessed>`, the first two read by
+   the owner from WEB `status` ("recorded current: teka image=… release=…"), and a statement naming the first 12 hex
+   of **both** commits. `--expected-final-tag` is required for this scope (optional for the first scope) and signed. `--release-scope` is required (never defaulted). The writer
+   also requires GitHub's compare to say the new commit is strictly **ahead** of the replaced release (behind 0).
    It refuses unless all of the following hold:
    - The release branch head is **exactly that SHA** under the ruleset above.
    - The three required checks are GitHub's **latest** GitHub Actions check runs of each name on the SHA
@@ -353,6 +360,28 @@ below is authorised by this document: each needs the owner's own act and, for th
 atomic `mkdir` before the mutation and are never removed: not by a refusal, a failure, an automatic restore (exit 3 / 4)
 or `rollback`. After a rollback the same approval cannot deploy again. The route is refused once a Teka release is
 recorded as current (first release only).
+
+**Release scope (R45, Phase 08.2, local change; same not-authorized status as above).** The signed record carries
+`release_scope`. After verification, under the lock, at `load` **and again** at `deploy`, the tool compares it with
+`releases/current`:
+- `first-ovh-production`: refused once a Teka release is current (unchanged behaviour);
+- `subsequent-ovh-production`: refused unless `current` is exactly `replaces.release_sha` / `replaces.web_image_id`.
+  A record therefore cannot be replayed onto another state (after a later deploy or a rollback it no longer matches),
+  and it still lasts at most 24 h and is single-use per action.
+- **After a rollback to legacy** (no Teka release recorded as current any more), the only scope that matches the host
+  is `first-ovh-production` again. A first-scope record then becomes valid for a new release, but only as a **fresh
+  record with a fresh owner signature**: any earlier first-scope record is already consumed (single use) or expired.
+
+**Signed final migration tag (R45 review MINOR-1).** `expected_final_tag` is recorded at `load` in the evidence as
+`EXPECTED_FINAL_TAG` (`none` when the record has none) and checked again at `deploy` against the re-verified record.
+`teka-dbops.sh migrator <sha> … -- migrate …` then refuses, before any container starts, unless the operator-typed
+arguments carry exactly one `--expect-final-tag` equal to it; subsequent-scope evidence without it is refused. Other
+`run.ts` commands are unaffected; evidence without the key keeps `run.ts`'s own required `--expect-final-tag` check.
+`rollback` is unchanged and never gated by the scope (one level only: after a later release, the target is the
+release it replaced). If a record expires between `migrate` and `deploy`, the owner signs a fresh record for the same
+commit, dry-runs and repeats `load` (an already loaded commit is accepted again), re-runs `verify`, then `deploy`;
+`migrate` is not re-run. Rehearsed locally with the real tool, verifier and signatures on fictional bundles:
+`deploy/ovh/web/tests/rehearse-r45/run.sh`.
 
 The order of operations is fixed:
 - A real `load`, `deploy` or `rollback` takes `releases/.lock` **before** it reads the authoritative state. That state

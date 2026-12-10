@@ -187,6 +187,32 @@ migrator_image() { # sha confirm-prefix confirm -> prints the verified migrator 
   printf '%s' "$mig"
 }
 
+# R45 review MINOR-1: an offline approval may SIGN the last migration its release may apply (EXPECTED_FINAL_TAG in the
+# load evidence; required for the subsequent scope). `migrate` then needs exactly one operator-typed --expect-final-tag
+# equal to it. Evidence without the key (GitHub mode, or the first-scope records that predate it) keeps run.ts's own
+# required --expect-final-tag as the only check. Every other run.ts command is unaffected.
+final_tag_gate() { # evidence-file (uses PASS)
+  local ev=$1 want a got="" n=0 i
+  if kv_has "$ev" EXPECTED_FINAL_TAG; then
+    want=$(kv_get "$ev" EXPECTED_FINAL_TAG) || die "evidence EXPECTED_FINAL_TAG invalid"
+    [ "$want" = none ] || [[ "$want" =~ ^[0-9]{4}_[a-z0-9_]{1,64}$ ]] || die "evidence EXPECTED_FINAL_TAG invalid"
+  else
+    [ "$(kv_get "$ev" RELEASE_SCOPE || true)" != subsequent-ovh-production ] \
+      || die "subsequent-release evidence lacks the signed EXPECTED_FINAL_TAG"
+    want=none
+  fi
+  [ "$want" != none ] && [ "${PASS[0]}" = migrate ] || return 0
+  for ((i = 1; i < ${#PASS[@]}; i++)); do
+    a=${PASS[$i]}
+    case "$a" in
+      --expect-final-tag) n=$((n + 1)); got=${PASS[$((i + 1))]:-}; i=$((i + 1)) ;;
+      --expect-final-tag=*) n=$((n + 1)); got=${a#--expect-final-tag=} ;;
+    esac
+  done
+  [ "$n" = 1 ] || die "migrate needs exactly one --expect-final-tag (the approval signs $want)"
+  [ "$got" = "$want" ] || die "--expect-final-tag $got differs from the tag the owner signed for this release ($want): nothing ran"
+}
+
 secrets_ok() {
   local n f
   trusted "$SECRETS" || die "secrets/ must be operator-owned and not group/world writable"
@@ -305,6 +331,7 @@ case "$CMD" in
     secrets_ok
     [ "$DRY_RUN" = 1 ] || take_lock   # before reading the authoritative evidence
     MIG=$(migrator_image "$sha" "$prefix" "$confirm")
+    [ "$CMD" != migrator ] || final_tag_gate "$STATE/approved/$sha.env"
     vars=(TEKA_MIGRATOR_IMAGE="$MIG" TEKA_SECRETS_DIR="$SECRETS" TEKA_EXPECTED_SYSTEM_IDENTIFIER="$sysid")
     if [ "$CMD" = v2-operator ]; then
       keypin=$(conf_get V2_APPROVER_KEY_SHA256); is_hex64 "$keypin" || die "V2_APPROVER_KEY_SHA256 must be 64 lowercase hex"

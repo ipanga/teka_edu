@@ -2,6 +2,13 @@
 """Cross-cluster FENCED recovery lab (local Docker only, two disposable OFFLINE PostgreSQL 17.11 clusters).
 
   python3 -I integration_recovery_docker.py --work <scratch dir> --node-modules <dir with drizzle-orm, pg, esbuild>
+      [--rollback-0031 --tree-0030 <reviewed 0030 migrations dir>]
+
+V2 (Phase 08.2, R61): on a tree with 0024-0031 the source also holds FICTIONAL V2 learner rows (scripts/v2/
+phase05c-rehearsal/v2-learner-seed.sql, superuser + replica mode, as the R10 upgrade rig) and every V2 switch ON; the
+adopted target must hold the V2 content byte-equal and every V2 switch OFF. --rollback-0031: the source is taken
+back to 0030 with docs/v2-phase07d1/player/rollback-0031.sql (as teka_migrator) before the fence; the current tree is
+then refused (hold_release_journal_differs) and the bundle is built from --tree-0030.
 
 SOURCE cluster S: teka_production built by the REAL repository code (migrator, accepted curriculum, productionSeal;
 recovery_source_seed.ts bundled with the repository's esbuild, run in an offline node container on S's loopback),
@@ -26,6 +33,11 @@ REPO = os.path.abspath(os.path.join(BK, "..", "..", ".."))
 BROKER = os.path.join(BK, "teka_db_recovery.py")
 REHEARSAL = os.path.join(BK, "teka_restore_rehearsal.py")
 FIXTURE = os.path.join(HERE, "fixtures", "recovery_source_data.sql")
+V2_SEED = os.path.join(REPO, "scripts", "v2", "phase05c-rehearsal", "v2-learner-seed.sql")
+ROLLBACK_0031 = os.path.join(REPO, "docs", "v2-phase07d1", "player", "rollback-0031.sql")
+V2_SWITCHES = ("SELECT (SELECT published_read OR staff_draft_read OR family_enrollment_write FROM teka_v2.runtime_toggle)::text || '|' || "
+               "(SELECT staff_editorial OR family_read OR family_progress FROM teka_v2_pilot.runtime_toggle)::text || '|' || "
+               "(SELECT family_read OR family_progress FROM teka_v2_release.runtime_toggle)::text")
 SEED_TS = os.path.join(REPO, "tests", "recovery", "recovery_source_seed.ts")
 IMAGE_ID = "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27"
 PY = sys.executable
@@ -102,6 +114,14 @@ OUTPUTS = []
 
 def main(argv):
     work = os.path.abspath(argv[argv.index("--work") + 1])
+    rollback_0031 = "--rollback-0031" in argv
+    tree = os.path.join(REPO, "src", "server", "db", "migrations")
+    chain = broker.migration_chain(tree)
+    v2 = len(chain) > 24
+    bundle_tree = os.path.abspath(argv[argv.index("--tree-0030") + 1]) if rollback_0031 else tree
+    if rollback_0031:
+        c30 = broker.migration_chain(bundle_tree)
+        assert [x[:3] for x in c30] == [x[:3] for x in chain[:31]] and len(c30) == 31, "--tree-0030 is not the current tree up to 0030"
     nm = os.path.abspath(argv[argv.index("--node-modules") + 1])
     os.makedirs(work, mode=0o700, exist_ok=True)
     root = os.path.join(work, "dbrec-it-" + secrets.token_hex(3))
@@ -160,14 +180,35 @@ def main(argv):
                                or "lab identity missing or malformed" in o.get("err", "")) for rc, o in refusals) and relations() == "0",
               [(rc, o.get("err", "")[-80:]) for rc, o in refusals])
         rc, out = seed("base")
-        check("source: REAL migrator (24), accepted curriculum, productionSeal -> canonical_production",
-              rc == 0 and out.get("migrated", {}).get("total") == 24 and out.get("seal") == "sealed" and out.get("class") == "canonical_production", out)
+        check("source: REAL migrator (%d, the tree's journal), accepted curriculum" % len(chain) + ", productionSeal -> canonical_production",
+              rc == 0 and out.get("migrated", {}).get("total") == len(chain) and out.get("seal") == "sealed" and out.get("class") == "canonical_production", out)
         r = sh(S.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(FIXTURE, "rb").read())
         check("source: synthetic households / staff / sessions with every guard live", r.returncode == 0, r.stderr.decode()[-200:])
         rc, out = seed("editorial")
         check("source: production owner_acceptance + attestation via the reviewed definers; progress via the app's inserts",
               rc == 0 and out.get("decision") == "owner_acceptance" and out.get("scope") == "canonical_production"
               and out.get("counts", {}).get("attestation") == 1 and out.get("counts", {}).get("learning_session") == 1, out)
+        if v2:
+            seed_sql = open(V2_SEED).read()
+            if rollback_0031:  # rollback-0031.sql refuses while not-assessed records exist (documented down-script rule)
+                a = seed_sql.index("insert into teka_v2_pilot.attempt_not_assessed")
+                seed_sql = seed_sql[:a] + seed_sql[seed_sql.index(";", a) + 1:]
+            r = sh(S.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1", "-v", "hid=d0000000-0000-4000-8000-000000000002",
+                                    "-v", "cid=f0000000-0000-4000-8000-000000000003", "-v", "uid=a0000000-0000-4000-8000-000000000002"], data=seed_sql.encode())
+            check("source V2: fictional learner rows (release chain, 2 pilot households, 2 enrolments, attempts + events)", r.returncode == 0,
+                  r.stderr.decode()[-200:])
+            on = ("BEGIN; SET LOCAL session_replication_role = replica; UPDATE teka_v2.runtime_toggle SET published_read = true, family_enrollment_write = true; "
+                  "UPDATE teka_v2_pilot.runtime_toggle SET family_read = true, family_progress = true; "
+                  "UPDATE teka_v2_release.runtime_toggle SET family_read = true, family_progress = true; COMMIT;")
+            check("source V2: every family switch ON at the source", S.q("teka_production", on) == "" and S.q("teka_production", V2_SWITCHES) == "true|true|true")
+            check("source V2: attempts and events present",
+                  S.q("teka_production", "SELECT (SELECT count(*) FROM teka_v2_pilot.lesson_attempt) || '|' || (SELECT count(*) FROM teka_v2_pilot.attempt_event) "
+                      "|| '|' || (SELECT count(*) FROM teka_v2_release.pilot_household)") == "2|5|2")
+        if rollback_0031:
+            r = sh(S.psql_argv(user="teka_migrator") + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(ROLLBACK_0031, "rb").read())
+            check("source: rollback-0031.sql applied as teka_migrator (journal ends at 0030, attempt_not_assessed gone)",
+                  r.returncode == 0 and S.q("teka_production", "SELECT count(*) || '|' || max(created_at) FROM drizzle.__drizzle_migrations") == "31|%d" % c30[-1][2]
+                  and S.q("teka_production", "SELECT to_regclass('teka_v2_pilot.attempt_not_assessed') IS NULL") == "t", r.stderr.decode()[-200:])
         s_sysid = S.sysid()
         TIMINGS["source_build_seconds"] = round(time.monotonic() - t0, 1)
 
@@ -293,7 +334,13 @@ def main(argv):
         def build(p, psig, archive, tf, tfs, out_dir):
             return run_broker(env, "build-bundle", "--point=" + p, "--point-sig=" + psig, "--archive=" + archive, "--t-dump=" + t_dump,
                               "--t-dump-sig=" + t_dump_sig, "--t-final=" + tf, "--t-final-sig=" + tfs,
-                              "--migrations=" + os.path.join(REPO, "src/server/db/migrations"), "--out=" + out_dir)
+                              "--migrations=" + mig, "--out=" + out_dir)
+        if rollback_0031:
+            mig = tree
+            rc, out, ref = build(point, point_sig, plain2, t_final, t_final_sig, os.path.join(files, "bundle-0031-tree"))
+            check("rollback-0031: a bundle from the CURRENT (0031) tree is refused (journal ends at 0030)",
+                  rc == 3 and ref == "hold_release_journal_differs", ref)
+        mig = bundle_tree
         rc, out, ref = build(point, point_sig, plain2, t_final, t_final_sig, bundle)
         TIMINGS["bundle_seconds"] = round(time.monotonic() - t0, 1)
         check("bundle: reference from the exact migrations == source catalog; archive inventory exact; quarantine content == S1", rc == 0, ref or out[-300:])
@@ -473,6 +520,23 @@ def main(argv):
                   "curriculum_revision", "lesson_slot"):
             sql = "SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM %s x" % t
             check("content preserved exactly: %s" % t, src_digest(sql) == q(sql) and not q(sql).startswith("ERROR"))
+        if v2:
+            v2_tables = sorted(t for t in broker.V2_KEPT_TABLES if not (rollback_0031 and t == "teka_v2_pilot.attempt_not_assessed"))
+            for t in v2_tables:
+                sql = "SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM %s x" % t
+                check("V2 content preserved exactly: %s" % t, src_digest(sql) == q(sql) and not q(sql).startswith("ERROR"))
+            check("V2: the learner rows arrived (2 attempts, 5 events, 2 enrolments, 2 pilot households)",
+                  q("SELECT (SELECT count(*) FROM teka_v2_pilot.lesson_attempt) || '|' || (SELECT count(*) FROM teka_v2_pilot.attempt_event) || '|' || "
+                    "(SELECT count(*) FROM teka_v2.child_grade_enrollment) || '|' || (SELECT count(*) FROM teka_v2_release.pilot_household)") == "2|5|2|2")
+            check("V2: every switch OFF on the target (source had them ON); one singleton row each",
+                  src_digest(V2_SWITCHES) == "true|true|true" and q(V2_SWITCHES) == "false|false|false"
+                  and q("SELECT (SELECT count(*) FROM teka_v2.runtime_toggle) + (SELECT count(*) FROM teka_v2_pilot.runtime_toggle) + "
+                        "(SELECT count(*) FROM teka_v2_release.runtime_toggle)") == "3")
+            check("V2: no CREATE / USAGE left on a V2 schema for teka_authz / teka_editor",
+                  q("SELECT count(*) FROM pg_namespace n, (VALUES ('teka_authz'), ('teka_editor')) r(role) WHERE n.nspname LIKE 'teka\\_%' "
+                    "AND (has_schema_privilege(r.role, n.oid, 'CREATE') OR has_schema_privilege(r.role, n.oid, 'USAGE'))") == "0")
+            check("V2: journal on the target == the bundle tree (%d migrations)" % len(broker.migration_chain(bundle_tree)),
+                  q("SELECT count(*) FROM drizzle.__drizzle_migrations") == str(len(broker.migration_chain(bundle_tree))))
         # Mail: history kept; the jobs active at the fence finished natively, never re-sent nor re-queued.
         hist = ("SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM mail_outbox x "
                 "WHERE id NOT IN ('61000000-0000-4000-8000-000000000001', '61000000-0000-4000-8000-000000000002')")

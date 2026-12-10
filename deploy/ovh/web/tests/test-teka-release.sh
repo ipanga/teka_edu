@@ -424,13 +424,23 @@ migrator_config_digest=$4
 migrator_manifest_digest=$5
 offline_approval_sha256=${8:-$OFFH}
 rehearsal=${7:-false}
+release_scope=first-ovh-production
 release_sha=$1
+replaces_image=none
+replaces_release=none
+expected_final_tag=none
 web_archive_sha256=$(h 8 64)
 web_config_digest=$2
 web_manifest_digest=$3
 web_operation=load
 OFFLINE
   rm -f "$F/verifier.exit" "$F/verifier.exit.load" "$F/verifier.exit.deploy"
+}
+osub() { # sha web_id web_man mig_id mig_man record-hash replaced-release replaced-image [scope] [final tag]: a subsequent-scope record
+  ooutputs "$1" "$2" "$3" "$4" "$5" true false "$6"
+  sed -i -e "s/^release_scope=.*/release_scope=${9:-subsequent-ovh-production}/" -e "s/^replaces_release=.*/replaces_release=$7/" \
+    -e "s/^replaces_image=.*/replaces_image=$8/" -e "s/^expected_final_tag=.*/expected_final_tag=${10:-0031_v2_not_assessed}/" \
+    "$F/verifier.offline.outputs"
 }
 oo_for() { cp "$F/verifier.offline.outputs" "$F/verifier.offline.outputs.$1"; } # pin the current outputs to record $1
 oload() { rel load "$IN/$1" "$1" "--offline-approval-sha256=${2:-$OFFH}" ${3:-}; }
@@ -526,6 +536,114 @@ ooutputs "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" true false "$OFFH2
 oload "$SHA_B" "$OFFH2"; ok "offline load refused once a Teka release is current" [ "$RC" = 1 ]
 ok "scope message" has "FIRST OVHcloud release only"; ok "not consumed" [ ! -e "$C/$OFFH2.load" ]
 end_scenario offline-scope
+
+# ---------------------------------------------------------------------------------------------- R45 subsequent scope
+# Phase 08.2: a later release by the signed route. The record names the exact release (and web image) it replaces; the
+# tool admits it only while that release is the recorded current one, at load AND at deploy, under the lock.
+OFFH3=$(h 3 64)
+odeployb() { rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}" ${1:-}; }
+cur_is() { [ "$(kv "$R/releases/current" RELEASE)" = "$1" ] && [ "$(kv "$R/releases/current" IMAGE)" = "$2" ]; }
+
+scenario "R45: first release, then a signed subsequent release, then rollback to the first"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A"; odeploy
+ok "first release A deployed (first scope)" [ "$RC" = 0 ]; ok "current = A" cur_is "$SHA_A" "$WEB_A"
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2" --dry-run; ok "subsequent dry-run load ok" [ "$RC" = 0 ]; ok "dry run consumed nothing" [ ! -e "$C/$OFFH2.load" ]
+oload "$SHA_B" "$OFFH2"; ok "subsequent load of B ok while A is current" [ "$RC" = 0 ]
+ok "evidence: scope" [ "$(kv "$R/releases/approved/$SHA_B.env" RELEASE_SCOPE)" = subsequent-ovh-production ]
+ok "evidence: replaces A" [ "$(kv "$R/releases/approved/$SHA_B.env" REPLACES_RELEASE)" = "$SHA_A" ]
+ok "evidence: replaces A's image" [ "$(kv "$R/releases/approved/$SHA_B.env" REPLACES_IMAGE)" = "$WEB_A" ]
+ok "evidence of A untouched" [ "$(kv "$R/releases/approved/$SHA_A.env" RELEASE_SCOPE)" = first-ovh-production ]
+ok "audit names the scope" grep -q "release_scope=subsequent-ovh-production replaces=$SHA_A" "$R/releases/audit.log"
+ok "evidence: signed final migration tag" [ "$(kv "$R/releases/approved/$SHA_B.env" EXPECTED_FINAL_TAG)" = 0031_v2_not_assessed ]
+ok "evidence of A: no final tag signed (none)" [ "$(kv "$R/releases/approved/$SHA_A.env" EXPECTED_FINAL_TAG)" = none ]
+cp "$F/verifier.offline.outputs.$OFFH2" /tmp/oo.keep; sed -i 's/^expected_final_tag=.*/expected_final_tag=0030_v2_player/' "$F/verifier.offline.outputs.$OFFH2"
+odeployb; ok "deploy-time final tag differing from the loaded evidence refused" [ "$RC" = 1 ]; ok "tag differs message" has "differs from the one recorded at load"
+ok "tag refusal: deploy not consumed" [ ! -e "$C/$OFFH2.deploy" ]; cp /tmp/oo.keep "$F/verifier.offline.outputs.$OFFH2"
+odeployb --dry-run; ok "subsequent dry-run deploy ok" [ "$RC" = 0 ]; ok "dry run: no deploy marker" [ ! -e "$C/$OFFH2.deploy" ]
+odeployb; ok "subsequent deploy of B ok" [ "$RC" = 0 ]; ok "B runs" ctr_is "$WEB_B"; ok "current = B" cur_is "$SHA_B" "$WEB_B"
+ok "deploy re-verified the deploy operation" grep -q -- "--offline-approval-sha256 $OFFH2 .*--web-operation deploy" "$F/python.log"
+ok "rollback target = teka A" bash -c "[ \"\$(grep ^MODE= $R/releases/previous)\" = MODE=teka ] && grep -qx 'IMAGE=$WEB_A' $R/releases/previous"
+ok "both markers of Y consumed" bash -c "[ -f $C/$OFFH2.load/receipt ] && [ -f $C/$OFFH2.deploy/receipt ]"
+rel rollback --confirm=rollback; ok "rollback to A ok (not gated by the scope)" [ "$RC" = 0 ]
+ok "A runs again" ctr_is "$WEB_A"; ok "current = A again" cur_is "$SHA_A" "$WEB_A"
+odeployb; ok "replayed subsequent deploy refused after rollback" [ "$RC" = 1 ]; ok "replay message" has "already consumed for deploy"
+oload "$SHA_B" "$OFFH2"; ok "replayed subsequent load refused" [ "$RC" = 1 ]; ok "load replay message" has "already consumed"
+rel rollback --confirm=rollback; ok "second rollback refused: one level only (legacy target no longer recorded)" [ "$RC" = 1 ]
+ok "A still runs" ctr_is "$WEB_A"
+# a genuinely fresh record for the SAME commit B, again replacing A: an already loaded commit is accepted again
+echo fresh > "$IN/$SHA_B/offline-approval.json"; echo fresh > "$IN/$SHA_B/offline-approval.json.sig"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH3" "$SHA_A" "$WEB_A"; oo_for "$OFFH3"
+oload "$SHA_B" "$OFFH3"; ok "fresh subsequent record reloads the already loaded commit" [ "$RC" = 0 ]
+ok "evidence now names the fresh record" [ "$(kv "$R/releases/approved/$SHA_B.env" OFFLINE_APPROVAL_SHA256)" = "$OFFH3" ]
+odeployb; ok "deploy under the fresh record ok" [ "$RC" = 0 ]; ok "B runs" ctr_is "$WEB_B"
+ok "six single-use markers kept" [ "$(ls "$C" | wc -l)" = 6 ]
+end_scenario r45-upgrade-path
+
+scenario "R45: subsequent-scope refusals change nothing"
+reset; offline_setup
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "subsequent record with no current release refused" [ "$RC" = 1 ]
+ok "no-current message" has "needs a recorded current Teka release"; ok "nothing loaded" no_load; ok "not consumed" [ ! -e "$C/$OFFH2.load" ]
+ok "refusal audited" grep -q "load refused release=$SHA_B offline_approval_sha256=$OFFH2: release scope" "$R/releases/audit.log"
+ok "scope refusal: message names rejected/" has "bundle and approval moved to rejected/"
+ok "scope refusal: bundle copy moved to rejected/" bash -c "ls $R/releases/rejected | grep -qx '$SHA_B\.[0-9TZ.]*' && [ ! -e $R/releases/bundles/$SHA_B ]"
+ok "scope refusal: approval copy moved to rejected/" bash -c "ls $R/releases/rejected | grep -qx 'approval-$OFFH2\.[0-9TZ.]*' && [ ! -e $R/releases/approvals/$OFFH2 ]"
+nrej=$(ls "$R/releases/rejected" | wc -l)
+oload "$SHA_B" "$OFFH2" --dry-run; ok "dry run agrees" [ "$RC" = 1 ]
+ok "dry run moved nothing" [ "$(ls "$R/releases/rejected" | wc -l)" = "$nrej" ]
+obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A"; odeploy; ok "A deployed" [ "$RC" = 0 ]
+: > "$F/calls.log"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_C" "$WEB_A"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "record replacing another release refused" [ "$RC" = 1 ]; ok "stale message" has "stale or replayed"
+ok "stale refusal: copies moved to rejected/ again" bash -c "[ ! -e $R/releases/bundles/$SHA_B ] && [ ! -e $R/releases/approvals/$OFFH2 ] && [ \$(ls $R/releases/rejected | grep -c 'approval-$OFFH2') -ge 2 ]"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$LEGACY_ID"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "record replacing another image refused" [ "$RC" = 1 ]; ok "image message" has "replaces image"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" none none; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "subsequent scope without replaces refused" [ "$RC" = 1 ]; ok "invalid message" has "replaced release or image invalid"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A" first-ovh-production; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "first scope naming a replaced release refused" [ "$RC" = 1 ]; ok "ambiguous message" has "ambiguous scope"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A" any-release; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "unknown scope refused" [ "$RC" = 1 ]; ok "unknown message" has "unknown release scope"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; sed -i '/^release_scope=/d' "$F/verifier.offline.outputs"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "output without a scope refused" [ "$RC" = 1 ]; ok "missing-scope message" has "lacks the release scope"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A" subsequent-ovh-production none; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "subsequent record without a signed final tag refused" [ "$RC" = 1 ]; ok "final-tag message" has "expected final migration tag"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A" subsequent-ovh-production '0031_x;rm'; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "malformed final tag refused" [ "$RC" = 1 ]
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; sed -i '/^expected_final_tag=/d' "$F/verifier.offline.outputs"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "output without a final tag refused" [ "$RC" = 1 ]; ok "missing-tag message" has "lacks expected_final_tag"
+ok "no refusal loaded an image" no_load; ok "no refusal consumed" [ ! -e "$C/$OFFH2.load" ]; ok "A still runs" ctr_is "$WEB_A"
+end_scenario r45-refusals
+
+scenario "R45: the scope is judged again at deploy (current changed after load)"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A"; odeploy
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "B loaded under Y while A is current" [ "$RC" = 0 ]
+rel rollback --confirm=rollback; ok "rollback to legacy" [ "$RC" = 0 ]; ok "no current" [ ! -e "$R/releases/current" ]
+: > "$F/calls.log"
+odeployb; ok "deploy of B under Y refused: A is no longer current" [ "$RC" = 1 ]; ok "deploy scope message" has "needs a recorded current"
+ok "deploy marker not consumed" [ ! -e "$C/$OFFH2.deploy" ]; ok "no compose up" no_up; ok "legacy still runs" ctr_is "$LEGACY_ID"
+end_scenario r45-deploy-recheck
+
+scenario "R45: record expires between load and deploy; a fresh record for the same commit (RELEASE-MODE-PROPOSAL §4a)"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A"; odeploy
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH2" "$SHA_A" "$WEB_A"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "B loaded under Y" [ "$RC" = 0 ]
+echo 2 > "$F/verifier.exit.deploy"   # the real verifier refuses an expired record (test_offline_approval.py)
+odeployb; ok "deploy under the expired record refused" [ "$RC" = 1 ]; ok "not consumed for deploy" [ ! -e "$C/$OFFH2.deploy" ]
+ok "A still runs" ctr_is "$WEB_A"; ok "current still A" cur_is "$SHA_A" "$WEB_A"
+echo fresh > "$IN/$SHA_B/offline-approval.json"; echo fresh > "$IN/$SHA_B/offline-approval.json.sig"
+osub "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" "$OFFH3" "$SHA_A" "$WEB_A"; oo_for "$OFFH3"
+oload "$SHA_B" "$OFFH3" --dry-run; ok "dry-run reload of the loaded commit under Z ok" [ "$RC" = 0 ]
+oload "$SHA_B" "$OFFH3"; ok "reload of the already loaded commit under Z ok" [ "$RC" = 0 ]
+odeployb; ok "deploy under Z ok" [ "$RC" = 0 ]; ok "B runs" ctr_is "$WEB_B"
+odeployb; ok "a second deploy of B refused (Z consumed, B already running)" [ "$RC" = 1 ]
+end_scenario r45-expiry-recovery
 
 scenario "offline: verifier refusals (signature, expiry, target, rehearsal...) change nothing"
 reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
@@ -646,6 +764,12 @@ reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
 echo "approval_kind=owner_offline_signed" >> "$F/verifier.outputs"
 load_ok "$SHA_A"; ok "GitHub mode: output with an offline kind refused" [ "$RC" = 1 ]; ok "fall-through message" has "no fall-through"
 ok "nothing loaded" no_load
+for k in release_scope replaces_release replaces_image expected_final_tag; do
+  reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+  echo "$k=none" >> "$F/verifier.outputs"
+  load_ok "$SHA_A"; ok "GitHub mode: output with the offline scope key $k refused" [ "$RC" = 1 ]; ok "$k: fall-through message" has "offline-approval key $k"
+  ok "$k: nothing loaded" no_load
+done
 reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
 echo "approval_record_sha256=$APPROVAL" >> "$F/verifier.offline.outputs"
 oload "$SHA_A"; ok "signed mode: output also naming a GitHub record refused" [ "$RC" = 1 ]
@@ -1020,6 +1144,29 @@ mkdir "$R/releases/.lock"; mig -- verify; ok "refused while a web release operat
 mkdir "$R/releases/.dbops-lock"; mig -- verify; ok "refused while another database operation runs" [ "$RC" = 1 ]; rmdir "$R/releases/.dbops-lock"
 ok "no refused attempt launched a container" [ "$(runs)" = "$n" ]
 end_scenario b1-migrator
+
+scenario "R45 MINOR-1 dbops: migrate must use exactly the final migration tag the owner signed"
+dbops_setup
+EV=$R/releases/approved/$SHA_A.env
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag 0099_anything; ok "evidence without a signed tag: run.ts's own check only" [ "$RC" = 0 ]
+echo "EXPECTED_FINAL_TAG=0031_v2_not_assessed" >> "$EV"; n=$(runs)
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag 0030_v2_player; ok "another tag than the signed one refused" [ "$RC" = 1 ]; ok "tag message" has "differs from the tag the owner signed"
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag=0030_v2_player; ok "= form with another tag refused" [ "$RC" = 1 ]
+mig -- migrate --backup-sha256="$(h 1 64)"; ok "migrate without a tag refused" [ "$RC" = 1 ]; ok "exactly-one message" has "exactly one --expect-final-tag"
+mig -- migrate --expect-final-tag 0031_v2_not_assessed --expect-final-tag 0030_v2_player; ok "two tags refused" [ "$RC" = 1 ]
+mig --dry-run -- migrate --expect-final-tag 0030_v2_player; ok "dry run refuses a wrong tag too" [ "$RC" = 1 ]
+ok "no refusal launched a container" [ "$(runs)" = "$n" ]
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag 0031_v2_not_assessed; ok "the signed tag runs" [ "$RC" = 0 ]; ok "one launch" [ "$(runs)" = $((n + 1)) ]
+mig -- migrate --backup-sha256="$(h 1 64)" --expect-final-tag=0031_v2_not_assessed; ok "the signed tag (= form) runs" [ "$RC" = 0 ]
+mig -- verify; ok "other run.ts commands are unaffected" [ "$RC" = 0 ]
+ok "dbops lock released after the refusals" [ ! -d "$R/releases/.dbops-lock" ]
+sed -i 's/^EXPECTED_FINAL_TAG=.*/EXPECTED_FINAL_TAG=..\/x/' "$EV"; n=$(runs)
+mig -- migrate --expect-final-tag ../x; ok "invalid evidence tag refused" [ "$RC" = 1 ]
+sed -i '/^EXPECTED_FINAL_TAG=/d' "$EV"; echo "RELEASE_SCOPE=subsequent-ovh-production" >> "$EV"
+mig -- verify; ok "subsequent evidence without a signed tag refused" [ "$RC" = 1 ]; ok "lacks message" has "lacks the signed EXPECTED_FINAL_TAG"
+ok "no invalid-evidence run launched" [ "$(runs)" = "$n" ]
+sed -i '/^RELEASE_SCOPE=/d' "$EV"
+end_scenario r45-final-tag-dbops
 
 scenario "B1 dbops: the V2 operator gets only a verified input directory and the validated media store"
 dbops_setup

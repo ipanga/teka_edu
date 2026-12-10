@@ -98,6 +98,20 @@ OFFLINE_KIND = "owner_offline_signed"
 OFFLINE_NAMESPACE = "teka-release-approval@v1"
 OFFLINE_PRINCIPAL = "teka-release-owner"
 OFFLINE_RELEASE_SCOPE = "first-ovh-production"
+# R45 (Phase 08.2; RELEASE-MODE-PROPOSAL.md option A): a LATER release by the same signed route. The record must name the
+# exact release it replaces (`replaces`: the release SHA and the web image ID recorded as `current` on WEB, plus the
+# commit-ancestry fact read by the writer); the WEB tool admits it only while that release is the recorded current one,
+# at load AND again at deploy, under the lock. A first-scope record never carries `replaces`; the verifier outputs the
+# sentinel "none" for it so that the output key set is the same for both scopes (no inferred defaults in the shell).
+OFFLINE_SUBSEQUENT_SCOPE = "subsequent-ovh-production"
+OFFLINE_RELEASE_SCOPES = (OFFLINE_RELEASE_SCOPE, OFFLINE_SUBSEQUENT_SCOPE)
+OFFLINE_NO_REPLACES = "none"
+# R45 review MINOR-1 (proposal §4b): the last migration the approved release may apply, SIGNED. Required in the subsequent
+# scope, optional in the first scope (the 2026-11 first record predates it); the verifier outputs it ("none" when absent),
+# teka-release.sh records it as EXPECTED_FINAL_TAG in the evidence, and teka-dbops.sh refuses a `migrate` whose
+# operator-typed --expect-final-tag differs from it.
+FINAL_TAG_RE = re.compile(r"\A[0-9]{4}_[a-z0-9_]{1,64}\Z")
+OFFLINE_NO_FINAL_TAG = "none"
 OFFLINE_TARGET_NAME = "teka-edu-production"
 OFFLINE_OPERATIONS = (["load"], ["deploy", "load"])
 OFFLINE_MAX_VALIDITY_SECONDS = 24 * 3600
@@ -1136,10 +1150,22 @@ def check_offline_record(record, bundle, manifest, target_name, target_hostname,
     """Every binding of the signed record against the verified bundle, its manifest and the WEB target."""
     need(isinstance(record.get("schema"), str) and record.get("schema") == OFFLINE_SCHEMA,
          "unknown offline approval schema (no other version or downgrade is accepted)")
-    exact_keys(record, ("schema", "approval_kind", "github_environment_approval", "approval_id", "repository",
-                        "repository_id", "release_branch", "release_branch_protection", "release_scope", "target",
-                        "web_operations", "commit", "candidate", "quality", "manifest_sha256", "images", "signer",
-                        "statement", "created_utc", "expires_utc"), "offline approval record")
+    scope = record.get("release_scope")
+    need(isinstance(scope, str) and scope in OFFLINE_RELEASE_SCOPES,
+         "approval scope is not one of %s" % ", ".join(OFFLINE_RELEASE_SCOPES))
+    keys = ("schema", "approval_kind", "github_environment_approval", "approval_id", "repository",
+            "repository_id", "release_branch", "release_branch_protection", "release_scope", "target",
+            "web_operations", "commit", "candidate", "quality", "manifest_sha256", "images", "signer",
+            "statement", "created_utc", "expires_utc")
+    # `replaces` is REQUIRED for the subsequent scope and FORBIDDEN for the first scope (exact key sets, both ways);
+    # `expected_final_tag` is REQUIRED for the subsequent scope and optional for the first scope.
+    if scope == OFFLINE_SUBSEQUENT_SCOPE:
+        keys += ("replaces", "expected_final_tag")
+    elif "expected_final_tag" in record:
+        keys += ("expected_final_tag",)
+    exact_keys(record, keys, "offline approval record")
+    if "expected_final_tag" in record:
+        valid(FINAL_TAG_RE, record["expected_final_tag"], "expected final migration tag")
     need(record["approval_kind"] == OFFLINE_KIND, "approval kind is not %s" % OFFLINE_KIND)
     need(record["github_environment_approval"] is False,
          "an offline record never claims a GitHub Environment reviewer approval")
@@ -1154,7 +1180,8 @@ def check_offline_record(record, bundle, manifest, target_name, target_hostname,
          "approval is for another repository id")
     need(record["release_branch"] == RELEASE_BRANCH, "approval is for another release branch")
     check_protection_evidence(record["release_branch_protection"], record["repository"], sha)
-    need(record["release_scope"] == OFFLINE_RELEASE_SCOPE, "approval is not for %s" % OFFLINE_RELEASE_SCOPE)
+    if scope == OFFLINE_SUBSEQUENT_SCOPE:
+        check_replaces(record["replaces"], sha)
     target = exact_keys(record["target"], ("name", "hostname"), "target")
     need(target["name"] == OFFLINE_TARGET_NAME and target_name == OFFLINE_TARGET_NAME,
          "approval is for another target")
@@ -1201,12 +1228,32 @@ def check_offline_record(record, bundle, manifest, target_name, target_hostname,
     statement = record["statement"]
     need(isinstance(statement, str) and 0 < len(statement) <= 500 and statement.isprintable()
          and sha[:12] in statement, "approval statement must name the first 12 hex of the commit")
+    if scope == OFFLINE_SUBSEQUENT_SCOPE:
+        replaced = record["replaces"]
+        need(replaced["release_sha"][:12] in statement,
+             "a subsequent-release statement must also name the first 12 hex of the release it replaces")
+        for name, facts in bundle["images"].items():
+            need(replaced["web_image_id"] not in (facts["config_digest"], facts["manifest_digest"]),
+                 "the replaced web image is one of the images being approved (not a replacement)")
     created = utc_seconds(record["created_utc"], "approval creation time")
     expires = utc_seconds(record["expires_utc"], "approval expiry time")
     need(0 < expires - created <= OFFLINE_MAX_VALIDITY_SECONDS, "approval validity must be > 0 and at most 24 h")
     need(created <= now + OFFLINE_CLOCK_SKEW_SECONDS, "approval was created in the future (clock or record invalid)")
     need(now < expires, "approval expired")
     return signer["key_fingerprint"]
+
+
+def check_replaces(replaces, sha):
+    """The `replaces` object of a subsequent-scope record: the exact WEB `current` it may replace (checked against the
+    host by teka-release.sh under the lock) and the ancestry fact the writer read from GitHub (signed, not re-read)."""
+    replaces = exact_keys(replaces, ("release_sha", "web_image_id", "ahead_by"), "replaces")
+    valid(SHA_RE, replaces["release_sha"], "replaced release")
+    need(replaces["release_sha"] != sha, "a release cannot replace itself")
+    valid(DIGEST_RE, replaces["web_image_id"], "replaced web image id")
+    ahead = replaces["ahead_by"]
+    need(isinstance(ahead, int) and not isinstance(ahead, bool) and 1 <= ahead <= 1000000,
+         "replaces.ahead_by must be a positive integer (the commit descends from the replaced release)")
+    return replaces
 
 
 def verify_offline_approval(offline, bundle, manifest, now=None):
@@ -1237,7 +1284,11 @@ def verify_offline_approval(offline, bundle, manifest, now=None):
             "approval_id": record["approval_id"], "approval_expires_utc": record["expires_utc"],
             "web_operation": offline["operation"], "web_operations": list(record["web_operations"]),
             "release_protection_kind": PROTECTION_KIND,
-            "release_ruleset_id": record["release_branch_protection"]["ruleset_id"]}
+            "release_ruleset_id": record["release_branch_protection"]["ruleset_id"],
+            "release_scope": record["release_scope"],
+            "replaces_release": (record.get("replaces") or {}).get("release_sha", OFFLINE_NO_REPLACES),
+            "replaces_image": (record.get("replaces") or {}).get("web_image_id", OFFLINE_NO_REPLACES),
+            "expected_final_tag": record.get("expected_final_tag", OFFLINE_NO_FINAL_TAG)}
 
 
 def same_json(left, right):
@@ -1545,6 +1596,26 @@ def write_offline_approval(api, args, now=None):
     need(isinstance(statement, str) and 0 < len(statement) <= 500 and statement.isprintable()
          and sha[:12] in statement, "statement must name the first 12 hex of the commit")
     ruleset_id = parse_id(args.ruleset_id, "release ruleset id")
+    scope = getattr(args, "release_scope", None)
+    need(scope in OFFLINE_RELEASE_SCOPES, "--release-scope must be exactly one of %s" % ", ".join(OFFLINE_RELEASE_SCOPES))
+    replaces_release = getattr(args, "replaces_release", None)
+    replaces_image = getattr(args, "replaces_image", None)
+    final_tag = getattr(args, "expected_final_tag", None)
+    if final_tag is not None:
+        valid(FINAL_TAG_RE, final_tag, "--expected-final-tag (the last migration, e.g. 0031_v2_not_assessed)")
+    need(scope != OFFLINE_SUBSEQUENT_SCOPE or final_tag is not None,
+         "a subsequent-release approval needs --expected-final-tag (the last migration this release may apply)")
+    if scope == OFFLINE_RELEASE_SCOPE:
+        need(replaces_release is None and replaces_image is None,
+             "a first-release approval never names a replaced release (--replaces-* given)")
+    else:
+        need(replaces_release is not None and replaces_image is not None,
+             "a subsequent-release approval needs --replaces-release and --replaces-image (read from WEB status)")
+        valid(SHA_RE, replaces_release, "replaced release")
+        need(replaces_release != sha, "a release cannot replace itself")
+        valid(DIGEST_RE, replaces_image, "replaced web image id")
+        need(replaces_release[:12] in statement,
+             "statement must also name the first 12 hex of the release it replaces")
     # The zip the owner downloaded is the immutable input: its digest must be the one GitHub records for the artifact,
     # and EVERY bundle file being approved must be byte-identical to its member (no separately supplied tree with a
     # self-consistent alternate manifest / SBOM / provenance / SHA256SUMS is ever signed).
@@ -1562,6 +1633,25 @@ def write_offline_approval(api, args, now=None):
     protection = check_release_ruleset(api, args.repo, repo_id, sha, ruleset_id, quality_run_id, quality_attempt)
     artifact = check_artifact(api, args.repo, artifact_id, candidate_run_id, sha)
     need(artifact["artifact_digest"] == artifact_digest, "GitHub records another digest for this artifact")
+    replaces = None
+    if scope == OFFLINE_SUBSEQUENT_SCOPE:
+        # Lineage (proposal §4b): the approved commit must DESCEND from the release it replaces (strictly ahead, never
+        # behind / diverged / identical). A hotfix that does not descend needs a reviewed code change, not a flag.
+        try:
+            lineage = api.get(repo_path(args.repo, "/compare/%s...%s" % (replaces_release, sha)))
+        except Refused as error:
+            raise Refused("cannot prove that the commit descends from the replaced release (%s)" % error)
+        need(isinstance(lineage, dict),
+             "cannot prove that the commit descends from the replaced release (compare response is not an object)")
+        ahead = lineage.get("ahead_by")
+        need(lineage.get("status") == "ahead" and lineage.get("behind_by") == 0 and isinstance(ahead, int)
+             and not isinstance(ahead, bool) and ahead >= 1,
+             "the commit does not descend from the replaced release (GitHub compare is not strictly ahead)")
+        replaces = check_replaces({"release_sha": replaces_release, "web_image_id": replaces_image, "ahead_by": ahead},
+                                  sha)
+        for name, facts in bundle["images"].items():
+            need(replaces_image not in (facts["config_digest"], facts["manifest_digest"]),
+                 "the replaced web image is one of the images being approved (not a replacement)")
     now = int(time.time()) if now is None else int(now)
     record = {
         "schema": OFFLINE_SCHEMA,
@@ -1572,7 +1662,7 @@ def write_offline_approval(api, args, now=None):
         "repository_id": repo_id,
         "release_branch": RELEASE_BRANCH,
         "release_branch_protection": protection,
-        "release_scope": OFFLINE_RELEASE_SCOPE,
+        "release_scope": scope,
         "target": {"name": OFFLINE_TARGET_NAME, "hostname": target_hostname},
         "web_operations": operations,
         "commit": sha,
@@ -1590,6 +1680,10 @@ def write_offline_approval(api, args, now=None):
         "created_utc": utc_text(now),
         "expires_utc": utc_text(now + hours * 3600),
     }
+    if replaces is not None:
+        record["replaces"] = replaces
+    if final_tag is not None:
+        record["expected_final_tag"] = final_tag
     out = args.out or os.path.join(args.bundle_dir, OFFLINE_APPROVAL_FILE)
     data = canonical_json(record)
     try:
@@ -1600,6 +1694,8 @@ def write_offline_approval(api, args, now=None):
         handle.write(data)
     return {"offline_approval": out, "offline_approval_sha256": hashlib.sha256(data).hexdigest(),
             "approval_id": record["approval_id"], "expires_utc": record["expires_utc"], "commit": sha,
+            "release_scope": scope, "replaces_release": replaces_release or OFFLINE_NO_REPLACES,
+            "expected_final_tag": final_tag or OFFLINE_NO_FINAL_TAG,
             "sign_with": "ssh-keygen -Y sign -f <owner key> -n %s %s" % (OFFLINE_NAMESPACE, out)}
 
 
@@ -1677,7 +1773,7 @@ def bundle_outputs(result):
     if result.get("approval_kind") == OFFLINE_KIND:
         # Offline kind: its own keys only (never approval_record_sha256, which names a GitHub-recorded approval).
         for key in ("approval_kind", "offline_approval_sha256", "approval_id", "approval_expires_utc",
-                    "web_operation"):
+                    "web_operation", "release_scope", "replaces_release", "replaces_image", "expected_final_tag"):
             outputs[key] = result[key]
     elif result["approved"]:
         outputs["approval_record_sha256"] = result["approval_record_sha256"]
@@ -1767,8 +1863,11 @@ def build_parser():
                  "--candidate-run-attempt", "--quality-run-id", "--quality-run-attempt", "--target-hostname",
                  "--web-operations", "--valid-hours", "--signer-fingerprint", "--statement",
                  "--web-archive-sha256", "--web-image-id", "--migrator-archive-sha256", "--migrator-image-id",
-                 "--ruleset-id"):
+                 "--ruleset-id", "--release-scope"):
         p.add_argument(name, required=True)
+    p.add_argument("--replaces-release")
+    p.add_argument("--replaces-image")
+    p.add_argument("--expected-final-tag")
     p.add_argument("--out")
     return parser
 
