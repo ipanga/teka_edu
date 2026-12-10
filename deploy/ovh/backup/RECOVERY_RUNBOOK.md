@@ -10,7 +10,7 @@ Tool: `deploy/ovh/backup/teka_db_recovery.py` (Python stdlib, `python3 -I`). Tes
 |---|---|---|
 | **FENCED**: the source is write-excluded (§3) and machine-attested at `T_dump` and `T_final` with **equal** catalog, globals, journal and content digests, and a custom-format dump was taken between them | **ADOPTABLE** | A new, empty `teka_production` on another PostgreSQL 17 cluster receives the exact content, a fresh seal derived by the unchanged 0023 guard, and every bearer credential invalidated (§7), in ONE transaction |
 | Fence evidence missing, unfenced, unequal, owner-attested only, or the source changed after the dump | **HOLD** | No adoption. The backup is used only in the existing closed quarantine rehearsal (`teka_restore_rehearsal.py`, class `closed`, container removed) |
-| **Complete loss of the source DB host** (owner decision 2026-11-20, DR option B) | **ADOPTABLE in the LOST-SOURCE lane (§12)**, with data loss | The newest complete **snapshot-bound** set under the Teka prefix of the backup bucket (digests + `pg_dump` in ONE exported snapshot, custodian-signed by the 15-minute job) is adopted with an owner-signed **loss declaration** and the fixed fail-safe reset `teka-recovery-lost-reset/1` (every password cleared, every staff grant revoked, every caregiver membership ended; factors kept). **Every write after the snapshot is lost (RPO > 0, never zero).** Opening waits 24 h after the committed adoption. The zero-loss standby design of §9.2 was not chosen and stays lab-only |
+| **Complete loss of the source DB host** (owner decision 2026-11-20, DR option B) | **ADOPTABLE in the LOST-SOURCE lane (§12)**, with data loss | The newest complete **snapshot-bound** set under the Teka prefix of the backup bucket (digests + `pg_dump` in ONE exported snapshot, custodian-signed by the 15-minute job) is adopted with an owner-signed **loss declaration** and the fixed fail-safe reset `teka-recovery-lost-reset/2` (= `teka-recovery-reconcile/3` + the unchanged reset fragment of `/1`) (every password cleared, every staff grant revoked, every caregiver membership ended; factors kept). **Every write after the snapshot is lost (RPO > 0, never zero).** Opening waits 24 h after the committed adoption. The zero-loss standby design of §9.2 was not chosen and stays lab-only |
 | Adopted, but the source can no longer produce a signed `T_open` (lost after `T_final`) | **HOLD (open refused)** | **Live use is prohibited.** `open-check` cannot prove the fence held after the adoption, so it never answers `OPEN_READY`. The tool offers no override. Any decision to open anyway is outside this tool and outside this runbook |
 | Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested, in the signed `T_final` (§3) or in the signed snapshot-identity record of the same object set (§12) |
 
@@ -146,7 +146,7 @@ answer stays HOLD (§1, §9); there is no permanent-loss rescue and no override.
    sequences and the migration journal equal. Any difference raises `TR020/TR021/TR022` → ROLLBACK.
 7. Reconciliation `teka-recovery-reconcile/3` (fixed, parameter-free, hash-bound in S2; §7 and §7a), then its
    invariants (no session / step-up / permit / challenge / pending factor / verification value, no pending invitation,
-   no pending or claimed mail job; for V2: every V2 switch off, `TR052`) proven before ENABLE RLS exists.
+   no pending or claimed mail job; for V2: switch tables of the reviewed shape, `TR053`, and every V2 switch off, `TR052`) proven before ENABLE RLS exists.
 8. Trusted post-data (constraints validated, indexes, triggers, ENABLE RLS, policies), then the trusted ACL entries
    (replayed last so the non-superuser owner can create triggers on definer-owned functions first), then
    `REVOKE CREATE` on `public` and `REVOKE USAGE, CREATE` on every V2 schema from the two definer owners.
@@ -241,9 +241,19 @@ schema set (`v2_schema_set_unreviewed`); the unit tests prove the list equals th
 |---|---|
 | curriculum releases, sources, objectives, progression, calendar profiles and versions, media assets / versions / reviews, lessons and versions, daily assignments, enrolments, pilot editions, edition events, visible pointers, lesson attempts, attempt events, not-assessed records, edition approvals, the pilot household allow-list, the Superadmin media-review record | **every V2 switch off**: `teka_v2.runtime_toggle`, `teka_v2_pilot.runtime_toggle`, `teka_v2_release.runtime_toggle` (row kept, every boolean false). The owner re-enables V2 through the signed operator path (`off` needs no envelope, `on` does) |
 
-Invariant `TR052` proves that **every** boolean column of the three singletons is false after the plan (read from the
-catalog, so a switch added by a later migration without a broker review fails closed); `verify` re-proves it live
-(`v2_switches_not_off`). An unreviewed V2 schema set inside the transaction raises `TR031`.
+Invariant `TR053` first proves that each switch table has exactly the reviewed columns (name and type,
+`V2_TOGGLE_COLUMNS`), so a renamed, retyped, added or non-boolean switch is refused rather than guessed at; `TR052`
+then proves that every boolean column is false after the plan. `verify` re-runs both live (`v2_switches_not_off`). An
+unreviewed V2 schema set inside the transaction raises `TR031`.
+
+**Plan ids, /2 → /3 transition.** Phase 08.2 retired `teka-recovery-reconcile/2` and `teka-recovery-lost-reset/1`
+(`RETIRED_PLAN_IDS`); the current plans are `teka-recovery-reconcile/3` and `teka-recovery-lost-reset/2`, both pinned by
+sha256 in the unit tests (the `/2` V1 part and the `/1` reset fragment are byte-identical inside them). No real
+generation of a retired plan exists: the broker was never used on a real host (lab runs only, their state directories
+are disposable); the evidence trees hold no `consumed.json`. Should one ever be found in a state directory, it is
+refused as `generation_of_retired_plan` and, like any unreadable generation, blocks a new adoption on that host until
+the owner reviews it; an S2 naming a retired plan is refused as `authorization_of_retired_plan` (it would also fail
+`authorization_binds_other_broker`, because S2 binds the broker file's sha256).
 
 **After `rollback-0031.sql`** (it drops the 0031 objects and deletes the 0031 journal row): the source journal ends at
 0030, so the bundle must be built with the reviewed 0030 migration tree (`--migrations`); the current tree is refused
@@ -489,7 +499,7 @@ authorisation for that operation.
 - **Data loss is real and bounded only by the backup cadence.** Every write after the recovery point's `captured_at`
   is lost. With the 15-minute timer healthy, that is at most about 15 min + the job's own duration + up to 60 s timer
   jitter; if jobs failed, it is the time since the last good set (the §12.2 heartbeat makes that visible). **Never zero.**
-- **What a restore cannot know, it resets for everyone** (`teka-recovery-lost-reset/1`, fixed SQL, inside the single
+- **What a restore cannot know, it resets for everyone** (`teka-recovery-lost-reset/2`: `reconcile/3` + the unchanged `/1` reset fragment, fixed SQL, inside the single
   adoption transaction, before triggers/policies exist; invariant `TR051` and `verify` prove it):
 
   | Possibly stale after a restore | Fail-safe effect on the new cluster | Way back |

@@ -644,6 +644,24 @@ class TestV2Scope(unittest.TestCase):
         self.assertIn("TR052", b.V2_INVARIANT_DO)
         self.assertIn("atttypid = 'pg_catalog.bool'::pg_catalog.regtype", b.V2_INVARIANT_DO)
 
+    def test_switch_table_shape_is_the_reviewed_one(self):
+        """Review MINOR-4: TR053 refuses a switch table whose columns (name:type) differ from the reviewed shape, so a
+        renamed, retyped or non-boolean switch is never left on. The reviewed shapes equal the migrations."""
+        types = {"boolean": "boolean", "smallint": "smallint", "timestamp with time zone": "timestamp with time zone"}
+        for schema, want in b.V2_TOGGLE_COLUMNS:
+            body = None
+            for name in sorted(os.listdir(self.MIG)):
+                if name.endswith(".sql"):
+                    m = re.search(r"CREATE TABLE %s\.runtime_toggle \((.*?)\n\);" % schema, rd(os.path.join(self.MIG, name)), re.S)
+                    body = m.group(1) if m else body
+            cols = sorted("%s:%s" % (c, types[t]) for c, t in re.findall(r"^\s+([a-z_]+) (boolean|smallint|timestamp with time zone)\b", body, re.M))
+            self.assertEqual(",".join(cols), want, schema)
+        self.assertEqual(sorted(x[0] for x in b.V2_TOGGLE_COLUMNS), sorted(t.split(".")[0] for t in b.V2_TOGGLE_TABLES))
+        self.assertIn("ERRCODE = 'TR053'", b.V2_INVARIANT_DO)
+        self.assertNotIn("@V2_TOGGLE_COLUMNS@", b.V2_INVARIANT_DO)
+        self.assertLess(b.V2_INVARIANT_DO.index("TR053"), b.V2_INVARIANT_DO.index("TR052"))
+        self.assertIn("format_type(a.atttypid, a.atttypmod)", b.V2_INVARIANT_DO)
+
     def test_scope_sets_and_fail_closed(self):
         v1 = ["public.child_profile", "drizzle.__drizzle_migrations"]
         self.assertEqual(b.v2_scope(v1), ())
@@ -863,6 +881,25 @@ class TestGenerationsAndReceipts(unittest.TestCase):
             b.generation_binds(gen, self.auth_sha, dict(self.auth, target=dict(self.auth["target"], nonce="d" * 32)), "1" * 64)
         with self.assertRaises(b.Refused):
             b.generation_binds(gen, "b" * 64, self.auth, "1" * 64)
+
+    def test_retired_plan_ids_fail_closed_with_their_own_code(self):
+        """Review MINOR-3 (Phase 08.2): a generation or an S2 naming a pre-08.2 plan id is refused as retired; a retired
+        generation still counts as blocking for any new adoption (fail closed)."""
+        for retired in b.RETIRED_PLAN_IDS:
+            with self.subTest(retired):
+                shutil.rmtree(os.path.join(self.e.state_dir, "consumed"), ignore_errors=True)
+                os.makedirs(os.path.join(self.e.state_dir, "consumed"), 0o700)
+                self.make(plan_id=retired, plan_sha256="5" * 64)
+                with self.assertRaises(b.Refused) as c:
+                    b.load_generation(self.e, self.auth_sha)
+                self.assertEqual(c.exception.code, "generation_of_retired_plan")
+                self.assertEqual(b.other_generations(self.e, "b" * 64), [self.auth_sha[:12]])
+                for check in (lambda t: b.check_target_record(t, b.parse_utc("2026-11-19T10:30:00Z", "x")), b.check_target_shape):
+                    with self.assertRaises(b.Refused) as c:
+                        check(dict(self.auth, plan_id=retired))
+                    self.assertEqual(c.exception.code, "authorization_of_retired_plan")
+        self.assertNotIn(b.PLAN_ID, b.RETIRED_PLAN_IDS)
+        self.assertNotIn(b.PLAN_ID_LOST, b.RETIRED_PLAN_IDS)
 
     def test_outcome_must_belong_to_its_generation(self):
         g = self.make()

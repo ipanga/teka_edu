@@ -16,6 +16,9 @@ import teka_db_recovery as b  # noqa: E402
 # (a no-op on a V1 database) and the whole fenced plan becomes teka-recovery-reconcile/3.
 FENCED_PLAN_V1_SHA = "8684b43f3d3fdad050af68ce78cf688f145ae29ed606777e822cf224dfe7387a"
 FENCED_PLAN_SHA = "7349cfe414f9a29ee1ffbd2b34869e92bf69e7d445627c727958dd2d415dbdf4"
+# teka-recovery-lost-reset/2 (review MINOR-3) = reconcile/3 + the lost-reset/1 fragment, byte-identical to ddd2baf.
+LOST_PLAN_SHA = "c382b3d10a74c1721e622af57d2e8d04c44b8202471937c6188af2a71c90bdab"
+LOST_RESET_FRAGMENT_SHA = "ba9fe6972868042f0c1384fb051dc7bc17e2c957f7a6534c45f64fbf73a13aea"
 H = "ab" * 32
 
 
@@ -50,6 +53,10 @@ class TestPlans(unittest.TestCase):
         self.assertEqual(b.TARGET_STATEMENT, "I authorise one adoption of this fenced recovery point into this empty target.")
 
     def test_lost_plan_is_reconcile_plus_fixed_reset(self):
+        self.assertEqual(b.PLAN_ID_LOST, "teka-recovery-lost-reset/2")
+        self.assertEqual(b.plan_sha256(b.PLAN_ID_LOST), LOST_PLAN_SHA)
+        self.assertEqual(b.PLAN_SQL[b.PLAN_ID_LOST], b.RECONCILE_SQL + b.LOST_RESET_SQL)
+        self.assertEqual(b.sha256_bytes(b.LOST_RESET_SQL.encode("utf-8")), LOST_RESET_FRAGMENT_SHA)  # the /1 fragment, unchanged
         self.assertTrue(b.PLAN_SQL[b.PLAN_ID_LOST].startswith(b.RECONCILE_SQL))
         self.assertNotEqual(b.plan_sha256(b.PLAN_ID_LOST), FENCED_PLAN_SHA)
         with self.assertRaises(b.Refused):

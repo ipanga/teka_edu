@@ -113,7 +113,10 @@ TARGET_STATEMENT = "I authorise one adoption of this fenced recovery point into 
 # Every write after the snapshot is LOST (RPO = the gap between the last good snapshot and the loss; never zero), and
 # which security changes it contained is unknowable, so the fixed reset plan below applies fail-safe to EVERY adult.
 INTERVAL_LOST = "snapshot_bound_lost_source"
-PLAN_ID_LOST = "teka-recovery-lost-reset/1"
+PLAN_ID_LOST = "teka-recovery-lost-reset/2"  # /2 (Phase 08.2, R61): reconcile/3 + the unchanged lost-reset/1 fragment
+# Plan ids of earlier broker versions. A record naming one is refused with its own code (never "malformed"): no real
+# generation of them exists (the broker was only ever lab-run), and their S2 is bound to the old broker file anyway.
+RETIRED_PLAN_IDS = ("teka-recovery-reconcile/2", "teka-recovery-lost-reset/1")
 TARGET_STATEMENT_LOST = ("I declare the source database host lost and authorise one adoption of this snapshot-bound recovery point "
                          "into this empty target, accepting that every write after it is lost.")
 SCHEMA_SNAPSHOT = "teka-db-snapshot-identity/1"
@@ -243,9 +246,27 @@ BEGIN
 END
 $teka_v2$;
 """
+# The reviewed shape (column name:type, sorted) of each V2 switch table (0024 / 0025 / 0026). TR053: a table whose
+# columns differ (a renamed, added, retyped or non-boolean switch) is refused, never guessed at.
+V2_TOGGLE_COLUMNS = (
+    ("teka_v2", "family_enrollment_write:boolean,id:smallint,published_read:boolean,staff_draft_read:boolean,updated_at:timestamp with time zone"),
+    ("teka_v2_pilot", "family_progress:boolean,family_read:boolean,id:smallint,staff_editorial:boolean,updated_at:timestamp with time zone"),
+    ("teka_v2_release", "family_progress:boolean,family_read:boolean,id:smallint"),
+)
 V2_INVARIANT_DO = """DO $teka_v2inv$
-DECLARE r record; v boolean;
+DECLARE r record; v boolean; cols text;
 BEGIN
+  FOR r IN SELECT x.s, x.want FROM (VALUES @V2_TOGGLE_COLUMNS@) AS x(s, want) WHERE pg_catalog.to_regnamespace(x.s) IS NOT NULL LOOP
+    IF pg_catalog.to_regclass(pg_catalog.quote_ident(r.s) || '.runtime_toggle') IS NULL THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR053', MESSAGE = 'teka_recovery:TR053';
+    END IF;
+    SELECT pg_catalog.string_agg(a.attname::text || ':' || pg_catalog.format_type(a.atttypid, a.atttypmod), ',' ORDER BY a.attname::text) INTO cols
+      FROM pg_catalog.pg_attribute a WHERE a.attrelid = pg_catalog.to_regclass(pg_catalog.quote_ident(r.s) || '.runtime_toggle')
+       AND a.attnum > 0 AND NOT a.attisdropped;
+    IF cols IS DISTINCT FROM r.want THEN
+      RAISE EXCEPTION USING ERRCODE = 'TR053', MESSAGE = 'teka_recovery:TR053';
+    END IF;
+  END LOOP;
   FOR r IN SELECT n.nspname::text AS s, c.relname::text AS t, a.attname::text AS col FROM pg_catalog.pg_attribute a
              JOIN pg_catalog.pg_class c ON c.oid = a.attrelid JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
             WHERE c.relname = 'runtime_toggle' AND n.nspname IN ('teka_v2', 'teka_v2_pilot', 'teka_v2_release')
@@ -256,7 +277,7 @@ BEGIN
     END IF;
   END LOOP;
 END
-$teka_v2inv$;"""
+$teka_v2inv$;""".replace("@V2_TOGGLE_COLUMNS@", ", ".join("('%s', '%s')" % x for x in V2_TOGGLE_COLUMNS))
 RECONCILE_SQL = RECONCILE_SQL_V1 + V2_RECONCILE_SQL
 # Replaying a reference segment owned by teka_authz / teka_editor needs USAGE + CREATE on the schema it creates in.
 # public: granted for the whole transaction and its CREATE revoked at the end (0019-0023 precedent). A V2 schema is
@@ -976,6 +997,7 @@ def check_target_record(t: Dict[str, object], now: dt.datetime) -> None:
     need(t["schema"] == SCHEMA_TARGET and t["kind"] == "target_authorization" and t["operation"] == "adopt", "target_shape")
     for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
         need(isinstance(t[k], str) and bool(HEX64.match(t[k])), "target_shape")  # type: ignore[arg-type]
+    need(t["plan_id"] not in RETIRED_PLAN_IDS, "authorization_of_retired_plan", str(t["plan_id"]))
     need((t["plan_id"], t["statement"]) in LANES.values(), "target_shape")
     tg = exact_keys(t["target"], ("hostname", "system_identifier", "database", "nonce"), "target_shape")
     need(isinstance(tg["hostname"], str) and bool(HOSTNAME.match(tg["hostname"])) and tg["database"] == DATABASE, "target_shape")  # type: ignore[arg-type]
@@ -2111,6 +2133,7 @@ def load_generation(e: Env, auth_sha: str) -> Tuple[Dict[str, object], str, Opti
     except Refused:
         raise Refused("generation_malformed")
     exact_keys(gen, GEN_KEYS, "generation_malformed")
+    need(gen.get("plan_id") not in RETIRED_PLAN_IDS, "generation_of_retired_plan", str(gen.get("plan_id")))
     need(gen["schema"] == SCHEMA_GENERATION and gen["authorization_sha256"] == auth_sha and gen["plan_id"] in PLAN_SQL, "generation_malformed")
     for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
         need(isinstance(gen[k], str) and bool(HEX64.match(gen[k])), "generation_malformed")  # type: ignore[arg-type]
@@ -2173,6 +2196,7 @@ def open_binding(outcome_sha: str) -> str:
 def check_target_shape(t: Dict[str, object]) -> None:
     exact_keys(t, TARGET_KEYS, "target_shape")
     need(t["schema"] == SCHEMA_TARGET and t["kind"] == "target_authorization" and t["operation"] == "adopt", "target_shape")
+    need(t["plan_id"] not in RETIRED_PLAN_IDS, "authorization_of_retired_plan", str(t["plan_id"]))
 
 
 def generation_binds(gen: Dict[str, object], auth_sha: str, auth: Dict[str, object], point_sha: str) -> None:
