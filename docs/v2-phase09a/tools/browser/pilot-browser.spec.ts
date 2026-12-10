@@ -98,9 +98,18 @@ async function frenchCheck(page: Page, where: string): Promise<string[]> {
   return bad;
 }
 
+/** axe after the page settled (network idle, reduced motion: no fade-in caught half-way), with the first targets. */
 async function axe(page: Page, where: string): Promise<string[]> {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForLoadState("networkidle");
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  return r.violations.map((v) => `${where}: ${v.id}(${v.impact ?? "?"}) x${v.nodes.length}`);
+  return r.violations.map(
+    (v) =>
+      `${where}: ${v.id}(${v.impact ?? "?"}) x${v.nodes.length}: ${v.nodes
+        .slice(0, 3)
+        .map((n) => `${n.target.join(" ")}${n.any[0]?.message ? ` [${n.any[0].message.slice(0, 140)}]` : ""}`)
+        .join(" | ")}`,
+  );
 }
 
 async function shot(page: Page, name: string): Promise<void> {
@@ -309,14 +318,36 @@ test("pilot journey on the canonical rig: account, children, programme day, play
   axeFindings.push(...(await axe(page, "calendar")));
   french.push(...(await frenchCheck(page, "calendar")));
 
-  /* 9. a later programme day: invited 2 weekdays earlier -> day 3 = 2026-09-03 (GS = edition 3) */
-  await migrator("update teka_v2_release.pilot_household set invited_at = now() - interval '14 days' where household_id = $1", [hid]);
+  /* 9. a later programme day: programme and invitation moved 2 weekdays back -> pilot day 3 = 2026-09-03 (GS = edition 3),
+   *    played to its end in the browser; then restored to day 1. */
+  const kin = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kinshasa" }).format(new Date());
+  const back = new Date(`${kin}T12:00:00Z`);
+  for (let n = 0; n < 2; ) {
+    back.setUTCDate(back.getUTCDate() - 1);
+    if (back.getUTCDay() !== 0 && back.getUTCDay() !== 6) n++;
+  }
+  const startDay = back.toISOString().slice(0, 10);
+  await migrator("update teka_v2_release.pilot_programme set starts_on = $1::date", [startDay]);
+  await migrator("update teka_v2_release.pilot_household set invited_at = ($1::date)::timestamp at time zone 'Africa/Kinshasa' where household_id = $2", [startDay, hid]);
   const later = (await apiGet(page, gsBase)).body;
-  const want3 = expected.find((x) => x.grade === "GS" && x.date === later.date.day);
-  note("later_day", { date: later.date, plan: later.plans.map((p: any) => p.lessonVersionId), expected: want3 ? `${want3.key}@${want3.version}` : null });
-  soft(later.date.source === "programme" && later.plans[0]?.lessonVersionId === want3?.id, "later day: plan differs from the visible edition of that date");
-  const gs0903 = expected.find((x) => x.grade === "GS" && x.date === "2026-09-03");
-  note("gs_0903_visible", gs0903 ? `${gs0903.key}@${gs0903.version}` : null);
+  const want3 = expected.find((x) => x.grade === "GS" && x.date === "2026-09-03");
+  const day3: Record<string, unknown> = { kinshasaToday: kin, startsOn: startDay, date: later.date, plan: later.plans.map((p: any) => p.lessonVersionId), expected: want3 ? `${want3.key}@${want3.version}` : null };
+  soft(later.date.source === "programme" && later.date.day === "2026-09-03" && later.date.programme?.pilotDay === 3, `day 3: date ${JSON.stringify(later.date)}`);
+  soft(later.plans.length === 1 && later.plans[0]?.lessonVersionId === want3?.id, "day 3: GS plan is not the visible 2026-09-03 edition");
+  if (later.plans[0]?.lessonVersionId === want3?.id) {
+    const s3 = (await apiGet(page, `${gsBase}?lessonVersionId=${want3!.id}`)).body.session;
+    await page.goto(`${BASE}/app/pilote/${kids.GS}`);
+    const before = await mediaStats(page);
+    const opened = await writeJson(page, gsBase, () => page.locator("button.play-btn").click());
+    day3.solved = await playToEnd(page, s3.lesson.content as ServedLesson, opened.session.snapshot as Snapshot);
+    day3.version = s3.lesson.version;
+    day3.media = await mediaStats(page);
+    day3.mediaBefore = before;
+    day3.complete = (await apiGet(page, gsBase)).body.plans[0]?.run?.stage ?? null;
+    soft(day3.complete === "complete", "day 3: GS edition 3 run not complete");
+  }
+  note("later_day", day3);
+  await migrator("update teka_v2_release.pilot_programme set starts_on = $1::date", [kin]);
   await migrator("update teka_v2_release.pilot_household set invited_at = now() where household_id = $1", [hid]);
 
   /* 10. viewports: phone 390x844, tablets 820x1180 and 1024x1366: no horizontal overflow, play control visible */
@@ -332,7 +363,10 @@ test("pilot journey on the canonical rig: account, children, programme day, play
       soft(overflow <= 1, `${w}x${h} ${name}: horizontal overflow ${overflow}px`);
     }
     await page.goto(`${BASE}/app/pilote/${kids.PS}`);
-    const playVisible = await page.locator("button.play-btn").isVisible();
+    const playVisible = await page.locator("button.play-btn").waitFor({ timeout: 15_000 }).then(
+      () => true,
+      () => false,
+    );
     res.playVisible = playVisible;
     soft(playVisible, `${w}x${h}: play button not visible`);
     await writeJson(page, psBase, () => page.locator("button.play-btn").click());
