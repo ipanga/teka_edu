@@ -11,8 +11,14 @@
  *
  * list.tsv: "<repo-relative candidate file>\t<lessonKey>" per line (lesson key from lessons-318, the visible edition).
  * Origin: TEKA_V2_PUBLISH_ORIGIN=http://localhost:<4531-4539>. No database access; nothing in the repository is written.
+ * Step-up (07-C owner order D, 0029): every publication consumes ONE fresh recent-authentication proof (password + a
+ * new TOTP code, 10 minutes, one action). With --step-up the tool obtains one proof per publication for the FICTIONAL
+ * editor fixture account (owner-preview private/accounts.json), one TOTP slot each (it waits for the next slot: a code is
+ * never reused), and runs P083_BEFORE_STEP_UP (the local QA helper that clears the fixture DB's rate-limit rows) first.
  */
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { currentTotpSlot, totpCodeAt } from "../../../src/server/mfa/totp.ts";
 import { readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { SESSION_COOKIE } from "../../../src/server/config/cookies.ts";
@@ -34,10 +40,11 @@ const code = (s) => String(s).replace(/[^A-Za-z0-9_.:@/-]/g, "_").slice(0, 80);
 const sha256 = (b) => createHash("sha256").update(b).digest("hex");
 
 function parseArgs(argv) {
-  const o = { publish: false };
+  const o = { publish: false, stepUp: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === "--publish") o.publish = true;
+    else if (k === "--step-up") o.stepUp = true;
     else if (["--tree", "--list", "--session", "--manifest", "--receipt"].includes(k) && argv[i + 1]) o[k.slice(2)] = argv[++i];
     else refuse("usage");
   }
@@ -124,6 +131,22 @@ function client(session) {
   };
 }
 
+let lastSlot = currentTotpSlot();
+async function stepUp(session) {
+  const acc = JSON.parse(readFileSync("/Users/Apple/Documents/AppDev/Flutter/teka_edu-owner-preview/private/accounts.json", "utf8"));
+  const list = Array.isArray(acc) ? acc : acc.accounts ?? Object.values(acc);
+  const a = list.find((x) => x && x.email === "editeur.demo@exemple.test");
+  if (!a?.totpKeyUtf8) refuse("step_up:fixture_editor_missing");
+  if (process.env.P083_BEFORE_STEP_UP) execFileSync("/bin/bash", ["-c", process.env.P083_BEFORE_STEP_UP], { stdio: "ignore" });
+  const slot = lastSlot + 1;
+  while (currentTotpSlot() < slot) await new Promise((r) => setTimeout(r, 1000));
+  lastSlot = slot;
+  const r = await fetch(`${ORIGIN}/api/v1/account/step-up`, { method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000),
+    headers: { "Content-Type": "application/json", Origin: ORIGIN, "Sec-Fetch-Site": "same-origin", Cookie: `${SESSION_COOKIE}=${session.cookie}` },
+    body: JSON.stringify({ password: a.password, totpCode: await totpCodeAt(a.totpKeyUtf8, slot) }) });
+  if (r.status !== 200) refuse(`step_up:${r.status}:${code((await r.json().catch(() => ({})))?.code ?? "")}`);
+}
+
 async function lookupOf(call) {
   const exact = async (q) => {
     const r = await call("GET", `?${q}`, 200);
@@ -150,7 +173,13 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const session = loadSession(args.session);
   const { rows, index } = await loadRows(args);
-  const call = client(session);
+  const base = client(session);
+  const call = args.stepUp
+    ? async (method, route, expected, body) => {
+        if (method === "POST" && /^\/editions\/[0-9a-f-]{36}\/publication$/.test(route)) await stepUp(session);
+        return base(method, route, expected, body);
+      }
+    : base;
   const home = await call("GET", "?lessonKey=pilot.filters.probe", 200);
   if (home.mode !== "fixture" || home.contentOrigin !== "fictional_fixture" || home.publicationScope !== "fixture_private_evaluation") refuse("server:not_the_enabled_fictional_fixture");
   if (!home.roles?.includes("editorial_owner")) refuse("server:session_is_not_editorial_owner");

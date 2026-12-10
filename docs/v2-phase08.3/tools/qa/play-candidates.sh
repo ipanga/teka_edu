@@ -78,10 +78,12 @@ snap > "$OUT/sql/before.json" || finish 3 "before snapshot"
 "$I" start $PORT $DB "$BUILD" 2026-09-03 >> "$OUT/run.log" 2>&1 || finish 4 "start failed"
 "$I" reset-limits $DB > /dev/null
 (cd "$W" && node --experimental-strip-types "$T/qa/signin-editor.mjs" $ORIGIN "$Q/private/editor.json") >> "$OUT/run.log" 2>&1 || finish 4 "editor sign-in failed"
+# one fresh step-up proof per publication (0029); the fixture DB's rate-limit rows are cleared before each (QA helper)
+export P083_BEFORE_STEP_UP="P083_Q='$Q' '$I' reset-limits $DB"
 for m in september october november december january; do
   s=$(grep "^$m " "$OUT/candidate-manifests.txt" | cut -d' ' -f2)
   for mode in plan publish; do
-    fl=(); [ $mode = publish ] && fl=(--publish)
+    fl=(); [ $mode = publish ] && fl=(--publish --step-up)
     (cd "$W" && TEKA_V2_PUBLISH_ORIGIN=$ORIGIN ../node_modules/.bin/tsx "$T/publish-candidates.mjs" --tree "$OUT/tree" --list "$OUT/list-$m.tsv" \
       --session "$Q/private/editor.json" --manifest "$OUT/store/$s/manifest.json" --receipt "$OUT/receipts/$m-$mode.json" ${fl[@]+"${fl[@]}"}) >> "$OUT/run.log" 2>&1 \
       || finish 5 "publication $m $mode refused"
