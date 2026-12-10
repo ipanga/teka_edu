@@ -90,58 +90,84 @@ def word_unit_spans(phonemes, vowel_clusters=None):
     return spans
 
 
-def verify_segment_decisions(segment):
-    """Every word decision of a speech segment must be found, in order, in the segment's phoneme string.
+PUNCT = ".,;:!?…"
 
-    Returns {"checked": n, "discarded": [...]} — a decision is discarded when its final phonemes (punctuation and
-    stress marks ignored) are not found at or after the previous word's position. HIATUS-NASAL-JOIN legitimately glues
-    two words: a word may therefore be a prefix of a phoneme token.
-    """
-    def clean(s):
-        return "".join(c for c in unicodedata.normalize("NFD", s) if c not in ".,;:!?")
-    stream = clean(segment["phonemes"])
-    pos, checked, discarded = 0, 0, []
-    for w in segment.get("words", []):
-        f = clean(w["final"])
-        if not f:
+
+def _clean(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if c not in PUNCT)
+
+
+def align_words(segment):
+    """Word-boundary-aware alignment of the plan's words to the space-separated phoneme tokens of the segment.
+
+    Returns [(word, token_indices or None, exact)] in word order. A word matches when consecutive tokens EQUAL its
+    final phonemes token by token (punctuation removed; stress and length marks kept; a hyphenated word such as
+    « Rappelle-toi » has two tokens), or when one HIATUS-NASAL-JOIN token equals the concatenation of this word and the
+    next one (both words get that token). No substring search: a requested « ply » never matches an encoded « plys »
+    (fresh review 2026-12-10, finding on the earlier substring check). A word not found as whole tokens (in order,
+    after the previous match) gets None."""
+    toks = [_clean(t) for t in segment["phonemes"].split()]
+    toks = [t for t in toks if t]
+    words = [w for w in segment.get("words", []) if _clean(w["final"])]
+    out, t, n = [], 0, 0
+    while n < len(words):
+        f = [x for x in (_clean(y) for y in words[n]["final"].split()) if x]
+        nxt = _clean(words[n + 1]["final"]) if n + 1 < len(words) else None
+        hit = None
+        for k in range(t, len(toks)):
+            if toks[k:k + len(f)] == f:
+                hit = ("one", list(range(k, k + len(f))))
+                break
+            if nxt is not None and len(f) == 1 and " " not in nxt and toks[k] == f[0] + nxt:
+                hit = ("two", [k])
+                break
+        if hit is None:
+            out.append((words[n], None, False))
+            n += 1
             continue
-        k = stream.find(f, pos)
-        if w.get("rule"):
-            checked += 1
-            if k < 0:
-                discarded.append({"display": w["display"], "rule": w["rule"], "final": w["final"],
-                                  "offset": w.get("offset")})
-                continue
-        if k >= 0:
-            pos = k + len(f)
+        kind, ks = hit
+        out.append((words[n], ks, True))
+        if kind == "two":
+            out.append((words[n + 1], ks, True))
+            n += 1
+        t = ks[-1] + 1
+        n += 1
+    return out
+
+
+def verify_segment_decisions(segment):
+    """Every word decision (rule or explicit override) must be present as its own whole token, in order.
+
+    Returns {"checked": n, "discarded": [...]}: a decision is discarded when no phoneme token equals its final form
+    (see align_words). Comparison is per word at token boundaries, never a substring search."""
+    checked, discarded = 0, []
+    for w, k, exact in align_words(segment):
+        if not w.get("rule"):
+            continue
+        checked += 1
+        if k is None:
+            discarded.append({"display": w["display"], "rule": w["rule"], "final": w["final"],
+                              "offset": w.get("offset")})
     return {"checked": checked, "discarded": discarded}
 
 
 def occurrence_id_spans(segment, id_owner_units, vowel_clusters=None, word_filter=None):
-    """Locate words of a segment in the id sequence: [{display, offset, final, idFirst, idLast}] (inclusive indices).
+    """Locate words of a segment in the id sequence: [{display, offset, final, rule, idFirst, idLast}] (inclusive).
 
-    Words are matched in order against the space-separated phoneme tokens (a glued HIATUS-NASAL-JOIN token holds two
-    words: both get the token's span). word_filter(word_dict) -> bool selects the words to report.
-    """
-    def clean(s):
-        return "".join(c for c in unicodedata.normalize("NFD", s) if c not in ".,;:!?")
+    Uses align_words (whole-token equality): the span is exactly the ids of the token that equals the word's final
+    form (a glued HIATUS-NASAL-JOIN token holds two words: both get the token's span). A word without an exact token
+    is reported with idFirst/idLast None (never the span of another word)."""
     spans = word_unit_spans(segment["phonemes"], vowel_clusters)
-    out, t = [], 0
-    for w in segment.get("words", []):
-        f = clean(w["final"])
-        if not f:
+    tok_spans = [sp for sp in spans if _clean(sp[0])]
+    us = units(segment["phonemes"], vowel_clusters)
+    out = []
+    for w, k, exact in align_words(segment):
+        if word_filter is not None and not word_filter(w):
             continue
-        # advance to the token containing this word
-        while t < len(spans) and f not in clean(spans[t][0]):
-            t += 1
-        if t >= len(spans):
-            break
-        if word_filter is None or word_filter(w):
-            u0, u1 = spans[t][1], spans[t][2]
-            us = units(segment["phonemes"], vowel_clusters)
-            ks = [k for k, o in enumerate(id_owner_units) if o is not None and u0 <= o < u1 and us[o] not in ".,;:!?"]
-            out.append({"display": w["display"], "offset": w.get("offset"), "final": w["final"], "rule": w.get("rule"),
-                        "idFirst": ks[0] if ks else None, "idLast": ks[-1] if ks else None})
-        if clean(spans[t][0]).endswith(f):
-            t += 1  # otherwise a glued token (HIATUS-NASAL-JOIN): the next word is in the same token
+        ks = []
+        if k is not None:
+            u0, u1 = tok_spans[k[0]][1], tok_spans[k[-1]][2]
+            ks = [m for m, o in enumerate(id_owner_units) if o is not None and u0 <= o < u1 and us[o] not in PUNCT]
+        out.append({"display": w["display"], "offset": w.get("offset"), "final": w["final"], "rule": w.get("rule"),
+                    "idFirst": ks[0] if ks else None, "idLast": ks[-1] if ks else None, "exactToken": k is not None})
     return out

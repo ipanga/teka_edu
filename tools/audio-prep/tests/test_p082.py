@@ -129,6 +129,36 @@ class PhonemeIds(unittest.TestCase):
         seg["phonemes"] = "il i a plˈys də bənˈan."
         self.assertEqual(verify_segment_decisions(seg), {"checked": 1, "discarded": []})
 
+    def test_requested_ply_not_satisfied_by_encoded_plys(self):
+        # fresh review 2026-12-10: the earlier substring search let a requested « ply » pass when « plys » was encoded
+        seg = {"phonemes": "a plys pa.", "words": [
+            {"display": "a", "final": "a", "rule": None, "offset": 0},
+            {"display": "plus", "final": "ply", "rule": "PLUS-C", "offset": 2},
+            {"display": "pas", "final": "pa", "rule": None, "offset": 7}]}
+        self.assertEqual(len(verify_segment_decisions(seg)["discarded"]), 1)
+        ids, _, owner = encode_ids(seg["phonemes"], DEFAULT_MAP)
+        sp = occurrence_id_spans(seg, owner, None, lambda w: w["display"] == "plus")
+        self.assertIsNone(sp[0]["idFirst"])  # never the span of a partial token / another word
+        seg["phonemes"] = "a ply pa."
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 1, "discarded": []})
+        ids, _, owner = encode_ids(seg["phonemes"], DEFAULT_MAP)
+        sp = occurrence_id_spans(seg, owner, None, lambda w: w["display"] == "plus")
+        self.assertEqual([ids[k] for k in range(sp[0]["idFirst"], sp[0]["idLast"] + 1)], [28, 0, 24, 0, 37])
+
+    def test_glued_hiatus_token_and_commas(self):
+        seg = {"phonemes": "ɑ̃ɑ̃bˈa, plˈys.", "words": [
+            {"display": "en", "final": "ɑ̃", "rule": None, "offset": 0},
+            {"display": "en haut", "final": "ɑ̃bˈa", "rule": "X", "offset": 3},
+            {"display": "plus", "final": "plˈys", "rule": "Y", "offset": 9}]}
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 2, "discarded": []})
+
+    def test_hyphenated_word_spans_two_tokens(self):
+        seg = {"phonemes": "ʁapˈɛl twˈa le plˈys.", "words": [
+            {"display": "Rappelle-toi", "final": "ʁapˈɛl twˈa", "rule": "X", "offset": 0},
+            {"display": "les", "final": "le", "rule": None, "offset": 13},
+            {"display": "plus", "final": "plˈys", "rule": "Y", "offset": 17}]}
+        self.assertEqual(verify_segment_decisions(seg), {"checked": 2, "discarded": []})
+
     def test_occurrence_id_span(self):
         seg = {"phonemes": "a plˈys.", "words": [{"display": "a", "final": "a", "rule": None, "offset": 0},
                                                 {"display": "plus", "final": "plˈys", "rule": "X", "offset": 2}]}
