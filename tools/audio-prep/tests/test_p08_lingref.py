@@ -28,7 +28,8 @@ def find_word(ex_, word, occurrence=1):
 
 
 def run_example(e, voice):
-    ctx = {"planner": planner() if voice else None}
+    # disabledSynthesisRules: show the raw espeak-ng request the rule exists to catch (word now fixed by the lexicon)
+    ctx = {"planner": planner(tuple(e.get("disabledSynthesisRules", ()))) if voice else None}
     text = e["text"]
     if e.get("markup"):
         ctx["markup"] = text

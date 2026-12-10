@@ -2705,12 +2705,20 @@
      {
       "text": "Elle coud un bouton.",
       "word": "coud",
-      "needsVoice": true
+      "needsVoice": true,
+      "disabledSynthesisRules": [
+       "LEX-WORD"
+      ],
+      "note": "lexicon teka-lexicon/2026.12.10-p082.1 fixes this word; LEX-WORD disabled to show the raw espeak-ng request the rule catches"
      },
      {
       "text": "Mets ton pull.",
       "word": "pull",
-      "needsVoice": true
+      "needsVoice": true,
+      "disabledSynthesisRules": [
+       "LEX-WORD"
+      ],
+      "note": "lexicon teka-lexicon/2026.12.10-p082.1 fixes this word; LEX-WORD disabled to show the raw espeak-ng request the rule catches"
      }
     ],
     "negative": [
@@ -2718,6 +2726,12 @@
       "text": "Elle coupe un bouton.",
       "word": "coupe",
       "needsVoice": true
+     },
+     {
+      "text": "Mets ton pull.",
+      "word": "pull",
+      "needsVoice": true,
+      "note": "with the p082.1 lexicon the request is [pyl]: no foreign phone"
      }
     ]
    }

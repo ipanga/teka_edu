@@ -90,6 +90,17 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
     accepted_orig = {s["itemId"] for s in stm["acceptedFilesWithPlus"] + stm["otherDecisions"]
                      if s["decision"] == "accepter" and s["where"].endswith(":original")}
     refused_orig = {o["itemId"] for o in stm["otherDecisions"] if o["decision"] == "refuser" and o["where"].endswith(":original")}
+    accepted_any = {}
+    # container: /app has no docs/; the ledger is copied next to the plan inputs (evidence), same bytes
+    pp = Path(__file__).resolve().parents
+    led = pp[3] / "docs/v2-phase08.2/audio/decisions-ledger.json" if len(pp) > 3 else Path("/nonexistent")
+    led = led if led.exists() else Path(ev) / "phase082/speech/decisions-ledger.json"
+    if not led.exists():
+        raise FileNotFoundError("decisions ledger needed: owner-accepted files are never regenerated")
+    if led.exists():
+        for d in json.loads(led.read_text(encoding="utf-8"))["decisions"]:
+            if d.get("decision") == "accepter":
+                accepted_any.setdefault(d["itemId"].split("@")[0], []).append(d.get("candidateRef") or d["itemId"])
     prof = load_profile("siwis-07b-poc")
     pl = Planner(make_provider(prof))
     over, set07d, cands = markup_overrides(content, ev)
@@ -122,6 +133,11 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
                               "question": "Fichier accepté par le propriétaire (ce fichier exact), mais sa demande de "
                                           "prononciation diffère des règles p082.1 : le garder, ou le régénérer ?"})
             continue
+        if mid in accepted_any and it["id"] not in accepted_orig:
+            questions.append({"id": it["id"], "text": it["text"], "changedWords": ch, "acceptedFiles": accepted_any[mid],
+                              "question": "Le propriétaire a accepté un fichier corrigé de ce média ; la demande de "
+                                          "l'original diffère des règles p082.1 : faut-il un nouveau fichier ?"})
+            continue
         # a p08.1 correction candidate already exists for these exact rule changes: verify it first, do not re-render
         if it["id"] in cand and ch and not owner_regen and all(
                 any(w["rule"] in r for r in cand[it["id"]]) for w in ch):
@@ -132,9 +148,13 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
         if plan["needsRecording"]:
             errors.append({"id": it["id"], "error": "needs a recording slot (human track)"})
             continue
+        bad = plus_guard_violations(plan, it["text"])
+        if bad:
+            errors.append({"id": it["id"], "error": "plus guard: %s" % bad})
+            continue
         key = request_key(plan, prof)
         g = groups.setdefault(key, {"key": key, "planSha256": plan["planSha256"], "grade": it["grade"],
-                                    "markup": mk, "items": []})
+                                    "markup": mk, "text": it["text"], "items": [], "tier": None})
         g["items"].append(it["id"])
         rows.append({"id": it["id"], "mediaId": mid, "sha256": it["sha256"], "text": it["text"], "grade": it["grade"],
                      "role": it["role"], "month": it["month"], "lessons": it.get("lessons"), "batchStatus": it["status"],
@@ -144,6 +164,9 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
                      "p081Candidate": it["id"] in cand, "in07dSet": mid in set07d, "in07d1Candidates": mid in cands,
                      "plannedRef": reg.allocate(mid, "planned:" + key + ":a1"),
                      "note": "planned version only (dry run): the real version is allocated when the bytes exist"})
+    tiers = {r["id"]: r["tier"] for r in rows}
+    for g in groups.values():
+        g["tier"] = "P0-plus" if any(tiers[i] == "P0-plus" for i in g["items"]) else "P1-other"
     by_rule = {}
     for r in rows:
         for w in r["changedWords"]:
@@ -161,51 +184,165 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False):
     return doc
 
 
-def render_plan(plan_path, out, ev="/ev", max_n=None, evaluator=None):
-    """GATED: render the groups of a plan into a NEW store with unique versions, resumable. Not run in 08.2 until the
-    verifier's calibration is reported to the coordinator."""
-    from .markup import versions  # noqa: F401
+def plus_guard_violations(plan, text):
+    """Coordinator conditions (2026-12-10): a phrase-final [ply] is always written plyː (never bare ply / plˈy); [plyz]
+    is never requested before a consonant or a pause. Returns the violations (empty = OK)."""
+    from . import plusctx as PC
+    feats = {}
+    for k, n, ctx in PC.occurrences(text):
+        feats[ctx.tokens[k].start] = PC.classify(ctx, k)["features"]
+    bad = []
+    for s in plan["segments"]:
+        if s["type"] != "speech":
+            continue
+        for w in s["words"]:
+            if w["display"].lower() != "plus" or w.get("offset") not in feats:
+                continue
+            f, ph = feats[w["offset"]], w["final"]
+            b = base(ph)
+            if f["beforePause"] and b == "ply" and "ː" not in ph:
+                bad.append("phrase-final bare [%s] at %d" % (ph, w["offset"]))
+            if b == "plyz" and f["nextOnset"] in ("consonant", "pause"):
+                bad.append("[plyz] before %s at %d" % (f["nextOnset"], w["offset"]))
+    return bad
+
+
+def plus_records(plan, prov_doc, data, prov, text):
+    """« plus » occurrences of one render in the challenge-manifest format (requested form = label; not realization)."""
+    from . import plusctx as PC
+    from .audio import read_wav_bytes
+    from .challenge import post_vowel_sibilant_ms
+    from .phonctl import encode_ids, occurrence_id_spans
+    info = {}
+    for k, n, ctx in PC.occurrences(text):
+        cl = PC.classify(ctx, k)
+        info[ctx.tokens[k].start] = {"occurrence": n, "contextClass": cl["class"], "features": cl["features"],
+                                     "policyForm": PC.expected(cl["class"], cl["features"])}
+    y16, rate = read_wav_bytes(data)
+    ymap = prov.cfg.phoneme_id_map["y"][0]
+    tl = {t["segment"]: t for t in prov_doc["timeline"]}
+    out, problems = [], []
+    for si, seg in enumerate(plan["segments"]):
+        if seg["type"] != "speech":
+            continue
+        ids, _u, owner = encode_ids(seg["phonemes"], prov.cfg.phoneme_id_map, prov.cfg.vowel_clusters)
+        t = tl[si]
+        if ids != t.get("phonemeIds"):
+            problems.append("recorded ids differ from re-encoding (segment %d)" % si)
+        spi = t.get("samplesPerId") or []
+        for sp in occurrence_id_spans(seg, owner, prov.cfg.vowel_clusters, lambda w: w["display"].lower() == "plus"):
+            o = info.get(sp["offset"])
+            yend = tm = None
+            if spi and sp["idFirst"] is not None:
+                s0 = sum(spi[:sp["idFirst"]]) - t["trimCutSamples"]
+                s1 = sum(spi[:sp["idLast"] + 1]) - t["trimCutSamples"]
+                tm = [round(t["startMs"] + s0 * 1000 / rate), round(t["startMs"] + s1 * 1000 / rate)]
+                yk = [kk for kk in range(sp["idFirst"], sp["idLast"] + 1) if t["phonemeIds"][kk] == ymap]
+                if yk:
+                    yend = t["startMs"] + (sum(spi[:yk[0] + 1]) - t["trimCutSamples"]) * 1000 / rate
+            sib = post_vowel_sibilant_ms(y16, rate, yend)
+            form = sp["final"].replace("ˈ", "")
+            out.append({"occurrence": o["occurrence"] if o else None, "offset": sp["offset"],
+                        "contextClass": o["contextClass"] if o else None, "intendedForm": form,
+                        "labelSource": "requested phonemes (p082.1 rules); NOT proof of realization",
+                        "labelUncertain": False, "uncertainReasons": [], "postVowelSibilantMs": sib,
+                        "vowelEndMsApprox": round(yend) if yend else None, "requestedPhonemes": sp["final"],
+                        "policyForm": o["policyForm"] if o else None,
+                        "requestEqualsPolicy": (base(form) == o["policyForm"]) if o else None,
+                        "segment": si, "idSpan": [sp["idFirst"], sp["idLast"]], "timeMsApprox": tm})
+    if len(out) != len(info):
+        problems.append("occurrences located %d / %d" % (len(out), len(info)))
+    return out, problems
+
+
+def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None):
+    """Render the groups of a plan into a NEW store with a unique version per attempt; resumable (checkpoint).
+    attempt 1: every group (or `only` keys); attempt 2: the groups listed in `only` (attempt-1 failures), documented
+    variation seed +101, length x1.06. Writes renders.jsonl (one line per item) and manifest-a<attempt>.json
+    (challenge-manifest format, one render per group) for the verifier."""
+    import copy
     from .plan import Planner
     from .profiles import load_profile, make_provider
     from .render import render
     from .store import AppendOnlyStore
     from .versions import VersionRegistry, load_legacy
+    if attempt not in (1, 2):
+        raise ValueError("at most 2 attempts")
     out = Path(out)
+    (out / "audio").mkdir(parents=True, exist_ok=True)
     doc = json.loads(Path(plan_path).read_text(encoding="utf-8"))
     prof = load_profile("siwis-07b-poc")
+    p = copy.deepcopy(prof)
+    if attempt == 2:
+        p["seedBase"] = prof["seedBase"] + 101
+        p["lengthScale"] = {k: round(v * 1.06, 4) for k, v in prof["lengthScale"].items()}
     prov = make_provider(prof)
+    prov.enable_alignments()
     pl = Planner(prov)
     store = AppendOnlyStore(out / "store")
-    reg = load_legacy(VersionRegistry(out / "versions.jsonl"), ev)
-    ck = out / "checkpoint.jsonl"
-    done = {json.loads(l)["key"] for l in ck.read_text().splitlines() if l.strip()} if ck.exists() else set()
+    reg = VersionRegistry(out / "versions.jsonl")
+    load_legacy(reg, ev)
+    ck = out / ("checkpoint-a%d.jsonl" % attempt)
+    done = {}
+    if ck.exists():
+        for l in ck.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                x = json.loads(l)
+                done[x["key"]] = x
+    items = {r["id"]: r for r in doc["items"]}
     n = 0
     for g in doc["groups"]:
+        if only is not None and g["key"] not in only:
+            continue
         if g["key"] in done:
             continue
         if max_n is not None and n >= max_n:
             break
         plan = pl.build_markup(g["items"][0], g["markup"], g["grade"], {"mediaRef": g["items"][0]})
-        result = {"key": g["key"], "attempts": []}
-        for attempt in (1, 2):
-            p = dict(prof)
-            if attempt == 2:
-                p["seedBase"] = prof["seedBase"] + 101
-                p["lengthScale"] = {k: round(v * 1.06, 4) for k, v in prof["lengthScale"].items()}
-            data, prov_doc = render(plan, prov, p, g["items"][0], "selective-p082")
-            sha = prov_doc["output"]["sha256"]
-            assert_new_file(sha, HISTORICAL_STORES)
-            store.put(data, prov_doc)
-            refs = [reg.allocate(i.split("@")[0], sha, "p082 selective attempt %d" % attempt) for i in g["items"]]
-            verdict = evaluator(sha, g) if evaluator else "ESCALATE"
-            result["attempts"].append({"attempt": attempt, "sha256": sha, "refs": refs, "verdict": verdict})
-            if verdict != "FAIL":
-                break
-        result["final"] = result["attempts"][-1]["verdict"]
+        if plan["planSha256"] != g["planSha256"]:
+            raise RuntimeError("plan drift for %s: rules changed since the dry run" % g["key"])
+        bad = plus_guard_violations(plan, g["text"])
+        if bad:
+            raise RuntimeError("plus guard %s: %s" % (g["key"], bad))
+        data, prov_doc = render(plan, prov, p, g["items"][0], "selective-p082-a%d" % attempt)
+        sha = sha256(data).hexdigest()
+        assert_new_file(sha, HISTORICAL_STORES)
+        store.put(data, prov_doc)
+        (out / "audio" / (sha + ".wav")).write_bytes(data)
+        occ, problems = plus_records(plan, prov_doc, data, prov, g["text"])
+        refs = [reg.allocate(i.split("@")[0], sha, "p082 selective attempt %d" % attempt) for i in g["items"]]
+        rec = {"key": g["key"], "attempt": attempt, "sha256": sha, "file": "audio/%s.wav" % sha, "refs": refs,
+               "items": g["items"], "tier": g["tier"], "grade": g["grade"], "text": g["text"], "markup": g["markup"],
+               "planSha256": plan["planSha256"], "seed": prov_doc["settings"]["seed"],
+               "settings": {k: prov_doc["settings"][k] for k in ("lengthScale", "noiseScale", "noiseWScale")},
+               "durationMs": prov_doc["output"].get("durationMs"), "pronunciation": plan["pronunciation"],
+               "segments": [{"phonemes": s["phonemes"]} for s in plan["segments"] if s["type"] == "speech"],
+               "occurrences": occ, "problems": problems}
         with open(ck, "a", encoding="utf-8") as f:
-            f.write(json.dumps(result, ensure_ascii=False) + "\n")
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        done[g["key"]] = rec
         n += 1
-    return n
+    # derived files (rewritten from the checkpoint each time: resumable)
+    recs = [done[g["key"]] for g in doc["groups"] if g["key"] in done]
+    with open(out / ("renders-a%d.jsonl" % attempt), "w", encoding="utf-8") as f:
+        for r in recs:
+            for i, ref in zip(r["items"], r["refs"]):
+                f.write(json.dumps({"ref": i, "newRef": ref, "attempt": attempt, "sha256": r["sha256"], "file": r["file"],
+                                    "text": r["text"], "grade": r["grade"], "role": items[i]["role"],
+                                    "lessons": items[i]["lessons"], "tier": r["tier"],
+                                    "reason": sorted({w["rule"] for w in items[i]["changedWords"]})
+                                    or ["owner a_regenerer"], "durationMs": r["durationMs"]}, ensure_ascii=False) + "\n")
+    man = {"schema": "teka-v2-plus-challenge/1", "kind": "selective-regeneration", "attempt": attempt,
+           "notForProduction": True, "warning": "built_unapproved candidates; requested phonemes are not proof of "
+           "realization; acoustic PASS is never human approval", "heldoutTextIds": [],
+           "labelMethod": "intendedForm = the p082.1 request (not a label of realization)",
+           "renders": [{"renderId": r["refs"][0], "textId": r["key"][:16], "split": "regen", "grade": r["grade"],
+                        "text": r["text"], "pickClass": r["tier"], "forcedForm": "p082.1", "file": r["file"],
+                        "sha256": r["sha256"], "items": r["items"], "refs": r["refs"], "occurrences": r["occurrences"]}
+                       for r in recs],
+           "problems": [{"key": r["key"], "problems": r["problems"]} for r in recs if r["problems"]]}
+    (out / ("manifest-a%d.json" % attempt)).write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return n, len(recs)
 
 
 def main(argv=None):
@@ -215,6 +352,8 @@ def main(argv=None):
     ap.add_argument("--plan")
     ap.add_argument("--max", type=int)
     ap.add_argument("--only-owner", action="store_true")
+    ap.add_argument("--attempt", type=int, default=1)
+    ap.add_argument("--only", help="file with one group key per line")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
         d = make_plan(a.out, only_owner=a.only_owner)
@@ -222,7 +361,8 @@ def main(argv=None):
             d["itemsScanned"], d["affectedItems"], d["tiers"], len(d["coveredByP081Candidate"]), d["requestGroups"], d["ownerRegenerate"], d["changedWordsByRule"],
             len(d["ownerQuestions"]), len(d["errors"]), d["in07dSet"], d["in07d1Candidates"]))
     else:
-        print("rendered groups", render_plan(a.plan, a.out, max_n=a.max))
+        only = set(Path(a.only).read_text().split()) if a.only else None
+        print("rendered now %d, total %d" % render_plan(a.plan, a.out, a.attempt, max_n=a.max, only=only))
 
 
 if __name__ == "__main__":

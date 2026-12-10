@@ -190,7 +190,8 @@ class VersionsAndImmutability(unittest.TestCase):
 class Ledger08Import(unittest.TestCase):
     def test_import_counts_and_hashes(self):
         from teka_audio.ledger_p082 import build
-        repo = Path(__file__).resolve().parents[3]
+        parents = Path(__file__).resolve().parents
+        repo = parents[3] if len(parents) > 3 else Path("/nonexistent")
         if not (repo / "docs/v2-phase07d/audio/decisions-ledger.json").exists():
             self.skipTest("repo docs not mounted")
         led = build(repo, EV)
@@ -296,6 +297,23 @@ class SpeechStateModel(unittest.TestCase):
         r = advance(r, "human_review_done", "owner-export-import", "a" * 64, decision="refuser")
         with self.assertRaises(StateError):
             advance(r, "production_approved", "owner", "a" * 64)  # refused bytes are never approved
+
+
+class PlusGuards(unittest.TestCase):
+    """Coordinator conditions for regeneration: phrase-final [ply] only as plyː; never [plyz] before a consonant/pause."""
+    @staticmethod
+    def fake_plan(text, final):
+        o = text.index("plus")
+        return {"segments": [{"type": "speech", "words": [{"display": "plus", "offset": o, "final": final}]}]}
+
+    def test_guards(self):
+        from teka_audio.selective import plus_guard_violations as G
+        self.assertTrue(G(self.fake_plan("Oka ne bouge plus.", "ply"), "Oka ne bouge plus."))
+        self.assertTrue(G(self.fake_plan("Oka ne bouge plus.", "plˈy"), "Oka ne bouge plus."))
+        self.assertEqual(G(self.fake_plan("Oka ne bouge plus.", "plyː"), "Oka ne bouge plus."), [])
+        self.assertTrue(G(self.fake_plan("Il est plus petit.", "plyz"), "Il est plus petit."))
+        self.assertEqual(G(self.fake_plan("Il est plus petit.", "ply"), "Il est plus petit."), [])
+        self.assertEqual(G(self.fake_plan("Il est plus amusant.", "plyz"), "Il est plus amusant."), [])
 
 
 if __name__ == "__main__":
