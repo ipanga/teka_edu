@@ -1,0 +1,124 @@
+# Phase 09-A: date-independent pilot access (DRAFT, app stream)
+
+Status: implemented and tested LOCALLY only. Nothing deployed, migrated, activated or published. V2 stays disabled
+by default. Migration 0032 has NOT been applied to any production or preview database.
+
+## 1. Behaviour before this change (measured in code and the integration suite)
+
+The canonical clock (`src/server/v2/release/clock.ts`) answered the household's real civil date
+(Africa/Kinshasa or Africa/Lubumbashi). On 2026-12-11 an admitted pilot household therefore saw:
+
+- the daily plan: only the editions visible for the real date (December), never the approved
+  2026-09-01..11 editions;
+- the library: September days as past days only. Library play records nothing (no progress, no
+  resume, no parent report);
+- progress counted from the child's enrollment start date.
+
+So a pilot started in December could not follow the approved September window. The database itself has no date
+rule; dates are enforced only by the application.
+
+## 2. Design (smallest safe change)
+
+Migration `0032_v2_pilot_programme` adds an optional singleton row, `teka_v2_release.pilot_programme`:
+
+| column | meaning |
+|---|---|
+| `id` | always 1 (`pilot_programme_singleton`) |
+| `first_lesson_date`, `last_lesson_date` | the approved window, e.g. 2026-09-01..2026-09-11 (at most 62 days apart) |
+| `starts_on` | the first real day of the pilot programme |
+| `recorded_by`, `reference`, `recorded_at` | operator trace (bounded text) |
+
+Grants: the migrator writes the row; `teka_app` has SELECT only. The REVOKE goes to PUBLIC.
+
+**No row means the old calendar behaviour, unchanged.** All existing calendar tests still pass.
+
+When the row exists, the canonical clock also carries the household's pilot day:
+
+- N = the number of weekdays (Mon–Fri) from the later of `starts_on` and the household's invitation date
+  up to today, with a minimum of 1;
+- the lesson date is the N-th eligible calendar date inside the window, for the child's grade route, clamped to
+  `last_lesson_date` (with 9 eligible dates, day 10 onward stays on 2026-09-11).
+
+That date replaces the real date in four places:
+
+- the daily plan;
+- the write scope (answers, completion, resume);
+- the media grants;
+- the library, calendar and progress views.
+
+Dates after the pilot day, and dates outside the window, are never offered. The child's enrollment start date is not
+applied in programme mode. The UI says « Programme pilote, jour N sur M : leçon du … ».
+
+Unchanged gates:
+
+- the runtime switches (`family_open`: on, read-only or off);
+- `household_admitted()`, the invitation and its revocation;
+- exact `edition_approval` on every visible edition (0026 publication guard);
+- the grade route of the enrollment;
+- the cap of five households (trigger).
+
+A programme table the runtime role cannot read closes the clock (fail closed). A database without 0032 has no
+programme. Non-pilot households and V1 are not affected.
+
+Rejected alternatives:
+
+- an environment variable, because production release tooling checks the exact TEKA_V2_* env set;
+- a code constant, because it would break the canonical calendar behaviour for later releases.
+
+## 3. Operator SQL (LOCAL rig example; production use needs explicit owner authorization)
+
+```sql
+-- as teka_migrator
+insert into teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference)
+values (1, date '2026-09-01', date '2026-09-11', date '<first pilot day>', '<operator>', '<owner decision reference>')
+on conflict (id) do update set starts_on = excluded.starts_on, reference = excluded.reference;
+-- end of programme (back to calendar behaviour; history and progress are kept):
+delete from teka_v2_release.pilot_programme;
+```
+
+There is no signed operator CLI action for this row yet (open item; see section 6).
+
+## 4. Migration and rollback
+
+- Files:
+  - `src/server/db/migrations/0032_v2_pilot_programme.sql`, sha256 `7bc5d0cc4d2469d596ef3171c87c6361ebc7d85b3af412fc18f3febba1931c23`;
+  - journal idx 32, `when` 1797600000000;
+  - `meta/0032_snapshot.json` (chained to 0031).
+- Idempotent: `CREATE TABLE IF NOT EXISTS`, then an exact-shape check that raises on an unreviewed shape. A rerun is
+  tested.
+- Down script: `docs/v2-phase09a/rollback-0032.sql`. It refuses in each of these cases:
+  - it runs as a superuser;
+  - the database is not exactly at 0032 with the reviewed hash;
+  - a programme row exists (delete it deliberately first);
+  - another object depends on the table.
+
+  Otherwise it drops the table and the journal row in a single transaction. The integration test covers the
+  sequence: down, then re-migrate.
+- Data: the migration adds a table only. No existing row is changed. Attempts, progress and history are kept, both
+  when the programme starts and when it is removed (integration test).
+- `src/server/health.ts` V2 objects and `scripts/db/production/production-db.ts` journal identity both know 0032.
+  The production check flags:
+  - an unreviewed hash;
+  - a journal entry without its table;
+  - a stray table;
+  - a 0032 entry without the reviewed 0031.
+
+## 5. Ops stream: backup coverage (R50)
+
+These items are NOT changed by the app stream:
+
+- Add `teka_v2_release.pilot_programme` to `V2_KEPT_TABLES` in `deploy/ovh/backup/teka_db_recovery.py`.
+- Add it to the coverage check `teka_v2_backup_coverage.py`, and update the frozen migration digests in
+  `test_db_recovery_unit`.
+- Rehearsal scripts pinned to 0031 need 0032 or an explicit pin:
+  - `scripts/v2/phase05c-rehearsal/operator.sh`;
+  - `scripts/v2/phase05c-rehearsal/upgrade.sh` (« 8 pending »);
+  - the deploy tests' `expected_final_tag 0031`.
+
+## 6. Open owner decisions
+
+1. Whether to adopt this programme model, which paces one lesson per weekday from the invitation date, for the
+   first pilot.
+2. The value of `starts_on` and the window (proposed: 2026-09-01..11).
+3. A signed operator action for writing and removing the programme row (today: migrator SQL only).
+4. Production application of 0032 (needs explicit authorization; not done).
