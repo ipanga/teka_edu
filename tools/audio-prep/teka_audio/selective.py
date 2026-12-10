@@ -107,7 +107,8 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False, acoustic_f
     afail = {}
     if acoustic_fail:
         af = json.loads(Path(acoustic_fail).read_text(encoding="utf-8"))
-        afail = {x["id"]: x.get("why") or af.get("source") for x in af["items"]}
+        # keyed by MEDIA id: a refused candidate (…@2) is regenerated from the original's text, as a new version
+        afail = {x["id"].split("@")[0]: "%s (%s)" % (x.get("why") or af.get("source"), x["id"]) for x in af["items"]}
     prof = load_profile("siwis-07b-poc")
     pl = Planner(make_provider(prof), antihiss_ply=True)
     over, set07d, cands = markup_overrides(content, ev)
@@ -133,7 +134,7 @@ def make_plan(out, ev="/ev", content="/content/v2", only_owner=False, acoustic_f
             continue
         ch = changed_words(plan) if it["source"] == "library" else []
         owner_regen = it["id"] in regen
-        acfail = afail.get(it["id"])
+        acfail = afail.get(mid)
         if not ch and not owner_regen and not acfail:
             continue
         if it["id"] in accepted_orig and not owner_regen:  # accepted file: never regenerated, whatever the reason
@@ -265,7 +266,7 @@ def plus_records(plan, prov_doc, data, prov, text):
     return out, problems
 
 
-def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None):
+def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None, registries=(), skip_checkpoints=()):
     """Render the groups of a plan into a NEW store with a unique version per attempt; resumable (checkpoint).
     attempt 1: every group (or `only` keys); attempt 2: the groups listed in `only` (attempt-1 failures), documented
     variation seed +101, length x1.06. Writes renders.jsonl (one line per item) and manifest-a<attempt>.json
@@ -292,6 +293,17 @@ def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None):
     store = AppendOnlyStore(out / "store")
     reg = VersionRegistry(out / "versions.jsonl")
     load_legacy(reg, ev)
+    for rp in registries:  # other 08.2 allocation files (e.g. the attempt-1 run): never reuse their versions
+        for l in Path(rp).read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                x = json.loads(l)
+                reg.observe(x["ref"], x["sha256"], "08.2 registry %s" % rp)
+    skip = {}
+    for cp in skip_checkpoints:  # groups already rendered elsewhere (dedupe by request key)
+        for l in Path(cp).read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                x = json.loads(l)
+                skip[x["key"]] = dict(x, dir=str(Path(cp).parent))
     ck = out / ("checkpoint-a%d.jsonl" % attempt)
     done = {}
     if ck.exists():
@@ -305,6 +317,25 @@ def render_plan(plan_path, out, attempt=1, ev="/ev", max_n=None, only=None):
         if only is not None and g["key"] not in only:
             continue
         if g["key"] in done:
+            continue
+        if g["key"] in skip:
+            prev = skip[g["key"]]
+            new_items = [i for i in g["items"] if i not in prev["items"]]
+            if not new_items:
+                continue
+            # same request already rendered: the new items reuse those exact bytes (content-addressed) under their
+            # OWN new version; nothing is re-synthesized
+            data = (Path(prev["dir"]) / prev["file"]).read_bytes()
+            assert sha256(data).hexdigest() == prev["sha256"]
+            (out / "audio" / (prev["sha256"] + ".wav")).write_bytes(data)
+            refs = [reg.allocate(i.split("@")[0], prev["sha256"], "p082 selective delta: reuse of %s" % prev["refs"][0])
+                    for i in new_items]
+            rec = dict({k: v for k, v in prev.items() if k != "dir"}, items=new_items, refs=refs, attempt=attempt,
+                       reusedFrom=prev["refs"][0])
+            with open(ck, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            done[g["key"]] = rec
+            n += 1
             continue
         if max_n is not None and n >= max_n:
             break
@@ -364,6 +395,8 @@ def main(argv=None):
     ap.add_argument("--only-owner", action="store_true")
     ap.add_argument("--attempt", type=int, default=1)
     ap.add_argument("--acoustic-fail")
+    ap.add_argument("--registry", action="append", default=[])
+    ap.add_argument("--skip-checkpoint", action="append", default=[])
     ap.add_argument("--only", help="file with one group key per line")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
@@ -373,7 +406,8 @@ def main(argv=None):
             len(d["ownerQuestions"]), len(d["errors"]), d["in07dSet"], d["in07d1Candidates"]))
     else:
         only = set(Path(a.only).read_text().split()) if a.only else None
-        print("rendered now %d, total %d" % render_plan(a.plan, a.out, a.attempt, max_n=a.max, only=only))
+        print("rendered now %d, total %d" % render_plan(a.plan, a.out, a.attempt, max_n=a.max, only=only,
+                                                         registries=a.registry, skip_checkpoints=a.skip_checkpoint))
 
 
 if __name__ == "__main__":
