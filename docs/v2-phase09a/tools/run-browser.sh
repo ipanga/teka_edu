@@ -14,6 +14,7 @@ step() { echo -e "$1\t$2\t$(date -u +%FT%TZ)" >> "$out/steps.tsv"; }
 finish() { "$T/rig-app.sh" stop $PORT >/dev/null 2>&1; echo "exit=$1 at=$(date -u +%FT%TZ) $2" > "$out/exit"; exit "$1"; }
 cd "$W"
 node node_modules/.bin/tsx "$T/rig-db.ts" drop $DB > "$out/drop-before.json" 2>&1
+chmod -R a-w "$pk/store"  # the release store is read-only, as release-lib verifyManifestStore requires
 node node_modules/.bin/tsx "$T/rig-db.ts" create $DB "$pk" "$(TZ=Africa/Kinshasa date +%F)" > "$out/create.json" 2> "$out/create.err"; rc=$?; step create $rc
 [ $rc = 0 ] || finish 3 create
 node node_modules/.bin/tsx "$T/rig-db.ts" facts $DB > "$out/facts-before.json" 2>&1; step facts $?
