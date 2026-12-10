@@ -207,7 +207,7 @@ class OfflineBase(unittest.TestCase):
             web_archive_sha256=self.facts["web"]["archive_sha256"], web_image_id=self.facts["web"]["config_digest"],
             migrator_archive_sha256=self.facts["migrator"]["archive_sha256"],
             migrator_image_id=self.facts["migrator"]["config_digest"], ruleset_id=str(T.APPROVED_RULESET_ID),
-            out=None)
+            release_scope="first-ovh-production", replaces_release=None, replaces_image=None, out=None)
         values.update(over)
         return types.SimpleNamespace(**values)
 
@@ -684,11 +684,182 @@ class OwnerLiveEvidenceTest(OfflineBase):
              "--web-image-id", self.facts["web"]["config_digest"],
              "--migrator-archive-sha256", self.facts["migrator"]["archive_sha256"],
              "--migrator-image-id", self.facts["migrator"]["config_digest"],
-             "--ruleset-id", str(T.APPROVED_RULESET_ID)], api=self.api())
+             "--ruleset-id", str(T.APPROVED_RULESET_ID), "--release-scope", "first-ovh-production"], api=self.api())
         self.assertEqual(code, 0, err)
         written = json.loads(out)
         sign(self.owner, written["offline_approval"])
         self.assertTrue(self.verify(written["offline_approval_sha256"], operation="deploy")["approved"])
+
+
+# ------------------------------------------------------------------------------------------------- R45 subsequent scope
+
+PREV = "a" * 40                      # fictional release that is `current` on the fictional WEB host
+PREV_IMAGE = "sha256:" + "f" * 64    # its web image ID as WEB `status` reports it (fictional)
+SUBSEQUENT = "subsequent-ovh-production"
+
+
+class SubsequentScopeTest(OfflineBase):
+    """R45 (Phase 08.2): a later release by the signed route, bound to the exact release it replaces."""
+
+    def statement(self):
+        return "J'approuve %s en remplacement de %s" % (SHA[:12], PREV[:12])
+
+    def lineage(self, status="ahead", ahead=3, behind=0):
+        def edit(table):
+            table["/repos/%s/compare/%s...%s" % (R, PREV, SHA)] = {"status": status, "ahead_by": ahead,
+                                                                    "behind_by": behind}
+        return edit
+
+    def clear(self):
+        for name in T.OFFLINE_FILES:
+            path = os.path.join(self.bundle, name)
+            if os.path.exists(path):
+                os.remove(path)
+
+    def write_sub(self, edit=None, **over):
+        self.clear()
+        values = dict(release_scope=SUBSEQUENT, replaces_release=PREV, replaces_image=PREV_IMAGE,
+                      statement=self.statement())
+        values.update(over)
+        api = self.api(edit if edit is not None else self.lineage())
+        return T.write_offline_approval(api, self.args(**values), now=self.now - 60)
+
+    def approve_sub(self):
+        written = self.write_sub()
+        sign(self.owner, written["offline_approval"])
+        return written["offline_approval_sha256"]
+
+    def test_subsequent_record_verifies_and_names_what_it_replaces(self):
+        record_sha = self.approve_sub()
+        record = self.record()
+        self.assertEqual(record["release_scope"], SUBSEQUENT)
+        self.assertEqual(record["replaces"], {"release_sha": PREV, "web_image_id": PREV_IMAGE, "ahead_by": 3})
+        for op in ("load", "deploy"):
+            result = self.verify(record_sha, operation=op)
+            self.assertTrue(result["approved"])
+            self.assertEqual((result["release_scope"], result["replaces_release"], result["replaces_image"]),
+                             (SUBSEQUENT, PREV, PREV_IMAGE))
+
+    def test_first_scope_outputs_the_none_sentinel(self):
+        result = self.verify(self.approve())
+        self.assertEqual((result["release_scope"], result["replaces_release"], result["replaces_image"]),
+                         ("first-ovh-production", "none", "none"))
+
+    def test_validity_is_still_at_most_24_hours(self):
+        self.assertIn("24 h", self.refused(self.write_sub, valid_hours="25"))
+        record_sha = self.approve_sub()
+        expires = T.utc_seconds(self.record()["expires_utc"], "x")
+        self.assertIn("expired", self.refused(self.verify, record_sha, now=expires))
+
+    def test_writer_refusals(self):
+        web = self.facts["web"]
+        cases = {
+            "scope missing": ({"release_scope": None}, "--release-scope"),
+            "scope unknown": ({"release_scope": "any-release"}, "--release-scope"),
+            "subsequent without replaces": ({"replaces_release": None, "replaces_image": None}, "--replaces-release"),
+            "subsequent without image": ({"replaces_image": None}, "--replaces-release"),
+            "first with replaces": ({"release_scope": "first-ovh-production"}, "never names a replaced"),
+            "replaces itself": ({"replaces_release": SHA, "statement": "OK %s" % SHA[:12]}, "itself"),
+            "replaced release malformed": ({"replaces_release": "xyz"}, "replaced release"),
+            "replaced image malformed": ({"replaces_image": "sha256:xyz"}, "replaced web image"),
+            "statement lacks the replaced release": ({"statement": "OK %s" % SHA[:12]}, "replaces"),
+            "replaced image is the new web image": ({"replaces_image": web["config_digest"]}, "being approved"),
+            "replaced image is the new web manifest": ({"replaces_image": web["manifest_digest"]}, "being approved"),
+        }
+        for label, (over, message) in cases.items():
+            with self.subTest(label):
+                self.assertIn(message, self.refused(self.write_sub, **over))
+
+    def test_writer_requires_strict_descent(self):
+        for label, edit in (("diverged", self.lineage("diverged", 2, 1)), ("behind", self.lineage("behind", 0, 2)),
+                            ("identical", self.lineage("identical", 0, 0)), ("ahead but behind_by", self.lineage(
+                                "ahead", 2, 1)), ("ahead_by bool", self.lineage("ahead", True, 0)),
+                            ("compare unavailable", lambda t: None)):
+            with self.subTest(label):
+                self.assertIn("descend", self.refused(self.write_sub, edit))
+
+    def test_record_refusals(self):
+        record_sha = self.approve_sub()
+        signed = self.record()
+        self.verify(record_sha)  # control
+
+        def first_with_replaces(r):
+            r["release_scope"] = "first-ovh-production"
+
+        def subsequent_without_replaces(r):
+            r.pop("replaces")
+
+        cases = {
+            "first scope carrying replaces (scope swap)": first_with_replaces,
+            "subsequent without replaces": subsequent_without_replaces,
+            "replaces extra key": lambda r: r["replaces"].update(lineage="trust me"),
+            "replaces missing key": lambda r: r["replaces"].pop("ahead_by"),
+            "ahead_by zero": lambda r: r["replaces"].update(ahead_by=0),
+            "ahead_by bool": lambda r: r["replaces"].update(ahead_by=True),
+            "ahead_by text": lambda r: r["replaces"].update(ahead_by="3"),
+            "replaced release malformed": lambda r: r["replaces"].update(release_sha="A" * 40),
+            "replaces itself": lambda r: r["replaces"].update(release_sha=SHA),
+            "replaced image malformed": lambda r: r["replaces"].update(web_image_id="f" * 64),
+            "replaced image is the approved web image": lambda r: r["replaces"].update(
+                web_image_id=self.facts["web"]["config_digest"]),
+            "statement lacks the replaced release": lambda r: r.update(statement="OK %s" % SHA[:12]),
+            "unknown scope": lambda r: r.update(release_scope="subsequent"),
+        }
+        for label, edit in cases.items():
+            with self.subTest(label):
+                record = copy.deepcopy(signed)
+                edit(record)
+                self.refused(self.verify, self.resign(record))
+
+    def test_first_scope_record_with_replaces_added_is_refused(self):
+        record_sha = self.approve()
+        self.verify(record_sha)
+        record = self.record()
+        record["replaces"] = {"release_sha": PREV, "web_image_id": PREV_IMAGE, "ahead_by": 1}
+        self.refused(self.verify, self.resign(record))
+
+    def test_cli_write_subsequent_then_verify_outputs(self):
+        self.clear()
+        code, out, err = fixtures.run_tool(
+            ["write-offline-approval", self.bundle, "--sha", SHA, "--repo", R, "--candidate-zip", self.zip,
+             "--artifact-id", "333", "--artifact-digest", self.digest, "--candidate-run-id", "222",
+             "--candidate-run-attempt", "1", "--quality-run-id", "111", "--quality-run-attempt", "1",
+             "--target-hostname", HOST, "--web-operations", "load,deploy", "--valid-hours", "24",
+             "--signer-fingerprint", self.fingerprint, "--statement", self.statement(),
+             "--web-archive-sha256", self.facts["web"]["archive_sha256"],
+             "--web-image-id", self.facts["web"]["config_digest"],
+             "--migrator-archive-sha256", self.facts["migrator"]["archive_sha256"],
+             "--migrator-image-id", self.facts["migrator"]["config_digest"],
+             "--ruleset-id", str(T.APPROVED_RULESET_ID), "--release-scope", SUBSEQUENT,
+             "--replaces-release", PREV, "--replaces-image", PREV_IMAGE], api=self.api(self.lineage()))
+        self.assertEqual(code, 0, err)
+        written = json.loads(out)
+        self.assertEqual((written["release_scope"], written["replaces_release"]), (SUBSEQUENT, PREV))
+        sign(self.owner, written["offline_approval"])
+        outputs = os.path.join(self.tmp, "outputs-sub")
+        code, _o, err = fixtures.run_tool(PositiveTest.cli(self, written["offline_approval_sha256"], outputs))
+        self.assertEqual(code, 0, err)
+        values = dict(line.split("=", 1) for line in read_text(outputs).splitlines())
+        self.assertEqual((values["release_scope"], values["replaces_release"], values["replaces_image"]),
+                         (SUBSEQUENT, PREV, PREV_IMAGE))
+        # the CLI without --release-scope is a usage error (never defaulted to either scope)
+        self.clear()
+        parser = T.build_parser()
+        full = ["write-offline-approval", self.bundle, "--sha", SHA, "--repo", R, "--candidate-zip", self.zip,
+                "--artifact-id", "333", "--artifact-digest", self.digest, "--candidate-run-id", "222",
+                "--candidate-run-attempt", "1", "--quality-run-id", "111", "--quality-run-attempt", "1",
+                "--target-hostname", HOST, "--web-operations", "load,deploy", "--valid-hours", "1",
+                "--signer-fingerprint", self.fingerprint, "--statement", self.statement(),
+                "--web-archive-sha256", "0" * 64, "--web-image-id", PREV_IMAGE, "--migrator-archive-sha256", "0" * 64,
+                "--migrator-image-id", PREV_IMAGE, "--ruleset-id", "1"]
+        self.assertEqual(parser.parse_args(full + ["--release-scope", SUBSEQUENT]).release_scope, SUBSEQUENT)
+        with open(os.devnull, "w") as quiet:
+            saved, T.sys.stderr = T.sys.stderr, quiet
+            try:
+                with self.assertRaises(SystemExit):
+                    parser.parse_args(full)  # --release-scope is required: never defaulted to either scope
+            finally:
+                T.sys.stderr = saved
 
 
 # ------------------------------------------------------------------------------------------------- shell contract

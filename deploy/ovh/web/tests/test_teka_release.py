@@ -569,7 +569,8 @@ class ContractTest(Tmp):
 # The owner-signed offline approval suite (P3) runs inside the UNCHANGED CI step through this explicit import (test
 # classes only, so no module-level helper above is shadowed).
 from test_offline_approval import (  # noqa: E402,F401
-    KindTest, OfflineContractTest, OwnerLiveEvidenceTest, PositiveTest, RecordTest, SignatureTest)
+    KindTest, OfflineContractTest, OwnerLiveEvidenceTest, PositiveTest, RecordTest, SignatureTest,
+    SubsequentScopeTest)
 
 
 if __name__ == "__main__":

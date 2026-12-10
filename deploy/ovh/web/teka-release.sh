@@ -332,8 +332,31 @@ offline_signer_ok() { # the protected signer: trusted, pinned, and the bytes on 
   is_hex64 "$SIGNERS_PIN" || die "ALLOWED_SIGNERS_SHA256 must be 64 lowercase hex"
   [ "$(sha256sum < "$SIGNERS" | cut -d' ' -f1)" = "$SIGNERS_PIN" ] || die "allowed_signers does not match ALLOWED_SIGNERS_SHA256"
 }
-first_release_gate() { # authoritative only under the lock (a dry run reads it advisory, unlocked)
-  [ ! -e "$STATE/current" ] || die "the offline approval route is for the FIRST OVHcloud release only (a Teka release is already current)"
+# Release scope (R45, Phase 08.2): the SIGNED record says which state it may change, the verifier reports it, and this
+# gate compares it with the recorded current release. Authoritative only under the lock (a dry run reads it advisory).
+#   first-ovh-production       no Teka release is current (the very first release; replaces_* must be "none")
+#   subsequent-ovh-production  the recorded current release is EXACTLY replaces_release / replaces_image
+# A record can therefore never be replayed onto another state: after a deploy (current changes) or a rollback to
+# another release, it no longer matches. Rollback itself is never gated by this (application only, no approval).
+scope_gate() { # outputs-file
+  local f=$1 scope rr ri
+  scope=$(kv_get "$f" release_scope) || die "verifier output lacks the release scope"
+  rr=$(kv_get "$f" replaces_release) || die "verifier output lacks replaces_release"
+  ri=$(kv_get "$f" replaces_image) || die "verifier output lacks replaces_image"
+  case "$scope" in
+    first-ovh-production)
+      [ "$rr" = none ] && [ "$ri" = none ] || die "a first-release approval names a replaced release (ambiguous scope)"
+      [ ! -e "$STATE/current" ] || die "the offline approval route is for the FIRST OVHcloud release only (a Teka release is already current): a later release needs a subsequent-ovh-production approval naming the current release" ;;
+    subsequent-ovh-production)
+      is_sha "$rr" && is_image_id "$ri" || die "subsequent-release approval: replaced release or image invalid"
+      [ -f "$STATE/current" ] || die "a subsequent-release approval needs a recorded current Teka release (none is recorded)"
+      [ "$(kv_get "$STATE/current" MODE || true)" = teka ] || die "current record invalid"
+      [ "$(kv_get "$STATE/current" RELEASE || true)" = "$rr" ] \
+        || die "the approval replaces release $rr, but the recorded current release is another (stale or replayed approval): issue a fresh approval"
+      [ "$(kv_get "$STATE/current" IMAGE || true)" = "$ri" ] \
+        || die "the approval replaces image $ri, but the recorded current image is another (stale or replayed approval): issue a fresh approval" ;;
+    *) die "unknown release scope in the verifier output" ;;
+  esac
 }
 consumed() { [ -e "$CONSUMED/$1.$2" ]; } # record-sha256 action (a marker without receipt still counts: crash-safe)
 consume() { # record-sha256 action release: atomic single use (mkdir), durable (fsync) before the mutation
@@ -636,14 +659,12 @@ case "$CMD" in
         done
         [ ! -e "$src/approval-record.json" ] || die "drop zone also carries a GitHub approval record (ambiguous approval kind)"
         if [ "$DRY_RUN" = 1 ]; then
-          # advisory (unlocked, read-only)
-          first_release_gate
+          # advisory (unlocked, read-only); the release scope is judged after verification (scope_gate)
           consumed "$approval" load && die "approval $approval already consumed for load (replay refused): issue a fresh approval"
           vdir=$src adir=$src; outs=$(mktemp -d); trap 'rm -rf "$outs"' EXIT
         else
           begin_mutation
-          # authoritative, under the lock: first-release scope and single use
-          first_release_gate
+          # authoritative, under the lock: single use here, the signed release scope after verification
           consumed "$approval" load && die "approval $approval already consumed for load (replay refused): issue a fresh approval"
           mkdir -p -m 0700 "$STATE/bundles" "$STATE/approvals" "$STATE/approved" "$STATE/rejected"
           vdir="$STATE/bundles/$sha" adir="$STATE/approvals/$approval"
@@ -662,9 +683,17 @@ case "$CMD" in
           die "offline approval or bundle verification failed (see the REFUSED line above); nothing was loaded or consumed"
         fi
         offline_outputs_ok "$outs" "$sha" "$approval" load
+        if ! (scope_gate "$outs/outputs"); then
+          [ "$DRY_RUN" = 1 ] || audit "load refused release=$sha offline_approval_sha256=$approval: release scope does not match the recorded current release"
+          die "the approval's release scope does not match this host's recorded state (see the REFUSED line above); nothing was loaded or consumed"
+        fi
         o() { kv_get "$outs/outputs" "$1" || die "verifier output lacks $1"; }
         evidence=("RELEASE=$sha" "APPROVAL_KIND=$OFFLINE_KIND" "OFFLINE_APPROVAL_SHA256=$approval"
                   "MANIFEST_SHA256=$(o manifest_sha256)")
+        # offline-only keys (scope_gate has already required them to be present and valid)
+        evidence+=("RELEASE_SCOPE=$(kv_get "$outs/outputs" release_scope)"
+                   "REPLACES_RELEASE=$(kv_get "$outs/outputs" replaces_release)"
+                   "REPLACES_IMAGE=$(kv_get "$outs/outputs" replaces_image)")
         # tag identity pre-check for BOTH images before the approval is consumed (a clash refuses without burning it)
         for name in web migrator; do
           if [ "$name" = web ]; then title=$WEB_TITLE; else title=$MIGRATOR_TITLE; fi
@@ -732,7 +761,7 @@ case "$CMD" in
     cp "$outs/verify.json" "$STATE/approved/$sha.verify.json"
     write_kv "$STATE/approved/$sha.env" "${evidence[@]}"
     if [ "$KIND" = offline ]; then
-      audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_kind=$OFFLINE_KIND offline_approval_sha256=$approval"
+      audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_kind=$OFFLINE_KIND offline_approval_sha256=$approval release_scope=$(kv_get "$STATE/approved/$sha.env" RELEASE_SCOPE) replaces=$(kv_get "$STATE/approved/$sha.env" REPLACES_RELEASE)"
     else
     audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_kind=$GITHUB_KIND approval_record_sha256=$approval"
     fi
@@ -780,8 +809,8 @@ case "$CMD" in
     fi
     if [ "$MODE" = "$OFFLINE_KIND" ]; then
       # Offline approval: verify AGAIN (bundle copy, record, pinned signer, signature, expiry, target, operation)
-      # under the lock, then consume the deploy action once. Never relies on load-time evidence alone.
-      first_release_gate
+      # under the lock, then consume the deploy action once. Never relies on load-time evidence alone. The signed release
+      # scope is judged against the recorded current release after this verification (scope_gate).
       consumed "$approval" load || die "release $sha was not loaded under offline approval $approval"
       consumed "$approval" deploy && die "approval $approval already consumed for deploy (replay refused): issue a fresh approval"
       adir="$STATE/approvals/$approval"
@@ -794,6 +823,7 @@ case "$CMD" in
       offline_verify "$STATE/bundles/$sha" "$adir" "$sha" "$approval" deploy "$outs" \
         || die "offline approval verification failed at deploy (see the REFUSED line above); nothing changed"
       offline_outputs_ok "$outs" "$sha" "$approval" deploy
+      scope_gate "$outs/outputs"
       web_cfg=$(kv_get "$outs/outputs" web_config_digest || true); web_man=$(kv_get "$outs/outputs" web_manifest_digest || true)
       [ "$id" = "$web_cfg" ] || [ "$id" = "$web_man" ] || die "image $id is not the web image the approval names"
       [ "$DRY_RUN" = 1 ] || consume "$approval" deploy "$sha"

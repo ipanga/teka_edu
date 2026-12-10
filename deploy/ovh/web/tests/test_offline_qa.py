@@ -202,7 +202,7 @@ class Signing(Base):
                 "--quality-run-id", "111", "--quality-run-attempt", "1", "--target-hostname", HOST,
                 "--web-operations", "load,deploy", "--valid-hours", "4", "--signer-fingerprint", FPR,
                 "--statement", "Fictional owner approval of %s for the first release" % SHA[:12],
-                "--out", self.path(out)]
+                "--release-scope", "first-ovh-production", "--out", self.path(out)]
         for name in ("web", "migrator"):
             argv += ["--%s-archive-sha256" % name, images[name]["archive_sha256"],
                      "--%s-image-id" % name, images[name]["config_digest"]]
