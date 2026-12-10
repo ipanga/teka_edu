@@ -17,6 +17,7 @@ node node_modules/.bin/tsx "$T/rig-db.ts" drop $DB > "$out/drop-before.json" 2>&
 node node_modules/.bin/tsx "$T/rig-db.ts" create $DB "$pk" "$(TZ=Africa/Kinshasa date +%F)" > "$out/create.json" 2> "$out/create.err"; rc=$?; step create $rc
 [ $rc = 0 ] || finish 3 create
 node node_modules/.bin/tsx "$T/rig-db.ts" facts $DB > "$out/facts-before.json" 2>&1; step facts $?
+/opt/homebrew/bin/psql -X -w -q -t -A -d "${DATABASE_ADMIN_URL%/*}/$DB" -c "select json_agg(json_build_object('date', v.assignment_date, 'grade', v.grade_code, 'key', e.lesson_key, 'version', e.version_no, 'sha', e.content_sha256, 'content', e.content) order by 1) from teka_v2_pilot.visible_edition v join teka_v2_pilot.lesson_edition e on e.id = v.edition_id where v.assignment_date between date '2026-09-01' and date '2026-09-11'" > "$out/visible-window.json" 2>&1; step visible $?
 "$T/rig-app.sh" start $PORT $DB "$build" "$pk/store" > "$out/app-start.log" 2>&1; rc=$?; step app-start $rc
 [ $rc = 0 ] || finish 4 app-start
 base=${DATABASE_ADMIN_URL%/*}
