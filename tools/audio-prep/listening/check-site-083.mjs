@@ -107,10 +107,10 @@ await page.keyboard.press("a");
 const unstamped = await page.evaluate((s) => { const e = Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-")); const x = e ? JSON.parse(e[1]) : { files: {} }; return !!(x.files[s] && x.files[s].decision); }, c0);
 check("no decision is recorded before a name and a role are given", !unstamped && /Indiquez d’abord votre nom/.test(await page.locator("#import-status").textContent()));
 await page.fill("#listener", "Test automatique"); await page.selectOption("#role", "autre"); await page.selectOption("#device", "casque");
-await page.keyboard.press("k").catch(() => {});
-// keyboard decisions + auto-advance
-await page.locator(`.qa-card[data-sha="${c0}"] h3`).click();
+await page.evaluate(() => document.activeElement && document.activeElement.blur());
+// keyboard decisions + auto-advance (the refused A above left the current file unchanged)
 const c1 = await page.evaluate(() => window.__ecoute083.api.current());
+check("refused decision did not advance", c1 === c0, { c0: c0 && c0.slice(0, 12), c1: c1 && c1.slice(0, 12) });
 await page.keyboard.press("a");
 const c2 = await page.evaluate(() => window.__ecoute083.api.current());
 const st1 = await page.evaluate((s) => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).files[s], c1);
@@ -119,6 +119,7 @@ check("decision stamped with listener + role when made", st1 && st1.by && st1.by
 await page.fill("#listener", "Quelqu’un d’autre");
 const lk = await page.evaluate(() => ({ v: document.getElementById("listener").value, st: JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith("teka-ecoute-083-"))[1]).listener }));
 check("identity change refused once own decisions exist", lk.v === "Test automatique" && lk.st === "Test automatique" && /Changement refusé/.test(await page.locator("#import-status").textContent()), lk);
+await page.evaluate(() => document.activeElement && document.activeElement.blur());
 await page.keyboard.press("r");
 const c3 = await page.evaluate(() => window.__ecoute083.api.current());
 await page.keyboard.press("g");
