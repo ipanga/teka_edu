@@ -19,7 +19,9 @@ production gates stay open, and a new blocker was found (R61).
 | `187ad18` | Sep–Jan reconciliation scaffold (`scripts/v2/release-candidate/`) |
 | `564dfd1` | This document; RELEASE-GATES R45 and R61 |
 | `c111f98`, `6a1c017` | R61: reviewed migrations allowlist; V2 characterization of the recovery broker |
-| (this commit) | Gate recount, R61 findings |
+| `48b2326`, `49c3bdf` | Gate recount, R61 findings, R03 count reconciled |
+| `e418a1e`, `d3eb6c0` | R61: broker V2 scope, recovery lab V2 + rollback-0031 |
+| (this commit) | Lab label fix, R61 MET (local) |
 
 ## 1. R45: signed, upgradeable release mode
 
@@ -110,16 +112,14 @@ Media versioning:
     by sha256. The pins are identical at `79bbfdf` and `ddd2baf`; 0030 and 0031 equal the `production-db.ts` journal
     pins. A second test refuses a tampered, extra or removed file and a rewritten journal entry.
   - `run_all.py --with-network-suites`: 135 OK at `6a1c017` (`EV/backup/unit-offline-6a1c017/`).
-  - **The broker is not V2-capable.** Its data and content scope is `public` + `drizzle` only. Every 0024+ archive
-    has TABLE DATA entries for `teka_v2*` / `teka_superadmin`, which are refused (`archive_data_entry_refused`,
-    pinned by a characterization test in `6a1c017`). This is fail-closed: V2 data is never silently dropped, but a
-    V2 database cannot be adopted. V2 data is also outside the signed content digest, and the reconciliation plan
-    has no V2 rule.
-  - Catalog digests already cover every non-system schema (owners, RLS, ACLs); the V2 owners `teka_migrator` and
-    `teka_authz` are accepted. Nightly dumps are whole-database, so V2 schemas are in the backups.
-  - After `rollback-0031.sql` (it deletes the 0031 journal row), a bundle needs the matching 0030 tree; otherwise it
-    refuses with `hold_release_journal_differs`. Not rehearsed.
-  - Recovery lab on the V2 tree: `EV/backup/recovery-4ecfd8e.progress` (result reported separately).
+  - **Broker V2 scope (`e418a1e`, lab `d3eb6c0`).** The data scope now covers the reviewed V2 schema sets; every V2
+    table is classified (30 kept, 3 runtime toggles) and anything else refuses; V2 content is in the signed manifest;
+    the plan `teka-recovery-reconcile/3` keeps `/2` byte-identical and adds a V2 part that turns every V2 switch off
+    (TR052 and `verify` prove it); V1 archives keep every refusal. Design: `deploy/ovh/backup/RECOVERY_RUNBOOK.md` §7a.
+  - Offline suites 146 OK (`EV/backup/unit-offline-d3eb6c0/`). Two-cluster lab with fictional V2 learner rows and
+    switches ON at the source: normal 168/168 PASS; `--rollback-0031` 169/169 PASS (current tree refused, bundle from
+    the reviewed 0030 tree) (`EV/backup/recovery-lab-d3eb6c0-*.log`).
+  - Not run: the LOST-SOURCE and total-loss labs on the V2 tree. R61 is MET locally; a fresh-context review is pending.
 - **G6 procedure gap.** In `docs/v2-phase06/G6-CAPTURE-PROCEDURE.md`, Q5 and Q6 refer to queries "as on
   2026-12-06", and the container name filters are placeholders. The 2026-12-06 evidence does not record those
   queries or filters verbatim.
@@ -172,8 +172,8 @@ the table recounted from every row (see "Phase 08.2 re-verification" in that fil
 
 | Status | Count |
 |---|---|
-| MET (local) | 23 |
-| NOT MET | 6 (R24, R30, R44, R48, R49, R61) |
+| MET (local) | 24 |
+| NOT MET | 5 (R24, R30, R44, R48, R49) |
 | NOT APPLICABLE | 1 (R09) |
 | PENDING-HUMAN | 22 |
 | PENDING-TIME | 2 |

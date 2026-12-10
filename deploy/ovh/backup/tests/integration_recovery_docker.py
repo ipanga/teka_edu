@@ -180,7 +180,7 @@ def main(argv):
                                or "lab identity missing or malformed" in o.get("err", "")) for rc, o in refusals) and relations() == "0",
               [(rc, o.get("err", "")[-80:]) for rc, o in refusals])
         rc, out = seed("base")
-        check("source: REAL migrator (24), accepted curriculum, productionSeal -> canonical_production",
+        check("source: REAL migrator (%d, the tree's journal), accepted curriculum" % len(chain) + ", productionSeal -> canonical_production",
               rc == 0 and out.get("migrated", {}).get("total") == len(chain) and out.get("seal") == "sealed" and out.get("class") == "canonical_production", out)
         r = sh(S.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(FIXTURE, "rb").read())
         check("source: synthetic households / staff / sessions with every guard live", r.returncode == 0, r.stderr.decode()[-200:])
