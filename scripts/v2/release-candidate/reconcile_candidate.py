@@ -7,9 +7,10 @@ publishes or excludes anything, and it never turns an automated status into a hu
 Inputs (all read-only, every one hashed into the output):
   --lessons FILE        the Phase 08.1 inventory (schema teka-v2-p08-lessons-318-readiness/1): editions, pinned media
                         {id, version, sha256, kind}, lesson blockers and the 08.1 proposed disposition (the baseline).
-  --audio-status FILE   repeatable, in order of recency (a later FILE's status for a sha256 wins; inside one file the
-                        most cautious status wins: AUTO_FAIL > HUMAN_REVIEW_REQUIRED > UNVERIFIED > AUTO_PASS; every
-                        disagreement is listed). Automated statuses only. Schemas:
+  --audio-status FILE   repeatable. For a sha256 seen several times (in one file or across files) the MOST CAUTIOUS
+                        status wins, whatever the argument order: AUTO_FAIL > HUMAN_REVIEW_REQUIRED > UNVERIFIED >
+                        AUTO_PASS. A newer automated run never clears an older AUTO_FAIL; only a human decision
+                        resolves it (R2/R3). Every disagreement is listed. Automated statuses only. Schemas:
                           teka-audioqa-08-results/1     items[{id, sha256, status, corrected[{ref, newRef, sha256,
                                                         status}]}] (Phase 08.1 TEKA Audio QA)
                           teka-v2-p082-audio-status/1   files[{sha256, ref, status, replacesSha256?, newRef?}]
@@ -110,17 +111,12 @@ def load_lessons(path, inputs):
 
 def load_audio_status(paths, inputs):
     """sha256 -> {status, source}; ref -> [correction {sha256, newRef, status}]; disagreements."""
-    status, corrections, disagreements = {}, collections.defaultdict(dict), []
+    seen, corrections = collections.defaultdict(set), collections.defaultdict(dict)
     caution = {"AUTO_FAIL": 3, "HUMAN_REVIEW_REQUIRED": 2, "UNVERIFIED": 1, "AUTO_PASS": 0}
 
     def put(sha, value, source):
         need(is_sha(sha) and value in AUTO_STATUSES, "%s: bad sha256 or status" % source)
-        old = status.get(sha)
-        if old and old["status"] != value:
-            disagreements.append({"sha256": sha, "earlier": old, "later": {"status": value, "source": source}})
-            if old["source"] == source and caution[old["status"]] >= caution[value]:
-                return  # same file: keep the more cautious status
-        status[sha] = {"status": value, "source": source}
+        seen[sha].add((value, source))
 
     for path in paths:
         doc, digest = read_json(path)
@@ -150,6 +146,12 @@ def load_audio_status(paths, inputs):
         else:
             raise Refused("%s: unknown audio-status schema %r" % (name, schema))
         inputs.append({"role": "audio-status", "file": name, "sha256": digest, "schema": schema, "rows": count})
+    status, disagreements = {}, []
+    for sha in sorted(seen):
+        pairs = sorted(seen[sha], key=lambda x: (-caution[x[0]], x[1]))
+        status[sha] = {"status": pairs[0][0], "source": pairs[0][1]}
+        if len({v for v, _ in pairs}) > 1:
+            disagreements.append({"sha256": sha, "kept": status[sha], "statuses": [{"status": v, "source": src} for v, src in pairs]})
     return status, corrections, disagreements
 
 

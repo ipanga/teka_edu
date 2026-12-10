@@ -161,16 +161,28 @@ class RuleTest(Base):
         r = self.row(doc, "2026-09-01")
         self.assertEqual((r["disposition"], r["ready"]), ("replace", True))
 
-    def test_later_audio_file_wins_and_same_file_keeps_the_cautious_status(self):
-        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"]), lesson("2026-09-02", "PS", ["B@x"])])
+    def test_most_cautious_status_wins_in_any_order(self):
+        L = self.lessons([lesson("2026-09-01", "PS", ["A@x"]), lesson("2026-09-02", "PS", ["B@x"]), lesson("2026-09-03", "PS", ["C@x"])])
         first = self.results([{"id": "A@x@1", "sha256": h("A@x"), "status": "AUTO_FAIL"},
                               {"id": "B@x@1", "sha256": h("B@x"), "status": "AUTO_FAIL"},
-                              {"id": "B2@x@1", "sha256": h("B@x"), "status": "AUTO_PASS"}])
-        later = self.results([{"id": "A@x@1", "sha256": h("A@x"), "status": "HUMAN_REVIEW_REQUIRED"}])
-        code, doc = self.run_tool(L, [first, later])
-        self.assertEqual(self.row(doc, "2026-09-01")["disposition"], "include")
-        self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "exclude")
-        self.assertEqual(len(doc["automatedStatusDisagreements"]), 2)
+                              {"id": "B2@x@1", "sha256": h("B@x"), "status": "AUTO_PASS"},
+                              {"id": "C@x@1", "sha256": h("C@x"), "status": "AUTO_PASS"}])
+        later = self.results([{"id": "A@x@1", "sha256": h("A@x"), "status": "HUMAN_REVIEW_REQUIRED"},
+                              {"id": "C@x@1", "sha256": h("C@x"), "status": "HUMAN_REVIEW_REQUIRED"}])
+        docs = []
+        for n, order in enumerate(([first, later], [later, first])):
+            code, doc = self.run_tool(L, order, out="o%d" % n)
+            self.assertEqual(code, 0)
+            self.assertEqual(self.row(doc, "2026-09-01")["disposition"], "exclude")  # AUTO_FAIL survives a newer HRR
+            self.assertEqual(self.row(doc, "2026-09-02")["disposition"], "exclude")
+            self.assertEqual(self.row(doc, "2026-09-03")["audioNeedingAttention"], [])
+            self.assertEqual(self.row(doc, "2026-09-03")["disposition"], "include")
+            docs.append(doc)
+        for doc in docs:
+            self.assertEqual(sorted(d["kept"]["status"] for d in doc["automatedStatusDisagreements"]),
+                             ["AUTO_FAIL", "AUTO_FAIL", "HUMAN_REVIEW_REQUIRED"])
+        strip = lambda d: [dict(r, reasons=r["reasons"]) for r in d["lessons"]]  # noqa: E731
+        self.assertEqual(strip(docs[0]), strip(docs[1]))
 
 
 class RefusalTest(Base):
