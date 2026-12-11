@@ -82,6 +82,26 @@ SIGNAL_REVIEW_DEFECTS = {"unexpected_silence", "truncation"}
 EQUIV_VOWELS = [{"e", "ɛ"}, {"o", "ɔ"}, {"ø", "œ", "ə"}, {"a", "ɑ"}, {"ɛ̃", "œ̃"}]
 
 
+NASALS = {"ɑ̃", "ɔ̃", "ɛ̃", "œ̃"}
+# Which substantive edit classes on an ORDINARY (non-sensitive) word count as a defect. Chosen per class from the
+# labelled calibration sets (catch rate on injected defects vs. rate on clean renders); see AUDIO-ACCEPTANCE-POLICY.md.
+ORDINARY_DEFECT_CLASSES = {"nasal_oral", "cons_del", "cons_sub", "cons_ins"}   # vowel + sib_ins: non-discriminating (measured)
+
+
+def edit_class(o):
+    op, a, b = o
+    if op == "sub":
+        if (a in NASALS) != (b in NASALS):
+            return "nasal_oral"
+        if a in CONSONANTS or b in CONSONANTS:
+            return "cons_sub"
+        return "vowel"
+    x = a if op == "del" else b
+    if x in CONSONANTS:
+        return "sib_ins" if (op == "ins" and x in ("s", "z")) else ("cons_del" if op == "del" else "cons_ins")
+    return "vowel"
+
+
 def _substantive(ops):
     """1.1.0 (MEASURE run 2026-12-11, phase09a1/measure: 1.0.0 auto-accepted 285/522 injected defects, mostly
     single-phone edits on ordinary words such as « chat » [ʃo]): an edit is substantive unless it is an equivalent-vowel
@@ -174,7 +194,7 @@ def classify_finding(f, *, name_forms=()):
         if not meas.get("sensitive"):
             # 1.1.0: a substantive phone edit on an ordinary word (consonant, non-equivalent vowel, nasal/oral, inserted
             # sibilant) goes to bounded regeneration; a new render either clears it or keeps it (then a person decides)
-            if _substantive(ops):
+            if any(edit_class(o) in ORDINARY_DEFECT_CLASSES for o in _substantive(ops)):
                 return "defect", "defect:phone_ordinary_word"
             return "cosmetic", "cosmetic:phone_equivalent_variant"
         if any(r.startswith("LR-PLUS") for r in rules):
