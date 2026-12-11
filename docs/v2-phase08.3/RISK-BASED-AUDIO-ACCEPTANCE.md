@@ -361,6 +361,13 @@ Superseded (kept for the record, never to be used):
   - Once the page holds its own decisions, the name and role can no longer be changed on that page.
   - A fresh page that imports an export asks « c'est moi / quelqu'un d'autre ».
   - The evaluator uses the stamp, not the export header, so renaming a page cannot re-attribute decisions.
+- **Playback evidence (Phase 09-A, independent review #8 BLOCKER-1).** A decision counts as listening only with
+  recorded playback of those exact bytes: on the 09-A pages, coverage ≥ 95 % of the duration (or played to the end) in
+  that page; in earlier exports and the ledger, `plays + passagePlays > 0`. An « accepter » without it is an
+  **unplayed decision**: kept, attributed and reported, but the file stays **undecided** (never accepted, never
+  « heard »). A refusal, « à regénérer » or « incertain » counts as a defect with or without playback (fail-closed).
+  The 08.3 export of 2026-12-10T22:16 has 1,883 « accepter », of which **1,861 have no recorded playback**: none of
+  them counts. Below, « heard » always means « decided with recorded playback ».
 - No draw is skipped or replaced. A file that cannot be played is a failure of the plan.
 - **Evaluator** (review #2 MINOR-2; review #3 MAJOR-A, MAJOR-B, MINOR-B; review #4 MINOR-1, 2, 4, 5, 6).
   - Script: `tools/audio-qa/scripts/acceptance_evaluate.py`.
@@ -435,7 +442,8 @@ Superseded (kept for the record, never to be used):
        files are C, not as evidence against the A/B frames.
   4. **c = 0 on exactly the drawn files** of each group, up to the requested stage. An undecided drawn file counts as
      a defect: it blocks its group and escalates nothing.
-  5. **Any heard defect anywhere blocks** (MAJOR-A). A heard defect on **any file of a group's frame**, drawn or not,
+  5. **Any heard defect anywhere blocks** (MAJOR-A; « heard »: a non-accept decision of any listener; an adjudication
+     needs at least one record WITH recorded playback). A heard defect on **any file of a group's frame**, drawn or not,
      fails that group and escalates it, whatever the source: pilot draw, other frame set, C/D full listening, or a
      ledger decision after the freeze.
   6. **Escalation by cause.**
@@ -482,7 +490,11 @@ owner export.
 ## 4a. Limits of the draw controls (review #7 M1)
 
 A local git repository cannot prove the absence of a re-roll by history rewriting or in a separate clone. The control
-is the owner-held draw anchor, recorded outside the repository before listening, and required by the evaluator.
+is the owner-held draw anchor, recorded outside the repository before listening, and required by the evaluator for a
+definitive draw. Correction (review #8 MINOR-3): until Phase 09-A the evaluator checked the anchor but did not record
+it; it now writes `drawAnchor: {given, check}` in its result JSON and prints it. The anchor protects only if the owner
+compares it with the copy kept outside the repository: the evaluator cannot tell a genuine owner anchor from one an
+operator read off the first draw commit.
 
 ## 4b. Owner sign-off needed: the ledger rule is uneven across causes (review #5 N4)
 

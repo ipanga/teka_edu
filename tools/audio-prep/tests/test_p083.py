@@ -58,7 +58,7 @@ class NameReferenceGate(unittest.TestCase):
 
     def test_owner_export_import(self):
         cfg = {"entries": [entry(), dict(entry(rr=SHA_B), form="Sara")]}
-        out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter"},
+        out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter", "plays": 1},
                                              {"sha256": SHA_B, "decision": "refuser"}], "names-083", SHA_E,
                                        "Valery", "owner")
         self.assertEqual(set(NR.approved(out)), {"oka"})
@@ -66,6 +66,26 @@ class NameReferenceGate(unittest.TestCase):
         with self.assertRaises(NR.NameRefError):  # only the owner approves
             NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter"}], "x", SHA_E, "x", "reviewer")
         self.assertEqual(cfg["entries"][0]["status"], "pending_owner")  # input never mutated
+
+    def test_unplayed_owner_accept_never_approves(self):
+        """Review #8 NOTE-7: « accepter » without recorded playback keeps the name pending (intent kept)."""
+        cfg = {"entries": [entry()]}
+        out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter", "plays": 0, "passagePlays": 0}],
+                                       "names-083", SHA_E, "Valery", "owner")
+        self.assertEqual(NR.approved(out), {})
+        self.assertEqual(out["entries"][0]["status"], "pending_owner")
+        self.assertEqual(out["entries"][0]["unplayedDecision"]["decision"], "accepter")
+        out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter"}], "n", SHA_E, "V", "owner")
+        self.assertEqual(NR.approved(out), {})               # no evidence field at all: fail-closed
+        out = NR.apply_owner_decisions(cfg, [{"sha256": SHA_A, "decision": "accepter", "coverage": 0.99}], "n", SHA_E, "V", "owner")
+        self.assertEqual(NR.approved(out), {})               # review #9: coverage without plays / full play is not evidence
+        row = {"sha256": SHA_A, "decision": "accepter", "coverage": 0.99, "plays": 1, "updatedAt": "2026-12-01T10:00:05Z",
+               "lastFullPlayEndedAt": "2026-12-01T10:00:03Z", "lastFullPlayCoverage": 0.99}
+        out = NR.apply_owner_decisions(cfg, [row], "n", SHA_E, "V", "owner")
+        self.assertEqual(set(NR.approved(out)), {"oka"})
+        self.assertEqual(out["entries"][0]["approval"]["playback"]["lastFullPlayCoverage"], 0.99)
+        out = NR.apply_owner_decisions(cfg, [dict(row, decidedBy={"listener": "R", "role": "francophone"})], "n", SHA_E, "V", "owner")
+        self.assertEqual(NR.approved(out), {})               # a reviewer row never approves through the owner path
 
     def test_rule_registered_and_gated(self):
         from teka_audio import rules as R

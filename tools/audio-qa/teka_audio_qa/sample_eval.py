@@ -17,6 +17,10 @@ Version 2 (independent review #3, MAJOR-A, MAJOR-B, MINOR-B). Rules (proposal of
     Cause-based escalation also runs for every heard defect in the population (C/D files included): every group whose
     frame holds a file carrying one of the defect's causes is escalated and blocked.
   * A PREVIEW draw is never an acceptance: « WOULD PASS (preview) » at best.
+  * Review #8 BLOCKER-1 (Phase 09-A): an « accepter » counts ONLY with recorded playback evidence of those bytes
+    (09-A pages: coverage >= 0.95 or listenedToEnd true; earlier exports and the ledger: plays + passagePlays > 0).
+    An acceptance without it is an ``unplayed_decision``: kept and reported, never counted (the file stays
+    undecided). A non-accept counts as a defect with or without playback (fail-closed).
 """
 import hashlib
 import json
@@ -26,6 +30,28 @@ NOT_CAUSES = {"A.auto_pass", "A.no_finding"}
 DEFAULT_QUALIFIED_ROLES = ("francophone",)
 SEED_PREFIX = "teka-p083-acceptance/2|"
 PREVIEW_PHRASE = "apercu-non-definitif"
+
+
+COVERAGE_MIN = 0.95
+
+def _load_shared_playback():
+    """THE shared « played » definition (tools/audio-prep/teka_audio/playback.py, review #9 MINOR-5)."""
+    import importlib.util as _u
+    from pathlib import Path as _P
+    _p = _P(__file__).resolve().parents[3] / "tools" / "audio-prep" / "teka_audio" / "playback.py"
+    _s = _u.spec_from_file_location("teka_shared_playback", _p)
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    return _m
+
+
+PB = _load_shared_playback()
+
+
+def playback(f, exported_at=None, schema=None):
+    """(played, evidence) for one decision row, by the shared definition. Evidence carries why + provenance."""
+    ok, why, ev = PB.played(f, exported_at, schema=schema)
+    return ok, dict(ev, why=why)
 
 
 def cause_codes(reasons):
@@ -42,20 +68,24 @@ def records_from_export(e, export_sha):
             # review #4 MINOR-3: the page stamps listener + role on each decision when it is made; that stamp wins
             # review #5 N2, review #7 m1: stamped only if stampedAtDecision is exactly true (missing -> unstamped)
             by = (f.get("decidedBy") or {}) if f.get("stampedAtDecision") is True else {}
-            out.append({"sha256": f["sha256"], "decision": f["decision"],
+            played, pev = playback(f, e.get("exportedAt"), e.get("schema"))
+            out.append({"sha256": f["sha256"], "decision": f["decision"], "played": played, "playback": pev,
                         "listener": by.get("listener") if by else (e.get("listener") or ""),
                         "role": by.get("role") if by else (e.get("role") or ""),
                         "stamped": bool(by), "source": "export:" + export_sha, "at": f.get("updatedAt")})
         for imp in f.get("importedDecisions", []) or []:
             if imp.get("decision") is not None:
-                out.append({"sha256": f["sha256"], "decision": imp["decision"], "listener": imp.get("listener") or "",
+                played, pev = playback(imp, e.get("exportedAt"), e.get("schema"))
+                out.append({"sha256": f["sha256"], "decision": imp["decision"], "played": played, "playback": pev,
+                            "listener": imp.get("listener") or "",
                             "role": imp.get("role") or "", "source": "imported:" + str(imp.get("source") or "?"),
                             "at": imp.get("at")})
     return out
 
 
 def records_from_ledger(ledger):
-    return [{"sha256": x["sha256"], "decision": x["decision"], "listener": "owner (ledger)", "role": "owner",
+    return [{"sha256": x["sha256"], "decision": x["decision"], "played": playback(x, schema=PB.LEDGER)[0], "playback": playback(x, schema=PB.LEDGER)[1],
+             "listener": "owner (ledger)", "role": "owner",
              "source": "ledger:" + str(x.get("import")), "at": x.get("updatedAt"),
              "ledgerKey": json.dumps(x, sort_keys=True, ensure_ascii=False)}
             for x in ledger.get("decisions", []) if x.get("sha256") and x.get("decision") is not None]
@@ -98,8 +128,9 @@ def adjudications_merge(docs, heard_shas, reviewers, qualified_roles=DEFAULT_QUA
                 why = "reviewer not named with --qualified-reviewer"
             elif a.get("role") not in roles:
                 why = "role not qualified" + (" (owner needs --owner-may-adjudicate)" if a.get("role") == "owner" else "")
-            elif a["sha256"] not in heard_shas:
-                why = "no listening record for this file"
+            elif a["sha256"] not in (heard_shas.get(a.get("role"), set()) if isinstance(heard_shas, dict) else heard_shas):
+                # review #12 NOTE-B: with a role -> shas map, the file must have been heard by THAT role (never pooled)
+                why = "no listening record for this file" + (" by role %r" % a.get("role") if isinstance(heard_shas, dict) else "")
             if why:
                 rejected.append(dict(a, rejectedBecause=why))
                 continue
@@ -119,7 +150,9 @@ def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROL
     out = {}
     for sha, rs in by.items():
         non = sorted({r["decision"] for r in rs if r["decision"] not in ACCEPT})
-        acc = [r for r in rs if r["decision"] in ACCEPT]
+        # review #8 BLOCKER-1: an acceptance counts only with recorded playback evidence
+        unplayed = [r for r in rs if r["decision"] in ACCEPT and not r.get("played")]
+        acc = [r for r in rs if r["decision"] in ACCEPT and r.get("played")]
         adj = (adjudicated or {}).get(sha)
         if adj is not None:
             out[sha] = {"status": "accepted" if adj in ACCEPT else "defect",
@@ -136,8 +169,9 @@ def file_status(records, adjudicated=None, qualified_roles=DEFAULT_QUALIFIED_ROL
             out[sha] = {"status": "accepted", "why": "accepted by %d record(s), no other decision" % len(acc),
                         "records": len(rs)}
         else:
-            out[sha] = {"status": "undecided", "why": "no qualified acceptance" if acc else "no decision",
-                        "records": len(rs)}
+            out[sha] = {"status": "undecided", "why": "no qualified acceptance" if acc else (
+                "unplayed_decision: %d acceptance(s) without recorded playback (not listening evidence)" % len(unplayed)
+                if unplayed else "no decision"), "records": len(rs), "unplayedAccepts": len(unplayed)}
     for sha, d in (adjudicated or {}).items():
         if sha not in out:
             out[sha] = {"status": "accepted" if d in ACCEPT else "defect", "why": "adjudicated: %s" % d, "records": 0}

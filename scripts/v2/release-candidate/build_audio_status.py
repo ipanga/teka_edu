@@ -17,7 +17,9 @@ with the same inputs it writes byte-identical output (proved in LESSON-RECONCILI
     itself is NOT taken from this file: the reconciliation reads it from the owner export, on the same sha256. Review #6
     MINOR-3: every adopted row is ALSO checked here against the owner export file itself, whose sha256 must equal the
     pinned OWNER_EXPORT_SHA256 (or --owner-export-sha256): role owner, decision « accepter » on exactly the adopted
-    candidate sha256, and no « refuser » on it. A mismatch refuses the run (exit 2): fail closed.
+    candidate sha256, and no « refuser » on it. A mismatch refuses the run (exit 2): fail closed. Review #8 MAJOR-2
+    (Phase 09-A): an acceptance row without recorded playback (plays + passagePlays = 0) is an unplayed decision: the
+    adopted version stays a registered candidate, marked « ownerAcceptance: unplayed_decision », pending listening.
 Nothing here is a human decision. Refuses (exit 2) on any inconsistency; never overwrites.
 """
 import argparse
@@ -25,6 +27,20 @@ import hashlib
 import json
 import os
 import sys
+
+
+def _load_shared_playback():
+    """THE shared « played » definition (tools/audio-prep/teka_audio/playback.py, review #9 MINOR-5)."""
+    import importlib.util as _u
+    from pathlib import Path as _P
+    _p = _P(__file__).resolve().parents[3] / "tools" / "audio-prep" / "teka_audio" / "playback.py"
+    _s = _u.spec_from_file_location("teka_shared_playback", _p)
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    return _m
+
+
+PB = _load_shared_playback()
 
 STATUS = {"FOCUSED_REVIEW": "HUMAN_REVIEW_REQUIRED", "AUTO_PASS": "AUTO_PASS"}
 BINDING_SCHEMAS = ("teka-p082-regen-binding/1", "teka-p083-pilot-binding/1")
@@ -87,24 +103,34 @@ def binding_rows(b, label, pin):
     return rows
 
 
-def owner_acceptances(path, expected_sha256=OWNER_EXPORT_SHA256):
-    """sha256 -> True for every file the owner accepted in the export (and refused by nobody in it). Fail closed."""
+def played(f, exported_at=None, schema=None):
+    """Playback evidence of one export row: THE shared definition (tools/audio-prep/teka_audio/playback.py)."""
+    return PB.played(f, exported_at, schema=schema)[0]
+
+
+def owner_acceptances(path, expected_sha256=OWNER_EXPORT_SHA256, with_unplayed=False):
+    """sha256 set of every file the owner accepted in the export WITH recorded playback (and refused by nobody in it).
+    with_unplayed=True returns (played, unplayed): unplayed = accepted without any recorded playback (review #8
+    MAJOR-2: owner intent kept, NOT listening evidence). Fail closed."""
     raw = open(path, "rb").read()
     digest = hashlib.sha256(raw).hexdigest()
     need(digest == expected_sha256, "%s: owner export sha256 %s is not the pinned %s" % (path, digest, expected_sha256))
     doc = json.loads(raw)
     need(isinstance(doc, dict) and doc.get("schema") == "teka-v2-listening-082-decisions/1" and doc.get("role") == "owner"
          and isinstance(doc.get("files"), list), "%s: not an owner teka-v2-listening-082-decisions/1 export" % path)
-    accepted, refused = set(), set()
+    accepted, unplayed, refused = set(), set(), set()
     for f in doc["files"]:
         if f.get("decision") == "accepter":
-            accepted.add(f.get("sha256"))
+            (accepted if played(f, doc.get("exportedAt"), doc.get("schema")) else unplayed).add(f.get("sha256"))
         elif f.get("decision") == "refuser":
             refused.add(f.get("sha256"))
+    unplayed -= accepted
+    if with_unplayed:
+        return accepted - refused, unplayed - refused
     return accepted - refused
 
 
-def adoption_rows(doc, label, pin, accepted=None):
+def adoption_rows(doc, label, pin, accepted=None, unplayed=frozenset()):
     """Accepted shapes (refused otherwise, with the expected fields named):
     {schema: <contains "adoption">, adopted|adoptions|files: [{sha256, newRef, replacesRef|originalRef|itemRef|testRef}]}
     or the speech stream's teka-v2-p083-adoption/1 (and --routing-fixes teka-v2-p083-routing-fixes/1: statusFixes
@@ -129,11 +155,15 @@ def adoption_rows(doc, label, pin, accepted=None):
         need(is_sha(sha) and is_ref(new) and is_ref(old),
              "%s: each adoption needs sha256, newRef (id@version) and replacesRef|originalRef|itemRef|testRef" % label)
         need(new.rsplit("@", 1)[0] == old.rsplit("@", 1)[0], "%s: %s does not replace %s" % (label, new, old))
-        need(accepted is not None and sha in accepted,
+        need(accepted is not None and (sha in accepted or sha in unplayed),
              "%s: %s: the owner export does not accept sha256 %s" % (label, new, sha[:12]))
         need(old in pin, "%s: replaced %s is not pinned in --lessons" % (label, old))
-        rows.append({"sha256": sha, "ref": old, "status": "UNVERIFIED", "replacesSha256": pin[old], "newRef": new,
-                     "source": "speech p083 adoption (owner-accepted bytes registered as a new version): " + label})
+        row = {"sha256": sha, "ref": old, "status": "UNVERIFIED", "replacesSha256": pin[old], "newRef": new,
+               "source": "speech p083 adoption (owner-accepted bytes registered as a new version): " + label}
+        if sha not in accepted:
+            # review #8 MAJOR-2: accepted WITHOUT recorded playback -> a registered candidate pending listening
+            row["ownerAcceptance"] = "unplayed_decision (not listening evidence; pending listening)"
+        rows.append(row)
     return rows
 
 
@@ -159,9 +189,9 @@ def main(argv=None):
         accepted = None
         if a.adoption:
             need(a.owner_export is not None, "--adoption needs --owner-export (adoptions are checked against the owner export)")
-            accepted = owner_acceptances(a.owner_export, a.owner_export_sha256)
+            accepted, unplayed = owner_acceptances(a.owner_export, a.owner_export_sha256, with_unplayed=True)
         for path in a.adoption:
-            files += adoption_rows(json.load(open(path)), path, pin, accepted)
+            files += adoption_rows(json.load(open(path)), path, pin, accepted, unplayed)
         for path in a.routing_fixes:
             doc = json.load(open(path))
             need(doc.get("schema") == "teka-v2-p083-routing-fixes/1", "%s: not a routing-fixes document" % path)

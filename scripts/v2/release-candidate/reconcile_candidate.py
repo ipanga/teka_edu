@@ -86,6 +86,20 @@ import json
 import os
 import sys
 
+def _load_shared_playback():
+    """THE shared « played » definition (tools/audio-prep/teka_audio/playback.py, review #9 MINOR-5)."""
+    import importlib.util as _u
+    from pathlib import Path as _P
+    _p = _P(__file__).resolve().parents[3] / "tools" / "audio-prep" / "teka_audio" / "playback.py"
+    _s = _u.spec_from_file_location("teka_shared_playback", _p)
+    _m = _u.module_from_spec(_s)
+    _s.loader.exec_module(_m)
+    return _m
+
+
+PB = _load_shared_playback()
+
+
 SCHEMA = "teka-v2-p082-candidate-reconciliation/1"
 LESSONS_SCHEMA = "teka-v2-p08-lessons-318-readiness/1"
 RESULTS_SCHEMA = "teka-audioqa-08-results/1"
@@ -238,6 +252,20 @@ def test_render_item(ref):
     return "%s@%s" % (mid, ver) if mid and ver.isdigit() else None
 
 
+def played(f, exported_at=None, schema=None):
+    """Playback evidence of one export row: THE shared definition (tools/audio-prep/teka_audio/playback.py)."""
+    return PB.played(f, exported_at, schema=schema)[0]
+
+
+def human_decision(f, schema=None, exported_at=None):
+    """Mapped human decision of one row, or None. An « accepter » without recorded playback is NOT an acceptance (it is
+    counted apart as « unplayed_accept »); refusals and « à regénérer » count with or without playback."""
+    d = HUMAN_DECISIONS[f["decision"]]
+    if d == "accept" and not played(f, exported_at, schema):
+        return None
+    return d
+
+
 def load_listening_082(doc, name, digest, inputs, decisions, test_renders, refmap):
     need(doc.get("role") in HUMAN_ROLES, "%s: the decisions are not attributed to a human role" % name)
     files = doc.get("files")
@@ -250,8 +278,12 @@ def load_listening_082(doc, name, digest, inputs, decisions, test_renders, refma
         d = f.get("decision")
         if d is not None:
             need(d in HUMAN_DECISIONS, "%s: unknown decision %r" % (name, d))
-            decisions[sha].add(HUMAN_DECISIONS[d])
-            decided[(kind, HUMAN_DECISIONS[d])] += 1
+            hd = human_decision(f, doc.get("schema"), doc.get("exportedAt"))
+            if hd is None:
+                decided[(kind, "unplayed_accept")] += 1
+            else:
+                decisions[sha].add(hd)
+                decided[(kind, hd)] += 1
         if kind == "original":
             need(is_ref(ref), "%s: an original row needs an id@version ref" % name)
             if refmap is not None:
@@ -259,7 +291,8 @@ def load_listening_082(doc, name, digest, inputs, decisions, test_renders, refma
         else:
             item = test_render_item(ref)
             need(item is not None, "%s: a candidate row needs a « <id>-at-<v>__<variant> » ref" % name)
-            test_renders[item][sha] = {"sha256": sha, "testRef": ref, "decision": HUMAN_DECISIONS.get(d), "source": name}
+            test_renders[item][sha] = {"sha256": sha, "testRef": ref, "source": name,
+                                       "decision": (human_decision(f, doc.get("schema"), doc.get("exportedAt")) or "unplayed_accept") if d in HUMAN_DECISIONS else None}
     inputs.append({"role": "listening", "file": name, "sha256": digest, "schema": LISTENING_082_SCHEMA,
                    "rows": len(files), "humanDecisions": {"%s:%s" % k: v for k, v in sorted(decided.items())},
                    "listenerRole": doc.get("role"), "exportedAt": doc.get("exportedAt")})
@@ -287,8 +320,12 @@ def load_listening(paths, inputs, refmap=None, test_renders=None):
             d = f.get("decision")
             if d is not None:
                 need(d in HUMAN_DECISIONS, "%s: unknown decision %r" % (name, d))
-                decisions[sha].add(HUMAN_DECISIONS[d])
-                decided[HUMAN_DECISIONS[d]] += 1
+                hd = human_decision(f, doc.get("schema"), doc.get("exportedAt"))
+                if hd is None:
+                    decided["unplayed_accept"] += 1
+                else:
+                    decisions[sha].add(hd)
+                    decided[hd] += 1
             if not where.endswith(":original"):
                 corrections[item][sha] = {"sha256": sha, "newRef": None, "source": name, "where": where}
             elif refmap is not None:

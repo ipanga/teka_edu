@@ -1,5 +1,6 @@
 """Phase 08.3 pure tests: risk classifier + acceptance statistics (known values).
 Run: python3 -m unittest discover -s tests -t .   (from tools/audio-qa)"""
+import hashlib
 import json
 import sys
 import unittest
@@ -265,8 +266,8 @@ class Evaluator(unittest.TestCase):
                     for r in rows]
         return {"schema": "teka-v2-listening-083-decisions/1", "listener": listener, "role": role, "files": rows}
 
-    def row(self, sha, d, t="2026-12-11T10:00:00Z"):
-        r = {"sha256": sha, "decision": d}
+    def row(self, sha, d, t="2026-12-01T10:00:00Z", plays=1):
+        r = {"sha256": sha, "updatedAt": "2026-12-01T10:00:00Z", "decision": d, "plays": plays, "passagePlays": 0}
         if t is not None:
             r["updatedAt"] = t
         return r
@@ -321,7 +322,7 @@ class Evaluator(unittest.TestCase):
     def test_T4_reviewer_refusal_not_overridden_by_later_owner_accept(self):
         m, _ = self.manifest()
         x = self.drawn(m)[0]
-        exs = [self.export([self.row(x, "refuser", "2026-12-11T09:00:00Z")], "Relecteur", "francophone"),
+        exs = [self.export([self.row(x, "refuser", "2026-12-01T09:00:00Z")], "Relecteur", "francophone"),
                self.export(self.all_drawn_accepted(m))]
         r = self.ev(m, exs)
         self.assertNotIn("B-NUM", r["acceptedGroups"])
@@ -479,10 +480,96 @@ class Evaluator(unittest.TestCase):
 
     def test_order_independence(self):
         from teka_audio_qa import sample_eval as S
-        recs = [{"sha256": "s", "decision": d, "listener": l, "role": "owner", "source": l, "at": t}
+        recs = [{"sha256": "s", "decision": d, "listener": l, "role": "owner", "source": l, "at": t, "played": True}
                 for d, l, t in (("accepter", "a", "2"), ("refuser", "b", "1"), ("accepter", "c", None))]
         self.assertEqual(S.file_status(recs)["s"]["status"], S.file_status(list(reversed(recs)))["s"]["status"])
         self.assertEqual(S.file_status(recs)["s"]["status"], "defect")
+
+
+class UnplayedDecisions(unittest.TestCase):
+    """Review #8 BLOCKER-1 / NOTE-7: an acceptance without recorded playback is never listening evidence."""
+
+    def test_unplayed_accept_is_undecided(self):
+        from teka_audio_qa import sample_eval as S
+        e = {"schema": "teka-v2-listening-083-decisions/1", "listener": "O", "role": "owner",
+             "files": [{"sha256": "a", "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "plays": 0, "passagePlays": 0},
+                       {"sha256": "b", "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "plays": 0, "passagePlays": 1},
+                       {"sha256": "c", "updatedAt": "2026-12-01T10:00:00Z", "decision": "refuser", "plays": 0, "passagePlays": 0}]}
+        st = S.file_status(S.records_from_export(e, "x"))
+        self.assertEqual(st["a"]["status"], "undecided")
+        self.assertIn("unplayed_decision", st["a"]["why"])
+        self.assertEqual(st["b"]["status"], "accepted")
+        self.assertEqual(st["c"]["status"], "defect")        # a refusal counts with or without playback
+
+    def test_missing_evidence_fields_fail_closed(self):
+        from teka_audio_qa import sample_eval as S
+        self.assertFalse(S.playback({"decision": "accepter"})[0])
+        self.assertEqual(S.file_status(S.records_from_ledger({"decisions": [{"sha256": "l", "decision": "accepter", "import": "i"}]}))["l"]["status"], "undecided")
+        self.assertEqual(S.file_status(S.records_from_ledger({"decisions": [{"sha256": "l", "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "import": "i", "plays": 2}]}))["l"]["status"], "accepted")
+
+    def test_09a_coverage_evidence(self):
+        from teka_audio_qa import sample_eval as S
+        ok = {"coverage": 0.97, "plays": 1, "updatedAt": "2026-12-01T10:00:05Z", "firstPlayAt": "2026-12-01T10:00:00Z",
+              "lastFullPlayEndedAt": "2026-12-01T10:00:03Z", "lastFullPlayCoverage": 0.98}
+        self.assertTrue(S.playback(ok)[0])
+        # review #9 MAJOR-1/-2: coverage alone, or listenedToEnd alone, is no longer enough
+        self.assertFalse(S.playback({"coverage": 0.97, "plays": 0})[0])                   # coverage without plays
+        self.assertFalse(S.playback({"coverage": 0.2, "listenedToEnd": True, "plays": 1})[0])  # no full play bound
+        self.assertFalse(S.playback(dict(ok, lastFullPlayCoverage=0.5))[0])
+        self.assertEqual(S.playback(dict(ok, burstFlag=True))[1]["why"], "burst_flag")
+        self.assertIn("full_play_after_decision", S.playback(dict(ok, lastFullPlayEndedAt="2026-12-01T10:00:09Z"))[1]["why"])
+        self.assertIn("decision_before_first_play", S.playback(dict(ok, firstPlayAt="2026-12-01T10:00:09Z"))[1]["why"])
+        self.assertIn("future_timestamp", S.playback(dict(ok, updatedAt="2099-01-01T00:00:00Z"))[1]["why"])
+        self.assertIn("after_export", S.playback(ok, "2026-11-30T00:00:00Z")[1]["why"])
+        self.assertIn("roleSlot_conflicts", S.playback(dict(ok, roleSlot="owner", decidedBy={"role": "francophone"}))[1]["why"])
+        self.assertIn("listenedS_inconsistent", S.playback(dict(ok, duration=10, listenedS=2))[1]["why"])
+        self.assertFalse(S.playback(dict(ok, updatedAt="2099-01-01T00:00:00Z", plays=5, passagePlays=5))[0])  # legacy too
+
+    def test_adjudication_needs_listening_by_the_same_role(self):
+        """Review #12 NOTE-B: a qualified reviewer's adjudication is not admitted on the owner's listening alone."""
+        from teka_audio_qa import sample_eval as S
+        adj = [{"adjudications": [{"sha256": "x", "decision": "accepter", "reviewer": "R2", "role": "francophone"}]}]
+        ok, rej = S.adjudications_merge(adj, {"owner": {"x"}}, {"R2"})
+        self.assertEqual(ok, {})
+        self.assertIn("by role 'francophone'", rej[0]["rejectedBecause"])
+        ok, rej = S.adjudications_merge(adj, {"owner": {"x"}, "francophone": {"x"}}, {"R2"})
+        self.assertEqual(ok, {"x": "accepter"})
+
+    def test_one_shared_played_definition(self):
+        """Review #9 MINOR-5: every consumer delegates to tools/audio-prep/teka_audio/playback.py."""
+        import importlib.util
+        from pathlib import Path
+        from teka_audio_qa import sample_eval as S
+        root = Path(__file__).resolve().parents[3]
+        shared = str(root / "tools/audio-prep/teka_audio/playback.py")
+        self.assertEqual(S.PB.__file__, shared)
+        for rel in ("scripts/v2/release-candidate/reconcile_candidate.py", "scripts/v2/release-candidate/build_audio_status.py"):
+            spec = importlib.util.spec_from_file_location("c_" + Path(rel).stem, root / rel)
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            self.assertEqual(m.PB.__file__, shared, rel)
+        for txt in ("tools/audio-prep/teka_audio/namerefs.py", "tools/audio-qa/scripts/pilot_manifest_09a.py"):
+            self.assertIn("playback", (root / txt).read_text(encoding="utf-8"), txt)
+
+    def test_imported_decisions_need_evidence(self):
+        from teka_audio_qa import sample_eval as S
+        e = {"schema": "teka-v2-listening-083-decisions/1", "listener": "O", "role": "owner",
+             "files": [{"sha256": "a", "decision": None, "importedDecisions": [{"listener": "X", "role": "owner", "decision": "accepter"}]}]}
+        self.assertEqual(S.file_status(S.records_from_export(e, "x"))["a"]["status"], "undecided")
+
+    def test_real_083_export_1861_unplayed_never_count(self):
+        from teka_audio_qa import sample_eval as S
+        p = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/owner-export/"
+                 "teka-ecoute-083-ecoute-818806061acbcc83-2026-12-10T22-16-37-757Z.json")
+        if not p.is_file():
+            self.skipTest("owner export not on this machine")
+        b = p.read_bytes()
+        recs = S.records_from_export(json.loads(b), hashlib.sha256(b).hexdigest())
+        acc = [r for r in recs if r["decision"] in S.ACCEPT]
+        self.assertEqual(len(acc), 1883)
+        self.assertEqual(sum(1 for r in acc if not r["played"]), 1861)
+        st = S.file_status(recs)
+        self.assertEqual(sum(1 for v in st.values() if v["status"] == "accepted"), 22)
 
 
 class SharedBytes(unittest.TestCase):
@@ -724,7 +811,7 @@ class EvaluatorCliReview5(unittest.TestCase):
     def test_N1_skip_git_checks_accepts_nothing(self):
         import tempfile
         man = json.loads((self.EV / "sample-preview.json").read_text())
-        rows = [{"sha256": x["sha256"], "decision": "accepter", "decidedBy": {"listener": "R", "role": "francophone"}}
+        rows = [{"sha256": x["sha256"], "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "decidedBy": {"listener": "R", "role": "francophone"}, "plays": 1}
                 for b in man["frameSets"]["sept-jan"]["groups"].values() for x in b["sample"]]
         with tempfile.TemporaryDirectory() as d:
             ep, out = Path(d) / "e.json", Path(d) / "r.json"
