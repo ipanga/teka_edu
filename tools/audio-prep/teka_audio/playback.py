@@ -42,7 +42,7 @@ def _ts(v):
         return None
     try:
         t = datetime.fromisoformat(v.replace("Z", "+00:00"))
-    except ValueError:
+    except (ValueError, TypeError):
         return None
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
@@ -60,10 +60,42 @@ def rule_for(row, schema=None):
     return "09a" if is_09a(row) else "legacy"
 
 
+TS_FIELDS = ("updatedAt", "at", "firstPlayAt", "lastFullPlayEndedAt")
+NUM_FIELDS = ("plays", "passagePlays", "coverage", "listenedS", "duration", "lastFullPlayCoverage", "decisionGapMs")
+BOOL_FIELDS = ("listenedToEnd", "imported", "stampedAtDecision")
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float("inf"), float("-inf"))
+
+
+def type_problems(row, exported_at=None):
+    """Review #14 N5: strict types, so a hand-edited row fails closed instead of passing or crashing. Present
+    timestamps must be ISO 8601; present numbers must be real numbers (not strings, not booleans, finite); present
+    booleans must be real booleans."""
+    out = []
+    for k in TS_FIELDS:
+        if row.get(k) is not None and _ts(row.get(k)) is None:
+            out.append("bad_timestamp:" + k)
+    if exported_at is not None and _ts(exported_at) is None:
+        out.append("bad_timestamp:exportedAt")
+    for k in NUM_FIELDS:
+        if row.get(k) is not None and not _num(row.get(k)):
+            out.append("bad_number:" + k)
+    for k in BOOL_FIELDS:
+        if row.get(k) is not None and not isinstance(row.get(k), bool):
+            out.append("bad_boolean:" + k)
+    if row.get("decidedBy") is not None and not isinstance(row.get("decidedBy"), dict):
+        out.append("bad_object:decidedBy")
+    return out
+
+
 def problems(row, exported_at=None, now=None, schema=None):
     """List of consistency problems of one decision row (empty = consistent)."""
     now = now or datetime.now(timezone.utc)
-    out = []
+    out = type_problems(row, exported_at)
+    if out:                                          # never compute on badly typed values
+        return out
     rule = rule_for(row, schema)
     if rule == "legacy" and schema in LEGACY_EXPORT_SCHEMAS + (LEDGER,) and is_09a(row):
         out.append("09a_fields_in_legacy_export")
@@ -111,7 +143,8 @@ def played(row, exported_at=None, now=None, schema=None):
     ev = {k: row.get(k) for k in ("plays", "passagePlays", "coverage", "listenedS", "duration", "listenedToEnd",
                                   "firstPlayAt", "lastFullPlayEndedAt", "lastFullPlayCoverage", "burstFlag",
                                   "imported", "importSource") if row.get(k) is not None}
-    if row.get("burstFlag") is True:                 # review #12 NEW-2: always fails closed, whatever the rule
+    # review #12 NEW-2 / #14 N5: anything but an absent or real False burstFlag fails closed (e.g. "true", 1, "false")
+    if row.get("burstFlag") is not None and row.get("burstFlag") is not False:
         return False, "burst_flag", ev
     pb = problems(row, exported_at, now, schema)
     if pb:
