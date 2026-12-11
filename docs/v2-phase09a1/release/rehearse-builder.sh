@@ -27,7 +27,7 @@ LOCK=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/locks/hea
 cd "$W"
 [ -z "$(git status --porcelain)" ] || { echo "checkout not clean: the builder refuses (commit first)" >&2; exit 2; }
 REV=$(git rev-parse HEAD)
-mkdir -p "$OUT"; : > "$OUT/steps.tsv"
+mkdir -p "$OUT/pk"; : > "$OUT/steps.tsv"
 until mkdir "$LOCK" 2>/dev/null; do sleep 0.5; done
 echo "release rehearse-builder pid=$$ at=$(date -u +%FT%TZ) out=$OUT" > "$LOCK/owner"
 APP_PID=

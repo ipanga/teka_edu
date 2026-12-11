@@ -56,6 +56,10 @@ All fields are required: `schema` (`teka-v2-release-approval/1`), `action` (`cal
 `approvedAt`, `expiresAt`, `actorUserId` (publish: uuid; otherwise `null`), `attestsNoFictionalContent` (true for
 publish), `acknowledgesProvisionalCurriculum` (true for calendar: the release source says `provisional`).
 
+`audioGateSha256` (09-A.2, TD-72; `publish` only, REQUIRED there, absent or null otherwise): sha256 of the audio gate file
+given with `--audio-gate`; the production schema has the same member (template
+`docs/v2-phase09a2/release/publish-envelope-production.TEMPLATE.json`). A publish envelope without it is refused
+(`approval_mismatch`).
 `approvedBy`, the reference, operator, approval digest and key prefix are stored in `edition_approval`.
 `actorUserId` is attribution only: not a login and not checked against an account or role.
 An approval can be reused until it expires.

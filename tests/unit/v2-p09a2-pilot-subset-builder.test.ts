@@ -185,3 +185,14 @@ describe("corrections and rollbacks: additive versions through the same builder"
     expect((await refusal(buildPilotRelease(opts(fx, { firstRelease: false })))).code).toBe("prior_required");
   });
 });
+
+describe("owner signing template (09-A.2)", () => {
+  it("the production publish envelope template has exactly the schema's members, audioGateSha256 included", async () => {
+    const { productionApproval } = await import("../../scripts/v2/release-lib");
+    const t = JSON.parse(readFileSync(path.resolve(import.meta.dirname, "../../docs/v2-phase09a2/release/publish-envelope-production.TEMPLATE.json"), "utf8")) as Record<string, unknown>;
+    expect(Object.keys(t).sort()).toEqual(Object.keys(productionApproval.shape).sort());
+    expect(t.audioGateSha256).toMatch(/REQUIRED/);
+    const filled = { ...t, subjectSha256: "a".repeat(64), manifestDigests: ["b".repeat(64)], clusterSystemIdentifier: "7000000000000000001", operator: "FICTIF", approvedBy: "FICTIF", approvalReference: "FICTIF-1", approvedAt: "2026-12-11T10:00:00Z", expiresAt: "2026-12-11T20:00:00Z", actorUserId: null, audioGateSha256: "c".repeat(64) };
+    expect(productionApproval.safeParse(filled).success).toBe(true);
+  });
+});

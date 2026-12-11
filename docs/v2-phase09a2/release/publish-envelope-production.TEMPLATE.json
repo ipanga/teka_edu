@@ -1,0 +1,18 @@
+{
+  "schema": "teka-v2-release-approval-production/1",
+  "action": "publish",
+  "subjectSha256": "<packageSha256: dry run subjectSha256 = sha256 of package.json>",
+  "manifestDigests": ["<every recorded manifest digest plus the new mediaManifestSha256, sorted, unique>"],
+  "purpose": "canonical_production",
+  "databaseName": "teka_production",
+  "clusterSystemIdentifier": "<pg_control system identifier of the production cluster>",
+  "operator": "<operator name, exactly as --operator>",
+  "approvedBy": "<owner name>",
+  "approvalReference": "<reference, e.g. AUTH-PUBLISH-…>",
+  "approvedAt": "<ISO-8601 UTC>",
+  "expiresAt": "<ISO-8601 UTC, at most 24 h later>",
+  "actorUserId": "<owner account UUID, or null>",
+  "attestsNoFictionalContent": true,
+  "attestsBackupReceipt": true,
+  "audioGateSha256": "<REQUIRED since 09-A.2: dry run audioGateSha256 = sha256 of the frozen audio-gate-pilot.json>"
+}

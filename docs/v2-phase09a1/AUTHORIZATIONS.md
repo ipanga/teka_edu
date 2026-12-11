@@ -315,9 +315,13 @@ unless the owner chooses otherwise.
 ### 19. AUTH-PUBLISH: calendar, then the eligible pilot lessons (P §13; one signed envelope per action)
 - **Scope:** through the v2-operator entry, publish the calendar, then each eligible lesson of 2026-09-01 … 09-11
   (PS/MS/GS) with its exact `edition_approval`. Then the media backup with `--required-digests`.
-  - **Eligible** means: educator and rights gates closed, **and** every audio file `HUMAN_ACCEPTED` or `AUTO_ACCEPTED`
-    in the frozen acceptance-state file `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/acceptance/acceptance-state.json`
-    (schema `teka-v2-audio-acceptance/1`, sha256-bound).
+  - **Eligible** means: educator and rights gates closed, **and** every audio file `HUMAN_ACCEPTED`, `AUTO_ACCEPTED` or
+    `OWNER_POLICY_ACCEPTED` in the frozen acceptance-state file of the freeze (schema `teka-v2-audio-acceptance/1`,
+    sha256-bound), i.e. `audioEligible` in the freeze's `audio-gate-pilot.json` (amended 09-A.2).
+  - **Package** (09-A.2): built by the production builder `scripts/v2/package-builder/cli.ts build-pilot` (FIRST-RELEASE-
+    PROCEDURE §13 step 1), never by the rehearsal assembler. **Envelope**: `teka-v2-release-approval-production/1` with
+    `audioGateSha256` = sha256 of `audio-gate-pilot.json` (template
+    `docs/v2-phase09a2/release/publish-envelope-production.TEMPLATE.json`); an envelope without it is refused.
   - The critical-only queue is empty for those lessons. Lessons with open items are left out.
 - **Impact:** content is written to the V2 tables. It stays invisible: no V2 environment, every switch off,
   0 households.
@@ -326,7 +330,8 @@ unless the owner chooses otherwise.
 - **Rollback:** editions are immutable, so a wrong lesson stays invisible and is superseded by a new edition. Nothing
   is shown before stage 1.
 - **Owner sentence:** « J'autorise AUTH-PUBLISH : publication du calendrier puis des leçons pilotes éligibles `<liste,
-  sha256 de la liste>` (état d'acceptation audio `<sha256>`), une enveloppe signée par action ; aucune activation. »
+  sha256 de la liste>` (état d'acceptation audio `<sha256>`, porte audio `<sha256 de audio-gate-pilot.json>`, paquet
+  `<packageSha256>`), une enveloppe signée par action ; aucune activation. »
 
 ### 20. AUTH-RO-5: media coverage (P §13)
 - **Scope:** `teka_v2_backup_coverage.py --db … --media-snapshot <snapshot>`.
