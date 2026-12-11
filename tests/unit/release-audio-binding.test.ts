@@ -198,6 +198,15 @@ describe("verifyAudioBinding: happy path and every refusal", () => {
     expect(refusal(() => verifyAudioBinding(pkg, old)).code).toBe("audio_gate_invalid");
     // Unknown policy family, other schema, duplicate lesson key.
     expect(refusal(() => verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1)], { policy: "other/1.0" }))).code).toBe("audio_gate_invalid");
+    // REVIEW-FINAL-09A2 MAJOR-1: release floor 2.3 on every state (no OWNER_POLICY_ACCEPTED file needed to be refused).
+    for (const policy of ["teka-audio-acceptance/1.2.1 (t)", "teka-audio-acceptance/2.0.0 (t)", "teka-audio-acceptance/2.2.0 (t)", "teka-audio-acceptance/3.0.0 (t)"])
+      expect(refusal(() => verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1)], { policy }))).code, policy).toBe("audio_gate_invalid");
+    expect(verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1)], { policy: "teka-audio-acceptance/2.10.0 (t)" })).policy).toContain("2.10.0");
+    // OWNER_POLICY_ACCEPTED only with the pinned owner decision record in the state.
+    const opStates = Object.fromEntries(gl("x", K1, V1).audio.map((a) => [a.sha256, "OWNER_POLICY_ACCEPTED"]));
+    expect(verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1)], { states: opStates })).policy).toContain("2.3.0");
+    for (const ownerPolicy of [null, { id: "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11", sha256: "0".repeat(64) }, { id: "OTHER", sha256: "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b" }])
+      expect(refusal(() => verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1)], { states: opStates, ownerPolicy }))).code).toBe("audio_gate_invalid");
     expect(refusal(() => verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1)], { tamper: (gate) => (gate.schema = "teka-v2-audio-gate/0") }))).code).toBe("audio_gate_invalid");
     expect(refusal(() => verifyAudioBinding(pkg, writeAudioGate(work, [gl("x", K1, V1), gl("y", K1, V1)]))).code).toBe("audio_gate_invalid");
   });
