@@ -64,6 +64,17 @@ class Registry(unittest.TestCase):
         self.assertEqual(set(LEX["letterNames"]["ipa"]), set("abcdefghijklmnopqrstuvwxyz"))
 
 
+def _name_ref_approved(word):
+    import json as _j
+    from pathlib import Path as _P
+    cfg = _j.loads((_P(__file__).resolve().parents[1] / "config" / "name-references.json").read_text(encoding="utf-8"))
+    ents = cfg.get("entries") or cfg.get("names") or []
+    if isinstance(ents, dict):
+        ents = [dict(v, name=k) for k, v in ents.items()]
+    return any(str(e.get("form") or e.get("name") or "").lower() == word.lower() and
+               str(e.get("status", "")).startswith("approved") for e in ents)
+
+
 class RegistryExamples(unittest.TestCase):
     """Every example in config/pronunciation-rules.json is executed (pure layer)."""
 
@@ -79,7 +90,11 @@ class RegistryExamples(unittest.TestCase):
                     toks, words, bounds = M.analyse(mk, grade)
                     if "word" in ex:
                         w = find_word(words, ex["word"], ex.get("occurrence", 1))
-                        self.assertEqual(w["rule"], ex.get("expectRule", rid))
+                        want = ex.get("expectRule", rid)
+                        if ex.get("gatedExample") and _name_ref_approved(ex["word"]):
+                            # 09-A.1: the owner approved the name references (export 2109f28d); a gated example now fires
+                            want = rid
+                        self.assertEqual(w["rule"], want)
                         if "expect" in ex:
                             self.assertEqual(w["phonemes"], ex["expect"])
                     if "slot" in ex:
