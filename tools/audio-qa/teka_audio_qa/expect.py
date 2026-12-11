@@ -135,11 +135,15 @@ def from_lingref(ref):
     return exp
 
 
-def expect(text, grade, planner=None, versions=None):
-    """The single interface. planner: a teka_audio Planner (container side) for the adapter backend."""
+def expect(text, grade, planner=None, versions=None, markup=None):
+    """The single interface. planner: a teka_audio Planner (container side) for the adapter backend.
+    markup (09-A.1, optional): the narration markup the file was actually requested with (e.g. an {ipa:…|word} request
+    fix); lingref then compares ITS expected variants with that request. None = the text (auto markup), as before."""
     if BACKEND == "lingref":
         from teka_audio import lingref
         ctx = {"planner": planner} if planner is not None else None
+        if markup is not None:
+            ctx = dict(ctx or {}, markup=markup)
         return from_lingref(lingref.expect(text, grade, ctx))
     from teka_audio.markup import auto_markup
     plan = planner.build_markup("qa", auto_markup(text), grade)

@@ -1,6 +1,6 @@
 """Container side: expectations for many texts (adapter backend). Resumable (keys already in the output are kept).
 Usage (toolbox): python -I /qa/scripts/expect_batch.py /out/expect-in.jsonl /out/expect-out.jsonl
-Input lines {"key","text","grade"}; output lines {"key", "expect": <teka-audio-qa-expect/1>} or {"key","error"}.
+Input lines {"key","text","grade"[,"markup"]} (markup: the requested narration markup, 09-A.1); output lines {"key", "expect": <teka-audio-qa-expect/1>} or {"key","error"}.
 """
 import json
 import sys
@@ -29,7 +29,7 @@ with open(src, encoding="utf-8") as fi, open(dst, "a", encoding="utf-8") as fo:
         if r["key"] in done:
             continue
         try:
-            out = {"key": r["key"], "expect": expect(r["text"], r["grade"], planner, vers)}
+            out = {"key": r["key"], "expect": expect(r["text"], r["grade"], planner, vers, markup=r.get("markup"))}
         except Exception as e:  # recorded, never silently dropped
             out = {"key": r["key"], "error": "%s: %s" % (type(e).__name__, e)}
         fo.write(json.dumps(out, ensure_ascii=False) + "\n")
