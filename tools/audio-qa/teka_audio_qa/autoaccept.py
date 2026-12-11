@@ -456,9 +456,12 @@ def decide(rec):
             if k != "defect":
                 continue
             w = _word(f).replace("’", "'")
+            is_num = w in NUMBER_WORDS or w.split("'")[-1] in NUMBER_WORDS
             coverable = (code in UNCORROBORATED_RESOLVABLE and not (f.get("measurements") or {}).get("sensitive")
-                         and not _rules(f) and w not in NUMBER_WORDS and w.split("'")[-1] not in NUMBER_WORDS
-                         and w not in asr_words and w.split("'")[-1] not in asr_words)
+                         and not _rules(f) and w not in asr_words and w.split("'")[-1] not in asr_words
+                         # 2.1: an untagged number / quantity word is covered ONLY on POSITIVE independent evidence: the
+                         # transcript contains that number word (or digit) at least as often as the text says it
+                         and (not is_num or _asr_confirms_number(w.split("'")[-1], rec.get("text"), (ev or {}).get("asrText"))))
             if not coverable:
                 unresolved.add(code)
         kept = [x for x in defects if x not in UNCORROBORATED_RESOLVABLE or x in unresolved]
@@ -499,6 +502,33 @@ def decide(rec):
 
 def _phoneme_registry(rec):
     return any(it.get("registry") == "phoneme" for it in rec.get("items") or [])
+
+
+_DIGITS = {"0": "zéro", "1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept",
+           "8": "huit", "9": "neuf", "10": "dix", "11": "onze", "12": "douze", "13": "treize", "14": "quatorze",
+           "15": "quinze", "16": "seize", "20": "vingt"}
+
+
+def _num_tokens(s):
+    out = []
+    for t in re.split(r"[^0-9a-zàâçéèêëîïôûùüÿœæ'’-]+", (s or "").lower().replace("’", "'")):
+        for u in t.split("-"):
+            u = u.split("'")[-1]
+            if u:
+                out.append(_DIGITS.get(u, u))
+    return out
+
+
+def _asr_confirms_number(w, text, asr):
+    """2.1: positive confirmation of a number / quantity word by the independent transcriber ('un' and 'une' count
+    together: the transcriber cannot hear gender reliably)."""
+    if not asr or not text:
+        return False
+    norm = lambda x: "un" if x == "une" else x
+    w = norm(w)
+    exp = sum(1 for t in _num_tokens(text) if norm(t) == w)
+    got = sum(1 for t in _num_tokens(asr) if norm(t) == w)
+    return exp >= 1 and got >= exp
 
 
 def valid_owner_record(oga):
@@ -544,6 +574,9 @@ def inherit_exhaustion(rstate):
     for orig_sha, st in rstate.items():
         ch = st.get("chosenSha256")
         att = [a.get("sha256") for a in st.get("attempts") or [] if isinstance(a, dict) and a.get("sha256")]
+        # p09a2 TASK 3 correction rounds are recorded as [n, sha256, state] under "task3"
+        att += [a[1] for a in (st.get("task3") or {}).get("attempts") or []
+                if isinstance(a, (list, tuple)) and len(a) > 1 and isinstance(a[1], str) and HEX64.fullmatch(a[1])]
         # 2.1 (review minor): only a chosen sha that IS one of the lineage's recorded attempts
         if ch and ch != orig_sha and ch not in out and len(att) >= REGEN_BOUND and ch in att:
             out[ch] = {"exhausted": True, "inheritedFrom": orig_sha}

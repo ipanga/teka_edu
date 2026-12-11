@@ -237,7 +237,8 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
         rs = rstate.get(sha) or {}
         rec = {"integrity": {"exists": exists, "hashOk": hash_ok, "durationS": dur},
                "human": hum, "items": f["items"], "kind": kind,
-               "evidence": ({"status": e["status"], "findings": e["findings"]} if e else None),
+               "evidence": ({"status": e["status"], "findings": e["findings"], "asrText": e.get("asrText")} if e else None),
+               "text": f["text"],
                "plus": plus, "replacesRefused": rr,
                "regenFailedAllAttempts": (any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]
                                                if it.get("kind") not in ("regen_09a1", "pm_version")) or bool(rs.get("failedAllAttempts"))),

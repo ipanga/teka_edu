@@ -330,6 +330,10 @@ class HumanAndIntegrity(unittest.TestCase):
         self.assertEqual(out["h"], {"exhausted": False})  # never overwrites an existing entry
         self.assertNotIn("b", st)                       # input untouched
         self.assertNotIn("zz", out)
+        h = "9" * 64
+        out = AA.inherit_exhaustion({"o": {"chosenSha256": h, "attempts": A("x", "y", "z"),
+                                           "task3": {"attempts": [[1, "8" * 64, "HUMAN_REVIEW_REQUIRED"], [2, h, "AUTO_ACCEPTED"]]}}})
+        self.assertEqual(out[h], {"exhausted": True, "inheritedFrom": "o"})
         self.assertNotIn("w", out)
 
     # ---- 2.1: review 09A2 fixes
@@ -346,6 +350,18 @@ class HumanAndIntegrity(unittest.TestCase):
                   F("phone_substituted", expected="moins /mwɛ̃/", observed=[["sub", "ɛ̃", "a"]], measurements={"sensitive": False, "requestOk": True})):
             d = AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=OGA))
             self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED", f["expected"])
+
+    def test_21_untagged_number_covered_only_on_positive_transcript(self):
+        f = F("phone_substituted", expected="un /œ̃/", observed=[["sub", "œ̃", "a"]], measurements={"sensitive": False, "requestOk": True})
+        r = rec([f], regenExhausted=True, ownerGeneralApproval=OGA)
+        r["text"] = "Un exemple : un, deux, trois."
+        for asr, want in (("Un exemple. 1, 2, 3.", "OWNER_POLICY_ACCEPTED"), ("Un exemple : un, deux, trois.", "OWNER_POLICY_ACCEPTED"),
+                          ("Un exemple. Or, deux, trois.", "HUMAN_REVIEW_REQUIRED"), (None, "HUMAN_REVIEW_REQUIRED")):
+            r["evidence"] = dict(r["evidence"], asrText=asr)
+            self.assertEqual(AA.decide(r)["state"], want, asr)
+        r["evidence"] = dict(r["evidence"], asrText="Un exemple. 1, 2, 3.")
+        r["text"] = None
+        self.assertEqual(AA.decide(r)["state"], "HUMAN_REVIEW_REQUIRED")
 
     def test_21_sensitive_and_rule_tagged_words_never_covered(self):
         for f in (F("phone_substituted", expected="qu'on /kɔ̃/", observed=[["sub", "ɔ̃", "u"]], measurements=SENS,
