@@ -63,6 +63,29 @@ class Inputs(unittest.TestCase):
         self.assertGreaterEqual(sum("plus" in x["canonicalText"] for x in a), 4)
 
 
+class Split(unittest.TestCase):
+    def test_split_separates_sanity_and_recounts(self):
+        with tempfile.TemporaryDirectory() as d:
+            its = [{"id": "A@2", "refs": ["A@2", "B@2"], "sha256": "1"}, {"id": "S@1", "sha256": "2", "sanityControl": True}]
+            Path(d, "items.jsonl").write_text("".join(json.dumps(i) + "\n" for i in its))
+            Path(d, "results.json").write_text(json.dumps({"schema": "x", "totals": {}, "items": [
+                {"id": "A@2", "sha256": "1", "status": "AUTO_PASS"}, {"id": "S@1", "sha256": "2", "status": "AUTO_FAIL"}]}))
+            p = os.path.join(d, "plus")
+            os.makedirs(p)
+            Path(p, "plus-batch-decisions.jsonl").write_text(json.dumps({"sha256": "2"}) + "\n" + json.dumps({"sha256": "1"}) + "\n")
+            M.split(d, p)
+            r = json.load(open(os.path.join(d, "results.json")))
+            self.assertEqual([o["id"] for o in r["items"]], ["A@2"])
+            self.assertEqual(r["items"][0]["refs"], ["A@2", "B@2"])
+            self.assertEqual((r["totals"]["analysed"], r["totals"]["AUTO_PASS"], r["totals"]["notAnalysed"]), (1, 1, 0))
+            s = json.load(open(os.path.join(d, "sanity-results.json")))
+            self.assertEqual([o["id"] for o in s["items"]], ["S@1"])
+            self.assertTrue(os.path.isfile(os.path.join(d, "results-with-sanity.json")))
+            self.assertEqual(Path(d, "plus-decisions.jsonl").read_text().count("\n"), 1)
+            M.split(d, p)  # idempotent: re-run keeps the full file
+            self.assertEqual(len(json.load(open(os.path.join(d, "results-with-sanity.json")))["items"]), 2)
+
+
 @unittest.skipUnless(HAVE_NP, "prep needs the QA venv (numpy)")
 class Refusal(unittest.TestCase):
     def test_bad_bytes_and_changed_text_are_refused(self):

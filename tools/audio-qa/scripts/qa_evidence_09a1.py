@@ -8,6 +8,7 @@ plus_batch.py --policy). This script only builds the inputs and compares outputs
     python3 scripts/qa_evidence_09a1.py plus-cases <work> <plus-dir>
     python3 scripts/qa_evidence_09a1.py compare <work> <ref-batch-dir> <out.json>
     python3 scripts/qa_evidence_09a1.py plus-compare <plus-out-dir> <ref-plus-out-dir> <work> <out.json>
+    python3 scripts/qa_evidence_09a1.py split <work> <plus-out-dir>   # requested files vs sanity controls
 
 prep:
   * every input file is re-hashed; a file whose bytes differ from its declared sha256 is REFUSED (never analysed);
@@ -244,8 +245,46 @@ def plus_compare(plus_out, ref_out, work, out):
     return 0 if not tally.get("differs") and not tally.get("missing") else 3
 
 
+def split(work, plus_out):
+    """summarize.py wrote <work>/results.json for every item (incl. sanity controls). Keep that file as
+    results-with-sanity.json; results.json = the requested files only (totals recounted, refs and source added, items
+    otherwise unchanged); sanity-results.json = the controls. Same split for plus-batch-decisions.jsonl."""
+    items = [json.loads(l) for l in open(os.path.join(work, "items.jsonl"), encoding="utf-8")]
+    san = {i["id"] for i in items if i.get("sanityControl")}
+    refs = {i["id"]: i.get("refs") or [i["id"]] for i in items}
+    full_p = os.path.join(work, "results-with-sanity.json")
+    if not os.path.isfile(full_p):
+        os.replace(os.path.join(work, "results.json"), full_p)
+    full = json.load(open(full_p, encoding="utf-8"))
+    for part, keep in (("results.json", lambda o: o["id"] not in san), ("sanity-results.json", lambda o: o["id"] in san)):
+        out = [dict(o, refs=refs.get(o["id"], [o["id"]])) for o in full["items"] if keep(o)]
+        tot = Counter(o["status"] for o in out)
+        res = dict(full, items=out, totals={"analysed": len(out), **{k: tot[k] for k in (
+            "AUTO_PASS", "AUTO_FAIL", "HUMAN_REVIEW_REQUIRED", "UNVERIFIED")}, "correctedCandidates": 0,
+            "notAnalysed": sum(1 for i in items if keep(i)) - len(out)},
+            note09a1="Phase 08.1 pipeline (c395a31 lingref/synthesis config, thresholds unchanged) run in Phase 09-A.1 "
+                     "for files that had only a summary qaStatus; 'sampled' comes from summarize.py over all items "
+                     "incl. sanity controls and is not a listening plan; AUTO_PASS is never a human approval.")
+        Path(work, part).write_text(json.dumps(res, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(part, dict(res["totals"]))
+    shas = {i["sha256"] for i in items if i.get("sanityControl")}
+    src = os.path.join(plus_out, "plus-batch-decisions.jsonl")
+    if os.path.isfile(src):
+        rows = [json.loads(l) for l in open(src, encoding="utf-8")]
+        for name, keep in (("plus-decisions.jsonl", lambda r: r["sha256"] not in shas),
+                           ("sanity-plus-decisions.jsonl", lambda r: r["sha256"] in shas)):
+            with open(os.path.join(work, name), "w", encoding="utf-8") as f:
+                for r in rows:
+                    if keep(r):
+                        f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print("plus rows", Counter("sanity" if r["sha256"] in shas else "requested" for r in rows))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "split":
+        split(a[1], a[2])
+        sys.exit(0)
     if a[0] == "prep":
         tg = [a[i + 1] for i, x in enumerate(a) if x == "--text-source"]
         n = int(a[a.index("--sanity") + 1]) if "--sanity" in a else 20
