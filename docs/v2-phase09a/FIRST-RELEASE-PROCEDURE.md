@@ -216,11 +216,16 @@ c. The V2 media backup timer and its off-site push (`scripts/v2/media-backup/`, 
 Through the v2-operator entry (ROLLOUT-PLAN step 3d). Only lessons of 2026-09-01 … 09-11 whose educator and rights
 gates are closed **and** whose every audio file is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file
 (sha256-bound, §0 audio gate; amended 2026-12-11); lessons with open audio items are left out, not waited for. Each
-edition gets its exact `edition_approval`. Then:
+edition gets its exact `edition_approval`. Before signing (MAC, offline, no authorization needed: read-only):
+`python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state <frozen acceptance-state.json> --sums
+<its SHA256SUMS> --manifest <frozen pilot-manifest-09a1.json> --out <gate.json>`; only lessons listed eligible in
+`gate.json` (exit 0 for the selected `--only` set) may enter an envelope; record the gate.json sha256 with the envelope.
+Then:
 - media backup with `--required-digests` (from `teka_v2_backup_coverage.py --db teka_production --emit-required-media F`);
 - [AUTH-RO-5] `teka_v2_backup_coverage.py --db … --media-snapshot <snapshot>` → `covered: true`;
 - off-site push + `check --full --expect-object-lock`.
-**Stop line:** operator refusal, a package differing from the candidate, coverage not covered.
+**Stop line:** operator refusal, a package differing from the candidate, coverage not covered, audio gate exit ≠ 0 for
+the selected lessons.
 
 ## 13b. [AUTH-PROGRAMME] Record the pilot programme row (W → DB through dbops; a production WRITE, its own authorization)
 
