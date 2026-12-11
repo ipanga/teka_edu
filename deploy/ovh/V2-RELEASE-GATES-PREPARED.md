@@ -200,3 +200,13 @@ AUTH-RO-2 captures around migrate; migrate; AUTH-GRANT (one column grant for cov
 AUTH-RO-4 read-only smoke; AUTH-SMOKE write smoke (V1 sign-in and a V1 day); remaining backup installations; calendar +
 publication; AUTH-PROGRAMME (the pilot programme row through `teka-dbops.sh migrator … -- pilot-programme record --execute`, switches off) and the read-only AUTH-RO-6 check; then each
 rollout stage separately; AUTH-PROGRAMME-REMOVE at the end of the pilot. The real restore drill needs the owner to fetch the real encrypted backup.
+
+## 7. Phase 09-A.1 amendment: audio gate (2026-12-11)
+
+Still **PREPARED, NOT AUTHORIZED**; documentation only. **Audio gate (G5b, amended by the owner directive of
+2026-12-11):** every audio file of each lesson in the release is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/acceptance/acceptance-state.json` (path placeholder until the coordinator freezes it; schema `teka-v2-audio-acceptance/1`), each decision bound to the file's sha256 (changed bytes need a new verification); the critical-only human queue has no open item for the lessons released; a lesson with any `HUMAN_REVIEW_REQUIRED`, `REGENERATION_REQUIRED` or `BLOCKED` file is excluded from the release, not blocking it. The exhaustive listening of ordinary audio no longer applies (owner directive 2026-12-11). `AUTO_ACCEPTED` is publication eligibility only: not educator approval, rights clearance or deployment authorization; unplayed owner accepts are never counted as human-listened.
+
+The gate applies at publication (`docs/v2-phase09a/FIRST-RELEASE-PROCEDURE.md` §0 and step 13) and at every rollout stage
+(`docs/v2-phase09a/STAGED-ROLLOUT.md`). Every other gate of §1–§6 is unchanged. The ordered list of owner authorizations
+(scope, impact, preconditions, verification, rollback, French grant sentence) is now
+`docs/v2-phase09a1/AUTHORIZATIONS.md`; the R51 capacity method is `docs/v2-phase09a1/R51-CAPACITY-ASSESSMENT.md`.
