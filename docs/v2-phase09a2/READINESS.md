@@ -133,3 +133,26 @@ Runs: freeze-final-3, -5, -6 and -7 passed with 31–32 steps and 0 failures; th
   - 7 lessons need regeneration or are blocked.
   - 16 lessons are missing assets.
 - Evidence: `teka_edu-evidence/phase09a1/freeze-final-11/` (FREEZE.SHA256SUMS `745f4380…`) and `audio/task5/`.
+
+## Final release candidate (2026-12-11): tag `v2-phase09a2-final-candidate`
+
+- Integration commit 6ef37880, app builder bd220d6a. Audio policy 2.3.0, freeze-final-11.
+- Pilot package: `teka_edu-evidence/phase09a1/release/pilot-package-bd220d6a/`
+  - 24 editions and 443 assets. The excluded lessons are 2026-09-02-MS, 2026-09-09-GS and 2026-09-09-PS.
+
+  | Digest | sha256 |
+  |---|---|
+  | packageSha256 | e164344b8049997292addb316d56b872ad4333a5e2ad2588fc9cea89ec5791a1 |
+  | mediaManifestSha256 | 758206a9e8495afb3c141ad42d12e64024f5da1b64f58598a0f4ad3cf69fc8c4 |
+  | releaseManifestSha256 | a843972fce41ec97f5080d60e55c63be5201742bda358b8b234473429720a829 |
+  | audioGateSha256 | 5410343c0b24bf9af290fb3fc6e5235b9c0dc01b6a155b4fcf1fddd764d73ff5 |
+  | acceptanceStateSha256 | 01290627f4ffd16b931ba26ad63a4bd90ed49a28833259f89cff2efeae03017e |
+- Fresh-context review: REVIEW-FINAL-09A2 found 0 BLOCKER. MAJOR-1 and MAJOR-2 and MINORs 4, 5, 8 and 9 are fixed;
+  TD-80 to TD-84 stay open.
+- Verification:
+  - Builder rehearsal rb-ff11-t3-r1: exit 0, 55 of 55 steps, Chromium and WebKit.
+  - Integration: 29 of 29.
+  - Python: gate 44, audio-qa 204.
+  - Unit: 1887 of 1889. The 2 failures predate this work, are unrelated and are documented.
+- Production: none performed. AUTH-ROLE is authorized but waiting for the owner's SSH session (the key is unlocked by
+  the macOS keychain).
