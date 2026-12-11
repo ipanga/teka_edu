@@ -10,7 +10,7 @@
  *                                                 [--allow-dirty-builder] [--baseline-edition 2 | --baseline-edition <n>=3.. --baseline-key <key>…]
  *   tsx scripts/v2/package-builder/cli.ts build-pilot --rev <commit> --pilot-manifest <abs> --sources <abs overrides.txt>…
  *                                                 --audio-gate <abs gate.json> --audio-state <abs acceptance-state.json>
- *                                                 --media-root <abs base root> --out <abs new dir> [--freeze-sums <abs>]
+ *                                                 --media-root <abs base root> --out <abs new dir> --freeze-sums <abs FREEZE.SHA256SUMS>
  *                                                 [--only <slot>…] [--ledger <abs pins.json>]
  *                                                 (--prior-store <abs store>… | --first-release) [--new-key <key>…]
  *                                                 [--unpublished-release <sha256>…] [--allow-dirty-builder]
@@ -152,6 +152,9 @@ function exportPaths(rev: string, paths: readonly string[]): { root: string; com
 async function buildPilot(argv: readonly string[]) {
   const a = parseArgs(argv, ["--rev", "--pilot-manifest", "--sources", "--audio-gate", "--audio-state", "--media-root", "--out", "--freeze-sums", "--only", "--ledger", "--prior-store", "--first-release", "--new-key", "--unpublished-release", "--allow-dirty-builder"]);
   if (!a["--sources"]) throw new BuildRefused("usage", "--sources required");
+  // REVIEW-FINAL-09A2 MINOR 4: the freeze binding is not optional on the command line (gate, state and manifest must be
+  // listed by the FREEZE.SHA256SUMS of their folder).
+  const freezeSums = one(a, "--freeze-sums");
   const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
   const ledger = readLedger(a["--ledger"]?.[0]);
   const prior = (a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s));
@@ -167,7 +170,7 @@ async function buildPilot(argv: readonly string[]) {
       pilotManifest: one(a, "--pilot-manifest"),
       sourceFiles,
       audio: { gate: one(a, "--audio-gate"), state: one(a, "--audio-state") },
-      ...(a["--freeze-sums"] ? { freezeSums: a["--freeze-sums"][0]! } : {}),
+      freezeSums,
       only: a["--only"] ?? [],
       mediaRoot: one(a, "--media-root"),
       ledger: ledger.pins,

@@ -175,11 +175,12 @@ Exit 0 ok, 1 refused, 2 usage or unexpected.
 lessons the frozen release audio gate marks audioEligible (`--only <slot>…` narrows; a non-eligible or unknown slot is
 refused), each from the approved document named by `--sources` files (the freeze's `source-overrides.txt` plus the
 committed `docs/v2-phase09a2/release/pilot-base-sources.txt`), read from the `--rev` export and byte-checked against the
-frozen pilot manifest (`intended.contentSha256`); the gate's `lessonSourceSha256` must be that manifest; `--freeze-sums`
+frozen pilot manifest (`intended.contentSha256`); the gate's `lessonSourceSha256` must be that manifest; `--freeze-sums` (required)
 binds gate, state and manifest to the freeze's `FREEZE.SHA256SUMS`. Media: a private derived root from the reviewed base
 root plus the frozen audio bytes (manifest `files[]`), then the month build's pinning, guard lists, append-only media
 checks, `writePackage` self-verification, and the operator's `verifyAudioBinding` on the result. Metadata:
 `release-manifest.json` `inputs.pilotRelease`. History rules as for a month (`--first-release`, or `--prior-store` +
 `--ledger` [+ `--new-key`]). Command: FIRST-RELEASE-PROCEDURE §13 step 1. Known limit: the month validator does not run
-on a subset (each document is validated by `assemblePackage` and `loadPackage`); a later ORDINARY September month build
+on a subset (recorded honestly as `inputs.monthValidator = {ran: false, …}`; each document is validated by
+`assemblePackage` and `loadPackage`); a later ORDINARY September month build
 over a ledger holding pilot-subset editions has not been exercised.
