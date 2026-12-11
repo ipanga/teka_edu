@@ -15,7 +15,7 @@ A, B, C = "a" * 64, "b" * 64, "c" * 64
 
 
 def state(files, manifest_sha=None):
-    return {"schema": "teka-v2-audio-acceptance/1", "policy": "teka-audio-acceptance/1.0.0 (test)",
+    return {"schema": "teka-v2-audio-acceptance/1", "policy": "teka-audio-acceptance/2.3.0 (test)",
             "inputs": {"pilotManifestSha256": manifest_sha},
             "files": [{"sha256": s, "state": st, "reasons": [st.lower()], "reasonsFr": ["r"]} for s, st in files]}
 
@@ -96,6 +96,22 @@ class OwnerPolicyState(Gate):
             with self.assertRaises(SystemExit, msg=str((pol, rec))):
                 G.main(["--state", st, "--sums", su, "--manifest", m])
 
+
+    def test_final_review_major1_old_policies_are_refused_even_without_owner_policy_files(self):
+        # REVIEW-FINAL-09A2 MAJOR-1: the floor applied only to states holding OWNER_POLICY_ACCEPTED
+        for pol in ("teka-audio-acceptance/1.0.0 (t)", "teka-audio-acceptance/1.2.1 (t)", "teka-audio-acceptance/2.0.0 (t)",
+                    "teka-audio-acceptance/2.2.0 (t)", "teka-audio-acceptance/3.0.0 (t)", "teka-audio-acceptance/2.x (t)"):
+            d = state([(A, "AUTO_ACCEPTED")])
+            d["policy"] = pol
+            m = self.manifest({"L1": [A]})
+            st, su = self.write(d)
+            with self.assertRaises(SystemExit, msg=pol):
+                G.main(["--state", st, "--sums", su, "--manifest", m])
+        for pol in ("teka-audio-acceptance/2.3.0 (t)", "teka-audio-acceptance/2.10.1 (t)"):
+            d = state([(A, "AUTO_ACCEPTED")])
+            d["policy"] = pol
+            st, su = self.write(d)
+            self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", self.manifest({"L1": [A]})]), 0, pol)
 
 class ReviewRegressions(Gate):
     def test_M1_only_with_an_unknown_lesson_is_refused(self):

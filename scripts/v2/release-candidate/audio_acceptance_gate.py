@@ -40,8 +40,11 @@ def load_state(state, sums):
     d = json.loads(b)
     if d.get("schema") != STATE_SCHEMA:
         refuse("unknown acceptance-state schema %r" % d.get("schema"))
-    if not str(d.get("policy", "")).startswith(("teka-audio-acceptance/1.", "teka-audio-acceptance/2.")):
-        refuse("unknown policy %r" % d.get("policy"))
+    # final review 09A2 MAJOR-1: release floor on EVERY state, not only states holding OWNER_POLICY_ACCEPTED. Policies
+    # 1.x and 2.0-2.2 are historical (reviewed defects); their evidence stays readable, never releasable.
+    mp = re.match(r"teka-audio-acceptance/(\d+)\.(\d+)\.", str(d.get("policy", "")))
+    if not mp or (int(mp.group(1)), int(mp.group(2))) < (2, 3) or int(mp.group(1)) > 2:
+        refuse("policy %r below the release floor teka-audio-acceptance/2.3" % d.get("policy"))
     # p09a2 review minor: OWNER_POLICY_ACCEPTED exists only under policy 2.x built with the owner decision record
     if any(f.get("state") == "OWNER_POLICY_ACCEPTED" for f in d.get("files") or []):
         op = ((((d.get("inputs") or {}).get("corrections") or {}).get("buildInputs") or {}).get("ownerPolicy")) or {}
