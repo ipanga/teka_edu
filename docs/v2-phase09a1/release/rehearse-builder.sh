@@ -162,8 +162,8 @@ KEYS=$OUT/keys; n=0
 envelope() { n=$((n+1)); TSX "$T/rig.ts" envelope "$KEYS" "$1-$n" $DB "$2" "$3" "$4" "$5"; }
 # operator <label> <package> <gate file> <envelope: gate|absent|other> <expect>
 operator() {
-  local label=$1 pkg=$OUT/pk/$2 G=$3 mode=$4 want=$5 dry env got
-  dry=$(TSX scripts/operator/v2-release.ts publish --operator "$OP" --package "$pkg" --audio-gate "$G" --audio-state "$STATE" --media-store "$S" 2>&1)
+  local label=$1 pkg=$OUT/pk/$2 G=$3 mode=$4 want=$5 ST=${6:-$STATE} dry env got
+  dry=$(TSX scripts/operator/v2-release.ts publish --operator "$OP" --package "$pkg" --audio-gate "$G" --audio-state "$ST" --media-store "$S" 2>&1)
   echo "$dry" > "$OUT/op-$label.dry.log"
   if ! echo "$dry" | grep -q '"dryRun":true'; then got="refused:$(echo "$dry" | sed -n 's/.*refused (\([a-z_]*\)).*/\1/p' | head -1)"; step "op-$label" "$want" "$got"; return; fi
   local subj man gsha; subj=$(echo "$dry" | J 'd["subjectSha256"]'); man=$(echo "$dry" | J 'd["mediaManifestSha256"]'); gsha=$(echo "$dry" | J 'd["audioGateSha256"]')
@@ -171,7 +171,7 @@ operator() {
   env=$(envelope "$label" publish "$subj" "$man" "$gsha"); echo "$env" > "$OUT/op-$label.envelope.json"
   local A Sg K PIN; A=$(echo "$env" | J 'd["approval"]'); Sg=$(echo "$env" | J 'd["signature"]'); K=$(echo "$env" | J 'd["key"]'); PIN=$(echo "$env" | J 'd["pin"]')
   TEKA_ENV=test NODE_ENV=test TEKA_V2_RELEASE_EXERCISE=local_rehearsal_only DATABASE_MIGRATOR_URL="$MIG" TEKA_V2_APPROVER_KEY_SHA256="$PIN" \
-    python3 -I "$T/pty-confirm.py" "publish $DB" -- "$NODE" node_modules/.bin/tsx scripts/operator/v2-release.ts publish --operator "$OP" --package "$pkg" --audio-gate "$G" --audio-state "$STATE" \
+    python3 -I "$T/pty-confirm.py" "publish $DB" -- "$NODE" node_modules/.bin/tsx scripts/operator/v2-release.ts publish --operator "$OP" --package "$pkg" --audio-gate "$G" --audio-state "$ST" \
       --media-store "$S" --database $DB --execute --approval "$A" --signature "$Sg" --approver-key "$K" > "$OUT/op-$label.log" 2>&1
   if grep -q '"action":"publish"' "$OUT/op-$label.log"; then
     got=$(tr -d '\r' < "$OUT/op-$label.log" | grep '"action":"publish"' | J '"published:%d" % sum(r["status"]=="published" for r in d["results"]) if any(r["status"]=="published" for r in d["results"]) else "unchanged:%d" % len(d["results"])')
@@ -247,14 +247,24 @@ for s in m["slots"]:
     if s["slot"]==sys.argv[2]: s["intended"]["contentSha256"]=h; s["intended"]["note"]="FICTIF rehearsal correction"
 open(sys.argv[4],"w").write(json.dumps(m,ensure_ascii=False,indent=1)+"\n")
 PY
-python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$FREEZE/SHA256SUMS" --manifest "$C/pilot-manifest-09a1.json" --out "$C/gate.json" > "$C/gate.out" 2>&1
+# The new freeze's acceptance state: the same per-file verdicts (no audio byte changed), bound to the derived manifest
+# (inputs.pilotManifestSha256; in the real path the state builder is re-run on the new manifest), with its own SHA256SUMS.
+python3 -I - "$STATE" "$C/pilot-manifest-09a1.json" "$C" <<'PY'
+import json,sys,hashlib
+d=json.load(open(sys.argv[1])); d["inputs"]["pilotManifestSha256"]=hashlib.sha256(open(sys.argv[2],"rb").read()).hexdigest()
+d["inputs"]["note09a2"]="FICTIF rehearsal: state re-bound to the correction manifest, verdicts unchanged"
+b=json.dumps(d,ensure_ascii=False).encode(); open(sys.argv[3]+"/acceptance-state.json","wb").write(b)
+open(sys.argv[3]+"/SHA256SUMS","w").write(hashlib.sha256(b).hexdigest()+"  acceptance-state.json\n")
+PY
+python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$C/acceptance-state.json" --sums "$C/SHA256SUMS" --manifest "$C/pilot-manifest-09a1.json" --out "$C/gate.json" > "$C/gate.out" 2>&1
 step corr-gate "0or1" "$(r=$?; [ $r -le 1 ] && echo 0or1 || echo $r)"
-TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$C/pilot-manifest-09a1.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$STATE" --media-root "$BASE_ROOT" \
+step corr-gate-target-eligible True "$(python3 -I -c 'import json,sys; print([r["audioEligible"] for r in json.load(open(sys.argv[1]))["results"] if r["lessonKey"]==sys.argv[2]][0])' "$C/gate.json" "$TKEY" 2>&1)"
+TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$C/pilot-manifest-09a1.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$C/acceptance-state.json" --media-root "$BASE_ROOT" \
   --rev "$CREV" --audio-gate "$C/gate.json" --prior-store "$S" --ledger "$OUT/ledger-1.json" --only "$TSLOT" --out "$OUT/pk/correction" > "$OUT/build-correction.json" 2>&1
 step build-correction ok "$(code_of < "$OUT/build-correction.json")"
 step build-correction-is-v2 "1/1" "$(J '"%d/%d" % (d["editions"], d["corrections"])' < "$OUT/build-correction.json")"
 inst correction
-operator correction correction "$C/gate.json" gate published:1
+operator correction correction "$C/gate.json" gate published:1 "$C/acceptance-state.json"
 TSX scripts/v2/package-builder/cli.ts ledger --package "$OUT/pk/correction" --ledger "$OUT/ledger-1.json" --out "$OUT/ledger-2.json" > "$OUT/ledger-2.out" 2>&1; step ledger-2 ok "$(code_of < "$OUT/ledger-2.out")"
 pw after chromium; pw after webkit
 # 8. rollback = the approved @1 document built again by the builder (new version @3); refused under a CURRENT gate where

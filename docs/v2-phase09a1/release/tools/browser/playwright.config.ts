@@ -9,7 +9,7 @@ export default defineConfig({
   retries: 0,
   expect: { timeout: 20_000 },
   reporter: [["list"], ["json", { outputFile: `${process.env.RIG_OUT ?? "."}/playwright-${process.env.RIG_PHASE ?? "x"}-${process.env.RIG_PROJECT ?? "x"}.json` }]],
-  outputDir: `${process.env.RIG_OUT ?? "."}/pw-output`,
+  outputDir: `${process.env.RIG_OUT ?? "."}/pw-output-${process.env.RIG_PHASE ?? "x"}-${process.env.RIG_PROJECT ?? "x"}`,
   use: { baseURL: process.env.RIG_BASE, locale: "fr-FR", timezoneId: "Africa/Kinshasa", actionTimeout: 30_000, navigationTimeout: 45_000, trace: "off", video: "off", screenshot: "off" },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
