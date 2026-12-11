@@ -232,7 +232,11 @@ test(`gated pilot rehearsal: ${PHASE}`, async ({ page, request }, info) => {
   } else {
     if (!existsSync(stateFile)) throw new Error("no state from the before phase");
     const st = JSON.parse(readFileSync(stateFile, "utf8")) as { email: string; kids: Record<string, string>; ps1: string; gs1: string };
-    await signIn(page, st.email);
+    // The session of the before phase is reused (signing in again per engine and phase trips the login rate limit,
+    // measured in WebKit on run r2: « Trop de tentatives »), as a parent's browser keeps its session.
+    const cookies = path.join(OUT, `${project}-cookies.json`);
+    if (existsSync(cookies)) await page.context().addCookies(JSON.parse(readFileSync(cookies, "utf8")));
+    else await signIn(page, st.email);
     const ps = `/api/v2/pilot/children/${st.kids.PS}`;
     const want = (await visible("2026-09-01", "PS"))[0]!;
     const expectVersion = PHASE === "after" ? 2 : 3;
@@ -262,6 +266,7 @@ test(`gated pilot rehearsal: ${PHASE}`, async ({ page, request }, info) => {
     soft(gs.plans[0]?.lessonVersionId === st.gs1 && gs.plans[0]?.run?.stage === "complete", "GS: completed day-1 lesson changed");
     record.after = { edition: `${want.key}@${want.version}`, history: { version: old?.session?.lesson?.version, hashCheck: oldHash }, attempts: att, hashCheck: hc, played: p, progressCompleted: /termin/i.test(progress) };
   }
+  writeFileSync(path.join(OUT, `${project}-cookies.json`), JSON.stringify(await page.context().cookies()));
   record.mediaStatuses = [...new Set(mediaStatuses)];
   soft(mediaStatuses.every((s) => [200, 206, 304].includes(s)), `media statuses ${JSON.stringify([...new Set(mediaStatuses)])}`);
   record.pageErrors = pageErrors;

@@ -26,7 +26,7 @@ NODE=/Users/Apple/.nvm/versions/node/v24.23.0/bin/node
 export PATH=/Users/Apple/.nvm/versions/node/v24.23.0/bin:$PATH PLAYWRIGHT_BROWSERS_PATH=/Users/Apple/Documents/AppDev/Flutter/teka_edu-local-pg/playwright-browsers
 LOCK=/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/locks/heavy
 mkdir -p "$OUT"; : > "$OUT/steps.tsv"
-until mkdir "$LOCK" 2>/dev/null; do sleep 15; done
+until mkdir "$LOCK" 2>/dev/null; do sleep 0.5; done
 echo "release rehearse pid=$$ at=$(date -u +%FT%TZ) out=$OUT" > "$LOCK/owner"
 APP_PID=
 cleanup() { [ -z "$APP_PID" ] || { kill "$APP_PID" 2>/dev/null; wait "$APP_PID" 2>/dev/null; }; chmod -R u+w "$OUT/store" 2>/dev/null; rm -rf "$LOCK"; }
@@ -113,8 +113,8 @@ operator() {
   env=$(envelope "$label" publish "$subj" "$man" "$gsha"); echo "$env" > "$OUT/op-$label.envelope.json"
   local A Sg K PIN; A=$(echo "$env" | J 'd["approval"]'); Sg=$(echo "$env" | J 'd["signature"]'); K=$(echo "$env" | J 'd["key"]'); PIN=$(echo "$env" | J 'd["pin"]')
   # The real CLI; its typed confirmation goes through a pseudo-terminal (script), as an operator would type it.
-  printf 'publish %s\n' $DB | TEKA_ENV=test NODE_ENV=test TEKA_V2_RELEASE_EXERCISE=local_rehearsal_only DATABASE_MIGRATOR_URL="$MIG" TEKA_V2_APPROVER_KEY_SHA256="$PIN" \
-    script -q /dev/null "$NODE" node_modules/.bin/tsx scripts/operator/v2-release.ts publish --operator "$OP" --package "$pkg" --audio-gate "$GATE" --audio-state "$STATE" \
+  TEKA_ENV=test NODE_ENV=test TEKA_V2_RELEASE_EXERCISE=local_rehearsal_only DATABASE_MIGRATOR_URL="$MIG" TEKA_V2_APPROVER_KEY_SHA256="$PIN" \
+    python3 -I "$T/pty-confirm.py" "publish $DB" -- "$NODE" node_modules/.bin/tsx scripts/operator/v2-release.ts publish --operator "$OP" --package "$pkg" --audio-gate "$GATE" --audio-state "$STATE" \
       --media-store "$S" --database $DB --execute --approval "$A" --signature "$Sg" --approver-key "$K" > "$OUT/op-$label.log" 2>&1
   if grep -q '"action":"publish"' "$OUT/op-$label.log"; then
     got=$(tr -d '\r' < "$OUT/op-$label.log" | grep '"action":"publish"' | J '"published:%d" % sum(r["status"]=="published" for r in d["results"]) if any(r["status"]=="published" for r in d["results"]) else "unchanged:%d" % len(d["results"])')
@@ -135,8 +135,8 @@ operator eligible-repeat eligible gate "unchanged:$NE"
 # 6. switches on through the CLI with a signed activate envelope
 sdry=$(TSX scripts/operator/v2-release.ts switches --state on --operator "$OP" 2>&1); ssub=$(echo "$sdry" | J 'd["subjectSha256"]')
 senv=$(envelope switches activate "$ssub" null absent)
-printf 'switches %s\n' $DB | TEKA_ENV=test NODE_ENV=test TEKA_V2_RELEASE_EXERCISE=local_rehearsal_only DATABASE_MIGRATOR_URL="$MIG" TEKA_V2_APPROVER_KEY_SHA256="$(echo "$senv" | J 'd["pin"]')" \
-  script -q /dev/null "$NODE" node_modules/.bin/tsx scripts/operator/v2-release.ts switches --state on --operator "$OP" --database $DB --execute \
+TEKA_ENV=test NODE_ENV=test TEKA_V2_RELEASE_EXERCISE=local_rehearsal_only DATABASE_MIGRATOR_URL="$MIG" TEKA_V2_APPROVER_KEY_SHA256="$(echo "$senv" | J 'd["pin"]')" \
+  python3 -I "$T/pty-confirm.py" "switches $DB" -- "$NODE" node_modules/.bin/tsx scripts/operator/v2-release.ts switches --state on --operator "$OP" --database $DB --execute \
     --approval "$(echo "$senv" | J 'd["approval"]')" --signature "$(echo "$senv" | J 'd["signature"]')" --approver-key "$(echo "$senv" | J 'd["key"]')" > "$OUT/op-switches.log" 2>&1
 step switches-on 1 "$(grep -c '"state":"on"' "$OUT/op-switches.log")"
 TSX "$T/rig.ts" facts $DB > "$OUT/facts-2.json" 2>&1
