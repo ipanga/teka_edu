@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Release audio gate (owner directive 2026-12-11; policy teka-audio-acceptance/1.x). stdlib only, read-only.
+
+    python3 -I audio_acceptance_gate.py --state <acceptance-state.json> --sums <SHA256SUMS of the state>
+        (--manifest <pilot-manifest-09a1.json> | --lessons <lessons-318.json>) [--only <slot> ...] [--out <file>]
+
+A lesson is audio-eligible only when EVERY audio file it ships (by sha256) is HUMAN_ACCEPTED or AUTO_ACCEPTED in the
+frozen acceptance state. Unknown sha256 (changed bytes, a new version never evaluated) = not eligible. The state file
+must match its SHA256SUMS line (frozen). Exit codes: 0 every selected lesson eligible; 1 at least one lesson not
+eligible (listed with the files and reasons: exclude it from the release); 2 refused input (stale/unfrozen state,
+unknown schema). Audio eligibility is NOT pedagogical approval, rights clearance, owner acceptance or authorization.
+"""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+STATE_SCHEMA = "teka-v2-audio-acceptance/1"
+ELIGIBLE = {"HUMAN_ACCEPTED", "AUTO_ACCEPTED"}
+
+
+def refuse(msg):
+    print(json.dumps({"refused": msg}, ensure_ascii=False))
+    raise SystemExit(2)
+
+
+def load_state(state, sums):
+    b = Path(state).read_bytes()
+    want = None
+    for line in Path(sums).read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] == Path(state).name:
+            want = parts[0]
+    if not want or hashlib.sha256(b).hexdigest() != want:
+        refuse("acceptance state does not match its SHA256SUMS (not frozen or modified)")
+    d = json.loads(b)
+    if d.get("schema") != STATE_SCHEMA:
+        refuse("unknown acceptance-state schema %r" % d.get("schema"))
+    if not str(d.get("policy", "")).startswith("teka-audio-acceptance/1."):
+        refuse("unknown policy %r" % d.get("policy"))
+    return d, want
+
+
+def lessons_from(manifest=None, lessons=None):
+    out = []
+    if manifest:
+        m = json.loads(Path(manifest).read_text())
+        for s in m["slots"]:
+            out.append({"lesson": s["slot"], "lessonKey": s.get("lessonKey"),
+                        "audio": [{"ref": a["ref"], "sha256": a["sha256"]} for a in s["audio"]]})
+    else:
+        m = json.loads(Path(lessons).read_text())
+        for L in m["lessons"]:
+            out.append({"lesson": "%s-%s" % (L["date"], L["grade"]), "lessonKey": L.get("lessonKey"),
+                        "audio": [{"ref": "%s@%d" % (x["id"], x["version"]), "sha256": x["sha256"]}
+                                  for x in L["media"] if x["kind"] == "audio"]})
+    return out
+
+
+def gate(state_doc, lessons, only=None):
+    by = {f["sha256"]: f for f in state_doc["files"]}
+    res = []
+    for L in lessons:
+        if only and L["lesson"] not in only:
+            continue
+        bad = []
+        for a in L["audio"]:
+            f = by.get(a["sha256"])
+            if f is None:
+                bad.append({"ref": a["ref"], "sha256": a["sha256"], "state": "UNKNOWN",
+                            "reasons": ["not in the acceptance state: changed or never evaluated bytes"]})
+            elif f["state"] not in ELIGIBLE:
+                bad.append({"ref": a["ref"], "sha256": a["sha256"], "state": f["state"], "reasons": f.get("reasonsFr") or f["reasons"]})
+        res.append({"lesson": L["lesson"], "lessonKey": L["lessonKey"], "audioFiles": len(L["audio"]),
+                    "audioEligible": not bad, "blocking": bad})
+    return res
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", required=True)
+    ap.add_argument("--sums", required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--manifest")
+    g.add_argument("--lessons")
+    ap.add_argument("--only", action="append")
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    doc, sha = load_state(a.state, a.sums)
+    res = gate(doc, lessons_from(a.manifest, a.lessons), set(a.only) if a.only else None)
+    out = {"schema": "teka-v2-audio-gate/1", "policy": doc["policy"], "acceptanceStateSha256": sha,
+           "lessons": len(res), "audioEligible": sum(r["audioEligible"] for r in res),
+           "excluded": [r["lesson"] for r in res if not r["audioEligible"]], "results": res,
+           "notice": "Audio eligibility only; educator, rights, owner acceptance and each production authorization remain."}
+    txt = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+    if a.out:
+        Path(a.out).write_text(txt, encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("lessons", "audioEligible", "excluded", "acceptanceStateSha256")}, ensure_ascii=False))
+    return 0 if all(r["audioEligible"] for r in res) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
