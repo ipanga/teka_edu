@@ -60,7 +60,15 @@ A person is required for:
 
 Each item in `critical-queue.json` carries its exact French reason. Generic feedback inside a phonics activity, onomatopoeia in ordinary feedback and vocabulary prompts are not critical.
 
-## 4. Consequential findings → regeneration (version 1.1.0)
+## 4. Consequential findings → regeneration (1.1.0 classes, kept in 1.2.0)
+
+1.2.0 adds the following, after the independent review of 2026-12-11 (`phase09a1/review/REVIEW-09A1.md`):
+
+- **Confirmed word errors.** A word error confirmed by phones is a defect even when the decider lowered its severity to « human » (for example, « d'Oka » heard as « K »).
+- **Critical content.** The unquoted target word of a phonics activity, a letter mention in a letter objective, and items flagged `listening_required` are now critical content.
+- **Conflicting decisions.** A refusal in either slot wins over an acceptance in the other. An acceptance in one slot contradicted by « incertain » in the other goes to a person.
+- **Fail-closed evidence.** An unknown finding, an incomplete analysis or an unverified status goes to a person.
+- **Names.** A glide edit on a name is a defect (Malia maljˈa).
 
 These findings send a file to regeneration:
 
