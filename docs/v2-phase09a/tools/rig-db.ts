@@ -7,6 +7,8 @@
  * release switches, and the pilot programme row (migration 0032). Approvals written here are REHEARSAL records
  * ("FICTIF rig 09-A"), never an owner or reviewer acceptance.
  *
+ * 09-A.2 (TD-72): `create` needs RIG_AUDIO_GATE + RIG_AUDIO_STATE (release-lib verifyAudioBinding); superseded for the
+ * pilot by docs/v2-phase09a1/release/tools/ (gated rehearsal).
  * usage (from the worktree root, cluster.env sourced, DATABASE_ADMIN_URL = .../postgres):
  *   tsx docs/v2-phase09a/tools/rig-db.ts create    <db> <packages dir (…/w)> <programme starts_on YYYY-MM-DD>
  *   tsx docs/v2-phase09a/tools/rig-db.ts programme <db> <starts_on YYYY-MM-DD | none>
@@ -25,7 +27,7 @@ import { importCurriculum } from "../../../scripts/curriculum/import-lib";
 import { runMigrations } from "../../../scripts/db/migrate-lib";
 import { APP_ROLE, dropDisposableDatabase, ensureDatabase, ensureRoles, MIGRATOR_ROLE, readRolePasswords, roleUrl } from "../../../scripts/db/roles";
 import { sealDatabasePurpose } from "../../../scripts/operator/seal-purpose-lib";
-import { loadPackage, publishCalendarRelease, publishPackage, setSwitches, switchesFor, withRehearsal } from "../../../scripts/v2/release-lib";
+import { loadPackage, publishCalendarRelease, publishPackage, setSwitches, switchesFor, verifyAudioBinding, withRehearsal } from "../../../scripts/v2/release-lib";
 
 const [cmd, db, a1, a2] = process.argv.slice(2);
 if (!db || !/^teka_test_p09a_[a-z0-9_]{1,30}$/.test(db)) throw new Error("db must be teka_test_p09a_*");
@@ -86,12 +88,15 @@ async function main(): Promise<void> {
     const actor = randomUUID();
     for (const name of order) {
       const pkg = await loadPackage(path.join(pkgDir, name));
+      // TD-72 (09-A.2): publication needs the audio binding; these whole-month packages pass only with a gate covering them.
+      const audio = verifyAudioBinding(pkg, { gate: process.env.RIG_AUDIO_GATE ?? "", state: process.env.RIG_AUDIO_STATE ?? "" });
       const r = await withRehearsal(env, (c) =>
         publishPackage(
           c,
           pkg,
-          { approvalReference: `rig-09a-${name}`, operator: "rig-09a", approvalSha256: "0".repeat(64), keySha256: "0".repeat(64), approvedBy: "FICTIF rig 09-A", actorUserId: actor },
+          { approvalReference: `rig-09a-${name}`, operator: "rig-09a", approvalSha256: "0".repeat(64), keySha256: "0".repeat(64), approvedBy: "FICTIF rig 09-A", actorUserId: actor, audioGateSha256: audio.gateSha256 },
           store,
+          audio,
         ),
       );
       published[name] = { published: r.filter((x) => x.status === "published").length, unchanged: r.filter((x) => x.status === "unchanged").length, manifest: pkg.mediaManifestSha256, packageSha256: pkg.packageSha256 };
