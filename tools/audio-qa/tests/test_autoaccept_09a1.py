@@ -213,6 +213,37 @@ class HumanAndIntegrity(unittest.TestCase):
         d = AA.decide(rec(status="AUTO_PASS", reports=[{"status": "withdrawn"}]))
         self.assertEqual(d["state"], "AUTO_ACCEPTED")
 
+    # ---- independent review 2026-12-11 (REVIEW-09A1.md) regressions
+    def test_M2_confirmed_word_error_on_a_name_is_not_cosmetic(self):
+        f = F("word_substituted", "human", reason="mot remplacé (transcription + phonèmes)", expected="d'Oka", observed="K")
+        self.assertIn("defect:word_confirmed", AA.decide(rec([f]))["reasons"])
+
+    def test_M3_unquoted_phonics_target_letter_and_listening_required_flag_are_critical(self):
+        a = dict(ITEM, objective="LAN.PHON.PS.01", role="retry", text="Écoute bien la fin : chapeau.", reasons=[])
+        b = dict(ITEM, objective="LAN.LET.GS.01", role="intro", text="Le a minuscule est rond.", reasons=[])
+        c = dict(ITEM, reasons=["D.flag:listening_required"])
+        for it, code in ((a, "critical:phonics_target"), (b, "critical:letter_name"), (c, "critical:listening_required")):
+            d = AA.decide(rec(status="AUTO_PASS", items=[it]))
+            self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+            self.assertIn(code, d["reasons"])
+
+    def test_M4_refusal_in_either_slot_wins_and_uncertain_contradiction_goes_to_a_person(self):
+        d = AA.decide(rec(status="AUTO_PASS", human={"owner": ("blocked", "owner « refuser » (played)"),
+                                                     "reviewer": ("heard_accepted", "played")}))
+        self.assertEqual(d["state"], "REGENERATION_REQUIRED")
+        d = AA.decide(rec(status="AUTO_PASS", human={"owner": ("blocked", "owner « incertain »"),
+                                                     "reviewer": ("heard_accepted", "played")}))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_M5_unknown_or_incomplete_evidence_fails_closed(self):
+        for f in (F("analysis", "unverified"), F("something_new"), F(None), F("human_track", "human")):
+            self.assertNotEqual(AA.decide(rec([f]))["state"], "AUTO_ACCEPTED", f["category"])
+        self.assertEqual(AA.decide(rec(status="UNVERIFIED"))["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_m8_glide_edit_on_a_name_is_a_defect(self):
+        f = F("human_form", "human", expected="Malia /maljˈa/", observed=[["del", "j", None]])
+        self.assertIn("defect:name_phone_gap", AA.decide(rec([f]))["reasons"])
+
     def test_every_state_has_french_reasons(self):
         for code in AA.FR:
             self.assertTrue(AA.reasons_fr([code])[0])

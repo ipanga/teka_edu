@@ -14,8 +14,9 @@ _s.loader.exec_module(G)
 A, B, C = "a" * 64, "b" * 64, "c" * 64
 
 
-def state(files):
+def state(files, manifest_sha=None):
     return {"schema": "teka-v2-audio-acceptance/1", "policy": "teka-audio-acceptance/1.0.0 (test)",
+            "inputs": {"pilotManifestSha256": manifest_sha},
             "files": [{"sha256": s, "state": st, "reasons": [st.lower()], "reasonsFr": ["r"]} for s, st in files]}
 
 
@@ -24,6 +25,8 @@ class Gate(unittest.TestCase):
         self.t = Path(tempfile.mkdtemp())
 
     def write(self, doc, sums_ok=True):
+        if doc["inputs"]["pilotManifestSha256"] is None and (self.t / "m.json").exists():
+            doc["inputs"]["pilotManifestSha256"] = hashlib.sha256((self.t / "m.json").read_bytes()).hexdigest()
         p = self.t / "acceptance-state.json"
         b = json.dumps(doc).encode()
         p.write_bytes(b)
@@ -37,21 +40,23 @@ class Gate(unittest.TestCase):
         return str(p)
 
     def test_auto_and_human_accepted_lessons_pass(self):
+        m = self.manifest({"L1": [A, B]})
         st, su = self.write(state([(A, "AUTO_ACCEPTED"), (B, "HUMAN_ACCEPTED")]))
-        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", self.manifest({"L1": [A, B]})]), 0)
+        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m]), 0)
 
     def test_any_non_eligible_file_excludes_the_lesson(self):
         for bad in ("HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED", "BLOCKED"):
-            st, su = self.write(state([(A, "AUTO_ACCEPTED"), (B, bad)]))
             m = self.manifest({"L1": [A, B], "L2": [A]})
+            st, su = self.write(state([(A, "AUTO_ACCEPTED"), (B, bad)]))
             out = self.t / "o.json"
             self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m, "--out", str(out)]), 1)
             self.assertEqual(json.loads(out.read_text())["excluded"], ["L1"])
 
     def test_changed_bytes_are_unknown_and_never_eligible(self):
+        m = self.manifest({"L1": [C]})
         st, su = self.write(state([(A, "AUTO_ACCEPTED")]))
         out = self.t / "o.json"
-        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", self.manifest({"L1": [C]}), "--out", str(out)]), 1)
+        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m, "--out", str(out)]), 1)
         self.assertEqual(json.loads(out.read_text())["results"][0]["blocking"][0]["state"], "UNKNOWN")
 
     def test_unfrozen_or_modified_state_is_refused(self):
@@ -66,6 +71,27 @@ class Gate(unittest.TestCase):
         st, su = self.write(d)
         with self.assertRaises(SystemExit):
             G.main(["--state", st, "--sums", su, "--manifest", self.manifest({"L1": [A]})])
+
+
+class ReviewRegressions(Gate):
+    def test_M1_only_with_an_unknown_lesson_is_refused(self):
+        m = self.manifest({"L1": [A]})
+        st, su = self.write(state([(A, "AUTO_ACCEPTED")]))
+        with self.assertRaises(SystemExit) as e:
+            G.main(["--state", st, "--sums", su, "--manifest", m, "--only", "L9"])
+        self.assertEqual(e.exception.code, 2)
+
+    def test_M1_lesson_without_audio_is_not_eligible(self):
+        m = self.manifest({"L1": []})
+        st, su = self.write(state([(A, "AUTO_ACCEPTED")]))
+        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m]), 1)
+
+    def test_m3_state_built_from_another_manifest_is_refused(self):
+        st, su = self.write(state([(A, "AUTO_ACCEPTED")], manifest_sha="f" * 64))
+        m = self.manifest({"L1": [A]})
+        with self.assertRaises(SystemExit) as e:
+            G.main(["--state", st, "--sums", su, "--manifest", m])
+        self.assertEqual(e.exception.code, 2)
 
 
 if __name__ == "__main__":

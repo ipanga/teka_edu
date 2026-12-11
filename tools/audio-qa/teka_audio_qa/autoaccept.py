@@ -17,7 +17,10 @@ Five states per audio file (sha256):
   BLOCKED                integrity failure, or a confirmed critical defect whose regeneration already failed: the
                          activity is excluded until replaced
 
-Precedence: integrity BLOCKED > HUMAN_ACCEPTED > BLOCKED > REGENERATION_REQUIRED > HUMAN_REVIEW_REQUIRED > AUTO_ACCEPTED.
+Precedence: integrity BLOCKED > open correction report (REGENERATION_REQUIRED) > human refusal in ANY slot
+(REGENERATION_REQUIRED) > human acceptance contradicted by the other slot's « incertain » (HUMAN_REVIEW_REQUIRED) >
+HUMAN_ACCEPTED > failed-regeneration BLOCKED > REGENERATION_REQUIRED > HUMAN_REVIEW_REQUIRED > AUTO_ACCEPTED.
+1.2.0 (independent review 2026-12-11): findings the policy does not know fail CLOSED (person), never cosmetic.
 A human acceptance with playback wins over an automated finding (the person heard these bytes); the automated finding is
 kept as a note. Unplayed or burst-flagged human rows are never listening evidence: the file is evaluated automatically
 and the row is reported as `unplayedOwnerAccept`, never as a human acceptance.
@@ -28,7 +31,7 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/1.1.0 (p09a1, 2026-12-11)"
+POLICY_VERSION = "teka-audio-acceptance/1.2.0 (p09a1, 2026-12-11)"
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED", "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED")
 
@@ -40,6 +43,10 @@ FR = {
     "human:accepted": "accepté à l'écoute (lecture complète enregistrée)",
     "human:refused": "refusé à l'écoute : une nouvelle version est nécessaire",
     "human:uncertain": "marqué « incertain » à l'écoute : décision humaine nécessaire",
+    "human:slots_disagree": "accepté par une personne, jugé « incertain » par l'autre : décision nécessaire",
+    "evidence:unknown_finding": "constat automatique non reconnu par la règle : vérification humaine",
+    "evidence:analysis_incomplete": "analyse automatique incomplète : vérification humaine",
+    "critical:listening_required": "marqué « écoute obligatoire » dans la préparation du contenu",
     "human:reported_problem": "problème signalé (page des corrections) : correction ciblée nécessaire",
     "defect:word_confirmed": "mot manquant, remplacé, ajouté ou répété (transcription ET phonèmes concordent)",
     "defect:phones_many": "nombreux écarts phonémiques dans le fichier",
@@ -78,6 +85,11 @@ CONSONANTS = set("bcdfgklmnpqrstvzʁʃʒɲŋ") | {"ʁ", "ʃ", "ʒ", "ɲ", "ŋ", 
 SIGNAL_CATS = {"format", "clipping", "loudness", "edges", "click", "silence", "truncation"}
 COSMETIC_CATS = {"pause_missing", "rate", "click", "loudness", "unreliable_category"}
 SIGNAL_REVIEW_DEFECTS = {"unexpected_silence", "truncation"}
+GLIDES = {"j", "w", "ɥ"}
+# every category this policy knows how to judge; anything else fails closed (person)
+KNOWN_CATS = {"pause_missing", "rate", "click", "loudness", "unreliable_category", "glide", "unexpected_silence",
+              "truncation", "phone_substituted", "phone_missing", "phone_added", "liaison", "imitation", "soft_word",
+              "phoneme_slot", "human_form", "phones_many"}
 # French vowel pairs whose alternation is accepted variation (mid-vowel neutralisation, schwa colouring, [a]/[ɑ], [ɛ̃]/[œ̃])
 EQUIV_VOWELS = [{"e", "ɛ"}, {"o", "ɔ"}, {"ø", "œ", "ə"}, {"a", "ɑ"}, {"ɛ̃", "œ̃"}]
 
@@ -142,6 +154,12 @@ def classify_finding(f, *, name_forms=()):
     """-> (kind, code). kind: defect | cosmetic | limitation | sound_form | name_ok | plus (handled elsewhere)."""
     cat, sev = f.get("category"), f.get("severity")
     meas = f.get("measurements") or {}
+    if not isinstance(cat, str) or not cat:
+        return "evidence", "evidence:unknown_finding"
+    if cat == "analysis" or sev == "unverified":
+        return "evidence", "evidence:analysis_incomplete"
+    if cat == "human_track":
+        return "sound_form", "critical:sound_form"
     if sev == "critical":
         if cat in ("phones_many",):
             return "defect", "defect:phones_many"
@@ -166,13 +184,16 @@ def classify_finding(f, *, name_forms=()):
                 # a short sibilant after the name before a pause (« Oka [z] ? »): the same documented cosmetic class
                 # as on ordinary words (and the known /s/-/z/ limitation of the phone check)
                 return "cosmetic", "cosmetic:name_trailing_sibilant"
-            if any((o[1] in CONSONANTS) or (o[2] in CONSONANTS) for o in ops):
+            if any((o[1] in CONSONANTS) or (o[2] in CONSONANTS) or (o[1] in GLIDES) or (o[2] in GLIDES) for o in ops):
                 return "defect", "defect:name_phone_gap"
             return "cosmetic", "cosmetic:name_vowel_merge"
         return "sound_form", "critical:sound_form"
     if cat.startswith("word_"):
-        # severity review/human: transcription only, NOT confirmed by phones (« non confirmé »). Recogniser doubt:
-        # names split by the transcriber, homophones. Not consequential by itself.
+        # 1.2.0 (review M2): the decider lowers a CONFIRMED word error to severity « human » on names / imitations
+        # (« d'Oka » heard « K »); confirmation is in the reason text « (transcription + phonèmes) ».
+        if "transcription + phonèmes" in (f.get("reason") or ""):
+            return "defect", "defect:word_confirmed"
+        # transcription only, NOT confirmed by phones (« non confirmé »): recogniser doubt, not consequential by itself
         return "cosmetic", "cosmetic:asr_only_word"
     if cat in SIGNAL_REVIEW_DEFECTS:
         # a gap longer than every accepted pause, a clipped start or end: cheap to regenerate, audible to a child
@@ -220,11 +241,13 @@ def classify_finding(f, *, name_forms=()):
         if _substantive(ops):
             return "defect", "defect:phone_sensitive_word"
         return "cosmetic", "cosmetic:phone_sensitive_word_equivalent"
-    return "cosmetic", "cosmetic:other:" + str(cat)
+    return "evidence", "evidence:unknown_finding"
 
 
 # ------------------------------------------------------------------ critical content (pedagogical)
 ALWAYS_CRITICAL_REGISTRY = {"phoneme", "letter_name", "minimal_pair"}
+TARGET_COLON = re.compile(r":\s*[«\w]")
+LETTER_MENTION = re.compile(r"\b(lettre|minuscule|majuscule)\b|\b[Ll]e [a-zA-Z]\b", re.I)
 SOUND_REGISTRY = {"syllable", "onomatopoeia"}
 PHONICS_OBJECTIVES = ("LAN.PHON", "LAN.LET", "ART.SND", "LAN.ARTIC")
 SCORED_KINDS = {"listen_and_choose", "sort_by_group", "order_sequence"}
@@ -264,9 +287,16 @@ def critical_content(item, sound_form_found=False):
     if any(r.startswith(("D.letter_name", "D.sensitive_word:LR-LETTER")) for r in reasons) and \
             (obj.startswith("LAN.LET") or ctx):
         out.append("critical:letter_name")
-    if obj.startswith(PHONICS_OBJECTIVES) and QUOTE.search(item.get("text") or "") and \
-            any(r.startswith(("D.scored_sound_id", "D.articulation", "D.sound_sensitive")) for r in reasons):
+    text = item.get("text") or ""
+    # 1.2.0 (review M3): a quoted or colon-introduced word in a phonics / letter / sound / articulation activity is the
+    # taught material (« Écoute bien la fin : chapeau. », « Mer-ci » : deux tapes), whatever the 08.3 reason tags say;
+    # « Bravo » feedback excluded
+    if obj.startswith(PHONICS_OBJECTIVES) and item.get("role") != "positive" and (QUOTE.search(text) or TARGET_COLON.search(text)):
         out.append("critical:phonics_target")
+    if obj.startswith("LAN.LET") and LETTER_MENTION.search(text):
+        out.append("critical:letter_name")
+    if "D.flag:listening_required" in reasons:
+        out.append("critical:listening_required")
     return sorted(set(out))
 
 
@@ -326,8 +356,12 @@ def decide(rec):
                 sf = True
             elif k in ("cosmetic", "limitation", "name_ok"):
                 notes.append(code)
+            elif k == "evidence":
+                reasons.append(code)
         if ev.get("status") == "AUTO_FAIL" and not defects:
             defects.append("defect:signal")
+        if ev.get("status") not in ("AUTO_PASS", "AUTO_FAIL", "HUMAN_REVIEW_REQUIRED"):
+            reasons.append("evidence:analysis_incomplete")
     crit = sorted({c for it in rec.get("items") or [] for c in critical_content(it, sf)})
     reports = [r for r in rec.get("reports") or [] if r.get("status", "open") == "open"]
     if sf and not any(c == "critical:sound_form" for c in crit):
@@ -346,17 +380,22 @@ def decide(rec):
         return _out("REGENERATION_REQUIRED", ["human:reported_problem"] + defects, notes, crit)
     # human decisions (played only)
     hum = rec.get("human") or {}
-    for slot in ("owner", "reviewer"):
-        d = (hum.get(slot) or ("pending_listening", ""))[0]
-        if d == "heard_accepted":
-            return _out("HUMAN_ACCEPTED", ["human:accepted"], notes + ["automated:" + x for x in defects], crit, slot=slot)
-    for slot in ("owner", "reviewer"):
-        d, why = hum.get(slot) or ("pending_listening", "")
+    disp = {slot: (hum.get(slot) or ("pending_listening", "")) for slot in ("owner", "reviewer")}
+    uncertain = []
+    for slot, (d, why) in disp.items():
         if d == "blocked":
-            code = "human:uncertain" if "incertain" in (why or "") else "human:refused"
-            if code == "human:refused":
-                return _out("REGENERATION_REQUIRED", [code] + defects, notes, crit, slot=slot)
-            reasons.append(code)
+            if "incertain" in (why or ""):
+                uncertain.append(slot)
+            else:   # 1.2.0 (review M4): a refusal in either slot wins over an acceptance in the other
+                return _out("REGENERATION_REQUIRED", ["human:refused"] + defects, notes, crit, slot=slot)
+    for slot, (d, why) in disp.items():
+        if d == "heard_accepted":
+            if uncertain:
+                return _out("HUMAN_REVIEW_REQUIRED", ["human:slots_disagree"], notes + ["automated:" + x for x in defects],
+                            crit, slot=slot)
+            return _out("HUMAN_ACCEPTED", ["human:accepted"], notes + ["automated:" + x for x in defects], crit, slot=slot)
+    if uncertain:
+        reasons.append("human:uncertain")
     if rec.get("regenFailedAllAttempts") and defects:
         return _out("BLOCKED", ["regen:failed_all_attempts"] + defects, notes, crit)
     if defects:

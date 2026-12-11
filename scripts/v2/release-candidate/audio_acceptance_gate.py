@@ -61,10 +61,17 @@ def lessons_from(manifest=None, lessons=None):
 def gate(state_doc, lessons, only=None):
     by = {f["sha256"]: f for f in state_doc["files"]}
     res = []
+    if only:
+        unknown = sorted(set(only) - {L["lesson"] for L in lessons})
+        if unknown:   # review M1: a mistyped slot must never pass as « nothing to check »
+            refuse("--only names lessons absent from the manifest: %s" % ", ".join(unknown))
     for L in lessons:
         if only and L["lesson"] not in only:
             continue
         bad = []
+        if not L["audio"]:
+            bad.append({"ref": None, "sha256": None, "state": "NO_AUDIO",
+                        "reasons": ["the manifest lists no audio for this lesson: unexpected, check the manifest"]})
         for a in L["audio"]:
             f = by.get(a["sha256"])
             if f is None:
@@ -88,8 +95,18 @@ def main(argv=None):
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     doc, sha = load_state(a.state, a.sums)
+    src = a.manifest or a.lessons
+    src_sha = hashlib.sha256(Path(src).read_bytes()).hexdigest()
+    if a.manifest:
+        # review m3: the state must have been built from THIS manifest
+        bound = (doc.get("inputs") or {}).get("pilotManifestSha256")
+        if bound != src_sha:
+            refuse("manifest sha256 %s is not the one the acceptance state was built from (%s)" % (src_sha, bound))
     res = gate(doc, lessons_from(a.manifest, a.lessons), set(a.only) if a.only else None)
+    if not res:
+        refuse("no lesson selected")
     out = {"schema": "teka-v2-audio-gate/1", "policy": doc["policy"], "acceptanceStateSha256": sha,
+           "lessonSourceSha256": src_sha, "correctionsLedger": (doc.get("inputs") or {}).get("corrections"),
            "lessons": len(res), "audioEligible": sum(r["audioEligible"] for r in res),
            "excluded": [r["lesson"] for r in res if not r["audioEligible"]], "results": res,
            "notice": "Audio eligibility only; educator, rights, owner acceptance and each production authorization remain."}

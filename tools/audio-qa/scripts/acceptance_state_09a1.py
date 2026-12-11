@@ -96,15 +96,19 @@ def load_reports(path):
     if not path:
         return {}, None
     b = Path(path).read_bytes()
+    if json.loads(b).get("schema") != "teka-v2-audio-corrections-ledger/1":
+        raise SystemExit("refused: corrections ledger schema is not teka-v2-audio-corrections-ledger/1")
     out = {}
     for r in json.loads(b).get("reports") or []:
         out.setdefault(r["sha256"], []).append(r)
     return out, {"file": str(path), "sha256": hashlib.sha256(b).hexdigest()}
 
 
-def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV, corrections=None):
+def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV, corrections=None, media_add=()):
     ev = Path(ev)
     reports, rep_meta = load_reports(corrections)
+    if rep_meta is None:
+        rep_meta = {"file": None, "note": "no corrections ledger given (explicit --no-corrections)"}
     pop = [json.loads(l) for l in (ev / "phase083/review/population/population.jsonl").read_text().splitlines() if l.strip()]
     evid, ev_meta = load_evidence(ev, evidence)
     plus_x = load_plus_extra(plus_extra)
@@ -154,6 +158,40 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
                 files[a["sha256"]]["shipping"] = True
             for a in (s.get("alternative") or {}).get("newAudio", []):
                 files[a["sha256"]]["pilotAlternative"] = True
+    # review m1: a pilot-manifest-only version (no population row) takes the pedagogical context (objective, registry,
+    # activity kind, role, 08.3 reasons) of the population items of the SAME mediaId, so the critical rules apply
+    by_mid = defaultdict(list)
+    for it in pop:
+        by_mid[it["mediaId"]].append(it)
+    for f in files.values():
+        if not f["items"]:
+            mids = {r.rsplit("@", 1)[0] for r in f["refs"]}
+            for mid in sorted(mids):
+                for it in by_mid.get(mid, []):
+                    f["items"].append(dict(it, kind="pm_version", sha256=f["sha256"], supersededBy=None))
+    # 09-A.1 bounded-regeneration versions (media-add rows of the AUDIO stream): the new bytes inherit the population
+    # items of the bytes they replace (review m1: critical / refused-replacement rules must apply to them) and take over
+    # their shipping role; the replaced bytes stay listed as superseded (history), never deleted.
+    added = []
+    for pth in media_add or ():
+        for line in Path(pth).read_text().splitlines():
+            if line.strip():
+                added.append(json.loads(line))
+    for r in added:
+        old = files.get(r["replacesSha256"])
+        f = frec(r["sha256"], r.get("file"), r.get("text"))
+        if r["ref"] not in f["refs"]:
+            f["refs"].append(r["ref"])
+        f["kinds"].add("regen_09a1")
+        if old:
+            for it in old["items"]:
+                f["items"].append(dict(it, replacesSha256=r["replacesSha256"], kind="regen_09a1"))
+            f["months"] |= old["months"]
+            f["slots"] |= old["slots"]
+            if old["shipping"]:
+                f["shipping"] = True
+                old["shipping"] = False
+                old["supersededBy09a1"] = r["sha256"]
     # integrity: re-hash every file
     out_files = []
     for sha, f in sorted(files.items()):
@@ -163,7 +201,8 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
         dur = duration(p) if exists else None
         if dur is None and f["items"]:
             dur = f["items"][0].get("durationS")
-        kind = ("adopted" if "adopted" in f["kinds"] else "regen_bound" if "regen_bound" in f["kinds"]
+        kind = ("regen_bound" if "regen_09a1" in f["kinds"] else "adopted" if "adopted" in f["kinds"]
+                else "regen_bound" if "regen_bound" in f["kinds"]
                 else "current" if "current" in f["kinds"] else "other")
         e = evid.get(sha)
         plus = plus_x.get(sha)
@@ -190,7 +229,8 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
                "human": hum, "items": f["items"], "kind": kind,
                "evidence": ({"status": e["status"], "findings": e["findings"]} if e else None),
                "plus": plus, "replacesRefused": rr,
-               "regenFailedAllAttempts": any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]),
+               "regenFailedAllAttempts": (any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]
+                                               if it.get("kind") not in ("regen_09a1", "pm_version")) or bool(rs.get("failedAllAttempts"))),
                "regenExhausted": bool(rs.get("exhausted")), "nameForms": NAME_FORMS,
                "reports": reports.get(sha, [])}
         d = AA.decide(rec)
@@ -267,9 +307,12 @@ def main(argv=None):
     ap.add_argument("--plus", action="append", default=[])
     ap.add_argument("--regen")
     ap.add_argument("--pilot-manifest")
-    ap.add_argument("--corrections")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--corrections", help="corrections-ledger.json (teka-v2-audio-corrections-ledger/1)")
+    g.add_argument("--no-corrections", action="store_true", help="explicitly: no ledger exists yet (recorded)")
+    ap.add_argument("--media-add", action="append", default=[])
     a = ap.parse_args(argv)
-    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest, corrections=a.corrections)
+    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest, corrections=a.corrections, media_add=a.media_add)
     print(json.dumps({"totals": doc["totals"], "reasons": doc["reasonCountsShipping"], "queue": len(q["items"])},
                      ensure_ascii=False, indent=1))
 
