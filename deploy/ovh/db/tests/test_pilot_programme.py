@@ -63,6 +63,15 @@ class PilotProgrammeTests(unittest.TestCase):
             self.assertTrue(json.loads(out)["refused"].startswith(want), out)
         rc, out = run(OK + ["--confirm"])
         self.assertEqual((rc, json.loads(out)["refused"]), (2, "dbname_required_with_confirm"))
+        for conn in ("postgres://teka_migrator:s3cret@h/teka_test_x", "host=h user=teka_migrator password=s3cret dbname=teka_test_x"):
+            with mock.patch.object(pp.subprocess, "run") as sp:
+                rc, out = run(OK + ["--confirm", "--dbname", conn])
+            sp.assert_not_called()
+            self.assertEqual(rc, 2)
+            self.assertTrue(json.loads(out)["refused"].startswith("password_in_dbname"))
+            self.assertNotIn("s3cret", out)
+        self.assertIn("session_user <> 'teka_migrator'", pp.GUARD)
+        self.assertIn("FOR SHARE", pp.SWITCHES_OFF)
 
     def test_confirm_runs_one_transaction_with_variables(self):
         fake = mock.Mock(returncode=0, stdout=json.dumps({"database": "teka_test_x", "switchesOn": 0, "programme": [

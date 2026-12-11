@@ -114,10 +114,12 @@ delete from teka_v2_release.pilot_programme;
 Do not write a partial `update` of the row: it would leave `recorded_by`, `reference` or `recorded_at` describing an
 earlier decision.
 
-There is no signed operator CLI action for this row yet (open item; see section 6). The production steps are
-`FIRST-RELEASE-PROCEDURE.md` 13b [AUTH-PROGRAMME] (record, before stage 1) and `STAGED-ROLLOUT.md`
-[AUTH-PROGRAMME-REMOVE] (end), through the unsigned, validated wrapper `deploy/ovh/db/teka_pilot_programme.py`
-(dry run by default; refuses with any V2 switch on; runs the SQL above with psql variables in one transaction).
+There is no SIGNED operator action for this row (open item; see section 6). The production steps are
+`FIRST-RELEASE-PROCEDURE.md` 13b [AUTH-PROGRAMME] (record, before stage 1), 13c [AUTH-RO-6] (read-only check) and
+`STAGED-ROLLOUT.md` [AUTH-PROGRAMME-REMOVE] (end), through the reviewed production DB path on W:
+`teka-dbops.sh migrator <sha> --confirm=db-<12 hex> -- pilot-programme record|remove|verify` (`scripts/db/production/programme-lib.ts`;
+dry run by default, `--execute` to write; teka_migrator only; refuses with any V2 switch on). `deploy/ovh/db/teka_pilot_programme.py`
+is the local rehearsal tool with the same rules.
 
 ## 4. Migration and rollback
 

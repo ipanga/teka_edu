@@ -21,6 +21,9 @@
  *                                         (dry run by default; --execute needs TEKA_EXPECTED_SYSTEM_IDENTIFIER)
  *   run.ts provision-role --role <r> --reason <text> --operator <label> [--execute]
  *                                         S3: the audited first-role procedure (TTY only; the address is typed masked)
+ *   run.ts pilot-programme record --starts-on <date> --recorded-by <label> --reference <text> [--execute]
+ *   run.ts pilot-programme remove [--execute] | pilot-programme verify
+ *                                         Phase 09-A: the pilot programme row (programme-lib.ts; dry run by default)
  * Every operation first proves the target identity (production-db.ts). Parsing and failure output: run-lib.ts.
  */
 import { importCurriculumOnClient } from "../../curriculum/import-lib";
@@ -32,6 +35,7 @@ import { countApplied, MIGRATIONS_FOLDER, runMigrationsOnClient } from "../migra
 import { EditorialProvisionRefused, PARTICIPATION_STATEMENT } from "../../operator/provision-editorial-lib";
 import { askAll } from "../../operator/tty";
 import { assertDedicatedTarget, connectMigrator, ProductionDbError, readMigratorSettings, readTargetFacts } from "./production-db";
+import { pilotProgramme } from "./programme-lib";
 import { productionProvisionRole, productionSeal } from "./purpose-lib";
 import { assertMigrationHead, failureLine, parseCommand, planMigrationTarget, type AppliedMigration, type JournalMigration } from "./run-lib";
 
@@ -107,6 +111,12 @@ async function main(argv: string[]): Promise<void> {
       case "seal": {
         const out = await productionSeal(client, { execute: cmd.execute, expectedSystemIdentifier: settings.expectedSystemIdentifier });
         console.info(`[production-db] seal ${JSON.stringify(out)}`);
+        if (out.status === "dry_run") console.info("[production-db] dry run: nothing changed.");
+        return;
+      }
+      case "pilot-programme": {
+        const out = await pilotProgramme(client, cmd.programme);
+        console.info(`[production-db] pilot-programme ${JSON.stringify(out)}`);
         if (out.status === "dry_run") console.info("[production-db] dry run: nothing changed.");
         return;
       }

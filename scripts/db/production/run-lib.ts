@@ -8,6 +8,7 @@ import { EDITORIAL_PROVISION_MESSAGES, EditorialProvisionRefused } from "../../o
 import { sqlStateOf } from "../../operator/safe-output";
 import { InputCancelled } from "../../operator/tty";
 import { ProductionDbError } from "./production-db";
+import { validateProgramme, type ProgrammeCommand } from "./programme-lib";
 
 const HEX64 = /^[0-9a-f]{64}$/;
 /** A migration tag of the drizzle journal, e.g. 0026_v2_release. */
@@ -19,12 +20,16 @@ export type ParsedCommand =
   | { op: "migrate"; fresh: true; expectFinalTag: string; acceptChangedApplied: string[] }
   | { op: "migrate"; fresh: false; backup: string; expectFinalTag: string; acceptChangedApplied: string[] }
   | { op: "seal"; execute: boolean }
-  | { op: "provision-role"; execute: boolean; role: string; reason: string; operator: string };
+  | { op: "provision-role"; execute: boolean; role: string; reason: string; operator: string }
+  | { op: "pilot-programme"; programme: ProgrammeCommand };
 
 const usage = (issue: string) => new ProductionDbError("usage", [issue]);
 
 export function parseCommand(argv: readonly string[]): ParsedCommand {
-  const [op, ...rest] = argv;
+  const [op, ...rest0] = argv;
+  // pilot-programme takes its action as the first word: record | remove | verify (Phase 09-A review #15 MAJOR-1).
+  const action = op === "pilot-programme" ? rest0[0] : undefined;
+  const rest = op === "pilot-programme" ? rest0.slice(1) : rest0;
   const flags = new Map<string, string | true>();
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i]!;
@@ -42,7 +47,10 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
     } else if (a === "--fresh" || a === "--execute") {
       name = a;
       value = true;
-    } else if (a === "--role" || a === "--reason" || a === "--operator" || a === "--expect-final-tag" || a === "--accept-changed-applied") {
+    } else if (
+      a === "--role" || a === "--reason" || a === "--operator" || a === "--expect-final-tag" || a === "--accept-changed-applied" ||
+      a === "--starts-on" || a === "--recorded-by" || a === "--reference"
+    ) {
       const next = rest[i + 1];
       if (next === undefined || next.startsWith("--")) throw usage(`${a} needs a value`);
       name = a;
@@ -95,8 +103,27 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
       if (typeof role !== "string" || typeof reason !== "string" || typeof operator !== "string") throw usage("provision-role needs --role, --reason and --operator");
       return { op, execute: flags.has("--execute"), role, reason, operator };
     }
+    case "pilot-programme": {
+      if (action === "verify") {
+        allow([]);
+        return { op, programme: { action, execute: false } };
+      }
+      if (action === "remove") {
+        allow(["--execute"]);
+        return { op, programme: { action, execute: flags.has("--execute") } };
+      }
+      if (action === "record") {
+        allow(["--execute", "--starts-on", "--recorded-by", "--reference"]);
+        const startsOn = flags.get("--starts-on");
+        const recordedBy = flags.get("--recorded-by");
+        const reference = flags.get("--reference");
+        if (typeof startsOn !== "string" || typeof recordedBy !== "string" || typeof reference !== "string") throw usage("pilot-programme record needs --starts-on, --recorded-by and --reference");
+        return { op, programme: { action, execute: flags.has("--execute"), ...validateProgramme({ startsOn, recordedBy, reference }) } };
+      }
+      throw usage("pilot-programme needs record, remove or verify");
+    }
     default:
-      throw usage("operation must be verify, migrate, curriculum, seal or provision-role");
+      throw usage("operation must be verify, migrate, curriculum, seal, provision-role or pilot-programme");
   }
 }
 

@@ -19,7 +19,7 @@ Notation: `W` = WEB VPS, `DB` = DB VPS, `MAC` = the owner's Mac. `ROOT=/srv/toot
 `T=$ROOT/kit-teka/teka-release.sh`, `D=$ROOT/kit-teka/teka-dbops.sh`. `<tag>` = the last migration tag of the release
 tree (merged Phase 09-A tree: `0032_v2_pilot_programme`; the preflight prints it as `treeFinalTag`). Counts below are
 DERIVED from that journal, never typed from this file: pending = journal entries after `0023_production_purpose`
-(`treeCount - 23`; 9 for the merged tree), recorded after migrate = `treeCount` (33), V2 tables = the static
+(`treeCount - 24`: entries 0000 … 0023 are applied; 9 for the merged tree), recorded after migrate = `treeCount` (33), V2 tables = the static
 `migrationTables` of `teka_v2_backup_coverage.py` on the release tree (34). If a number here disagrees with the tool,
 the tool is right and this file is stale.
 
@@ -57,7 +57,7 @@ Purpose: facts only, no change. Run by the owner, or by an agent only inside thi
   `docker image inspect --format '{{.Id}}' <V1 image>`; `sha256sum $ROOT/kit-teka/*`.
 - DB, as `teka_preflight` (never `teka_migrator`, never a superuser):
   `python3 -I teka_v2_migration_preflight.py --dbname "user=teka_preflight dbname=teka_production" --expect-applied 0023_production_purpose --expect-final-tag <tag> --expect-tree-digest <treeDigest of the reviewed release> --expect-purpose canonical_production`
-  Expected: `go: true`, `pending` = the V2 list with each file's sha256 (`treeCount - 23` entries: 9 for the merged tree), no blocker. `otherSessions` > 0 is
+  Expected: `go: true`, `pending` = the V2 list with each file's sha256 (`treeCount - 24` entries: 9 for the merged tree), no blocker. `otherSessions` > 0 is
   normal (V1 pool). This run is a GO check only; the BEFORE capture for the comparison is taken at step 8.
 - DB: the nightly includes Teka? If yes: `pg_restore -l <last archive> > toc.txt` on the DB host or the drill host, then
   `python3 -I teka_v2_backup_coverage.py --toc toc.txt` (expected `covered: true`; before the migration it lists no V2 table).
@@ -143,11 +143,14 @@ step 10 (the V1 image keeps serving); the owner decides (restore into a new data
 The coverage check reads `teka_v2_release.edition_approval.media_manifest_sha256`. That is one column grant, run once as
 the owner (superuser) on DB, after step 8 (the table exists only then):
 ```sql
-GRANT USAGE ON SCHEMA teka_v2_release TO teka_preflight;
+GRANT USAGE ON SCHEMA teka_v2, teka_v2_pilot, teka_v2_release TO teka_preflight;
 GRANT SELECT (media_manifest_sha256) ON teka_v2_release.edition_approval TO teka_preflight;
--- verification (expect t, t):
+-- for the read-only programme check [AUTH-RO-6] (no household or child data in these tables):
+GRANT SELECT ON teka_v2_release.pilot_programme, teka_v2_release.runtime_toggle, teka_v2_pilot.runtime_toggle, teka_v2.runtime_toggle TO teka_preflight;
+-- verification (expect t, t, t):
 SELECT pg_catalog.has_schema_privilege('teka_preflight', 'teka_v2_release', 'USAGE'),
-       pg_catalog.has_column_privilege('teka_preflight', 'teka_v2_release.edition_approval', 'media_manifest_sha256', 'SELECT');
+       pg_catalog.has_column_privilege('teka_preflight', 'teka_v2_release.edition_approval', 'media_manifest_sha256', 'SELECT'),
+       pg_catalog.has_table_privilege('teka_preflight', 'teka_v2_release.pilot_programme', 'SELECT');
 ```
 It changes the catalog (an ACL), not V1: the step-8 comparison is already done. Alternative without a grant: run step 9
 as the owner's reviewed operator role instead. Removal (end of pilot): the matching `REVOKE`, its own authorization.
@@ -194,34 +197,55 @@ closed; each edition gets its exact `edition_approval`. Then:
 - off-site push + `check --full --expect-object-lock`.
 **Stop line:** operator refusal, a package differing from the candidate, coverage not covered.
 
-## 13b. [AUTH-PROGRAMME] Record the pilot programme row (DB; a production WRITE, its own authorization)
+## 13b. [AUTH-PROGRAMME] Record the pilot programme row (W → DB through dbops; a production WRITE, its own authorization)
 
 After step 13 (the pilot lessons of 2026-09-01 … 09-11 are published and approved) and **before** stage 1 activation
 (`STAGED-ROLLOUT.md`). Without this row an invited household would see the real calendar (December), not the pilot
 lessons (`docs/v2-phase09a/PILOT-ACCESS.md` §2–§3). The owner chooses `starts_on` (the civil date of pilot day 1, after
 the window) and the reference text of the decision.
 
-Tool (dry run by default; prints the exact SQL; validates the values; refuses with any V2 switch on; never writes a
-switch): `deploy/ovh/db/teka_pilot_programme.py`, copied to DB with the reviewed release tree.
+Path (the one reviewed production DB path; nothing is copied to DB): on **W**, the release's verified
+production-migrator image through `teka-dbops.sh migrator` (installed at step 3), which mounts the WEB secret file
+`teka_migrator_database_url` and the Teka CA, connects with verify-full TLS to the pinned DB address (the `pg_hba` line
+for `teka_migrator` from W), proves the target identity, and runs `run.ts pilot-programme`
+(`scripts/db/production/programme-lib.ts`). No password or connection string on any command line.
 ```sh
-python3 -I teka_pilot_programme.py record --starts-on <YYYY-MM-DD> --recorded-by "<operator>" --reference "<owner decision>"   # dry run
-python3 -I teka_pilot_programme.py record --starts-on <YYYY-MM-DD> --recorded-by "<operator>" --reference "<owner decision>" \
-  --confirm --dbname "user=teka_migrator dbname=teka_production"
+sudo $D --root $ROOT migrator <sha> --confirm=db-<12 hex of MIGRATOR_IMAGE_ID> -- pilot-programme record --starts-on <YYYY-MM-DD> --recorded-by "<operator>" --reference "<owner decision>"            # dry run: nothing written
+sudo $D --root $ROOT migrator <sha> --confirm=db-<12 hex of MIGRATOR_IMAGE_ID> -- pilot-programme record --starts-on <YYYY-MM-DD> --recorded-by "<operator>" --reference "<owner decision>" --execute
 ```
-Exact SQL it runs in ONE transaction as `teka_migrator` (values as psql variables; every column written):
+What it runs, in ONE transaction as `teka_migrator`: refuses unless `current_user` AND `session_user` are `teka_migrator`
+(no superuser session, no SET ROLE), 0032 is applied, and every V2 switch is off — the three `runtime_toggle` rows are
+locked `FOR SHARE` first, so no switch can turn on before commit; then (parameters, every column written):
 ```sql
--- refuses unless current_user = teka_migrator, the database is teka_production, 0032 is applied, every V2 switch is off
 INSERT INTO teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference, recorded_at)
-VALUES (1, '2026-09-01', '2026-09-11', :'starts_on', :'recorded_by', :'reference', now())
+VALUES (1, '2026-09-01', '2026-09-11', $starts_on, $recorded_by, $reference, now())
 ON CONFLICT (id) DO UPDATE SET first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date,
   starts_on = excluded.starts_on, recorded_by = excluded.recorded_by, reference = excluded.reference, recorded_at = excluded.recorded_at;
 ```
-Verification (printed by the tool; also `python3 -I teka_pilot_programme.py verify --confirm --dbname …`, read only):
-one row, window 2026-09-01 … 2026-09-11, the chosen `starts_on`, `switchesOn: 0`.
+and reads the row back inside the transaction (output `[production-db] pilot-programme {"status":"recorded", …}`). It never
+writes a switch. Audit: `teka-dbops` records start/end with the arguments' sha256.
+Verification: the output above, then [AUTH-RO-6] below.
 What it changes: only how an INVITED, ADMITTED household's pilot day maps to a lesson date. With 0 households and every
 switch off (the state here) nobody sees anything new; every gate (canonical database, switches, invitation, visible
-editions and approvals, RLS) still applies first. Rehearsed locally: `teka_test_*` (preflight r4 evidence).
-**Stop line:** a refusal, `ok: false`, `switchesOn` ≠ 0.
+editions and approvals, RLS) still applies first.
+Rehearsed locally: the same operation through the candidate production-migrator image in the operator rig
+(`b2_programme_via_production_migrator`: dry run, record, verify, remove) and on a migrated test database
+(`tests/integration/production-programme.test.ts`: refusals with a switch on, as `teka_app`, as a superuser that SET ROLE).
+The `teka-dbops.sh` wrapper itself is exercised by its fake-Docker scenarios for `migrator`; this exact production call is
+PREPARED-NOT-EXECUTED.
+**Stop line:** a refusal, a status other than `recorded`, `switchesOn` ≠ 0.
+
+## 13c. [AUTH-RO-6] Read-only programme check (DB, as `teka_preflight`; needs the 9a grants)
+
+```sh
+psql -X -w -A -t -d "user=teka_preflight dbname=teka_production" -c "BEGIN READ ONLY;
+  SELECT json_build_object('programme', (SELECT json_agg(p) FROM teka_v2_release.pilot_programme p),
+    'switchesOn', (SELECT count(*) FROM teka_v2.runtime_toggle WHERE published_read OR staff_draft_read OR family_enrollment_write)
+                + (SELECT count(*) FROM teka_v2_pilot.runtime_toggle WHERE staff_editorial OR family_read OR family_progress)
+                + (SELECT count(*) FROM teka_v2_release.runtime_toggle WHERE family_read OR family_progress)); ROLLBACK;"
+```
+Expected: one row (id 1, 2026-09-01 … 2026-09-11, the owner's `starts_on`), `switchesOn` 0 before stage 1. Password from
+the role's `PGPASSFILE`, never on the command line. Also usable at any later time (same tag, its own session).
 
 ## 14. AUTHORIZATION GATE — stop here
 
@@ -236,5 +260,5 @@ false, 0 households), the pilot programme row recorded (13b). Continue only with
 | Before step 10 | nothing to roll back in the app; a loaded bundle is inert | — |
 | Step 8 refused | nothing changed (single transaction) | — |
 | After step 8, a DB problem | **no automatic restore.** Restore the step-6 snapshot only into a NEW database (`teka_restore_rehearsal.py`); the restored copy opens with every V2 switch off and reads `closed`; promotion is a separate reviewed owner operation | production DB untouched |
-| Pilot programme row wrong or no longer wanted | [AUTH-PROGRAMME-REMOVE]: `teka_pilot_programme.py remove` (dry run, then `--confirm --dbname "user=teka_migrator dbname=teka_production"`); refuses while any V2 switch is on, so it runs after `switches --state off` (end of pilot, or a stop). A corrected row is a new [AUTH-PROGRAMME] (record rewrites every column) | the row only; households keep their history and progress, which reappear on calendar dates |
+| Pilot programme row wrong or no longer wanted | [AUTH-PROGRAMME-REMOVE]: on W, `sudo $D --root $ROOT migrator <sha> --confirm=db-<12 hex> -- pilot-programme remove` (dry run), then the same with `--execute`; refuses while any V2 switch is on, so it runs after `switches --state off` (end of pilot, or a stop). A corrected row is a new [AUTH-PROGRAMME] (record rewrites every column) | the row only; households keep their history and progress, which reappear on calendar dates |
 | Down migrations | never part of a normal rollback; owner decision only; `rollback-0031.sql` refuses while not-assessed records exist | never discards learner rows |
