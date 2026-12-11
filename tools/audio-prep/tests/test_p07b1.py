@@ -1,8 +1,13 @@
 """Phase 07-B.1 regressions: one test per owner « a_corriger » of the 07-B export (needs the container)."""
+import importlib.util
 import json
 import unittest
 
-import numpy as np
+if importlib.util.find_spec("numpy") is None:   # only a missing numpy skips; any other import error still fails
+    raise unittest.SkipTest("numpy is not installed in this interpreter: run in the toolbox container "
+                            "(tools/audio-prep/run-docker.sh, image teka-audio-prep:07b) where these tests belong")
+
+import numpy as np  # noqa: E402
 
 from tests.helpers import needs_voice, planner, speech_phonemes, word_final
 
