@@ -2,7 +2,7 @@
  * tsx scripts/operator/v2-release.ts <calendar|publish|invite|revoke|switches> --operator "<who>" [options] [--execute]
  *
  *   calendar
- *   publish   --package <dir> [--pins <ledger.json>] [--media-store <dir>]
+ *   publish   --package <dir> --audio-gate <gate.json> --audio-state <acceptance-state.json> [--pins <ledger.json>] [--media-store <dir>]
  *   invite    --time-zone Africa/Kinshasa|Africa/Lubumbashi      (household id typed at the terminal)
  *   revoke                                                       (household id typed at the terminal)
  *   switches  --state on|read-only|off
@@ -11,6 +11,11 @@
  *
  * --media-store: the exact read-only local store the app serves release media from. Needed only once approvals with
  *             another manifest digest exist; every such manifest must still be present and verify there.
+ *
+ * --audio-gate / --audio-state (TD-72, required for publish, dry run included): the release audio gate output
+ *             (audio_acceptance_gate.py, teka-v2-audio-gate/1) and the frozen acceptance state it names. Every edition must be
+ *             an audio-eligible gate lesson whose audio equals the gate's list exactly (verifyAudioBinding); the signed
+ *             publish envelope must carry `audioGateSha256` = the gate file's sha256 (printed by the dry run).
  *
  * Dry run by default: it validates offline, connects to NOTHING and prints the digests an approval must name.
  * Default: LOCAL REHEARSAL (docs/v2-phase05b/publishing.md). `--production` selects the separate production-compatible
@@ -41,10 +46,12 @@ import {
   TIME_ZONES,
   verifyApproval,
   verifyManifestStore,
+  verifyAudioBinding,
   verifyProductionApproval,
   withProduction,
   withRehearsal,
   type Action,
+  type AudioBinding,
   type VerifiedApproval,
 } from "../v2/release-lib";
 import { PRODUCTION_DATABASE } from "../../src/server/config/production";
@@ -55,6 +62,7 @@ const TAG = "v2-release";
 const CODES = [
   "usage", "unsafe_path", "file_unreadable", "invalid_json", "fiction_refused", "package_invalid", "lesson_invalid", "manifest_invalid", "media_unresolved",
   "pins_invalid", "pin_mismatch", "pin_rewrite", "signature_invalid", "approver_key_unpinned", "approval_invalid", "approval_mismatch", "approval_expired",
+  "audio_gate_invalid", "audio_gate_mismatch", "audio_not_eligible",
   "exercise_guard", "production_refused", "purpose_refused", "connection_refused", "permissions_unexpected", "calendar_state", "manifest_would_orphan", "manifest_store_unsafe", "manifest_store_writable", "manifest_store_entry", "manifest_candidates_exceeded",
   "production_not_enabled", "mode_conflict", "production_env", "production_target", "production_blocked",
   "route_refused", "invitation_invalid", "invitation_conflict", "household_limit", "switch_state", "confirmation_mismatch",
@@ -83,6 +91,8 @@ async function main(): Promise<void> {
       package: { type: "string" },
       pins: { type: "string" },
       "media-store": { type: "string" },
+      "audio-gate": { type: "string" },
+      "audio-state": { type: "string" },
       "time-zone": { type: "string" },
       state: { type: "string" },
       database: { type: "string" },
@@ -99,6 +109,7 @@ async function main(): Promise<void> {
   const operator = v.operator?.trim();
   if (!operator || extra.length > 0) throw new ReleaseRefused("usage");
   const execute = v.execute === true;
+  if ((v["audio-gate"] !== undefined || v["audio-state"] !== undefined) && command !== "publish") throw new ReleaseRefused("usage", "--audio-gate / --audio-state are for publish only");
   if (v.production === true) return productionMain(command, operator, v, execute);
   // The rehearsal path never runs while the production opt-in variable exists: the two modes do not mix.
   if (execute && productionRequested(process.env)) throw new ReleaseRefused("mode_conflict", "production opt-in set without --production");
@@ -113,11 +124,11 @@ async function main(): Promise<void> {
     return target.database;
   };
   /** The approval is verified before the confirmation and before any connection. */
-  const approved = async (action: Action, subjectSha256: string, mediaManifestSha256: string | null = null): Promise<VerifiedApproval> => {
+  const approved = async (action: Action, subjectSha256: string, mediaManifestSha256: string | null = null, audioGateSha256: string | null = null): Promise<VerifiedApproval> => {
     if (!v.approval || !v.signature || !v["approver-key"]) throw new ReleaseRefused("usage", "--approval, --signature and --approver-key are required");
     const a = verifyApproval(
       { approval: v.approval, signature: v.signature, key: v["approver-key"] },
-      { action, subjectSha256, mediaManifestSha256, operator, databaseName: assertExercise(process.env).database },
+      { action, subjectSha256, mediaManifestSha256, operator, databaseName: assertExercise(process.env).database, audioGateSha256 },
       process.env[APPROVER_KEY_ENV],
     );
     await confirm();
@@ -141,13 +152,14 @@ async function main(): Promise<void> {
     case "publish": {
       if (!v.package) throw new ReleaseRefused("usage", "--package");
       const pkg = await loadPackage(v.package, v.pins);
-      const digests = { subjectSha256: pkg.packageSha256, mediaManifestSha256: pkg.mediaManifestSha256 };
+      const audio = audioBinding(pkg, v);
+      const digests = { subjectSha256: pkg.packageSha256, mediaManifestSha256: pkg.mediaManifestSha256, audioGateSha256: audio.gateSha256 };
       const store = v["media-store"];
       // Offline pre-check of the new manifest only; earlier approvals live in the database, which a dry run never opens.
       if (store) await verifyManifestStore(store, [pkg.mediaManifestSha256]);
-      if (!execute) return preview("publish", { ...digests, editions: pkg.editions.length, appendedPins: pkg.appended, mediaStore: store ? "new_manifest_verified" : "not_supplied" });
-      const a = await approved("publish", pkg.packageSha256, pkg.mediaManifestSha256);
-      const results = await withRehearsal(process.env, (c) => publishPackage(c, pkg, a, store));
+      if (!execute) return preview("publish", { ...digests, editions: pkg.editions.length, appendedPins: pkg.appended, mediaStore: store ? "new_manifest_verified" : "not_supplied", audio: audioSummary(audio) });
+      const a = await approved("publish", pkg.packageSha256, pkg.mediaManifestSha256, audio.gateSha256);
+      const results = await withRehearsal(process.env, (c) => publishPackage(c, pkg, a, store, audio));
       return say({ action: "publish", ...digests, results, appendedPins: pkg.appended });
     }
     case "invite":
@@ -183,7 +195,14 @@ async function main(): Promise<void> {
   }
 }
 
-type Opts = { package?: string; pins?: string; "media-store"?: string; "time-zone"?: string; state?: string; database?: string; approval?: string; signature?: string; "approver-key"?: string };
+/** TD-72: the gate and the acceptance state are required for every publish (dry run included); verified offline. */
+function audioBinding(pkg: Awaited<ReturnType<typeof loadPackage>>, v: Opts): AudioBinding {
+  if (!v["audio-gate"] || !v["audio-state"]) throw new ReleaseRefused("usage", "--audio-gate and --audio-state are required for publish (TD-72)");
+  return verifyAudioBinding(pkg, { gate: v["audio-gate"], state: v["audio-state"] });
+}
+const audioSummary = (a: AudioBinding) => ({ gateSha256: a.gateSha256, acceptanceStateSha256: a.acceptanceStateSha256, policy: a.policy, editions: a.editions.length, audioFiles: a.editions.reduce((n, e) => n + e.audioFiles, 0) });
+
+type Opts = { "audio-gate"?: string; "audio-state"?: string; package?: string; pins?: string; "media-store"?: string; "time-zone"?: string; state?: string; database?: string; approval?: string; signature?: string; "approver-key"?: string };
 
 /**
  * PRODUCTION-COMPATIBLE path (docs/v2-phase05b/publishing.md, "Production operator path"). Written and tested offline only;
@@ -198,11 +217,11 @@ async function productionMain(command: string | undefined, operator: string, v: 
   if (v["media-store"] !== undefined && command !== "publish" && !(command === "switches" && v.state !== "off")) throw new ReleaseRefused("usage", "--media-store is for publish and switches on|read-only only");
   const preview = (extra: Record<string, unknown>) =>
     say({ dryRun: true, production: true, action: command, operator, databaseName: PRODUCTION_DATABASE.database, purpose: "canonical_production", ...extra });
-  const approve = (action: "publish" | "invite" | "calendar" | "activate", subjectSha256: string, newManifestSha256: string | null) => {
+  const approve = (action: "publish" | "invite" | "calendar" | "activate", subjectSha256: string, newManifestSha256: string | null, audioGateSha256: string | null = null) => {
     if (!v.approval || !v.signature || !v["approver-key"]) throw new ReleaseRefused("usage", "--approval, --signature and --approver-key are required");
     return verifyProductionApproval(
       { approval: v.approval, signature: v.signature, key: v["approver-key"] },
-      { action, subjectSha256, newManifestSha256, operator, clusterSystemIdentifier: process.env.TEKA_EXPECTED_SYSTEM_IDENTIFIER ?? "" },
+      { action, subjectSha256, newManifestSha256, operator, clusterSystemIdentifier: process.env.TEKA_EXPECTED_SYSTEM_IDENTIFIER ?? "", audioGateSha256 },
       process.env[PRODUCTION_APPROVER_KEY_ENV],
     );
   };
@@ -242,13 +261,14 @@ async function productionMain(command: string | undefined, operator: string, v: 
     const store = v["media-store"];
     if (!store) throw new ReleaseRefused("usage", "--media-store is required in production");
     const pkg = await loadPackage(v.package, v.pins);
+    const audio = audioBinding(pkg, v);
     await verifyManifestStore(store, [pkg.mediaManifestSha256]);
-    const digests = { subjectSha256: pkg.packageSha256, newManifestSha256: pkg.mediaManifestSha256 };
-    if (!execute) return preview({ ...digests, editions: pkg.editions.length, appendedPins: pkg.appended, manifestDigestsNote: "the full sorted list (recorded + new) is fixed against the database at execute" });
+    const digests = { subjectSha256: pkg.packageSha256, newManifestSha256: pkg.mediaManifestSha256, audioGateSha256: audio.gateSha256 };
+    if (!execute) return preview({ ...digests, editions: pkg.editions.length, appendedPins: pkg.appended, audio: audioSummary(audio), manifestDigestsNote: "the full sorted list (recorded + new) is fixed against the database at execute" });
     assertProductionEnv(process.env);
-    const a = approve("publish", pkg.packageSha256, pkg.mediaManifestSha256);
+    const a = approve("publish", pkg.packageSha256, pkg.mediaManifestSha256, audio.gateSha256);
     await confirmProduction();
-    const results = await withProduction(process.env, (c) => publishProduction(c, pkg, a, store));
+    const results = await withProduction(process.env, (c) => publishProduction(c, pkg, a, store, audio));
     return say({ action: "publish", production: true, ...digests, results, appendedPins: pkg.appended });
   }
   if (command === "invite" || command === "revoke") {

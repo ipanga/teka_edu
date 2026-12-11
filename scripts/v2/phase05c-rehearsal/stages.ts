@@ -47,6 +47,7 @@ import {
   setSwitches,
   switchesFor,
   verifyApproval,
+  verifyAudioBinding,
   verifyManifestStore,
   withRehearsal,
 } from "../release-lib";
@@ -405,7 +406,7 @@ async function release(args: string[]): Promise<void> {
   env[APPROVER_KEY_ENV] = pinned;
   const operator = "p05c-rehearsal-operator";
   const verified = (action: "calendar" | "publish" | "invite" | "activate", subject: string, manifest: string | null, extra: Record<string, unknown>, name: string) =>
-    verifyApproval(writeApproval(keys, name, { action, subjectSha256: subject, mediaManifestSha256: manifest, operator, ...extra }), { action, subjectSha256: subject, mediaManifestSha256: manifest, operator, databaseName: RIG_DATABASE }, pinned);
+    verifyApproval(writeApproval(keys, name, { action, subjectSha256: subject, mediaManifestSha256: manifest, operator, ...extra }), { action, subjectSha256: subject, mediaManifestSha256: manifest, operator, databaseName: RIG_DATABASE, audioGateSha256: (extra.audioGateSha256 as string | undefined) ?? null }, pinned);
 
   switch (op) {
     case "calendar": {
@@ -420,10 +421,12 @@ async function release(args: string[]): Promise<void> {
       return out({ cmd: "release", op, releaseId: imported.releaseId, imported: imported.status, publication: status });
     }
     case "publish": {
-      const [dir, store] = [requireArg(rest[0]), requireArg(rest[1])];
+      // TD-72 (09-A.2): <gate.json> <acceptance-state.json> are required; the package must pass verifyAudioBinding.
+      const [dir, store, gate, state] = [requireArg(rest[0]), requireArg(rest[1]), requireArg(rest[2]), requireArg(rest[3])];
       const pkg = await loadPackage(dir);
-      const a = verified("publish", pkg.packageSha256, pkg.mediaManifestSha256, { actorUserId: randomUUID(), attestsNoFictionalContent: true }, `publish-${pkg.mediaManifestSha256.slice(0, 8)}`);
-      const results = await withRehearsal(env, (c) => publishPackage(c, pkg, a, store));
+      const audio = verifyAudioBinding(pkg, { gate, state });
+      const a = verified("publish", pkg.packageSha256, pkg.mediaManifestSha256, { actorUserId: randomUUID(), attestsNoFictionalContent: true, audioGateSha256: audio.gateSha256 }, `publish-${pkg.mediaManifestSha256.slice(0, 8)}`);
+      const results = await withRehearsal(env, (c) => publishPackage(c, pkg, a, store, audio));
       return out({ cmd: "release", op, manifestSha256: pkg.mediaManifestSha256, editions: results.map((r) => ({ lessonKey: r.lessonKey, versionNo: r.versionNo, status: r.status })) });
     }
     case "invite":

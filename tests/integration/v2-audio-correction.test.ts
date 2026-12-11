@@ -45,9 +45,11 @@ import {
   ReleaseRefused,
   sha256 as sha256Lib,
   verifyApproval,
+  verifyAudioBinding,
   withRehearsal,
   type LoadedPackage,
 } from "../../scripts/v2/release-lib";
+import { lessonAudio, writeAudioGate } from "../support/audio-gate-fixture";
 import { createHarness, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { resetRateLimits, verifiedAdult } from "./helpers/flows";
 import { fixtureExec } from "./helpers/scenario";
@@ -240,7 +242,9 @@ const renv = () => ({ TEKA_ENV: "test", [EXERCISE_ENV]: EXERCISE_VALUE, DATABASE
 
 type ApprovalFiles = { approval: string; signature: string; key: string };
 /** A signed rehearsal approval of exactly this package (subject = package.json digest, manifest = manifest.json digest). */
-function signedApproval(pkg: Pick<LoadedPackage, "packageSha256" | "mediaManifestSha256">): ApprovalFiles {
+/** TD-72: a publish envelope names the audio gate; tests that do not publish use this placeholder digest. */
+const NO_GATE = sha256Lib("FICTIF: no gate (approval-only checks)");
+function signedApproval(pkg: Pick<LoadedPackage, "packageSha256" | "mediaManifestSha256">, audioGateSha256: string = NO_GATE): ApprovalFiles {
   const dir = mkdtempSync(path.join(work, "approval-"));
   const now = Date.now();
   const bytes = JSON.stringify({
@@ -258,6 +262,7 @@ function signedApproval(pkg: Pick<LoadedPackage, "packageSha256" | "mediaManifes
     actorUserId: randomUUID(),
     attestsNoFictionalContent: true,
     acknowledgesProvisionalCurriculum: false,
+    audioGateSha256,
   });
   const files = { approval: path.join(dir, "approval.json"), signature: path.join(dir, "approval.sig"), key: path.join(dir, "approver.pem") };
   writeFileSync(files.approval, bytes);
@@ -265,16 +270,28 @@ function signedApproval(pkg: Pick<LoadedPackage, "packageSha256" | "mediaManifes
   writeFileSync(files.key, keys.publicKey.export({ type: "spki", format: "pem" }).toString());
   return files;
 }
-const verified = (files: ApprovalFiles, pkg: Pick<LoadedPackage, "packageSha256" | "mediaManifestSha256">) =>
-  verifyApproval(files, { action: "publish", subjectSha256: pkg.packageSha256, mediaManifestSha256: pkg.mediaManifestSha256, operator: OPERATOR, databaseName: t.name }, KEY_PIN);
+const verified = (files: ApprovalFiles, pkg: Pick<LoadedPackage, "packageSha256" | "mediaManifestSha256">, audioGateSha256: string = NO_GATE) =>
+  verifyApproval(files, { action: "publish", subjectSha256: pkg.packageSha256, mediaManifestSha256: pkg.mediaManifestSha256, operator: OPERATOR, databaseName: t.name, audioGateSha256 }, KEY_PIN);
 
-/** The operator's publish, step for step: load + verify offline, install, signed approval, ONE guarded transaction. */
-async function release(dir: string) {
+/** TD-72: the synthetic audio gate of a package (every audio file AUTO_ACCEPTED unless `states` says otherwise). */
+const gateOf = (pkg: LoadedPackage, states: Record<string, string> = {}) =>
+  writeAudioGate(
+    work,
+    [...new Map(pkg.editions.map((e) => [e.lessonKey, e] as const)).values()].map((e) => ({ lesson: `${e.date}-${e.grade}`, lessonKey: e.lessonKey, audio: lessonAudio(e.content) })),
+    { states },
+  );
+
+/**
+ * The operator's publish, step for step: load + verify offline, audio binding (TD-72), install, signed approval naming the
+ * gate, ONE guarded transaction.
+ */
+async function release(dir: string, o: { states?: Record<string, string>; envelopeGate?: string } = {}) {
   const pkg = await loadPackage(dir);
+  const audio = verifyAudioBinding(pkg, gateOf(pkg, o.states));
   const manifest = install(dir);
   expect(manifest).toBe(pkg.mediaManifestSha256);
-  const a = verified(signedApproval(pkg), pkg);
-  const results = await withRehearsal(renv(), (c) => publishPackage(c, pkg, a, store));
+  const a = verified(signedApproval(pkg, o.envelopeGate ?? audio.gateSha256), pkg, o.envelopeGate ?? audio.gateSha256);
+  const results = await withRehearsal(renv(), (c) => publishPackage(c, pkg, a, store, audio));
   return { pkg, results, id: (key: string, v: number) => results.find((r) => r.lessonKey === key && r.versionNo === v)!.editionId };
 }
 
@@ -754,6 +771,58 @@ describe("A. post-release audio correction through the existing signed publicati
       writeFileSync(file, before);
       chmodSync(dir, 0o555);
     }
+  });
+});
+
+describe("A7 (TD-72): the audio gate is a required, hashed input of the signed publication", () => {
+  it("refuses non-eligible audio, an envelope naming another gate and a rollback whose bytes are no longer eligible, writing nothing; publishes, corrects and rolls back when eligible", async () => {
+    const KEY = "fx-corr-td72";
+    const spec = (versionNo: number, content: PilotLesson, supersedes: number | null): EditionSpec => ({
+      lessonKey: KEY,
+      versionNo,
+      date: TODAY,
+      slot: 4,
+      supersedes: supersedes === null ? null : { lessonKey: KEY, versionNo: supersedes },
+      resumePolicy: supersedes === null ? null : "closed",
+      content,
+    });
+    const rows = async () => (await operator("select count(*)::int as n from teka_v2_pilot.lesson_edition where lesson_key = $1", [KEY])).rows[0] as { n: number };
+    const events = async () => (await operator("select count(*)::int as n from teka_v2_pilot.edition_event e join teka_v2_pilot.lesson_edition l on l.id = e.edition_id where l.lesson_key = $1", [KEY])).rows[0] as { n: number };
+
+    // 1. A confirmed defect, a lesson waiting for review and unknown bytes are each refused offline; nothing is written.
+    const v1Dir = packageDir("g-v1", [spec(1, V1, null)]);
+    for (const state of ["BLOCKED", "REGENERATION_REQUIRED", "HUMAN_REVIEW_REQUIRED"]) {
+      await refusedWith("audio_not_eligible", release(v1Dir, { states: { [D_OLD]: state } }));
+    }
+    expect(await rows()).toEqual({ n: 0 });
+
+    // 2. A signed envelope naming another gate: refused inside the guarded transaction before any write.
+    await refusedWith("approval_mismatch", release(v1Dir, { envelopeGate: sha256Lib("FICTIF: another gate") }));
+    expect(await rows()).toEqual({ n: 0 });
+
+    // 3. Eligible: published, and the gate digest is recorded with the publication event.
+    const first = await release(v1Dir);
+    expect(first.results.map((r) => r.status)).toEqual(["published"]);
+    const gate1 = gateOf(first.pkg).gateSha256;
+    const reason = ((await operator("select reason from teka_v2_pilot.edition_event where edition_id = $1::uuid and kind = 'published'", [first.id(KEY, 1)])).rows[0] as { reason: string }).reason;
+    expect(reason).toContain(`audio-gate:${gate1}`);
+
+    // 4. Correction to a new media version: its new bytes must be in the current gate (UNKNOWN refused), then published.
+    const v2Dir = packageDir("g-v2", [spec(2, V2, 1)]);
+    const v2 = await loadPackage(v2Dir);
+    expect(() => verifyAudioBinding(v2, writeAudioGate(work, [{ lesson: "L", lessonKey: KEY, audio: lessonAudio(V2) }], { omit: [D_NEW] }))).toThrow(/UNKNOWN/);
+    const corr = await release(v2Dir);
+    expect(corr.results.map((r) => `${r.versionNo}:${r.status}`)).toEqual(["2:published"]);
+
+    // 5. Rollback to the v1 bytes while the CURRENT state has them as REGENERATION_REQUIRED: refused, nothing written.
+    const backDir = packageDir("g-v3", [spec(3, V1, 2)]);
+    const before = { rows: await rows(), events: await events() };
+    await expect(release(backDir, { states: { [D_OLD]: "REGENERATION_REQUIRED" } })).rejects.toThrow(/eligible in the CURRENT gate/);
+    expect({ rows: await rows(), events: await events() }).toEqual(before);
+    // With the v1 bytes eligible in the current gate, the rollback publishes (the earlier manifest is reused).
+    const back = await release(backDir);
+    expect(back.results.map((r) => `${r.versionNo}:${r.status}`)).toEqual(["3:published"]);
+    expect(back.pkg.mediaManifestSha256).toBe(first.pkg.mediaManifestSha256);
   });
 });
 

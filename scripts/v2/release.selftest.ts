@@ -310,7 +310,13 @@ async function productionChecks(): Promise<void> {
         key: put("approver.pem", pk.publicKey.export({ type: "spki", format: "pem" }).toString()),
       };
     };
-    assert.equal(verifyProductionApproval(files({}), expect, pin, now).approvedBy, "Synthetic approver");
+    // TD-72 (09-A.2): a publish envelope names the exact audio gate file (audioGateSha256); without it, refused.
+    const gate = "e".repeat(64);
+    assert.equal(verifyProductionApproval(files({ audioGateSha256: gate }), { ...expect, audioGateSha256: gate }, pin, now).approvedBy, "Synthetic approver");
+    refused("approval_mismatch", () => verifyProductionApproval(files({}), { ...expect, audioGateSha256: gate }, pin, now));
+    refused("approval_mismatch", () => verifyProductionApproval(files({ audioGateSha256: "f".repeat(64) }), { ...expect, audioGateSha256: gate }, pin, now));
+    refused("approval_mismatch", () => verifyProductionApproval(files({ audioGateSha256: gate }), expect, pin, now));
+    refused("approval_invalid", () => verifyProductionApproval(files({ audioGateSha256: "nothex" }), { ...expect, audioGateSha256: gate }, pin, now));
     refused("approver_key_unpinned", () => verifyProductionApproval(files({}), expect, undefined, now));
     refused("approver_key_unpinned", () => verifyProductionApproval(files({}), expect, "0".repeat(64), now));
     refused("signature_invalid", () => verifyProductionApproval(files({}, generateKeyPairSync("ed25519").privateKey), expect, pin, now));
@@ -333,6 +339,7 @@ async function productionChecks(): Promise<void> {
     const cal = { ...expect, action: "calendar" as const, newManifestSha256: null };
     assert.equal(verifyProductionApproval(files({ action: "calendar", manifestDigests: null }), cal, pin, now).action, "calendar");
     refused("approval_mismatch", () => verifyProductionApproval(files({ action: "calendar", manifestDigests: [m1] }), cal, pin, now));
+    refused("approval_mismatch", () => verifyProductionApproval(files({ action: "calendar", manifestDigests: null, audioGateSha256: "e".repeat(64) }), cal, pin, now));
     refused("approval_mismatch", () => verifyProductionApproval(files({ action: "calendar", manifestDigests: null, attestsBackupReceipt: false }), cal, pin, now));
     refused("approval_mismatch", () => verifyProductionApproval(files({ action: "calendar", manifestDigests: null, subjectSha256: "d".repeat(64) }), cal, pin, now));
     const act = { ...expect, action: "activate" as const, newManifestSha256: null };

@@ -26,6 +26,7 @@ import {
 import { calendarDayOn, expandCalendar } from "../../src/server/v2/planning/calendar";
 import { calendarConfig } from "../../src/shared/contracts/v2/calendar";
 import { duplicatesOf, isoCivilDate, safeText, SHA256_RE, sha256Hex } from "../../src/shared/contracts/v2/common";
+import { mediaRefKey } from "../../src/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses } from "../../src/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_GRADES } from "../../src/shared/contracts/v2/pilot-transport";
 
@@ -330,6 +331,136 @@ export async function loadPackage(dir: string, pinsFile?: string) {
   };
 }
 
+/* ------------------------------------------------------------------ audio acceptance binding (TD-72) */
+
+/**
+ * Phase 09-A.2 (TD-72): publication REQUIRES the release audio gate (scripts/v2/release-candidate/audio_acceptance_gate.py,
+ * schema teka-v2-audio-gate/1) and the frozen acceptance state it was computed from. Offline, before any approval or
+ * connection: the state's sha256 must be the gate's acceptanceStateSha256; every gate verdict must agree with the state;
+ * every edition of the package must be a gate lesson (by lessonKey) that is audioEligible, whose audio (ref + sha256, the
+ * exact refs the package manifest resolves, loadPackage) equals the gate's list exactly, each in an eligible state of the
+ * CURRENT state. Corrections and rollbacks are ordinary editions here: earlier bytes must still be eligible now. The gate
+ * file's sha256 must then be named by the signed envelope (`audioGateSha256`), and publishPackage refuses without a
+ * binding produced by this function for that exact package. Refusals: audio_gate_invalid (malformed, old gate without
+ * per-lesson audio list, inconsistent verdict), audio_gate_mismatch (state bytes or verdicts differ from the gate),
+ * audio_not_eligible (lesson absent, not eligible, a file not in an eligible state, audio differing from the gate).
+ */
+export const AUDIO_GATE_SCHEMA = "teka-v2-audio-gate/1";
+export const AUDIO_STATE_SCHEMA = "teka-v2-audio-acceptance/1";
+export const AUDIO_ELIGIBLE_STATES: ReadonlySet<string> = new Set(["HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED"]);
+const AUDIO_POLICY_RE = /^teka-audio-acceptance\/[12]\./;
+const AUDIO_GATE_MAX_BYTES = 8 * 1024 * 1024;
+const AUDIO_STATE_MAX_BYTES = 64 * 1024 * 1024;
+
+const audioGateEntry = z.object({ ref: z.string().min(3).max(140), sha256: sha256Hex, state: z.string().regex(/^[A-Z_]{2,40}$/) });
+const audioGate = z.object({
+  schema: z.literal(AUDIO_GATE_SCHEMA),
+  policy: z.string().regex(AUDIO_POLICY_RE),
+  acceptanceStateSha256: sha256Hex,
+  lessonSourceSha256: sha256Hex,
+  results: z
+    .array(
+      z.object({
+        lesson: z.string().min(1).max(80),
+        /** null in --lessons mode for a lesson without key: such a row can never match an edition. */
+        lessonKey: lessonKey.nullable(),
+        audioEligible: z.boolean(),
+        blocking: z.array(z.unknown()),
+        /** The exact audio bytes the verdict covers (gate 7e896c16 and later; an older gate output has none: refused). */
+        audio: z.array(audioGateEntry),
+      }),
+    )
+    .min(1),
+});
+const audioState = z.object({
+  schema: z.literal(AUDIO_STATE_SCHEMA),
+  policy: z.string().regex(AUDIO_POLICY_RE),
+  files: z.array(z.object({ sha256: sha256Hex, state: z.string().regex(/^[A-Z_]{2,40}$/) })),
+});
+
+export type AudioGateFiles = { gate: string; state: string };
+export type AudioBinding = {
+  readonly gateSha256: string;
+  readonly acceptanceStateSha256: string;
+  readonly policy: string;
+  readonly packageSha256: string;
+  readonly mediaManifestSha256: string;
+  /** Per edition (lessonKey@versionNo): the gate lesson and the number of audio files bound. */
+  readonly editions: readonly { edition: string; lesson: string; audioFiles: number }[];
+};
+/** Only verifyAudioBinding creates bindings, each for one loaded package object. */
+const AUDIO_BINDINGS = new WeakMap<object, AudioBinding>();
+
+export function verifyAudioBinding(pkg: LoadedPackage, files: AudioGateFiles): AudioBinding {
+  const gateBytes = readPath(files.gate, AUDIO_GATE_MAX_BYTES);
+  const gate = parsed(audioGate, json(gateBytes, "audio gate", true), "audio_gate_invalid");
+  const stateBytes = readPath(files.state, AUDIO_STATE_MAX_BYTES);
+  const stateSha256 = sha256(stateBytes);
+  if (stateSha256 !== gate.acceptanceStateSha256) refuse("audio_gate_mismatch", "acceptance state sha256 differs from the gate's acceptanceStateSha256");
+  const state = parsed(audioState, json(stateBytes, "acceptance state"), "audio_gate_invalid");
+  if (state.policy !== gate.policy) refuse("audio_gate_mismatch", "policy");
+  const stateOf = new Map<string, string>();
+  for (const f of state.files) {
+    const old = stateOf.get(f.sha256);
+    if (old !== undefined && old !== f.state) refuse("audio_gate_invalid", `state: ${f.sha256.slice(0, 12)} has two states`);
+    stateOf.set(f.sha256, f.state);
+  }
+  const current = (digest: string) => stateOf.get(digest) ?? "UNKNOWN";
+
+  const byKey = new Map<string, z.output<typeof audioGate>["results"][number]>();
+  for (const r of gate.results) {
+    if (r.lessonKey !== null) {
+      if (byKey.has(r.lessonKey)) refuse("audio_gate_invalid", `${r.lessonKey}: listed twice`);
+      byKey.set(r.lessonKey, r);
+    }
+    // The gate's verdicts must be the ones this state gives (no hand-edited or stale verdict passes).
+    for (const a of r.audio) if (a.state !== current(a.sha256)) refuse("audio_gate_mismatch", `${r.lessonKey ?? r.lesson}: ${a.ref} state ${a.state} in the gate, ${current(a.sha256)} in the acceptance state`);
+    const eligible = r.audio.length > 0 && r.blocking.length === 0 && r.audio.every((a) => AUDIO_ELIGIBLE_STATES.has(a.state));
+    if (r.audioEligible !== eligible) refuse("audio_gate_invalid", `${r.lessonKey ?? r.lesson}: audioEligible inconsistent with its audio list`);
+  }
+
+  const editions: { edition: string; lesson: string; audioFiles: number }[] = [];
+  for (const e of pkg.editions) {
+    const at = pinKey(e);
+    const kind = e.supersedes ? " (a correction or rollback edition: its bytes must be eligible in the CURRENT gate)" : "";
+    const r = byKey.get(e.lessonKey);
+    if (!r) return refuse("audio_not_eligible", `${at}: lesson absent from the audio gate${kind}`);
+    const uses = pilotMediaUses(e.content).filter((u) => u.kind === "audio");
+    const pkgAudio = new Set(uses.map((u) => `${mediaRefKey(u.ref)}|${u.ref.sha256}`));
+    const gateAudio = new Set(r.audio.map((a) => `${a.ref}|${a.sha256}`));
+    const unknown = [...pkgAudio].filter((x) => !gateAudio.has(x));
+    const missing = [...gateAudio].filter((x) => !pkgAudio.has(x));
+    if (unknown.length > 0 || missing.length > 0) {
+      const show = (xs: string[]) => xs.slice(0, 3).map((x) => x.split("|")[0]).join(" ");
+      refuse("audio_not_eligible", `${at}: audio differs from the gate (${unknown.length} not covered by the gate: ${show(unknown)}; ${missing.length} gate files not in the package: ${show(missing)})${kind}`);
+    }
+    const bad = uses.filter((u) => !AUDIO_ELIGIBLE_STATES.has(current(u.ref.sha256)));
+    if (bad.length > 0) refuse("audio_not_eligible", `${at}: ${bad.slice(0, 3).map((u) => `${mediaRefKey(u.ref)} ${current(u.ref.sha256)}`).join(", ")}${kind}`);
+    if (!r.audioEligible) refuse("audio_not_eligible", `${at}: lesson ${r.lesson} is not audio-eligible in the gate${kind}`);
+    editions.push({ edition: at, lesson: r.lesson, audioFiles: gateAudio.size });
+  }
+  const binding: AudioBinding = Object.freeze({
+    gateSha256: sha256(gateBytes),
+    acceptanceStateSha256: stateSha256,
+    policy: gate.policy,
+    packageSha256: pkg.packageSha256,
+    mediaManifestSha256: pkg.mediaManifestSha256,
+    editions: Object.freeze(editions),
+  });
+  AUDIO_BINDINGS.set(pkg, binding);
+  return binding;
+}
+
+/** Inside publication: the binding was produced for THIS package object and the signed envelope names THIS gate. */
+export function assertAudioBinding(pkg: LoadedPackage, a: { audioGateSha256?: string | null }, audio: AudioBinding | undefined): AudioBinding {
+  const known = AUDIO_BINDINGS.get(pkg);
+  if (!audio || known !== audio || audio.packageSha256 !== pkg.packageSha256 || audio.mediaManifestSha256 !== pkg.mediaManifestSha256) {
+    return refuse("audio_gate_invalid", "no verified audio binding for this package");
+  }
+  if (a.audioGateSha256 !== audio.gateSha256) refuse("approval_mismatch", "audioGateSha256");
+  return audio;
+}
+
 /* ------------------------------------------------------------------ approval */
 
 export type Action = "calendar" | "publish" | "invite" | "activate";
@@ -350,12 +481,33 @@ export const approval = z.strictObject({
   actorUserId: z.uuid().nullable(),
   attestsNoFictionalContent: z.boolean(),
   acknowledgesProvisionalCurriculum: z.boolean(),
+  /**
+   * TD-72 (09-A.2): publish only, REQUIRED there: sha256 of the exact audio gate file (verifyAudioBinding). Absent or null
+   * for the other actions. A publish envelope written before 09-A.2 has no such member and is refused.
+   */
+  audioGateSha256: sha256Hex.nullable().optional(),
 });
 
 export type ApprovalFiles = { approval: string; signature: string; key: string };
 export type VerifiedApproval = z.output<typeof approval> & { approvalSha256: string; keySha256: string };
 
-export type ApprovalExpect = { action: Action; subjectSha256: string; mediaManifestSha256: string | null; operator: string; databaseName: string };
+export type ApprovalExpect = {
+  action: Action;
+  subjectSha256: string;
+  mediaManifestSha256: string | null;
+  operator: string;
+  databaseName: string;
+  /** publish: the verified binding's gateSha256 (verifyAudioBinding), which the envelope must name; otherwise absent. */
+  audioGateSha256?: string | null;
+};
+
+/** TD-72: a publish envelope names exactly the verified gate; any other action names none. */
+function assertEnvelopeAudio(action: string, signed: string | null | undefined, expected: string | null | undefined): void {
+  if (action === "publish") {
+    if (typeof signed !== "string") refuse("approval_mismatch", "audioGateSha256 missing: a publish envelope must name the audio gate (re-sign)");
+    if (typeof expected !== "string" || signed !== expected) refuse("approval_mismatch", "audioGateSha256");
+  } else if (signed != null || expected != null) refuse("approval_mismatch", "audioGateSha256 is for publish only");
+}
 
 /** Detached Ed25519 signature over the exact approval bytes, by the key whose fingerprint the environment pins. */
 export function verifyApproval(files: ApprovalFiles, expect: ApprovalExpect, pinnedKeySha256: string | undefined, now: number = Date.now()): VerifiedApproval {
@@ -380,6 +532,7 @@ export function verifyApproval(files: ApprovalFiles, expect: ApprovalExpect, pin
   if (Date.parse(a.approvedAt) > now || Date.parse(a.expiresAt) <= now) refuse("approval_expired");
   if (a.action === "publish" && (!a.actorUserId || !a.attestsNoFictionalContent)) refuse("approval_mismatch", "actorUserId / attestsNoFictionalContent");
   if (a.action === "calendar" && !a.acknowledgesProvisionalCurriculum) refuse("approval_mismatch", "acknowledgesProvisionalCurriculum");
+  assertEnvelopeAudio(a.action, a.audioGateSha256, expect.audioGateSha256);
   return { ...a, approvalSha256: sha256(bytes), keySha256 };
 }
 
@@ -505,6 +658,8 @@ export const productionApproval = z.strictObject({
   actorUserId: z.uuid().nullable(),
   attestsNoFictionalContent: z.boolean(),
   attestsBackupReceipt: z.boolean(),
+  /** TD-72 (09-A.2): publish only, REQUIRED there (see the rehearsal schema). */
+  audioGateSha256: sha256Hex.nullable().optional(),
 });
 export type VerifiedProductionApproval = z.output<typeof productionApproval> & { approvalSha256: string; keySha256: string };
 export type ProductionExpect = {
@@ -514,6 +669,8 @@ export type ProductionExpect = {
   newManifestSha256: string | null;
   operator: string;
   clusterSystemIdentifier: string;
+  /** publish: the verified binding's gateSha256; otherwise absent. */
+  audioGateSha256?: string | null;
 };
 
 /** Same detached Ed25519 scheme with a distinct schema, a distinct pinned key and the exact production identity. */
@@ -553,6 +710,7 @@ export function verifyProductionApproval(files: ApprovalFiles, expect: Productio
   if (to - from > PRODUCTION_APPROVAL_MAX_MS) refuse("approval_invalid", "validity longer than 24 hours");
   if (!a.attestsBackupReceipt) refuse("approval_mismatch", "attestsBackupReceipt");
   if (a.action === "publish" && (!a.actorUserId || !a.attestsNoFictionalContent)) refuse("approval_mismatch", "actorUserId / attestsNoFictionalContent");
+  assertEnvelopeAudio(a.action, a.audioGateSha256, expect.audioGateSha256);
   return { ...a, approvalSha256: sha256(bytes), keySha256 };
 }
 
@@ -569,11 +727,12 @@ export function assertApprovedManifestSet(a: Pick<VerifiedProductionApproval, "m
 }
 
 /** Production publication: exact approved manifest set, every digest verified in the read-only store, then the shared publisher. */
-export async function publishProduction(c: pg.Client, pkg: LoadedPackage, a: VerifiedProductionApproval, store: string) {
+export async function publishProduction(c: pg.Client, pkg: LoadedPackage, a: VerifiedProductionApproval, store: string, audio: AudioBinding) {
+  assertAudioBinding(pkg, a, audio);
   const needed = publishManifestSet(await recordedManifests(c), pkg.mediaManifestSha256);
   assertApprovedManifestSet(a, needed);
   await verifyManifestStore(store, needed);
-  return publishPackage(c, pkg, a, store);
+  return publishPackage(c, pkg, a, store, audio);
 }
 
 export type ProductionDeps = { readSecret?: SecretReader; connect?: typeof connectMigrator; assertTarget?: typeof assertDedicatedTarget };
@@ -708,7 +867,15 @@ type Stored = { id: string; content: unknown; content_sha256: string; grade: str
  * `manifestStore`: the exact read-only local store (see verifyManifestStore). Without it, any earlier approval with a
  * different manifest digest still refuses (manifest_would_orphan). Approvals are only ever inserted, never rewritten.
  */
-export async function publishPackage(c: pg.Client, pkg: LoadedPackage, a: Pick<VerifiedApproval, "approvalReference" | "operator" | "approvalSha256" | "keySha256" | "approvedBy" | "actorUserId">, manifestStore?: string) {
+export async function publishPackage(
+  c: pg.Client,
+  pkg: LoadedPackage,
+  a: Pick<VerifiedApproval, "approvalReference" | "operator" | "approvalSha256" | "keySha256" | "approvedBy" | "actorUserId" | "audioGateSha256">,
+  manifestStore: string | undefined,
+  audio: AudioBinding,
+) {
+  // TD-72: fail closed before any read: a binding verified for this package and named by the signed envelope.
+  const bound = assertAudioBinding(pkg, a, audio);
   const cal = (
     await c.query<{ id: string; year: string; start: string; end: string; from: string; settings: unknown }>(
       `select v.id::text as id, v.academic_year_id as year, v.year_start::text as start, v.year_end::text as end, v.effective_from::text as from, v.settings
@@ -787,7 +954,7 @@ export async function publishPackage(c: pg.Client, pkg: LoadedPackage, a: Pick<V
     await c.query(
       `insert into teka_v2_pilot.edition_event (edition_id, kind, content_sha256, supersedes_edition_id, resume_policy, reason, actor_user_id, actor_role)
        values ($1::uuid, 'published', $2, $3::uuid, $4, $5, $6::uuid, 'editorial_owner')`,
-      [row.id, row.sha, visible?.id ?? null, e.resumePolicy, `operator publication approval:${a.approvalSha256}`, a.actorUserId],
+      [row.id, row.sha, visible?.id ?? null, e.resumePolicy, `operator publication approval:${a.approvalSha256} audio-gate:${bound.gateSha256}`, a.actorUserId],
     );
     results.push({ lessonKey: e.lessonKey, versionNo: e.versionNo, editionId: row.id, contentSha256: row.sha, status: "published" });
   }

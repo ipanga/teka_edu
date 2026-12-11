@@ -3,7 +3,10 @@
  * (LOCAL REHEARSAL ONLY; docs/v2-phase07b/ops/PACKAGE-BUILDER.md § Load rehearsal).
  *
  *   tsx scripts/v2/package-builder/rehearse-load.ts load --label <a-z0-9_> --store <abs release store> --keys <abs new private dir>
- *       --package <abs dir> [--package <abs dir>]… [--republish <abs dir>] --out <abs new report.json>
+ *       --package <abs dir> [--package <abs dir>]… [--republish <abs dir>] --audio-gate <abs gate.json> --audio-state <abs acceptance-state.json>
+ *       --out <abs new report.json>
+ * TD-72 (09-A.2): every package must pass the audio binding (release-lib verifyAudioBinding) against the given gate,
+ * and each synthetic publish approval names that gate (audioGateSha256).
  *   tsx scripts/v2/package-builder/rehearse-load.ts drop --db teka_test_p07b_<label>
  *
  * load: creates teka_test_p07b_<label> (refused if it exists), applies every reviewed migration, imports the accepted
@@ -28,7 +31,7 @@ import { importCurriculum } from "../../curriculum/import-lib";
 import { runMigrations } from "../../db/migrate-lib";
 import { dropDisposableDatabase, ensureDatabase, ensureRoles, MIGRATOR_ROLE, readRolePasswords, roleUrl } from "../../db/roles";
 import { sealDatabasePurpose } from "../../operator/seal-purpose-lib";
-import { APPROVAL_SCHEMA, APPROVER_KEY_ENV, EXERCISE_ENV, EXERCISE_VALUE, loadPackage, publishCalendarRelease, publishPackage, ReleaseRefused, sha256, verifyApproval, withRehearsal } from "../release-lib";
+import { APPROVAL_SCHEMA, APPROVER_KEY_ENV, EXERCISE_ENV, EXERCISE_VALUE, loadPackage, publishCalendarRelease, publishPackage, ReleaseRefused, sha256, verifyApproval, verifyAudioBinding, withRehearsal } from "../release-lib";
 import { RELEASE_MANIFEST_FILE } from "./lib";
 
 class Refused extends Error {
@@ -44,7 +47,7 @@ function args(argv: readonly string[]): Record<string, string[]> {
   for (let i = 0; i < argv.length; i += 2) {
     const k = argv[i]!;
     const v = argv[i + 1];
-    if (!["--label", "--store", "--keys", "--package", "--republish", "--out", "--db"].includes(k) || v === undefined) throw new Refused("usage");
+    if (!["--label", "--store", "--keys", "--package", "--republish", "--out", "--db", "--audio-gate", "--audio-state"].includes(k) || v === undefined) throw new Refused("usage");
     const list = (o[k] ??= []);
     if (list.length > 0 && k !== "--package") throw new Refused("usage");
     list.push(v);
@@ -76,7 +79,7 @@ function makeKeys(dir: string): Keys {
 }
 
 let approvals = 0;
-function signedApproval(keys: Keys, database: string, fields: { action: "calendar" | "publish"; subjectSha256: string; mediaManifestSha256: string | null; actorUserId: string | null }) {
+function signedApproval(keys: Keys, database: string, fields: { action: "calendar" | "publish"; subjectSha256: string; mediaManifestSha256: string | null; actorUserId: string | null; audioGateSha256?: string }) {
   const now = Date.now();
   const body = JSON.stringify({
     schema: APPROVAL_SCHEMA,
@@ -97,7 +100,7 @@ function signedApproval(keys: Keys, database: string, fields: { action: "calenda
   writeFileSync(files.signature, sign(null, Buffer.from(body), createPrivateKey(readFileSync(path.join(keys.dir, "approver.key")))).toString("base64"), { flag: "wx" });
   // The pinned key is re-derived from the public file, exactly as an operator pins it.
   const pin = sha256(createPublicKey(readFileSync(files.key)).export({ type: "spki", format: "der" }));
-  return verifyApproval(files, { action: fields.action, subjectSha256: fields.subjectSha256, mediaManifestSha256: fields.mediaManifestSha256, operator: OPERATOR, databaseName: database }, pin);
+  return verifyApproval(files, { action: fields.action, subjectSha256: fields.subjectSha256, mediaManifestSha256: fields.mediaManifestSha256, operator: OPERATOR, databaseName: database, audioGateSha256: fields.audioGateSha256 ?? null }, pin);
 }
 
 async function load(a: Record<string, string[]>) {
@@ -107,7 +110,8 @@ async function load(a: Record<string, string[]>) {
   const keysDir = a["--keys"]?.[0];
   const out = a["--out"]?.[0];
   const packages = a["--package"] ?? [];
-  if (!store || !keysDir || !out || packages.length === 0 || ![store, keysDir, out, ...packages].every((p) => path.isAbsolute(p))) throw new Refused("usage");
+  const audioFiles = { gate: a["--audio-gate"]?.[0] ?? "", state: a["--audio-state"]?.[0] ?? "" };
+  if (!store || !keysDir || !out || packages.length === 0 || ![store, keysDir, out, audioFiles.gate, audioFiles.state, ...packages].every((p) => path.isAbsolute(p))) throw new Refused("usage");
   const exists = await withAdmin(admin, async (c) => (await c.query("select 1 from pg_database where datname = $1", [database])).rowCount);
   if (exists) throw new Refused("database_exists");
 
@@ -134,8 +138,9 @@ async function load(a: Record<string, string[]>) {
     const rm = JSON.parse(readFileSync(path.join(dir, RELEASE_MANIFEST_FILE), "utf8")) as { inputs?: { foundationsSha256?: string; monthName?: string; contentCommit?: string } };
     if (rm.inputs?.foundationsSha256 !== subject) throw new Refused("foundations_differ_from_package");
     const pkg = await loadPackage(dir);
-    const approval = signedApproval(keys, database, { action: "publish", subjectSha256: pkg.packageSha256, mediaManifestSha256: pkg.mediaManifestSha256, actorUserId: randomUUID() });
-    const results = await withRehearsal(renv, (c) => publishPackage(c, pkg, approval, store));
+    const audio = verifyAudioBinding(pkg, audioFiles);
+    const approval = signedApproval(keys, database, { action: "publish", subjectSha256: pkg.packageSha256, mediaManifestSha256: pkg.mediaManifestSha256, actorUserId: randomUUID(), audioGateSha256: audio.gateSha256 });
+    const results = await withRehearsal(renv, (c) => publishPackage(c, pkg, approval, store, audio));
     const count = (s: string) => results.filter((r) => r.status === s).length;
     steps.push({
       step: label,
