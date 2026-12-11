@@ -40,6 +40,7 @@ FR = {
     "human:accepted": "accepté à l'écoute (lecture complète enregistrée)",
     "human:refused": "refusé à l'écoute : une nouvelle version est nécessaire",
     "human:uncertain": "marqué « incertain » à l'écoute : décision humaine nécessaire",
+    "human:reported_problem": "problème signalé (page des corrections) : correction ciblée nécessaire",
     "defect:word_confirmed": "mot manquant, remplacé, ajouté ou répété (transcription ET phonèmes concordent)",
     "defect:phones_many": "nombreux écarts phonémiques dans le fichier",
     "defect:signal": "défaut de signal (format, saturation, coupure ou volume hors limites)",
@@ -272,6 +273,7 @@ def decide(rec):
         if ev.get("status") == "AUTO_FAIL" and not defects:
             defects.append("defect:signal")
     crit = sorted({c for it in rec.get("items") or [] for c in critical_content(it, sf)})
+    reports = [r for r in rec.get("reports") or [] if r.get("status", "open") == "open"]
     if sf and not any(c == "critical:sound_form" for c in crit):
         notes.append("limitation:sound_form_in_narration")
     pa = plus_assessment(rec.get("kind"), rec.get("plus") or [], plus_phone)
@@ -283,6 +285,9 @@ def decide(rec):
             plus_reason = pa
     defects = sorted(set(defects))
     notes = sorted(set(notes))
+    # an open problem report blocks the bytes, whatever accepted them before (a report never accepts anything)
+    if reports:
+        return _out("REGENERATION_REQUIRED", ["human:reported_problem"] + defects, notes, crit)
     # human decisions (played only)
     hum = rec.get("human") or {}
     for slot in ("owner", "reviewer"):

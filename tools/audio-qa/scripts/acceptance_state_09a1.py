@@ -90,8 +90,21 @@ def load_plus_extra(paths):
     return out
 
 
-def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV):
+def load_reports(path):
+    """corrections-ledger.json (schema teka-v2-audio-corrections-ledger/1, written by corrections_09a1.py):
+    sha256 -> [report rows]."""
+    if not path:
+        return {}, None
+    b = Path(path).read_bytes()
+    out = {}
+    for r in json.loads(b).get("reports") or []:
+        out.setdefault(r["sha256"], []).append(r)
+    return out, {"file": str(path), "sha256": hashlib.sha256(b).hexdigest()}
+
+
+def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV, corrections=None):
     ev = Path(ev)
+    reports, rep_meta = load_reports(corrections)
     pop = [json.loads(l) for l in (ev / "phase083/review/population/population.jsonl").read_text().splitlines() if l.strip()]
     evid, ev_meta = load_evidence(ev, evidence)
     plus_x = load_plus_extra(plus_extra)
@@ -178,7 +191,8 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
                "evidence": ({"status": e["status"], "findings": e["findings"]} if e else None),
                "plus": plus, "replacesRefused": rr,
                "regenFailedAllAttempts": any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]),
-               "regenExhausted": bool(rs.get("exhausted")), "nameForms": NAME_FORMS}
+               "regenExhausted": bool(rs.get("exhausted")), "nameForms": NAME_FORMS,
+               "reports": reports.get(sha, [])}
         d = AA.decide(rec)
         prio = min([PRIORITY.get(c, 9) for c in d["critical"]] or [9])
         out_files.append({
@@ -192,11 +206,12 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
             "automatedEvidence": ({"status": e["status"], "source": e["_source"], "evidenceKey": e.get("evidenceKey"),
                                    "decisionKey": e.get("decisionKey")} if e else None),
             "plusVerdicts": [o.get("verdict") for o in plus], "replacesRefused": rr,
-            "regen": rs or None, "priority": prio})
-    return finish(out, out_files, ev_meta, export_meta, pm, pilot_manifest)
+            "regen": rs or None, "priority": prio,
+            "openReports": [r for r in reports.get(sha, []) if r.get("status", "open") == "open"]})
+    return finish(out, out_files, ev_meta, export_meta, pm, pilot_manifest, rep_meta)
 
 
-def finish(out, fs, ev_meta, export_meta, pm, pm_path):
+def finish(out, fs, ev_meta, export_meta, pm, pm_path, rep_meta=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -222,7 +237,7 @@ def finish(out, fs, ev_meta, export_meta, pm, pm_path):
                       "listening event, never pedagogical approval, rights clearance or deployment authorization. "
                       "HUMAN_ACCEPTED requires recorded in-page playback (shared played() rule). Unplayed owner accepts are "
                       "reported as unplayedOwnerAccept and never counted as human. No agent listened to any audio."),
-           "inputs": {"evidence": ev_meta, "ownerExports": export_meta, "pilotManifest": pm_path,
+           "inputs": {"evidence": ev_meta, "ownerExports": export_meta, "pilotManifest": pm_path, "corrections": rep_meta,
                       "pilotManifestSha256": hashlib.sha256(Path(pm_path).read_bytes()).hexdigest() if pm_path else None},
            "totals": {"septJanShipping": tally(ship), "pilot": tally([f for f in fs if f["pilot"]]),
                       "pilotAlternatives": tally([f for f in fs if f["pilotAlternative"] and not f["pilot"]]),
@@ -252,8 +267,9 @@ def main(argv=None):
     ap.add_argument("--plus", action="append", default=[])
     ap.add_argument("--regen")
     ap.add_argument("--pilot-manifest")
+    ap.add_argument("--corrections")
     a = ap.parse_args(argv)
-    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest)
+    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest, corrections=a.corrections)
     print(json.dumps({"totals": doc["totals"], "reasons": doc["reasonCountsShipping"], "queue": len(q["items"])},
                      ensure_ascii=False, indent=1))
 

@@ -184,6 +184,13 @@ class HumanAndIntegrity(unittest.TestCase):
         self.assertEqual(AA.decide(rec([sib]))["state"], "AUTO_ACCEPTED")
         self.assertIn("defect:name_phone_gap", AA.decide(rec([cons]))["reasons"])
 
+    def test_open_report_blocks_even_human_accepted_bytes_and_withdrawn_does_not(self):
+        d = AA.decide(rec(status="AUTO_PASS", human={"owner": ("heard_accepted", "played")}, reports=[{"status": "open"}]))
+        self.assertEqual(d["state"], "REGENERATION_REQUIRED")
+        self.assertIn("human:reported_problem", d["reasons"])
+        d = AA.decide(rec(status="AUTO_PASS", reports=[{"status": "withdrawn"}]))
+        self.assertEqual(d["state"], "AUTO_ACCEPTED")
+
     def test_every_state_has_french_reasons(self):
         for code in AA.FR:
             self.assertTrue(AA.reasons_fr([code])[0])
