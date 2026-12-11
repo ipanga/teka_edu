@@ -27,3 +27,26 @@ Carries forward `docs/v2-phase08.3/DEBT-REGISTER.md`; lists new items and change
 | TD-77 | Name protection depends on the six approved names in `acceptance_state_09a1.py`; glides on other names or on a word tagged sensitive elsewhere in the file can be covered by the owner approval (0 real cases) | Open (09-A.2, fix-check 2 N3/NEW-4) | `phase09a1/review/FIXCHECK2-09A2.md` |
 | TD-78 | `decide()` trusts the owner-record sha string it receives (only the builder hashes the file) | Open (09-A.2, minor) | `phase09a1/review/FIXCHECK2-09A2.md` |
 | TD-79 | Activity-level exclusion is not possible without a content edit: eligibility is per lesson, so one failing recording withholds the whole lesson | Open (09-A.2) | `docs/v2-phase09a2/READINESS.md` |
+
+## REVIEW-FINAL-09A2 (2026-12-11), follow-up
+
+Review: `teka_edu-evidence/phase09a1/review/REVIEW-FINAL-09A2.md`. No BLOCKER. The final package audio was recomputed
+independently: every file is eligible in the gate.
+
+Fixed:
+- **MAJOR-1:** the release floor is now policy 2.3 on every state, in the Python gate (8e65b080) and in the TS reader
+  (d0ddbb8c). The TS reader also checks the pinned owner record.
+- **MAJOR-2:** the counting page measures coverage from `audio.played` (16878dc3).
+- **MINOR-8:** the counting page refuses a POST without a same origin.
+
+Open:
+- **TD-80 (MINOR-1):** the « un/une » article heuristic misses counting phrases such as « une seule », « un à un »,
+  « qu'un », « chacun » and « l'un après l'autre ». About 5 Nov–Jan files are affected, none in the pilot package.
+  Fix before Nov–Jan content ships.
+- **TD-81 (MINOR-2/3):** insertion-only edits and findings without phone operations on a number escape the number
+  rule. A transcriber-only substitution (« six » → « Messi ») stays cosmetic. No pilot case.
+- **TD-82 (MINOR-4):** SHA256SUMS only guard against accidents. The only real control is the owner's signature on
+  `audioGateSha256`.
+- **TD-83 (MINOR-7):** a whole-month September build over the pilot ledger could supersede the pilot editions with
+  older content. It is forbidden until it is reconciled.
+- **TD-84 (MINOR-10):** editions already published are not re-checked against a newer gate.
