@@ -108,14 +108,24 @@ class NameReferenceGate(unittest.TestCase):
 class NameRefActiveInPlanner(unittest.TestCase):
     @needs_voice
     def test_gated_examples_fire_once_approved(self):
-        """Phase 09-A.1: the entries are approved, so NAME-REF now fires on the gated examples."""
+        """Phase 09-A.1: the entries are approved. NAME-REF is an « ensure » rule: the planned form of every approved name
+        is the approved one; the rule is recorded only where espeak-ng's own form differs (p09a2 fix: « Bonjour, Oka ! »
+        is already okˈa in espeak, so nothing is applied there, and that is correct)."""
         from teka_audio import markup as M
+        from teka_audio import namerefs as NR
         reg = json.loads((APP / "config/pronunciation-rules.json").read_text(encoding="utf-8"))
-        exs = [ex for ex in reg["rules"]["NAME-REF"]["examples"] if ex.get("gatedExample")]
-        self.assertTrue(exs)
-        for ex in exs:
-            p = planner().build_markup("t", M.auto_markup(ex["text"]), ex.get("grade", "GS"), None)
-            self.assertIn("NAME-REF", [r["rule"] for r in p["rulesApplied"]])
+        self.assertTrue([ex for ex in reg["rules"]["NAME-REF"]["examples"] if ex.get("gatedExample")])
+        approved = NR.approved(NR.load())
+        self.assertTrue(approved)
+        base = lambda s: "".join(c for c in s if c not in "ˈˌ,.!?; ")
+        for form, e in approved.items():
+            p = planner().build_markup("t", M.auto_markup("Bonjour, %s !" % e["form"]), "GS", None)
+            w = [w for seg in p["segments"] if seg.get("type") == "speech" for w in seg["words"]
+                 if w["display"].lower() == form][0]
+            self.assertEqual(base(w["final"]), base(e["phonemes"]), form)
+            if base(w["espeak"]) != base(e["phonemes"]):
+                self.assertEqual(w["rule"], "NAME-REF", form)
+                self.assertIn("NAME-REF", [r["rule"] for r in p["rulesApplied"]], form)
 
 
 class ApprovalReuse(unittest.TestCase):
