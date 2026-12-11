@@ -175,3 +175,16 @@ programme row); the upgrade rig with `TEKA_RB_EXPECT_FINAL_TAG=0032_v2_pilot_pro
 the merged head (the 909d586 images predate 0032; expected: applied 9, 33 recorded, 9 readiness objects); the R45
 rehearsal; the operator rig with `TEKA_RH_DOWN_CHAIN="docs/v2-phase09a/rollback-0032.sql docs/v2-phase07d1/player/rollback-0031.sql docs/v2-phase07c/superadmin/rollback-0030.sql docs/v2-phase07c/security/rollback-0029.sql docs/v2-phase07b1/enrollment/rollback-0028.sql"`;
 the integration subset; the preflight rehearsal (`EV/preflight-r3/run.sh`: expect 9 pending and the 0032 tree digest).
+
+## 6. Phase 09-A.1 amendment: audio gate (2026-12-11, OPS stream `claude/v2-p09a1-ops`)
+
+Documentation only; no tool in §1–§5 changed. **Audio gate (G5b, amended):** every audio file of each lesson in the release is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/acceptance/acceptance-state.json` (path placeholder until the coordinator freezes it; schema `teka-v2-audio-acceptance/1`), each decision bound to the file's sha256 (changed bytes need a new verification); the critical-only human queue has no open item for the lessons released; a lesson with any `HUMAN_REVIEW_REQUIRED`, `REGENERATION_REQUIRED` or `BLOCKED` file is excluded from the release, not blocking it. The exhaustive listening of ordinary audio no longer applies (owner directive 2026-12-11). `AUTO_ACCEPTED` is publication eligibility only: not educator approval, rights clearance or deployment authorization; unplayed owner accepts are never counted as human-listened.
+
+Where it is applied: `FIRST-RELEASE-PROCEDURE.md` §0 and step 13, `STAGED-ROLLOUT.md` stage-1 entry criteria,
+`deploy/ovh/V2-RELEASE-GATES-PREPARED.md` §7, `docs/v2-phase08/readiness/RELEASE-GATES.md` R34 / R35. Not changed: backup
+coverage, the isolated real restore drill, migration verification, the signed approval, rights, educator validation,
+essential real-device and supervised child tests, privacy and access control, V1 and learner-data preservation,
+emergency rollback, FootRDC / SportRDC protection (items 1–10 above stand as written). Enforcement today is documentary:
+the gate check on the frozen candidate is the coordinator's acceptance engine (not part of this stream); the v2-operator
+publication path does not read the acceptance-state file. Authorizations in order: `docs/v2-phase09a1/AUTHORIZATIONS.md`;
+R51: `docs/v2-phase09a1/R51-CAPACITY-ASSESSMENT.md`; milestones: `docs/v2-phase09a1/RELEASE-TIMELINE.md`.

@@ -95,8 +95,8 @@ production action and closed no human gate. AI reviews are not human approval, a
 | R31 | Qualified educator review of Sep–Jan, flags J1-22, J3-12, J2-10, J1-23 [G5a] | OPEN-GATES G5a; QAQC Q6 | PENDING-HUMAN | Only 19/22 PS December accepted by the owner | Qualified educator |
 | R32 | Educator review of the assessment classification (TD-40), the 16 corrections and the 30-proposal triage | 07-D.1 DEBT TD-40 | PENDING-HUMAN | `docs/v2-phase07d1/content/README.md` | Qualified educator |
 | R33 | Illustration review: new pictures and flags [G5d] | OPEN-GATES G5d | PENDING-HUMAN | No decisions recorded | Owner or reviewer |
-| R34 | **Owner approval of the automated audio validation policy** (TEKA Audio QA, calibrated with a held-out set) | DECISIONS 2026-12-09 Phase 08 | PENDING-HUMAN (**results pending**: Phase 08 audio-QA stream) | `EV/phase08/audioqa/` (no results at the time of writing) | Coordinator inserts the results; owner approves or rejects the policy |
-| R35 | Human listening of sensitive audio: 230 priority clips, 16 07-D.1 candidates, 7 real-sound candidates [G5b] | OPEN-GATES G5b; AUDIO_STANDARD | PENDING-HUMAN | Only the owner's listening exports of 2026-12-03 and 2026-12-09 (exact files) | Native French listener and owner. Automated QA never replaces this |
+| R34 | **Owner approval of the automated audio validation policy** (TEKA Audio QA, calibrated with a held-out set) | DECISIONS 2026-12-09 Phase 08 | PENDING-HUMAN (**results pending**: Phase 08 audio-QA stream) | `EV/phase08/audioqa/` (no results at the time of writing) | Coordinator inserts the results; owner approves or rejects the policy. **Amended 2026-12-11:** the owner directive of 2026-12-11 adopts the risk-based acceptance policy (HUMAN_ACCEPTED / AUTO_ACCEPTED / HUMAN_REVIEW_REQUIRED / REGENERATION_REQUIRED / BLOCKED); the coordinator records it in DECISIONS (see the note below the counts) |
+| R35 | Human listening of sensitive audio: 230 priority clips, 16 07-D.1 candidates, 7 real-sound candidates [G5b] | OPEN-GATES G5b; AUDIO_STANDARD | PENDING-HUMAN | Only the owner's listening exports of 2026-12-03 and 2026-12-09 (exact files) | Native French listener and owner. Automated QA never replaces this. **Amended 2026-12-11:** this gate now reads as in the note below the counts (critical-only listening; ordinary audio may be AUTO_ACCEPTED) |
 | R36 | Voice selection: B is provisional [G11] | OPEN-GATES G11 | PENDING-HUMAN | `docs/v2-phase07b/audio/FINDINGS.md` | Owner |
 | R37 | Delivery format (TD-5): Opus + MP3 fallback is provisional | 07-D.1 DEBT TD-5 | PENDING-HUMAN | Real-phone listening is needed | Owner |
 | R38 | TD-41: library clips affected by rules d1.1 keep d1 audio | 07-D.1 DEBT TD-41 | PENDING-OWNER-AUTHORIZATION | `docs/v2-phase07d1/audio/PRONUNCIATION-RULES-07D1.md` | Owner authorizes a targeted regeneration, then re-listening |
@@ -153,6 +153,13 @@ and recounted every row from its Status column.
 | PENDING-HUMAN | 22 | R08, R14, R18, R23, R25–R29, R31–R37, R39–R42, R54, R56 |
 | PENDING-TIME | 2 | R50, R51 |
 | PENDING-OWNER-AUTHORIZATION | 7 | R38, R46, R47, R53, R57, R58, R59 |
+
+### Dated note: audio gate G5b amended (2026-12-11, Phase 09-A.1)
+
+R35 / G5b now reads: every audio file of each lesson in the release is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/acceptance/acceptance-state.json` (path placeholder until the coordinator freezes it; schema `teka-v2-audio-acceptance/1`), each decision bound to the file's sha256 (changed bytes need a new verification); the critical-only human queue has no open item for the lessons released; a lesson with any `HUMAN_REVIEW_REQUIRED`, `REGENERATION_REQUIRED` or `BLOCKED` file is excluded from the release, not blocking it. The exhaustive listening of ordinary audio no longer applies (owner directive 2026-12-11). `AUTO_ACCEPTED` is publication eligibility only: not educator approval, rights clearance or deployment authorization; unplayed owner accepts are never counted as human-listened.
+R34's question (approval of an automated audio policy) is answered in principle by the same directive; the coordinator
+records the policy and its engine. Status cells and the counts above are left as they were (this note does not close a
+gate); every other gate in this file is unchanged.
 
 ### Phase 08.2 re-verification of the relfix gates (2026-12-10, self-check, not independent)
 
