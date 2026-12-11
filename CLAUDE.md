@@ -26,6 +26,9 @@ generation. The owner is the final decision-maker. Canonical text: `docs/DEVELOP
 - Art direction is fixed (Le jardin d'Oka, Oka, restored Phase 01 interface). Illustrations: reuse first, then
   batch briefs per `TEKA_EDU_V2_MEDIA_ASSET_STRATEGY.md` § Illustration production; missing art =
   `WAITING_FOR_ILLUSTRATIONS`, never placeholders in a release.
-- Audio: local French TTS per `TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md`; automated checks never replace listening.
+- Audio: local French TTS per `TEKA_EDU_V2_FRENCH_AUDIO_QUALITY_STANDARD.md`. Owner directive 2026-12-11: risk-based
+  acceptance (`docs/v2-phase09a1/AUDIO-ACCEPTANCE-POLICY.md`): ordinary audio passing the automated checks is
+  AUTO_ACCEPTED; only critical exceptions are listened. Never fabricate playback or human decisions; AUTO_ACCEPTED is not
+  pedagogical approval, rights clearance or deployment authorization; changed bytes are evaluated again.
 - Monthly content only after the owner authorizes that content phase
   (`TEKA_EDU_V2_MONTHLY_CONTENT_PRODUCTION_WORKFLOW.md`).
