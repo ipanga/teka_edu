@@ -3,7 +3,9 @@
 Nothing in this file has been run against an OVH host. Each step names the **owner authorization** it needs
 (`docs/DEVELOPMENT_WORKFLOW.md` §0.5): one authorization per tagged step, given explicitly for that action, naming the
 commit, image IDs, hosts and step. An authorization for one step never covers the next; every read-only session is
-its own named authorization too (AUTH-RO-1 … AUTH-RO-5), even when it changes nothing. The procedure **ends at the
+its own named authorization too (AUTH-RO-1 … AUTH-RO-5), even when it changes nothing. A step that WRITES (a grant,
+a sign-in, a row) is never inside a read-only authorization: it has its own tag ([AUTH-GRANT], [AUTH-SMOKE],
+[AUTH-PROGRAMME], …). The procedure **ends at the
 authorization gate of pilot stage 1**; activation is in `STAGED-ROLLOUT.md`.
 
 V1 stays the serving application until step 10, and V2 stays **disabled** after step 10: the V2 environment variables
@@ -15,7 +17,11 @@ Authoritative texts this procedure orders (do not diverge from them): `deploy/ov
 
 Notation: `W` = WEB VPS, `DB` = DB VPS, `MAC` = the owner's Mac. `ROOT=/srv/tootiye/production`,
 `T=$ROOT/kit-teka/teka-release.sh`, `D=$ROOT/kit-teka/teka-dbops.sh`. `<tag>` = the last migration tag of the release
-tree (today `0031_v2_not_assessed`; if the APP stream's 0032 is merged, its tag; the preflight lists it).
+tree (merged Phase 09-A tree: `0032_v2_pilot_programme`; the preflight prints it as `treeFinalTag`). Counts below are
+DERIVED from that journal, never typed from this file: pending = journal entries after `0023_production_purpose`
+(`treeCount - 23`; 9 for the merged tree), recorded after migrate = `treeCount` (33), V2 tables = the static
+`migrationTables` of `teka_v2_backup_coverage.py` on the release tree (34). If a number here disagrees with the tool,
+the tool is right and this file is stale.
 
 ## 0. Preconditions (all must be true before step 1; none is an agent decision)
 
@@ -51,7 +57,7 @@ Purpose: facts only, no change. Run by the owner, or by an agent only inside thi
   `docker image inspect --format '{{.Id}}' <V1 image>`; `sha256sum $ROOT/kit-teka/*`.
 - DB, as `teka_preflight` (never `teka_migrator`, never a superuser):
   `python3 -I teka_v2_migration_preflight.py --dbname "user=teka_preflight dbname=teka_production" --expect-applied 0023_production_purpose --expect-final-tag <tag> --expect-tree-digest <treeDigest of the reviewed release> --expect-purpose canonical_production`
-  Expected: `go: true`, `pending` = the V2 list with each file's sha256 (8 today), no blocker. `otherSessions` > 0 is
+  Expected: `go: true`, `pending` = the V2 list with each file's sha256 (`treeCount - 23` entries: 9 for the merged tree), no blocker. `otherSessions` > 0 is
   normal (V1 pool). This run is a GO check only; the BEFORE capture for the comparison is taken at step 8.
 - DB: the nightly includes Teka? If yes: `pg_restore -l <last archive> > toc.txt` on the DB host or the drill host, then
   `python3 -I teka_v2_backup_coverage.py --toc toc.txt` (expected `covered: true`; before the migration it lists no V2 table).
@@ -112,8 +118,8 @@ no DB server restart or statistics reset in between (the counters would not be c
 1. [AUTH-RO-2] BEFORE capture, right before `migrate`, as `teka_preflight`:
    `teka_v2_migration_preflight.py --dbname "user=teka_preflight dbname=teka_production" --expect-applied 0023_production_purpose --expect-final-tag <tag> --expect-tree-digest <treeDigest> --expect-purpose canonical_production --out preflight-before.json` → `go: true`.
 2. [AUTH-MIGRATE] `sudo $D --root $ROOT migrator <sha> --confirm=db-<12 hex of MIGRATOR_IMAGE_ID> -- verify` → head `0023_production_purpose`.
-3. [AUTH-MIGRATE] `… -- migrate --backup-sha256=<ciphertext sha256 of step 6> --expect-final-tag <tag>` → `applied N` (8 today),
-   `32` recorded (33 with 0032). `migrate` refuses before any change if the tag differs from the signed `expected_final_tag`.
+3. [AUTH-MIGRATE] `… -- migrate --backup-sha256=<ciphertext sha256 of step 6> --expect-final-tag <tag>` → `applied N` (N = the pending count of
+   step 1: 9 for the merged tree), `treeCount` recorded (33). `migrate` refuses before any change if the tag differs from the signed `expected_final_tag`.
 4. [AUTH-MIGRATE] `… -- verify` → head `<tag>`.
 5. [AUTH-RO-2] AFTER capture as `teka_preflight` (`--expect-applied <tag> --out preflight-after.json`), then
    `teka_v2_migration_preflight.py --compare preflight-before.json preflight-after.json --accept-privilege-change 'teka_ctx_user()'`
@@ -132,11 +138,25 @@ transaction). After a successful migrate the database stays forward; V1 reads no
 on 0031 with V2 rows, `EV/chain/upgrade/`). A `v1Unchanged: false` after a successful migrate is investigated before
 step 10 (the V1 image keeps serving); the owner decides (restore into a new database, never in place).
 
+## 9a. [AUTH-GRANT] Let the preflight role read the approval digests (DB; a privilege WRITE, its own authorization)
+
+The coverage check reads `teka_v2_release.edition_approval.media_manifest_sha256`. That is one column grant, run once as
+the owner (superuser) on DB, after step 8 (the table exists only then):
+```sql
+GRANT USAGE ON SCHEMA teka_v2_release TO teka_preflight;
+GRANT SELECT (media_manifest_sha256) ON teka_v2_release.edition_approval TO teka_preflight;
+-- verification (expect t, t):
+SELECT pg_catalog.has_schema_privilege('teka_preflight', 'teka_v2_release', 'USAGE'),
+       pg_catalog.has_column_privilege('teka_preflight', 'teka_v2_release.edition_approval', 'media_manifest_sha256', 'SELECT');
+```
+It changes the catalog (an ACL), not V1: the step-8 comparison is already done. Alternative without a grant: run step 9
+as the owner's reviewed operator role instead. Removal (end of pilot): the matching `REVOKE`, its own authorization.
+
 ## 9. [AUTH-RO-3] Backup coverage after the migration (read-only session)
 
-- `python3 -I teka_v2_backup_coverage.py --db "user=teka_preflight dbname=teka_production"` → `covered: true`, `dbV2Tables: 33`
-  (it reads catalog names and `edition_approval.media_manifest_sha256`; that needs SELECT on that one V2 table, granted in the same
-  [AUTH-RO-3] authorization, or run it as the owner's reviewed operator role).
+- `python3 -I teka_v2_backup_coverage.py --db "user=teka_preflight dbname=teka_production"` → `covered: true`, `dbV2Tables`
+  = the release tree's `migrationTables` (34 for the merged tree; `python3 -I teka_v2_backup_coverage.py` on the tree
+  prints it), `dbClassifiedNotYetApplied: []`. Needs step 9a (or the operator role).
 - After the next nightly / 15-minute snapshot: `--toc` on its listing → `covered: true`.
 
 ## 10. [AUTH-DEPLOY] Deploy the V2-capable web image with V2 OFF (dry run first)
@@ -146,12 +166,17 @@ The environment must not carry `TEKA_V2_RELEASE` / `TEKA_V2_RELEASE_CONFIRM` (th
 Exit codes: 0 deployed and verified; 1 refused, nothing changed; 3 failed and the previous application was restored and
 verified; 4 `ROLLBACK FAILED` (act manually with `status`; the rollback record is kept). Exits 3/4 never touch the DB.
 
-## 11. [AUTH-RO-4] Smoke (read-only session)
+## 11. [AUTH-RO-4] Smoke, read-only part (read-only session)
 
 `python3 -I deploy/ovh/network/verify_public_edge.py` (liveness 200 with the release, readiness not public, HSTS);
 Better Stack `/api/health` green; FootRDC, ActuRDC, SportRDC 200; `sudo $T --root $ROOT status` (V2 closed); the read-only
-SQL S3/S4 of `teka_r50_capture.py queries` (0 admitted households, every switch false); a V1 adult signs in and plays a V1
-day. **Stop line:** any failure → step R1 below.
+SQL S3/S4 of `teka_r50_capture.py queries` (0 admitted households, every switch false). Nothing here signs in or writes.
+
+## 11b. [AUTH-SMOKE] Smoke, write part (its own authorization: it writes V1 rows)
+
+A V1 adult (the owner's own account) signs in and plays one V1 day. This WRITES production rows (a session, audit
+events, the day's progress): it is a write smoke, authorized separately from [AUTH-RO-4], done by the owner or in the
+owner's presence. **Stop line (11 and 11b):** any failure → step R1 below.
 
 ## 12. [AUTH-BACKUP-x] Remaining backup installations (each its own authorization)
 
@@ -169,10 +194,39 @@ closed; each edition gets its exact `edition_approval`. Then:
 - off-site push + `check --full --expect-object-lock`.
 **Stop line:** operator refusal, a package differing from the candidate, coverage not covered.
 
+## 13b. [AUTH-PROGRAMME] Record the pilot programme row (DB; a production WRITE, its own authorization)
+
+After step 13 (the pilot lessons of 2026-09-01 … 09-11 are published and approved) and **before** stage 1 activation
+(`STAGED-ROLLOUT.md`). Without this row an invited household would see the real calendar (December), not the pilot
+lessons (`docs/v2-phase09a/PILOT-ACCESS.md` §2–§3). The owner chooses `starts_on` (the civil date of pilot day 1, after
+the window) and the reference text of the decision.
+
+Tool (dry run by default; prints the exact SQL; validates the values; refuses with any V2 switch on; never writes a
+switch): `deploy/ovh/db/teka_pilot_programme.py`, copied to DB with the reviewed release tree.
+```sh
+python3 -I teka_pilot_programme.py record --starts-on <YYYY-MM-DD> --recorded-by "<operator>" --reference "<owner decision>"   # dry run
+python3 -I teka_pilot_programme.py record --starts-on <YYYY-MM-DD> --recorded-by "<operator>" --reference "<owner decision>" \
+  --confirm --dbname "user=teka_migrator dbname=teka_production"
+```
+Exact SQL it runs in ONE transaction as `teka_migrator` (values as psql variables; every column written):
+```sql
+-- refuses unless current_user = teka_migrator, the database is teka_production, 0032 is applied, every V2 switch is off
+INSERT INTO teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference, recorded_at)
+VALUES (1, '2026-09-01', '2026-09-11', :'starts_on', :'recorded_by', :'reference', now())
+ON CONFLICT (id) DO UPDATE SET first_lesson_date = excluded.first_lesson_date, last_lesson_date = excluded.last_lesson_date,
+  starts_on = excluded.starts_on, recorded_by = excluded.recorded_by, reference = excluded.reference, recorded_at = excluded.recorded_at;
+```
+Verification (printed by the tool; also `python3 -I teka_pilot_programme.py verify --confirm --dbname …`, read only):
+one row, window 2026-09-01 … 2026-09-11, the chosen `starts_on`, `switchesOn: 0`.
+What it changes: only how an INVITED, ADMITTED household's pilot day maps to a lesson date. With 0 households and every
+switch off (the state here) nobody sees anything new; every gate (canonical database, switches, invitation, visible
+editions and approvals, RLS) still applies first. Rehearsed locally: `teka_test_*` (preflight r4 evidence).
+**Stop line:** a refusal, `ok: false`, `switchesOn` ≠ 0.
+
 ## 14. AUTHORIZATION GATE — stop here
 
 State at this point: V2 code and schema deployed, pilot content published but **invisible** (no V2 env, all switches
-false, 0 households). Continue only with `STAGED-ROLLOUT.md` stage 1, which needs its own authorization.
+false, 0 households), the pilot programme row recorded (13b). Continue only with `STAGED-ROLLOUT.md` stage 1, which needs its own authorization.
 
 ## Rollback (any step)
 
@@ -182,4 +236,5 @@ false, 0 households). Continue only with `STAGED-ROLLOUT.md` stage 1, which need
 | Before step 10 | nothing to roll back in the app; a loaded bundle is inert | — |
 | Step 8 refused | nothing changed (single transaction) | — |
 | After step 8, a DB problem | **no automatic restore.** Restore the step-6 snapshot only into a NEW database (`teka_restore_rehearsal.py`); the restored copy opens with every V2 switch off and reads `closed`; promotion is a separate reviewed owner operation | production DB untouched |
+| Pilot programme row wrong or no longer wanted | [AUTH-PROGRAMME-REMOVE]: `teka_pilot_programme.py remove` (dry run, then `--confirm --dbname "user=teka_migrator dbname=teka_production"`); refuses while any V2 switch is on, so it runs after `switches --state off` (end of pilot, or a stop). A corrected row is a new [AUTH-PROGRAMME] (record rewrites every column) | the row only; households keep their history and progress, which reappear on calendar dates |
 | Down migrations | never part of a normal rollback; owner decision only; `rollback-0031.sql` refuses while not-assessed records exist | never discards learner rows |

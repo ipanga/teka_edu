@@ -13,7 +13,10 @@ always work). Household ids are typed at the terminal, never passed as arguments
 ## Stage 1: owner household only
 
 **Entry criteria (all):**
-- `FIRST-RELEASE-PROCEDURE.md` steps 1–13 done, smoke green, coverage `covered: true` (DB + media);
+- `FIRST-RELEASE-PROCEDURE.md` steps 1–13b done, smoke green, coverage `covered: true` (DB + media);
+- [AUTH-PROGRAMME] done (FIRST-RELEASE-PROCEDURE step 13b): `teka_pilot_programme.py verify` shows one row, window
+  2026-09-01 … 2026-09-11, the owner's `starts_on`, `switchesOn: 0` (`docs/v2-phase09a/PILOT-ACCESS.md`). Without the row
+  the invited household would get the real (December) calendar, not the pilot lessons;
 - R50 captured and reviewed (not before 2026-12-12T15:40:00Z), R51 decided;
 - real restore drill done; supervised device checklist ready (APP/QA stream);
 - the owner names the household (its V1 household UUID) and time zone.
@@ -69,17 +72,28 @@ progress writes; any stop line above; an oom_kill on the shared host; a backup f
 | 1b | all V2: `switches --state off` (no envelope) | 0.47 s CLI; 0.056 s SQL | rows kept; every family read/write closed |
 | 2 | overlay off: `sudo $T --root $ROOT v2-disable --confirm=v2-disable` (works during a DB operation, recovers a provably stale lock) | shell scenarios (fake Docker) | none |
 | 3 | application rollback: `sudo $T --root $ROOT rollback --confirm=rollback` (one level, to the V1 image) | upgrade rig: V1 on the 0031 DB with V2 rows, ready | DB stays forward; V1 ignores V2 data |
-| 4 | database: never automatic; a restore goes only into a NEW database and opens with V2 off | recovery lab 169/169 | production DB untouched |
+| 4 | database: never automatic; a restore goes only into a NEW database and opens with V2 off (a restored `pilot_programme` row enables nothing: both family gates read closed) | recovery lab 170/170 (`EV/chain/recovery-lab-r10b.log`) | production DB untouched |
 
 `EV` = `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/ops/`. Measured times are local; production
 adds SSH, sudo and typing.
+
+## End of the pilot programme: [AUTH-PROGRAMME-REMOVE]
+
+When the owner ends the programme (after the stage-3 review, or after a stop that will not be re-enabled), and only
+after `switches --state off`: `teka_pilot_programme.py remove` (dry run, then `--confirm --dbname "user=teka_migrator
+dbname=teka_production"`; it refuses while any V2 switch is on). Exact SQL: `DELETE FROM teka_v2_release.pilot_programme;`
+in one transaction, then the verification (no row, `switchesOn: 0`). Effect: back to calendar behaviour; household
+history and progress are kept and reappear on their calendar dates. Changing `starts_on` instead is a new
+[AUTH-PROGRAMME] (`record` rewrites every column), done with the switches off; moving it later moves pilot days back
+(PILOT-ACCESS.md « Known behaviours »).
 
 **Re-enabling after a stop** follows the same order as the entry (read-only, then on), each with a new envelope and
 a new authorization. After any restore, the broker and the restore drill leave every V2 switch off (TD-49, kept).
 
 ## Data preservation
 
-- No step deletes learner rows; `revoke` and switches only close access.
+- No step deletes learner rows; `revoke` and switches only close access. [AUTH-PROGRAMME-REMOVE] deletes the one
+  programme row only (no household or child data).
 - `attempt_not_assessed` is insert-only; `lesson_attempt` advances only through the guarded compare-and-set.
 - Edition history and approvals are immutable; a corrected lesson is a new edition (resume policy per publication).
 - Family data and progress from V1 are untouched by V2 (the upgrade rig proves no public row lost after the migration

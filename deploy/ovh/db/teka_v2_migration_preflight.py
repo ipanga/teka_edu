@@ -25,7 +25,8 @@ Checks (one JSON document; exit 0 = no blocker, 1 = a blocker is listed, 2 = usa
   v1        (a) the catalog items of the V1 schema (public + drizzle), one md5 per item: columns, constraints, indexes,
             triggers WITH their enabled state, rules, policies, RLS flags, relation owners/ACLs, column ACLs, views,
             enum values, schema owner/ACL, default privileges, Teka role attributes and memberships, event triggers,
-            the database ACL; (b) a per-function digest of public functions (body, config, security definer,
+            the database ACL, database and role settings (pg_db_role_setting: ALTER DATABASE / ALTER ROLE … SET, incl.
+            search_path); (b) a per-function digest of public functions (body, config, security definer,
             volatility, owner, return type, strictness, parallel, language) + ACL; (c) per public table: storage
             (relfilenode) and the cumulative insert/update/delete counters (pg_stat_all_tables, not filtered by RLS);
             (d) where this role can read every row: the row count of `retained` tables and the content md5 of
@@ -33,13 +34,19 @@ Checks (one JSON document; exit 0 = no blocker, 1 = a blocker is listed, 2 = usa
   compare   `--compare BEFORE AFTER`: the schema/security part is the HARD stop line (any item added, removed or
             changed is a problem unless named by --accept-change / --accept-privilege-change after review); the data
             part is what is meaningful while V1 serves (see compare()). Both captures must come from the same server
-            run (no restart, no stats reset), so BEFORE is taken right before `migrate`, not days earlier.
+            run (no restart, no stats reset), so BEFORE is taken right before `migrate`, not days earlier. A new public
+            function that shares its name with a V1 function (an overload) is a problem (--accept-change 'overload NAME').
+            STATED LIMIT (review #14 N3): INSERT / UPDATE of `retained` tables (staff_role_grant, household, …) is NOT
+            detectable under traffic (V1 itself inserts and updates them); only deletes, a lower row count, rewrites and
+            the catalog are. The static scan below and the review of every pending migration cover that case.
   tree      treeDigest = sha256 of the ordered `tag sha256` lines of the journal; --expect-tree-digest pins every
             migration file, pending ones included, to the reviewed release.
   static    every pending migration is scanned for statements that may change V1 objects or V1 security (writes / DDL
             on public.*, rules, triggers, policies, GRANT/REVOKE on schema public/drizzle or the database, default
-            privileges, role memberships and attributes, event triggers), DO-block bodies included (dynamic SQL inside
-            EXECUTE strings is not parsed). Listed as `v1Touches` (warnings) for review.
+            privileges, role memberships and attributes, event triggers, MERGE, data-modifying WITH, COPY, DROP /
+            REASSIGN OWNED, new tables or indexes in public), DO-block bodies included (dynamic SQL inside EXECUTE
+            strings is not parsed). Calls of public or unqualified functions at migration time (SELECT f() / PERFORM)
+            are listed with a « call: » prefix (the function may write). Listed as `v1Touches` (warnings) for review.
 
 Production role: `teka_preflight` (deploy/ovh/db/provision-teka-preflight-role.sql, PREPARED-NOT-EXECUTED): LOGIN,
 NOBYPASSRLS, member of pg_read_all_stats, SELECT on the journal and the reference tables only (no family data).
@@ -168,7 +175,12 @@ SELECT pg_catalog.json_build_object(
                 pg_catalog.format('%s %s %s %s', ev.evtevent, ev.evtenabled, ev.evtfoid::regproc, coalesce(ev.evttags::text, ''))
            FROM pg_catalog.pg_event_trigger ev
          UNION ALL SELECT 'db ' || d.datname, pg_catalog.pg_get_userbyid(d.datdba) || ' ' || coalesce(d.datacl::text, '')
-           FROM pg_catalog.pg_database d WHERE d.datname = pg_catalog.current_database()) x),
+           FROM pg_catalog.pg_database d WHERE d.datname = pg_catalog.current_database()
+         UNION ALL SELECT pg_catalog.format('dbset %s.%s', coalesce(sd.datname, '*'), coalesce(sr.rolname, '*')), pg_catalog.array_to_string(s.setconfig, ',')
+           FROM pg_catalog.pg_db_role_setting s LEFT JOIN pg_catalog.pg_database sd ON sd.oid = s.setdatabase
+           LEFT JOIN pg_catalog.pg_roles sr ON sr.oid = s.setrole
+          WHERE (s.setdatabase = 0 OR sd.datname = pg_catalog.current_database())
+            AND (s.setrole = 0 OR (sr.rolname LIKE 'teka\_%' AND sr.rolname NOT LIKE 'teka\_test\_%'))) x),
      'publicTables', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_tables WHERE schemaname = 'public'),
      'functions', (SELECT coalesce(pg_catalog.json_object_agg(p.oid::regprocedure::text,
                            pg_catalog.md5(p.prosrc || '|' || coalesce(pg_catalog.array_to_string(p.proconfig, ','), '') || '|' || p.prosecdef::text
@@ -176,7 +188,7 @@ SELECT pg_catalog.json_build_object(
                                           || '|' || p.prorettype::regtype::text || '|' || p.proisstrict::text || '|' || p.proparallel::text || '|' || p.prolang::text)
                            || ' acl:' || pg_catalog.md5(coalesce(p.proacl::text, '')) ORDER BY p.oid::regprocedure::text), '{}')
                     FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public')),
-  'capturedAt', pg_catalog.to_char(pg_catalog.clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'));
+  'capturedAt', pg_catalog.to_char(pg_catalog.clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'));
 COMMIT;
 """
 # Exact public row counts: a second read-only transaction with the generated, quoted statements (no row content).
@@ -222,11 +234,22 @@ V1_WRITE = re.compile(
     r"TRUNCATE\s+(?:TABLE\s+)?|UPDATE\s+(?:ONLY\s+)?|DELETE\s+FROM\s+(?:ONLY\s+)?|INSERT\s+INTO\s+|"
     r"CREATE\s+(?:OR\s+REPLACE\s+)?(?:TRIGGER|POLICY)\s+\S+\s+(?:.*?\s)?ON\s+|CREATE\s+(?:OR\s+REPLACE\s+)?RULE\s+\S+\s+AS\s+ON\s+\w+\s+TO\s+|"
     r"CREATE\s+OR\s+REPLACE\s+FUNCTION\s+|ALTER\s+(?:FUNCTION|VIEW|SEQUENCE|TYPE|POLICY\s+\S+\s+ON)\s+|"
-    r"(?:GRANT|REVOKE)\s+.*?\s+ON\s+(?:TABLE\s+|FUNCTION\s+)?)"
+    r"(?:GRANT|REVOKE)\s+.*?\s+ON\s+(?:TABLE\s+|FUNCTION\s+)?|"
+    # review #14 N3: MERGE, COPY, new tables / indexes in public
+    r"MERGE\s+INTO\s+(?:ONLY\s+)?|COPY\s+(?:ONLY\s+)?(?=[\"a-z_])|"
+    r"CREATE\s+(?:(?:GLOBAL|LOCAL)\s+)?(?:UNLOGGED\s+|TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?|"
+    r"CREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:CONCURRENTLY\s+)?(?:(?:IF\s+NOT\s+EXISTS\s+)?(?!ON\b)\S+\s+)?ON\s+(?:ONLY\s+)?)"
     r"\"?([a-z_][a-z0-9_]*)\"?(?:\.\"?([a-z_][a-z0-9_]*)\"?)?", re.I | re.S)
 # Statements that change V1 security whatever object they name.
 V1_ALWAYS = re.compile(r"(?:ALTER\s+DEFAULT\s+PRIVILEGES|CREATE\s+(?:OR\s+REPLACE\s+)?EVENT\s+TRIGGER|ALTER\s+EVENT\s+TRIGGER|ALTER\s+ROLE|"
-                       r"ALTER\s+DATABASE|ALTER\s+SCHEMA\s+\"?(?:public|drizzle)\b|SECURITY\s+LABEL|ALTER\s+SYSTEM)", re.I)
+                       r"ALTER\s+DATABASE|ALTER\s+SCHEMA\s+\"?(?:public|drizzle)\b|SECURITY\s+LABEL|ALTER\s+SYSTEM|"
+                       r"DROP\s+OWNED|REASSIGN\s+OWNED)", re.I)
+# review #14 N3: data-modifying CTEs (WITH … INSERT/UPDATE/DELETE/MERGE) and calls of public / unqualified functions at
+# migration time (SELECT f(…) / PERFORM f(…)): the function may write V1 data. Calls are a warning class (« call: »).
+DML_ANY = re.compile(r"\b(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM|MERGE\s+INTO)\s+(?:ONLY\s+)?\"?([a-z_][a-z0-9_]*)\"?(?:\.\"?([a-z_][a-z0-9_]*)\"?)?", re.I)
+CALL_ANY = re.compile(r"(?<![\w.\"])(?:\"?([a-z_][a-z0-9_]*)\"?\.)?\"?([a-z_][a-z0-9_]*)\"?\s*\(", re.I)
+SQL_WORDS = {"select", "perform", "coalesce", "count", "exists", "in", "values", "nullif", "greatest", "least", "cast", "row",
+             "array", "any", "all", "not", "and", "or", "from", "where", "on", "as", "case", "when", "then", "else", "filter", "over"}
 GRANT_SCHEMA = re.compile(r"(?:GRANT|REVOKE)\s+.*?\s+ON\s+(SCHEMA|DATABASE|ALL\s+\w+\s+IN\s+SCHEMA|SEQUENCE)\s+(.*?)\s+(?:TO|FROM)\s", re.I | re.S)
 GRANT_ROLE = re.compile(r"(?:GRANT|REVOKE)\s+(?:(?!\bON\b)[\s\S])*?\s(?:TO|FROM)\s", re.I)
 DO_BLOCK = re.compile(r"\bDO\s+(?:LANGUAGE\s+\w+\s+)?\$([a-z_0-9]*)\$([\s\S]*?)\$\1\$", re.I)
@@ -266,11 +289,24 @@ def _stmt_touch(stmt):
         return any(n in ("public", "drizzle") for n in names)
     if re.match(r"^\s*(GRANT|REVOKE)\b", st, re.I) and GRANT_ROLE.match(st):
         return True  # GRANT role TO role / REVOKE role FROM role (no ON): a membership change
-    m = V1_WRITE.match(st)
-    if not m:
+    if re.match(r"^\s*WITH\b", st, re.I):
+        for m in DML_ANY.finditer(st):
+            schema = m.group(1) if m.group(2) else None
+            if schema is None or schema.lower() == "public":
+                return True
         return False
-    schema = m.group(1) if m.group(2) else None
-    return schema is None or schema.lower() == "public"
+    m = V1_WRITE.match(st)
+    if m:
+        schema = m.group(1) if m.group(2) else None
+        return schema is None or schema.lower() == "public"
+    if re.match(r"^\s*(?:SELECT|PERFORM)\b", st, re.I):
+        for c in CALL_ANY.finditer(re.sub(r"'(?:[^']|'')*'", "''", st)):  # not inside string literals
+            schema, name = c.group(1), c.group(2).lower()
+            if schema is None and name in SQL_WORDS:
+                continue
+            if schema is None or schema.lower() == "public":
+                return "call"
+    return False
 
 
 def v1_touches(text):
@@ -284,12 +320,14 @@ def v1_touches(text):
     for m in DO_BLOCK.finditer(text):
         for stmt in m.group(2).split(";"):
             st = PLPGSQL_LEAD.sub("", stmt.strip())
-            if _stmt_touch(st):
-                hits.append("DO: " + re.sub(r"\s+", " ", st.strip())[:132])
+            t = _stmt_touch(st)
+            if t:
+                hits.append(("DO call: " if t == "call" else "DO: ") + re.sub(r"\s+", " ", st.strip())[:132])
     heads = re.sub(r"\$([a-z_0-9]*)\$[\s\S]*?\$\1\$", "$$", text, flags=re.I)
     for stmt in heads.split(";"):
-        if _stmt_touch(stmt):
-            hits.append(re.sub(r"\s+", " ", stmt.strip())[:140])
+        t = _stmt_touch(stmt)
+        if t:
+            hits.append(("call: " if t == "call" else "") + re.sub(r"\s+", " ", stmt.strip())[:140])
     return hits
 
 
@@ -431,6 +469,12 @@ def compare(before, after, accept_acl=(), accept_items=()):
         problems.append("v1_function_privileges_changed:" + ",".join(unacc))
     removed = sorted(f for f in fb if f not in fa)
     added = sorted(f for f in fa if f not in fb)
+    # Review #14 N2: a new public function that shares its NAME with a V1 function is an overload: it can change which
+    # function an unqualified V1 call resolves to. Additive functions with new names stay allowed (listed).
+    v1_names = {f.split("(")[0] for f in fb}
+    overloads = sorted(f for f in added if f.split("(")[0] in v1_names and "overload " + f.split("(")[0] not in accept_items)
+    if overloads:
+        problems.append("v1_function_overload_added:" + ",".join(overloads))
     if changed:
         problems.append("v1_functions_changed:" + ",".join(changed))
     if removed:
