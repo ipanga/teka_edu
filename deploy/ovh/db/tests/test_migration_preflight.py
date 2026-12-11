@@ -79,13 +79,16 @@ class PreflightTests(unittest.TestCase):
     def test_v2_migrations_touch_v1_only_through_reviewed_function_privileges(self):
         t = {c["tag"]: pf.v1_touches(c["text"]) for c in self.tree[24:]}
         flagged = {k: v for k, v in t.items() if v}
-        writes = {k: [h for h in v if "call: " not in h] for k, v in flagged.items()}
+        writes = {k: [h for h in v if "call: " not in h and not h.startswith("create: ")] for k, v in flagged.items()}
         writes = {k: v for k, v in writes.items() if v}
         self.assertEqual(sorted(writes), ["0029_v2_security_admin"], flagged)
         self.assertTrue(all(h.upper().startswith(("GRANT ", "REVOKE ")) for h in writes["0029_v2_security_admin"]))
         # review #14 N3 warning class: 0027's migration-time checks call public.teka_jsonb_sha256 (read-only digest)
         calls = sorted(k for k, v in flagged.items() if any("call: " in h for h in v))
         self.assertEqual(calls, ["0027_v2_calendar_learning_days"], flagged)
+        # review #15 « create: » class: 0029 adds four new public functions (the reviewed staff-admin definers)
+        creates = {k: sum(h.startswith("create: ") for h in v) for k, v in flagged.items() if any(h.startswith("create: ") for h in v)}
+        self.assertEqual(creates, {"0029_v2_security_admin": 4}, flagged)
 
     def test_visibility_tree_pin_and_classification(self):
         t = self.tree
@@ -140,6 +143,17 @@ class PreflightTests(unittest.TestCase):
         hits = pf.v1_touches(sql)
         self.assertEqual(len(hits), 11, hits)
         self.assertEqual(sum(h.startswith(("call: ", "DO call: ")) for h in hits), 2, hits)
+
+    def test_v1_touch_scan_review15_statements(self):
+        sql = ("CALL public.p(1);\nCALL q();\nCREATE VIEW public.v AS SELECT 1;\nCREATE SEQUENCE s;\n"
+               "CREATE OR REPLACE PROCEDURE public.pr() LANGUAGE sql AS 'select 1';\nCREATE FUNCTION public.g() RETURNS int LANGUAGE sql AS 'select 1';\n"
+               "INSERT INTO teka_v2.x SELECT public.f();\n"
+               # not V1
+               "CALL teka_v2.p();\nCREATE VIEW teka_v2.v AS SELECT 1;\nCREATE FUNCTION teka_v2.f() RETURNS int LANGUAGE sql AS 'select 1';\n"
+               "INSERT INTO teka_v2.x VALUES (now(), 'public.f()');\n")
+        hits = pf.v1_touches(sql)
+        self.assertEqual(len(hits), 7, hits)
+        self.assertEqual(sorted(h.split(":")[0] for h in hits), ["call", "call", "call", "create", "create", "create", "create"], hits)
 
     @staticmethod
     def cap(ts, **kw):

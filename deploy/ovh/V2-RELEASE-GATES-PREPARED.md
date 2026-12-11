@@ -165,7 +165,7 @@ Evidence root: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a
    tables unwritten and identical, retained tables without deletes, no truncation), from RLS-agnostic counters, refused
    if the server restarted in between. **Stated limit:** INSERT / UPDATE of retained tables (V1 writes them itself) is
    not detectable under traffic; the static scan (writes/DDL on public, MERGE, data-modifying WITH, COPY, DROP/REASSIGN
-   OWNED, new tables/indexes in public, « call: » warnings for public function calls, DO bodies) and the review of each
+   OWNED, new tables/indexes in public, « call: » warnings for public function calls incl. CALL and public calls inside V2 writes, « create: » for new public views / sequences / functions, DO bodies) and the review of each
    pending migration cover it. It runs as the prepared `teka_preflight` role
    (`deploy/ovh/db/provision-teka-preflight-role.sql`, PREPARED-NOT-EXECUTED, NOBYPASSRLS, reads no family data). The one
    reviewed V1 privilege change on the 0024–0032 path is 0029's `GRANT EXECUTE ON FUNCTION public.teka_ctx_user() TO
@@ -198,5 +198,5 @@ session (labels, R50 export); P1 amendment; tooling install on WEB; push + candi
 offline approval record; snapshot service install (before the pre-change snapshot); pre-change snapshot; load;
 AUTH-RO-2 captures around migrate; migrate; AUTH-GRANT (one column grant for coverage); AUTH-RO-3 coverage; deploy;
 AUTH-RO-4 read-only smoke; AUTH-SMOKE write smoke (V1 sign-in and a V1 day); remaining backup installations; calendar +
-publication; AUTH-PROGRAMME (the pilot programme row, `deploy/ovh/db/teka_pilot_programme.py`, switches off); then each
+publication; AUTH-PROGRAMME (the pilot programme row through `teka-dbops.sh migrator … -- pilot-programme record --execute`, switches off) and the read-only AUTH-RO-6 check; then each
 rollout stage separately; AUTH-PROGRAMME-REMOVE at the end of the pilot. The real restore drill needs the owner to fetch the real encrypted backup.

@@ -849,7 +849,25 @@ b2_stages() {
   step b2_v1_rows_not_lost_by_forward $EV fp-no-row-loss "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json" public.
   step b2_household_rows_unchanged_by_b2 b2_household_equal "$RUN/evidence/b2-fp-entry.json" "$RUN/evidence/b2-fp-forward.json"
   step b2_forward_toggles_closed op_toggles_are closed
+  # Phase 09-A review #15 MAJOR-1: the pilot programme row through the production path (the candidate production-migrator
+  # image, its secret file and verify-full TLS, exactly what `teka-dbops.sh migrator … -- pilot-programme …` runs).
+  if python3 -I -c 'import json,sys;sys.exit(0 if any(e["tag"].startswith("0032_") for e in json.load(open(sys.argv[1]))["entries"]) else 1)' "$REPO/src/server/db/migrations/meta/_journal.json"; then
+    step b2_programme_via_production_migrator b2_programme
+  else skip b2_programme_via_production_migrator NOT_EXECUTED "this tree has no 0032"; fi
   skip b2_exact_v1_migrator_refusal NOT_EXECUTED "the exact V1 migrator image is not in the archived release evidence; its refusal of the V2 schemas is a code finding (run.ts v1 rule), not re-observed"
+}
+# dry run (nothing written) -> record --execute -> verify -> remove --execute -> verify (switches are closed at this point).
+b2_programme() {
+  local o
+  o=$(prodops pilot-programme record --starts-on 2026-12-15 --recorded-by "rehearsal operator" --reference "fictional rig decision" 2>&1) || { printf '%s\n' "$o" | tail -3; return 1; }
+  printf '%s\n' "$o" | grep -q '"status":"dry_run".*"programme":null' || { echo "dry run: $o" | tail -2; return 1; }
+  o=$(prodops pilot-programme record --starts-on 2026-12-15 --recorded-by "rehearsal operator" --reference "fictional rig decision" --execute 2>&1) || { printf '%s\n' "$o" | tail -3; return 1; }
+  printf '%s\n' "$o" | grep -q '"status":"recorded".*"starts_on":"2026-12-15".*"switchesOn":0' || { echo "record: $o" | tail -2; return 1; }
+  o=$(prodops pilot-programme verify 2>&1) || { printf '%s\n' "$o" | tail -3; return 1; }
+  printf '%s\n' "$o" | grep -q '"status":"read".*"first_lesson_date":"2026-09-01","last_lesson_date":"2026-09-11","starts_on":"2026-12-15"' || { echo "verify: $o" | tail -2; return 1; }
+  o=$(prodops pilot-programme remove --execute 2>&1) || { printf '%s\n' "$o" | tail -3; return 1; }
+  printf '%s\n' "$o" | grep -q '"status":"removed".*"programme":null' || { echo "remove: $o" | tail -2; return 1; }
+  echo "pilot-programme via the production migrator: dry run, record, verify, remove ok"
 }
 # Household / child / enrolment / invitation / membership relations (the fictional V1 fixture plus the smoke's own V1 adult): identical
 # rows and digests between the two fingerprints (the operator and every B2 step must not have changed any of them).

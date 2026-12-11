@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Teka V2 Phase 09-A: operator wrapper for the pilot programme row (teka_v2_release.pilot_programme, migration 0032).
 
-PREPARED-NOT-EXECUTED for production. FIRST-RELEASE-PROCEDURE.md [AUTH-PROGRAMME] / [AUTH-PROGRAMME-REMOVE] and
-docs/v2-phase09a/PILOT-ACCESS.md §3. Each production use is its own owner authorization.
+LOCAL / REHEARSAL TOOL (teka_test_* databases). It is NOT the production path: in production the row is written by
+`teka-dbops.sh migrator <sha> --confirm=db-<12 hex> -- pilot-programme …` (scripts/db/production/programme-lib.ts, the
+same rules, run in the release's production-migrator image with its secret file and verify-full TLS; review #15
+MAJOR-1). FIRST-RELEASE-PROCEDURE.md 13b [AUTH-PROGRAMME] / STAGED-ROLLOUT.md [AUTH-PROGRAMME-REMOVE].
 
   record  --starts-on YYYY-MM-DD --recorded-by NAME --reference TEXT   (window fixed: 2026-09-01 … 2026-09-11)
   remove  (end of the programme: back to calendar behaviour; history and progress are kept)
@@ -10,8 +12,10 @@ docs/v2-phase09a/PILOT-ACCESS.md §3. Each production use is its own owner autho
 
 Without --confirm it only VALIDATES the values and PRINTS the exact SQL (dry run, exit 0); it connects to nothing.
 With --confirm --dbname CONNINFO it runs that SQL through psql in ONE transaction as the connecting role, which must
-be teka_migrator on teka_production or a teka_test_* database (checked inside the transaction), then prints the
-verification result. Values are passed as psql variables (never spliced into the SQL text).
+be teka_migrator (current_user AND session_user; a superuser session that SET ROLE is refused) on teka_production or a
+teka_test_* database (checked inside the transaction), then prints the verification result. Values are passed as psql
+variables (never spliced into the SQL text). The switch rows are locked FOR SHARE before the check. CONNINFO must not
+carry a password (use PGPASSFILE / a service file): a password on a command line is visible in the process list.
 
 What the row changes: an INVITED, ADMITTED household sees pilot day N = the N-th eligible lesson date of the window
 from `starts_on` on, instead of the real calendar. It enables nothing by itself: the canonical-database gate, the
@@ -32,7 +36,10 @@ TEXT_OK = re.compile(r"^[^\x00-\x1f\x7f]+\Z")
 GUARD = r"""
 DO $guard$
 BEGIN
-  IF current_user <> 'teka_migrator' THEN RAISE EXCEPTION 'pilot programme: run as teka_migrator (not %)', current_user; END IF;
+  IF current_user <> 'teka_migrator' OR session_user <> 'teka_migrator'
+     OR coalesce((SELECT r.rolsuper FROM pg_catalog.pg_roles r WHERE r.rolname = session_user), true) THEN
+    RAISE EXCEPTION 'pilot programme: run as teka_migrator (not %, session %)', current_user, session_user;
+  END IF;
   IF pg_catalog.current_database() <> 'teka_production' AND pg_catalog.current_database() !~ '^teka_test_[a-z0-9_]+$' THEN
     RAISE EXCEPTION 'pilot programme: refused database';
   END IF;
@@ -44,6 +51,9 @@ $guard$;
 """
 
 SWITCHES_OFF = r"""
+SELECT 1 FROM teka_v2.runtime_toggle FOR SHARE;
+SELECT 1 FROM teka_v2_pilot.runtime_toggle FOR SHARE;
+SELECT 1 FROM teka_v2_release.runtime_toggle FOR SHARE;
 DO $off$
 BEGIN
   IF EXISTS (SELECT 1 FROM teka_v2.runtime_toggle WHERE published_read OR staff_draft_read OR family_enrollment_write)
@@ -135,6 +145,9 @@ def main(argv=None):
         return 0
     if not a.dbname:
         print(json.dumps({"refused": "dbname_required_with_confirm"}))
+        return 2
+    if re.search(r"password\s*=|://[^/@:]*:[^/@]*@", a.dbname, re.I):
+        print(json.dumps({"refused": "password_in_dbname (use PGPASSFILE or a service file)"}))
         return 2
     cmd = ["psql", "-X", "-q", "-A", "-t", "-w", "-v", "ON_ERROR_STOP=1", "--single-transaction", "-d", a.dbname]
     for k in sorted(values):

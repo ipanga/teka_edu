@@ -45,8 +45,10 @@ Checks (one JSON document; exit 0 = no blocker, 1 = a blocker is listed, 2 = usa
             on public.*, rules, triggers, policies, GRANT/REVOKE on schema public/drizzle or the database, default
             privileges, role memberships and attributes, event triggers, MERGE, data-modifying WITH, COPY, DROP /
             REASSIGN OWNED, new tables or indexes in public), DO-block bodies included (dynamic SQL inside EXECUTE
-            strings is not parsed). Calls of public or unqualified functions at migration time (SELECT f() / PERFORM)
-            are listed with a « call: » prefix (the function may write). Listed as `v1Touches` (warnings) for review.
+            strings is not parsed). Calls of public or unqualified functions at migration time (SELECT f() / PERFORM /
+            CALL, and public-qualified calls inside V2 writes) are listed with a « call: » prefix (the function may
+            write); new views / sequences / functions / procedures in public with « create: ». Listed as `v1Touches`
+            (warnings) for review.
 
 Production role: `teka_preflight` (deploy/ovh/db/provision-teka-preflight-role.sql, PREPARED-NOT-EXECUTED): LOGIN,
 NOBYPASSRLS, member of pg_read_all_stats, SELECT on the journal and the reference tables only (no family data).
@@ -246,6 +248,8 @@ V1_ALWAYS = re.compile(r"(?:ALTER\s+DEFAULT\s+PRIVILEGES|CREATE\s+(?:OR\s+REPLAC
                        r"DROP\s+OWNED|REASSIGN\s+OWNED)", re.I)
 # review #14 N3: data-modifying CTEs (WITH … INSERT/UPDATE/DELETE/MERGE) and calls of public / unqualified functions at
 # migration time (SELECT f(…) / PERFORM f(…)): the function may write V1 data. Calls are a warning class (« call: »).
+CREATE_IN_PUBLIC = re.compile(r"CREATE\s+(?:OR\s+REPLACE\s+)?(?:(?:TEMP|TEMPORARY|RECURSIVE|MATERIALIZED)\s+)*(?:VIEW|SEQUENCE|FUNCTION|PROCEDURE)\s+"
+                              r"(?:IF\s+NOT\s+EXISTS\s+)?\"?([a-z_][a-z0-9_]*)\"?(?:\.\"?([a-z_][a-z0-9_]*)\"?)?", re.I)
 DML_ANY = re.compile(r"\b(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM|MERGE\s+INTO)\s+(?:ONLY\s+)?\"?([a-z_][a-z0-9_]*)\"?(?:\.\"?([a-z_][a-z0-9_]*)\"?)?", re.I)
 CALL_ANY = re.compile(r"(?<![\w.\"])(?:\"?([a-z_][a-z0-9_]*)\"?\.)?\"?([a-z_][a-z0-9_]*)\"?\s*\(", re.I)
 SQL_WORDS = {"select", "perform", "coalesce", "count", "exists", "in", "values", "nullif", "greatest", "least", "cast", "row",
@@ -298,7 +302,22 @@ def _stmt_touch(stmt):
     m = V1_WRITE.match(st)
     if m:
         schema = m.group(1) if m.group(2) else None
-        return schema is None or schema.lower() == "public"
+        if schema is None or schema.lower() == "public":
+            return True
+    # review #15: new views / sequences / functions / procedures in public (additive objects in the V1 schema; the catalog
+    # compare also sees them): « create: » class.
+    m = CREATE_IN_PUBLIC.match(st)
+    if m and (m.group(2) is None or m.group(1).lower() == "public"):
+        return "create"
+    nolit = re.sub(r"'(?:[^']|'')*'", "''", st)
+    # CALL proc(): a procedure of public or unqualified (« call: »).
+    m = re.match(r"^\s*CALL\s+\"?([a-z_][a-z0-9_]*)\"?(?:\.\"?([a-z_][a-z0-9_]*)\"?)?\s*\(", nolit, re.I)
+    if m:
+        return "call" if (m.group(2) is None or m.group(1).lower() == "public") else False
+    # A write to a V2 table that calls an explicitly public-qualified function (« call: »; unqualified built-ins are
+    # too common in V2 writes to list).
+    if re.match(r"^\s*(?:INSERT|UPDATE|DELETE|MERGE)\b", nolit, re.I) and re.search(r"(?<![\w.\"])\"?public\"?\.\"?[a-z_][a-z0-9_]*\"?\s*\(", nolit, re.I):
+        return "call"
     if re.match(r"^\s*(?:SELECT|PERFORM)\b", st, re.I):
         for c in CALL_ANY.finditer(re.sub(r"'(?:[^']|'')*'", "''", st)):  # not inside string literals
             schema, name = c.group(1), c.group(2).lower()
@@ -322,12 +341,12 @@ def v1_touches(text):
             st = PLPGSQL_LEAD.sub("", stmt.strip())
             t = _stmt_touch(st)
             if t:
-                hits.append(("DO call: " if t == "call" else "DO: ") + re.sub(r"\s+", " ", st.strip())[:132])
+                hits.append(("DO %s: " % t if isinstance(t, str) else "DO: ") + re.sub(r"\s+", " ", st.strip())[:132])
     heads = re.sub(r"\$([a-z_0-9]*)\$[\s\S]*?\$\1\$", "$$", text, flags=re.I)
     for stmt in heads.split(";"):
         t = _stmt_touch(stmt)
         if t:
-            hits.append(("call: " if t == "call" else "") + re.sub(r"\s+", " ", stmt.strip())[:140])
+            hits.append((t + ": " if isinstance(t, str) else "") + re.sub(r"\s+", " ", stmt.strip())[:140])
     return hits
 
 

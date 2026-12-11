@@ -7,6 +7,8 @@
 #   ... -- migrate --backup-sha256=<hex> --expect-final-tag <tag>   (later: after a verified encrypted pre-migration dump)
 #   (<tag>: the last migration the owner authorized for this release; any other journal end is refused before any change)
 #   ... -- curriculum
+#   ... -- pilot-programme record --starts-on <date> --recorded-by <label> --reference <text> [--execute]   (Phase 09-A; dry run by default)
+#   ... -- pilot-programme remove [--execute] | pilot-programme verify
 # No bootstrap, no role or database creation, no admin credential (scripts/db/production/run.ts).
 name: teka-prod-dbops
 

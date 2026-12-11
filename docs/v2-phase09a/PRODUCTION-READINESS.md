@@ -135,6 +135,20 @@ on `claude/v2-p09a-ops` after merging `claude/v2-phase09a` (fast-forward to 1c99
 | NOTE: 1 s capture resolution | `capturedAt` has microseconds | preflight r4 Q: two captures 0.24 s apart compare rc 0 |
 | N5 (playback.py) | AUDIO stream, not changed here | — |
 
+### 4d. Fourth fresh-context review (#15; a Claude agent session; not a human review)
+
+Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/review-independent-15/FINDINGS.md`. Fixes in
+`4301ee6` (after merging `claude/v2-phase09a` @ 6b173b0):
+
+| Finding | Fix | Verified (self-checked) |
+|---|---|---|
+| MAJOR-1 the programme step could not run as written (DB socket vs `pg_hba`, password only in the WEB secret) | production path = `teka-dbops.sh migrator <sha> --confirm=db-<12 hex> -- pilot-programme record\|remove\|verify` on W (`scripts/db/production/programme-lib.ts` in the release's production-migrator image; WEB secret file + Teka CA, verify-full, target identity); dry run default, `--execute`; one transaction; `current_user` and `session_user` = teka_migrator; switch rows `FOR SHARE`; parameters; read-back. Procedure 13b, rollback row, STAGED-ROLLOUT remove, PILOT-ACCESS. The Python wrapper is now a local rehearsal tool (session_user, `FOR SHARE`, refuses a password in `--dbname`) | unit 3 (`tests/unit/production-programme.test.ts`), integration 1 (`tests/integration/production-programme.test.ts`: dry run, record, re-record, verify, refused with a switch on / as teka_app / as superuser SET ROLE, remove); operator rig on 4301ee6 (`EV/r15/candidate/`): `b2_programme_via_production_migrator` PASS (dry run, record, verify, remove through the candidate production-migrator image, verify-full TLS); run 171 PASS / 0 FAIL, operator 139 PASS / 0 FAIL, PASS_WITH_BLOCKERS (the long-standing exact-V1 items). The real `teka-dbops.sh` call on W: PREPARED-NOT-EXECUTED |
+| MINOR-2 pending formula | `treeCount - 24` | doc |
+| MINOR-3 stage-1 verify | 13c [AUTH-RO-6]: read-only SQL as `teka_preflight` (9a grants SELECT on the programme and the three toggle tables) | doc |
+| Suites at 4301ee6 | OPS suites all OK (`EV/suites/r15-summary.txt`: preflight 13, pilot programme 5, coverage 9, backup 163, recovery 64, web 37/70/22/19/40/92, R50 11, protection 9, restore 17, media-backup 122); vitest unit 1,862/1,862 with a root node_modules symlink (`EV/suites/r15-vitest-unit-rootnm.log`; without it 7 tests that read files under node_modules/ fail: environment); tsc, eslint 0 | — |
+| N3 rest | scan: CALL, public-qualified calls inside V2 writes (« call: »), CREATE VIEW/SEQUENCE/FUNCTION/PROCEDURE in public (« create: »; 0029's four reviewed definers now listed) | preflight unit 13 |
+| NOTE-4 | session_user checked (both paths) | unit + integration |
+
 ## 5. Migration 0032 (APP stream) — readiness on this branch, before the merge
 
 `0032_v2_pilot_programme` (branch `claude/v2-p09a-app`, commit `59bdd19`, sha256 `7bc5d0cc…1c23`, journal `when`
