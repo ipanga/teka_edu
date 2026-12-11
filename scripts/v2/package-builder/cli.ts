@@ -8,6 +8,12 @@
  *                                                 [--release-manifest <abs release-manifest.json>…]
  *                                                 [--unpublished-release <release-manifest sha256>…] [--new-key <lessonKey>…]
  *                                                 [--allow-dirty-builder] [--baseline-edition 2 | --baseline-edition <n>=3.. --baseline-key <key>…]
+ *   tsx scripts/v2/package-builder/cli.ts build-pilot --rev <commit> --pilot-manifest <abs> --sources <abs overrides.txt>…
+ *                                                 --audio-gate <abs gate.json> --audio-state <abs acceptance-state.json>
+ *                                                 --media-root <abs base root> --out <abs new dir> [--freeze-sums <abs>]
+ *                                                 [--only <slot>…] [--ledger <abs pins.json>]
+ *                                                 (--prior-store <abs store>… | --first-release) [--new-key <key>…]
+ *                                                 [--unpublished-release <sha256>…] [--allow-dirty-builder]
  *   tsx scripts/v2/package-builder/cli.ts verify  --package <abs dir> [--ledger <abs pins.json>]
  *   tsx scripts/v2/package-builder/cli.ts install --package <abs dir> --store <abs release store>
  *   tsx scripts/v2/package-builder/cli.ts ledger  --package <abs dir> [--ledger <abs pins.json>] --out <abs new pins.json>
@@ -34,6 +40,10 @@
  *          --baseline-edition <n>=3.. --baseline-key <key>… (Phase 07-D.1): edition n (content/v2/pilot/<file>-edition-<n>.json)
  *          of exactly the named baselines, each at ledger edition n-1, as corrections (resume closed); declared in
  *          inputs.baselineCorrections, from which later ordinary builds derive the edition (PACKAGE-BUILDER.md 0f).
+ * build-pilot (Phase 09-A.2, pilot-release.ts): the same package format for a SUBSET of the September pilot: only the
+ *          lessons the frozen audio gate marks audioEligible (narrowed by --only; a non-eligible --only slot is refused),
+ *          each from the approved document the --sources lines name, read from <commit> and byte-bound to the frozen
+ *          pilot manifest; gate, state, manifest and media digests recorded in inputs.pilotRelease. Same history rules.
  * verify:  release-lib loadPackage + every file hash of release-manifest.json (+ ledger append-only check).
  * install: copies manifest.json + media files into <store>/<mediaManifestSha256>/ (exclusive create, then read-only
  *          0444/0555), re-verified. An existing identical entry is accepted unchanged; a different one is refused.
@@ -54,9 +64,10 @@ import { placeholderLesson, SYNTHETIC_KEY_PREFIX, SYNTHETIC_MONTH, writeFictiona
 import { assemblePackage, calendarFacts, firstReleaseConflicts, loadSourceMedia, writePackage, type ReleaseInputs } from "./lib";
 import { BuildRefused, buildMonth, releaseFileName, releaseManifestFrom, releasesOfStore, uniqueReleases, builderProvenance, exitCodeFor, gitArgs, gitExportGuard, ledgerText, monthSpec, parseLedger, priorManifestFrom, priorManifestsOfStore, sha256, verifyPackage, type PriorManifest, type ReleaseHistoryEntry } from "./lib";
 import { REPO_ROOT } from "../month";
+import { buildPilotRelease, mergeSources, parseSourceOverrides } from "./pilot-release";
 
 type Args = Record<string, string[]>;
-const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-release", "--new-key", "--baseline-key"]);
+const MULTI = new Set(["--prior-store", "--prior-manifest", "--release-manifest", "--unpublished-release", "--new-key", "--baseline-key", "--sources", "--only"]);
 const FLAGS = new Set(["--first-release", "--allow-dirty-builder"]);
 
 function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
@@ -71,7 +82,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--baseline-key", "--unpublished-release", "--new-key"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--baseline-key", "--unpublished-release", "--new-key", "--only"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -113,6 +124,66 @@ function exportRevision(rev: string, monthName: string): { root: string; commit:
     tree = null;
   }
   return { root, commit, tree, cleanup };
+}
+
+/** content/v2 + the named repo files of <commit>, extracted into a private temp dir (pilot-subset builds). */
+function exportPaths(rev: string, paths: readonly string[]): { root: string; commit: string; cleanup: () => void } {
+  if (!/^[0-9a-f]{7,40}$/.test(rev)) throw new BuildRefused("usage", "--rev must be a commit id");
+  let commit: string;
+  try {
+    commit = git(["rev-parse", "--verify", `${rev}^{commit}`]);
+  } catch {
+    throw new BuildRefused("rev_unknown");
+  }
+  gitExportGuard(REPO_ROOT);
+  const root = mkdtempSync(path.join(tmpdir(), "teka-p09a2-export-"));
+  const cleanup = () => rmSync(root, { recursive: true, force: true });
+  try {
+    const present = new Set(git(["ls-tree", "-r", "--name-only", commit, "--", ...paths]).split("\n").filter(Boolean));
+    const tar = execFileSync("git", gitArgs(REPO_ROOT, ["archive", "--format=tar", commit, "--", "content/v2", ...paths.filter((p) => present.has(p))]), { maxBuffer: 256 * 1024 * 1024 });
+    execFileSync("tar", ["-x", "-f", "-", "-C", root], { input: tar });
+  } catch {
+    cleanup();
+    throw new BuildRefused("export_failed", "content/v2 missing at this commit");
+  }
+  return { root, commit, cleanup };
+}
+
+async function buildPilot(argv: readonly string[]) {
+  const a = parseArgs(argv, ["--rev", "--pilot-manifest", "--sources", "--audio-gate", "--audio-state", "--media-root", "--out", "--freeze-sums", "--only", "--ledger", "--prior-store", "--first-release", "--new-key", "--unpublished-release", "--allow-dirty-builder"]);
+  if (!a["--sources"]) throw new BuildRefused("usage", "--sources required");
+  const builder = builderProvenance(REPO_ROOT, Boolean(a["--allow-dirty-builder"]));
+  const ledger = readLedger(a["--ledger"]?.[0]);
+  const prior = (a["--prior-store"] ?? []).flatMap((s) => priorManifestsOfStore(s));
+  if (!a["--first-release"] && !a["--prior-store"]) throw new BuildRefused("prior_store_required", "--prior-store <abs release store>, or --first-release");
+  const releases = uniqueReleases((a["--prior-store"] ?? []).flatMap((s) => releasesOfStore(s)));
+  const sourceFiles = a["--sources"];
+  const paths = [...mergeSources(sourceFiles.map((f) => parseSourceOverrides(readFileSync(f, "utf8")))).values()];
+  const exp = exportPaths(one(a, "--rev"), [...new Set(paths)].sort());
+  try {
+    const r = await buildPilotRelease({
+      exportRoot: exp.root,
+      contentCommit: exp.commit,
+      pilotManifest: one(a, "--pilot-manifest"),
+      sourceFiles,
+      audio: { gate: one(a, "--audio-gate"), state: one(a, "--audio-state") },
+      ...(a["--freeze-sums"] ? { freezeSums: a["--freeze-sums"][0]! } : {}),
+      only: a["--only"] ?? [],
+      mediaRoot: one(a, "--media-root"),
+      ledger: ledger.pins,
+      ledgerSha256: ledger.sha,
+      prior,
+      releases,
+      unpublishedReleases: a["--unpublished-release"] ?? [],
+      newKeys: a["--new-key"] ?? [],
+      firstRelease: Boolean(a["--first-release"]),
+      builder,
+      out: one(a, "--out"),
+    });
+    return { cmd: "build-pilot", ok: true, contentCommit: exp.commit, builderCommit: builder.commit, builderDirty: builder.dirty, firstRelease: Boolean(a["--first-release"]), ...r };
+  } finally {
+    exp.cleanup();
+  }
 }
 
 function readLedger(file: string | undefined) {
@@ -310,8 +381,8 @@ async function ledgerCmd(argv: readonly string[]) {
 
 async function main(argv: readonly string[]): Promise<number> {
   const [cmd, ...rest] = argv;
-  const run = { build, verify, install, ledger: ledgerCmd, "synthetic-future": syntheticFuture }[cmd ?? ""];
-  if (!run) throw new BuildRefused("usage", "build | verify | install | ledger | synthetic-future");
+  const run = { build, "build-pilot": buildPilot, verify, install, ledger: ledgerCmd, "synthetic-future": syntheticFuture }[cmd ?? ""];
+  if (!run) throw new BuildRefused("usage", "build | build-pilot | verify | install | ledger | synthetic-future");
   console.info(JSON.stringify(await run(rest)));
   return 0;
 }

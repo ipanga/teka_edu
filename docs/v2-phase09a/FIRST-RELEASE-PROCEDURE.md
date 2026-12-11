@@ -219,10 +219,26 @@ frozen acceptance-state file (sha256-bound, §0 audio gate; amended 2026-12-11);
 out, not waited for. Each edition gets its exact `edition_approval`.
 
 **Audio binding (TD-72, enforced by the operator since 09-A.2).**
-1. *Input preparation* (MAC, offline, read-only, no authorization): `python3 -I
-   scripts/v2/release-candidate/audio_acceptance_gate.py --state <frozen acceptance-state.json> --sums <its SHA256SUMS>
-   --manifest <frozen pilot-manifest-09a1.json> --out <gate.json>` (exit 1 only means some lessons are excluded). Build
-   the package from eligible lessons only.
+1. *Input preparation* (MAC, offline, read-only, no authorization). The freeze folder carries the gate output
+   (`audio-gate-pilot.json`, from `scripts/v2/release-candidate/audio_acceptance_gate.py`; exit 1 only means some lessons
+   are excluded) and its `FREEZE.SHA256SUMS`. **Package = the production builder, pilot-subset mode** (09-A.2 TASK 2;
+   never the rehearsal assembler `docs/v2-phase09a1/release/tools/pilot-packages.ts`), from a clean checkout:
+   ```
+   F=<freeze dir>   # e.g. …/phase09a1/freeze-final-11
+   npx tsx scripts/v2/package-builder/cli.ts build-pilot --rev $(git rev-parse HEAD) \
+     --pilot-manifest $F/inputs/pilot-manifest-09a1.json \
+     --sources $F/inputs/source-overrides.txt --sources $PWD/docs/v2-phase09a2/release/pilot-base-sources.txt \
+     --audio-gate $F/audio-gate-pilot.json --audio-state $F/acceptance-state.json --freeze-sums $F/FREEZE.SHA256SUMS \
+     --media-root <reviewed base media root> --first-release --out <new package dir>
+   npx tsx scripts/v2/package-builder/cli.ts verify --package <package dir>
+   npx tsx scripts/v2/package-builder/cli.ts install --package <package dir> --store <release media store>
+   ```
+   It packages exactly the lessons the gate marks audioEligible (`--only <slot>…` narrows; a non-eligible slot is
+   refused), each from the approved document its `--sources` line names, read from the commit and byte-checked against
+   the frozen manifest; gate, state, manifest, freeze-sums and media digests are recorded in
+   `release-manifest.json` `inputs.pilotRelease`. Excluded lessons are simply absent. After a real publication, record
+   the ledger (`cli.ts ledger --package … --out …`); later builds (corrections, rollbacks, more lessons) use
+   `--prior-store <store> --ledger <pins.json>` instead of `--first-release`.
 2. *Dry run*: `v2-release.ts publish … --package <dir> --audio-gate <gate.json> --audio-state <acceptance-state.json>`.
    The operator refuses (`audio_not_eligible`) a package with a lesson absent from the gate, not eligible, a file in a
    non-eligible state (`REGENERATION_REQUIRED`, `BLOCKED`, `HUMAN_REVIEW_REQUIRED`, any refusal, or `UNKNOWN` = bytes the
@@ -232,12 +248,18 @@ out, not waited for. Each edition gets its exact `edition_approval`.
    `audioGateSha256`.
 3. *Signing*: the owner's publish envelope **must contain `"audioGateSha256": "<sha256 of gate.json>"`** (new member,
    publish only; absent or null for calendar / invite / activate). An envelope without it is refused
-   (`approval_mismatch`); an envelope written before 09-A.2 must be re-signed.
+   (`approval_mismatch`); an envelope written before 09-A.2 must be re-signed. Template:
+   `docs/v2-phase09a2/release/publish-envelope-production.TEMPLATE.json` (every `<…>` replaced by the dry run's values;
+   `audioGateSha256` = the dry run's `audioGateSha256` = `shasum -a 256 audio-gate-pilot.json` = the release manifest's
+   `inputs.pilotRelease.audioGateSha256`).
 4. *Execute*: same flags plus `--execute --approval … --signature … --approver-key …`. The publication transaction
    refuses unless the gate verified in step 2 for this exact package is the one the envelope names; each `published`
    event reason records `audio-gate:<sha256>`.
-Corrections and rollbacks follow the same path: a rollback re-publishing earlier bytes needs those bytes eligible in the
-CURRENT gate (else `audio_not_eligible`, « eligible in the CURRENT gate »).
+Corrections and rollbacks follow the same path, with packages from the same builder: a correction is the changed
+approved document in a new freeze (new manifest, gate re-run), built with `--prior-store` + `--ledger` (`@n+1`
+superseding `@n`, resume closed); a rollback is the earlier approved document built again (a NEW version with the earlier
+content, never a rewrite). Re-published earlier bytes must be eligible in the CURRENT gate (else `audio_not_eligible`,
+« eligible in the CURRENT gate »).
 Then:
 - media backup with `--required-digests` (from `teka_v2_backup_coverage.py --db teka_production --emit-required-media F`);
 - [AUTH-RO-5] `teka_v2_backup_coverage.py --db … --media-snapshot <snapshot>` → `covered: true`;

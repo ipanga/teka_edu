@@ -27,7 +27,7 @@ import { calendarDayOn, expandCalendar } from "../../src/server/v2/planning/cale
 import { calendarConfig } from "../../src/shared/contracts/v2/calendar";
 import { duplicatesOf, isoCivilDate, safeText, SHA256_RE, sha256Hex } from "../../src/shared/contracts/v2/common";
 import { mediaRefKey } from "../../src/shared/contracts/v2/media";
-import { pilotLesson, pilotMediaUses } from "../../src/shared/contracts/v2/pilot";
+import { pilotLesson, pilotMediaUses, type PilotLesson } from "../../src/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_ACADEMIC_YEAR, PILOT_FIXTURE_CALENDAR_PROFILE_ID, PILOT_GRADES } from "../../src/shared/contracts/v2/pilot-transport";
 
 export const PACKAGE_SCHEMA = "teka-v2-canonical-package/1";
@@ -391,7 +391,24 @@ export type AudioBinding = {
 /** Only verifyAudioBinding creates bindings, each for one loaded package object. */
 const AUDIO_BINDINGS = new WeakMap<object, AudioBinding>();
 
-export function verifyAudioBinding(pkg: LoadedPackage, files: AudioGateFiles): AudioBinding {
+/** A verified audio gate + acceptance state (readAudioGate): the per-lesson check shared by the operator and the builder. */
+export type AudioGate = {
+  readonly gateSha256: string;
+  readonly acceptanceStateSha256: string;
+  readonly policy: string;
+  /** sha256 of the lesson source the gate was computed from (the frozen pilot manifest). */
+  readonly lessonSourceSha256: string;
+  /** Gate rows by lessonKey. */
+  readonly lessons: ReadonlyMap<string, { lesson: string; audioEligible: boolean; audio: readonly { ref: string; sha256: string; state: string }[] }>;
+  /**
+   * Refuses (audio_not_eligible) unless `lessonKey` is a gate lesson that is audioEligible and the audio of `content`
+   * (ref + sha256) equals its list exactly, each file in an eligible state of the CURRENT acceptance state.
+   */
+  check(at: string, lessonKey: string, content: PilotLesson, isCorrection: boolean): { lesson: string; audioFiles: number };
+};
+
+/** Reads and cross-checks the gate and the acceptance state (no package involved). */
+export function readAudioGate(files: AudioGateFiles): AudioGate {
   const gateBytes = readPath(files.gate, AUDIO_GATE_MAX_BYTES);
   const gate = parsed(audioGate, json(gateBytes, "audio gate", true), "audio_gate_invalid");
   const stateBytes = readPath(files.state, AUDIO_STATE_MAX_BYTES);
@@ -418,14 +435,11 @@ export function verifyAudioBinding(pkg: LoadedPackage, files: AudioGateFiles): A
     const eligible = r.audio.length > 0 && r.blocking.length === 0 && r.audio.every((a) => AUDIO_ELIGIBLE_STATES.has(a.state));
     if (r.audioEligible !== eligible) refuse("audio_gate_invalid", `${r.lessonKey ?? r.lesson}: audioEligible inconsistent with its audio list`);
   }
-
-  const editions: { edition: string; lesson: string; audioFiles: number }[] = [];
-  for (const e of pkg.editions) {
-    const at = pinKey(e);
-    const kind = e.supersedes ? " (a correction or rollback edition: its bytes must be eligible in the CURRENT gate)" : "";
-    const r = byKey.get(e.lessonKey);
+  const check: AudioGate["check"] = (at, key, content, isCorrection) => {
+    const kind = isCorrection ? " (a correction or rollback edition: its bytes must be eligible in the CURRENT gate)" : "";
+    const r = byKey.get(key);
     if (!r) return refuse("audio_not_eligible", `${at}: lesson absent from the audio gate${kind}`);
-    const uses = pilotMediaUses(e.content).filter((u) => u.kind === "audio");
+    const uses = pilotMediaUses(content).filter((u) => u.kind === "audio");
     const pkgAudio = new Set(uses.map((u) => `${mediaRefKey(u.ref)}|${u.ref.sha256}`));
     const gateAudio = new Set(r.audio.map((a) => `${a.ref}|${a.sha256}`));
     const unknown = [...pkgAudio].filter((x) => !gateAudio.has(x));
@@ -437,12 +451,28 @@ export function verifyAudioBinding(pkg: LoadedPackage, files: AudioGateFiles): A
     const bad = uses.filter((u) => !AUDIO_ELIGIBLE_STATES.has(current(u.ref.sha256)));
     if (bad.length > 0) refuse("audio_not_eligible", `${at}: ${bad.slice(0, 3).map((u) => `${mediaRefKey(u.ref)} ${current(u.ref.sha256)}`).join(", ")}${kind}`);
     if (!r.audioEligible) refuse("audio_not_eligible", `${at}: lesson ${r.lesson} is not audio-eligible in the gate${kind}`);
-    editions.push({ edition: at, lesson: r.lesson, audioFiles: gateAudio.size });
-  }
-  const binding: AudioBinding = Object.freeze({
+    return { lesson: r.lesson, audioFiles: gateAudio.size };
+  };
+  return Object.freeze({
     gateSha256: sha256(gateBytes),
     acceptanceStateSha256: stateSha256,
     policy: gate.policy,
+    lessonSourceSha256: gate.lessonSourceSha256,
+    lessons: new Map([...byKey].map(([k, r]) => [k, { lesson: r.lesson, audioEligible: r.audioEligible, audio: r.audio }] as const)),
+    check,
+  });
+}
+
+export function verifyAudioBinding(pkg: LoadedPackage, files: AudioGateFiles): AudioBinding {
+  const g = readAudioGate(files);
+  const editions = pkg.editions.map((e) => {
+    const at = pinKey(e);
+    return { edition: at, ...g.check(at, e.lessonKey, e.content, e.supersedes !== null) };
+  });
+  const binding: AudioBinding = Object.freeze({
+    gateSha256: g.gateSha256,
+    acceptanceStateSha256: g.acceptanceStateSha256,
+    policy: g.policy,
     packageSha256: pkg.packageSha256,
     mediaManifestSha256: pkg.mediaManifestSha256,
     editions: Object.freeze(editions),

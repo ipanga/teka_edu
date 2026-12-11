@@ -31,7 +31,7 @@ export function lessonAudio(content: Pick<PilotLesson, "activities">): { ref: st
 export function writeAudioGate(
   dir: string,
   lessons: GateLesson[],
-  o: { states?: Record<string, string>; omit?: string[]; extraFiles?: { sha256: string; state: string }[]; policy?: string; tamper?: (gate: Record<string, unknown>) => void } = {},
+  o: { states?: Record<string, string>; omit?: string[]; extraFiles?: { sha256: string; state: string }[]; policy?: string; lessonSourceSha256?: string; tamper?: (gate: Record<string, unknown>) => void } = {},
 ): { gate: string; state: string; sums: string; gateSha256: string; stateSha256: string } {
   const at = mkdtempSync(path.join(dir, "audio-gate-"));
   const omit = new Set(o.omit ?? []);
@@ -55,7 +55,7 @@ export function writeAudioGate(
     schema: "teka-v2-audio-gate/1",
     policy,
     acceptanceStateSha256: sha(stateBytes),
-    lessonSourceSha256: sha("FICTIF lesson source"),
+    lessonSourceSha256: o.lessonSourceSha256 ?? sha("FICTIF lesson source"),
     correctionsLedger: null,
     lessons: results.length,
     audioEligible: results.filter((r) => r.audioEligible).length,

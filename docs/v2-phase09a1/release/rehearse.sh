@@ -80,10 +80,12 @@ cp "$FREEZE/inputs/pilot-manifest-09a1.json" "$N/manifest-changed.json"; printf 
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$FREEZE/SHA256SUMS" --manifest "$N/manifest-changed.json" --out "$N/gate-x1.json" > "$N/gate-manifest.out" 2>&1
 step neg-gate-manifest-sha-mismatch 2 $?
 # (d) tampered SHA256SUMS
-sed 's/^\(.\)/0/' "$FREEZE/SHA256SUMS" > "$N/SHA256SUMS-tampered"
+# flip the first hex digit of every line (0 -> 1, anything else -> 0): a real change whatever the digest
+sed -e 's/^0/X/' -e 's/^[1-9a-f]/0/' -e 's/^X/1/' "$FREEZE/SHA256SUMS" > "$N/SHA256SUMS-tampered"
+cmp -s "$FREEZE/SHA256SUMS" "$N/SHA256SUMS-tampered" && echo "tamper did not change the sums" >&2
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$N/SHA256SUMS-tampered" --manifest "$FREEZE/inputs/pilot-manifest-09a1.json" --out "$N/gate-x2.json" > "$N/gate-sums.out" 2>&1
 step neg-gate-tampered-sums 2 $?
-cp "$FREEZE/FREEZE.SHA256SUMS" "$N/FREEZE.SHA256SUMS-tampered" 2>/dev/null && sed -i '' '1s/^\(.\)/0/' "$N/FREEZE.SHA256SUMS-tampered" && \
+cp "$FREEZE/FREEZE.SHA256SUMS" "$N/FREEZE.SHA256SUMS-tampered" 2>/dev/null && sed -i '' -e '1s/^0/X/' -e '1s/^[1-9a-f]/0/' -e '1s/^X/1/' "$N/FREEZE.SHA256SUMS-tampered" && \
   { (cd "$FREEZE" && shasum -a 256 -c "$N/FREEZE.SHA256SUMS-tampered") > "$N/freeze-tampered.log" 2>&1; step neg-freeze-tampered-sums 1 $?; }
 # (e) missing state: gate tool (no file) and operator (flag absent / file absent)
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$N/absent.json" --sums "$FREEZE/SHA256SUMS" --manifest "$FREEZE/inputs/pilot-manifest-09a1.json" --out "$N/gate-x3.json" > "$N/gate-nostate.out" 2>&1

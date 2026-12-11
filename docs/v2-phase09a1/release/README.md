@@ -37,3 +37,18 @@ Receipt `<out>/exit` (`exit=0` = every step as expected), steps `<out>/steps.tsv
 Takes the heavy lock `phase09a1/locks/heavy`.
 
 Version numbers in the rehearsal (@1, @2, @3) are the rehearsal's own (first release on an empty database).
+
+## Production-path variant (09-A.2 TASK 2): `rehearse-builder.sh`
+
+`rehearse.sh` publishes packages assembled by `tools/pilot-packages.ts` (lab only). `rehearse-builder.sh` publishes ONLY
+packages built by the production builder (`cli.ts build-pilot`): first release of every audio-eligible lesson, builder
+and operator refusals, the content-only correction built from a local commit object holding the revised document (never
+on a branch) with a derived manifest and the gate re-run on it, the rollback built again from the approved @1 document
+(refused under a CURRENT gate with the target's audio REGENERATION_REQUIRED, published under the real gate), and a
+`gaps` browser phase: for each date with an excluded lesson, a household whose invitation is backdated so that its pilot
+day is that date (Chromium + WebKit).
+
+```
+cd /Users/Apple/.codex/worktrees/teka-v2-p09a-app/teka_edu      # clean checkout: the builder refuses local changes
+bash docs/v2-phase09a1/release/rehearse-builder.sh <abs freeze dir> <abs new out dir> <abs build dir>
+```

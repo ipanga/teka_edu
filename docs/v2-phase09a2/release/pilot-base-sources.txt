@@ -1,0 +1,11 @@
+# Phase 09-A.2 RELEASE: approved documents of the 5 pilot slots the freeze's source-overrides.txt does not name (same
+# format; read by `cli.ts build-pilot --sources`). Each file is byte-identical to the frozen pilot manifest's
+# intended document (intended.contentSha256 is re-checked by the builder):
+#   2026-09-01-GS, 2026-09-11-MS  r5_corrected_candidate (copied byte for byte from phase083/release/r5-candidates)
+#   2026-09-02-GS, 2026-09-10-PS  current_release (content/v2/september)
+#   2026-09-07-MS                 p07d1_corrected (docs/v2-phase07d1/content/candidates)
+--source 2026-09-01-GS=docs/v2-phase09a2/pilot-edition-base/2026-09-01/GS.json
+--source 2026-09-02-GS=content/v2/september/2026-09-02/GS.json
+--source 2026-09-07-MS=docs/v2-phase07d1/content/candidates/september/2026-09-07/MS.json
+--source 2026-09-10-PS=content/v2/september/2026-09-10/PS.json
+--source 2026-09-11-MS=docs/v2-phase09a2/pilot-edition-base/2026-09-11/MS.json
