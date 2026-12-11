@@ -1,7 +1,13 @@
 """Pure tests of the « plus » verifier decision layer and the interim owner-derived context classes (no audio)."""
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
+
+if importlib.util.find_spec("numpy") is None:   # only a missing numpy skips; any other import error still fails
+    raise unittest.SkipTest("numpy is not installed in this interpreter: run with the QA venv "
+                            "(/Users/Apple/Documents/AppDev/Flutter/teka_audio_qa_models/venv/bin/python -m unittest "
+                            "discover -s tests) where teka_audio_qa.plusverify's dependencies are installed")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from teka_audio_qa import pluscontext, plusverify as PV  # noqa: E402

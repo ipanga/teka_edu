@@ -290,6 +290,26 @@ def final_decide(pdir, plan, op):
         print("c%d final" % k, len(out), "eligible", sum(o["eligible"] for o in out))
 
 
+def textchange_spec(plan, adir, ref, new_text, reason, k):
+    """Coordinator-requested minimal rewording of one media id (marked for the educator gate, not decided here):
+    same media id, new text, fresh auto markup + current-rule request fix, ROUNDS[k] variation, no other override."""
+    by_sha, by_mid = pop_index()
+    row = next(r for r in jl(plan) if ref in r["refs"])
+    p = next((x for x in by_sha.get(row["sha256"], []) if x["key"] == ref), None) or {}
+    g, ro = RG.infer(ref)
+    item = {"row": row["sha256"], "ref": ref, "mediaId": ref.rsplit("@", 1)[0], "text": new_text,
+            "grade": p.get("grade") or g, "role": p.get("role") or ro, "date": p.get("date"), "month": p.get("month"),
+            "priority": row["priority"], "reasons": row.get("reasons", []),
+            "corrections": {"ipa": [], "pauseAfter": [], "pauseBefore": []}, "correctionsRefused": [],
+            "variation": ROUNDS[k], "evidenceSource": None, "problemWords": {},
+            "exhausted09a1": bool((row.get("regen") or {}).get("exhausted")),
+            "textChange": {"from": row["text"], "to": new_text, "reason": reason, "needsEducator": True}}
+    os.makedirs(adir, exist_ok=True)
+    Path(adir, "spec.json").write_text(json.dumps({"items": [item]}, ensure_ascii=False, indent=1) + "\n",
+                                       encoding="utf-8")
+    print("textchange round", k, ref)
+
+
 def decide(adir, plan, op, exhausted_override=None, write=True):
     rows = {r["sha256"]: r for r in jl(plan)}
     by_sha, by_mid = pop_index()
@@ -315,7 +335,8 @@ def decide(adir, plan, op, exhausted_override=None, write=True):
                         "criticalFinding": bool(e and any(f["severity"] == "critical" for f in e["findings"])),
                         "corrections": g.get("corrections"), "correctionsRefused": s.get("correctionsRefused"),
                         "requestFixes": g.get("requestFixes"), "problemWords": s.get("problemWords"),
-                        "variation": g.get("variation"), "seedBase": g.get("seedBase"), "settings": g.get("settings")})
+                        "variation": g.get("variation"), "seedBase": g.get("seedBase"), "settings": g.get("settings"),
+                        "text": g.get("text"), "textChange": s.get("textChange")})
     if not write:
         return out
     wjl(Path(adir, "decisions.jsonl"), out)
@@ -356,7 +377,8 @@ def finalize(out, plan, regen, op, delete_failed=False):
     for pr in sorted(out.glob("p*/reuse/adopted.jsonl")):
         for a in jl(pr):
             chosen[(a["row"], a["ref"])] = dict(a, origin="reuse")
-    for f in sorted(out.glob("p*/c[1-3]/decisions.jsonl")) + sorted(out.glob("p*/c[1-3]/decisions-final.jsonl")):
+    for f in (sorted(out.glob("p*/c[1-3]/decisions.jsonl")) + sorted(out.glob("p*/c[1-3]/decisions-final.jsonl")) +
+              sorted(out.glob("p*/textchange/c[1-3]/decisions.jsonl"))):
         for d in jl(f):
             all_dec.append(d)
     for d in sorted(all_dec, key=lambda d: (d["attempt"], 0 if d.get("final") else 1)):
@@ -374,6 +396,7 @@ def finalize(out, plan, regen, op, delete_failed=False):
                          "correction": {"overrides": d.get("corrections"), "refused": d.get("correctionsRefused"),
                                         "requestFixes": d.get("requestFixes"), "variation": d.get("variation"),
                                         "seedBase": d.get("seedBase"), "settings": d.get("settings")},
+                         "textChange": d.get("textChange"),
                          "newSha256": d["sha256"], "newRef": d["newRef"], "qaStatus": d["qaStatus"],
                          "policy20State": d["state"], "policy20Reasons": d["reasons"]})
     units_by_row = defaultdict(list)
@@ -409,10 +432,12 @@ def finalize(out, plan, regen, op, delete_failed=False):
             g, ro = RG.infer(u[1])
             mid, v = c["newRef"].rsplit("@", 1)
             media_add.append({"ref": c["newRef"], "mediaId": mid, "version": int(v), "sha256": c["sha256"],
-                              "file": c["file"], "replacesRef": ref, "replacesSha256": rsha, "text": row["text"],
+                              "file": c["file"], "replacesRef": ref, "replacesSha256": rsha,
+                              "text": c.get("text") or row["text"],
                               "grade": p.get("grade") or g, "role": p.get("role") or ro, "origin": c["origin"],
                               "attempt": c["attempt"], "state": c["state"], "reasons": c["reasons"],
-                              "ownerPolicy": oga["id"] if c["state"] == "OWNER_POLICY_ACCEPTED" else None})
+                              "ownerPolicy": oga["id"] if c["state"] == "OWNER_POLICY_ACCEPTED" else None,
+                              **({"textChange": c["textChange"]} if c.get("textChange") else {})})
         if not ok:
             last = sorted(mine, key=lambda d: d["attempt"])[-1] if mine else None
             reasons = (last or {}).get("reasons") or row.get("reasons", [])
@@ -439,7 +464,7 @@ def finalize(out, plan, regen, op, delete_failed=False):
     wjl(out / "exceptions.jsonl", exceptions)
     # results / plus for new bytes: correction attempts (fresh QA) + re-used attempts (recorded 09-A.1 evidence)
     items, plus = [], []
-    for p in sorted(out.glob("p*/c[1-3]/results.json")):
+    for p in sorted(out.glob("p*/c[1-3]/results.json")) + sorted(out.glob("p*/textchange/c[1-3]/results.json")):
         items += json.load(open(p, encoding="utf-8"))["items"]
         pp = p.parent / "plus-policy" / "plus-batch-decisions.jsonl"
         if pp.exists():
@@ -497,6 +522,8 @@ if __name__ == "__main__":
              a[a.index("--regen") + 1] if "--regen" in a else None)
     elif a[0] == "decide":
         decide(a[1], a[2], a[3], True if "--exhausted" in a else None)
+    elif a[0] == "textchange-spec":
+        textchange_spec(a[1], a[2], a[3], a[4], a[5], int(a[6]))
     elif a[0] == "final-decide":
         final_decide(a[1], a[2], a[3])
     elif a[0] == "finalize":
