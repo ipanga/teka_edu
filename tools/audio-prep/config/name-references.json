@@ -125,8 +125,20 @@
      }
     ]
    },
-   "status": "pending_owner",
-   "approval": null
+   "status": "approved",
+   "approval": {
+    "decision": "accepter",
+    "sha256": "54c10f346fd6e8eb5a6925be78d009f86ebd3abc7e87955431182babde22b2bc",
+    "exportSha256": "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce",
+    "import": "083-references-2026-12-10T18:47",
+    "listener": "Valery",
+    "role": "owner",
+    "at": "2026-12-10T18:45:23.084Z",
+    "playback": {
+     "plays": 3,
+     "passagePlays": 0
+    }
+   }
   },
   {
    "form": "Sara",
@@ -247,8 +259,20 @@
      }
     ]
    },
-   "status": "pending_owner",
-   "approval": null
+   "status": "approved",
+   "approval": {
+    "decision": "accepter",
+    "sha256": "3f005ade171ef665095c254379d657f47c7316e8149ac22831e2a20912071072",
+    "exportSha256": "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce",
+    "import": "083-references-2026-12-10T18:47",
+    "listener": "Valery",
+    "role": "owner",
+    "at": "2026-12-10T18:46:57.744Z",
+    "playback": {
+     "plays": 1,
+     "passagePlays": 0
+    }
+   }
   },
   {
    "form": "Nino",
@@ -368,8 +392,20 @@
      }
     ]
    },
-   "status": "pending_owner",
-   "approval": null
+   "status": "approved",
+   "approval": {
+    "decision": "accepter",
+    "sha256": "6d9c70e6ab94b851e16d4e67f3c7d8bd20f214bc019ff43c0fe9cdf2d1491325",
+    "exportSha256": "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce",
+    "import": "083-references-2026-12-10T18:47",
+    "listener": "Valery",
+    "role": "owner",
+    "at": "2026-12-10T18:47:02.945Z",
+    "playback": {
+     "plays": 1,
+     "passagePlays": 0
+    }
+   }
   },
   {
    "form": "Malia",
@@ -488,8 +524,31 @@
      }
     ]
    },
-   "status": "pending_owner",
-   "approval": null
+   "status": "approved",
+   "approval": {
+    "decision": "accepter",
+    "sha256": "28146a150b94158247647d913a01ea4c79de4ae1f1f2bd6266f1e7ad7b2ba977",
+    "exportSha256": "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce",
+    "import": "083-references-2026-12-10T18:47",
+    "listener": "Valery",
+    "role": "owner",
+    "at": "2026-12-10T18:47:07.312Z",
+    "playback": {
+     "plays": 1,
+     "passagePlays": 0
+    }
+   },
+   "ownerChoice": {
+    "value": "maljˈa",
+    "at": "2026-12-11T06:58:03.132Z",
+    "page": "references",
+    "build": "5370d5696942b7db",
+    "listener": "Valery",
+    "role": "owner",
+    "export": "teka-ecoute-09a-5370d5696942b7db-2026-12-11T06-58-32-907Z.json",
+    "exportSha256": "bbf1c994a83d7a8c300eaad44a92e5f4c03faf4c103cf2801f247f867de6570d",
+    "note": "owner choice [maljˈa] (synaeresis) over [maliˈa]; identical to the requested phonemes; a choice, not a playback event"
+   }
   },
   {
    "form": "Moïse",
@@ -603,8 +662,20 @@
      }
     ]
    },
-   "status": "pending_owner",
-   "approval": null
+   "status": "approved",
+   "approval": {
+    "decision": "accepter",
+    "sha256": "8668482c4069bd415f44a71e9980baa069e3fcf3837c72ced1445af8ae63ac9c",
+    "exportSha256": "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce",
+    "import": "083-references-2026-12-10T18:47",
+    "listener": "Valery",
+    "role": "owner",
+    "at": "2026-12-10T18:47:12.160Z",
+    "playback": {
+     "plays": 1,
+     "passagePlays": 0
+    }
+   }
   },
   {
    "form": "Lisa",
@@ -689,8 +760,20 @@
      }
     ]
    },
-   "status": "pending_owner",
-   "approval": null
+   "status": "approved",
+   "approval": {
+    "decision": "accepter",
+    "sha256": "6202c0ef834bfc123467c1d47dd90d11fcda2504b616ae381173563caf28814d",
+    "exportSha256": "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce",
+    "import": "083-references-2026-12-10T18:47",
+    "listener": "Valery",
+    "role": "owner",
+    "at": "2026-12-10T18:47:16.925Z",
+    "playback": {
+     "plays": 1,
+     "passagePlays": 0
+    }
+   }
   }
  ],
  "referenceRendersDir": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase083/speech/names",

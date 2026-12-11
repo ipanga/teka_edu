@@ -117,7 +117,12 @@ def classify_finding(f, *, name_forms=()):
             # approved dictionary name, request identical to the owner-accepted reference (0 changed requests,
             # p082.3 -> p083.1). Vowel-only edits are the merge with a neighbouring vowel (« Oka a », « Oka aligne »);
             # a consonant edit changes the name
-            if any((o[1] in CONSONANTS) or (o[2] in CONSONANTS) for o in _ops(f)):
+            ops = _ops(f)
+            if all(o[0] == "ins" and o[2] in SIBILANTS for o in ops):
+                # a short sibilant after the name before a pause (« Oka [z] ? »): the same documented cosmetic class
+                # as on ordinary words (and the known /s/-/z/ limitation of the phone check)
+                return "cosmetic", "cosmetic:name_trailing_sibilant"
+            if any((o[1] in CONSONANTS) or (o[2] in CONSONANTS) for o in ops):
                 return "defect", "defect:name_phone_gap"
             return "cosmetic", "cosmetic:name_vowel_merge"
         return "sound_form", "critical:sound_form"
