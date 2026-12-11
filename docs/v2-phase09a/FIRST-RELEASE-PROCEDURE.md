@@ -15,6 +15,26 @@ Authoritative texts this procedure orders (do not diverge from them): `deploy/ov
 `deploy/ovh/backup/README.md`; `deploy/ovh/backup/RECOVERY_RUNBOOK.md`; `docs/v2-phase08/readiness/ROLLOUT-PLAN.md`;
 `deploy/ovh/V2-RELEASE-GATES-PREPARED.md`.
 
+**Production targets (owner correction 2026-12-11; verified live 2026-12-11 by hostname, host key and database purpose).**
+Teka Edu runs ONLY on the OVHcloud pair below, which it shares with FootRDC, ActuRDC and SportRDC. The `~/.ssh/config`
+aliases `teka-rdc-*` (178.104.179.42, 167.233.50.242) belong to **Teka RDC, a separate project: never use them for Teka
+Edu.** Always connect with `-F /dev/null`, so that no alias or shared ControlPath can apply.
+
+| | Host | Public IP | WireGuard | User | Host key (ED25519) |
+|---|---|---|---|---|---|
+| W | `vps-fd370808` | 51.222.220.78 | 10.20.0.1 | ubuntu | `SHA256:ZlFiJ/bBIuRE6IdsgZcduexmnoSykVLWG460WbFzn1M` |
+| DB | `vps-34a67c11` | 51.222.220.79 | 10.20.0.2 | ubuntu | `SHA256:sxTzXdS6Roo4Fam6fVg58PnpeIe1ryFzBve/WFJbpuk` |
+
+```
+ssh -F /dev/null -i ~/.ssh/ovh_wordpress -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+    -o UserKnownHostsFile=~/.ssh/known_hosts -o ForwardAgent=no -o ClearAllForwardings=yes \
+    -o ControlMaster=no -o ControlPath=/Users/Apple/.ssh/cm-teka-edu-db-51.222.220.79 ubuntu@51.222.220.79
+```
+
+Before any change, check that `hostname` prints `vps-34a67c11` (DB) or `vps-fd370808` (W). Administration uses
+`sudo` (non-interactive for `ubuntu`) and `sudo -u postgres psql` (peer); root login is disabled. Production
+database: `teka_production`, owner `teka_migrator`, `database_purpose` = `canonical_production`.
+
 Notation: `W` = WEB VPS, `DB` = DB VPS, `MAC` = the owner's Mac. `ROOT=/srv/tootiye/production`,
 `T=$ROOT/kit-teka/teka-release.sh`, `D=$ROOT/kit-teka/teka-dbops.sh`. `<tag>` = the last migration tag of the release
 tree (merged Phase 09-A tree: `0032_v2_pilot_programme`; the preflight prints it as `treeFinalTag`). Counts below are

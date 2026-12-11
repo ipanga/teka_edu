@@ -46,7 +46,23 @@ watch it.
 
 ## A. Before the release candidate exists (possible now or soon)
 
-### 1. AUTH-ROLE: read-only preflight role (P §0b) — **NEXT**
+### 1. AUTH-ROLE: read-only preflight role (P §0b) — **EXECUTED 2026-12-11 16:40Z (owner password pending)**
+- **Target:** DB `vps-34a67c11` (51.222.220.79). The host was positively identified first; see
+  FIRST-RELEASE-PROCEDURE § Production targets.
+- **Evidence:** `teka_edu-evidence/phase09a2-prod/auth-role/` (10-precheck … 18-verify2) and `db-identity/`.
+- **Steps done:**
+  - `pg_hba.conf` backup `.bak-auth-role-20261211T163953Z` (sha 6969802f…);
+  - SQL `8175b288…` run, exit 0;
+  - HBA line 119, then reload with no restart: postmaster start is unchanged at 2026-12-10 06:44:23Z.
+- **Verified:**
+  - SELECT on the journal plus the 30 reference tables only;
+  - no write privilege, no owned object;
+  - no privilege on family, child, learner or auth tables;
+  - default read-only;
+  - attributes NOSUPERUSER, NOBYPASSRLS, CONNECTION LIMIT 2, member of `pg_read_all_stats`.
+- **Remaining:** the owner sets the password interactively, then a `select 1` connection test.
+- **Earlier wrong-target attempt:** two key-authentication attempts against the Teka RDC host 167.233.50.242 failed
+  before login. No command ran and nothing changed there (`auth-role/wrong-target-attempt/`).
 - **Scope:** on DB, as the `postgres` superuser through peer authentication, run the reviewed
   `provision-teka-preflight-role.sql`:
   - it creates one LOGIN role `teka_preflight`: NOSUPERUSER, NOBYPASSRLS, CONNECTION LIMIT 2, member of
