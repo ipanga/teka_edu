@@ -1,13 +1,19 @@
 """Risk-based automatic audio acceptance (owner directive 2026-12-11, Phase 09-A.1). Pure and deterministic: reads
 evidence records, never audio, never writes.
 
-Five states per audio file (sha256):
+Six states per audio file (sha256):
 
   HUMAN_ACCEPTED         a genuine human « accepter » with recorded in-page playback on these exact bytes (owner or
                          qualified reviewer slot, never pooled) and no later refusal by that slot
   AUTO_ACCEPTED          ordinary, non-critical audio whose complete automated evidence shows no consequential defect.
                          Publication eligibility ONLY: never a listening event, never pedagogical approval, rights
                          clearance or deployment authorization
+  OWNER_POLICY_ACCEPTED  2.0 (owner directive « final owner acceptance », 2026-12-11): a file that 1.x routed to a person
+                         only because of an inconclusive automated warning, a persistent UNCORROBORATED recognition
+                         disagreement, or pedagogically critical content whose automated evidence is clean. Covered by
+                         the owner's general approval of the critical queue (a POLICY decision recorded in
+                         rec["ownerGeneralApproval"]), after the applicable automated checks. Never a listening event,
+                         never pedagogical approval; publication-eligible
   HUMAN_REVIEW_REQUIRED  a genuinely critical exception: taught sound / minimal pair / letter / sound form, a human
                          « incertain », conflicting or unavailable automated evidence, a replacement of a refused
                          recording whose refusal cause is not automatically verifiable, or a defect that bounded
@@ -31,9 +37,23 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/1.2.1 (p09a1, 2026-12-11)"
-STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED", "BLOCKED")
-ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED")
+POLICY_VERSION = "teka-audio-acceptance/2.0.0 (p09a2, owner general approval 2026-12-11)"
+STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED",
+          "BLOCKED")
+ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED")
+
+# ---- 2.0 owner general approval: what it may resolve, and what it never resolves
+# persistent recognition disagreements that are a classifier limitation unless an INDEPENDENT check (the transcriber)
+# also flags a word of the file
+UNCORROBORATED_RESOLVABLE = {"defect:phone_ordinary_word", "defect:glide", "defect:phone_sensitive_word"}
+# inconclusive warnings / critical content with clean evidence that the general approval covers
+POLICY_RESOLVABLE_REASONS = {"evidence:plus_uncertain", "evidence:plus_conflict", "replacement:refused_original",
+                             "critical:phonics_target", "critical:letter_name", "critical:listening_required",
+                             "critical:registry"}
+# never resolved by the general approval: sounds automation cannot judge when they decide an assessment, human
+# doubts, missing evidence (critical:sound_form / phoneme_standin / human_track / phoneme registry are kept only in an
+# assessment context, see _assessment_sound)
+ASSESSMENT_SOUND_CODES = {"critical:sound_form", "critical:phoneme_standin", "critical:human_track"}
 
 # ------------------------------------------------------------------ French reasons (queue and reports)
 FR = {
@@ -45,6 +65,7 @@ FR = {
     "human:uncertain": "marqué « incertain » à l'écoute : décision humaine nécessaire",
     "human:slots_disagree": "accepté par une personne, jugé « incertain » par l'autre : décision nécessaire",
     "critical:human_track": "phonème isolé ou son réel : validation humaine obligatoire",
+    "owner_policy:general_approval": "couvert par l'approbation générale de la propriétaire (2026-12-11) après contrôles automatiques ; ce n'est pas une écoute",
     "evidence:unknown_finding": "constat automatique non reconnu par la règle : vérification humaine",
     "evidence:analysis_incomplete": "analyse automatique incomplète : vérification humaine",
     "critical:listening_required": "marqué « écoute obligatoire » dans la préparation du contenu",
@@ -407,6 +428,27 @@ def decide(rec):
         reasons.append("human:uncertain")
     if rec.get("regenFailedAllAttempts") and defects:
         return _out("BLOCKED", ["regen:failed_all_attempts"] + defects, notes, crit)
+    oga = rec.get("ownerGeneralApproval")
+    if defects and oga and rec.get("regenExhausted"):
+        # 2.0: a recognition disagreement that survived bounded regeneration, on an ordinary or a non-number / non-
+        # « plus » sensitive word, is a classifier limitation or a benign variant UNLESS the independent transcriber also
+        # flags THAT word (word-level corroboration: the word_* finding's expected word equals the phone finding's word)
+        asr_words = set()
+        for f in (ev or {}).get("findings") or []:
+            if str(f.get("category", "")).startswith("word_"):
+                asr_words |= {w.strip(".,;:!?«»'’").lower() for w in str(f.get("expected") or "").replace("’", "'").split()}
+        corroborated_codes = set()
+        for f in (ev or {}).get("findings") or []:
+            k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()))
+            if k == "defect" and code in UNCORROBORATED_RESOLVABLE:
+                w = _word(f).replace("’", "'")
+                if w in asr_words or w.split("'")[-1] in asr_words:
+                    corroborated_codes.add(code)
+        kept = [x for x in defects if x not in UNCORROBORATED_RESOLVABLE or x in corroborated_codes]
+        notes += ["owner_policy:resolved:" + x for x in defects if x not in kept]
+        defects = kept
+        if not defects:
+            notes.append("owner_policy:persistent_uncorroborated_finding")
     if defects:
         if rec.get("regenExhausted"):
             return _out("HUMAN_REVIEW_REQUIRED", ["regen:exhausted"] + defects, notes, crit)
@@ -419,9 +461,36 @@ def decide(rec):
     if rr and not (rr.get("refusalCause") == "plus" and pa == "ok"):
         reasons.append("replacement:refused_original")
     reasons += crit
+    if reasons and oga:
+        keep = []
+        for r in sorted(set(reasons)):
+            if r in POLICY_RESOLVABLE_REASONS and not (r == "critical:registry" and _phoneme_registry(rec)):
+                continue
+            if r in ASSESSMENT_SOUND_CODES and not _assessment_sound(rec):
+                continue
+            keep.append(r)
+        if not keep:
+            return _out("OWNER_POLICY_ACCEPTED", ["owner_policy:general_approval"],
+                        notes + ["owner_policy:resolved:" + r for r in sorted(set(reasons))], crit)
+        reasons = keep
     if reasons:
         return _out("HUMAN_REVIEW_REQUIRED", sorted(set(reasons)), notes, crit)
+    if any(n.startswith("owner_policy:") for n in notes):
+        return _out("OWNER_POLICY_ACCEPTED", ["owner_policy:general_approval"], notes, crit)
     return _out("AUTO_ACCEPTED", ["auto:no_consequential_finding"], notes, crit)
+
+
+def _phoneme_registry(rec):
+    return any(it.get("registry") == "phoneme" for it in rec.get("items") or [])
+
+
+def _assessment_sound(rec):
+    """A sound form / phoneme stand-in that the child must judge: a scored activity (not guided practice), a role that
+    presents the stimulus (not the « Bravo » / « recommencer » feedback). Automation cannot judge these sounds."""
+    for it in rec.get("items") or []:
+        if it.get("activityKind") in SCORED_KINDS and it.get("role") != "positive":
+            return True
+    return not (rec.get("items") or [])
 
 
 def _out(state, reasons, notes, crit, slot=None):

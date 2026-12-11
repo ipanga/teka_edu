@@ -104,8 +104,16 @@ def load_reports(path):
     return out, {"file": str(path), "sha256": hashlib.sha256(b).hexdigest()}
 
 
-def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV, corrections=None, media_add=()):
+def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV, corrections=None, media_add=(),
+        owner_policy=None):
     ev = Path(ev)
+    oga = None
+    if owner_policy:
+        ob = Path(owner_policy).read_bytes()
+        od = json.loads(ob)
+        if od.get("schema") != "teka-v2-owner-policy-decision/1" or od.get("decidedBy") != "owner":
+            raise SystemExit("refused: --owner-policy is not an owner policy decision record")
+        oga = {"id": od["id"], "file": str(owner_policy), "sha256": hashlib.sha256(ob).hexdigest()}
     reports, rep_meta = load_reports(corrections)
     if rep_meta is None:
         rep_meta = {"file": None, "note": "no corrections ledger given (explicit --no-corrections)"}
@@ -232,7 +240,7 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
                "regenFailedAllAttempts": (any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]
                                                if it.get("kind") not in ("regen_09a1", "pm_version")) or bool(rs.get("failedAllAttempts"))),
                "regenExhausted": bool(rs.get("exhausted")), "nameForms": NAME_FORMS,
-               "reports": reports.get(sha, [])}
+               "reports": reports.get(sha, []), "ownerGeneralApproval": oga}
         d = AA.decide(rec)
         prio = min([PRIORITY.get(c, 9) for c in d["critical"]] or [9])
         out_files.append({
@@ -253,7 +261,7 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
     rep_meta = dict(rep_meta or {}, buildInputs={      # fix check N2: every input that changes the result, hashed
         "regenState": _m(regen_state) if regen_state else None,
         "mediaAdd": [_m(p) for p in media_add or ()], "plus": [_m(p) for p in plus_extra or ()],
-        "evidence": [_m(p) for p in evidence or ()]})
+        "evidence": [_m(p) for p in evidence or ()], "ownerPolicy": oga})
     return finish(out, out_files, ev_meta, export_meta, pm, pilot_manifest, rep_meta)
 
 
@@ -317,8 +325,10 @@ def main(argv=None):
     g.add_argument("--corrections", help="corrections-ledger.json (teka-v2-audio-corrections-ledger/1)")
     g.add_argument("--no-corrections", action="store_true", help="explicitly: no ledger exists yet (recorded)")
     ap.add_argument("--media-add", action="append", default=[])
+    ap.add_argument("--owner-policy", help="owner policy decision record (teka-v2-owner-policy-decision/1); policy 2.x")
     a = ap.parse_args(argv)
-    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest, corrections=a.corrections, media_add=a.media_add)
+    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest, corrections=a.corrections, media_add=a.media_add,
+                 owner_policy=a.owner_policy)
     print(json.dumps({"totals": doc["totals"], "reasons": doc["reasonCountsShipping"], "queue": len(q["items"])},
                      ensure_ascii=False, indent=1))
 

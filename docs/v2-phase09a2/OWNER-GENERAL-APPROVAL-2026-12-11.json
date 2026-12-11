@@ -1,0 +1,11 @@
+{
+ "schema": "teka-v2-owner-policy-decision/1",
+ "id": "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11",
+ "decidedBy": "owner",
+ "date": "2026-12-11",
+ "source": "Owner directive « TEKA EDU V2 — FINAL OWNER ACCEPTANCE DIRECTIVE AND IMMEDIATE PRODUCTION PRIORITY », given in the Claude Code session of 2026-12-11 (condensed copy: teka_edu-evidence/phase09a1/ORDER-09A2.md)",
+ "decision": "General owner approval of the critical listening queue, subject to the automated quality controls and to the resolution of genuinely consequential defects. Audio comparisons and pronunciation references approved. Versioned post-publication audio and content corrections approved as the permanent approach. The owner will not manually validate the queued recordings and is not to be asked again.",
+ "nature": "POLICY decision. Not a listening event, not playback evidence, not a per-file human review, not qualified educational approval, not rights clearance, not a production authorization.",
+ "neverOverrides": ["confirmed critical defects", "credible evidence of significant pronunciation errors", "missing or substituted words affecting meaning", "incorrect numbers", "persistent consequential defects after bounded correction", "uncertain sounds that directly determine an assessment", "missing authentic sound recordings", "human refusals or doubts", "missing automated evidence"],
+ "appliesTo": "every audio file evaluated with policy teka-audio-acceptance/2.x, now and for future content"
+}
