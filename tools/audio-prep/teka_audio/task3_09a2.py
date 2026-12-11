@@ -34,8 +34,10 @@ LIAISON_PAUSE_MS = 80
 VOWELS = set("aeiouyɛɔøœəɑ") | {"ɑ̃", "ɔ̃", "ɛ̃", "œ̃"}
 
 
-def apply_pause(mk, surface, ms, where="after"):
-    """Explicit {pause:ms} before/after the ONE untagged occurrence of `surface` (or of its {ipa:…|surface} tag)."""
+def apply_pause(mk, surface, ms, where="after", every=False, occurrence=None):
+    """Explicit {pause:ms} before/after the ONE untagged occurrence of `surface` (or of its {ipa:…|surface} tag);
+    every=True: at EVERY occurrence; occurrence=k: only the k-th (0-based) occurrence (09-A.2 TASK 4: a counted number
+    word that occurs more than once)."""
     parts = re.split(r"(\{[^{}]*\})", mk)
     hits = []
     pat = re.compile(r"(?<![\w’'-])%s(?![\w’'-])" % re.escape(surface))
@@ -46,16 +48,32 @@ def apply_pause(mk, surface, ms, where="after"):
             continue
         for m in pat.finditer(p):
             hits.append((i, m))
-    if len(hits) != 1:
+    if occurrence is not None:
+        if occurrence >= len(hits):
+            return mk, False
+        hits = [hits[occurrence]]
+    elif not hits or (len(hits) != 1 and not every):
         return mk, False
-    i, m = hits[0]
     tag = "{pause:%d}" % int(ms)
-    if m is None:
-        parts[i] = (parts[i] + tag) if where == "after" else (tag + parts[i])
-    else:
-        a, b = m.start(), m.end()
-        parts[i] = parts[i][:b] + tag + parts[i][b:] if where == "after" else parts[i][:a] + tag + parts[i][a:]
+    for i, m in reversed(hits):          # right to left: earlier offsets in the same part stay valid
+        if m is None:
+            parts[i] = (parts[i] + tag) if where == "after" else (tag + parts[i])
+        else:
+            a, b = m.start(), m.end()
+            parts[i] = parts[i][:b] + tag + parts[i][b:] if where == "after" else parts[i][:a] + tag + parts[i][a:]
     return "".join(parts), True
+
+
+def apply_ipa_every(mk, surface, ipa, occurrence=None):
+    """{ipa:…|surface} on EVERY untagged occurrence of `surface`, or only the k-th one (counted number words)."""
+    parts = re.split(r"(\{[^{}]*\})", mk)
+    pat = re.compile(r"(?<![\w’'-])%s(?![\w’'-])" % re.escape(surface))
+    hits = [(i, m) for i, p in enumerate(parts) if not p.startswith("{") for m in pat.finditer(p)]
+    if occurrence is not None:
+        hits = hits[occurrence:occurrence + 1]
+    for i, m in reversed(hits):
+        parts[i] = parts[i][:m.start()] + "{ipa:%s|%s}" % (ipa, surface) + parts[i][m.end():]
+    return "".join(parts), bool(hits)
 
 
 def stressed(ipa):
@@ -122,12 +140,14 @@ def make_plan(spec_path, out, attempt, ev="/ev", content="/content/v2"):
         corr = it.get("corrections") or {}
         applied, refused = [], []
         for c in corr.get("ipa", []):
-            mk2, ok = apply_ipa(mk, c["surface"], c["ipa"])
+            mk2, ok = apply_ipa_every(mk, c["surface"], c["ipa"], c.get("occurrence")) \
+                if (c.get("every") or c.get("occurrence") is not None) else apply_ipa(mk, c["surface"], c["ipa"])
             (applied if ok else refused).append(dict(c, kind="ipa"))
             mk = mk2 if ok else mk
         for where in ("Before", "After"):
             for c in corr.get("pause" + where, []):
-                mk2, ok = apply_pause(mk, c["surface"], c["ms"], where.lower())
+                mk2, ok = apply_pause(mk, c["surface"], c["ms"], where.lower(), c.get("every", False),
+                                      c.get("occurrence"))
                 (applied if ok else refused).append(dict(c, kind="pause" + where))
                 mk = mk2 if ok else mk
         if strip(mk) != it["text"]:
