@@ -79,10 +79,13 @@ Applies to Sept 2026 – Jan 2027, every new month, the pilot and every later co
 4. REGENERATION_REQUIRED: targeted correction (current rules, markup override where the request is wrong), bounded
    regeneration (≤ 3 attempts, new versions `id@n+1`, never overwrite), re-verification of the new bytes, then the
    engine decides again. Still defective after the bound → HUMAN_REVIEW_REQUIRED.
-5. Freeze the candidate manifest, then build the critical-only queue (deduplicated, prioritized, with the exact reason)
-   and listen to it on the critique page. Ordinary narration is never put in a mandatory listening queue; optional audit
-   samples are allowed.
-6. Release only lessons whose every audio file is HUMAN_ACCEPTED or AUTO_ACCEPTED in the frozen state (audio gate);
+5. Freeze the candidate manifest, then build the exception list with `--owner-policy
+   docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json` (policy 2.x, owner decision 2026-12-11, permanent): inconclusive
+   warnings and clean critical content are covered by the owner's general approval (`OWNER_POLICY_ACCEPTED`); only
+   genuinely consequential unresolved items remain, each with reason, expected form, evidence and proposed correction.
+   Do not send listening queues to the owner; correct, replace or exclude the activity/lesson instead.
+6. Release only lessons whose every audio file is HUMAN_ACCEPTED, AUTO_ACCEPTED or OWNER_POLICY_ACCEPTED in the frozen state
+   (audio gate, enforced by the signed publication operator);
    lessons with open items are excluded, not blocking. AUTO_ACCEPTED is publication eligibility only: educator, rights,
    owner acceptance and the production authorizations remain separate.
 7. After release, defects are reported on the corrections page; an open report blocks the bytes and starts step 4; the
