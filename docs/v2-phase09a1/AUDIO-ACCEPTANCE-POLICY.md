@@ -1,4 +1,4 @@
-# Risk-based audio acceptance: policy teka-audio-acceptance/1.1.0
+# Risk-based audio acceptance: policy teka-audio-acceptance/1.2.0
 
 Owner directive of 2026-12-11. This document is binding for Sept 2026 – Jan 2027, the pilot, every later month and every correction. It supersedes exhaustive manual listening, the 351-file pilot listening queue and the Phase 08.3 sampling proposal.
 
@@ -88,49 +88,55 @@ The owner accepts these minor residual prosody and pronunciation imperfections i
 
 ## 5. Measured performance (labelled Phase 08 material; no listening, no model run)
 
-The measurement agent ran version 1.0.0 against the committed blob 74188e7: `phase09a1/measure/` (results sha `5d38bf3c…`). The coordinator then swept classes for 1.1.0: `tools/audio-qa/scripts/sweep_autoaccept_classes_09a1.py`, with results in `phase09a1/measure-1.1/`.
+Sources (all stored):
 
-The sweep covers the controlled, risk1 and risk2 narration sets: 515 injected defects and 340 clean renders. It uses kind « other », so the « plus » rule is isolated.
+- **Version 1.0.0** was measured by the MEASURE stream at commit 74188e7. Results: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/measure/results.json` (sha `5d38bf3c…`). The run used kind `current`, with « plus » evidence where it exists.
+- **Version 1.2.0** was measured by the class sweep. The sweep script is `tools/audio-qa/scripts/sweep_autoaccept_classes_09a1.py`, with policy `autoaccept.py` sha `8022c468…` at commit be52ff11. Its saved output, row cache and receipt are in `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/measure-1.2/`. The sweep runs on kind `other`, so the old-render « plus » rule is isolated. Its rows are loaded through `measure_autoaccept_09a1.py` (branch claude/v2-p09a1-review, 8ffce7b; thresholds e75f22f9).
+- `measure-1.1/` holds an intermediate draft (commit cef89fe, all phone classes). It is superseded and not cited below.
 
-| Version | Injected defects auto-accepted (false acceptance) | Clean renders auto-accepted |
+Both runs cover the controlled, risk1 and risk2 narration sets: 515 injected defects and 340 clean renders.
+
+| Version | Injected defects AUTO_ACCEPTED (false acceptance) | Clean renders AUTO_ACCEPTED |
 |---|---|---|
-| 1.0.0 | 243/515 (47 %) | 279/340 (82 %) |
-| 1.1.0 | 131/515 (25 %) | 221/340 (65 %) |
-| all phone edits on ordinary words | 66/515 (13 %) | 128/340 (38 %) |
+| 1.0.0 (MEASURE run) | 285/515 (55 %) | 296/340 (87 %) |
+| 1.2.0 (shipped classes: nasal/oral + consonant edits) | 130/515 (25 %) | 220/340 (65 %) |
+| every phone-edit class on ordinary words (not shipped) | 66/515 (13 %) | 127/340 (37 %) |
 
-Each class was measured on its own, against a baseline of 240 accepted defects and 279 accepted clean renders:
+Each class was measured on its own, against the sweep baseline of 238 accepted defects and 278 accepted clean renders:
 
 | Class | Defects caught | Clean renders flagged | Decision |
 |---|---:|---:|---|
-| nasal/oral | 31 | 15 | in 1.1.0 |
-| consonant deletion | 39 | 14 | in 1.1.0 |
-| consonant substitution | 24 | 12 | in 1.1.0 |
-| consonant insertion | 36 | 20 | in 1.1.0 |
-| vowel quality | 65 | 68 | excluded: catches defects at a lower rate (13 %) than it flags clean renders (20 %) |
-| inserted /s z/ | 52 | 70 | excluded: the documented parasitic-/s/ limit |
+| nasal/oral | 30 | 15 | shipped |
+| consonant deletion | 39 | 14 | shipped |
+| consonant substitution | 24 | 12 | shipped |
+| consonant insertion | 36 | 20 | shipped |
+| vowel quality | 64 | 68 | not shipped: catches 12 % of defects but flags 20 % of clean renders |
+| inserted /s z/ | 52 | 70 | not shipped: the documented parasitic-/s/ limit |
 
-Still accepted under 1.1.0 (known residual risk):
+**Still accepted under 1.2.0** (the residual risk the owner accepted for ordinary narration; see `sweep-output.txt` for every kind):
 
-- prosody: drop_pause 19/26, rate 41/54;
-- oral-vowel substitutions (risk1 oral_vowel 17/22);
-- num_final_s 13/21;
-- old_rules 9/11;
-- drop_oblig_liaison 6/22.
+- prosody: drop_pause, rate_fast, rate_slow;
+- vowel substitutions (risk1 oral_vowel);
+- num_final_s;
+- old_rules;
+- part of drop_oblig_liaison and add_forbidden_liaison.
 
-Always caught (0 accepted):
+**Caught on every injected file:** clip, truncate, repeat_word, wrong_number, silence_gap.
 
-- clip, truncate, repeat_word, wrong_number, silence_gap;
-- drop_word (1/28 accepted);
-- owner-rejected files (0/7; the confidence interval is wide, [0, 0.41]).
+**Nearly always caught:**
 
-Validity limits:
+- drop_word: 1/28 accepted, because « Oka » was dropped;
+- the owner-rejected files in the MEASURE run: 0/7 accepted (CI [0, 0.41]).
 
-- The injections are single, deliberate edits. Some of them, such as prosody changes, may be acceptable to a listener.
+**Validity limits:**
+
+- The injections are single, deliberate edits; some, such as prosody, may be acceptable to a listener.
 - The calibration sets were seen during 08 tuning.
 - Risk set 2 was read by the policy author.
 - Critical-content routing cannot be exercised on calibration items, because they have no role, objective or registry.
+- The 1.2.0 changes made after the independent review (confirmed name words, critical content, fail-closed evidence) only add routing to a person or to regeneration. In the sweep they move one defect and one clean render.
 
-These are measurements of discrimination, not owner judgments. The 1.1.0 classes were chosen on the measured discrimination of each class, not to reach a target percentage.
+These are measurements of discrimination, not owner judgments. The shipped classes were chosen on the discrimination of each class, not on a target percentage.
 
 ## 6. Workflow
 
