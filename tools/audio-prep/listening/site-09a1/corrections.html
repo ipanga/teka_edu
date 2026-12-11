@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Teka : signaler un problème audio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="controle.css">
+<link rel="stylesheet" href="verification.css">
+<link rel="stylesheet" href="ecoute-09a1.css">
+</head>
+<body data-page="corrections">
+<a class="skip" href="#lesson">Aller à la leçon</a>
+<header class="top">
+  <p class="banner banner--warn">Signaler un problème ne demande pas d’écoute complète : un signalement BLOQUE le fichier
+    jusqu’à une nouvelle version vérifiée ; il n’accepte jamais rien. Aucun agent n’a écouté ces fichiers.</p>
+  <h1>Signaler un problème audio</h1>
+  <nav class="nav" aria-label="Pages">
+    <a href="index.html">Accueil</a>
+    <a href="critique.html">Écoute critique</a>
+    <a href="corrections.html" aria-current="page">Signaler un problème audio</a>
+  </nav>
+  <div class="who">
+    <label>Votre nom <input id="listener" type="text" autocomplete="off"></label>
+  </div>
+  <div class="filters">
+    <label>Leçon <select id="lesson-select"></select></label>
+    <label>Rechercher (référence, sha256 ou texte) <input id="search" type="search" autocomplete="off"></label>
+  </div>
+  <ul id="search-results" class="spans" aria-live="polite"></ul>
+  <div class="actions">
+    <button type="button" id="export-json" class="btn">Exporter mes signalements (JSON)</button>
+    <a class="btn btn--quiet" href="#reports">Voir les signalements</a>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</header>
+<main>
+  <section id="lesson" tabindex="-1" aria-live="polite"></section>
+  <section id="reports" aria-labelledby="rep-h">
+    <h2 id="rep-h">Signalements</h2>
+    <p class="status" id="rep-count"></p>
+    <div class="tablewrap"><table class="status-table" id="rep-table"></table></div>
+    <h3>Signalements déjà importés (registre)</h3>
+    <div class="tablewrap"><table class="status-table" id="ledger-table"></table></div>
+  </section>
+</main>
+<footer class="foot"><p>Page locale, sans réseau. Construction <span id="build"></span> · état d’acceptation
+  <span id="state-sha" class="sha"></span>.</p></footer>
+<script src="data-corrections-09a1.js"></script>
+<script src="corrections-09a1.js"></script>
+</body>
+</html>
