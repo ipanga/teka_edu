@@ -28,7 +28,7 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/1.0.0 (p09a1, 2026-12-11)"
+POLICY_VERSION = "teka-audio-acceptance/1.1.0 (p09a1, 2026-12-11)"
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED", "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED")
 
@@ -53,6 +53,11 @@ FR = {
     "defect:plus_fail": "« plus » mal prononcé selon le vérificateur dédié",
     "defect:plus_old_render": "« plus » rendu avant la règle contextuelle (cause connue de refus) : à régénérer avec la règle",
     "defect:name_phone_gap": "prénom prononcé autrement que la référence approuvée",
+    "defect:phone_ordinary_word": "son d'un mot courant différent de la prononciation attendue (consonne, voyelle ou son ajouté)",
+    "defect:phone_sensitive_word": "son d'un mot sensible différent de la prononciation attendue",
+    "defect:number_vowel": "voyelle d'un nombre différente (risque de mauvais nombre)",
+    "defect:glide": "semi-voyelle [j]/[w]/[ɥ] perdue ou ajoutée",
+    "defect:signal_review": "silence anormal au milieu, début ou fin coupés",
     "critical:registry": "son enseigné (phonème, syllabe, lettre, onomatopée, paire minimale, mot isolé)",
     "critical:sound_form": "forme sonore (imitation, onomatopée, syllabe épelée) que l'automate ne sait pas juger",
     "critical:letter_name": "nom de lettre enseigné",
@@ -71,7 +76,25 @@ NUM_FINAL_UNRELIABLE = {"six", "dix"}          # CALIBRATION: num_final_s 21/21 
 SIBILANTS = {"s", "z"}
 CONSONANTS = set("bcdfgklmnpqrstvzʁʃʒɲŋ") | {"ʁ", "ʃ", "ʒ", "ɲ", "ŋ", "ɡ"}
 SIGNAL_CATS = {"format", "clipping", "loudness", "edges", "click", "silence", "truncation"}
-COSMETIC_CATS = {"pause_missing", "rate", "click", "loudness", "glide", "unreliable_category"}
+COSMETIC_CATS = {"pause_missing", "rate", "click", "loudness", "unreliable_category"}
+SIGNAL_REVIEW_DEFECTS = {"unexpected_silence", "truncation"}
+# French vowel pairs whose alternation is accepted variation (mid-vowel neutralisation, schwa colouring, [a]/[ɑ], [ɛ̃]/[œ̃])
+EQUIV_VOWELS = [{"e", "ɛ"}, {"o", "ɔ"}, {"ø", "œ", "ə"}, {"a", "ɑ"}, {"ɛ̃", "œ̃"}]
+
+
+def _substantive(ops):
+    """1.1.0 (MEASURE run 2026-12-11, phase09a1/measure: 1.0.0 auto-accepted 285/522 injected defects, mostly
+    single-phone edits on ordinary words such as « chat » [ʃo]): an edit is substantive unless it is an equivalent-vowel
+    alternation or a schwa insertion/deletion."""
+    out = []
+    for o in ops:
+        op, a, b = o
+        if op == "sub" and any(a in g and b in g for g in EQUIV_VOWELS):
+            continue
+        if op in ("ins", "del") and (b if op == "ins" else a) == "ə":
+            continue
+        out.append(o)
+    return out
 
 
 def _rules(f):
@@ -131,6 +154,12 @@ def classify_finding(f, *, name_forms=()):
         # severity review/human: transcription only, NOT confirmed by phones (« non confirmé »). Recogniser doubt:
         # names split by the transcriber, homophones. Not consequential by itself.
         return "cosmetic", "cosmetic:asr_only_word"
+    if cat in SIGNAL_REVIEW_DEFECTS:
+        # a gap longer than every accepted pause, a clipped start or end: cheap to regenerate, audible to a child
+        return "defect", "defect:signal_review"
+    if cat == "glide":
+        # CALIBRATION glide_drop 22/22 on target (9/22 clean renders also flagged): regeneration, not a person
+        return ("defect", "defect:glide") if _substantive(_ops(f)) or not _ops(f) else ("cosmetic", "cosmetic:glide_equiv")
     if cat in COSMETIC_CATS:
         # review-severity signal/prosody findings are within the 08.1 FAIL margins (fail ones are « critical »);
         # glide: 9/22 clean renders flagged (CALIBRATION) -> not a defect signal; unreliable_category is routing,
@@ -143,9 +172,11 @@ def classify_finding(f, *, name_forms=()):
         if meas.get("requestOk") is False:
             return "defect", "defect:request_wrong"
         if not meas.get("sensitive"):
-            # an ordinary word the transcriber heard correctly; a single aligner deviation (incl. the frequent short
-            # sibilant before a pause, « coquillages [z] . Écoute ») is the documented cosmetic class
-            return "cosmetic", "cosmetic:phone_ordinary_word"
+            # 1.1.0: a substantive phone edit on an ordinary word (consonant, non-equivalent vowel, nasal/oral, inserted
+            # sibilant) goes to bounded regeneration; a new render either clears it or keeps it (then a person decides)
+            if _substantive(ops):
+                return "defect", "defect:phone_ordinary_word"
+            return "cosmetic", "cosmetic:phone_equivalent_variant"
         if any(r.startswith("LR-PLUS") for r in rules):
             return "plus", "plus:phone_finding"
         if any(r.startswith("LR-LETTER") for r in rules):
@@ -154,16 +185,21 @@ def classify_finding(f, *, name_forms=()):
         if any(r.startswith("LR-NUM") for r in rules):
             if w in NUM_FINAL_UNRELIABLE and fc and all((o[1] or o[2]) in SIBILANTS for o in fc):
                 return "limitation", "limitation:num_final_s"
-            return ("defect", "defect:number_final") if fc else ("cosmetic", "cosmetic:number_vowel")
+            if fc:
+                return "defect", "defect:number_final"
+            return ("defect", "defect:number_vowel") if _substantive(ops) else ("cosmetic", "cosmetic:number_equivalent_vowel")
         if any(r.startswith("LR-LIAISON-OBLIG") or r == "LR-T-EUPHONIQUE" for r in rules):
-            if any(o[0] == "del" and o[1] in CONSONANTS for o in ops):
+            # 1.1.0: a dropped OR substituted liaison consonant (« des » z->ʁ, « sans » z->t)
+            if any((o[0] == "del" and o[1] in CONSONANTS) or (o[0] == "sub" and o[1] in CONSONANTS) for o in ops):
                 return "defect", "defect:liaison_obligatory_missing"
         if any(r.startswith("LR-LIAISON-FORBIDDEN") and r != "LR-LIAISON-FORBIDDEN-PUNCT" for r in rules):
             if any(o[0] == "ins" and o[2] in CONSONANTS for o in ops):
                 return "defect", "defect:liaison_forbidden_added"
         if any(r.startswith(("LR-HOMOGRAPH", "LR-SILENT")) for r in rules) and fc:
             return "defect", "defect:homograph_reading"
-        return "cosmetic", "cosmetic:phone_sensitive_word_non_reading"
+        if _substantive(ops):
+            return "defect", "defect:phone_sensitive_word"
+        return "cosmetic", "cosmetic:phone_sensitive_word_equivalent"
     return "cosmetic", "cosmetic:other:" + str(cat)
 
 

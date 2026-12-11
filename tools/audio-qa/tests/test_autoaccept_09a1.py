@@ -37,15 +37,30 @@ class OrdinaryAudio(unittest.TestCase):
         self.assertNotIn("human:accepted", d["reasons"])
 
     def test_cosmetic_findings_do_not_route_to_a_person(self):
-        fs = [F("pause_missing"), F("rate"), F("click"), F("glide"), F("unreliable_category"),
+        fs = [F("pause_missing"), F("rate"), F("click"), F("unreliable_category"),
               F("word_substituted", reason="mot remplacé selon la transcription seule (non confirmé)"),
-              F("liaison", expected="coquillages /kokijaʒ/", observed=[["ins", None, "z"]],
+              F("phone_added", expected="petite /pətit/", observed=[["ins", None, "ə"]],
                 measurements={"sensitive": False, "requestOk": True}),
               F("phone_substituted", expected="deux /dø/", observed=[["sub", "ø", "ə"]],
                 measurements={"sensitive": False, "requestOk": True})]
         d = AA.decide(rec(fs))
         self.assertEqual(d["state"], "AUTO_ACCEPTED")
-        self.assertIn("cosmetic:phone_ordinary_word", d["notes"])
+        self.assertIn("cosmetic:phone_equivalent_variant", d["notes"])
+
+    def test_substantive_phone_edit_on_an_ordinary_word_regenerates(self):
+        # MEASURE 2026-12-11: 1.0.0 accepted « chat » [ʃo]; 1.1.0 sends it to bounded regeneration
+        for ops in ([["sub", "a", "o"]], [["del", "ʁ", None]], [["sub", "ɑ̃", "a"]], [["ins", None, "z"]]):
+            f = F("phone_substituted", expected="chat /ʃa/", observed=ops, measurements={"sensitive": False, "requestOk": True})
+            self.assertIn("defect:phone_ordinary_word", AA.decide(rec([f]))["reasons"], ops)
+
+    def test_glide_loss_and_signal_gap_regenerate(self):
+        self.assertIn("defect:glide", AA.decide(rec([F("glide", observed=[["del", "j", None]])]))["reasons"])
+        self.assertIn("defect:signal_review", AA.decide(rec([F("unexpected_silence")]))["reasons"])
+
+    def test_substituted_obligatory_liaison_consonant_regenerates(self):
+        f = F("liaison", expected="des /dez/", observed=[["sub", "z", "ʁ"]], measurements=SENS,
+              reason="x (mot sensible : LR-LIAISON-OBLIG-DET)")
+        self.assertIn("defect:liaison_obligatory_missing", AA.decide(rec([f]))["reasons"])
 
     def test_six_dix_final_s_is_a_documented_limitation_not_a_defect(self):
         f = F("phone_missing", expected="six /sis/", observed=[["del", "s", None]], measurements=SENS,
