@@ -34,6 +34,24 @@ ChatGPT/Codex task); no paid service without explicit authorization.
   decided from blind listening and real-device tests. No full-library conversion or regeneration before owner
   acceptance and rights clearance.
 
+## Risk-based audio acceptance (owner directive 2026-12-11, binding)
+
+- Exhaustive manual listening of ordinary narration is no longer required. Ordinary, non-critical audio that passes
+  the automated checks is AUTO_ACCEPTED for publication eligibility; the owner accepts minor residual prosody or
+  pronunciation imperfections in such audio, corrected later through versioned updates.
+- Automated checks: words (transcription confirmed by phones), phones in context, numbers and ordinals, approved names,
+  mandatory and forbidden liaisons, final consonants, « plus » / tous / six / dix / huit / fils and other sensitive
+  words, signal (silence, truncation, saturation, loudness, rate) and integrity (sha256, version identity). A correct
+  transcription alone never proves pronunciation.
+- Human listening is reserved for critical exceptions: taught phonemes, syllables and letters; minimal pairs and sound
+  discrimination; authentic sounds used for assessment; pronunciation that decides the answer; defects automation
+  cannot resolve; disagreeing checks; refused recordings without an acceptable replacement; missing automated evidence.
+- Known defects are corrected first by targeted, bounded regeneration. Known classifier limits stay documented (short
+  parasitic /s/, /s/ vs /z/, six/dix finals, « plus » outside its dedicated verifier).
+- States HUMAN_ACCEPTED / AUTO_ACCEPTED / HUMAN_REVIEW_REQUIRED / REGENERATION_REQUIRED / BLOCKED are bound to sha256.
+  AUTO_ACCEPTED is never a listening event and never pedagogical approval, rights clearance or deployment authorization.
+  Unplayed human decisions are never counted as listening. Details: `docs/v2-phase09a1/AUDIO-ACCEPTANCE-POLICY.md`.
+
 ## Owner pronunciation decisions (2026-12-08, binding)
 
 - **Phonological awareness: say the phoneme, not the letter name.** CH in « chat » = /ʃ/. « cé, ache » only when the

@@ -53,8 +53,9 @@ Applies to every narrated clip of a month package, before any listening session.
    symbol, a dropped symbol or a discarded override stops the render.
 5. **Known model artefacts.** A phrase-final [ply] is written `plyː` (the siwis voice adds an [s] to a bare final [ply]).
    New artefacts found by the verifier go into the rule registry with a test.
-6. **Verification order.** Automated acoustic verification (verifier stream) → human French listening → owner
-   decision. Each step is bound to the exact sha256. An acceptance never transfers to a regenerated file.
+6. **Verification order.** Automated verification (QA decider + « plus » verifier) → risk-based acceptance
+   (`teka_audio_qa/autoaccept.py`) → human listening ONLY for the critical-exception queue → owner decision on those.
+   Each step is bound to the exact sha256. An acceptance never transfers to a regenerated file.
 7. **Corrections.** Only affected items are regenerated, as new versions (`id@n+1`, a unique version per attempt, ≤ 2
    attempts). Identical requests are grouped. Historical files are never overwritten (`teka_audio.selective`,
    `teka_audio.versions`).
@@ -62,15 +63,27 @@ Applies to every narrated clip of a month package, before any listening session.
    `config/plus-owner-statements.json` (or the matching fixture file) and tested.
    Owner inconsistencies are asked back as questions, not encoded as rules.
 
-## Monthly audio acceptance (Phase 08.3 proposal; owner + qualified reviewer approval pending)
+## Monthly audio acceptance (owner directive 2026-12-11, binding; supersedes the 08.3 sampling proposal)
 
-Applies to each new month (February 2027 onward) once approved. Source: `docs/v2-phase08.3/RISK-BASED-AUDIO-ACCEPTANCE.md`, `OWNER-LISTENING-PLAN.md` §4.
+Applies to Sept 2026 – Jan 2027, every new month, the pilot and every later correction. Policy and evidence:
+`docs/v2-phase09a1/AUDIO-ACCEPTANCE-POLICY.md`; engine `tools/audio-qa/teka_audio_qa/autoaccept.py`; builder
+`tools/audio-qa/scripts/acceptance_state_09a1.py`; release gate `scripts/v2/release-candidate/audio_acceptance_gate.py`.
 
-1. Generate with the TEKA speech engine (phoneme control, rule registry, « plus » policy); record request, phoneme ids and provenance for every file.
-2. Dedupe by sha256; reuse an earlier human decision only if bytes, text, role and request are unchanged (`speech_state.reuse_check`).
-3. Classify with the risk classifier (D sound-critical, C regenerated/refused/uncertain/known cause, B numbers/names/liaisons, A plain narration).
-4. Freeze the month's population and frames (new bytes ⇒ new freeze); the owner records the draw phrase and, after the draw, the draw anchor, before anyone listens to A/B files.
-5. Listen to C and D in full; listen to the stage-1 (or stage-2) sample of each A/B group on the 08.3 page; export; evaluate with `acceptance_evaluate.py` (`--ledger`, `--qualified-reviewer`, `--draw-anchor`).
-6. Any defect: the whole group (and every group of the same cause) goes to full listening or regeneration as new versions; never overwrite accepted audio.
-7. Expected cost per month ≈ 505 listens ≈ 7.2 h at 51 s (projection from Sept–Jan).
-8. Sampling acceptance is never a statement that every file is correct; files never heard are labelled « accepted by sampling ».
+1. Generate with the TEKA speech engine (phoneme control, rule registry, « plus » policy, approved name references);
+   record request, phoneme ids and provenance for every file.
+2. Run the full automated QA (words, phones, alignment, signal) and the « plus » verifier on every new sha256.
+3. Build the acceptance state. Each file gets exactly one state: HUMAN_ACCEPTED (genuine in-page listening with recorded
+   playback), AUTO_ACCEPTED (ordinary audio, no consequential automated finding), HUMAN_REVIEW_REQUIRED (critical
+   exception), REGENERATION_REQUIRED (consequential automated defect, human refusal or open correction report),
+   BLOCKED (integrity failure or failed critical regeneration).
+4. REGENERATION_REQUIRED: targeted correction (current rules, markup override where the request is wrong), bounded
+   regeneration (≤ 3 attempts, new versions `id@n+1`, never overwrite), re-verification of the new bytes, then the
+   engine decides again. Still defective after the bound → HUMAN_REVIEW_REQUIRED.
+5. Freeze the candidate manifest, then build the critical-only queue (deduplicated, prioritized, with the exact reason)
+   and listen to it on the critique page. Ordinary narration is never put in a mandatory listening queue; optional audit
+   samples are allowed.
+6. Release only lessons whose every audio file is HUMAN_ACCEPTED or AUTO_ACCEPTED in the frozen state (audio gate);
+   lessons with open items are excluded, not blocking. AUTO_ACCEPTED is publication eligibility only: educator, rights,
+   owner acceptance and the production authorizations remain separate.
+7. After release, defects are reported on the corrections page; an open report blocks the bytes and starts step 4; the
+   corrected lesson is published as a new edition (content-only), history kept.

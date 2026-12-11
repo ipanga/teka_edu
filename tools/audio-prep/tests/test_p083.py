@@ -30,14 +30,24 @@ class NameReferenceGate(unittest.TestCase):
     def test_pending_entries_never_used(self):
         self.assertEqual(NR.approved({"entries": [entry()]}), {})
 
-    def test_shipped_config_is_all_pending(self):
+    def test_shipped_config_is_owner_approved(self):
+        """Phase 09-A.1: the six references were accepted WITH playback in the owner's 08.3 references export
+        (2109f28d…, import 083-references-2026-12-10T18:47); Malia's [maljˈa] confirmed by the 09-A choice."""
         cfg = NR.load()
         if not cfg["entries"]:
             self.skipTest("config/name-references.json not present")
-        self.assertEqual({e["status"] for e in cfg["entries"]}, {"pending_owner"})
-        self.assertEqual(NR.approved(cfg), {})
+        self.assertEqual({e["status"] for e in cfg["entries"]}, {"approved"})
+        for e in cfg["entries"]:
+            a = e["approval"]
+            self.assertEqual(a["sha256"], e["referenceRender"]["sha256"])
+            self.assertEqual(a["exportSha256"], "2109f28da480d797d5381babca4faa9ef589a441f1e92973f497f9542071a0ce")
+            self.assertEqual(a["role"], "owner")
+            self.assertGreater(a["playback"]["plays"], 0)
+        self.assertEqual(sorted(NR.approved(cfg)), ["lisa", "malia", "moïse", "nino", "oka", "sara"])
+        self.assertEqual(NR.approved(cfg)["malia"]["phonemes"], "maljˈa")
+        self.assertEqual(NR.approved(cfg)["malia"]["ownerChoice"]["value"], "maljˈa")
         from teka_audio import rules as R
-        self.assertEqual(R.NAME_REFS, {})   # NAME-REF fires nowhere at p083.1
+        self.assertEqual(sorted(R.NAME_REFS), ["lisa", "malia", "moïse", "nino", "oka", "sara"])
 
     def test_approved_with_matching_owner_accept_is_used(self):
         self.assertIn("oka", NR.approved({"entries": [entry("approved", good_approval())]}))
@@ -95,16 +105,17 @@ class NameReferenceGate(unittest.TestCase):
         self.assertIn("NAME-REF", reg["rules"])
 
 
-class NameRefInactiveInPlanner(unittest.TestCase):
+class NameRefActiveInPlanner(unittest.TestCase):
     @needs_voice
-    def test_gated_examples_do_not_fire_while_pending(self):
+    def test_gated_examples_fire_once_approved(self):
+        """Phase 09-A.1: the entries are approved, so NAME-REF now fires on the gated examples."""
         from teka_audio import markup as M
         reg = json.loads((APP / "config/pronunciation-rules.json").read_text(encoding="utf-8"))
         exs = [ex for ex in reg["rules"]["NAME-REF"]["examples"] if ex.get("gatedExample")]
         self.assertTrue(exs)
         for ex in exs:
             p = planner().build_markup("t", M.auto_markup(ex["text"]), ex.get("grade", "GS"), None)
-            self.assertNotIn("NAME-REF", [r["rule"] for r in p["rulesApplied"]])
+            self.assertIn("NAME-REF", [r["rule"] for r in p["rulesApplied"]])
 
 
 class ApprovalReuse(unittest.TestCase):

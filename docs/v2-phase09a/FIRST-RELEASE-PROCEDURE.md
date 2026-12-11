@@ -27,12 +27,25 @@ the tool is right and this file is stale.
 
 | Gate | State on 2026-12-11 |
 |---|---|
-| Pilot content: every lesson of 2026-09-01 … 09-11 (PS/MS/GS) that will be published has its listening (only decisions with recorded playback count), educator and rights gates closed | OPEN (coordinator report) |
+| Pilot content: every lesson of 2026-09-01 … 09-11 (PS/MS/GS) that will be published has its educator and rights gates closed and passes the **audio gate (G5b, amended 2026-12-11)** below | OPEN (coordinator report) |
+| **Audio gate (G5b, amended 2026-12-11).** Every audio file of each lesson in the release is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/acceptance/acceptance-state.json` (path placeholder until the coordinator freezes it; schema `teka-v2-audio-acceptance/1`), each decision bound to the file's sha256 (changed bytes need a new verification). The critical-only human queue has no open item for any released lesson. A lesson with any `HUMAN_REVIEW_REQUIRED`, `REGENERATION_REQUIRED` or `BLOCKED` file is **excluded** from the release; it does not block the release of the others | OPEN (frozen candidate manifest + acceptance state: coordinator / AUDIO stream) |
+| Release scope: the lesson list of the release = the eligible lessons above (educator + rights + audio), recorded with the sha256 of the frozen acceptance-state file and of the candidate manifest | coordinator |
 | Independent review of the release-critical changes of 08.3 / 09-A, BLOCKER/MAJOR closed | coordinator |
 | R50 14-day capture (`deploy/ovh/monitoring/teka_r50_capture.py`), not before 2026-12-12T15:40:00Z, owner review; R51 capacity decision | BLOCKED by time |
 | Restore drill from a real backup (`deploy/ovh/V2-RELEASE-GATES-PREPARED.md` §3) | NEEDS-OWNER-AUTHORIZATION |
 | Gate D (GitHub plan, protected `production` environment, workflows registered) or the offline route only | owner |
 | Final candidate tag, bundle and local regression (coordinator) | coordinator |
+
+**Dated note (2026-12-11, Phase 09-A.1, owner directive « automatic audio acceptance and accelerated production
+release »).** The exhaustive listening of ordinary audio no longer applies (it replaced « only decisions with recorded
+playback count » above). Ordinary audio that passes the automated checks is `AUTO_ACCEPTED`: publication eligibility
+only, never educator approval, rights clearance or a deployment authorization; the 1,861 unplayed owner accepts are
+never counted as human-listened. Manual listening is kept for the critical exceptions of the policy (taught phonemes,
+minimal pairs, assessed real sounds, unresolved defects, conflicting checks, previously refused recordings). Every other
+safeguard of this procedure is unchanged: backup coverage, isolated real restore drill, migration verification, signed
+approval, rights, educator validation, essential real-device and supervised child tests, privacy and access control,
+V1 and learner-data preservation, emergency rollback, FootRDC / SportRDC protection. Authorizations, in order, with
+scope, impact and rollback: `docs/v2-phase09a1/AUTHORIZATIONS.md`.
 
 ## 0b. [AUTH-ROLE] Create the read-only preflight role (DB; one cluster role + grants; before any capture)
 
@@ -200,8 +213,10 @@ c. The V2 media backup timer and its off-site push (`scripts/v2/media-backup/`, 
 
 ## 13. [AUTH-PUBLISH, one signed envelope per action] Calendar, then the pilot lessons
 
-Through the v2-operator entry (ROLLOUT-PLAN step 3d). Only lessons of 2026-09-01 … 09-11 whose human gates are all
-closed; each edition gets its exact `edition_approval`. Then:
+Through the v2-operator entry (ROLLOUT-PLAN step 3d). Only lessons of 2026-09-01 … 09-11 whose educator and rights
+gates are closed **and** whose every audio file is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file
+(sha256-bound, §0 audio gate; amended 2026-12-11); lessons with open audio items are left out, not waited for. Each
+edition gets its exact `edition_approval`. Then:
 - media backup with `--required-digests` (from `teka_v2_backup_coverage.py --db teka_production --emit-required-media F`);
 - [AUTH-RO-5] `teka_v2_backup_coverage.py --db … --media-snapshot <snapshot>` → `covered: true`;
 - off-site push + `check --full --expect-object-lock`.

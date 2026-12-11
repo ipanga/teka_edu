@@ -20,6 +20,11 @@ always work). Household ids are typed at the terminal, never passed as arguments
   not the pilot lessons;
 - R50 captured and reviewed (not before 2026-12-12T15:40:00Z), R51 decided;
 - real restore drill done; supervised device checklist ready (APP/QA stream);
+- audio gate (G5b, amended 2026-12-11; `FIRST-RELEASE-PROCEDURE.md` §0): every audio file of every lesson visible to the
+  stage is `HUMAN_ACCEPTED` or `AUTO_ACCEPTED` in the frozen acceptance-state file
+  (`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a1/acceptance/acceptance-state.json`, schema
+  `teka-v2-audio-acceptance/1`, sha256-bound), the critical-only human queue is empty for those lessons, and lessons with
+  open items stay unpublished (excluded, not blocking);
 - the owner names the household (its V1 household UUID) and time zone.
 
 **Steps (each [AUTH]):**
@@ -36,6 +41,11 @@ always work). Household ids are typed at the terminal, never passed as arguments
 **Exit criteria (to ask for stage 2):** no stop line fired; supervised child sessions on the real devices completed
 without a blocking defect; progress integrity counts match the sessions played (S1/S2 below); backups and off-site
 heartbeats present every day; owner review written.
+
+**Dated note (2026-12-11, Phase 09-A.1).** The exhaustive listening of ordinary audio no longer applies (owner
+directive 2026-12-11); the audio criterion above replaces it at every stage. A lesson that becomes eligible later
+(its open items resolved) is published by a new [AUTH-PUBLISH] under the same gate; a corrected audio file is new bytes
+and needs a new verification. All other entry criteria, stop lines and rollbacks are unchanged.
 
 ## Stage 2: up to 3 households (+2)
 
