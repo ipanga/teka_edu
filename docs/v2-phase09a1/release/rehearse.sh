@@ -43,6 +43,9 @@ finish() { "$NODE" node_modules/.bin/tsx "$T/rig.ts" facts $DB > "$OUT/facts-fin
   [ "${KEEP_DB:-0}" = 1 ] || TSX "$T/rig.ts" drop $DB > "$OUT/drop.json" 2>&1
   echo "exit=$fails fails=$fails steps=$(wc -l < "$OUT/steps.tsv" | tr -d ' ') freeze=$FREEZE head=$(git rev-parse --short HEAD) at=$(date -u +%FT%TZ)" > "$OUT/exit"; exit $(( fails > 0 ? 1 : 0 )); }
 
+# 0. the freeze folder is exactly what FREEZE.SHA256SUMS lists (bound by digest in the receipt)
+if [ -f "$FREEZE/FREEZE.SHA256SUMS" ]; then (cd "$FREEZE" && shasum -a 256 -c FREEZE.SHA256SUMS) > "$OUT/freeze-check.log" 2>&1; step freeze-sums 0 $?
+  shasum -a 256 "$FREEZE/FREEZE.SHA256SUMS" > "$OUT/freeze-sums.sha256"; else step freeze-sums present absent; fi
 # 1. gate (exit 0 = all eligible, 1 = some excluded: both fine; 2 = refused input)
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$FREEZE/acceptance-state.json" --sums "$FREEZE/SHA256SUMS" \
   --manifest "$FREEZE/inputs/pilot-manifest-09a1.json" --out "$OUT/gate.json" > "$OUT/gate.out" 2>&1; rc=$?
@@ -51,6 +54,43 @@ GATE=$OUT/gate.json; STATE=$FREEZE/acceptance-state.json
 # 2. packages
 TSX "$T/pilot-packages.ts" --freeze "$FREEZE" --gate "$GATE" --out "$OUT/pk" > "$OUT/packages.out" 2>&1; step packages 0 $?
 [ -f "$OUT/pk/plan.json" ] || finish
+# 2b. refusal tests on derived copies of the inputs (never the freeze itself), under $OUT/neg
+N=$OUT/neg; mkdir -p "$N"
+# (a) one audio file of an eligible lesson REGENERATION_REQUIRED (state re-frozen with its own SHA256SUMS)
+python3 -I - "$STATE" "$OUT/pk/plan.json" "$FREEZE/inputs/pilot-manifest-09a1.json" "$N" <<'PY' > "$N/regen.json"
+import json,sys,hashlib
+st,plan,man,n=sys.argv[1:5]
+d=json.load(open(st)); p=json.load(open(plan)); m=json.load(open(man))
+slot=[s for s in m["slots"] if s["slot"]==p["eligibleSlots"][0]][0]; sha=slot["audio"][0]["sha256"]
+for f in d["files"]:
+    if f["sha256"]==sha: f["state"]="REGENERATION_REQUIRED"; f["reasons"]=["FICTIF rehearsal: injected confirmed defect"]
+b=json.dumps(d).encode(); open(n+"/acceptance-state.json","wb").write(b)
+open(n+"/SHA256SUMS","w").write(hashlib.sha256(b).hexdigest()+"  acceptance-state.json\n")
+print(json.dumps({"slot":slot["slot"],"ref":slot["audio"][0]["ref"],"sha256":sha}))
+PY
+python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$N/acceptance-state.json" --sums "$N/SHA256SUMS" --manifest "$FREEZE/inputs/pilot-manifest-09a1.json" --out "$N/gate-regen.json" > "$N/gate-regen.out" 2>&1
+step neg-gate-regen-excludes-lesson 1 $?
+dryneg() { TSX scripts/operator/v2-release.ts publish --operator "$OP" --package "$OUT/pk/eligible" "$@" > "$N/$label.log" 2>&1
+  local r; r=$(sed -n 's/.*refused (\([a-z_]*\)).*/\1/p' "$N/$label.log" | head -1); echo "refused:${r:-none}"; }
+label=op-regen-state; step neg-op-regeneration-required refused:audio_not_eligible "$(dryneg --audio-gate "$N/gate-regen.json" --audio-state "$N/acceptance-state.json")"
+# (b) the gate with a state that is not the one it names (state sha mismatch)
+label=op-state-mismatch; step neg-op-state-sha-mismatch refused:audio_gate_mismatch "$(dryneg --audio-gate "$GATE" --audio-state "$N/acceptance-state.json")"
+# (c) manifest sha mismatch: the state was built from another manifest (one byte appended)
+cp "$FREEZE/inputs/pilot-manifest-09a1.json" "$N/manifest-changed.json"; printf ' ' >> "$N/manifest-changed.json"
+python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$FREEZE/SHA256SUMS" --manifest "$N/manifest-changed.json" --out "$N/gate-x1.json" > "$N/gate-manifest.out" 2>&1
+step neg-gate-manifest-sha-mismatch 2 $?
+# (d) tampered SHA256SUMS
+sed 's/^\(.\)/0/' "$FREEZE/SHA256SUMS" > "$N/SHA256SUMS-tampered"
+python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$N/SHA256SUMS-tampered" --manifest "$FREEZE/inputs/pilot-manifest-09a1.json" --out "$N/gate-x2.json" > "$N/gate-sums.out" 2>&1
+step neg-gate-tampered-sums 2 $?
+cp "$FREEZE/FREEZE.SHA256SUMS" "$N/FREEZE.SHA256SUMS-tampered" 2>/dev/null && sed -i '' '1s/^\(.\)/0/' "$N/FREEZE.SHA256SUMS-tampered" && \
+  { (cd "$FREEZE" && shasum -a 256 -c "$N/FREEZE.SHA256SUMS-tampered") > "$N/freeze-tampered.log" 2>&1; step neg-freeze-tampered-sums 1 $?; }
+# (e) missing state: gate tool (no file) and operator (flag absent / file absent)
+python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$N/absent.json" --sums "$FREEZE/SHA256SUMS" --manifest "$FREEZE/inputs/pilot-manifest-09a1.json" --out "$N/gate-x3.json" > "$N/gate-nostate.out" 2>&1
+step neg-gate-missing-state refused "$([ $? -ne 0 ] && [ ! -e "$N/gate-x3.json" ] && echo refused || echo accepted)"
+label=op-no-state-flag; step neg-op-missing-state-flag refused:usage "$(dryneg --audio-gate "$GATE")"
+label=op-state-absent; step neg-op-missing-state-file refused:file_unreadable "$(dryneg --audio-gate "$GATE" --audio-state "$N/absent.json")"
+label=op-no-gate; step neg-op-missing-gate refused:usage "$(dryneg --audio-state "$STATE")"
 TARGET_KEY=$(python3 -I -c 'import json,sys; p=json.load(open(sys.argv[1])); print([x for x in p["packages"] if x["name"]=="correction"][0]["editions"][0].split("@")[0])' "$OUT/pk/plan.json")
 # 3. database + store (every package installed: a refusal must come from the audio binding, never from the store)
 TSX "$T/rig.ts" drop $DB > "$OUT/drop-before.json" 2>&1

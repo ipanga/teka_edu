@@ -31,6 +31,8 @@ import { REPO_ROOT } from "../../../../scripts/v2/month";
 
 const SEPT_ROOT = "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-september-2026/media-root";
 const PREVIEW_STORE = "/Users/Apple/Documents/AppDev/Flutter/teka_edu-owner-preview/media-store";
+/** 07-D.1 corrected editions use 05-B pictures (e.g. MED2-PILOT-ART-DEMO-MS-GROUPING@3) and a candidate media root. */
+const EXTRA_ROOTS = [path.join(REPO_ROOT, "content/v2/phase05b/generated"), "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase07d1/content/media-root-candidates"];
 const EXT_MIME: Record<string, string> = Object.fromEntries([...Object.entries(PILOT_AUDIO_MIME), ...Object.entries(PILOT_ILLUSTRATION_MIME)].map(([m, e]) => [e, m]));
 
 type Asset = Record<string, unknown> & { mediaId: string; version: number; kind: string; sha256: string };
@@ -60,7 +62,8 @@ function illustrationSources(): Map<string, { a: Asset; dir: string }[]> {
   const add = (dir: string) => {
     const f = path.join(dir, "manifest.json");
     if (!existsSync(f)) return;
-    for (const a of readJson<{ assets: Asset[] }>(f).assets) {
+    const raw = readJson<{ assets: Asset[] } | Asset[]>(f);
+    for (const a of Array.isArray(raw) ? raw : raw.assets) {
       if (a.kind !== "illustration") continue;
       const k = `${a.mediaId}@${a.version}`;
       const list = out.get(k) ?? [];
@@ -70,6 +73,7 @@ function illustrationSources(): Map<string, { a: Asset; dir: string }[]> {
   };
   add(SEPT_ROOT);
   for (const d of readdirSync(PREVIEW_STORE).sort()) if (/^[0-9a-f]{64}$/.test(d)) add(path.join(PREVIEW_STORE, d));
+  for (const d of EXTRA_ROOTS) add(d);
   return out;
 }
 
@@ -176,7 +180,8 @@ async function main(): Promise<void> {
           };
         } else {
           const c = (illus.get(key) ?? []).find((x) => x.a.sha256 === u.ref.sha256)!;
-          entry = { ...c.a, releaseEligibility: PILOT_MEDIA_RELEASE_ELIGIBILITY };
+          const { mediaId, version, kind, mime, sha256: digest, bytes, widthPx, heightPx, altFr } = c.a;
+          entry = { mediaId, version, kind, mime, sha256: digest, bytes, widthPx, heightPx, altFr, releaseEligibility: PILOT_MEDIA_RELEASE_ELIGIBILITY };
           src = path.join(c.dir, `${u.ref.sha256}.${PILOT_ILLUSTRATION_MIME[c.a.mime as keyof typeof PILOT_ILLUSTRATION_MIME]}`);
         }
         if (sha256(readFileSync(src)) !== u.ref.sha256) throw new Error(`${e.s.slot}: ${key} bytes differ from their digest`);

@@ -9,10 +9,39 @@ sealed `canonical_rehearsal`; **nothing was run against production**. Owner dire
 | Piece | Where | Role in a correction |
 |---|---|---|
 | Package builder | `/Users/Apple/.codex/worktrees/teka-v2-p09a-app/teka_edu/scripts/v2/package-builder/cli.ts` (`build`, `verify`, `install`, `ledger`) | A lesson whose pinned content changed (e.g. one audio ref moved to `@n+1`) becomes edition `versionNo+1` with `supersedes` = the previous version and `resumePolicy: "closed"`; unchanged lessons are skipped. `install` creates `<store>/<mediaManifestSha256>/` (exclusive, read-only, never overwrites). |
-| Operator publish | `/Users/Apple/.codex/worktrees/teka-v2-p09a-app/teka_edu/scripts/operator/v2-release.ts publish` → `scripts/v2/release-lib.ts` `loadPackage` / `verifyProductionApproval` / `publishProduction` → `publishPackage` | One guarded transaction: inserts the new edition, its `teka_v2_release.edition_approval` row (exact content digest + manifest digest) and the `published` event; the 0025 trigger records `superseded` on the old edition and moves the visible pointer. |
+| Operator publish | `/Users/Apple/.codex/worktrees/teka-v2-p09a-app/teka_edu/scripts/operator/v2-release.ts publish` → `scripts/v2/release-lib.ts` `loadPackage` / `verifyAudioBinding` (09-A.2, TD-72) / `verifyProductionApproval` / `publishProduction` → `publishPackage` | Offline audio binding first (§1b), then one guarded transaction: inserts the new edition, its `teka_v2_release.edition_approval` row (exact content digest + manifest digest) and the `published` event; the 0025 trigger records `superseded` on the old edition and moves the visible pointer. |
 | Data model | migrations 0025 (`lesson_edition`, `edition_event`, `visible_edition`, attempts), 0026 (`edition_approval`, `publication_guard`) | Editions, approvals and events are immutable; versions per lesson key are dense (n+1 only); a superseded edition can never be published again. |
 | Media serving | `src/server/v2/pilot/media.ts` | Each edition is served from the manifest of ITS OWN approval; bytes are re-hashed on every read. A child keeps access to the media of editions it has a run on (history). |
 | Stops | `v2-release.ts switches --state off` (no envelope), `teka-release.sh v2-disable`, household `revoke` | Global / per-household emergency stops (unchanged). |
+
+## 1b. Audio binding (09-A.2, TD-72): enforced by the operator
+
+Update 2026-12-11 (RELEASE stream 09-A.2). The release audio gate is a **required, hashed input** of every publication
+(first release, correction, rollback; rehearsal and production paths alike):
+
+- `v2-release.ts publish` requires `--audio-gate <gate.json>` (output of
+  `scripts/v2/release-candidate/audio_acceptance_gate.py`, schema `teka-v2-audio-gate/1` with the per-lesson `audio`
+  list) and `--audio-state <acceptance-state.json>` (the frozen state that gate names). `release-lib.verifyAudioBinding`
+  checks, offline, before any approval or connection: state sha256 = gate `acceptanceStateSha256`; every gate verdict
+  equals the state; every edition of the package is a gate lesson (by `lessonKey`) that is `audioEligible`, whose audio
+  (each `mediaId@version` + sha256 the package manifest resolves) equals the gate's list exactly, each in
+  `HUMAN_ACCEPTED`, `AUTO_ACCEPTED` or `OWNER_POLICY_ACCEPTED` in the CURRENT state.
+- The signed envelope (rehearsal `teka-v2-release-approval/1`, production `teka-v2-release-approval-production/1`) must
+  carry `audioGateSha256` = sha256 of the gate file for `action: publish` (absent or null otherwise). An envelope without
+  it (every envelope written before 09-A.2) is refused: re-sign.
+- `publishPackage` / `publishProduction` refuse (`audio_gate_invalid`) without a binding produced by `verifyAudioBinding`
+  for that exact loaded package, and (`approval_mismatch`) when the envelope names another gate. The `published` event
+  reason records `audio-gate:<sha256>`.
+- Refusal codes: `audio_not_eligible` (lesson absent, not eligible, file `REGENERATION_REQUIRED` / `BLOCKED` /
+  `HUMAN_REVIEW_REQUIRED` / any other non-eligible state / `UNKNOWN` = changed or never-evaluated bytes, audio differing
+  from the gate), `audio_gate_mismatch` (state bytes or verdicts differ from the gate), `audio_gate_invalid` (malformed or
+  pre-7e896c16 gate output, inconsistent verdict, no binding).
+- **Correction** (content only or new media version): the new bytes must be in the current state and gate.
+  **Rollback**: re-published earlier bytes must still be eligible in the CURRENT gate; if not, the detail says
+  « a correction or rollback edition: its bytes must be eligible in the CURRENT gate ».
+- Tests: `tests/unit/release-audio-binding.test.ts` (13), integration `v2-audio-correction.test.ts` A7 (real DB, nothing
+  written on refusal), `scripts/v2/release.selftest.ts` (envelope cases). Gated rehearsal on the frozen candidate:
+  `docs/v2-phase09a1/release/rehearse.sh` (README in `docs/v2-phase09a1/release/`).
 
 No reviewed CLI exists for **withdrawing one edition** on a canonical database (the editorial withdrawal route is
 fixture-only). See §4.
@@ -50,14 +79,18 @@ correction register (`docs/v2-phase09a/AUDIO-CORRECTIONS-09A.md` and its success
    --media-root <abs month root> --out <abs new dir> --ledger <abs pins.json> --prior-store <abs store copy>`. Expect
    `corrections: 1` (or the number of corrected lessons), the rest `unchanged`. Then `verify --package <dir> --ledger <pins.json>`.
 4. **Gates**: human gates the policy requires for that file (critical audio only), educator acceptance when the
-   pedagogical content changed. Freeze the package digest (`packageSha256`) and manifest digest.
+   pedagogical content changed. Re-freeze the acceptance state with the new bytes evaluated, run
+   `audio_acceptance_gate.py` on it (input preparation, §1b), then the operator dry run with `--audio-gate`
+   / `--audio-state`: it must pass. Freeze the package digest (`packageSha256`), manifest digest and `audioGateSha256`.
 5. **Install media** into a copy of the store (`cli.ts install --package <dir> --store <copy>`), transfer only the new
    `<mediaManifestSha256>/` directory and `release-<sha256>.json` to `TEKA_V2_RELEASE_MEDIA_ROOT` on W (read-only).
    MEDIA-BACKUP §5 steps 1–3 before, 4–6 after (`docs/v2-phase07b/ops/MEDIA-BACKUP.md`).
 6. **Sign** on the Mac: production approval `teka-v2-release-approval-production/1`, `action: publish`,
-   `subjectSha256 = packageSha256`, `manifestDigests` = every recorded manifest digest plus the new one (sorted), 24 h max.
+   `subjectSha256 = packageSha256`, `manifestDigests` = every recorded manifest digest plus the new one (sorted),
+   `audioGateSha256` = sha256 of gate.json (required since 09-A.2), 24 h max.
 7. **Publish** on W through the signed operator: `sudo "$D" --root "$ROOT" v2-operator "$SHA" "<name>" --confirm="op-<12 hex>"
-   -- publish --operator "<name>" --database teka_production --media-store <abs store>` (dry run), then with
+   -- publish --operator "<name>" --database teka_production --media-store <abs store> --audio-gate <gate.json>
+   --audio-state <acceptance-state.json>` (dry run), then with
    `--execute --approval … --signature … --approver-key …`. Expect `published` for the corrected editions only.
 8. **After**: `cli.ts ledger` → next ledger; media backup `--required-digests`; `media-history-check.ts`.
 
