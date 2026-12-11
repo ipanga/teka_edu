@@ -117,3 +117,19 @@ Runs: freeze-final-3, -5, -6 and -7 passed with 31–32 steps and 0 failures; th
 - TD-77 to TD-79: name list, owner-record sha trust, lesson-level (not activity-level) eligibility.
 - Human gates are not closed by any agent: educator, French listening, rights, supervised child and device tests, owner acceptance.
 - February 2027 is not started.
+
+## Update after the tag: TASK 5 Sept–Jan finished (freeze-final-11)
+
+- TASK 5 tried 237 attempts; 26 of 98 files cleared (pilot 2 of 10, Sept–Jan 24 of 88). The other 72 are exceptions,
+  almost all counted « deux » and « un ».
+- Across all attempts on those exceptions, the phone recogniser heard:
+  - « deux » as [ə], 198 times;
+  - « un » as [ɔ] 47 times, [a] 44 times and [ɑ̃] 19 times, and deleted it 6 times.
+- The requested phonemes were correct every time, and the transcriber often heard the number right. The disagreement
+  is systematic for this voice: only a person can tell whether the voice or the recogniser is wrong.
+- Pilot: 24 of 27, unchanged. **Sept–Jan: 162 of 318 eligible.**
+  - 133 lessons have exceptions to resolve; for **42 of them the only blockers are counted numbers**, which the owner's
+    counting-voice decision settles.
+  - 7 lessons need regeneration or are blocked.
+  - 16 lessons are missing assets.
+- Evidence: `teka_edu-evidence/phase09a1/freeze-final-11/` (FREEZE.SHA256SUMS `745f4380…`) and `audio/task5/`.
