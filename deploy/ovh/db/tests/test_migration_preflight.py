@@ -79,8 +79,13 @@ class PreflightTests(unittest.TestCase):
     def test_v2_migrations_touch_v1_only_through_reviewed_function_privileges(self):
         t = {c["tag"]: pf.v1_touches(c["text"]) for c in self.tree[24:]}
         flagged = {k: v for k, v in t.items() if v}
-        self.assertEqual(sorted(flagged), ["0029_v2_security_admin"], flagged)
-        self.assertTrue(all(h.upper().startswith(("GRANT ", "REVOKE ")) for h in flagged["0029_v2_security_admin"]))
+        writes = {k: [h for h in v if "call: " not in h] for k, v in flagged.items()}
+        writes = {k: v for k, v in writes.items() if v}
+        self.assertEqual(sorted(writes), ["0029_v2_security_admin"], flagged)
+        self.assertTrue(all(h.upper().startswith(("GRANT ", "REVOKE ")) for h in writes["0029_v2_security_admin"]))
+        # review #14 N3 warning class: 0027's migration-time checks call public.teka_jsonb_sha256 (read-only digest)
+        calls = sorted(k for k, v in flagged.items() if any("call: " in h for h in v))
+        self.assertEqual(calls, ["0027_v2_calendar_learning_days"], flagged)
 
     def test_visibility_tree_pin_and_classification(self):
         t = self.tree
@@ -121,6 +126,21 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(len(hits), 6, hits)
         self.assertTrue(any(h.startswith("DO: UPDATE public.household") for h in hits))
 
+    def test_v1_touch_scan_review14_statements(self):
+        sql = ("MERGE INTO public.household h USING x ON true WHEN MATCHED THEN DELETE;\n"
+               "WITH d AS (DELETE FROM public.staff_role_grant RETURNING 1) SELECT count(*) FROM d;\n"
+               "COPY public.household FROM STDIN;\nDROP OWNED BY teka_app;\nREASSIGN OWNED BY teka_app TO teka_migrator;\n"
+               "CREATE INDEX hx ON public.household (id);\nCREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS hy ON household (id);\n"
+               "CREATE TABLE public.newt (id int);\nCREATE TABLE IF NOT EXISTS stray (id int);\nSELECT teka_do_something();\n"
+               "DO $$ BEGIN PERFORM public.teka_x(); END $$;\n"
+               # not V1: V2 objects, pg_catalog calls, a copy of a query, function names inside string literals
+               "WITH d AS (DELETE FROM teka_v2.x RETURNING 1) SELECT count(*) FROM d;\nCOPY (SELECT 1) TO STDOUT;\n"
+               "CREATE INDEX v2x ON teka_v2.t (id);\nCREATE TABLE teka_v2.ok (id int);\nSELECT pg_catalog.set_config('a', 'b', false);\n"
+               "SELECT teka_v2.f();\nSELECT count(*) FROM teka_v2.t WHERE p IN ('public.f(text)');\n")
+        hits = pf.v1_touches(sql)
+        self.assertEqual(len(hits), 11, hits)
+        self.assertEqual(sum(h.startswith(("call: ", "DO call: ")) for h in hits), 2, hits)
+
     @staticmethod
     def cap(ts, **kw):
         tables = {t: {"filenode": 1, "ins": 10, "upd": 10, "del": 10, "rls": False, "select": True} for t in pf.TABLE_CLASS}
@@ -157,6 +177,9 @@ class PreflightTests(unittest.TestCase):
             "statistics_not_continuous": lambda a: a["stats"].update(postmasterStart="q"),
             "row_visibility_differs": lambda a: a["v1"]["rowCounts"].pop("public.auth_user"),
             "v1_table_not_classified": lambda a: (a["tables"].update({"zz": dict(a["tables"]["auth_user"])}),),
+            # review #14 N2: database / role settings (ALTER DATABASE … SET search_path) and an overload beside a V1 function
+            "v1_catalog_changed:dbset": lambda a: a["v1"]["items"].update({"dbset teka_production.*": "search_path=teka_v2, public"}),
+            "v1_function_overload_added": lambda a: a["v1"]["functions"].update({"g(text)": "q acl:1"}),
         }
         for name, mut in muts.items():
             a2 = copy.deepcopy(after)
@@ -167,6 +190,14 @@ class PreflightTests(unittest.TestCase):
             r = pf.compare({"state": b2}, {"state": a2}, accept_acl=("f()",))
             self.assertFalse(r["v1Unchanged"], name)
             self.assertTrue(any(p.startswith(name) for p in r["problems"]), (name, r["problems"]))
+        # two captures in the same second stay ordered (sub-second capturedAt)
+        b3, a3 = copy.deepcopy(base), copy.deepcopy(after)
+        b3["capturedAt"], a3["capturedAt"] = "2026-01-01T00:00:00.100000Z", "2026-01-01T00:00:00.200000Z"
+        self.assertTrue(pf.compare({"state": b3}, {"state": a3}, accept_acl=("f()",))["v1Unchanged"])
+        self.assertIn('HH24:MI:SS.US"Z"\'));', pf.STATE_SQL)
+        a2 = copy.deepcopy(after)
+        a2["v1"]["functions"]["g(text)"] = "q acl:1"
+        self.assertTrue(pf.compare({"state": base}, {"state": a2}, accept_acl=("f()",), accept_items=("overload g",))["v1Unchanged"])
         a2 = copy.deepcopy(after)
         a2["v1"]["items"]["nsp public"] = "c"
         self.assertTrue(pf.compare({"state": base}, {"state": a2}, accept_acl=("f()",), accept_items=("nsp public",))["v1Unchanged"])

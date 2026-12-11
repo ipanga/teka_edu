@@ -114,7 +114,10 @@ delete from teka_v2_release.pilot_programme;
 Do not write a partial `update` of the row: it would leave `recorded_by`, `reference` or `recorded_at` describing an
 earlier decision.
 
-There is no signed operator CLI action for this row yet (open item; see section 6).
+There is no signed operator CLI action for this row yet (open item; see section 6). The production steps are
+`FIRST-RELEASE-PROCEDURE.md` 13b [AUTH-PROGRAMME] (record, before stage 1) and `STAGED-ROLLOUT.md`
+[AUTH-PROGRAMME-REMOVE] (end), through the unsigned, validated wrapper `deploy/ovh/db/teka_pilot_programme.py`
+(dry run by default; refuses with any V2 switch on; runs the SQL above with psql variables in one transaction).
 
 ## 4. Migration and rollback
 

@@ -36,7 +36,13 @@ class CoverageTest(unittest.TestCase):
     def test_repository_is_covered(self):
         r = cov.check(REPO)
         self.assertTrue(r["covered"], r)
-        self.assertEqual(r["migrationTables"], 33)
+        # Derived, not pinned (review #14 N6): every classified V2 table whose creating migration is in this tree's
+        # journal (33 at 0031, 34 with 0032_v2_pilot_programme).
+        tags = {c[0] for c in broker.migration_chain(os.path.join(REPO, "src", "server", "db", "migrations"))}
+        classified = set(broker.V2_KEPT_TABLES) | set(broker.V2_TOGGLE_TABLES)
+        expected = {t for t in classified if getattr(broker, "V2_TABLE_SINCE", {}).get(t, next(iter(tags))) in tags}
+        self.assertEqual(r["migrationTables"], len(expected))
+        self.assertGreaterEqual(len(expected), 33)
 
     def test_new_unclassified_table_is_a_gap(self):
         with open(os.path.join(self.mig, "0032_v2_new.sql"), "w") as f:

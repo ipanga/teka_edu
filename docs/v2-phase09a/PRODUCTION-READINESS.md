@@ -108,6 +108,33 @@ Findings `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/revie
 
 These fixes were not re-reviewed by a third session.
 
+### 4b-bis. Final chain on the merged head 1c99e63 (before the review #14 fixes)
+
+Evidence: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/final/chain/` (`progress.tsv`, `progress2.tsv`,
+`COMMANDS.txt`, `SHA256SUMS`). tsc / eslint (incl. rig tools) exit 0; vitest unit 1,859/1,859; builder 78/78; integration
+984 passed / 28 skipped; R45 38/0; recovery lab 172/172 (a restored `pilot_programme` row, both family gates closed);
+operator rig (`candidate.sh` 1c99e63, down chain from rollback-0032): run 171 PASS / 0 FAIL, operator 138 PASS / 0 FAIL,
+verdict PASS_WITH_BLOCKERS (the two long-standing NOT_EXECUTED exact-V1 items); upgrade rig PASS 75 (applied 9, 33
+recorded, readiness objects 9 of 9); preflight r3: 9 pending, all expectations met; audio-qa 114, audio-prep 208
+(15 skipped), release-candidate 24, site checks Chromium + WebKit 63/63; Next build and the pilot browser spec on the
+canonical rig: Chromium, WebKit, Firefox 1/1 each. One real defect: `test_v2_backup_coverage` 34 ≠ 33 (review #14 N6,
+fixed in 1a058cc). Harness-only failures were rerun in `chain2.sh`, cause stated in that file.
+
+### 4c. Third fresh-context review (#14, of the merged head 1c99e63; a Claude agent session; not a human review)
+
+Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/review-independent-14/FINDINGS.md`. OPS fixes
+on `claude/v2-p09a-ops` after merging `claude/v2-phase09a` (fast-forward to 1c99e63):
+
+| Finding | Fix | Verified (self-checked, this session) |
+|---|---|---|
+| N1 MAJOR: the pilot programme row is a production write no step covers | FIRST-RELEASE-PROCEDURE 13b [AUTH-PROGRAMME] (after publication, before stage 1) with exact SQL, verification and effect; STAGED-ROLLOUT entry criterion + [AUTH-PROGRAMME-REMOVE] (after switches off) + rollback row; wrapper `deploy/ovh/db/teka_pilot_programme.py`: dry run by default (prints SQL, connects to nothing), validates values (window fixed 2026-09-01…11, `starts_on` after it, text limits), `--confirm` runs one transaction as `teka_migrator` only, on `teka_production` / `teka_test_*` only, refuses with any V2 switch on, never writes a switch, psql variables, verification output; unsigned (no signing-key work) | unit 5 OK; live on a migrated `teka_test_*` DB (`EV/preflight-r4/run.txt` P0–P8): dry run writes nothing, refusals (window, switch on for record and remove, non-migrator role), record and re-record (every column), remove, V1 compare around record `v1Unchanged: true` |
+| N2: settings and overloads missed | fingerprint adds `pg_db_role_setting` (database and `teka_*` role settings incl. `search_path`); a new public function sharing a V1 function name is `v1_function_overload_added` (accept: `--accept-change 'overload NAME'`) | unit 12 OK; preflight r4 N8 (ALTER DATABASE … SET search_path), N9 (ALTER ROLE teka_app IN DATABASE … SET), N10 (`teka_ctx_user(text)` beside `teka_ctx_user()`): each rc 1 |
+| N3: retained-table INSERT/UPDATE invisible; scan gaps | stated limit in the tool docstring, V2-RELEASE-GATES-PREPARED §6 and here; scan adds MERGE, data-modifying WITH, COPY, DROP/REASSIGN OWNED, CREATE TABLE/INDEX in public, and « call: » warnings for public/unqualified function calls at migration time (string literals ignored) | unit test with 11 hits / 7 non-hits; preflight r4 L1 (UPDATE of a retained table: rc 0, the stated limit, observed); S 14 hits. On the merged tree the scan adds one warning: 0027's migration-time checks call `public.teka_jsonb_sha256` (a read-only digest) |
+| N4: write steps inside read-only authorizations | 9a [AUTH-GRANT] (exact column grant + verification) split from AUTH-RO-3; 11b [AUTH-SMOKE] (V1 sign-in and a V1 day write rows) split from AUTH-RO-4; preamble rule | docs |
+| N6: stale counts after the merge | `test_v2_backup_coverage` derives the table count from the broker classification and the journal (34 with 0032); procedure counts derived from the journal (9 pending, 33 recorded, 34 V2 tables) | coverage 9 OK on the merged tree (it failed 34 ≠ 33 in the final chain on 1c99e63, before the fix) |
+| NOTE: 1 s capture resolution | `capturedAt` has microseconds | preflight r4 Q: two captures 0.24 s apart compare rc 0 |
+| N5 (playback.py) | AUDIO stream, not changed here | — |
+
 ## 5. Migration 0032 (APP stream) — readiness on this branch, before the merge
 
 `0032_v2_pilot_programme` (branch `claude/v2-p09a-app`, commit `59bdd19`, sha256 `7bc5d0cc…1c23`, journal `when`
