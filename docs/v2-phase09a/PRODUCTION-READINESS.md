@@ -108,6 +108,18 @@ Findings `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/revie
 
 These fixes were not re-reviewed by a third session.
 
+### 4b-bis. Final chain on the merged head 1c99e63 (before the review #14 fixes)
+
+Evidence: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/final/chain/` (`progress.tsv`, `progress2.tsv`,
+`COMMANDS.txt`, `SHA256SUMS`). tsc / eslint (incl. rig tools) exit 0; vitest unit 1,859/1,859; builder 78/78; integration
+984 passed / 28 skipped; R45 38/0; recovery lab 172/172 (a restored `pilot_programme` row, both family gates closed);
+operator rig (`candidate.sh` 1c99e63, down chain from rollback-0032): run 171 PASS / 0 FAIL, operator 138 PASS / 0 FAIL,
+verdict PASS_WITH_BLOCKERS (the two long-standing NOT_EXECUTED exact-V1 items); upgrade rig PASS 75 (applied 9, 33
+recorded, readiness objects 9 of 9); preflight r3: 9 pending, all expectations met; audio-qa 114, audio-prep 208
+(15 skipped), release-candidate 24, site checks Chromium + WebKit 63/63; Next build and the pilot browser spec on the
+canonical rig: Chromium, WebKit, Firefox 1/1 each. One real defect: `test_v2_backup_coverage` 34 ≠ 33 (review #14 N6,
+fixed in 1a058cc). Harness-only failures were rerun in `chain2.sh`, cause stated in that file.
+
 ### 4c. Third fresh-context review (#14, of the merged head 1c99e63; a Claude agent session; not a human review)
 
 Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/review-independent-14/FINDINGS.md`. OPS fixes
