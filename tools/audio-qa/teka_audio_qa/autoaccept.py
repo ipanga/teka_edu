@@ -503,3 +503,18 @@ def _out(state, reasons, notes, crit, slot=None):
 
 def reasons_fr(codes):
     return [FR.get(c, c) for c in codes]
+
+
+REGEN_BOUND = 3
+
+
+def inherit_exhaustion(rstate):
+    """2.0: the version CHOSEN by a lineage whose regeneration bound is spent (>= REGEN_BOUND recorded attempts) is itself
+    regeneration-exhausted: another round is not owed; its remaining findings are judged under the exhausted rules.
+    Never inherits failedAllAttempts (that flag is about the old bytes). Returns a new dict; never overwrites an entry."""
+    out = dict(rstate)
+    for orig_sha, st in rstate.items():
+        ch = st.get("chosenSha256")
+        if ch and ch != orig_sha and ch not in out and len(st.get("attempts") or []) >= REGEN_BOUND:
+            out[ch] = {"exhausted": True, "inheritedFrom": orig_sha}
+    return out

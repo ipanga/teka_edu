@@ -315,6 +315,18 @@ class HumanAndIntegrity(unittest.TestCase):
         self.assertEqual(AA.decide(rec(status="AUTO_PASS", reports=[{"status": "open"}], ownerGeneralApproval=OGA))["state"],
                          "REGENERATION_REQUIRED")
 
+    def test_20_chosen_version_of_a_spent_lineage_is_exhausted(self):
+        st = {"a": {"exhausted": False, "chosenSha256": "b", "attempts": [{}, {}, {}]},
+              "c": {"exhausted": False, "chosenSha256": "d", "attempts": [{}]},
+              "e": {"exhausted": True, "failedAllAttempts": True, "chosenSha256": "f", "attempts": [{}, {}, {}]},
+              "g": {"chosenSha256": "h", "attempts": [{}, {}, {}]}, "h": {"exhausted": False}}
+        out = AA.inherit_exhaustion(st)
+        self.assertEqual(out["b"], {"exhausted": True, "inheritedFrom": "a"})
+        self.assertNotIn("d", out)                      # bound not spent: a new round is still owed
+        self.assertNotIn("failedAllAttempts", out["f"])  # about the old bytes only
+        self.assertEqual(out["h"], {"exhausted": False})  # never overwrites an existing entry
+        self.assertNotIn("b", st)                       # input untouched
+
     def test_every_state_has_french_reasons(self):
         for code in AA.FR:
             self.assertTrue(AA.reasons_fr([code])[0])
