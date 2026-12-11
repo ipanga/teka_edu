@@ -74,7 +74,7 @@ export class BuildRefused extends Error {
     this.name = "BuildRefused";
   }
 }
-const refuse = (code: string, detail?: string): never => {
+export const refuse = (code: string, detail?: string): never => {
   throw new BuildRefused(code, detail);
 };
 export const sha256 = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
@@ -110,7 +110,7 @@ export function baselineKey(source: string, grade: string): string {
   return `pilot.${g}.${m[1]}`;
 }
 
-function refsOf(v: unknown, out = new Set<string>()): Set<string> {
+export function refsOf(v: unknown, out = new Set<string>()): Set<string> {
   if (Array.isArray(v)) v.forEach((x) => refsOf(x, out));
   else if (v && typeof v === "object") {
     const o = v as Record<string, unknown>;

@@ -10,6 +10,12 @@
  *   RIG_PHASE=after     (after the content-only correction of the target lesson, @2) sign in again: the plan is @2, the
  *                       completed @1 stays complete and openable (history), its media still served and verified; @2 played
  *   RIG_PHASE=rollback  (after the rollback edition @3 = @1 content) the plan is @3; @1 and @2 attempts still complete
+ *   RIG_PHASE=gaps      (builder variant) excluded lessons: for each date with an excluded lesson, a NEW household whose
+ *                       invitation is backdated (operator SQL) so that its pilot day is that date; one child per grade
+ *                       (PS, MS, GS). The excluded grade: view 200, enabled, same day and pilot day, no plan, garden /
+ *                       library / calendar / progress pages load without a page error; the other grades: their lesson
+ *                       of that day is planned, opens and its media verify. RIG_GAPS = JSON [{date, pilotDay, invitedOn,
+ *                       excluded: [grades]}]. Earlier households are revoked first (5-household limit).
  *
  * env: RIG_BASE, RIG_OUT, RIG_PHASE, RIG_MIGRATOR_URL, RIG_ADMIN_URL, MAILPIT_API, RIG_TARGET_KEY (the corrected lesson key).
  */
@@ -69,7 +75,51 @@ async function signIn(page: Page, email: string): Promise<void> {
   await typeInto(page.getByLabel("Adresse e-mail"), email);
   await typeInto(page.getByLabel("Mot de passe", { exact: true }), PASSWORD);
   await page.getByRole("button", { name: "Se connecter" }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/connexion"));
+  // The sign-in limit is 5 per minute per client (auth.ts): one wait and one retry, as a parent would.
+  const limited = page.getByText("Trop de tentatives", { exact: false }).first();
+  const outcome = await Promise.race([page.waitForURL((u) => !u.pathname.startsWith("/connexion"), { timeout: 30_000 }).then(() => "ok"), limited.waitFor({ timeout: 30_000 }).then(() => "limited")]);
+  if (outcome === "limited") {
+    await page.waitForTimeout(65_000);
+    await page.getByRole("button", { name: "Se connecter" }).click();
+    await page.waitForURL((u) => !u.pathname.startsWith("/connexion"));
+  }
+}
+
+/** Registration through the real UI, household, operator invitation (optionally backdated), one child per grade. */
+async function createHousehold(page: Page, request: APIRequestContext, label: string, grades: readonly ("PS" | "MS" | "GS")[], invitedOn?: string) {
+  const email = `p09a2.${label}.${Date.now().toString(36)}@exemple.test`;
+  await page.goto(`${BASE}/inscription`);
+  await page.waitForLoadState("networkidle");
+  await typeInto(page.getByLabel("Adresse e-mail"), email);
+  await typeInto(page.getByLabel("Mot de passe", { exact: true }), PASSWORD);
+  await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
+  await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
+  await page.getByRole("button", { name: "Créer mon compte" }).click();
+  await expect(page.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
+  await page.goto(await mailLink(request, email));
+  await expect(page.getByRole("heading", { name: "Adresse confirmée" })).toBeVisible();
+  await signIn(page, email);
+  await expect(page).toHaveURL(/\/bienvenue$/);
+  await page.waitForLoadState("networkidle");
+  await typeInto(page.getByLabel("Nom du foyer (facultatif)"), `Foyer FICTIF 09A2 ${label}`);
+  await page.getByRole("button", { name: "Créer mon foyer" }).click();
+  await expect(page.getByRole("heading", { name: "Votre foyer est prêt" })).toBeVisible();
+  const hid = (await admin<{ id: string }>("select m.household_id::text as id from public.household_membership m join public.auth_user u on u.id = m.user_id where lower(u.email) = lower($1) and m.role = 'owner'", [email]))[0]!.id;
+  await migrator("insert into teka_v2_release.pilot_household (household_id, time_zone) values ($1, 'Africa/Kinshasa')", [hid]);
+  if (invitedOn) await migrator("update teka_v2_release.pilot_household set invited_at = ($2::date + time '09:00') at time zone 'Africa/Kinshasa' where household_id = $1", [hid, invitedOn]);
+  const names = { PS: ["Ama", "Petite section"], MS: ["Bisa", "Moyenne section"], GS: ["Cimi", "Grande section"] } as const;
+  const kids: Record<string, string> = {};
+  for (const g of grades) {
+    const [name, level] = names[g];
+    await page.goto(`${BASE}/app/enfants/ajouter`);
+    await page.waitForLoadState("networkidle");
+    await typeInto(page.getByLabel("Prénom d’usage ou surnom"), name);
+    await page.locator("label.choice", { hasText: level }).click();
+    await page.getByRole("button", { name: "Créer le profil" }).click();
+    await expect(page.getByRole("heading", { name: `Profil de ${name} créé` })).toBeVisible({ timeout: 20_000 });
+    kids[g] = (await page.getByRole("link", { name: `Jouer avec ${name}` }).getAttribute("href"))!.match(/\/app\/pilote\/([0-9a-f-]{36})/)![1]!;
+  }
+  return { email, hid, kids };
 }
 
 /** Pinned refs of the served content: "mediaId@version" -> sha256. */
@@ -182,36 +232,7 @@ test(`gated pilot rehearsal: ${PHASE}`, async ({ page, request }, info) => {
   page.on("pageerror", (e) => pageErrors.push(`${e.name}: ${e.message.slice(0, 160)}`));
 
   if (PHASE === "before") {
-    const email = `p09a2.${project}.${Date.now().toString(36)}@exemple.test`;
-    await page.goto(`${BASE}/inscription`);
-    await page.waitForLoadState("networkidle");
-    await typeInto(page.getByLabel("Adresse e-mail"), email);
-    await typeInto(page.getByLabel("Mot de passe", { exact: true }), PASSWORD);
-    await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-    await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
-    await page.getByRole("button", { name: "Créer mon compte" }).click();
-    await expect(page.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
-    await page.goto(await mailLink(request, email));
-    await expect(page.getByRole("heading", { name: "Adresse confirmée" })).toBeVisible();
-    await signIn(page, email);
-    await expect(page).toHaveURL(/\/bienvenue$/);
-    await page.waitForLoadState("networkidle");
-    await typeInto(page.getByLabel("Nom du foyer (facultatif)"), `Foyer FICTIF 09A2 ${project}`);
-    await page.getByRole("button", { name: "Créer mon foyer" }).click();
-    await expect(page.getByRole("heading", { name: "Votre foyer est prêt" })).toBeVisible();
-    const hid = (await admin<{ id: string }>("select m.household_id::text as id from public.household_membership m join public.auth_user u on u.id = m.user_id where lower(u.email) = lower($1) and m.role = 'owner'", [email]))[0]!.id;
-    await migrator("insert into teka_v2_release.pilot_household (household_id, time_zone) values ($1, 'Africa/Kinshasa')", [hid]);
-
-    const kids: Record<string, string> = {};
-    for (const [g, name, level] of [["PS", "Ama", "Petite section"], ["GS", "Cimi", "Grande section"]] as const) {
-      await page.goto(`${BASE}/app/enfants/ajouter`);
-      await page.waitForLoadState("networkidle");
-      await typeInto(page.getByLabel("Prénom d’usage ou surnom"), name);
-      await page.locator("label.choice", { hasText: level }).click();
-      await page.getByRole("button", { name: "Créer le profil" }).click();
-      await expect(page.getByRole("heading", { name: `Profil de ${name} créé` })).toBeVisible({ timeout: 20_000 });
-      kids[g] = (await page.getByRole("link", { name: `Jouer avec ${name}` }).getAttribute("href"))!.match(/\/app\/pilote\/([0-9a-f-]{36})/)![1]!;
-    }
+    const { email, hid, kids } = await createHousehold(page, request, project, ["PS", "GS"]);
     const played: Record<string, unknown> = {};
     for (const g of ["PS", "GS"]) {
       const want = (await visible("2026-09-01", g))[0];
@@ -229,6 +250,44 @@ test(`gated pilot rehearsal: ${PHASE}`, async ({ page, request }, info) => {
     }
     record.played = played;
     writeFileSync(stateFile, JSON.stringify({ email, hid, kids, ps1: (await visible("2026-09-01", "PS"))[0]?.id, gs1: (await visible("2026-09-01", "GS"))[0]?.id }, null, 1));
+  } else if (PHASE === "gaps") {
+    await migrator("update teka_v2_release.pilot_household set revoked_at = now() where revoked_at is null");
+    await page.context().clearCookies();
+    const gaps = JSON.parse(process.env.RIG_GAPS ?? "[]") as { date: string; pilotDay: number; invitedOn: string; excluded: string[] }[];
+    soft(gaps.length > 0, "no excluded lesson to check (RIG_GAPS empty)");
+    const checked: unknown[] = [];
+    for (const g of gaps) {
+      await page.context().clearCookies();
+      const hh = await createHousehold(page, request, `${project}-gap-${g.date}`, ["PS", "MS", "GS"], g.invitedOn);
+      for (const grade of ["PS", "MS", "GS"] as const) {
+        const cid = hh.kids[grade]!;
+        const r = await page.request.get(`${BASE}/api/v2/pilot/children/${cid}`);
+        soft(r.status() === 200, `${g.date} ${grade}: view status ${r.status()}`);
+        const v = (await r.json()) as any;
+        soft(v.enabled === true && v.date?.day === g.date && v.date?.programme?.pilotDay === g.pilotDay, `${g.date} ${grade}: clock ${JSON.stringify(v.date)} enabled ${v.enabled}`);
+        const vis = await visible(g.date, grade);
+        const pages: Record<string, number> = {};
+        for (const [name, url] of [["garden", `/app/pilote/${cid}`], ["library", `/app/pilote/${cid}/bibliotheque`], ["calendar", "/app/pilote/calendrier"], ["progress", "/app/pilote/progression"]] as const) {
+          const res = await page.goto(`${BASE}${url}`);
+          await page.waitForLoadState("networkidle");
+          pages[name] = res?.status() ?? 0;
+          soft(pages[name] === 200, `${g.date} ${grade}: ${name} status ${pages[name]}`);
+          soft(!/erreur inattendue|application error|something went wrong/i.test(await page.locator("body").innerText()), `${g.date} ${grade}: ${name} shows an error`);
+        }
+        if (g.excluded.includes(grade)) {
+          soft(vis.length === 0, `${g.date} ${grade}: an excluded lesson is visible ${JSON.stringify(vis)}`);
+          soft(Array.isArray(v.plans) && v.plans.length === 0, `${g.date} ${grade}: plans ${JSON.stringify(v.plans)}`);
+          checked.push({ date: g.date, grade, excluded: true, plans: v.plans?.length ?? null, pilotDay: v.date?.programme?.pilotDay, pages });
+        } else {
+          soft(vis.length === 1 && v.plans?.length === 1 && v.plans[0].lessonVersionId === vis[0]?.id, `${g.date} ${grade}: plan is not the visible edition`);
+          const session = vis[0] ? (await apiGet(page, `/api/v2/pilot/children/${cid}?lessonVersionId=${vis[0].id}`)).body.session : null;
+          const hc = session ? await hashCheck(page, session) : { audio: 0, illustrations: 0, bad: ["no session"] };
+          soft(hc.bad.length === 0 && hc.audio > 0, `${g.date} ${grade}: media ${JSON.stringify(hc)}`);
+          checked.push({ date: g.date, grade, excluded: false, edition: vis[0] ? `${vis[0].key}@${vis[0].version}` : null, hashCheck: hc, pilotDay: v.date?.programme?.pilotDay, pages });
+        }
+      }
+    }
+    record.gaps = checked;
   } else {
     if (!existsSync(stateFile)) throw new Error("no state from the before phase");
     const st = JSON.parse(readFileSync(stateFile, "utf8")) as { email: string; kids: Record<string, string>; ps1: string; gs1: string };
