@@ -17,7 +17,9 @@ import sys
 from pathlib import Path
 
 STATE_SCHEMA = "teka-v2-audio-acceptance/1"
-ELIGIBLE = {"HUMAN_ACCEPTED", "AUTO_ACCEPTED"}
+# OWNER_POLICY_ACCEPTED (policy 2.x): covered by the owner's general approval of 2026-12-11 after the applicable automated
+# checks, with no credible evidence of a consequential defect; never a listening event
+ELIGIBLE = {"HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED"}
 
 
 def refuse(msg):
@@ -37,7 +39,7 @@ def load_state(state, sums):
     d = json.loads(b)
     if d.get("schema") != STATE_SCHEMA:
         refuse("unknown acceptance-state schema %r" % d.get("schema"))
-    if not str(d.get("policy", "")).startswith("teka-audio-acceptance/1."):
+    if not str(d.get("policy", "")).startswith(("teka-audio-acceptance/1.", "teka-audio-acceptance/2.")):
         refuse("unknown policy %r" % d.get("policy"))
     return d, want
 
@@ -80,7 +82,10 @@ def gate(state_doc, lessons, only=None):
             elif f["state"] not in ELIGIBLE:
                 bad.append({"ref": a["ref"], "sha256": a["sha256"], "state": f["state"], "reasons": f.get("reasonsFr") or f["reasons"]})
         res.append({"lesson": L["lesson"], "lessonKey": L["lessonKey"], "audioFiles": len(L["audio"]),
-                    "audioEligible": not bad, "blocking": bad})
+                    "audioEligible": not bad, "blocking": bad,
+                    # the exact audio bytes this verdict covers (the operator binds a package to this list)
+                    "audio": [{"ref": a["ref"], "sha256": a["sha256"],
+                               "state": (by.get(a["sha256"]) or {}).get("state", "UNKNOWN")} for a in L["audio"]]})
     return res
 
 
