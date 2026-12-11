@@ -48,10 +48,17 @@ class OrdinaryAudio(unittest.TestCase):
         self.assertIn("cosmetic:phone_equivalent_variant", d["notes"])
 
     def test_substantive_phone_edit_on_an_ordinary_word_regenerates(self):
-        # MEASURE 2026-12-11: 1.0.0 accepted « chat » [ʃo]; 1.1.0 sends it to bounded regeneration
-        for ops in ([["sub", "a", "o"]], [["del", "ʁ", None]], [["sub", "ɑ̃", "a"]], [["ins", None, "z"]]):
+        # 1.1.0, measured per class: nasal/oral and consonant edits discriminate -> bounded regeneration
+        for ops in ([["del", "ʁ", None]], [["sub", "ɑ̃", "a"]], [["sub", "p", "b"]], [["ins", None, "t"]]):
             f = F("phone_substituted", expected="chat /ʃa/", observed=ops, measurements={"sensitive": False, "requestOk": True})
             self.assertIn("defect:phone_ordinary_word", AA.decide(rec([f]))["reasons"], ops)
+
+    def test_non_discriminating_classes_stay_notes(self):
+        # vowel quality (« chat » [ʃo]) and an inserted /s z/ flag clean renders more often than defects (measured):
+        # documented residual risk, not regeneration
+        for ops in ([["sub", "a", "o"]], [["ins", None, "z"]]):
+            f = F("phone_substituted", expected="chat /ʃa/", observed=ops, measurements={"sensitive": False, "requestOk": True})
+            self.assertEqual(AA.decide(rec([f]))["state"], "AUTO_ACCEPTED", ops)
 
     def test_glide_loss_and_signal_gap_regenerate(self):
         self.assertIn("defect:glide", AA.decide(rec([F("glide", observed=[["del", "j", None]])]))["reasons"])
