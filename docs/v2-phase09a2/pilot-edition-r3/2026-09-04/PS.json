@@ -1,0 +1,89 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9004",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le matin d’abord",
+      "parentSummaryFr": "Votre enfant repère des moments familiers : on se réveille au début de la journée, on s’endort à la fin. Ensemble, mimez votre routine du coucher en nommant chaque moment.",
+      "objectiveIds": ["TEM.TIME.PS.01"],
+      "activities": [
+        {
+          "key": "d0904-reveil",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Regarde comment je fais. Je cherche le soir, quand on rentre. Je vois le ciel du soir près de la maison : c’est ce moment.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1 },
+          "promptFr": "Le matin, que fait-on d’abord ? Touche l’image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A1-PROMPT", "version": 1 },
+          "helpFr": "Pense à ton matin. Tu ouvres les yeux. Regarde les images.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A1-HELP", "version": 3 },
+          "positiveFr": "Oui, d’abord on se réveille. La journée commence.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A1-POS", "version": 1 },
+          "retryFr": "Pense au tout début du matin et regarde encore.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "dormir", "labelFr": "dormir", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } },
+              { "key": "reveil", "labelFr": "se réveiller", "illustration": { "mediaId": "MED2-P04-ART-WAKE", "version": 1 } }
+            ],
+            "correctKey": "reveil"
+          }
+        },
+        {
+          "key": "d0904-coucher",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "La journée avance. Le soir arrive et on rentre à la maison. Écoute pour trouver ce qui vient à la fin.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1 },
+          "promptFr": "À la fin de la journée, que fait-on pour la nuit ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A2-PROMPT", "version": 1 },
+          "helpFr": "Pense à la nuit, dans ton lit. Regarde les deux images.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A2-HELP", "version": 1 },
+          "positiveFr": "Oui, on dort. Avec un grand, mime ton coucher et nomme chaque moment.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A2-POS", "version": 1 },
+          "retryFr": "Pense au moment où tes yeux se ferment pour la nuit.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0904-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "dormir", "labelFr": "dormir", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } },
+              { "key": "gouter", "labelFr": "prendre le goûter", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } }
+            ],
+            "correctKey": "dormir"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka rentre à la maison. Le soleil se couche.", "contentDetail": "Oka returns home with a backpack at sunset.", "usedBy": ["PS:d0904-reveil:intro_illustration", "PS:d0904-coucher:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAKE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka se réveille. Le soleil se lève.", "contentDetail": "Oka wakes up in bed at sunrise.", "usedBy": ["PS:d0904-reveil:choice:reveil"] },
+      { "mediaId": "MED2-P04-ART-SLEEP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka dort. La lune brille.", "contentDetail": "Oka sleeps while the moon shines.", "usedBy": ["PS:d0904-reveil:choice:dormir", "PS:d0904-coucher:choice:dormir"] },
+      { "mediaId": "MED2-P04-ART-SNACK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka mange à table. Le soleil est haut.", "contentDetail": "Oka eats at a table with the sun high.", "usedBy": ["PS:d0904-coucher:choice:gouter"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Je cherche le soir, quand on rentre. Je vois le ciel du soir près de la maison : c’est ce moment.", "usedBy": ["PS:d0904-reveil:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le matin, que fait-on d’abord ? Touche l’image.", "usedBy": ["PS:d0904-reveil:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A1-HELP", "version": 3, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pense à ton matin. Tu ouvres les yeux. Regarde les images.", "usedBy": ["PS:d0904-reveil:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, d’abord on se réveille. La journée commence.", "usedBy": ["PS:d0904-reveil:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pense au tout début du matin et regarde encore.", "usedBy": ["PS:d0904-reveil:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "La journée avance. Le soir arrive et on rentre à la maison. Écoute pour trouver ce qui vient à la fin.", "usedBy": ["PS:d0904-coucher:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "À la fin de la journée, que fait-on pour la nuit ?", "usedBy": ["PS:d0904-coucher:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pense à la nuit, dans ton lit. Regarde les deux images.", "usedBy": ["PS:d0904-coucher:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, on dort. Avec un grand, mime ton coucher et nomme chaque moment.", "usedBy": ["PS:d0904-coucher:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0904-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pense au moment où tes yeux se ferment pour la nuit.", "usedBy": ["PS:d0904-coucher:retry_audio"] }
+    ]
+  }
+}

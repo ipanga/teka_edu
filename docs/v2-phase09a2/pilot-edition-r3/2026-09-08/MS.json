@@ -1,0 +1,125 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9012",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Autant de poissons",
+      "parentSummaryFr": "Votre enfant cherche le groupe qui a autant de poissons que le modèle (de deux à quatre), même quand les poissons sont placés autrement. À la maison, avec des cailloux, vous pouvez demander « autant que moi ». C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.MS.01"],
+      "activities": [
+        {
+          "key": "ms0908-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : ici un poisson, et là un poisson. Ils ne sont pas à la même place, mais il y en a autant. Autant veut dire le même nombre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1 },
+          "promptFr": "Touche le groupe qui a autant de poissons que le modèle.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-1-PROMPT", "version": 1 },
+          "helpFr": "Compte les poissons du modèle. Puis compte chaque groupe, un poisson à la fois.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-1-HELP", "version": 1 },
+          "positiveFr": "Oui : deux poissons ici, et deux poissons sur le modèle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte le modèle, puis regarde un autre groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-1-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-2-COMPACT", "version": 1 }, "quantity": 2, "distribution": "compact" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "ms0908-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Encore l’exemple : un poisson d’un côté, un poisson de l’autre. Il y en a autant. Maintenant, le modèle a des poissons bien écartés.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1 },
+          "promptFr": "Trouve autant de poissons que sur le modèle.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-2-PROMPT", "version": 1 },
+          "helpFr": "Des poissons serrés ou écartés se comptent pareil. Montre-les un par un.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-2-HELP", "version": 1 },
+          "positiveFr": "Bravo : trois et trois. Il y a autant de poissons.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-2-POS", "version": 3 },
+          "retryFr": "Pas encore. La place peut changer : compte les poissons.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-2-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT", "version": 1 }, "quantity": 4, "distribution": "compact" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-2-COMPACT", "version": 1 }, "quantity": 2, "distribution": "compact" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT", "version": 1 }, "quantity": 3, "distribution": "compact" }
+            ]
+          }
+        },
+        {
+          "key": "ms0908-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi l’exemple : autant, c’est le même nombre, même à une autre place. Voici un nouveau modèle avec des poissons serrés.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1 },
+          "promptFr": "Quel groupe a autant de poissons ? Touche-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-3-PROMPT", "version": 1 },
+          "helpFr": "Dis un nombre pour chaque poisson. Le dernier nombre dit combien il y en a.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-3-HELP", "version": 3 },
+          "positiveFr": "Oui : quatre poissons, autant que le modèle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Recompte doucement le modèle et un groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0908-3-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT", "version": 1 }, "quantity": 4, "distribution": "compact" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background. One identical fish drawing everywhere. No text, letters, numerals, arrows, ticks or highlights.",
+    "groupCanvas": { "grid": 40, "rule": "Group pictures are ALIASES: every MED2-P04-ART-B2-MS-FISH-Q-LAYOUT file is byte-for-byte the single fish sprite MED2-P04-ART-B2-MS-FISH. The player repeats it at its fixed layout; group.cells records the rendered centres." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "NEW. The single fish sprite: one simple whole fish seen from the side, centred on a transparent or plain light square, nothing else.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH-2-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Alias of MED2-P04-ART-B2-MS-FISH: identical single-fish file (same bytes), never a picture of a collection.", "group": { "quantity": 2, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-MS-FISH", "cells": [[16, 20], [24, 20]] }, "usedBy": ["MS:ms0908-1:model", "MS:ms0908-2:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Alias of MED2-P04-ART-B2-MS-FISH: identical single-fish file (same bytes), never a picture of a collection.", "group": { "quantity": 3, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-MS-FISH", "cells": [[16, 16], [24, 16], [20, 24]] }, "usedBy": ["MS:ms0908-2:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Alias of MED2-P04-ART-B2-MS-FISH: identical single-fish file (same bytes), never a picture of a collection.", "group": { "quantity": 4, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-MS-FISH", "cells": [[20, 12], [16, 20], [24, 20], [20, 28]] }, "usedBy": ["MS:ms0908-2:group:premier", "MS:ms0908-3:model"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Alias of MED2-P04-ART-B2-MS-FISH: identical single-fish file (same bytes), never a picture of a collection.", "group": { "quantity": 2, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-MS-FISH", "cells": [[6, 6], [34, 34]] }, "usedBy": ["MS:ms0908-1:group:deuxieme", "MS:ms0908-3:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Alias of MED2-P04-ART-B2-MS-FISH: identical single-fish file (same bytes), never a picture of a collection.", "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-MS-FISH", "cells": [[6, 6], [27, 20], [6, 34]] }, "usedBy": ["MS:ms0908-1:group:premier", "MS:ms0908-2:model", "MS:ms0908-3:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-FISH-4-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Alias of MED2-P04-ART-B2-MS-FISH: identical single-fish file (same bytes), never a picture of a collection.", "group": { "quantity": 4, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-MS-FISH", "cells": [[6, 6], [34, 6], [13, 20], [34, 34]] }, "usedBy": ["MS:ms0908-1:group:troisieme", "MS:ms0908-3:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.", "contentDetail": "NEW. Worked example: two equal panels side by side, each with exactly one MED2-P04-ART-B2-MS-FISH at the same size: top left in the first panel, bottom right in the second.", "usedBy": ["MS:ms0908-1:intro_illustration", "MS:ms0908-2:intro_illustration", "MS:ms0908-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-1:intro_audio"], "transcriptFr": "Exemple : ici un poisson, et là un poisson. Ils ne sont pas à la même place, mais il y en a autant. Autant veut dire le même nombre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-1:prompt_audio"], "transcriptFr": "Touche le groupe qui a autant de poissons que le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-1:help_audio"], "transcriptFr": "Compte les poissons du modèle. Puis compte chaque groupe, un poisson à la fois." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-1:positive_audio"], "transcriptFr": "Oui : deux poissons ici, et deux poissons sur le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-1:retry_audio"], "transcriptFr": "Pas encore. Compte le modèle, puis regarde un autre groupe." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-2:intro_audio"], "transcriptFr": "Encore l’exemple : un poisson d’un côté, un poisson de l’autre. Il y en a autant. Maintenant, le modèle a des poissons bien écartés." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-2:prompt_audio"], "transcriptFr": "Trouve autant de poissons que sur le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-2:help_audio"], "transcriptFr": "Des poissons serrés ou écartés se comptent pareil. Montre-les un par un." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-2-POS", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-2:positive_audio"], "transcriptFr": "Bravo : trois et trois. Il y a autant de poissons." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-2:retry_audio"], "transcriptFr": "Pas encore. La place peut changer : compte les poissons." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-3:intro_audio"], "transcriptFr": "Rappelle-toi l’exemple : autant, c’est le même nombre, même à une autre place. Voici un nouveau modèle avec des poissons serrés." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-3:prompt_audio"], "transcriptFr": "Quel groupe a autant de poissons ? Touche-le." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-3-HELP", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-3:help_audio"], "transcriptFr": "Dis un nombre pour chaque poisson. Le dernier nombre dit combien il y en a." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-3:positive_audio"], "transcriptFr": "Oui : quatre poissons, autant que le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0908-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0908-3:retry_audio"], "transcriptFr": "Pas encore. Recompte doucement le modèle et un groupe." }
+    ]
+  }
+}
