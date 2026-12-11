@@ -160,11 +160,15 @@ Evidence root: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a
    `--expect-final-tag`, `--expect-purpose`, locks (needs `pg_read_all_stats`, else a blocker), sizes. `--compare` of a
    BEFORE capture taken right before `migrate` and an AFTER capture: the **hard stop line** is the V1 schema/security
    fingerprint (catalog items incl. trigger enabled state, rules, schema ACLs, default privileges, Teka role attributes
-   and memberships, event triggers; per-function digests); the data part is what is meaningful while V1 serves (reference
+   and memberships, event triggers, database and role settings incl. `search_path`; per-function digests; a new public
+   overload beside a V1 function name is a problem); the data part is what is meaningful while V1 serves (reference
    tables unwritten and identical, retained tables without deletes, no truncation), from RLS-agnostic counters, refused
-   if the server restarted in between. It runs as the prepared `teka_preflight` role
+   if the server restarted in between. **Stated limit:** INSERT / UPDATE of retained tables (V1 writes them itself) is
+   not detectable under traffic; the static scan (writes/DDL on public, MERGE, data-modifying WITH, COPY, DROP/REASSIGN
+   OWNED, new tables/indexes in public, « call: » warnings for public function calls, DO bodies) and the review of each
+   pending migration cover it. It runs as the prepared `teka_preflight` role
    (`deploy/ovh/db/provision-teka-preflight-role.sql`, PREPARED-NOT-EXECUTED, NOBYPASSRLS, reads no family data). The one
-   reviewed V1 privilege change on the 0024–0031 path is 0029's `GRANT EXECUTE ON FUNCTION public.teka_ctx_user() TO
+   reviewed V1 privilege change on the 0024–0032 path is 0029's `GRANT EXECUTE ON FUNCTION public.teka_ctx_user() TO
    teka_migrator` (`--accept-privilege-change 'teka_ctx_user()'`); the rehearsal shows no other V1 catalog change.
 2. **Coverage against a live DB and the media** (`teka_v2_backup_coverage.py --db`, `--media-snapshot`,
    `--emit-required-media`): the V2 tables that exist must be classified; every approved media manifest
@@ -192,5 +196,7 @@ Owner authorizations still needed, in order (details in FIRST-RELEASE-PROCEDURE.
 (AUTH-ROLE); read-only session AUTH-RO-1 (preflight GO, coverage `--toc`, RUNBOOK §10) and a separate read-only Grafana
 session (labels, R50 export); P1 amendment; tooling install on WEB; push + candidate;
 offline approval record; snapshot service install (before the pre-change snapshot); pre-change snapshot; load;
-AUTH-RO-2 captures around migrate; migrate; AUTH-RO-3 coverage; deploy; AUTH-RO-4 smoke; remaining backup installations; calendar + publication;
-then each rollout stage separately. The real restore drill needs the owner to fetch the real encrypted backup.
+AUTH-RO-2 captures around migrate; migrate; AUTH-GRANT (one column grant for coverage); AUTH-RO-3 coverage; deploy;
+AUTH-RO-4 read-only smoke; AUTH-SMOKE write smoke (V1 sign-in and a V1 day); remaining backup installations; calendar +
+publication; AUTH-PROGRAMME (the pilot programme row, `deploy/ovh/db/teka_pilot_programme.py`, switches off); then each
+rollout stage separately; AUTH-PROGRAMME-REMOVE at the end of the pilot. The real restore drill needs the owner to fetch the real encrypted backup.
