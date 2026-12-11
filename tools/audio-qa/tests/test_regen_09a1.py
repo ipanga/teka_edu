@@ -106,6 +106,11 @@ class Finalize(unittest.TestCase):
             a1 = self._attempt(d, 1, [("A", "MED2-X-GS-1-INTRO@1", False), ("B", "MED2-Y-MS-1-POS@1", False)], crit=True)
             a2 = self._attempt(d, 2, [("A", "MED2-X-GS-1-INTRO@1", True), ("B", "MED2-Y-MS-1-POS@1", False)], crit=True)
             self._attempt(d, 3, [("B", "MED2-Y-MS-1-POS@1", False)], crit=True)
+            Path(d, "pilot", "a1", "plan.json").write_text(json.dumps({"errors": [
+                {"ref": "MED2-Z-GS-1-POS@1", "error": "needs a recording slot (human track)"}]}))
+            Path(d, "pilot", "a1", "spec.json").write_text(json.dumps({"items": [{"row": "C", "ref": "MED2-Z-GS-1-POS@1"}]}))
+            with open(plan, "a") as fo:
+                fo.write(json.dumps({"sha256": "C", "refs": ["MED2-Z-GS-1-POS@1"], "text": "v", "priority": 0}) + "\n")
             M.POPULATION = Path(d, "pop.jsonl")
             M.POPULATION.write_text("")
             state, add = M.finalize(d, plan, delete_failed=True)
@@ -125,6 +130,8 @@ class Finalize(unittest.TestCase):
             self.assertEqual(merged["totals"]["analysed"], 5)
             js = json.load(open(Path(d, "regen-state.json")))
             self.assertTrue(js["B"]["exhausted"])
+            self.assertEqual((js["C"]["exhausted"], js["C"]["attemptCount"], js["C"]["failedAllAttempts"]), (True, 0, False))
+            self.assertEqual(js["C"]["notRegenerable"][0]["why"], "needs a recording slot (human track)")
 
 
 if __name__ == "__main__":

@@ -267,6 +267,20 @@ def finalize(rdir, plan, delete_failed=False):
                               "file": c["file"], "replacesRef": u[1], "replacesSha256": row, "text": r["text"],
                               "grade": p.get("grade") or g, "role": p.get("role") or ro, "attempt": c["attempt"],
                               "state": c["state"], "reasons": c["reasons"]})
+    # units the planner refused (e.g. a human recording slot): never rendered, so never regenerable by synthesis;
+    # recorded as exhausted with zero attempts so the policy routes them to a person (regen:exhausted)
+    for pj in sorted(rdir.glob("*/a1/plan.json")):
+        for e in json.loads(pj.read_text(encoding="utf-8")).get("errors", []):
+            sp = {i["ref"]: i["row"] for i in json.loads((pj.parent / "spec.json").read_text())["items"]}
+            row = sp.get(e["ref"])
+            if row is None or (row in state and state[row]["cleared"]):
+                continue
+            s = state.setdefault(row, {"sha256": row, "refs": rows[row]["refs"], "priority": rows[row]["priority"],
+                                       "originalReasons": rows[row].get("reasons"), "attempts": [], "attemptCount": 0,
+                                       "cleared": False, "exhausted": True, "failedAllAttempts": False,
+                                       "chosenSha256": None, "chosenSha256s": [], "inProgress": False})
+            s["exhausted"], s["inProgress"], s["chosenSha256"] = True, False, None
+            s.setdefault("notRegenerable", []).append({"ref": e["ref"], "why": e["error"]})
     wjl(rdir / "media-add.jsonl", media_add)
     wjl(rdir / "regen-state.jsonl", state.values())
     # acceptance_state_09a1.py --regen reads ONE JSON object keyed by original sha256 (rstate.get(sha)["exhausted"])
