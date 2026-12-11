@@ -177,6 +177,20 @@ const old = JSON.parse(JSON.stringify(exp)); old.files.forEach((f) => { f.decisi
 const imp2 = await api("importDoc", old, { file: "old.json", sha256: "0".repeat(64) });
 s = await st();
 check("an older export never overwrites a newer record", s.decisions[X].owner.decision === "accepter" && imp2.kept >= 2, imp2);
+// review #12 NEW-3: a newer imported record replaces a local one only visibly (history + conflicts)
+{
+  const newer = JSON.parse(JSON.stringify(exp)); newer.exportedAt = new Date().toISOString();
+  newer.files = newer.files.filter((f) => f.sha256 === X && f.roleSlot === "owner").map((f) => Object.assign(f, { decision: "incertain", updatedAt: new Date().toISOString() }));
+  const rn = await api("importDoc", newer, { file: "newer.json", sha256: "2".repeat(64) });
+  s = await st();
+  const ox = s.decisions[X].owner;
+  check("NEW-3: a newer imported decision never silently replaces the local one (old kept in history + conflicts)", rn.replaced === 1 && ox.decision === "incertain" && ox.history.some((h) => h.decision === "accepter" && h.replacedByImportFrom === "newer.json") && s.conflicts.some((c) => c.reason === "import_replaced_local_record" && c.sha256 === X), { rn, replaced: ox.replaced });
+  const hs = D.heardAccepted[0].sha256;
+  const onHeard = JSON.parse(JSON.stringify(newer)); onHeard.files = [Object.assign({}, newer.files[0], { sha256: hs, decision: "refuser" })];
+  const rh = await api("importDoc", onHeard, { file: "onheard.json", sha256: "3".repeat(64) });
+  s = await st();
+  check("NEW-3: an import onto bytes already accepted with playback by the same role is a conflict, not applied", rh.conflicts === 1 && rh.applied === 0 && !s.decisions[hs] && s.conflicts.some((c) => c.reason === "import_on_bytes_already_accepted_with_playback"), rh);
+}
 // forged rows
 await page.evaluate(() => localStorage.clear()); await page.reload({ waitUntil: "load" });
 await page.fill("#listener", "Testeur"); await page.selectOption("#role", "owner");
@@ -221,6 +235,36 @@ if (args.export083) {
   const d3 = await p3.evaluate((v) => window.__ecoute09a.api.state().decisions[v], V);
   check("MINOR-3: playback at volume 0 earns no coverage and unlocks nothing", l3.skips > 0 && (l3.l.coverage || 0) === 0 && !l3.l.lastFullPlayEndedAt && !d3, l3);
   await c3.close();
+}
+
+// ---- review #12 NEW-1: two tabs never lose each other's decisions (one active tab; the other is read-only)
+{
+  const c4 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const A = await c4.newPage(); watch(A);
+  await A.goto(new URL("pilote.html", url).href, { waitUntil: "load" });
+  await A.fill("#listener", "Testeur"); await A.selectOption("#role", "owner");
+  const B = await c4.newPage(); watch(B);
+  await B.goto(new URL("pilote.html", url).href, { waitUntil: "load" });
+  await A.waitForFunction(() => window.__ecoute09a.api.readOnly(), null, { timeout: 5000 });
+  const noticeA = await A.locator("#tab-notice").isVisible();
+  const pA = await A.evaluate(() => window.__ecoute09a.plays.length);
+  await A.evaluate((x) => window.__ecoute09a.api.focus(x), X); await A.keyboard.press(" "); await sleep(800);
+  const impA = await A.evaluate(() => window.__ecoute09a.api.importDoc({ schema: "teka-v2-listening-09a-decisions/1", files: [] }, { file: "t.json" }));
+  check("NEW-1: opening a second tab makes the first read-only (French notice, no playback, no import)", noticeA && (await A.evaluate(() => window.__ecoute09a.plays.length)) === pA && impA === null && /lecture seule/.test(await A.locator("#tab-notice").textContent()));
+  check("NEW-1: the second tab starts from the stored state (name and role kept)", (await B.inputValue("#listener")) === "Testeur" && (await B.inputValue("#role")) === "owner");
+  await listenFully(X, B); await sleep(1700); await B.keyboard.press("a");
+  const tB = await B.evaluate((x) => window.__ecoute09a.api.state().decisions[x]?.owner?.at, X);
+  await A.click("#tab-reclaim");
+  await B.waitForFunction(() => window.__ecoute09a.api.readOnly(), null, { timeout: 5000 });
+  const sA = await A.evaluate(() => window.__ecoute09a.api.state());
+  check("NEW-1: reclaiming re-reads the stored state (the other tab's decision is there); the other tab becomes read-only", !!tB && sA.decisions[X]?.owner?.at === tB && !(await A.evaluate(() => window.__ecoute09a.api.readOnly())));
+  await listenFully(Y, A); await sleep(1700); await A.keyboard.press("a");
+  const stored = await A.evaluate((k) => JSON.parse(localStorage.getItem(k)), D.storageKey);
+  check("NEW-1: both tabs' decisions are kept in storage; burst timer shared (gap measured from the other tab's decision)", stored.decisions[X]?.owner?.decision === "accepter" && stored.decisions[Y]?.owner?.decision === "accepter" && typeof stored.decisions[Y].owner.decisionGapMs === "number" && stored.decisions[Y].owner.decisionGapMs >= Date.parse(stored.decisions[Y].owner.at) - Date.parse(tB) - 50, stored.decisions[Y]?.owner?.decisionGapMs);
+  const bTry = await B.evaluate((z) => { window.__ecoute09a.api.focus(z); return true; }, Z);
+  await B.keyboard.press("a");
+  check("NEW-1: the read-only tab cannot decide", bTry && !(await A.evaluate((k) => JSON.parse(localStorage.getItem(k)), D.storageKey)).decisions[Z]);
+  await c4.close();
 }
 
 // ---- exact bytes: a tampered file is never played

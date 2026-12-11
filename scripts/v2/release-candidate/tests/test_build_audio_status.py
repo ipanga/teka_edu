@@ -25,7 +25,7 @@ class StatusTest(unittest.TestCase):
     def export(self, decisions):
         """An owner export file (schema teka-v2-listening-082-decisions/1) and its sha256."""
         p = self.f({"schema": "teka-v2-listening-082-decisions/1", "role": "owner",
-                    "files": [{"sha256": s, "decision": d, "plays": 1} for s, d in decisions]})
+                    "files": [{"sha256": s, "updatedAt": "2026-12-01T10:00:00Z", "decision": d, "plays": 1} for s, d in decisions]})
         return p, hashlib.sha256(open(p, "rb").read()).hexdigest()
 
     def build(self, binding, adoption=None, fixes=None, export="default", export_sha=None):
@@ -93,7 +93,7 @@ class StatusTest(unittest.TestCase):
     def test_unplayed_owner_acceptance_marked_pending_review8_major2(self):
         ad = {"schema": "teka-v2-p083-adoption/1", "rows": [{"ref": "B@1", "candidateSha256": h("B3"), "adoptedVersion": "B@3", "ownerDecision": "accepter"}]}
         p = self.f({"schema": "teka-v2-listening-082-decisions/1", "role": "owner",
-                    "files": [{"sha256": h("B3"), "decision": "accepter", "plays": 0, "passagePlays": 0}]})
+                    "files": [{"sha256": h("B3"), "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "plays": 0, "passagePlays": 0}]})
         code, doc = self.build(self.BIND, adoption=ad, export=(p, hashlib.sha256(open(p, "rb").read()).hexdigest()))
         self.assertEqual(code, 0)
         row = [f for f in doc["files"] if f.get("newRef") == "B@3"][0]

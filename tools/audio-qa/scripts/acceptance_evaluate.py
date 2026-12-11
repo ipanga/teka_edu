@@ -247,13 +247,18 @@ def main(argv=None):
                         "sameAsFreeze": h(lb) == lat.get("sha256"), "kept": len(kept), "droppedKnownAtFreeze": len(dr)})
     # review #8 BLOCKER-1: « heard » means a decision record WITH recorded playback evidence
     heard = {r["sha256"] for r in records if r.get("played")}
+    # review #12 NOTE-B: adjudication admission needs listening by the adjudicator's own role (roles never pooled)
+    heard_by_role = {}
+    for r in records:
+        if r.get("played"):
+            heard_by_role.setdefault(r.get("role") or "", set()).add(r["sha256"])
     unplayed_accepts = sorted({r["sha256"] for r in records if r["decision"] in S.ACCEPT and not r.get("played")})
     adj_docs, adj_files = [], []
     for p in a.adjudication:
         b = Path(p).read_bytes()
         adj_docs.append(json.loads(b))
         adj_files.append({"path": str(Path(p).resolve()), "sha256": h(b)})
-    adj, rejected = S.adjudications_merge(adj_docs, heard, set(a.qualified_reviewer), qroles, a.owner_may_adjudicate)
+    adj, rejected = S.adjudications_merge(adj_docs, heard_by_role, set(a.qualified_reviewer), qroles, a.owner_may_adjudicate)
     status = S.file_status(records, adj, qroles, a.require_qualified_accept, set(a.qualified_reviewer))
     causes = {}
     for c in a.cause:

@@ -110,3 +110,12 @@ kept and exported, forged listen map does not unlock, volume 0 earns nothing, CO
 playback, « plus » section is information only. Run r9final (WebKit 53/56) failed on a race in the check script
 (it accepted the owner's earlier play while waiting for the reviewer's), fixed in `check-site-09a.mjs`; the page was
 unchanged between r9final and r9final2. Functional checks only; no listening.
+
+## Automated check results after review #12 (2026-12-11T00:00Z, build 5370d5696942b7db)
+
+`/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/audio/site-checks/r12/`: Chromium 63/63 PASS,
+WebKit 63/63 PASS. New checks: second tab makes the first read-only (notice, no playback, no import), second tab
+starts from the stored state, reclaim re-reads the other tab's decision, both tabs' decisions kept with a shared burst
+timer, read-only tab cannot decide; a newer import keeps the replaced record in history + conflicts; an import onto
+bytes already accepted with playback is a conflict. Only one tab is active at a time: opening the page in a second
+tab puts the first in read-only mode (« Continuer dans cet onglet » to take it back). Functional checks only; no listening.

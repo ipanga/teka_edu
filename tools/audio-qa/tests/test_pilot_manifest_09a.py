@@ -59,6 +59,17 @@ class Review9(unittest.TestCase):
         self.assertEqual(M.disposition([rv, ow])[0], "blocked")
         self.assertEqual(M.disposition([rv, ow], "reviewer")[0], "heard_accepted")
 
+    def test_imported_refusal_on_heard_bytes_is_a_conflict_not_a_block(self):
+        """Review #12 NEW-3."""
+        acc = row("accepter", 1, at="2026-12-01T00:00:00Z")
+        imp = dict(row("refuser", 1, at="2026-12-02T00:00:00Z"), provenance={"imported": True, "importSource": {"file": "x"}})
+        d, why = M.disposition([acc, imp])
+        self.assertEqual(d, "heard_accepted")
+        self.assertIn("CONFLICT", why)
+        loc = row("refuser", 1, at="2026-12-02T00:00:00Z")
+        self.assertEqual(M.disposition([acc, loc])[0], "blocked")          # a local refusal still blocks
+        self.assertEqual(M.disposition([imp])[0], "blocked")               # nothing heard: the refusal stands
+
     def test_shared_played_definition(self):
         self.assertTrue(M.PB.__file__.endswith("tools/audio-prep/teka_audio/playback.py"))
 

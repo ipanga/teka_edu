@@ -267,7 +267,7 @@ class Evaluator(unittest.TestCase):
         return {"schema": "teka-v2-listening-083-decisions/1", "listener": listener, "role": role, "files": rows}
 
     def row(self, sha, d, t="2026-12-01T10:00:00Z", plays=1):
-        r = {"sha256": sha, "decision": d, "plays": plays, "passagePlays": 0}
+        r = {"sha256": sha, "updatedAt": "2026-12-01T10:00:00Z", "decision": d, "plays": plays, "passagePlays": 0}
         if t is not None:
             r["updatedAt"] = t
         return r
@@ -492,9 +492,9 @@ class UnplayedDecisions(unittest.TestCase):
     def test_unplayed_accept_is_undecided(self):
         from teka_audio_qa import sample_eval as S
         e = {"schema": "teka-v2-listening-083-decisions/1", "listener": "O", "role": "owner",
-             "files": [{"sha256": "a", "decision": "accepter", "plays": 0, "passagePlays": 0},
-                       {"sha256": "b", "decision": "accepter", "plays": 0, "passagePlays": 1},
-                       {"sha256": "c", "decision": "refuser", "plays": 0, "passagePlays": 0}]}
+             "files": [{"sha256": "a", "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "plays": 0, "passagePlays": 0},
+                       {"sha256": "b", "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "plays": 0, "passagePlays": 1},
+                       {"sha256": "c", "updatedAt": "2026-12-01T10:00:00Z", "decision": "refuser", "plays": 0, "passagePlays": 0}]}
         st = S.file_status(S.records_from_export(e, "x"))
         self.assertEqual(st["a"]["status"], "undecided")
         self.assertIn("unplayed_decision", st["a"]["why"])
@@ -505,7 +505,7 @@ class UnplayedDecisions(unittest.TestCase):
         from teka_audio_qa import sample_eval as S
         self.assertFalse(S.playback({"decision": "accepter"})[0])
         self.assertEqual(S.file_status(S.records_from_ledger({"decisions": [{"sha256": "l", "decision": "accepter", "import": "i"}]}))["l"]["status"], "undecided")
-        self.assertEqual(S.file_status(S.records_from_ledger({"decisions": [{"sha256": "l", "decision": "accepter", "import": "i", "plays": 2}]}))["l"]["status"], "accepted")
+        self.assertEqual(S.file_status(S.records_from_ledger({"decisions": [{"sha256": "l", "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "import": "i", "plays": 2}]}))["l"]["status"], "accepted")
 
     def test_09a_coverage_evidence(self):
         from teka_audio_qa import sample_eval as S
@@ -524,6 +524,16 @@ class UnplayedDecisions(unittest.TestCase):
         self.assertIn("roleSlot_conflicts", S.playback(dict(ok, roleSlot="owner", decidedBy={"role": "francophone"}))[1]["why"])
         self.assertIn("listenedS_inconsistent", S.playback(dict(ok, duration=10, listenedS=2))[1]["why"])
         self.assertFalse(S.playback(dict(ok, updatedAt="2099-01-01T00:00:00Z", plays=5, passagePlays=5))[0])  # legacy too
+
+    def test_adjudication_needs_listening_by_the_same_role(self):
+        """Review #12 NOTE-B: a qualified reviewer's adjudication is not admitted on the owner's listening alone."""
+        from teka_audio_qa import sample_eval as S
+        adj = [{"adjudications": [{"sha256": "x", "decision": "accepter", "reviewer": "R2", "role": "francophone"}]}]
+        ok, rej = S.adjudications_merge(adj, {"owner": {"x"}}, {"R2"})
+        self.assertEqual(ok, {})
+        self.assertIn("by role 'francophone'", rej[0]["rejectedBecause"])
+        ok, rej = S.adjudications_merge(adj, {"owner": {"x"}, "francophone": {"x"}}, {"R2"})
+        self.assertEqual(ok, {"x": "accepter"})
 
     def test_one_shared_played_definition(self):
         """Review #9 MINOR-5: every consumer delegates to tools/audio-prep/teka_audio/playback.py."""
@@ -801,7 +811,7 @@ class EvaluatorCliReview5(unittest.TestCase):
     def test_N1_skip_git_checks_accepts_nothing(self):
         import tempfile
         man = json.loads((self.EV / "sample-preview.json").read_text())
-        rows = [{"sha256": x["sha256"], "decision": "accepter", "decidedBy": {"listener": "R", "role": "francophone"}, "plays": 1}
+        rows = [{"sha256": x["sha256"], "updatedAt": "2026-12-01T10:00:00Z", "decision": "accepter", "decidedBy": {"listener": "R", "role": "francophone"}, "plays": 1}
                 for b in man["frameSets"]["sept-jan"]["groups"].values() for x in b["sample"]]
         with tempfile.TemporaryDirectory() as d:
             ep, out = Path(d) / "e.json", Path(d) / "r.json"

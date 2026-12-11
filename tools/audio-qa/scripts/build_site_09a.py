@@ -99,6 +99,7 @@ def build_data(man, audio, pop):
              "grade": p.get("grade"), "date": p.get("date"), "role": p.get("role"), "lessonTitle": p.get("lessonTitle"),
              "category": p.get("category"), "spans": p.get("spans") or [], "slots": (mf or {}).get("slots") or [],
              "disposition": disp, "reason": why, "decisions": decisions_of(rows),
+             "reviewerDisposition": pm.disposition(rows, "reviewer")[0],
              "unplayedDecisions": [x for x in decisions_of(rows) if not x["played"]]}
         e.update(extra or {})
         files[sha] = e

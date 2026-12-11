@@ -137,7 +137,7 @@ def load_decisions(ev, exports=EXPORTS):
             plays = int(f.get("plays") or 0)
             pplays = int(f.get("passagePlays") or 0)
             by = f.get("decidedBy") or {"listener": d.get("listener"), "role": d.get("role")}
-            pok, pwhy, pev = PB.played(f, d.get("exportedAt"))
+            pok, pwhy, pev = PB.played(f, d.get("exportedAt"), schema=d.get("schema"))
             key = (f["sha256"], dec, f.get("updatedAt"), by.get("listener"), by.get("role"))
             if key in seen:      # the 08.3 pages share one state: comparaison/references rows repeat in the ecoute export
                 continue
@@ -165,7 +165,11 @@ def disposition(rows, role_slot="owner"):
     if not rows:
         return "pending_listening", "no owner decision on these bytes"
     last_played_pos = max((i for i, r in enumerate(rows) if r["played"] and r["decision"] in POS), default=-1)
-    negs = [i for i, r in enumerate(rows) if r["decision"] in NEG]
+    # review #12 NEW-3: an IMPORTED non-accept arriving on bytes this role already accepted with playback (in a
+    # non-imported row) never blocks the file by itself: it is reported as a conflict for the owner
+    heard_local = any(r["played"] and r["decision"] in POS and not (r.get("provenance") or {}).get("imported") for r in rows)
+    conflicts = [i for i, r in enumerate(rows) if r["decision"] in NEG and heard_local and (r.get("provenance") or {}).get("imported")]
+    negs = [i for i, r in enumerate(rows) if r["decision"] in NEG and i not in conflicts]
     if negs and negs[-1] > last_played_pos:
         r = rows[negs[-1]]
         return "blocked", "owner « %s » (%s, %s)%s" % (r["decision"], r["export"], "played" if r["played"] else "unplayed",
@@ -173,7 +177,8 @@ def disposition(rows, role_slot="owner"):
                                                             x["decision"] in POS for x in rows[negs[-1] + 1:]) else "")
     if last_played_pos >= 0:
         r = rows[last_played_pos]
-        return "heard_accepted", "owner « %s » with %d play(s) (%s)" % (r["decision"], r["plays"] + r["passagePlays"], r["export"])
+        return "heard_accepted", "owner « %s » with %d play(s) (%s)" % (r["decision"], r["plays"] + r["passagePlays"], r["export"]) + (
+            " — CONFLICT for the owner: imported « %s » not applied" % "/".join(rows[i]["decision"] for i in conflicts) if conflicts else "")
     if any(r["decision"] in POS and r.get("playedWhy") == "burst_flag" for r in rows):
         return "burst_flag", "« accepter » flagged as a burst (decision faster than the file): needs human attention, not counted"
     if any(r["decision"] in POS for r in rows):

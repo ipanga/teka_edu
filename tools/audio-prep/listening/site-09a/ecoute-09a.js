@@ -39,7 +39,31 @@
     return s;
   }
   var state = load();
-  function save() { localStorage.setItem(KEY, JSON.stringify(state)); progress(); }
+  // review #12 NEW-1: ONE active tab per browser profile. Every save writes the whole state, so two writing tabs would
+  // lose each other's decisions: the most recently opened (or reclaimed) tab is active; any other tab becomes read-only
+  // (French notice, nothing saved, no playback, no decision, no import) until « Continuer dans cet onglet », which
+  // re-reads the stored state first. The burst timer is part of the stored state, so it is shared too.
+  var TAB = Math.random().toString(36).slice(2) + Date.now().toString(36), ACTIVE = KEY + "/active", readOnly = false;
+  function activeTab() { try { return (JSON.parse(localStorage.getItem(ACTIVE)) || {}).tab || null; } catch (e) { return null; } }
+  function claim() { localStorage.setItem(ACTIVE, JSON.stringify({ tab: TAB, at: Date.now() })); }
+  function tabNotice(on) {
+    var n = document.getElementById("tab-notice");
+    if (!n) {
+      n = el("div", { id: "tab-notice", class: "banner banner--warn", role: "alert" }, [el("p", { text: "Cette page est ouverte dans un autre onglet : cet onglet est en lecture seule (rien n’est enregistré ici). Continuez dans l’autre onglet, ou reprenez ici." }),
+        el("button", { type: "button", class: "btn", id: "tab-reclaim", text: "Continuer dans cet onglet" })]);
+      document.querySelector("header.top").insertBefore(n, document.querySelector("header.top").firstChild);
+      document.getElementById("tab-reclaim").addEventListener("click", reclaim);
+    }
+    n.hidden = !on;
+    document.body.setAttribute("data-readonly", on ? "1" : "0");
+  }
+  function becomeReadOnly() { if (readOnly) return; readOnly = true; continuous = false; stopAll(null); tabNotice(true); }
+  function reclaim() { claim(); readOnly = false; state = load(); lastDecisionAt = Math.max(lastDecisionAt, state.lastDecisionAtMs || 0); tabNotice(false); stopAll(null); render(); }
+  window.addEventListener("storage", function (e) { if (e.key === ACTIVE && activeTab() !== TAB) becomeReadOnly(); });
+  function save() {
+    if (readOnly || activeTab() !== TAB) { becomeReadOnly(); return false; }
+    localStorage.setItem(KEY, JSON.stringify(state)); progress(); return true;
+  }
   function slot(role) { return role === "owner" ? "owner" : role === "francophone" ? "reviewer" : null; }
   function mySlot() { return slot(state.role); }
   function L(sha, sl) { sl = sl || mySlot() || "owner"; var m = state.listen[sl]; if (!m[sha]) m[sha] = { intervals: [], duration: null, listenedS: 0, coverage: 0, playedToEnd: false, plays: 0, completions: 0 }; return m[sha]; }
@@ -133,7 +157,7 @@
     Object.keys(audios).forEach(function (k) { var r = audios[k], a = r.a; if (a && r.stopAt !== null && !a.paused && a.currentTime >= r.stopAt) { a.pause(); r.stopAt = null; } });
   }, 20);
   function failMsg(sha, e) { document.querySelectorAll('.play-error[data-esha="' + sha + '"]').forEach(function (s) { s.textContent = "Lecture impossible : " + (e && e.message || e); }); }
-  function needRole(f) { if (mySlot()) return false; failMsg(f.sha256, "indiquez d’abord votre rôle : l’écoute est enregistrée au nom de ce rôle"); say("Indiquez d’abord votre nom et votre rôle avant d’écouter."); return true; }
+  function needRole(f) { if (readOnly) { failMsg(f.sha256, "onglet en lecture seule"); return true; } if (mySlot()) return false; failMsg(f.sha256, "indiquez d’abord votre rôle : l’écoute est enregistrée au nom de ce rôle"); say("Indiquez d’abord votre nom et votre rôle avant d’écouter."); return true; }
   function playFull(f) {
     if (needRole(f)) return Promise.resolve();
     var r = rec(f);
@@ -309,6 +333,8 @@
   function gate(sha, msg) { T.refused.push({ sha256: sha, why: msg }); document.querySelectorAll('.gate[data-gsha="' + sha + '"]').forEach(function (g) { g.textContent = msg; }); say(msg); return false; }
   function decide(sha, value) {
     if (!askable(sha)) return false;
+    if (readOnly || activeTab() !== TAB) { becomeReadOnly(); return gate(sha, "Onglet en lecture seule : la page est ouverte dans un autre onglet."); }
+    lastDecisionAt = Math.max(lastDecisionAt, state.lastDecisionAtMs || 0);
     var sl = mySlot();
     if (!state.listener || !sl) return gate(sha, "Indiquez d’abord votre nom et votre rôle : chaque décision porte le nom et le rôle de la personne qui l’a prise.");
     if (!heardHere(sha)) return gate(sha, "Décision impossible : écoutez d’abord ce fichier jusqu’au bout dans cette page (au moins 95 % de sa durée).");
@@ -323,7 +349,7 @@
       plays: l.plays, completions: l.completions, listenedS: Math.round(l.listenedS * 1000) / 1000, duration: l.duration, coverage: Math.round(l.coverage * 1000) / 1000, playedToEnd: l.playedToEnd,
       firstPlayAt: l.firstPlayAt || null, lastFullPlayEndedAt: l.lastFullPlayEndedAt, lastFullPlayCoverage: l.lastFullPlayCoverage, burstFlag: burst, decisionGapMs: gap, imported: false,
       comment: prev ? prev.comment : (ta && ta.getAttribute("data-draft")) || "", history: prev ? (prev.history || []).concat([{ decision: prev.decision, at: prev.at, coverage: prev.coverage }]) : [] };
-    lastDecisionAt = now;
+    lastDecisionAt = now; state.lastDecisionAtMs = now;
     save(); syncRadios(sha);
     document.querySelectorAll('[data-rsha="' + sha + '"]').forEach(function (n) { n.textContent = rolesText(sha); });
     document.querySelectorAll('.gate[data-gsha="' + sha + '"]').forEach(function (g) { g.textContent = ""; });
@@ -332,6 +358,8 @@
     return true;
   }
   function choose(key, o) {
+    if (readOnly || activeTab() !== TAB) { becomeReadOnly(); say("Onglet en lecture seule."); return false; }
+    lastDecisionAt = Math.max(lastDecisionAt, state.lastDecisionAtMs || 0);
     var sl = mySlot();
     if (!state.listener || !sl) { say("Indiquez d’abord votre nom et votre rôle."); return false; }
     var heard = !o.sha256 || fullPlaySince(o.sha256, PAGE_T0);          // review #9 NOTE-8: in-page full play required
@@ -342,7 +370,7 @@
       coverageOfChosen: o.sha256 && state.listen[sl][o.sha256] ? state.listen[sl][o.sha256].coverage : null,
       lastFullPlayEndedAt: o.sha256 && state.listen[sl][o.sha256] ? state.listen[sl][o.sha256].lastFullPlayEndedAt : null, imported: false,
       history: prev ? (prev.history || []).concat([{ value: prev.value, at: prev.at }]) : [] };
-    lastDecisionAt = Date.now(); save(); choiceRoles(key);
+    lastDecisionAt = Date.now(); state.lastDecisionAtMs = lastDecisionAt; save(); choiceRoles(key);
     return true;
   }
   function currentFile() { return current ? FILES[current.getAttribute("data-sha")] : null; }
@@ -435,9 +463,10 @@
     return p;
   }
   function importDoc(d, meta) {
+    if (readOnly || activeTab() !== TAB) { becomeReadOnly(); say("Onglet en lecture seule : import refusé."); return null; }
     meta = meta || { file: "(appel direct)", sha256: null };
     var src = { file: meta.file || "?", sha256: meta.sha256 || null, exportedAt: d.exportedAt || null, pageBuild: d.pageBuild || null };
-    var applied = 0, kept = 0, ignored = 0, unpl = 0, rejected = 0, conflicts = 0;
+    var applied = 0, kept = 0, ignored = 0, unpl = 0, rejected = 0, conflicts = 0, replaced = 0;
     if (d.schema === SCHEMA) {
       (d.files || []).forEach(function (f) {
         if (!f.decision) { ignored++; return; }
@@ -451,9 +480,24 @@
           plays: f.plays, completions: f.completions, listenedS: f.listenedS, duration: f.duration, coverage: f.coverage, playedToEnd: f.listenedToEnd,
           firstPlayAt: f.firstPlayAt, lastFullPlayEndedAt: f.lastFullPlayEndedAt, lastFullPlayCoverage: f.lastFullPlayCoverage, burstFlag: !!f.burstFlag, decisionGapMs: f.decisionGapMs,
           imported: true, importSource: src, importChain: (f.importSource ? [f.importSource] : []), comment: f.comment, history: f.history || [] };
-        var bucket = FILES[f.sha256] ? state.decisions : state.orphans.decisions;
+        // review #12 NEW-3: bytes this role already accepted WITH playback (build-time) are never changed by an import:
+        // the imported row is kept as a conflict for the owner
+        var fd = FILES[f.sha256];
+        if (fd && (sl === "owner" ? fd.disposition : fd.reviewerDisposition) === "heard_accepted") {
+          state.conflicts.push({ row: f, reason: "import_on_bytes_already_accepted_with_playback", source: src }); conflicts++; return;
+        }
+        var bucket = fd ? state.decisions : state.orphans.decisions;
         var d0 = bucket[f.sha256] = bucket[f.sha256] || {};
         if (d0[sl] && d0[sl].at && (!r.at || r.at <= d0[sl].at)) { kept++; return; }   // never overwrite a newer record
+        if (d0[sl]) {
+          // a newer imported record never replaces a local one silently: the old record goes into the history and the
+          // replacement is listed in conflicts (exported) for the owner
+          var old = d0[sl];
+          r.history = (r.history || []).concat((old.history || []), [{ decision: old.decision, at: old.at, coverage: old.coverage, listener: old.listener, imported: !!old.imported, replacedByImportFrom: src.file }]);
+          r.replaced = { decision: old.decision, at: old.at, listener: old.listener, imported: !!old.imported, importSource: old.importSource || null };
+          state.conflicts.push({ sha256: f.sha256, roleSlot: sl, reason: "import_replaced_local_record", replaced: r.replaced, by: { decision: r.decision, at: r.at }, source: src });
+          replaced++;
+        }
         d0[sl] = r; applied++;
       });
       Object.keys(d.choices || {}).forEach(function (k) {
@@ -480,10 +524,11 @@
     } else { say("Schéma inconnu : " + d.schema + ". Rien n’a été importé."); return null; }
     save(); stopAll(null); render();
     var msg = "Import de « " + src.file + " » : " + applied + " décision(s) appliquée(s) (marquées « importées ») ; " + kept + " décision(s) locale(s) plus récente(s) conservée(s) ; " + ignored + " ignorée(s)" +
-      (rejected ? " ; " + rejected + " ligne(s) incohérente(s) REJETÉE(S) (gardées à part)" : "") + (conflicts ? " ; " + conflicts + " conflit(s) de rôle gardé(s) à part" : "") +
+      (rejected ? " ; " + rejected + " ligne(s) incohérente(s) REJETÉE(S) (gardées à part)" : "") + (conflicts ? " ; " + conflicts + " conflit(s) gardé(s) à part (rôle, ou fichier déjà accepté avec écoute)" : "") +
+      (replaced ? " ; " + replaced + " décision(s) locale(s) remplacée(s) par une importée plus récente (l’ancienne reste dans l’historique et dans les conflits)" : "") +
       (unpl ? " ; " + unpl + " décision(s) 08.3 sans écoute marquée(s) « à écouter »" : "") + ". Une écoute importée ne permet jamais de décider : il faut écouter dans la page.";
     say(msg);
-    return { applied: applied, kept: kept, ignored: ignored, unplayed: unpl, rejected: rejected, conflicts: conflicts };
+    return { applied: applied, kept: kept, ignored: ignored, unplayed: unpl, rejected: rejected, conflicts: conflicts, replaced: replaced };
   }
   function importJson(file) {
     var r = new FileReader();
@@ -518,10 +563,11 @@
   document.getElementById("notice").textContent = D.notice;
   document.getElementById("build").textContent = D.build;
   document.getElementById("man-sha").textContent = (D.manifestSha256 || "").slice(0, 16);
+  claim(); tabNotice(false);
   save(); render();
   T.api = { current: function () { return current && current.getAttribute("data-sha"); }, rows: function () { return rows.map(function (r) { return r.sha256; }); },
     focus: function (sha) { var c = cardOf(sha); setCurrent(c, true); return !!c; }, state: function () { return JSON.parse(JSON.stringify(state)); },
-    exportDoc: exportDoc, importDoc: importDoc, pending: pending, key: KEY, build: D.build,
+    exportDoc: exportDoc, importDoc: importDoc, pending: pending, key: KEY, build: D.build, readOnly: function () { return readOnly; },
     // automated-check hook only (sets the output volume, as the operating system or the user could)
     volume: function (v) { T.volume = v; Object.keys(audios).forEach(function (k) { if (audios[k].a) audios[k].a.volume = v; }); } };
 })();

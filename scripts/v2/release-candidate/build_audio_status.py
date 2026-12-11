@@ -103,9 +103,9 @@ def binding_rows(b, label, pin):
     return rows
 
 
-def played(f, exported_at=None):
+def played(f, exported_at=None, schema=None):
     """Playback evidence of one export row: THE shared definition (tools/audio-prep/teka_audio/playback.py)."""
-    return PB.played(f, exported_at)[0]
+    return PB.played(f, exported_at, schema=schema)[0]
 
 
 def owner_acceptances(path, expected_sha256=OWNER_EXPORT_SHA256, with_unplayed=False):
@@ -121,7 +121,7 @@ def owner_acceptances(path, expected_sha256=OWNER_EXPORT_SHA256, with_unplayed=F
     accepted, unplayed, refused = set(), set(), set()
     for f in doc["files"]:
         if f.get("decision") == "accepter":
-            (accepted if played(f) else unplayed).add(f.get("sha256"))
+            (accepted if played(f, doc.get("exportedAt"), doc.get("schema")) else unplayed).add(f.get("sha256"))
         elif f.get("decision") == "refuser":
             refused.add(f.get("sha256"))
     unplayed -= accepted

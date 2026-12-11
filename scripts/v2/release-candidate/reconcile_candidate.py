@@ -252,16 +252,16 @@ def test_render_item(ref):
     return "%s@%s" % (mid, ver) if mid and ver.isdigit() else None
 
 
-def played(f, exported_at=None):
+def played(f, exported_at=None, schema=None):
     """Playback evidence of one export row: THE shared definition (tools/audio-prep/teka_audio/playback.py)."""
-    return PB.played(f, exported_at)[0]
+    return PB.played(f, exported_at, schema=schema)[0]
 
 
-def human_decision(f):
+def human_decision(f, schema=None, exported_at=None):
     """Mapped human decision of one row, or None. An « accepter » without recorded playback is NOT an acceptance (it is
     counted apart as « unplayed_accept »); refusals and « à regénérer » count with or without playback."""
     d = HUMAN_DECISIONS[f["decision"]]
-    if d == "accept" and not played(f):
+    if d == "accept" and not played(f, exported_at, schema):
         return None
     return d
 
@@ -278,7 +278,7 @@ def load_listening_082(doc, name, digest, inputs, decisions, test_renders, refma
         d = f.get("decision")
         if d is not None:
             need(d in HUMAN_DECISIONS, "%s: unknown decision %r" % (name, d))
-            hd = human_decision(f)
+            hd = human_decision(f, doc.get("schema"), doc.get("exportedAt"))
             if hd is None:
                 decided[(kind, "unplayed_accept")] += 1
             else:
@@ -292,7 +292,7 @@ def load_listening_082(doc, name, digest, inputs, decisions, test_renders, refma
             item = test_render_item(ref)
             need(item is not None, "%s: a candidate row needs a « <id>-at-<v>__<variant> » ref" % name)
             test_renders[item][sha] = {"sha256": sha, "testRef": ref, "source": name,
-                                       "decision": (human_decision(f) or "unplayed_accept") if d in HUMAN_DECISIONS else None}
+                                       "decision": (human_decision(f, doc.get("schema"), doc.get("exportedAt")) or "unplayed_accept") if d in HUMAN_DECISIONS else None}
     inputs.append({"role": "listening", "file": name, "sha256": digest, "schema": LISTENING_082_SCHEMA,
                    "rows": len(files), "humanDecisions": {"%s:%s" % k: v for k, v in sorted(decided.items())},
                    "listenerRole": doc.get("role"), "exportedAt": doc.get("exportedAt")})
@@ -320,7 +320,7 @@ def load_listening(paths, inputs, refmap=None, test_renders=None):
             d = f.get("decision")
             if d is not None:
                 need(d in HUMAN_DECISIONS, "%s: unknown decision %r" % (name, d))
-                hd = human_decision(f)
+                hd = human_decision(f, doc.get("schema"), doc.get("exportedAt"))
                 if hd is None:
                     decided["unplayed_accept"] += 1
                 else:

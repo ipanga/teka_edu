@@ -70,12 +70,12 @@ def approved(cfg):
     return out
 
 
-def played(d, exported_at=None):
+def played(d, exported_at=None, schema=None):
     """Playback evidence of one decision row: THE shared definition (teka_audio/playback.py, review #9 MINOR-5)."""
-    return _PB.played(d, exported_at)[0]
+    return _PB.played(d, exported_at, schema=schema)[0]
 
 
-def apply_owner_decisions(cfg, decisions, import_id, export_sha, listener=None, role=None):
+def apply_owner_decisions(cfg, decisions, import_id, export_sha, listener=None, role=None, schema=None):
     """New config dict: entries whose reference render sha256 got an owner decision. decisions: iterable of
     {"sha256", "decision", "updatedAt"?, "plays"/"passagePlays" or "coverage"}. Only role « owner » can approve. « accepter »
     WITH recorded playback -> approved (with approval
@@ -90,7 +90,7 @@ def apply_owner_decisions(cfg, decisions, import_id, export_sha, listener=None, 
         d = by.get((e.get("referenceRender") or {}).get("sha256"))
         if not d or not d.get("decision"):
             continue
-        pok, pwhy, _ = _PB.played(d)
+        pok, pwhy, _ = _PB.played(d, schema=schema)
         if d["decision"] == "accepter" and not pok:
             # review #8 NOTE-7: an acceptance without recorded playback is not listening evidence: the entry stays
             # pending and the owner intent is kept beside it

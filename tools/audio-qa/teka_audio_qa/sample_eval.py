@@ -48,9 +48,9 @@ def _load_shared_playback():
 PB = _load_shared_playback()
 
 
-def playback(f, exported_at=None):
+def playback(f, exported_at=None, schema=None):
     """(played, evidence) for one decision row, by the shared definition. Evidence carries why + provenance."""
-    ok, why, ev = PB.played(f, exported_at)
+    ok, why, ev = PB.played(f, exported_at, schema=schema)
     return ok, dict(ev, why=why)
 
 
@@ -68,14 +68,14 @@ def records_from_export(e, export_sha):
             # review #4 MINOR-3: the page stamps listener + role on each decision when it is made; that stamp wins
             # review #5 N2, review #7 m1: stamped only if stampedAtDecision is exactly true (missing -> unstamped)
             by = (f.get("decidedBy") or {}) if f.get("stampedAtDecision") is True else {}
-            played, pev = playback(f, e.get("exportedAt"))
+            played, pev = playback(f, e.get("exportedAt"), e.get("schema"))
             out.append({"sha256": f["sha256"], "decision": f["decision"], "played": played, "playback": pev,
                         "listener": by.get("listener") if by else (e.get("listener") or ""),
                         "role": by.get("role") if by else (e.get("role") or ""),
                         "stamped": bool(by), "source": "export:" + export_sha, "at": f.get("updatedAt")})
         for imp in f.get("importedDecisions", []) or []:
             if imp.get("decision") is not None:
-                played, pev = playback(imp, e.get("exportedAt"))
+                played, pev = playback(imp, e.get("exportedAt"), e.get("schema"))
                 out.append({"sha256": f["sha256"], "decision": imp["decision"], "played": played, "playback": pev,
                             "listener": imp.get("listener") or "",
                             "role": imp.get("role") or "", "source": "imported:" + str(imp.get("source") or "?"),
@@ -84,7 +84,7 @@ def records_from_export(e, export_sha):
 
 
 def records_from_ledger(ledger):
-    return [{"sha256": x["sha256"], "decision": x["decision"], "played": playback(x)[0], "playback": playback(x)[1],
+    return [{"sha256": x["sha256"], "decision": x["decision"], "played": playback(x, schema=PB.LEDGER)[0], "playback": playback(x, schema=PB.LEDGER)[1],
              "listener": "owner (ledger)", "role": "owner",
              "source": "ledger:" + str(x.get("import")), "at": x.get("updatedAt"),
              "ledgerKey": json.dumps(x, sort_keys=True, ensure_ascii=False)}
@@ -128,8 +128,9 @@ def adjudications_merge(docs, heard_shas, reviewers, qualified_roles=DEFAULT_QUA
                 why = "reviewer not named with --qualified-reviewer"
             elif a.get("role") not in roles:
                 why = "role not qualified" + (" (owner needs --owner-may-adjudicate)" if a.get("role") == "owner" else "")
-            elif a["sha256"] not in heard_shas:
-                why = "no listening record for this file"
+            elif a["sha256"] not in (heard_shas.get(a.get("role"), set()) if isinstance(heard_shas, dict) else heard_shas):
+                # review #12 NOTE-B: with a role -> shas map, the file must have been heard by THAT role (never pooled)
+                why = "no listening record for this file" + (" by role %r" % a.get("role") if isinstance(heard_shas, dict) else "")
             if why:
                 rejected.append(dict(a, rejectedBecause=why))
                 continue

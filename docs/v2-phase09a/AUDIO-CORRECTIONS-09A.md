@@ -103,3 +103,23 @@ Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/revi
   27 / 373 / 22 heard / 256 unplayed / 95 pending / 0 blocked / 351 remaining, 0 dispositions changed.
 - Test fixture times in `test_risk_acceptance.py` moved from 2026-12-11 to 2026-12-01: the new future-timestamp rule
   correctly rejected them (UTC clock still 2026-12-10).
+
+## 7. Independent review #12 fixes
+
+Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/review-independent-12/FINDINGS.md`.
+
+- NEW-1 (two tabs lost decisions): one active tab per browser profile (`teka-ecoute-09a/v1/active` + `storage` event).
+  Opening the page in another tab makes the earlier tab read-only (French notice; no save, playback, decision or
+  import) until « Continuer dans cet onglet », which re-reads the stored state. The burst timer
+  (`lastDecisionAtMs`) is stored, so it is shared between tabs.
+- NEW-2 (`playback.py` chose the rule from the row's fields): the rule is now chosen by the export schema, passed by
+  every consumer (`SCHEMA_09A`, the 08 / 08.2 / 08.3 schemas, `ledger`). A row under the 09-A schema must carry the
+  09-A fields; 09-A-only fields inside a legacy export fail closed; `burstFlag: true` always fails closed; a missing
+  decision time is inconsistent (09-A and the three export schemas; every real export row has one). Unit tests use the
+  pb-forgery12 cases. Release-candidate and risk-acceptance fixtures gained a decision time.
+- NEW-3 (imports replaced local records silently): a newer imported record keeps the replaced one in `history` and in
+  `conflicts` (exported); an import onto bytes the same role already accepted with playback (build-time) is a conflict,
+  never applied. In the pilot manifest an imported refusal on bytes accepted with playback in a non-imported row does
+  not block the file: it stays `heard_accepted` with a « CONFLICT for the owner » reason.
+- NOTE-B: adjudication admission (`acceptance_evaluate.py`) now needs listening by the adjudicator's own role.
+- Counts unchanged: pilot manifest byte-identical (sha256 `e067124b…`).

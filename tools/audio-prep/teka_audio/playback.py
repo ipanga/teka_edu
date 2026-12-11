@@ -25,6 +25,12 @@ COVERAGE_MIN = 0.95
 CLOCK_SKEW = timedelta(minutes=5)
 ROLE_SLOTS = {"owner": "owner", "francophone": "reviewer"}
 NINE_A_KEYS = ("coverage", "listenedToEnd", "lastFullPlayEndedAt", "lastFullPlayCoverage")
+# review #12 NEW-2: fields only the 09-A page writes; their presence marks a 09-A row even when coverage keys are stripped
+NINE_A_MARKERS = NINE_A_KEYS + ("burstFlag", "roleSlot", "firstPlayAt", "decisionGapMs")
+SCHEMA_09A = "teka-v2-listening-09a-decisions/1"
+LEGACY_EXPORT_SCHEMAS = ("teka-v2-listening-08-decisions/1", "teka-v2-listening-082-decisions/1",
+                         "teka-v2-listening-083-decisions/1")
+LEDGER = "ledger"
 
 
 def role_slot(role):
@@ -42,13 +48,27 @@ def _ts(v):
 
 
 def is_09a(row):
-    return any(row.get(k) is not None for k in NINE_A_KEYS)
+    return any(row.get(k) is not None for k in NINE_A_MARKERS)
 
 
-def problems(row, exported_at=None, now=None):
+def rule_for(row, schema=None):
+    """Review #12 NEW-2: the rule is chosen by the EXPORT SCHEMA when it is known; by the row's fields only otherwise."""
+    if schema == SCHEMA_09A:
+        return "09a"
+    if schema in LEGACY_EXPORT_SCHEMAS or schema == LEDGER:
+        return "legacy"
+    return "09a" if is_09a(row) else "legacy"
+
+
+def problems(row, exported_at=None, now=None, schema=None):
     """List of consistency problems of one decision row (empty = consistent)."""
     now = now or datetime.now(timezone.utc)
     out = []
+    rule = rule_for(row, schema)
+    if rule == "legacy" and schema in LEGACY_EXPORT_SCHEMAS + (LEDGER,) and is_09a(row):
+        out.append("09a_fields_in_legacy_export")
+    if not (row.get("updatedAt") or row.get("at")) and (rule == "09a" or schema in LEGACY_EXPORT_SCHEMAS):
+        out.append("no_decision_time")
     at = _ts(row.get("updatedAt") or row.get("at"))
     exp = _ts(exported_at)
     for name in ("updatedAt", "at", "firstPlayAt", "lastFullPlayEndedAt"):
@@ -57,9 +77,11 @@ def problems(row, exported_at=None, now=None):
             out.append("future_timestamp:" + name)
         if t and exp and t > exp + CLOCK_SKEW:
             out.append("after_export:" + name)
-    if not is_09a(row):
+    if rule != "09a":
         return out
     plays = int(row.get("plays") or 0)
+    if plays < 1:
+        out.append("no_plays")
     cov = row.get("coverage")
     if cov is not None and not (0 <= float(cov) <= 1):
         out.append("coverage_out_of_range")
@@ -83,17 +105,18 @@ def problems(row, exported_at=None, now=None):
     return out
 
 
-def played(row, exported_at=None, now=None):
-    """(played: bool, why: str, evidence: dict) for one decision row."""
+def played(row, exported_at=None, now=None, schema=None):
+    """(played: bool, why: str, evidence: dict) for one decision row. ``schema``: the export's schema (pass it whenever
+    it is known; the rule is then chosen by it, never by the row's own fields)."""
     ev = {k: row.get(k) for k in ("plays", "passagePlays", "coverage", "listenedS", "duration", "listenedToEnd",
                                   "firstPlayAt", "lastFullPlayEndedAt", "lastFullPlayCoverage", "burstFlag",
                                   "imported", "importSource") if row.get(k) is not None}
-    pb = problems(row, exported_at, now)
+    if row.get("burstFlag") is True:                 # review #12 NEW-2: always fails closed, whatever the rule
+        return False, "burst_flag", ev
+    pb = problems(row, exported_at, now, schema)
     if pb:
         return False, "inconsistent:" + ",".join(pb), ev
-    if is_09a(row):
-        if row.get("burstFlag") is True:
-            return False, "burst_flag", ev
+    if rule_for(row, schema) == "09a":
         if not row.get("lastFullPlayEndedAt") or float(row.get("lastFullPlayCoverage") or 0) < COVERAGE_MIN:
             return False, "no_full_play_bound_to_decision", ev
         return True, "full_play_bound_to_decision", ev
