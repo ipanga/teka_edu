@@ -119,7 +119,9 @@ step neg-gate-manifest-sha-mismatch 2 $?
 TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$N/manifest-changed.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$STATE" --media-root "$BASE_ROOT" \
   --rev "$REV" --audio-gate "$GATE" --first-release --out "$OUT/neg-man" > "$N/build-manifest.json" 2>&1
 step neg-build-manifest-sha-mismatch refused:audio_gate_mismatch "$(code_of < "$N/build-manifest.json")"
-sed 's/^\(.\)/0/' "$FREEZE/SHA256SUMS" > "$N/SHA256SUMS-tampered"
+# flip the first hex digit of every line (0 -> 1, anything else -> 0): a real change whatever the digest
+sed -e 's/^0/X/' -e 's/^[1-9a-f]/0/' -e 's/^X/1/' "$FREEZE/SHA256SUMS" > "$N/SHA256SUMS-tampered"
+cmp -s "$FREEZE/SHA256SUMS" "$N/SHA256SUMS-tampered" && echo "tamper did not change the sums" >&2
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$N/SHA256SUMS-tampered" --manifest "$MAN" --out "$N/gate-x2.json" > "$N/gate-sums.out" 2>&1
 step neg-gate-tampered-sums 2 $?
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$N/absent.json" --sums "$FREEZE/SHA256SUMS" --manifest "$MAN" --out "$N/gate-x3.json" > "$N/gate-nostate.out" 2>&1
