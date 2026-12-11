@@ -114,3 +114,52 @@ class SharedPlaybackReview12(unittest.TestCase):
 
     def test_consistent_row_still_counts(self):
         self.assertTrue(self.PB.played(self.base, "2026-12-10T10:01:00Z", schema=self.S9)[0])
+
+
+class SharedPlaybackReview14(unittest.TestCase):
+    """Review #14 N5: hand-edited 09-A rows fail closed (strict types), never pass and never crash."""
+
+    def setUp(self):
+        from teka_audio import playback as PB
+        self.PB = PB
+        self.base = dict(sha256="a" * 64, decision="accepter", decidedBy={"listener": "V", "role": "owner"}, roleSlot="owner",
+                         updatedAt="2026-12-10T10:00:00Z", plays=1, listenedS=2.0, duration=2.0, coverage=1, listenedToEnd=True,
+                         firstPlayAt="2026-12-10T09:59:00Z", lastFullPlayEndedAt="2026-12-10T09:59:30Z",
+                         lastFullPlayCoverage=1, burstFlag=False)
+
+    def P(self, **kw):
+        return self.PB.played(dict(self.base, **kw), "2026-12-10T10:01:00Z", schema=self.PB.SCHEMA_09A)
+
+    def test_baseline_counts(self):
+        self.assertTrue(self.P()[0])
+
+    def test_unparseable_timestamps_fail_closed(self):
+        for k in ("updatedAt", "lastFullPlayEndedAt", "firstPlayAt"):
+            ok, why, _ = self.P(**{k: "not-a-date"})
+            self.assertFalse(ok, k)
+            self.assertIn("bad_timestamp:" + k, why)
+        ok, why, _ = self.P(updatedAt=12345)
+        self.assertFalse(ok)
+        self.assertFalse(self.PB.played(self.base, "yesterday", schema=self.PB.SCHEMA_09A)[0])   # bad exportedAt
+
+    def test_burst_flag_any_non_false_value_fails_closed(self):
+        for v in ("true", "false", 1, 0, "yes", [], {}):
+            self.assertEqual(self.P(burstFlag=v)[:2], (False, "burst_flag"), repr(v))
+        self.assertTrue(self.P(burstFlag=None)[0])
+
+    def test_non_numeric_values_never_crash(self):
+        for k, v in (("coverage", "abc"), ("plays", "1"), ("lastFullPlayCoverage", "1"), ("listenedS", "x"),
+                     ("duration", True), ("coverage", float("nan")), ("plays", None)):
+            ok, why, _ = self.P(**{k: v})
+            self.assertFalse(ok, (k, v))
+        self.assertIn("bad_number:coverage", self.P(coverage="abc")[1])
+
+    def test_booleans_must_be_booleans(self):
+        self.assertIn("bad_boolean:listenedToEnd", self.P(listenedToEnd="true")[1])
+        self.assertIn("bad_object:decidedBy", self.P(decidedBy="owner")[1])
+
+    def test_legacy_rows_typed_too(self):
+        S83 = "teka-v2-listening-083-decisions/1"
+        self.assertTrue(self.PB.played({"decision": "accepter", "plays": 2, "updatedAt": "2026-12-01T00:00:00Z"}, schema=S83)[0])
+        self.assertFalse(self.PB.played({"decision": "accepter", "plays": "2", "updatedAt": "2026-12-01T00:00:00Z"}, schema=S83)[0])
+        self.assertFalse(self.PB.played({"decision": "accepter", "plays": 2, "updatedAt": "hier"}, schema=S83)[0])

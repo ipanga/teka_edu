@@ -123,3 +123,12 @@ Findings: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/revi
   not block the file: it stays `heard_accepted` with a « CONFLICT for the owner » reason.
 - NOTE-B: adjudication admission (`acceptance_evaluate.py`) now needs listening by the adjudicator's own role.
 - Counts unchanged: pilot manifest byte-identical (sha256 `e067124b…`).
+
+## 8. Independent review #14 N5 fix
+
+`tools/audio-prep/teka_audio/playback.py` now checks types strictly before any rule: present timestamps must parse as
+ISO 8601 (also the export time), present numbers must be real finite numbers (not strings or booleans), present
+booleans must be real booleans, `decidedBy` must be an object. Any burstFlag value other than absent or a real
+`false` fails closed. A badly typed row is « not played » with a `bad_timestamp` / `bad_number` / `bad_boolean`
+reason, never a crash. Tests: `tools/audio-prep/tests/test_p09a.py` (SharedPlaybackReview14). Pilot manifest unchanged
+(sha256 `e067124b…`); Sept–Jan workload unchanged.
