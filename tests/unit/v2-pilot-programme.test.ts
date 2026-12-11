@@ -81,3 +81,36 @@ describe("programmeLessonDate", () => {
     expect(programmeLessonDate(CAL, { ...straddle, pilotDay: 6 })).toBe("2026-12-09");
   });
 });
+
+/* TEKA-V2-P09A.1 (owner directive 2026-12-11 §10): schedule edge cases of the real 9-day window, documented in
+ * docs/v2-phase09a1/PILOT-SCHEDULE.md. */
+describe("pilot schedule edge cases (09-A.1)", () => {
+  const row = { ...WINDOW, startsOn: "2026-12-14" };
+  const lessonOn = (invitedOn: string, today: string) => {
+    const pilotDay = pilotDayNumber(row, invitedOn, today);
+    return pilotDay < 1 ? null : programmeLessonDate(CAL, { ...WINDOW, notAfter: today, pilotDay });
+  };
+
+  it("the real window has 9 school days; day 9 is reached on the 9th weekday and stays the last lesson afterwards", () => {
+    expect(programmeWindowDates(CAL, WINDOW)).toHaveLength(9);
+    // starts_on Monday 14 December: day 9 = Thursday 24 December; Friday 25, the next weeks and January stay on 11 September.
+    expect(lessonOn("2026-12-01", "2026-12-24")).toBe("2026-09-11");
+    for (const d of ["2026-12-25", "2026-12-28", "2027-01-15", "2027-06-30"]) expect([d, lessonOn("2026-12-01", d)]).toEqual([d, "2026-09-11"]);
+  });
+
+  it("weekends never advance the day; real public holidays (Monday to Friday) are NOT skipped by the clock", () => {
+    // Saturday 19 and Sunday 20 December keep Friday 18's day 5; Friday 25 December (a holiday) is counted as a weekday.
+    expect(["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"].map((d) => pilotDayNumber(row, "2026-12-01", d))).toEqual([5, 5, 5, 6]);
+    expect(pilotDayNumber(row, "2026-12-01", "2026-12-24")).toBe(9);
+    expect(pilotDayNumber(row, "2026-12-01", "2026-12-25")).toBe(10);
+  });
+
+  it("a household invited late starts at day 1 on its invitation date and then runs its own 9 school days", () => {
+    // Invited Wednesday 16 December (programme started Monday 14): 16 → day 1 … Monday 28 → day 9 (Friday 25 counted).
+    expect(lessonOn("2026-12-16", "2026-12-15")).toBeNull(); // before its own start: closed
+    expect(lessonOn("2026-12-16", "2026-12-16")).toBe("2026-09-01");
+    expect(lessonOn("2026-12-16", "2026-12-18")).toBe("2026-09-03");
+    expect(lessonOn("2026-12-16", "2026-12-28")).toBe("2026-09-11");
+    expect(pilotDayNumber(row, "2026-12-16", "2026-12-28")).toBe(9);
+  });
+});
