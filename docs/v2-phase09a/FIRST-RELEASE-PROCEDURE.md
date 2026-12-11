@@ -3,7 +3,7 @@
 Nothing in this file has been run against an OVH host. Each step names the **owner authorization** it needs
 (`docs/DEVELOPMENT_WORKFLOW.md` §0.5): one authorization per tagged step, given explicitly for that action, naming the
 commit, image IDs, hosts and step. An authorization for one step never covers the next; every read-only session is
-its own named authorization too (AUTH-RO-1 … AUTH-RO-5), even when it changes nothing. A step that WRITES (a grant,
+its own named authorization too (AUTH-RO-1 … AUTH-RO-6), even when it changes nothing. A step that WRITES (a grant,
 a sign-in, a row) is never inside a read-only authorization: it has its own tag ([AUTH-GRANT], [AUTH-SMOKE],
 [AUTH-PROGRAMME], …). The procedure **ends at the
 authorization gate of pilot stage 1**; activation is in `STAGED-ROLLOUT.md`.
@@ -147,13 +147,23 @@ GRANT USAGE ON SCHEMA teka_v2, teka_v2_pilot, teka_v2_release TO teka_preflight;
 GRANT SELECT (media_manifest_sha256) ON teka_v2_release.edition_approval TO teka_preflight;
 -- for the read-only programme check [AUTH-RO-6] (no household or child data in these tables):
 GRANT SELECT ON teka_v2_release.pilot_programme, teka_v2_release.runtime_toggle, teka_v2_pilot.runtime_toggle, teka_v2.runtime_toggle TO teka_preflight;
--- verification (expect t, t, t):
-SELECT pg_catalog.has_schema_privilege('teka_preflight', 'teka_v2_release', 'USAGE'),
+-- verification (expect eight t):
+SELECT pg_catalog.has_schema_privilege('teka_preflight', 'teka_v2', 'USAGE'),
+       pg_catalog.has_schema_privilege('teka_preflight', 'teka_v2_pilot', 'USAGE'),
+       pg_catalog.has_schema_privilege('teka_preflight', 'teka_v2_release', 'USAGE'),
        pg_catalog.has_column_privilege('teka_preflight', 'teka_v2_release.edition_approval', 'media_manifest_sha256', 'SELECT'),
-       pg_catalog.has_table_privilege('teka_preflight', 'teka_v2_release.pilot_programme', 'SELECT');
+       pg_catalog.has_table_privilege('teka_preflight', 'teka_v2_release.pilot_programme', 'SELECT'),
+       pg_catalog.has_table_privilege('teka_preflight', 'teka_v2_release.runtime_toggle', 'SELECT'),
+       pg_catalog.has_table_privilege('teka_preflight', 'teka_v2_pilot.runtime_toggle', 'SELECT'),
+       pg_catalog.has_table_privilege('teka_preflight', 'teka_v2.runtime_toggle', 'SELECT');
 ```
 It changes the catalog (an ACL), not V1: the step-8 comparison is already done. Alternative without a grant: run step 9
-as the owner's reviewed operator role instead. Removal (end of pilot): the matching `REVOKE`, its own authorization.
+as the owner's reviewed operator role instead. Removal (end of pilot), its own authorization:
+```sql
+REVOKE SELECT ON teka_v2_release.pilot_programme, teka_v2_release.runtime_toggle, teka_v2_pilot.runtime_toggle, teka_v2.runtime_toggle FROM teka_preflight;
+REVOKE SELECT (media_manifest_sha256) ON teka_v2_release.edition_approval FROM teka_preflight;
+REVOKE USAGE ON SCHEMA teka_v2, teka_v2_pilot, teka_v2_release FROM teka_preflight;
+```
 
 ## 9. [AUTH-RO-3] Backup coverage after the migration (read-only session)
 
