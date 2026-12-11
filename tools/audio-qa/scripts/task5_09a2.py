@@ -8,7 +8,8 @@
 Targets: the words of the file's latest QA findings that policy 2.3 classifies defect:number_vowel / number_final.
 Corrections are generated, per round K (all through the markup pipeline; texts never changed; same narrator):
   {ipa:<expected variant>|word} on every targeted occurrence: « un/une » only where COUNTED (followed by punctuation,
-      or by « par »), other cardinals everywhere; variant = the finding's first expected variant, final stress for K=1,2,
+      « par » or « seul(e) »; if none, every occurrence, as the policy saw a counting context), other cardinals
+      everywhere; variant = the finding's first expected variant, final stress for K=1,2,
       unstressed for K=3 (the {ipa:œ̃} alternative)
   pauses around COUNTED occurrences: K=1 after 150 ms; K=2 before 150 + after 200; K=3 before 200 + after 250
   variation = task3 ROUNDS (K=1 seed+303 x1.00, K=2 seed+404 x1.06, K=3 seed+505 x0.95)
@@ -74,7 +75,7 @@ def occurrences(text, word):
     for m in re.finditer(r"(?<![\w’'-])%s(?![\w’'-])" % re.escape(word), text, re.I):
         s = m.group(0)
         rest = text[m.end():]
-        counted = bool(re.match(r"\s*[,.;:!?…]", rest)) or bool(re.match(r"\s+par\b", rest))
+        counted = bool(re.match(r"\s*[,.;:!?…]", rest)) or bool(re.match(r"\s+(par|seule?s?)\b", rest))
         out.append((s, seen[s], counted))
         seen[s] += 1
     return out
@@ -93,9 +94,10 @@ def corrections_for(text, targets, k):
         if v and "ˈ" not in v and k in (1, 2):
             v = T3.stressed(v)
         sel = [o for o in occ if o[2] or w not in ("un", "une")]
-        if not sel:
-            refused.append({"word": w, "why": "« un/une » not in a counting position: no override"})
-            continue
+        if not sel:     # the policy judged a counting context the local rule does not see: trust it, ipa only
+            sel = [(s, i, False) for s, i, _c in occ]
+            refused.append({"word": w, "why": "no counted occurrence found locally: override on every occurrence, "
+                                              "no pause"})
         if v:     # descending occurrence: tagging a later one does not shift the index of earlier untagged ones
             for s, i, _c in sorted(sel, key=lambda o: -o[1]):
                 corr["ipa"].append({"surface": s, "ipa": v, "occurrence": i,

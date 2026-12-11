@@ -43,10 +43,12 @@ class Generated(unittest.TestCase):
         self.assertEqual(mk, "Regardons les poussins {pause:200}{ipa:œ̃|un}{pause:250} par "
                              "{pause:200}{ipa:œ̃|un}{pause:250}. Un seul grain pour chacun.")
 
-    def test_un_as_determiner_is_not_overridden(self):
+    def test_un_seul_is_counted_and_fallback_overrides_without_pause(self):
+        t = "Regardons encore : chaque poussin veut un grain, un seul."
+        self.assertEqual([o[2] for o in M.occurrences(t, "un")], [False, True])
         corr, refused = M.corrections_for("Il y a un chat.", {"un": ["œ̃"]}, 1)
-        self.assertEqual(corr["ipa"], [])
-        self.assertEqual(len(refused), 1)
+        self.assertEqual([c["occurrence"] for c in corr["ipa"]], [0])
+        self.assertEqual((corr["pauseAfter"], len(refused)), ([], 1))
 
     def test_number_codes_from_policy(self):
         f = {"category": "phone_substituted", "severity": "review", "expected": "deux /dø/",
