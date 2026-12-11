@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9014",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le mot dans la phrase",
+      "parentSummaryFr": "Objectif travaillé : comprendre un mot grâce à la petite histoire qui l’entoure (éventail, glissant, affamé). Votre enfant écoute et choisit l’image. En lisant une histoire, vous pouvez chercher ensemble ce qu’un mot veut dire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs-b2-0910-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Écoute : « Il a couru très longtemps. Il respire vite, il est essoufflé. » Les autres mots m’aident à comprendre « essoufflé ».",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A1-INTRO",
+            "version": 2
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-RUN",
+            "version": 1
+          },
+          "promptFr": "Il fait très chaud. Papa agite un éventail pour avoir de l’air. Touche l’éventail.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A1-PROMPT",
+            "version": 2
+          },
+          "helpFr": "On l’agite avec la main, et cela fait du vent quand il fait chaud.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A1-HELP",
+            "version": 2
+          },
+          "positiveFr": "Oui : l’éventail s’agite avec la main pour faire un peu de vent.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A1-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Réécoute : qu’est-ce que Papa agite pour avoir de l’air ?",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A1-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "parapluie",
+                "labelFr": "la première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "eventail",
+                "labelFr": "la deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-FAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "livre",
+                "labelFr": "la troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOOK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "eventail"
+          }
+        },
+        {
+          "key": "gs-b2-0910-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Écoute : « Il s’est bien installé sur le tabouret, et il ne bouge plus. » Ici, « installé » veut dire placé là pour rester.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A2-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SIT",
+            "version": 1
+          },
+          "promptFr": "Maman dit : « Attention, tu peux tomber, c’est glissant ! » Touche le sol glissant.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A2-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Sur quel sol le pied pourrait-il partir tout seul ? Regarde l’eau et le savon.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A2-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui : avec l’eau et le savon, le sol est glissant. On peut y tomber.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A2-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Cherche le sol où l’on risque de glisser et de tomber.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "natte",
+                "labelFr": "la première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sable",
+                "labelFr": "la deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "savon",
+                "labelFr": "la troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SOAPY-FLOOR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "savon"
+          }
+        },
+        {
+          "key": "gs-b2-0910-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Écoute : « Le carton est dans ses bras, il le transporte jusqu’à la maison. » « Transporter », c’est emmener ailleurs.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CARRY",
+            "version": 1
+          },
+          "promptFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A3-PROMPT",
+            "version": 3
+          },
+          "helpFr": "Il n’a rien mangé : que sent-il dans son ventre ? De quoi a-t-il envie ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A3-HELP",
+            "version": 2
+          },
+          "positiveFr": "Oui, affamé : très faim. Petite histoire : au marché, Moïse affamé reçoit une banane. Il se régale !",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A3-POS",
+            "version": 2
+          },
+          "retryFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-GS-0910-A3-RETRY",
+            "version": 3
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "ventre",
+                "labelFr": "la première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "baille",
+                "labelFr": "la deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "froid",
+                "labelFr": "la troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ventre"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant court.",
+        "contentDetail": "One child running.",
+        "usedBy": [
+          "GS:gs-b2-0910-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SIT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant est assis sur un tabouret.",
+        "contentDetail": "The same child as in RUN, sitting on a stool.",
+        "usedBy": [
+          "GS:gs-b2-0910-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant porte un carton.",
+        "contentDetail": "The same child as in RUN, carrying a cardboard box.",
+        "usedBy": [
+          "GS:gs-b2-0910-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "One closed book, alone, no lettering.",
+        "usedBy": [
+          "GS:gs-b2-0910-1:choice:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "One empty mat, alone.",
+        "usedBy": [
+          "GS:gs-b2-0910-2:choice:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "One open umbrella, alone, no rain.",
+        "usedBy": [
+          "GS:gs-b2-0910-1:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-FAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un objet plat tressé, avec un manche.",
+        "contentDetail": "One woven hand fan with a short handle, alone.",
+        "usedBy": [
+          "GS:gs-b2-0910-1:choice:eventail"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "A short dry sandy path, nobody on it. Same framing as SOAPY-FLOOR.",
+        "usedBy": [
+          "GS:gs-b2-0910-2:choice:sable"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SOAPY-FLOOR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carrelage couvert d’eau savonneuse.",
+        "contentDetail": "A tiled floor with a shiny soapy puddle, bubbles and a bar of soap, nobody on it. No warning sign. Same framing as SAND-PATH.",
+        "usedBy": [
+          "GS:gs-b2-0910-2:choice:savon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon se tient le ventre devant une assiette vide.",
+        "contentDetail": "Same boy as BOY-YAWN and BOY-COLD, same framing: both hands on his tummy, looking at an empty plate. Calm, not distressed.",
+        "usedBy": [
+          "GS:gs-b2-0910-3:choice:ventre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon bâille près d’un oreiller.",
+        "contentDetail": "Same boy as BOY-HUNGRY, same framing: yawning beside a pillow. No food.",
+        "usedBy": [
+          "GS:gs-b2-0910-3:choice:baille"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon serre ses bras contre lui sous le vent.",
+        "contentDetail": "Same boy as BOY-HUNGRY, same framing: arms wrapped around himself in a cool wind. No food.",
+        "usedBy": [
+          "GS:gs-b2-0910-3:choice:froid"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A1-INTRO",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute : « Il a couru très longtemps. Il respire vite, il est essoufflé. » Les autres mots m’aident à comprendre « essoufflé »."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A1-PROMPT",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-1:prompt_audio"
+        ],
+        "transcriptFr": "Il fait très chaud. Papa agite un éventail pour avoir de l’air. Touche l’éventail."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A1-HELP",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-1:help_audio"
+        ],
+        "transcriptFr": "On l’agite avec la main, et cela fait du vent quand il fait chaud."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’éventail s’agite avec la main pour faire un peu de vent."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Réécoute : qu’est-ce que Papa agite pour avoir de l’air ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute : « Il s’est bien installé sur le tabouret, et il ne bouge plus. » Ici, « installé » veut dire placé là pour rester."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-2:prompt_audio"
+        ],
+        "transcriptFr": "Maman dit : « Attention, tu peux tomber, c’est glissant ! » Touche le sol glissant."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-2:help_audio"
+        ],
+        "transcriptFr": "Sur quel sol le pied pourrait-il partir tout seul ? Regarde l’eau et le savon."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : avec l’eau et le savon, le sol est glissant. On peut y tomber."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le sol où l’on risque de glisser et de tomber."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute : « Le carton est dans ses bras, il le transporte jusqu’à la maison. » « Transporter », c’est emmener ailleurs."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A3-PROMPT",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-3:prompt_audio"
+        ],
+        "transcriptFr": "Moïse n’a rien mangé depuis le matin. Il est affamé. Quelle image le montre ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A3-HELP",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-3:help_audio"
+        ],
+        "transcriptFr": "Il n’a rien mangé : que sent-il dans son ventre ? De quoi a-t-il envie ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A3-POS",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, affamé : très faim. Petite histoire : au marché, Moïse affamé reçoit une banane. Il se régale !"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-GS-0910-A3-RETRY",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs-b2-0910-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Réécoute : Moïse n’a rien mangé. Regarde chaque image."
+      }
+    ]
+  }
+}

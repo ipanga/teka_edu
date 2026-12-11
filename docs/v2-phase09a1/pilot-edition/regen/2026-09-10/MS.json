@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9014",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Grand, petit, rond",
+      "parentSummaryFr": "Votre enfant écoute deux mots à la fois, comme « grand et rond », et touche l’objet qui a les deux. Ensuite, si vous le souhaitez, regardez ensemble des motifs ronds ou carrés sur un tissu.",
+      "objectiveIds": [
+        "LAN.VOC.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0910-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Exemple : cette natte est grande et carrée. Regarde-la à côté du tabouret. Elle a des coins. Un objet rond n’a pas de coins.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-1-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-BIG",
+            "version": 1
+          },
+          "promptFr": "Touche l’objet qui est grand et rond.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+            "version": 3
+          },
+          "helpFr": "Cherche d’abord ce qui est rond. Puis choisis le grand.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-1-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui, ce ballon est grand et rond.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-1-POS",
+            "version": 1
+          },
+          "retryFr": "Écoute encore les deux mots : grand et rond.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-1-RETRY",
+            "version": 4
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "boite-grande",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ballon-grand",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BALL-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ballon-petit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BALL-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ballon-grand"
+          }
+        },
+        {
+          "key": "ms0910-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Un exemple : cette boîte est grande et carrée. Maintenant, regarde des nattes. Tu vas chercher une petite.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-2-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+            "version": 1
+          },
+          "promptFr": "Touche la natte qui est petite et ronde.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-2-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Une natte ronde n’a pas de coins. Compare sa taille avec le tabouret.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-2-HELP",
+            "version": 2
+          },
+          "positiveFr": "Bravo, cette natte est petite et ronde.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-2-POS",
+            "version": 2
+          },
+          "retryFr": "Pas encore. Il faut les deux : petite et ronde.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "carree-petite",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ronde-grande",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ronde-petite",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ronde-petite"
+          }
+        },
+        {
+          "key": "ms0910-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Un exemple : cette boîte est petite et carrée. Pour la prochaine image, écoute bien la taille et la forme.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-BOX-SMALL",
+            "version": 1
+          },
+          "promptFr": "Touche la natte qui est grande et ronde.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-3-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Montre les nattes rondes. Laquelle des deux est la grande ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-3-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui, grande et ronde ! Si tu veux, avec un adulte, regarde un tissu : un motif rond, un motif carré.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-3-POS",
+            "version": 1
+          },
+          "retryFr": "Écoute encore : la natte grande et ronde.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0910-3-RETRY",
+            "version": 1
+          },
+          "params": {
+            "choices": [
+              {
+                "key": "ronde-grande",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carree-grande",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ronde-petite",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ronde-grande"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Every picture uses the same canvas and shows the same wooden stool at the same size and place as the size reference. Big and small differ at least threefold in width. Mats are seen from above. Same colour for round and square. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BALL-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand ballon rond près d’un tabouret.",
+        "contentDetail": "NEW. One ball as tall as the reference stool or taller, beside it.",
+        "usedBy": [
+          "MS:ms0910-1:choice:ballon-grand"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BALL-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit ballon rond près d’un tabouret.",
+        "contentDetail": "NEW. The BALL-BIG ball at one third of its width or less, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-1:choice:ballon-petit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une grande boîte carrée près d’un tabouret.",
+        "contentDetail": "NEW. One box seen square from the front, same size as BALL-BIG, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-1:choice:boite-grande",
+          "MS:ms0910-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BOX-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une petite boîte carrée près d’un tabouret.",
+        "contentDetail": "NEW. The BOX-BIG box at the BALL-SMALL size, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une grande natte ronde près d’un tabouret.",
+        "contentDetail": "NEW. One large round woven mat seen from above, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-2:choice:ronde-grande",
+          "MS:ms0910-3:choice:ronde-grande"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une petite natte ronde près d’un tabouret.",
+        "contentDetail": "NEW. The round mat at one third of its width or less, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-2:choice:ronde-petite",
+          "MS:ms0910-3:choice:ronde-petite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une grande natte carrée près d’un tabouret.",
+        "contentDetail": "NEW. One large square mat with clear corners, same width as MAT-ROUND-BIG, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-1:intro_illustration",
+          "MS:ms0910-3:choice:carree-grande"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MAT-SQUARE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une petite natte carrée près d’un tabouret.",
+        "contentDetail": "NEW. The square mat at the MAT-ROUND-SMALL width, beside the same stool.",
+        "usedBy": [
+          "MS:ms0910-2:choice:carree-petite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : cette natte est grande et carrée. Regarde-la à côté du tabouret. Elle a des coins. Un objet rond n’a pas de coins."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-1-PROMPT",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’objet qui est grand et rond."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-1:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord ce qui est rond. Puis choisis le grand."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, ce ballon est grand et rond."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-1-RETRY",
+        "version": 4,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-1:retry_audio"
+        ],
+        "transcriptFr": "Écoute encore les deux mots : grand et rond."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-2:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : cette boîte est grande et carrée. Maintenant, regarde des nattes. Tu vas chercher une petite."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la natte qui est petite et ronde."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-2-HELP",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-2:help_audio"
+        ],
+        "transcriptFr": "Une natte ronde n’a pas de coins. Compare sa taille avec le tabouret."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-2-POS",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo, cette natte est petite et ronde."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut les deux : petite et ronde."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-3:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : cette boîte est petite et carrée. Pour la prochaine image, écoute bien la taille et la forme."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la natte qui est grande et ronde."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-3:help_audio"
+        ],
+        "transcriptFr": "Montre les nattes rondes. Laquelle des deux est la grande ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, grande et ronde ! Si tu veux, avec un adulte, regarde un tissu : un motif rond, un motif carré."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0910-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0910-3:retry_audio"
+        ],
+        "transcriptFr": "Écoute encore : la natte grande et ronde."
+      }
+    ]
+  }
+}

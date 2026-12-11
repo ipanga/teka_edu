@@ -1,0 +1,118 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9004",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La phrase de la pirogue",
+      "parentSummaryFr": "Objectif travaillé : comprendre que l’ordre des mots change le sens d’une phrase, par exemple qui suit qui. Votre enfant écoute et choisit la scène. Vous pouvez jouer à vous suivre et dire qui suit qui. C’est facultatif.",
+      "objectiveIds": ["LAN.SYN.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b1-0904-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Écoute : « Le caneton suit la poule. » Celui qui suit va derrière. Ici, le caneton marche derrière la poule.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-DUCKLING-FOLLOWS-HEN", "version": 1 },
+          "promptFr": "Écoute et touche : la fille suit le garçon.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A1-PROMPT", "version": 2 },
+          "helpFr": "Qui suit ? La fille. Celui qui suit est derrière. Regarde le sens des pirogues.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : la fille suit le garçon, sa pirogue vient derrière la sienne.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute qui est nommé en premier : c’est la fille qui suit.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "garcon-suit", "labelFr": "la première image", "illustration": { "mediaId": "MED2-P04-ART-PIROGUE-BOY-FOLLOWS", "version": 1 } },
+              { "key": "fille-suit", "labelFr": "la deuxième image", "illustration": { "mediaId": "MED2-P04-ART-PIROGUE-GIRL-FOLLOWS", "version": 1 } }
+            ],
+            "correctKey": "fille-suit"
+          }
+        },
+        {
+          "key": "gs-b1-0904-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Au bord de l’eau, deux animaux avancent. Les mêmes mots dans un autre ordre peuvent changer l’histoire.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-DUCKLING-FOLLOWS-HEN", "version": 1 },
+          "promptFr": "Écoute et touche : le chien suit la chèvre.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A2-PROMPT", "version": 1 },
+          "helpFr": "Cherche le chien. S’il suit la chèvre, il avance derrière elle.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : le chien suit la chèvre, il marche derrière elle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Réécoute : qui suit, le chien ou la chèvre ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "chien-suit", "labelFr": "la première image", "illustration": { "mediaId": "MED2-P04-ART-DOG-FOLLOWS-GOAT", "version": 1 } },
+              { "key": "chevre-suit", "labelFr": "la deuxième image", "illustration": { "mediaId": "MED2-P04-ART-GOAT-FOLLOWS-DOG", "version": 1 } }
+            ],
+            "correctKey": "chien-suit"
+          }
+        },
+        {
+          "key": "gs-b1-0904-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Retour sur la rivière. Écoute toute la phrase avant de toucher : l’ordre des mots est important.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-DUCKLING-FOLLOWS-HEN", "version": 1 },
+          "promptFr": "Écoute et touche : le garçon suit la fille.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A3-PROMPT", "version": 1 },
+          "helpFr": "Le garçon est celui qui suit. Cherche où il se trouve : derrière.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : le garçon suit la fille. Sa pirogue est derrière la sienne.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute le début de la phrase, puis regarde qui est derrière.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0904-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "fille-suit", "labelFr": "la première image", "illustration": { "mediaId": "MED2-P04-ART-PIROGUE-GIRL-FOLLOWS", "version": 1 } },
+              { "key": "garcon-suit", "labelFr": "la deuxième image", "illustration": { "mediaId": "MED2-P04-ART-PIROGUE-BOY-FOLLOWS", "version": 1 } }
+            ],
+            "correctKey": "garcon-suit"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-DEMO-DUCKLING-FOLLOWS-HEN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caneton suit une poule.", "contentDetail": "Worked example only: one duckling walking behind one hen, same direction. No child, pirogue, goat or dog.", "usedBy": ["GS:gs-b1-0904-1:intro_illustration", "GS:gs-b1-0904-2:intro_illustration", "GS:gs-b1-0904-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-PIROGUE-GIRL-FOLLOWS", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Deux pirogues sur l’eau : la fille suit le garçon.", "contentDetail": "Matched mirrored pair: two pirogues moving the same way, one child each; girl behind, boy ahead. Same size, framing and direction in both pictures.", "usedBy": ["GS:gs-b1-0904-1:choice:fille-suit", "GS:gs-b1-0904-3:choice:fille-suit"] },
+      { "mediaId": "MED2-P04-ART-PIROGUE-BOY-FOLLOWS", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Deux pirogues sur l’eau : le garçon suit la fille.", "contentDetail": "Matched mirrored pair: two pirogues moving the same way, one child each; boy behind, girl ahead. Same size, framing and direction in both pictures.", "usedBy": ["GS:gs-b1-0904-1:choice:garcon-suit", "GS:gs-b1-0904-3:choice:garcon-suit"] },
+      { "mediaId": "MED2-P04-ART-DOG-FOLLOWS-GOAT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Sur un chemin, le chien suit la chèvre.", "contentDetail": "Matched pair with GOAT-FOLLOWS-DOG: one dog behind one goat, same direction, equal size and framing.", "usedBy": ["GS:gs-b1-0904-2:choice:chien-suit"] },
+      { "mediaId": "MED2-P04-ART-GOAT-FOLLOWS-DOG", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Sur un chemin, la chèvre suit le chien.", "contentDetail": "Matched pair with DOG-FOLLOWS-GOAT: one goat behind one dog, same direction, equal size and framing.", "usedBy": ["GS:gs-b1-0904-2:choice:chevre-suit"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-1:intro_audio"], "transcriptFr": "Écoute : « Le caneton suit la poule. » Celui qui suit va derrière. Ici, le caneton marche derrière la poule." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A1-PROMPT", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-1:prompt_audio"], "transcriptFr": "Écoute et touche : la fille suit le garçon." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-1:help_audio"], "transcriptFr": "Qui suit ? La fille. Celui qui suit est derrière. Regarde le sens des pirogues." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-1:positive_audio"], "transcriptFr": "Oui : la fille suit le garçon, sa pirogue vient derrière la sienne." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-1:retry_audio"], "transcriptFr": "Pas encore. Écoute qui est nommé en premier : c’est la fille qui suit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-2:intro_audio"], "transcriptFr": "Au bord de l’eau, deux animaux avancent. Les mêmes mots dans un autre ordre peuvent changer l’histoire." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-2:prompt_audio"], "transcriptFr": "Écoute et touche : le chien suit la chèvre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-2:help_audio"], "transcriptFr": "Cherche le chien. S’il suit la chèvre, il avance derrière elle." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-2:positive_audio"], "transcriptFr": "Oui : le chien suit la chèvre, il marche derrière elle." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-2:retry_audio"], "transcriptFr": "Pas encore. Réécoute : qui suit, le chien ou la chèvre ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-3:intro_audio"], "transcriptFr": "Retour sur la rivière. Écoute toute la phrase avant de toucher : l’ordre des mots est important." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-3:prompt_audio"], "transcriptFr": "Écoute et touche : le garçon suit la fille." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-3:help_audio"], "transcriptFr": "Le garçon est celui qui suit. Cherche où il se trouve : derrière." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-3:positive_audio"], "transcriptFr": "Oui : le garçon suit la fille. Sa pirogue est derrière la sienne." },
+      { "mediaId": "MED2-P04-VOICE-GS-0904-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0904-3:retry_audio"], "transcriptFr": "Pas encore. Écoute le début de la phrase, puis regarde qui est derrière." }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9004",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "À chacun son tour",
+      "parentSummaryFr": "Avec un adulte, votre enfant s’entraîne à attendre son tour et à demander calmement, avec des personnages inventés. Rien n’est noté et l’écran ne juge pas son comportement. Vous pouvez rejouer la scène avec un objet de la maison.",
+      "objectiveIds": ["C1.VIVRE.MS.01"],
+      "activities": [
+        {
+          "key": "ms0904-1",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Nino et Sara ont un seul ballon. Chacun joue à son tour. Regarde avec un adulte, puis faites semblant ensemble.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0904-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-TAKE-TURNS", "version": 1 },
+          "promptFr": "Avec un adulte, joue à chacun son tour.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0904-1-PROMPT", "version": 1 },
+          "helpFr": "L’adulte commence avec le ballon. Tu attends, puis il te dit : à toi.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0904-1-HELP", "version": 2 },
+          "positiveFr": "Ce jeu est fini. Merci pour ce moment ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0904-1-POS", "version": 1 },
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0904-1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "attendre", "labelFr": "j’attends", "illustration": { "mediaId": "MED2-P04-ART-WAIT-TURN", "version": 1 } },
+              { "key": "donner", "labelFr": "à toi", "illustration": { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1 } }
+            ],
+            "adultPromptFr": "Faites rouler un ballon ou un autre objet. Montrez comment attendre, puis dites « à toi ». Échangez les rôles. Accompagnez sans noter."
+          }
+        },
+        {
+          "key": "ms0904-2",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Maintenant, Nino et Sara ont un seul crayon. On peut demander, attendre, puis le prendre quand l’autre le donne.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0904-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 },
+          "promptFr": "Avec un adulte, demande le crayon, puis attends.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0904-2-PROMPT", "version": 1 },
+          "helpFr": "Tu peux dire : je peux l’avoir après toi ? Puis attends un petit moment.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0904-2-HELP", "version": 1 },
+          "positiveFr": "Le jeu du crayon est fini. Merci d’avoir joué ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0904-2-POS", "version": 1 },
+          "retryFr": "Vous pouvez rejouer la scène quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0904-2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "demander", "labelFr": "je demande", "illustration": { "mediaId": "MED2-P04-ART-ASK-PENCIL", "version": 1 } },
+              { "key": "partager", "labelFr": "on partage", "illustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 } }
+            ],
+            "adultPromptFr": "Jouez la scène avec un crayon ou un autre objet. Dites la phrase avec l’enfant, gardez une attente très courte, puis échangez les rôles."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. No text, letters, numerals, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-TAKE-TURNS", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka attend pendant que son ami joue avec le ballon.", "contentDetail": "Oka waits while a friend plays with the ball.", "usedBy": ["MS:ms0904-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAIT-TURN", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant attend pendant que l’autre tient le ballon.", "contentDetail": "NEW. Two fictional children: one holds the only ball, the other waits calmly, hands on knees.", "usedBy": ["MS:ms0904-1:item:attendre"] },
+      { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant donne le ballon à l’autre.", "contentDetail": "NEW. Same two children as WAIT-TURN: the ball passes from one to the other.", "usedBy": ["MS:ms0904-1:item:donner"] },
+      { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka donne un crayon à son ami.", "contentDetail": "Oka gives a pencil to a friend.", "usedBy": ["MS:ms0904-2:intro_illustration", "MS:ms0904-2:item:partager"] },
+      { "mediaId": "MED2-P04-ART-ASK-PENCIL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant tend la main et demande un crayon.", "contentDetail": "NEW. Two fictional children, one pencil: one is using it, the other asks with an open hand, no grabbing.", "usedBy": ["MS:ms0904-2:item:demander"] },
+      { "mediaId": "MED2-P04-V-MS-0904-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-1:intro_audio"], "transcriptFr": "Nino et Sara ont un seul ballon. Chacun joue à son tour. Regarde avec un adulte, puis faites semblant ensemble." },
+      { "mediaId": "MED2-P04-V-MS-0904-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-1:prompt_audio"], "transcriptFr": "Avec un adulte, joue à chacun son tour." },
+      { "mediaId": "MED2-P04-V-MS-0904-1-HELP", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-1:help_audio"], "transcriptFr": "L’adulte commence avec le ballon. Tu attends, puis il te dit : à toi." },
+      { "mediaId": "MED2-P04-V-MS-0904-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-1:positive_audio"], "transcriptFr": "Ce jeu est fini. Merci pour ce moment ensemble." },
+      { "mediaId": "MED2-P04-V-MS-0904-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-1:retry_audio"], "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement." },
+      { "mediaId": "MED2-P04-V-MS-0904-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-2:intro_audio"], "transcriptFr": "Maintenant, Nino et Sara ont un seul crayon. On peut demander, attendre, puis le prendre quand l’autre le donne." },
+      { "mediaId": "MED2-P04-V-MS-0904-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-2:prompt_audio"], "transcriptFr": "Avec un adulte, demande le crayon, puis attends." },
+      { "mediaId": "MED2-P04-V-MS-0904-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-2:help_audio"], "transcriptFr": "Tu peux dire : je peux l’avoir après toi ? Puis attends un petit moment." },
+      { "mediaId": "MED2-P04-V-MS-0904-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-2:positive_audio"], "transcriptFr": "Le jeu du crayon est fini. Merci d’avoir joué ensemble." },
+      { "mediaId": "MED2-P04-V-MS-0904-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0904-2:retry_audio"], "transcriptFr": "Vous pouvez rejouer la scène quand vous voulez." }
+    ]
+  }
+}

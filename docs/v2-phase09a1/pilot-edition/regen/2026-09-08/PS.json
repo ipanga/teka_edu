@@ -1,0 +1,584 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9012",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les couleurs du marché",
+      "parentSummaryFr": "Votre enfant range des fruits et des légumes avec le panier rouge ou le panier jaune. Au marché ou à la maison, regardez ensemble les couleurs et nommez-les, par exemple sur les tissus.",
+      "objectiveIds": [
+        "LAN.VOC.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "d0908-tomate-banane",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A1-INTRO",
+            "version": 3
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+            "version": 1
+          },
+          "promptFr": "Range le rouge avec le rouge, et le jaune avec le jaune.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A1-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Touche une image. Regarde sa couleur. Puis touche le panier de la même couleur.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A1-HELP",
+            "version": 1
+          },
+          "positiveFr": "La tomate est rouge. La banane est jaune.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A1-POS",
+            "version": 1
+          },
+          "retryFr": "Regardons encore les couleurs. Tu peux déplacer les images.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A1-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "panier-rouge",
+                "labelFr": "le panier rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "panier-jaune",
+                "labelFr": "le panier jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 1
+                },
+                "groupKey": "panier-jaune"
+              },
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                },
+                "groupKey": "panier-rouge"
+              }
+            ]
+          }
+        },
+        {
+          "key": "d0908-poivron-citron",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A2-INTRO",
+            "version": 3
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+            "version": 1
+          },
+          "promptFr": "Mets chaque image avec le panier de sa couleur.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A2-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Une image à la fois. Est-elle rouge ou jaune ? Cherche le même panier.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A2-HELP",
+            "version": 1
+          },
+          "positiveFr": "Le poivron et la tomate sont rouges. Le citron et la banane sont jaunes.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A2-POS",
+            "version": 2
+          },
+          "retryFr": "Regarde encore chaque couleur, tranquillement.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "panier-jaune",
+                "labelFr": "le panier jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "panier-rouge",
+                "labelFr": "le panier rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                },
+                "groupKey": "panier-rouge"
+              },
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                },
+                "groupKey": "panier-jaune"
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 1
+                },
+                "groupKey": "panier-jaune"
+              },
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                },
+                "groupKey": "panier-rouge"
+              }
+            ]
+          }
+        },
+        {
+          "key": "d0908-marche",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Encore le marché ! Voici une tomate. Je dis sa couleur : rouge. Maintenant, à toi de préparer les paniers.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+            "version": 1
+          },
+          "promptFr": "Remplis le panier rouge et le panier jaune.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A3-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Montre le panier rouge, puis le jaune. Maintenant, choisis une image et regarde sa couleur.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A3-HELP",
+            "version": 1
+          },
+          "positiveFr": "Les paniers sont prêts. Au marché, cherche aussi le rouge, le jaune et le bleu sur les tissus.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A3-POS",
+            "version": 1
+          },
+          "retryFr": "Regardons les paniers encore. Tu peux changer une image de place.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-PS-0908-A3-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "panier-rouge",
+                "labelFr": "le panier rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "panier-jaune",
+                "labelFr": "le panier jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "citron",
+                "labelFr": "le citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                },
+                "groupKey": "panier-jaune"
+              },
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 1
+                },
+                "groupKey": "panier-rouge"
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 1
+                },
+                "groupKey": "panier-jaune"
+              },
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                },
+                "groupKey": "panier-rouge"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "One whole red apple, no leaf attached, nothing else in the picture.",
+        "usedBy": [
+          "PS:d0908-marche:item:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "One whole yellow banana, unpeeled, alone. Also the intro picture of MS tri-2 (« la banane est un fruit »), a round where no banana is on screen.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:item:banane",
+          "PS:d0908-poivron-citron:item:banane",
+          "PS:d0908-marche:item:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "One empty woven basket with a handle, clearly and entirely red. Same shape and framing as BASKET-YELLOW; only the colour differs.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:group:panier-rouge",
+          "PS:d0908-poivron-citron:group:panier-rouge",
+          "PS:d0908-marche:group:panier-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "One empty woven basket with a handle, clearly and entirely yellow. Same shape and framing as BASKET-RED; only the colour differs.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:group:panier-jaune",
+          "PS:d0908-poivron-citron:group:panier-jaune",
+          "PS:d0908-marche:group:panier-jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "One whole ripe tomato, plain bright red, small green stalk, alone.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:item:tomate",
+          "PS:d0908-poivron-citron:item:tomate",
+          "PS:d0908-marche:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poivron.",
+        "contentDetail": "One whole bell pepper, plain bright red (never green or yellow), alone, shape clearly different from a tomato.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:item:poivron",
+          "PS:d0908-marche:item:poivron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "One whole ripe lemon, plain bright yellow (no green patches), alone.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:item:citron",
+          "PS:d0908-marche:item:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A1-INTRO",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici un tissu. Il est rouge. Alors je le mets avec le panier rouge.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:intro_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Range le rouge avec le rouge, et le jaune avec le jaune.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:prompt_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Touche une image. Regarde sa couleur. Puis touche le panier de la même couleur.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:help_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "La tomate est rouge. La banane est jaune.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:positive_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Regardons encore les couleurs. Tu peux déplacer les images.",
+        "usedBy": [
+          "PS:d0908-tomate-banane:retry_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A2-INTRO",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "D’autres choses arrivent du marché. Je regarde d’abord le tissu : rouge. Écoute, puis regarde bien chaque couleur.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:intro_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Mets chaque image avec le panier de sa couleur.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:prompt_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Une image à la fois. Est-elle rouge ou jaune ? Cherche le même panier.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:help_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A2-POS",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Le poivron et la tomate sont rouges. Le citron et la banane sont jaunes.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:positive_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Regarde encore chaque couleur, tranquillement.",
+        "usedBy": [
+          "PS:d0908-poivron-citron:retry_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Encore le marché ! Voici une tomate. Je dis sa couleur : rouge. Maintenant, à toi de préparer les paniers.",
+        "usedBy": [
+          "PS:d0908-marche:intro_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Remplis le panier rouge et le panier jaune.",
+        "usedBy": [
+          "PS:d0908-marche:prompt_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Montre le panier rouge, puis le jaune. Maintenant, choisis une image et regarde sa couleur.",
+        "usedBy": [
+          "PS:d0908-marche:help_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Les paniers sont prêts. Au marché, cherche aussi le rouge, le jaune et le bleu sur les tissus.",
+        "usedBy": [
+          "PS:d0908-marche:positive_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-PS-0908-A3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "transcriptFr": "Regardons les paniers encore. Tu peux changer une image de place.",
+        "usedBy": [
+          "PS:d0908-marche:retry_audio"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+        "version": 1,
+        "kind": "illustration",
+        "altFr": "Un tissu rouge.",
+        "contentDetail": "One plain piece of cloth, clearly and entirely red, no pattern, alone.",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:d0908-tomate-banane:intro_illustration",
+          "PS:d0908-poivron-citron:intro_illustration"
+        ]
+      }
+    ]
+  }
+}

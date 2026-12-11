@@ -1,0 +1,90 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9005",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Fais comme Oka dit",
+      "parentSummaryFr": "Votre enfant écoute une consigne simple et choisit l’image de l’action demandée sur un objet familier. À la maison, proposez une action à la fois : « Pousse la balle. »",
+      "objectiveIds": ["LAN.SYN.PS.01"],
+      "activities": [
+        {
+          "key": "d0907-balle",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Regarde comment je fais. J’entends : « Lève la cuillère. » Je cherche l’action. Ici, Oka lève la cuillère.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON", "version": 1 },
+          "promptFr": "Pousse la balle. Touche cette action.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute : pousse la balle. Regarde ce que font les mains d’Oka.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, Oka pousse la balle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A1-POS", "version": 1 },
+          "retryFr": "Écoute encore : pousse la balle. Regarde bien l’action.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "porter", "labelFr": "porter la balle", "illustration": { "mediaId": "MED2-P04-ART-OKA-CARRY-BALL", "version": 1 } },
+              { "key": "pousser", "labelFr": "pousser la balle", "illustration": { "mediaId": "MED2-P04-ART-OKA-PUSH-BALL", "version": 1 } }
+            ],
+            "correctKey": "pousser"
+          }
+        },
+        {
+          "key": "d0907-tasse",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Une nouvelle consigne arrive. Écoute toute la phrase, puis regarde ce qu’Oka fait avec la tasse.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON", "version": 1 },
+          "promptFr": "Pose la tasse sur la natte.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute : pose la tasse sur la natte. Regarde les deux actions.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A2-HELP", "version": 2 },
+          "positiveFr": "Voilà, Oka pose la tasse sur la natte.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A2-POS", "version": 1 },
+          "retryFr": "Redisons la consigne : pose la tasse sur la natte.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0907-A2-RETRY", "version": 2 },
+          "params": {
+            "choices": [
+              { "key": "poser", "labelFr": "poser la tasse", "illustration": { "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT", "version": 1 } },
+              { "key": "lever", "labelFr": "lever la tasse", "illustration": { "mediaId": "MED2-P04-ART-OKA-LIFT-CUP", "version": 1 } }
+            ],
+            "correctKey": "poser"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka lève une cuillère.", "contentDetail": "New brief: Oka, same character design as other Teka art, clearly raising one spoon above table height. No cup or ball.", "usedBy": ["PS:d0907-balle:intro_illustration", "PS:d0907-tasse:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-OKA-PUSH-BALL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka pousse une balle.", "contentDetail": "New brief: Oka with both hands against one ball on the ground, arms extended, body leaning forward; ball slightly rolling away. Same framing and ball as OKA-CARRY-BALL.", "usedBy": ["PS:d0907-balle:choice:pousser"] },
+      { "mediaId": "MED2-P04-ART-OKA-CARRY-BALL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka porte une balle dans ses bras.", "contentDetail": "New brief: Oka standing, holding one ball off the ground against the chest. Same framing and ball as OKA-PUSH-BALL.", "usedBy": ["PS:d0907-balle:choice:porter"] },
+      { "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka pose une tasse sur une natte.", "contentDetail": "New brief: Oka bending, setting one cup down on one mat, cup base touching the mat, hand still on the handle. Same framing as OKA-LIFT-CUP.", "usedBy": ["PS:d0907-tasse:choice:poser"] },
+      { "mediaId": "MED2-P04-ART-OKA-LIFT-CUP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka lève une tasse au-dessus d’une natte.", "contentDetail": "New brief: Oka standing, raising one cup high, clearly well above one mat. Same framing as OKA-PUT-CUP-MAT.", "usedBy": ["PS:d0907-tasse:choice:lever"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. J’entends : « Lève la cuillère. » Je cherche l’action. Ici, Oka lève la cuillère.", "usedBy": ["PS:d0907-balle:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pousse la balle. Touche cette action.", "usedBy": ["PS:d0907-balle:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : pousse la balle. Regarde ce que font les mains d’Oka.", "usedBy": ["PS:d0907-balle:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, Oka pousse la balle.", "usedBy": ["PS:d0907-balle:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : pousse la balle. Regarde bien l’action.", "usedBy": ["PS:d0907-balle:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Une nouvelle consigne arrive. Écoute toute la phrase, puis regarde ce qu’Oka fait avec la tasse.", "usedBy": ["PS:d0907-tasse:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pose la tasse sur la natte.", "usedBy": ["PS:d0907-tasse:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A2-HELP", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : pose la tasse sur la natte. Regarde les deux actions.", "usedBy": ["PS:d0907-tasse:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voilà, Oka pose la tasse sur la natte.", "usedBy": ["PS:d0907-tasse:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0907-A2-RETRY", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Redisons la consigne : pose la tasse sur la natte.", "usedBy": ["PS:d0907-tasse:retry_audio"] }
+    ]
+  }
+}
