@@ -11,7 +11,7 @@ import { mediaRefKey } from "@/shared/contracts/v2/media";
 import { pilotMediaUses, type PilotLesson } from "@/shared/contracts/v2/pilot";
 
 export const ELIGIBLE = new Set(["HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED"]);
-export const TEST_POLICY = "teka-audio-acceptance/2.0.0 (FICTIF test)";
+export const TEST_POLICY = "teka-audio-acceptance/2.3.0 (FICTIF test)";
 const sha = (b: string | Buffer) => createHash("sha256").update(b).digest("hex");
 
 export type GateLesson = { lesson: string; lessonKey: string | null; audio: { ref: string; sha256: string }[] };
@@ -31,7 +31,7 @@ export function lessonAudio(content: Pick<PilotLesson, "activities">): { ref: st
 export function writeAudioGate(
   dir: string,
   lessons: GateLesson[],
-  o: { states?: Record<string, string>; omit?: string[]; extraFiles?: { sha256: string; state: string }[]; policy?: string; lessonSourceSha256?: string; tamper?: (gate: Record<string, unknown>) => void } = {},
+  o: { states?: Record<string, string>; omit?: string[]; extraFiles?: { sha256: string; state: string }[]; policy?: string; ownerPolicy?: { id: string; sha256: string } | null; lessonSourceSha256?: string; tamper?: (gate: Record<string, unknown>) => void } = {},
 ): { gate: string; state: string; sums: string; gateSha256: string; stateSha256: string } {
   const at = mkdtempSync(path.join(dir, "audio-gate-"));
   const omit = new Set(o.omit ?? []);
@@ -40,7 +40,7 @@ export function writeAudioGate(
   for (const f of o.extraFiles ?? []) files.set(f.sha256, f.state);
   const policy = o.policy ?? TEST_POLICY;
   const stateBytes = Buffer.from(
-    JSON.stringify({ schema: "teka-v2-audio-acceptance/1", policy, notice: "FICTIF test state", inputs: {}, files: [...files.entries()].map(([s, state]) => ({ sha256: s, state, reasons: [state.toLowerCase()] })) }),
+    JSON.stringify({ schema: "teka-v2-audio-acceptance/1", policy, notice: "FICTIF test state", inputs: { corrections: { buildInputs: { ownerPolicy: o.ownerPolicy === undefined ? { id: "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11", sha256: "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b" } : o.ownerPolicy } } }, files: [...files.entries()].map(([s, state]) => ({ sha256: s, state, reasons: [state.toLowerCase()] })) }),
   );
   const statePath = path.join(at, "acceptance-state.json");
   writeFileSync(statePath, stateBytes);

@@ -11,7 +11,7 @@
   "approvalReference": "<reference, e.g. AUTH-PUBLISH-…>",
   "approvedAt": "<ISO-8601 UTC>",
   "expiresAt": "<ISO-8601 UTC, at most 24 h later>",
-  "actorUserId": "<owner account UUID, or null>",
+  "actorUserId": "<owner account UUID: REQUIRED for publish (null is refused)>",
   "attestsNoFictionalContent": true,
   "attestsBackupReceipt": true,
   "audioGateSha256": "<REQUIRED since 09-A.2: dry run audioGateSha256 = sha256 of the frozen audio-gate-pilot.json>"

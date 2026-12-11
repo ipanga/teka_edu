@@ -348,7 +348,13 @@ export async function loadPackage(dir: string, pinsFile?: string) {
 export const AUDIO_GATE_SCHEMA = "teka-v2-audio-gate/1";
 export const AUDIO_STATE_SCHEMA = "teka-v2-audio-acceptance/1";
 export const AUDIO_ELIGIBLE_STATES: ReadonlySet<string> = new Set(["HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED"]);
-const AUDIO_POLICY_RE = /^teka-audio-acceptance\/[12]\./;
+/**
+ * Release floor (REVIEW-FINAL-09A2 MAJOR-1): policy 2.3 or later within major 2. 1.x and 2.0-2.2 had reviewed defects; their
+ * evidence stays readable elsewhere but never releases. Same floor as audio_acceptance_gate.py.
+ */
+const AUDIO_POLICY_RE = /^teka-audio-acceptance\/2\.([3-9]|[1-9][0-9]+)\.[0-9]+/;
+/** The owner's general audio approval (docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json), pinned by sha256. */
+export const OWNER_AUDIO_APPROVAL = { id: "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11", sha256: "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b" } as const;
 const AUDIO_GATE_MAX_BYTES = 8 * 1024 * 1024;
 const AUDIO_STATE_MAX_BYTES = 64 * 1024 * 1024;
 
@@ -375,6 +381,9 @@ const audioGate = z.object({
 const audioState = z.object({
   schema: z.literal(AUDIO_STATE_SCHEMA),
   policy: z.string().regex(AUDIO_POLICY_RE),
+  inputs: z
+    .object({ corrections: z.object({ buildInputs: z.object({ ownerPolicy: z.object({ id: z.string(), sha256: z.string() }).nullish() }).nullish() }).nullish() })
+    .nullish(),
   files: z.array(z.object({ sha256: sha256Hex, state: z.string().regex(/^[A-Z_]{2,40}$/) })),
 });
 
@@ -416,6 +425,12 @@ export function readAudioGate(files: AudioGateFiles): AudioGate {
   if (stateSha256 !== gate.acceptanceStateSha256) refuse("audio_gate_mismatch", "acceptance state sha256 differs from the gate's acceptanceStateSha256");
   const state = parsed(audioState, json(stateBytes, "acceptance state"), "audio_gate_invalid");
   if (state.policy !== gate.policy) refuse("audio_gate_mismatch", "policy");
+  // OWNER_POLICY_ACCEPTED exists only in a state built with the pinned owner decision record (same rule as the Python gate).
+  if (state.files.some((f) => f.state === "OWNER_POLICY_ACCEPTED")) {
+    const op = state.inputs?.corrections?.buildInputs?.ownerPolicy;
+    if (op?.id !== OWNER_AUDIO_APPROVAL.id || op?.sha256 !== OWNER_AUDIO_APPROVAL.sha256)
+      refuse("audio_gate_invalid", "OWNER_POLICY_ACCEPTED without the pinned owner decision record in inputs.corrections.buildInputs.ownerPolicy");
+  }
   const stateOf = new Map<string, string>();
   for (const f of state.files) {
     const old = stateOf.get(f.sha256);

@@ -586,7 +586,8 @@ export type ReleaseInputs = {
   firstRelease: boolean;
   /** The code that built the package (review M4): commit of the builder checkout and whether it had local changes. */
   builder: BuilderProvenance;
-  monthValidator: { ok: boolean; rows: number; authoredValid: number };
+  /** A month build records the validator result; a pilot subset records that the month validator did not run. */
+  monthValidator: { ok: boolean; rows: number; authoredValid: number } | { ran: false; reason: string; rows: number };
   /**
    * Present only for a September build of a 2026-09-03 baseline edition declared with --baseline-edition: 2 (Phase 07-C)
    * or n >= 3 (Phase 07-D.1); absent otherwise.

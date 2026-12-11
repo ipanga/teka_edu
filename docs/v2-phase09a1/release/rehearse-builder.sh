@@ -83,7 +83,10 @@ PY
 )
 echo "target $TSLOT $TKEY $TPATH" > "$OUT/target.txt"
 # 1b. builder refusals
-for x in $EXCL; do BP --rev "$REV" --audio-gate "$GATE" --first-release --only "$x" --out "$OUT/neg-only-$x" > "$OUT/neg-build-only-$x.json" 2>&1
+# --freeze-sums is required on the command line (REVIEW-FINAL-09A2 MINOR 4)
+BP --rev "$REV" --audio-gate "$GATE" --first-release --out "$OUT/neg-nosums" > "$OUT/neg-build-no-freeze-sums.json" 2>&1
+step neg-build-no-freeze-sums refused:usage "$(code_of < "$OUT/neg-build-no-freeze-sums.json")"
+for x in $EXCL; do BP --rev "$REV" --audio-gate "$GATE" --freeze-sums "$FREEZE/FREEZE.SHA256SUMS" --first-release --only "$x" --out "$OUT/neg-only-$x" > "$OUT/neg-build-only-$x.json" 2>&1
   step "neg-build-only-excluded-$x" refused:only_not_eligible "$(code_of < "$OUT/neg-build-only-$x.json")"; done
 N=$OUT/neg; mkdir -p "$N"
 # A sums file that is not the freeze's (a copy outside the freeze folder): the builder requires gate, state and manifest
@@ -105,8 +108,11 @@ print(json.dumps({"slot":slot,"ref":s["audio"][0]["ref"],"sha256":sha}))
 PY
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$N/acceptance-state.json" --sums "$N/SHA256SUMS" --manifest "$MAN" --out "$N/gate-regen.json" > "$N/gate-regen.out" 2>&1
 step neg-gate-regen-excludes-target 1 $?
-TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$MAN" --sources "$OVR" --sources "$BASESRC" --audio-state "$N/acceptance-state.json" --media-root "$BASE_ROOT" \
-  --rev "$REV" --audio-gate "$N/gate-regen.json" --first-release --only "$TSLOT" --out "$OUT/neg-regen" > "$N/build-regen.json" 2>&1
+# its own freeze folder (state, gate re-run, the unchanged manifest) with its FREEZE.SHA256SUMS
+mkdir -p "$N/regen-freeze" && cp "$N/acceptance-state.json" "$N/gate-regen.json" "$N/regen-freeze/" && cp "$MAN" "$N/regen-freeze/pilot-manifest-09a1.json" \
+  && (cd "$N/regen-freeze" && shasum -a 256 acceptance-state.json gate-regen.json pilot-manifest-09a1.json > FREEZE.SHA256SUMS)
+TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$N/regen-freeze/pilot-manifest-09a1.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$N/regen-freeze/acceptance-state.json" --media-root "$BASE_ROOT" \
+  --rev "$REV" --audio-gate "$N/regen-freeze/gate-regen.json" --freeze-sums "$N/regen-freeze/FREEZE.SHA256SUMS" --first-release --only "$TSLOT" --out "$OUT/neg-regen" > "$N/build-regen.json" 2>&1
 step neg-build-regeneration-required refused:only_not_eligible "$(code_of < "$N/build-regen.json")"
 # operator refusals on the BUILDER package (dry runs)
 dryneg() { TSX scripts/operator/v2-release.ts publish --operator "$OP" --package "$OUT/pk/release" "$@" > "$N/$label.log" 2>&1
@@ -116,8 +122,10 @@ label=op-state-mismatch; step neg-op-state-sha-mismatch refused:audio_gate_misma
 cp "$MAN" "$N/manifest-changed.json"; printf ' ' >> "$N/manifest-changed.json"
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$STATE" --sums "$FREEZE/SHA256SUMS" --manifest "$N/manifest-changed.json" --out "$N/gate-x1.json" > "$N/gate-manifest.out" 2>&1
 step neg-gate-manifest-sha-mismatch 2 $?
-TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$N/manifest-changed.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$STATE" --media-root "$BASE_ROOT" \
-  --rev "$REV" --audio-gate "$GATE" --first-release --out "$OUT/neg-man" > "$N/build-manifest.json" 2>&1
+mkdir -p "$N/mc-freeze" && cp "$GATE" "$STATE" "$N/mc-freeze/" && cp "$N/manifest-changed.json" "$N/mc-freeze/pilot-manifest-09a1.json" \
+  && (cd "$N/mc-freeze" && shasum -a 256 "$(basename "$GATE")" "$(basename "$STATE")" pilot-manifest-09a1.json > FREEZE.SHA256SUMS)
+TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$N/mc-freeze/pilot-manifest-09a1.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$N/mc-freeze/$(basename "$STATE")" --media-root "$BASE_ROOT" \
+  --rev "$REV" --audio-gate "$N/mc-freeze/$(basename "$GATE")" --freeze-sums "$N/mc-freeze/FREEZE.SHA256SUMS" --first-release --out "$OUT/neg-man" > "$N/build-manifest.json" 2>&1
 step neg-build-manifest-sha-mismatch refused:audio_gate_mismatch "$(code_of < "$N/build-manifest.json")"
 # flip the first hex digit of every line (0 -> 1, anything else -> 0): a real change whatever the digest
 sed -e 's/^0/X/' -e 's/^[1-9a-f]/0/' -e 's/^X/1/' "$FREEZE/SHA256SUMS" > "$N/SHA256SUMS-tampered"
@@ -259,8 +267,9 @@ PY
 python3 -I scripts/v2/release-candidate/audio_acceptance_gate.py --state "$C/acceptance-state.json" --sums "$C/SHA256SUMS" --manifest "$C/pilot-manifest-09a1.json" --out "$C/gate.json" > "$C/gate.out" 2>&1
 step corr-gate "0or1" "$(r=$?; [ $r -le 1 ] && echo 0or1 || echo $r)"
 step corr-gate-target-eligible True "$(python3 -I -c 'import json,sys; print([r["audioEligible"] for r in json.load(open(sys.argv[1]))["results"] if r["lessonKey"]==sys.argv[2]][0])' "$C/gate.json" "$TKEY" 2>&1)"
+(cd "$C" && shasum -a 256 acceptance-state.json gate.json pilot-manifest-09a1.json > FREEZE.SHA256SUMS)
 TSX scripts/v2/package-builder/cli.ts build-pilot --pilot-manifest "$C/pilot-manifest-09a1.json" --sources "$OVR" --sources "$BASESRC" --audio-state "$C/acceptance-state.json" --media-root "$BASE_ROOT" \
-  --rev "$CREV" --audio-gate "$C/gate.json" --prior-store "$S" --ledger "$OUT/ledger-1.json" --only "$TSLOT" --out "$OUT/pk/correction" > "$OUT/build-correction.json" 2>&1
+  --rev "$CREV" --audio-gate "$C/gate.json" --freeze-sums "$C/FREEZE.SHA256SUMS" --prior-store "$S" --ledger "$OUT/ledger-1.json" --only "$TSLOT" --out "$OUT/pk/correction" > "$OUT/build-correction.json" 2>&1
 step build-correction ok "$(code_of < "$OUT/build-correction.json")"
 step build-correction-is-v2 "1/1" "$(J '"%d/%d" % (d["editions"], d["corrections"])' < "$OUT/build-correction.json")"
 inst correction

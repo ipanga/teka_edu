@@ -367,7 +367,9 @@ export async function buildPilotRelease(o: PilotBuildOptions) {
       builder: o.builder,
       // A subset is not a month: the month validator does not apply. Each document is validated by assemblePackage
       // (pilotLesson, normal form, calendar, media) and loadPackage; recorded as such in pilotRelease.validation.
-      monthValidator: { ok: true, rows: candidates.length, authoredValid: candidates.length },
+      // REVIEW-FINAL-09A2 MINOR 5: the month validator does not run on a subset; each document is validated by
+      // assemblePackage and the written package by loadPackage + verifyAudioBinding.
+      monthValidator: { ran: false, reason: "pilot-subset: month validator not applicable; documents validated by assemblePackage/loadPackage", rows: candidates.length },
       ...(o.firstRelease ? {} : { history: { releaseManifests: [...new Set(releases.map((r) => r.sha256))].sort(), unpublishedReleases: [...new Set(unpublished)].sort(), newKeys: [...new Set(newKeys)].sort() } }),
       pilotRelease: {
         mode: "pilot-subset",

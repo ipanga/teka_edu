@@ -47,7 +47,7 @@ async function refusal(p: Promise<unknown>): Promise<BuildRefused & { code: stri
   }
   throw new Error("expected a refusal");
 }
-const releaseManifest = (dir: string) => JSON.parse(readFileSync(path.join(dir, "release-manifest.json"), "utf8")) as { inputs: { pilotRelease: Record<string, unknown> }; package: Record<string, unknown> };
+const releaseManifest = (dir: string) => JSON.parse(readFileSync(path.join(dir, "release-manifest.json"), "utf8")) as { inputs: { pilotRelease: Record<string, unknown>; monthValidator: unknown }; package: Record<string, unknown> };
 
 beforeAll(() => {
   work = mkdtempSync(path.join(tmpdir(), "teka-p09a2-subset-"));
@@ -73,6 +73,8 @@ describe("selection and binding", () => {
       selection: { selected: ["2026-09-01-PS", "2026-09-02-PS"], excludedByGate: ["2026-09-03-PS"], only: null },
     });
     expect((pr.freezeSumsChecked as string[]).length).toBe(4);
+    // REVIEW-FINAL-09A2 MINOR 5: the month validator did not run on a subset and the manifest says so.
+    expect(releaseManifest(o.out).inputs.monthValidator).toEqual({ ran: false, reason: expect.stringContaining("pilot-subset") as unknown, rows: 2 });
     expect((pr.documents as { sha256: string }[]).map((d) => d.sha256)).toEqual([fx.slots.get("2026-09-01-PS")!.sha256, fx.slots.get("2026-09-02-PS")!.sha256]);
     expect(releaseManifest(o.out).package.mediaManifestSha256).toBe(pkg.mediaManifestSha256);
     // The frozen-only narrations (not in the base root) are in the package, byte for byte.
@@ -192,7 +194,8 @@ describe("owner signing template (09-A.2)", () => {
     const t = JSON.parse(readFileSync(path.resolve(import.meta.dirname, "../../docs/v2-phase09a2/release/publish-envelope-production.TEMPLATE.json"), "utf8")) as Record<string, unknown>;
     expect(Object.keys(t).sort()).toEqual(Object.keys(productionApproval.shape).sort());
     expect(t.audioGateSha256).toMatch(/REQUIRED/);
-    const filled = { ...t, subjectSha256: "a".repeat(64), manifestDigests: ["b".repeat(64)], clusterSystemIdentifier: "7000000000000000001", operator: "FICTIF", approvedBy: "FICTIF", approvalReference: "FICTIF-1", approvedAt: "2026-12-11T10:00:00Z", expiresAt: "2026-12-11T20:00:00Z", actorUserId: null, audioGateSha256: "c".repeat(64) };
+    const filled = { ...t, subjectSha256: "a".repeat(64), manifestDigests: ["b".repeat(64)], clusterSystemIdentifier: "7000000000000000001", operator: "FICTIF", approvedBy: "FICTIF", approvalReference: "FICTIF-1", approvedAt: "2026-12-11T10:00:00Z", expiresAt: "2026-12-11T20:00:00Z", actorUserId: "00000000-0000-4000-8000-000000000001", audioGateSha256: "c".repeat(64) };
+    expect(t.actorUserId).toMatch(/REQUIRED for publish/);
     expect(productionApproval.safeParse(filled).success).toBe(true);
   });
 });
