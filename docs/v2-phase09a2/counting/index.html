@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Teka — comptage : « un » et « deux »</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1d2b24;background:#fbf8f1}
+h1{font-size:1.4rem}.card{background:#fff;border:1px solid #ddd3bf;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
+.txt{font-size:1.15rem;margin:.4rem 0 .8rem}.meta{color:#6b6b6b;font-size:.85rem}
+button{font:inherit;padding:.5rem .9rem;margin:.3rem .4rem .3rem 0;border-radius:8px;border:1px solid #9a8f78;background:#f4efe3;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.ok{color:#1d6b3a}.bad{color:#9b2a1d}audio{width:100%}
+.status{margin-top:.5rem;font-size:.9rem}
+</style></head><body>
+<h1>Comptage avec la voix de Teka : « un » et « deux »</h1>
+<p>Deux enregistrements seulement. Écoutez chacun <strong>en entier</strong> (les boutons s'activent après une écoute complète), puis répondez à la question.</p>
+<p id="q"></p>
+<div id="list"></div>
+<p class="meta">Votre réponse est enregistrée sur ce Mac uniquement, avec l'empreinte exacte du fichier écouté. Elle ne modifie rien d'autre.</p>
+<script>
+async function init(){
+  const r=await fetch('/samples.json'); const cfg=await r.json();
+  document.getElementById('q').textContent=cfg.question;
+  const prev=await (await fetch('/ledger.json')).json();
+  const list=document.getElementById('list');
+  cfg.samples.forEach((s,i)=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="meta">Enregistrement ${i+1} — leçon ${s.lesson} — ${s.ref}</div>
+      <div class="txt">« ${s.text} »</div><audio controls preload="auto" src="/audio/${s.sha256}.wav"></audio>
+      <div class="btns"></div><div class="status"></div>`;
+    list.appendChild(c);
+    const a=c.querySelector('audio'), btns=c.querySelector('.btns'), st=c.querySelector('.status');
+    let seen=new Set(), started=null, cov=0, endedAt=null, continuous=true, last=0;
+    const N=200;
+    a.addEventListener('play',()=>{ if(a.currentTime<0.2){seen=new Set();started=new Date().toISOString();continuous=true;endedAt=null;} });
+    a.addEventListener('seeking',()=>{ if(Math.abs(a.currentTime-last)>0.6) continuous=false; });
+    a.addEventListener('timeupdate',()=>{ if(!a.duration) return; last=a.currentTime; seen.add(Math.floor(a.currentTime/a.duration*N)); });
+    a.addEventListener('ended',()=>{ seen.add(N-1); cov=Math.min(1,seen.size/N*1.0); if(!continuous) cov=Math.min(cov,0.5);
+      endedAt=new Date().toISOString();
+      const full=cov>=0.95 && a.playbackRate===1 && !a.muted && a.volume>0;
+      st.textContent= full? 'Écoute complète enregistrée. Votre réponse :' : 'Écoute incomplète (sauts, son coupé ou vitesse modifiée) : réécoutez depuis le début.';
+      btns.querySelectorAll('button').forEach(b=>b.disabled=!full);
+      if(!full) cov=Math.min(cov,0.94); });
+    Object.entries(cfg.decisions).forEach(([k,label])=>{
+      const b=document.createElement('button'); b.textContent=label; b.disabled=true;
+      b.onclick=async()=>{ const res=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({sha256:s.sha256,decision:k,coverage:cov,playStartedAt:started,playEndedAt:endedAt})});
+        st.innerHTML= res.ok? `<span class="ok">Réponse enregistrée : ${label}.</span>` : `<span class="bad">Refusé : ${await res.text()}</span>`; };
+      btns.appendChild(b); });
+    const mine=prev.filter(p=>p.sha256===s.sha256);
+    if(mine.length) st.textContent='Réponse déjà enregistrée : '+mine[mine.length-1].decisionFr+' (vous pouvez réécouter et répondre à nouveau ; la dernière réponse compte).';
+  });
+}
+init();
+</script></body></html>
