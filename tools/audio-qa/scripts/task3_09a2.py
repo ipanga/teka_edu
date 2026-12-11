@@ -348,6 +348,46 @@ def decide(adir, plan, op, exhausted_override=None, write=True):
 
 
 # ------------------------------------------------------------------ final
+def bindings(roots, known_files=()):
+    """id@version -> {sha256} over every attempt registry (versions.jsonl) under roots; max version per media id
+    over those plus the known-ref lists."""
+    bind, max_v = defaultdict(set), defaultdict(int)
+    for r in roots:
+        for f in sorted(Path(r).glob("**/versions.jsonl")):
+            for v in jl(f):
+                bind[v["ref"]].add(v["sha256"])
+    for k in known_files:
+        for line in Path(k).read_text(encoding="utf-8").split():
+            if RG.REF_RE.fullmatch(line):
+                bind.setdefault(line, set())
+    for ref in bind:
+        mid, v = ref.rsplit("@", 1)
+        max_v[mid] = max(max_v[mid], int(v))
+    return bind, max_v
+
+
+def reversion(rows, bind, max_v, note):
+    """A shipped ref must name exactly its bytes. 09-A.1 attempt registries were per attempt folder, so one
+    id@version could name different (failed, deleted) bytes in another attempt: such rows get a fresh version above
+    every known one. -> (rows, allocations)."""
+    alloc, seen = [], set()
+    for m in rows:
+        ref = m["ref"]
+        if bind.get(ref, {m["sha256"]}) == {m["sha256"]} and ref not in seen:
+            seen.add(ref)
+            continue
+        mid = m["mediaId"]
+        max_v[mid] += 1
+        new = "%s@%d" % (mid, max_v[mid])
+        bind[new] = {m["sha256"]}
+        seen.add(new)
+        alloc.append({"ref": new, "sha256": m["sha256"], "note": "%s: %s also names %d other file(s)" % (
+            note, ref, len(bind.get(ref, set()) - {m["sha256"]}))})
+        m.update(recordedRef=ref, ref=new, version=max_v[mid],
+                 reversioned="recorded ref was bound to other bytes in another 09-A.1 attempt registry")
+    return rows, alloc
+
+
 FR_PROPOSAL = {
     "defect:word_confirmed": "forcer la prononciation du mot ({ipa:…}) ou réécrire la consigne avec l'éducatrice ; sinon exclure l'activité",
     "defect:number_final": "forcer la consonne finale du nombre ({ipa:…}) avec une courte pause ; sinon exclure l'activité",
@@ -439,7 +479,8 @@ def finalize(out, plan, regen, op, delete_failed=False):
                               "ownerPolicy": oga["id"] if c["state"] == "OWNER_POLICY_ACCEPTED" else None,
                               **({"textChange": c["textChange"]} if c.get("textChange") else {})})
         if not ok:
-            last = sorted(mine, key=lambda d: d["attempt"])[-1] if mine else None
+            fin = [d for d in all_dec if d["row"] == sha and d.get("final")]
+            last = (sorted(fin, key=lambda d: d["attempt"]) or sorted(mine, key=lambda d: d["attempt"]) or [None])[-1]
             reasons = (last or {}).get("reasons") or row.get("reasons", [])
             words = (last or {}).get("problemWords") or {}
             defects = [r for r in reasons if r.startswith("defect:")]
@@ -456,6 +497,13 @@ def finalize(out, plan, regen, op, delete_failed=False):
                                        "exclure l'activité"),
                 "attemptsThisTask": len({d["attempt"] for d in mine}),
                 "failedAllAttempts": state[sha]["failedAllAttempts"]})
+    bind, max_v = bindings([regen] + sorted(out.glob("p*")), [regen / "known-refs.txt", out / "known-refs.txt"]
+                           if (out / "known-refs.txt").exists() else [regen / "known-refs.txt"])
+    media_add, alloc = reversion(media_add, bind, max_v, "p09a2 task3 reversion")
+    reg2 = [dict(m) for m in jl(regen / "media-add.jsonl")]
+    reg2, alloc2 = reversion(reg2, bind, max_v, "p09a2 task3 reversion of a 09-A.1 media-add row")
+    wjl(out / "versions.jsonl", alloc + alloc2)
+    wjl(out / "regen-media-add-reversioned.jsonl", reg2)
     wjl(out / "media-add.jsonl", media_add)
     merged = dict(rstate)
     merged.update(state)

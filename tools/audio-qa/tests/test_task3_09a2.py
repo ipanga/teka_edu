@@ -78,5 +78,26 @@ class Corrections(unittest.TestCase):
         self.assertFalse(r2["integrity"]["exists"])
 
 
+class Reversion(unittest.TestCase):
+    def test_multi_bound_and_duplicate_refs_get_fresh_versions(self):
+        with tempfile.TemporaryDirectory() as d:
+            for a, sha in (("a1", "s1"), ("a2", "s2")):      # one id@version per attempt registry, two different files
+                Path(d, a).mkdir()
+                Path(d, a, "versions.jsonl").write_text(json.dumps({"ref": "MED2-X@6", "sha256": sha}) + "\n")
+            Path(d, "a1", "versions.jsonl").write_text(Path(d, "a1", "versions.jsonl").read_text() +
+                                                      json.dumps({"ref": "MED2-Y@2", "sha256": "y"}) + "\n")
+            Path(d, "known.txt").write_text("MED2-X@9\nMED2-Y@1\n")
+            bind, max_v = M.bindings([d], [Path(d, "known.txt")])
+            rows = [{"ref": "MED2-X@6", "mediaId": "MED2-X", "sha256": "s1"},
+                    {"ref": "MED2-Y@2", "mediaId": "MED2-Y", "sha256": "y"}]
+            rows, alloc = M.reversion(rows, bind, max_v, "t")
+            self.assertEqual((rows[0]["ref"], rows[0]["recordedRef"], rows[0]["version"]), ("MED2-X@10", "MED2-X@6", 10))
+            self.assertEqual(rows[1]["ref"], "MED2-Y@2")              # bound only to its own bytes: kept
+            self.assertNotIn("recordedRef", rows[1])
+            self.assertEqual([a["ref"] for a in alloc], ["MED2-X@10"])
+            r2, _ = M.reversion([{"ref": "MED2-X@10", "mediaId": "MED2-X", "sha256": "other"}], bind, max_v, "t")
+            self.assertEqual(r2[0]["ref"], "MED2-X@11")             # never reuse a version for other bytes
+
+
 if __name__ == "__main__":
     unittest.main()
