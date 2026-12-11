@@ -517,7 +517,7 @@ rehearse() {
 # ---------------------------------------------------------------------------------------------- Phase 07-D additions
 # Phase 07-D.1: relations a reviewed down script DROPS by design ("NNNN prefix"); each must be EMPTY when dropped (else rows
 # lost). A later migration whose down script drops a relation adds its line here.
-DOWN_DROPS=("0031 teka_v2_pilot.attempt_not_assessed" "0030 teka_superadmin.")
+DOWN_DROPS=("0032 teka_v2_release.pilot_programme" "0031 teka_v2_pilot.attempt_not_assessed" "0030 teka_superadmin.")
 # down_dropped_prefixes NNNN: the prefixes dropped by every down script from the head back to and including NNNN.
 down_dropped_prefixes() { local d; for d in "${DOWN_DROPS[@]}"; do [ "${d%% *}" -ge "$1" ] 2>/dev/null && echo "${d#* }"; done; return 0; }
 journal_tag_from_end() { # journal_tag_from_end K: the tag of the K-th entry from the end of this tree's journal (1 = head)

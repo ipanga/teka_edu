@@ -1,4 +1,4 @@
-# V2 operational release gates: prepared procedures (Phase 08.3, release stream, task 7)
+# V2 operational release gates: prepared procedures (Phase 08.3, release stream, task 7; Phase 09-A additions in §6)
 
 **PREPARED, NOT AUTHORIZED.**
 - Nothing in this file has been run against the OVH hosts. Every step marked OWNER needs the owner's separate,
@@ -125,7 +125,9 @@ sum (count_over_time({container=~"teka.*"} |~ "/api/v2/pilot/(media|library-medi
 sum (count_over_time({container=~"teka.*"} |~ "/api/v2/pilot/.*/(attempt|progress)" | json | status = 409 [15m]))
 ```
 
-PromQL (cAdvisor/node metrics, if scraped by Alloy):
+PromQL (cAdvisor/node metrics, if scraped by Alloy). **Superseded in Phase 09-A (§6.4):** the recorded exporter is
+`ovh_container_*` with label `name`, and the Teka container is `tootiye-prod-web`; the first two texts below match
+neither. Use `deploy/ovh/monitoring/teka_r50_capture.py queries` instead:
 
 ```
 # Teka cgroup memory against the 435 MiB stop line (85 % of 512 MiB)
@@ -146,3 +148,49 @@ select count(*) filter (where revoked_at is null) admitted from teka_v2_release.
 ```
 
 **Time-bound gate:** the 14-day capture R50 / G6 cannot start before **2026-12-12T15:40Z** and is never extrapolated.
+
+## 6. Phase 09-A additions (OPS stream, local only)
+
+Still **PREPARED, NOT AUTHORIZED** for any real host. Status table with evidence: `docs/v2-phase09a/PRODUCTION-READINESS.md`.
+Ordered procedure: `docs/v2-phase09a/FIRST-RELEASE-PROCEDURE.md`; stages 1 → 3 → 5: `docs/v2-phase09a/STAGED-ROLLOUT.md`.
+Evidence root: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase09a/ops/`.
+
+1. **Migration preflight** `deploy/ovh/db/teka_v2_migration_preflight.py` (read-only, one transaction): journal vs the
+   release tree (generic: 0032+ need no change; every file pinned by `--expect-tree-digest`), `--expect-applied`,
+   `--expect-final-tag`, `--expect-purpose`, locks (needs `pg_read_all_stats`, else a blocker), sizes. `--compare` of a
+   BEFORE capture taken right before `migrate` and an AFTER capture: the **hard stop line** is the V1 schema/security
+   fingerprint (catalog items incl. trigger enabled state, rules, schema ACLs, default privileges, Teka role attributes
+   and memberships, event triggers; per-function digests); the data part is what is meaningful while V1 serves (reference
+   tables unwritten and identical, retained tables without deletes, no truncation), from RLS-agnostic counters, refused
+   if the server restarted in between. It runs as the prepared `teka_preflight` role
+   (`deploy/ovh/db/provision-teka-preflight-role.sql`, PREPARED-NOT-EXECUTED, NOBYPASSRLS, reads no family data). The one
+   reviewed V1 privilege change on the 0024–0031 path is 0029's `GRANT EXECUTE ON FUNCTION public.teka_ctx_user() TO
+   teka_migrator` (`--accept-privilege-change 'teka_ctx_user()'`); the rehearsal shows no other V1 catalog change.
+2. **Coverage against a live DB and the media** (`teka_v2_backup_coverage.py --db`, `--media-snapshot`,
+   `--emit-required-media`): the V2 tables that exist must be classified; every approved media manifest
+   (`edition_approval.media_manifest_sha256`) must be a backed-up, pinned directory of the media snapshot.
+3. **Restored environments start with V2 disabled.** `teka_restore_rehearsal.py` now applies the broker's fixed V2
+   switches-off part + invariant to the disposable restored copy and fails unless zero switch is on and the canonical
+   gate is closed. Independently, a restored copy reads purpose `closed`, so `teka_v2_release.canonical_db()` is false and
+   `teka_v2_pilot.family_open()` is false whatever the switches say. Recovery lab: 6 switches on as restored → 0.
+4. **Monitoring (TD-60):** `deploy/ovh/monitoring/teka_r50_capture.py` holds the catalog: PromQL Q1–Q6 on the recorded
+   `ovh_container_*` names (checked against the names recorded in `docs/v2-phase05c/evidence/monitoring-observed.md` and
+   `docs/v2-phase05b/ops/monitoring.md`), LogQL L1–L3 and the p95 histogram marked **unverified** (no Loki stream or HTTP
+   histogram was ever observed for Teka), read-only SQL S1–S6 validated against the real schema. The **R50 capture**
+   records owner-exported Prometheus `query_range` matrices (14 days, **300 s step**: 4,033 points per series, under
+   Prometheus' default 11,000), with the window taken from the recorded export END (`--export-end`), never from the
+   capture clock. It refuses before **2026-12-12T15:40:00Z**, never fills or scales missing history, and
+   `verify-record` refuses early, short, edited or input-changed records and any record flagged `testMode: true`.
+   **Limit:** `testMode` is a label, not a protection: a test record with the flag flipped verifies like a real
+   capture of the same inputs; a record cannot prove its provenance. Outages shorter than ≈ 10 min can be invisible at
+   a 300 s step (the optional raw-sample count `Q1-count` is recorded for the owner).
+5. **Static protection tests** `deploy/ovh/tests/test_protection_static.py` (per-service caps and hardening, the V2
+   overlay adds only environment + one read-only bind, networks, no shared volume, Teka-only DB roles, grants and HBA, no
+   destructive Docker/compose/DB/systemd verb or neighbour name in the release/DB/snapshot tools).
+
+Owner authorizations still needed, in order (details in FIRST-RELEASE-PROCEDURE.md): preflight role creation
+(AUTH-ROLE); read-only session AUTH-RO-1 (preflight GO, coverage `--toc`, RUNBOOK §10) and a separate read-only Grafana
+session (labels, R50 export); P1 amendment; tooling install on WEB; push + candidate;
+offline approval record; snapshot service install (before the pre-change snapshot); pre-change snapshot; load;
+AUTH-RO-2 captures around migrate; migrate; AUTH-RO-3 coverage; deploy; AUTH-RO-4 smoke; remaining backup installations; calendar + publication;
+then each rollout stage separately. The real restore drill needs the owner to fetch the real encrypted backup.

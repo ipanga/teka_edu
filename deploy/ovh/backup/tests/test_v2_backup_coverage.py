@@ -1,6 +1,7 @@
 """Phase 08.3: teka_v2_backup_coverage.py (static migration/broker drift + pg_restore -l coverage)."""
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -58,9 +59,81 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(r["gaps"]["table_data_not_classified"], ["teka_v2.unknown"])
         self.assertEqual(r["gaps"]["table_data_duplicated"], [allv2[2]])
 
+    def test_table_classified_ahead_of_its_migration(self):
+        """pilot_programme (0032, APP stream) is classified ahead of the merge: expected only where 0032 is present."""
+        allv2 = sorted(set(broker.V2_KEPT_TABLES) | set(broker.V2_TOGGLE_TABLES))
+        without = [t for t in allv2 if t != "teka_v2_release.pilot_programme"]
+        has0032 = os.path.exists(os.path.join(self.mig, "0032_v2_pilot_programme.sql"))
+        if not has0032:
+            r = cov.check(self.d, self.toc(without))
+            self.assertTrue(r["covered"], r)
+            self.assertEqual(r["classifiedAheadOfTree"], ["teka_v2_release.pilot_programme"])
+            for rel in ("0032_v2_pilot_programme.sql", "meta/0032_snapshot.json", "meta/_journal.json"):
+                g = subprocess.run(["git", "-C", REPO, "show", "59bdd19:src/server/db/migrations/" + rel], capture_output=True)
+                if g.returncode != 0:
+                    self.skipTest("APP commit 59bdd19 not reachable: merged-tree part not run")
+                with open(os.path.join(self.mig, rel), "wb") as fh:
+                    fh.write(g.stdout)
+        r = cov.check(self.d)  # merged tree: the table is created by a migration and classified
+        self.assertTrue(r["covered"], r)
+        self.assertEqual(r["classifiedAheadOfTree"], [])
+        r = cov.check(self.d, self.toc(without))  # a dump of a 0032 database without its table data: a gap
+        self.assertIn("teka_v2_release.pilot_programme", r["gaps"]["classified_without_table_data"])
+
     def test_cli_exit_codes(self):
         self.assertEqual(cov.main(["--repo", REPO]), 0)
         self.assertEqual(cov.main(["--repo", REPO, "--toc", os.path.join(self.d, "absent")]), 2)
+
+
+class MediaCoverageTest(unittest.TestCase):
+    """Phase 09-A: approved media manifests must be backed-up and pinned directories of a media snapshot."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="teka-p09a-cov-")
+        self.a, self.b, self.c = "a" * 64, "b" * 64, "c" * 64
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def snap(self, dirs, required):
+        import json
+        p = os.path.join(self.d, "snap.json")
+        with open(p, "w") as f:
+            json.dump({"schema": "x", "encryption": "age", "db": {"sha256": "0" * 64}, "requiredDigests": required,
+                       "manifestDirs": [{"digest": x} for x in dirs]}, f)
+        return p
+
+    def req(self, digests):
+        p = os.path.join(self.d, "req.txt")
+        with open(p, "w") as f:
+            f.write("".join(x + "\n" for x in digests))
+        return p
+
+    def test_covered_and_gaps(self):
+        r = cov.check(REPO, media_snapshot=self.snap([self.a, self.b], [self.a, self.b]), required_media=[self.a, self.b])
+        self.assertTrue(r["covered"], r)
+        r = cov.check(REPO, media_snapshot=self.snap([self.a], [self.a]), required_media=[self.a, self.b])
+        self.assertEqual(r["gaps"]["required_media_not_in_snapshot"], [self.b])
+        self.assertEqual(r["gaps"]["required_media_not_pinned_by_snapshot"], [self.b])
+        r = cov.check(REPO, media_snapshot=self.snap([self.a, self.b], [self.a]), required_media=[self.a, self.b])
+        self.assertEqual(list(r["gaps"]), ["required_media_not_pinned_by_snapshot"])
+
+    def test_cli(self):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cov.main(["--repo", REPO, "--required-media", self.req([self.a, self.c]),
+                                       "--media-snapshot", self.snap([self.a], [self.a])]), 1)
+            self.assertEqual(cov.main(["--repo", REPO, "--required-media", self.req(["not-a-digest"])]), 2)
+            self.assertEqual(cov.main(["--repo", REPO, "--emit-required-media", os.path.join(self.d, "o.txt")]), 2)
+            self.assertEqual(cov.main(["--repo", REPO, "--media-snapshot", os.path.join(self.d, "missing.json")]), 2)
+            self.assertEqual(cov.main(["--repo", REPO, "--media-snapshot", self.snap([self.a], [self.a])]), 2)  # no required source
+
+    def test_db_sql_is_read_only(self):
+        self.assertIn("default_transaction_read_only = on", cov.DB_SQL)
+        for f in ("INSERT ", "UPDATE ", "DELETE ", "ALTER ", "DROP ", "CREATE ", "GRANT ", "TRUNCATE"):
+            self.assertNotIn(f, cov.DB_SQL.upper(), f)
 
 
 if __name__ == "__main__":

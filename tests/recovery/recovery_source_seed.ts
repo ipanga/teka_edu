@@ -175,14 +175,14 @@ async function editorial(): Promise<Record<string, unknown>> {
     ]);
     const sid = (await app.query<{ id: string }>(
       `insert into learning_session (household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date, content_origin, started_on, activity_count, created_by_user_id)
-       values ('d0000000-0000-4000-8000-000000000001', $1, $2, 'PS', $3, $4, $5::date, $6, current_date, $7, $8) returning id::text as id`,
+       values ('d0000000-0000-4000-8000-000000000001', $1, $2, 'PS', $3, $4, $5::date, $6, public.teka_learning_today(), $7, $8) returning id::text as id`,
       [CHILD, plan.enr, plan.year, plan.id, plan.d, plan.origin, plan.n, PARENT.userId],
     )).rows[0]!.id;
-    await app.query("insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, current_date, $2, 'd0000000-0000-4000-8000-000000000001')", [CHILD, sid]);
+    await app.query("insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, public.teka_learning_today(), $2, 'd0000000-0000-4000-8000-000000000001')", [CHILD, sid]);
     await app.query(
       `insert into activity_event (household_id, child_id, session_id, planned_lesson_revision_id, kind, activity_index, source_lesson_revision_id, source_activity_index, actual_local_date, recorded_by_user_id, idempotency_key)
-       values ('d0000000-0000-4000-8000-000000000001', $1, $2, $3, 'session_started', null, null, null, current_date, $4, '60000000-0000-4000-8000-000000000001'),
-              ('d0000000-0000-4000-8000-000000000001', $1, $2, $3, 'activity_done', 1, null, null, current_date, $4, '60000000-0000-4000-8000-000000000002')`,
+       values ('d0000000-0000-4000-8000-000000000001', $1, $2, $3, 'session_started', null, null, null, public.teka_learning_today(), $4, '60000000-0000-4000-8000-000000000001'),
+              ('d0000000-0000-4000-8000-000000000001', $1, $2, $3, 'activity_done', 1, null, null, public.teka_learning_today(), $4, '60000000-0000-4000-8000-000000000002')`,
       [CHILD, sid, plan.id, PARENT.userId],
     );
     await app.query("commit");

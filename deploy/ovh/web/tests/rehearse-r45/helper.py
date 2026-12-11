@@ -26,6 +26,14 @@ import fixtures  # noqa: E402
 import test_offline_approval as TOA  # noqa: E402
 
 T = fixtures.load_tool()
+
+
+def tree_final_tag():
+    """The last migration tag of the mounted repository's journal (0031 today, 0032 once the APP stream's migration is
+    merged); the signed expected_final_tag of a subsequent release is that tag."""
+    p = os.path.join(HERE, "..", "..", "..", "..", "..", "src", "server", "db", "migrations", "meta", "_journal.json")
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)["entries"][-1]["tag"]
 NATIVE = TOA.SHA  # the commit the fake API routes are written for
 
 
@@ -63,7 +71,7 @@ def cmd_write(bundle, sha, zip_path, signers, pin, scope, replaces_release, repl
         migrator_archive_sha256=facts["migrator"]["archive_sha256"],
         migrator_image_id=facts["migrator"]["config_digest"], ruleset_id=str(T.APPROVED_RULESET_ID),
         release_scope=scope, replaces_release=replaces_release, replaces_image=replaces_image,
-        expected_final_tag="0031_v2_not_assessed" if replaces_release else None, out=None)
+        expected_final_tag=tree_final_tag() if replaces_release else None, out=None)
     import time
     api = TOA.FakeApi(routes_for(sha, digest, replaces_release))
     try:

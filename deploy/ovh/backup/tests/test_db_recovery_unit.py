@@ -53,6 +53,23 @@ FROZEN_V2_ALLOWLIST = {
     "meta/0031_snapshot.json": "5dd1933d43b2444fe234274aeba4fee879cc67db66f51a6b89fb020c2f9bb96f",
     "meta/_journal.json": "9a90af6bcb5952bcb6e4840fcd2f16f5a7535ca8ebf6cc3f6415b5528b6116f3",
 }
+# Phase 09-A: the APP stream's reviewed 0032 (branch claude/v2-p09a-app, commit 59bdd19). Two tree states are accepted:
+# the 0031 state above, or exactly that state + these two files with the 0032 journal. Nothing else.
+APP_0032_COMMIT = "59bdd19"
+FROZEN_V2_0032 = {
+    "0032_v2_pilot_programme.sql": "7bc5d0cc4d2469d596ef3171c87c6361ebc7d85b3af412fc18f3febba1931c23",
+    "meta/0032_snapshot.json": "fcbbdac23ee834fe1b80a8a104f17e370bc7fe708ff0783588128046788b8575",
+}
+FROZEN_JOURNAL_0032 = "7435ff27829b717b168374d0a4498f0d4480a3e7c3ceace5982a1395670525f7"
+
+
+def reviewed_allowlist(have):
+    """The reviewed V2 allowlist for the state this tree claims: with 0032 present, the 0032 pins and journal."""
+    if any(k in have for k in FROZEN_V2_0032):
+        allow = dict(FROZEN_V2_ALLOWLIST, **FROZEN_V2_0032)
+        allow["meta/_journal.json"] = FROZEN_JOURNAL_0032
+        return allow
+    return dict(FROZEN_V2_ALLOWLIST)
 
 
 def migration_tree_digests(mig):
@@ -67,11 +84,12 @@ def migration_tree_digests(mig):
 
 def frozen_migration_problems(have):
     problems = []
-    frozen = {k: v for k, v in have.items() if k not in FROZEN_V2_ALLOWLIST and k != "@journal"}
+    allow = reviewed_allowlist(have)
+    frozen = {k: v for k, v in have.items() if k not in allow and k != "@journal"}
     lines = "".join("%s %s\n" % (frozen[k], k) for k in sorted(frozen))
     if len(frozen) != FROZEN_46B9E7D_COUNT or hashlib.sha256(lines.encode()).hexdigest() != FROZEN_46B9E7D_DIGEST:
         problems.append("frozen_set_changed")
-    for rel, sha in sorted(FROZEN_V2_ALLOWLIST.items()):
+    for rel, sha in sorted(allow.items()):
         if have.get(rel) != sha:
             problems.append("v2_changed:" + rel)
     try:
@@ -81,7 +99,7 @@ def frozen_migration_problems(have):
     prefix = json.dumps(entries[:FROZEN_46B9E7D_JOURNAL_ENTRIES], sort_keys=True, separators=(",", ":"))
     if hashlib.sha256(prefix.encode()).hexdigest() != FROZEN_46B9E7D_JOURNAL_DIGEST:
         problems.append("journal_prefix_changed")
-    if [e.get("tag") for e in entries[FROZEN_46B9E7D_JOURNAL_ENTRIES:]] != sorted(k[:-4] for k in FROZEN_V2_ALLOWLIST if k.endswith(".sql")):
+    if [e.get("tag") for e in entries[FROZEN_46B9E7D_JOURNAL_ENTRIES:]] != sorted(k[:-4] for k in allow if k.endswith(".sql")):
         problems.append("journal_v2_tags_changed")
     return problems
 
@@ -90,6 +108,19 @@ def toc(*entries):
     return "\n".join([";", "; Archive created at 2026-11-19 10:00:00 UTC", ";"] + list(entries)) + "\n"
 
 
+
+
+def app_0032_into(mig_dir):
+    """Write the APP stream's reviewed 0032 files (from the shared Git objects of commit 59bdd19) into a COPY of the
+    migrations; False (test skipped for that part) when this tree already has 0032 or the commit is not reachable."""
+    if os.path.exists(os.path.join(mig_dir, "0032_v2_pilot_programme.sql")):
+        return False
+    for rel in ("0032_v2_pilot_programme.sql", "meta/0032_snapshot.json", "meta/_journal.json"):
+        r = subprocess.run(["git", "-C", REPO, "show", "%s:src/server/db/migrations/%s" % (APP_0032_COMMIT, rel)], capture_output=True)
+        if r.returncode != 0:
+            return False
+        wr(os.path.join(mig_dir, rel), r.stdout)
+    return True
 
 
 def checkout_is_shallow(repo):
@@ -213,7 +244,7 @@ class TestStaticSafety(unittest.TestCase):
                 self.skipTest("Git cross-check skipped: shallow clone declared (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1) and verified; allowlist checked")
             self.fail("frozen commit %s not reachable; set TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1 only for a declared shallow clone" % FROZEN_COMMIT[:12])
         changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
-        self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST))
+        self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST) | set(FROZEN_V2_0032))
 
     def test_shallow_declaration_is_verified(self):
         """Review N2: checkout_is_shallow reads `git rev-parse --is-shallow-repository`; a full checkout is not shallow."""
@@ -226,6 +257,7 @@ class TestStaticSafety(unittest.TestCase):
         file, a removed V2 file and a rewritten 46b9e7d journal entry are each refused."""
         mig = os.path.join(REPO, "src", "server", "db", "migrations")
         self.assertEqual(len(FROZEN_V2_ALLOWLIST), 17)
+        self.assertEqual(len(FROZEN_V2_0032), 2)
         prod = rd(os.path.join(REPO, "scripts", "db", "production", "production-db.ts"))
         for tag in ("0030_v2_superadmin_console.sql", "0031_v2_not_assessed.sql"):
             self.assertIn('hash: "%s"' % FROZEN_V2_ALLOWLIST[tag], prod)
@@ -244,6 +276,17 @@ class TestStaticSafety(unittest.TestCase):
             t = fresh()
             wr(os.path.join(t, "0032_extra.sql"), "SELECT 1;\n")
             self.assertIn("frozen_set_changed", frozen_migration_problems(migration_tree_digests(t)))
+            # the reviewed 0032 state (files from the APP commit's objects): accepted exactly; altered: refused
+            t = fresh()
+            if app_0032_into(t):
+                self.assertEqual(frozen_migration_problems(migration_tree_digests(t)), [])
+                with open(os.path.join(t, "0032_v2_pilot_programme.sql"), "a") as fh:
+                    fh.write("-- x\n")
+                self.assertIn("v2_changed:0032_v2_pilot_programme.sql", frozen_migration_problems(migration_tree_digests(t)))
+                t = fresh()
+                app_0032_into(t)
+                os.remove(os.path.join(t, "meta", "0032_snapshot.json"))
+                self.assertIn("v2_changed:meta/0032_snapshot.json", frozen_migration_problems(migration_tree_digests(t)))
             t = fresh()
             with open(os.path.join(t, "0023_production_purpose.sql"), "a") as fh:
                 fh.write(" ")
@@ -636,13 +679,21 @@ class TestV2Scope(unittest.TestCase):
     def v2_tables_from_migrations(self):
         out = set()
         for name in sorted(os.listdir(self.MIG)):
-            if re.match(r"^00(2[4-9]|3[01])_.*\.sql$", name):
+            if re.match(r"^00(2[4-9]|3[0-9])_.*\.sql$", name):
                 for m in re.finditer(r'CREATE TABLE (?:IF NOT EXISTS )?"?([a-z_0-9]+)"?\."?([a-z_0-9]+)"?', rd(os.path.join(self.MIG, name))):
                     out.add("%s.%s" % m.groups())
         return out
 
     def test_classification_is_exactly_the_v2_migrations(self):
-        self.assertEqual(set(self.FULL), self.v2_tables_from_migrations())
+        tags = {n[:-4] for n in os.listdir(self.MIG) if n.endswith(".sql")}
+        ahead = {t for t, tag in b.V2_TABLE_SINCE.items() if tag not in tags}  # classified ahead of the 0032 merge
+        self.assertEqual(set(self.FULL) - ahead, self.v2_tables_from_migrations())
+        self.assertEqual(ahead & self.v2_tables_from_migrations(), set())
+        self.assertEqual(b.V2_TABLE_SINCE, {"teka_v2_release.pilot_programme": "0032_v2_pilot_programme"})
+        r = subprocess.run(["git", "-C", REPO, "show", "%s:src/server/db/migrations/0032_v2_pilot_programme.sql" % APP_0032_COMMIT], capture_output=True)
+        if r.returncode == 0 and ahead:  # the APP file pinned above creates exactly the table classified ahead
+            self.assertEqual(hashlib.sha256(r.stdout).hexdigest(), FROZEN_V2_0032["0032_v2_pilot_programme.sql"])
+            self.assertEqual(set("%s.%s" % m for m in re.findall(r'CREATE TABLE (?:IF NOT EXISTS )?"?([a-z_0-9]+)"?\."?([a-z_0-9]+)"?', r.stdout.decode())), ahead)
         self.assertEqual(len(self.FULL), len(set(self.FULL)))
         self.assertFalse(set(b.V2_KEPT_TABLES) & set(b.V2_TOGGLE_TABLES))
 
