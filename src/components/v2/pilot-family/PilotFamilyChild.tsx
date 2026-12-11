@@ -467,7 +467,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
               ) : (
                 <p className="empty-note">
                   {C.plansEmpty}
-                  {v.date.source === "calendar" ? ` ${C.plansEmptyRevise}` : null}
+                  {v.date.source !== "fixture" ? ` ${C.plansEmptyRevise}` : null}
                 </p>
               )}
             </div>
@@ -560,7 +560,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
             </Notice>
           ) : null}
           <p className="muted" data-school-day={v.date.day}>
-            <Icon name="calendar" /> {C.schoolDay(dayFr)}
+            <Icon name="calendar" /> {v.date.programme ? C.programmeDay(v.date.programme.pilotDay, v.date.programme.pilotDays, dayFr) : C.schoolDay(dayFr)}
           </p>
           {notices}
 

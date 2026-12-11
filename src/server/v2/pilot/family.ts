@@ -70,6 +70,7 @@ import { v2CatalogReadable } from "../application/lookup";
 import { calendarDayOn, expandCalendar, isVacationLearningDay } from "../planning/calendar";
 import { canUseV2Foundations, canUseV2Release } from "../feature";
 import { pilotClock, type PilotClock } from "../release/clock";
+import { programmeLessonDate, programmeWindowDates } from "../release/programme";
 import { loadPilotMediaIndex, PilotMediaError, releaseManifestsByEdition, resolvePilotMedia, type PilotMediaIndex } from "./media";
 import { calendarConfig, type CalendarConfig } from "@/shared/contracts/v2/calendar";
 import { PILOT_RESULTS, pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
@@ -370,8 +371,15 @@ async function fixtureOffer(tx: ContextTx): Promise<PilotEnrollmentOfferWire | n
 
 /* ------------------------------------------------------------------ the fixture day */
 
-/** The resolved fixture day, when the route's published calendar makes it an eligible day on or after the start date. */
-function pilotDayFor(route: Route, day: string): string | null {
+/**
+ * The request's lesson day on this route. Programme (TEKA-V2-P09A, canonical with a 0032 programme row): the lesson date
+ * of the household's pilot day in the programme window (../release/programme; the enrollment start date does not apply).
+ * Otherwise the clock's day, when the route's published calendar makes it an eligible day on or after the start date.
+ */
+function pilotDayFor(route: Route, clock: PilotClock | null): string | null {
+  if (clock?.mode === "canonical" && clock.programme) return programmeLessonDate(expandCalendar(route.config), clock.programme);
+  const day = clock?.day ?? null;
+  if (day === null) return null;
   if (route.startDate !== null && day < route.startDate) return null;
   const d = calendarDayOn(expandCalendar(route.config), day);
   return d && d.eligible ? day : null;
@@ -753,7 +761,7 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
     pilotVersion: PILOT_TRANSPORT_VERSION,
     childId: cid,
     // The wire requires a date: a closed request reports the packaged day on a view that is not enabled.
-    date: { day: configured ?? PILOT_FIXTURE_DAY, source: clock?.mode === "canonical" ? ("calendar" as const) : ("fixture" as const) },
+    date: { day: configured ?? PILOT_FIXTURE_DAY, source: clock?.mode === "canonical" ? "calendar" : "fixture" } as PilotChildViewWire["date"],
   };
   if (!gate.read || configured === null) {
     return { ...base, enabled: false, access: { canWrite: false, canEnroll: false }, placement: NO_PLACEMENT("unavailable"), enrollmentOffer: null, plans: [], session: null };
@@ -765,7 +773,32 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   const placement = await placementOf(tx, scope, f.enrollment ? { level: f.enrollment.level, academicYearId: f.enrollment.academicYearId } : null, canEnroll);
 
   const route = placement.route;
-  const day = route ? pilotDayFor(route, configured) : null;
+  const day = route ? pilotDayFor(route, clock) : null;
+  // Programme (TEKA-V2-P09A): the wire date is the route's lesson date, so the library, calendar and progress views (which
+  // read view.date) apply the same day; the pilot day and window are reported for the parent's « jour N sur M ».
+  const programme = clock?.mode === "canonical" ? clock.programme : null;
+  if (programme && route && !day) {
+    // Review 11 m1/m3/m5: a programme with no servable lesson date for this route (not started yet, empty window, window
+    // entirely after today) is CLOSED, never the real calendar: nothing to play, read in the library or record.
+    return {
+      ...base,
+      date: { day: configured, source: "programme" },
+      enabled: false,
+      access: { canWrite: false, canEnroll: false },
+      placement: placement.wire,
+      enrollmentOffer: null,
+      plans: [],
+      session: null,
+    };
+  }
+  if (programme && route && day) {
+    const days = programmeWindowDates(expandCalendar(route.config), programme).length;
+    base.date = {
+      day,
+      source: "programme",
+      programme: { pilotDay: Math.min(programme.pilotDay, days), pilotDays: days, firstLessonDate: programme.firstLessonDate, lastLessonDate: programme.lastLessonDate },
+    };
+  }
   const plans = route && day ? await plansFor(tx, scope, route, day) : [];
 
   let session: PilotSessionWire | null = null;
@@ -803,14 +836,14 @@ async function writeScope(tx: ContextTx, actor: Identity, cid: string, fresh = f
   if (fresh) forgetPilotMemos(tx);
   const f = await recordFactsNow(tx, actor, cid);
   if (f.archived) refuse(409, "child_archived");
-  const configured = (await pilotClock(tx, f.householdId))?.day ?? null;
-  if (configured === null) unavailable();
+  const clock = await pilotClock(tx, f.householdId);
+  if (!clock || clock.day === null) unavailable();
   const gate = await pilotGate(tx);
   if (!gate.write) unavailable();
   const scope: Scope = { householdId: f.householdId, childId: cid };
   const placement = await placementOf(tx, scope, null, false);
   if (!placement.route) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_required" }]);
-  const day = pilotDayFor(placement.route, configured);
+  const day = pilotDayFor(placement.route, clock);
   if (!day) deny(404, "not_found", [{ field: "lessonVersionId", code: "lesson_not_offered" }]);
   return { ...scope, route: placement.route, day, userId: actor.userId };
 }

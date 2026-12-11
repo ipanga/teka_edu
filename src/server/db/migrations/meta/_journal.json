@@ -225,6 +225,13 @@
       "when": 1797500000000,
       "tag": "0031_v2_not_assessed",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0032_v2_pilot_programme",
+      "breakpoints": true
     }
   ]
 }

@@ -97,8 +97,33 @@ describe("pilot clock", () => {
     const at = Date.parse("2027-01-10T22:30:00Z");
     const kin = await pilotClock(fakeTx([{ ok: true }], [{ time_zone: "Africa/Kinshasa" }]).tx, HOUSEHOLD, PROD, at);
     const lub = await pilotClock(fakeTx([{ ok: true }], [{ time_zone: "Africa/Lubumbashi" }]).tx, HOUSEHOLD, PROD, at);
-    expect(kin).toEqual({ mode: "canonical", day: "2027-01-10", timeZone: "Africa/Kinshasa" });
-    expect(lub).toEqual({ mode: "canonical", day: "2027-01-11", timeZone: "Africa/Lubumbashi" });
+    expect(kin).toEqual({ mode: "canonical", day: "2027-01-10", timeZone: "Africa/Kinshasa", programme: null });
+    expect(lub).toEqual({ mode: "canonical", day: "2027-01-11", timeZone: "Africa/Lubumbashi", programme: null });
+  });
+
+  // TEKA-V2-P09A (migration 0032): the pilot programme row adds the household's pilot day; an unreadable table closes.
+  it("carries the pilot day of a recorded programme; an unreadable programme table is closed", async () => {
+    const at = Date.parse("2026-12-16T10:00:00Z"); // Wednesday
+    const row = [{ first_lesson_date: "2026-09-01", last_lesson_date: "2026-09-11", starts_on: "2026-12-14" }];
+    const invited = [{ time_zone: "Africa/Kinshasa", invited_at: new Date("2026-12-01T08:00:00Z") }];
+    const c = await pilotClock(fakeTx([{ ok: true, programme: "readable" }], invited, row).tx, HOUSEHOLD, PROD, at);
+    expect(c).toEqual({ mode: "canonical", day: "2026-12-16", timeZone: "Africa/Kinshasa", programme: { pilotDay: 3, firstLessonDate: "2026-09-01", lastLessonDate: "2026-09-11", notAfter: "2026-12-16" } });
+    const late = [{ time_zone: "Africa/Kinshasa", invited_at: "2026-12-16T07:00:00Z" }];
+    expect((await pilotClock(fakeTx([{ ok: true, programme: "readable" }], late, row).tx, HOUSEHOLD, PROD, at))?.mode).toBe("canonical");
+    expect(await pilotClock(fakeTx([{ ok: true, programme: "readable" }], late, row).tx, HOUSEHOLD, PROD, at)).toMatchObject({ programme: { pilotDay: 1 } });
+    expect(await pilotClock(fakeTx([{ ok: true, programme: "readable" }], invited, []).tx, HOUSEHOLD, PROD, at)).toMatchObject({ programme: null });
+    // Before starts_on the pilot day is 0: the family code closes the view (review 11 m3).
+    const ahead = [{ first_lesson_date: "2026-09-01", last_lesson_date: "2026-09-11", starts_on: "2026-12-17" }];
+    expect(await pilotClock(fakeTx([{ ok: true, programme: "readable" }], invited, ahead).tx, HOUSEHOLD, PROD, at)).toMatchObject({ programme: { pilotDay: 0 } });
+    // Review 11 m2: to_regclass is only reached once USAGE on the schema is known (it raises without USAGE on PG17).
+    const probe = fakeTx([{ ok: false, programme: "absent" }]);
+    expect(await pilotClock(probe.tx, HOUSEHOLD, PROD, at)).toBeNull();
+    const first: unknown = probe.execute.mock.calls[0]?.[0];
+    if (!(first instanceof SQL)) throw new Error("expected the presence query");
+    expect(new PgDialect().sqlToQuery(first).sql.replace(/\s+/g, " ")).toMatch(/case when not s\.ok then 'absent' when pg_catalog\.to_regclass/);
+    const { tx, execute } = fakeTx([{ ok: true, programme: "unreadable" }]);
+    expect(await pilotClock(tx, HOUSEHOLD, PROD, at)).toBeNull();
+    expect(execute).toHaveBeenCalledTimes(1);
   });
 
   it("canonical admission asks the database read switch (family_read; family_progress too for writes)", async () => {

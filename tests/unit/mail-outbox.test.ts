@@ -121,13 +121,14 @@ describe("authored migration 0016 (static review aids; NOT applied by this suite
     // Phase 3E B/C/D: the forward 0022 (canonical readiness, authored); OVH S3: the forward 0023 (production purpose);
     // V2 Phase 02: exactly one additive 0024 (separate V2 schema; pinned in tests/unit/production-purpose.test.ts),
     // then V2 Phase 03: exactly one additive 0025_v2_pilot (separate schema teka_v2_pilot), nothing after it.
-    expect(journal.entries).toHaveLength(32);
+    expect(journal.entries).toHaveLength(33);
     expect(journal.entries[26]).toMatchObject({ idx: 26, tag: "0026_v2_release" });
     expect(journal.entries[27]).toMatchObject({ idx: 27, tag: "0027_v2_calendar_learning_days" });
     expect(journal.entries[28]).toMatchObject({ idx: 28, tag: "0028_v2_resume_and_history" });
     expect(journal.entries[29]).toMatchObject({ idx: 29, tag: "0029_v2_security_admin" });
     expect(journal.entries[30]).toMatchObject({ idx: 30, tag: "0030_v2_superadmin_console" });
     expect(journal.entries[31]).toMatchObject({ idx: 31, tag: "0031_v2_not_assessed" });
+    expect(journal.entries[32]).toMatchObject({ idx: 32, tag: "0032_v2_pilot_programme" });
     expect(journal.entries[24]).toMatchObject({ idx: 24 });
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     expect(journal.entries[24]!.tag).toBe("0024_v2_foundations");
