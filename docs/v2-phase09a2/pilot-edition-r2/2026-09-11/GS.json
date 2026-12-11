@@ -1,0 +1,86 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9015",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Parce qu’il pleut",
+      "parentSummaryFr": "Moment à vivre avec un adulte : écouter et répéter une phrase avec « parce que » pour dire la cause. L’écran guide seulement : il ne juge pas et ne mesure aucune compétence. Dans la journée, vous pouvez dire « Je fais cela parce que… ».",
+      "objectiveIds": ["LAN.SYN.GS.02"],
+      "activities": [
+        {
+          "key": "gs-b2-0911-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "Écoute Oka : « L’enfant attend parce que son ami joue avec le ballon. » Les mots « parce que » disent pourquoi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1 },
+          "promptFr": "Avec un adulte, répète : « J’ouvre mon parapluie parce qu’il pleut. »",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A1-PROMPT", "version": 1 },
+          "helpFr": "Dites d’abord : « J’ouvre mon parapluie. » Puis ajoutez : « parce qu’il pleut. »",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A1-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir dit cette phrase ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A1-POS", "version": 2 },
+          "retryFr": "Vous pouvez redire la phrase si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "pluie", "labelFr": "il pleut", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-RAIN", "version": 1 } },
+              { "key": "parapluie", "labelFr": "ouvrir le parapluie", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA", "version": 1 } }
+            ],
+            "adultPromptFr": "Montrez la pluie, puis le parapluie. Dites la phrase en entier ; l’enfant peut la répéter en une ou deux fois. Accueillez ses mots, sans noter ni corriger."
+          }
+        },
+        {
+          "key": "gs-b2-0911-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "Encore un exemple : « L’enfant ouvre son parapluie parce qu’il pleut. » Voici maintenant Oka qui dort.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA", "version": 1 },
+          "promptFr": "Avec un adulte, répète : « Oka dort parce qu’il fait nuit. »",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A2-PROMPT", "version": 1 },
+          "helpFr": "Que fait Oka ? Il dort. Pourquoi ? Parce qu’il fait nuit.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A2-HELP", "version": 1 },
+          "positiveFr": "Merci. Vous avez pris ce temps pour parler à deux.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A2-POS", "version": 1 },
+          "retryFr": "Vous pouvez reprendre la phrase si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0911-A2-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "dort", "labelFr": "Oka dort la nuit", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } }],
+            "adultPromptFr": "Posez la question « Pourquoi Oka dort-il ? » puis modelez la phrase avec « parce que ». Si l’enfant le souhaite, il la répète. Aucune réponse n’est notée."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant attend pendant qu’un autre joue avec le ballon.", "contentDetail": "Two children: one plays with one ball, the other waits calmly with hands by their sides.", "usedBy": ["GS:gs-b2-0911-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-SLEEP", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka dort. La lune brille.", "contentDetail": "Oka sleeps while the moon shines.", "usedBy": ["GS:gs-b2-0911-2:item:dort"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-RAIN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La pluie tombe sur la cour.", "contentDetail": "Rain falling from grey clouds on a yard with puddles, nobody in it.", "usedBy": ["GS:gs-b2-0911-1:item:pluie"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant tient un parapluie ouvert sous la pluie.", "contentDetail": "Same yard as RAIN: one child holding an open umbrella in the rain.", "usedBy": ["GS:gs-b2-0911-1:item:parapluie", "GS:gs-b2-0911-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-1:intro_audio"], "transcriptFr": "Écoute Oka : « L’enfant attend parce que son ami joue avec le ballon. » Les mots « parce que » disent pourquoi." },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-1:prompt_audio"], "transcriptFr": "Avec un adulte, répète : « J’ouvre mon parapluie parce qu’il pleut. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-1:help_audio"], "transcriptFr": "Dites d’abord : « J’ouvre mon parapluie. » Puis ajoutez : « parce qu’il pleut. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A1-POS", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-1:positive_audio"], "transcriptFr": "Merci d’avoir dit cette phrase ensemble." },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-1:retry_audio"], "transcriptFr": "Vous pouvez redire la phrase si vous en avez envie." },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-2:intro_audio"], "transcriptFr": "Encore un exemple : « L’enfant ouvre son parapluie parce qu’il pleut. » Voici maintenant Oka qui dort." },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-2:prompt_audio"], "transcriptFr": "Avec un adulte, répète : « Oka dort parce qu’il fait nuit. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-2:help_audio"], "transcriptFr": "Que fait Oka ? Il dort. Pourquoi ? Parce qu’il fait nuit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-2:positive_audio"], "transcriptFr": "Merci. Vous avez pris ce temps pour parler à deux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0911-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0911-2:retry_audio"], "transcriptFr": "Vous pouvez reprendre la phrase si vous en avez envie." }
+    ]
+  }
+}

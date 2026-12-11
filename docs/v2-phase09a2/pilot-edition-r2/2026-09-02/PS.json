@@ -1,0 +1,94 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9003",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une cuillère pour chaque bol",
+      "parentSummaryFr": "Votre enfant donne un seul objet à chaque place : une cuillère par bol, une tasse par natte. À table, vous pouvez lui proposer de mettre une cuillère à côté de chaque bol.",
+      "objectiveIds": ["MAT.CARD.PS.01"],
+      "activities": [
+        {
+          "key": "d0902-bols",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A1-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Donne une cuillère à chaque bol.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde chaque bol. A-t-il sa cuillère ? Une seule pour lui.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A1-HELP", "version": 1 },
+          "positiveFr": "Chaque bol a sa cuillère. Le repas peut commencer.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A1-POS", "version": 1 },
+          "retryFr": "Regardons les bols un par un. Chacun veut une seule cuillère.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A1-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une cuillère", "illustration": { "mediaId": "MED2-P04-ART-SPOON", "version": 1 } },
+            "supply": 3,
+            "targets": [
+              { "key": "bol-un", "labelFr": "le premier bol", "illustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 }, "count": 1 },
+              { "key": "bol-deux", "labelFr": "le deuxième bol", "illustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "d0902-nattes",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Souviens-toi du tabouret : une place, une balle. Maintenant, nous préparons des tasses sur des nattes.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A2-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Pose une tasse sur chaque natte.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A2-PROMPT", "version": 1 },
+          "helpFr": "Montre une natte, puis l’autre. Chacune reçoit une seule tasse.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A2-HELP", "version": 1 },
+          "positiveFr": "Chaque natte a sa tasse. Tu as préparé les places.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A2-POS", "version": 1 },
+          "retryFr": "Regarde encore les nattes. Une seule tasse sur chacune.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0902-A2-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une tasse", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } },
+            "supply": 4,
+            "targets": [
+              { "key": "natte-un", "labelFr": "la première natte", "illustration": { "mediaId": "MED2-P04-ART-MAT", "version": 1 }, "count": 1 },
+              { "key": "natte-deux", "labelFr": "la deuxième natte", "illustration": { "mediaId": "MED2-P04-ART-MAT", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle posée sur un tabouret.", "contentDetail": "Exactly one ball resting on exactly one stool.", "usedBy": ["PS:d0902-bols:intro_illustration", "PS:d0902-nattes:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-SPOON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une cuillère.", "contentDetail": "One spoon, alone.", "usedBy": ["PS:d0902-bols:token"] },
+      { "mediaId": "MED2-P04-ART-BOWL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un bol.", "contentDetail": "One empty bowl, alone.", "usedBy": ["PS:d0902-bols:target:bol-un", "PS:d0902-bols:target:bol-deux"] },
+      { "mediaId": "MED2-P04-ART-CUP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une tasse.", "contentDetail": "One empty cup with a handle, alone.", "usedBy": ["PS:d0902-nattes:token"] },
+      { "mediaId": "MED2-P04-ART-MAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une natte.", "contentDetail": "One empty mat, alone.", "usedBy": ["PS:d0902-nattes:target:natte-un", "PS:d0902-nattes:target:natte-deux"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A1-INTRO", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle.", "usedBy": ["PS:d0902-bols:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Donne une cuillère à chaque bol.", "usedBy": ["PS:d0902-bols:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde chaque bol. A-t-il sa cuillère ? Une seule pour lui.", "usedBy": ["PS:d0902-bols:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Chaque bol a sa cuillère. Le repas peut commencer.", "usedBy": ["PS:d0902-bols:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regardons les bols un par un. Chacun veut une seule cuillère.", "usedBy": ["PS:d0902-bols:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A2-INTRO", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Souviens-toi du tabouret : une place, une balle. Maintenant, nous préparons des tasses sur des nattes.", "usedBy": ["PS:d0902-nattes:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pose une tasse sur chaque natte.", "usedBy": ["PS:d0902-nattes:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre une natte, puis l’autre. Chacune reçoit une seule tasse.", "usedBy": ["PS:d0902-nattes:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Chaque natte a sa tasse. Tu as préparé les places.", "usedBy": ["PS:d0902-nattes:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0902-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore les nattes. Une seule tasse sur chacune.", "usedBy": ["PS:d0902-nattes:retry_audio"] }
+    ]
+  }
+}
