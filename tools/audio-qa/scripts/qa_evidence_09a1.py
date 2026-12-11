@@ -192,7 +192,9 @@ def strip_finding(f):
 
 
 def compare(work, ref_dir, out):
-    new = {o["id"]: o for o in json.load(open(os.path.join(work, "results.json"), encoding="utf-8"))["items"]}
+    full = os.path.join(work, "results-with-sanity.json")  # after split, results.json no longer holds the controls
+    full = full if os.path.isfile(full) else os.path.join(work, "results.json")
+    new = {o["id"]: o for o in json.load(open(full, encoding="utf-8"))["items"]}
     ref = {o["id"]: o for o in json.load(open(os.path.join(ref_dir, "results.json"), encoding="utf-8"))["items"]}
     sids = [json.loads(l)["id"] for l in open(os.path.join(work, "items.jsonl"), encoding="utf-8")
             if json.loads(l).get("sanityControl")]
