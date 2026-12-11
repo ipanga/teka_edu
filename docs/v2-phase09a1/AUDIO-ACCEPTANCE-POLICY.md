@@ -1,4 +1,4 @@
-# Risk-based audio acceptance: policy teka-audio-acceptance/1.2.0
+# Risk-based audio acceptance: policy teka-audio-acceptance/1.2.1
 
 Owner directive of 2026-12-11. This document is binding for Sept 2026 – Jan 2027, the pilot, every later month and every correction. It supersedes exhaustive manual listening, the 351-file pilot listening queue and the Phase 08.3 sampling proposal.
 
@@ -142,7 +142,7 @@ Each class was measured on its own, against the sweep baseline of 238 accepted d
 - The calibration sets were seen during 08 tuning.
 - Risk set 2 was read by the policy author.
 - Critical-content routing cannot be exercised on calibration items, because they have no role, objective or registry.
-- The 1.2.0 changes made after the independent review (confirmed name words, critical content, fail-closed evidence) only add routing to a person or to regeneration. In the sweep they move one defect and one clean render.
+- The 1.2.x changes made after the independent review and the fix check (confirmed name words, critical content, fail-closed evidence, quoted targets in every role) add routing to a person or to regeneration. In the sweep they move one defect and one clean render. 1.2.0 briefly let 17 quoted-target feedback lines through; 1.2.1 restored them (fix check N1).
 
 These are measurements of discrimination, not owner judgments. The shipped classes were chosen on the discrimination of each class, not on a target percentage.
 

@@ -240,6 +240,22 @@ class HumanAndIntegrity(unittest.TestCase):
             self.assertNotEqual(AA.decide(rec([f]))["state"], "AUTO_ACCEPTED", f["category"])
         self.assertEqual(AA.decide(rec(status="UNVERIFIED"))["state"], "HUMAN_REVIEW_REQUIRED")
 
+    def test_N1_quoted_target_in_positive_feedback_stays_critical(self):
+        it = dict(ITEM, objective="LAN.PHON.GS.01", role="positive",
+                  text="Oui : « marteau » commence comme « maman ».", reasons=[])
+        self.assertIn("critical:phonics_target", AA.decide(rec(status="AUTO_PASS", items=[it]))["reasons"])
+        bravo = dict(it, text="Bravo : tu as bien écouté.")
+        self.assertEqual(AA.decide(rec(status="AUTO_PASS", items=[bravo]))["state"], "AUTO_ACCEPTED")
+
+    def test_M5_human_track_goes_to_a_person_without_items(self):
+        d = AA.decide(rec([F("human_track", "human")], items=[]))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_N3_reviewer_refusal_of_owner_accepted_bytes_goes_back_to_a_person(self):
+        d = AA.decide(rec(status="AUTO_PASS", human={"owner": ("heard_accepted", "played"),
+                                                     "reviewer": ("blocked", "reviewer « refuser » (played)")}))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+
     def test_m8_glide_edit_on_a_name_is_a_defect(self):
         f = F("human_form", "human", expected="Malia /maljˈa/", observed=[["del", "j", None]])
         self.assertIn("defect:name_phone_gap", AA.decide(rec([f]))["reasons"])

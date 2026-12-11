@@ -248,6 +248,12 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
             "plusVerdicts": [o.get("verdict") for o in plus], "replacesRefused": rr,
             "regen": rs or None, "priority": prio,
             "openReports": [r for r in reports.get(sha, []) if r.get("status", "open") == "open"]})
+    def _m(p):
+        return {"file": str(p), "sha256": hashlib.sha256(Path(p).read_bytes()).hexdigest()}
+    rep_meta = dict(rep_meta or {}, buildInputs={      # fix check N2: every input that changes the result, hashed
+        "regenState": _m(regen_state) if regen_state else None,
+        "mediaAdd": [_m(p) for p in media_add or ()], "plus": [_m(p) for p in plus_extra or ()],
+        "evidence": [_m(p) for p in evidence or ()]})
     return finish(out, out_files, ev_meta, export_meta, pm, pilot_manifest, rep_meta)
 
 

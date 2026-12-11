@@ -31,7 +31,7 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/1.2.0 (p09a1, 2026-12-11)"
+POLICY_VERSION = "teka-audio-acceptance/1.2.1 (p09a1, 2026-12-11)"
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED", "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED")
 
@@ -44,6 +44,7 @@ FR = {
     "human:refused": "refusé à l'écoute : une nouvelle version est nécessaire",
     "human:uncertain": "marqué « incertain » à l'écoute : décision humaine nécessaire",
     "human:slots_disagree": "accepté par une personne, jugé « incertain » par l'autre : décision nécessaire",
+    "critical:human_track": "phonème isolé ou son réel : validation humaine obligatoire",
     "evidence:unknown_finding": "constat automatique non reconnu par la règle : vérification humaine",
     "evidence:analysis_incomplete": "analyse automatique incomplète : vérification humaine",
     "critical:listening_required": "marqué « écoute obligatoire » dans la préparation du contenu",
@@ -159,7 +160,8 @@ def classify_finding(f, *, name_forms=()):
     if cat == "analysis" or sev == "unverified":
         return "evidence", "evidence:analysis_incomplete"
     if cat == "human_track":
-        return "sound_form", "critical:sound_form"
+        # 1.2.1 (fix check M5): an isolated phoneme / real sound track always needs a person, whatever the item context
+        return "evidence", "critical:human_track"
     if sev == "critical":
         if cat in ("phones_many",):
             return "defect", "defect:phones_many"
@@ -291,7 +293,10 @@ def critical_content(item, sound_form_found=False):
     # 1.2.0 (review M3): a quoted or colon-introduced word in a phonics / letter / sound / articulation activity is the
     # taught material (« Écoute bien la fin : chapeau. », « Mer-ci » : deux tapes), whatever the 08.3 reason tags say;
     # « Bravo » feedback excluded
-    if obj.startswith(PHONICS_OBJECTIVES) and item.get("role") != "positive" and (QUOTE.search(text) or TARGET_COLON.search(text)):
+    # 1.2.1 (fix check N1): a QUOTED word is the taught material in every role, also in the « Oui : « marteau »
+    # commence comme « maman » » feedback; the colon form excludes « Bravo » feedback only
+    if obj.startswith(PHONICS_OBJECTIVES) and (QUOTE.search(text) or
+                                               (item.get("role") != "positive" and TARGET_COLON.search(text))):
         out.append("critical:phonics_target")
     if obj.startswith("LAN.LET") and LETTER_MENTION.search(text):
         out.append("critical:letter_name")
@@ -382,11 +387,15 @@ def decide(rec):
     hum = rec.get("human") or {}
     disp = {slot: (hum.get(slot) or ("pending_listening", "")) for slot in ("owner", "reviewer")}
     uncertain = []
+    accepted = [slot for slot, (d, _) in disp.items() if d == "heard_accepted"]
     for slot, (d, why) in disp.items():
         if d == "blocked":
             if "incertain" in (why or ""):
                 uncertain.append(slot)
-            else:   # 1.2.0 (review M4): a refusal in either slot wins over an acceptance in the other
+            elif slot == "reviewer" and "owner" in accepted:
+                # 1.2.1 (fix check N3): the owner decides; a reviewer refusal of owner-accepted bytes goes back to her
+                uncertain.append(slot)
+            else:   # 1.2.0 (review M4): an owner refusal, or a reviewer refusal of bytes the owner did not accept, wins
                 return _out("REGENERATION_REQUIRED", ["human:refused"] + defects, notes, crit, slot=slot)
     for slot, (d, why) in disp.items():
         if d == "heard_accepted":
