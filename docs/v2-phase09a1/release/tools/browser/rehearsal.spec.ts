@@ -101,7 +101,7 @@ async function createHousehold(page: Page, request: APIRequestContext, label: st
   await signIn(page, email);
   await expect(page).toHaveURL(/\/bienvenue$/);
   await page.waitForLoadState("networkidle");
-  await typeInto(page.getByLabel("Nom du foyer (facultatif)"), `Foyer FICTIF 09A2 ${label}`);
+  await typeInto(page.getByLabel("Nom du foyer (facultatif)"), `FICTIF ${label}`.slice(0, 40)); // household name limit: 40
   await page.getByRole("button", { name: "Créer mon foyer" }).click();
   await expect(page.getByRole("heading", { name: "Votre foyer est prêt" })).toBeVisible();
   const hid = (await admin<{ id: string }>("select m.household_id::text as id from public.household_membership m join public.auth_user u on u.id = m.user_id where lower(u.email) = lower($1) and m.role = 'owner'", [email]))[0]!.id;
