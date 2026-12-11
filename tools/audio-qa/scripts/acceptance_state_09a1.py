@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Phase 09-A.1: audio acceptance state of every Sept 2026 – Jan 2027 audio file under the risk-based policy
+(owner directive 2026-12-11; rules in teka_audio_qa/autoaccept.py). Host python3, stdlib only; reads, never writes media.
+
+    python3 -I tools/audio-qa/scripts/acceptance_state_09a1.py --out <EV>/phase09a1/acceptance \
+        [--evidence <EV>/phase09a1/audio/qa-evidence/results.json ...] [--regen <regen-state.json>] \
+        [--pilot-manifest <frozen pilot candidate manifest>]
+
+Population = the 08.3 frozen population (every current lesson version, bound regenerated and adopted versions; shipping
+= not superseded) + every file of the pilot candidate manifest (intended + alternatives). Each file is re-hashed.
+Human evidence = owner exports through the shared « played » rule (tools/audio-prep/teka_audio/playback.py); unplayed
+rows are reported, never counted. Automated evidence = the 08.1 re-decided results + any --evidence file (same schema).
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import sys
+import wave
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(HERE.parents[1]))
+from teka_audio_qa import autoaccept as AA  # noqa: E402
+
+_s = importlib.util.spec_from_file_location("pm09a", HERE.with_name("pilot_manifest_09a.py"))
+PM = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(PM)
+
+EV = Path("/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence")
+SCHEMA = "teka-v2-audio-acceptance/1"
+EXPORTS_09A1 = [
+    ("09a-pilote-comparaison-2026-12-11T06:56", "phase09a1/owner-export/teka-ecoute-09a-5370d5696942b7db-2026-12-11T06-56-39-592Z.json",
+     "651d86fad896ac42954b2015cb66543412a83255e27abc018dd4ab98fc558e8c"),
+    ("09a-references-2026-12-11T06:58", "phase09a1/owner-export/teka-ecoute-09a-5370d5696942b7db-2026-12-11T06-58-32-907Z.json",
+     "bbf1c994a83d7a8c300eaad44a92e5f4c03faf4c103cf2801f247f867de6570d"),
+]
+EXPORTS = list(PM.EXPORTS) + EXPORTS_09A1
+RESULTS_081 = ("phase082/verifier/batch-redecide/results.json", None)
+REGEN_DECISIONS = ["phase082/speech/regen/decisions-a1.jsonl", "phase082/speech/regen/decisions-a2.jsonl",
+                   "phase082/speech/regen-delta/decisions-a1.jsonl", "phase082/speech/regen-unresolved/decisions-a1.jsonl",
+                   "phase082/speech/regen-1103-2/decisions-a1.jsonl"]
+NAME_FORMS = ["oka", "sara", "nino", "malia", "moïse", "lisa", "d'oka", "d’oka", "qu'oka", "qu’oka"]
+PRIORITY = {"critical:phoneme_standin": 0, "critical:letter_name": 1, "critical:registry": 2, "critical:sound_form": 3,
+            "critical:phonics_target": 4}
+
+
+def sha_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def duration(p):
+    try:
+        with wave.open(str(p), "rb") as w:
+            return w.getnframes() / float(w.getframerate())
+    except Exception:  # noqa: BLE001 - not PCM wav
+        return None
+
+
+def load_evidence(ev, extra):
+    by = {}
+    srcs = [ev / RESULTS_081[0]] + [Path(x) for x in extra]
+    meta = []
+    for p in srcs:
+        b = p.read_bytes()
+        d = json.loads(b)
+        n = 0
+        for it in d["items"]:
+            by[it["sha256"]] = dict(it, _source=str(p))      # later sources win (fresh runs on the same bytes)
+            n += 1
+        meta.append({"file": str(p), "sha256": hashlib.sha256(b).hexdigest(), "items": n, "schema": d.get("schema")})
+    return by, meta
+
+
+def load_plus_extra(paths):
+    """sha256 -> verifier occurrences from fresh plus-verifier runs (jsonl rows with sha256 + occurrences/verdicts)."""
+    out = {}
+    for p in paths:
+        for line in Path(p).read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                occ = r.get("occurrences") or r.get("plusOccurrences") or []
+                out[r["sha256"]] = occ
+    return out
+
+
+def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV):
+    ev = Path(ev)
+    pop = [json.loads(l) for l in (ev / "phase083/review/population/population.jsonl").read_text().splitlines() if l.strip()]
+    evid, ev_meta = load_evidence(ev, evidence)
+    plus_x = load_plus_extra(plus_extra)
+    regen_plus = {}
+    for rel in REGEN_DECISIONS:
+        p = ev / rel
+        if p.is_file():
+            for line in p.read_text().splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    regen_plus[r["sha256"]] = r.get("plusOccurrences") or []
+    decisions, export_meta = PM.load_decisions(ev, EXPORTS)
+    rstate = json.loads(Path(regen_state).read_text()) if regen_state else {}
+    pm = json.loads(Path(pilot_manifest).read_text()) if pilot_manifest else None
+
+    files = {}
+    by_key = {i["key"]: i for i in pop}
+
+    def frec(sha, path, text):
+        if sha not in files:
+            files[sha] = {"sha256": sha, "file": path, "text": text, "items": [], "refs": [], "kinds": set(),
+                          "shipping": False, "pilot": False, "pilotAlternative": False, "months": set(), "slots": set()}
+        return files[sha]
+
+    for it in pop:
+        f = frec(it["sha256"], it["file"], it["text"])
+        f["items"].append(it)
+        f["refs"].append(it["key"])
+        f["kinds"].add(it["kind"])
+        f["months"].add(it["month"])
+        f["slots"].add("%s-%s" % (it["date"], it["grade"]))
+        if not it.get("supersededBy"):
+            f["shipping"] = True
+    if pm:
+        for fi in pm["files"]:
+            f = frec(fi["sha256"], fi.get("file"), fi.get("text"))
+            for r in fi["refs"]:
+                if r not in f["refs"]:
+                    f["refs"].append(r)
+            f["kinds"].add("pilot_manifest")
+            f["months"].add("september")
+            for s in fi.get("slots") or []:
+                f["slots"].add(s)
+        for s in pm["slots"]:
+            for a in s["audio"]:
+                files[a["sha256"]]["pilot"] = True
+                files[a["sha256"]]["shipping"] = True
+            for a in (s.get("alternative") or {}).get("newAudio", []):
+                files[a["sha256"]]["pilotAlternative"] = True
+    # integrity: re-hash every file
+    out_files = []
+    for sha, f in sorted(files.items()):
+        p = f["file"]
+        exists = bool(p and Path(p).is_file())
+        hash_ok = exists and sha_file(p) == sha
+        dur = duration(p) if exists else None
+        if dur is None and f["items"]:
+            dur = f["items"][0].get("durationS")
+        kind = ("adopted" if "adopted" in f["kinds"] else "regen_bound" if "regen_bound" in f["kinds"]
+                else "current" if "current" in f["kinds"] else "other")
+        e = evid.get(sha)
+        plus = plus_x.get(sha)
+        if plus is None:
+            if kind == "current":
+                plus = [x for it in f["items"] for x in (it.get("plus") or [])]
+            else:
+                plus = regen_plus.get(sha, [])
+        # a replacement of refused bytes
+        rr = None
+        for it in f["items"]:
+            if it.get("replacesSha256"):
+                rd, why = PM.disposition(decisions.get(it["replacesSha256"], []))
+                if rd == "blocked":
+                    orig = [x for x in pop if x["sha256"] == it["replacesSha256"]]
+                    cause = "plus" if any(r.startswith("C.plus") for x in orig for r in x["reasons"]) or \
+                        any("PLUS" in str(x) for x in (it.get("regenReasons") or [])) else "other"
+                    rr = {"refusalCause": cause, "original": it["replacesSha256"], "why": why}
+        hum = {s: PM.disposition(decisions.get(sha, []), s) for s in ("owner", "reviewer")}
+        rows = decisions.get(sha, [])
+        unplayed = any(r["decision"] in PM.POS and not r["played"] for r in rows)
+        rs = rstate.get(sha) or {}
+        rec = {"integrity": {"exists": exists, "hashOk": hash_ok, "durationS": dur},
+               "human": hum, "items": f["items"], "kind": kind,
+               "evidence": ({"status": e["status"], "findings": e["findings"]} if e else None),
+               "plus": plus, "replacesRefused": rr,
+               "regenFailedAllAttempts": any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]),
+               "regenExhausted": bool(rs.get("exhausted")), "nameForms": NAME_FORMS}
+        d = AA.decide(rec)
+        prio = min([PRIORITY.get(c, 9) for c in d["critical"]] or [9])
+        out_files.append({
+            "sha256": sha, "refs": sorted(f["refs"]), "file": p, "text": f["text"], "durationS": round(dur, 3) if dur else None,
+            "months": sorted(f["months"]), "slots": sorted(f["slots"]), "kind": kind,
+            "shipping": f["shipping"], "pilot": f["pilot"], "pilotAlternative": f["pilotAlternative"],
+            "state": d["state"], "reasons": d["reasons"], "reasonsFr": AA.reasons_fr(d["reasons"]),
+            "notes": d["notes"], "critical": d["critical"], "humanSlot": d.get("humanSlot"),
+            "ownerDisposition": hum["owner"][0], "reviewerDisposition": hum["reviewer"][0],
+            "unplayedOwnerAccept": unplayed and hum["owner"][0] != "heard_accepted",
+            "automatedEvidence": ({"status": e["status"], "source": e["_source"], "evidenceKey": e.get("evidenceKey"),
+                                   "decisionKey": e.get("decisionKey")} if e else None),
+            "plusVerdicts": [o.get("verdict") for o in plus], "replacesRefused": rr,
+            "regen": rs or None, "priority": prio})
+    return finish(out, out_files, ev_meta, export_meta, pm, pilot_manifest)
+
+
+def finish(out, fs, ev_meta, export_meta, pm, pm_path):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    def tally(sel):
+        c = Counter(f["state"] for f in sel)
+        hr = [f for f in sel if f["state"] == "HUMAN_REVIEW_REQUIRED"]
+        dur = sum(f["durationS"] or 0 for f in hr)
+        return {"files": len(sel), "byState": {s: c.get(s, 0) for s in AA.STATES},
+                "eligible": sum(c.get(s, 0) for s in AA.ELIGIBLE),
+                "unplayedOwnerAcceptNowAuto": sum(1 for f in sel if f["unplayedOwnerAccept"] and f["state"] == "AUTO_ACCEPTED"),
+                "humanReviewAudioSeconds": round(dur, 1), "humanReviewHoursAt51s": round(len(hr) * 51 / 3600, 2),
+                "humanReviewHoursAt29s": round(len(hr) * 29 / 3600, 2)}
+    ship = [f for f in fs if f["shipping"]]
+    by_month = defaultdict(list)
+    for f in ship:
+        by_month[min(f["months"], key=["september", "october", "november", "december", "january"].index)].append(f)
+    reason_c = Counter(r for f in ship for r in f["reasons"])
+    note_c = Counter(n for f in ship for n in f["notes"])
+    queue = sorted([f for f in fs if f["state"] == "HUMAN_REVIEW_REQUIRED" and (f["shipping"] or f["pilotAlternative"])],
+                   key=lambda f: (not (f["pilot"] or f["pilotAlternative"]), min(f["slots"] or ["~"]), f["priority"], f["refs"][0]))
+    doc = {"schema": SCHEMA, "policy": AA.POLICY_VERSION,
+           "notice": ("States are publication-eligibility states for audio only. AUTO_ACCEPTED is automated evidence, never a "
+                      "listening event, never pedagogical approval, rights clearance or deployment authorization. "
+                      "HUMAN_ACCEPTED requires recorded in-page playback (shared played() rule). Unplayed owner accepts are "
+                      "reported as unplayedOwnerAccept and never counted as human. No agent listened to any audio."),
+           "inputs": {"evidence": ev_meta, "ownerExports": export_meta, "pilotManifest": pm_path,
+                      "pilotManifestSha256": hashlib.sha256(Path(pm_path).read_bytes()).hexdigest() if pm_path else None},
+           "totals": {"septJanShipping": tally(ship), "pilot": tally([f for f in fs if f["pilot"]]),
+                      "pilotAlternatives": tally([f for f in fs if f["pilotAlternative"] and not f["pilot"]]),
+                      "allIncludingSuperseded": tally(fs)},
+           "byMonthShipping": {m: tally(v) for m, v in by_month.items()},
+           "reasonCountsShipping": dict(reason_c.most_common()), "noteCountsShipping": dict(note_c.most_common()),
+           "files": fs}
+    b = (json.dumps(doc, ensure_ascii=False, indent=1) + "\n").encode()
+    (out / "acceptance-state.json").write_bytes(b)
+    q = {"schema": "teka-v2-critical-queue/1", "policy": AA.POLICY_VERSION,
+         "acceptanceStateSha256": hashlib.sha256(b).hexdigest(),
+         "notice": "Deduplicated by sha256; pilot first, then by date. Each item states why a person is needed.",
+         "items": [{"rank": i + 1, "sha256": f["sha256"], "refs": f["refs"], "slots": f["slots"], "text": f["text"],
+                    "durationS": f["durationS"], "file": f["file"], "pilot": f["pilot"] or f["pilotAlternative"],
+                    "reasons": f["reasons"], "reasonsFr": f["reasonsFr"]} for i, f in enumerate(queue)]}
+    qb = (json.dumps(q, ensure_ascii=False, indent=1) + "\n").encode()
+    (out / "critical-queue.json").write_bytes(qb)
+    (out / "SHA256SUMS").write_text("%s  acceptance-state.json\n%s  critical-queue.json\n" % (
+        hashlib.sha256(b).hexdigest(), hashlib.sha256(qb).hexdigest()))
+    return doc, q
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--evidence", action="append", default=[])
+    ap.add_argument("--plus", action="append", default=[])
+    ap.add_argument("--regen")
+    ap.add_argument("--pilot-manifest")
+    a = ap.parse_args(argv)
+    doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest)
+    print(json.dumps({"totals": doc["totals"], "reasons": doc["reasonCountsShipping"], "queue": len(q["items"])},
+                     ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
