@@ -27,6 +27,7 @@ def rec(findings=(), status="HUMAN_REVIEW_REQUIRED", human=None, items=(ITEM,), 
 
 
 SENS = {"sensitive": True, "requestOk": True}
+OGA = {"id": "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11", "file": "x", "sha256": "0" * 64}
 
 
 class OrdinaryAudio(unittest.TestCase):
@@ -259,6 +260,72 @@ class HumanAndIntegrity(unittest.TestCase):
     def test_m8_glide_edit_on_a_name_is_a_defect(self):
         f = F("human_form", "human", expected="Malia /maljˈa/", observed=[["del", "j", None]])
         self.assertIn("defect:name_phone_gap", AA.decide(rec([f]))["reasons"])
+
+    # ---- policy 2.0: owner general approval (2026-12-11), a POLICY decision, never a listening event
+    def test_20_without_the_owner_record_nothing_changes(self):
+        d = AA.decide(rec([F("phone_missing", expected="mangues /mɑ̃ɡ/", observed=[["del", "ɡ", None]],
+                             measurements={"sensitive": False, "requestOk": True})], regenExhausted=True))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_20_uncorroborated_persistent_finding_is_covered_but_not_human(self):
+        f = F("phone_missing", expected="chaise /ʃɛz/", observed=[["del", "z", None]], measurements={"sensitive": False, "requestOk": True})
+        d = AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=OGA))
+        self.assertEqual(d["state"], "OWNER_POLICY_ACCEPTED")
+        self.assertNotIn("humanSlot", d)
+        self.assertIn("owner_policy:resolved:defect:phone_ordinary_word", d["notes"])
+
+    def test_20_transcriber_corroboration_on_the_same_word_keeps_it_actionable(self):
+        ph = F("phone_missing", expected="mangues /mɑ̃ɡ/", observed=[["del", "ɡ", None]], measurements={"sensitive": False, "requestOk": True})
+        asr = F("word_substituted", expected="mangues", observed="manques", reason="mot remplacé selon la transcription seule (non confirmé)")
+        d = AA.decide(rec([ph, asr], regenExhausted=True, ownerGeneralApproval=OGA))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+        other = F("word_substituted", expected="chaque", observed="chac", reason="non confirmé")
+        d = AA.decide(rec([ph, other], regenExhausted=True, ownerGeneralApproval=OGA))
+        self.assertEqual(d["state"], "OWNER_POLICY_ACCEPTED")
+
+    def test_20_never_covers_confirmed_or_consequential_defects(self):
+        for f in (F("word_missing", "critical"),
+                  F("phone_missing", expected="huit /ɥit/", observed=[["del", "t", None]], measurements=SENS,
+                    reason="x (mot sensible : LR-NUM-HUIT)"),
+                  F("liaison", expected="grand /ɡʁɑ̃/", observed=[["ins", None, "t"]], measurements={"sensitive": True, "requestOk": False})):
+            d = AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=OGA))
+            self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED", f["category"])
+        self.assertEqual(AA.decide(rec([F("word_missing", "critical")], ownerGeneralApproval=OGA))["state"], "REGENERATION_REQUIRED")
+        self.assertEqual(AA.decide(rec(status="AUTO_PASS", plus=[{"verdict": "PASS"}], kind="current",
+                                       ownerGeneralApproval=OGA))["state"], "REGENERATION_REQUIRED")
+
+    def test_20_clean_critical_content_covered_but_assessment_sounds_and_humans_are_not(self):
+        word = dict(ITEM, objective="LAN.PHON.PS.01", role="prompt", text="Écoute : « poisson ».", reasons=[])
+        self.assertEqual(AA.decide(rec(status="AUTO_PASS", items=[word], ownerGeneralApproval=OGA))["state"], "OWNER_POLICY_ACCEPTED")
+        snd = dict(ITEM, registry="onomatopoeia", objective="ART.SND.PS.01", activityKind="listen_and_choose",
+                   role="prompt", text="Qui fait « meuh » ?", reasons=["D.form:onomatopoeia"])
+        self.assertEqual(AA.decide(rec(status="AUTO_PASS", items=[snd], ownerGeneralApproval=OGA))["state"], "HUMAN_REVIEW_REQUIRED")
+        ph = dict(ITEM, registry="phoneme", objective="LAN.PHON.GS.01")
+        self.assertEqual(AA.decide(rec(status="AUTO_PASS", items=[ph], ownerGeneralApproval=OGA))["state"], "HUMAN_REVIEW_REQUIRED")
+        d = AA.decide(rec(status="AUTO_PASS", human={"owner": ("blocked", "owner « incertain »")}, ownerGeneralApproval=OGA))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+        r = rec(ownerGeneralApproval=OGA)
+        r["evidence"] = None
+        self.assertEqual(AA.decide(r)["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_20_integrity_and_reports_still_win(self):
+        r = rec(status="AUTO_PASS", ownerGeneralApproval=OGA)
+        r["integrity"]["hashOk"] = False
+        self.assertEqual(AA.decide(r)["state"], "BLOCKED")
+        self.assertEqual(AA.decide(rec(status="AUTO_PASS", reports=[{"status": "open"}], ownerGeneralApproval=OGA))["state"],
+                         "REGENERATION_REQUIRED")
+
+    def test_20_chosen_version_of_a_spent_lineage_is_exhausted(self):
+        st = {"a": {"exhausted": False, "chosenSha256": "b", "attempts": [{}, {}, {}]},
+              "c": {"exhausted": False, "chosenSha256": "d", "attempts": [{}]},
+              "e": {"exhausted": True, "failedAllAttempts": True, "chosenSha256": "f", "attempts": [{}, {}, {}]},
+              "g": {"chosenSha256": "h", "attempts": [{}, {}, {}]}, "h": {"exhausted": False}}
+        out = AA.inherit_exhaustion(st)
+        self.assertEqual(out["b"], {"exhausted": True, "inheritedFrom": "a"})
+        self.assertNotIn("d", out)                      # bound not spent: a new round is still owed
+        self.assertNotIn("failedAllAttempts", out["f"])  # about the old bytes only
+        self.assertEqual(out["h"], {"exhausted": False})  # never overwrites an existing entry
+        self.assertNotIn("b", st)                       # input untouched
 
     def test_every_state_has_french_reasons(self):
         for code in AA.FR:

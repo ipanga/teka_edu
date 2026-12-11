@@ -34,6 +34,21 @@ ChatGPT/Codex task); no paid service without explicit authorization.
   decided from blind listening and real-device tests. No full-library conversion or regeneration before owner
   acceptance and rights clearance.
 
+## Owner general approval (owner decision 2026-12-11, permanent; policy 2.x)
+
+- Automatic acceptance after automated QA is the default outcome. The owner approved the critical listening queue in
+  general, subject to automated quality controls and resolution of genuinely consequential defects, and will not
+  validate recordings one by one. Files covered this way are `OWNER_POLICY_ACCEPTED` (decision record
+  `docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json`): a policy decision, never a listening event, never qualified
+  educational approval.
+- A regenerated recording, a context-sensitive word or a phoneme-recognition disagreement alone never requires listening.
+  An inconclusive warning is settled by the independent checks (transcriber vs phone recogniser on the same word, the
+  « plus » verifier, lingref rules); only credible, consequential evidence is actionable.
+- Never covered: confirmed critical defects, words missing or substituted, wrong numbers, rule-violating liaisons and
+  homographs, approved-name gaps, « plus » failures, assessment sounds automation cannot judge (sound forms, phonemes),
+  missing authentic sounds, human refusals or doubts, missing evidence. These are corrected, replaced, or the activity /
+  lesson is excluded — never the whole release.
+
 ## Risk-based audio acceptance (owner directive 2026-12-11, binding)
 
 - Exhaustive manual listening of ordinary narration is no longer required. Ordinary, non-critical audio that passes

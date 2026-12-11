@@ -1,0 +1,122 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9003",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Combien de mangues ?",
+      "parentSummaryFr": "Votre enfant cherche le groupe de deux ou de trois mangues, même quand les mangues sont placées autrement. À la maison, avec de petits objets, vous pouvez demander « Donne-m’en deux ». C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.MS.01"],
+      "activities": [
+        {
+          "key": "ms0902-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Oka regarde ses mangues. Un exemple : ici, je touche la mangue et je dis un. Il y a une mangue. Écoute combien Oka en cherche.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0902-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-1", "version": 1 },
+          "promptFr": "Touche le groupe de deux mangues.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0902-1-PROMPT", "version": 1 },
+          "helpFr": "Dans chaque groupe, montre les mangues une par une et compte.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0902-1-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux. Il y a deux mangues.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0902-1-POS", "version": 4 },
+          "retryFr": "Pas encore. Compte chaque groupe, une mangue à la fois.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0902-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-3", "version": 1 } },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 } },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1 } }
+            ],
+            "correctKey": "deuxieme"
+          }
+        },
+        {
+          "key": "ms0902-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Un exemple : un, deux. Il y a deux mangues. Chaque mangue est comptée une seule fois. Écoute le nouveau nombre.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0902-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Touche le groupe de trois mangues.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0902-2-PROMPT", "version": 1 },
+          "helpFr": "Pose ton doigt sur chaque mangue : un mot pour une mangue.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0902-2-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux, trois. Même en ligne, il y a trois mangues.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0902-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte doucement les fruits de chaque groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0902-2-RETRY", "version": 6 },
+          "params": {
+            "choices": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-1", "version": 1 } },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1 } },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-3-LINE", "version": 1 } }
+            ],
+            "correctKey": "troisieme"
+          }
+        },
+        {
+          "key": "ms0902-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Un exemple : un, deux, trois, quatre. Il y a quatre mangues. Maintenant, des mangues peuvent être loin les unes des autres.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0902-3-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1 },
+          "promptFr": "Touche le groupe de deux mangues.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0902-3-PROMPT", "version": 1 },
+          "helpFr": "La place des mangues ne change pas leur nombre. Compte chaque groupe.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0902-3-HELP", "version": 1 },
+          "positiveFr": "Bravo, tu as trouvé le groupe de deux mangues.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0902-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Regarde chaque groupe et compte ses mangues.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0902-3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-2-LINE", "version": 1 } },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-1", "version": 1 } },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-MANGO-3", "version": 1 } }
+            ],
+            "correctKey": "premier"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background. Same mango drawing and size in every mango picture. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-MANGO-1", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "Exactly 1 whole mango, no other fruit.", "usedBy": ["MS:ms0902-1:intro_illustration", "MS:ms0902-2:choice:premier", "MS:ms0902-3:choice:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "Exactly 2 whole separate mangoes.", "usedBy": ["MS:ms0902-1:choice:deuxieme", "MS:ms0902-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-MANGO-3", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "Exactly 3 whole separate mangoes.", "usedBy": ["MS:ms0902-1:choice:premier", "MS:ms0902-3:choice:troisieme"] },
+      { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "Exactly 4 whole separate mangoes.", "usedBy": ["MS:ms0902-1:choice:troisieme", "MS:ms0902-2:choice:deuxieme", "MS:ms0902-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-MANGO-2-LINE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "NEW. Exactly 2 whole mangoes far apart on a diagonal; layout clearly unlike MED2-P04-ART-MANGO-2.", "usedBy": ["MS:ms0902-3:choice:premier"] },
+      { "mediaId": "MED2-P04-ART-MANGO-3-LINE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "NEW. Exactly 3 whole mangoes in one wide straight row; layout clearly unlike MED2-P04-ART-MANGO-3.", "usedBy": ["MS:ms0902-2:choice:troisieme"] },
+      { "mediaId": "MED2-P04-V-MS-0902-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-1:intro_audio"], "transcriptFr": "Oka regarde ses mangues. Un exemple : ici, je touche la mangue et je dis un. Il y a une mangue. Écoute combien Oka en cherche." },
+      { "mediaId": "MED2-P04-V-MS-0902-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-1:prompt_audio"], "transcriptFr": "Touche le groupe de deux mangues." },
+      { "mediaId": "MED2-P04-V-MS-0902-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-1:help_audio"], "transcriptFr": "Dans chaque groupe, montre les mangues une par une et compte." },
+      { "mediaId": "MED2-P04-V-MS-0902-1-POS", "version": 4, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-1:positive_audio"], "transcriptFr": "Oui : un, deux. Il y a deux mangues." },
+      { "mediaId": "MED2-P04-V-MS-0902-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-1:retry_audio"], "transcriptFr": "Pas encore. Compte chaque groupe, une mangue à la fois." },
+      { "mediaId": "MED2-P04-V-MS-0902-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-2:intro_audio"], "transcriptFr": "Un exemple : un, deux. Il y a deux mangues. Chaque mangue est comptée une seule fois. Écoute le nouveau nombre." },
+      { "mediaId": "MED2-P04-V-MS-0902-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-2:prompt_audio"], "transcriptFr": "Touche le groupe de trois mangues." },
+      { "mediaId": "MED2-P04-V-MS-0902-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-2:help_audio"], "transcriptFr": "Pose ton doigt sur chaque mangue : un mot pour une mangue." },
+      { "mediaId": "MED2-P04-V-MS-0902-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-2:positive_audio"], "transcriptFr": "Oui : un, deux, trois. Même en ligne, il y a trois mangues." },
+      { "mediaId": "MED2-P04-V-MS-0902-2-RETRY", "version": 6, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-2:retry_audio"], "transcriptFr": "Pas encore. Compte doucement les fruits de chaque groupe." },
+      { "mediaId": "MED2-P04-V-MS-0902-3-INTRO", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-3:intro_audio"], "transcriptFr": "Un exemple : un, deux, trois, quatre. Il y a quatre mangues. Maintenant, des mangues peuvent être loin les unes des autres." },
+      { "mediaId": "MED2-P04-V-MS-0902-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-3:prompt_audio"], "transcriptFr": "Touche le groupe de deux mangues." },
+      { "mediaId": "MED2-P04-V-MS-0902-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-3:help_audio"], "transcriptFr": "La place des mangues ne change pas leur nombre. Compte chaque groupe." },
+      { "mediaId": "MED2-P04-V-MS-0902-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-3:positive_audio"], "transcriptFr": "Bravo, tu as trouvé le groupe de deux mangues." },
+      { "mediaId": "MED2-P04-V-MS-0902-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0902-3:retry_audio"], "transcriptFr": "Pas encore. Regarde chaque groupe et compte ses mangues." }
+    ]
+  }
+}

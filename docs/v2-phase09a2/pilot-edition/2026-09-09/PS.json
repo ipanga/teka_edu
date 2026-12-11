@@ -1,0 +1,125 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9013",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois petits poussins",
+      "parentSummaryFr": "Votre enfant pose un seul grain près de chaque poussin, avec deux puis trois poussins. À table, proposez-lui de donner un seul objet à chaque personne.",
+      "objectiveIds": ["MAT.CARD.PS.01"],
+      "activities": [
+        {
+          "key": "d0909-deux",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici un tabouret. Je pose une balle dessus, une seule. Le tabouret est servi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A1-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Donne un grain à chaque poussin.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde un poussin. Pose un seul grain. Puis regarde l’autre poussin.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A1-HELP", "version": 1 },
+          "positiveFr": "Chaque poussin a son grain. Piou, piou !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A1-POS", "version": 1 },
+          "retryFr": "Regardons les poussins un par un. Un seul grain pour chacun.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A1-RETRY", "version": 2 },
+          "params": {
+            "token": { "labelFr": "un grain", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-GRAIN", "version": 1 } },
+            "supply": 3,
+            "targets": [
+              { "key": "poussin-un", "labelFr": "le premier poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 },
+              { "key": "poussin-deux", "labelFr": "le deuxième poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "d0909-trois",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "La poule appelle ses petits. Cette fois, ils sont trois. Chaque petit attend son grain.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-HEN", "version": 1 },
+          "promptFr": "Pose un grain près de chaque poussin.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A2-PROMPT", "version": 1 },
+          "helpFr": "Va d’un poussin à l’autre. Est-ce qu’il a déjà son grain ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A2-HELP", "version": 2 },
+          "positiveFr": "Un, deux, trois poussins, et chacun a un grain.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A2-POS", "version": 1 },
+          "retryFr": "Regarde chaque poussin encore. Tu peux ajouter ou enlever un grain.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A2-RETRY", "version": 2 },
+          "params": {
+            "token": { "labelFr": "un grain", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-GRAIN", "version": 1 } },
+            "supply": 4,
+            "targets": [
+              { "key": "poussin-un", "labelFr": "le premier poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 },
+              { "key": "poussin-deux", "labelFr": "le deuxième poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 },
+              { "key": "poussin-trois", "labelFr": "le troisième poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "d0909-reste",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Souviens-toi du tabouret : une place, une balle. Ici, il y a beaucoup de grains. Il peut en rester.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Un seul grain pour chaque poussin. Garde les autres.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A3-PROMPT", "version": 1 },
+          "helpFr": "Quand un poussin a son grain, passe au suivant. Les autres grains attendent.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A3-HELP", "version": 1 },
+          "positiveFr": "Tous les poussins sont servis, un grain chacun.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A3-POS", "version": 1 },
+          "retryFr": "Regardons encore : chaque poussin veut un grain, un seul.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0909-A3-RETRY", "version": 2 },
+          "params": {
+            "token": { "labelFr": "un grain", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-GRAIN", "version": 1 } },
+            "supply": 6,
+            "targets": [
+              { "key": "poussin-un", "labelFr": "le premier poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 },
+              { "key": "poussin-deux", "labelFr": "le deuxième poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 },
+              { "key": "poussin-trois", "labelFr": "le troisième poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle posée sur un tabouret.", "contentDetail": "Exactly one ball resting on exactly one stool.", "usedBy": ["PS:d0909-deux:intro_illustration", "PS:d0909-reste:intro_illustration"] },
+      { "mediaId": "MED2-PILOT-ART-HEN", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une poule.", "contentDetail": "One whole living hen standing, clearly a farm hen, not food.", "usedBy": ["PS:d0909-trois:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un poussin.", "contentDetail": "Exactly one small yellow chick standing, whole body visible, facing slightly sideways. No grain, no hen. The player repeats this single picture.", "usedBy": ["PS:d0909-deux:target:poussin-un", "PS:d0909-deux:target:poussin-deux", "PS:d0909-trois:target:poussin-un", "PS:d0909-trois:target:poussin-deux", "PS:d0909-trois:target:poussin-trois", "PS:d0909-reste:target:poussin-un", "PS:d0909-reste:target:poussin-deux", "PS:d0909-reste:target:poussin-trois"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-GRAIN", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un grain.", "contentDetail": "Exactly one large maize kernel, centred, readable at small token size. The player repeats this single picture.", "usedBy": ["PS:d0909-deux:token", "PS:d0909-trois:token", "PS:d0909-reste:token"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A1-INTRO", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Voici un tabouret. Je pose une balle dessus, une seule. Le tabouret est servi.", "usedBy": ["PS:d0909-deux:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Donne un grain à chaque poussin.", "usedBy": ["PS:d0909-deux:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde un poussin. Pose un seul grain. Puis regarde l’autre poussin.", "usedBy": ["PS:d0909-deux:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Chaque poussin a son grain. Piou, piou !", "usedBy": ["PS:d0909-deux:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A1-RETRY", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regardons les poussins un par un. Un seul grain pour chacun.", "usedBy": ["PS:d0909-deux:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "La poule appelle ses petits. Cette fois, ils sont trois. Chaque petit attend son grain.", "usedBy": ["PS:d0909-trois:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pose un grain près de chaque poussin.", "usedBy": ["PS:d0909-trois:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A2-HELP", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Va d’un poussin à l’autre. Est-ce qu’il a déjà son grain ?", "usedBy": ["PS:d0909-trois:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un, deux, trois poussins, et chacun a un grain.", "usedBy": ["PS:d0909-trois:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A2-RETRY", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde chaque poussin encore. Tu peux ajouter ou enlever un grain.", "usedBy": ["PS:d0909-trois:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Souviens-toi du tabouret : une place, une balle. Ici, il y a beaucoup de grains. Il peut en rester.", "usedBy": ["PS:d0909-reste:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un seul grain pour chaque poussin. Garde les autres.", "usedBy": ["PS:d0909-reste:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Quand un poussin a son grain, passe au suivant. Les autres grains attendent.", "usedBy": ["PS:d0909-reste:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Tous les poussins sont servis, un grain chacun.", "usedBy": ["PS:d0909-reste:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0909-A3-RETRY", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regardons encore : chaque poussin veut un grain, un seul.", "usedBy": ["PS:d0909-reste:retry_audio"] }
+    ]
+  }
+}

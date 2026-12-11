@@ -1,4 +1,4 @@
-# Risk-based audio acceptance: policy teka-audio-acceptance/1.2.1
+# Risk-based audio acceptance: policy teka-audio-acceptance/2.0.0
 
 Owner directive of 2026-12-11. This document is binding for Sept 2026 – Jan 2027, the pilot, every later month and every correction. It supersedes exhaustive manual listening, the 351-file pilot listening queue and the Phase 08.3 sampling proposal.
 
@@ -10,13 +10,53 @@ Owner directive of 2026-12-11. This document is binding for Sept 2026 – Jan 20
 | Engine tests | `tools/audio-qa/tests/test_autoaccept_09a1.py` |
 | Gate tests | `scripts/v2/release-candidate/tests/test_audio_acceptance_gate.py` |
 
+## 0. Owner general approval (2026-12-11, permanent; policy 2.x)
+
+The owner's « final owner acceptance » directive adds a permanent rule. Record:
+`docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json`, passed to the builder with `--owner-policy`.
+
+The critical queue is approved in general, subject to the automated controls and to the resolution of genuinely
+consequential defects. Approval is the default; the owner is never asked to validate recordings one by one. A file covered this way gets the
+state **OWNER_POLICY_ACCEPTED**. It is publication-eligible, but it is a policy decision: never a listening event, never
+qualified educational approval.
+
+The general approval covers:
+
+- **Persistent recognition disagreements.** A phone or glide finding on an ordinary word, or on a sensitive word other
+  than a number, « plus », a name or a liaison rule, that survived bounded regeneration, is covered **when the
+  independent transcriber does not flag the same word**.
+- **Inconclusive warnings.** Covered when the automated evidence is otherwise clean: « plus » UNCERTAIN or conflict
+  verdicts on context-rule renders, replacements of refused recordings, and critical content (phonics target words,
+  letter names, `listening_required`, registry words).
+
+It never covers:
+
+- confirmed word errors (transcription + phones), and words the transcriber also flags;
+- numbers;
+- « plus » failures and old « plus » renders;
+- liaison and homograph rule violations;
+- gaps against the approved names;
+- request errors;
+- signal defects;
+- **assessment sounds automation cannot judge** (sound forms, phoneme stand-ins, phoneme registry, isolated sound
+  tracks in a scored activity);
+- human refusals or doubts;
+- missing evidence;
+- open correction reports;
+- integrity failures.
+
+Uncovered items are corrected first: re-use of a correct regeneration attempt, targeted phoneme or pause override, then
+bounded regeneration. If that fails, the activity or lesson is excluded, never the whole release. Every exception carries its reason, the
+expected form, the automatic evidence and a proposed correction.
+
 ## 1. States (per exact sha256)
 
 | State | Meaning | Publishable |
 |---|---|---|
 | HUMAN_ACCEPTED | « accepter » with recorded in-page playback on these bytes (owner or qualified reviewer slot, never pooled), no later refusal | yes |
 | AUTO_ACCEPTED | ordinary, non-critical audio; complete automated evidence; no consequential finding | yes (audio only) |
-| HUMAN_REVIEW_REQUIRED | critical exception (§3) or defect that bounded regeneration could not resolve | no, until a person decides |
+| OWNER_POLICY_ACCEPTED | covered by the owner general approval (§0) after the automated checks | yes (audio only) |
+| HUMAN_REVIEW_REQUIRED | genuinely consequential exception left after §0 and correction | no: correct, replace or exclude |
 | REGENERATION_REQUIRED | consequential automated defect, human refusal, or open correction report | no, until new bytes pass |
 | BLOCKED | integrity failure, or a critical defect whose regeneration failed on every attempt | no; activity excluded |
 
