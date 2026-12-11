@@ -42,7 +42,8 @@ class OrdinaryAudio(unittest.TestCase):
               F("word_substituted", reason="mot remplacé selon la transcription seule (non confirmé)"),
               F("phone_added", expected="petite /pətit/", observed=[["ins", None, "ə"]],
                 measurements={"sensitive": False, "requestOk": True}),
-              F("phone_substituted", expected="deux /dø/", observed=[["sub", "ø", "ə"]],
+              # 2.3: an ordinary word (a number word with the same edit is a defect, test_23)
+              F("phone_substituted", expected="feu /fø/", observed=[["sub", "ø", "ə"]],
                 measurements={"sensitive": False, "requestOk": True})]
         d = AA.decide(rec(fs))
         self.assertEqual(d["state"], "AUTO_ACCEPTED")
@@ -367,6 +368,22 @@ class HumanAndIntegrity(unittest.TestCase):
         miss = F("word_missing", expected="la", reason="non confirmé")
         self.assertEqual(AA.decide(rec([dl, miss], regenExhausted=True, ownerGeneralApproval=OGA))["state"], "HUMAN_REVIEW_REQUIRED")
         self.assertEqual(AA.decide(rec([dl], regenExhausted=True, ownerGeneralApproval=OGA))["state"], "OWNER_POLICY_ACCEPTED")
+
+    def test_23_number_identity_edits_are_defects_on_the_auto_path(self):
+        cases = [("deux /dø/", [["sub", "ø", "ə"]], "Un, deux, trois.", "REGENERATION_REQUIRED"),
+                 ("un /œ̃/", [["sub", "œ̃", "ɑ̃"]], "Regardons un par un.", "REGENERATION_REQUIRED"),
+                 ("un /œ̃/", [["del", "œ̃", None]], "Dis « un ».", "REGENERATION_REQUIRED"),
+                 ("un /œ̃/", [["sub", "œ̃", "ɑ̃"]], "Voici un chat.", "AUTO_ACCEPTED"),     # article, no number context
+                 ("trois /tʁwa/", [["ins", None, "z"]], "Trois enfants.", "AUTO_ACCEPTED")]  # liaison consonant
+        for exp, ops, text, want in cases:
+            f = F("phone_substituted", expected=exp, observed=ops, measurements={"sensitive": False, "requestOk": True})
+            r = rec([f], status="AUTO_PASS")
+            r["text"] = text
+            self.assertEqual(AA.decide(r)["state"], want, (exp, ops, text))
+        f = F("phone_substituted", expected="deux /dø/", observed=[["sub", "ø", "ə"]], measurements={"sensitive": False, "requestOk": True})
+        r = rec([f], status="AUTO_PASS", regenExhausted=True, ownerGeneralApproval=OGA)
+        r["text"] = "Un, deux."
+        self.assertEqual(AA.decide(r)["state"], "HUMAN_REVIEW_REQUIRED")
 
     def test_22_names_never_covered_glides_included(self):
         g = F("glide", expected="Malia /maljˈa/", observed=[["del", "j", None]])

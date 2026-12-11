@@ -37,7 +37,7 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/2.2.0 (p09a2, owner general approval 2026-12-11; review + fix-check 09A2)"
+POLICY_VERSION = "teka-audio-acceptance/2.3.0 (p09a2, owner general approval 2026-12-11; review + fix-checks 1-2 09A2)"
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED",
           "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED")
@@ -53,7 +53,15 @@ NUMBER_WORDS = {"zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", 
                 "cent", "cents", "mille", "million", "premier", "première", "deuxième", "troisième", "dernier",
                 "dernière", "moins", "plus", "autant", "nombre", "combien", "moitié", "double", "premiers", "premières",
                 "derniers", "dernières", "dizaine", "dizaines", "douzaine", "demi", "demie", "septante", "nonante",
-                "zéros", "chiffre", "chiffres"}
+                "zéros", "chiffre", "chiffres", "millions", "millier", "milliers", "centaine", "centaines", "quart",
+                "tiers", "second", "seconde", "vingts", "seul", "seule", "chacun", "chacune", "aucun", "aucune",
+                "beaucoup", "peu"}
+# 2.3 (fix-check 2 NEW-1): cardinal numbers whose identity a phone edit can change (« deux » [də], « un » [ɑ̃])
+CARDINALS = {"zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze",
+             "douze", "treize", "quatorze", "quinze", "seize", "vingt", "vingts", "trente", "quarante", "cinquante",
+             "soixante", "cent", "cents", "mille"}
+_UN_NUMERAL = re.compile(r"(\bun\s*(?:[,.:;!?)»]|$|par\b|seul\b|de plus\b|de moins\b))|((?:dis|compte|après|avant)\s*«?\s*une?\b)",
+                         re.IGNORECASE)
 OWNER_RECORD_ID = "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11"
 # 2.2 (fix-check minor-3): the exact bytes of docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json
 OWNER_RECORD_SHA256 = "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b"
@@ -184,7 +192,27 @@ def _final_consonant_change(ops):
     return [o for o in ops if (o[0] == "ins" and o[2] in CONSONANTS) or (o[0] == "del" and o[1] in CONSONANTS)]
 
 
-def classify_finding(f, *, name_forms=()):
+def _cardinal(w):
+    w = (w or "").lower().replace("’", "'").split("'")[-1]
+    parts = [p for p in w.split("-") if p and p != "et"]
+    return bool(parts) and all(p in CARDINALS for p in parts)
+
+
+def _numeral_context(w, text):
+    """2.3: « un » / « une » are numbers in counting contexts only (« un, deux », « un par un », « dis un », or a text that
+    also says another cardinal or a digit); unknown text -> strict (treated as a number)."""
+    w = (w or "").lower().split("'")[-1]
+    if w not in ("un", "une"):
+        return True
+    if not text:
+        return True
+    t = text.lower().replace("’", "'")
+    if _UN_NUMERAL.search(t) or re.search(r"\d", t):
+        return True
+    return any(x in CARDINALS - {"un", "une"} for x in re.findall(r"[a-zàâçéèêëîïôûùüÿœ]+", t))
+
+
+def classify_finding(f, *, name_forms=(), text=None):
     """-> (kind, code). kind: defect | cosmetic | limitation | sound_form | name_ok | plus (handled elsewhere)."""
     cat, sev = f.get("category"), f.get("severity")
     meas = f.get("measurements") or {}
@@ -247,6 +275,14 @@ def classify_finding(f, *, name_forms=()):
         w = _word(f)
         if meas.get("requestOk") is False:
             return "defect", "defect:request_wrong"
+        # 2.3 (fix-check 2 NEW-1): on a cardinal number in a number context, any substituted or deleted phone (vowel
+        # classes included: « deux » [də], « un » [ɑ̃] / deleted) is a defect; an added liaison consonant is not
+        if _cardinal(w) and _numeral_context(w, text) and any(o[0] in ("sub", "del") for o in ops):
+            fc = _final_consonant_change(ops)
+            if fc and not (w in NUM_FINAL_UNRELIABLE and all((o[1] or o[2]) in SIBILANTS for o in fc)):
+                return "defect", "defect:number_final"
+            if any(o[0] in ("sub", "del") and not ((o[1] or "") in CONSONANTS) for o in ops):
+                return "defect", "defect:number_vowel"
         if not meas.get("sensitive"):
             # 1.1.0: a substantive phone edit on an ordinary word (consonant, non-equivalent vowel, nasal/oral, inserted
             # sibilant) goes to bounded regeneration; a new render either clears it or keeps it (then a person decides)
@@ -385,7 +421,7 @@ def decide(rec):
     defects, plus_phone, sf = [], [], False
     if ev:
         for f in ev.get("findings") or []:
-            k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()))
+            k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()), text=rec.get("text"))
             if k == "defect":
                 defects.append(code)
             elif k == "plus":
@@ -461,7 +497,7 @@ def decide(rec):
         # 2.1: decided per finding; a code stays when ANY of its findings is not coverable
         unresolved = set()
         for f in (ev or {}).get("findings") or []:
-            k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()))
+            k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()), text=rec.get("text"))
             if k != "defect":
                 continue
             w = _word(f).replace("’", "'")

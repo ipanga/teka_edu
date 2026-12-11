@@ -13,6 +13,7 @@ unknown schema). Audio eligibility is NOT pedagogical approval, rights clearance
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -44,7 +45,9 @@ def load_state(state, sums):
     # p09a2 review minor: OWNER_POLICY_ACCEPTED exists only under policy 2.x built with the owner decision record
     if any(f.get("state") == "OWNER_POLICY_ACCEPTED" for f in d.get("files") or []):
         op = ((((d.get("inputs") or {}).get("corrections") or {}).get("buildInputs") or {}).get("ownerPolicy")) or {}
-        if not str(d.get("policy", "")).startswith("teka-audio-acceptance/2.") or \
+        m = re.match(r"teka-audio-acceptance/2\.(\d+)\.", str(d.get("policy", "")))
+        # fix-check 2 NEW-3: OWNER_POLICY_ACCEPTED only from policy >= 2.3 (2.0-2.2 had review defects)
+        if not m or int(m.group(1)) < 3 or \
                 op.get("id") != "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11" or \
                 op.get("sha256") != "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b":
             refuse("OWNER_POLICY_ACCEPTED without policy 2.x and the owner decision record in buildInputs")

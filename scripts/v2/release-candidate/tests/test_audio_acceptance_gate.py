@@ -85,12 +85,12 @@ class OwnerPolicyState(Gate):
 
     def test_owner_policy_state_passes_only_with_policy_2_and_the_exact_record(self):
         m = self.manifest({"L1": [A]})
-        st, su = self.write(self.doc("teka-audio-acceptance/2.2.0 (t)", self.REC))
+        st, su = self.write(self.doc("teka-audio-acceptance/2.3.0 (t)", self.REC))
         self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m]), 0)
-        for pol, rec in (("teka-audio-acceptance/1.2.1 (t)", self.REC), ("teka-audio-acceptance/2.2.0 (t)", None),
-                         ("teka-audio-acceptance/2.2.0 (t)", dict(self.REC, sha256="z" * 64)),
-                         ("teka-audio-acceptance/2.2.0 (t)", dict(self.REC, sha256="0" * 64)),
-                         ("teka-audio-acceptance/2.2.0 (t)", dict(self.REC, id="OTHER"))):
+        for pol, rec in (("teka-audio-acceptance/1.2.1 (t)", self.REC), ("teka-audio-acceptance/2.2.0 (t)", self.REC), ("teka-audio-acceptance/2.3.0 (t)", None),
+                         ("teka-audio-acceptance/2.3.0 (t)", dict(self.REC, sha256="z" * 64)),
+                         ("teka-audio-acceptance/2.3.0 (t)", dict(self.REC, sha256="0" * 64)),
+                         ("teka-audio-acceptance/2.3.0 (t)", dict(self.REC, id="OTHER"))):
             m = self.manifest({"L1": [A]})
             st, su = self.write(self.doc(pol, rec))
             with self.assertRaises(SystemExit, msg=str((pol, rec))):
