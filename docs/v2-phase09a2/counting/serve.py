@@ -72,7 +72,7 @@ def main():
             return self.send(404, b"not found", "text/plain")
 
         def do_POST(self):
-            if self.path != "/decision" or self.headers.get("Origin") not in (None, "http://127.0.0.1:%d" % a.port,
+            if self.path != "/decision" or self.headers.get("Origin") not in ("http://127.0.0.1:%d" % a.port,
                                                                               "http://localhost:%d" % a.port):
                 return self.send(403, b"refused", "text/plain")
             try:

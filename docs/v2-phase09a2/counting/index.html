@@ -27,17 +27,19 @@ async function init(){
       <div class="btns"></div><div class="status"></div>`;
     list.appendChild(c);
     const a=c.querySelector('audio'), btns=c.querySelector('.btns'), st=c.querySelector('.status');
-    let seen=new Set(), started=null, cov=0, endedAt=null, continuous=true, last=0;
-    const N=200;
-    a.addEventListener('play',()=>{ if(a.currentTime<0.2){seen=new Set();started=new Date().toISOString();continuous=true;endedAt=null;} });
-    a.addEventListener('seeking',()=>{ if(Math.abs(a.currentTime-last)>0.6) continuous=false; });
-    a.addEventListener('timeupdate',()=>{ if(!a.duration) return; last=a.currentTime; seen.add(Math.floor(a.currentTime/a.duration*N)); });
-    a.addEventListener('ended',()=>{ seen.add(N-1); cov=Math.min(1,seen.size/N*1.0); if(!continuous) cov=Math.min(cov,0.5);
+    let started=null, cov=0, endedAt=null, skipped=false;
+    a.addEventListener('play',()=>{ if(a.currentTime<0.3){ started=new Date().toISOString(); endedAt=null; skipped=false; } });
+    a.addEventListener('seeking',()=>{ skipped=true; });
+    a.addEventListener('ratechange',()=>{ if(a.playbackRate!==1) skipped=true; });
+    a.addEventListener('ended',()=>{
+      // time actually played, from the browser's own played ranges
+      let t=0; for(let i=0;i<a.played.length;i++) t+=a.played.end(i)-a.played.start(i);
+      cov=a.duration? Math.min(1,t/a.duration):0;
       endedAt=new Date().toISOString();
-      const full=cov>=0.95 && a.playbackRate===1 && !a.muted && a.volume>0;
-      st.textContent= full? 'Écoute complète enregistrée. Votre réponse :' : 'Écoute incomplète (sauts, son coupé ou vitesse modifiée) : réécoutez depuis le début.';
-      btns.querySelectorAll('button').forEach(b=>b.disabled=!full);
-      if(!full) cov=Math.min(cov,0.94); });
+      const full=started && !skipped && cov>=0.95 && !a.muted && a.volume>0;
+      if(!full) cov=Math.min(cov,0.94);
+      st.textContent= full? 'Écoute complète enregistrée. Votre réponse :' : 'Écoute incomplète (saut, son coupé ou vitesse modifiée) : rechargez la page et réécoutez depuis le début.';
+      btns.querySelectorAll('button').forEach(b=>b.disabled=!full); });
     Object.entries(cfg.decisions).forEach(([k,label])=>{
       const b=document.createElement('button'); b.textContent=label; b.disabled=true;
       b.onclick=async()=>{ const res=await fetch('/decision',{method:'POST',headers:{'Content-Type':'application/json'},
