@@ -27,7 +27,8 @@ def markup(text, corr):
 class Generated(unittest.TestCase):
     def test_occurrences_counted(self):
         o = M.occurrences("Regardons les poussins un par un. Un seul grain pour chacun.", "un")
-        self.assertEqual(o, [("un", 0, True), ("un", 1, True), ("Un", 0, False)])
+        self.assertEqual(o, [("un", 0, True), ("un", 1, True), ("Un", 0, True)])     # « Un seul »
+        self.assertEqual(M.occurrences("Un seul. un, deux", "un", pausable=True)[0][2], False)
 
     def test_un_only_counted_and_other_cardinals_everywhere(self):
         t = "Un exemple : un, deux. Il y a deux mangues."
@@ -41,7 +42,7 @@ class Generated(unittest.TestCase):
         t = "Regardons les poussins un par un. Un seul grain pour chacun."
         mk = markup(t, M.corrections_for(t, {"un": ["œ̃"]}, 3)[0])
         self.assertEqual(mk, "Regardons les poussins {pause:200}{ipa:œ̃|un}{pause:250} par "
-                             "{pause:200}{ipa:œ̃|un}{pause:250}. Un seul grain pour chacun.")
+                             "{pause:200}{ipa:œ̃|un}{pause:250}. {ipa:œ̃|Un} seul grain pour chacun.")
 
     def test_un_seul_is_counted_and_fallback_overrides_without_pause(self):
         t = "Regardons encore : chaque poussin veut un grain, un seul."

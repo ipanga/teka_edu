@@ -69,13 +69,15 @@ def number_codes(ev, name_forms=()):
                   & set(NUMBER_CODES))
 
 
-def occurrences(text, word):
-    """[(surface, k-th occurrence of that surface, counted)] for every whole-word occurrence (case-insensitive)."""
+def occurrences(text, word, pausable=False):
+    """[(surface, k-th occurrence of that surface, counted)] for every whole-word occurrence (case-insensitive).
+    pausable=True: counted only where a pause is natural (before punctuation or « par »; not « un seul »)."""
     out, seen = [], Counter()
     for m in re.finditer(r"(?<![\w’'-])%s(?![\w’'-])" % re.escape(word), text, re.I):
         s = m.group(0)
         rest = text[m.end():]
-        counted = bool(re.match(r"\s*[,.;:!?…]", rest)) or bool(re.match(r"\s+(par|seule?s?)\b", rest))
+        counted = bool(re.match(r"\s*[,.;:!?…]", rest)) or bool(re.match(
+            r"\s+(par)\b" if pausable else r"\s+(par|seule?s?)\b", rest))
         out.append((s, seen[s], counted))
         seen[s] += 1
     return out
@@ -104,8 +106,9 @@ def corrections_for(text, targets, k):
                                     "why": "expected variant %s of the number word (lingref)" % vs[0]})
         else:
             refused.append({"word": w, "why": "no expected variant: pauses only"})
+        pz = {(s, i) for s, i, c in occurrences(text, w, pausable=True) if c}
         for s, i, c in sel:
-            if not c:
+            if not c or (s, i) not in pz:
                 continue
             if before:
                 corr["pauseBefore"].append({"surface": s, "ms": before, "occurrence": i, "why": "counted number"})
