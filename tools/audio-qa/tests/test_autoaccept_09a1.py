@@ -316,16 +316,60 @@ class HumanAndIntegrity(unittest.TestCase):
                          "REGENERATION_REQUIRED")
 
     def test_20_chosen_version_of_a_spent_lineage_is_exhausted(self):
-        st = {"a": {"exhausted": False, "chosenSha256": "b", "attempts": [{}, {}, {}]},
-              "c": {"exhausted": False, "chosenSha256": "d", "attempts": [{}]},
-              "e": {"exhausted": True, "failedAllAttempts": True, "chosenSha256": "f", "attempts": [{}, {}, {}]},
-              "g": {"chosenSha256": "h", "attempts": [{}, {}, {}]}, "h": {"exhausted": False}}
+        A = lambda *x: [{"sha256": y} for y in x]
+        st = {"a": {"exhausted": False, "chosenSha256": "b", "attempts": A("x", "b", "y")},
+              "c": {"exhausted": False, "chosenSha256": "d", "attempts": A("d")},
+              "e": {"exhausted": True, "failedAllAttempts": True, "chosenSha256": "f", "attempts": A("f", "p", "q")},
+              "g": {"chosenSha256": "h", "attempts": A("h", "r", "s")}, "h": {"exhausted": False},
+              "u": {"chosenSha256": "zz", "attempts": A("k", "l", "m")},          # chosen is not an attempt
+              "v": {"chosenSha256": "w", "attempts": [{}, {}, {}]}}               # attempts without sha
         out = AA.inherit_exhaustion(st)
         self.assertEqual(out["b"], {"exhausted": True, "inheritedFrom": "a"})
         self.assertNotIn("d", out)                      # bound not spent: a new round is still owed
         self.assertNotIn("failedAllAttempts", out["f"])  # about the old bytes only
         self.assertEqual(out["h"], {"exhausted": False})  # never overwrites an existing entry
         self.assertNotIn("b", st)                       # input untouched
+        self.assertNotIn("zz", out)
+        self.assertNotIn("w", out)
+
+    # ---- 2.1: review 09A2 fixes
+    def test_21_critical_content_keeps_a_persistent_defect(self):
+        word = dict(ITEM, objective="LAN.PHON.PS.01", role="prompt", text="Écoute : « bol ».", reasons=[])
+        f = F("phone_substituted", expected="bol /bɔl/", observed=[["sub", "b", "p"]], measurements={"sensitive": False, "requestOk": True})
+        d = AA.decide(rec([f], items=[word], regenExhausted=True, ownerGeneralApproval=OGA))
+        self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_21_number_words_never_covered(self):
+        for f in (F("glide", expected="huit /ɥit/", observed=[["del", "ɥ", None]], measurements=SENS,
+                    reason="x (mot sensible : LR-NUM-HUIT)"),
+                  F("phone_substituted", expected="un /œ̃/", observed=[["sub", "œ̃", "a"]], measurements={"sensitive": False, "requestOk": True}),
+                  F("phone_substituted", expected="moins /mwɛ̃/", observed=[["sub", "ɛ̃", "a"]], measurements={"sensitive": False, "requestOk": True})):
+            d = AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=OGA))
+            self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED", f["expected"])
+
+    def test_21_sensitive_and_rule_tagged_words_never_covered(self):
+        for f in (F("phone_substituted", expected="qu'on /kɔ̃/", observed=[["sub", "ɔ̃", "u"]], measurements=SENS,
+                    reason="x (mot sensible : None)"),
+                  F("phone_added", expected="arbre /aʁbʁ/", observed=[["ins", None, "z"]], measurements=SENS,
+                    reason="x (mot sensible : LR-H-INITIAL)")):
+            d = AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=OGA))
+            self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED", f["expected"])
+
+    def test_21_human_track_in_scored_activity_kept_in_every_role(self):
+        it = dict(ITEM, activityKind="listen_and_choose", role="positive", reasons=[])
+        r = rec(status="AUTO_PASS", items=[it], ownerGeneralApproval=OGA)
+        self.assertTrue(AA._assessment_sound(r, any_role=True))
+        self.assertFalse(AA._assessment_sound(r))
+
+    def test_21_only_the_exact_owner_record_enables_the_policy(self):
+        f = F("phone_missing", expected="chaise /ʃɛz/", observed=[["del", "z", None]], measurements={"sensitive": False, "requestOk": True})
+        for bad in ("yes", {"bogus": 1}, dict(OGA, id="OTHER"), dict(OGA, sha256="xyz"), dict(OGA, file="")):
+            self.assertEqual(AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=bad))["state"], "HUMAN_REVIEW_REQUIRED")
+
+    def test_21_elided_transcriber_word_corroborates(self):
+        ph = F("phone_missing", expected="arbre /aʁbʁ/", observed=[["del", "ʁ", None]], measurements={"sensitive": False, "requestOk": True})
+        asr = F("word_substituted", expected="l'arbre", observed="l'herbe", reason="non confirmé")
+        self.assertEqual(AA.decide(rec([ph, asr], regenExhausted=True, ownerGeneralApproval=OGA))["state"], "HUMAN_REVIEW_REQUIRED")
 
     def test_every_state_has_french_reasons(self):
         for code in AA.FR:

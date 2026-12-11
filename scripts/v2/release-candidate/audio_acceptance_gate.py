@@ -41,6 +41,12 @@ def load_state(state, sums):
         refuse("unknown acceptance-state schema %r" % d.get("schema"))
     if not str(d.get("policy", "")).startswith(("teka-audio-acceptance/1.", "teka-audio-acceptance/2.")):
         refuse("unknown policy %r" % d.get("policy"))
+    # p09a2 review minor: OWNER_POLICY_ACCEPTED exists only under policy 2.x built with the owner decision record
+    if any(f.get("state") == "OWNER_POLICY_ACCEPTED" for f in d.get("files") or []):
+        op = ((((d.get("inputs") or {}).get("corrections") or {}).get("buildInputs") or {}).get("ownerPolicy")) or {}
+        if not str(d.get("policy", "")).startswith("teka-audio-acceptance/2.") or \
+                op.get("id") != "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11" or len(str(op.get("sha256") or "")) != 64:
+            refuse("OWNER_POLICY_ACCEPTED without policy 2.x and the owner decision record in buildInputs")
     return d, want
 
 

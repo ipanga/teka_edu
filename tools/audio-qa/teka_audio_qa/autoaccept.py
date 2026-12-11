@@ -37,7 +37,7 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/2.0.0 (p09a2, owner general approval 2026-12-11)"
+POLICY_VERSION = "teka-audio-acceptance/2.1.0 (p09a2, owner general approval 2026-12-11; review 09A2 fixes)"
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED",
           "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED")
@@ -45,7 +45,15 @@ ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED")
 # ---- 2.0 owner general approval: what it may resolve, and what it never resolves
 # persistent recognition disagreements that are a classifier limitation unless an INDEPENDENT check (the transcriber)
 # also flags a word of the file
-UNCORROBORATED_RESOLVABLE = {"defect:phone_ordinary_word", "defect:glide", "defect:phone_sensitive_word"}
+# 2.1 (review 09A2 M1): sensitive words (liaison, h, foreign, names, homographs, numbers, « plus ») are never covered
+UNCORROBORATED_RESOLVABLE = {"defect:phone_ordinary_word", "defect:glide"}
+# 2.1 (review 09A2 B2): number and quantity words are never covered, whatever their tag
+NUMBER_WORDS = {"zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze",
+                "douze", "treize", "quatorze", "quinze", "seize", "vingt", "trente", "quarante", "cinquante", "soixante",
+                "cent", "cents", "mille", "million", "premier", "première", "deuxième", "troisième", "dernier",
+                "dernière", "moins", "plus", "autant", "nombre", "combien", "moitié", "double"}
+OWNER_RECORD_ID = "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11"
+HEX64 = re.compile(r"[0-9a-f]{64}")
 # inconclusive warnings / critical content with clean evidence that the general approval covers
 POLICY_RESOLVABLE_REASONS = {"evidence:plus_uncertain", "evidence:plus_conflict", "replacement:refused_original",
                              "critical:phonics_target", "critical:letter_name", "critical:listening_required",
@@ -428,23 +436,32 @@ def decide(rec):
         reasons.append("human:uncertain")
     if rec.get("regenFailedAllAttempts") and defects:
         return _out("BLOCKED", ["regen:failed_all_attempts"] + defects, notes, crit)
-    oga = rec.get("ownerGeneralApproval")
-    if defects and oga and rec.get("regenExhausted"):
+    oga = valid_owner_record(rec.get("ownerGeneralApproval"))
+    # 2.1 (review 09A2 B1): critical content (taught letter, sound, minimal pair, target word...) keeps any persistent
+    # defect: the general approval covers critical content only when its evidence is clean
+    if defects and oga and rec.get("regenExhausted") and not crit:
         # 2.0: a recognition disagreement that survived bounded regeneration, on an ordinary or a non-number / non-
         # « plus » sensitive word, is a classifier limitation or a benign variant UNLESS the independent transcriber also
         # flags THAT word (word-level corroboration: the word_* finding's expected word equals the phone finding's word)
         asr_words = set()
         for f in (ev or {}).get("findings") or []:
             if str(f.get("category", "")).startswith("word_"):
-                asr_words |= {w.strip(".,;:!?«»'’").lower() for w in str(f.get("expected") or "").replace("’", "'").split()}
-        corroborated_codes = set()
+                for t in str(f.get("expected") or "").replace("’", "'").split():
+                    t = t.strip(".,;:!?«»'").lower()
+                    asr_words |= {t, t.split("'")[-1]}          # 2.1 (review minor): « l'arbre » also corroborates « arbre »
+        # 2.1: decided per finding; a code stays when ANY of its findings is not coverable
+        unresolved = set()
         for f in (ev or {}).get("findings") or []:
             k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()))
-            if k == "defect" and code in UNCORROBORATED_RESOLVABLE:
-                w = _word(f).replace("’", "'")
-                if w in asr_words or w.split("'")[-1] in asr_words:
-                    corroborated_codes.add(code)
-        kept = [x for x in defects if x not in UNCORROBORATED_RESOLVABLE or x in corroborated_codes]
+            if k != "defect":
+                continue
+            w = _word(f).replace("’", "'")
+            coverable = (code in UNCORROBORATED_RESOLVABLE and not (f.get("measurements") or {}).get("sensitive")
+                         and not _rules(f) and w not in NUMBER_WORDS and w.split("'")[-1] not in NUMBER_WORDS
+                         and w not in asr_words and w.split("'")[-1] not in asr_words)
+            if not coverable:
+                unresolved.add(code)
+        kept = [x for x in defects if x not in UNCORROBORATED_RESOLVABLE or x in unresolved]
         notes += ["owner_policy:resolved:" + x for x in defects if x not in kept]
         defects = kept
         if not defects:
@@ -466,7 +483,7 @@ def decide(rec):
         for r in sorted(set(reasons)):
             if r in POLICY_RESOLVABLE_REASONS and not (r == "critical:registry" and _phoneme_registry(rec)):
                 continue
-            if r in ASSESSMENT_SOUND_CODES and not _assessment_sound(rec):
+            if r in ASSESSMENT_SOUND_CODES and not _assessment_sound(rec, any_role=(r == "critical:human_track")):
                 continue
             keep.append(r)
         if not keep:
@@ -484,11 +501,22 @@ def _phoneme_registry(rec):
     return any(it.get("registry") == "phoneme" for it in rec.get("items") or [])
 
 
-def _assessment_sound(rec):
+def valid_owner_record(oga):
+    """2.1 (review 09A2 minor): only the exact owner decision record enables the general approval."""
+    if not isinstance(oga, dict) or oga.get("id") != OWNER_RECORD_ID or not oga.get("file"):
+        return None
+    if not isinstance(oga.get("sha256"), str) or not HEX64.fullmatch(oga["sha256"]):
+        return None
+    return oga
+
+
+def _assessment_sound(rec, any_role=False):
     """A sound form / phoneme stand-in that the child must judge: a scored activity (not guided practice), a role that
-    presents the stimulus (not the « Bravo » / « recommencer » feedback). Automation cannot judge these sounds."""
+    presents the stimulus (not the « Bravo » / « recommencer » feedback). Automation cannot judge these sounds.
+    2.1 (review 09A2 M2): an isolated sound track (no transcription / phone analysis at all) in a scored activity is
+    kept in every role."""
     for it in rec.get("items") or []:
-        if it.get("activityKind") in SCORED_KINDS and it.get("role") != "positive":
+        if it.get("activityKind") in SCORED_KINDS and (any_role or it.get("role") != "positive"):
             return True
     return not (rec.get("items") or [])
 
@@ -515,6 +543,8 @@ def inherit_exhaustion(rstate):
     out = dict(rstate)
     for orig_sha, st in rstate.items():
         ch = st.get("chosenSha256")
-        if ch and ch != orig_sha and ch not in out and len(st.get("attempts") or []) >= REGEN_BOUND:
+        att = [a.get("sha256") for a in st.get("attempts") or [] if isinstance(a, dict) and a.get("sha256")]
+        # 2.1 (review minor): only a chosen sha that IS one of the lineage's recorded attempts
+        if ch and ch != orig_sha and ch not in out and len(att) >= REGEN_BOUND and ch in att:
             out[ch] = {"exhausted": True, "inheritedFrom": orig_sha}
     return out

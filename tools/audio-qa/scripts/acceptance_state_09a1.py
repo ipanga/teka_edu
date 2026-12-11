@@ -130,7 +130,8 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
                     regen_plus[r["sha256"]] = r.get("plusOccurrences") or []
     decisions, export_meta = PM.load_decisions(ev, EXPORTS)
     rstate = json.loads(Path(regen_state).read_text()) if regen_state else {}
-    rstate = AA.inherit_exhaustion(rstate)
+    if oga:   # 2.x only: without the owner record the 1.2.1 behaviour is unchanged (review 09A2 minor)
+        rstate = AA.inherit_exhaustion(rstate)
     pm = json.loads(Path(pilot_manifest).read_text()) if pilot_manifest else None
 
     files = {}
