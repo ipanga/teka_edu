@@ -27,7 +27,7 @@ def rec(findings=(), status="HUMAN_REVIEW_REQUIRED", human=None, items=(ITEM,), 
 
 
 SENS = {"sensitive": True, "requestOk": True}
-OGA = {"id": "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11", "file": "x", "sha256": "0" * 64}
+OGA = {"id": "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11", "file": "x", "sha256": AA.OWNER_RECORD_SHA256}
 
 
 class OrdinaryAudio(unittest.TestCase):
@@ -351,17 +351,27 @@ class HumanAndIntegrity(unittest.TestCase):
             d = AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=OGA))
             self.assertEqual(d["state"], "HUMAN_REVIEW_REQUIRED", f["expected"])
 
-    def test_21_untagged_number_covered_only_on_positive_transcript(self):
-        f = F("phone_substituted", expected="un /œ̃/", observed=[["sub", "œ̃", "a"]], measurements={"sensitive": False, "requestOk": True})
-        r = rec([f], regenExhausted=True, ownerGeneralApproval=OGA)
-        r["text"] = "Un exemple : un, deux, trois."
-        for asr, want in (("Un exemple. 1, 2, 3.", "OWNER_POLICY_ACCEPTED"), ("Un exemple : un, deux, trois.", "OWNER_POLICY_ACCEPTED"),
-                          ("Un exemple. Or, deux, trois.", "HUMAN_REVIEW_REQUIRED"), (None, "HUMAN_REVIEW_REQUIRED")):
-            r["evidence"] = dict(r["evidence"], asrText=asr)
-            self.assertEqual(AA.decide(r)["state"], want, asr)
-        r["evidence"] = dict(r["evidence"], asrText="Un exemple. 1, 2, 3.")
-        r["text"] = None
-        self.assertEqual(AA.decide(r)["state"], "HUMAN_REVIEW_REQUIRED")
+    def test_22_number_words_never_covered_even_with_a_matching_transcript(self):
+        for w, ph in (("un", "œ̃"), ("moins", "mwɛ̃"), ("dix-sept", "dissɛt"), ("quatrième", "katʁijɛm"), ("premiers", "pʁəmje")):
+            f = F("phone_substituted", expected="%s /%s/" % (w, ph), observed=[["sub", "t", "d"]], measurements={"sensitive": False, "requestOk": True})
+            r = rec([f], regenExhausted=True, ownerGeneralApproval=OGA)
+            r["text"], r["evidence"] = "Un, deux, trois.", dict(r["evidence"], asrText="1, 2, 3.")
+            self.assertEqual(AA.decide(r)["state"], "HUMAN_REVIEW_REQUIRED", w)
+
+    def test_22_transcriber_extra_or_missing_word_corroborates_insertions_and_deletions(self):
+        ins = F("phone_added", expected="ouvres /uvʁ/", observed=[["ins", None, "v"]], measurements={"sensitive": False, "requestOk": True})
+        extra = F("word_extra", observed="vous", reason="non confirmé")
+        extra["expected"] = None
+        self.assertEqual(AA.decide(rec([ins, extra], regenExhausted=True, ownerGeneralApproval=OGA))["state"], "HUMAN_REVIEW_REQUIRED")
+        dl = F("phone_missing", expected="chaise /ʃɛz/", observed=[["del", "z", None]], measurements={"sensitive": False, "requestOk": True})
+        miss = F("word_missing", expected="la", reason="non confirmé")
+        self.assertEqual(AA.decide(rec([dl, miss], regenExhausted=True, ownerGeneralApproval=OGA))["state"], "HUMAN_REVIEW_REQUIRED")
+        self.assertEqual(AA.decide(rec([dl], regenExhausted=True, ownerGeneralApproval=OGA))["state"], "OWNER_POLICY_ACCEPTED")
+
+    def test_22_names_never_covered_glides_included(self):
+        g = F("glide", expected="Malia /maljˈa/", observed=[["del", "j", None]])
+        self.assertEqual(AA.decide(rec([g], regenExhausted=True, ownerGeneralApproval=OGA, nameForms=["Malia"]))["state"],
+                         "HUMAN_REVIEW_REQUIRED")
 
     def test_21_sensitive_and_rule_tagged_words_never_covered(self):
         for f in (F("phone_substituted", expected="qu'on /kɔ̃/", observed=[["sub", "ɔ̃", "u"]], measurements=SENS,
@@ -379,7 +389,8 @@ class HumanAndIntegrity(unittest.TestCase):
 
     def test_21_only_the_exact_owner_record_enables_the_policy(self):
         f = F("phone_missing", expected="chaise /ʃɛz/", observed=[["del", "z", None]], measurements={"sensitive": False, "requestOk": True})
-        for bad in ("yes", {"bogus": 1}, dict(OGA, id="OTHER"), dict(OGA, sha256="xyz"), dict(OGA, file="")):
+        for bad in ("yes", {"bogus": 1}, dict(OGA, id="OTHER"), dict(OGA, sha256="xyz"), dict(OGA, sha256="z" * 64),
+                    dict(OGA, sha256="0" * 64), dict(OGA, file="")):
             self.assertEqual(AA.decide(rec([f], regenExhausted=True, ownerGeneralApproval=bad))["state"], "HUMAN_REVIEW_REQUIRED")
 
     def test_21_elided_transcriber_word_corroborates(self):

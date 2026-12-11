@@ -37,7 +37,7 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/2.1.0 (p09a2, owner general approval 2026-12-11; review 09A2 fixes)"
+POLICY_VERSION = "teka-audio-acceptance/2.2.0 (p09a2, owner general approval 2026-12-11; review + fix-check 09A2)"
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED",
           "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED")
@@ -51,8 +51,12 @@ UNCORROBORATED_RESOLVABLE = {"defect:phone_ordinary_word", "defect:glide"}
 NUMBER_WORDS = {"zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze",
                 "douze", "treize", "quatorze", "quinze", "seize", "vingt", "trente", "quarante", "cinquante", "soixante",
                 "cent", "cents", "mille", "million", "premier", "première", "deuxième", "troisième", "dernier",
-                "dernière", "moins", "plus", "autant", "nombre", "combien", "moitié", "double"}
+                "dernière", "moins", "plus", "autant", "nombre", "combien", "moitié", "double", "premiers", "premières",
+                "derniers", "dernières", "dizaine", "dizaines", "douzaine", "demi", "demie", "septante", "nonante",
+                "zéros", "chiffre", "chiffres"}
 OWNER_RECORD_ID = "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11"
+# 2.2 (fix-check minor-3): the exact bytes of docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json
+OWNER_RECORD_SHA256 = "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 # inconclusive warnings / critical content with clean evidence that the general approval covers
 POLICY_RESOLVABLE_REASONS = {"evidence:plus_uncertain", "evidence:plus_conflict", "replacement:refused_original",
@@ -446,9 +450,14 @@ def decide(rec):
         asr_words = set()
         for f in (ev or {}).get("findings") or []:
             if str(f.get("category", "")).startswith("word_"):
-                for t in str(f.get("expected") or "").replace("’", "'").split():
+                for t in (str(f.get("expected") or "") + " " + str(f.get("observed") or "")).replace("’", "'").split():
                     t = t.strip(".,;:!?«»'").lower()
                     asr_words |= {t, t.split("'")[-1]}          # 2.1 (review minor): « l'arbre » also corroborates « arbre »
+        # 2.2 (fix-check N1): the transcriber hearing an extra word / missing a word corroborates any phone insertion /
+        # deletion in the file (an extra word has no « expected » word to match)
+        cats = {str(f.get("category", "")) for f in (ev or {}).get("findings") or []}
+        asr_extra, asr_missing = "word_extra" in cats, "word_missing" in cats
+        names = {n.lower() for n in rec.get("nameForms") or ()}
         # 2.1: decided per finding; a code stays when ANY of its findings is not coverable
         unresolved = set()
         for f in (ev or {}).get("findings") or []:
@@ -456,12 +465,15 @@ def decide(rec):
             if k != "defect":
                 continue
             w = _word(f).replace("’", "'")
-            is_num = w in NUMBER_WORDS or w.split("'")[-1] in NUMBER_WORDS
+            ops = _ops(f)
             coverable = (code in UNCORROBORATED_RESOLVABLE and not (f.get("measurements") or {}).get("sensitive")
                          and not _rules(f) and w not in asr_words and w.split("'")[-1] not in asr_words
-                         # 2.1: an untagged number / quantity word is covered ONLY on POSITIVE independent evidence: the
-                         # transcript contains that number word (or digit) at least as often as the text says it
-                         and (not is_num or _asr_confirms_number(w.split("'")[-1], rec.get("text"), (ev or {}).get("asrText"))))
+                         # 2.2 (fix-check N2): number / quantity words are NEVER covered (owner record: wrong numbers)
+                         and not _is_number_word(w)
+                         # 2.2 (fix-check N3): names never covered, glides included
+                         and w.lower() not in names and w.split("'")[-1].lower() not in names
+                         and not (asr_extra and any(o[0] == "ins" for o in ops))
+                         and not (asr_missing and any(o[0] == "del" for o in ops)))
             if not coverable:
                 unresolved.add(code)
         kept = [x for x in defects if x not in UNCORROBORATED_RESOLVABLE or x in unresolved]
@@ -486,7 +498,8 @@ def decide(rec):
         for r in sorted(set(reasons)):
             if r in POLICY_RESOLVABLE_REASONS and not (r == "critical:registry" and _phoneme_registry(rec)):
                 continue
-            if r in ASSESSMENT_SOUND_CODES and not _assessment_sound(rec, any_role=(r == "critical:human_track")):
+            # 2.2 (fix-check MAJOR-2): an isolated sound track has no automated analysis at all: never covered
+            if r in ASSESSMENT_SOUND_CODES and r != "critical:human_track" and not _assessment_sound(rec):
                 continue
             keep.append(r)
         if not keep:
@@ -504,38 +517,19 @@ def _phoneme_registry(rec):
     return any(it.get("registry") == "phoneme" for it in rec.get("items") or [])
 
 
-_DIGITS = {"0": "zéro", "1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept",
-           "8": "huit", "9": "neuf", "10": "dix", "11": "onze", "12": "douze", "13": "treize", "14": "quatorze",
-           "15": "quinze", "16": "seize", "20": "vingt"}
-
-
-def _num_tokens(s):
-    out = []
-    for t in re.split(r"[^0-9a-zàâçéèêëîïôûùüÿœæ'’-]+", (s or "").lower().replace("’", "'")):
-        for u in t.split("-"):
-            u = u.split("'")[-1]
-            if u:
-                out.append(_DIGITS.get(u, u))
-    return out
-
-
-def _asr_confirms_number(w, text, asr):
-    """2.1: positive confirmation of a number / quantity word by the independent transcriber ('un' and 'une' count
-    together: the transcriber cannot hear gender reliably)."""
-    if not asr or not text:
-        return False
-    norm = lambda x: "un" if x == "une" else x
-    w = norm(w)
-    exp = sum(1 for t in _num_tokens(text) if norm(t) == w)
-    got = sum(1 for t in _num_tokens(asr) if norm(t) == w)
-    return exp >= 1 and got >= exp
+def _is_number_word(w):
+    """2.2 (fix-check N4): number and quantity words, compounds (dix-sept, vingt-et-un) and ordinals (-ième) included."""
+    w = (w or "").lower().replace("’", "'").split("'")[-1]
+    parts = [p for p in w.split("-") if p and p != "et"]
+    return bool(parts) and (w in NUMBER_WORDS or any(p in NUMBER_WORDS for p in parts)
+                            or w.endswith(("ième", "ièmes")) or w.isdigit())
 
 
 def valid_owner_record(oga):
     """2.1 (review 09A2 minor): only the exact owner decision record enables the general approval."""
     if not isinstance(oga, dict) or oga.get("id") != OWNER_RECORD_ID or not oga.get("file"):
         return None
-    if not isinstance(oga.get("sha256"), str) or not HEX64.fullmatch(oga["sha256"]):
+    if oga.get("sha256") != OWNER_RECORD_SHA256:
         return None
     return oga
 

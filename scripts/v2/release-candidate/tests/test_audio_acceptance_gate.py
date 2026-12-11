@@ -73,6 +73,30 @@ class Gate(unittest.TestCase):
             G.main(["--state", st, "--sums", su, "--manifest", self.manifest({"L1": [A]})])
 
 
+class OwnerPolicyState(Gate):
+    REC = {"id": "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11",
+           "sha256": "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b"}
+
+    def doc(self, policy, rec):
+        d = state([(A, "OWNER_POLICY_ACCEPTED")])
+        d["policy"] = policy
+        d["inputs"]["corrections"] = {"buildInputs": {"ownerPolicy": rec}}
+        return d
+
+    def test_owner_policy_state_passes_only_with_policy_2_and_the_exact_record(self):
+        m = self.manifest({"L1": [A]})
+        st, su = self.write(self.doc("teka-audio-acceptance/2.2.0 (t)", self.REC))
+        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m]), 0)
+        for pol, rec in (("teka-audio-acceptance/1.2.1 (t)", self.REC), ("teka-audio-acceptance/2.2.0 (t)", None),
+                         ("teka-audio-acceptance/2.2.0 (t)", dict(self.REC, sha256="z" * 64)),
+                         ("teka-audio-acceptance/2.2.0 (t)", dict(self.REC, sha256="0" * 64)),
+                         ("teka-audio-acceptance/2.2.0 (t)", dict(self.REC, id="OTHER"))):
+            m = self.manifest({"L1": [A]})
+            st, su = self.write(self.doc(pol, rec))
+            with self.assertRaises(SystemExit, msg=str((pol, rec))):
+                G.main(["--state", st, "--sums", su, "--manifest", m])
+
+
 class ReviewRegressions(Gate):
     def test_M1_only_with_an_unknown_lesson_is_refused(self):
         m = self.manifest({"L1": [A]})

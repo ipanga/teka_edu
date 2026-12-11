@@ -1,4 +1,4 @@
-# Risk-based audio acceptance: policy teka-audio-acceptance/2.1.0
+# Risk-based audio acceptance: policy teka-audio-acceptance/2.2.0
 
 Owner directive of 2026-12-11. This document is binding for Sept 2026 – Jan 2027, the pilot, every later month and every correction. It supersedes exhaustive manual listening, the 351-file pilot listening queue and the Phase 08.3 sampling proposal.
 
@@ -49,10 +49,19 @@ It never covers:
 
 - Critical content (a taught letter or sound, a phonics target, a minimal pair) keeps any persistent defect. The approval covers it only with clean evidence.
 - Sensitive and rule-tagged words are never covered: liaison, h, foreign phones, names, homographs, tagged numbers, « plus ».
-- An untagged number or quantity word (« un », « deux », « moins »…) is covered only on **positive** independent evidence. The transcript must contain that word, or its digit, at least as often as the text says it.
+- ~~Untagged number words covered on positive transcript evidence~~: withdrawn in 2.2.0 (fix-check 09A2 N2: counting
+  sequences are predictable to the transcriber, so a matching transcript does not prove the number was said right).
 - Isolated sound tracks in a scored activity are kept in every role.
 - Only the exact owner decision record enables the approval.
 - The gate refuses OWNER_POLICY_ACCEPTED outside policy 2.x built with that record.
+
+**2.2.0 (fresh-context fix-check 09A2):**
+
+- Number and quantity words are **never** covered: compounds, ordinals, « moins », « plus », « dizaine », etc.
+- The transcriber hearing an extra or a missing word corroborates any phone insertion or deletion in that file.
+- Names are never covered, glides included.
+- Isolated sound tracks, which get no automated analysis, are never covered.
+- The owner record is pinned to its exact bytes (sha256 `ee9395f9…181b`) in the engine and in the gate.
 
 Uncovered items are corrected first: re-use of a correct regeneration attempt, targeted phoneme or pause override, then
 bounded regeneration. If that fails, the activity or lesson is excluded, never the whole release. Every exception carries its reason, the

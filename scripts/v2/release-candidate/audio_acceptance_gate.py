@@ -45,7 +45,8 @@ def load_state(state, sums):
     if any(f.get("state") == "OWNER_POLICY_ACCEPTED" for f in d.get("files") or []):
         op = ((((d.get("inputs") or {}).get("corrections") or {}).get("buildInputs") or {}).get("ownerPolicy")) or {}
         if not str(d.get("policy", "")).startswith("teka-audio-acceptance/2.") or \
-                op.get("id") != "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11" or len(str(op.get("sha256") or "")) != 64:
+                op.get("id") != "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11" or \
+                op.get("sha256") != "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b":
             refuse("OWNER_POLICY_ACCEPTED without policy 2.x and the owner decision record in buildInputs")
     return d, want
 
